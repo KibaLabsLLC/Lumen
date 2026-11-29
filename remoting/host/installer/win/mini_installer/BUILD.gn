@@ -15,8 +15,6 @@ source_set("lib") {
   ]
 
   public_deps = [ "//base" ]
-
-  deps = [ "//chrome/installer/util:metainstaller_utils" ]
 }
 
 source_set("unit_tests") {

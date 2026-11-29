@@ -159,7 +159,6 @@ source_set("unit_tests") {
     ":features",
     ":remoting_service",
     "//base/test:test_support",
-    "//chrome/browser",  # Required for browser_interop
     "//components/policy/core/common:test_support",
     "//components/viz/service",
     "//content/public/browser",
@@ -193,7 +192,6 @@ source_set("browser_tests") {
     ":browser_interop",
     "//base",
     "//base/test:test_support",
-    "//chrome/browser",  # Required for browser_interop
     "//content/public/browser",
     "//content/test:test_support",
     "//mojo/public/cpp/bindings",

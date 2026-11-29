@@ -769,8 +769,7 @@ cc_test_static_library("test_support") {
     data_deps = [ "//third_party/angle:includes" ]
   }
   if (skia_use_dawn) {
-    deps += [
-    ]
+    deps += []
   }
 }
 
@@ -1060,7 +1059,6 @@ cc_test("cc_unittests") {
     test_runner_shard = "//build/config/fuchsia/test/elf_test_ambient_exec_runner.shard.test-cml"
 
     additional_manifest_fragments = [
-
       # TODO(crbug.com/40055105): Investigate removing the requirement
       # for VmexResource.
     ]
@@ -1133,9 +1131,6 @@ cc_test("cc_perftests") {
     "//ui/gl",
     "//ui/gl:test_support",
   ]
-
-  # This target should not require the Chrome executable to run.
-  assert_no_deps = [ "//chrome" ]
 
   data = [ "//components/test/data/viz/" ]
 

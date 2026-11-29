@@ -33,19 +33,14 @@ static_library("sample_system_web_app_ui") {
 
 ts_library("test_build_ts") {
   testonly = true
-  tsconfig_base = "//chrome/test/data/webui/tsconfig_base.json"
+  tsconfig_base = "//tools/typescript/tsconfig_base.json"
   root_dir = "test"
   out_dir = "$target_gen_dir/test"
   in_files = [ "sample_system_web_app_ui_browsertest.ts" ]
 
-  path_mappings = [
-    "chrome://webui-test/*|" +
-        rebase_path("$root_gen_dir/chrome/test/data/webui/tsc/*",
-                    target_gen_dir),
-    "chrome://sample-system-web-app/*|" + rebase_path(
-            "$root_gen_dir/ash/webui/sample_system_web_app_ui/resources/trusted/tsc/*",
-            target_gen_dir),
-  ]
+  path_mappings = [ "chrome://sample-system-web-app/*|" + rebase_path(
+                        "$root_gen_dir/ash/webui/sample_system_web_app_ui/resources/trusted/tsc/*",
+                        target_gen_dir) ]
 
   deps = [
     "//ash/webui/sample_system_web_app_ui/resources/trusted:build_ts",

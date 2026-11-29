@@ -650,8 +650,7 @@ mojom("mojom_platform") {
           cpp = "::liburlpattern::Modifier"
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_public_deps = [ "//third_party/blink/public/common:headers" ]
     },
     {
@@ -800,10 +799,8 @@ mojom("mojom_platform") {
           cpp = "::blink::Manifest::TabStrip"
         },
       ]
-      traits_headers = [
-      ]
-      traits_private_headers = [
-      ]
+      traits_headers = []
+      traits_private_headers = []
       traits_sources =
           [ "//third_party/blink/common/manifest/manifest_mojom_traits.cc" ]
       traits_deps = [
@@ -875,8 +872,7 @@ mojom("mojom_platform") {
           cpp = "::base::flat_map<::std::string, ::std::string>"
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
     },
   ]
   if (is_chromeos && use_cups) {
@@ -902,10 +898,6 @@ mojom("mojom_platform") {
             cpp = "::printing::PrinterStatus::PrinterReason::Reason"
           },
         ]
-        traits_headers =
-            [ "//chrome/browser/printing/web_api/web_printing_mojom_traits.h" ]
-        traits_sources =
-            [ "//chrome/browser/printing/web_api/web_printing_mojom_traits.cc" ]
         traits_public_deps = [ "//printing:settings" ]
         traits_deps = [
           "//printing/backend",
@@ -939,8 +931,7 @@ mojom("mojom_platform") {
           move_only = true
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_private_headers = [ "//third_party/blink/renderer/platform/loader/fetch/fetch_api_request_body_mojom_traits.h" ]
       traits_deps =
           [ "//third_party/blink/renderer/platform/network:make_generated" ]
@@ -1330,8 +1321,7 @@ mojom("mojom_core") {
           move_only = true
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_private_headers = [ "//third_party/blink/public/common/messaging/task_attribution_id_mojom_traits.h" ]
     },
     {
@@ -1342,8 +1332,7 @@ mojom("mojom_core") {
           move_only = true
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_private_headers = [ "//third_party/blink/public/common/messaging/accelerated_static_bitmap_image_mojom_traits.h" ]
       traits_deps = [ "//gpu/ipc/common" ]
     },
@@ -1385,8 +1374,7 @@ mojom("mojom_core") {
           move_only = true
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_private_headers = [ "//third_party/blink/public/common/messaging/transferable_message_mojom_traits.h" ]
     },
   ]
@@ -1542,8 +1530,7 @@ mojom("mojom_modules") {
         },
       ]
       traits_private_headers = [ "//third_party/blink/renderer/modules/indexeddb/indexed_db_blink_mojom_traits.h" ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_deps = [ "//third_party/blink/renderer/platform/wtf" ]
     },
   ]
@@ -1589,8 +1576,7 @@ mojom("mojom_modules") {
           cpp = "::blink::IndexedDBObjectStoreMetadata"
         },
       ]
-      traits_headers = [
-      ]
+      traits_headers = []
       traits_private_headers = [ "//third_party/blink/public/common/indexeddb/indexed_db_default_mojom_traits.h" ]
     },
   ]

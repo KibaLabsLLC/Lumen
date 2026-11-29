@@ -5,6 +5,5 @@
 import("//build/config/python.gni")
 
 python_binary("generate_expired_list") {
-  visibility = [ "//chrome/browser:expired_flags_list_gen" ]
   script = "generate_expired_list.py"
 }

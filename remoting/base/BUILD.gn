@@ -14,7 +14,7 @@ proto_library("protobuf_http_client_messages_proto") {
 }
 
 process_version("remoting_base_version") {
-  sources = [ "//chrome/VERSION" ]
+  sources = [ "//VERSION" ]
   template_file = "//remoting/base/version.h.in"
   output = "$target_gen_dir/version.h"
 }
@@ -288,8 +288,7 @@ static_library("base") {
   ]
 
   if (remoting_internal) {
-    deps += [
-    ]
+    deps += []
   } else {
     deps += [
       ":api_key_stubs",

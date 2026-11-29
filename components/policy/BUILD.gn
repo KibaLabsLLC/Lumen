@@ -151,7 +151,7 @@ python_binary("template_formatter") {
 # Generate the various templates and docs (admx, doc, json, etc.)
 python_action("policy_templates") {
   python_binary = ":template_formatter"
-  chrome_version_abspath = "//chrome/VERSION"
+  chrome_version_abspath = "//VERSION"
   chrome_version_path = rebase_path(chrome_version_abspath, root_build_dir)
   deps = [ ":translate_policy_templates_grit" ]
   inputs = [ chrome_version_abspath ] + policy_templates_translation_outputs
@@ -387,7 +387,7 @@ if (gen_policy_templates_zip) {
   version_path = "$policy_templates_base_dir/VERSION"
 
   copy("add_version") {
-    sources = [ "//chrome/VERSION" ]
+    sources = [ "//VERSION" ]
     outputs = [ version_path ]
   }
 

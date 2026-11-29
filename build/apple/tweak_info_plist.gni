@@ -79,7 +79,7 @@ template("tweak_info_plist") {
       script,
       "//build/util/version.py",
       lastchange_file,
-      "//chrome/VERSION",
+      "//VERSION",
     ]
     sources = [ _source_name ]
     outputs = [ _output_name ]

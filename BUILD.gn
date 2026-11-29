@@ -11,6 +11,7 @@
 import("//build/config/c++/modules.gni")
 import("//build/config/cast.gni")
 import("//build/config/chrome_build.gni")
+import("//build/config/chrome_features.gni")
 import("//build/config/compiler/compiler.gni")
 import("//build/config/cronet/config.gni")
 import("//build/config/dcheck_always_on.gni")
@@ -22,8 +23,6 @@ import("//build/config/ui.gni")
 import("//build/gn_logs.gni")
 import("//build/toolchain/rbe.gni")
 import("//build/util/generate_wrapper.gni")
-import("//chrome/browser/buildflags.gni")
-import("//chrome/enterprise_companion/config.gni")
 import("//components/enterprise/buildflags/buildflags.gni")
 import("//device/vr/buildflags/buildflags.gni")
 import("//extensions/buildflags/buildflags.gni")
@@ -61,7 +60,6 @@ if (is_linux) {
 
 if (use_blink) {
   import("//build/config/devtools.gni")
-  import("//chrome/common/features.gni")
   import("//v8/gni/snapshot_toolchain.gni")
 }
 
@@ -147,8 +145,7 @@ group("gn_all") {
 
     if (!is_ios && !is_android && !is_castos) {
       if (!is_fuchsia) {
-        deps += [
-        ]
+        deps += []
         if (!is_chromeos_device) {
           deps += [
             "//third_party/chromium-bidi:webdriver_bidi_e2e_tests",
@@ -168,22 +165,7 @@ group("gn_all") {
       ]
     }
 
-    if (!is_castos && !is_fuchsia) {
-      deps += [ "//chrome/installer" ]
-    }
-
-    if (enable_updater) {
-      deps += [ "//chrome/updater" ]
-    }
-
-    if (enable_enterprise_companion) {
-      deps += [ "//chrome/enterprise_companion" ]
-    }
-
     if (!is_ios && !is_castos) {
-      if (!is_fuchsia) {
-        deps += [ "//chrome/test:unit_tests" ]
-      }
       deps += [ "//ui/accessibility:accessibility_unittests" ]
     }
 
@@ -247,23 +229,12 @@ group("gn_all") {
     }
 
     if (!is_ios) {
-      deps += [
-        "//google_apis/gcm:mcs_probe",
-      ]
-      if (!is_android) {
-        if (!is_castos && !is_fuchsia) {
-          deps += [ "//chrome/test:telemetry_perf_unittests" ]
-        }
-      } else {
+      deps += [ "//google_apis/gcm:mcs_probe" ]
+      if (is_android) {
         import("//tools/perf/chrome_telemetry_build/android_browser_types.gni")
-        foreach(_target_suffix, telemetry_android_browser_target_suffixes) {
-          deps += [ "//chrome/test:telemetry_perf_unittests${_target_suffix}" ]
-        }
       }
     } else {
-      deps += [
-        "//third_party/crashpad/crashpad:crashpad_tests",
-      ]
+      deps += [ "//third_party/crashpad/crashpad:crashpad_tests" ]
     }
 
     if (is_fuchsia) {
@@ -297,9 +268,7 @@ group("gn_all") {
     }
 
     if (enable_pdf) {
-      deps += [
-        "//pdf/pdfium/fuzzers",
-      ]
+      deps += [ "//pdf/pdfium/fuzzers" ]
     }
 
     if (enable_remoting) {
@@ -321,10 +290,6 @@ group("gn_all") {
 
     if (use_qt) {
       deps += [ "//ui/qt:qt_unittests" ]
-    }
-
-    if (enterprise_watermark && toolkit_views) {
-      deps += [ "//chrome/browser/enterprise/watermark:watermark_app" ]
     }
 
     if (use_aura) {
@@ -356,19 +321,15 @@ group("gn_all") {
     }
 
     if (is_win) {
-      deps += [
-      ]
+      deps += []
 
       if (enable_platform_experience) {
-        deps += [
-        ]
+        deps += []
       }
     }
 
     if (is_mac) {
-      deps += [
-        "//tools/mac",
-      ]
+      deps += [ "//tools/mac" ]
     }
 
     if (is_android) {
@@ -399,14 +360,8 @@ group("gn_all") {
         "//net:net_perftests",
         "//url:url_unittests",
       ]
-      if (is_java_debug) {
-        deps += [ "//chrome/android/javatests:check_settings_enums" ]
-      }
-
       if (!is_cast_android) {
-        deps += [
-          "//content/shell/android:content_shell_test_apk",
-        ]
+        deps += [ "//content/shell/android:content_shell_test_apk" ]
         if (defined(android_app_secondary_abi)) {
           deps += [ "//android_webview/tools/pinlist:generate_pinlist" ]
         }
@@ -476,20 +431,11 @@ group("gn_all") {
         deps += [ "//testing:empty_main" ]
       }
 
-      if (!is_castos) {
-        deps += [ "//chrome:linux_cros_extra_data" ]
-      }
-
       if (use_dbus) {
         deps += [
           "//dbus:dbus_test_server",
           "//dbus:dbus_unittests",
         ]
-      }
-
-      if (is_chrome_branded && is_official_build) {
-        # TODO(dpranke): add the linux_dump_symbols flag?
-        deps += [ "//chrome:linux_symbols" ]
       }
     }
 
@@ -502,8 +448,7 @@ group("gn_all") {
 
     if ((is_win || is_mac || is_linux || is_chromeos || is_fuchsia) &&
         (target_cpu == "x86" || target_cpu == "x64")) {
-      deps += [
-      ]
+      deps += []
     }
 
     # TODO(GYP): Figure out which of these should (and can) build
@@ -533,8 +478,7 @@ group("gn_all") {
       }
 
       if (!is_android && !is_castos && !is_ios && !is_fuchsia) {
-        deps += [
-        ]
+        deps += []
       }
 
       if (!is_android && !is_ios) {
@@ -576,15 +520,6 @@ group("gn_all") {
         "//skia:image_operations_bench",
         "//ui/snapshot:snapshot_unittests",
       ]
-
-      if (!is_castos) {
-        deps += [ "//chrome/test:chrome_app_unittests" ]
-      }
-
-      if (!is_debug && !is_component_build && !is_castos &&
-          enable_service_discovery) {
-        deps += [ "//chrome/tools/service_discovery_sniffer" ]
-      }
     }
 
     if (is_mac) {
@@ -619,12 +554,7 @@ group("gn_all") {
         "//tools/accessibility/inspect:ax_dump_tree",
         "//tools/win/chromeexts",
       ]
-
       # TODO(thakis): Enable this in cross builds, https://crbug.com/799827
-      if (!(is_component_build && is_debug && target_cpu == "x86") &&
-          host_os == "win") {
-        deps += [ "//chrome/test/mini_installer:mini_installer_tests" ]
-      }
     }
 
     if (!is_fuchsia) {
@@ -656,8 +586,7 @@ group("gn_all") {
     }
 
     if (is_cast_android || is_castos) {
-      deps += [
-      ]
+      deps += []
     }
 
     if (is_mac || is_win || is_android || is_linux || is_chromeos) {
@@ -727,9 +656,6 @@ group("gn_all") {
       ]
 
       if (target_cpu == "x86" || target_cpu == "x64") {
-        if (!is_android) {
-          deps += [ "//chrome/test:load_library_perf_tests" ]
-        }
         deps += [ "//third_party/libjpeg_turbo:simd_asm" ]
       }
       if ((is_linux || is_chromeos) && current_toolchain == host_toolchain) {
@@ -755,12 +681,10 @@ group("gn_all") {
     }
 
     if (enable_vr) {
-      deps += [
-      ]
+      deps += []
       if (!is_android) {
         deps += [ "//tools/perf/contrib/vr_benchmarks:vr_perf_tests" ]
       } else {
-        deps += [ "//chrome/browser/android/vr:vr_android_unittests" ]
         import("//tools/perf/chrome_telemetry_build/android_browser_types.gni")
         foreach(_target_suffix, telemetry_android_browser_target_suffixes) {
           deps += [
@@ -778,8 +702,7 @@ group("gn_all") {
     }
 
     if (build_dawn_tests) {
-      deps += [
-      ]
+      deps += []
     }
 
     # PFFFT.
@@ -793,10 +716,6 @@ group("gn_all") {
     if (enable_rust) {
       deps += [ ":all_rust" ]
     }
-  }
-
-  if (is_chrome_for_testing) {
-    deps += [ "//chrome/browser/chrome_for_testing" ]
   }
 
   if (enable_src_internal) {
@@ -829,10 +748,6 @@ if (toolkit_views) {
     testonly = true
 
     deps = [ "//ui/views/examples:views_examples" ]
-
-    if (is_mac) {
-      deps += [ "//chrome/views_examples/mac/signing" ]
-    }
   }
 }
 
@@ -847,17 +762,12 @@ if (enable_remoting && ((is_linux && ozone_platform_x11) ||
       "//remoting/host",
       "//tools/traffic_annotation:annotations_xml",
     ]
-    if (enable_enterprise_companion) {
-      deps += [ "//chrome/enterprise_companion" ]
-    }
   }
 }
 
 if (is_chromeos) {
   group("traffic_annotation_auditor_dependencies") {
-    deps = [
-      "//tools/traffic_annotation:annotations_xml",
-    ]
+    deps = [ "//tools/traffic_annotation:annotations_xml" ]
   }
 }
 
@@ -865,9 +775,7 @@ if (is_android && !is_cronet_build) {
   # On CQ, run the Traffic Annotation Auditor when a change affects one of these
   # targets.
   group("traffic_annotation_auditor_dependencies") {
-    deps = [
-      "//tools/traffic_annotation:annotations_xml",
-    ]
+    deps = [ "//tools/traffic_annotation:annotations_xml" ]
   }
 }
 
@@ -909,8 +817,7 @@ if (is_win) {
       deps += [ "//remoting/host:remoting_host_installation" ]
     }
     if (enable_platform_experience) {
-      deps += [
-      ]
+      deps += []
     }
   }
 
@@ -988,10 +895,6 @@ if (is_chromeos) {
       # chromedriver
     ]
 
-    if (is_chromeos_device) {
-      data_deps += [ "//chrome/test/base/chromeos/crosier/helper/fake_chrome" ]
-    }
-
     if (use_linux_video_acceleration) {
       data_deps += [
         "//media/gpu/chromeos:image_processor_test",
@@ -1036,15 +939,10 @@ if (use_blink && !is_cronet_build) {
       # On Fuchsia and non-Cast Android, ChromeDriver runs on the host, not the
       # device.
       if (!is_cast_android) {
-        deps = [
-        ]
-      }
-      if (is_android && !is_cast_android) {
-        deps += [ "//chrome/test/chromedriver/test/webview_shell:chromedriver_webview_shell_apk" ]
+        deps = []
       }
     } else if (!is_castos && !is_ios) {
-      deps = [
-      ]
+      deps = []
     }
   }
 
@@ -1248,14 +1146,12 @@ if (use_blink && !is_cronet_build) {
     ]
 
     if (is_win) {
-      data += [
-      ]
+      data += []
       data_deps += [ "//build/win:copy_cdb_to_output" ]
     }
 
     if (is_mac || (is_ios && target_environment == "simulator")) {
-      data += [
-      ]
+      data += []
     }
 
     if (is_linux || is_chromeos || is_fuchsia) {
@@ -1283,8 +1179,8 @@ if (use_blink && !is_cronet_build) {
       "1",
     ]
   } else {
-    _common_web_test_args = [ "@WrappedPath(" + rebase_path(
-                                  root_build_dir) + ")" ]
+    _common_web_test_args =
+        [ "@WrappedPath(" + rebase_path(root_build_dir) + ")" ]
   }
   _common_web_test_args += _common_web_test_options
 
@@ -1486,13 +1382,7 @@ group("chromium_builder_perf") {
     ]
 
     if (!is_fuchsia) {
-      data_deps += [
-        "//tools/pgo:generate_profile",
-      ]
-    }
-
-    if (!is_chromeos && !is_fuchsia) {
-      data_deps += [ "//chrome/test:performance_browser_tests" ]
+      data_deps += [ "//tools/pgo:generate_profile" ]
     }
 
     if (!is_win) {
@@ -1501,20 +1391,11 @@ group("chromium_builder_perf") {
   }
 
   if (is_linux && !is_castos) {
-    if (is_official_build) {
-      # In GN builds, this is controlled by the 'linux_dump_symbols'
-      # flag, which defaults to 1 for official builds. For now,
-      # we skip the separate flag and just key off of is_official_build.
-      data_deps += [ "//chrome:linux_symbols" ]
-    }
-
     data_deps += [ "//tools/perf/clear_system_cache" ]
   }
 
   if (is_win) {
-    data_deps += [
-      "//components:components_perftests",
-    ]
+    data_deps += [ "//components:components_perftests" ]
   }
 }
 
@@ -1528,9 +1409,6 @@ if (!is_ios && !is_android && !is_castos && !is_cronet_build) {
       "//third_party/blink/public/mojom:mojom_modules_js",
       "//v8:d8",
     ]
-    if (!is_fuchsia) {
-      data_deps += [ "//chrome" ]
-    }
     if (!is_win) {
       data_deps += [ "//skia:filter_fuzz_stub" ]
     }
@@ -1550,7 +1428,6 @@ if (is_android && !is_cronet_build) {
       # toolchain targets are loaded in the later part of the run, and the
       # result is they push out the end of generation. By preloading these, the
       # scripts can be parallelized with the rest of the load.
-
       # Include x86 toolchains as well since V8 uses them for 32-bit snapshot
       # generation.
     ]

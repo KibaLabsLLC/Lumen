@@ -61,8 +61,7 @@ config("pgo_optimization_flags") {
   if (chrome_pgo_phase == 2 && is_clang && is_a_target_toolchain) {
     _pgo_target = ""
 
-    # There are txt files used by //tools/update_pgo_profiles.py to decide which
-    # profiles to use, adding them as inputs so that analyzer recognizes the
+    # Profile files appended below are inputs so that GN-analyze recognizes the
     # dependencies.
     inputs = []
 
@@ -103,24 +102,6 @@ config("pgo_optimization_flags") {
       } else {
         _pgo_target = "mac"
       }
-    }
-
-    if (_pgo_target == "win-arm64") {
-      inputs = [ "//chrome/build/win-arm64.pgo.txt" ]
-    } else if (_pgo_target == "win64") {
-      inputs = [ "//chrome/build/win64.pgo.txt" ]
-    } else if (_pgo_target == "win32") {
-      inputs = [ "//chrome/build/win32.pgo.txt" ]
-    } else if (_pgo_target == "mac-arm") {
-      inputs = [ "//chrome/build/mac-arm.pgo.txt" ]
-    } else if (_pgo_target == "mac") {
-      inputs = [ "//chrome/build/mac.pgo.txt" ]
-    } else if (_pgo_target == "linux") {
-      inputs = [ "//chrome/build/linux.pgo.txt" ]
-    } else if (_pgo_target == "android-arm32") {
-      inputs = [ "//chrome/build/android-arm32.pgo.txt" ]
-    } else if (_pgo_target == "android-desktop-x64") {
-      inputs = [ "//chrome/build/android-desktop-x64.pgo.txt" ]
     }
 
     if (_pgo_target != "" && pgo_data_path == "") {

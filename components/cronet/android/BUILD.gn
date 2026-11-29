@@ -6,6 +6,7 @@ import("//build/android/resource_sizes.gni")
 import("//build/buildflag_header.gni")
 import("//build/config/android/config.gni")
 import("//build/config/android/rules.gni")
+import("//build/config/chrome_version.gni")
 import("//build/config/coverage/coverage.gni")
 import("//build/config/cronet/config.gni")
 import("//build/config/gclient_args.gni")
@@ -13,7 +14,6 @@ import("//build/config/python.gni")
 import("//build/config/zip.gni")
 import("//build/util/lastchange.gni")
 import("//build/util/process_version.gni")
-import("//chrome/version.gni")
 import("//components/cronet/android/cronet_test_templates.gni")
 import("//testing/test.gni")
 import("//third_party/jni_zero/jni_zero.gni")
@@ -114,9 +114,7 @@ _generated_api_version_java = "$_templates_dir/org/chromium/net/ApiVersion.java"
 process_version("api_version") {
   process_only = true
   template_file = "api/src/org/chromium/net/ApiVersion.template"
-  sources = [
-    lastchange_file,
-  ]
+  sources = [ lastchange_file ]
   extra_args = [
     "-e",
     "API_LEVEL=$_api_level",
@@ -130,9 +128,7 @@ _generated_impl_version_java =
 process_version("impl_version") {
   process_only = true
   template_file = "java/src/org/chromium/net/impl/ImplVersion.template"
-  sources = [
-    lastchange_file,
-  ]
+  sources = [ lastchange_file ]
   extra_args = [
     "-e",
     "API_LEVEL=$_api_level",
@@ -195,8 +191,7 @@ source_set("cronet_static") {
     "//third_party/zlib",
     "//url",
   ]
-  sources = [
-  ]
+  sources = []
 
   include_dirs = [ _cronet_version_header_include_dir ]
 
@@ -2286,8 +2281,7 @@ copy("cronet_package_copy_test_resources") {
 
 copy("cronet_package_copy_test_files") {
   testonly = true
-  sources = [
-  ]
+  sources = []
   outputs = [ "$_test_package_dir/assets/test_files/net/data/ssl/certificates/{{source_file_part}}" ]
   deps = [
     # Not really dependent, but builds can fail if these two targets attempt
@@ -2342,8 +2336,7 @@ action("api_static_checks") {
     _platform_jar,
     _native_jar,
   ]
-  sources = [
-  ]
+  sources = []
 }
 
 GN2BP_SOURCES = [
@@ -2351,9 +2344,7 @@ GN2BP_SOURCES = [
   "$_ninja_path",
 ]
 
-LICENSE_SOURCES = [
-  "$_gn_path",
-]
+LICENSE_SOURCES = [ "$_gn_path" ]
 
 # Root target groups queried via `gn desc` by
 # //components/cronet/gn2bp/targets.py. Keep even without in-GN dependents.
@@ -2386,9 +2377,7 @@ group("gn2bp_test_targets") {
 
 action("cronet_gn2bp_aosp_feedback_loop") {
   script = "//components/cronet/gn2bp/run_gn2bp.py"
-  sources = GN2BP_SOURCES + LICENSE_SOURCES + [
-              "$_gclient_path",
-            ]
+  sources = GN2BP_SOURCES + LICENSE_SOURCES + [ "$_gclient_path" ]
   _stamp_path = "$target_gen_dir/$target_name.stamp"
   args = [
     # Do not specify the channel via --channel`. Doing so risks misconfiguring

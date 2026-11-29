@@ -56,7 +56,7 @@ _license_exclude_list = [ "third_party/swiftshader" ]
 # associated with the <version> tag.
 process_version("version") {
   template_file = "version.template"
-  sources = [ "//chrome/VERSION" ]
+  sources = [ "//VERSION" ]
   output = "${target_gen_dir}/VERSION"
   process_only = true
 }
@@ -270,7 +270,6 @@ action("strip_chromedriver_binary") {
 
   prog_name = "${root_out_dir}/clang_x64/chromedriver"
 
-  deps = [ "//chrome/test/chromedriver:chromedriver_server($host_toolchain)" ]
   script = "//build/gn_run_binary.py"
   sources = [
     "${clang_base_path}/bin/llvm-strip",
@@ -287,9 +286,7 @@ action("strip_chromedriver_binary") {
   ]
 
   visibility = []
-  visibility = [
-    ":*",
-  ]
+  visibility = [ ":*" ]
 }
 
 cipd_archive("chromedriver") {

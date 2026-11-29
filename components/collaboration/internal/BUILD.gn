@@ -17,9 +17,7 @@ group("internal") {
 }
 
 static_library("core_internal") {
-  visibility = [
-    ":*",
-  ]
+  visibility = [ ":*" ]
 
   sources = [
     "collaboration_controller.cc",
@@ -289,7 +287,6 @@ source_set("collaboration_finder_unit_tests") {
 
 if (is_android) {
   java_group("java") {
-    visibility = [ "//chrome/android:*" ]
     deps = [
       ":comments_java",
       ":core_java",
@@ -399,9 +396,7 @@ if (is_android) {
   }
 
   generate_jni("core_jni_headers") {
-    visibility = [
-      ":*",
-    ]
+    visibility = [ ":*" ]
 
     sources = [ "android/java/src/org/chromium/components/collaboration/CollaborationServiceImpl.java" ]
   }

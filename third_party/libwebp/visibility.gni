@@ -5,9 +5,6 @@
 
 # This is appended to the visibility list of every public target
 allowed_visibility = [
-  "//chrome/browser/ui/tab_contents/*",
-  "//chrome/renderer:*",
-  "//chrome/test:*",
   "//media/gpu/vaapi/*",
   "//skia:*",
   "//third_party/blink/renderer/*",

@@ -1,0 +1,67 @@
+# Copyright 2026 The Lumen Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# This exposes the version in //VERSION as GN variables for use in build files.
+# Chrome kept the same values in //chrome/VERSION.
+#
+# PREFER NOT TO USE THESE. It is far better to write an action (or use
+# //build/util/process_version.gni) to generate a file at build-time with the
+# information you need. This allows better dependency checking and GN will run
+# faster.
+#
+# These values should only be used if you REALLY need to depend on them at
+# build-time, for example, in the computation of output file names.
+
+# The file containing the version number.
+chrome_version_file = "//VERSION"
+
+# Give version.py a pattern that will expand to a GN scope consisting of all
+# values we need at once.
+_version_dictionary_template = "full = \"@MAJOR@.@MINOR@.@BUILD@.@PATCH@\" " +
+                               "major = \"@MAJOR@\" minor = \"@MINOR@\" " +
+                               "build = \"@BUILD@\" patch = \"@PATCH@\" "
+
+_script_arguments = []
+
+if (is_mac) {
+  _version_dictionary_template += "patch_hi = @PATCH_HI@ patch_lo = @PATCH_LO@ "
+
+  _script_arguments += [
+    "-e",
+    "PATCH_HI=int(PATCH)//256",
+    "-e",
+    "PATCH_LO=int(PATCH)%256",
+  ]
+}
+
+_script_arguments += [
+  "-f",
+  rebase_path(chrome_version_file, root_build_dir),
+  "-t",
+  _version_dictionary_template,
+  "--os",
+  target_os,
+]
+
+_result = exec_script("//build/util/version.py",
+                      _script_arguments,
+                      "scope",
+                      [ chrome_version_file ])
+
+# Full version. For example "1.0.0.0"
+chrome_version_full = _result.full
+
+# The constituent parts of the full version.
+chrome_version_major = _result.major
+chrome_version_minor = _result.minor
+chrome_version_build = _result.build
+chrome_version_patch = _result.patch
+
+if (is_mac) {
+  chrome_version_patch_hi = _result.patch_hi
+  chrome_version_patch_lo = _result.patch_lo
+
+  chrome_dylib_version = "$chrome_version_build.$chrome_version_patch_hi" +
+                         ".$chrome_version_patch_lo"
+}

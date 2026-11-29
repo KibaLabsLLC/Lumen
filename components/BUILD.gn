@@ -157,7 +157,6 @@ test("components_unittests") {
 
   if (is_fuchsia) {
     additional_manifest_fragments = [
-
       # TODO(crbug.com/40055105): Investigate removing the requirement
       # for VmexResource.
     ]
@@ -1019,11 +1018,8 @@ test("components_unittests") {
     ]
   }
 
-  # No components should depend on Chrome.
-  # Since //chrome depends on //extensions, we also only assert_no_deps on
-  # extensions targets.
-  assert_no_deps = [ "//chrome/*" ]
-  assert_no_deps += disallowed_extension_deps_
+  # Only assert_no_deps on the extensions targets components may not use.
+  assert_no_deps = disallowed_extension_deps_
 
   if (is_ios) {
     assert_no_deps += ios_assert_no_deps
@@ -1125,8 +1121,7 @@ if (is_android) {
 
   android_resources("components_browsertests_resources") {
     testonly = true
-    sources = [
-    ]
+    sources = []
   }
 }
 
@@ -1360,15 +1355,11 @@ if (use_blink) {
       ]
     }
 
-    # No components should depend on Chrome.
-    # Since //chrome depends on //extensions, we also only assert_no_deps on
-    # extensions targets.
-    assert_no_deps = [ "//chrome/*" ]
-    assert_no_deps += disallowed_extension_deps_
+    # Only assert_no_deps on the extensions targets components may not use.
+    assert_no_deps = disallowed_extension_deps_
 
     if (is_fuchsia) {
-      additional_manifest_fragments = [
-      ]
+      additional_manifest_fragments = []
     }
 
     # This test won't work as-is on POSIX platforms, where fork()+exec() is

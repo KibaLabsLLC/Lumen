@@ -60,13 +60,10 @@ template("generate_profile_test") {
 
     if (is_android) {
       data_deps += [
-
         # Needed by the browser wrapper script to install bundles, see
         # add_java_to_path in generate_profile.py.
         "//third_party/jdk:java_data",
       ]
-    } else {
-      data_deps += [ "//chrome/test:telemetry_perf_tests" ]
     }
 
     # This avoids generate_profile.py attempting to download it on demand.
@@ -100,12 +97,6 @@ if (is_android) {
       deps = [ ":generate_profile_webview_py" ]
 
       data_deps = []
-      if (enable_chrome_android_internal) {
-        data_deps += [ "//chrome/test:telemetry_perf_tests_android_clank_webview_64_32_bundle" ]
-      } else {
-        data_deps +=
-            [ "//chrome/test:telemetry_perf_tests_android_webview_bundle" ]
-      }
 
       # This avoids generate_profile_webview.py attempting to download it on
       # demand.

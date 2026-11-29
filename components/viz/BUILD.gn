@@ -51,8 +51,7 @@ viz_test("viz_unittests") {
     # which requires ambient VMEX.
     test_runner_shard = "//build/config/fuchsia/test/elf_test_ambient_exec_runner.shard.test-cml"
 
-    additional_manifest_fragments = [
-    ]
+    additional_manifest_fragments = []
   }
 
   if (is_ios) {
@@ -78,9 +77,6 @@ viz_test("viz_perftests") {
   ]
 
   data = [ "//components/test/data/viz/" ]
-
-  # This target should not require the Chrome executable to run.
-  assert_no_deps = [ "//chrome" ]
 
   data_deps = [
     # Needed for isolate script to execute.

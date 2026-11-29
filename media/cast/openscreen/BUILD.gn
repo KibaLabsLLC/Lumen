@@ -2,16 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-visibility = [
-  ":*",
-]
+visibility = [ ":*" ]
 
 source_set("config_conversions") {
   public = [ "config_conversions.h" ]
   sources = [ "config_conversions.cc" ]
-  public_deps = [
-    "//media",
-  ]
+  public_deps = [ "//media" ]
   deps = [
     "//base",
     "//ui/gfx/geometry",
@@ -19,7 +15,6 @@ source_set("config_conversions") {
 }
 
 source_set("decoder_buffer_reader") {
-  visibility += [ "//chrome/services/redirection:redirection_service" ]
   public = [ "decoder_buffer_reader.h" ]
   sources = [ "decoder_buffer_reader.cc" ]
   public_deps = [

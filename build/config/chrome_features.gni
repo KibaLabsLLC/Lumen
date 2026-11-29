@@ -1,0 +1,23 @@
+# Copyright 2026 The Lumen Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Feature flags and preprocessor defines that Chrome kept in
+# //chrome/common/features.gni. This tree does not build Chrome, so only the
+# entries that its own build files still read are defined here.
+
+import("//build/config/chrome_build.gni")
+
+declare_args() {
+  # Whether Ash's WebUI JavaScript is type-checked at build time. Chrome turned
+  # this on for ChromeOS; the Closure check needs chrome/test/data/webui, which
+  # is not part of this checkout.
+  enable_js_type_check = false
+}
+
+# Preprocessor defines shared by the WebUI resource bundles.
+if (is_chrome_branded) {
+  chrome_grit_defines = [ "google_chrome_branded=1" ]
+} else {
+  chrome_grit_defines = []
+}

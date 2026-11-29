@@ -68,8 +68,7 @@ source_set("util") {
 }
 
 source_set("internal") {
-  visibility = [
-  ]
+  visibility = []
 
   configs += [ "//components/policy:component_implementation" ]
 
@@ -673,10 +672,6 @@ source_set("unit_tests") {
       ]
     }
   }
-  if (is_win || is_linux || is_chromeos) {
-    # Needed by policy_loader_win_unittest.cc
-    data = [ "//chrome/test/data/policy/" ]
-  }
   if (is_win) {
     sources += [
       "policy_loader_win_unittest.cc",
@@ -722,8 +717,7 @@ source_set("unit_tests") {
       "//content/test:test_support",
     ]
   } else {
-    deps += [
-    ]
+    deps += []
   }
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//chrome/version.gni")
+import("//build/config/chrome_version.gni")
 import("//remoting/build/config/remoting_build.gni")
 import("//remoting/remoting_options.gni")
 

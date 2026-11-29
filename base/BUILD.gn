@@ -1626,12 +1626,9 @@ component("base") {
     # These only need to be public deps because of includes of their headers
     # by public //base headers, which requires they be on the include path.
     # TODO(crbug.com/40575514): Move these back to |deps|.
-    public_deps += [
-    ]
+    public_deps += []
 
-    deps += [
-      "//third_party/icu",
-    ]
+    deps += [ "//third_party/icu" ]
 
     # Needed for users of spinning_mutex.h, which for performance reasons,
     # contains inlined calls to `libsync` inside the header file.
@@ -2254,8 +2251,6 @@ component("base") {
       "system/sys_info_mac.mm",
     ]
 
-    deps += [ ":plist_size_buildflags" ]
-
     libs += [
       "bsm",
       "pmenergy",
@@ -2598,9 +2593,7 @@ component("base") {
     "//third_party/perfetto:libperfetto",
   ]
 
-  deps += [
-    "//base/tracing/protos:chrome_track_event",
-  ]
+  deps += [ "//base/tracing/protos:chrome_track_event" ]
 
   all_dependent_configs += [ "//third_party/perfetto/gn:public_config" ]
 
@@ -3244,16 +3237,6 @@ buildflag_header("fuzzing_buildflags") {
   flags = [ "USE_FUZZING_ENGINE=$use_fuzzing_engine" ]
 }
 
-if (is_mac) {
-  buildflag_header("plist_size_buildflags") {
-    header = "app_plist_size_buildflags.h"
-    header_dir = "base/apple"
-
-    plist_file = read_file("//chrome/app/app-Info.plist", "string")
-    flags = [ "APP_INFO_PLIST_FILE_SIZE=" + len(plist_file) ]
-  }
-}
-
 # This is the subset of files from base that should not be used with a dynamic
 # library. Note that this library cannot depend on base because base depends on
 # base_static.
@@ -3759,9 +3742,7 @@ if (is_fuchsia) {
       ":base",
       "//testing/gtest",
     ]
-    public_deps = [
-      ":testfidl_hlcpp",
-    ]
+    public_deps = [ ":testfidl_hlcpp" ]
   }
 
   source_set("test_interface_natural_impl") {
@@ -3772,9 +3753,7 @@ if (is_fuchsia) {
       ":base",
       "//testing/gtest",
     ]
-    public_deps = [
-      ":testfidl_cpp",
-    ]
+    public_deps = [ ":testfidl_cpp" ]
   }
 
   source_set("test_log_listener_safe") {
@@ -3788,8 +3767,7 @@ if (is_fuchsia) {
       "//base/test:test_support",
       "//testing/gtest",
     ]
-    public_deps = [
-    ]
+    public_deps = []
   }
 }
 
@@ -4421,9 +4399,7 @@ test("base_unittests") {
     ]
   }
 
-  data = [
-    "test/data/",
-  ]
+  data = [ "test/data/" ]
 
   if (use_blink) {
     sources += [
@@ -4815,7 +4791,6 @@ test("base_unittests") {
     ]
 
     additional_manifest_fragments = [
-
       # Required by PartitionAllocPageAllocatorTest tests with exec capability.
     ]
   }
@@ -4903,9 +4878,7 @@ test("base_unittests") {
     ]
   }
 
-  deps += [
-    "//third_party/perfetto:perfetto_test_support",
-  ]
+  deps += [ "//third_party/perfetto:perfetto_test_support" ]
 
   if (use_perfetto_trace_processor) {
     deps +=
@@ -6833,7 +6806,7 @@ process_version("check_version_internal") {
   # doesn't need to build base_unittests. If this is required in the future, but
   # we haven't moved chrome/VERSION, we should ifdef out those tests.
   if (build_with_chromium) {
-    sources = [ "//chrome/VERSION" ]
+    sources = [ "//VERSION" ]
     extra_args = [
       "-e",
       "VERSION_MAJOR=\"%s\" % (MAJOR)",

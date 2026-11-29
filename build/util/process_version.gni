@@ -48,7 +48,7 @@ import("//build/util/lastchange.gni")
 # Example:
 #   process_version("myversion") {
 #     sources = [
-#       "//chrome/VERSION"
+#       "//VERSION"
 #       "myfile.h.in"
 #     ]
 #     output = "$target_gen_dir/myfile.h"

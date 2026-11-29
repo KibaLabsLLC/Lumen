@@ -296,16 +296,9 @@ js_library("message_pipe") {
 
 ts_library("test_build_ts") {
   testonly = true
-  tsconfig_base = "//chrome/test/data/webui/tsconfig_base.json"
   root_dir = "test"
   out_dir = "$target_gen_dir/test"
   in_files = [ "eche_app_ui_browsertest.ts" ]
-
-  path_mappings = [ "chrome://webui-test/*|" +
-                    rebase_path("$root_gen_dir/chrome/test/data/webui/tsc/*",
-                                target_gen_dir) ]
-
-  deps = [ "//chrome/test/data/webui:build_ts" ]
 }
 
 source_set("browser_tests") {

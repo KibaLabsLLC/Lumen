@@ -21,10 +21,10 @@ import("//build_overrides/build.gni")
 # Note: `path_exists()` does not add an absent file to `build.ninja.d`, so
 # adding `COMPATIBLE_VERSIONS` to a checkout with an existing build directory
 # will not trigger `gn gen` by itself unless another tracked file (such as
-# `//chrome/VERSION` on a branch switch) also changes. Removing or modifying an
+# `//VERSION` on a branch switch) also changes. Removing or modifying an
 # existing `COMPATIBLE_VERSIONS` file does trigger a regen via `read_file()`.
 
-compatible_versions_file = "//chrome/COMPATIBLE_VERSIONS"
+compatible_versions_file = "//COMPATIBLE_VERSIONS"
 has_compatible_versions =
     build_with_chromium && path_exists(compatible_versions_file)
 

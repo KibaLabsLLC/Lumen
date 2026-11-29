@@ -949,8 +949,7 @@ source_set("unit_tests") {
 bundle_data("unit_tests_bundle_data") {
   visibility = [ ":unit_tests" ]
   testonly = true
-  sources = [
-  ]
+  sources = []
   outputs = [ "{{bundle_resources_dir}}/" +
               "{{source_root_relative_dir}}/{{source_file_part}}" ]
 }
@@ -958,7 +957,6 @@ bundle_data("unit_tests_bundle_data") {
 if (is_android) {
   java_cpp_enum("optimization_guide_generated_enums") {
     sources = [ "hints/optimization_guide_decision.h" ]
-    visibility = [ "//chrome/browser/optimization_guide/android:*" ]
   }
 }
 

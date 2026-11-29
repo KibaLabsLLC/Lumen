@@ -44,7 +44,6 @@ action("remoting_me2me_host_archive") {
            rebase_path(zip_path, root_build_dir),
            "--source-file-roots",
            rebase_path("//remoting/host/installer/mac/", root_build_dir),
-           rebase_path("//chrome/installer/mac", root_build_dir),
            "--source-files",
          ] + rebase_path(_installer_mac_files, root_build_dir) + [
            "--generated-files",

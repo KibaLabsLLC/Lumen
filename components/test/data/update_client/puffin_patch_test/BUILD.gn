@@ -24,32 +24,6 @@ executable("puffin_app_v2_binary") {
   sources = [ "puffin_app_v2/main.cc" ]
 }
 
-crx3("puffin_app_v1") {
-  base_dir = "$root_build_dir"
-  key = "//chrome/updater/test/data/selfupdate_test_key.der"
-  output = "$root_build_dir/puffin_app_v1_crx.crx3"
-  testonly = true
-  deps = [ ":puffin_app_v1_binary" ]
-  if (is_win) {
-    inputs = [ "$root_build_dir/puffin_app_v1_binary.exe" ]
-  } else {
-    inputs = [ "$root_build_dir/puffin_app_v1_binary" ]
-  }
-}
-
-crx3("puffin_app_v2") {
-  base_dir = "$root_build_dir"
-  key = "//chrome/updater/test/data/selfupdate_test_key.der"
-  output = "$root_build_dir/puffin_app_v2_crx.crx3"
-  testonly = true
-  deps = [ ":puffin_app_v2_binary" ]
-  if (is_win) {
-    inputs = [ "$root_build_dir/puffin_app_v2_binary.exe" ]
-  } else {
-    inputs = [ "$root_build_dir/puffin_app_v2_binary" ]
-  }
-}
-
 copy("puffin_app_v1_crx") {
   sources = [ "puffin_app_v1.crx3" ]
   outputs = [ "$root_build_dir/puffin_app_v1.crx3" ]

@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//chrome/common/features.gni")
+import("//build/config/chrome_features.gni")
 import(
     "//tools/code_coverage/js_source_maps/create_js_source_maps/create_js_source_maps.gni")
 import(
@@ -60,10 +60,8 @@ preprocess_if_expr("preprocess_generated") {
 
 common_path_mappings = [
   "chrome-extension://pmfjbimdmchhbnneeidfognadeopoehp/*|preprocessed/image_loader/*",
-  "tslib|" + rebase_path(
-          target_gen_dir),
-  "chrome://resources/mwc/*|" + rebase_path(
-          target_gen_dir),
+  "tslib|" + rebase_path(target_gen_dir),
+  "chrome://resources/mwc/*|" + rebase_path(target_gen_dir),
   "chrome://resources/cr_components/color_change_listener/*|" + rebase_path(
           "$root_gen_dir/ui/webui/resources/tsc/cr_components/color_change_listener/*",
           target_gen_dir),

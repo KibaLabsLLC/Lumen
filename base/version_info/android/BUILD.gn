@@ -52,7 +52,7 @@ process_version("generate_version_constants") {
   # (but not //chrome). crbug.com/webrtc/13662 tracks removing webrtc's
   # dependency on //base. For now we fake the check version far into the future.
   if (build_with_chromium) {
-    sources = [ "//chrome/VERSION" ]
+    sources = [ "//VERSION" ]
   } else {
     extra_args += [
       "-e",

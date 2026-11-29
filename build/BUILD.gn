@@ -132,7 +132,7 @@ if (build_with_chromium) {
 
 if (is_chromeos) {
   process_version("version_metadata") {
-    sources = [ "//chrome/VERSION" ]
+    sources = [ "//VERSION" ]
 
     template_file = "metadata.json.in"
     output = "$root_out_dir/metadata.json"

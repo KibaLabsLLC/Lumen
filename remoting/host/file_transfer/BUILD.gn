@@ -104,7 +104,6 @@ static_library("common") {
       "directory_helpers.cc",
       "ensure_user_no_op.cc",
     ]
-    deps += [ "//chrome/common:constants" ]
   } else {
     sources += [
       "directory_helpers.cc",

@@ -182,8 +182,7 @@ component("native_pixmap_usage") {
     "//ui/gfx:buffer_types",
   ]
 
-  visibility += [
-  ]
+  visibility += []
 
   # Out of tree platforms can depend on this.
   visibility += ozone_external_platform_visibility
@@ -257,9 +256,7 @@ source_set("platform") {
   deps += ozone_platform_deps
 
   # This is used for platform and clipboard tests.
-  visibility += [
-    "//ui/base/clipboard:clipboard_test",
-  ]
+  visibility += [ "//ui/base/clipboard:clipboard_test" ]
 
   # This can be used for out of tree platforms tests.
   visibility += ozone_external_platform_visibility
@@ -371,9 +368,6 @@ static_library("ui_test_support") {
 }
 
 source_set("ozone_interactive_ui_tests") {
-  visibility = []
-  visibility = [ "//chrome/test:interactive_ui_tests${exec_target_suffix}" ]
-
   testonly = true
 
   deps = ozone_platform_interactive_ui_tests_sources

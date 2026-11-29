@@ -279,6 +279,4 @@ source_set("ui_controls") {
     "//ui/ozone:platform",
     "//ui/ozone/common",
   ]
-
-  visibility += [ "//chrome/test/base/chromeos/crosier:test_support" ]
 }

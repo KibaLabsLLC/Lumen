@@ -9,7 +9,7 @@ import("//ui/webui/resources/tools/generate_grd.gni")
 import("//ui/webui/webui_features.gni")
 
 if (use_blink) {
-  import("//chrome/common/features.gni")
+  import("//build/config/chrome_features.gni")
 }
 
 generate_grd("build_grd") {
@@ -131,19 +131,6 @@ generate_grd("build_grd") {
       "$target_gen_dir/cr_components/search/resources.grdp",
       "$target_gen_dir/cr_components/searchbox/icons/resources.grdp",
     ]
-    if (is_chrome_branded) {
-      public_deps += [
-        "cr_components/searchbox/icons:chrome_branded_build_grdp",
-        "cr_components/searchbox/icons:chrome_branded_google_logo_26_grdp",
-      ]
-      grdp_files += [
-        "$target_gen_dir/cr_components/searchbox/icons/chrome_branded_resources.grdp",
-        "$target_gen_dir/cr_components/searchbox/icons/chrome_branded_google_logo_26_resources.grdp",
-      ]
-    } else {
-      public_deps += [ "cr_components/searchbox/icons:google_logo_grdp" ]
-      grdp_files += [ "$target_gen_dir/cr_components/searchbox/icons/google_logo_resources.grdp" ]
-    }
   }
 
   if (is_chromeos) {

@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 import("//build/config/android/rules.gni")
-import("//chrome/android/features/android_library_factory_tmpl.gni")
 import("//third_party/jni_zero/jni_zero.gni")
 
 source_set("android") {
@@ -77,20 +76,6 @@ android_library("manager_java") {
     "//components/browser_ui/widget/android:java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//ui/android:ui_full_java",
-  ]
-}
-
-android_library_factory("factory_java") {
-  sources = [ "internal/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetControllerFactory.java" ]
-
-  deps = [
-    ":java",
-    ":manager_java",
-    "//base:base_java",
-    "//components/browser_ui/desktop_windowing/android:java",
-    "//components/browser_ui/widget/android:java",
-    "//ui/android:ui_full_java",
-    "//ui/android:ui_utils_java",
   ]
 }
 

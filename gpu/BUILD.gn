@@ -132,8 +132,7 @@ static_library("test_support") {
   ]
 
   if (is_fuchsia) {
-    deps += [
-    ]
+    deps += []
   }
   deps += [ "//third_party/angle:translator" ]
 }
@@ -373,8 +372,7 @@ test("gl_tests") {
   }
 
   if (use_dawn || skia_use_dawn) {
-    deps += [
-    ]
+    deps += []
 
     sources += [
       "command_buffer/service/shared_image/dawn_image_backing_factory_unittest.cc",
@@ -705,7 +703,6 @@ test("gpu_unittests") {
     test_runner_shard = "//build/config/fuchsia/test/elf_test_ambient_exec_runner.shard.test-cml"
 
     additional_manifest_fragments = [
-
       # TODO(crbug.com/40055105): Investigate removing the requirement
       # for VmexResource.
     ]
@@ -759,9 +756,6 @@ test("gpu_perftests") {
     "//testing:run_perf_test",
     "//third_party/angle:includes",
   ]
-
-  # This target should not require the Chrome executable to run.
-  assert_no_deps = [ "//chrome" ]
 }
 
 test("command_buffer_perftests") {
@@ -797,9 +791,6 @@ test("command_buffer_perftests") {
     # Needed for isolate script to execute.
     "//testing:run_perf_test",
   ]
-
-  # This target should not require the Chrome executable to run.
-  assert_no_deps = [ "//chrome" ]
 }
 
 # We allow validating command decoder fuzzer on linux for better coverage.

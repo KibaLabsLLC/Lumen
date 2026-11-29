@@ -888,11 +888,9 @@ if (is_fuchsia) {
         data += [ "$root_gen_dir/package_metadata/cast_streaming_shell.meta" ]
       }
 
-      data_deps = [
-      ]
+      data_deps = []
     } else {
       data += [ "$root_gen_dir/package_metadata/chrome.meta" ]
-      data_deps = [ "//chrome/app:chrome_fuchsia" ]
     }
   }
 }
@@ -942,9 +940,7 @@ group("telemetry_gpu_integration_test_support") {
 
 group("webgpu_cts_scripts") {
   testonly = true
-  data = [
-    "//third_party/node/",
-  ]
+  data = [ "//third_party/node/" ]
 }
 
 group("telemetry_gpu_common_data") {
@@ -954,8 +950,6 @@ group("telemetry_gpu_common_data") {
     "//content/test/gpu/gpu_path_util/",
     "//content/test/gpu/gpu_tests/",
     "//content/test/gpu/unittest_data/",
-
-
   ]
   data_deps = [
     # For WebGPU CTS tests.
@@ -973,7 +967,6 @@ group("telemetry_gpu_integration_test_data") {
   data = [
     "//content/test/gpu/gold_inexact_matching/",
     "//content/test/gpu/power_measurement_results/",
-
   ]
   data_deps = [ ":telemetry_gpu_common_data" ]
 }
@@ -1369,8 +1362,7 @@ if (is_android) {
 
   android_resources("content_browsertests_resources") {
     testonly = true
-    sources = [
-    ]
+    sources = []
   }
 }
 
@@ -2085,9 +2077,7 @@ test("content_browsertests") {
       ]
     }
   } else {
-    data_deps += [
-      "//testing/buildbot/filters:content_browsertests_filters",
-    ]
+    data_deps += [ "//testing/buildbot/filters:content_browsertests_filters" ]
   }
 
   if (enable_plugins) {
@@ -2142,9 +2132,7 @@ test("content_browsertests") {
 
   if (is_linux || is_chromeos || is_mac || is_win || is_fuchsia) {
     deps += [ "//third_party/libyuv" ]
-    data += [
-      "//net/tools/testserver/",
-    ]
+    data += [ "//net/tools/testserver/" ]
   }
 
   if (!is_chromeos) {
@@ -2338,8 +2326,7 @@ test("content_browsertests") {
     ]
 
     if (is_component_build) {
-      sources += [
-      ]
+      sources += []
     }
   }
 
@@ -2492,8 +2479,7 @@ test("content_browsertests") {
   }
 
   if (is_fuchsia) {
-    additional_manifest_fragments = [
-    ]
+    additional_manifest_fragments = []
   }
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
@@ -3143,7 +3129,6 @@ test("content_unittests") {
     sources += [ "../browser/renderer_host/media/fuchsia_media_codec_provider_impl_unittest.cc" ]
 
     additional_manifest_fragments = [
-
       # TODO(crbug.com/40055105): Investigate removing the requirement
       # for VmexResource.
     ]
@@ -3435,8 +3420,7 @@ test("content_unittests") {
   ]
 
   if (is_chromeos) {
-    sources += [
-    ]
+    sources += []
     deps += [
       "//chromeos/components/firewall_hole",
       "//chromeos/dbus/permission_broker",
@@ -3466,8 +3450,7 @@ test("content_unittests") {
   data_deps = [ "//testing/buildbot/filters:content_unittests_filters" ]
 
   if (!is_ios) {
-    data_deps += [
-    ]
+    data_deps += []
     data += [
       "$root_gen_dir/third_party/perfetto/protos/perfetto/config/chrome/scenario_config.descriptor",
       "$root_gen_dir/third_party/perfetto/protos/perfetto/config/config.descriptor",
@@ -3884,10 +3867,8 @@ group("fuzzers") {
 # TODO(crbug.com/40130215): Remove once power testing is migrated to perf
 # waterfall.
 group("test_buildbucket_api_gpu_use_cases") {
-  data = [
-    # The test runner and its dependencies.
-
-  ]
+  # The test runner and its dependencies.
+  data = []
   data_deps = [ "//testing:test_scripts_shared" ]
 }
 
@@ -3919,7 +3900,6 @@ group("gpu_pytype") {
   testonly = true
 
   data = [
-
     "//content/test/gpu/bad_machine_finder/",
     "//content/test/gpu/gold_inexact_matching/",
     "//content/test/gpu/flake_suppressor/",
