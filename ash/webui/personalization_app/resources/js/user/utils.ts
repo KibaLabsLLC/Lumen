@@ -8,7 +8,7 @@
 
 /** The placeholder url for an avatar, rendered if the avatar url is invalid. */
 export const AVATAR_PLACEHOLDER_URL: string =
-    'chrome://theme/IDR_PROFILE_AVATAR_PLACEHOLDER_LARGE';
+    '//personalization/images/avatar_placeholder.png';
 
 /**
  * Returns the avatar url. If necessary, prefixes the url with the sanitizing

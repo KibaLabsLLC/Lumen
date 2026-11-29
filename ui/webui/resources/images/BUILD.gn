@@ -80,6 +80,7 @@ generate_grd("build_grdp") {
     "icon_edit_old.svg",
     "icon_filetype_generic.svg",
     "icon_filetype_generic_old.svg",
+    "icon_folder_closed.svg",
     "icon_folder_open.svg",
     "icon_folder_open_old.svg",
     "icon_more_vert.svg",

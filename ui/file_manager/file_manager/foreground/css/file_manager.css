@@ -2044,11 +2044,10 @@ list.autocomplete-suggestions > [lead] {
 }
 
 .error-dialog-frame .error-dialog-img {
-  background-image: image-set(
-    url(chrome://theme/IDR_ERROR_NETWORK_GENERIC) 1x,
-    url(chrome://theme/IDR_ERROR_NETWORK_GENERIC@2x) 2x);
+  background-image: url(chrome://resources/images/error.svg);
   background-position: center;
   background-repeat: no-repeat;
+  background-size: contain;
   height: 40px;
 }
 

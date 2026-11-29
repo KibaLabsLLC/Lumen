@@ -24,6 +24,7 @@ build_webui("build") {
     "hub_icon_64.png",
     "icon_192.png",
     "images/ambient_mode_disabled.svg",
+    "images/avatar_placeholder.png",
     "images/ambient_mode_disabled_dark.svg",
     "images/feel_the_breeze.png",
     "images/float_on_by.png",
