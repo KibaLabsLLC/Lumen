@@ -238,7 +238,7 @@ export const MODIFIED_ENTRY_SET = [
  */
 export class FakeTask {
   driveApp = false;
-  iconUrl = 'chrome://theme/IDR_DEFAULT_FAVICON';  // Dummy icon
+  iconUrl = 'chrome://resources/images/kibaos_logo.png';  // Dummy icon
 
   /**
    * @param isDefault Whether the task is default or not.
