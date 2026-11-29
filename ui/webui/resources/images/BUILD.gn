@@ -61,7 +61,6 @@ generate_grd("build_grdp") {
     "arrow_down.svg",
     "arrow_right.svg",
     "arrow_right_old.svg",
-    "chrome_logo_dark.svg",
     "dark/arrow_down.svg",
     "icon_arrow_back.svg",
     "icon_arrow_back_old.svg",
