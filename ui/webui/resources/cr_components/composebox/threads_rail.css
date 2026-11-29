@@ -60,16 +60,8 @@ cr-icon-button {
 #logoButton {
   --cr-icon-button-fill-color: transparent;
   --cr-icon-button-icon-size: 26px;
-  background-image:
-      url(chrome://resources/cr_components/searchbox/icons/google_g_gradient.svg);
+  background-image: url(chrome://resources/images/kibaos_logo.png);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 26px;
-}
-
-@media (forced-colors: active) {
-  #logoButton {
-    --cr-icon-image:
-        url(chrome://resources/cr_components/searchbox/icons/google_g_gradient.svg);
-  }
 }

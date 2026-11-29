@@ -63,6 +63,11 @@ body {
   width: 180px;
 }
 
+#logo img {
+  height: 72px;
+  width: auto;
+}
+
 #company {
   font-size: 0.7em;
   text-align: end;

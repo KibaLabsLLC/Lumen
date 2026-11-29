@@ -41,13 +41,27 @@ const THEMED_ICONS: Set<string> = new Set([
   '//resources/cr_components/searchbox/icons/drive_sheets_custom.svg',
   '//resources/cr_components/searchbox/icons/drive_slides_custom.svg',
   '//resources/cr_components/searchbox/icons/drive_video_custom.svg',
+  '//resources/cr_components/searchbox/icons/note_custom.svg',
+  '//resources/cr_components/searchbox/icons/sites.svg',
+]);
+
+// The Chrome-branded icons (Google G, Google logo, Agentspace logos) were
+// packed by //chrome and are no longer produced by any target, so requesting
+// them would draw an empty mask. Fall back to the product icon this bundle
+// ships.
+const UNBUNDLED_BRANDED_ICONS: Set<string> = new Set([
   '//resources/cr_components/searchbox/icons/google_agentspace_logo.svg',
   '//resources/cr_components/searchbox/icons/google_agentspace_logo_25.svg',
   '//resources/cr_components/searchbox/icons/google_g.svg',
   '//resources/cr_components/searchbox/icons/google_g_gradient.svg',
-  '//resources/cr_components/searchbox/icons/note_custom.svg',
-  '//resources/cr_components/searchbox/icons/sites.svg',
+  '//resources/cr_components/searchbox/icons/google_g_cr23.svg',
+  '//resources/cr_components/searchbox/icons/google_logo.svg',
 ]);
+const PRODUCT_ICON: string = '//resources/images/kibaos_logo.png';
+
+function resolveIconPath(path: string): string {
+  return UNBUNDLED_BRANDED_ICONS.has(path) ? PRODUCT_ICON : path;
+}
 
 export interface SearchboxIconElement {
   $: {
@@ -402,9 +416,9 @@ export class SearchboxIconElement extends CrLitElement {
          (THEMED_ICONS.has(this.defaultIcon) ||
           THEMED_ICONS.has(this.defaultIcon.replace('_old.svg', '.svg')))) ||
         (this.inSearchbox && isFaviconUrl(this.defaultIcon))) {
-      // Colored icons (Google G, DSE favicons) must render as an <img>; a CSS
-      // mask would strip their colors.
-      return this.defaultIcon;
+      // Colored icons (DSE icons, favicons) must render as an <img>; a CSS mask
+      // would strip their colors.
+      return resolveIconPath(this.defaultIcon);
     }
 
     return '';
@@ -429,22 +443,22 @@ export class SearchboxIconElement extends CrLitElement {
     // otherwise fall back to search_cr23.svg in the searchbox.
     if (this.inSearchbox && this.inKeywordMode) {
       if (this.defaultIcon) {
-        return this.defaultIcon;
+        return resolveIconPath(this.defaultIcon);
       }
       return '//resources/cr_components/searchbox/icons/search_cr23.svg';
     }
 
-    // Lens searchboxes should always have the Google G in the searchbox.
+    // Lens searchboxes should always show the DSE icon in the searchbox.
     if (this.isLensSearchbox_ && this.inSearchbox) {
-      return this.defaultIcon;
+      return resolveIconPath(this.defaultIcon);
     }
 
-    // In dark mode WebUI Omnibox with Google as the DSE, display the
-    // monochrome Google G icon instead of the search loupe icon.
+    // In dark mode WebUI Omnibox with a branded DSE, display the monochrome DSE
+    // icon instead of the search loupe icon.
     if (this.shouldShowDseIcon_() &&
         this.defaultIcon ===
             '//resources/cr_components/searchbox/icons/google_g_cr23.svg') {
-      return this.defaultIcon;
+      return resolveIconPath(this.defaultIcon);
     }
 
     // Enterprise search aggregator people, top-chrome searchbox (WebUI
@@ -456,7 +470,7 @@ export class SearchboxIconElement extends CrLitElement {
          this.match.isEnterpriseSearchAggregatorPeopleType ||
          this.isTopChromeSearchbox_ || !this.inSearchbox)) {
       if (this.match.iconPath) {
-        return this.match.iconPath;
+        return resolveIconPath(this.match.iconPath);
       }
     }
 
@@ -472,7 +486,7 @@ export class SearchboxIconElement extends CrLitElement {
         return '//resources/cr_components/searchbox/icons/search_cr23.svg';
       }
     }
-    return this.defaultIcon;
+    return resolveIconPath(this.defaultIcon);
   }
 
   // Controls whether the favicon image should be rendered instead of the mask

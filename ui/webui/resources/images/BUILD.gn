@@ -41,6 +41,7 @@ generate_grd("build_grdp") {
     "icon_refresh_old.svg",
     "icon_search.svg",
     "icon_tab.svg",
+    "kibaos_logo.png",
     "open_in_new.svg",
     "open_in_new_old.svg",
     "select.png",
