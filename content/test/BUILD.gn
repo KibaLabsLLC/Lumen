@@ -1340,6 +1340,7 @@ if (is_android) {
   jinja_template("content_browsertests_manifest") {
     testonly = true
     input =
+        "//content/shell/android/browsertests_apk/AndroidManifest.xml.jinja2"
     output = content_browsertests_manifest
     variables = [ "library_name=content_browsertests__library" ]
   }

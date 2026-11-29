@@ -880,6 +880,7 @@ template("collect_proguard_configs") {
 collect_proguard_configs("httpengine_combine_proguard_flags") {
   output = "$target_gen_dir/httpengine_combined_proguard.cfg"
   golden_file =
+      "//components/cronet/android/httpengine_combined_proguard_golden.cfg"
   rename_rules = [
     "org.chromium=android.net.http.internal.org.chromium",
     "com.google.protobuf=android.net.http.internal.com.google.protobuf",
@@ -928,6 +929,7 @@ _package_proguard_dir = "$target_gen_dir/package_proguard"
 collect_proguard_configs("package_shared_proguard_flags") {
   output = "$_package_proguard_dir/cronet_shared_proguard.cfg"
   golden_file =
+      "//components/cronet/android/cronet_combined_shared_proguard_golden.cfg"
   deps = cronet_shared_api_dependencies_java_deps_to_package +
          cronet_shared_java_deps_to_package +
          [

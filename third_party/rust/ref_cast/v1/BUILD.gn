@@ -13,6 +13,7 @@ cargo_crate("lib") {
   epoch = "1"
   crate_type = "rlib"
   crate_root =
+      "//third_party/rust/chromium_crates_io/vendor/ref-cast-v1/src/lib.rs"
   sources = [
   ]
   inputs = []
@@ -29,6 +30,7 @@ cargo_crate("lib") {
 
   deps = [ "//third_party/rust/ref_cast_impl/v1:lib" ]
   build_root =
+      "//third_party/rust/chromium_crates_io/vendor/ref-cast-v1/build.rs"
   build_sources =
       [ "//third_party/rust/chromium_crates_io/vendor/ref-cast-v1/build.rs" ]
   build_script_outputs = [ "private.rs" ]

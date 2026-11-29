@@ -8,6 +8,7 @@ if (enable_java_templates) {
   android_system_java_prebuilt("public_framework_system_java") {
     jar_path = "//third_party/android_system_sdk/cipd/android_system.jar"
     api_versions_xml_path =
+        "//third_party/android_system_sdk/cipd/api-versions_system.xml"
   }
 
   android_system_java_prebuilt("android_sdk_java") {

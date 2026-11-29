@@ -13,6 +13,7 @@ cargo_crate("lib") {
   epoch = "0.8"
   crate_type = "proc-macro"
   crate_root =
+      "//third_party/rust/chromium_crates_io/vendor/yoke-derive-v0_8/src/lib.rs"
   sources = [
   ]
   inputs = []

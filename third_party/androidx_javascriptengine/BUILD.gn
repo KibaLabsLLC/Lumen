@@ -91,6 +91,7 @@ android_library("javascriptengine_java") {
 instrumentation_test_apk("javascriptengine_test") {
   apk_name = "WebViewJsSandboxTestAppTest"
   android_manifest =
+      "//android_webview/js_sandbox/javatests/AndroidManifest.xml"
   sources = [ "src/androidTest/java/androidx/javascriptengine/WebViewJavaScriptSandboxTest.java" ]
   deps = [
     ":javascriptengine_java",

@@ -28,6 +28,7 @@ cargo_crate("lib") {
 
   features = [ "fallback" ]
   build_root =
+      "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/build.rs"
   build_sources = [
   ]
   build_script_inputs = [

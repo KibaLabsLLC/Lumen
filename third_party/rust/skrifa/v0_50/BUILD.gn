@@ -13,6 +13,7 @@ cargo_crate("lib") {
   epoch = "0.50"
   crate_type = "rlib"
   crate_root =
+      "//third_party/rust/chromium_crates_io/vendor/skrifa-v0_50/src/lib.rs"
   sources = [
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/skrifa-v0_50/src/../generated/generated_autohint_styles.rs" ]

@@ -162,6 +162,7 @@ config("blink_core_pch") {
       # implicitly added to the sources (potentially multiple times, with one
       # variant for each language used in the target).
       precompiled_source =
+          "//third_party/blink/renderer/core/win/precompile_core.cc"
 
       # Force include the header.
       cflags = [ "/FI$precompiled_header" ]
@@ -2091,6 +2092,7 @@ blink_fuzzer_test("feature_policy_fuzzer") {
     "//third_party/icu",
   ]
   dict =
+      "//third_party/blink/renderer/core/permissions_policy/feature_policy.dict"
   seed_corpus = "//third_party/blink/renderer/core/permissions_policy/feature_policy_corpus"
 }
 
@@ -2102,6 +2104,7 @@ blink_fuzzer_test("permissions_policy_attr_fuzzer") {
     "//third_party/icu",
   ]
   dict =
+      "//third_party/blink/renderer/core/permissions_policy/feature_policy.dict"
   seed_corpus = "//third_party/blink/renderer/core/permissions_policy/feature_policy_corpus"
 }
 

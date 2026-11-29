@@ -669,8 +669,10 @@ if (is_android) {
     # to provide an alternative.
     if (target_platform == "iphoneos") {
       ios_content_shell_entitlements_path =
+          "//content/app/ios/appex/app.entitlements"
     } else {
       ios_content_shell_entitlements_path =
+          "//build/config/ios/entitlements.plist"
     }
   }
 

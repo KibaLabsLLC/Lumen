@@ -29,6 +29,7 @@ dpi_aware_manifest = "//remoting/host/win/dpi_aware.manifest"
 # Reference this manifest to give the binary the uiAccess privilege.
 enable_uiaccess_manifest = "//remoting/host/win/enable_uiaccess.manifest"
 enable_uiaccess_require_admin_manifest =
+    "//remoting/host/win/enable_uiaccess_require_admin.manifest"
 
 # Depending on this target gives a default executable manifest with the addition
 # of the requestedExecutionLevel of requireAdministrator.

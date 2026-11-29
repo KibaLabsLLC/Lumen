@@ -27,6 +27,7 @@ buildflag_header("buildflags") {
 # this action.
 blink_python_runner("make_generated_permissions_policy_features") {
   script =
+      "//services/network/build/scripts/make_permissions_policy_features.py"
 
   inputs = scripts_for_json5_files + [
            ]

@@ -390,11 +390,13 @@ config("blink_platform_pch") {
       # implicitly added to the sources (potentially multiple times, with one
       # variant for each language used in the target).
       precompiled_source =
+          "//third_party/blink/renderer/platform/win/precompile_platform.cc"
 
       # Force include the header.
       cflags = [ "/FI$precompiled_header" ]
     } else if (is_mac || is_linux) {
       precompiled_source =
+          "//third_party/blink/renderer/platform/precompile_platform.h"
     }
   }
 }

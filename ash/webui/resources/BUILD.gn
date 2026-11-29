@@ -48,6 +48,7 @@ grit("boca_app_bundle_resources") {
     source = "//ash/webui/boca_ui/resources/prod/boca_app_bundle_resources.grd"
   } else {
     source =
+        "//ash/webui/boca_ui/resources/mock/boca_app_bundle_mock_resources.grd"
     deps = [ "//ash/webui/boca_ui/resources/mock:build_ts" ]
   }
   use_brotli = true
@@ -110,13 +111,10 @@ grit("help_app_resources") {
 # Resources automatically served by the chrome://help-app bundle, obtained via
 # DEPS.
 grit("help_app_bundle_resources") {
-  if (enable_cros_help_app) {
-    # Obtained via an internal CIPD package in src/DEPS.
-    source =
-  } else {
-    source = "//ash/webui/help_app_ui/resources/mock/help_app_bundle_mock_resources.grd"
-    deps = [ "//ash/webui/help_app_ui/resources/mock:build_ts" ]
-  }
+  # The production bundle was obtained through //chrome via DEPS, which this
+  # tree no longer contains; always use the in-tree mock resources.
+  source = "//ash/webui/help_app_ui/resources/mock/help_app_bundle_mock_resources.grd"
+  deps = [ "//ash/webui/help_app_ui/resources/mock:build_ts" ]
 
   use_brotli = true
 
@@ -180,13 +178,10 @@ grit("media_app_resources") {
 # Resources automatically served by the chrome://media-app bundle, obtained via
 # DEPS.
 grit("media_app_bundle_resources") {
-  if (enable_cros_media_app) {
-    # Obtained via an internal CIPD package in src/DEPS.
-    source =
-  } else {
-    source = "//ash/webui/media_app_ui/resources/mock/media_app_bundle_mock_resources.grd"
-    deps = [ "//ash/webui/media_app_ui/resources/mock/js:build_ts" ]
-  }
+  # The production bundle was obtained through //chrome via DEPS, which this
+  # tree no longer contains; always use the in-tree mock resources.
+  source = "//ash/webui/media_app_ui/resources/mock/media_app_bundle_mock_resources.grd"
+  deps = [ "//ash/webui/media_app_ui/resources/mock/js:build_ts" ]
 
   use_brotli = true
 
@@ -241,13 +236,9 @@ ash_generated_grit("eche_app_resources") {
 # Resources automatically served by the chrome://eche-app bundle, obtained via
 # DEPS.
 grit("eche_bundle_resources") {
-  # Obtained via an internal CIPD package in src/DEPS.
-  if (enable_cros_eche_app) {
-    # Obtained via an internal CIPD package in src/DEPS.
-    source =
-  } else {
-    source = "//ash/webui/eche_app_ui/resources/mock/ash_eche_bundle_mock_resources.grd"
-  }
+  # The production bundle was obtained through //chrome via DEPS, which this
+  # tree no longer contains; always use the in-tree mock resources.
+  source = "//ash/webui/eche_app_ui/resources/mock/ash_eche_bundle_mock_resources.grd"
 
   use_brotli = true
 
@@ -265,6 +256,7 @@ grit("eche_bundle_resources") {
 
 grit("multidevice_debug_resources") {
   source =
+      "//ash/webui/multidevice_debug/resources/multidevice_debug_resources.grd"
 
   outputs = [
     "grit/ash_multidevice_debug_resources.h",

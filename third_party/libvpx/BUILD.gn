@@ -424,8 +424,10 @@ if (current_cpu == "arm" && arm_assembly_sources != []) {
     outputs = [ gen_file ]
     if (is_ios) {
       ads2gas_script =
+          "//third_party/libvpx/source/libvpx/build/make/ads2gas_apple.pl"
     } else {
       ads2gas_script =
+          "//third_party/libvpx/source/libvpx/build/make/ads2gas.pl"
     }
     args = [
       "-s",

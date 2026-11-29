@@ -14,6 +14,7 @@ _inspector_protocol_dir = "//third_party/inspector_protocol"
 inspector_protocol_generate("protocol_sources") {
   inspector_protocol_dir = _inspector_protocol_dir
   browser_protocol =
+      "//third_party/blink/public/devtools_protocol/browser_protocol.pdl"
   out_dir = blink_core_output_dir
 
   config_file = "inspector_protocol_config.json"

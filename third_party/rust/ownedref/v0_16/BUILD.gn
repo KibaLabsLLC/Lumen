@@ -13,6 +13,7 @@ cargo_crate("lib") {
   epoch = "0.16"
   crate_type = "rlib"
   crate_root =
+      "//third_party/rust/chromium_crates_io/vendor/ownedref-v0_16/src/lib.rs"
   sources = [
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/ownedref-v0_16/src/../README.md" ]

@@ -97,6 +97,7 @@ cargo_crate("lib") {
     "xxhash-rust",
   ]
   build_root =
+      "//third_party/rust/chromium_crates_io/vendor/libafl_bolts-v0_16/build.rs"
   build_sources = [
   ]
 
