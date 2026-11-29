@@ -262,7 +262,7 @@ async function setupDynamicColor(): Promise<void> {
   // TODO(pihsun): Check if colors.css can now be moved into views/main.html
   // instead of being injected by JS, since CameraAppUI's constructor already
   // sets the dark mode override.
-  await loadCSS('chrome://theme/colors.css?sets=ref,sys');
+  await loadCSS('chrome://resources/chromeos/colors/cros_colors.css');
   ColorChangeUpdater.forDocument().start();
 }
 

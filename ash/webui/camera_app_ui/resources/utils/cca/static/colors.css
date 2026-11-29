@@ -2,9 +2,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file. */
 
-/* This file is a static copy of chrome://theme/colors.css?sets=ref,sys with
- * the default wallpaper and color scheme, and is only used by cca.py local dev
- * server. */
+/* This file is a static copy of the colors served at
+ * chrome://resources/chromeos/colors/cros_colors.css with the default wallpaper
+ * and color scheme, and is only used by cca.py local dev server. */
 html:not(#z) {
     --cros-ref-primary0: #000000ff;
     --cros-ref-primary10: #001849ff;

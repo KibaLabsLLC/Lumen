@@ -241,9 +241,10 @@ export class FeedbackFlowElement extends PolymerElement {
     // `cros_styles.css` with `theme/colors.css` directly in `index.html`.
     // Also add `theme/typography.css` to `index.html`.
     document.querySelector('link[href*=\'cros_styles.css\']')
-        ?.setAttribute('href', 'chrome://theme/colors.css?sets=legacy,sys');
+        ?.setAttribute(
+            'href', 'chrome://resources/chromeos/colors/cros_colors.css');
     const typographyLink = document.createElement('link');
-    typographyLink.href = 'chrome://theme/typography.css';
+    typographyLink.href = 'chrome://resources/chromeos/colors/cros_styles.css';
     typographyLink.rel = 'stylesheet';
     document.head.appendChild(typographyLink);
     document.body.classList.add('jelly-enabled');

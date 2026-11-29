@@ -10,7 +10,7 @@ export function getHtml(this: HelpBubbleElement) {
   // clang-format off
   return html`
 <link rel="stylesheet"
-    href="chrome://theme/colors.css?sets=ui,chrome&shadow_host=true">
+    href="chrome://resources/chromeos/colors/cros_colors.css">
 <div class="help-bubble" role="alertdialog" aria-modal="true"
     aria-labelledby="title" aria-describedby="${
         this.shouldShowBodyInTopContainer_() ? 'topBody' : 'mainBody'}"
