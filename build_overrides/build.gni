@@ -47,6 +47,11 @@ declare_args() {
 
   # Allows googletest to pretty-print various absl types.
   gtest_enable_absl_printers = true
+
+  # Whether test targets emit "location tags" for the test location-tag
+  # database. That database was produced by the browser's build tooling, which
+  # this tree does not contain, so tags are never generated here.
+  generate_location_tags = false
 }
 
 # Features used by //base/trace_event.

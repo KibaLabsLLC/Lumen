@@ -1,17 +1,24 @@
-# KibaOS path and environment glue library.
+# Lumen is the KibaDE desktop shell: it links against the ChromeOS Ash/Aura
+# stack, so it only builds for the linux-chromeos target.
+assert(is_chromeos)
+
+# KibaOS path, environment and preference glue.
 source_set("kibaos_glue") {
   sources = [
     "kibaos_environment.cc",
     "kibaos_environment.h",
     "kibaos_paths.cc",
     "kibaos_paths.h",
+    "kibaos_prefs.cc",
+    "kibaos_prefs.h",
     "kibaos_shell_glue.cc",
     "kibaos_shell_glue.h",
   ]
   deps = [
     ":lumen_shell_delegate",
+    "//ash/public/cpp",
     "//base",
-    "//base:i18n",
+    "//components/prefs",
     "//components/version_info",
   ]
 }
@@ -42,10 +49,13 @@ source_set("lumen_shell_delegate") {
   ]
 }
 
-# AshShellInit wires the KibaOS glue layer to ash::Shell. It is currently
+# AshShellInit brings up the embedder-owned platform pieces Ash requires
+# (Ozone, GL, display::Screen, ViewsDelegate, local-state prefs, and an
+# in-process compositor) and then creates ash::Shell.
+#
 # testonly because Lumen does not yet have a production compositor/display
-# transport, so it reuses Ash/Chromium test support utilities for the
-# in-process compositor and fake display delegate.
+# transport, so it reuses Ash/Chromium test support utilities for the in-process
+# compositor and virtual keyboard factory.
 # TODO(b/123456789): Remove testonly once a production graphics transport is
 # wired up.
 source_set("ash_shell_init") {
@@ -53,6 +63,8 @@ source_set("ash_shell_init") {
   sources = [
     "ash_shell_init.cc",
     "ash_shell_init.h",
+    "lumen_views_delegate.cc",
+    "lumen_views_delegate.h",
   ]
   deps = [
     ":kibaos_glue",
@@ -60,13 +72,22 @@ source_set("ash_shell_init") {
     "//ash",
     "//ash/keyboard/ui:test_support",
     "//base",
+    "//components/prefs",
+    "//ui/aura",
+    "//ui/base/ime/init",
     "//ui/compositor:test_support",
-    "//ui/display:test_support",
+    "//ui/gl",
+    "//ui/gl/init",
+    "//ui/ozone",
+    "//ui/views",
   ]
 }
 
-# The Lumen executable target. Marked testonly while AshShellInit depends on
-# test compositor support.
+# The KibaDE desktop entry point. The target (and therefore the resulting
+# binary) is named "chrome" because the KibaOS session starts it where Chrome's
+# binary used to be; it boots Ash and Aura directly instead of a browser.
+#
+# Marked testonly while AshShellInit depends on test compositor support.
 # TODO(b/123456789): Remove testonly once a production graphics transport is
 # wired up.
 executable("chrome") {
@@ -77,6 +98,8 @@ executable("chrome") {
     ":kibaos_glue",
     ":lumen_shell_delegate",
     "//base",
+    "//base:i18n",
     "//components/version_info",
+    "//mojo/core/embedder",
   ]
 }

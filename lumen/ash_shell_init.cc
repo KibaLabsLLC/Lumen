@@ -4,6 +4,7 @@
 
 #include "lumen/ash_shell_init.h"
 
+#include <csignal>
 #include <memory>
 #include <utility>
 
@@ -14,15 +15,33 @@
 #include "base/command_line.h"
 #include "base/logging.h"
 #include "base/run_loop.h"
+#include "base/time/time.h"
+#include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
+#include "lumen/lumen_views_delegate.h"
+#include "ui/aura/screen_ozone.h"
+#include "ui/base/ime/init/input_method_initializer.h"
 #include "ui/compositor/test/test_context_factories.h"
-#include "ui/display/manager/test/fake_display_delegate.h"
+#include "ui/gl/gpu_preference.h"
+#include "ui/gl/init/gl_factory.h"
+#include "ui/ozone/public/ozone_platform.h"
 
 namespace kibaos {
 
 namespace {
 
-constexpr char kEnablePixelOutputSwitch[] = "lumen-enable-pixel-output";
+// Set from the signal handler, polled on the UI thread. A signal handler may
+// only touch volatile sig_atomic_t state.
+volatile std::sig_atomic_t g_shutdown_signal = 0;
+
+void OnShutdownSignal(int signal_number) {
+  g_shutdown_signal = signal_number;
+}
+
+// How often the UI thread checks whether a termination signal arrived. The
+// session manager stops the UI with SIGTERM, so shutdown latency matters more
+// than the (negligible) cost of two wakeups per second.
+constexpr base::TimeDelta kShutdownPollInterval = base::Milliseconds(250);
 
 }  // namespace
 
@@ -32,34 +51,88 @@ AshShellInit::~AshShellInit() {
   Shutdown();
 }
 
+bool AshShellInit::InitPlatform() {
+  // Lumen is a single-process UI: Ash, Aura and the in-process compositor all
+  // live in this process, so tell Ozone not to expect a separate GPU process.
+  ui::OzonePlatform::InitParams ozone_params;
+  ozone_params.single_process = true;
+
+  // Ash reads ui::OzonePlatform::GetInstance() unconditionally (input
+  // controller, cursor factory, native display delegate, ...), so the platform
+  // must be up before ash::Shell::CreateInstance().
+  if (!ui::OzonePlatform::InitializeForUI(ozone_params)) {
+    LOG(ERROR) << "Ozone failed to initialise the platform for the UI. "
+                  "Check --ozone-platform and the display server.";
+    return false;
+  }
+  ui::OzonePlatform::InitializeForGPU(ozone_params);
+
+  // The compositor needs a GL implementation before the first ui::Compositor is
+  // created. Without it Lumen can still run headless for testing, but it cannot
+  // present anything.
+  const bool headless = base::CommandLine::ForCurrentProcess()->HasSwitch(
+      "lumen-headless");
+  if (!gl::init::InitializeGLOneOff(gl::GpuPreference::kDefault)) {
+    if (!headless) {
+      LOG(ERROR) << "Failed to initialise GL; Lumen cannot present a desktop.";
+      return false;
+    }
+    LOG(WARNING) << "GL initialisation failed; continuing headless.";
+  }
+
+  // display::Screen is the Ozone-backed screen. Ash dereferences it while
+  // creating the display manager and the cursor manager, so it must exist
+  // before the shell.
+  screen_ = std::make_unique<aura::ScreenOzone>();
+
+  // Ash creates Views widgets (shelf, system tray, ...) during shell start-up.
+  views_delegate_ = std::make_unique<LumenViewsDelegate>();
+
+  // Ash reads local-state prefs throughout start-up; Chrome used to provide
+  // this from the browser process.
+  local_state_ = CreateLocalState();
+  if (!local_state_) {
+    LOG(ERROR) << "Failed to create the shell local-state PrefService.";
+    return false;
+  }
+
+  // In-process compositor. Pixel output and window output must both be enabled
+  // for the desktop to be visible; without window output the shell renders to
+  // nothing.
+  context_factories_ = std::make_unique<ui::TestContextFactories>(
+      /*enable_pixel_output=*/!headless, /*output_to_window=*/!headless);
+
+  // Required by ash::Shell::Init(). The virtual keyboard is inert in Lumen (it
+  // is served by the browser's IME in Chrome), but the factory must be non-null.
+  keyboard_ui_factory_ =
+      std::make_unique<keyboard::TestKeyboardUIFactory>(/*input_method=*/nullptr);
+
+  // The input method thread-local state must exist before Ash creates its IME.
+  ui::InitializeInputMethod();
+  input_method_initialised_ = true;
+
+  return true;
+}
+
 bool AshShellInit::Init(ShellGlue* glue) {
   CHECK(glue);
   CHECK(!initialised_) << "AshShellInit::Init() called more than once";
 
   glue_ = glue;
 
-  // Set up an in-process compositor context. Lumen does not include the
-  // content/ layer, so we reuse the test compositor infrastructure as an
-  // interim headless/off-device graphics transport.
-  // TODO(b/123456789): Replace with a production KibaOS compositor transport.
-  const bool enable_pixel_output =
-      base::CommandLine::ForCurrentProcess()->HasSwitch(
-          kEnablePixelOutputSwitch);
-  context_factories_ =
-      std::make_unique<ui::TestContextFactories>(enable_pixel_output);
-
-  // Virtual keyboard UI factory. Required by ash::Shell::Init().
-  keyboard_ui_factory_ = std::make_unique<keyboard::TestKeyboardUIFactory>(
-      /*input_method=*/nullptr);
-
-  // Fake display delegate provides a simulated display for off-device runs.
-  display_delegate_ = std::make_unique<display::FakeDisplayDelegate>();
+  if (!InitPlatform()) {
+    return false;
+  }
 
   ash::ShellInitParams shell_init_params;
   shell_init_params.delegate = glue_->TakeShellDelegate();
   shell_init_params.context_factory = context_factories_->GetContextFactory();
+  shell_init_params.local_state = local_state_.get();
   shell_init_params.keyboard_ui_factory = std::move(keyboard_ui_factory_);
-  shell_init_params.native_display_delegate = std::move(display_delegate_);
+  // Leave native_display_delegate empty: ash::Shell falls back to
+  // ui::OzonePlatform::CreateNativeDisplayDelegate(), which is the real
+  // (X11/Wayland/DRM) display delegate for the configured platform. Passing a
+  // fake delegate here would hide the actual displays from the desktop.
 
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
@@ -73,10 +146,18 @@ int AshShellInit::Run() {
   CHECK(initialised_) << "AshShellInit::Run() called before Init()";
   CHECK(!run_loop_) << "AshShellInit::Run() called more than once";
 
+  if (quit_requested_) {
+    return exit_code_;
+  }
+
+  StartShutdownSignalHandling();
+
   LOG(INFO) << "Running Ash shell message loop.";
   run_loop_ = std::make_unique<base::RunLoop>();
   run_loop_->Run();
   run_loop_.reset();
+
+  StopShutdownSignalHandling();
 
   LOG(INFO) << "Ash shell message loop exited with code " << exit_code_;
   return exit_code_;
@@ -86,24 +167,75 @@ void AshShellInit::Quit(int exit_code) {
   exit_code_ = exit_code;
   if (run_loop_) {
     run_loop_->Quit();
+  } else {
+    quit_requested_ = true;
   }
 }
 
+void AshShellInit::StartShutdownSignalHandling() {
+  std::signal(SIGTERM, OnShutdownSignal);
+  std::signal(SIGINT, OnShutdownSignal);
+  signal_handling_installed_ = true;
+
+  g_shutdown_signal = 0;
+  shutdown_poll_timer_.Start(FROM_HERE, kShutdownPollInterval, this,
+                             &AshShellInit::OnShutdownPoll);
+}
+
+void AshShellInit::StopShutdownSignalHandling() {
+  shutdown_poll_timer_.Stop();
+  if (!signal_handling_installed_) {
+    return;
+  }
+  std::signal(SIGTERM, SIG_DFL);
+  std::signal(SIGINT, SIG_DFL);
+  signal_handling_installed_ = false;
+}
+
+void AshShellInit::OnShutdownPoll() {
+  if (g_shutdown_signal == 0) {
+    return;
+  }
+
+  LOG(INFO) << "Received signal " << static_cast<int>(g_shutdown_signal)
+            << "; stopping Ash.";
+  g_shutdown_signal = 0;
+  Quit(/*exit_code=*/0);
+}
+
 void AshShellInit::Shutdown() {
-  if (!initialised_) {
+  if (!initialised_ && !screen_ && !views_delegate_) {
     return;
   }
 
   if (run_loop_) {
-    Quit(/*exit_code=*/0);
+    run_loop_->Quit();
   }
 
-  LOG(INFO) << "Shutting down Ash shell...";
-  ash::Shell::DeleteInstance();
+  StopShutdownSignalHandling();
 
+  if (ash::Shell::HasInstance()) {
+    // Stop event dispatch before tearing the shell down, as Chrome's browser
+    // process did; Ash asserts on this in debug builds.
+    ash::Shell::Get()->ShutdownEventDispatch();
+
+    LOG(INFO) << "Shutting down Ash shell...";
+    ash::Shell::DeleteInstance();
+  }
+
+  // Order matters: the screen, ViewsDelegate, prefs and the compositor must
+  // outlive the shell and the widgets it owns.
+  screen_.reset();
+  views_delegate_.reset();
+  local_state_.reset();
   context_factories_.reset();
   keyboard_ui_factory_.reset();
-  display_delegate_.reset();
+
+  if (input_method_initialised_) {
+    ui::ShutdownInputMethod();
+    input_method_initialised_ = false;
+  }
+
   glue_ = nullptr;
   initialised_ = false;
   LOG(INFO) << "Ash shell shut down.";

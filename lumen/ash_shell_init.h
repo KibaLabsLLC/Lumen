@@ -5,28 +5,33 @@
 #ifndef LUMEN_ASH_SHELL_INIT_H_
 #define LUMEN_ASH_SHELL_INIT_H_
 
-// AshShellInit owns the lifetime of the Ash shell for the Lumen executable.
-// It bridges the KibaOS ShellGlue layer to ash::Shell by creating the
-// ShellInitParams, starting Ash, running the UI message loop, and tearing
-// everything down on exit.
+// AshShellInit owns the lifetime of the Ash shell for the Lumen executable,
+// which is the KibaDE desktop entry point: the "chrome" binary that a KibaOS
+// session starts instead of Chrome. It brings up the platform pieces Ash
+// expects from its embedder (Ozone, GL, the display::Screen, a ViewsDelegate,
+// local-state prefs and a compositor ContextFactory), creates the shell, runs
+// the UI message loop and tears everything down again.
 //
-// TODO(b/123456789): Replace the test compositor and fake display delegates
-// with production KibaOS graphics/display transports once they exist.
+// TODO(b/123456789): Replace the in-process test compositor with a production
+// KibaOS graphics/display transport.
 
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "base/timer/timer.h"
+
+class PrefService;
+
+namespace aura {
+class ScreenOzone;
+}
 
 namespace base {
 class RunLoop;
 }
 
-namespace display {
-class FakeDisplayDelegate;
-}
-
 namespace keyboard {
-class TestKeyboardUIFactory;
+class KeyboardUIFactory;
 }
 
 namespace ui {
@@ -35,6 +40,7 @@ class TestContextFactories;
 
 namespace kibaos {
 
+class LumenViewsDelegate;
 class ShellGlue;
 
 class AshShellInit {
@@ -45,16 +51,18 @@ class AshShellInit {
   AshShellInit(const AshShellInit&) = delete;
   AshShellInit& operator=(const AshShellInit&) = delete;
 
-  // Creates ash::Shell using the delegate owned by |glue|. Must be called on
-  // the UI thread after ShellGlue::Init() has succeeded. Returns true on
-  // success.
+  // Initialises Ozone/GL/IME, the display::Screen, the ViewsDelegate and the
+  // shell prefs, then creates ash::Shell using the delegate owned by |glue|.
+  // Must be called on the UI thread after ShellGlue::Init() has succeeded.
+  // Returns true on success.
   bool Init(ShellGlue* glue);
 
-  // Runs the Ash UI message loop until Shutdown() or Quit() is called.
-  // Returns the exit code supplied to Quit() or 0 if the loop exits cleanly.
+  // Runs the Ash UI message loop until Shutdown(), Quit() or a termination
+  // signal is received. Returns the exit code supplied to Quit(), or 0.
   int Run();
 
-  // Quits the message loop started by Run() with the given |exit_code|.
+  // Quits the message loop started by Run() with the given |exit_code|. Safe to
+  // call before Run(), in which case Run() returns immediately.
   void Quit(int exit_code);
 
   // Destroys ash::Shell and all Ash-owned subsystems. Safe to call more than
@@ -62,12 +70,27 @@ class AshShellInit {
   void Shutdown();
 
  private:
+  // Installs the embedder pieces Ash expects before ash::Shell exists.
+  bool InitPlatform();
+
+  // Installs SIGTERM/SIGINT handlers and starts polling for them on the UI
+  // thread. KibaOS' session manager stops the UI with SIGTERM.
+  void StartShutdownSignalHandling();
+  void StopShutdownSignalHandling();
+  void OnShutdownPoll();
+
+  std::unique_ptr<PrefService> local_state_;
+  std::unique_ptr<aura::ScreenOzone> screen_;
+  std::unique_ptr<LumenViewsDelegate> views_delegate_;
   std::unique_ptr<ui::TestContextFactories> context_factories_;
-  std::unique_ptr<keyboard::TestKeyboardUIFactory> keyboard_ui_factory_;
-  std::unique_ptr<display::FakeDisplayDelegate> display_delegate_;
+  std::unique_ptr<keyboard::KeyboardUIFactory> keyboard_ui_factory_;
   std::unique_ptr<base::RunLoop> run_loop_;
+  base::RepeatingTimer shutdown_poll_timer_;
   raw_ptr<ShellGlue> glue_ = nullptr;
   bool initialised_ = false;
+  bool quit_requested_ = false;
+  bool input_method_initialised_ = false;
+  bool signal_handling_installed_ = false;
   int exit_code_ = 0;
 };
 
