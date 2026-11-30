@@ -32,7 +32,7 @@
 
 namespace ash {
 
-constexpr int kDefaultButtonRadius = 16;
+constexpr int kDefaultButtonRadius = 20;
 
 namespace {
 

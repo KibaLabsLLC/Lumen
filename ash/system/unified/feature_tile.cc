@@ -51,7 +51,7 @@ namespace {
 
 // Tile constants
 constexpr int kIconSize = 20;
-constexpr int kDefaultCornerRadius = 16;
+constexpr int kDefaultCornerRadius = 20;
 constexpr float kFocusRingPadding = 3.0f;
 
 // Primary tile constants

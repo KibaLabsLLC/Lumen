@@ -62,7 +62,7 @@ ResizeConfirmationDialogView::ResizeConfirmationDialogView(
   auto* layout = SetLayoutManager(std::make_unique<views::BoxLayout>());
   layout->SetOrientation(views::BoxLayout::Orientation::kVertical);
   layout->set_main_axis_alignment(views::BoxLayout::MainAxisAlignment::kStart);
-  layout->set_inside_border_insets(gfx::Insets::TLBR(32, 32, 28, 32));
+  layout->set_inside_border_insets(gfx::Insets::TLBR(28, 28, 24, 28));
   layout->set_between_child_spacing(16);
 
   const raw_ptr<views::Label> title = AddChildView(

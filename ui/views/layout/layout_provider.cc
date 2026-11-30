@@ -251,7 +251,7 @@ int LayoutProvider::GetCornerRadiusMetric(ShapeSysTokens token,
     case ShapeSysTokens::kSmall:
       return 8;
     case ShapeSysTokens::kMediumSmall:
-      return 12;
+      return 20;
     case ShapeSysTokens::kMedium:
       return 16;
     case ShapeSysTokens::kLarge:

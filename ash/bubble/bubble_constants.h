@@ -11,7 +11,7 @@ namespace ash {
 
 // The corner radius of a bubble, like the system tray bubble or the
 // productivity launcher bubble.
-inline constexpr int kBubbleCornerRadius = 16;
+inline constexpr int kBubbleCornerRadius = 24;
 
 // Padding used for bubbles that represent a menu of options, like the system
 // tray bubble or the switch access menu.
