@@ -40,10 +40,10 @@ ASH_EXPORT inline constexpr SkColor kNavySoft = SkColorSetRGB(0x6E, 0x82, 0xA8);
 ASH_EXPORT inline constexpr SkColor kNavyMist = SkColorSetRGB(0xC3, 0xD2, 0xE8);
 
 // The sky tints of the KibaOS color palette.
-ASH_EXPORT inline constexpr SkColor kSkyStrong = SkColorSetRGB(0x1A, 0x6B, 0xF0);
-ASH_EXPORT inline constexpr SkColor kSky = SkColorSetRGB(0x7F, 0xA9, 0xF2);
-ASH_EXPORT inline constexpr SkColor kSkySoft = SkColorSetRGB(0xA9, 0xC4, 0xF7);
-ASH_EXPORT inline constexpr SkColor kSkyMist = SkColorSetRGB(0xCB, 0xDF, 0xFB);
+ASH_EXPORT inline constexpr SkColor kSkyStrong = SkColorSetRGB(0x1E, 0x6B, 0xF2);
+ASH_EXPORT inline constexpr SkColor kSky = SkColorSetRGB(0x7E, 0xA9, 0xF6);
+ASH_EXPORT inline constexpr SkColor kSkySoft = SkColorSetRGB(0xAE, 0xC8, 0xF9);
+ASH_EXPORT inline constexpr SkColor kSkyMist = SkColorSetRGB(0xD8, 0xE4, 0xFC);
 
 // The default desktop backdrop: a vertical blue gradient.
 ASH_EXPORT inline constexpr SkColor kCanvasTop = SkColorSetRGB(0xDC, 0xE8, 0xFB);

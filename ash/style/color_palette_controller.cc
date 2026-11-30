@@ -18,6 +18,7 @@
 #include "ash/shell.h"
 #include "ash/style/color_util.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "base/barrier_callback.h"
 #include "base/check_is_test.h"
@@ -54,7 +55,7 @@ class ColorPaletteControllerImpl;
 
 using ColorMode = ui::ColorProviderKey::ColorMode;
 
-const SkColor kDefaultWallpaperColor = gfx::kGoogleBlue400;
+const SkColor kDefaultWallpaperColor = kibaos::kPrimary;
 
 PrefService* GetUserPrefService(const AccountId& account_id) {
   if (!account_id.is_valid()) {

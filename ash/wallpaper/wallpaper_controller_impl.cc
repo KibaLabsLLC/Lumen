@@ -32,6 +32,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/system/scheduled_feature/scheduled_feature.h"
 #include "ash/system/time/time_of_day.h"
 #include "ash/wallpaper/online_wallpaper_manager.h"
@@ -113,7 +114,7 @@ constexpr base::TimeDelta kWallpaperReloadDelay = base::Milliseconds(100);
 constexpr base::TimeDelta kCompositorLockTimeout = base::Milliseconds(750);
 
 // The color of the wallpaper if no other wallpaper images are available.
-constexpr SkColor kDefaultWallpaperColor = SK_ColorGRAY;
+constexpr SkColor kDefaultWallpaperColor = kibaos::kCanvasTop;
 
 // The color of the Oobe wallpaper if no other wallpaper images are available.
 constexpr SkColor kOobeWallpaperColor = SK_ColorWHITE;
