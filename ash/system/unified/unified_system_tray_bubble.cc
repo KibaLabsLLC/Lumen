@@ -10,6 +10,7 @@
 #include "ash/keyboard/keyboard_controller_impl.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/system/notification_center/ash_message_popup_collection.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/system/time/calendar_metrics.h"
@@ -31,7 +32,6 @@ namespace ash {
 
 namespace {
 constexpr int kDetailedViewHeight = 464;
-constexpr int kSystemTrayBubbleCornerRadius = 24;
 }  // namespace
 
 UnifiedSystemTrayBubble::UnifiedSystemTrayBubble(UnifiedSystemTray* tray)
@@ -45,7 +45,7 @@ UnifiedSystemTrayBubble::UnifiedSystemTrayBubble(UnifiedSystemTray* tray)
       CreateInitParamsForTrayBubble(tray, /*anchor_to_shelf_corner=*/true);
   init_params.preferred_width = kWideTrayMenuWidth;
   init_params.close_on_deactivate = false;
-  init_params.corner_radius = kSystemTrayBubbleCornerRadius;
+  init_params.corner_radius = kibaos::kPanelCornerRadius;
   bubble_view_ = new TrayBubbleView(init_params);
 
   // Max height calculated from the maximum available height of the screen.

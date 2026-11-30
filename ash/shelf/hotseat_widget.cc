@@ -21,6 +21,7 @@
 #include "ash/shelf/shelf_navigation_widget.h"
 #include "ash/shelf/shelf_view.h"
 #include "ash/shell.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/style_util.h"
 #include "ash/style/system_decoration.h"
 #include "ash/system/status_area_widget.h"
@@ -613,7 +614,7 @@ void HotseatWidgetDelegateView::SetTranslucentBackground(
     DoScopedAnimationSetting(&bounds_animation_setter.value());
   }
 
-  const float radius = hotseat_widget_->GetHotseatSize() / 2.0f;
+  const float radius = kibaos::kPanelCornerRadius;
   translucent_background_->SetRoundedCorners(gfx::RoundedCornersF(radius));
 
   const gfx::Rect mirrored_bounds = GetMirroredRect(background_bounds);

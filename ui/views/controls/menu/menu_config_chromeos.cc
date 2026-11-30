@@ -6,6 +6,9 @@
 
 namespace views {
 
-void MenuConfig::InitPlatform() {}
+void MenuConfig::InitPlatform() {
+  // KibaOS menus use the rounded rows from the design sheet.
+  item_corner_radius = 12;
+}
 
 }  // namespace views

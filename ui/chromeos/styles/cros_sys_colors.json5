@@ -460,8 +460,8 @@
       dark: 'rgba($cros.ref.neutral99.rgb, 0.10)',
     },
     'hover-on-subtle': {
-      light: 'rgba($cros.ref.neutral10.rgb, 0.06)',
-      dark: 'rgba($cros.ref.neutral99.rgb, 0.1)',
+      light: 'rgba($cros.ref.primary40.rgb, 0.08)',
+      dark: 'rgba($cros.ref.primary80.rgb, 0.12)',
     },
     'inverse-hover-on-subtle': {
       light: 'rgba($cros.ref.neutral99.rgb, 0.1)',

@@ -94,6 +94,12 @@ void AddKibaosColorMixer(ui::ColorProvider* provider,
                                                       : kGlassDialogLight};
   mixer[kColorAshSystemUIMenuBackground] = {dark ? kMenuSurfaceDark
                                                  : kMenuSurfaceLight};
+  // Menu rows use the sheet's pale blue selection fill.
+  const SkColor menu_selection =
+      dark ? SkColorSetA(SkColorSetRGB(0x7E, 0xA9, 0xF6), 0x3D)
+           : SkColorSetA(kPrimary, 0x24);
+  mixer[ui::kColorAshSystemUIMenuItemBackgroundSelected] = {menu_selection};
+  mixer[ui::kColorMenuItemBackgroundSelected] = {menu_selection};
   mixer[kColorAshWindowHeaderStrokeColor] = {kHairline};
 
   // Text and icons on the specialized surfaces.

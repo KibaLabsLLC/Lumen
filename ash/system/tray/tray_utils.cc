@@ -13,6 +13,7 @@
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/typography.h"
 #include "ash/system/tray/hover_highlight_view.h"
 #include "ash/system/tray/tray_background_view.h"
@@ -174,7 +175,7 @@ TrayBubbleView::InitParams CreateInitParamsForTrayBubble(
   init_params.preferred_width = kTrayMenuWidth;
   init_params.close_on_deactivate = true;
   init_params.translucent = true;
-  init_params.corner_radius = kTrayItemCornerRadius;
+  init_params.corner_radius = kibaos::kPanelCornerRadius;
   init_params.reroute_event_handler = true;
   init_params.anchor_to_shelf_corner = anchor_to_shelf_corner;
 

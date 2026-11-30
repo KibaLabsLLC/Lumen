@@ -33,6 +33,7 @@
 #include "ash/shelf/shelf_view.h"
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/style_util.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/wm/overview/overview_controller.h"
@@ -483,7 +484,7 @@ void ShelfWidgetDelegateView::UpdateOpaqueBackground() {
   opaque_background_->SetVisible(show_opaque_background);
   opaque_background_->SetBoundsRect(GetOpaqueBackgroundBounds());
 
-  const float radius = ShelfConfig::Get()->shelf_size() / 2.0f;
+  const float radius = kibaos::kPanelCornerRadius;
 
   // Do not show rounded corners when the background is in maximized mode (app
   // window covers entire background, including splitscreen), whenever we are
