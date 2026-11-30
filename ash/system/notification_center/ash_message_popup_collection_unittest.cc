@@ -1627,4 +1627,10 @@ TEST_F(AshMessagePopupCollectionTest,
   EXPECT_FALSE(message_view_tracker.view());
 }
 
+// Notification popups use the 20 px corner radius from the KibaOS design
+// sheet. Keep this in sync with `message_center_constants.h`.
+TEST_F(AshMessagePopupCollectionTest, PopupCornerRadius) {
+  EXPECT_EQ(20, kMessagePopupCornerRadius);
+}
+
 }  // namespace ash

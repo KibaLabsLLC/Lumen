@@ -11,6 +11,7 @@
 #include "ash/style/checkbox_group.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/radio_button_group.h"
+#include "ash/style/switch.h"
 #include "ash/style/system_dialog_delegate_view.h"
 #include "ash/style/tab_slider.h"
 #include "ash/style/tab_slider_button.h"
@@ -24,6 +25,8 @@
 #include "ui/compositor/test/draw_waiter_for_test.h"
 #include "ui/gfx/vector_icon_types.h"
 #include "ui/views/accessibility/view_accessibility.h"
+#include "ui/views/controls/label.h"
+#include "ui/views/interaction/element_tracker_views.h"
 #include "ui/views/layout/fill_layout.h"
 #include "ui/views/metadata/view_factory.h"
 #include "ui/views/test/widget_test.h"
@@ -141,6 +144,13 @@ TEST_F(SystemComponentsTest, IconButtonWithBackgroundColorIdDoesNotCrash) {
   EXPECT_FALSE(views::ViewTestApi(icon_button_ptr).needs_paint());
 
   // No crash.
+}
+
+// Verifies the KibaOS switch metrics from the design sheet: a 52x32 track with
+// a 24 px knob.
+TEST_F(SystemComponentsTest, SwitchPreferredSize) {
+  Switch switch_view;
+  EXPECT_EQ(gfx::Size(52, 32), switch_view.GetPreferredSize());
 }
 
 // Tests that when one button is selected in the radio button group, the others
@@ -335,6 +345,23 @@ TEST_F(SystemDialogDelegateViewTest, CancelCallback) {
     views::test::WidgetDestroyedWaiter(system_dialog_delegate_view->GetWidget())
         .Wait();
   });
+}
+
+// The dialog title uses the 22 px display-6 style from the KibaOS design sheet.
+TEST_F(SystemDialogDelegateViewTest, TitleUsesDesignSheetTypography) {
+  std::unique_ptr<views::Widget> dialog_widget = CreateSystemDialogWidget(
+      ui::mojom::ModalType::kNone,
+      /*parent_window=*/Shell::GetPrimaryRootWindow());
+  auto* const dialog = static_cast<SystemDialogDelegateView*>(
+      dialog_widget->GetContentsView());
+
+  views::Label* const title =
+      views::ElementTrackerViews::GetInstance()
+          ->GetFirstMatchingViewAs<views::Label>(
+              SystemDialogDelegateView::kTitleTextIdForTesting,
+              views::ElementTrackerViews::GetContextForView(dialog));
+  ASSERT_TRUE(title);
+  EXPECT_EQ(22, title->GetFontList().GetFontSize());
 }
 
 // Verifies that the close callback registered on `SystemDialogDelegateView`
