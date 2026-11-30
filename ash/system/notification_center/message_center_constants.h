@@ -27,6 +27,8 @@ inline constexpr auto kGroupedNotificationContainerCollapsedInsets =
 inline constexpr auto kGroupedNotificationContainerExpandedInsets =
     gfx::Insets::TLBR(2, 0, 8, 0);
 
+// Notification cards use the KibaOS 20 px card radius. Kept as a literal
+// because this header is also included from ui/message_center.
 inline constexpr int kMessagePopupCornerRadius = 20;
 
 inline constexpr int kMessageCenterNotificationInnerCornerRadius = 4;

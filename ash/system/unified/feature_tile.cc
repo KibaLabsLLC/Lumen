@@ -9,6 +9,7 @@
 
 #include "ash/style/ash_color_id.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/typography.h"
 #include "ash/system/tray/tray_constants.h"
 #include "base/auto_reset.h"
@@ -51,7 +52,7 @@ namespace {
 
 // Tile constants
 constexpr int kIconSize = 20;
-constexpr int kDefaultCornerRadius = 20;
+constexpr int kDefaultCornerRadius = kibaos::kCardCornerRadius;
 constexpr float kFocusRingPadding = 3.0f;
 
 // Primary tile constants

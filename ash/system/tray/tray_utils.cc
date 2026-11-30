@@ -174,7 +174,8 @@ TrayBubbleView::InitParams CreateInitParamsForTrayBubble(
   init_params.shelf_alignment = tray->shelf()->alignment();
   init_params.preferred_width = kTrayMenuWidth;
   init_params.close_on_deactivate = true;
-  init_params.translucent = true;
+  // KibaOS tray and quick-settings surfaces are flat opaque panels.
+  init_params.translucent = false;
   init_params.corner_radius = kibaos::kPanelCornerRadius;
   init_params.reroute_event_handler = true;
   init_params.anchor_to_shelf_corner = anchor_to_shelf_corner;

@@ -18,7 +18,9 @@ class ColorProvider;
 namespace ash::kibaos {
 
 // The KibaOS design system: a single royal-blue seed ("Kiba Blue"), cool
-// navy-tinted neutrals, 24 px corners and translucent, blurred surfaces.
+// navy-tinted neutrals, a corporate-flat surface language and one radius
+// scale: 24 px panels and windows, 20 px cards and menus, 16 px controls and
+// a 12 px soft-square taskbar.
 //
 // The colors here mirror ui/chromeos/styles/cros_ref_colors.json5 and
 // cros_palette.json5. Code that paints its own layers should prefer the color
@@ -59,22 +61,25 @@ ASH_EXPORT inline constexpr SkColor kTextSecondary =
 ASH_EXPORT inline constexpr SkColor kHairline =
     SkColorSetARGB(0x1F, 0x0F, 0x1B, 0x33);
 
-// Metrics. KibaOS uses a single 24 px corner radius for windows, panels and
-// cards, and 16 px for controls.
+// Metrics. KibaOS uses one radius scale: 24 px for windows and panels, 20 px
+// for cards and menus, 16 px for controls, and a soft-square 12 px taskbar
+// that stretches border to border.
 ASH_EXPORT inline constexpr int kWindowCornerRadius = 24;
 ASH_EXPORT inline constexpr int kPanelCornerRadius = 24;
-ASH_EXPORT inline constexpr int kCardCornerRadius = 24;
+ASH_EXPORT inline constexpr int kCardCornerRadius = 20;
 ASH_EXPORT inline constexpr int kControlCornerRadius = 16;
+ASH_EXPORT inline constexpr int kTaskbarCornerRadius = 12;
 
 // Window frame metrics.
 ASH_EXPORT inline constexpr int kWindowHeaderHeight = 48;
 ASH_EXPORT inline constexpr int kWindowControlSize = 32;
 ASH_EXPORT inline constexpr int kWindowHeaderInset = 12;
 
-// The surface model: windows and panels are 88% opaque glass over a 30 px
-// backdrop blur.
-ASH_EXPORT inline constexpr float kSurfaceAlpha = 0.88f;
-ASH_EXPORT inline constexpr float kBackdropBlurSigma = 30.0f;
+// The surface model: KibaOS is corporate flat, so surfaces are fully opaque
+// and no backdrop blur is installed. The palette, not translucency, carries
+// the surface hierarchy.
+ASH_EXPORT inline constexpr float kSurfaceAlpha = 1.0f;
+ASH_EXPORT inline constexpr float kBackdropBlurSigma = 0.0f;
 ASH_EXPORT inline constexpr float kBackdropBlurQuality = 0.33f;
 
 // The number of accent colors in the KibaOS color palette.

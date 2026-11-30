@@ -32,24 +32,21 @@ constexpr std::array<SkColor, kAccentColorCount> kAccentColors = {
     SkColorSetRGB(0x0F, 0x7B, 0xC4),  // Deep blue
 };
 
-// Glass surfaces. `SkColorSetARGB` alphas are intentionally below opaque: the
-// surfaces are rendered over a blurred backdrop (see
+// Flat surfaces. KibaOS is corporate flat: surfaces are fully opaque and the
+// palette carries the hierarchy instead of translucency (see
 // ui/aura/kibaos_window_effects.h).
-constexpr SkColor kGlassSurfaceLight = SkColorSetARGB(0xF2, 0xFF, 0xFF, 0xFF);
-constexpr SkColor kGlassSurfaceDark = SkColorSetARGB(0xF2, 0x1E, 0x28, 0x3C);
-constexpr SkColor kGlassSurfaceInactiveLight =
-    SkColorSetARGB(0xF2, 0xF5, 0xF8, 0xFF);
-constexpr SkColor kGlassSurfaceInactiveDark =
-    SkColorSetARGB(0xF2, 0x17, 0x1F, 0x30);
+constexpr SkColor kSurfaceLight = SkColorSetRGB(0xFF, 0xFF, 0xFF);
+constexpr SkColor kSurfaceDark = SkColorSetRGB(0x1E, 0x28, 0x3C);
+constexpr SkColor kSurfaceInactiveLight = SkColorSetRGB(0xF5, 0xF8, 0xFF);
+constexpr SkColor kSurfaceInactiveDark = SkColorSetRGB(0x17, 0x1F, 0x30);
 
-// Dialogs are the most translucent KibaOS surface: they are painted over the
-// backdrop blur installed by ui/aura/kibaos_window_effects.h.
-constexpr SkColor kGlassDialogLight = SkColorSetARGB(0xF2, 0xFF, 0xFF, 0xFF);
-constexpr SkColor kGlassDialogDark = SkColorSetARGB(0xF2, 0x1E, 0x28, 0x3C);
+// Dialogs share the flat, opaque KibaOS surface treatment.
+constexpr SkColor kDialogSurfaceLight = SkColorSetRGB(0xFF, 0xFF, 0xFF);
+constexpr SkColor kDialogSurfaceDark = SkColorSetRGB(0x1E, 0x28, 0x3C);
 
-// Menus and tooltips are more opaque so that labels stay readable.
-constexpr SkColor kMenuSurfaceLight = SkColorSetARGB(0xF7, 0xFB, 0xFC, 0xFF);
-constexpr SkColor kMenuSurfaceDark = SkColorSetARGB(0xF7, 0x23, 0x2B, 0x39);
+// Menus keep a slightly cooler white than panels so labels stay readable.
+constexpr SkColor kMenuSurfaceLight = SkColorSetRGB(0xFB, 0xFC, 0xFF);
+constexpr SkColor kMenuSurfaceDark = SkColorSetRGB(0x23, 0x2B, 0x39);
 
 constexpr SkColor kTooltipBackground = SkColorSetRGB(0x16, 0x21, 0x4A);
 constexpr SkColor kTooltipForeground = SkColorSetRGB(0xEC, 0xF3, 0xFE);
@@ -85,13 +82,12 @@ void AddKibaosColorMixer(ui::ColorProvider* provider,
   // user-selected custom theme owns the frame colors, so only apply the KibaOS
   // frame when there is no custom theme.
   if (!key.custom_theme) {
-    mixer[ui::kColorFrameActive] = {dark ? kGlassSurfaceDark
-                                         : kGlassSurfaceLight};
-    mixer[ui::kColorFrameInactive] = {dark ? kGlassSurfaceInactiveDark
-                                           : kGlassSurfaceInactiveLight};
+    mixer[ui::kColorFrameActive] = {dark ? kSurfaceDark : kSurfaceLight};
+    mixer[ui::kColorFrameInactive] = {dark ? kSurfaceInactiveDark
+                                           : kSurfaceInactiveLight};
   }
-  mixer[kColorAshKibaosDialogBackgroundColor] = {dark ? kGlassDialogDark
-                                                      : kGlassDialogLight};
+  mixer[kColorAshKibaosDialogBackgroundColor] = {dark ? kDialogSurfaceDark
+                                                      : kDialogSurfaceLight};
   mixer[kColorAshSystemUIMenuBackground] = {dark ? kMenuSurfaceDark
                                                  : kMenuSurfaceLight};
   // Menu rows use the sheet's pale blue selection fill.

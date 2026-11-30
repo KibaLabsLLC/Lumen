@@ -403,10 +403,9 @@ gfx::Size SystemDialogDelegateView::GetMaximumSize() const {
 void SystemDialogDelegateView::OnWidgetInitialized() {
   UpdateDialogSize();
 
-  // Ash dialogs are KibaOS glass panels: round the dialog window, make it
-  // translucent and blur the content behind it. The metrics come from the
-  // KibaOS theme so the dialog matches the rest of the system surfaces. On
-  // devices without system blur the dialog keeps its opaque surface.
+  // Ash dialogs are flat KibaOS panels: round the dialog window and paint an
+  // opaque surface. The metrics come from the KibaOS theme so the dialog
+  // matches the rest of the system surfaces.
   if (auto* widget = GetWidget();
       widget && chromeos::features::IsSystemBlurEnabled()) {
     aura::kibaos::SurfaceStyle style;

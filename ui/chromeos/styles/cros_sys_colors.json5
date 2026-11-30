@@ -243,8 +243,8 @@
       dark: '$cros.ref.neutralvariant0',
     },
     'system-base-elevated': {
-      light: 'rgba($cros.sys.surface3.rgb, 0.92)',
-      dark: 'rgba($cros.sys.surface3.rgb, 0.92)',
+      light: '$cros.sys.surface3',
+      dark: '$cros.sys.surface3',
     },
     'system-base-elevated-opaque': {
       light: '$cros.sys.surface3',

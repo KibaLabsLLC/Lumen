@@ -484,7 +484,8 @@ void ShelfWidgetDelegateView::UpdateOpaqueBackground() {
   opaque_background_->SetVisible(show_opaque_background);
   opaque_background_->SetBoundsRect(GetOpaqueBackgroundBounds());
 
-  const float radius = kibaos::kPanelCornerRadius;
+  // The taskbar is a soft-square bar that stretches border to border.
+  const float radius = kibaos::kTaskbarCornerRadius;
 
   // Do not show rounded corners when the background is in maximized mode (app
   // window covers entire background, including splitscreen), whenever we are

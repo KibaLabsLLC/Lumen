@@ -614,7 +614,8 @@ void HotseatWidgetDelegateView::SetTranslucentBackground(
     DoScopedAnimationSetting(&bounds_animation_setter.value());
   }
 
-  const float radius = kibaos::kPanelCornerRadius;
+  // The taskbar is a soft-square bar that stretches border to border.
+  const float radius = kibaos::kTaskbarCornerRadius;
   translucent_background_->SetRoundedCorners(gfx::RoundedCornersF(radius));
 
   const gfx::Rect mirrored_bounds = GetMirroredRect(background_bounds);

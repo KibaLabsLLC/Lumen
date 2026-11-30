@@ -5,13 +5,14 @@
 #ifndef ASH_BUBBLE_BUBBLE_CONSTANTS_H_
 #define ASH_BUBBLE_BUBBLE_CONSTANTS_H_
 
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/system_decoration.h"
 
 namespace ash {
 
 // The corner radius of a bubble, like the system tray bubble or the
-// productivity launcher bubble.
-inline constexpr int kBubbleCornerRadius = 24;
+// productivity launcher bubble. Bubbles are KibaOS panels.
+inline constexpr int kBubbleCornerRadius = kibaos::kPanelCornerRadius;
 
 // Padding used for bubbles that represent a menu of options, like the system
 // tray bubble or the switch access menu.
