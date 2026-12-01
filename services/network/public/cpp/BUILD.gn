@@ -30,11 +30,15 @@ blink_python_runner("make_generated_permissions_policy_features") {
       "//services/network/build/scripts/make_permissions_policy_features.py"
 
   inputs = scripts_for_json5_files + [
+             "//services/network/build/scripts/make_permissions_policy_features.py",
+             "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
+             "//services/network/build/scripts/templates/permissions_policy_features_generated.cc.tmpl",
            ]
   outputs = [ "$root_gen_dir/services/network/public/cpp/permissions_policy/permissions_policy_features_generated.cc" ]
 
   args = [
     rebase_path(
+        "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
         root_build_dir),
     "--output_dir",
     rebase_path("$root_gen_dir/services/network/public/cpp/permissions_policy",

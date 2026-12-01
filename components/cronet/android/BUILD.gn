@@ -2224,6 +2224,7 @@ action("generate_licenses") {
     "//components/cronet/android:cronet_non_test_package",
     "--gn-out-dir",
     ".",
+    "--exclude-build-tool-deps",
   ]
 }
 

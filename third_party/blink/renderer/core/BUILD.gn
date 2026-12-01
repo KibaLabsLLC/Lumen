@@ -1290,12 +1290,14 @@ blink_python_runner("make_core_generated_permissions_policy_helper") {
              "../platform/runtime_enabled_features.json5",
              "../platform/runtime_enabled_features.override.json5",
              "./permissions_policy/document_policy_features.json5",
+             "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
            ]
   outputs = [ "$blink_core_output_dir/permissions_policy/policy_helper.cc" ]
 
   args = [
     rebase_path("../platform/runtime_enabled_features.json5", root_build_dir),
     rebase_path(
+        "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
         root_build_dir),
     rebase_path("./permissions_policy/document_policy_features.json5",
                 root_build_dir),
@@ -1539,6 +1541,17 @@ action("generate_eventhandler_names") {
              "html/html_attribute_names.json5",
              "mathml/mathml_attribute_names.json5",
              "svg/svg_attribute_names.json5",
+             "//third_party/blink/renderer/build/scripts/run_with_pythonpath.py",
+             "//third_party/pyjson5/src/json5/__init__.py",
+             "//third_party/pyjson5/src/json5/lib.py",
+             "//third_party/pyjson5/src/json5/parser.py",
+             "//third_party/pyjson5/src/json5/version.py",
+             "//third_party/blink/renderer/build/scripts/blinkbuild/__init__.py",
+             "//third_party/blink/renderer/build/scripts/blinkbuild/name_style_converter.py",
+             "//tools/idl_parser/__init__.py",
+             "//tools/idl_parser/idl_lexer.py",
+             "//tools/idl_parser/idl_node.py",
+             "//tools/idl_parser/idl_parser.py",
              web_idl_database_filepath,
              real_script,
            ]

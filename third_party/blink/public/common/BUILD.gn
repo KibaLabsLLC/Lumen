@@ -24,11 +24,13 @@ blink_python_runner("make_generated_permissions_policy_helper") {
   inputs = scripts_for_json5_files + [
              "../../renderer/build/scripts/make_policy_helper_public.py",
              "../../renderer/build/scripts/templates/policy_helper_public.cc.tmpl",
+             "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
            ]
   outputs = [ "$root_gen_dir/third_party/blink/public/common/permissions_policy/policy_helper_public.cc" ]
 
   args = [
     rebase_path(
+        "//services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
         root_build_dir),
     "--output_dir",
     rebase_path(
