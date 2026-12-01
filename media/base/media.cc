@@ -15,6 +15,7 @@
 #include "media/base/libaom_thread_wrapper.h"
 #include "media/base/libvpx_thread_wrapper.h"
 #include "media/base/media_switches.h"
+#include "partition_alloc/buildflags.h"
 
 #if BUILDFLAG(ENABLE_FFMPEG)
 extern "C" {

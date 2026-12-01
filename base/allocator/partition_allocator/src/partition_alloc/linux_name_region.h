@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_LINUX_NAME_REGION_H_
 #define PARTITION_ALLOC_LINUX_NAME_REGION_H_
 
+#include "partition_alloc/build_config.h"
 
 // Ability to name anonymous VMAs is available on some, but not all Linux-based
 // systems.

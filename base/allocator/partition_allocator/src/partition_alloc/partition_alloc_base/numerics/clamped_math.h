@@ -9,6 +9,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/numerics/clamped_math_impl.h"
 
 namespace partition_alloc::internal::base {
 namespace internal {

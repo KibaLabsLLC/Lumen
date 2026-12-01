@@ -2,9 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/allocator_config.h"
 
 #include <limits>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/random.h"
 
 namespace partition_alloc {
 

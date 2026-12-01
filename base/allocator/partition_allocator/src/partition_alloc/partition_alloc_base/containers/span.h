@@ -31,6 +31,13 @@
 #include <type_traits>
 #include <utility>
 
+#include "partition_alloc/partition_alloc_base/bit_cast.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/containers/checked_iterators.h"
+#include "partition_alloc/partition_alloc_base/containers/span_forward_internal.h"
+#include "partition_alloc/partition_alloc_base/numerics/safe_conversions.h"
+#include "partition_alloc/partition_alloc_base/types/to_address.h"
 
 // A span is a view of contiguous elements that can be accessed like an array,
 // intended for use as a parameter or local. Unlike direct use of pointers and

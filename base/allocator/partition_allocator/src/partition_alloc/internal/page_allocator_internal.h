@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "partition_alloc/page_allocator.h"
 
 namespace partition_alloc::internal {
 

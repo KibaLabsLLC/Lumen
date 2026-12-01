@@ -17,10 +17,12 @@
 #include "base/test/scoped_feature_list.h"
 #include "build/build_config.h"
 #include "components/gwp_asan/client/gwp_asan_features.h"
+#include "partition_alloc/buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
+#include "partition_alloc/partition_alloc_hooks.h"
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC)
 
 namespace gwp_asan {

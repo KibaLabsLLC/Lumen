@@ -25,6 +25,8 @@
 #include "base/threading/platform_thread.h"
 #include "base/time/time.h"
 #include "base/types/expected.h"
+#include "partition_alloc/oom.h"
+#include "partition_alloc/page_allocator.h"
 
 namespace base::subtle {
 

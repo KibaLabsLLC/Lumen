@@ -5,11 +5,14 @@
 #ifndef PARTITION_ALLOC_THREAD_ISOLATION_PKEY_H_
 #define PARTITION_ALLOC_THREAD_ISOLATION_PKEY_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_PKEYS)
 #include <cstddef>
 #include <cstdint>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/thread_isolation/alignment.h"
 #endif  // PA_BUILDFLAG(ENABLE_PKEYS)
 
 namespace partition_alloc::internal {

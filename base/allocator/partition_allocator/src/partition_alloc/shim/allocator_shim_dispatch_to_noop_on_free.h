@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_SHIM_ALLOCATOR_SHIM_DISPATCH_TO_NOOP_ON_FREE_H_
 #define PARTITION_ALLOC_SHIM_ALLOCATOR_SHIM_DISPATCH_TO_NOOP_ON_FREE_H_
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
 
 namespace allocator_shim {
 // Places an allocator shim layer at the front of the chain during shutdown.

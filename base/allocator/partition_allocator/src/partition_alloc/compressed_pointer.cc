@@ -2,7 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/compressed_pointer.h"
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
 
 #if PA_BUILDFLAG(ENABLE_POINTER_COMPRESSION)
 

@@ -17,6 +17,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/string_view_util.h"
 #include "base/strings/stringprintf.h"
+#include "partition_alloc/thread_cache.h"
 
 namespace partition_alloc::tools {
 

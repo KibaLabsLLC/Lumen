@@ -2,10 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/strings/stringprintf.h"
 
 #include <cstdarg>
 #include <cstdio>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/scoped_clear_last_error.h"
 
 namespace partition_alloc::internal::base {
 

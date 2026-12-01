@@ -5,12 +5,15 @@
 #ifndef BASE_MEMORY_RAW_PTR_ASAN_ALLOCATOR_H_
 #define BASE_MEMORY_RAW_PTR_ASAN_ALLOCATOR_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR_V2)
 #if defined(LEAK_SANITIZER)
 #include <sanitizer/lsan_interface.h>
 #endif
 
+#include "partition_alloc/partition_alloc.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
 
 namespace base::internal {
 

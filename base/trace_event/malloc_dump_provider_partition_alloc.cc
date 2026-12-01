@@ -19,6 +19,7 @@
 #include "base/memory/sanitized_object.h"
 #include "base/no_destructor.h"
 #include "base/time/time.h"
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
 #endif
 
 #if PA_CONFIG(THREAD_CACHE_ALLOC_STATS)

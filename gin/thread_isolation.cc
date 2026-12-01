@@ -17,6 +17,7 @@
 #include "base/memory/page_size.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/no_destructor.h"
+#include "partition_alloc/thread_isolation/alignment.h"
 
 WEAK_SYMBOL extern int pkey_alloc(unsigned int flags,
                                   unsigned int access_rights);

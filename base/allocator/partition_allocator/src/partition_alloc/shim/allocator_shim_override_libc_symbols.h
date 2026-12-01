@@ -12,8 +12,10 @@
 #ifndef PARTITION_ALLOC_SHIM_ALLOCATOR_SHIM_OVERRIDE_LIBC_SYMBOLS_H_
 #define PARTITION_ALLOC_SHIM_ALLOCATOR_SHIM_OVERRIDE_LIBC_SYMBOLS_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
+#include "partition_alloc/build_config.h"
 
 #if PA_BUILDFLAG(IS_APPLE)
 #include <malloc/malloc.h>
@@ -21,6 +23,7 @@
 #include <malloc.h>
 #endif
 
+#include "partition_alloc/shim/allocator_shim_internals.h"
 
 extern "C" {
 

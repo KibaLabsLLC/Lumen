@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/wtf/allocator/partition_allocator.h"
 
+#include "partition_alloc/partition_alloc.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/partitions.h"
 
 namespace blink {

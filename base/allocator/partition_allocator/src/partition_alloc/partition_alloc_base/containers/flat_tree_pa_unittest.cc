@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/containers/flat_tree.h"
 
 // Following tests are ported and extended tests from libcpp for std::set.
 // They can be found here:
@@ -36,6 +37,9 @@
 #include <string>
 #include <vector>
 
+#include "partition_alloc/partition_alloc_base/template_util.h"
+#include "partition_alloc/partition_alloc_base/test/gtest_util.h"
+#include "partition_alloc/partition_alloc_base/test/move_only_int.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

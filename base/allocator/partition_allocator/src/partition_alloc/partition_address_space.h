@@ -8,8 +8,19 @@
 #include <bit>
 #include <cstddef>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/page_allocator_constants.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
+#include "partition_alloc/thread_isolation/alignment.h"
+#include "partition_alloc/thread_isolation/pkey.h"
 
 #if PA_BUILDFLAG(ENABLE_THREAD_ISOLATION)
+#include "partition_alloc/thread_isolation/thread_isolation.h"
 #endif
 
 #if PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE)

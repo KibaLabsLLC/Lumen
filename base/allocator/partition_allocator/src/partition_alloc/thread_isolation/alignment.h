@@ -5,9 +5,11 @@
 #ifndef PARTITION_ALLOC_THREAD_ISOLATION_ALIGNMENT_H_
 #define PARTITION_ALLOC_THREAD_ISOLATION_ALIGNMENT_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_THREAD_ISOLATION)
 
+#include "partition_alloc/page_allocator_constants.h"
 
 #define PA_THREAD_ISOLATED_ALIGN_SZ partition_alloc::internal::SystemPageSize()
 #define PA_THREAD_ISOLATED_ALIGN_OFFSET_MASK (PA_THREAD_ISOLATED_ALIGN_SZ - 1)

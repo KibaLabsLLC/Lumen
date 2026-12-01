@@ -13,6 +13,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/check.h"
 
 namespace partition_alloc::internal::base::bits {
 

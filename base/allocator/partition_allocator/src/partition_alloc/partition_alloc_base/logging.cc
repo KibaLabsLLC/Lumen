@@ -2,13 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/logging.h"
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if defined(PARTITION_ALLOC_PARTITION_ALLOC_BASE_CHECK_H_) || \
     defined(PARTITION_ALLOC_PARTITION_ALLOC_CHECK_H_)
 #error "logging.h should not include check.h"
 #endif
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/cxx_wrapper/algorithm.h"
+#include "partition_alloc/partition_alloc_base/debug/alias.h"
+#include "partition_alloc/partition_alloc_base/immediate_crash.h"
 
 #if PA_BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -25,6 +32,7 @@
 #include <cstring>
 #endif
 
+#include "partition_alloc/partition_alloc_base/posix/eintr_wrapper.h"
 
 namespace partition_alloc::internal::logging {
 

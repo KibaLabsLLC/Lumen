@@ -5,6 +5,8 @@
 #ifndef PARTITION_ALLOC_SHIM_CHECKED_MULTIPLY_WIN_H_
 #define PARTITION_ALLOC_SHIM_CHECKED_MULTIPLY_WIN_H_
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/numerics/checked_math.h"
 
 namespace allocator_shim::internal {
 

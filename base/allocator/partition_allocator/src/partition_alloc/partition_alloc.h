@@ -5,6 +5,10 @@
 #ifndef PARTITION_ALLOC_PARTITION_ALLOC_H_
 #define PARTITION_ALLOC_PARTITION_ALLOC_H_
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_oom.h"
+#include "partition_alloc/partition_root.h"
 
 // *** HOUSEKEEPING RULES ***
 //

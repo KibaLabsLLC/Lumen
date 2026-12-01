@@ -15,6 +15,10 @@
 #include <memory>
 #include <type_traits>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/containers/span_forward_internal.h"
 
 namespace partition_alloc::internal::base {
 

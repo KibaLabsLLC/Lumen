@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/pointers/realloc_protected_iterator.h"
 
 #include <algorithm>
 #include <array>
@@ -11,9 +12,13 @@
 #include <string>
 #include <vector>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/test/gtest_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if PA_BUILDFLAG(ENABLE_BACKUP_REF_PTR_SUPPORT)
+#include "partition_alloc/address_pool_manager_bitmap.h"
+#include "partition_alloc/partition_address_space.h"
 #endif
 
 namespace base {

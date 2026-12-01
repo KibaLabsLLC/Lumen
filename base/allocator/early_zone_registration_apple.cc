@@ -7,6 +7,8 @@
 #include <mach/mach.h>
 #include <malloc/malloc.h>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/shim/early_zone_registration_utils_apple.h"
 
 // BASE_EXPORT tends to be defined as soon as anything from //base is included.
 #if defined(BASE_EXPORT)

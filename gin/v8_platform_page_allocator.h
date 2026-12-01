@@ -7,10 +7,12 @@
 
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
 
 #include "gin/gin_export.h"
+#include "partition_alloc/page_allocator.h"
 
 namespace gin {
 

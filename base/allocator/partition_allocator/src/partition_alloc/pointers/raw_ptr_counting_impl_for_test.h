@@ -7,6 +7,8 @@
 
 #include <climits>
 
+#include "partition_alloc/pointers/raw_ptr.h"
+#include "partition_alloc/pointers/raw_ptr_noop_impl.h"
 
 namespace base::test {
 

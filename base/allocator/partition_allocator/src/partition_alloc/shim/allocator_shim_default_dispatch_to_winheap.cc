@@ -5,6 +5,11 @@
 #include <cstring>
 #include <ostream>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/shim/allocator_dispatch.h"
+#include "partition_alloc/shim/allocator_shim.h"
+#include "partition_alloc/shim/winheap_stubs_win.h"
 
 namespace {
 

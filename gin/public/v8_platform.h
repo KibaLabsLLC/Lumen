@@ -11,6 +11,7 @@
 #include "gin/time_clamper.h"
 #include "gin/v8_platform_page_allocator.h"
 #include "gin/v8_platform_thread_isolated_allocator.h"
+#include "partition_alloc/buildflags.h"
 
 namespace gin {
 

@@ -2,7 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/slot_start.h"
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/partition_page_internal.h"
+#include "partition_alloc/internal/partition_root_internal.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/partition_page.h"
+#include "partition_alloc/tagging.h"
 
 // TODO(crbug.com/459322791): Enforce this check in non-debug builds.
 #if PA_BUILDFLAG(DCHECKS_ARE_ON)

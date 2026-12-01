@@ -2,9 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_hooks.h"
 
 #include <ostream>
 
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace partition_alloc {
 

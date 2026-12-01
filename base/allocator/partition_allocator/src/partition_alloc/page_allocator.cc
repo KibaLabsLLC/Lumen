@@ -2,21 +2,33 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/page_allocator.h"
 
 #include <atomic>
 #include <bit>
 #include <cstdint>
 #include <utility>
 
+#include "partition_alloc/address_space_randomization.h"
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/page_allocator_internal.h"
+#include "partition_alloc/partition_alloc_base/thread_annotations.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_lock.h"
 
 #if PA_BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "partition_alloc/partition_alloc_base/win/windows_handle_util.h"
 #endif
 
 #if PA_BUILDFLAG(IS_WIN)
+#include "partition_alloc/page_allocator_internals_win.h"
 #elif PA_BUILDFLAG(IS_POSIX)
+#include "partition_alloc/page_allocator_internals_posix.h"
 #elif PA_BUILDFLAG(IS_FUCHSIA)
+#include "partition_alloc/page_allocator_internals_fuchsia.h"
 #else
 #error Platform not supported.
 #endif

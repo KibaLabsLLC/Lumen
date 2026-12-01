@@ -23,6 +23,7 @@
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 #include "base/memory/sanitized_object.h"
+#include "partition_alloc/partition_root.h"
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 
 // The configurations in which MallocDumpProvider reports mallinfo(3) stats; see

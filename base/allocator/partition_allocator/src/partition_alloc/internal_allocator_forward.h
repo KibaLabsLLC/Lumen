@@ -9,6 +9,7 @@
 #include <new>
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
 
 // Internal Allocator can be used to get heap allocations required to
 // implement PartitionAlloc's feature.

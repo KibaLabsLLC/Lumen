@@ -9,6 +9,12 @@
 #include <optional>
 #include <variant>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/thread_cache_internal.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/memory/stack_allocated.h"
+#include "partition_alloc/scheduler_loop_quarantine.h"
 
 // Extra utilities for Scheduler-Loop Quarantine.
 // This is a separate header to avoid cyclic reference between "thread_cache.h"

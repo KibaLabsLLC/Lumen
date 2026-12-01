@@ -7,6 +7,7 @@
 #include <malloc/malloc.h>
 
 #include "base/trace_event/malloc_dump_provider_internal.h"
+#include "partition_alloc/buildflags.h"
 
 namespace base::trace_event {
 

@@ -2,11 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/debug/stack_trace.h"
 
 #include <windows.h>
 
 #include <psapi.h>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/cxx_wrapper/algorithm.h"
+#include "partition_alloc/partition_alloc_base/logging.h"
+#include "partition_alloc/partition_alloc_base/process/process_handle.h"
+#include "partition_alloc/partition_alloc_base/strings/safe_sprintf.h"
 
 namespace partition_alloc::internal::base::debug {
 

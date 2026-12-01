@@ -2,14 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_dcheck_helper.h"
 
 #include <cstdint>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/partition_root_internal.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_bucket.h"
+#include "partition_alloc/partition_page.h"
 
 namespace partition_alloc::internal {
 
 #if PA_BUILDFLAG(DCHECKS_ARE_ON)
 
+#include "partition_alloc/partition_lock.h"
 
 void DCheckIsValidShiftFromSlotStart(const SlotSpanMetadata* slot_span,
                                      uintptr_t shift_from_slot_start) {

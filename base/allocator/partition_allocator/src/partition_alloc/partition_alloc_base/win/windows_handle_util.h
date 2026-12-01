@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_PARTITION_ALLOC_BASE_WIN_WINDOWS_HANDLE_UTIL_H_
 #define PARTITION_ALLOC_PARTITION_ALLOC_BASE_WIN_WINDOWS_HANDLE_UTIL_H_
 
+#include "partition_alloc/partition_alloc_base/win/windows_types.h"
 
 namespace partition_alloc::internal::base {
 

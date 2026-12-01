@@ -8,6 +8,8 @@
 #include <cassert>
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/numerics/safe_conversions.h"
 
 namespace partition_alloc::internal::base::internal {
 

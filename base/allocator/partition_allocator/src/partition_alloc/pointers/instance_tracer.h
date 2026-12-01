@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if PA_BUILDFLAG(ENABLE_BACKUP_REF_PTR_INSTANCE_TRACER)
 #include <array>
@@ -15,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
 #endif
 
 namespace base::internal {

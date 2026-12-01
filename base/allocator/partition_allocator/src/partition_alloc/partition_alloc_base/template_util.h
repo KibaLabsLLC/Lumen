@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 namespace partition_alloc::internal::base {
 

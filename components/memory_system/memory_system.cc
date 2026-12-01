@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 #include "components/memory_system/memory_system_features.h"
 #include "components/memory_system/parameters.h"
+#include "partition_alloc/buildflags.h"
 
 #if BUILDFLAG(ENABLE_GWP_ASAN)
 #include "components/gwp_asan/client/gwp_asan.h"  // nogncheck
@@ -22,6 +23,8 @@
 #if BUILDFLAG(IS_IOS) && PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
 #include "base/ios/ios_util.h"
 #include "base/metrics/histogram_functions.h"
+#include "partition_alloc/shim/allocator_interception_apple.h"
+#include "partition_alloc/shim/allocator_shim.h"
 #endif
 
 // HeapProfilerController's dependencies are not compiled on iOS unless

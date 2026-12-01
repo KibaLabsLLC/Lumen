@@ -13,6 +13,12 @@
 #include <type_traits>
 #include <utility>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/bits.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_forward.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
 
 // `BucketIndexLookup` class provides 2-way mapping between "allocation size"
 // and "bucket index".

@@ -13,6 +13,9 @@
 #include "base/no_destructor.h"
 #include "build/build_config.h"
 #include "gin/per_isolate_data.h"
+#include "partition_alloc/page_allocator.h"
+#include "partition_alloc/partition_alloc.h"
+#include "partition_alloc/partition_root.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <sys/mman.h>

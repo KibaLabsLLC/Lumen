@@ -3,12 +3,19 @@
 // found in the LICENSE file.
 
 // clang-format off
+#include "partition_alloc/internal/partition_root_internal.h"
 // clang-format on
 
 #include <atomic>
 #include <cstdint>
 #include <unordered_map>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/in_slot_metadata.h"
+#include "partition_alloc/internal_allocator.h"
+#include "partition_alloc/partition_alloc_base/containers/span.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace partition_alloc {
 

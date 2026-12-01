@@ -27,6 +27,7 @@
 #include "base/trace_event/heap_profiler_allocation_context_tracker.h"  // no-presubmit-check
 #include "base/trace_event/process_memory_dump.h"
 #include "build/build_config.h"
+#include "partition_alloc/shim/allocator_shim.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
 #endif

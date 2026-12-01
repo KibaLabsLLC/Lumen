@@ -5,6 +5,7 @@
 #ifndef BASE_ALLOCATOR_SCHEDULER_LOOP_QUARANTINE_SUPPORT_H_
 #define BASE_ALLOCATOR_SCHEDULER_LOOP_QUARANTINE_SUPPORT_H_
 
+#include "partition_alloc/scheduler_loop_quarantine_support.h"
 
 namespace base::allocator {
 

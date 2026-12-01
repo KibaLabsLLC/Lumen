@@ -2,10 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/rand_util.h"
 
 #include <cstddef>
 #include <cstdint>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if PA_BUILDFLAG(IS_MAC)
 #include <sys/random.h>
@@ -17,6 +22,9 @@
 #include <unistd.h>
 #include <cerrno>
 
+#include "partition_alloc/partition_alloc_base/files/file_util.h"
+#include "partition_alloc/partition_alloc_base/no_destructor.h"
+#include "partition_alloc/partition_alloc_base/posix/eintr_wrapper.h"
 #endif  // PA_BUILDFLAG(IS_MAC)
 
 namespace {

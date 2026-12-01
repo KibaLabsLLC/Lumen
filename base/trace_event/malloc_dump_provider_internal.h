@@ -14,6 +14,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/trace_event/memory_dump_request_args.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 namespace base::trace_event {
 

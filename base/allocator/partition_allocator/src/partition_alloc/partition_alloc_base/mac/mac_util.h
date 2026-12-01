@@ -8,6 +8,7 @@
 #include <AvailabilityMacros.h>
 #include <CoreGraphics/CoreGraphics.h>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
 
 namespace partition_alloc::internal::base::mac {
 

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/page_allocator.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -10,6 +11,18 @@
 #include <string>
 #include <vector>
 
+#include "partition_alloc/address_space_randomization.h"
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/linux_name_region.h"
+#include "partition_alloc/page_allocator_constants.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/cpu.h"
+#include "partition_alloc/partition_alloc_base/logging.h"
+#include "partition_alloc/partition_alloc_base/notreached.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/tagging.h"
 
 #if defined(LINUX_NAME_REGION)
 #endif
@@ -24,6 +37,7 @@
 #include <csignal>
 #endif  // PA_BUILDFLAG(IS_POSIX)
 
+#include "partition_alloc/arm_bti_test_functions.h"
 
 #if PA_BUILDFLAG(HAS_MEMORY_TAGGING)
 #include <arm_acle.h>

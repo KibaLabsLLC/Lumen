@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/base_export.h"
+#include "partition_alloc/scheduler_loop_quarantine_support.h"
 
 // This header declares utilities to load
 // `::partition_alloc::internal::SchedulerLoopQuarantineConfig` for the current

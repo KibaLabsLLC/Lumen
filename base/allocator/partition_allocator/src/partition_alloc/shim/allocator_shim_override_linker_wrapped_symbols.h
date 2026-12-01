@@ -15,6 +15,8 @@
 // -wrap linker flags (e.g., libchrome.so) will be rewritten to the
 // linker as references to __wrap_malloc, __wrap_free, which are defined here.
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
 #include <stdlib.h>
@@ -22,6 +24,7 @@
 #include <algorithm>
 #include <cstring>
 
+#include "partition_alloc/shim/allocator_shim_internals.h"
 
 extern "C" {
 

@@ -17,6 +17,7 @@
 #include "base/debug/alias.h"
 #include "base/test/gtest_util.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)

@@ -8,6 +8,17 @@
 #include <thread>
 #include <vector>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/extended_api.h"
+#include "partition_alloc/internal/partition_root_internal.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_for_testing.h"
+#include "partition_alloc/partition_page.h"
+#include "partition_alloc/partition_stats.h"
+#include "partition_alloc/scheduler_loop_quarantine_support.h"
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
+#include "partition_alloc/slot_start.h"
+#include "partition_alloc/thread_cache.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace partition_alloc {

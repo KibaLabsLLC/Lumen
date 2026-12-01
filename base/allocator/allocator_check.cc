@@ -5,8 +5,10 @@
 #include "base/allocator/allocator_check.h"
 
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "partition_alloc/shim/winheap_stubs_win.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -14,6 +16,7 @@
 #endif
 
 #if BUILDFLAG(IS_APPLE)
+#include "partition_alloc/shim/allocator_interception_apple.h"
 #endif
 
 namespace base::allocator {

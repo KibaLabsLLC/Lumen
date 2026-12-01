@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_INTERNAL_PARTITION_ROOT_INTERNAL_FORWARD_H_
 #define PARTITION_ALLOC_INTERNAL_PARTITION_ROOT_INTERNAL_FORWARD_H_
 
+#include "partition_alloc/partition_alloc_base/thread_annotations.h"
 
 namespace partition_alloc {
 

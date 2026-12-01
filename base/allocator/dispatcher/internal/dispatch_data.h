@@ -7,6 +7,7 @@
 
 #include "base/base_export.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
 #endif

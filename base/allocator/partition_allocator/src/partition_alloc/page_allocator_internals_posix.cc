@@ -7,8 +7,11 @@
 
 
 #if PA_BUILDFLAG(IS_APPLE)
+#include "partition_alloc/partition_alloc_base/apple/foundation_util.h"
 #if PA_BUILDFLAG(IS_IOS)
+#include "partition_alloc/partition_alloc_base/ios/ios_util.h"
 #elif PA_BUILDFLAG(IS_MAC)
+#include "partition_alloc/partition_alloc_base/mac/mac_util.h"
 #else
 #error "Unknown platform"
 #endif
@@ -19,6 +22,7 @@
 #include <mach/mach_vm.h>
 #endif
 
+#include "partition_alloc/partition_alloc_base/apple/scoped_cftyperef.h"
 #endif
 
 #if PA_BUILDFLAG(IS_MAC)
@@ -38,6 +42,7 @@ uint32_t SecTaskGetCodeSignStatus(SecTaskRef task) API_AVAILABLE(macos(10.12));
      __has_include(<sys/ifunc.h>))
 struct __ifunc_arg_t;
 
+#include "partition_alloc/aarch64_support.h"
 
 #define NEEDS_HANDLING_OF_HW_CAPABILITIES
 #endif

@@ -47,6 +47,10 @@
 #include "base/thread_annotations.h"
 #include "base/trace_event/malloc_dump_provider.h"
 #include "components/gwp_asan/client/export.h"
+#include "partition_alloc/internal_allocator_forward.h"
+#include "partition_alloc/partition_alloc_forward.h"
+#include "partition_alloc/partition_lock.h"
+#include "partition_alloc/partition_stats.h"
 
 namespace gwp_asan::internal {
 

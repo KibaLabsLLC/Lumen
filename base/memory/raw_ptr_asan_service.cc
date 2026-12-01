@@ -32,6 +32,8 @@
 #include "base/process/process.h"
 #include "base/strings/stringprintf.h"
 #include "base/task/thread_pool/thread_group.h"
+#include "partition_alloc/partition_alloc_allocation_data.h"
+#include "partition_alloc/partition_alloc_hooks.h"
 
 #if PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR_V2)
 #include "base/debug/leak_annotations.h"
@@ -39,6 +41,9 @@
 #include "base/memory/reentrancy_guard.h"
 #include "base/no_destructor.h"
 #include "build/sanitizers/sanitizer_shared_hooks.h"  // nogncheck
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/partition_lock.h"
 #endif  // PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR_V2)
 
 namespace base {

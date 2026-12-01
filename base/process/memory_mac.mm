@@ -9,6 +9,9 @@
 #include <new>
 
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/shim/allocator_interception_apple.h"
+#include "partition_alloc/shim/allocator_shim.h"
 
 namespace base {
 

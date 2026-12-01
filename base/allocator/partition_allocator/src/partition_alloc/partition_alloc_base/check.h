@@ -7,8 +7,15 @@
 
 #include <iosfwd>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/immediate_crash.h"
+#include "partition_alloc/partition_alloc_base/log_message.h"
+#include "partition_alloc/partition_alloc_base/strings/cstring_builder.h"
 
 #if PA_BUILDFLAG(IS_WIN) && PA_BUILDFLAG(IS_COMPONENT_BUILD)
+#include "partition_alloc/partition_alloc_base/strings/safe_sprintf.h"
 #endif  // PA_BUILDFLAG(IS_WIN) && PA_BUILDFLAG(IS_COMPONENT_BUILD)
 
 #define PA_STRINGIFY_IMPL(s) #s

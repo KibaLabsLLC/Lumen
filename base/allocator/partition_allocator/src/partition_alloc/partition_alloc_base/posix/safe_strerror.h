@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <string>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/containers/span.h"
 
 namespace partition_alloc::internal::base {
 

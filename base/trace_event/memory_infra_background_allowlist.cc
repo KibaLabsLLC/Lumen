@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
 
 #if BUILDFLAG(IS_ANDROID)

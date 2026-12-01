@@ -22,6 +22,12 @@
 #include <cstdint>
 #include <cstring>
 
+#include "partition_alloc/page_allocator.h"
+#include "partition_alloc/partition_address_space.h"
+#include "partition_alloc/partition_alloc_base/fuchsia/fuchsia_logging.h"
+#include "partition_alloc/partition_alloc_base/no_destructor.h"
+#include "partition_alloc/partition_alloc_base/notreached.h"
+#include "partition_alloc/partition_alloc_check.h"
 
 namespace partition_alloc::internal {
 

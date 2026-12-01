@@ -2,9 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/shim/allocator_shim_dispatch_to_noop_on_free.h"
 
 #include <cstddef>
 
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/shim/allocator_dispatch.h"
+#include "partition_alloc/shim/allocator_shim.h"
 
 namespace allocator_shim {
 namespace {

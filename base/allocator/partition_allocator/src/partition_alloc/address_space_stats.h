@@ -7,6 +7,8 @@
 
 #include <cstddef>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
 
 namespace partition_alloc {
 

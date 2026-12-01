@@ -37,6 +37,7 @@
 //    the test-only dependency footprint.
 // -----------------------------------------------------------------------------
 
+#include "partition_alloc/partition_alloc_base/containers/span.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -52,6 +53,12 @@
 #include <utility>
 #include <vector>
 
+#include "partition_alloc/partition_alloc_base/bit_cast.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/containers/checked_iterators.h"
+#include "partition_alloc/partition_alloc_base/debug/alias.h"
+#include "partition_alloc/partition_alloc_base/test/gtest_util.h"
+#include "partition_alloc/use_death_tests.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

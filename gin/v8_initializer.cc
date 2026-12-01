@@ -42,6 +42,8 @@
 #include "build/build_config.h"
 #include "gin/array_buffer.h"
 #include "gin/gin_features.h"
+#include "partition_alloc/page_allocator.h"
+#include "partition_alloc/partition_address_space.h"
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include <lib/zx/vmar.h>

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/shim/allocator_shim.h"
 
 #include <algorithm>
 #include <array>
@@ -18,6 +19,12 @@
 
 #include "base/synchronization/waitable_event.h"
 #include "base/threading/platform_thread.h"
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc.h"
+#include "partition_alloc/partition_alloc_base/bits.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/memory/page_size.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -28,6 +35,8 @@
 #elif PA_BUILDFLAG(IS_APPLE)
 #include <malloc/malloc.h>
 
+#include "partition_alloc/shim/allocator_interception_apple.h"
+#include "partition_alloc/third_party/apple_apsl/malloc.h"
 #else
 #include <malloc.h>
 #endif
@@ -41,6 +50,9 @@ extern "C" void* __libc_memalign(size_t align, size_t s);
 #endif
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
+#include "partition_alloc/tagging.h"
 #endif
 
 // Weak as this is a C11 function, which is not always available. It is also not

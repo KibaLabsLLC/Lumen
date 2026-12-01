@@ -11,6 +11,7 @@
 #include <string_view>
 #include <vector>
 
+#include "partition_alloc/partition_alloc_base/component_export.h"
 
 namespace partition_alloc::internal::base::debug {
 

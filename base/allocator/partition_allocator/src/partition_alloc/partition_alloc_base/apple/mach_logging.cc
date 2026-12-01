@@ -2,10 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/apple/mach_logging.h"
 
 #include <iomanip>
 #include <string>
 
+#include "partition_alloc/partition_alloc_base/strings/stringprintf.h"
 
 namespace {
 

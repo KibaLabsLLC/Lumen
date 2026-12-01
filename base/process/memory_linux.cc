@@ -15,6 +15,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/threading/thread_restrictions.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
 #elif !PA_BUILDFLAG(MEMORY_TOOL_REPLACES_ALLOCATOR) && defined(LIBC_GLIBC)

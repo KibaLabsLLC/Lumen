@@ -7,10 +7,15 @@
 
 #include <memory>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if PA_BUILDFLAG(HAS_64_BIT_POINTERS)
+#include "partition_alloc/partition_address_space.h"
 #else
+#include "partition_alloc/address_pool_manager_bitmap.h"
 #endif
 
 TEST(RustSharedTest, CppCallingIntoRust_BasicFFI) {

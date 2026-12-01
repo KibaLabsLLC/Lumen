@@ -28,6 +28,7 @@
 //         └── another_ns (ns)
 //             └── level_5()   <----- '::partition_alloc::internal::base::span'
 
+#include "partition_alloc/partition_alloc_base/containers/span.h"
 
 namespace partition_alloc {
 

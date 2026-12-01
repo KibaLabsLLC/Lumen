@@ -6,6 +6,7 @@
 
 #include "base/memory_coordinator/traits.h"
 #include "base/memory_coordinator/utils.h"
+#include "partition_alloc/memory_reclaimer.h"
 
 namespace content {
 

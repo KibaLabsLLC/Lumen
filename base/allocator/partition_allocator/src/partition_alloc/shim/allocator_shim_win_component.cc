@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/shim/allocator_dispatch.h"
+#include "partition_alloc/shim/winheap_stubs_win.h"
 
 // This file must not include any headers that include <malloc.h> or <new>.
 // e.g. if <new> is included, we will see the following error:
@@ -30,6 +34,7 @@ void SetCallNewHandlerOnMallocFailure(bool value);
 // and don't use any external C++ object here, not even //base ones. Even if
 // they are safe to use today, in future they might be refactored.
 
+#include "partition_alloc/shim/allocator_shim_override_ucrt_symbols_win.h"
 
 // Cross-checks.
 #if !PA_BUILDFLAG(IS_COMPONENT_BUILD) || !PA_BUILDFLAG(IS_WIN)

@@ -10,6 +10,9 @@
 
 #include <cstddef>
 
+#include "partition_alloc/bounds_checks.h"
+#include "partition_alloc/partition_alloc_base/numerics/checked_math.h"
+#include "partition_alloc/partition_alloc_base/numerics/safe_conversions.h"
 
 namespace partition_alloc {
 

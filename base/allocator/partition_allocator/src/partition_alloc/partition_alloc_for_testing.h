@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_PARTITION_ALLOC_FOR_TESTING_H_
 #define PARTITION_ALLOC_PARTITION_ALLOC_FOR_TESTING_H_
 
+#include "partition_alloc/partition_alloc.h"
 
 namespace partition_alloc {
 namespace internal {

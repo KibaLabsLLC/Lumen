@@ -7,6 +7,8 @@
 
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_forward.h"
 
 namespace base::internal {
 

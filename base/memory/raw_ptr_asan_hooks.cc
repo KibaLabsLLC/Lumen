@@ -17,6 +17,7 @@
 #include "base/debug/alias.h"
 #include "base/memory/raw_ptr_asan_event.h"
 #include "base/memory/raw_ptr_asan_service.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace base {
 

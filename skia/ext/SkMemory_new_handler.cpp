@@ -14,6 +14,7 @@
 #include "base/debug/alias.h"
 #include "base/process/memory.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 // nogncheck, because the dependency is conditional on

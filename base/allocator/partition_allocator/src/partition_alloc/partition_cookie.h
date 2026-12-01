@@ -7,8 +7,12 @@
 
 #include <array>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
 
 #if PA_BUILDFLAG(SMALLER_PARTITION_COOKIE)
+#include "partition_alloc/in_slot_metadata.h"
 #endif  // PA_BUILDFLAG(SMALLER_PARTITION_COOKIE)
 
 namespace partition_alloc::internal {

@@ -13,6 +13,7 @@
 #include "base/debug/proc_maps_linux.h"
 #include "base/logging.h"
 #include "base/memory/page_size.h"
+#include "partition_alloc/thread_cache.h"
 
 namespace partition_alloc::tools {
 

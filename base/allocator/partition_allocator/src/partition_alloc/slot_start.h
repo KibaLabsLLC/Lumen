@@ -14,6 +14,9 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_dcheck_helper.h"
+#include "partition_alloc/tagging.h"
 
 namespace partition_alloc {
 

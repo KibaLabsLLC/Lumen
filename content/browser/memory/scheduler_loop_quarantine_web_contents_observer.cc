@@ -9,6 +9,7 @@
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/navigation_handle_user_data.h"
 #include "content/public/browser/web_contents.h"
+#include "partition_alloc/buildflags.h"
 
 // `//chrome` and `//android_webview` expect `use_partition_alloc=true`,
 // but some other `//content` embedders like Edge do support both.

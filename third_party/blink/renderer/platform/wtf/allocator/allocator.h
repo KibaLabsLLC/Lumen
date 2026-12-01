@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "base/memory/stack_allocated.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/partitions.h"
 #include "third_party/blink/renderer/platform/wtf/type_traits.h"
 

@@ -8,6 +8,7 @@
 #include "base/base_export.h"
 #include "base/memory/raw_ptr.h"
 #include "base/trace_event/memory_dump_provider.h"
+#include "partition_alloc/address_space_stats.h"
 
 namespace base::trace_event {
 

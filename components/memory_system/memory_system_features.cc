@@ -5,6 +5,7 @@
 #include "components/memory_system/memory_system_features.h"
 
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 namespace memory_system::features {
 

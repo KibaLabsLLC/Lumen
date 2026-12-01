@@ -14,6 +14,12 @@
 #include <memory>
 #include <tuple>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/logging.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread_for_testing.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread_internal_posix.h"
 
 #if PA_BUILDFLAG(IS_FUCHSIA)
 #include <zircon/process.h>
@@ -22,6 +28,7 @@
 #endif
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/stack/stack.h"
 #endif
 
 namespace partition_alloc::internal::base {

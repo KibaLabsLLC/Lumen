@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/thread_isolation/pkey.h"
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_PKEYS)
 
@@ -12,6 +14,10 @@
 
 #include <cerrno>
 
+#include "partition_alloc/partition_address_space.h"
+#include "partition_alloc/partition_alloc_base/cpu.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/thread_isolation/thread_isolation.h"
 
 #if !PA_BUILDFLAG(IS_LINUX) && !PA_BUILDFLAG(IS_CHROMEOS)
 #error "This pkey code is currently only supported on Linux and ChromeOS"

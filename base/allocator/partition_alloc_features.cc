@@ -8,6 +8,10 @@
 #include "base/feature_list.h"
 #include "base/features.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/time/time.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/shim/allocator_shim_dispatch_to_noop_on_free.h"
 
 namespace base::features {
 

@@ -5,6 +5,8 @@
 #include <cmath>
 #include <cstring>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/partition_alloc_base/strings/cstring_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace partition_alloc::internal::base::strings {

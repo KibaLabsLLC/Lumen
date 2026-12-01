@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(MEMORY_TOOL_REPLACES_ALLOCATOR)
 
@@ -10,6 +11,10 @@
 #include <optional>
 #include <vector>
 
+#include "partition_alloc/partition_alloc.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/containers/span.h"
+#include "partition_alloc/partition_alloc_hooks.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace partition_alloc::test {

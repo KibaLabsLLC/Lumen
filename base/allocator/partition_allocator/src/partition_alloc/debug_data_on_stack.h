@@ -10,6 +10,9 @@
 #include <cstdint>
 #include <string_view>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/debug/alias.h"
 
 // alignas(16) DebugKv causes breakpad_unittests and sandbox_linux_unittests
 // failures on android-marshmallow-x86-rel because of SIGSEGV.

@@ -15,11 +15,22 @@
 #include <type_traits>
 #include <utility>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/flags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/types/same_as_any.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/partition_alloc_forward.h"
+#include "partition_alloc/pointers/instance_tracer.h"
+#include "partition_alloc/pointers/raw_ptr_noop_impl.h"
 
 #if PA_BUILDFLAG(IS_WIN)
+#include "partition_alloc/partition_alloc_base/win/win_handle_types.h"
 #endif
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
+#include "partition_alloc/partition_alloc_base/check.h"
 // Live implementation of MiraclePtr being built.
 #if PA_BUILDFLAG(USE_RAW_PTR_BACKUP_REF_IMPL) || \
     PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR)
@@ -38,8 +49,11 @@
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC)
 
 #if PA_BUILDFLAG(USE_RAW_PTR_BACKUP_REF_IMPL)
+#include "partition_alloc/pointers/raw_ptr_backup_ref_impl.h"
 #elif PA_BUILDFLAG(USE_RAW_PTR_ASAN_UNOWNED_IMPL)
+#include "partition_alloc/pointers/raw_ptr_asan_unowned_impl.h"
 #elif PA_BUILDFLAG(USE_RAW_PTR_HOOKABLE_IMPL)
+#include "partition_alloc/pointers/raw_ptr_hookable_impl.h"
 #endif
 
 namespace cc {
@@ -221,6 +235,7 @@ struct IsSupportedType {
 // HANDLE.  The downside of this approach is that base::Bind closing over a
 // void* pointer will not get UaF protection.
 #define PA_WINDOWS_HANDLE_TYPE(name) name##__,
+#include "partition_alloc/partition_alloc_base/win/win_handle_types_list.inc"
 #undef PA_WINDOWS_HANDLE_TYPE
 #endif
           // Performance-sensitive types identified via sampling profiler data;

@@ -10,12 +10,20 @@
 #include <cstddef>
 #include <limits>
 
+#include "partition_alloc/bucket_lookup.h"
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/page_allocator_constants.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
 
 #if PA_BUILDFLAG(IS_APPLE) && PA_BUILDFLAG(PA_ARCH_CPU_64_BITS)
 #include <mach/vm_page_size.h>
 #endif
 
 #if PA_BUILDFLAG(HAS_MEMORY_TAGGING)
+#include "partition_alloc/tagging.h"
 #endif
 
 namespace partition_alloc {

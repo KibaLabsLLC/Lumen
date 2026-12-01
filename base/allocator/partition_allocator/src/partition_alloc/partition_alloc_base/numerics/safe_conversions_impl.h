@@ -9,6 +9,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "partition_alloc/buildflags.h"
 
 namespace partition_alloc::internal::base::internal {
 

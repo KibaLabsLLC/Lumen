@@ -5,8 +5,13 @@
 #ifndef PARTITION_ALLOC_SAFETY_CHECKS_H_
 #define PARTITION_ALLOC_SAFETY_CHECKS_H_
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/memory/stack_allocated.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/scheduler_loop_quarantine_support.h"
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 
 namespace partition_alloc {

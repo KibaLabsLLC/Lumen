@@ -4,8 +4,10 @@
 
 #include "base/process/memory.h"
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
+#include "partition_alloc/shim/allocator_shim.h"
 #endif  // PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
 
 #include <windows.h>  // Must be in front of other Windows header files.

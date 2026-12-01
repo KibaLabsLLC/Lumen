@@ -14,6 +14,10 @@
 #include "base/test/scoped_feature_list.h"
 #include "content/common/features.h"
 #include "content/public/test/browser_task_environment.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/extended_api.h"
+#include "partition_alloc/partition_alloc_for_testing.h"
+#include "partition_alloc/partition_root.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

@@ -6,6 +6,7 @@
 // allocation shim has been removed, and the generic shim has become the
 // default.
 
+#include "partition_alloc/shim/winheap_stubs_win.h"
 
 #include <windows.h>
 
@@ -17,6 +18,12 @@
 #include <cstring>
 #include <limits>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/bits.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/cxx_wrapper/algorithm.h"
+#include "partition_alloc/partition_alloc_base/numerics/safe_conversions.h"
+#include "partition_alloc/partition_alloc_check.h"
 
 namespace allocator_shim {
 

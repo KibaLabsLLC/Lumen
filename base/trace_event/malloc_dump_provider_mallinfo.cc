@@ -9,6 +9,7 @@
 #include "base/trace_event/malloc_dump_provider.h"
 #include "base/trace_event/malloc_dump_provider_internal.h"
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 #include <features.h>

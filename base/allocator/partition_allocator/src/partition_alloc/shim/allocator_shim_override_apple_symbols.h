@@ -11,8 +11,12 @@
 
 #include <cstring>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
+#include "partition_alloc/shim/malloc_zone_functions_apple.h"
+#include "partition_alloc/third_party/apple_apsl/malloc.h"
 
 namespace allocator_shim {
 

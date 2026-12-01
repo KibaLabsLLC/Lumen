@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/timer/lap_timer.h"
 
+#include "partition_alloc/partition_alloc_check.h"
 
 namespace partition_alloc::internal::base {
 

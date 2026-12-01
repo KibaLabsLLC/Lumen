@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "partition_alloc/partition_alloc_base/types/strong_alias.h"
 
 namespace partition_alloc {
 

@@ -116,3 +116,51 @@ gn format $(git diff --name-only -- '*.gn' '*.gni')
 Then re-run the same command: a clean run reports no list changes, which is
 also how you confirm earlier damage is fully repaired. `gn gen` remains the
 only end-to-end check.
+
+## C++ includes (`repair_includes.py`)
+
+The same import also deleted every line of the form
+
+```cpp
+#include "partition_alloc/<path>"
+```
+
+from the C++ sources it touched, while leaving `<...>` includes and includes of
+other trees alone. Nothing fails until a translation unit that relied on one is
+compiled: `partition_alloc_base/check.cc` dies on undeclared `CheckError` and
+`PA_BUILDFLAG`, `cpu.cc` on `CPU`, and so on. The damage is invisible in the
+GN files and invisible in a grep, because only two C++ files in the whole
+tree still carry such a line.
+
+```sh
+# Report what would be restored, change nothing.
+python3 tools/gn_import_repair/repair_includes.py --check
+
+# Put the lines back and cache the upstream copies under .git/.
+python3 tools/gn_import_repair/repair_includes.py --apply
+```
+
+Candidates are the files that mention PartitionAlloc (`PA_BUILDFLAG(`,
+`PA_DCHECK`, `partition_alloc::`, ...), the files under
+`base/allocator/partition_allocator/src`, and the files that still have such an
+include. Each one is downloaded from upstream `main` (cached in
+`.git/import_repair_upstream`, `--cache` to move it) and aligned line by line;
+a run of upstream lines is restored only when **every** line in it is an
+`#include "partition_alloc/..."` line this checkout lacks. Restored lines are
+inserted at the position the alignment gives them, so they land back inside
+their `#if` blocks and between the same neighbours as upstream.
+
+Guards, so a re-run cannot add anything wrong or twice:
+
+* only `partition_alloc/` includes are ever restored (`RESTORE_PREFIXES`);
+* the named header must exist here, resolved from the root, from the including
+  file's directory, or as a path suffix anywhere in the tree (how
+  `partition_alloc/...` reaches the PA `include_dirs`);
+* headers GN generates are allowed explicitly (`GENERATED_HEADERS`); today that
+  is `partition_alloc/buildflags.h`, emitted by `pa_buildflag_header` into
+  `gen/`, which the build already puts on the include path;
+* a line already present in the file is never added again.
+
+Only include lines are written; no other line is edited, deleted, reordered or
+reformatted, so the diff is additions only. A clean `--check` afterwards means
+the class is repaired; the compiler is still the end-to-end check.

@@ -10,6 +10,7 @@
 // early, leaving `GTEST_HAS_DEATH_TEST` undefined. This makes the
 // corresponding `PA_CONFIG()` yield the wrong result.
 
+#include "partition_alloc/build_config.h"
 
 // `GTEST_HAS_DEATH_TEST` is `#define`d by Googletest headers.
 // Therefore, Googletest headers must be textually evaluated before this

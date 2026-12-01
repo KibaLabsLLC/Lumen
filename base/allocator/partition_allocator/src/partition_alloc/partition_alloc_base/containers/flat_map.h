@@ -11,6 +11,9 @@
 #include <utility>
 #include <vector>
 
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/containers/flat_tree.h"
+#include "partition_alloc/partition_alloc_base/template_util.h"
 
 namespace partition_alloc::internal::base {
 

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/posix/safe_strerror.h"
 
 #include <array>
 #include <cerrno>
@@ -9,6 +10,11 @@
 #include <cstring>
 #include <string_view>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/containers/span.h"
+#include "partition_alloc/partition_alloc_base/strings/safe_sprintf.h"
 
 namespace partition_alloc::internal::base {
 

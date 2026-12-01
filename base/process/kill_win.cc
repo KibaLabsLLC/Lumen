@@ -16,6 +16,7 @@
 #include "base/notreached.h"
 #include "base/process/memory.h"
 #include "base/process/process_iterator.h"
+#include "partition_alloc/page_allocator.h"
 
 namespace base {
 

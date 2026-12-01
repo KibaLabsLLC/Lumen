@@ -11,6 +11,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/task_observer.h"
 #include "content/common/content_export.h"
+#include "partition_alloc/buildflags.h"
 
 // `//chrome` and `//android_webview` expect `use_partition_alloc=true`,
 // but some other `//content` embedders like Edge do support both.

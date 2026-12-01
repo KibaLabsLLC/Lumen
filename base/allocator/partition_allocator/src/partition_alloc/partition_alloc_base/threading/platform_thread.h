@@ -13,8 +13,14 @@
 #include <iosfwd>
 #include <string>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread_ref.h"
+#include "partition_alloc/partition_alloc_base/time/time.h"
 
 #if PA_BUILDFLAG(IS_WIN)
+#include "partition_alloc/partition_alloc_base/win/windows_types.h"
 #elif PA_BUILDFLAG(IS_FUCHSIA)
 #include <zircon/types.h>
 #elif PA_BUILDFLAG(IS_APPLE)

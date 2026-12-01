@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // clang-format off
+#include "partition_alloc/internal/partition_root_internal.h"
 // clang-format on
 
 #include <algorithm>
@@ -10,11 +11,42 @@
 #include <cstdint>
 #include <cstring>
 
+#include "partition_alloc/bucket_lookup.h"
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/debug_data_on_stack.h"
+#include "partition_alloc/in_slot_metadata.h"
+#include "partition_alloc/oom.h"
+#include "partition_alloc/page_allocator.h"
+#include "partition_alloc/partition_address_space.h"
+#include "partition_alloc/partition_alloc-inl.h"
+#include "partition_alloc/partition_alloc_base/bits.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/containers/span.h"
+#include "partition_alloc/partition_alloc_base/thread_annotations.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
+#include "partition_alloc/partition_bucket.h"
+#include "partition_alloc/partition_cookie.h"
+#include "partition_alloc/partition_lock.h"
+#include "partition_alloc/partition_oom.h"
+#include "partition_alloc/partition_page.h"
+#include "partition_alloc/reservation_offset_table.h"
+#include "partition_alloc/slot_address_and_size.h"
+#include "partition_alloc/slot_start.h"
+#include "partition_alloc/spinning_mutex.h"
+#include "partition_alloc/tagging.h"
+#include "partition_alloc/thread_isolation/thread_isolation.h"
 
 #if PA_BUILDFLAG(IS_MAC)
+#include "partition_alloc/partition_alloc_base/mac/mac_util.h"
 #endif
 
 #if !PA_BUILDFLAG(HAS_64_BIT_POINTERS)
+#include "partition_alloc/address_pool_manager_bitmap.h"
 #endif
 
 #if PA_BUILDFLAG(IS_WIN)
@@ -2160,6 +2192,7 @@ PA_NOINLINE void PartitionRoot::AlignedFree(void* object) {
 
 #define DEFINE_PARTITION_ROOT_EXPORT_TEMPLATE 1
 #undef PARTITION_ALLOC_INTERNAL_PARTITION_ROOT_EXPORTS_H_
+#include "partition_alloc/internal/partition_root_exports.h"
 
 // TODO(crbug.com/40940915) Stop ignoring the -Winvalid-offsetof warning.
 #if defined(__clang__) || defined(__GNUC__)

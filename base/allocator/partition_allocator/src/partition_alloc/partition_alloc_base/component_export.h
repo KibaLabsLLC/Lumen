@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_PARTITION_ALLOC_BASE_COMPONENT_EXPORT_H_
 #define PARTITION_ALLOC_PARTITION_ALLOC_BASE_COMPONENT_EXPORT_H_
 
+#include "partition_alloc/buildflags.h"
 
 // Used to annotate symbols which are exported by the component named
 // |component|. Note that this only does the right thing if the corresponding

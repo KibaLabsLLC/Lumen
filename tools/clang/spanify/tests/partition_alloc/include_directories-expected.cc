@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <utility>
 
+#include "partition_alloc/partition_alloc_base/containers/span.h"
+#include "partition_alloc/partition_alloc_base/numerics/safe_conversions.h"
 
 void requires_span_h() {
   int buf[10];

@@ -23,6 +23,7 @@
 //                 └── (another_ns) [ns]
 //                     └── level_3_1()   <- 'span'
 
+#include "partition_alloc/partition_alloc_base/containers/span.h"
 
 void level_0() {
   // This function doesn't share any namespace with target.

@@ -7,6 +7,8 @@
 
 #include <cstddef>
 
+#include "partition_alloc/partition_alloc_base/types/strong_alias.h"
+#include "partition_alloc/partition_alloc_check.h"
 
 namespace allocator_shim {
 

@@ -7,6 +7,8 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/memory_reclaimer.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace blink {

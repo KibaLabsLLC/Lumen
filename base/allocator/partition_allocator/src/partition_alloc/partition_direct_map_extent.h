@@ -5,6 +5,10 @@
 #ifndef PARTITION_ALLOC_PARTITION_DIRECT_MAP_EXTENT_H_
 #define PARTITION_ALLOC_PARTITION_DIRECT_MAP_EXTENT_H_
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_bucket.h"
+#include "partition_alloc/partition_page.h"
 
 namespace partition_alloc::internal {
 

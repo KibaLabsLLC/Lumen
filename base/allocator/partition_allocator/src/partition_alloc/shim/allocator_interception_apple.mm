@@ -16,7 +16,9 @@
 // only reason to intercept these calls is to re-label OOM crashes with slightly
 // more details.
 
+#include "partition_alloc/shim/allocator_interception_apple.h"
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM)
 #include <CoreFoundation/CoreFoundation.h>
@@ -30,9 +32,19 @@
 #include <cstddef>
 #include <new>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/oom.h"
+#include "partition_alloc/partition_alloc_base/apple/mach_logging.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/logging.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/shim/malloc_zone_functions_apple.h"
+#include "partition_alloc/third_party/apple_apsl/CFBase.h"
 
 #if PA_BUILDFLAG(IS_IOS)
+#include "partition_alloc/partition_alloc_base/ios/ios_util.h"
 #else
+#include "partition_alloc/partition_alloc_base/mac/mac_util.h"
 #endif
 
 // The patching of Objective-C runtime bits must be done without any

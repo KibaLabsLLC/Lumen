@@ -37,6 +37,7 @@
 #include "base/numerics/integral_constant_like.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/types/to_address.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(CHECKED_SPAN)
 // nogncheck: The only function used from this header
