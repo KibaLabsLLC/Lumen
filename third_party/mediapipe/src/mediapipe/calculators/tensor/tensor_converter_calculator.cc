@@ -24,6 +24,7 @@
 #include "absl/status/statusor.h"       // from @com_google_absl
 #include "absl/strings/str_format.h"    // from @com_google_absl
 #include "absl/types/optional.h"        // from @com_google_absl
+#include "mediapipe/calculators/tensor/tensor_converter_calculator.pb.h"
 #include "mediapipe/calculators/tensor/tensor_converter_cpu.h"
 #include "mediapipe/calculators/tensor/tensor_converter_gpu.h"
 #include "mediapipe/framework/calculator_framework.h"
@@ -34,6 +35,7 @@
 #include "mediapipe/framework/memory_manager_service.h"
 #include "mediapipe/framework/port.h"
 #include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gpu_origin.pb.h"
 #include "mediapipe/gpu/gpu_origin_utils.h"
 
 #if !MEDIAPIPE_DISABLE_GPU

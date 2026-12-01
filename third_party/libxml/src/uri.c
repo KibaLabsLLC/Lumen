@@ -18,6 +18,8 @@
 #include <libxml/uri.h>
 #include <libxml/xmlerror.h>
 
+#include "private/error.h"
+#include "private/memory.h"
 
 /**
  * The definition of the URI regexp in the above RFC has no size limit
@@ -1637,6 +1639,7 @@ xmlURIEscapeStr(const xmlChar *str, const xmlChar *list) {
     const xmlChar *in;
     int len, out;
 
+
     if (str == NULL)
 	return(NULL);
     if (str[0] == 0)
@@ -1693,6 +1696,9 @@ xmlURIEscapeStr(const xmlChar *str, const xmlChar *list) {
     }
     ret[out] = 0;
     return(ret);
+
+
+
 }
 
 /**

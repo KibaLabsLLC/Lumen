@@ -9,6 +9,7 @@
 #ifndef ENVOY_CONFIG_ROUTE_V3_ROUTE_COMPONENTS_PROTO_UPB_H__UPB_H_
 #define ENVOY_CONFIG_ROUTE_V3_ROUTE_COMPONENTS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/config/route/v3/route_components.upb_minitable.h"
 
@@ -33,6 +34,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -10733,5 +10735,6 @@ UPB_INLINE void envoy_config_route_v3_FilterConfig_set_disabled(envoy_config_rou
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_ROUTE_V3_ROUTE_COMPONENTS_PROTO_UPB_H__UPB_H_ */

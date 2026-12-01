@@ -2,6 +2,7 @@
 
 #include <optional>
 
+#include "litert/cc/litert_api_types.h"  // from @litert
 
 #if MEDIAPIPE_METAL_ENABLED
 #import <Metal/Metal.h>
@@ -31,6 +32,24 @@
 #include "absl/strings/str_join.h"                 // from @com_google_absl
 #include "absl/strings/string_view.h"              // from @com_google_absl
 #include "absl/types/span.h"                       // from @com_google_absl
+#include "litert/cc/litert_buffer_ref.h"           // from @litert
+#include "litert/cc/litert_common.h"               // from @litert
+#include "litert/cc/litert_compiled_model.h"       // from @litert
+#include "litert/cc/litert_environment.h"          // from @litert
+#include "litert/cc/litert_environment_options.h"  // from @litert
+#include "litert/cc/litert_layout.h"               // from @litert
+#include "litert/cc/litert_macros.h"               // from @litert
+#include "litert/cc/litert_model_types.h"          // from @litert
+#include "litert/cc/litert_options.h"              // from @litert
+#include "litert/cc/litert_ranked_tensor_type.h"   // from @litert
+#include "litert/cc/litert_tensor_buffer.h"        // from @litert
+#include "litert/cc/litert_tensor_buffer_requirements.h"     // from @litert
+#include "litert/cc/litert_tensor_buffer_types.h"            // from @litert
+#include "litert/cc/options/litert_cpu_options.h"            // from @litert
+#include "litert/cc/options/litert_google_tensor_options.h"  // from @litert
+#include "litert/cc/options/litert_gpu_options.h"            // from @litert
+#include "litert/cc/options/litert_qualcomm_options.h"       // from @litert
+#include "mediapipe/calculators/tensor/inference_calculator.pb.h"
 #include "mediapipe/calculators/tensor/inference_calculator_utils.h"
 #include "mediapipe/calculators/tensor/inference_feedback_manager_litert.h"
 #include "mediapipe/calculators/tensor/inference_io_mapper.h"
@@ -49,6 +68,7 @@
 
 #if MEDIAPIPE_METAL_ENABLED
 #include "mediapipe/framework/formats/tensor_mtl_buffer_view.h"
+#include "tensorflow/lite/delegates/gpu/metal/metal_device.h"  // from @litert
 #endif                                                // MEDIAPIPE_METAL_ENABLED
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_31
 #include "mediapipe/gpu/gl_context.h"

@@ -29,6 +29,7 @@
 #include <vector>
 
 #include "audio/dsp/types.h"
+#include "glog/logging.h"
 
 #include "audio/dsp/porting.h"  // auto-added.
 

@@ -26,6 +26,11 @@
 #include <string_view>
 #include <vector>
 
+#include "base/array_ref.h"
+#include "base/globals.h"
+#include "base/macros.h"
+#include "base/mman.h"  // For the PROT_* and MAP_* constants.
+#include "base/value_object.h"
 #include "dex_file_structs.h"
 #include "dex_file_types.h"
 #include "modifiers.h"
@@ -342,6 +347,7 @@ class DexFile {
   const char* GetStringDataAndUtf16Length(const dex::StringId& string_id,
                                           uint32_t* utf16_length) const;
 
+
   const char* GetStringData(const dex::StringId& string_id) const;
 
   // Index version of GetStringDataAndUtf16Length.
@@ -390,6 +396,7 @@ class DexFile {
   // Returns the type descriptor string of a type id.
   const char* GetTypeDescriptor(const dex::TypeId& type_id) const;
   std::string_view GetTypeDescriptorView(const dex::TypeId& type_id) const;
+
 
   // Looks up a type for the given string index
   const dex::TypeId* FindTypeId(dex::StringIndex string_idx) const;
@@ -814,6 +821,7 @@ class DexFile {
 
   template <typename T>
   const T* DataPointer(size_t offset) const {
+
     DCHECK_LT(offset, DataSize()) << "Offset past end of data section";
     return (offset != 0u) ? reinterpret_cast<const T*>(DataBegin() + offset) : nullptr;
   }
@@ -891,6 +899,12 @@ class DexFile {
 
   static inline bool StringEquals(const DexFile* df1, dex::StringIndex sidx1,
                                   const DexFile* df2, dex::StringIndex sidx2);
+
+
+
+
+
+
 
  protected:
   // First Dex format version supporting default methods.

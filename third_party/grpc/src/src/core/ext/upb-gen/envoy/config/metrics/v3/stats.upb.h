@@ -9,6 +9,7 @@
 #ifndef ENVOY_CONFIG_METRICS_V3_STATS_PROTO_UPB_H__UPB_H_
 #define ENVOY_CONFIG_METRICS_V3_STATS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/config/metrics/v3/stats.upb_minitable.h"
 
@@ -21,6 +22,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -1024,5 +1026,6 @@ UPB_INLINE void envoy_config_metrics_v3_HystrixSink_set_num_buckets(envoy_config
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_METRICS_V3_STATS_PROTO_UPB_H__UPB_H_ */

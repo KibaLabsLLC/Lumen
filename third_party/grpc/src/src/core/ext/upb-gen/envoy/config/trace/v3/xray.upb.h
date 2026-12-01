@@ -9,6 +9,7 @@
 #ifndef ENVOY_CONFIG_TRACE_V3_XRAY_PROTO_UPB_H__UPB_H_
 #define ENVOY_CONFIG_TRACE_V3_XRAY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/config/trace/v3/xray.upb_minitable.h"
 
@@ -21,6 +22,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -266,5 +268,6 @@ UPB_INLINE struct google_protobuf_Struct* envoy_config_trace_v3_XRayConfig_Segme
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_TRACE_V3_XRAY_PROTO_UPB_H__UPB_H_ */

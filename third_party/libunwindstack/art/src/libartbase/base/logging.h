@@ -20,6 +20,8 @@
 #include <sstream>
 #include <variant>
 
+#include "android-base/file.h"
+#include "android-base/logging.h"
 #include "macros.h"
 
 namespace art {
@@ -147,6 +149,21 @@ class VlogMessage {
                      _LOG_TAG_INTERNAL,        \
                      -1)                       \
       .stream()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Check whether an implication holds between x and y, LOG(FATAL) if not. The value
 // of the expressions x and y is evaluated once. Extra logging can be appended

@@ -9,6 +9,7 @@
 #ifndef ENVOY_ADMIN_V3_SERVER_INFO_PROTO_UPB_H__UPB_H_
 #define ENVOY_ADMIN_V3_SERVER_INFO_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/admin/v3/server_info.upb_minitable.h"
 
@@ -18,6 +19,7 @@
 #include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -1023,5 +1025,6 @@ UPB_INLINE void envoy_admin_v3_CommandLineOptions_set_skip_deprecated_logs(envoy
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ADMIN_V3_SERVER_INFO_PROTO_UPB_H__UPB_H_ */

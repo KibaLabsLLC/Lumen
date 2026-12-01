@@ -20,6 +20,8 @@
 #include <stddef.h>  // for size_t
 #include <unistd.h>  // for TEMP_FAILURE_RETRY
 
+#include "android-base/macros.h"
+#include "android-base/thread_annotations.h"
 
 // Declare a friend relationship in a class with a test. Used rather that FRIEND_TEST to avoid
 // globally importing gtest/gtest.h into the main ART header files.
@@ -115,6 +117,7 @@ template<typename T> ART_FRIEND_TEST(test_set_name, individual_test)
 #else
 #define HIDDEN
 #define EXPORT
+
 #endif
 
 // Some global variables shouldn't be visible outside libraries declaring them.

@@ -33,6 +33,8 @@
 
 
 #include "allocator.h"
+#include "android-base/stringprintf.h"
+#include "android-base/unique_fd.h"
 #include "bit_utils.h"
 #include "globals.h"
 #include "logging.h"  // For VLOG_IS_ON.
@@ -267,12 +269,15 @@ void* MemMap::TryMemMapLow4GB(void* ptr,
 }
 #endif
 
+
+
 void MemMap::SetDebugName(void* map_ptr, const char* name, size_t size) {
   // Debug naming is only used for Android target builds. For Linux targets,
   // we'll still call prctl but it wont do anything till we upstream the prctl.
   if (kIsTargetFuchsia || !kIsTargetBuild) {
     return;
   }
+
 
   // lock as std::map is not thread-safe
   std::lock_guard<std::mutex> mu(*mem_maps_lock_);

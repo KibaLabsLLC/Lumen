@@ -7,12 +7,14 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "validate/validate.upb_minitable.h"
 #include "google/protobuf/descriptor.upb_minitable.h"
 #include "google/protobuf/duration.upb_minitable.h"
 #include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal validate_FieldRules__submsgs[22] = {
@@ -891,4 +893,5 @@ const upb_MiniTableFile validate_validate_proto_upb_file_layout = {
   4,
 };
 
+#include "upb/port/undef.inc"
 

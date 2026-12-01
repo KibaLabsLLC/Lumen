@@ -9,6 +9,7 @@
 #ifndef ENVOY_ADMIN_V3_CERTS_PROTO_UPB_H__UPB_H_
 #define ENVOY_ADMIN_V3_CERTS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/admin/v3/certs.upb_minitable.h"
 
@@ -17,6 +18,7 @@
 #include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -762,5 +764,6 @@ UPB_INLINE void envoy_admin_v3_SubjectAlternateName_set_ip_address(envoy_admin_v
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ADMIN_V3_CERTS_PROTO_UPB_H__UPB_H_ */

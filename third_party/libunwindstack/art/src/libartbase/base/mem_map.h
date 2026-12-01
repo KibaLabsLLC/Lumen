@@ -24,9 +24,11 @@
 #include <mutex>
 #include <string>
 
+#include "android-base/thread_annotations.h"
 #include "bit_utils.h"
 #include "globals.h"
 #include "macros.h"
+
 
 namespace art {
 
@@ -209,6 +211,7 @@ class MemMap {
                             /*low_4gb=*/ low_4gb,
                             filename,
                             /*reuse=*/ false,
+
                             /*reservation=*/ nullptr,
                             error_msg);
   }
@@ -409,6 +412,7 @@ class MemMap {
                                const char* name,
                                const MemMap& reservation,
                                /*out*/std::string* error_msg);
+
 
   std::string name_;
   uint8_t* begin_ = nullptr;    // Start of data. May be changed by AlignBy.

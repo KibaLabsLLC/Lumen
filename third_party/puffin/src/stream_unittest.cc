@@ -6,6 +6,12 @@
 
 #include "base/rand_util.h"
 
+#include "puffin/file_stream.h"
+#include "puffin/memory_stream.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/puffin_stream.h"
+#include "puffin/src/unittest_common.h"
 
 using std::string;
 using std::vector;

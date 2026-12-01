@@ -49,6 +49,7 @@
 #include <functional>
 #include <limits>
 
+#include "glog/logging.h"
 #include "absl/types/span.h"
 #include "third_party/eigen3/Eigen/Core"
 

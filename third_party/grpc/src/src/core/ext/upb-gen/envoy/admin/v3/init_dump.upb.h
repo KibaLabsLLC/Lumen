@@ -9,12 +9,14 @@
 #ifndef ENVOY_ADMIN_V3_INIT_DUMP_PROTO_UPB_H__UPB_H_
 #define ENVOY_ADMIN_V3_INIT_DUMP_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/admin/v3/init_dump.upb_minitable.h"
 
 #include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -248,5 +250,6 @@ UPB_INLINE bool envoy_admin_v3_UnreadyTargetsDumps_UnreadyTargetsDump_add_target
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ADMIN_V3_INIT_DUMP_PROTO_UPB_H__UPB_H_ */

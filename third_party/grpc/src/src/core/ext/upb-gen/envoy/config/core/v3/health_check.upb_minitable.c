@@ -7,6 +7,7 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "envoy/config/core/v3/health_check.upb_minitable.h"
 #include "envoy/config/core/v3/base.upb_minitable.h"
 #include "envoy/config/core/v3/event_service_config.upb_minitable.h"
@@ -25,6 +26,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField envoy_config_core_v3_HealthStatusSet__fields[1] = {
@@ -351,4 +353,5 @@ const upb_MiniTableFile envoy_config_core_v3_health_check_proto_upb_file_layout 
   0,
 };
 
+#include "upb/port/undef.inc"
 

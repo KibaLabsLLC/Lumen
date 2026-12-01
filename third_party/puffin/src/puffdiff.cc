@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/src/include/puffin/puffdiff.h"
 
 #include <inttypes.h>
 #include <string>
@@ -12,7 +13,21 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "base/numerics/byte_conversions.h"
+#include "zucchini/buffer_view.h"
+#include "zucchini/patch_writer.h"
+#include "zucchini/zucchini.h"
 
+#include "puffin/file_stream.h"
+#include "puffin/memory_stream.h"
+#include "puffin/src/include/puffin/brotli_util.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/include/puffin/puffpatch.h"
+#include "puffin/src/include/puffin/stream.h"
+#include "puffin/src/include/puffin/utils.h"
+#include "puffin/src/logging.h"
+#include "puffin/src/puffin.pb.h"
+#include "puffin/src/puffin_stream.h"
 
 using std::string;
 using std::vector;
@@ -87,6 +102,11 @@ bool CreatePatch(const Buffer& raw_patch,
   return true;
 }
 
+
+
+
+
+
 }  // namespace
 
 bool PuffDiff(UniqueStreamPtr src,
@@ -155,6 +175,8 @@ bool PuffDiff(UniqueStreamPtr src,
   } else {
     return false;
   }
+
+
 
   return true;
 }

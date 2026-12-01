@@ -9,6 +9,7 @@
 #ifndef XDS_TYPE_MATCHER_V3_MATCHER_PROTO_UPB_H__UPB_H_
 #define XDS_TYPE_MATCHER_V3_MATCHER_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "xds/type/matcher/v3/matcher.upb_minitable.h"
 
@@ -18,6 +19,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -1198,5 +1200,6 @@ UPB_INLINE void xds_type_matcher_v3_Matcher_MatcherTree_MatchMap_MapEntry_set_va
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_TYPE_MATCHER_V3_MATCHER_PROTO_UPB_H__UPB_H_ */

@@ -7,6 +7,18 @@
 #include <vector>
 
 
+#include "puffin/memory_stream.h"
+#include "puffin/src/bit_reader.h"
+#include "puffin/src/bit_writer.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/include/puffin/utils.h"
+#include "puffin/src/logging.h"
+#include "puffin/src/puff_reader.h"
+#include "puffin/src/puff_writer.h"
+#include "puffin/src/puffin_stream.h"
+#include "puffin/src/unittest_common.h"
 
 using std::string;
 using std::vector;

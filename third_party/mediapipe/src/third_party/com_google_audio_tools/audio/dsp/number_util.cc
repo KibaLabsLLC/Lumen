@@ -22,6 +22,7 @@
 #include <iomanip>
 #include <limits>
 
+#include "glog/logging.h"
 #include "audio/dsp/portable/number_util.h"
 
 namespace audio_dsp {

@@ -29,6 +29,7 @@
 #include "absl/status/statusor.h"          // from @com_google_absl
 #include "absl/strings/string_view.h"      // from @com_google_absl
 #include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "mediapipe/calculators/tensor/inference_calculator.pb.h"
 #include "mediapipe/calculators/tensor/inference_feedback_manager_litert.h"
 #include "mediapipe/calculators/tensor/inference_io_mapper.h"
 #include "mediapipe/calculators/tensor/inference_runner.h"
@@ -42,6 +43,14 @@
 #include "mediapipe/framework/formats/shared_fd.h"
 #include "mediapipe/framework/formats/unique_fd.h"
 #endif                                             // MEDIAPIPE_TENSOR_USE_AHWB
+#include "litert/cc/litert_compiled_model.h"       // from @litert
+#include "litert/cc/litert_environment.h"          // from @litert
+#include "litert/cc/litert_layout.h"               // from @litert
+#include "litert/cc/litert_model_types.h"          // from @litert
+#include "litert/cc/litert_options.h"              // from @litert
+#include "litert/cc/litert_ranked_tensor_type.h"   // from @litert
+#include "litert/cc/litert_tensor_buffer.h"        // from @litert
+#include "litert/cc/litert_tensor_buffer_types.h"  // from @litert
 #include "mediapipe/framework/memory_manager.h"
 #include "mediapipe/framework/port/port.h"
 #include "mediapipe/util/tflite/tflite_model_loader.h"

@@ -21,6 +21,7 @@
 
 #include <android-base/logging.h>
 
+#include "base/macros.h"
 #include "dex_instruction.h"
 
 namespace art {

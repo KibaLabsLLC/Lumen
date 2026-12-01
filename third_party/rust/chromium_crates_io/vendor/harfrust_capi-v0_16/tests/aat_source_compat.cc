@@ -1,5 +1,6 @@
 // Blink stores AAT feature types in an unsigned vector and compares them with
 // these constants in a template. Integer macros must retain unsigned types.
+#include "hr-hb-aat.h"
 #include <type_traits>
 
 static_assert(std::is_same<decltype(HB_AAT_LAYOUT_FEATURE_TYPE_LETTER_CASE),

@@ -7,10 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "src/proto/grpc/lookup/v1/rls_config.upb_minitable.h"
 #include "google/protobuf/duration.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField grpc_lookup_v1_NameMatcher__fields[3] = {
@@ -271,4 +273,5 @@ const upb_MiniTableFile src_proto_grpc_lookup_v1_rls_config_proto_upb_file_layou
   0,
 };
 
+#include "upb/port/undef.inc"
 

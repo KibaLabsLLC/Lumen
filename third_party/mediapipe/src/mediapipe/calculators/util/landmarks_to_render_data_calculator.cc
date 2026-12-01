@@ -16,8 +16,14 @@
 #include "absl/memory/memory.h"     // from @com_google_absl
 #include "absl/strings/str_cat.h"   // from @com_google_absl
 #include "absl/strings/str_join.h"  // from @com_google_absl
+#include "mediapipe/calculators/util/landmarks_to_render_data_calculator.pb.h"
 #include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/calculator_options.pb.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/location_data.pb.h"
 #include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/util/color.pb.h"
+#include "mediapipe/util/render_data.pb.h"
 namespace mediapipe {
 
 namespace {

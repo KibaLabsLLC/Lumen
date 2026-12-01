@@ -19,6 +19,8 @@
 #include <cstring>
 #include <memory>
 
+#include "base/bit_utils.h"
+#include "base/leb128.h"
 #include "dex/dex_file-inl.h"
 #include "dex/utf-inl.h"
 

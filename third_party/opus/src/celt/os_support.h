@@ -34,6 +34,8 @@
 #ifdef CUSTOM_SUPPORT
 #endif
 
+#include "opus_types.h"
+#include "opus_defines.h"
 
 #include <string.h>
 #include <stdlib.h>

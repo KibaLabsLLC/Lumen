@@ -1,6 +1,8 @@
 // Exercise the HarfBuzz C++ ownership helpers against the actual C ABI.
 #ifdef HR_TEST_SUBSET_FIRST
+#include "hr-hb-subset.h"
 #endif
+#include "hr-hb-cplusplus.hh"
 #ifdef HR_TEST_SUBSET_LAST
 #endif
 // Repeated includes must not redefine the subset vtables.

@@ -3,6 +3,9 @@
 // found in the LICENSE file.
 
 
+#include "puffin/src/puff_reader.h"
+#include "puffin/src/puff_writer.h"
+#include "puffin/src/unittest_common.h"
 
 namespace puffin {
 

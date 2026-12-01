@@ -7,6 +7,7 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "envoy/extensions/filters/network/http_connection_manager/v3/http_connection_manager.upb_minitable.h"
 #include "envoy/config/accesslog/v3/accesslog.upb_minitable.h"
 #include "envoy/config/core/v3/address.upb_minitable.h"
@@ -32,6 +33,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_extensions_filters_network_http_connection_manager_v3_HttpConnectionManager__submsgs[35] = {
@@ -748,4 +750,5 @@ const upb_MiniTableFile envoy_extensions_filters_network_http_connection_manager
   0,
 };
 
+#include "upb/port/undef.inc"
 

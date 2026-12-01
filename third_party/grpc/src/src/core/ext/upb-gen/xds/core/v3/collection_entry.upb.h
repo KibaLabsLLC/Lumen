@@ -9,6 +9,7 @@
 #ifndef XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_H_
 #define XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "xds/core/v3/collection_entry.upb_minitable.h"
 
@@ -18,6 +19,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -242,5 +244,6 @@ UPB_INLINE struct google_protobuf_Any* xds_core_v3_CollectionEntry_InlineEntry_m
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_H_ */

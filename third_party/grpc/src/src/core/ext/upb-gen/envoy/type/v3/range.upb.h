@@ -9,6 +9,7 @@
 #ifndef ENVOY_TYPE_V3_RANGE_PROTO_UPB_H__UPB_H_
 #define ENVOY_TYPE_V3_RANGE_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/type/v3/range.upb_minitable.h"
 
@@ -16,6 +17,7 @@
 #include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -241,5 +243,6 @@ UPB_INLINE void envoy_type_v3_DoubleRange_set_end(envoy_type_v3_DoubleRange *msg
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_TYPE_V3_RANGE_PROTO_UPB_H__UPB_H_ */

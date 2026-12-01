@@ -22,6 +22,12 @@
 #include <limits>
 #include <memory>
 
+#include "android-base/logging.h"
+#include "android-base/macros.h"
+#include "android-base/stringprintf.h"
+#include "base/hash_map.h"
+#include "base/leb128.h"
+#include "base/safe_map.h"
 
 #include "class_accessor-inl.h"
 #include "code_item_accessors-inl.h"
@@ -285,6 +291,7 @@ class DexFileVerifier {
   bool CheckStaticFieldTypes(const dex::ClassDef& class_def);
 
   bool CheckPadding(uint32_t aligned_offset, DexFile::MapItemType type);
+
   bool CheckEncodedValue();
   bool CheckEncodedArray();
   bool CheckEncodedAnnotation();
@@ -448,6 +455,7 @@ class DexFileVerifier {
 
   // Class definition indexes, valid only if corresponding `defined_classes_[.]` is true.
   std::vector<uint16_t> defined_class_indexes_;
+
 };
 
 template <typename ExtraCheckFn>
@@ -647,12 +655,15 @@ bool DexFileVerifier::CheckHeader() {
 
   if (dex_version_ >= 41) {
     auto headerV41 = reinterpret_cast<const DexFile::HeaderV41*>(header_);
+
     if (headerV41->container_size_ <= headerV41->header_offset_) {
       ErrorStringPrintf("Dex container is too small: size=%ud header_offset=%ud",
                         headerV41->container_size_,
                         headerV41->header_offset_);
       return false;
     }
+
+
     uint32_t remainder = headerV41->container_size_ - headerV41->header_offset_;
     if (headerV41->file_size_ > remainder) {
       ErrorStringPrintf(
@@ -757,6 +768,9 @@ bool DexFileVerifier::CheckMap() {
                           static_cast<size_t>(item_type));
         return false;
       }
+
+
+
       data_items_left -= icount;
       data_item_count += icount;
     }
@@ -1451,6 +1465,7 @@ bool DexFileVerifier::CheckIntraClassDataItemFields(size_t count) {
   // We cannot use ClassAccessor::Field yet as it could read beyond the end of the data section.
   const uint8_t* ptr = ptr_;
 
+
   uint32_t prev_index = 0;
   for (size_t i = 0; i != count; ++i) {
     uint32_t field_idx_diff, access_flags;
@@ -1472,6 +1487,7 @@ bool DexFileVerifier::CheckIntraClassDataItemFields(size_t count) {
     if (UNLIKELY(is_static != kStatic)) {
       ErrorStringPrintf("Static/instance field not in expected list");
       return false;
+
     }
 
     prev_index = curr_index;
@@ -1613,6 +1629,7 @@ bool DexFileVerifier::CheckIntraCodeItem() {
   uint32_t insns_size = accessor.InsnsSizeInCodeUnits();
   if (!CheckListSize(insns, insns_size, sizeof(uint16_t), "insns size")) {
     return false;
+
   }
 
   // Grab the end of the insns if there are no try_items.
@@ -1699,6 +1716,7 @@ bool DexFileVerifier::CheckIntraStringDataItem() {
   DECODE_UNSIGNED_CHECKED_FROM(ptr_, size);
   const uint8_t* file_end = EndOfFile();
 
+
   for (uint32_t i = 0; i < size; i++) {
     CHECK_LT(i, size);  // b/15014252 Prevents hitting the impossible case below
     if (UNLIKELY(ptr_ >= file_end)) {
@@ -1739,6 +1757,7 @@ bool DexFileVerifier::CheckIntraStringDataItem() {
       case 0x0c:
       case 0x0d: {
         // Bit pattern 110x has an additional byte.
+
         uint8_t byte2 = *(ptr_++);
         if (UNLIKELY((byte2 & 0xc0) != 0x80)) {
           ErrorStringPrintf("Illegal continuation byte %x in string data", byte2);
@@ -1753,6 +1772,7 @@ bool DexFileVerifier::CheckIntraStringDataItem() {
       }
       case 0x0e: {
         // Bit pattern 1110 has 2 additional bytes.
+
         uint8_t byte2 = *(ptr_++);
         if (UNLIKELY((byte2 & 0xc0) != 0x80)) {
           ErrorStringPrintf("Illegal continuation byte %x in string data", byte2);
@@ -1772,6 +1792,7 @@ bool DexFileVerifier::CheckIntraStringDataItem() {
       }
     }
   }
+
 
   if (UNLIKELY(*(ptr_++) != '\0')) {
     ErrorStringPrintf("String longer than indicated size %x", size);
@@ -3175,6 +3196,7 @@ bool DexFileVerifier::CheckInterAnnotationsDirectoryItem() {
   ptr_ = reinterpret_cast<const uint8_t*>(parameter_item);
   return true;
 }
+
 
 bool DexFileVerifier::CheckInterSectionIterate(size_t offset,
                                                uint32_t count,

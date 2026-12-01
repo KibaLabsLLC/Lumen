@@ -25,6 +25,8 @@
 #include <string_view>
 #include <vector>
 
+#include "base/os.h"
+#include "base/unix_file/fd_file.h"
 #include "dex_file.h"
 
 namespace art {
@@ -137,6 +139,7 @@ class DexFileLoader {
   // canonical_dex_location:
   //     the dex_location where its file name part has been made canonical.
   static std::string GetDexCanonicalLocation(const char* dex_location);
+
 
   // For normal dex files, location and base location coincide. If a dex file is part of a multidex
   // archive, the base location is the name of the originating jar/apk, stripped of any internal
@@ -322,6 +325,7 @@ class DexFileLoader {
   const File* file_ = nullptr;
   std::optional<File> owned_file_;  // May be used as backing storage for 'file_'.
   std::shared_ptr<DexFileContainer> root_container_;
+
   const std::string location_;
 };
 

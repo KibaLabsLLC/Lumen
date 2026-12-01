@@ -20,6 +20,8 @@
 
 #include <android-base/logging.h>
 
+#include "base/globals.h"
+#include "base/macros.h"
 #include "dex_instruction_list.h"
 
 using uint4_t = uint8_t;

@@ -13,6 +13,7 @@
 #include "base/component_export.h"
 #include "base/types/expected.h"
 #include "third_party/abseil-cpp/absl/status/status.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace liburlpattern {
 

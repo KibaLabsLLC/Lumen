@@ -22,6 +22,7 @@
 #include <type_traits>
 
 #include "audio/dsp/types.h"
+#include "glog/logging.h"
 #include "third_party/eigen3/Eigen/Core"
 
 #include "audio/dsp/porting.h"  // auto-added.

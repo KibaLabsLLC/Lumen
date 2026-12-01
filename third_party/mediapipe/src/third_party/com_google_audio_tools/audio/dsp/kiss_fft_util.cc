@@ -24,6 +24,7 @@
 
 #include "audio/dsp/signal_vector_util.h"
 
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

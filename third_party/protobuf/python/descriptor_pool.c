@@ -7,6 +7,7 @@
 
 #include "python/descriptor_pool.h"
 
+#include "google/protobuf/descriptor.upbdefs.h"
 #include "python/convert.h"
 #include "python/descriptor.h"
 #include "python/message.h"

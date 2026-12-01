@@ -18,7 +18,10 @@
 
 #include <algorithm>
 
+#include "android-base/stringprintf.h"
+#include "android-base/strings.h"
 
+#include "base/macros.h"
 #include "dex/utf-inl.h"
 
 namespace art {

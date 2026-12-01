@@ -33,6 +33,7 @@
 #include "mediapipe/calculators/image/affine_transformation_runner_opencv.h"
 #endif                                  // !MEDIAPIPE_DISABLE_OPENCV
 #include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/calculators/image/warp_affine_calculator.pb.h"
 #include "mediapipe/framework/calculator_framework.h"
 #include "mediapipe/framework/formats/image.h"
 #include "mediapipe/framework/formats/image_frame.h"

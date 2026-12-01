@@ -9,6 +9,7 @@
 #ifndef VALIDATE_VALIDATE_PROTO_UPB_H__UPB_H_
 #define VALIDATE_VALIDATE_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "validate/validate.upb_minitable.h"
 
@@ -17,6 +18,7 @@
 #include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -6754,5 +6756,6 @@ UPB_INLINE struct validate_FieldRules* validate_mutable_rules(struct google_prot
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* VALIDATE_VALIDATE_PROTO_UPB_H__UPB_H_ */

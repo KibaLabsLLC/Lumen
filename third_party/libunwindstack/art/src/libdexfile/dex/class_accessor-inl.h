@@ -19,6 +19,9 @@
 
 #include "class_accessor.h"
 
+#include "base/hiddenapi_flags.h"
+#include "base/leb128.h"
+#include "base/utils.h"
 #include "class_iterator.h"
 #include "code_item_accessors-inl.h"
 #include "dex_file.h"

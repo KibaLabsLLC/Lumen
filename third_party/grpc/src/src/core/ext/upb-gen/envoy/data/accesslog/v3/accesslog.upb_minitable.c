@@ -7,6 +7,7 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "envoy/data/accesslog/v3/accesslog.upb_minitable.h"
 #include "envoy/config/core/v3/address.upb_minitable.h"
 #include "envoy/config/core/v3/base.upb_minitable.h"
@@ -20,6 +21,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_data_accesslog_v3_TCPAccessLogEntry__submsgs[2] = {
@@ -605,4 +607,5 @@ const upb_MiniTableFile envoy_data_accesslog_v3_accesslog_proto_upb_file_layout 
   0,
 };
 
+#include "upb/port/undef.inc"
 

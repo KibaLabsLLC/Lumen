@@ -33,6 +33,7 @@
 
 #include <math.h>
 
+#include "glog/logging.h"
 
 #include "audio/dsp/porting.h"  // auto-added.
 

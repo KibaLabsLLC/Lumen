@@ -19,6 +19,10 @@
 
 #include "dex_file.h"
 
+#include "base/casts.h"
+#include "base/iteration_range.h"
+#include "base/leb128.h"
+#include "base/utils.h"
 #include "class_iterator.h"
 #include "compact_dex_file.h"
 #include "dex_instruction_iterator.h"
@@ -50,6 +54,8 @@ inline const char* DexFile::GetStringDataAndUtf16Length(const dex::StringId& str
 }
 
 ALWAYS_INLINE
+
+
 inline const char* DexFile::GetStringData(const dex::StringId& string_id) const {
   uint32_t ignored;
   return GetStringDataAndUtf16Length(string_id, &ignored);

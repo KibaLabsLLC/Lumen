@@ -9,6 +9,7 @@
 #ifndef ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPB_H_
 #define ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "envoy/config/trace/v3/datadog.upb_minitable.h"
 
@@ -19,6 +20,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -218,5 +220,6 @@ UPB_INLINE struct envoy_config_trace_v3_DatadogRemoteConfig* envoy_config_trace_
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPB_H_ */

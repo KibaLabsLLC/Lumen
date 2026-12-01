@@ -9,6 +9,7 @@
 #ifndef XDS_TYPE_MATCHER_V3_STRING_PROTO_UPB_H__UPB_H_
 #define XDS_TYPE_MATCHER_V3_STRING_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
 #include "xds/type/matcher/v3/string.upb_minitable.h"
 
@@ -16,6 +17,7 @@
 #include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -313,5 +315,6 @@ UPB_INLINE struct xds_type_matcher_v3_StringMatcher* xds_type_matcher_v3_ListStr
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_TYPE_MATCHER_V3_STRING_PROTO_UPB_H__UPB_H_ */

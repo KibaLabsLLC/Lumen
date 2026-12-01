@@ -21,6 +21,7 @@
 #include <iomanip>
 #include <sstream>
 
+#include "android-base/stringprintf.h"
 
 #include "dex_file-inl.h"
 #include "dex_instruction_list.h"

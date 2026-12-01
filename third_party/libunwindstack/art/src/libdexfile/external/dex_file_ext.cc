@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "art_api/dex_file_external.h"
 
 #include <inttypes.h>
 #include <stdint.h>

@@ -21,7 +21,14 @@
 #include <memory>
 #include <optional>
 
+#include "android-base/stringprintf.h"
+#include "base/bit_utils.h"
+#include "base/casts.h"
+#include "base/file_magic.h"
+#include "base/mem_map.h"
+#include "base/os.h"
 #include "base/stl_util.h"
+#include "base/unix_file/fd_file.h"
 #include "compact_dex_file.h"
 #include "dex_file.h"
 #include "dex_file_verifier.h"
@@ -170,6 +177,8 @@ bool DexFileLoader::GetMultiDexChecksum(std::optional<uint32_t>* checksum,
     }
     *checksum = checksum->value_or(kEmptyMultiDexChecksum) ^ header->checksum_;
     ptr += header->file_size_;
+
+
   }
   return true;
 }

@@ -7,6 +7,7 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "envoy/admin/v3/config_dump_shared.upb_minitable.h"
 #include "google/protobuf/any.upb_minitable.h"
 #include "google/protobuf/timestamp.upb_minitable.h"
@@ -14,6 +15,7 @@
 #include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_admin_v3_UpdateFailureState__submsgs[2] = {
@@ -578,4 +580,5 @@ const upb_MiniTableFile envoy_admin_v3_config_dump_shared_proto_upb_file_layout 
   0,
 };
 
+#include "upb/port/undef.inc"
 

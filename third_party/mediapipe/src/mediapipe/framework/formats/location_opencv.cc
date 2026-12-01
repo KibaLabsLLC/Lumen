@@ -20,6 +20,7 @@
 #include "absl/status/status.h"       // from @com_google_absl
 #include "absl/status/statusor.h"     // from @com_google_absl
 #include "absl/strings/substitute.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/annotation/rasterization.pb.h"
 #include "mediapipe/framework/formats/location.h"
 #include "mediapipe/framework/port/opencv_imgproc_inc.h"
 

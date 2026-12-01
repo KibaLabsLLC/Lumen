@@ -7,12 +7,14 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 #include "google/api/expr/v1alpha1/syntax.upb_minitable.h"
 #include "google/protobuf/duration.upb_minitable.h"
 #include "google/protobuf/struct.upb_minitable.h"
 #include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal google_api_expr_v1alpha1_ParsedExpr__submsgs[2] = {
@@ -511,4 +513,5 @@ const upb_MiniTableFile google_api_expr_v1alpha1_syntax_proto_upb_file_layout = 
   0,
 };
 
+#include "upb/port/undef.inc"
 

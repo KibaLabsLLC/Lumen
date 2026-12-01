@@ -17,6 +17,8 @@
 #include "audio/linear_filters/filterbanks/auditory_cascade_filterbank.h"
 
 #include "audio/dsp/testing_util.h"
+#include "audio/linear_filters/filterbanks/auditory_cascade_filterbank_params.pb.h"
+#include "glog/logging.h"
 #include "absl/strings/str_format.h"
 #include "third_party/eigen3/Eigen/Core"
 

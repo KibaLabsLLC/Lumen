@@ -1,5 +1,7 @@
 // Chromium uses these macros in bool aggregate initializers and passes its
 // Latin-1 byte spans without a cast. Keep the HarfBuzz source types intact.
+#include "hr-hb.h"
+#include "hr-hb-ot.h"
 #include <type_traits>
 
 static_assert(std::is_same<decltype(HB_TAG_NONE), hb_tag_t>::value,
@@ -37,6 +39,7 @@ static_assert(std::is_same<decltype(HB_DIRECTION_IS_HORIZONTAL(HB_DIRECTION_LTR)
 using AddLatin1 = void (*)(hb_buffer_t *, const uint8_t *, int, unsigned int, int);
 static_assert(std::is_same<decltype(&hb_buffer_add_latin1), AddLatin1>::value,
               "Latin-1 accepts unsigned bytes");
+
 
 struct Orientation {
   bool horizontal;

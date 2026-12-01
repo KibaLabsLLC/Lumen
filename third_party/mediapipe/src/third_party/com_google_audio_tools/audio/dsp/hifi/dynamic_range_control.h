@@ -99,6 +99,7 @@
 
 #include "audio/dsp/attack_release_envelope.h"
 #include "audio/dsp/fixed_delay_line.h"
+#include "glog/logging.h"
 #include "third_party/eigen3/Eigen/Core"
 
 #include "audio/dsp/porting.h"  // auto-added.
