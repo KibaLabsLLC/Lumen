@@ -376,6 +376,7 @@ target(link_target_type, "gles2_sources") {
     "//gpu/ipc/common:surface_handle_type",
     "//skia",
     "//third_party/blink/public/common/tokens:tokens_headers",
+    "//third_party/dawn/include/dawn:cpp_headers",
   ]
   deps += [
     ":disk_cache_proto",
@@ -396,6 +397,8 @@ target(link_target_type, "gles2_sources") {
     "//third_party/angle:angle_image_util",
     "//third_party/angle:angle_version_info",
     "//third_party/angle:translator",
+    "//third_party/dawn/include/dawn:cpp_headers",
+    "//third_party/dawn/src/dawn:proc",
     "//third_party/libyuv",
     "//third_party/protobuf:protobuf_lite",
     "//third_party/re2",
@@ -496,6 +499,9 @@ target(link_target_type, "gles2_sources") {
   if (use_dawn) {
     deps += [
       "//net",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
+      "//third_party/dawn/src/dawn/platform",
     ]
     if (dawn_enable_opengles) {
       sources += [

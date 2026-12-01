@@ -4,8 +4,11 @@
 
 visibility = [
   ":*",
+  "//components/cast_streaming/browser/frame/*",
+  "//components/cast_streaming/renderer/frame/*",
 
   # Shared between renderer/frame and renderer/web_ui
+  "//components/cast_streaming/renderer/common/*",
 ]
 
 source_set("frame") {

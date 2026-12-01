@@ -22,6 +22,9 @@ target(link_target_type, "child") {
   # content component (i.e. not content/test or content/shell).
   visibility = [
     ":*",
+    "//content/gpu/*",
+    "//content/renderer/*",
+    "//content/utility/*",
   ]
   if (is_android) {
     # See comment in content/app/BUILD.gn above content_app_deps.

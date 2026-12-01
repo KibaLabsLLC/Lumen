@@ -2,7 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-visibility = [ ":*" ]
+visibility = [
+  ":*",
+  "//components/cast_streaming/*",
+  "//components/mirroring/service/*",
+  "//media/remoting/*",
+]
 
 source_set("config_conversions") {
   public = [ "config_conversions.h" ]

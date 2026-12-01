@@ -10,6 +10,10 @@ if (is_component_build) {
 
 target(link_target_type, "service") {
   visibility = [
+    "//components/viz/service/*",
+    "//content/gpu/*",
+    "//content/public/gpu/*",
+    "//media/*",
   ]
 
   sources = [

@@ -46,6 +46,8 @@ buildflag_header("wtf_buildflags") {
 visibility = [
   ":*",
   "//:gn_all",
+  "//mojo/public/cpp/bindings/*",
+  "//third_party/blink/*",
 ]
 
 config("wtf_config") {

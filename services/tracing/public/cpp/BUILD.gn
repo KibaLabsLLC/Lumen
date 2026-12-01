@@ -77,6 +77,7 @@ target("component", "cpp") {
     "//build:blink_buildflags",
     "//components/system_cpu",
     "//third_party/snappy",
+    "//third_party/perfetto/include/perfetto/protozero",
   ]
 
   all_dependent_configs = []
@@ -136,6 +137,8 @@ target("component", "cpp") {
         ]
 
         deps += [
+          "//third_party/fuchsia-sdk/sdk/pkg/component_incoming_cpp",
+          "//third_party/fuchsia-sdk/sdk/pkg/fidl_cpp_base",
         ]
         public_deps += [ "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.tracing.perfetto:fuchsia.tracing.perfetto_cpp" ]
       } else if (!is_android) {

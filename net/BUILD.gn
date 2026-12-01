@@ -3664,6 +3664,8 @@ target(_test_target_type, "net_unittests") {
 
   if (is_fuchsia) {
     deps += [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.net.interfaces:fuchsia.net.interfaces_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/fidl_cpp",
     ]
     sources += [
       "base/fuchsia/network_interface_cache_unittest.cc",

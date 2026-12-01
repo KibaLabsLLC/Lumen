@@ -4,8 +4,7 @@
 
 import("//ui/webui/resources/tools/optimize_webui.gni")
 
-visibility = [
-]
+visibility = [ "//ui/file_manager/file_manager/foreground/*" ]
 
 # Root directory for the foreground bundle.
 tsc_folder =
