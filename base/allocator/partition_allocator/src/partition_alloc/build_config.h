@@ -45,8 +45,10 @@
 //   PA_LIBC_GLIBC
 
 // Definition of PA_BUILDFLAG(...) macro.
+#include "partition_alloc/buildflag.h"  // IWYU pragma: export
 
 // Definition of PA_BUILDFLAG(IS_CHROMEOS).
+#include "partition_alloc/buildflags.h"  // IWYU pragma: export
 
 // Clangd does not detect PA_BUILDFLAG_INTERNAL_* indirect usage, so mark the
 // header as "always_keep" to avoid "unused include" warning.

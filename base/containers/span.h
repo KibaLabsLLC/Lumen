@@ -44,6 +44,7 @@
 // (`IsExtentOutOfBounds()`) is gated consistently by this buildflag
 // in this file, and the buildflag is false when `use_partition_alloc`
 // evaluates false.
+#include "partition_alloc/bounds_checks.h"  // nogncheck
 #endif
 
 // A span is a view of contiguous elements that can be accessed like an array,

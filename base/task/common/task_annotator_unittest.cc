@@ -34,6 +34,7 @@
 #include "partition_alloc/scheduler_loop_quarantine.h"
 #include "partition_alloc/scheduler_loop_quarantine_support.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
 
 namespace base {
 namespace {

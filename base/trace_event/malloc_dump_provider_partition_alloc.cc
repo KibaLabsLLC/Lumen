@@ -14,6 +14,10 @@
 #include "base/trace_event/malloc_dump_provider_internal.h"
 #include "base/trace_event/memory_allocator_dump.h"
 #include "base/trace_event/process_memory_dump.h"
+#include "partition_alloc/bucket_lookup.h"  // nogncheck
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/in_slot_metadata.h"        // nogncheck
+#include "partition_alloc/partition_alloc_config.h"  // nogncheck
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 #include "base/memory/sanitized_object.h"
@@ -23,6 +27,7 @@
 #endif
 
 #if PA_CONFIG(THREAD_CACHE_ALLOC_STATS)
+#include "partition_alloc/partition_alloc_constants.h"  // nogncheck
 #endif
 
 namespace base::trace_event {

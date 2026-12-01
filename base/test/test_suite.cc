@@ -77,6 +77,7 @@
 #endif
 
 #if BUILDFLAG(IS_LINUX)
+#include "partition_alloc/tagging.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)

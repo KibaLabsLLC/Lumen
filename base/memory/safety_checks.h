@@ -12,6 +12,8 @@
 #include "base/memory/sanitized_object.h"
 #include "base/memory/stack_allocated.h"
 #include "base/pending_task.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/safety_checks.h"  // nogncheck
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 #include "base/allocator/scheduler_loop_quarantine_support.h"

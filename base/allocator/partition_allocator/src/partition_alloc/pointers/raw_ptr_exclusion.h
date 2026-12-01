@@ -9,6 +9,9 @@
 
 // This header will be leakily included even when
 // `!use_partition_alloc`, which is okay because it's a leaf header.
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"  // nogncheck
 
 #if PA_HAS_ATTRIBUTE(annotate)
 #if PA_BUILDFLAG(OFFICIAL) && !PA_BUILDFLAG(FORCE_ENABLE_RAW_PTR_EXCLUSION)

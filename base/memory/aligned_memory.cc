@@ -23,6 +23,8 @@
 #if PA_BUILDFLAG(USE_ALLOCATOR_SHIM) && \
     PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 #include "base/process/memory.h"
+#include "partition_alloc/partition_alloc_constants.h"  // nogncheck
+#include "partition_alloc/shim/allocator_shim.h"        // nogncheck
 #endif
 
 namespace base {

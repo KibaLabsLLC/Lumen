@@ -20,6 +20,7 @@
 #include "build/build_config.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
+#include "partition_alloc/page_allocator.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_POSIX)

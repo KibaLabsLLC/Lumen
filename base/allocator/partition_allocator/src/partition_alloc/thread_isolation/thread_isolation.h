@@ -5,6 +5,7 @@
 #ifndef PARTITION_ALLOC_THREAD_ISOLATION_THREAD_ISOLATION_H_
 #define PARTITION_ALLOC_THREAD_ISOLATION_THREAD_ISOLATION_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_THREAD_ISOLATION)
 
@@ -12,6 +13,7 @@
 #include <cstdint>
 
 #if PA_BUILDFLAG(ENABLE_PKEYS)
+#include "partition_alloc/thread_isolation/pkey.h"
 #endif
 
 #if !PA_BUILDFLAG(HAS_64_BIT_POINTERS)

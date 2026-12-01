@@ -8,9 +8,16 @@
 #include "base/compiler_specific.h"
 #include "base/containers/flat_map.h"
 #include "base/feature_list.h"
+#include "partition_alloc/partition_address_space.h"
+#include "partition_alloc/partition_root.h"
+#include "partition_alloc/partition_stats.h"
+#include "partition_alloc/scheduler_loop_quarantine.h"
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
+#include "partition_alloc/tagging.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if !PA_BUILDFLAG(HAS_64_BIT_POINTERS)
+#include "partition_alloc/address_pool_manager_bitmap.h"
 #endif
 
 namespace {

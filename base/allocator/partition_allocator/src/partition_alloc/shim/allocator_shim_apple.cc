@@ -2,12 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/shim/allocator_shim.h"
 
 #include <malloc/malloc.h>
 #include <unistd.h>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/apple/mach_logging.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/shim/allocator_interception_apple.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
 #endif
 
 // No calls to malloc / new in this file. They would cause re-entrancy of
@@ -15,6 +23,7 @@
 // and don't use any external C++ object here, not even //base ones. Even if
 // they are safe to use today, in future they might be refactored.
 
+#include "partition_alloc/shim/allocator_shim_functions.h"
 
 namespace allocator_shim {
 
@@ -55,6 +64,7 @@ void TryFreeDefaultFallbackToFindZoneAndFree(void* ptr) {
 
 }  // namespace allocator_shim
 
+#include "partition_alloc/shim/shim_alloc_functions.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 // Cpp symbols (new / delete) should always be routed through the shim layer
@@ -66,10 +76,13 @@ void TryFreeDefaultFallbackToFindZoneAndFree(void* ptr) {
 // avoid crashes in case of operator new() noexcept.  Thus, operator new()
 // noexcept needs to be routed to
 // allocator_shim::internal::PartitionMallocUnchecked through the shim layer.
+#include "partition_alloc/shim/allocator_shim_override_cpp_symbols.h"
 #endif
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/shim/allocator_shim_override_apple_default_zone.h"
 #else  // PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/shim/allocator_shim_override_apple_symbols.h"
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 
 namespace allocator_shim {
@@ -91,6 +104,7 @@ void InitializeAllocatorShim() {
 }  // namespace allocator_shim
 
 #if PA_BUILDFLAG(SHIM_SUPPORTS_ALLOC_TOKEN)
+#include "partition_alloc/shim/allocator_shim_alloc_token_symbols_apple.h"
 #endif
 
 // Cross-checks.

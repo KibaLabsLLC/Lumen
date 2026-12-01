@@ -4,6 +4,8 @@
 
 #include "gin/v8_platform_thread_isolated_allocator.h"
 
+#include "partition_alloc/partition_alloc_public_constants.h"
+#include "partition_alloc/partition_root.h"
 
 #if PA_BUILDFLAG(ENABLE_THREAD_ISOLATION)
 
@@ -11,6 +13,7 @@
 #include <sys/syscall.h>
 
 #include "gin/thread_isolation.h"
+#include "partition_alloc/thread_isolation/pkey.h"
 
 #if !PA_BUILDFLAG(ENABLE_PKEYS)
 #error Not implemented for non-pkey thread isolation

@@ -30,6 +30,7 @@
 #include "partition_alloc/shim/allocator_shim.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
+#include "partition_alloc/partition_alloc.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_APPLE)

@@ -2,11 +2,23 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/scheduler_loop_quarantine.h"
 
 #include <algorithm>
 #include <atomic>
 #include <optional>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/partition_root_internal.h"
+#include "partition_alloc/internal/thread_cache_internal.h"
+#include "partition_alloc/internal_allocator.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
+#include "partition_alloc/partition_page.h"
+#include "partition_alloc/scheduler_loop_quarantine_support.h"
+#include "partition_alloc/slot_start.h"
 
 namespace partition_alloc::internal {
 

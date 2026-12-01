@@ -21,6 +21,8 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+#include "partition_alloc/bucket_lookup.h"              // nogncheck
+#include "partition_alloc/partition_alloc_constants.h"  // nogncheck
 #endif
 
 namespace base {

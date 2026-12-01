@@ -2,15 +2,27 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "partition_alloc/partition_alloc_base/log_message.h"
 
 #include <array>
 
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
 
 #if defined(PARTITION_ALLOC_PARTITION_ALLOC_BASE_CHECK_H_) || \
     defined(PARTITION_ALLOC_PARTITION_ALLOC_CHECK_H_)
 #error "log_message.h should not include check.h"
 #endif
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/debug/alias.h"
+#include "partition_alloc/partition_alloc_base/debug/stack_trace.h"
+#include "partition_alloc/partition_alloc_base/immediate_crash.h"
+#include "partition_alloc/partition_alloc_base/logging.h"
+#include "partition_alloc/partition_alloc_base/strings/safe_sprintf.h"
+#include "partition_alloc/partition_alloc_base/strings/string_util.h"
+#include "partition_alloc/partition_alloc_base/strings/stringprintf.h"
 
 #if PA_BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -28,6 +40,7 @@
 #endif
 
 #if PA_BUILDFLAG(IS_POSIX) || PA_BUILDFLAG(IS_FUCHSIA)
+#include "partition_alloc/partition_alloc_base/posix/safe_strerror.h"
 #endif
 
 namespace partition_alloc::internal::logging {

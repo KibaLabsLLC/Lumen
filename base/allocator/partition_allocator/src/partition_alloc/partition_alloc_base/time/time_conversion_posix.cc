@@ -8,6 +8,8 @@
 #include <ctime>
 #include <limits>
 
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/time/time.h"
 
 namespace partition_alloc::internal::base {
 

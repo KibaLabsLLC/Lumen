@@ -39,6 +39,11 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "partition_alloc/bucket_lookup.h"
+#include "partition_alloc/internal/partition_root_internal.h"  // nogncheck
+#include "partition_alloc/internal/thread_cache_internal.h"    // nogncheck
+#include "partition_alloc/partition_alloc_base/threading/platform_thread.h"
+#include "partition_alloc/partition_stats.h"
 #include "tools/memory/partition_allocator/inspect_utils.h"
 
 namespace partition_alloc::tools {

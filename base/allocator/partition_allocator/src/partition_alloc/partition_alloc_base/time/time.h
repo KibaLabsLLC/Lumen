@@ -67,8 +67,13 @@
 #include <iosfwd>
 #include <limits>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/numerics/clamped_math.h"
 
 #if PA_BUILDFLAG(IS_APPLE)
+#include "partition_alloc/buildflags.h"
 #endif  // PA_BUILDFLAG(IS_APPLE)
 
 #if PA_BUILDFLAG(IS_FUCHSIA)
@@ -92,6 +97,7 @@
 #endif
 
 #if PA_BUILDFLAG(IS_WIN)
+#include "partition_alloc/partition_alloc_base/win/windows_types.h"
 
 namespace ABI {
 namespace Windows {

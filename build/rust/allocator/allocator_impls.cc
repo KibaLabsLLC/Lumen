@@ -23,6 +23,8 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(RUST_ALLOCATOR_USES_PARTITION_ALLOC)
+#include "partition_alloc/partition_alloc_constants.h"  // nogncheck
+#include "partition_alloc/shim/allocator_shim.h"        // nogncheck
 #elif BUILDFLAG(RUST_ALLOCATOR_USES_ALIGNED_MALLOC)
 #include <cstdlib>
 #endif

@@ -10,6 +10,13 @@
 #include <mutex>
 #include <utility>
 
+#include "partition_alloc/internal_allocator.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/component_export.h"
+#include "partition_alloc/partition_alloc_base/containers/flat_map.h"
+#include "partition_alloc/partition_alloc_base/thread_annotations.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace partition_alloc::internal {
 

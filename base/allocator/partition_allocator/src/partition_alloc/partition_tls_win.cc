@@ -3,15 +3,21 @@
 // found in the LICENSE file.
 
 // clang-format off
+#include "partition_alloc/partition_tls.h"
 // clang-format on
 
 #include <windows.h>
 
+#include "partition_alloc/build_config.h"
 
 #if !PA_BUILDFLAG(IS_WIN)
 #error "This file is only for Windows builds."
 #endif
 
+#include "partition_alloc/internal/thread_cache_internal.h"
+#include "partition_alloc/internal_allocator.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace partition_alloc::internal {
 

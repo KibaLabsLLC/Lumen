@@ -14,6 +14,7 @@
 #include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
+#include "partition_alloc/oom.h"  // nogncheck
 #endif
 
 namespace base {

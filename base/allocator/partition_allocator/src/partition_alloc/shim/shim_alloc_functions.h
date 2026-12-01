@@ -12,6 +12,12 @@
 #include <bit>
 #include <cerrno>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_alloc_base/bits.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_base/memory/page_size.h"
+#include "partition_alloc/partition_alloc_check.h"
 
 // This ".h" file is not a header, but a source file meant to be included only
 // once, exclusively from one of the allocator_shim*.cc files. See the top-level

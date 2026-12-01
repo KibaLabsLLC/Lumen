@@ -19,6 +19,7 @@
 #include "base/compiler_specific.h"
 #include "base/dcheck_is_on.h"
 #include "base/export_template.h"
+#include "partition_alloc/fnv1a_consteval.h"  // nogncheck
 
 // This header defines `SANITIZED_OBJECT()` macro.
 // They can be used to specify a class/struct that is targeted to perform

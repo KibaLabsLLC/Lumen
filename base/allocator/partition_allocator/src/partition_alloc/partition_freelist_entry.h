@@ -7,11 +7,18 @@
 
 #include <utility>
 
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/debug_data_on_stack.h"
+#include "partition_alloc/partition_alloc_constants.h"
+#include "partition_alloc/partition_alloc_public_constants.h"
+#include "partition_alloc/slot_start.h"
 
 // Pool-offset encoding has better security characteristics, but requires
 // contiguous pool hence limited to 64-bit systems.
 #if PA_BUILDFLAG(HAS_64_BIT_POINTERS)
+#include "partition_alloc/pool_offset_freelist.h"
 #else
+#include "partition_alloc/encoded_next_freelist.h"
 #endif  // PA_BUILDFLAG(HAS_64_BIT_POINTERS)
 
 namespace partition_alloc::internal {

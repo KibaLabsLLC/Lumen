@@ -149,12 +149,32 @@ python3 tools/gn_import_repair/repair_includes.py --apply
 Candidates are the files that mention PartitionAlloc (`PA_BUILDFLAG(`,
 `PA_DCHECK`, `partition_alloc::`, ...), the files under
 `base/allocator/partition_allocator/src`, and the files that still have such an
-include. Each one is downloaded from upstream `main` (cached in
-`.git/import_repair_upstream`, `--cache` to move it) and aligned line by line;
-a run of upstream lines is restored only when **every** line in it is an
-`#include "partition_alloc/..."` line this checkout lacks. Restored lines are
-inserted at the position the alignment gives them, so they land back inside
-their `#if` blocks and between the same neighbours as upstream.
+include. Each one is downloaded from upstream `main` (cached next to this
+checkout's git data, `--cache` to move it) and aligned line by line. Inside a
+region the import emptied, every `#include "partition_alloc/..."` line this
+checkout lacks is restored at its upstream position. The lines are restored
+one at a time rather than as a run of bare includes, because the stripped
+includes sit between the blank and `#if` lines the import kept and many of them
+end in a trailing `//` comment (for example
+`#include "partition_alloc/buildflag.h"  // IWYU pragma: export`, whose loss is
+what makes `PA_BUILDFLAG` undefined everywhere). Restored lines land back
+inside their `#if` blocks and between the same neighbours as upstream.
+
+`--cache` can also point at a directory filled from upstream archives, which is
+much faster than the per-file downloads when the whole tree needs the pass:
+
+```bash
+mkdir -p /tmp/pa-up/base && curl -fsSL \
+  "https://chromium.googlesource.com/chromium/src/+archive/main/base.tar.gz" |
+  tar xz -C /tmp/pa-up/base
+python3 tools/gn_import_repair/repair_includes.py --check --cache /tmp/pa-up
+```
+
+An archive unpacks relative to the directory it was requested for, so
+`base.tar.gz` goes into `<cache>/base` and yields `<cache>/base/allocator/...`.
+A file upstream has deleted since this checkout can be seeded the same way from
+a revision that still has it (`raw.githubusercontent.com/chromium/chromium/
+<sha>/<path>`), which is what `scheduler_loop_quarantine.cc` needs today.
 
 Guards, so a re-run cannot add anything wrong or twice:
 

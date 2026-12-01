@@ -5,6 +5,8 @@
 #ifndef BASE_MEMORY_REENTRANCY_GUARD_H_
 #define BASE_MEMORY_REENTRANCY_GUARD_H_
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR_V2) && \
     (PA_BUILDFLAG(IS_POSIX) || PA_BUILDFLAG(IS_WIN))
@@ -13,6 +15,11 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/hash/hash.h"
+#include "partition_alloc/partition_alloc_base/scoped_clear_last_error.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread.h"
+#include "partition_alloc/partition_alloc_base/threading/platform_thread_ref.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_lock.h"
 
 #if PA_BUILDFLAG(IS_POSIX)
 #include <pthread.h>
@@ -26,6 +33,7 @@
 #include <atomic>
 #include <cstdint>
 
+#include "partition_alloc/yield_processor.h"
 
 namespace base::internal {
 

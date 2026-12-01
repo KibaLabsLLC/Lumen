@@ -9,6 +9,15 @@
 #include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_BACKUP_REF_PTR_SUPPORT)
+#include "partition_alloc/address_pool_manager_bitmap.h"
+#include "partition_alloc/in_slot_metadata.h"
+#include "partition_alloc/internal/partition_root_internal.h"  // nogncheck
+#include "partition_alloc/partition_address_space.h"
+#include "partition_alloc/partition_alloc_base/check.h"
+#include "partition_alloc/partition_root.h"
+#include "partition_alloc/slot_address_and_size.h"
+#include "partition_alloc/slot_start.h"
+#include "partition_alloc/tagging.h"
 #endif
 
 namespace base::internal {

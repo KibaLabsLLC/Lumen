@@ -5,6 +5,7 @@
 #ifndef GIN_V8_PLATFORM_THREAD_ISOLATED_ALLOCATOR_H_
 #define GIN_V8_PLATFORM_THREAD_ISOLATED_ALLOCATOR_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(ENABLE_THREAD_ISOLATION)
 
@@ -13,6 +14,7 @@
 #endif  // PA_BUILDFLAG(ENABLE_PKEYS)
 
 #include "gin/gin_export.h"
+#include "partition_alloc/partition_alloc.h"
 
 namespace gin {
 

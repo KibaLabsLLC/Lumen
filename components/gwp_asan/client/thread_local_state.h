@@ -32,6 +32,7 @@
 #endif
 
 #if defined(THREAD_LOCAL_STATE_USES_PARTITION_ALLOC_TLS)
+#include "partition_alloc/partition_tls.h"
 #endif
 
 namespace gwp_asan::internal {

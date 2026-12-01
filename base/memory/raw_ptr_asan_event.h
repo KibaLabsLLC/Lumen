@@ -5,6 +5,7 @@
 #ifndef BASE_MEMORY_RAW_PTR_ASAN_EVENT_H_
 #define BASE_MEMORY_RAW_PTR_ASAN_EVENT_H_
 
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_ASAN_BACKUP_REF_PTR_V2)
 
@@ -13,6 +14,7 @@
 #include "base/memory/raw_ptr_asan_allocator.h"
 #include "base/thread_annotations.h"
 #include "base/threading/platform_thread.h"
+#include "partition_alloc/partition_lock.h"
 
 namespace base::internal {
 

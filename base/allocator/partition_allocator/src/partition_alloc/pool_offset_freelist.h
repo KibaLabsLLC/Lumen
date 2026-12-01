@@ -8,8 +8,17 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "partition_alloc/build_config.h"
+#include "partition_alloc/buildflags.h"
+#include "partition_alloc/internal/partition_address_space_internal.h"
+#include "partition_alloc/partition_alloc-inl.h"
+#include "partition_alloc/partition_alloc_base/compiler_specific.h"
+#include "partition_alloc/partition_alloc_check.h"
+#include "partition_alloc/partition_alloc_config.h"
+#include "partition_alloc/tagging.h"
 
 #if !PA_BUILDFLAG(PA_ARCH_CPU_BIG_ENDIAN)
+#include "partition_alloc/reverse_bytes.h"
 #endif
 
 #if !PA_BUILDFLAG(HAS_64_BIT_POINTERS)

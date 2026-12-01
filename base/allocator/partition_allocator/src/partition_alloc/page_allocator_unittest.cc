@@ -25,6 +25,7 @@
 #include "partition_alloc/tagging.h"
 
 #if defined(LINUX_NAME_REGION)
+#include "partition_alloc/partition_alloc_base/debug/proc_maps_linux.h"  // nogncheck
 #endif
 
 #include "testing/gtest/include/gtest/gtest.h"

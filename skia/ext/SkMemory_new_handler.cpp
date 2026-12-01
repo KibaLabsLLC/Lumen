@@ -19,6 +19,8 @@
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 // nogncheck, because the dependency is conditional on
 // "use_partition_alloc_as_malloc" and "gn check" is blind to "#if".
+#include "partition_alloc/partition_root.h"  // nogncheck
+#include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_WIN)
