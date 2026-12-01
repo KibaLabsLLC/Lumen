@@ -10,7 +10,12 @@
 
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
+#include "pdf/buildflags.h"
 #include "pdf/pdf_ink_text.h"
+#include "third_party/ink/src/ink/geometry/mesh.h"
+#include "third_party/ink/src/ink/geometry/partitioned_mesh.h"
+#include "third_party/ink/src/ink/geometry/point.h"
+#include "third_party/pdfium/public/fpdfview.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 

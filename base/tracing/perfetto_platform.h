@@ -11,6 +11,8 @@
 #include "base/no_destructor.h"
 #include "base/process/process_handle.h"
 #include "base/threading/thread_local_storage.h"
+#include "third_party/perfetto/include/perfetto/base/thread_utils.h"
+#include "third_party/perfetto/include/perfetto/tracing/platform.h"
 
 namespace base {
 

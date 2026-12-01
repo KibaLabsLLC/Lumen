@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/memory_coordinator_jni/MemoryConsumerRegistration_jni.h"
 
 namespace base::android {
 

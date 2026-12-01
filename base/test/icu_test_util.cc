@@ -8,6 +8,7 @@
 #include "base/i18n/icubridge/default_icu_locale.h"
 #include "base/i18n/language_tag.h"
 #include "base/i18n/tag_converters.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace base::test {
 

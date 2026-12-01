@@ -5,7 +5,9 @@
 #ifndef PDF_PDF_INK_TRANSFORM_H_
 #define PDF_PDF_INK_TRANSFORM_H_
 
+#include "pdf/buildflags.h"
 #include "pdf/page_orientation.h"
+#include "third_party/ink/src/ink/geometry/affine_transform.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/transform.h"

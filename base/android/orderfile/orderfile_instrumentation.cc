@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "base/android/library_loader/anchor_functions.h"
+#include "base/android/orderfile/orderfile_buildflags.h"
 #include "base/command_line.h"
 #include "base/containers/span.h"
 #include "base/files/file.h"

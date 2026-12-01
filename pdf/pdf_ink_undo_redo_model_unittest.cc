@@ -11,6 +11,7 @@
 #include <set>
 #include <variant>
 
+#include "base/cfi_buildflags.h"
 #include "base/types/expected.h"
 #include "pdf/pdf_ink_ids.h"
 #include "testing/gmock/include/gmock/gmock.h"

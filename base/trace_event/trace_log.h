@@ -20,6 +20,8 @@
 #include "base/trace_event/trace_config.h"
 #include "base/trace_event/trace_event_impl.h"
 #include "build/build_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"  // IWYU pragma: keep
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace perfetto {
 namespace trace_processor {

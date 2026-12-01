@@ -15,6 +15,7 @@
 #include "base/strings/strcat.h"
 #include "base/win/core_winrt_util.h"
 #include "base/win/hstring_reference.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
 using ABI::Windows::ApplicationModel::IID_ILimitedAccessFeaturesStatics;

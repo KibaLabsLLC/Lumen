@@ -5,6 +5,8 @@
 #include "pdf/pdfium/pdfium_ink_reader.h"
 
 #include "base/containers/span.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/ink/src/ink/geometry/point.h"
 
 namespace chrome_pdf {
 

@@ -14,6 +14,9 @@
 #include "base/win/registry.h"
 #include "base/win/scoped_handle.h"
 #include "base/win/win_util.h"
+#include "partition_alloc/partition_alloc-inl.h"
+#include "partition_alloc/partition_tls.h"
+#include "partition_alloc/spinning_mutex.h"
 
 #ifdef _WINDOWS_
 #error Windows.h was included inappropriately.

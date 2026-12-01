@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "base/android/orderfile/orderfile_buildflags.h"
 
 namespace base {
 namespace android {

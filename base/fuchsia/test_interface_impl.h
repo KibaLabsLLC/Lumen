@@ -9,6 +9,7 @@
 #include <lib/zx/channel.h>
 #include <zircon/types.h>
 
+#include "base/testfidl/cpp/fidl.h"
 
 namespace base {
 

@@ -17,6 +17,7 @@
 #include "base/i18n/test/scoped_icu_locale.h"
 #include "base/memory/raw_ptr.h"
 #include "base/test/tracing/trace_to_file.h"
+#include "base/tracing_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_WIN)

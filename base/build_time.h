@@ -5,6 +5,7 @@
 #ifndef BASE_BUILD_TIME_H_
 #define BASE_BUILD_TIME_H_
 
+#include "base/generated_build_date.h"
 #include "base/time/time.h"
 
 namespace base {

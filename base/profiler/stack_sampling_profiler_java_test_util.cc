@@ -7,6 +7,7 @@
 #include "base/location.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_profiler_test_support_jni/TestSupport_jni.h"
 
 namespace base {
 

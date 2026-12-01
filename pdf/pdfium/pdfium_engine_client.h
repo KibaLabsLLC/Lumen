@@ -14,8 +14,13 @@
 
 #include "base/containers/span.h"
 #include "base/functional/callback.h"
+#include "pdf/buildflags.h"
+#include "services/screen_ai/buildflags/buildflags.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-forward.h"
 #include "ui/base/window_open_disposition.h"
 #include "ui/gfx/geometry/rect.h"
+#include "v8/include/v8-forward.h"
 
 namespace gfx {
 class Vector2d;

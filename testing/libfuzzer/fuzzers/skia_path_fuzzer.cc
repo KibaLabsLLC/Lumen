@@ -9,6 +9,11 @@
 #include "base/containers/span_reader.h"
 #include "testing/libfuzzer/fuzzers/skia_path_common.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkPaint.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathUtils.h"
+#include "third_party/skia/include/core/SkSurface.h"
 
 DEFINE_LLVM_FUZZER_TEST_ONE_INPUT_SPAN(base::span<const uint8_t> bytes) {
   base::SpanReader reader(bytes);

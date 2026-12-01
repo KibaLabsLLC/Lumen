@@ -10,6 +10,7 @@
 
 #include "base/base_export.h"
 #include "base/containers/span.h"
+#include "base/feature_buildflags.h"
 #include "base/feature_internal.h"
 #include "base/logging.h"
 #include "build/build_config.h"

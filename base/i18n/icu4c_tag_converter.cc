@@ -11,6 +11,7 @@
 #include "base/i18n/language_tag.h"
 #include "base/i18n/tag_converters.h"
 #include "base/no_destructor.h"
+#include "third_party/icu/source/common/unicode/locid.h"
 
 namespace base::i18n {
 

@@ -8,6 +8,7 @@
 
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "base/memory/protected_memory_buildflags.h"
 #include "base/strings/string_util.h"
 #include "base/test/gtest_util.h"
 #include "build/build_config.h"

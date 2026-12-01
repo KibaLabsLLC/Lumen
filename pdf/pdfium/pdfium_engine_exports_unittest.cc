@@ -11,11 +11,17 @@
 #include "base/functional/callback.h"
 #include "base/path_service.h"
 #include "base/test/mock_callback.h"
+#include "build/chromeos_buildflags.h"
 #include "pdf/pdf.h"
 #include "pdf/pdf_watermark_overlayer.h"
 #include "pdf/pdfium/pdfium_api_wrappers.h"
 #include "pdf/pdfium/pdfium_engine.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
+#include "third_party/pdfium/public/fpdf_annot.h"
+#include "third_party/pdfium/public/fpdf_text.h"
+#include "third_party/pdfium/public/fpdfview.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/size_f.h"
@@ -28,7 +34,9 @@
 #include "base/check_op.h"
 #include "base/strings/utf_string_conversions.h"
 #include "pdf/pdf_progressive_searchifier.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #endif  // BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
 
 namespace chrome_pdf {

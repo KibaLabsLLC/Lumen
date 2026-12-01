@@ -31,6 +31,7 @@
 #include "pdf/pdfium/pdfium_engine.h"
 #include "pdf/pdfium/pdfium_font_helpers.h"
 #include "third_party/blink/public/platform/web_font_description.h"
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 
 namespace chrome_pdf {
 

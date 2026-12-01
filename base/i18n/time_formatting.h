@@ -15,6 +15,7 @@
 #include "base/i18n/icubridge/date_time_formatter.h"
 #include "base/i18n/time_formatting_types.h"
 #include "build/build_config.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 
 U_NAMESPACE_BEGIN
 class TimeZone;

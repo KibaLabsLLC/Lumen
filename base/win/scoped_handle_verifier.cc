@@ -19,6 +19,7 @@
 #include "base/notreached.h"
 #include "base/synchronization/lock_impl.h"
 #include "base/trace_event/trace_event.h"
+#include "base/win/base_win_buildflags.h"
 #include "base/win/current_module.h"
 #include "base/win/scoped_handle.h"
 

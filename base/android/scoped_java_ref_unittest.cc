@@ -12,6 +12,7 @@
 #include "base/android/jni_string.h"
 #include "base/compiler_specific.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/jni_zero/system_jni/Integer_shared_jni.h"
 
 #define EXPECT_SAME_OBJECT(a, b) EXPECT_TRUE((a).IsSameObject(env, b))
 

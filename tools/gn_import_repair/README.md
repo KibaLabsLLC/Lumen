@@ -237,6 +237,34 @@ a few minutes at the default `--jobs 8`, because the tree index is built once
 and shared with the workers by `fork`. That run restored 49156 include lines in
 23946 files.
 
+An oracle tree is only as good as its archives, and a download cut short by a
+timeout still unpacks without an error. `base.tar.gz` had been killed part way
+through: `/tmp/era159/base` held 521 files against the checkout's 4314, so
+nothing under `base/` was ever compared and `base/debug/dwarf_line_no.cc` kept
+failing on `raw_ptr` while the tool reported the import repaired. A run now
+refuses to hide that: it prints a line per top-level directory the oracle
+covers with fewer than 90% of the checkout's files (`oracle coverage base: 521
+of 4314 ... archive looks truncated - fetch it again`), and names files that
+had no oracle copy at all (`files with no oracle copy: 76`). A checkout newer
+than the tag also produces the second, smaller effect: files added upstream
+after the tag have no copy, which is expected and harmless.
+
+Fetching an archive in one `curl | tar` pipeline is what made that happen, so
+fetch it to a file, check it, and only then replace the old tree:
+
+```bash
+curl -fsSL --retry 3 --max-time 280 -o /tmp/dl/base.tar.gz \
+  "https://chromium.googlesource.com/chromium/src/+archive/159.0.8154.56/base.tar.gz"
+gzip -t /tmp/dl/base.tar.gz && rm -rf /tmp/era159/base && mkdir -p /tmp/era159/base \
+  && tar xzf /tmp/dl/base.tar.gz -C /tmp/era159/base
+```
+
+With `base` complete, its subtree planned 306 files and 472 includes that the
+truncated copy had hidden, `base/debug/dwarf_line_no.cc` among them
+(`partition_alloc/pointers/raw_ptr.h`, `partition_alloc/pointers/raw_ref.h`).
+`pdf`, `testing`, `apps` and `buildtools` had no archive at all and were never
+compared: 197 files and 594 includes. Both groups now plan to zero.
+
 Guards, so a re-run cannot add anything wrong or twice:
 
 * only a line upstream has, this checkout lacks, and that sits in a region the

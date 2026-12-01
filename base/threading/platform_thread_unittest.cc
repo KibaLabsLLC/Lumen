@@ -17,6 +17,7 @@
 #include "base/threading/platform_thread_internal.h"
 #include "base/threading/thread.h"
 #include "base/threading/threading_features.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -14,6 +14,8 @@
 #include "base/logging.h"
 #include "base/no_destructor.h"
 #include "build/build_config.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
 
 #if BUILDFLAG(IS_IOS)
 #include "base/debug/crash_logging.h"

@@ -6,6 +6,8 @@
 #define PDF_PDFIUM_PDFIUM_PROGRESSIVE_SEARCHIFIER_H_
 
 #include "pdf/pdf_progressive_searchifier.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom-forward.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
 
 namespace chrome_pdf {
 

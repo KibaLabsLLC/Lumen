@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "pdf/pdfium/fuzzers/pdfium_xfa_lpm_fuzzer/xfa.pb.h"
 
 namespace xfa_proto {
 

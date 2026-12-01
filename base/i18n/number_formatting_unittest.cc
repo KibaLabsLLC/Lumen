@@ -24,8 +24,21 @@
 #include "base/test/icu_test_util.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/threading/simple_thread.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/common/unicode/ures.h"
+#include "third_party/icu/source/i18n/unicode/curramt.h"
+#include "third_party/icu/source/i18n/unicode/currunit.h"
+#include "third_party/icu/source/i18n/unicode/dcfmtsym.h"
+#include "third_party/icu/source/i18n/unicode/decimfmt.h"
+#include "third_party/icu/source/i18n/unicode/numfmt.h"
+#include "third_party/icu/source/i18n/unicode/numsys.h"
+#include "third_party/icu/source/i18n/unicode/unum.h"
+#include "third_party/icu/source/i18n/unicode/unumberformatter.h"
+#include "third_party/icu/source/i18n/unicode/usearch.h"
 
 namespace base {
 namespace {

@@ -13,6 +13,7 @@
 #include "base/no_destructor.h"
 #include "base/process/process_handle.h"
 #include "base/synchronization/lock.h"
+#include "base/tracing/protos/chrome_enums.pbzero.h"
 #include "build/buildflag.h"
 
 namespace content::internal {

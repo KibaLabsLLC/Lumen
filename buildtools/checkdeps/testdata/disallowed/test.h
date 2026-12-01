@@ -3,4 +3,7 @@
 // found in the LICENSE file.
 
 // Always allowed to include self.
+#include "third_party/explicitly_disallowed/bad.h"
 // Only allowed for code under allowed/.
+#include "third_party/allowed_may_use/bad.h"
+#include "third_party/no_rule/bad.h"

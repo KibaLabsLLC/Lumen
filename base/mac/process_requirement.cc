@@ -35,6 +35,7 @@
 #include "base/task/thread_pool.h"
 #include "base/types/expected.h"
 #include "base/types/expected_macros.h"
+#include "build/branding_buildflags.h"
 
 using base::apple::ScopedCFTypeRef;
 

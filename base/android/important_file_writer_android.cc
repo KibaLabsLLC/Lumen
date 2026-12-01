@@ -11,6 +11,7 @@
 #include "base/threading/thread_restrictions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/ImportantFileWriterAndroid_jni.h"
 
 namespace base {
 namespace android {

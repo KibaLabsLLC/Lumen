@@ -5,6 +5,7 @@
 #include <string>
 
 #include "base/android/feature_map.h"
+#include "base/base_jni/BaseFeatureMap_jni.h"
 #include "base/feature_list.h"
 #include "base/features.h"
 #include "base/no_destructor.h"

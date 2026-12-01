@@ -10,6 +10,8 @@
 #include <limits>
 #include <string>
 
+#include "libxml/parser.h"
+#include "libxml/xmlsave.h"
 
 void ignore (void* ctx, const char* msg, ...) {
   // Error handler to avoid spam of error messages from libxml parser.

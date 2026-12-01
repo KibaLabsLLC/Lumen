@@ -25,6 +25,7 @@
 #include "pdf/pdfium/pdfium_test_base.h"
 #include "pdf/test/test_client.h"
 #include "pdf/test/test_helpers.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
 
 namespace chrome_pdf {
 

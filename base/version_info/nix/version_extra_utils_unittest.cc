@@ -13,6 +13,7 @@
 #include "base/strings/cstring_view.h"
 #include "base/test/nix/scoped_chrome_version_extra_override.h"
 #include "base/version_info/channel.h"
+#include "build/branding_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

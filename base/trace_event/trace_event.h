@@ -25,6 +25,9 @@
 #include "base/trace_event/trace_arguments.h"
 #include "base/trace_event/trace_event_impl.h"
 #include "base/trace_event/traced_value_support.h"
+#include "base/tracing_buildflags.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 // Legacy TRACE_EVENT_API entrypoints. Do not use from new code.
 

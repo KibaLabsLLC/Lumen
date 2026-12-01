@@ -5,6 +5,7 @@
 #include "base/android/java_runtime.h"
 
 #include "base/numerics/safe_conversions.h"
+#include "third_party/jni_zero/system_jni/Runtime_jni.h"
 
 namespace base {
 namespace android {

@@ -12,6 +12,7 @@
 #include <string_view>
 
 #include "base/i18n/base_i18n_export.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 
 U_NAMESPACE_BEGIN
 class Formattable;

@@ -6,6 +6,7 @@
 
 #include <sstream>
 
+#include "third_party/perfetto/include/perfetto/trace_processor/trace_processor.h"
 
 namespace base::test {
 

@@ -12,8 +12,12 @@
 #include "base/memory/raw_ptr.h"
 #include "base/path_service.h"
 #include "build/build_config.h"
+#include "javascript_parser.pb.h"  // from out/gen
 #include "testing/libfuzzer/fuzzers/javascript_parser_proto_to_string.h"
 #include "testing/libfuzzer/libfuzzer_exports.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
+#include "v8/include/libplatform/libplatform.h"
+#include "v8/include/v8.h"
 
 // Encapsulates process-wide v8 state, initialized once per fuzzing session.
 class Environment {

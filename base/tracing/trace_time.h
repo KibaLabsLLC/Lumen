@@ -6,6 +6,7 @@
 #define BASE_TRACING_TRACE_TIME_H_
 
 #include "build/build_config.h"
+#include "third_party/perfetto/protos/perfetto/common/builtin_clock.pbzero.h"
 
 namespace base {
 namespace tracing {

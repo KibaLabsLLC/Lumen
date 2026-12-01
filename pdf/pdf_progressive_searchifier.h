@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <vector>
 
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom-forward.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace chrome_pdf {
 

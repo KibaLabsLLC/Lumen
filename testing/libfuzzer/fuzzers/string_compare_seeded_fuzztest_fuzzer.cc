@@ -6,6 +6,7 @@
 #include <iostream>
 #include <string_view>
 
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 // Very simple fuzzer to allow us to (manually) test that string comparison
 // instrumentation is working. If so, this should almost immediately crash,

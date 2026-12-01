@@ -11,6 +11,8 @@
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "third_party/highway/src/hwy/foreach_target.h"
+#include "third_party/highway/src/hwy/highway.h"
 
 namespace chrome_pdf {
 namespace {

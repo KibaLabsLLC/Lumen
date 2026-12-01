@@ -8,6 +8,8 @@
 
 #include "base/android/jni_android.h"
 #include "base/logging.h"
+#include "base/memory_jni/MemoryInfoBridge_jni.h"
+#include "base/system_jni/Debug__MemoryInfo_jni.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
 #include "base/trace_event/memory_dump_manager.h"

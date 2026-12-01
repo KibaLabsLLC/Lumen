@@ -6,6 +6,8 @@
 
 #include "base/metrics/metrics_hashes.h"
 #include "base/trace_event/typed_macros.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_user_event.pbzero.h"
 
 namespace base::trace_event {
 

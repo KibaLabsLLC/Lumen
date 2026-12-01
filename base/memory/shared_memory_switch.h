@@ -12,6 +12,7 @@
 #include "base/memory/stack_allocated.h"
 #include "base/memory/unsafe_shared_memory_region.h"
 #include "base/types/expected.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 
 #if !BUILDFLAG(USE_BLINK)

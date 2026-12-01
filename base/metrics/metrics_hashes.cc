@@ -12,6 +12,8 @@
 #include "base/check_op.h"
 #include "base/containers/span.h"
 #include "base/numerics/byte_conversions.h"
+#include "third_party/boringssl/src/include/openssl/md5.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 namespace base {
 uint64_t HashMetricName(std::string_view name) {

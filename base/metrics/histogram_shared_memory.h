@@ -13,6 +13,7 @@
 #include "base/feature_list.h"
 #include "base/memory/unsafe_shared_memory_region.h"
 #include "base/metrics/persistent_memory_allocator.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 
 #if !BUILDFLAG(USE_BLINK)

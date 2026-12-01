@@ -22,6 +22,7 @@
 #include "pdf/pdf_utils/text_util.h"
 #include "pdf/region_data.h"
 #include "third_party/blink/public/common/input/web_keyboard_event.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/vector2d.h"

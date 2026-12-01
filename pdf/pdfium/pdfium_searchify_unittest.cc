@@ -9,6 +9,7 @@
 
 #include "base/numerics/angle_conversions.h"
 #include "base/strings/stringprintf.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"

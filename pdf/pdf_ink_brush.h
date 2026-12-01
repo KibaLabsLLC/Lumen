@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 
+#include "third_party/ink/src/ink/brush/brush.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace gfx {

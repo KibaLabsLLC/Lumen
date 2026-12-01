@@ -8,6 +8,7 @@
 #include <memory>
 #include <vector>
 
+#include "services/screen_ai/buildflags/buildflags.h"
 
 namespace chrome_pdf {
 

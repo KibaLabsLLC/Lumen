@@ -11,6 +11,7 @@
 #include "base/environment.h"
 #include "base/notreached.h"
 #include "base/strings/strcat.h"
+#include "build/branding_buildflags.h"
 
 namespace version_info::nix {
 

@@ -12,6 +12,7 @@
 
 #include "base/check.h"
 #include "base/check_op.h"
+#include "third_party/icu/source/i18n/unicode/usearch.h"
 
 namespace base::i18n {
 

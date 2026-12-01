@@ -8,6 +8,7 @@
 // This header is a forwarding header to coalesce the various platform specific
 // types representing MessagePumpForIO.
 
+#include "base/message_loop/ios_cronet_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_WIN)

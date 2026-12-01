@@ -15,10 +15,12 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/threading/thread.h"
 #include "base/time/time.h"
+#include "build/robolectric_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_unittest_support_jni/JniAndroidTestUtils_jni.h"
 
 using ::testing::Eq;
 using ::testing::Optional;

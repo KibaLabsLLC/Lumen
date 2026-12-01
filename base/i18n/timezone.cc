@@ -16,6 +16,9 @@
 #include "base/i18n/unicodestring.h"
 #include "base/memory/ptr_util.h"
 #include "base/notreached.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace base::i18n {
 

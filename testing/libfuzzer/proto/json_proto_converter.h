@@ -8,6 +8,7 @@
 #include <sstream>
 #include <string>
 
+#include "testing/libfuzzer/proto/json.pb.h"
 
 namespace json_proto {
 

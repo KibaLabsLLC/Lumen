@@ -15,6 +15,9 @@
 #include "build/build_config.h"
 #include "pdf/pdf_rect.h"
 #include "pdf/pdfium/pdfium_engine_exports.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
+#include "third_party/pdfium/public/fpdf_edit.h"
+#include "third_party/pdfium/public/fpdfview.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

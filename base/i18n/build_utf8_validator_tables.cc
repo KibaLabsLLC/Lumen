@@ -47,6 +47,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/icu/source/common/unicode/utf8.h"
 
 namespace {
 

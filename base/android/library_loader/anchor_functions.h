@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "base/android/library_loader/anchor_functions_buildflags.h"
 #include "base/base_export.h"
 
 #if BUILDFLAG(SUPPORTS_CODE_ORDERING)

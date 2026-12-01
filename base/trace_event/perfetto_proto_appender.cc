@@ -9,6 +9,8 @@
 
 #include <vector>
 
+#include "third_party/perfetto/include/perfetto/protozero/contiguous_memory_range.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
 namespace base::trace_event {
 

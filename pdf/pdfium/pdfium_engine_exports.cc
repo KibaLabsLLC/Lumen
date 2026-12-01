@@ -12,6 +12,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "pdf/document_metadata.h"
 #include "pdf/loader/data_document_loader.h"
 #include "pdf/pdfium/pdfium_api_string_buffer_adapter.h"
@@ -23,7 +24,15 @@
 #include "pdf/pdfium/pdfium_unsupported_features.h"
 #include "pdf/pdfium/pdfium_watermark_overlayer.h"
 #include "printing/nup_parameters.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
+#include "third_party/pdfium/public/fpdf_attachment.h"
+#include "third_party/pdfium/public/fpdf_catalog.h"
+#include "third_party/pdfium/public/fpdf_doc.h"
+#include "third_party/pdfium/public/fpdf_ppo.h"
+#include "third_party/pdfium/public/fpdf_structtree.h"
+#include "third_party/pdfium/public/fpdfview.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/size_f.h"
@@ -35,6 +44,8 @@
 #include "pdf/pdf_progressive_searchifier.h"
 #include "pdf/pdfium/pdfium_progressive_searchifier.h"
 #include "pdf/pdfium/pdfium_searchify.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #endif  // BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
 
 namespace chrome_pdf {

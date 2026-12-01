@@ -13,8 +13,10 @@
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/perf/perf_result_reporter.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 namespace base {

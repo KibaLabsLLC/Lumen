@@ -7,6 +7,7 @@
 
 #include "base/containers/span.h"
 #include "base/containers/span_reader.h"
+#include "third_party/skia/include/core/SkPath.h"
 
 // Helper functions to read values from a SpanReader.
 //

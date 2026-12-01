@@ -10,6 +10,7 @@
 #ifndef TESTING_LIBFUZZER_FUZZERS_TINT_WGSL_FUZZER_GRAMMAR_H_
 #define TESTING_LIBFUZZER_FUZZERS_TINT_WGSL_FUZZER_GRAMMAR_H_
 
+#include "third_party/fuzztest/src/fuzztest/internal/domains/in_grammar_impl.h"
 
 namespace fuzztest::internal::grammar::wgsl {
 

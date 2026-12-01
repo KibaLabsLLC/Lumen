@@ -9,6 +9,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/i18n/base_i18n_export.h"
+#include "third_party/icu/source/common/unicode/locid.h"
 
 namespace base {
 template <typename T>

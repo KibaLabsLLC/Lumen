@@ -12,6 +12,7 @@
 
 #include "base/base_export.h"
 #include "base/notreached.h"
+#include "base/trace_event/memory_dump_provider_name_variants.h"
 #include "base/trace_event/memory_dump_request_args.h"
 
 namespace base {

@@ -5,6 +5,7 @@
 #include "base/win/limited_access_features.h"
 
 #include "base/win/scoped_com_initializer.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

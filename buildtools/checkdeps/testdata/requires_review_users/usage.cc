@@ -3,6 +3,10 @@
 // found in the LICENSE file.
 
 // Okay since no review required.
+#include "buildtools/checkdeps/testdata/requires_review/foo.h"
 // Not okay since review required.
+#include "buildtools/checkdeps/testdata/requires_review/sub/foo.h"
 // Okay since no review required.
+#include "buildtools/checkdeps/testdata/requires_review/sub/sub/no_review/foo.h"
 // Okay since no review required.
+#include "buildtools/checkdeps/testdata/requires_review/sub/sub/no_review/sub/foo.h"

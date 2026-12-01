@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/functional/bind.h"
+#include "base/profiler/profiler_buildflags.h"
 
 #if BUILDFLAG(IOS_STACK_PROFILER_ENABLED)
 #include "base/profiler/frame_pointer_unwinder.h"

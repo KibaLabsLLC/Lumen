@@ -20,7 +20,9 @@
 // Includes *not* copied from url_parse_fuzzer.cc
 // Contains DEFINE_BINARY_PROTO_FUZZER, a macro we use to define our target
 // function.
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 // Header information about the Protocol Buffer Url class.
+#include "testing/libfuzzer/proto/url.pb.h"
 
 // The code using TestCase is copied from url_parse_fuzzer.cc
 struct TestCase {

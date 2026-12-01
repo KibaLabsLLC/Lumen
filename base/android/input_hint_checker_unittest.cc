@@ -18,6 +18,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_unittest_support_jni/InputHintCheckerTestUtil_jni.h"
 
 namespace base::android {
 

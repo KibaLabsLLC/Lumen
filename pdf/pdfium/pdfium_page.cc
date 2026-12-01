@@ -32,6 +32,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "pdf/accessibility_helper.h"
 #include "pdf/accessibility_structs.h"
+#include "pdf/buildflags.h"
 #include "pdf/page_rotation.h"
 #include "pdf/pdf_accessibility_constants_helper.h"
 #include "pdf/pdf_features.h"
@@ -44,6 +45,11 @@
 #include "pdf/pdfium/pdfium_unsupported_features.h"
 #include "pdf/ui/thumbnail.h"
 #include "printing/units.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
+#include "third_party/pdfium/public/fpdf_annot.h"
+#include "third_party/pdfium/public/fpdf_catalog.h"
+#include "third_party/pdfium/public/fpdf_edit.h"
+#include "third_party/pdfium/public/fpdfview.h"
 #include "ui/accessibility/accessibility_features.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/point_f.h"
@@ -57,6 +63,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
+#include "third_party/skia/include/core/SkBitmap.h"
 #endif
 
 using printing::ConvertUnitFloat;

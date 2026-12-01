@@ -14,6 +14,7 @@
 #include "base/i18n/tag_converters.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/LocaleUtils_jni.h"
 
 namespace base::i18n {
 

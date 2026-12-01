@@ -8,6 +8,8 @@
 // This header is a wrapper around perfetto's traced_value_forward.h that
 // handles Chromium's ENABLE_BASE_TRACING buildflag.
 
+#include "base/tracing_buildflags.h"
 
+#include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"  // nogncheck
 
 #endif  // BASE_TRACE_EVENT_BASE_TRACING_FORWARD_H_

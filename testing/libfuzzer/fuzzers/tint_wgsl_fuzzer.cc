@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "third_party/dawn/src/tint/lang/wgsl/reader/reader.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "tint_wgsl_fuzzer_grammar.h"
 
 void CanParseProgramWithoutCrashing(std::string_view wgsl) {

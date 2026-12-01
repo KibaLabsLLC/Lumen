@@ -19,6 +19,7 @@
 #include "base/strings/strcat.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/features_jni/FeatureMap_jni.h"
 
 namespace base::android {
 

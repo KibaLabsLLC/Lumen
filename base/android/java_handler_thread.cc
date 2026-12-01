@@ -17,6 +17,7 @@
 #include "base/threading/thread_restrictions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/JavaHandlerThread_jni.h"
 
 using base::android::AttachCurrentThread;
 

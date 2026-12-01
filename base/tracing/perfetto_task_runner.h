@@ -14,6 +14,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/timer/timer.h"
 #include "build/build_config.h"
+#include "third_party/perfetto/include/perfetto/base/task_runner.h"
 
 #if BUILDFLAG(IS_POSIX) || BUILDFLAG(IS_FUCHSIA)
 // Needed for base::FileDescriptorWatcher::Controller and for implementing

@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "third_party/pdfium/public/fpdfview.h"
 
 namespace base {
 class FilePath;

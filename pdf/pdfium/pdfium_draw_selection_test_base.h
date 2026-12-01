@@ -11,6 +11,7 @@
 
 #include "base/files/file_path.h"
 #include "pdf/pdfium/pdfium_test_base.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace gfx {

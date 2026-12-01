@@ -15,6 +15,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/test/insecure_random_generator.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 namespace base {
 namespace {

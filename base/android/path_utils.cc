@@ -13,6 +13,7 @@
 #include "base/files/file_path.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/path_utils_jni/PathUtils_jni.h"
 
 namespace base {
 namespace android {

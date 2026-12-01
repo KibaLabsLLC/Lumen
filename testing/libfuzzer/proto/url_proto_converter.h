@@ -5,6 +5,7 @@
 #ifndef TESTING_LIBFUZZER_PROTO_URL_PROTO_CONVERTER_H_
 #define TESTING_LIBFUZZER_PROTO_URL_PROTO_CONVERTER_H_
 
+#include "testing/libfuzzer/proto/url.pb.h"
 
 namespace url_proto {
 

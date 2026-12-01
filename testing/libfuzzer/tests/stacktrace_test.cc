@@ -11,11 +11,14 @@
 #include "base/files/file_path.h"
 #include "base/path_service.h"
 #include "base/process/launch.h"
+#include "base/sanitizer_buildflags.h"
 #include "base/scoped_environment_variable_override.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/libfuzzer/buildflags.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace {
 

@@ -10,6 +10,9 @@
 #include "build/build_config.h"
 #include "cc/paint/paint_flags.h"
 #include "extensions/browser/app_window/native_app_window.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkRRect.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/base/hit_test.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
@@ -18,6 +21,7 @@
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/image/image.h"
+#include "ui/strings/grit/ui_strings.h"  // Accessibility names
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/widget/widget.h"

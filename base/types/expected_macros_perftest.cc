@@ -13,6 +13,7 @@
 #include "base/compiler_specific.h"
 #include "base/types/expected.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 namespace base {
 namespace {

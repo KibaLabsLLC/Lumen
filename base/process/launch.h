@@ -26,6 +26,7 @@
 #include "base/process/process_handle.h"
 #include "base/threading/thread_restrictions.h"
 #include "base/time/time.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_WIN)

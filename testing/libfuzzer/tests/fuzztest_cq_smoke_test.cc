@@ -19,6 +19,7 @@
 #include <string>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 static void StringsAlwaysOccupyPositiveSpace(std::string input) {
   EXPECT_TRUE(input.size() >= 0);

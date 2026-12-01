@@ -8,6 +8,8 @@
 #include "base/containers/span.h"
 #include "base/logging.h"
 #include "testing/libfuzzer/fuzzers/skia_path_common.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/pathops/SkPathOps.h"
 
 struct Environment {
   Environment() {

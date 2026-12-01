@@ -12,6 +12,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_view_rust.h"
 #include "third_party/rust/serde_json_lenient/v0_2/wrapper/functions.h"
+#include "third_party/rust/serde_json_lenient/v0_2/wrapper/lib.rs.h"
 
 // This namespace defines FFI-friendly functions that are be called from Rust in
 // //third_party/rust/serde_json_lenient/v0_2/wrapper/.

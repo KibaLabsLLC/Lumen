@@ -8,6 +8,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/libfuzzer/disable_flaky_fuzztests_listener.h"
 #include "testing/libfuzzer/fuzztest_init_helper.h"
+#include "third_party/fuzztest/src/fuzztest/init_fuzztest.h"
 
 // We can't depend on //base, hence not using compiler_specific.h - copied
 // from there

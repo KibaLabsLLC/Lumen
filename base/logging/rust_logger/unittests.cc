@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "base/logging/log_severity.h"
+#include "base/logging/rust_logger/test_support.rs.h"
 #include "base/test/gtest_util.h"
 #include "base/test/mock_log.h"
 #include "base/test/scoped_logging_settings.h"

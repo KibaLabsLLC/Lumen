@@ -6,7 +6,9 @@
 
 #include "pdf/pdfium/fuzzers/pdfium_xfa_lpm_fuzzer/proto_to_xfa.h"
 #include "pdf/pdfium/fuzzers/pdfium_xfa_lpm_fuzzer/simple_xfa_pdf.h"
+#include "pdf/pdfium/fuzzers/pdfium_xfa_lpm_fuzzer/xfa.pb.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
+#include "third_party/pdfium/testing/fuzzers/pdfium_xfa_lpm_fuzz_stub.h"
 
 namespace pdfium_xfa_lpm_fuzzer {
 

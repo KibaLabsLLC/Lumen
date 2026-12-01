@@ -4,6 +4,8 @@
 
 #include "testing/libfuzzer/fuzzers/skia_path_common.h"
 
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 
 // This is needed because SkPath::readFromMemory does not seem to be able to
 // be able to handle arbitrary input.

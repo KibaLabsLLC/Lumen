@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "base/logging.h"
 #include "base/logging/log_severity.h"
+#include "base/logging/rust_logger/print_rust_log.rs.h"
 #include "third_party/rust/cxx/v1/cxx.h"
 
 namespace logging::internal {

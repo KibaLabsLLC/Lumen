@@ -8,13 +8,16 @@
 #include <algorithm>
 #include <string>
 
+#include "base/cfi_buildflags.h"
 #include "base/check_op.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/debug/debugger.h"
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/test/test_switches.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 
 namespace {
 

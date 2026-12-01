@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/cfi_buildflags.h"
 #include "base/containers/span.h"
 #include "base/debug/stack_trace.h"
 #include "base/functional/bind.h"

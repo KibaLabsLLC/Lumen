@@ -5,6 +5,7 @@
 #ifndef BASE_IOS_SIM_HEADER_SHIMS_H_
 #define BASE_IOS_SIM_HEADER_SHIMS_H_
 
+#include "build/blink_buildflags.h"
 
 #if !BUILDFLAG(USE_BLINK)
 #error File can only be included when USE_BLINK is true

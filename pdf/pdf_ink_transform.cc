@@ -11,6 +11,8 @@
 #include "base/notreached.h"
 #include "pdf/page_rotation.h"
 #include "printing/units.h"
+#include "third_party/ink/src/ink/geometry/envelope.h"
+#include "third_party/ink/src/ink/geometry/rect.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/rect_f.h"

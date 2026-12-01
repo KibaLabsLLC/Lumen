@@ -18,6 +18,7 @@
 #include "base/no_destructor.h"
 #include "base/process/process.h"
 #include "base/run_loop.h"
+#include "base/sanitizer_buildflags.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"

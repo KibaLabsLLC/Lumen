@@ -20,6 +20,7 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "base/types/pass_key.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 
 namespace base::i18n {
 

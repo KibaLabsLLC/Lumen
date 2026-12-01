@@ -12,6 +12,7 @@
 #include "base/containers/span.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <sys/random.h>
@@ -30,6 +31,7 @@
 #endif  // BUILDFLAG(IS_MAC)
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "third_party/lss/linux_syscall_support.h"
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 
 namespace base {

@@ -10,7 +10,9 @@
 #include "base/time/time.h"
 #include "base/trace_event/interned_args_helper.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing_buildflags.h"
 #include "build/build_config.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/source_location.pbzero.h"
 
 #if DCHECK_IS_ON()
 #include "base/auto_reset.h"

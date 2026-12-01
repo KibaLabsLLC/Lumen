@@ -19,10 +19,12 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/build_info_jni/DeviceInfo_jni.h"
 
 #if __ANDROID_API__ >= 29
 // .aidl based NDK generation is only available when our min SDK level is 29 or
 // higher.
+#include "aidl/org/chromium/base/IDeviceInfo.h"
 using aidl::org::chromium::base::IDeviceInfo;
 #endif
 

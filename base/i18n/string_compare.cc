@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "base/strings/utf_string_conversions.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 
 namespace base::i18n {
 

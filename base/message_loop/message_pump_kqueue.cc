@@ -19,6 +19,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/task/task_features.h"
 #include "base/time/time_override.h"
+#include "build/blink_buildflags.h"
 
 #if BUILDFLAG(IS_IOS) && BUILDFLAG(USE_BLINK)
 #include <BrowserEngineCore/BEkevent.h>

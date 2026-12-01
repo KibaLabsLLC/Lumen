@@ -17,6 +17,11 @@
 #include "base/memory/raw_ptr.h"
 #include "base/process/memory.h"
 #include "base/test/test_discardable_memory_allocator.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkImageFilter.h"
 
 using skia_image_filter_proto_converter::Input;
 using skia_image_filter_proto_converter::Converter;

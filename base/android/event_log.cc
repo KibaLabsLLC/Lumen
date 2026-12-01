@@ -5,6 +5,7 @@
 #include "base/android/event_log.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/EventLog_jni.h"
 
 namespace base {
 namespace android {

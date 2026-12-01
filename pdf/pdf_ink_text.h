@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "pdf/mojom/pdf.mojom.h"
 #include "pdf/page_orientation.h"
 #include "pdf/pdf_ink_ids.h"
 #include "ui/gfx/geometry/rect_f.h"

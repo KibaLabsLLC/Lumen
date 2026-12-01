@@ -5,6 +5,7 @@
 #ifndef PDF_PDFIUM_PDFIUM_FONT_WIN_H_
 #define PDF_PDFIUM_PDFIUM_FONT_WIN_H_
 
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 
 namespace chrome_pdf {
 

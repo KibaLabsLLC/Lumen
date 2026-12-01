@@ -6,6 +6,8 @@
 #include <iostream>
 #include <string>
 
+#include "testing/libfuzzer/proto/string_compare.pb.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 DEFINE_BINARY_PROTO_FUZZER(const string_compare::StringCompare& proto) {
   if (proto.value() == "fish") {

@@ -11,6 +11,7 @@
 #include "base/format_macros.h"
 #include "base/rand_util.h"
 #include "build/build_config.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
 
 namespace base {
 

@@ -9,6 +9,7 @@
 #include "base/task/current_thread.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/test/base_unittests_jni_headers/JavaHandlerThreadHelpers_jni.h"
 
 namespace base {
 namespace android {

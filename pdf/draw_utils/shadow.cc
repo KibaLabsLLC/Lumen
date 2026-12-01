@@ -10,6 +10,7 @@
 #include <algorithm>
 
 #include "base/check_op.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 

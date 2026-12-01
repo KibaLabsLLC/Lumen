@@ -7,6 +7,7 @@
 #include "base/process/process_handle.h"
 #include "base/trace_event/trace_event.h"
 #include "base/trace_event/traced_value.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 // Define static storage for trace event categories (see
 // PERFETTO_DEFINE_CATEGORIES).

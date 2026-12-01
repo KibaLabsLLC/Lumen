@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "pdf/buildflags.h"
+#include "third_party/pdfium/public/fpdfview.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 

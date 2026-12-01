@@ -12,6 +12,7 @@
 
 #include "base/base_paths.h"
 #include "base/check_op.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"

@@ -5,6 +5,7 @@
 #ifndef BASE_DCHECK_IS_ON_H_
 #define BASE_DCHECK_IS_ON_H_
 
+#include "base/debug/debugging_buildflags.h"
 
 #if defined(NDEBUG) && !defined(DCHECK_ALWAYS_ON)
 #define DCHECK_IS_ON() false

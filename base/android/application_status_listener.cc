@@ -14,6 +14,7 @@
 #include "base/trace_event/trace_event.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/tasks_jni/ApplicationStatus_jni.h"
 
 namespace base {
 namespace android {

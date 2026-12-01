@@ -31,6 +31,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/trace_event/memory_usage_estimator.h"  // no-presubmit-check
 #include "base/trace_event/trace_event.h"
+#include "base/tracing_buildflags.h"
 #include "base/types/to_address.h"
 
 namespace base {

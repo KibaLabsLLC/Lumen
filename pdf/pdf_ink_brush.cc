@@ -9,6 +9,13 @@
 
 #include "base/check_op.h"
 #include "base/notreached.h"
+#include "third_party/ink/src/ink/brush/brush.h"
+#include "third_party/ink/src/ink/brush/brush_behavior.h"
+#include "third_party/ink/src/ink/brush/brush_family.h"
+#include "third_party/ink/src/ink/brush/brush_paint.h"
+#include "third_party/ink/src/ink/brush/brush_tip.h"
+#include "third_party/ink/src/ink/color/color.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/rect_f.h"

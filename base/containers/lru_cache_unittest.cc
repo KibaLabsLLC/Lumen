@@ -23,6 +23,7 @@
 #include "base/test/task_environment.h"
 #include "base/threading/simple_thread.h"
 #include "base/trace_event/memory_usage_estimator.h"
+#include "base/tracing_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

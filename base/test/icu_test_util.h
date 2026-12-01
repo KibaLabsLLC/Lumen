@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/i18n/test/scoped_icu_locale.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 
 U_NAMESPACE_BEGIN
 class TimeZone;

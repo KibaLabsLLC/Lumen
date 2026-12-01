@@ -13,6 +13,7 @@
 #include "base/metrics/field_trial_params.h"
 #include "build/build_config.h"
 #include "partition_alloc/buildflags.h"
+#include "partition_alloc/partition_root.h"
 
 namespace base::features {
 

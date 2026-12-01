@@ -19,6 +19,7 @@
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ROBOLECTRIC)
 #include "base/android/jni_string.h"
+#include "base/system_jni/UUID_jni.h"
 #include "third_party/abseil-cpp/absl/numeric/int128.h"
 #include "third_party/jni_zero/jni_zero.h"
 #endif

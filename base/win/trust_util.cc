@@ -18,6 +18,7 @@
 #include "base/path_service.h"
 #include "base/strings/string_util.h"
 #include "base/win/scoped_wintrust_data.h"
+#include "build/branding_buildflags.h"
 
 namespace base::win {
 

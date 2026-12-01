@@ -11,6 +11,7 @@
 #include "base/system/sys_info.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/metrics_jni/StatisticsRecorderAndroid_jni.h"
 
 namespace base {
 namespace android {

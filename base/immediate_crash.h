@@ -6,6 +6,7 @@
 #define BASE_IMMEDIATE_CRASH_H_
 
 #include "base/compiler_specific.h"
+#include "base/fuzzing_buildflags.h"
 #include "build/build_config.h"
 
 #if !(defined(OFFICIAL_BUILD) || BUILDFLAG(IS_WIN))

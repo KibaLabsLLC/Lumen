@@ -5,6 +5,7 @@
 #include "base/task/sequenced_task_runner_rust_shim.h"
 
 #include "base/functional/bind.h"
+#include "base/functional/callback.rs.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
 

@@ -20,6 +20,7 @@
 #include "base/task/single_thread_task_executor.h"
 #include "components/search_engines/search_terms_data.h"
 #include "components/search_engines/template_url.h"
+#include "libxml/parser.h"
 #include "mojo/core/embedder/embedder.h"
 #include "services/data_decoder/public/cpp/test_support/in_process_data_decoder.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"

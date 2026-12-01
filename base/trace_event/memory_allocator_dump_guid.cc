@@ -8,6 +8,7 @@
 #include "base/format_macros.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/boringssl/src/include/openssl/sha2.h"
 
 namespace base::trace_event {
 

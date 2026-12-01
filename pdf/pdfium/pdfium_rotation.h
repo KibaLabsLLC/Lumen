@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "pdf/page_rotation.h"
+#include "third_party/pdfium/public/fpdfview.h"
 
 namespace chrome_pdf {
 

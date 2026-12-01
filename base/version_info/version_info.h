@@ -8,7 +8,10 @@
 #include <string>
 #include <string_view>
 
+#include "base/sanitizer_buildflags.h"
 #include "base/version_info/channel.h"
+#include "base/version_info/version_info_values.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
 namespace base {

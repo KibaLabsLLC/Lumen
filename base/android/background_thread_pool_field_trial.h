@@ -10,6 +10,7 @@
 
 #include "base/auto_reset.h"
 #include "base/base_export.h"
+#include "base/synchronization/synchronization_buildflags.h"
 
 namespace base::android {
 

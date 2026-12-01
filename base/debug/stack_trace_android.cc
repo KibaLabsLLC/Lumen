@@ -13,6 +13,7 @@
 #include <ostream>
 
 #include "base/compiler_specific.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/debug/elf_reader.h"
 #include "base/debug/proc_maps_linux.h"
 #include "base/memory/raw_ptr.h"

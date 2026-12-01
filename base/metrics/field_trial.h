@@ -93,6 +93,7 @@
 #include "base/metrics/persistent_memory_allocator.h"
 #include "base/synchronization/lock.h"
 #include "base/types/pass_key.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 
 namespace base {

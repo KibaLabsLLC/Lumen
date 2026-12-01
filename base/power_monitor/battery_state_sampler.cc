@@ -4,6 +4,7 @@
 
 #include "base/power_monitor/battery_state_sampler.h"
 
+#include "base/power_monitor/power_monitor_buildflags.h"
 
 #if !BUILDFLAG(IS_MAC)
 #include "base/power_monitor/timer_sampling_event_source.h"

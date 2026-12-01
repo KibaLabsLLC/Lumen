@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "base/check_version_internal.h"
 #include "base/logging/log_severity.h"
 #include "base/not_fatal_until.h"
 #include "base/not_fatal_until_severity_override.h"

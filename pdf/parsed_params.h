@@ -9,6 +9,7 @@
 #include <string>
 
 #include "pdf/pdfium/pdfium_form_filler.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 struct WebPluginParams;

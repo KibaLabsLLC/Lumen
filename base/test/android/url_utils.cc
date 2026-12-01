@@ -8,6 +8,7 @@
 #include "base/android/scoped_java_ref.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/test/test_support_jni_headers/UrlUtils_jni.h"
 
 namespace base {
 namespace android {

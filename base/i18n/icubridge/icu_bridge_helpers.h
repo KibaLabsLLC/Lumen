@@ -7,8 +7,11 @@
 
 #include <string>
 
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/common/unicode/uvernum.h"
 
 #if U_ICU_VERSION_MAJOR_NUM >= 59
+#include "third_party/icu/source/common/unicode/char16ptr.h"
 #endif
 
 namespace base::i18n {

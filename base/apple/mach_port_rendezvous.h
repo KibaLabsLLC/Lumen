@@ -21,6 +21,7 @@
 #include "base/containers/heap_array.h"
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
+#include "build/ios_buildflags.h"
 
 namespace base {
 

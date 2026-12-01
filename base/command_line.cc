@@ -14,6 +14,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/map_util.h"
 #include "base/containers/span.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "base/not_fatal_until.h"

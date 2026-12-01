@@ -13,6 +13,7 @@
 #include "pdf/pdf_ink_brush.h"
 #include "pdf/pdf_ink_conversions.h"
 #include "pdf/pdf_ink_text.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace chrome_pdf {
 

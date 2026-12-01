@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "base/location.h"
 #include "build/build_config.h"
+#include "build/ios_buildflags.h"
 
 #if BUILDFLAG(IS_IOS) && !BUILDFLAG(IS_IOS_APP_EXTENSION)
 #include <optional>

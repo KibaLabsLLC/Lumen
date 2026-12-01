@@ -6,6 +6,7 @@
 #define BASE_TRACE_EVENT_OPTIONAL_TRACE_EVENT_H_
 
 #include "base/trace_event/trace_event.h"
+#include "base/tracing_buildflags.h"
 #include "build/buildflag.h"
 
 // These macros are functionally equivalent to TRACE_EVENTX macros,

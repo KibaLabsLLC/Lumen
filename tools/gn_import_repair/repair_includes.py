@@ -465,6 +465,32 @@ def oracle_lines(tree_root, rel):
     return None
 
 
+def report_oracle_coverage(oracle_root):
+  """Name the top-level directories the oracle tree covers incompletely.
+
+  A cut-short download still unpacks without an error, so a truncated archive
+  silently lowers coverage: the import looks repaired while a whole directory
+  was never compared.  `base` held 521 of this checkout's 4314 files, and
+  `base/debug/dwarf_line_no.cc` kept failing on `raw_ptr` because its oracle
+  copy was never there.  Anything far below the checkout's own count has to be
+  fetched again.
+  """
+  root = pathlib.Path(oracle_root)
+  try:
+    names = sorted(entry.name for entry in root.iterdir() if entry.is_dir())
+  except OSError:
+    return
+  for name in names:
+    have = sum(1 for path in (root / name).rglob('*') if path.is_file())
+    here = 0
+    for _, dirnames, filenames in os.walk(ROOT / name):
+      dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+      here += len(filenames)
+    if here and have < 0.9 * here:
+      print(f'oracle coverage {name}: {have} of {here} files in the checkout, '
+            f'archive looks truncated - fetch it again', flush=True)
+
+
 def main():
   global _TREE
   parser = argparse.ArgumentParser(description=__doc__)
@@ -494,6 +520,8 @@ def main():
   parser.add_argument('--jobs', type=int, default=8)
   parser.add_argument('--report-skipped', type=int, default=10,
                       help='how many unresolved includes to name per run')
+  parser.add_argument('--report-missing-oracle', type=int, default=5,
+                      help='how many files with no oracle copy to name per run')
   args = parser.parse_args()
 
   files = sorted(set(candidates(args.all_files)))
@@ -510,6 +538,8 @@ def main():
   if args.oracle_tree:
     oracle_sources = [(os.path.basename(os.path.normpath(root)), root)
                       for root in args.oracle_tree]
+    for root in args.oracle_tree:
+      report_oracle_coverage(root)
   else:
     oracle_sources = None
     args.tag = list(args.tag)
@@ -550,6 +580,11 @@ def main():
     results = [plan_file(rel, orc, tree) for rel, orc in todo]
   with_oracle = sum(1 for _, _, oracle, _ in results if oracle)
   print(f'files with an oracle copy: {with_oracle} of {len(files)}')
+  no_oracle = [rel for rel, _, oracle, _ in results if not oracle]
+  if no_oracle:
+    print(f'files with no oracle copy: {len(no_oracle)}')
+    for rel in no_oracle[:args.report_missing_oracle]:
+      print(f'  {rel}')
   for rel, items, oracle, unresolved in results:
     if items:
       plans[rel] = items

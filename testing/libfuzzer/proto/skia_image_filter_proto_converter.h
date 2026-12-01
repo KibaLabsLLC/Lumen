@@ -16,6 +16,8 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/containers/fixed_flat_set.h"
 #include "base/containers/span.h"
+#include "testing/libfuzzer/proto/skia_image_filter.pb.h"
+#include "third_party/skia/include/core/SkPoint.h"
 
 using google::protobuf::FieldDescriptor;
 using google::protobuf::Message;

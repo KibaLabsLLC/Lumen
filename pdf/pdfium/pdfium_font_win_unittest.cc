@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "pdf/pdfium/pdfium_engine.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 
 namespace chrome_pdf {
 

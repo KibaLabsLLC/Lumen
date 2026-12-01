@@ -7,6 +7,7 @@
 
 #include "base/android/application_status_listener.h"
 #include "base/base_export.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_application_state_info.pbzero.h"
 
 #define TRACE_APPLICATION_STATE(state)                                  \
   TRACE_EVENT_INSTANT(                                                  \

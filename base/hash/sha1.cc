@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 namespace base {
 static_assert(kSHA1Length == SHA_DIGEST_LENGTH,

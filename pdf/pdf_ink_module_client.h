@@ -11,11 +11,13 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "pdf/buildflags.h"
 #include "pdf/page_orientation.h"
 #include "pdf/pdf_ink_ids.h"
 #include "pdf/pdf_ink_text.h"
 #include "pdf/pdf_rect.h"
 #include "pdf/ui/thumbnail.h"
+#include "third_party/ink/src/ink/geometry/partitioned_mesh.h"
 #include "ui/base/cursor/cursor.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/transform.h"

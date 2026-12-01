@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "third_party/fuzztest/src/fuzztest/domain.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 #include "testing/libfuzzer/fuzzers/libyuv_scale_fuzzer.h"
 

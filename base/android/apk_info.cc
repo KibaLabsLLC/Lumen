@@ -17,10 +17,12 @@
 #include "base/synchronization/lock.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/build_info_jni/ApkInfo_jni.h"
 
 #if __ANDROID_API__ >= 29
 // .aidl based NDK generation is only available when our min SDK level is 29 or
 // higher.
+#include "aidl/org/chromium/base/IApkInfo.h"
 using aidl::org::chromium::base::IApkInfo;
 #endif
 

@@ -5,6 +5,7 @@
 // Tests that protobuf hardening options are enabled. Currently, the only option
 // available (and tested) is PROTOBUF_INTERNAL_BOUNDS_CHECK_MODE_ABORT.
 
+#include "base/protobuf_hardening_test_support.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace base::test {

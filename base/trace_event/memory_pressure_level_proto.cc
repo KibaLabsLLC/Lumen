@@ -9,6 +9,7 @@
 
 #include "base/trace_event/memory_pressure_level_proto.h"
 
+#include "base/tracing/protos/chrome_track_event.pbzero.h"  // nogncheck
 
 namespace base::trace_event {
 

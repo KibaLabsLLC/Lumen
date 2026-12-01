@@ -13,6 +13,7 @@
 
 #include "base/containers/heap_array.h"
 #include "base/containers/span.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 static void FillBufferWithRandomData(base::span<uint8_t> dst,
                                      std::minstd_rand0& rng) {

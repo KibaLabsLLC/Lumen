@@ -13,6 +13,7 @@
 
 #include "base/containers/span.h"
 #include "base/values.h"
+#include "pdf/buildflags.h"
 #include "pdf/document_attachment_info.h"
 #include "pdf/document_metadata.h"
 #include "pdf/pdfium/pdfium_engine.h"

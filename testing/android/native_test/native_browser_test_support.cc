@@ -19,6 +19,7 @@
 #include "base/no_destructor.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "testing/android/native_test/native_browser_test_jni/NativeBrowserTest_jni.h"
 
 namespace testing {
 namespace android {

@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "base/types/expected.h"
+#include "pdf/buildflags.h"
 #include "pdf/pdf_ink_ids.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");

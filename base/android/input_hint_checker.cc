@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/InputHintChecker_jni.h"
 
 namespace base::android {
 

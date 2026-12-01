@@ -19,6 +19,8 @@
 #include "pdf/pdf_ink_annotation_mode.h"
 #include "pdf/pdf_ink_text.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/ink/src/ink/geometry/affine_transform.h"
+#include "third_party/ink/src/ink/strokes/input/stroke_input_batch.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect_f.h"
 

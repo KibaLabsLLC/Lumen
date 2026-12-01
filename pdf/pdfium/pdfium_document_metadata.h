@@ -8,6 +8,7 @@
 #include <stddef.h>
 
 #include "pdf/document_metadata.h"
+#include "third_party/pdfium/public/fpdfview.h"
 
 namespace chrome_pdf {
 

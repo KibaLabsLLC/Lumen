@@ -5,6 +5,9 @@
 #ifndef PDF_PDF_INK_CURSOR_H_
 #define PDF_PDF_INK_CURSOR_H_
 
+#include "pdf/buildflags.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 

@@ -15,11 +15,13 @@
 #include "base/process/launch.h"
 #include "base/process/process.h"
 #include "base/process/process_iterator.h"
+#include "base/sanitizer_buildflags.h"
 #include "base/test/spin_wait.h"
 #include "base/test/test_timeouts.h"
 #include "build/build_config.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/libfuzzer/buildflags.h"
 #include "testing/libfuzzer/tests/fuzz_target.h"
 
 namespace fuzzing {

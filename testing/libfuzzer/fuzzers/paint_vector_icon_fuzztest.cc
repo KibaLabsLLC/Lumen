@@ -6,6 +6,8 @@
 
 #include "base/command_line.h"
 #include "skia/ext/switches.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/paint_vector_icon.h"

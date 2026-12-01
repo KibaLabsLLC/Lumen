@@ -17,6 +17,7 @@
 #include "base/memory/page_size.h"
 #include "base/memory/shared_memory_tracker.h"
 #include "base/numerics/safe_math.h"
+#include "base/tracing_buildflags.h"
 #include "build/build_config.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)

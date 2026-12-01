@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/memory_jni/MemoryPurgeManager_jni.h"
 
 static void JNI_MemoryPurgeManager_PostDelayedPurgeTaskOnUiThread(
     JNIEnv* env,

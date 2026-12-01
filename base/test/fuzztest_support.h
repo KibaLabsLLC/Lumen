@@ -14,6 +14,7 @@
 #include "base/containers/to_vector.h"
 #include "base/types/optional_ref.h"
 #include "base/values.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace {
 

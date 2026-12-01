@@ -5,6 +5,8 @@
 #include "pdf/pdf_ink_cursor.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace chrome_pdf {
 

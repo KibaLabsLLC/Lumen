@@ -5,6 +5,8 @@
 #include "base/android/unguessable_token_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/token_jni/TokenBase_jni.h"
+#include "base/token_jni/UnguessableToken_jni.h"
 
 namespace base {
 namespace android {

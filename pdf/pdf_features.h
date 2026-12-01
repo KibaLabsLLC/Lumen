@@ -13,6 +13,7 @@
 #include "base/feature_list.h"
 #include "base/metrics/field_trial_params.h"
 #include "build/build_config.h"
+#include "pdf/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF), "ENABLE_PDF not set to true");
 

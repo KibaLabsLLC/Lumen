@@ -28,6 +28,7 @@
 #include "base/task/thread_pool.h"
 #include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/icu/source/common/unicode/utf8.h"
 
 namespace base {
 namespace {

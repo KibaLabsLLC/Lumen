@@ -31,6 +31,7 @@
 #include "base/containers/heap_array.h"
 #include "base/containers/span.h"
 #include "base/containers/span_writer.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/memory/raw_ptr.h"
 #include "base/strings/cstring_view.h"
 #include "build/build_config.h"
@@ -71,6 +72,7 @@
 #include "base/debug/proc_maps_linux.h"
 #endif
 
+#include "base/cfi_buildflags.h"
 #include "base/debug/debugger.h"
 #include "base/debug/stack_trace.h"
 #include "base/files/scoped_file.h"

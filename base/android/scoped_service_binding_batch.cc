@@ -5,6 +5,7 @@
 #include "base/android/scoped_service_binding_batch.h"
 
 #include "base/android/jni_android.h"
+#include "base/process_launcher_jni/ScopedServiceBindingBatch_jni.h"
 
 namespace base::android {
 

@@ -27,6 +27,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "base/at_exit.h"
 #include "base/base_switches.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/debug/debugger.h"
 #include "base/files/file_path.h"
@@ -35,7 +36,9 @@
 #include "base/strings/stringprintf.h"
 #include "base/test/test_support_android.h"
 #include "base/threading/thread_restrictions.h"
+#include "gtest/gtest.h"
 #include "testing/android/native_test/main_runner.h"
+#include "testing/android/native_test/native_test_jni/NativeTest_jni.h"
 #include "testing/android/native_test/native_test_util.h"
 
 #if BUILDFLAG(CLANG_PROFILING)

@@ -9,6 +9,7 @@
 
 #include "base/base_export.h"
 #include "base/files/file_path.h"
+#include "build/ios_buildflags.h"
 
 namespace base {
 namespace ios {

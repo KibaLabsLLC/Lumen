@@ -76,6 +76,7 @@
 #include <malloc/malloc.h>
 #endif
 #if BUILDFLAG(IS_ANDROID)
+#include "third_party/lss/linux_syscall_support.h"
 #endif
 #if BUILDFLAG(IS_FUCHSIA)
 #include <lib/fdio/fdio.h>

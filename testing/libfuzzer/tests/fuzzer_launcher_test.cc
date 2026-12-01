@@ -13,6 +13,7 @@
 #include "base/strings/string_split.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/libfuzzer/buildflags.h"
 
 using testing::ElementsAre;
 

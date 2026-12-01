@@ -47,6 +47,7 @@
 
 #include "base/check.h"
 #include "base/debug/alias.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/environment.h"
 #include "base/files/file_util.h"
 #include "base/posix/eintr_wrapper.h"

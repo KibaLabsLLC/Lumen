@@ -10,6 +10,7 @@
 
 #include <algorithm>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/fuchsia/default_job.h"
 #include "base/fuchsia/fuchsia_logging.h"
 #include "base/threading/thread_restrictions.h"

@@ -10,6 +10,7 @@
 
 #include "base/containers/span.h"
 #include "pdf/pdf_watermark_overlayer.h"
+#include "third_party/pdfium/public/cpp/fpdf_scopers.h"
 #include "ui/gfx/geometry/size_f.h"
 
 namespace chrome_pdf {

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/check.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/macros/if.h"
 #include "base/macros/is_empty.h"
 #include "base/not_fatal_until.h"

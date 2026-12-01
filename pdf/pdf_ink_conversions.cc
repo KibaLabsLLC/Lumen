@@ -10,6 +10,13 @@
 #include "base/check_op.h"
 #include "base/time/time.h"
 #include "third_party/blink/public/common/input/web_pointer_properties.h"
+#include "third_party/ink/src/ink/brush/brush.h"
+#include "third_party/ink/src/ink/brush/brush_coat.h"
+#include "third_party/ink/src/ink/brush/brush_paint.h"
+#include "third_party/ink/src/ink/brush/color_function.h"
+#include "third_party/ink/src/ink/color/color.h"
+#include "third_party/ink/src/ink/geometry/point.h"
+#include "third_party/ink/src/ink/strokes/input/stroke_input.h"
 #include "ui/gfx/geometry/point_f.h"
 
 namespace chrome_pdf {

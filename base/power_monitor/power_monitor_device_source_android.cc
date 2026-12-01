@@ -11,6 +11,8 @@
 #include "base/power_monitor/power_observer.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/PowerMonitorReading_jni.h"
+#include "base/base_jni/PowerMonitor_jni.h"
 
 namespace base {
 

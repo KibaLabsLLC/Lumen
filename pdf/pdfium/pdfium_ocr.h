@@ -5,6 +5,8 @@
 #ifndef PDF_PDFIUM_PDFIUM_OCR_H_
 #define PDF_PDFIUM_PDFIUM_OCR_H_
 
+#include "third_party/pdfium/public/fpdfview.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/size_f.h"
 
 namespace chrome_pdf {

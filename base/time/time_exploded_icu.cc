@@ -10,6 +10,10 @@
 #include "base/numerics/clamped_math.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/i18n/unicode/calendar.h"
+#include "third_party/icu/source/i18n/unicode/gregocal.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace base {
 

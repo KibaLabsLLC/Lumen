@@ -16,6 +16,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/ApkAssets_jni.h"
 
 namespace base {
 namespace android {

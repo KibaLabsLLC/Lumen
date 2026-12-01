@@ -10,6 +10,10 @@
 
 #include "base/check_op.h"
 #include "pdf/pdf_ink_brush.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPath.h"
 
 namespace chrome_pdf {
 

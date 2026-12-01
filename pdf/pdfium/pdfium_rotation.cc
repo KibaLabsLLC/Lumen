@@ -4,6 +4,7 @@
 
 #include "pdf/pdfium/pdfium_rotation.h"
 
+#include "third_party/pdfium/public/fpdf_edit.h"
 
 namespace chrome_pdf {
 

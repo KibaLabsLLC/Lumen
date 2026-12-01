@@ -7,6 +7,7 @@
 #include <queue>
 #include <utility>
 
+#include "base/power_monitor/power_monitor_buildflags.h"
 #include "base/power_monitor/sampling_event_source.h"
 #include "base/run_loop.h"
 #include "base/task/sequenced_task_runner.h"

@@ -10,6 +10,9 @@
 
 #include "base/base_export.h"
 #include "base/trace_event/trace_logging_minimal_win.h"
+#include "third_party/perfetto/include/perfetto/tracing/interceptor.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_state_tracker.h"
+#include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"  // nogncheck
 
 namespace base::trace_event {
 

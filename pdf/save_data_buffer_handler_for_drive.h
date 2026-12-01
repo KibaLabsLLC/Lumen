@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "pdf/mojom/pdf.mojom.h"
 
 namespace chrome_pdf {
 

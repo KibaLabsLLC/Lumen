@@ -13,6 +13,7 @@
 
 #include "base/apple/scoped_mach_port.h"
 #include "base/memory/raw_ptr.h"
+#include "testing/libfuzzer/fuzzers/mach/mach_message.pb.h"
 
 namespace mach_fuzzer {
 

@@ -4,6 +4,7 @@
 
 #include "base/debug/profiler.h"
 
+#include "base/allocator/buildflags.h"
 #include "base/check.h"
 #include "base/process/process_handle.h"
 #include "build/build_config.h"

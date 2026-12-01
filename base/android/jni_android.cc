@@ -12,14 +12,19 @@
 #include "base/android/java_exception_reporter.h"
 #include "base/android/jni_string.h"
 #include "base/android/jni_utils.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/debug/stack_trace.h"
 #include "base/feature_list.h"
 #include "base/logging.h"
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
+#include "build/robolectric_buildflags.h"
+#include "partition_alloc/pointers/raw_ptr.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/system_jni/Throwable_jni.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/jni_android_jni/JniAndroid_jni.h"
 
 namespace base {
 namespace android {

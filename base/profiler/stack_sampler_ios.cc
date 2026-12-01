@@ -5,6 +5,7 @@
 #include "base/profiler/stack_sampler.h"
 
 #include "base/memory/ptr_util.h"
+#include "base/profiler/profiler_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IOS_STACK_PROFILER_ENABLED)

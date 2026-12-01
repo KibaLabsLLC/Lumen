@@ -27,6 +27,12 @@
 #include "pdf/pdfium/pdfium_font_helpers.h"
 #include "skia/ext/font_utils.h"
 #include "third_party/blink/public/platform/web_font_description.h"
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
+#include "third_party/re2/src/re2/re2.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkFontStyle.h"
+#include "third_party/skia/include/core/SkStream.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace chrome_pdf {
 

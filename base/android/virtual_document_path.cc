@@ -14,6 +14,7 @@
 #include "base/check.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/virtual_document_path_jni/VirtualDocumentPath_jni.h"
 
 namespace base::files_internal {
 

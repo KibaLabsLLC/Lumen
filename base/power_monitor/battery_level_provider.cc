@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "base/power_monitor/power_monitor_buildflags.h"
 
 namespace base {
 

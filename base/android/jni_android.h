@@ -15,6 +15,8 @@
 #include "base/auto_reset.h"
 #include "base/base_export.h"
 #include "base/compiler_specific.h"
+#include "base/debug/debugging_buildflags.h"
+#include "build/robolectric_buildflags.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 namespace base {

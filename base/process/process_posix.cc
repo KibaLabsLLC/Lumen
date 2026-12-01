@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "base/check_op.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/files/scoped_file.h"
 #include "base/logging.h"
 #include "base/notimplemented.h"
@@ -39,6 +40,7 @@
 #endif
 
 #if BUILDFLAG(IS_IOS)
+#include "TargetConditionals.h"
 #endif
 
 namespace {

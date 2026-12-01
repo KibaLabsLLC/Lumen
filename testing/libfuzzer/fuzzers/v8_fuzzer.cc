@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "v8/include/v8.h"
 
 #include <chrono>
 #include <functional>
@@ -17,6 +18,7 @@
 #include "base/path_service.h"
 #include "build/build_config.h"
 #include "testing/libfuzzer/libfuzzer_exports.h"
+#include "v8/include/libplatform/libplatform.h"
 
 using v8::MaybeLocal;
 using std::ref;

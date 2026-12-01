@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "pdf/pdfium/pdfium_engine.h"
+#include "third_party/pdfium/public/fpdf_ext.h"
 
 namespace chrome_pdf {
 

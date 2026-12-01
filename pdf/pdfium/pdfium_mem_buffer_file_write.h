@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "third_party/pdfium/public/fpdf_save.h"
 
 namespace chrome_pdf {
 

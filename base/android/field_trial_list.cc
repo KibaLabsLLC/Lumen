@@ -13,6 +13,7 @@
 #include "base/no_destructor.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/base_jni/FieldTrialList_jni.h"
 
 namespace {
 

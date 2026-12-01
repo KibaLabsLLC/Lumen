@@ -15,6 +15,7 @@
 #include "base/synchronization/lock.h"
 #include "base/test/gtest_util.h"
 #include "base/threading/simple_thread.h"
+#include "partition_alloc/shim/allocator_shim.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace base {

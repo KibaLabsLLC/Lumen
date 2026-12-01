@@ -7,6 +7,7 @@
 #include <optional>
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/version_info/android/version_constants_bridge_jni/VersionConstantsBridge_jni.h"
 
 namespace version_info {
 namespace android {

@@ -11,6 +11,7 @@
 
 #include <utility>
 
+#include "base/apple/app_plist_size_buildflags.h"
 #include "base/apple/foundation_util.h"
 #include "base/apple/mach_logging.h"
 #include "base/apple/scoped_dispatch_object.h"

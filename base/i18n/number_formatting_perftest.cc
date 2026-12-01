@@ -19,6 +19,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/perf/perf_result_reporter.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 namespace base {
 namespace {

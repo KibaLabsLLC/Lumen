@@ -12,6 +12,7 @@
 #include "base/trace_event/trace_log.h"
 #include "base/trace_event/trace_session_observer.h"
 #include "base/tracing/perfetto_platform.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace base::test {
 

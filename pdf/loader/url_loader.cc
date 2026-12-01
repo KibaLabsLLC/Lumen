@@ -22,6 +22,7 @@
 #include "net/cookies/site_for_cookies.h"
 #include "net/http/http_util.h"
 #include "pdf/loader/result_codes.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-shared.h"
 #include "third_party/blink/public/platform/web_data.h"
 #include "third_party/blink/public/platform/web_http_body.h"
 #include "third_party/blink/public/platform/web_http_header_visitor.h"

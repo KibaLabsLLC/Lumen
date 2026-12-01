@@ -10,5 +10,6 @@
 // and testing/gmock, instead of directly including files in
 // third_party/googletest.
 
+#include "third_party/googletest/src/googlemock/include/gmock/gmock-actions.h"
 
 #endif  // TESTING_GMOCK_INCLUDE_GMOCK_GMOCK_ACTIONS_H_

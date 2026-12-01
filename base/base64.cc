@@ -9,6 +9,7 @@
 #include <string_view>
 #include <utility>
 
+#include "base/base64_rust_shim.rs.h"
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "base/containers/span_rust.h"
