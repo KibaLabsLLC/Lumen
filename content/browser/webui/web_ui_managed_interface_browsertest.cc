@@ -29,6 +29,7 @@
 #include "content/public/test/test_navigation_observer.h"
 #include "content/public/test/test_utils.h"
 #include "content/shell/browser/shell.h"
+#include "content/test/data/web_ui_managed_interface_test.test-mojom.h"
 #include "content/test/grit/web_ui_mojo_test_resources.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/webui/untrusted_web_ui_browsertest_util.h"

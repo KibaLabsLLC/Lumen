@@ -33,6 +33,7 @@
 #include "third_party/blink/public/common/storage_key/proto/storage_key.pb.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "third_party/blink/public/common/storage_key/storage_key_proto_converter.h"
+#include "third_party/blink/public/mojom/filesystem/file_system.mojom-mojolpm.h"
 #include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 #include "url/gurl.h"
 #include "url/origin.h"

@@ -13,6 +13,7 @@
 #include "base/notimplemented.h"
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/message.h"
+#include "mojo/public/rust/bindings/multiplex_router/cpp_interop/cxx.rs.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
 
 namespace mojo::rust::bindings {

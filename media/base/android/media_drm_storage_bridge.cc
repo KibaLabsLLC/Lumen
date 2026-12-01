@@ -21,6 +21,7 @@
 #include "media/base/media_drm_key_type.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/base/android/media_jni_headers/MediaDrmStorageBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

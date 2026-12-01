@@ -29,6 +29,7 @@
 #include "base/types/expected.h"
 #include "components/sqlite_vfs/client.h"
 #include "components/sqlite_vfs/constants.h"
+#include "components/sqlite_vfs/multiprocess_test.test-mojom.h"
 #include "components/sqlite_vfs/sqlite_database_vfs_file_set.h"
 #include "components/sqlite_vfs/sqlite_sandboxed_vfs.h"
 #include "components/sqlite_vfs/vfs_utils.h"

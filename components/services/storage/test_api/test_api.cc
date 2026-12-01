@@ -12,6 +12,7 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "components/services/storage/filesystem_proxy_factory.h"
+#include "components/services/storage/public/mojom/test_api.test-mojom.h"
 #include "components/services/storage/test_api_stubs.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "third_party/leveldatabase/env_chromium.h"

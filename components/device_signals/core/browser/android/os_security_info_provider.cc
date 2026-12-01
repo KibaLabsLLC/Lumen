@@ -8,6 +8,7 @@
 #include "base/check.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/device_signals/core/browser/android/jni_headers/DeviceSignalsUtils_jni.h"
 
 namespace device_signals {
 

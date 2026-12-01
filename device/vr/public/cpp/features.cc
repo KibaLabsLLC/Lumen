@@ -9,6 +9,7 @@
 
 #if BUILDFLAG(ENABLE_OPENXR) && BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"
+#include "device/vr/public/jni_headers/XrFeatureStatus_jni.h"
 #endif
 
 namespace device::features {

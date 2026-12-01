@@ -16,6 +16,7 @@
 #include "net/log/net_log_with_source.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_test_apk_jni/TestUploadDataStreamHandler_jni.h"
 
 using base::android::JavaRef;
 

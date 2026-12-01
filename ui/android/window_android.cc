@@ -35,6 +35,7 @@
 #include "ui/native_theme/native_theme.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/WindowAndroid_jni.h"
 
 namespace ui {
 

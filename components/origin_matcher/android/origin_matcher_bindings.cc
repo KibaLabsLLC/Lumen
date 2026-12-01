@@ -12,6 +12,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/origin_matcher/android/jni/OriginMatcher_jni.h"
 
 namespace origin_matcher {
 

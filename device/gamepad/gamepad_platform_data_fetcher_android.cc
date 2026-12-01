@@ -24,6 +24,7 @@
 #include "device/gamepad/haptic_gamepad_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "device/gamepad/jni_headers/GamepadList_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::CheckException;

@@ -19,6 +19,7 @@
 #include "components/offline_items_collection/core/throttled_offline_content_provider.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/offline_items_collection/core/jni_headers/OfflineContentAggregatorBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

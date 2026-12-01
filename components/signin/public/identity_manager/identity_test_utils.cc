@@ -40,6 +40,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/signin/internal/identity_manager/profile_oauth2_token_service_delegate_android.h"
+#include "components/signin/public/android/test_support_jni_headers/AccountManagerFacadeUtil_jni.h"
 #endif
 
 #if BUILDFLAG(ENABLE_DICE_SUPPORT)

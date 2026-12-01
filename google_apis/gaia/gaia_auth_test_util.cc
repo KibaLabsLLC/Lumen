@@ -16,6 +16,7 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"
 #include "base/android/scoped_java_ref.h"
+#include "google_apis/gaia/android/jni_headers/DeviceManagementErrorDetails_jni.h"
 #include "google_apis/gaia/android_device_management_error_details.h"
 #else
 namespace {

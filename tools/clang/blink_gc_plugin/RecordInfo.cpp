@@ -7,6 +7,7 @@
 #include <string>
 
 #include "Config.h"
+#include "clang/Sema/Sema.h"
 
 using namespace clang;
 using std::string;

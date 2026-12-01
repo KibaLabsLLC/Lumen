@@ -24,6 +24,7 @@
 #include "base/containers/span.h"
 #include "mojo/public/cpp/bindings/associated_group_controller.h"
 #include "mojo/public/cpp/bindings/message.h"
+#include "mojo/public/rust/bindings/multiplex_router/cpp_interop/cxx.rs.h"
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/interface_endpoint_client_adapter.h"
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/rust_associated_group_controller.h"
 

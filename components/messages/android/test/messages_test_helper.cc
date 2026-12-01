@@ -11,6 +11,7 @@
 #include "components/messages/android/message_wrapper.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/messages/android/test/jni_headers/MessagesTestHelper_jni.h"
 
 namespace messages {
 

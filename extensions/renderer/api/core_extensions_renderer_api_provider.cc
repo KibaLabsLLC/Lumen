@@ -22,6 +22,7 @@
 #include "extensions/renderer/api_activity_logger.h"
 #include "extensions/renderer/api_definitions_natives.h"
 #include "extensions/renderer/bindings/api_bindings_system.h"
+#include "extensions/renderer/blob_native_handler.h"
 #include "extensions/renderer/chrome_setting.h"
 #include "extensions/renderer/content_setting.h"
 #include "extensions/renderer/id_generator_custom_bindings.h"

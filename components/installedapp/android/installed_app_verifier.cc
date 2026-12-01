@@ -16,6 +16,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/installedapp/android/jni_headers/InstalledAppProviderImpl_jni.h"
 
 namespace {
 

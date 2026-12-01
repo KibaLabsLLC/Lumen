@@ -11,6 +11,7 @@
 #include "ui/native_theme/native_theme.h"
 
 // JNI-zero generated header. Must be included after other headers.
+#include "ui/native_theme/jni_headers/OsSettingsProviderAndroidBridge_jni.h"
 
 namespace ui {
 

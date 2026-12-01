@@ -31,6 +31,7 @@
 #include "device/bluetooth/test/test_bluetooth_adapter_observer.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "device/bluetooth_test_jni_headers/Fakes_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

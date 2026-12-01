@@ -9,6 +9,7 @@
 
 #include "device/vr/public/mojom/anchor_id.h"
 #include "device/vr/public/mojom/pose.h"
+#include "device/vr/public/mojom/vr_service.mojom-blink-forward.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
 #include "ui/gfx/geometry/transform.h"

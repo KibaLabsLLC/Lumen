@@ -17,6 +17,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/shell/android/content_shell_jni_headers/ShellManager_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

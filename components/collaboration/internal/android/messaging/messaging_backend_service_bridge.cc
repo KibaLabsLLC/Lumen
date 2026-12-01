@@ -23,6 +23,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/collaboration/internal/messaging_jni_headers/MessagingBackendServiceBridge_jni.h"
 
 namespace collaboration::messaging::android {
 namespace {

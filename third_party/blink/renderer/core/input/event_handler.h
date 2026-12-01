@@ -46,6 +46,7 @@
 #include "third_party/blink/renderer/core/page/event_with_hit_test_results.h"
 #include "third_party/blink/renderer/core/page/touch_adjustment.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+#include "ui/base/mojom/menu_source_type.mojom-blink-forward.h"
 
 namespace ui {
 class Cursor;

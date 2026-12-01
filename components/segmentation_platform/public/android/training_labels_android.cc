@@ -9,6 +9,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/segmentation_platform/public/jni_headers/TrainingLabels_jni.h"
 
 namespace segmentation_platform {
 

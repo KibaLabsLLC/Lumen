@@ -25,6 +25,7 @@
 #include "mojo/core/test/mojo_test_base.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "mojo/public/cpp/bindings/tests/direct_receiver_unittest.test-mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/ipcz/src/test/test_base.h"
 

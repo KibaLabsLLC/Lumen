@@ -9,6 +9,7 @@
 #include "base/containers/span.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "url/gurl.h"
+#include "url/url_jni_headers/GURL_shared_jni.h"
 
 namespace url {
 

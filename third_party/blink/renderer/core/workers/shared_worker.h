@@ -36,6 +36,7 @@
 
 #include "base/types/pass_key.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_connector.mojom-blink-forward.h"
 #include "third_party/blink/renderer/bindings/core/v8/active_script_wrappable.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/workers/abstract_worker.h"

@@ -21,6 +21,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webapps/browser/android/webapps_jni_headers/AddToHomescreenCoordinator_jni.h"
 
 using base::android::JavaRef;
 

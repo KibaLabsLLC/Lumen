@@ -23,6 +23,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/base/select_file_dialog_jni_headers/SelectFileDialog_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::JavaRef;

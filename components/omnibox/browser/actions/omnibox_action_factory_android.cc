@@ -14,6 +14,7 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/omnibox/browser/jni_headers/OmniboxActionFactory_jni.h"
 
 base::android::ScopedJavaGlobalRef<jobject> BuildCrossDeviceTabAction(
     JNIEnv* env,

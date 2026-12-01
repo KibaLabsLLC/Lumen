@@ -18,6 +18,7 @@
 #include "content/public/common/content_client.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_app_jni/ContentMain_jni.h"
 
 using base::LazyInstance;
 using base::android::JavaRef;

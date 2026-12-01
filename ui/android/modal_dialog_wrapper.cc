@@ -31,6 +31,7 @@
 #include "ui/strings/grit/ui_strings.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/ModalDialogWrapper_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

@@ -21,6 +21,7 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/saved_tab_groups/internal/jni_headers/TabGroupSyncServiceImpl_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF16;

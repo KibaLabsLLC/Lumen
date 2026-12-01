@@ -63,6 +63,7 @@
 #include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_jni_headers/CronetLibraryLoader_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

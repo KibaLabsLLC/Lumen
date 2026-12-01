@@ -25,6 +25,7 @@
 #include "base/android/jni_android.h"
 #include "base/android/scoped_java_ref.h"
 #include "content/browser/wake_lock/wake_lock_context_host.h"
+#include "content/public/android/content_jni_headers/ContentNfcDelegate_jni.h"
 #endif
 
 namespace content {

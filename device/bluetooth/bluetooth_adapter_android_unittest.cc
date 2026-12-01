@@ -28,6 +28,8 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "device/bluetooth_test_jni_headers/ChromeBluetoothLeScannerTestUtil_jni.h"
+#include "device/bluetooth_test_jni_headers/ChromeBluetoothScanFilter_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

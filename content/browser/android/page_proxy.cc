@@ -12,6 +12,7 @@
 #include "content/public/browser/content_browser_client.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/PageImpl_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

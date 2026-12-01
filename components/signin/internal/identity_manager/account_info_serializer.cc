@@ -9,6 +9,7 @@
 #include "base/json/json_reader.h"
 #include "base/json/json_writer.h"
 #include "components/signin/internal/identity_manager/account_info_util.h"
+#include "components/signin/public/android/test_support_jni_headers/AccountInfoSerializer_jni.h"
 #include "components/signin/public/identity_manager/account_info.h"
 
 namespace signin {

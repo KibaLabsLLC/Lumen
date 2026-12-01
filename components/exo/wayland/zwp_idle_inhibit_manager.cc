@@ -14,6 +14,7 @@
 #include "components/exo/wayland/server_util.h"
 #include "services/device/public/mojom/wake_lock.mojom.h"
 #include "services/device/wake_lock/power_save_blocker/power_save_blocker.h"
+#include "wayland-server-core.h"
 
 constexpr char kPowerSaveBlockerDescription[] =
     "Power save blocker created by exo wayland idle inhibitor";

@@ -60,6 +60,7 @@
 #include <windows.h>
 
 #include "base/process/process_info.h"
+#include "remoting/base/crash/crash_reporting_breakpad.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace remoting {

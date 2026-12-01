@@ -19,6 +19,7 @@
 #endif
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"
+#include "components/omnibox/browser/jni_headers/OmniboxAction_jni.h"
 #endif
 
 OmniboxAction::LabelStrings::LabelStrings(int id_hint,

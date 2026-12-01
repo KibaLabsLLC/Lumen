@@ -19,6 +19,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/collaboration/internal/comments_jni_headers/CommentsServiceBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

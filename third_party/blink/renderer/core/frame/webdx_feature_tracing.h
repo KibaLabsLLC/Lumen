@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_WEBDX_FEATURE_TRACING_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_WEBDX_FEATURE_TRACING_H_
 
+#include "third_party/blink/public/mojom/use_counter/metrics/webdx_feature.mojom-blink-forward.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 

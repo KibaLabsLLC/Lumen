@@ -21,6 +21,7 @@
 #include "crypto/crypto_export.h"
 #include "crypto/hash.h"
 #include "crypto/sign.h"
+#include "crypto/tpm.rs.h"
 
 namespace crypto::tpm {
 

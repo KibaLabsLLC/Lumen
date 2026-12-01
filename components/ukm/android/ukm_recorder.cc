@@ -15,6 +15,7 @@
 #include "services/metrics/public/cpp/ukm_entry_builder.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/ukm/android/jni_headers/UkmRecorder_jni.h"
 
 namespace metrics {
 

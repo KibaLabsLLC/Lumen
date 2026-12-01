@@ -45,6 +45,7 @@
 #include "third_party/widevine/cdm/widevine_cdm_common.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/base/android/media_jni_headers/MediaDrmBridge_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::ConvertUTF8ToJavaString;

@@ -14,6 +14,7 @@
 #include "components/cronet/version.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_tests_jni_headers/CronetUrlRequestContextTest_jni.h"
 
 using base::android::JavaRef;
 

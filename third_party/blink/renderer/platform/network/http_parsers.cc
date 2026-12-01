@@ -57,6 +57,7 @@
 #include "services/network/public/cpp/unencoded_digests.h"
 #include "services/network/public/mojom/connection_allowlist.mojom-blink.h"
 #include "services/network/public/mojom/integrity_policy.mojom-blink.h"
+#include "services/network/public/mojom/no_vary_search.mojom-blink-forward.h"
 #include "services/network/public/mojom/no_vary_search.mojom-blink.h"
 #include "services/network/public/mojom/origin_or_wildcard_header_value.mojom-blink.h"
 #include "services/network/public/mojom/parsed_headers.mojom-blink.h"

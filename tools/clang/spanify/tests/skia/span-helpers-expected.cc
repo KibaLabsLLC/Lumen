@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <string>
 
+#include "include/core/SkSpan.h"
 
 int UnsafeIndex();
 

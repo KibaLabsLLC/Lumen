@@ -16,6 +16,8 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_string.h"
+#include "components/signin/public/android/jni_headers/AccountInfo_jni.h"
+#include "components/signin/public/android/jni_headers/CoreAccountInfo_jni.h"
 #include "ui/gfx/android/java_bitmap.h"
 #include "ui/gfx/image/image_skia.h"
 #endif

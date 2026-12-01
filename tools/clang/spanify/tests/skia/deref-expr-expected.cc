@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 #include <vector>
 
+#include "include/core/SkSpan.h"
 
 struct S {
   char get_1st() {

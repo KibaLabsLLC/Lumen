@@ -48,6 +48,7 @@ class TestJavaObserver {
 }  // namespace data_sharing
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/data_sharing/internal/test_jni_headers/TestServiceObserver_jni.h"
 
 namespace data_sharing {
 

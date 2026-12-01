@@ -5,6 +5,7 @@
 #ifndef TOOLS_CLANG_PLUGINS_FINDBADCONSTRUCTIONS_ACTION_H_
 #define TOOLS_CLANG_PLUGINS_FINDBADCONSTRUCTIONS_ACTION_H_
 
+#include "clang/Frontend/FrontendAction.h"
 
 #include "Options.h"
 

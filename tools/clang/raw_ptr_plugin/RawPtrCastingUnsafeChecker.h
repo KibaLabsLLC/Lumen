@@ -8,6 +8,7 @@
 #include <string>
 
 #include "TypePredicateUtil.h"
+#include "clang/AST/Type.h"
 
 // Determines a type is "casting unsafe" or not.
 // A type is considered "casting unsafe" if ref counting can be broken as a

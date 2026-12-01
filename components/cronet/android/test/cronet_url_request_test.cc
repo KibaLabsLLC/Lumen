@@ -5,6 +5,7 @@
 #include "net/base/load_flags.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_tests_jni_headers/CronetUrlRequestTest_jni.h"
 
 static int32_t JNI_CronetUrlRequestTest_GetConnectionMigrationDisableLoadFlag(
     JNIEnv* env) {

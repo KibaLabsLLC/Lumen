@@ -9,6 +9,7 @@
 
 #include <utility>
 
+#include "include/core/SkSpan.h"
 
 // Expected rewrite:
 // void copy(SkSpan<int> dst, SkSpan<int> src, int count) {

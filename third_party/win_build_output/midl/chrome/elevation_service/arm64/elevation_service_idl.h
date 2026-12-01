@@ -24,6 +24,8 @@
 #define __REQUIRED_RPCNDR_H_VERSION__ 475
 #endif
 
+#include "rpc.h"
+#include "rpcndr.h"
 
 #ifndef __RPCNDR_H_VERSION__
 #error this stub requires an updated version of <rpcndr.h>
@@ -31,6 +33,7 @@
 
 #ifndef COM_NO_WINDOWS_H
 #include "windows.h"
+#include "ole2.h"
 #endif /*COM_NO_WINDOWS_H*/
 
 #ifndef __elevation_service_idl_h__
@@ -219,6 +222,8 @@ typedef interface IElevator2ChromeCanary IElevator2ChromeCanary;
 
 
 /* header files for imported files */
+#include "oaidl.h"
+#include "ocidl.h"
 
 #ifdef __cplusplus
 extern "C"{

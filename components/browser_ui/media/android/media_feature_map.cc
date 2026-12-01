@@ -7,6 +7,7 @@
 #include "media/base/media_switches.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/media/android/media_jni_headers/MediaFeatureMap_jni.h"
 
 namespace browser_ui {
 

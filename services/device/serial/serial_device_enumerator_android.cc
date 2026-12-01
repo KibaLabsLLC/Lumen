@@ -17,6 +17,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/device/serial/jni_headers/ChromeSerialManager_jni.h"
 
 namespace device {
 using ::jni_zero::AttachCurrentThread;

@@ -29,6 +29,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that sepcialize ToJniType()/FromJniType()
+#include "components/enterprise/client_certificates/android/browser_binding_jni/BrowserKey_jni.h"
 
 namespace client_certificates {
 

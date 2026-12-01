@@ -28,6 +28,7 @@
 
 #include <optional>
 
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-blink-forward.h"
 #include "third_party/blink/renderer/bindings/core/v8/serialization/serialized_script_value.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_idb_version_change_event_init.h"
 #include "third_party/blink/renderer/modules/event_modules.h"

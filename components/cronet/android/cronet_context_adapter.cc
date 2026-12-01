@@ -58,6 +58,7 @@
 #include "net/url_request/url_request_interceptor.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_jni_headers/CronetUrlRequestContext_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

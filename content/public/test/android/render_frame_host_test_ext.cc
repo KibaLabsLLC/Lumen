@@ -19,6 +19,7 @@
 #include "ui/gfx/geometry/rect.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/test/android/content_test_jni/RenderFrameHostTestExt_jni.h"
 
 using base::android::JavaRef;
 

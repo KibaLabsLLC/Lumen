@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "v8-sandbox.h"
 
 namespace gin {
 

@@ -39,6 +39,7 @@
 #include "media/audio/audio_system_impl.h"
 #include "media/audio/mock_audio_manager.h"
 #include "media/audio/test_audio_thread.h"
+#include "media/capture/mojom/video_capture.mojom-mojolpm.h"
 #include "media/capture/video/create_video_capture_device_factory.h"
 #include "media/capture/video/linux/fake_device_provider.h"
 #include "media/capture/video/linux/fake_v4l2_impl.h"

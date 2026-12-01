@@ -18,6 +18,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/permissions/android/jni_headers/BluetoothScanningPermissionDialog_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ScopedJavaLocalRef;

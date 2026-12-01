@@ -5,6 +5,9 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_AI_AVAILABILITY_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_AI_AVAILABILITY_H_
 
+#include "components/language_detection/content/common/language_detection.mojom-blink-forward.h"
+#include "third_party/blink/public/mojom/ai/ai_manager.mojom-blink-forward.h"
+#include "third_party/blink/public/mojom/on_device_translation/translation_manager.mojom-blink-forward.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_availability.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/modules/ai/ai_metrics.h"

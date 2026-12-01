@@ -8,6 +8,9 @@
 #include "cc/input/android/offset_tag_android.h"
 #include "ui/android/browser_controls_offset_tag_constraints.h"
 #include "ui/android/browser_controls_offset_tag_definitions.h"
+#include "ui/android/ui_android_jni_headers/BrowserControlsOffsetTagConstraints_jni.h"
+#include "ui/android/ui_android_jni_headers/BrowserControlsOffsetTagDefinitions_jni.h"
+#include "ui/android/ui_android_jni_headers/OffsetTagConstraints_jni.h"
 
 namespace {
 

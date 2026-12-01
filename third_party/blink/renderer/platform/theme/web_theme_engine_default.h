@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/css/preferred_contrast.mojom-blink-forward.h"
+#include "third_party/blink/public/mojom/frame/color_scheme.mojom-blink-forward.h"
 #include "third_party/blink/public/platform/web_theme_engine.h"
 #include "ui/color/color_provider.h"
 

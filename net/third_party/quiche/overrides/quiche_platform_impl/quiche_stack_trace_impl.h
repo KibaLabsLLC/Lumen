@@ -10,6 +10,7 @@
 
 #include "base/containers/span.h"
 #include "base/debug/stack_trace.h"
+#include "quiche/common/platform/api/quiche_export.h"
 
 namespace quiche {
 

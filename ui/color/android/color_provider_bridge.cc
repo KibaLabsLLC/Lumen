@@ -13,6 +13,7 @@
 #include "ui/color/android/android_color_roles.h"
 
 // JNI header automatically generated from ColorProviderBridgeFactory.java
+#include "ui/color/ui_color_jni_headers/ColorProviderBridgeFactory_jni.h"
 
 namespace ui {
 

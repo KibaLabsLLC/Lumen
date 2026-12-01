@@ -12,6 +12,7 @@
 #include "media/base/video_codecs.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/base/android/media_jni_headers/VideoAcceleratorUtil_jni.h"
 
 namespace {
 std::optional<std::vector<media::MediaCodecDecoderInfo>>&

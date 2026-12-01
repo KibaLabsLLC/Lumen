@@ -10,6 +10,10 @@
 #include "BlinkGCPluginOptions.h"
 #include "Config.h"
 #include "DiagnosticsReporter.h"
+#include "clang/AST/AST.h"
+#include "clang/Basic/Diagnostic.h"
+#include "clang/Frontend/CompilerInstance.h"
+#include "clang/Lex/Pragma.h"
 #include "tools/clang/plugins/FilteredASTConsumer.h"
 
 class JsonWriter;

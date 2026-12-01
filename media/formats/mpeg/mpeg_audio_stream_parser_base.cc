@@ -19,6 +19,7 @@
 #include "media/base/stream_parser_buffer.h"
 #include "media/base/timestamp_constants.h"
 #include "media/base/video_decoder_config.h"
+#include "media/formats/mpeg/lib.rs.h"
 
 namespace media {
 

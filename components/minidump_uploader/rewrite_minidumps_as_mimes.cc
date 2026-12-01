@@ -30,6 +30,7 @@
 #include "third_party/crashpad/crashpad/util/posix/signals.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/minidump_uploader/minidump_uploader_jni_headers/CrashReportMimeWriter_jni.h"
 
 namespace minidump_uploader {
 

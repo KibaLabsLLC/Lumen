@@ -8,6 +8,8 @@
 #include "third_party/blink/renderer/bindings/modules/v8/v8_web_print_job_attributes.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_web_print_job_state.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
+#include "third_party/blink/renderer/core/event_target_names.h"
+#include "third_party/blink/renderer/core/event_type_names.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/modules/printing/web_printing_type_converters.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"

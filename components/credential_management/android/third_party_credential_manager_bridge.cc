@@ -20,6 +20,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/credential_management/android/jni_headers/ThirdPartyCredentialManagerBridge_jni.h"
 
 namespace credential_management {
 

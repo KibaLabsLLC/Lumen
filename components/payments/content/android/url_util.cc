@@ -9,6 +9,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/UrlUtil_jni.h"
 
 namespace payments {
 namespace android {

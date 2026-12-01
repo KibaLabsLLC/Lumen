@@ -9,6 +9,7 @@
 #include "ui/gfx/image/image.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/offline_items_collection/core/jni_headers/OfflineItemVisualsBridge_jni.h"
 
 using base::android::ScopedJavaLocalRef;
 

@@ -7,6 +7,7 @@
 
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/css/media_values.h"
+#include "ui/base/mojom/window_show_state.mojom-blink-forward.h"
 
 namespace blink {
 

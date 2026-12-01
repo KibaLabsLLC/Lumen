@@ -20,6 +20,7 @@
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/JniPaymentApp_jni.h"
 
 namespace payments {
 namespace {

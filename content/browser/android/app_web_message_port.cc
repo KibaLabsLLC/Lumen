@@ -31,6 +31,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/AppWebMessagePort_jni.h"
 
 namespace content::android {
 

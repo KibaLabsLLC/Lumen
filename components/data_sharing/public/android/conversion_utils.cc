@@ -15,6 +15,13 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/data_sharing/public/jni_headers/DataSharingConversionUtils_jni.h"
+#include "components/data_sharing/public/jni_headers/DataSharingNetworkResult_jni.h"
+#include "components/data_sharing/public/jni_headers/GroupData_jni.h"
+#include "components/data_sharing/public/jni_headers/GroupMember_jni.h"
+#include "components/data_sharing/public/jni_headers/GroupToken_jni.h"
+#include "components/data_sharing/public/jni_headers/SharedTabGroupPreview_jni.h"
+#include "components/data_sharing/public/jni_headers/TabPreview_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertUTF8ToJavaString;

@@ -15,6 +15,7 @@
 #include "ui/base/ime/mojom/text_input_state.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/ImeTextSpan_jni.h"
 
 namespace content {
 base::android::ScopedJavaLocalRef<jobjectArray> ToImeTextSpanJniArray(

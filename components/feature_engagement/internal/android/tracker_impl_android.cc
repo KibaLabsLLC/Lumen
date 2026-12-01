@@ -21,6 +21,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/feature_engagement/internal/jni_headers/TrackerImpl_jni.h"
 
 namespace feature_engagement {
 

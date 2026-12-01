@@ -7,6 +7,7 @@
 #include "media/base/audio_processing.h"
 #include "media/media_buildflags.h"
 #include "media/mojo/mojom/audio_processing.mojom.h"
+#include "media/mojo/mojom/traits_test_service.test-mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

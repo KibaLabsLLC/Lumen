@@ -7,6 +7,8 @@
 #include "base/android/jni_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_jar_jni/RectF_jni.h"
+#include "ui/android/ui_jar_jni/Rect_jni.h"
 
 namespace jni_zero {
 

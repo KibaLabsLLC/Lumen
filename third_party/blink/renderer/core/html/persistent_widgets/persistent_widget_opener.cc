@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/html/persistent_widgets/persistent_widget_opener.h"
 
+#include "third_party/blink/renderer/core/event_target_names.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 

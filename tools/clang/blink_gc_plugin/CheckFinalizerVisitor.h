@@ -10,6 +10,7 @@
 
 #include "Edge.h"
 #include "RecordInfo.h"
+#include "clang/AST/RecursiveASTVisitor.h"
 
 // This visitor checks that a finalizer method does not have invalid access to
 // fields that are potentially finalized. A potentially finalized field is

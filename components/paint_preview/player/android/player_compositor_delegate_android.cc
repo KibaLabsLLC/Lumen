@@ -29,6 +29,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/paint_preview/player/android/jni_headers/PlayerCompositorDelegateImpl_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaGlobalRef;

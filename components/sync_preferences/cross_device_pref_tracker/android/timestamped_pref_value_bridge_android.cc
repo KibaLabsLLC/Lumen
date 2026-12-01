@@ -8,6 +8,7 @@
 #include "base/android/jni_string.h"
 #include "base/notreached.h"
 #include "base/values.h"
+#include "components/sync_preferences/cross_device_pref_tracker/android/jni_headers/TimestampedPrefValue_jni.h"
 #include "components/sync_preferences/cross_device_pref_tracker/timestamped_pref_value.h"
 
 namespace sync_preferences {

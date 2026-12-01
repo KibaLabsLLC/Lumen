@@ -26,6 +26,7 @@
 #include "ui/events/devices/touchscreen_device.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/events/devices/ui_events_devices_jni_headers/InputDeviceObserver_jni.h"
 
 using jni_zero::JavaRef;
 using jni_zero::ScopedJavaLocalRef;

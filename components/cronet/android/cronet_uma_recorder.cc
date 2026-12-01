@@ -24,6 +24,7 @@
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 // Generated JNI header must be included.
+#include "components/cronet/android/cronet_jni_headers/CronetUmaRecorder_jni.h"
 
 namespace cronet {
 

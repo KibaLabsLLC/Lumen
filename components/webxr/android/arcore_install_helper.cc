@@ -23,6 +23,7 @@
 #include "ui/base/l10n/l10n_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webxr/android/xr_jni_headers/ArCoreInstallUtils_jni.h"
 
 using base::android::AttachCurrentThread;
 

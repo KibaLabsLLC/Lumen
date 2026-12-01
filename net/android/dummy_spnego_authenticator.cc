@@ -9,6 +9,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/android/dummy_spnego_authenticator_jni/DummySpnegoAuthenticator_jni.h"
 
 using base::android::JavaRef;
 

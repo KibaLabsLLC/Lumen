@@ -16,6 +16,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "services/device/hid/hid_connection_android.h"
 #include "services/device/hid/hid_device_info.h"
+#include "services/device/hid/jni_headers/ChromeHidManager_jni.h"
 #include "third_party/jni_zero/default_conversions.h"
 
 namespace device {

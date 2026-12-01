@@ -7,6 +7,7 @@
 #include "base/android/jni_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/InputTokenForwarderManager_jni.h"
 
 namespace content {
 

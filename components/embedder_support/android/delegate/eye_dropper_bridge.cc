@@ -14,6 +14,7 @@
 #include "ui/base/ui_base_features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/embedder_support/android/web_contents_delegate_jni/EyeDropperBridge_jni.h"
 
 namespace web_contents_delegate_android {
 

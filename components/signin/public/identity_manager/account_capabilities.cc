@@ -19,6 +19,7 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_array.h"
 #include "base/android/jni_string.h"
+#include "components/signin/public/android/jni_headers/AccountCapabilities_jni.h"
 #endif
 
 AccountCapabilities::AccountCapabilities() = default;

@@ -14,6 +14,7 @@
 #include "content/public/browser/browser_thread.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/enterprise/browser/reporting/android/jni_headers/SignalsReportingSchedulerBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using content::BrowserThread;

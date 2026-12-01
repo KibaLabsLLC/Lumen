@@ -17,6 +17,7 @@
 #include "ui/gfx/geometry/size.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/content_capture/android/test_support/jni_headers/ContentCaptureTestSupport_jni.h"
 
 namespace content_capture {
 

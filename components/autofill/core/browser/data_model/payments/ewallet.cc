@@ -25,6 +25,8 @@
 #include "url/android/gurl_android.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/autofill/android/payments_jni_headers/Ewallet_jni.h"
+#include "components/autofill/android/payments_jni_headers/PaymentInstrument_jni.h"
 #endif
 
 namespace autofill {

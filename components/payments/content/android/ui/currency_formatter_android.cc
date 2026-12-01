@@ -11,6 +11,7 @@
 #include "components/payments/core/currency_formatter.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/ui/jni_headers/CurrencyFormatter_jni.h"
 
 namespace payments {
 namespace {

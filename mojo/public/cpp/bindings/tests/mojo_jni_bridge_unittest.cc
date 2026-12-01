@@ -13,6 +13,8 @@
 #include "base/android/jni_array.h"
 #include "base/types/expected.h"
 #include "mojo/public/cpp/bindings/lib/message_fragment.h"
+#include "mojo/public/interfaces/bindings/tests/jni.test-mojom.h"
+#include "mojo/public/interfaces/bindings/tests/rect.test-mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after jni.test-mojom.h.

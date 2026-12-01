@@ -18,6 +18,8 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/commerce/core/android/core_jni/DiscountInfo_jni.h"
+#include "components/commerce/core/android/core_jni/ShoppingService_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::RunBooleanCallbackAndroid;

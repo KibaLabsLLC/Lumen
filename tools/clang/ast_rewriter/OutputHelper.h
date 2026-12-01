@@ -7,6 +7,9 @@
 
 #include <string>
 
+#include "clang/Tooling/Core/Replacement.h"
+#include "clang/Tooling/Tooling.h"
+#include "llvm/ADT/StringSet.h"
 
 // This is a general helper class for emitting the substitution directives
 // consumed by apply_edits.py.

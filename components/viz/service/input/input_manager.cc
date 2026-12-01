@@ -37,6 +37,7 @@
 #include "ui/gl/android/scoped_a_native_window.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/viz/service/service_jni_headers/InputTransferHandlerViz_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace viz {

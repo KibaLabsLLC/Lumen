@@ -9,6 +9,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/web_distiller/core/android/jni_headers/DistilledPagePrefs_jni.h"
 
 using base::android::JavaRef;
 

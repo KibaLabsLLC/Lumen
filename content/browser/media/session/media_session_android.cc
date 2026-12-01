@@ -21,6 +21,7 @@
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/MediaSessionImpl_jni.h"
 
 namespace content {
 

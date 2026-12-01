@@ -8,6 +8,9 @@
 #include "ChromeClassTester.h"
 
 #include "Util.h"
+#include "clang/AST/AST.h"
+#include "clang/Basic/FileManager.h"
+#include "clang/Basic/SourceManager.h"
 
 #ifdef LLVM_ON_UNIX
 #include <sys/param.h>

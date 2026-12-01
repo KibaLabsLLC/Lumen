@@ -6,6 +6,7 @@
 
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/rect.h"
+#include "xdg-shell-server-protocol.h"
 
 namespace exo {
 namespace wayland {

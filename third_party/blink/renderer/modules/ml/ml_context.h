@@ -18,6 +18,7 @@
 #include "services/webnn/public/cpp/webnn_trace.h"
 #include "services/webnn/public/mojom/webnn_compiler_context.mojom-blink.h"
 #include "services/webnn/public/mojom/webnn_context.mojom-blink.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom-blink-forward.h"
 #include "services/webnn/public/mojom/webnn_graph_builder.mojom-blink.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/renderer/bindings/core/v8/idl_types.h"

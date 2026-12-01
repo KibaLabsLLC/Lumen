@@ -17,6 +17,7 @@
 #include "ui/android/window_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/subresource_filter/android/subresource_filter_jni_headers/AdsBlockedDialog_jni.h"
 
 AdsBlockedDialogBase::~AdsBlockedDialogBase() = default;
 

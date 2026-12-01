@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/strings/string_view_rust.h"
+#include "third_party/rust/fend_core/v1/wrapper/fend_core_ffi_glue.rs.h"
 
 namespace fend_core {
 

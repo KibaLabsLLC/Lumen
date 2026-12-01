@@ -19,6 +19,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/callback_android.h"
+#include "components/signin/public/android/jni_headers/AccountManagedStatusFinder_jni.h"
 #endif
 
 namespace signin {

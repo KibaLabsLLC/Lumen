@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/html/media/html_media_element_controls_list.h"
 
 #include "third_party/blink/renderer/core/html/media/html_media_element.h"
+#include "third_party/blink/renderer/core/keywords.h"
 
 namespace blink {
 

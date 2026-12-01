@@ -34,6 +34,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "sandbox/policy/switches.h"
 #include "services/webnn/public/cpp/context_properties.h"
+#include "services/webnn/public/mojom/features.mojom-features.h"
 #include "services/webnn/public/mojom/webnn_compiler_context.mojom.h"
 #include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
 #include "services/webnn/public/mojom/webnn_context_provider.mojom.h"

@@ -11,6 +11,7 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "quiche/common/platform/api/quiche_export.h"
 #include "third_party/abseil-cpp/absl/base/optimization.h"
 
 #define QUICHE_LOG_IMPL(severity) QUICHE_CHROMIUM_LOG_##severity

@@ -11,6 +11,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/find_in_page/android/jni_headers/FindInPageBridge_jni.h"
 
 using base::android::ConvertUTF16ToJavaString;
 using base::android::JavaRef;

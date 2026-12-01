@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/media_router/browser/android/jni_headers/BrowserMediaRouter_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

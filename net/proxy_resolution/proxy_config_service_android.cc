@@ -28,6 +28,7 @@
 #include "url/third_party/mozilla/url_parse.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/net_jni_headers/ProxyChangeListener_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::CheckException;

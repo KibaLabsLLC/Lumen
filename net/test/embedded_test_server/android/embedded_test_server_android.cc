@@ -15,6 +15,7 @@
 #include "net/test/embedded_test_server/http_connection.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/android/net_test_support_provider_jni/EmbeddedTestServerImpl_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

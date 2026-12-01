@@ -14,6 +14,7 @@
 #include "ui/accessibility/accessibility_features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_main_dex_jni/ContentFeatureMap_jni.h"
 
 namespace content::android {
 

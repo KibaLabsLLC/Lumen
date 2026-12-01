@@ -16,6 +16,7 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_math.h"
 #include "base/strings/string_view_rust.h"
+#include "components/base32/base32.rs.h"
 #include "components/base32/features.h"
 
 namespace base32 {

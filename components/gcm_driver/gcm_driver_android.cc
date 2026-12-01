@@ -23,6 +23,7 @@
 #include "components/fcm/crypto/fcm_decryption_result.h"
 #include "third_party/jni_zero/default_conversions.h"
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/gcm_driver/android/jni_headers/GCMDriver_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

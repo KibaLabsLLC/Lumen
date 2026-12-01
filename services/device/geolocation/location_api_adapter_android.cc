@@ -13,6 +13,7 @@
 #include "services/device/geolocation/location_provider_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/device/geolocation/geolocation_jni_headers/LocationProviderAdapter_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

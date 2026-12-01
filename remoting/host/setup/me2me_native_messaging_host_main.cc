@@ -56,6 +56,7 @@
 
 #include "base/process/process_info.h"
 #include "base/win/registry.h"
+#include "remoting/base/crash/crash_reporting_breakpad.h"
 #include "remoting/host/pairing_registry_delegate_win.h"
 #endif  // BUILDFLAG(IS_WIN)
 

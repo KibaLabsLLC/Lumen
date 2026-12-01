@@ -22,6 +22,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/saved_tab_groups/internal/native_j_unittests_jni_headers/TabGroupSyncServiceAndroidUnitTest_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

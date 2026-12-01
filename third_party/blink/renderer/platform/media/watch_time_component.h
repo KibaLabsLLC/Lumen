@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "media/base/timestamp_constants.h"
 #include "media/base/watch_time_keys.h"
+#include "media/mojo/mojom/watch_time_recorder.mojom-blink-forward.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 
 namespace blink {

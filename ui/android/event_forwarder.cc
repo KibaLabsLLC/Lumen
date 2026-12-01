@@ -19,6 +19,8 @@
 #include "ui/events/android/motion_event_android_source_java.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/EventForwarder_jni.h"
+#include "ui/events/motionevent_jni_headers/MotionEvent_jni.h"
 
 namespace ui {
 namespace {

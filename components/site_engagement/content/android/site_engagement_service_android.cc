@@ -12,6 +12,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/site_engagement/content/android/jni_headers/SiteEngagementService_jni.h"
 
 namespace site_engagement {
 

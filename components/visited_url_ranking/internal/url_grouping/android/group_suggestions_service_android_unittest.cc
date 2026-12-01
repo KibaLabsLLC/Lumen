@@ -20,6 +20,7 @@ class TestJavaDelegate;
 }  // namespace visited_url_ranking
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/visited_url_ranking/internal/test_jni_headers/TestServiceDelegate_jni.h"
 
 namespace visited_url_ranking {
 

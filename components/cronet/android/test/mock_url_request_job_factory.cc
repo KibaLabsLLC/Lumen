@@ -17,6 +17,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_test_apk_jni/MockUrlRequestJobFactory_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

@@ -41,6 +41,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/autofill/android/main_autofill_jni_headers/AddressNormalizer_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace autofill {

@@ -20,6 +20,7 @@
 #include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/ClientDataJsonImpl_jni.h"
 
 namespace content {
 namespace {

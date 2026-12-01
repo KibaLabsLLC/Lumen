@@ -32,6 +32,7 @@
 #define OS_SUPPORT_H
 
 #ifdef CUSTOM_SUPPORT
+#  include "custom_support.h"
 #endif
 
 #include "opus_types.h"

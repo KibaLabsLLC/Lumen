@@ -5,6 +5,7 @@
 #include "media/capture/video/android/camera_availability_observer.h"
 
 #include "base/system/system_monitor.h"
+#include "media/capture/video/android/capture_jni_headers/CameraAvailabilityObserver_jni.h"
 
 using jni_zero::AttachCurrentThread;
 

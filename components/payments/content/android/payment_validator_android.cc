@@ -21,6 +21,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/PaymentValidator_jni.h"
 
 namespace payments {
 

@@ -5,6 +5,8 @@
 #include "CheckForbiddenFieldsVisitor.h"
 #include "BlinkGCPluginOptions.h"
 
+#include "llvm/ADT/STLExtras.h"
+#include "llvm/ADT/StringRef.h"
 
 CheckForbiddenFieldsVisitor::CheckForbiddenFieldsVisitor() {}
 

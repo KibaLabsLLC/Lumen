@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "media/parsers/parse_jpeg.rs.h"
 
 namespace media {
 

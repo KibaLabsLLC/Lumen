@@ -126,6 +126,7 @@
 #include "ui/touch_selection/touch_selection_controller.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/RenderWidgetHostViewImpl_jni.h"
 
 namespace content {
 

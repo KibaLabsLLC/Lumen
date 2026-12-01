@@ -11,6 +11,7 @@
 #include "services/metrics/public/cpp/ukm_source_id.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/accessibility/android/accessibility_jni_headers/PageZoomMetrics_jni.h"
 
 using base::android::JavaRef;
 

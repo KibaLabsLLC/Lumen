@@ -32,6 +32,7 @@
 #include "ui/gfx/geometry/size.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/DisplayAndroidManager_jni.h"
 
 namespace ui {
 

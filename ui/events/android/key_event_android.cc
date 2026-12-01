@@ -9,6 +9,7 @@
 #include "ui/events/android/event_type_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/events/keyevent_jni_headers/KeyEvent_jni.h"
 
 using base::android::ScopedJavaLocalRef;
 using base::android::AttachCurrentThread;

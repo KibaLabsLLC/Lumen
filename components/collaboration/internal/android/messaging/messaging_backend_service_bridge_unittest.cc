@@ -28,6 +28,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/collaboration/internal/messaging_native_j_unittests_jni_headers/MessagingBackendServiceBridgeUnitTestCompanion_jni.h"
 
 using testing::_;
 using testing::Eq;

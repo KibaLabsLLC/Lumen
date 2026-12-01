@@ -12,6 +12,7 @@
 #include "components/web_distiller/core/web_distiller_service.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/web_distiller/core/android/jni_headers/WebDistillerService_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::JavaRef;

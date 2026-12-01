@@ -19,6 +19,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/collaboration/internal/comments_native_j_unittests_jni_headers/CommentsServiceBridgeUnitTestCompanion_jni.h"
 
 using ::testing::_;
 using testing::Return;

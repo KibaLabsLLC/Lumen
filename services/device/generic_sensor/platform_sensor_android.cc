@@ -10,6 +10,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/device/generic_sensor/jni_headers/PlatformSensor_jni.h"
 
 using base::android::JavaRef;
 using jni_zero::AttachCurrentThread;

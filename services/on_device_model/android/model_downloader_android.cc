@@ -14,6 +14,7 @@
 #include "services/on_device_model/android/on_device_model_bridge.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/on_device_model/android/jni_headers/AiCoreModelDownloaderWrapper_jni.h"
 
 namespace on_device_model {
 

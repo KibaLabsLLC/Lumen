@@ -15,6 +15,7 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "components/cronet/android/cronet_jni_headers/CronetPccAuditLogger_jni.h"
 #include "components/cronet/cronet_context.h"
 #include "components/cronet/metrics_util.h"
 #include "net/base/idempotency.h"

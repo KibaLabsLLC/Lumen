@@ -36,6 +36,7 @@
 #include "third_party/blink/public/platform/web_text_input_type.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/ImeAdapterImpl_jni.h"
 
 using base::android::AppendJavaStringArrayToStringVector;
 using base::android::AttachCurrentThread;

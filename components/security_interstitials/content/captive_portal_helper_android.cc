@@ -18,6 +18,7 @@
 #include "net/android/network_library.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/security_interstitials/content/android/jni_headers/CaptivePortalHelper_jni.h"
 
 namespace security_interstitials {
 

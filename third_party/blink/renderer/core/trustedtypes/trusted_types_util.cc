@@ -9,6 +9,7 @@
 #include "base/compiler_specific.h"
 #include "base/notreached.h"
 #include "base/unguessable_token.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-blink-forward.h"
 #include "third_party/blink/public/mojom/reporting/reporting.mojom-blink.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_value.h"

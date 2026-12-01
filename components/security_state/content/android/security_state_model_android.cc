@@ -9,6 +9,7 @@
 #include "content/public/browser/web_contents.h"
 
 // This generated header with the static declaration for the JNI function.
+#include "components/security_state/content/android/jni_headers/SecurityStateModel_jni.h"
 
 using security_state::GetSecurityStateClient;
 using security_state::MaliciousContentStatus;

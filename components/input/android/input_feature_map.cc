@@ -8,6 +8,7 @@
 #include "components/input/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/input/android/jni_headers/InputFeatureMap_jni.h"
 
 namespace input {
 

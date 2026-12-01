@@ -37,6 +37,7 @@
 #include "base/android/scoped_java_ref.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/regional_capabilities/android/jni_headers/RegionalCapabilitiesService_jni.h"
 #endif
 
 using ::country_codes::CountryId;

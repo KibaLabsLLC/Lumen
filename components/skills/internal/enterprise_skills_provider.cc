@@ -21,6 +21,7 @@
 #include "base/uuid.h"
 #include "components/policy/core/common/policy_logger.h"
 #include "components/prefs/pref_service.h"
+#include "components/skills/internal/skill_parser.rs.h"
 #include "components/skills/public/skills_prefs.h"
 #include "crypto/hash.h"
 #include "net/base/net_errors.h"

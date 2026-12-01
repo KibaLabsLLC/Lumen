@@ -8,6 +8,7 @@
 #include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/optimization_guide/content/browser/android/jni_headers/PageContentProtoProviderBridge_jni.h"
 
 using ::base::android::ScopedJavaGlobalRef;
 using ::jni_zero::JavaRef;

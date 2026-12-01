@@ -55,6 +55,7 @@
 #include "base/strings/string_view_util.h"
 #include "net/base/features.h"
 #include "net/base/net_errors.h"
+#include "net/http/http_chunked_decoder.rs.h"
 
 namespace net {
 

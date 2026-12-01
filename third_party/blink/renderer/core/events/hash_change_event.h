@@ -23,6 +23,8 @@
 
 #include "third_party/blink/renderer/bindings/core/v8/v8_hash_change_event_init.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
+#include "third_party/blink/renderer/core/event_interface_names.h"
+#include "third_party/blink/renderer/core/event_type_names.h"
 #include "third_party/blink/renderer/core/loader/frame_loader_types.h"
 #include "third_party/blink/renderer/platform/wtf/casting.h"
 

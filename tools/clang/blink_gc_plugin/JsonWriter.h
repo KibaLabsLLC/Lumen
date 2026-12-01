@@ -8,6 +8,7 @@
 #include <memory>
 #include <stack>
 
+#include "llvm/Support/raw_ostream.h"
 
 // Helper to write information for the points-to graph.
 class JsonWriter {

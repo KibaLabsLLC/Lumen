@@ -14,6 +14,7 @@
 #include "device/fido/attestation_object.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webauthn/android/jni_headers/Fido2Api_jni.h"
 
 using base::android::JavaByteArrayToByteVector;
 using base::android::JavaRef;

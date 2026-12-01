@@ -11,6 +11,7 @@
 #include "ui/base/resource/resource_bundle_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/module_installer/android/jni_headers/Module_jni.h"
 
 namespace module_installer {
 

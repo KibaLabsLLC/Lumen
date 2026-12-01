@@ -10,6 +10,7 @@
 #include "ui/android/view_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/sensitive_content/jni_headers/SensitiveContentClient_jni.h"
 
 namespace sensitive_content {
 

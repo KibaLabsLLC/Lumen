@@ -8,6 +8,7 @@
 #include "base/functional/bind.h"
 #include "base/memory/self_deleting.h"
 #include "content/public/browser/document_service.h"
+#include "content/test/echo.test-mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

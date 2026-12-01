@@ -7,6 +7,7 @@
 #include "base/memory/platform_shared_memory_handle.h"
 #include "base/memory/platform_shared_memory_region.h"
 #include "base/memory/unsafe_shared_memory_region.h"
+#include "surface-augmenter-client-protocol.h"
 
 namespace exo::wayland::test {
 namespace {

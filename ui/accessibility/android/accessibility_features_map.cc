@@ -7,6 +7,7 @@
 #include "ui/accessibility/accessibility_features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/accessibility/ax_base_jni_headers/AccessibilityFeaturesMap_jni.h"
 
 namespace ui {
 

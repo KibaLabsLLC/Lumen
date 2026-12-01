@@ -25,6 +25,7 @@
 #include "third_party/boringssl/src/include/openssl/ssl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/android/net_tests_jni/AndroidKeyStoreTestUtil_jni.h"
 
 namespace net {
 

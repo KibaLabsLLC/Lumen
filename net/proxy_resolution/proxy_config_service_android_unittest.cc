@@ -20,6 +20,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/android/net_tests_jni/AndroidProxyConfigServiceTestUtil_jni.h"
 
 namespace net {
 

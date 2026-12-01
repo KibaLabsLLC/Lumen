@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/html/canvas/element_geometry_update_event.h"
 
+#include "third_party/blink/renderer/core/event_interface_names.h"
 
 namespace blink {
 

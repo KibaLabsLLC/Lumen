@@ -8,6 +8,9 @@
 #include "base/android/token_android.h"
 #include "base/logging.h"
 #include "base/token.h"
+#include "cc/cc_jni_headers/BrowserControlsOffsetTagModifications_jni.h"
+#include "cc/cc_jni_headers/BrowserControlsOffsetTags_jni.h"
+#include "cc/cc_jni_headers/OffsetTag_jni.h"
 #include "cc/input/browser_controls_offset_tag_modifications.h"
 #include "components/viz/common/quads/offset_tag.h"
 

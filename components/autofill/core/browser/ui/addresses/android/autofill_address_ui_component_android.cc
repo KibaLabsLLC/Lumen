@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/android/jni_string.h"
+#include "components/autofill/android/main_autofill_jni_headers/AutofillAddressUiComponent_jni.h"
 
 namespace autofill {
 

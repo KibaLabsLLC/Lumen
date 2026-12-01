@@ -18,6 +18,7 @@
 #include "ui/android/window_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/thin_webview/internal/jni_headers/CompositorViewImpl_jni.h"
 
 using base::android::JavaRef;
 

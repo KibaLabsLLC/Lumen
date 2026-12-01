@@ -15,6 +15,8 @@
 #include "base/observer_list.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/accessibility/ax_jni_headers/AccessibilityAutofillHelper_jni.h"
+#include "ui/accessibility/ax_jni_headers/AccessibilityState_jni.h"
 
 namespace ui {
 

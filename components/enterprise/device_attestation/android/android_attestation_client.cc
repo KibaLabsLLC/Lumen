@@ -12,6 +12,8 @@
 #include "base/threading/scoped_blocking_call.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/enterprise/device_attestation/android/jni_headers/AttestationBlobGenerator_jni.h"
+#include "components/enterprise/device_attestation/android/jni_headers/BlobGenerationResult_jni.h"
 
 using base::android::ScopedJavaLocalRef;
 

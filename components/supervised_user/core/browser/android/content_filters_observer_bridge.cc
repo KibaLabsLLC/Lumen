@@ -11,6 +11,7 @@
 #include "components/supervised_user/core/common/supervised_user_constants.h"
 
 // Include last. Requires declarations from includes above.
+#include "components/supervised_user/android/jni_headers/ContentFiltersObserverBridge_jni.h"
 
 namespace supervised_user {
 

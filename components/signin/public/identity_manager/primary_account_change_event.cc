@@ -12,6 +12,7 @@
 #include "components/signin/public/identity_manager/identity_utils.h"
 
 #if BUILDFLAG(IS_ANDROID)
+#include "components/signin/public/android/jni_headers/PrimaryAccountChangeEvent_jni.h"
 #endif
 
 namespace signin {

@@ -61,6 +61,7 @@ extern "C" {
 #include <stdio.h>  // jpeglib.h needs stdio FILE.
 #include <string.h>
 
+#include "jpeglib.h"
 }
 
 #if defined(ARCH_CPU_BIG_ENDIAN)

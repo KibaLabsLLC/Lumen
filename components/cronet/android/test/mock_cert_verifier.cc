@@ -24,6 +24,7 @@
 #include "net/test/test_data_directory.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_test_apk_jni/MockCertVerifier_jni.h"
 
 using base::android::JavaRef;
 

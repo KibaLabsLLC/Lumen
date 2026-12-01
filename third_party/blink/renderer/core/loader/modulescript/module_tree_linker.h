@@ -7,6 +7,7 @@
 
 #include "base/dcheck_is_on.h"
 #include "base/types/pass_key.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-blink-forward.h"
 #include "third_party/blink/public/platform/web_url_request.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/probe/async_task_context.h"

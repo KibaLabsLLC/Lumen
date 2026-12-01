@@ -13,6 +13,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "base/memory/raw_ptr.h"
 #include "base/supports_user_data.h"
+#include "components/segmentation_platform/internal/jni_headers/SegmentationPlatformServiceImpl_shared_jni.h"
 #include "components/segmentation_platform/public/segmentation_platform_service.h"
 
 using base::android::JavaRef;

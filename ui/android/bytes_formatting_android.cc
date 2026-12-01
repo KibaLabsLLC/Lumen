@@ -11,6 +11,7 @@
 #include "base/numerics/safe_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/BytesFormatting_jni.h"
 
 namespace ui {
 

@@ -14,6 +14,7 @@
 #include "components/autofill/core/common/form_data.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/android_autofill/browser/jni_headers/FormData_jni.h"
 
 namespace autofill {
 

@@ -9,6 +9,7 @@
 #include "content/public/browser/web_contents_observer.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/external_intents/android/test_support_java_jni_headers/TestChildFrameNavigationObserver_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

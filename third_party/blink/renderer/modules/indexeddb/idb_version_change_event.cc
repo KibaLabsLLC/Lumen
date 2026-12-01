@@ -25,6 +25,7 @@
 
 #include "third_party/blink/renderer/modules/indexeddb/idb_version_change_event.h"
 
+#include "third_party/blink/renderer/modules/indexed_db_names.h"
 
 namespace blink {
 

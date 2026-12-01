@@ -35,6 +35,7 @@
 #include "third_party/skia/include/core/SkImage.h"
 #include "third_party/skia/include/core/SkMallocPixelRef.h"
 #include "third_party/skia/include/core/SkPixelRef.h"
+#include "ui/android/texture_compressor/cxx.rs.h"
 #include "ui/android/ui_android_features.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/geometry/size.h"

@@ -12,6 +12,7 @@
 #include "gpu/ipc/common/gpu_feature_info_mojom_traits.h"
 #include "gpu/ipc/common/shared_image_metadata.mojom.h"
 #include "gpu/ipc/common/shared_image_metadata_mojom_traits.h"
+#include "gpu/ipc/common/traits_test_service.test-mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

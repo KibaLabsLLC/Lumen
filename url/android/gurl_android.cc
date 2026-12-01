@@ -18,6 +18,7 @@
 #include "url/third_party/mozilla/url_parse.h"
 //
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "url/url_jni_headers/GURL_jni.h"
 
 using jni_zero::AttachCurrentThread;
 using jni_zero::JavaRef;

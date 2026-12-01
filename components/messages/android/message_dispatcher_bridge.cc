@@ -13,6 +13,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/messages/android/jni_headers/MessageDispatcherBridge_jni.h"
 
 namespace messages {
 

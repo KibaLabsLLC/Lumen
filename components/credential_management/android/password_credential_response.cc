@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/android/jni_string.h"
+#include "components/credential_management/android/jni_headers/PasswordCredentialResponse_jni.h"
 
 namespace credential_management {
 

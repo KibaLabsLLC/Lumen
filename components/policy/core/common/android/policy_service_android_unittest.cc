@@ -14,6 +14,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/test_jni_headers/PolicyServiceTestSupporter_jni.h"
 
 using ::testing::Return;
 using ::testing::ReturnRef;

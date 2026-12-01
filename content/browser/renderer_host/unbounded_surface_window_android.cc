@@ -23,6 +23,7 @@
 #include "content/browser/renderer_host/render_widget_host_impl.h"
 #include "content/browser/renderer_host/render_widget_host_view_android.h"
 #include "content/browser/renderer_host/render_widget_host_view_base.h"
+#include "content/public/android/content_jni_headers/UnboundedSurfacePopupWindow_jni.h"
 #include "content/public/browser/browser_thread.h"
 #include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom.h"
 #include "ui/android/window_android.h"

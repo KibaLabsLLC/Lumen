@@ -21,6 +21,7 @@
 #include "content/public/test/browser_test_utils.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/test/android/content_test_jni/WebContentsUtils_jni.h"
 
 using base::android::ConvertJavaStringToUTF16;
 using base::android::ConvertUTF8ToJavaString;

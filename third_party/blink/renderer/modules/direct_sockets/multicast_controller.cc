@@ -13,6 +13,7 @@
 #include "third_party/blink/renderer/bindings/modules/v8/v8_multicast_group_options.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_multicast_membership.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_union_multicastmembership_string.h"
+#include "third_party/blink/renderer/core/core_probes_inl.h"
 #include "third_party/blink/renderer/core/dom/dom_exception.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
 #include "third_party/blink/renderer/core/frame/web_feature.h"

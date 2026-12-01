@@ -5,6 +5,7 @@
 #include "base/android/feature_map.h"
 #include "base/no_destructor.h"
 #include "components/tab_groups/features.h"
+#include "components/tab_groups/tab_groups_jni_headers/TabGroupsFeatureMap_jni.h"
 
 namespace tab_groups_android {
 

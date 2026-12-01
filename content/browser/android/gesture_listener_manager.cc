@@ -17,6 +17,7 @@
 #include "ui/gfx/geometry/size_f.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/GestureListenerManagerImpl_jni.h"
 
 using blink::WebGestureEvent;
 using blink::WebInputEvent;

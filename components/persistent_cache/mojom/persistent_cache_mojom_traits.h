@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/component_export.h"
+#include "components/persistent_cache/mojom/persistent_cache.mojom-data-view.h"
 #include "components/persistent_cache/pending_backend.h"
 
 namespace mojo {

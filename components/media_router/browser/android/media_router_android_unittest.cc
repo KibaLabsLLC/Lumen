@@ -19,6 +19,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/media_router/browser/android/test_jni_headers/TestMediaRouterClient_jni.h"
 
 using blink::mojom::PresentationConnectionState;
 using testing::_;

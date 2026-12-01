@@ -8,6 +8,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/on_device_model/android/jni_headers/OnDeviceModelBridge_jni.h"
 
 namespace on_device_model {
 

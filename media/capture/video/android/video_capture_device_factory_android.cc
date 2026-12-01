@@ -16,6 +16,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/capture/video/android/capture_jni_headers/VideoCaptureFactory_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

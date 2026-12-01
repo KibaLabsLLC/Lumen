@@ -12,6 +12,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/types/optional_ref.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-blink-forward.h"
 #include "third_party/blink/public/mojom/timing/resource_timing.mojom-blink.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/public/platform/resource_load_info_notifier_wrapper.h"

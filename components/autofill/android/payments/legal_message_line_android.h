@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after headers that specialize FromJniType() / ToJniType().
+#include "components/autofill/android/payments_jni_headers/LegalMessageLine_jni.h"
 
 namespace jni_zero {
 

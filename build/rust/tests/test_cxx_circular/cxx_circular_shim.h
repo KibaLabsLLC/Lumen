@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "build/rust/tests/test_cxx_circular/cxx_circular.rs.h"
 
 namespace cxx_circular_test {
 

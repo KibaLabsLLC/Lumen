@@ -7,6 +7,8 @@
 
 #include "Options.h"
 #include "PluginConfig.h"
+#include "clang/AST/ASTContext.h"
+#include "clang/Frontend/CompilerInstance.h"
 
 namespace raw_ptr_plugin {
 

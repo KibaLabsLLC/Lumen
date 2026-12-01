@@ -55,6 +55,7 @@
 #include "gpu/config/gpu_preferences.h"
 #include "media/base/encoder_status.h"
 #include "media/base/media_log.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom-mojolpm.h"
 #include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "media/mojo/services/mojo_video_encode_accelerator_service.h"
 #include "media/video/fake_video_encode_accelerator.h"

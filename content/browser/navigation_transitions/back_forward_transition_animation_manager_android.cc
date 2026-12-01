@@ -23,6 +23,7 @@
 #include "content/public/browser/web_contents_delegate.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/BackForwardTransitionAnimationManagerImpl_jni.h"
 
 namespace content {
 

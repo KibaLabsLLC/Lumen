@@ -7,6 +7,9 @@
 #include <algorithm>
 
 #include "FindBadRawPtrPatterns.h"
+#include "clang/AST/ASTConsumer.h"
+#include "clang/Frontend/FrontendPluginRegistry.h"
+#include "llvm/Support/TimeProfiler.h"
 #include "tools/clang/plugins/FilteredASTConsumer.h"
 
 using namespace clang;

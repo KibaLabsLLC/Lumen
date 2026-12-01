@@ -12,6 +12,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webapps/browser/android/webapps_jni_headers/AddToHomescreenInstaller_jni.h"
 
 namespace webapps {
 

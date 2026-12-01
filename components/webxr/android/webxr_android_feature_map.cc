@@ -9,6 +9,7 @@
 #endif
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webxr/android/features_jni/WebXrAndroidFeatureMap_jni.h"
 
 namespace webxr {
 static bool JNI_WebXrAndroidFeatureMap_IsOpenXrEnabled(JNIEnv* env) {

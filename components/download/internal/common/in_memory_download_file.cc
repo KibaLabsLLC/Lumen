@@ -14,6 +14,7 @@
 #include "crypto/hash.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/download/internal/common/jni_headers/InMemoryDownloadFile_jni.h"
 
 namespace download {
 namespace {

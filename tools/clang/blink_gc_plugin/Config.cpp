@@ -6,6 +6,7 @@
 
 #include <cassert>
 
+#include "clang/AST/AST.h"
 
 using namespace clang;
 

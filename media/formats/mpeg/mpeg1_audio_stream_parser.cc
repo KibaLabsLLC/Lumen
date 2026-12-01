@@ -7,6 +7,7 @@
 #include <array>
 
 #include "base/compiler_specific.h"
+#include "media/formats/mpeg/lib.rs.h"
 
 namespace media {
 

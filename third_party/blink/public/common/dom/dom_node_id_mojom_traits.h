@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/dom/dom_node_id.h"
+#include "third_party/blink/public/mojom/dom/dom_node_id.mojom-data-view.h"
 
 namespace mojo {
 

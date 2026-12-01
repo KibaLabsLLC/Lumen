@@ -9,6 +9,7 @@
 #include "base/android/callback_android.h"
 #include "base/android/jni_android.h"
 #include "base/android/jni_string.h"
+#include "components/saved_tab_groups/internal/jni_headers/VersioningMessageControllerImpl_jni.h"
 
 namespace tab_groups {
 using MessageType = VersioningMessageController::MessageType;

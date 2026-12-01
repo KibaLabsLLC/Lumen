@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/fcm/android/jni_headers/FcmBridge_jni.h"
 
 namespace fcm {
 FcmDriverAndroid::FcmDriverAndroid() {

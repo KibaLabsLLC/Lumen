@@ -21,6 +21,7 @@
 #include "third_party/blink/public/common/input/web_touch_event.h"
 #include "ui/events/android/motion_event_android_factory.h"
 #include "ui/events/android/motion_event_android_java.h"
+#include "ui/events/motionevent_jni_headers/MotionEvent_jni.h"
 #include "ui/events/velocity_tracker/motion_event_generic.h"
 
 namespace content {

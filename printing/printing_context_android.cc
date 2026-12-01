@@ -21,6 +21,7 @@
 #include "ui/android/window_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "printing/printing_jni_headers/PrintingContext_jni.h"
 
 using base::android::ScopedJavaLocalRef;
 

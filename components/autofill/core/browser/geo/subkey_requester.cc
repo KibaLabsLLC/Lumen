@@ -28,6 +28,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/autofill/android/main_autofill_jni_headers/SubKeyRequester_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace autofill {

@@ -11,6 +11,7 @@
 #include "base/containers/span.h"
 #include "base/containers/span_rust.h"
 #include "base/notreached.h"
+#include "device/bluetooth/bluez/ble_scan_parser/cxx.rs.h"
 #include "device/bluetooth/bluez/ble_scan_parser/scan_record.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

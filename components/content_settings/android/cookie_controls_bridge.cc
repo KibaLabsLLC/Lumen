@@ -14,6 +14,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/content_settings/android/content_settings_jni_headers/CookieControlsBridge_jni.h"
 
 namespace content_settings {
 

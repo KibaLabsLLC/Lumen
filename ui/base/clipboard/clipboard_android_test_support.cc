@@ -16,6 +16,7 @@
 #include "ui/base/clipboard/test/clipboard_test_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_javatest_jni_headers/ClipboardAndroidTestSupport_jni.h"
 
 namespace ui {
 

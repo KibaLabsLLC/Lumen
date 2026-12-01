@@ -9,6 +9,7 @@
 
 #include "base/memory/stack_allocated.h"
 #include "third_party/blink/renderer/core/core_export.h"
+#include "third_party/blink/renderer/core/core_probes_inl.h"
 
 namespace blink {
 class LocalFrame;

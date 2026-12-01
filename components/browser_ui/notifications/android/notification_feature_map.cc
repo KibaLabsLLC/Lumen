@@ -5,6 +5,7 @@
 #include "base/android/feature_map.h"
 #include "base/no_destructor.h"
 #include "components/browser_ui/notifications/android/features.h"
+#include "components/browser_ui/notifications/android/notification_jni_headers/NotificationFeatureMap_jni.h"
 
 namespace browser_ui {
 

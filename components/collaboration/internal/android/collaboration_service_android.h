@@ -11,6 +11,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "base/memory/raw_ptr.h"
 #include "base/supports_user_data.h"
+#include "components/collaboration/internal/core_jni_headers/CollaborationServiceImpl_shared_jni.h"
 #include "components/collaboration/public/collaboration_service.h"
 
 namespace collaboration {

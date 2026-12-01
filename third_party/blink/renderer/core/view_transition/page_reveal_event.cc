@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/core/view_transition/page_reveal_event.h"
 
 #include "third_party/blink/renderer/bindings/core/v8/v8_page_reveal_event_init.h"
+#include "third_party/blink/renderer/core/event_interface_names.h"
+#include "third_party/blink/renderer/core/event_type_names.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/core/view_transition/dom_view_transition.h"
 #include "third_party/blink/renderer/core/view_transition/view_transition_utils.h"

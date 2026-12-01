@@ -7,6 +7,7 @@
 #include "components/webauthn/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webauthn/android/jni_headers/WebauthnFeatureMap_jni.h"
 
 namespace webauthn::features {
 

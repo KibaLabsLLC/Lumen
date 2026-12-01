@@ -13,6 +13,8 @@
 #include "ui/events/mojom/motion_event_android.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/motion_event_test_utils_jni_headers/MotionEventTestUtils_jni.h"
+#include "ui/events/motionevent_jni_headers/MotionEvent_jni.h"
 
 namespace ui {
 

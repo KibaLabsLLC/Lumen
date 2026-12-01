@@ -57,6 +57,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/jar_jni/DragEvent_jni.h"
 
 namespace content {
 

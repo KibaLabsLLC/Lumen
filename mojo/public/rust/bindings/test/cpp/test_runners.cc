@@ -18,6 +18,8 @@
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/associated_endpoint_rust_adapter.h"
 #include "mojo/public/rust/bindings/test/cpp/associated_services.h"
 #include "mojo/public/rust/bindings/test/cpp/cxx_shim.h"
+#include "mojo/public/rust/bindings/test/cxx.rs.h"
+#include "mojo/public/rust/bindings/test/test_util/bindings_unittests.test-mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 // This file is for functions which contain testing logic;

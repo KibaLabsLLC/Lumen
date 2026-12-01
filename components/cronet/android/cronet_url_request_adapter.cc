@@ -35,6 +35,7 @@
 #include "net/url_request/url_request_context.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_jni_headers/CronetUrlRequest_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::JavaRef;

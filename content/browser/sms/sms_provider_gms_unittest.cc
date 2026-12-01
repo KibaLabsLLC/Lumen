@@ -22,6 +22,7 @@
 #include "ui/android/window_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/test/content_unittests_jni_headers/SmsProviderFakes_jni.h"
 
 using base::android::AttachCurrentThread;
 using ::testing::_;

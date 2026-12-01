@@ -8,6 +8,7 @@
 #include "components/prefs/pref_service.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/accessibility/android/accessibility_jni_headers/FontSizePrefs_jni.h"
 
 namespace browser_ui {
 

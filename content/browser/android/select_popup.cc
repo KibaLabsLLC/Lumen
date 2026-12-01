@@ -13,6 +13,7 @@
 #include "ui/gfx/geometry/rect_f.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/SelectPopup_jni.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/common/content_client.h"
 

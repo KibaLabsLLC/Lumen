@@ -9,6 +9,7 @@
 #include "device/vr/android/cardboard/mock_cardboard_sdk.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webxr/android/xr_jni_headers/CardboardUtils_jni.h"
 
 namespace webxr {
 

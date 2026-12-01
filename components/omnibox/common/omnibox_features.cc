@@ -11,6 +11,7 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/feature_map.h"
 #include "base/no_destructor.h"
+#include "components/omnibox/common/jni_headers/OmniboxFeatureMap_jni.h"
 #endif
 
 namespace omnibox {

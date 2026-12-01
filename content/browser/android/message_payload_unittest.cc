@@ -21,6 +21,7 @@
 #include "third_party/blink/public/common/messaging/transferable_message.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/MessagePayloadJni_jni.h"
 
 namespace content {
 namespace {

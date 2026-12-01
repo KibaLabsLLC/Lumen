@@ -23,6 +23,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/favicon/android/jni_headers/LargeIconBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

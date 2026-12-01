@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_INTEGRITY_POLICY_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_INTEGRITY_POLICY_H_
 
+#include "services/network/public/mojom/fetch_api.mojom-blink-forward.h"
 #include "third_party/blink/renderer/core/core_export.h"
 
 namespace network {

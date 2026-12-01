@@ -36,6 +36,7 @@
 #endif
 
 #if BUILDFLAG(ENABLE_ML_INTERNAL)
+#include "services/webnn/public/mojom/features.mojom-features.h"  // nogncheck
 #endif
 
 namespace gpu::gpu_init_internal {

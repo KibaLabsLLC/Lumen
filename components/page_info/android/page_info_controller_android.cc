@@ -42,6 +42,7 @@
 #include "url/url_constants.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/page_info/android/jni_headers/PageInfoController_jni.h"
 
 #if BUILDFLAG(ENABLE_VR)
 #include "device/vr/public/cpp/features.h"

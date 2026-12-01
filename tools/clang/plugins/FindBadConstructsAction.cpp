@@ -4,6 +4,9 @@
 
 #include "FindBadConstructsAction.h"
 
+#include "clang/AST/ASTConsumer.h"
+#include "clang/Frontend/FrontendPluginRegistry.h"
+#include "llvm/Support/TimeProfiler.h"
 
 #include "FilteredASTConsumer.h"
 #include "FindBadConstructsConsumer.h"

@@ -10,6 +10,7 @@
 #include "services/service_manager/public/cpp/service.h"
 #include "services/service_manager/public/cpp/service_receiver.h"
 #include "services/service_manager/public/mojom/service.mojom.h"
+#include "services/service_manager/tests/background.test-mojom.h"
 
 namespace service_manager {
 

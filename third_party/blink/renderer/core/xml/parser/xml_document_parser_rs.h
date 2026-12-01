@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/core/script/xml_parser_script_runner.h"
 #include "third_party/blink/renderer/core/script/xml_parser_script_runner_host.h"
 #include "third_party/blink/renderer/core/xml/parser/xml_errors.h"
+#include "third_party/blink/renderer/core/xml/parser/xml_ffi.rs.h"
 #include "third_party/blink/renderer/core/xml/parser/xml_ffi_callbacks.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"

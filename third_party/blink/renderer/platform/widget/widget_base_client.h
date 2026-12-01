@@ -20,6 +20,7 @@
 #include "third_party/blink/public/web/web_lifecycle_update.h"
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
 #include "third_party/blink/renderer/platform/widget/input/input_handler_proxy.h"
+#include "ui/base/mojom/menu_source_type.mojom-blink-forward.h"
 #include "ui/display/mojom/screen_orientation.mojom-blink.h"
 
 namespace cc {

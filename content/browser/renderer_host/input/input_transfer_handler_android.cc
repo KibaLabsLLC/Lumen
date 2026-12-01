@@ -14,6 +14,7 @@
 #include "content/browser/compositor/surface_utils.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/InputTransferHandler_jni.h"
 
 namespace content {
 

@@ -7,6 +7,7 @@
 #include "base/android/jni_android.h"
 #include "base/android/jni_string.h"
 #include "base/compiler_specific.h"
+#include "device/bluetooth/jni_headers/Outcome_jni.h"
 
 namespace device {
 

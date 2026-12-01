@@ -16,6 +16,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/test_jni_headers/PolicyMapTestSupporter_jni.h"
 
 namespace policy {
 namespace android {

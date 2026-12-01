@@ -9,6 +9,7 @@
 #include "components/commerce/core/shopping_service.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/commerce/core/android/core_jni/CommerceFeatureUtils_jni.h"
 
 namespace commerce {
 

@@ -7,6 +7,7 @@
 
 #include "Options.h"
 #include "PluginConfig.h"
+#include "clang/Frontend/FrontendAction.h"
 
 namespace raw_ptr_plugin {
 

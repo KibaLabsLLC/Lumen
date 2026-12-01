@@ -11,6 +11,7 @@
 #include "ui/android/window_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/location/android/jni_headers/LocationSettings_jni.h"
 
 using base::android::AttachCurrentThread;
 

@@ -25,6 +25,7 @@
 #include "net/base/io_buffer.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "device/bluetooth/jni_headers/ChromeBluetoothSocket_jni.h"
 
 namespace device {
 

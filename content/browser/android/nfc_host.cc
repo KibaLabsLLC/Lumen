@@ -19,6 +19,7 @@
 #include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/NfcHost_jni.h"
 
 namespace content {
 

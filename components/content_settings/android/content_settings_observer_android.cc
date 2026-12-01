@@ -11,6 +11,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/content_settings/android/content_settings_jni_headers/ContentSettingsObserver_jni.h"
 
 namespace content_settings {
 

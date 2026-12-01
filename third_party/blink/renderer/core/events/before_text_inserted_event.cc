@@ -25,6 +25,8 @@
 
 #include "third_party/blink/renderer/core/events/before_text_inserted_event.h"
 
+#include "third_party/blink/renderer/core/event_interface_names.h"
+#include "third_party/blink/renderer/core/event_type_names.h"
 #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {

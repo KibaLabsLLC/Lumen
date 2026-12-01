@@ -19,6 +19,7 @@
 #include "build/build_config.h"
 #include "partition_alloc/oom.h"
 #include "third_party/blink/common/crash_helpers.h"
+#include "third_party/blink/common/rust_crash/src/lib.rs.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)

@@ -42,6 +42,8 @@
 #include "ui/gfx/android/rect_jni_conversion.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/base/android/media_jni_headers/MediaCodecBridgeBuilder_jni.h"
+#include "media/base/android/media_jni_headers/MediaCodecBridge_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

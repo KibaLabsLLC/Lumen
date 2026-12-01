@@ -65,6 +65,7 @@ static __inline int ec_bsr(unsigned long _x){
 # define EC_CLZ0    (1)
 # define EC_CLZ(_x) (-ec_bsr(_x))
 #elif defined(ENABLE_TI_DSPLIB)
+# include "dsplib.h"
 # define EC_CLZ0    (31)
 # define EC_CLZ(_x) (_lnorm(_x))
 #elif __GNUC_PREREQ(3,4)

@@ -17,6 +17,7 @@
 #include "content/public/common/content_client.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/TtsPlatformImpl_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

@@ -10,6 +10,7 @@
 #include "base/values.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/jni_headers/PolicyMap_jni.h"
 
 namespace policy {
 namespace android {

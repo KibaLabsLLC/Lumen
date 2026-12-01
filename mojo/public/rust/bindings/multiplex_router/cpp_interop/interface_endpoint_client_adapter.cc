@@ -27,6 +27,7 @@
 #include "mojo/public/cpp/bindings/interface_id.h"
 #include "mojo/public/cpp/bindings/lib/array_internal.h"
 #include "mojo/public/cpp/bindings/lib/responder_thunk.h"
+#include "mojo/public/rust/bindings/multiplex_router/cpp_interop/cxx.rs.h"
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/mojo_responder_wrapper.h"
 
 // Dummy functions to provide our contained `InterfaceEndpointClient`

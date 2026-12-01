@@ -10,6 +10,7 @@
 #include "base/debug/dump_without_crashing.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/base/ui_base_jni_headers/DeviceFormFactor_jni.h"
 
 namespace ui {
 

@@ -4,6 +4,7 @@
 
 #include "content/common/android/child_process_id.h"
 
+#include "content/public/android/content_main_dex_jni/ChildProcessId_jni.h"
 #include "content/public/common/content_constants.h"
 
 namespace jni_zero {

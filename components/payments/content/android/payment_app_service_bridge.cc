@@ -42,6 +42,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/PaymentAppServiceBridge_jni.h"
 
 namespace {
 using ::base::android::AttachCurrentThread;

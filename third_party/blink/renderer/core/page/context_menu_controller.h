@@ -31,6 +31,7 @@
 #include "third_party/blink/renderer/core/layout/hit_test_result.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/mojo/heap_mojo_associated_receiver.h"
+#include "ui/base/mojom/menu_source_type.mojom-blink-forward.h"
 
 namespace blink {
 

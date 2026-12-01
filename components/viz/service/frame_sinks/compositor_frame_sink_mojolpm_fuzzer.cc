@@ -57,6 +57,10 @@
 #include "components/viz/test/test_shared_image_interface_provider.h"
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
+#include "services/viz/public/mojom/compositing/begin_frame_args.mojom-mojolpm.h"
+#include "services/viz/public/mojom/compositing/compositor_frame.mojom-mojolpm.h"
+#include "services/viz/public/mojom/compositing/local_surface_id.mojom-mojolpm.h"
+#include "services/viz/public/mojom/hit_test/hit_test_region_list.mojom-mojolpm.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 

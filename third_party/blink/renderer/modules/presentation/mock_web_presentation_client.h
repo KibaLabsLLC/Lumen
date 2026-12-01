@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_PRESENTATION_MOCK_WEB_PRESENTATION_CLIENT_H_
 
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/blink/public/platform/modules/presentation/web_presentation_client.h"
 
 namespace blink {
 

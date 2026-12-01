@@ -5,6 +5,7 @@
 #include "base/android/jni_string.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/metrics/metrics_hashes.h"
+#include "components/language/android/jni_headers/AndroidLanguageMetricsBridge_jni.h"
 
 // Records the HashMetric of |value| in the sparse histogram |histogramName|.
 static void JNI_AndroidLanguageMetricsBridge_ReportHashMetricName(

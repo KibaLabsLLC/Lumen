@@ -7,7 +7,9 @@
 
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/cross_origin_embedder_policy.h"
+#include "services/network/public/mojom/cross_origin_embedder_policy.mojom-blink-forward.h"
 #include "services/network/public/mojom/cross_origin_embedder_policy.mojom.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom-blink-forward.h"
 #include "services/network/public/mojom/document_isolation_policy.mojom.h"
 #include "services/network/public/mojom/fetch_api.mojom.h"
 

@@ -125,18 +125,27 @@ only end-to-end check.
 
 ## C++ includes (`repair_includes.py`)
 
-The same import also deleted every line of the form
+The same import also deleted every quoted `#include "..."` line whose target it
+could not resolve *inside the imported source set*. That is wider than
+PartitionAlloc, and the four groups it hit look nothing alike:
 
-```cpp
-#include "partition_alloc/<path>"
-```
+* `partition_alloc/<path>`, reached through an `include_dirs` entry rather than
+  from the checkout root;
+* trees `DEPS` fills in — `third_party/skia/...`, `third_party/cros_system_api/...`,
+  `v8/...`;
+* headers GN writes — `*.mojom.h`, `*_buildflags.h`, `vector_icons.h`,
+  `grit/*.h`, `ui/chromeos/styles/cros_tokens_color_mappings.h`;
+* trees this fork does not build — `//chrome`, `//ios`, `//chromecast`,
+  `//android_webview`. Only this group is the import doing the right thing, and
+  only this group stays deleted.
 
-from the C++ sources it touched, while leaving `<...>` includes and includes of
-other trees alone. Nothing fails until a translation unit that relied on one is
-compiled: `partition_alloc_base/check.cc` dies on undeclared `CheckError` and
-`PA_BUILDFLAG`, `cpu.cc` on `CPU`, and so on. The damage is invisible in the
-GN files and invisible in a grep, because only two C++ files in the whole
-tree still carry such a line.
+Nothing fails until a translation unit that relied on one is compiled:
+`partition_alloc_base/check.cc` dies on undeclared `CheckError` and
+`PA_BUILDFLAG`, `build/rust/allocator/allocator_impls.cc` on
+`BUILDFLAG_INTERNAL_RUST_ALLOCATOR_USES_PARTITION_ALLOC`, `ash/style/system_decoration.h`
+on `SkColor` — one identifier at a time, each fix uncovering the next. The
+damage is invisible in the GN files and invisible in a grep, because only two
+C++ files in the whole tree still carry a `partition_alloc/...` line.
 
 ```sh
 # Report what would be restored, change nothing.
@@ -200,16 +209,58 @@ A file upstream has deleted since this checkout can be seeded the same way from
 a revision that still has it (`raw.githubusercontent.com/chromium/chromium/
 <sha>/<path>`), which is what `scheduler_loop_quarantine.cc` needs today.
 
+### Restoring the whole class, tree-wide
+
+Fixing the files one build error at a time is the same mistake the import made,
+so the pass runs over every C++ file at once. `--all-files` considers all of
+them instead of only the ones that mention PartitionAlloc, and `--oracle-tree`
+compares against local archives of upstream at the chosen tag instead of
+downloading each file:
+
+```bash
+mkdir -p /tmp/era159/ash && curl -fsSL \
+  "https://chromium.googlesource.com/chromium/src/+archive/159.0.8154.56/ash.tar.gz" |
+  tar xz -C /tmp/era159/ash
+
+python3 tools/gn_import_repair/repair_includes.py --check --all-files \
+    --oracle-tree /tmp/era159 --subtree ash --subtree ui
+python3 tools/gn_import_repair/repair_includes.py --apply --all-files \
+    --oracle-tree /tmp/era159 --subtree ash --subtree ui
+```
+
+An archive unpacks relative to the directory it was requested for, so an oracle
+root has to mirror the checkout (`/tmp/era159/ash/style/...`). Repeat per
+top-level directory that is part of the build; a directory with no oracle copy
+is reported, not guessed at. `--subtree` bounds a run (the planner prints
+progress every 2000 files): the whole tree is roughly 48000 files and plans in
+a few minutes at the default `--jobs 8`, because the tree index is built once
+and shared with the workers by `fork`. That run restored 49156 include lines in
+23946 files.
+
 Guards, so a re-run cannot add anything wrong or twice:
 
-* only `partition_alloc/` includes are ever restored (`RESTORE_PREFIXES`);
-* the named header must exist here, resolved from the root, from the including
-  file's directory, or as a path suffix anywhere in the tree (how
-  `partition_alloc/...` reaches the PA `include_dirs`);
-* headers GN generates are allowed explicitly (`GENERATED_HEADERS`); today that
-  is `partition_alloc/buildflags.h`, emitted by `pa_buildflag_header` into
-  `gen/`, which the build already puts on the include path;
-* a line already present in the file is never added again.
+* only a line upstream has, this checkout lacks, and that sits in a region the
+  import emptied is restored; a file whose non-include lines differ from its
+  copy by more than `MIN_BODY_MATCH` is skipped whole;
+* nothing is restored into `//chrome`, `//ios`, `//chromecast` or
+  `//android_webview`, and no include naming one of them is put back;
+* the target must resolve here: the path exists from the root or the including
+  file's directory, or it is reached through an `include_dirs` entry such as
+  `//third_party/skia`, or it lives under a directory `DEPS` provides, or GN
+  writes it (`*.mojom(-*).h`, `*_buildflags.h`, `vector_icons.h`, `grit/*.h`,
+  `*.pbzero.h`, `*_jni.h`, `*.rs.h`);
+* a generated name is also accepted when GN spells its parts: a target plus the
+  template's suffix (`style_variable_generator`'s `cros_tokens` writes
+  `cros_tokens_color_mappings.h`) or a generator input with the header's stem
+  (blink's `core/events/event_type_names.json5` writes
+  `core/event_type_names.h`, `core/probe/core_probes.json5` writes
+  `core/core_probes_inl.h`);
+* an include whose directory is absent here comes from outside the checkout (a
+  DEPS tree, `gen/`, a system include path) and is restored; one whose
+  directory *is* here but whose file is missing means the fork removed that
+  header, and the include stays deleted;
+* a line already present in the file is never added again, and nothing is
+  removed, changed or reordered.
 
 Only include lines are written; no other line is edited, deleted, reordered or
 reformatted, so the diff is additions only. A clean `--check` afterwards means

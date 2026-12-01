@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/associated_endpoint_rust_adapter.h"
 #include "mojo/public/rust/bindings/test/cpp/add_seven_service.h"
+#include "mojo/public/rust/bindings/test/test_util/bindings_unittests.test-mojom.h"
 #include "mojo/public/rust/system/scoped_handle_interop.h"
 
 namespace bindings_unittests::mojom {

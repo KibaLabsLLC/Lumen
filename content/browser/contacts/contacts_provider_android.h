@@ -11,6 +11,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "content/browser/contacts/contacts_provider.h"
 #include "third_party/blink/public/mojom/contacts/contacts_manager.mojom.h"
+#include "third_party/jni_zero/system_jni_unchecked_exceptions/ByteBuffer_shared_jni.h"
 
 namespace content {
 

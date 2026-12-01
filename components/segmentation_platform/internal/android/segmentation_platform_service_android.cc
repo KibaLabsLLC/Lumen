@@ -27,6 +27,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/segmentation_platform/internal/jni_headers/SegmentationPlatformServiceImpl_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

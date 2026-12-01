@@ -102,12 +102,16 @@ SKIP_DIRS = {'.git', '.agents', '.claude', 'out', 'node_modules'}
 # Headers GN writes into the generated directory, so they never exist in the
 # source tree.  Anything naming one is a real include of a real header.
 GENERATED_PATTERNS = (
-    re.compile(r'\.mojom(-shared|-forward|-blink|-test-utils)?\.h$'),
+    re.compile(r'\.mojom(-[a-z-]+)?\.h$'),
     re.compile(r'\.mojom-shared-internal\.h$'),
-    re.compile(r'\.test-mojom(-test-utils)?\.h$'),
+    re.compile(r'\.test-mojom(-forward|-shared|-test-utils)?\.h$'),
     re.compile(r'_jni\.h$'),
     re.compile(r'\.rs\.h$'),
     re.compile(r'/manifest_types\.h$'),
+    re.compile(r'\.mojom-features\.h$'),
+    re.compile(r'\.mojom-mojolpm\.h$'),
+    re.compile(r'/skia_commit_hash\.h$'),
+    re.compile(r'/gpu_lists_version\.h$'),
     re.compile(r'_buildflags\.h$'),
     re.compile(r'/vector_icons\.h$'),
     re.compile(r'/grit/.*\.h$'),
@@ -172,6 +176,9 @@ class Tree:
     self.gn_by_dir = {}
     self.dir_targets = {}
     self.target_suffixes = set()
+    # Inputs a generator turns into a header of the same name
+    # (blink's `event_type_names.json5` -> `event_type_names.h`).
+    self.generator_stems = set()
     # Paths added to the include path by a GN config, e.g. skia's
     # `include_dirs = [ "//third_party/skia" ]`: an include is relative to
     # one of these, not to the checkout root.
@@ -191,12 +198,19 @@ class Tree:
           # (`outputs`, an `action`, or a variable holding the name).
           self.gn_strings.update(
               os.path.basename(m) for m in re.findall(r'"([^"\n]+\.h)"', text))
+          # A generated input the GN file names, whose header is written by
+          # the generator (blink's `event_interface_names.json5`).
+          self.generator_stems.update(
+              os.path.basename(m).rsplit('.', 1)[0]
+              for m in re.findall(r'"([^"\n]+\.(?:json5|pidl|in))"', text))
           if name == 'BUILD.gn':
             self.gn_by_dir[rel_dir] = text
             self.dir_targets[rel_dir] = set(TARGET_RE.findall(text))
           self.target_suffixes.update(
               suffix for suffix in TARGET_SUFFIX_RE.findall(text)
               if suffix)
+        elif name.endswith(('.json5', '.pidl', '.in', '.tpl', '.tmpl')):
+          self.generator_stems.add(name.rsplit('.', 1)[0])
           for block in INCLUDE_DIRS_RE.findall(text):
             self.include_dirs.update(
                 path[2:] for path in re.findall(r'"([^"]+)"', block)
@@ -260,6 +274,16 @@ class Tree:
     # generated directory, or a system include path (`ubidiimp.h`).  A
     # directory that is here but lacks the file means this fork removed the
     # header, and then the include has to stay deleted.
+    if base.endswith('.h'):
+      stem = base[:-len('.h')]
+      # A generator input named like the header exists, possibly in another
+      # directory: blink writes `core/event_type_names.h` from
+      # `core/events/event_type_names.json5` and `core/core_probes_inl.h`
+      # from `core/probe/core_probes.json5`.
+      if stem in self.generator_stems or (stem.endswith('_inl') and
+                                          stem[:-len('_inl')]
+                                          in self.generator_stems):
+        return True
     parent = os.path.dirname(include)
     if not parent or not (ROOT / parent).exists():
       return True

@@ -16,6 +16,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webauthn/android/jni_headers/CredManSupportProvider_jni.h"
 
 namespace content {
 class WebContents;

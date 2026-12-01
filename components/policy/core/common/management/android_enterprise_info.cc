@@ -9,6 +9,7 @@
 #include "base/android/jni_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/jni_headers/EnterpriseInfo_jni.h"
 
 // Forward declaration
 static void JNI_EnterpriseInfo_UpdateNativeOwnedState(JNIEnv* env,

@@ -5,6 +5,7 @@
 #ifndef TOOLS_CLANG_PLUGINS_DIAGNOSTICCONSUMER_H_
 #define TOOLS_CLANG_PLUGINS_DIAGNOSTICCONSUMER_H_
 
+#include "clang/Basic/Diagnostic.h"
 
 namespace chrome_checker {
 

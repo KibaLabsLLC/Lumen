@@ -38,6 +38,8 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_jni_headers/CronetBidirectionalStream_jni.h"
+#include "components/cronet/android/cronet_jni_headers/CronetMetrics_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::ConvertJavaStringToUTF8;

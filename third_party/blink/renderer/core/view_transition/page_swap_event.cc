@@ -6,6 +6,8 @@
 
 #include "third_party/blink/public/common/page_state/page_state.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_page_swap_event_init.h"
+#include "third_party/blink/renderer/core/event_interface_names.h"
+#include "third_party/blink/renderer/core/event_type_names.h"
 #include "third_party/blink/renderer/core/frame/dom_window.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/core/loader/history_item.h"

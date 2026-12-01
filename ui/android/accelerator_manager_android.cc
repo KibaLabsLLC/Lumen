@@ -18,6 +18,7 @@
 #include "ui/events/event.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/AcceleratorManager_jni.h"
 
 namespace ui {
 

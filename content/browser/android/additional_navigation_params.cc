@@ -28,6 +28,7 @@ struct InitiatorNavigationStateWrapper {
 
 }  // namespace content
 
+#include "content/public/android/content_jni_headers/AdditionalNavigationParamsImpl_jni.h"
 
 namespace content {
 

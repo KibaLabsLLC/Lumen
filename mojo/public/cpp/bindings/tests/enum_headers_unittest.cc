@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "mojo/public/cpp/bindings/tests/enum_headers_unittest.test-mojom.h"
 
 // This file contains compile-time assertions about the mojo C++ bindings
 // generator to ensure it does not transitively include unnecessary headers.

@@ -26,6 +26,9 @@
 #include "device/bluetooth/bluetooth_socket_thread.h"
 #include "third_party/jni_zero/jni_zero.h"
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "device/bluetooth/jni_headers/ChromeBluetoothAdapter_jni.h"
+#include "device/bluetooth/jni_headers/ChromeBluetoothScanFilterBuilder_jni.h"
+#include "device/bluetooth/jni_headers/ChromeBluetoothScanFilterList_jni.h"
 
 using base::android::AppendJavaStringArrayToStringVector;
 using base::android::AttachCurrentThread;

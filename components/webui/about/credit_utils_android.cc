@@ -8,6 +8,7 @@
 #include "base/files/file.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webui/about/android/about_ui_jni_headers/CreditUtils_jni.h"
 
 namespace about_ui {
 

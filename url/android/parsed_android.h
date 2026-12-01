@@ -8,6 +8,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "base/component_export.h"
 #include "url/third_party/mozilla/url_parse.h"
+#include "url/url_jni_headers/Parsed_shared_jni.h"
 
 namespace url {
 

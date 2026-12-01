@@ -26,6 +26,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/media_router/browser/android/jni_headers/BrowserMediaRouterDialogController_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::JavaRef;

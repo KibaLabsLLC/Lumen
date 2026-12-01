@@ -16,6 +16,7 @@
 #include "mojo/core/embedder/embedder.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "mojo/public/java/system/test_support_jni/MojoTestRule_jni.h"
 
 using base::android::JavaRef;
 

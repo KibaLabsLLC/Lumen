@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/loader/http_equiv.h"
 
+#include "services/network/public/mojom/content_security_policy.mojom-blink-forward.h"
 #include "third_party/blink/public/platform/web_content_settings_client.h"
 #include "third_party/blink/renderer/bindings/core/v8/capture_source_location.h"
 #include "third_party/blink/renderer/core/css/style_engine.h"

@@ -22,6 +22,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webapps/browser/android/webapps_jni_headers/WebappsUtils_jni.h"
 
 namespace webapps {
 

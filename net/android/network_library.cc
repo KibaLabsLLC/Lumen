@@ -31,6 +31,8 @@
 #include "net/dns/public/dns_protocol.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/net_jni_headers/AndroidNetworkLibrary_jni.h"
+#include "net/net_jni_headers/DnsStatus_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

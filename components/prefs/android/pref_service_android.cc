@@ -12,6 +12,7 @@
 #include "components/prefs/prefs_export.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/prefs/android/jni_headers/PrefService_jni.h"
 
 using jni_zero::AttachCurrentThread;
 using jni_zero::JavaRef;

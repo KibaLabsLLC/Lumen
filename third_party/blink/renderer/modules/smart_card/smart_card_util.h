@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_SMART_CARD_SMART_CARD_UTIL_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_SMART_CARD_SMART_CARD_UTIL_H_
 
+#include "services/device/public/mojom/smart_card.mojom-blink-forward.h"
 #include "third_party/blink/renderer/platform/wtf/forward.h"
 
 namespace blink {

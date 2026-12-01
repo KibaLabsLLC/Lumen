@@ -9,6 +9,7 @@
 #include "components/background_task_scheduler/task_ids.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/background_task_scheduler/internal/jni_headers/NativeTaskScheduler_jni.h"
 
 namespace background_task {
 

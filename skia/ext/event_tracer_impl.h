@@ -5,6 +5,7 @@
 #ifndef SKIA_EXT_EVENT_TRACER_IMPL_H_
 #define SKIA_EXT_EVENT_TRACER_IMPL_H_
 
+#include "include/core/SkTypes.h"
 
 SK_API void InitSkiaEventTracer();
 

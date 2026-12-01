@@ -11,6 +11,7 @@
 #include "base/android/jni_string.h"
 #include "base/files/file_util.h"
 #include "components/download/internal/common/android/download_document_uri_bridge.h"
+#include "components/download/internal/common/jni_headers/DownloadCollectionBridge_jni.h"
 #include "components/download/public/common/download_interrupt_reasons.h"
 
 using base::android::JavaRef;

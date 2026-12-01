@@ -9,6 +9,7 @@
 #include "base/android/scoped_java_ref.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/signin/public/android/jni_headers/SigninDeepLinkPayload_jni.h"
 
 namespace jni_zero {
 template <>

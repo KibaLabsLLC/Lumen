@@ -34,6 +34,8 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/sync/android/jni_headers/SyncServiceImpl_jni.h"
+#include "components/sync/android/jni_headers/SyncService_jni.h"
 
 using base::android::AppendJavaStringArrayToStringVector;
 using base::android::AttachCurrentThread;

@@ -12,6 +12,7 @@
 #include "base/no_destructor.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/sync/android/jni_headers/SyncFeatureMap_jni.h"
 
 namespace syncer {
 

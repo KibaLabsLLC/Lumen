@@ -22,6 +22,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/facilitated_payments/android/java/jni_headers/DeviceDelegate_jni.h"
 
 namespace payments::facilitated {
 

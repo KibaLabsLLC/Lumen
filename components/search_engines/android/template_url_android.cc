@@ -23,6 +23,7 @@
 #endif
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/search_engines/android/jni_headers/TemplateUrl_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

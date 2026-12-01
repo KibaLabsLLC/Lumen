@@ -16,6 +16,7 @@
 #include "components/leveldb_proto/testing/fake_db.h"
 #include "media/capabilities/webrtc_video_stats.pb.h"
 #include "media/capabilities/webrtc_video_stats_db_impl.h"
+#include "media/mojo/mojom/webrtc_video_perf.mojom-mojolpm.h"
 #include "media/mojo/services/webrtc_video_perf_history.h"
 #include "media/mojo/services/webrtc_video_perf_mojolpm_fuzzer.pb.h"
 #include "media/mojo/services/webrtc_video_perf_recorder.h"

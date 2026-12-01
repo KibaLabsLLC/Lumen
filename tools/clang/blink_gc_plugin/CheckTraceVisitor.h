@@ -8,6 +8,8 @@
 #include <string>
 
 #include "RecordInfo.h"
+#include "clang/AST/AST.h"
+#include "clang/AST/RecursiveASTVisitor.h"
 
 class RecordCache;
 class RecordInfo;

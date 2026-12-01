@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/rust/bindings/test/test_util/bindings_unittests.test-mojom.h"
 
 namespace bindings_unittests::mojom {
 

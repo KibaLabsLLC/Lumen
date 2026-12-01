@@ -42,6 +42,8 @@
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/embedder/scoped_ipc_support.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/entrypoints.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/thunks.h"
+#include "chromeos/ash/components/mojo_proxy/service/mojo_proxy_test.test-mojom-test-utils.h"
+#include "chromeos/ash/components/mojo_proxy/service/mojo_proxy_test.test-mojom.h"
 #include "chromeos/ash/components/mojo_proxy/service/switches.h"
 #include "mojo/core/ipcz_api.h"
 #include "mojo/core/test/test_switches.h"

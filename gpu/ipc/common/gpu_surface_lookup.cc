@@ -9,6 +9,7 @@
 #include "base/check.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/gl/surface_jni_headers/InputTransferToken_jni.h"
 
 namespace gpu {
 

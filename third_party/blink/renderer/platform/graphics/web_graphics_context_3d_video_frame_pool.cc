@@ -25,6 +25,7 @@
 #include "media/gfx/renderable_mappable_shared_image_video_frame_pool.h"
 #include "media/gfx/video_frame_rgba_to_yuva_converter.h"
 #include "media/video/gpu_video_accelerator_factories.h"
+#include "perfetto/tracing/track_event_args.h"
 #include "third_party/blink/public/common/switches.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/platform/graphics/gpu/shared_gpu_context.h"

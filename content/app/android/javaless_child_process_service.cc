@@ -12,6 +12,7 @@
 #include <charconv>
 #include <set>
 
+#include "aidl/org/chromium/base/process_launcher/BnChildProcessService.h"
 #include "base/android/android_info.h"
 #include "base/android/apk_info.h"
 #include "base/android/child_process_service.h"

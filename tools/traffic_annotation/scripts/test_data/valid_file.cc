@@ -4,6 +4,7 @@
 
 #include "net/traffic_annotation/network_traffic_annotation.h"
 
+#include "dummy_classes.h"
 
 // This file provides samples for testing the extractor.py script.
 

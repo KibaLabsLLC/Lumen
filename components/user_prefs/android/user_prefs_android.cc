@@ -10,6 +10,7 @@
 #include "content/public/browser/browser_context.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/user_prefs/android/jni_headers/UserPrefs_jni.h"
 
 namespace user_prefs {
 

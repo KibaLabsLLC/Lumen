@@ -33,6 +33,7 @@
 #include "base/feature_list.h"
 #include "base/metrics/histogram_functions.h"
 #include "components/signin/internal/identity_manager/profile_oauth2_token_service_delegate.h"
+#include "components/signin/public/android/jni_headers/IdentityManagerImpl_jni.h"
 #include "google_apis/gaia/core_account_id.h"
 #endif
 

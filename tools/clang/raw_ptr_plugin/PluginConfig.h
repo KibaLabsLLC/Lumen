@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "llvm/Support/YAMLTraits.h"
 
 namespace raw_ptr_plugin {
 

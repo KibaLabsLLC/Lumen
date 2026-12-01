@@ -22,6 +22,7 @@
 #include "ui/gfx/geometry/transform.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/MagnifierSurfaceControl_jni.h"
 
 namespace content {
 

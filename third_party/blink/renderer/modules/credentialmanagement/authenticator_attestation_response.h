@@ -7,6 +7,7 @@
 
 #include <variant>
 
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-blink-forward.h"
 #include "third_party/blink/renderer/core/typed_arrays/dom_array_buffer.h"
 #include "third_party/blink/renderer/modules/credentialmanagement/authenticator_response.h"
 #include "third_party/blink/renderer/modules/modules_export.h"

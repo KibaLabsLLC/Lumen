@@ -16,6 +16,7 @@
 #include "base/files/file_util.h"
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
+#include "components/download/internal/common/jni_headers/DownloadDocumentUriBridge_jni.h"
 #include "components/download/public/common/download_interrupt_reasons.h"
 
 namespace download {

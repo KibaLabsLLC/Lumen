@@ -12,6 +12,7 @@
 #include "components/crash/content/browser/crash_metrics_reporter_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/crash/content/browser/jni_headers/ChildProcessCrashObserver_jni.h"
 
 namespace crash_reporter {
 

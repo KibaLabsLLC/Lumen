@@ -12,6 +12,7 @@
 #include "components/policy/core/common/policy_logger.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/jni_headers/CombinedPolicyProvider_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

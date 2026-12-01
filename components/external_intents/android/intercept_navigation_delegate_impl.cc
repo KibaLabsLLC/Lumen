@@ -7,6 +7,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/external_intents/android/jni_headers/InterceptNavigationDelegateImpl_jni.h"
 
 namespace external_intents {
 

@@ -9,6 +9,7 @@
 #include "base/synchronization/lock.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/gfx/gfx_jni_headers/ViewConfigurationHelper_jni.h"
 
 using base::android::AttachCurrentThread;
 

@@ -9,6 +9,7 @@
 
 #include "mojo/public/cpp/bindings/string_data_view.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/cpp/bindings/tests/result_response.test-mojom-shared.h"
 
 namespace mojo {
 namespace test {

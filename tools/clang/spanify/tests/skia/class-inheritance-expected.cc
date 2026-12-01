@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "include/core/SkSpan.h"
 
 class SkRawStream {
  public:

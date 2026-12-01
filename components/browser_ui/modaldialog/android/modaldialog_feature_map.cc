@@ -7,6 +7,7 @@
 #include "components/browser_ui/modaldialog/android/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/modaldialog/android/modaldialog_jni_headers/ModalDialogFeatureMap_jni.h"
 
 namespace browser_ui {
 

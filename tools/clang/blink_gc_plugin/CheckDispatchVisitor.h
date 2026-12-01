@@ -5,6 +5,7 @@
 #ifndef TOOLS_BLINK_GC_PLUGIN_CHECK_DISPATCH_VISITOR_H_
 #define TOOLS_BLINK_GC_PLUGIN_CHECK_DISPATCH_VISITOR_H_
 
+#include "clang/AST/RecursiveASTVisitor.h"
 
 class RecordInfo;
 

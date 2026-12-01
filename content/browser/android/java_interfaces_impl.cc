@@ -18,6 +18,7 @@
 #include "services/service_manager/public/cpp/interface_provider.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/InterfaceRegistrarImpl_jni.h"
 
 namespace content {
 

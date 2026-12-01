@@ -34,6 +34,7 @@
 #include "ui/base/l10n/l10n_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/translate/content/android/jni_headers/TranslateMessage_jni.h"
 
 namespace translate {
 

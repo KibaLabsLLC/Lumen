@@ -15,6 +15,7 @@
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/url_formatter/android/jni_headers/UrlFormatter_jni.h"
 
 namespace url_formatter {
 

@@ -5,6 +5,7 @@
 #ifndef BUILD_RUST_TESTS_TEST_RUST_API_FROM_CPP_LIFETIMES_EXPLICIT_LIFETIMES_H_
 #define BUILD_RUST_TESTS_TEST_RUST_API_FROM_CPP_LIFETIMES_EXPLICIT_LIFETIMES_H_
 
+#include "third_party/crubit/support/lifetime_annotations.h"
 
 struct ExplicitLifetimesStruct final {
   // The result may refer to `this` or to `other`.  Lifetime elision would

@@ -10,6 +10,7 @@
 #include "ui/base/device_form_factor.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/ScreenOrientationProviderImpl_jni.h"
 
 namespace content {
 

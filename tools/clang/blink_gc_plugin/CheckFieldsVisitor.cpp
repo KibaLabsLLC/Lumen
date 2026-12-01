@@ -8,6 +8,7 @@
 
 #include "Config.h"
 #include "RecordInfo.h"
+#include "llvm/Support/ErrorHandling.h"
 
 CheckFieldsVisitor::Errors& CheckFieldsVisitor::invalid_fields() {
   return invalid_fields_;

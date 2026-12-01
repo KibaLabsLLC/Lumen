@@ -20,6 +20,7 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/omnibox/browser/jni_headers/AutocompleteResult_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

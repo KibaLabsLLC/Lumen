@@ -33,6 +33,10 @@
 #include <SDL.h>
 #include <SDL_opengl.h>
 #include <imgui.h>
+#include "ProggyTiny.ttf.h"
+#include "imgui_impl_opengl2.h"
+#include "imgui_impl_sdl.h"
+#include "implot.h"
 
 #include "common.h"
 

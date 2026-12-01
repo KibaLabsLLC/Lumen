@@ -7,6 +7,7 @@
 #include "base/android/jni_android.h"
 #include "base/android/jni_string.h"
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cached_flags/jni_headers/CachedFlagUtils_jni.h"
 
 namespace cached_flags {
 

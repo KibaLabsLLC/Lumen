@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 
+#include "quiche/common/platform/api/quiche_export.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

@@ -7,6 +7,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/background_task_scheduler/internal/jni_headers/TaskInfoBridge_jni.h"
 
 namespace background_task {
 

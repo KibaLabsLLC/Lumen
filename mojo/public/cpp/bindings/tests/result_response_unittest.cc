@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/tests/bindings_test_base.h"
+#include "mojo/public/cpp/bindings/tests/result_response.test-mojom.h"
 #include "result_response_unittest_mojom_traits.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

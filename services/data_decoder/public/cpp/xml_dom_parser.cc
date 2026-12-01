@@ -7,6 +7,7 @@
 #include "base/containers/span_rust.h"
 #include "base/strings/string_view_rust.h"
 #include "services/data_decoder/public/cpp/xml_dom.h"
+#include "services/data_decoder/xml/cxx.rs.h"
 
 namespace data_decoder::xml {
 

@@ -13,6 +13,7 @@
 
 // Must come after all headers that specialize FromJniType() / ToJniType(),
 // including "base/android/jni_string.h" for `std::u16string`.
+#include "components/android_autofill/browser/jni_headers/SelectOption_jni.h"
 
 namespace jni_zero {
 

@@ -12,6 +12,7 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "url/url_jni_headers/Origin_jni.h"
 
 namespace url {
 

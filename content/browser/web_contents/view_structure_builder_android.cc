@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "content/browser/web_contents/view_structure_builder_android.h"
+#include "content/public/android/content_jni_headers/ViewStructureBuilder_jni.h"
 
 namespace content {
 

@@ -45,6 +45,7 @@
 
 #include "base/android/jni_android.h"
 #include "base/android/scoped_java_ref.h"
+#include "components/autofill/android/main_autofill_jni_headers/AutofillProfile_jni.h"
 
 #endif  // BUILDFLAG(IS_ANDROID)
 

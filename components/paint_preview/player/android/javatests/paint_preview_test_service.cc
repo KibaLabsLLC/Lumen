@@ -33,6 +33,7 @@
 #include "third_party/skia/include/core/SkRefCnt.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/paint_preview/player/android/javatests_jni_headers/PaintPreviewTestService_jni.h"
 
 using base::android::JavaRef;
 

@@ -15,6 +15,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/autofill/android/main_autofill_jni_headers/LoyaltyCard_jni.h"
 
 namespace jni_zero {
 

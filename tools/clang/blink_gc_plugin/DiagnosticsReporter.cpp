@@ -4,6 +4,7 @@
 
 #include "DiagnosticsReporter.h"
 
+#include "llvm/Support/ErrorHandling.h"
 
 using namespace clang;
 

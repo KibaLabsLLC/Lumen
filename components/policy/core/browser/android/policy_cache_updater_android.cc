@@ -11,6 +11,7 @@
 #include "components/policy/core/common/policy_namespace.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/jni_headers/PolicyCacheUpdater_jni.h"
 
 namespace policy {
 namespace android {

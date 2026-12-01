@@ -17,6 +17,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"
+#include "components/metrics/jni_headers/LowEntropySource_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace metrics {

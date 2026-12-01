@@ -42,6 +42,7 @@
 #include "content/public/browser/android/browser_context_handle.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/HostZoomMapImpl_jni.h"
 #endif
 
 namespace content {

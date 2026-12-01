@@ -28,6 +28,7 @@
 #include "third_party/perfetto/protos/perfetto/common/trace_stats.gen.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_main_dex_jni/TracingControllerAndroidImpl_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaGlobalRef;

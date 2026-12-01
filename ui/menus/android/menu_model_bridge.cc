@@ -13,6 +13,7 @@
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/menu_model_bridge_jni_headers/MenuModelBridge_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaGlobalRef;

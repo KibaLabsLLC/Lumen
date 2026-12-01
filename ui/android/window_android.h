@@ -19,6 +19,7 @@
 #include "third_party/blink/public/common/page/content_to_visible_time_reporter.h"
 #include "ui/android/progress_bar_config.h"
 #include "ui/android/ui_android_export.h"
+#include "ui/android/ui_android_jni_headers/WindowAndroid_shared_jni.h"
 #include "ui/android/view_android.h"
 #include "ui/color/color_provider_source.h"
 #include "ui/events/keycodes/keyboard_codes.h"

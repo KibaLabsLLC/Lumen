@@ -7,6 +7,8 @@
 
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/system/message_pipe.h"
+#include "mojo/public/rust/mojom_value_parser/test_util/parser_unittests.test-mojom.h"
+#include "mojo/public/rust/tests/interop_tests/interop_test.test-mojom.h"
 
 // Things get samey real fast so let's use a macro
 // This defines, e.g. `PassEnums(SomeEnumsPtr ...)`

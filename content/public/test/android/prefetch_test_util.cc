@@ -10,6 +10,7 @@
 #include "content/browser/preloading/prefetch/prefetch_service.h"
 #include "url/android/gurl_android.h"
 
+#include "content/public/test/android/content_test_jni/PrefetchTestUtil_jni.h"
 
 namespace content {
 

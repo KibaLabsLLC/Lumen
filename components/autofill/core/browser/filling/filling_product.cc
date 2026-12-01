@@ -15,6 +15,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/scoped_java_ref.h"
+#include "components/autofill/android/main_autofill_jni_headers/FillingProductBridge_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace autofill {

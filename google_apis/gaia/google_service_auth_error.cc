@@ -16,6 +16,7 @@
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 #if BUILDFLAG(IS_ANDROID)
+#include "google_apis/gaia/android/jni_headers/GoogleServiceAuthError_jni.h"
 #include "google_apis/gaia/android_device_management_error_details.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 

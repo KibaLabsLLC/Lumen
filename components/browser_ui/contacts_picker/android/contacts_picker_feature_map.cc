@@ -7,6 +7,7 @@
 #include "components/browser_ui/contacts_picker/android/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/contacts_picker/android/contacts_picker_jni_headers/ContactsPickerFeatureMap_jni.h"
 
 namespace browser_ui {
 

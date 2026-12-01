@@ -10,6 +10,7 @@
 #include "device/vr/public/mojom/test/device_config.h"
 #include "device/vr/public/mojom/test/layer_data.h"
 #include "device/vr/public/mojom/test/view_data.h"
+#include "device/vr/public/mojom/test/xr_test_hook.test-mojom.h"
 #include "device/vr/public/mojom/vr_service.mojom.h"
 #include "device/vr/public/mojom/xr_hand_tracking_data.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"

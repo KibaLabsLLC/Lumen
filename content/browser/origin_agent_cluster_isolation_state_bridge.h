@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_ORIGIN_AGENT_CLUSTER_ISOLATION_STATE_BRIDGE_H_
 
 #include "content/browser/origin_agent_cluster_isolation_state.h"
+#include "content/browser/security/cpsp/child_process_security_policy_impl.rs.h"
 
 namespace content {
 

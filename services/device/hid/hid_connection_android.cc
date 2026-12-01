@@ -11,6 +11,7 @@
 #include "base/android/jni_array.h"
 #include "base/containers/span.h"
 #include "base/memory/ref_counted_memory.h"
+#include "services/device/hid/jni_headers/ChromeHidConnection_jni.h"
 #include "third_party/jni_zero/default_conversions.h"
 #include "third_party/jni_zero/jni_zero.h"
 

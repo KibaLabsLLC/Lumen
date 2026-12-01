@@ -10,6 +10,7 @@
 #include "base/task/thread_pool.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/one_time_tokens/android/backend/sms/jni_headers/AndroidSmsOtpFetchDispatcherBridge_jni.h"
 
 namespace one_time_tokens {
 

@@ -12,6 +12,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_string.h"
+#include "google_apis/gaia/android/jni_headers/GaiaId_jni.h"
 #endif
 
 GaiaId::GaiaId(std::string value) : id_(std::move(value)) {}

@@ -30,6 +30,8 @@
 #include "components/search_engines/search_engines_switches.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/search_engines/android/jni_headers/PrepopulatedAndRecentlyVisitedTemplateURLs_jni.h"
+#include "components/search_engines/android/jni_headers/SearchEngineSettingsDataProvider_jni.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace search_engines {

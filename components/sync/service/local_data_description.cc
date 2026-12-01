@@ -22,6 +22,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after all includes for JniType conversions.
+#include "components/sync/android/jni_headers/LocalDataDescription_jni.h"
 
 using base::android::ToJavaArrayOfStrings;
 #endif

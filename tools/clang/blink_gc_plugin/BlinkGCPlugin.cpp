@@ -12,6 +12,8 @@
 #include "BlinkGCPluginOptions.h"
 #include "Config.h"
 
+#include "clang/Frontend/CompilerInstance.h"
+#include "clang/Frontend/FrontendPluginRegistry.h"
 
 using namespace clang;
 

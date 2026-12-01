@@ -7,6 +7,7 @@
 #include "components/browser_ui/bottomsheet/android/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browser_ui/bottomsheet/android/bottomsheet_jni_headers/BottomSheetFeatureMap_jni.h"
 
 namespace browser_ui {
 

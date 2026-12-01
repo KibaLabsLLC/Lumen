@@ -10,6 +10,8 @@
 #include "content/browser/renderer_host/navigation_controller_impl.h"
 #include "content/browser/web_contents/web_contents_impl.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/test/android/content_test_jni/NavigationControllerUtil_jni.h"
+#include "content/public/test/android/content_test_jni/NavigationEntrySimple_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::GetClass;

@@ -9,6 +9,10 @@
 
 #include "RawPtrHelpers.h"
 #include "Util.h"
+#include "clang/AST/ASTContext.h"
+#include "clang/AST/Decl.h"
+#include "clang/ASTMatchers/ASTMatchFinder.h"
+#include "llvm/ADT/StringRef.h"
 #include "project.h"
 
 class AngleProject : public Project {

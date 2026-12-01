@@ -10,6 +10,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/browser_ui/share/android/jni_headers/IntentHelper_jni.h"
 
 using jni_zero::AttachCurrentThread;
 

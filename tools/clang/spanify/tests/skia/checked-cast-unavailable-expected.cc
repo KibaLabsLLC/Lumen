@@ -10,6 +10,8 @@
 // Since 'base::checked_cast' is not available in Skia, the tool should
 // use 'SkTo<size_t>' for the safe conversion.
 
+#include "include/core/SkSpan.h"
+#include "include/private/SkTo.h"
 
 // Expected rewrite:
 // void copy(void* dst, SkSpan<const uint8_t> src, int offset, int size) {

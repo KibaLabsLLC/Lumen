@@ -24,6 +24,7 @@
 #include "ui/gl/android/surface_texture.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_app_jni/ContentChildProcessServiceDelegate_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

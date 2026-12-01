@@ -12,6 +12,8 @@
 #include "net/base/features.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/net_jni_headers/NetworkActiveNotifier_jni.h"
+#include "net/net_jni_headers/NetworkChangeNotifier_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

@@ -26,6 +26,7 @@
 #include "net/url_request/url_request_context.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_test_apk_jni/CronetTestUtil_jni.h"
 #include "net/third_party/quiche/src/quiche/quic/core/quic_tag.h"
 
 namespace cronet {

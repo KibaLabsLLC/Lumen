@@ -26,6 +26,7 @@
 #include "components/policy/core/common/schema_registry.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/policy/android/jni_headers/PolicyConverter_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::JavaRef;

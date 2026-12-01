@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 #include "media/base/channel_layout.h"
 #include "media/formats/mp4/aac.h"
+#include "media/formats/mpeg/lib.rs.h"
 
 namespace media {
 

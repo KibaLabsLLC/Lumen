@@ -28,6 +28,9 @@
 #include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/on_device_model/android/jni_headers/AiCoreSessionWrapper_jni.h"
+#include "services/on_device_model/android/jni_headers/GenerateOptionsHelper_jni.h"
+#include "services/on_device_model/android/jni_headers/InputPieceHelper_jni.h"
 
 namespace on_device_model {
 

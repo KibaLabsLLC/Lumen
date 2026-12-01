@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <jni.h>
+#include "components/variations/android/test_support_jni_headers/NormalizedMurmurHashEntropyProviderTestUtilsBridge_jni.h"
 #include "components/variations/entropy_provider.h"
 #include "components/variations/variations_murmur_hash.h"
 

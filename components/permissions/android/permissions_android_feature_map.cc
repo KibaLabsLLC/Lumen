@@ -13,6 +13,7 @@
 #include "third_party/blink/public/common/features_generated.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/permissions/android/core_jni/PermissionsAndroidFeatureMap_jni.h"
 
 namespace permissions {
 

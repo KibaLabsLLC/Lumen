@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include "clang/AST/AST.h"
+#include "clang/AST/RecursiveASTVisitor.h"
 
 // This visitor collects the entry points for the checker.
 class CollectVisitor : public clang::RecursiveASTVisitor<CollectVisitor> {

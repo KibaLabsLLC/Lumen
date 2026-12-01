@@ -11,6 +11,8 @@
 #include "base/notimplemented.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
+#include "third_party/blink/public/mojom/presentation/presentation.mojom-mojolpm.h"
+#include "url/mojom/url.mojom-mojolpm.h"
 
 // Code copy of a limit of the same name
 // This allows preventing the fake making bad calls

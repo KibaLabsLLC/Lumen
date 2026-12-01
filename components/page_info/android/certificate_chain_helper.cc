@@ -14,6 +14,7 @@
 #include "net/cert/x509_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/page_info/android/jni_headers/CertificateChainHelper_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

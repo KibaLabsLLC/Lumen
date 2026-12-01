@@ -19,6 +19,12 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/visited_url_ranking/internal/jni_headers/DelegateBridge_jni.h"
+#include "components/visited_url_ranking/internal/jni_headers/GroupSuggestionsServiceImpl_jni.h"
+#include "components/visited_url_ranking/public/jni_headers/CachedSuggestions_jni.h"
+#include "components/visited_url_ranking/public/jni_headers/GroupSuggestion_jni.h"
+#include "components/visited_url_ranking/public/jni_headers/GroupSuggestions_jni.h"
+#include "components/visited_url_ranking/public/jni_headers/UserResponseMetadata_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

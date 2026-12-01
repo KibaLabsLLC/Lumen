@@ -11,6 +11,7 @@
 #include "base/check_op.h"
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "components/sqlite_vfs/mojom/sqlite_vfs.mojom-data-view.h"
 #include "components/sqlite_vfs/pending_file_set.h"
 
 namespace mojo {

@@ -21,6 +21,7 @@
 #include "services/device/usb/webusb_descriptors.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/device/usb/jni_headers/ChromeUsbDevice_jni.h"
 
 using base::android::ConvertJavaStringToUTF16;
 using base::android::JavaRef;

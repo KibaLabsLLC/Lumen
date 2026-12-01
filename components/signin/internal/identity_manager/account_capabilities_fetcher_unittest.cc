@@ -28,6 +28,7 @@
 
 #include "base/android/jni_android.h"
 #include "components/signin/internal/identity_manager/account_capabilities_fetcher_android.h"
+#include "components/signin/public/android/test_support_jni_headers/AccountCapabilitiesFetcherTestUtil_jni.h"
 #else
 
 #include "base/strings/string_split.h"

@@ -28,6 +28,7 @@
 #include "url/url_constants.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/image_fetcher/jni_headers/ImageFetcherBridge_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaGlobalRef;

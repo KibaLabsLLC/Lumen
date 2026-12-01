@@ -22,6 +22,7 @@
 #include "net/url_request/url_request_context.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_tests_jni_headers/ExperimentalOptionsTest_jni.h"
 
 using base::android::JavaRef;
 

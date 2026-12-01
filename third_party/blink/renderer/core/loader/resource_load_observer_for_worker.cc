@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/loader/resource_load_observer_for_worker.h"
 
 #include "services/network/public/cpp/ip_address_space_util.h"
+#include "third_party/blink/renderer/core/core_probes_inl.h"
 #include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/core/loader/mixed_content_checker.h"
 #include "third_party/blink/renderer/core/loader/worker_fetch_context.h"

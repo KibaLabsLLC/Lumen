@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "services/device/public/mojom/wake_lock.mojom-blink-forward.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_wake_lock_type.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 

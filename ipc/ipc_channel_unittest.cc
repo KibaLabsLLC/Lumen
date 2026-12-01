@@ -48,6 +48,7 @@
 #include "ipc/ipc_channel.h"
 #include "ipc/ipc_channel_proxy.h"
 #include "ipc/ipc_mojo_handle_attachment.h"
+#include "ipc/ipc_test.test-mojom.h"
 #include "ipc/mojo_param_traits.h"
 #include "ipc/param_traits_utils.h"
 #include "ipc/urgent_message_observer.h"

@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "common/span.h"
+#include "common/unsafe_buffers.h"
 
 void f() {
   std::vector<int> ctn = {1, 2, 3, 4};

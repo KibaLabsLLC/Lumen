@@ -33,6 +33,7 @@
 #include "sandbox/policy/mac/sandbox_mac.h"
 #include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/switches.h"
+#include "services/webnn/public/mojom/features.mojom-features.h"
 
 namespace content {
 

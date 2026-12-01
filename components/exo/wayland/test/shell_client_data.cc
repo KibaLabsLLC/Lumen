@@ -8,6 +8,7 @@
 
 #include "base/memory/ptr_util.h"
 #include "components/exo/wayland/test/client_util.h"
+#include "extended-drag-unstable-v1-client-protocol.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"

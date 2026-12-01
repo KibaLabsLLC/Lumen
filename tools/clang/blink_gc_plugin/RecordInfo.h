@@ -14,6 +14,9 @@
 
 #include "Edge.h"
 
+#include "clang/AST/AST.h"
+#include "clang/AST/CXXInheritance.h"
+#include "clang/Frontend/CompilerInstance.h"
 
 class RecordCache;
 

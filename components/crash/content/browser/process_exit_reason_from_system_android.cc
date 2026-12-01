@@ -8,6 +8,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/crash/content/browser/jni_headers/ProcessExitReasonFromSystem_jni.h"
 
 namespace crash_reporter {
 

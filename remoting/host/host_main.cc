@@ -78,6 +78,7 @@
 
 #include <commctrl.h>
 #include <shellapi.h>
+#include "remoting/base/crash/crash_reporting_breakpad.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace remoting {

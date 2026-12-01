@@ -16,6 +16,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/midi/midi_jni_headers/MidiManagerAndroid_jni.h"
 
 using base::android::JavaRef;
 using midi::mojom::PortState;

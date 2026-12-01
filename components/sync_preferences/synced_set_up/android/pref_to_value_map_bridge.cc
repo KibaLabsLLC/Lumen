@@ -6,6 +6,7 @@
 
 #include "base/android/jni_android.h"
 #include "base/android/jni_string.h"
+#include "components/sync_preferences/synced_set_up/android/jni_headers/PrefToValueMapBridge_jni.h"
 
 namespace sync_preferences::synced_set_up {
 

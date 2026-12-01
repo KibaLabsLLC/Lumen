@@ -14,6 +14,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/omnibox/browser/scheme_classifier_jni/OmniboxWordBoundary_jni.h"
 
 namespace omnibox {
 

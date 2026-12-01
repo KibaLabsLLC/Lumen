@@ -11,6 +11,7 @@
 #include "base/notimplemented.h"
 #include "ui/base/idle/idle_internal.h"
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/base/ui_base_jni_headers/IdleDetector_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::ScopedJavaLocalRef;

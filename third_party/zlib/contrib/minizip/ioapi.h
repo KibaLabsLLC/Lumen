@@ -68,6 +68,7 @@
 #endif
 
 #ifdef HAVE_MINIZIP64_CONF_H
+#include "mz64conf.h"
 #endif
 
 #include "ints.h"

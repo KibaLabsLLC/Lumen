@@ -12,6 +12,9 @@
 #include <string>
 #include <vector>
 
+#include "clang/AST/Decl.h"
+#include "clang/AST/Type.h"
+#include "llvm/ADT/ScopeExit.h"
 
 enum class InductionRule : unsigned {
   kNone = 0,

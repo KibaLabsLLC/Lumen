@@ -14,6 +14,7 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 #include "base/android/jni_android.h"
+#include "components/input/android/jni_headers/InputUtils_jni.h"
 #include "components/input/features.h"
 #include "ui/base/ui_base_features.h"
 #endif

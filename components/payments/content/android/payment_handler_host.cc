@@ -12,6 +12,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/minimal_jni/PaymentHandlerHost_jni.h"
 
 namespace payments {
 namespace android {

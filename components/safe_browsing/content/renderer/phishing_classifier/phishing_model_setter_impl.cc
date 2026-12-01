@@ -5,6 +5,7 @@
 #include "components/safe_browsing/content/renderer/phishing_classifier/phishing_model_setter_impl.h"
 
 #include "base/feature_list.h"
+#include "components/safe_browsing/content/renderer/phishing_classifier/rust/phishing_model_setter_bridge.rs.h"
 #include "components/safe_browsing/core/common/features.h"
 #include "components/safe_browsing/core/common/phishing_classifier/scorer.h"
 #include "mojo/public/rust/bindings/multiplex_router/cpp_interop/associated_endpoint_rust_adapter.h"

@@ -14,6 +14,7 @@
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "services/data_decoder/gzipper.h"
 #include "services/data_decoder/public/mojom/image_decoder.mojom.h"
+#include "services/data_decoder/structured_headers_parser_impl.h"
 #include "services/data_decoder/xml_parser.h"
 
 #if BUILDFLAG(USE_BLINK)

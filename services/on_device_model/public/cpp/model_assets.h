@@ -14,6 +14,7 @@
 #include "base/files/file_path.h"
 #include "mojo/public/cpp/bindings/default_construct_tag.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom-data-view.h"
 
 namespace on_device_model {
 

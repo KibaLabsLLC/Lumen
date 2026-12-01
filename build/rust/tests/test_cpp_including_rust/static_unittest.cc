@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "build/rust/tests/test_rust_static_library/src/lib.rs.h"
 #include "partition_alloc/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

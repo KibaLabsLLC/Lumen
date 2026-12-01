@@ -6,6 +6,7 @@
 
 #include "build/build_config.h"
 #include "build/rust/tests/test_cxx_cfg/custom_buildflags.h"
+#include "build/rust/tests/test_cxx_cfg/cxx_cfg_lib.rs.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {

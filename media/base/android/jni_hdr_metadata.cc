@@ -8,6 +8,7 @@
 #include "ui/gfx/hdr_metadata.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "media/base/android/media_jni_headers/HdrMetadata_jni.h"
 
 namespace media {
 

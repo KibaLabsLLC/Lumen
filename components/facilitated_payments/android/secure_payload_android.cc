@@ -9,6 +9,8 @@
 #include "base/android/jni_string.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/facilitated_payments/android/java/jni_headers/SecureData_jni.h"
+#include "components/facilitated_payments/android/java/jni_headers/SecurePayload_jni.h"
 
 namespace payments::facilitated {
 

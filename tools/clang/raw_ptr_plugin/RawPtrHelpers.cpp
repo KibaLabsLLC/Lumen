@@ -5,6 +5,8 @@
 #include "RawPtrHelpers.h"
 
 #include "StackAllocatedChecker.h"
+#include "clang/ASTMatchers/ASTMatchers.h"
+#include "llvm/Support/LineIterator.h"
 #include "llvm/Support/MemoryBuffer.h"
 
 using namespace clang::ast_matchers;

@@ -15,6 +15,7 @@
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/web_distiller/content/browser/android/jni_headers/DistillablePageUtils_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

@@ -23,6 +23,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/segmentation_platform/public/jni_headers/InputContext_jni.h"
 
 using base::android::JavaRef;
 

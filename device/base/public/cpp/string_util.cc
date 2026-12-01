@@ -10,6 +10,7 @@
 
 #include "base/containers/span.h"
 #include "base/containers/span_rust.h"
+#include "device/base/string_util.rs.h"
 
 namespace device {
 

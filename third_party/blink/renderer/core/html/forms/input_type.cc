@@ -67,6 +67,7 @@
 #include "third_party/blink/renderer/core/html/forms/url_input_type.h"
 #include "third_party/blink/renderer/core/html/forms/week_input_type.h"
 #include "third_party/blink/renderer/core/html/parser/html_parser_idioms.h"
+#include "third_party/blink/renderer/core/input_type_names.h"
 #include "third_party/blink/renderer/core/inspector/console_message.h"
 #include "third_party/blink/renderer/core/layout/layout_theme.h"
 #include "third_party/blink/renderer/core/page/page.h"

@@ -13,6 +13,7 @@
 #include "components/payments/core/error_message_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/ErrorMessageUtil_jni.h"
 
 namespace payments {
 namespace android {

@@ -5,6 +5,11 @@
 #ifndef TOOLS_CLANG_PLUGINS_BLINKDATAMEMBERTYPECHECKER_H_
 #define TOOLS_CLANG_PLUGINS_BLINKDATAMEMBERTYPECHECKER_H_
 
+#include "clang/AST/DeclCXX.h"
+#include "clang/Basic/SourceLocation.h"
+#include "clang/Frontend/CompilerInstance.h"
+#include "llvm/ADT/StringSet.h"
+#include "llvm/Support/Regex.h"
 
 namespace chrome_checker {
 

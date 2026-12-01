@@ -5,6 +5,8 @@
 #ifndef TOOLS_CLANG_PLUGINS_HESIENDIAGNOSTICBUILDER_H_
 #define TOOLS_CLANG_PLUGINS_HESIENDIAGNOSTICBUILDER_H_
 
+#include "clang/Basic/Diagnostic.h"
+#include "clang/Basic/SourceLocation.h"
 
 namespace chrome_checker {
 

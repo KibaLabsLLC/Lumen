@@ -6,6 +6,7 @@
 
 #include "base/no_destructor.h"
 #include "build/build_config.h"
+#include "third_party/blink/renderer/platform/wtf/std_lib_extras.h"
 
 #if !BUILDFLAG(IS_WIN)
 #define USE_SHARED_INSTANCE

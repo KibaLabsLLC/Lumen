@@ -11,6 +11,7 @@
 #include "components/prefs/pref_service.h"
 #include "components/user_data_importer/utility/bookmark_parser.h"
 #include "components/user_data_importer/utility/importer_metrics_recorder.h"
+#include "components/user_data_importer/utility/parsing_ffi/lib.rs.h"
 #include "components/user_data_importer/utility/safari_data_import_client.h"
 
 namespace autofill {

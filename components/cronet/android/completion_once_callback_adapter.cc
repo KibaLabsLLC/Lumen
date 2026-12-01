@@ -19,6 +19,7 @@
 #include "net/http/http_util.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/cronet/android/cronet_jni_headers/CompletionOnceCallback_jni.h"
 
 namespace cronet {
 

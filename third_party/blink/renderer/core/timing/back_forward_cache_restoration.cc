@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/timing/back_forward_cache_restoration.h"
 
+#include "third_party/blink/renderer/core/performance_entry_names.h"
 #include "third_party/blink/renderer/core/timing/performance_entry.h"
 
 namespace blink {

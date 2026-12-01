@@ -15,6 +15,8 @@
 #include <cassert>
 
 #include "RecordInfo.h"
+#include "clang/AST/AST.h"
+#include "clang/AST/Attr.h"
 
 extern const char kNewOperatorName[];
 extern const char kCreateName[];

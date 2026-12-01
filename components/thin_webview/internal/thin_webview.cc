@@ -14,6 +14,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/thin_webview/internal/jni_headers/ThinWebViewImpl_jni.h"
 
 using base::android::JavaRef;
 using web_contents_delegate_android::WebContentsDelegateAndroid;

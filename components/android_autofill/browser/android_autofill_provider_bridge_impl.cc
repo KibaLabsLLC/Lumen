@@ -17,6 +17,7 @@
 #include "ui/gfx/geometry/rect_f.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/android_autofill/browser/jni_headers/AutofillProvider_jni.h"
 
 namespace autofill {
 

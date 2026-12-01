@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/android/jni_string.h"
+#include "components/autofill/android/main_autofill_jni_headers/AutofillAddressEditorUiInfo_jni.h"
 #include "components/autofill/core/browser/ui/addresses/android/autofill_address_ui_component_android.h"
 
 namespace autofill {

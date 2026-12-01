@@ -4,6 +4,10 @@
 
 #include "StackAllocatedChecker.h"
 
+#include "clang/AST/Attr.h"
+#include "clang/AST/DeclCXX.h"
+#include "clang/AST/DeclTemplate.h"
+#include "clang/Frontend/CompilerInstance.h"
 
 namespace raw_ptr_plugin {
 

@@ -5,6 +5,7 @@
 #include "components/permissions/android/permission_prompt/permission_dialog_controller.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/permissions/android/jni_headers/PermissionDialogController_jni.h"
 
 namespace permissions {
 

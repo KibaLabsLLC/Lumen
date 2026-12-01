@@ -5,6 +5,7 @@
 #ifndef CONTENT_TEST_SANDBOX_STATUS_SERVICE_H_
 #define CONTENT_TEST_SANDBOX_STATUS_SERVICE_H_
 
+#include "content/test/sandbox_status.test-mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

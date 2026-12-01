@@ -36,6 +36,7 @@
 #include "ui/accessibility/accessibility_switches.h"
 #include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_position.h"
+#include "ui/accessibility/mojom/ax_tree_data.mojom-shared-internal.h"
 #include "ui/accessibility/platform/browser_accessibility.h"
 #include "ui/accessibility/platform/browser_accessibility_manager.h"
 #include "ui/base/mojom/menu_source_type.mojom.h"

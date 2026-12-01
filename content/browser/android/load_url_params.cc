@@ -10,6 +10,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/LoadUrlParams_jni.h"
 
 using base::android::JavaRef;
 

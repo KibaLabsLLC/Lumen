@@ -13,8 +13,11 @@
 #include "base/notreached.h"
 #include "base/types/expected.h"
 #include "mojo/public/cpp/bindings/mojo_jni_bridge.h"
+#include "mojo/public/interfaces/bindings/tests/jni.test-mojom.h"
+#include "mojo/public/interfaces/bindings/tests/rect.test-mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "mojo/public/java/system/mojo_javatests_jni/MojoJniBridgeTestUtil_jni.h"
 
 namespace mojo {
 

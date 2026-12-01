@@ -13,6 +13,7 @@
 #include "third_party/jni_zero/default_conversions.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/crash/android/jni_headers/CrashKeys_jni.h"
 
 namespace {
 

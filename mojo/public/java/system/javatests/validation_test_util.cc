@@ -19,6 +19,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "mojo/public/java/system/mojo_javatests_jni/ValidationTestUtil_jni.h"
 
 using base::android::JavaRef;
 using base::android::ScopedJavaLocalRef;

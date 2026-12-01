@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/system/tray/view_click_listener.h"
+#include "ash/system/tray/zero_state_view.h"
 #include "base/memory/raw_ptr.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/views/controls/button/button.h"

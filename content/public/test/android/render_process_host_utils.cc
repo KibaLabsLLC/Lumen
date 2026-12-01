@@ -8,6 +8,7 @@
 #include "content/public/test/browser_test_utils.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/test/android/content_test_jni/RenderProcessHostUtils_jni.h"
 
 namespace content {
 

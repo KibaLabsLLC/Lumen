@@ -8,6 +8,9 @@
 #include <string>
 
 #include "RawPtrHelpers.h"
+#include "clang/AST/Decl.h"
+#include "clang/ASTMatchers/ASTMatchFinder.h"
+#include "llvm/ADT/StringRef.h"
 #include "project.h"
 
 class WebrtcProject : public Project {

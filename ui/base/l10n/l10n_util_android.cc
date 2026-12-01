@@ -17,6 +17,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/base/ui_base_jni_headers/LocalizationUtils_jni.h"
 
 namespace l10n_util {
 

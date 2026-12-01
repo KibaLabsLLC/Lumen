@@ -8,6 +8,7 @@
 #include "content/public/browser/web_contents.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/PaymentHandlerNavigationThrottle_jni.h"
 
 namespace payments {
 namespace android {
