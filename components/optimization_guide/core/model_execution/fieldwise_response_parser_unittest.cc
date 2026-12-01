@@ -9,6 +9,7 @@
 #include "base/test/gmock_expected_support.h"
 #include "base/test/test_future.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/features/example_for_testing.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

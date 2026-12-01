@@ -15,6 +15,7 @@
 #include "device/fido/public/public_key_credential_user_entity.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace mojo {
 

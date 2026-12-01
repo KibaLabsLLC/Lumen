@@ -15,6 +15,9 @@
 #include "base/containers/span.h"
 #include "cc/paint/paint_export.h"
 #include "cc/paint/paint_filter.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkScalar.h"
+#include "third_party/skia/include/core/SkTileMode.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
 

@@ -10,6 +10,7 @@
 
 #include "base/android/scoped_java_ref.h"
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/android/android_color_roles.h"
 
 namespace ui {

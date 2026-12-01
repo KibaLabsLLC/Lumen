@@ -6,6 +6,7 @@
 #include "base/functional/bind.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/reconnect_notifier.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom.h"
 
 namespace network {
 

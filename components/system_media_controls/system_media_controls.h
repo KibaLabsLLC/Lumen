@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback.h"
 #include "services/media_session/public/cpp/media_position.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace remote_cocoa {
 class ApplicationHost;

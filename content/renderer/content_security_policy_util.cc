@@ -6,6 +6,8 @@
 
 #include "base/containers/to_vector.h"
 #include "services/network/public/cpp/content_security_policy/content_security_policy.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/integrity_metadata.mojom.h"
 
 namespace content {
 

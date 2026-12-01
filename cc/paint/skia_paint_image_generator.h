@@ -7,6 +7,7 @@
 
 #include "cc/paint/paint_export.h"
 #include "cc/paint/paint_image.h"
+#include "third_party/skia/include/core/SkImageGenerator.h"
 
 namespace cc {
 class PaintImageGenerator;

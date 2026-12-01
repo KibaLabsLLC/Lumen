@@ -6,6 +6,7 @@
 #define DEVICE_VR_ANDROID_ARCORE_VR_SERVICE_TYPE_CONVERTERS_H_
 
 #include "device/vr/android/arcore/arcore_sdk.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace mojo {

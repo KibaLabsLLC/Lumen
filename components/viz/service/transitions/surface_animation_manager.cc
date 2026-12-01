@@ -30,6 +30,7 @@
 #include "components/viz/common/transition_utils.h"
 #include "components/viz/common/viz_utils.h"
 #include "components/viz/service/surfaces/surface.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 #include "ui/gfx/animation/keyframe/animation_curve.h"
 #include "ui/gfx/animation/keyframe/keyframed_animation_curve.h"
 #include "ui/gfx/animation/keyframe/timing_function.h"

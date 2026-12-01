@@ -38,6 +38,8 @@
 #include "net/cert/scoped_nss_types.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util_nss.h"
+#include "third_party/cros_system_api/constants/pkcs11_custom_attributes.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

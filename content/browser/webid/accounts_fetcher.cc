@@ -18,6 +18,7 @@
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/webid/federated_identity_permission_context_delegate.h"
 #include "net/http/http_status_code.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-shared.h"
 
 namespace content::webid {
 

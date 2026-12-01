@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/check_op.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 #include "url/gurl.h"
 
 namespace net {

@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/private_ai/common/private_ai_logger.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/private_ai_common.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
 #include "components/private_ai/secure_channel.h"

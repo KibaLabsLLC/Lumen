@@ -5,7 +5,10 @@
 #include "third_party/blink/public/common/service_worker/service_worker_loader_helpers.h"
 
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_response.mojom.h"
 
 namespace blink {
 

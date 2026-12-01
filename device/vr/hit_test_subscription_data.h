@@ -6,6 +6,7 @@
 
 #include "base/component_export.h"
 #include "device/vr/public/mojom/hit_test_subscription_id.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 
 namespace device {
 

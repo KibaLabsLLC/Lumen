@@ -26,6 +26,7 @@
 #include "dbus/object_path.h"
 #include "dbus/object_proxy.h"
 #include "services/device/public/cpp/geolocation/geoposition.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

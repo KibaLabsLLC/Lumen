@@ -10,6 +10,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/choosers/date_time_chooser.mojom.h"
 
 namespace content {
 class WebContents;

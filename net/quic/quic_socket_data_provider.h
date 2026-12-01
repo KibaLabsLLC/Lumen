@@ -15,6 +15,17 @@
 #include "base/run_loop.h"
 #include "net/quic/quic_test_packet_printer.h"
 #include "net/socket/socket_test_util.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/quic_compressed_certs_cache.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/quic_crypto_server_config.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_config.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_crypto_server_stream_base.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_packets.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_session.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
+#include "net/third_party/quiche/src/quiche/quic/test_tools/mock_quic_session_visitor.h"
+#include "net/third_party/quiche/src/quiche/quic/test_tools/quic_test_utils.h"
+#include "net/third_party/quiche/src/quiche/quic/tools/quic_memory_cache_backend.h"
+#include "net/third_party/quiche/src/quiche/quic/tools/quic_simple_server_session.h"
 
 namespace net::test {
 

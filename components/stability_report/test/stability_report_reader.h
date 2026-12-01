@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_STABILITY_REPORT_TEST_STABILITY_REPORT_READER_H_
 #define COMPONENTS_STABILITY_REPORT_TEST_STABILITY_REPORT_READER_H_
 
+#include "components/stability_report/stability_report.pb.h"
 #include "third_party/crashpad/crashpad/minidump/minidump_user_extension_stream_data_source.h"
 
 namespace stability_report::test {

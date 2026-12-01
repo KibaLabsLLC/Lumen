@@ -8,6 +8,7 @@
 #include "components/segmentation_platform/internal/database/uma_metrics_table.h"
 
 #include "base/strings/stringprintf.h"
+#include "components/segmentation_platform/public/proto/types.pb.h"
 #include "sql/statement.h"
 
 namespace segmentation_platform {

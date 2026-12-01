@@ -11,6 +11,12 @@
 #include "components/metrics/version_utils.h"
 #include "components/tracing/common/background_tracing_metrics_provider.h"
 #include "services/tracing/public/cpp/perfetto/metadata_data_source.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
+#include "third_party/perfetto/protos/perfetto/common/data_source_descriptor.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/chrome_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/extension_descriptor.pbzero.h"
 
 namespace tracing {
 namespace {

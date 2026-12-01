@@ -22,6 +22,8 @@
 #include "services/device/geolocation/network_location_request.h"
 #include "services/device/geolocation/wifi_data_provider_handle.h"
 #include "services/device/public/cpp/geolocation/location_provider.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 class PositionCache;

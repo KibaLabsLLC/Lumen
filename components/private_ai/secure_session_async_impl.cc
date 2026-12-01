@@ -16,8 +16,10 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "components/private_ai/crypto/constants.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 
 namespace private_ai {
 

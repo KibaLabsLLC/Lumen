@@ -9,6 +9,15 @@
 #include <optional>
 
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkColorType.h"
+#include "third_party/skia/include/core/SkPixmap.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypes.h"
+#include "third_party/skia/include/private/SkHdrMetadata.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 
 class SkCodec;
 

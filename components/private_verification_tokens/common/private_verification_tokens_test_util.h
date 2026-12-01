@@ -13,6 +13,8 @@
 #include "base/containers/span.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
+#include "components/private_verification_tokens/common/athm_ffi/athm_ffi.h"
+#include "third_party/crubit/support/rs_std/slice_ref.h"
 
 namespace private_verification_tokens::test {
 

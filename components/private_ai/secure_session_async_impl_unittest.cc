@@ -16,10 +16,12 @@
 #include "base/test/run_until.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/testing/fake_private_ai_oak_session_driver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 
 namespace private_ai {
 

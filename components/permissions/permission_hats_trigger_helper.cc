@@ -31,6 +31,7 @@
 #include "components/permissions/resolvers/permission_prompt_options.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_service.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace permissions {

@@ -14,6 +14,7 @@
 #include "build/buildflag.h"
 #include "media/audio/audio_system_test_util.h"
 #include "media/audio/test_audio_thread.h"
+#include "media/media_buildflags.h"
 #if BUILDFLAG(CHROME_WIDE_ECHO_CANCELLATION)
 #include "media/webrtc/ml_model_handle.h"  // nogncheck crbug.com/40147906
 #endif

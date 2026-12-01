@@ -10,6 +10,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/threading/thread_checker.h"
 #include "device/gamepad/gamepad_export.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 
 namespace device {
 

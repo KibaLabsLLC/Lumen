@@ -9,9 +9,11 @@
 #include "base/compiler_specific.h"
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "remoting/base/buildflags.h"
 #include "remoting/base/source_location.h"
 
 #if BUILDFLAG(REMOTING_MULTI_PROCESS)
+#include "remoting/host/mojom/desktop_session.mojom-shared.h"
 #endif  // BUILDFLAG(REMOTING_MULTI_PROCESS)
 
 namespace mojo {

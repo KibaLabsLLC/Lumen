@@ -20,6 +20,8 @@
 #include "components/subresource_filter/core/common/load_policy.h"
 #include "components/subresource_filter/core/common/memory_mapped_ruleset.h"
 #include "components/subresource_filter/core/common/scoped_rule.h"
+#include "components/subresource_filter/core/mojom/subresource_filter.mojom.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

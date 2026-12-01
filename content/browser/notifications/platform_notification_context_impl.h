@@ -26,6 +26,7 @@
 #include "content/public/browser/platform_notification_context.h"
 #include "content/public/browser/render_process_host.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/notifications/notification_service.mojom.h"
 
 class GURL;
 

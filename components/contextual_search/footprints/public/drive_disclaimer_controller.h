@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/contextual_search/footprints/public/constants.h"
 #include "components/contextual_search/footprints/public/fpop_service.h"
+#include "components/contextual_search/footprints/public/proto/footprints_oneplatform.pb.h"
 
 namespace drive_picker {
 

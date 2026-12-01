@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
 #include "chromeos/ash/services/connectivity/public/cpp/fake_passpoint_service.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace ash::connectivity {
 

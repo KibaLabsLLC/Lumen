@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/auth.h"
+#include "services/network/public/mojom/auth.mojom-shared.h"
 #include "url/scheme_host_port.h"
 
 namespace mojo {

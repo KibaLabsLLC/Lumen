@@ -26,6 +26,7 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_COMMON_INPUT_WEB_GESTURE_DEVICE_H_
 #define THIRD_PARTY_BLINK_PUBLIC_COMMON_INPUT_WEB_GESTURE_DEVICE_H_
 
+#include "third_party/blink/public/mojom/input/gesture_event.mojom-shared.h"
 
 namespace blink {
 

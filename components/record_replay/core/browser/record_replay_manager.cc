@@ -25,6 +25,7 @@
 #include "components/record_replay/core/browser/record_replay_driver.h"
 #include "components/record_replay/core/browser/record_replay_driver_factory.h"
 #include "components/record_replay/core/browser/recorder.h"
+#include "components/record_replay/core/browser/recording.pb.h"
 #include "components/record_replay/core/browser/replayer.h"
 #include "components/record_replay/core/browser/task_store.h"
 #include "components/record_replay/core/common/aliases.h"

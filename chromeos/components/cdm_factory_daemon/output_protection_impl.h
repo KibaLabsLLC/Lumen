@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/components/cdm_factory_daemon/mojom/output_protection.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "ui/display/display_observer.h"
 #include "ui/display/manager/content_protection_manager.h"

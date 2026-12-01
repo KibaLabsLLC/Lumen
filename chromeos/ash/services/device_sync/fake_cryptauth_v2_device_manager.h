@@ -14,6 +14,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_device_registry.h"
 #include "chromeos/ash/services/device_sync/cryptauth_device_sync_result.h"
 #include "chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 
 namespace ash {
 

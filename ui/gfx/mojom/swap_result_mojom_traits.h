@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
+#include "ui/gfx/mojom/swap_result.mojom-shared.h"
 #include "ui/gfx/swap_result.h"
 
 namespace mojo {

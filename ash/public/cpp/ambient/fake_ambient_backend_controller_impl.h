@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ash/public/cpp/ambient/ambient_backend_controller.h"
+#include "ash/public/cpp/ambient/proto/photo_cache_entry.pb.h"
 #include "ash/public/cpp/ash_public_export.h"
 #include "base/functional/callback.h"
 #include "ui/gfx/geometry/size.h"

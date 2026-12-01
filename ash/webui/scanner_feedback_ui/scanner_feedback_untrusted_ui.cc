@@ -15,6 +15,9 @@
 #include "ash/public/cpp/scanner/scanner_feedback_info.h"
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/common/trusted_types_util.h"
+#include "ash/webui/grit/ash_scanner_feedback_ui_resources.h"
+#include "ash/webui/grit/ash_scanner_feedback_ui_resources_map.h"
+#include "ash/webui/scanner_feedback_ui/mojom/scanner_feedback_ui.mojom.h"
 #include "ash/webui/scanner_feedback_ui/scanner_feedback_browser_context_data.h"
 #include "ash/webui/scanner_feedback_ui/scanner_feedback_page_handler.h"
 #include "ash/webui/scanner_feedback_ui/url_constants.h"
@@ -23,6 +26,7 @@
 #include "base/functional/bind.h"
 #include "base/memory/weak_ptr.h"
 #include "base/unguessable_token.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
@@ -31,6 +35,7 @@
 #include "content/public/common/bindings_policy.h"
 #include "content/public/common/url_constants.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/network/public/mojom/content_security_policy.mojom-shared.h"
 #include "ui/web_dialogs/web_dialog_ui.h"
 
 namespace ash {

@@ -25,6 +25,7 @@
 
 #include "third_party/blink/renderer/core/loader/text_track_loader.h"
 
+#include "services/network/public/mojom/fetch_api.mojom-blink.h"
 #include "third_party/blink/public/platform/task_type.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"

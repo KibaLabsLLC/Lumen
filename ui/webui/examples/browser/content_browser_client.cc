@@ -6,8 +6,10 @@
 
 #include "base/feature_list.h"
 #include "components/embedder_support/user_agent_utils.h"
+#include "components/guest_contents/common/guest_contents.mojom.h"
 #include "components/surface_embed/browser/surface_embed_host.h"
 #include "components/surface_embed/common/features.h"
+#include "components/surface_embed/common/surface_embed.mojom.h"
 #include "content/public/browser/devtools_manager_delegate.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/web_contents_view_delegate.h"
@@ -15,6 +17,7 @@
 #include "third_party/blink/public/common/associated_interfaces/associated_interface_registry.h"
 #include "ui/webui/examples/browser/browser_main_parts.h"
 #include "ui/webui/examples/browser/ui/web/browser.h"
+#include "ui/webui/examples/browser/ui/web/browser.mojom.h"
 
 namespace webui_examples {
 

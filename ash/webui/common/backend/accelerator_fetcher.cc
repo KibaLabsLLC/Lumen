@@ -12,6 +12,8 @@
 #include "ash/accelerators/accelerator_lookup.h"
 #include "ash/accelerators/ash_accelerator_configuration.h"
 #include "ash/public/cpp/accelerator_actions.h"
+#include "ash/public/mojom/accelerator_actions.mojom.h"
+#include "ash/public/mojom/accelerator_info.mojom.h"
 #include "ash/shell.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/base/ui_base_features.h"

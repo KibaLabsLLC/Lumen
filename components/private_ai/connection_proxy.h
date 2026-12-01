@@ -17,8 +17,10 @@
 #include "components/private_ai/phosphor/data_types.h"
 #include "components/private_ai/phosphor/token_manager.h"
 #include "components/private_ai/private_ai_network_driver.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/network_context_getter.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "url/gurl.h"
 
 namespace private_ai {

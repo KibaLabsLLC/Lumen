@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_VIDEO_ACCELERATOR_PROTECTED_BUFFER_MANAGER_PROXY_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_VIDEO_ACCELERATOR_PROTECTED_BUFFER_MANAGER_PROXY_H_
 
+#include "chromeos/ash/experiences/arc/mojom/protected_buffer_manager.mojom.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 
 namespace arc {

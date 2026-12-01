@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/permissions/api_permission_set.h"
 #include "extensions/common/url_pattern_set.h"
 

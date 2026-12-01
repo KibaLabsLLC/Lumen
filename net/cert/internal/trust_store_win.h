@@ -18,6 +18,7 @@
 #include "crypto/scoped_capi_types.h"
 #include "net/base/net_export.h"
 #include "net/cert/internal/platform_trust_store.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
 
 namespace net {
 

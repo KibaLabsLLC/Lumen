@@ -24,6 +24,8 @@
 #include "base/unguessable_token.h"
 #include "services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h"
 #include "services/tracing/public/cpp/perfetto/macros.h"
+#include "services/tracing/public/mojom/background_tracing_agent.mojom.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_histogram_sample.pbzero.h"
 
 namespace tracing {
 

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 
 namespace data_decoder {
 

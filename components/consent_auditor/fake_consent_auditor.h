@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "components/consent_auditor/consent_auditor.h"
+#include "components/sync/protocol/user_consent_specifics.pb.h"
+#include "components/sync/protocol/user_consent_types.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

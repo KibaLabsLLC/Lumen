@@ -8,6 +8,7 @@
 #include "base/android/jni_string.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/paint_preview/player/android/player_compositor_delegate_android.h"
+#include "components/services/paint_preview_compositor/public/mojom/paint_preview_compositor.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/rect_f.h"

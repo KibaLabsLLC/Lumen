@@ -11,6 +11,7 @@
 #include "content/shell/common/shell_switches.h"
 #include "media/base/media_switches.h"
 #include "media/base/test_data_util.h"
+#include "media/mojo/buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/system/sys_info.h"

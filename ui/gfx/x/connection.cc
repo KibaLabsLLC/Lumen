@@ -27,6 +27,8 @@
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/keyboard_state.h"
 #include "ui/gfx/x/property_cache.h"
+#include "ui/gfx/x/shape.h"
+#include "ui/gfx/x/sync.h"
 #include "ui/gfx/x/visual_manager.h"
 #include "ui/gfx/x/window_event_manager.h"
 #include "ui/gfx/x/wm_sync.h"

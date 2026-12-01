@@ -14,6 +14,7 @@
 #include "media/base/channel_layout.h"
 #include "media/base/media_export.h"
 #include "media/base/media_log.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

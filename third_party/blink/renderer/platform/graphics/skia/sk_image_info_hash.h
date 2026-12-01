@@ -7,6 +7,7 @@
 
 #include "third_party/blink/renderer/platform/wtf/hash_functions.h"
 #include "third_party/blink/renderer/platform/wtf/hash_traits.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 
 namespace blink {
 

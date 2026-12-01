@@ -12,6 +12,8 @@
 #include "base/scoped_observation.h"
 #include "base/test/test_future.h"
 #include "chromeos/dbus/missive/missive_client.h"
+#include "components/reporting/proto/synced/record.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 
 namespace chromeos {
 

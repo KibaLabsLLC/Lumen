@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "media/base/video_types.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 namespace {
 

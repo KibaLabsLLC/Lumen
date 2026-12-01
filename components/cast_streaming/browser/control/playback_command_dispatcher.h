@@ -18,9 +18,13 @@
 #include "components/cast_streaming/browser/control/remoting/rpc_initialization_call_handler_base.h"
 #include "components/cast_streaming/browser/control/renderer_control_multiplexer.h"
 #include "components/cast_streaming/browser/public/receiver_config.h"
+#include "components/cast_streaming/common/public/mojom/renderer_controller.mojom.h"
 #include "media/base/audio_decoder_config.h"
 #include "media/base/video_decoder_config.h"
+#include "media/mojo/mojom/renderer.mojom.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver_session.h"
+#include "third_party/openscreen/src/cast/streaming/public/rpc_messenger.h"
 
 namespace openscreen {
 namespace cast {

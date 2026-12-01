@@ -13,6 +13,7 @@
 #include "base/observer_list.h"
 #include "base/unguessable_token.h"
 #include "content/public/browser/devtools_agent_host.h"
+#include "third_party/blink/public/mojom/devtools/devtools_agent.mojom.h"
 
 namespace content {
 

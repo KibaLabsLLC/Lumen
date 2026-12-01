@@ -10,6 +10,8 @@
 // initially allocated.
 
 #include <assert.h>
+#include "objects.h"
+#include "tests.h"
 
 extern Handle<HeapObject> AllocateHeapObject(long data);
 

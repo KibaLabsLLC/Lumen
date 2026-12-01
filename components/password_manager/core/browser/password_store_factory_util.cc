@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "build/blink_buildflags.h"
 #include "components/affiliations/core/browser/affiliation_utils.h"
 #include "components/password_manager/core/browser/affiliation/affiliated_match_helper.h"
 #include "components/password_manager/core/browser/credentials_cleaner.h"

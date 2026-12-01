@@ -5,8 +5,10 @@
 #ifndef ASH_WEBUI_PROJECTOR_APP_UNTRUSTED_PROJECTOR_PAGE_HANDLER_IMPL_H_
 #define ASH_WEBUI_PROJECTOR_APP_UNTRUSTED_PROJECTOR_PAGE_HANDLER_IMPL_H_
 
+#include "ash/webui/projector_app/mojom/untrusted_projector.mojom.h"
 #include "ash/webui/projector_app/projector_app_client.h"
 #include "ash/webui/projector_app/projector_xhr_sender.h"
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom-forward.h"
 #include "base/files/safe_base_name.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"

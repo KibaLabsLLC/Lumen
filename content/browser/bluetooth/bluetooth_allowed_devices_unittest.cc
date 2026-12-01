@@ -8,6 +8,7 @@
 #include "content/browser/bluetooth/bluetooth_allowed_devices_map.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/bluetooth/web_bluetooth_device_id.h"
+#include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom.h"
 #include "url/gurl.h"
 
 using device::BluetoothUUID;

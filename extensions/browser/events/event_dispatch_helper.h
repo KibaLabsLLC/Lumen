@@ -17,6 +17,7 @@
 #include "extensions/browser/lazy_context_id.h"
 #include "extensions/browser/lazy_context_task_queue.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 
 namespace content {
 class BrowserContext;

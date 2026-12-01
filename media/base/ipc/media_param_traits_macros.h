@@ -31,6 +31,7 @@
 #include "media/base/video_types.h"
 #include "media/base/waiting.h"
 #include "media/base/watch_time_keys.h"
+#include "media/media_buildflags.h"
 #include "third_party/blink/public/platform/web_fullscreen_video_status.h"
 
 #if BUILDFLAG(ENABLE_MEDIA_DRM_STORAGE)

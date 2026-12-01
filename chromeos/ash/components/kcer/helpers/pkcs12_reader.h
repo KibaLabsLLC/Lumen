@@ -17,6 +17,10 @@
 #include "base/memory/scoped_refptr.h"
 #include "chromeos/ash/components/kcer/kcer.h"
 #include "net/cert/x509_certificate.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/pkcs7.h"
+#include "third_party/boringssl/src/include/openssl/stack.h"
+#include "third_party/boringssl/src/include/openssl/x509.h"
 
 namespace kcer::internal {
 

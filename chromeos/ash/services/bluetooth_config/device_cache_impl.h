@@ -12,6 +12,7 @@
 #include "chromeos/ash/services/bluetooth_config/device_cache.h"
 #include "chromeos/ash/services/bluetooth_config/device_name_manager.h"
 #include "chromeos/ash/services/bluetooth_config/fast_pair_delegate.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 #include "device/bluetooth/bluetooth_adapter.h"
 
 namespace ash::bluetooth_config {

@@ -14,6 +14,7 @@
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
 #include "crypto/crypto_export.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
 
 namespace crypto {
 

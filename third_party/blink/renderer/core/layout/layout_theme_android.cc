@@ -7,6 +7,7 @@
 #include "base/feature_list.h"
 #include "base/no_destructor.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/blink/public/mojom/frame/color_scheme.mojom-shared.h"
 #include "ui/base/ui_base_features.h"
 
 namespace blink {

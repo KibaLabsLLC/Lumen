@@ -21,6 +21,15 @@
 #include "net/base/ip_address.h"
 #include "net/cert/qwac.h"
 #include "net/cert/x509_certificate.h"
+#include "net/net_buildflags.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
+#include "third_party/boringssl/src/pki/merkle_tree.h"
+#include "third_party/boringssl/src/pki/parse_certificate.h"
+#include "third_party/boringssl/src/pki/signature_algorithm.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
 
 class GURL;
 

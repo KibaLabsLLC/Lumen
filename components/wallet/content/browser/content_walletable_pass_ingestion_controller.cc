@@ -11,8 +11,10 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/optimization_guide/content/browser/page_content_proto_provider.h"
 #include "components/wallet/content/browser/walletable_pass_barcode_detector_impl.h"
+#include "components/wallet/content/common/mojom/image_extractor.mojom.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom.h"
 
 namespace wallet {
 

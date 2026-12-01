@@ -6,6 +6,11 @@
 #define SERVICES_DATA_DECODER_PUBLIC_CPP_TEST_SUPPORT_FAKE_DATA_DECODER_SERVICE_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/data_decoder/public/mojom/data_decoder_service.mojom.h"
+#include "services/data_decoder/public/mojom/gzipper.mojom.h"
+#include "services/data_decoder/public/mojom/image_decoder.mojom.h"
+#include "services/data_decoder/public/mojom/structured_headers_parser.mojom.h"
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 
 namespace data_decoder {
 

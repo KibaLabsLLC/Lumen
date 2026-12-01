@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "ash/quick_pair/repository/fast_pair/footprints_fetcher.h"
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"

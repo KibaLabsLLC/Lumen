@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/http/http_auth_preferences.h"
+#include "services/network/public/mojom/default_credentials.mojom.h"
 
 namespace mojo {
 

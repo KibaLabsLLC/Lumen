@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/sequence_checker.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace base {
 template <typename T>

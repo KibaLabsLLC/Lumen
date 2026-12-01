@@ -10,6 +10,7 @@
 #include "base/notreached.h"
 #include "cc/paint/color_filter.h"
 #include "third_party/blink/renderer/platform/graphics/dark_mode_lab_color_space.h"
+#include "third_party/skia/include/effects/SkHighContrastFilter.h"
 #include "ui/gfx/color_utils.h"
 
 namespace blink {

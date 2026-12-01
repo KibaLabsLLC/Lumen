@@ -5,6 +5,7 @@
 #ifndef UI_GFX_ANIMATION_TWEEN_H_
 #define UI_GFX_ANIMATION_TWEEN_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/animation/animation_export.h"
 
 namespace gfx {

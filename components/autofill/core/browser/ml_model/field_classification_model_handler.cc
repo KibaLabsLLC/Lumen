@@ -42,6 +42,7 @@
 #include "components/autofill/core/browser/heuristic_source.h"
 #include "components/autofill/core/browser/ml_model/field_classification_model_encoder.h"
 #include "components/autofill/core/browser/ml_model/field_classification_model_executor.h"
+#include "components/autofill/core/browser/ml_model/logging/autofill_ml_internals.mojom.h"
 #include "components/autofill/core/browser/ml_model/logging/ml_log_router.h"
 #include "components/autofill/core/browser/ml_model/model_predictions.h"
 #include "components/autofill/core/common/autofill_features.h"
@@ -52,6 +53,9 @@
 #include "components/optimization_guide/core/delivery/model_info.h"
 #include "components/optimization_guide/core/delivery/optimization_guide_model_provider.h"
 #include "components/optimization_guide/core/inference/model_handler.h"
+#include "components/optimization_guide/proto/autofill_field_classification_model_metadata.pb.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "third_party/protobuf/src/google/protobuf/repeated_ptr_field.h"
 
 namespace autofill {

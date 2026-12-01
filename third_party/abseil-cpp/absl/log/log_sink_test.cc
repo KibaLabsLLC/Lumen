@@ -15,6 +15,8 @@
 
 #include "absl/log/log_sink.h"
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "absl/base/attributes.h"
 #include "absl/base/log_severity.h"
 #include "absl/log/internal/test_actions.h"

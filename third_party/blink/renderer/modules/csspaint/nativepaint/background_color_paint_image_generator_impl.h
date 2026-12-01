@@ -8,6 +8,7 @@
 #include "third_party/blink/renderer/core/css/background_color_paint_image_generator.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "ui/gfx/geometry/size_f.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

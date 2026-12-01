@@ -12,6 +12,7 @@
 
 #include "base/values.h"
 #include "extensions/common/event_filter.h"
+#include "extensions/common/mojom/event_dispatcher.mojom-forward.h"
 
 namespace extensions {
 class EventFilter;

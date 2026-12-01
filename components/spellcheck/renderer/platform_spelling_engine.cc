@@ -4,6 +4,7 @@
 
 #include "components/spellcheck/renderer/platform_spelling_engine.h"
 
+#include "components/spellcheck/spellcheck_buildflags.h"
 #include "content/public/renderer/render_thread.h"
 #include "services/service_manager/public/cpp/local_interface_provider.h"
 

@@ -6,6 +6,7 @@
 #define REMOTING_PROTOCOL_VIDEO_STREAM_H_
 
 #include "remoting/protocol/input_event_timestamps.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting::protocol {
 

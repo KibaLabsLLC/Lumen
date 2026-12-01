@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 namespace net {
 

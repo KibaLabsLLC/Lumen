@@ -32,6 +32,7 @@
 #include "net/url_request/url_request_interceptor.h"
 #include "net/url_request/url_request_job.h"
 #include "services/cert_verifier/cert_net_url_loader/cert_net_fetcher_test.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "services/network/url_loader.h"
 #include "testing/gmock/include/gmock/gmock.h"

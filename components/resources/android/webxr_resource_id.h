@@ -12,6 +12,7 @@
 // NOLINT(build/header_guard)
 // no-include-guard-because-multiply-included
 
+#include "device/vr/buildflags/buildflags.h"
 
 // LINK_RESOURCE_ID is used for IDs that come from a .grd file.
 #ifndef LINK_RESOURCE_ID

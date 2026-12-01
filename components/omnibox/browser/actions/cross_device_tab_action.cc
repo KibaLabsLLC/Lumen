@@ -7,10 +7,13 @@
 #include "base/time/time.h"
 #include "components/omnibox/browser/actions/omnibox_action.h"
 #include "components/omnibox/browser/actions/omnibox_action_concepts.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/ui_base_features.h"
 #include "url/gurl.h"
 
 #if defined(SUPPORT_PEDALS_VECTOR_ICONS)
+#include "components/omnibox/browser/vector_icons.h"  // nogncheck
+#include "components/vector_icons/vector_icons.h"     // nogncheck
 #endif  // defined(SUPPORT_PEDALS_VECTOR_ICONS)
 
 #if BUILDFLAG(IS_ANDROID)

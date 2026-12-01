@@ -25,7 +25,9 @@
 
 #include "base/types/optional_util.h"
 #include "third_party/blink/renderer/platform/graphics/filters/filter.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
+#include "third_party/skia/include/core/SkColorFilter.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace blink {

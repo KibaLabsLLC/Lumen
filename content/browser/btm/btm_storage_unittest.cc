@@ -20,6 +20,7 @@
 #include "content/browser/btm/btm_utils.h"
 #include "content/public/browser/browsing_data_filter_builder.h"
 #include "content/public/common/content_features.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

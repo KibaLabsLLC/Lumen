@@ -8,6 +8,7 @@
 
 #include "third_party/blink/renderer/core/events/input_event.h"
 #include "third_party/blink/renderer/platform/wtf/hash_functions.h"
+#include "ui/accessibility/ax_enums.mojom-blink.h"
 
 namespace blink {
 

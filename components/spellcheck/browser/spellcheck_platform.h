@@ -14,6 +14,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "components/spellcheck/browser/spellcheck_host_metrics.h"

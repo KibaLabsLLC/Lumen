@@ -19,6 +19,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/socket/socket.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
+#include "third_party/blink/public/mojom/loader/local_resource_loader_config.mojom.h"
 #include "url/origin.h"
 
 namespace content {

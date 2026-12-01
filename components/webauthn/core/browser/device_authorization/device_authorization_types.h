@@ -9,6 +9,8 @@
 #include <variant>
 
 #include "base/functional/callback.h"
+#include "components/webauthn/core/browser/device_authorization/proto/device_authorization_key.pb.h"
+#include "components/webauthn/core/browser/device_authorization/proto/device_authorization_local_storage.pb.h"
 
 namespace webauthn {
 

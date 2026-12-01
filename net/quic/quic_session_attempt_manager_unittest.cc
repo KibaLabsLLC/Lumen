@@ -37,6 +37,7 @@
 #include "net/socket/socket_test_util.h"
 #include "net/spdy/multiplexed_session_creation_initiator.h"
 #include "net/test/gtest_util.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/scheme_host_port.h"
 #include "url/url_constants.h"

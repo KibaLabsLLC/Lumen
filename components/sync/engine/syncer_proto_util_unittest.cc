@@ -13,6 +13,8 @@
 #include "components/signin/public/identity_manager/access_token_info.h"
 #include "components/sync/base/features.h"
 #include "components/sync/engine/cycle/sync_cycle_context.h"
+#include "components/sync/protocol/sync.pb.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "components/sync/test/data_type_test_util.h"
 #include "components/sync/test/fake_connection_manager.h"
 #include "components/sync/test/fake_sync_scheduler.h"

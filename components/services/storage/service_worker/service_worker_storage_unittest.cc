@@ -24,6 +24,7 @@
 #include "net/base/hash_value.h"
 #include "net/base/net_errors.h"
 #include "net/disk_cache/disk_cache.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace storage::service_worker_storage_unittest {

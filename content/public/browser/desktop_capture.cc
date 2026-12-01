@@ -16,6 +16,7 @@
 #include "content/browser/renderer_host/media/video_capture_manager.h"
 #include "content/common/features.h"
 #include "content/public/common/content_features.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "content/browser/media/capture/desktop_capturer_ash.h"

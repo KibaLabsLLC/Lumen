@@ -13,7 +13,9 @@
 #include "base/unguessable_token.h"
 #include "components/contextual_search/contextual_search_context_controller.h"
 #include "components/lens/contextual_input.h"
+#include "components/lens/proto/server/lens_overlay_response.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/lens_server_proto/aim_communication.pb.h"
 
 namespace contextual_search {
 

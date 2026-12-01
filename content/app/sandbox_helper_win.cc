@@ -5,6 +5,7 @@
 #include "content/public/app/sandbox_helper_win.h"
 
 #include "base/command_line.h"
+#include "sandbox/policy/mojom/sandbox.mojom-shared.h"
 #include "sandbox/policy/sandbox_type.h"
 #include "sandbox/policy/switches.h"
 #include "sandbox/win/src/sandbox.h"

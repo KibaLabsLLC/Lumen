@@ -5,6 +5,7 @@
 #ifndef SERVICES_AUDIO_TEST_MOCK_STREAM_FACTORY_H_
 #define SERVICES_AUDIO_TEST_MOCK_STREAM_FACTORY_H_
 
+#include "media/mojo/mojom/audio_output_stream.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "services/audio/public/cpp/fake_stream_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"

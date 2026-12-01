@@ -12,6 +12,7 @@
 #include "base/debug/dump_without_crashing.h"
 #include "base/notreached.h"
 #include "components/device_event_log/device_event_log.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

@@ -11,6 +11,8 @@
 #include "remoting/base/protobuf_http_request.h"
 #include "remoting/base/protobuf_http_request_config.h"
 #include "remoting/base/service_urls.h"
+#include "remoting/proto/remoting/v1/directory_messages.pb.h"
+#include "remoting/proto/remoting/v1/remote_support_host_messages.pb.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace {

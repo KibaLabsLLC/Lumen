@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "components/personal_context/proto/context_memory_service.pb.h"
 
 namespace personal_context {
 

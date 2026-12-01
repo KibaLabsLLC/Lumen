@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/values.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

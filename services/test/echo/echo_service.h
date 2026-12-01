@@ -12,6 +12,7 @@
 #include "components/os_crypt/async/common/encryptor.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/test/echo/public/mojom/echo.mojom.h"
 
 namespace echo {
 

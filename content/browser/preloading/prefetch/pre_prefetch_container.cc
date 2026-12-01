@@ -12,6 +12,8 @@
 #include "content/browser/preloading/prefetch/prefetch_resource_request_utils.h"
 #include "content/public/browser/frame_accept_header.h"
 #include "content/public/common/content_features.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/navigation/preloading_headers.h"
 #include "url/gurl.h"

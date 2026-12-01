@@ -7,6 +7,7 @@
 
 #include <variant>
 
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-blink.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/loader/web_bundle/script_web_bundle_error.h"
 #include "third_party/blink/renderer/core/loader/web_bundle/script_web_bundle_rule.h"

@@ -10,6 +10,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "content/public/common/content_switches.h"
 #include "media/base/demuxer.h"
 #include "media/base/renderer_factory.h"
@@ -18,6 +19,7 @@
 #include "third_party/blink/public/platform/web_prescient_networking.h"
 #include "url/gurl.h"
 #include "url/origin.h"
+#include "v8/include/v8-initialization.h"
 
 namespace content {
 

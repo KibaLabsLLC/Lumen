@@ -13,6 +13,10 @@
 #include "base/test/task_environment.h"
 #include "components/webrtc/thread_wrapper.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/candidate.h"
+#include "third_party/webrtc/p2p/base/connection.h"
+#include "third_party/webrtc/p2p/base/port_allocator.h"
+#include "third_party/webrtc/rtc_base/net_test_helpers.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_connection.h"
 
 namespace {

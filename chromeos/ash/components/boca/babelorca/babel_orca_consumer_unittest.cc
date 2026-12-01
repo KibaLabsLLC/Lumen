@@ -32,6 +32,7 @@
 #include "chromeos/ash/components/boca/babelorca/tachyon_streaming_client.h"
 #include "chromeos/ash/components/boca/babelorca/testing_utils.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"
+#include "chromeos/ash/services/boca/babelorca/mojom/tachyon_parsing_service.mojom.h"
 #include "components/live_caption/caption_bubble_context.h"
 #include "components/live_caption/pref_names.h"
 #include "components/prefs/pref_registry_simple.h"

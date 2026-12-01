@@ -26,6 +26,7 @@
 #include "content/public/common/content_switches.h"
 #include "content/public/common/result_codes.h"
 #include "sandbox/policy/switches.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace content {
 

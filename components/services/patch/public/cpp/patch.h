@@ -6,6 +6,7 @@
 #define COMPONENTS_SERVICES_PATCH_PUBLIC_CPP_PATCH_H_
 
 #include "base/functional/callback_forward.h"
+#include "components/services/patch/public/mojom/file_patcher.mojom.h"
 #include "components/zucchini/zucchini.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 

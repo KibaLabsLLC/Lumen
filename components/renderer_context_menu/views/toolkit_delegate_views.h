@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/renderer_context_menu/render_view_context_menu_base.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace gfx {
 class Point;

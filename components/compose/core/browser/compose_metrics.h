@@ -6,6 +6,7 @@
 #define COMPONENTS_COMPOSE_CORE_BROWSER_COMPOSE_METRICS_H_
 
 #include "base/time/time.h"
+#include "components/compose/core/browser/compose_enums.mojom.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 
 namespace base {

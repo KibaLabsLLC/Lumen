@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ENTERPRISE_CONNECTORS_CORE_CLOUD_CONTENT_SCANNING_UPLOAD_REQUEST_TEST_SERVER_H_
 #define COMPONENTS_ENTERPRISE_CONNECTORS_CORE_CLOUD_CONTENT_SCANNING_UPLOAD_REQUEST_TEST_SERVER_H_
 
+#include "components/enterprise/common/proto/connectors.pb.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 
 class GURL;

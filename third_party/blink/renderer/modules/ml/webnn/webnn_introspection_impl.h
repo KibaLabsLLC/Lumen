@@ -11,6 +11,8 @@
 #include "base/sequence_checker.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/webnn/public/cpp/webnn_buildflags.h"
+#include "third_party/blink/public/mojom/webnn/webnn_introspection.mojom-blink.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 
 namespace blink {

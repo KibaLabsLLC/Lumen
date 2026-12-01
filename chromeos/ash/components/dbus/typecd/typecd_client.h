@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "third_party/cros_system_api/dbus/typecd/dbus-constants.h"
 
 namespace dbus {
 class Bus;

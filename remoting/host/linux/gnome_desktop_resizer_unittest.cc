@@ -20,8 +20,11 @@
 #include "remoting/host/linux/fake_capture_stream.h"
 #include "remoting/host/linux/gnome_display_config.h"
 #include "remoting/host/linux/test_util.h"
+#include "remoting/proto/control.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

@@ -6,6 +6,7 @@
 #include "components/page_load_metrics/browser/observers/ad_metrics/frame_data_utils.h"
 
 #include "base/byte_size.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "mojo/public/cpp/bindings/struct_ptr.h"
 #include "net/base/mime_util.h"
 #include "third_party/blink/public/common/mime_util/mime_util.h"

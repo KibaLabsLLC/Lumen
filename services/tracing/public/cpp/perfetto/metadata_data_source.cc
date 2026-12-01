@@ -16,6 +16,11 @@
 #include "base/tracing/trace_time.h"
 #include "components/variations/active_field_trials.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
+#include "third_party/perfetto/protos/perfetto/common/data_source_descriptor.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/chrome_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/extension_descriptor.pbzero.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/apk_info.h"

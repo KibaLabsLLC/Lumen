@@ -5,6 +5,7 @@
 #include "components/fullscreen_control/color_mixer.h"
 
 #include "components/color/color_id.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_mixer.h"
 #include "ui/color/color_provider.h"
 #include "ui/color/color_recipe.h"

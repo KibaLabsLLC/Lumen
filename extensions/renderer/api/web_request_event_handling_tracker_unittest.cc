@@ -14,6 +14,7 @@
 #include "extensions/common/api/web_request/web_request_constants.h"
 #include "extensions/common/extension_builder.h"
 #include "extensions/common/extension_features.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/renderer/native_extension_bindings_system_test_base.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

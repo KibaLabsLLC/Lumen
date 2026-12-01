@@ -16,6 +16,8 @@
 #include "base/types/expected.h"
 #include "components/metrics/structured/lib/event_buffer.h"  // EventBuffer and FlushError
 #include "components/metrics/structured/lib/resource_info.h"
+#include "components/metrics/structured/proto/event_storage.pb.h"
+#include "third_party/metrics_proto/structured_data.pb.h"
 
 namespace base {
 class FilePath;

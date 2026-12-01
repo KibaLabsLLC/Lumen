@@ -10,6 +10,8 @@
 #include <string_view>
 
 #include "base/time/time.h"
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
+#include "services/network/trust_tokens/proto/public.pb.h"
 #include "url/origin.h"
 
 namespace network {

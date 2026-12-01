@@ -34,6 +34,10 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "sandbox/policy/switches.h"
 #include "services/webnn/public/cpp/context_properties.h"
+#include "services/webnn/public/mojom/webnn_compiler_context.mojom.h"
+#include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_model_loader.mojom.h"
 #include "services/webnn/webnn_switches.h"
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
 

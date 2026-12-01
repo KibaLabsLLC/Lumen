@@ -7,6 +7,7 @@
 #include <stddef.h>
 
 #include "base/strings/utf_string_conversions.h"
+#include "components/sync/protocol/session_specifics.pb.h"
 #include "components/sync_device_info/device_info_proto_enum_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

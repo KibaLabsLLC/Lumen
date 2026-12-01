@@ -15,6 +15,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "device/gamepad/gamepad_data_fetcher.h"
 #include "device/gamepad/public/cpp/gamepad.h"
+#include "device/gamepad/public/mojom/gamepad.mojom-forward.h"
 
 namespace base {
 class SequencedTaskRunner;

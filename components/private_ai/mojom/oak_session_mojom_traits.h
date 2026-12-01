@@ -9,6 +9,7 @@
 
 #include "components/private_ai/crypto/constants.h"
 #include "components/private_ai/crypto/handshake_message.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

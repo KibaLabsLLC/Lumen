@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_UI_CONTROLLERS_BOOKMARK_BAR_BOOKMARK_BAR_UI_CONTROLLER_H_
 #define COMPONENTS_BROWSER_APIS_UI_CONTROLLERS_BOOKMARK_BAR_BOOKMARK_BAR_UI_CONTROLLER_H_
 
+#include "components/browser_apis/ui_controllers/bookmark_bar/bookmark_bar_api.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace bookmark_bar_api {

@@ -9,6 +9,7 @@
 
 #include "base/strings/string_util.h"
 #include "components/sync/base/user_selectable_type.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

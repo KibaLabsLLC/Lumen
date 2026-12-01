@@ -12,6 +12,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "components/enterprise/data_controls/core/browser/features.h"
 #include "components/url_matcher/url_util.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace data_controls {
 

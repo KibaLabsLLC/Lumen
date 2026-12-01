@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "components/payments/mojom/payment_request_data.mojom.h"
 #include "url/gurl.h"
 
 namespace autofill {

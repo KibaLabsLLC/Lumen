@@ -6,6 +6,8 @@
 #define COMPONENTS_PAINT_PREVIEW_COMMON_SUBSET_FONT_H_
 
 #include "components/paint_preview/common/glyph_usage.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkTypeface;
 

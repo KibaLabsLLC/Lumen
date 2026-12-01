@@ -6,6 +6,7 @@
 
 #include "base/strings/stringprintf.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/video_codecs/sdp_video_format.h"
 
 namespace remoting::protocol {
 

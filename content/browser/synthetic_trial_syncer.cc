@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "components/variations/synthetic_trial_registry.h"
+#include "content/common/synthetic_trial_configuration.mojom.h"
 #include "content/public/browser/browser_child_process_host_iterator.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/child_process_data.h"

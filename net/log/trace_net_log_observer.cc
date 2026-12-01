@@ -18,6 +18,7 @@
 #include "base/values.h"
 #include "net/log/net_log_entry.h"
 #include "net/log/net_log_event_type.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event.h"
 
 namespace net {
 

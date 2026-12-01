@@ -21,6 +21,7 @@
 #include "components/bookmarks/browser/bookmark_utils.h"
 #include "components/bookmarks/browser/scoped_group_bookmark_actions.h"
 #include "components/bookmarks/common/bookmark_metrics.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/undo/undo_operation.h"
 
 namespace {

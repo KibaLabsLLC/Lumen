@@ -4,6 +4,7 @@
 
 #include "extensions/browser/api/core_extensions_browser_api_provider.h"
 
+#include "extensions/browser/api/generated_api_registration.h"
 
 namespace extensions {
 

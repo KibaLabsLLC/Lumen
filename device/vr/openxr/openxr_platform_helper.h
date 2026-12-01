@@ -12,7 +12,9 @@
 #include "base/functional/callback.h"
 #include "build/build_config.h"
 #include "device/vr/openxr/openxr_extension_helper.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom-forward.h"
 #include "device/vr/vr_export.h"
+#include "ipc/constants.mojom-forward.h"
 #include "mojo/public/cpp/system/message_pipe.h"
 #include "services/network/public/cpp/renderer_process_id.h"
 

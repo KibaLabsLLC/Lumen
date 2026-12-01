@@ -14,6 +14,8 @@
 #include "base/files/file_path.h"
 #include "base/scoped_native_library.h"
 #include "build/build_config.h"
+#include "services/screen_ai/proto/chrome_screen_ai.pb.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace screen_ai {
 

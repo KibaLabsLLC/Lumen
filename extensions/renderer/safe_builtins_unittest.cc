@@ -6,6 +6,12 @@
 
 #include "extensions/renderer/module_system_test.h"
 #include "extensions/renderer/script_context.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-local-handle.h"
+#include "v8/include/v8-object.h"
+#include "v8/include/v8-primitive.h"
+#include "v8/include/v8-script.h"
 
 namespace extensions {
 namespace {

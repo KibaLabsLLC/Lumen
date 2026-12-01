@@ -7,6 +7,7 @@
 
 #include "ash/style/typography.h"
 #include "base/containers/enum_set.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 
 namespace ash {
 

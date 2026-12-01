@@ -15,6 +15,7 @@
 #include "components/account_id/account_id_literal.h"
 #include "components/session_manager/test/user_session_test_environment.h"
 #include "google_apis/gaia/gaia_id.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 

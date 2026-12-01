@@ -31,6 +31,8 @@
 #include "components/url_formatter/url_formatter.h"
 #include "content/public/common/url_constants.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
+#include "third_party/omnibox_proto/types.pb.h"
 #include "ui/base/device_form_factor.h"
 #include "url/gurl.h"
 

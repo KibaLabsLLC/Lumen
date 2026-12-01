@@ -8,6 +8,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "device/vr/public/mojom/layer_id.h"
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/public/platform/web_graphics_context_3d_provider.h"
 #include "third_party/blink/renderer/platform/context_lifecycle_notifier.h"
 #include "third_party/blink/renderer/platform/graphics/gpu/drawing_buffer.h"

@@ -11,6 +11,7 @@
 #include "components/messages/android/message_dispatcher_bridge.h"
 #include "components/prefs/pref_service.h"
 #include "components/resources/android/theme_resources.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace blocked_content {

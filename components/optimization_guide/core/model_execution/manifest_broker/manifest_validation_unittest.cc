@@ -27,6 +27,8 @@
 #include "components/optimization_guide/core/model_execution/test/request_builder.h"
 #include "components/optimization_guide/core/model_execution/test/response_holder.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
+#include "components/optimization_guide/proto/features/example_for_testing.pb.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
 #include "services/on_device_model/public/cpp/test_support/fake_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

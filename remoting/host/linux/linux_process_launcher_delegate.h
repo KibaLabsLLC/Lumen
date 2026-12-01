@@ -26,6 +26,7 @@
 #include "base/threading/sequence_bound.h"
 #include "ipc/ipc_channel_proxy.h"
 #include "ipc/ipc_listener.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/worker_process_launcher.h"
 
 namespace remoting {

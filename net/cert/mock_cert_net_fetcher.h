@@ -8,6 +8,7 @@
 #include "net/cert/cert_net_fetcher.h"
 
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace net {
 

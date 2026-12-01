@@ -6,6 +6,7 @@
 #define UI_BASE_IME_CONSTANTS_H_
 
 #include "base/component_export.h"
+#include "stddef.h"
 
 namespace ui {
 

@@ -8,6 +8,7 @@
 
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/test/gtest_util.h"
+#include "build/blink_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

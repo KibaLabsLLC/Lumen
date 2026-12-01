@@ -19,6 +19,7 @@
 #include "base/auto_reset.h"
 #include "content/browser/haptics/haptics_waveforms_statics3_win.h"
 #include "content/public/test/browser_task_environment.h"
+#include "services/device/public/mojom/haptics.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

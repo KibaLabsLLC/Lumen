@@ -11,6 +11,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "content/browser/network_sandbox_grant_result.h"
 #include "services/network/public/cpp/transferable_directory.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace content {
 

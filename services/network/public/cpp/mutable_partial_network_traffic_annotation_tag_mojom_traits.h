@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/mutable_partial_network_traffic_annotation_tag.mojom-shared.h"
 
 namespace mojo {
 

@@ -18,6 +18,8 @@
 #include <vector>
 
 #include "base/i18n/language_tag.h"
+#include "third_party/icu/source/common/unicode/ubidi.h"
+#include "third_party/icu/source/common/unicode/uscript.h"
 #include "ui/gfx/render_text.h"
 
 namespace gfx {

@@ -42,6 +42,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_timeouts.h"
 #include "gpu/command_buffer/common/mailbox.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/service/gpu_channel.h"
 #include "gpu/ipc/service/gpu_channel_manager.h"
 #include "gpu/ipc/service/gpu_channel_test_common.h"
@@ -50,7 +51,9 @@
 #include "mojo/public/cpp/test_support/validation_errors_test_util.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
+#include "gpu/ipc/service/shared_image_stub_mojolpm_fuzzer.pb.h"
 
 namespace {
 

@@ -7,6 +7,7 @@
 
 #include "base/test/task_environment.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/event_router.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

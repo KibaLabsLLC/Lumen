@@ -9,6 +9,10 @@
 #include <vector>
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/device/public/mojom/geolocation.mojom.h"
+#include "services/device/public/mojom/geolocation_client_id.mojom.h"
+#include "services/device/public/mojom/geolocation_context.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 #include "url/origin.h"
 
 namespace device {

@@ -6,6 +6,7 @@
 
 #include "ash/test/ash_test_base.h"
 #include "ash/webui/demo_mode_app_ui/demo_mode_app_delegate.h"
+#include "ash/webui/demo_mode_app_ui/mojom/demo_mode_app_untrusted_ui.mojom.h"
 #include "ash/wm/container_finder.h"
 #include "base/test/run_until.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

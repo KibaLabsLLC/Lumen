@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "components/safe_browsing/core/browser/db/v5_rice.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace safe_browsing {

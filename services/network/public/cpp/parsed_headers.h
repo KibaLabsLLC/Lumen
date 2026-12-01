@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/memory/scoped_refptr.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 
 class GURL;
 namespace net {

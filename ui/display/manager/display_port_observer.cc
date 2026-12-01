@@ -14,6 +14,7 @@
 #include "base/strings/string_util.h"
 #include "base/task/thread_pool.h"
 #include "base/threading/scoped_blocking_call.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "ui/display/types/display_snapshot.h"
 
 namespace display {

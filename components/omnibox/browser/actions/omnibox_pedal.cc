@@ -13,10 +13,13 @@
 #include "base/trace_event/memory_usage_estimator.h"
 #include "build/build_config.h"
 #include "components/omnibox/browser/omnibox_client.h"
+#include "components/omnibox/resources/grit/omnibox_pedal_synonyms.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/ui_base_features.h"
 
 #if defined(SUPPORT_PEDALS_VECTOR_ICONS)
+#include "components/omnibox/browser/vector_icons.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_ANDROID)

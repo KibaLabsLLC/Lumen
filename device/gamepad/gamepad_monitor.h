@@ -8,6 +8,7 @@
 #include "base/compiler_specific.h"
 #include "device/gamepad/gamepad_consumer.h"
 #include "device/gamepad/gamepad_export.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

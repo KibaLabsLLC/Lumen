@@ -8,8 +8,10 @@
 
 #include "build/build_config.h"
 #include "mojo/public/cpp/base/string16_mojom_traits.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/page_setup.h"
 #include "printing/print_settings.h"
+#include "ui/gfx/geometry/mojom/geometry.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/geometry/size.h"
 
@@ -18,6 +20,7 @@
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "mojo/public/mojom/base/values.mojom.h"
 #endif
 
 namespace mojo {

@@ -18,6 +18,9 @@
 #include "device/vr/openxr/openxr_hand_tracker.h"
 #include "device/vr/openxr/openxr_interaction_profiles.h"
 #include "device/vr/openxr/openxr_path_helper.h"
+#include "device/vr/public/mojom/openxr_interaction_profile_type.mojom.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace device {

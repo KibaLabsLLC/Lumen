@@ -23,6 +23,7 @@
 #include "media/base/video_color_space.h"
 #include "media/base/video_decoder_config.h"
 #include "media/base/video_types.h"
+#include "media/cdm/api/content_decryption_module.h"
 
 namespace media {
 

@@ -15,6 +15,7 @@
 #include "content/browser/renderer_host/render_frame_host_delegate.h"
 #include "content/public/browser/navigation_handle.h"
 #include "services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.h"
+#include "services/network/public/mojom/supports_loading_mode.mojom.h"
 #include "url/origin.h"
 
 namespace content {

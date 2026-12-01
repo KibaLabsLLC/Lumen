@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/metrics/single_sample_metrics.h"
+#include "components/metrics/public/mojom/single_sample_metrics.mojom.h"
 #include "components/metrics/single_sample_metrics.h"
 
 namespace metrics {

@@ -14,6 +14,8 @@
 #include "third_party/blink/renderer/platform/heap/cross_thread_persistent.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "third_party/webrtc/api/environment/environment.h"
+#include "third_party/webrtc/api/packet_socket_factory.h"
 
 namespace blink {
 

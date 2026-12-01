@@ -12,6 +12,7 @@
 #include "content/browser/gpu/gpu_process_host.h"
 #include "content/public/browser/gpu_data_manager.h"
 #include "content/public/browser/peak_gpu_memory_tracker_factory.h"
+#include "services/viz/privileged/mojom/gl/gpu_service.mojom.h"
 
 namespace content {
 

@@ -30,6 +30,7 @@
 #include "content/public/browser/render_widget_host_view.h"
 #include "content/public/browser/web_contents.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "pdf/mojom/pdf.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 #include "url/origin.h"
 

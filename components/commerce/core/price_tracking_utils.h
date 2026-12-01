@@ -15,6 +15,7 @@
 #include "components/bookmarks/browser/base_bookmark_model_observer.h"
 #include "components/bookmarks/browser/bookmark_model.h"
 #include "components/commerce/core/commerce_types.h"
+#include "components/power_bookmarks/core/proto/power_bookmark_meta.pb.h"
 
 class PrefService;
 

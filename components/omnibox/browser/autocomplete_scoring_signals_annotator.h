@@ -8,6 +8,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_match_type.h"
 #include "components/omnibox/browser/omnibox_field_trial.h"
+#include "third_party/metrics_proto/omnibox_scoring_signals.pb.h"
 
 class AutocompleteInput;
 class AutocompleteResult;

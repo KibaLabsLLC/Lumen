@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_TESTING_FILE_BACKED_BLOB_FACTORY_TEST_HELPER_H_
 
 #include "mojo/public/cpp/bindings/associated_receiver.h"
+#include "third_party/blink/public/mojom/blob/file_backed_blob_factory.mojom-blink.h"
 #include "third_party/blink/renderer/platform/blob/testing/fake_file_backed_blob_factory.h"
 #include "third_party/blink/renderer/platform/heap/persistent.h"
 

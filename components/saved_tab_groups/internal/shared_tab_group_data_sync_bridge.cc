@@ -26,6 +26,7 @@
 #include "components/prefs/pref_service.h"
 #include "components/saved_tab_groups/internal/stats.h"
 #include "components/saved_tab_groups/internal/sync_bridge_tab_group_model_wrapper.h"
+#include "components/saved_tab_groups/proto/shared_tab_group_data.pb.h"
 #include "components/saved_tab_groups/public/pref_names.h"
 #include "components/saved_tab_groups/public/saved_tab_group.h"
 #include "components/saved_tab_groups/public/saved_tab_group_tab.h"
@@ -44,6 +45,9 @@
 #include "components/sync/model/mutable_data_batch.h"
 #include "components/sync/protocol/collaboration_metadata.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
+#include "components/sync/protocol/shared_tab_group_data_specifics.pb.h"
+#include "components/sync/protocol/unique_position.pb.h"
 
 namespace tab_groups {
 

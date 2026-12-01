@@ -6,6 +6,7 @@
 #define UI_ACCESSIBILITY_MOJOM_AX_UPDATES_AND_EVENTS_MOJOM_TRAITS_H_
 
 #include "ui/accessibility/ax_updates_and_events.h"
+#include "ui/accessibility/mojom/ax_updates_and_events.mojom-shared.h"
 
 namespace mojo {
 

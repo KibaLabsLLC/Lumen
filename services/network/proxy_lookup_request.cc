@@ -15,6 +15,7 @@
 #include "net/proxy_resolution/proxy_resolution_request.h"
 #include "net/url_request/url_request_context.h"
 #include "services/network/network_context.h"
+#include "services/proxy_resolver/public/mojom/proxy_resolver.mojom.h"
 #include "url/gurl.h"
 
 namespace network {

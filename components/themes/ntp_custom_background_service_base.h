@@ -18,6 +18,7 @@
 #include "components/themes/ntp_background_data.h"
 #include "components/themes/ntp_background_service_observer.h"
 #include "components/themes/ntp_custom_background_service_observer.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/gurl.h"
 
 class PrefService;

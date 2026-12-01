@@ -14,6 +14,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "google_apis/credentials_mode.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace network {

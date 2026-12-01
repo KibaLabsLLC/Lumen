@@ -14,6 +14,7 @@
 #include "net/base/net_errors.h"
 #include "net/http/http_response_headers.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/federated_compute/src/fcp/client/http/in_memory_request_response.h"
 
 namespace private_insights {
 

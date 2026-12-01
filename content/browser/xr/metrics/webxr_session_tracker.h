@@ -10,6 +10,7 @@
 #include "content/browser/xr/metrics/session_tracker.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace content {
 

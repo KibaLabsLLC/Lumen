@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_PUBLIC_CPP_GEOLOCATION_GEOPOSITION_H_
 
 #include "base/component_export.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

@@ -11,6 +11,7 @@
 #include <string_view>
 #include <vector>
 
+#include "components/url_pattern_index/proto/rules.pb.h"
 
 namespace subresource_filter {
 namespace testing {

@@ -11,6 +11,7 @@
 #include <string>
 #include <utility>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
@@ -24,6 +25,7 @@
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/examples/examples_color_id.h"
+#include "ui/views/examples/grit/views_examples_resources.h"
 #include "ui/views/layout/table_layout.h"
 #include "ui/views/view.h"
 

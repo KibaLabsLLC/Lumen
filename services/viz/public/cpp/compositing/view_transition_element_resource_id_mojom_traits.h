@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_VIEW_TRANSITION_ELEMENT_RESOURCE_ID_MOJOM_TRAITS_H_
 
 #include "components/viz/common/view_transition_element_resource_id.h"
+#include "services/viz/public/mojom/compositing/view_transition_element_resource_id.mojom-shared.h"
 #include "third_party/blink/public/common/tokens/tokens_mojom_traits.h"
 
 namespace mojo {

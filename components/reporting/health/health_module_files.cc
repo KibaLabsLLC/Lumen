@@ -21,6 +21,7 @@
 #include "base/types/expected.h"
 #include "base/types/expected_macros.h"
 #include "components/reporting/util/reporting_errors.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace reporting {
 

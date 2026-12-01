@@ -11,6 +11,7 @@
 #include <string>
 #include <string_view>
 
+#include "components/autofill/core/browser/proto/server.pb.h"
 #include "components/autofill/core/common/signatures.h"
 
 class PrefService;

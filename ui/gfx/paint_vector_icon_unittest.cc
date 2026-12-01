@@ -12,6 +12,8 @@
 #include "base/i18n/test/scoped_rtl_for_testing.h"
 #include "cc/paint/paint_record.h"
 #include "cc/paint/paint_recorder.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/vector_icon_types.h"
 

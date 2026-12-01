@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace dbus {

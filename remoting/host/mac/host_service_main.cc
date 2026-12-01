@@ -35,6 +35,7 @@
 #include "remoting/host/base/host_exit_codes.h"
 #include "remoting/host/base/switches.h"
 #include "remoting/host/mac/constants_mac.h"
+#include "remoting/host/version.h"
 
 namespace remoting {
 namespace {

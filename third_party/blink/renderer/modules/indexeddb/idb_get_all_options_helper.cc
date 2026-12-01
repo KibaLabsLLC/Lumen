@@ -6,6 +6,8 @@
 
 #include <limits>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_idb_get_all_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_idb_key_range.h"
 #include "third_party/blink/renderer/modules/indexeddb/idb_cursor.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"

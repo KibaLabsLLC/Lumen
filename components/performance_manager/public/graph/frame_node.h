@@ -15,6 +15,7 @@
 #include "base/types/strong_alias.h"
 #include "components/performance_manager/public/graph/node.h"
 #include "components/performance_manager/public/graph/node_set_view.h"
+#include "components/performance_manager/public/mojom/lifecycle.mojom.h"
 #include "components/performance_manager/public/priority/priority.h"
 #include "components/performance_manager/public/resource_attribution/frame_context.h"
 #include "components/performance_manager/public/viewport_intersection.h"

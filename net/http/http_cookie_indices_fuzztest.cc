@@ -4,6 +4,7 @@
 
 #include "net/http/http_cookie_indices.h"
 #include "net/http/http_response_headers.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace net {
 namespace {

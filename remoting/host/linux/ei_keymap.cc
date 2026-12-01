@@ -14,6 +14,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/utf_string_conversion_utils.h"
 #include "remoting/host/linux/keyboard_layout_monitor_utils.h"
+#include "remoting/proto/control.pb.h"
 #include "ui/events/keycodes/dom/keycode_converter.h"
 
 namespace remoting {

@@ -8,6 +8,7 @@
 #include "components/viz/common/quads/offset_tag.h"
 #include "mojo/public/cpp/base/token_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/surface_range_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/offset_tag.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
 namespace mojo {

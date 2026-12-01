@@ -30,6 +30,7 @@
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"
 #include "components/optimization_guide/core/hints/push_notification_manager.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 
 class OptimizationGuideLogger;
 class OptimizationGuideNavigationData;

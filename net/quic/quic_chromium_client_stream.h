@@ -29,6 +29,8 @@
 #include "net/http/http_stream.h"
 #include "net/log/net_log_with_source.h"
 #include "net/quic/quic_chromium_client_stream_base.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_server_id.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 
 namespace net {

@@ -9,6 +9,8 @@
 
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/data_decoder/public/cpp/service_provider.h"
+#include "services/data_decoder/public/mojom/data_decoder_service.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class SkBitmap;
 

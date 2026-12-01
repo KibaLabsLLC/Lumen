@@ -10,6 +10,7 @@
 
 #include "base/time/time.h"
 #include "net/base/host_port_pair.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 #include "url/gurl.h"
 
 namespace net {

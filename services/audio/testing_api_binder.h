@@ -7,6 +7,8 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
+#include "services/audio/public/mojom/testing_api.mojom.h"
 
 namespace audio {
 

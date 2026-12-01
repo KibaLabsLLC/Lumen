@@ -15,9 +15,11 @@
 #include "base/test/test_future.h"
 #include "components/private_ai/common/private_ai_logger.h"
 #include "components/private_ai/features.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/status_code.h"
 #include "components/private_ai/testing/fake_connection.h"
 #include "components/private_ai/testing/fake_token_manager.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/proto/spend_token_data.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace private_ai {

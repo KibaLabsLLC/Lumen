@@ -12,6 +12,7 @@
 #include "base/test/bind.h"
 #include "base/test/mock_callback.h"
 #include "base/values.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
 #include "extensions/renderer/bindings/api_binding_test.h"
 #include "extensions/renderer/bindings/api_binding_test_util.h"
 #include "extensions/renderer/bindings/api_binding_util.h"
@@ -22,6 +23,8 @@
 #include "gin/public/context_holder.h"
 #include "gin/public/gin_embedders.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "v8/include/v8-object.h"
+#include "v8/include/v8-primitive.h"
 
 namespace extensions {
 

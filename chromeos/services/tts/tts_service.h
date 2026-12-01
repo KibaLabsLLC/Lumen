@@ -7,6 +7,7 @@
 
 #include "chromeos/services/tts/google_tts_stream.h"
 #include "chromeos/services/tts/playback_tts_stream.h"
+#include "chromeos/services/tts/public/mojom/tts_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace chromeos {

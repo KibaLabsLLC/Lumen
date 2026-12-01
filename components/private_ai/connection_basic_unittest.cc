@@ -15,6 +15,7 @@
 #include "base/test/test_future.h"
 #include "base/types/expected.h"
 #include "components/private_ai/private_ai_common.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/secure_channel.h"
 #include "components/private_ai/status_code.h"
 #include "components/private_ai/testing/fake_secure_channel.h"

@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/remoteplayback/availability_callback_wrapper.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_remote_playback_availability_callback.h"
 #include "third_party/blink/renderer/modules/remoteplayback/remote_playback.h"
 
 namespace blink {

@@ -14,6 +14,7 @@
 #include "dbus/mock_exported_object.h"
 #include "device/bluetooth/dbus/bluetooth_advertisement_monitor_service_provider_impl.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

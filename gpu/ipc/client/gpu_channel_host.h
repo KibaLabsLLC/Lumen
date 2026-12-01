@@ -27,11 +27,13 @@
 #include "gpu/ipc/client/gpu_channel_observer.h"
 #include "gpu/ipc/client/gpu_ipc_client_export.h"
 #include "gpu/ipc/client/shared_image_interface_proxy.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "ipc/ipc_listener.h"
 #include "mojo/public/cpp/base/shared_memory_version.h"
 #include "mojo/public/cpp/bindings/shared_associated_remote.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"
 #include "mojo/public/cpp/system/message_pipe.h"
+#include "services/viz/privileged/mojom/gl/gpu_client_type.mojom.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 
 namespace IPC {

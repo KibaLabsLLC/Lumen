@@ -47,7 +47,10 @@
 #include "content/public/common/page_visibility_state.h"
 #include "services/network/public/cpp/connection_allowlist.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/loader/request_context_frame_type.mojom.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

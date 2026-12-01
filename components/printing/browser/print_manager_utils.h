@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/printing/common/print.mojom-forward.h"
 
 namespace content {
 class WebContents;

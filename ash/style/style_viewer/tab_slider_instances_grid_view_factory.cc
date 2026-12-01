@@ -4,6 +4,7 @@
 
 #include "ash/style/style_viewer/system_ui_components_grid_view_factories.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/style/style_viewer/system_ui_components_grid_view.h"
 #include "ash/style/tab_slider.h"
 #include "ash/style/tab_slider_button.h"

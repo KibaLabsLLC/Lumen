@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/observer_list.h"
 #include "chromeos/dbus/dlp/dlp_client.h"
+#include "chromeos/dbus/dlp/dlp_service.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace chromeos {

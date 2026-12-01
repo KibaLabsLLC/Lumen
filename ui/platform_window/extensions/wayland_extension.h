@@ -6,6 +6,7 @@
 #define UI_PLATFORM_WINDOW_EXTENSIONS_WAYLAND_EXTENSION_H_
 
 #include "base/component_export.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
 #include "ui/platform_window/platform_window_delegate.h"
 
 namespace ui {

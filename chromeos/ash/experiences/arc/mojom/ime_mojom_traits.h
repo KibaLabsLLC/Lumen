@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_MOJOM_IME_MOJOM_TRAITS_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_MOJOM_IME_MOJOM_TRAITS_H_
 
+#include "chromeos/ash/experiences/arc/mojom/ime.mojom-shared.h"
 #include "ui/base/ime/text_input_type.h"
 #include "ui/events/event.h"
 

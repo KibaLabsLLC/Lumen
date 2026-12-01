@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/memory/raw_ptr.h"
+#include "content/browser/devtools/protocol/protocol.h"
 
 namespace content {
 

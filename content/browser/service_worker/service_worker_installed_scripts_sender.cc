@@ -16,6 +16,7 @@
 #include "content/browser/service_worker/service_worker_script_cache_map.h"
 #include "content/common/features.h"
 #include "net/base/hash_value.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace content {
 

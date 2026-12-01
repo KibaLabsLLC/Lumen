@@ -6,7 +6,9 @@
 #define COMPONENTS_SPELLCHECK_BROWSER_SPELL_CHECK_HOST_IMPL_H_
 
 #include "build/build_config.h"
+#include "components/spellcheck/common/spellcheck.mojom.h"
 #include "components/spellcheck/common/spelling_marker.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/spellcheck/browser/spellchecker_session_bridge_android.h"

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "third_party/skia/include/core/SkRect.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/geometry/rrect_f.h"
 #include "ui/gfx/geometry/skia_conversions.h"

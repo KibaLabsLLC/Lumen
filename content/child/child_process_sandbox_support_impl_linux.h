@@ -16,6 +16,7 @@
 #include "base/thread_annotations.h"
 #include "components/services/font/public/cpp/font_loader.h"
 #include "third_party/blink/public/platform/linux/web_sandbox_support.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/font_fallback_linux.h"
 
 namespace blink {

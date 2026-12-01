@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/services/cellular_setup/esim_mojo_utils.h"
 
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom.h"
 
 namespace ash::cellular_setup {
 

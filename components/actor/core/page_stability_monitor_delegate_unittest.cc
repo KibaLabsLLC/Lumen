@@ -15,6 +15,7 @@
 #include "base/test/task_environment.h"
 #include "components/actor/core/page_stability_metrics.h"
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom.h"
 #include "components/page_content_annotations/core/page_stability_event.h"
 #include "components/page_content_annotations/core/page_stability_state.h"
 #include "testing/gtest/include/gtest/gtest.h"

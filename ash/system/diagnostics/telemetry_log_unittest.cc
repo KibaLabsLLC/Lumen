@@ -5,6 +5,7 @@
 #include "ash/system/diagnostics/telemetry_log.h"
 
 #include "ash/system/diagnostics/log_test_helpers.h"
+#include "ash/webui/diagnostics_ui/mojom/system_data_provider.mojom.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "testing/gtest/include/gtest/gtest.h"

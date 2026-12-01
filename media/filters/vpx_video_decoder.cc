@@ -26,6 +26,11 @@
 #include "media/base/media_switches.h"
 #include "media/base/video_aspect_ratio.h"
 #include "media/filters/ffmpeg_video_decoder.h"
+#include "third_party/libvpx/source/libvpx/vpx/vp8dx.h"
+#include "third_party/libvpx/source/libvpx/vpx/vpx_decoder.h"
+#include "third_party/libvpx/source/libvpx/vpx/vpx_frame_buffer.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace media {
 

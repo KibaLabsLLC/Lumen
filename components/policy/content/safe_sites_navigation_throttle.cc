@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "components/captive_portal/content/captive_portal_tab_helper.h"
+#include "components/captive_portal/core/buildflags.h"
 #include "components/policy/content/safe_search_service.h"
 #include "components/policy/core/common/features.h"
 #include "components/url_matcher/url_util.h"

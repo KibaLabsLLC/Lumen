@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "net/proxy_resolution/proxy_resolver.h"
+#include "services/proxy_resolver/public/mojom/proxy_resolver.mojom.h"
 
 namespace proxy_resolver {
 

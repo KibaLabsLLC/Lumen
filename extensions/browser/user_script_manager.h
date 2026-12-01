@@ -20,6 +20,7 @@
 #include "extensions/browser/extension_user_script_loader.h"
 #include "extensions/browser/pref_types.h"
 #include "extensions/common/extension.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 #include "extensions/common/user_script.h"
 
 namespace content {

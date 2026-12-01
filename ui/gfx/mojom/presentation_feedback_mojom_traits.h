@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "ui/gfx/ca_layer_result.h"
+#include "ui/gfx/mojom/presentation_feedback.mojom-shared.h"
 #include "ui/gfx/presentation_feedback.h"
 
 #if BUILDFLAG(IS_APPLE)

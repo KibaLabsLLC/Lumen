@@ -8,6 +8,7 @@
 #include "content/public/test/browser_test_utils.h"
 #include "media/base/media_switches.h"
 #include "media/base/test_data_util.h"
+#include "media/media_buildflags.h"
 
 namespace content {
 

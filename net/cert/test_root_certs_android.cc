@@ -7,6 +7,7 @@
 #include "base/location.h"
 #include "net/android/network_library.h"
 #include "net/cert/x509_certificate.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
 
 namespace net {
 

@@ -15,6 +15,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/permission_result.h"
 #include "net/base/schemeful_site.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 #include "url/origin.h"
 
 namespace blink {

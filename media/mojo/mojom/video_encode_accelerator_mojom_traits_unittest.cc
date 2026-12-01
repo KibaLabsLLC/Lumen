@@ -6,6 +6,7 @@
 
 #include "media/base/video_bitrate_allocation.h"
 #include "media/base/video_types.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "media/mojo/mojom/video_encoder_info_mojom_traits.h"
 #include "media/video/video_encode_accelerator.h"
 #include "media/video/video_encoder_info.h"

@@ -8,6 +8,8 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace storage {
 

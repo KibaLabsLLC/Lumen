@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "cc/mojom/synced_scroll_offset.mojom.h"
 
 namespace mojo {
 

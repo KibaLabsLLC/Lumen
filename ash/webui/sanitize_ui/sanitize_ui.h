@@ -7,6 +7,7 @@
 
 #include "ash/constants/webui_url_constants.h"
 #include "ash/webui/common/chrome_os_webui_config.h"
+#include "ash/webui/sanitize_ui/mojom/sanitize_ui.mojom.h"
 #include "ash/webui/sanitize_ui/sanitize_ui_delegate.h"
 #include "ui/web_dialogs/web_dialog_ui.h"
 

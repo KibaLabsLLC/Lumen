@@ -13,6 +13,7 @@
 #include "components/device_signals/core/common/signals_constants.h"
 #include "components/enterprise/device_trust/core/attestation/attestation_switches.h"
 #include "components/enterprise/device_trust/core/attestation/attestation_utils.h"
+#include "components/enterprise/device_trust/core/attestation/proto/device_trust_attestation_ca.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

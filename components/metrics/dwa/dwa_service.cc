@@ -24,6 +24,7 @@
 #include "components/metrics/private_metrics/private_metrics_features.h"
 #include "components/prefs/pref_service.h"
 #include "components/version_info/version_info.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/crypto.h"
 
 namespace metrics::dwa {
 

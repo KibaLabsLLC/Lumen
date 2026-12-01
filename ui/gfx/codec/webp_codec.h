@@ -8,6 +8,10 @@
 #include <optional>
 #include <vector>
 
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkPixmap.h"
+#include "third_party/skia/include/encode/SkEncoder.h"
+#include "third_party/skia/include/encode/SkWebpEncoder.h"
 #include "ui/gfx/codec/codec_export.h"
 
 class SkBitmap;

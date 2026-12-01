@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 #include "media/mojo/mojom/speech_recognition_result.h"
 
 namespace mojo {

@@ -16,6 +16,7 @@
 #include "base/sequence_checker.h"
 #include "base/types/strong_alias.h"
 #include "chromeos/ash/components/dbus/chaps/chaps_client.h"
+#include "chromeos/ash/components/kcer/attributes.pb.h"
 
 namespace kcer {
 

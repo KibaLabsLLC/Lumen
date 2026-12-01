@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "google_apis/gcm/base/gcm_export.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 
 namespace base {
 class Clock;

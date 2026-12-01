@@ -10,6 +10,7 @@
 #include "net/base/network_isolation_partition.h"
 #include "services/network/public/cpp/cookie_manager_shared_mojom_traits.h"
 #include "services/network/public/cpp/crash_keys.h"
+#include "services/network/public/mojom/isolation_info.mojom-shared.h"
 
 namespace mojo {
 

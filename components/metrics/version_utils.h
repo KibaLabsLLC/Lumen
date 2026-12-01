@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace version_info {
 enum class Channel;

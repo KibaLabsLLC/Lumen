@@ -11,7 +11,10 @@
 
 #include "base/containers/lru_cache.h"
 #include "base/files/file_path.h"
+#include "components/services/font/public/mojom/font_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "pdf/buildflags.h"
+#include "third_party/skia/include/core/SkFontStyle.h"
 
 namespace font_service {
 

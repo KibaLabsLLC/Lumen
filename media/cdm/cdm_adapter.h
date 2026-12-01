@@ -31,6 +31,7 @@
 #include "media/base/decryptor.h"
 #include "media/base/media_export.h"
 #include "media/base/video_aspect_ratio.h"
+#include "media/cdm/api/content_decryption_module.h"
 #include "media/cdm/cdm_auxiliary_helper.h"
 #include "ui/gfx/geometry/size.h"
 

@@ -15,6 +15,7 @@
 #include "content/browser/renderer_host/render_widget_host_view_android.h"
 #include "content/browser/web_contents/web_contents_impl.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/android/window_android.h"
 #include "ui/gfx/geometry/linear_gradient.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"

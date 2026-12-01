@@ -50,6 +50,7 @@
 #include "components/viz/common/quads/compositor_frame.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
 #include "components/viz/common/surfaces/local_surface_id.h"
+#include "components/viz/service/frame_sinks/compositor_frame_sink_mojolpm_fuzzer.pb.h"
 #include "components/viz/service/frame_sinks/compositor_frame_sink_support.h"
 #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
 #include "components/viz/test/fake_compositor_frame_sink_client.h"
@@ -57,6 +58,7 @@
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 namespace {
 

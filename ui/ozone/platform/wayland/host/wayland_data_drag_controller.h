@@ -21,6 +21,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/synchronization/atomic_flag.h"
 #include "base/task/task_runner.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom.h"
 #include "ui/base/dragdrop/os_exchange_data_provider.h"
 #include "ui/events/platform/platform_event_dispatcher.h"
 #include "ui/gfx/geometry/point_f.h"

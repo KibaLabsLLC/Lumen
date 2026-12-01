@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/schemeful_site.h"
+#include "services/network/public/mojom/schemeful_site.mojom-shared.h"
 #include "url/mojom/origin_mojom_traits.h"
 
 namespace url {

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_METRICS_HISTOGRAM_CHILD_PROCESS_H_
 #define COMPONENTS_METRICS_HISTOGRAM_CHILD_PROCESS_H_
 
+#include "components/metrics/public/mojom/histogram_fetcher.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace metrics {

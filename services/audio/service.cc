@@ -19,6 +19,7 @@
 #include "build/build_config.h"
 #include "media/audio/aecdump_recording_manager.h"
 #include "media/audio/audio_manager.h"
+#include "media/media_buildflags.h"
 #include "services/audio/debug_recording.h"
 #include "services/audio/device_notifier.h"
 #include "services/audio/log_factory_manager.h"

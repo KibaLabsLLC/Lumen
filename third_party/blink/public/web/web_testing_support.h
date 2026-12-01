@@ -26,6 +26,7 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_TESTING_SUPPORT_H_
 #define THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_TESTING_SUPPORT_H_
 
+#include "v8/include/v8.h"
 
 namespace blink {
 class ScopedMockOverlayScrollbars;

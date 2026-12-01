@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "components/viz/common/resources/shared_image_format.h"
+#include "media/capture/video/chromeos/mojom/camera3.mojom.h"
 #include "media/capture/video/chromeos/pixel_format_utils.h"
 #include "media/capture/video_capture_types.h"
 #include "ui/gfx/buffer_types.h"

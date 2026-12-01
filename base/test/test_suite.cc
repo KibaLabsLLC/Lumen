@@ -54,6 +54,7 @@
 #include "base/test/test_timeouts.h"
 #include "base/threading/platform_thread.h"
 #include "base/time/time.h"
+#include "base/tracing_buildflags.h"
 #include "build/build_config.h"
 #include "partition_alloc/buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -70,6 +71,7 @@
 #include "base/test/test_support_ios.h"
 #else
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/common/unicode/uloc.h"
 #endif
 
 #if BUILDFLAG(IS_ANDROID)

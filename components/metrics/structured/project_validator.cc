@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/types/to_address.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
 
 namespace metrics::structured {
 

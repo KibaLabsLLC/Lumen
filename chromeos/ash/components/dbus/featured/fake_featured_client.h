@@ -9,6 +9,7 @@
 #include "base/containers/queue.h"
 #include "base/functional/callback.h"
 #include "base/logging.h"
+#include "chromeos/ash/components/dbus/featured/featured.pb.h"
 #include "chromeos/ash/components/dbus/featured/featured_client.h"
 
 namespace ash::featured {

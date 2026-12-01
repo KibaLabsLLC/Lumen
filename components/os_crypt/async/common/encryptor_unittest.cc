@@ -15,6 +15,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "build/build_config.h"
 #include "components/os_crypt/async/common/encryptor.h"
+#include "components/os_crypt/async/common/encryptor.mojom.h"
 #include "crypto/kdf.h"
 #include "crypto/random.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

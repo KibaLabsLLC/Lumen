@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace enterprise_reporting {
 

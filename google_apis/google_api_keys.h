@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback_helpers.h"
 #include "build/build_config.h"
+#include "google_apis/buildflags.h"
 
 namespace version_info {
 enum class Channel;

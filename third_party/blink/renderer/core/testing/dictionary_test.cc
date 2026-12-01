@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/core/testing/dictionary_test.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_dictionary.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_dictionary_derived.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_dictionary_derived_derived.h"
 
 namespace blink {
 

@@ -20,6 +20,7 @@
 #include "remoting/host/fake_terminal_session.h"
 #include "remoting/host/terminal_error.h"
 #include "remoting/host/terminal_session_manager.h"
+#include "remoting/proto/terminal.pb.h"
 #include "remoting/protocol/fake_message_pipe.h"
 #include "remoting/protocol/fake_message_pipe_wrapper.h"
 #include "remoting/protocol/message_pipe.h"

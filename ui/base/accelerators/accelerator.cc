@@ -19,6 +19,7 @@
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/events/event.h"
 #include "ui/events/keycodes/keyboard_code_conversion.h"
+#include "ui/strings/grit/ui_strings.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <dlfcn.h>

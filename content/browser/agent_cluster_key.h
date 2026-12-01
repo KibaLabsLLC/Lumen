@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/frame/agent_cluster_key.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

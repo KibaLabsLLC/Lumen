@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/containers/flat_set.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/display/util/display_util_export.h"
 #include "ui/gfx/color_space.h"

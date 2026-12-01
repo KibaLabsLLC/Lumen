@@ -7,6 +7,7 @@
 
 #include "base/containers/span.h"
 #include "cc/debug/debug_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

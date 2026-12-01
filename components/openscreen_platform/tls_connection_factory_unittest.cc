@@ -13,6 +13,7 @@
 #include "components/openscreen_platform/socket_factory.h"
 #include "components/openscreen_platform/tls_client_connection.h"
 #include "net/base/net_errors.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

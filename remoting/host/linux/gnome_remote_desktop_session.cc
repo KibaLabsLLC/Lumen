@@ -30,6 +30,7 @@
 #include "remoting/host/linux/gnome_desktop_display_info_monitor.h"
 #include "remoting/host/linux/screen_saver_inhibitor.h"
 #include "remoting/host/linux/systemd_utils.h"
+#include "remoting/proto/control.pb.h"
 
 namespace remoting {
 

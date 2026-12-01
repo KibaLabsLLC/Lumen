@@ -8,6 +8,7 @@
 #include "ash/app_menu/app_menu_model_adapter.h"
 #include "ash/ash_export.h"
 #include "ash/style/checkbox.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace aura {
 class Window;

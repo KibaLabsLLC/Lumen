@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/video_capture/device_factory.h"
 #include "services/video_capture/devices_changed_notifier.h"
+#include "services/video_capture/public/mojom/video_source_provider.mojom.h"
 
 namespace video_capture {
 

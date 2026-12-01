@@ -6,6 +6,7 @@
 #define UI_ACCESSIBILITY_PLATFORM_AX_EVENT_INTENT_MAC_H_
 
 #include "base/component_export.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace ui {
 

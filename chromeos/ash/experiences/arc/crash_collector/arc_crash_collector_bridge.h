@@ -8,8 +8,10 @@
 #include <string>
 
 #include "base/memory/raw_ptr.h"
+#include "chromeos/ash/experiences/arc/mojom/crash_collector.mojom.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
+#include "mojo/public/mojom/base/time.mojom.h"
 
 namespace content {
 class BrowserContext;

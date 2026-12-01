@@ -10,6 +10,8 @@
 #include <vector>
 
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/serial.h"
+#include "services/device/public/mojom/serial.mojom.h"
 
 namespace extensions {
 

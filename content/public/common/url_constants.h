@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_COMMON_URL_CONSTANTS_H_
 
 #include "build/build_config.h"
+#include "device/vr/buildflags/buildflags.h"
 #include "url/url_constants.h"
 
 // Contains constants for known URLs and portions thereof.

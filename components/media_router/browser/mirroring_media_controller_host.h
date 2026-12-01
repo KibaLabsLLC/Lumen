@@ -6,6 +6,7 @@
 #define COMPONENTS_MEDIA_ROUTER_BROWSER_MIRRORING_MEDIA_CONTROLLER_HOST_H_
 
 #include "base/observer_list.h"
+#include "components/media_router/common/mojom/media_status.mojom.h"
 
 namespace media_router {
 

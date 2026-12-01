@@ -20,6 +20,7 @@
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
+#include "ipc/constants.mojom.h"
 #include "ui/webui/examples/browser/devtools/devtools_server.h"
 #include "url/gurl.h"
 

@@ -15,6 +15,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_util.h"
 #include "base/task/sequenced_task_runner.h"
+#include "ui/base/buildflags.h"
 #include "ui/base/ui_base_switches.h"
 #include "ui/color/system_theme.h"
 #include "ui/linux/fallback_linux_ui.h"

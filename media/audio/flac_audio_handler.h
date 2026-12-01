@@ -12,6 +12,7 @@
 #include "base/containers/span.h"
 #include "media/audio/audio_handler.h"
 #include "media/base/media_export.h"
+#include "third_party/flac/include/FLAC/stream_decoder.h"
 
 namespace media {
 

@@ -10,12 +10,15 @@
 #include "skia/ext/font_utils.h"
 #include "third_party/blink/renderer/platform/fonts/font_cache.h"
 #include "third_party/blink/renderer/platform/fonts/opentype/font_format_check.h"
+#include "third_party/skia/include/core/SkTypeface.h"
+#include "third_party/skia/include/ports/SkTypeface_fontations.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "third_party/blink/renderer/platform/fonts/win/dwrite_font_format_support.h"
 #endif
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
+#include "third_party/skia/include/ports/SkFontMgr_empty.h"
 #endif
 
 

@@ -4,7 +4,10 @@
 
 #include "ash/login/ui/fingerprint_auth_factor_model.h"
 
+#include "ash/login/resources/grit/login_resources.h"
 #include "ash/login/ui/auth_icon_view.h"
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/time/time.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/vector_icon_types.h"

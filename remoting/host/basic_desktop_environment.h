@@ -18,6 +18,8 @@
 #include "remoting/host/desktop_interaction_strategy.h"
 #include "remoting/protocol/desktop_capturer.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace base {
 class SingleThreadTaskRunner;

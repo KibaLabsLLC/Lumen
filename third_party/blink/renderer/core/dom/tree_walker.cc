@@ -24,6 +24,7 @@
 
 #include "third_party/blink/renderer/core/dom/tree_walker.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_node_filter.h"
 #include "third_party/blink/renderer/core/dom/container_node.h"
 #include "third_party/blink/renderer/core/dom/node_traversal.h"
 #include "third_party/blink/renderer/core/dom/node_traversal_strategy.h"

@@ -8,6 +8,7 @@
 #include "base/check.h"
 #include "base/notimplemented.h"
 #include "base/task/single_thread_task_runner.h"
+#include "build/ios_buildflags.h"
 #include "ui/display/display.h"
 #include "ui/display/display_features.h"
 #include "ui/display/screen_base.h"

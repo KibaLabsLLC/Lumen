@@ -10,6 +10,7 @@
 #include "components/performance_manager/graph/process_node_impl.h"
 #include "components/performance_manager/public/execution_context/execution_context.h"
 #include "components/performance_manager/public/execution_context/execution_context_registry.h"
+#include "components/performance_manager/public/mojom/v8_contexts.mojom.h"
 
 namespace performance_manager {
 namespace v8_memory {

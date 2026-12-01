@@ -10,6 +10,7 @@
 #include "base/functional/bind.h"
 #include "build/build_config.h"
 #include "services/device/public/cpp/generic_sensor/sensor_reading_shared_buffer.h"
+#include "services/device/public/mojom/sensor_provider.mojom.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "services/device/generic_sensor/platform_sensor_provider_mac.h"

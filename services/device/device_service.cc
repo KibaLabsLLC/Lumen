@@ -23,6 +23,7 @@
 #include "services/device/haptics/haptics_manager_impl.h"
 #include "services/device/hid/hid_manager_impl.h"
 #include "services/device/power_monitor/power_monitor_message_broadcaster.h"
+#include "services/device/public/mojom/battery_monitor.mojom.h"
 #include "services/device/time_zone_monitor/time_zone_monitor.h"
 #include "services/device/vibration/vibration_manager_impl.h"
 #include "services/device/wake_lock/wake_lock_provider.h"

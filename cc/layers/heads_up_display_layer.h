@@ -11,6 +11,8 @@
 
 #include "cc/cc_export.h"
 #include "cc/layers/layer.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace cc {

@@ -5,6 +5,7 @@
 #include "components/optimization_guide/core/model_execution/test/request_builder.h"
 
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "components/optimization_guide/proto/features/compose.pb.h"
 #include "services/on_device_model/ml/chrome_ml_audio_buffer.h"
 
 namespace optimization_guide {

@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
+#include "components/sync/protocol/sync_entity.pb.h"
 #include "components/sync/service/device_statistics_request.h"
 
 namespace syncer {

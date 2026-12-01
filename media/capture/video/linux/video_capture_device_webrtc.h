@@ -13,6 +13,10 @@
 #include "media/capture/video/video_capture_device_factory.h"
 #include "media/capture/video_capture_types.h"
 
+#include "third_party/webrtc/common_video/libyuv/include/webrtc_libyuv.h"
+#include "third_party/webrtc/modules/video_capture/raw_video_sink_interface.h"
+#include "third_party/webrtc/modules/video_capture/video_capture.h"
+#include "third_party/webrtc/modules/video_capture/video_capture_options.h"
 
 namespace media {
 

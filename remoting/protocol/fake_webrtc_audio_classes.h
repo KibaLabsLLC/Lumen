@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
 
 namespace remoting::protocol {
 

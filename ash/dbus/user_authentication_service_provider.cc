@@ -16,6 +16,7 @@
 #include "chromeos/components/webauthn/webauthn_request_registrar.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

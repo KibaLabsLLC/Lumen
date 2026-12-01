@@ -10,6 +10,7 @@
 
 #include "components/payments/core/android_app_description.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace payments {
 namespace {

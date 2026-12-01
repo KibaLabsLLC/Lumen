@@ -13,6 +13,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_split.h"
 #include "base/strings/utf_string_conversions.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace content {
 

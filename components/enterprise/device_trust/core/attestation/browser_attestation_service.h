@@ -17,6 +17,7 @@
 #include "components/enterprise/device_trust/core/attestation/attestation_service.h"
 #include "components/enterprise/device_trust/core/attestation/attester.h"
 #include "components/enterprise/device_trust/core/attestation/google_keys.h"
+#include "components/enterprise/device_trust/core/attestation/proto/device_trust_attestation_ca.pb.h"
 
 namespace enterprise_connectors {
 

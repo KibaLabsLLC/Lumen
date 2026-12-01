@@ -9,6 +9,8 @@
 #include <optional>
 #include <string>
 
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
+#include "third_party/lens_server_proto/lens_overlay_routing_info.pb.h"
 
 namespace lens {
 

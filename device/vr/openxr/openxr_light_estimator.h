@@ -5,6 +5,8 @@
 #ifndef DEVICE_VR_OPENXR_OPENXR_LIGHT_ESTIMATOR_H_
 #define DEVICE_VR_OPENXR_OPENXR_LIGHT_ESTIMATOR_H_
 
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 class OpenXrLightEstimator {

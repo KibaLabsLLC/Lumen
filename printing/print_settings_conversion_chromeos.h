@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/values.h"
+#include "printing/mojom/print.mojom.h"
 
 // ChromeOS-specific print settings conversion functions.
 namespace printing {

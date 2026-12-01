@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/webnn/public/cpp/data_type_limits.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom-shared.h"
 
 namespace mojo {
 

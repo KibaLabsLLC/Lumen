@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/device_bound_sessions/refresh_result.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojo {

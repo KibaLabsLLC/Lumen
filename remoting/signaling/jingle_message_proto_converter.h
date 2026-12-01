@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "remoting/proto/ftl/v1/xmpp.pb.h"
 
 namespace remoting {
 

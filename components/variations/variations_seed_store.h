@@ -22,6 +22,7 @@
 #include "base/version_info/channel.h"
 #include "components/variations/entropy_provider.h"
 #include "components/variations/metrics.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/seed_reader_writer.h"
 #include "components/variations/seed_response.h"
 #include "components/variations/variations_safe_seed_store.h"

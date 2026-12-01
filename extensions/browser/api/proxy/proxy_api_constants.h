@@ -7,6 +7,7 @@
 #ifndef EXTENSIONS_BROWSER_API_PROXY_PROXY_API_CONSTANTS_H_
 #define EXTENSIONS_BROWSER_API_PROXY_PROXY_API_CONSTANTS_H_
 
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

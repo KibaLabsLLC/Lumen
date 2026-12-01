@@ -6,6 +6,7 @@
 #define URL_MOJOM_SCHEME_HOST_PORT_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "url/mojom/scheme_host_port.mojom-shared.h"
 #include "url/scheme_host_port.h"
 
 namespace mojo {

@@ -12,6 +12,7 @@
 #include "base/test/gmock_callback_support.h"
 #include "base/test/task_environment.h"
 #include "remoting/host/host_mock_objects.h"
+#include "remoting/proto/agent_integration_control.pb.h"
 #include "remoting/protocol/fake_message_pipe.h"
 #include "remoting/protocol/fake_message_pipe_wrapper.h"
 #include "testing/gmock/include/gmock/gmock.h"

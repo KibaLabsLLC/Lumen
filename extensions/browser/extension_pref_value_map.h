@@ -16,6 +16,7 @@
 #include "components/keyed_service/core/keyed_service.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/extension_registry_observer.h"
+#include "extensions/common/api/types.h"
 #include "extensions/common/extension_id.h"
 
 class PrefValueMap;

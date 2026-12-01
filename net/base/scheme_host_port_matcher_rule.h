@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 
+#include "net/base/cronet_buildflags.h"
 #include "net/base/ip_address.h"
 #include "net/base/ip_endpoint.h"
 #include "net/base/net_export.h"

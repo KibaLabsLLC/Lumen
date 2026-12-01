@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
 #include "chromeos/ash/components/dbus/rgbkbd/rgbkbd_client.h"
+#include "third_party/cros_system_api/dbus/rgbkbd/dbus-constants.h"
 
 namespace ash {
 

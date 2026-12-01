@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/optimization_guide/proto/substitution.pb.h"
 
 namespace optimization_guide {
 

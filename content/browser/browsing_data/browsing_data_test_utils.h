@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 
 namespace content {
 class BrowserContext;

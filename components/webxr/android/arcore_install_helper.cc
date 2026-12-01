@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "components/messages/android/message_dispatcher_bridge.h"
 #include "components/resources/android/theme_resources.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/webxr/android/webxr_utils.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/web_contents.h"

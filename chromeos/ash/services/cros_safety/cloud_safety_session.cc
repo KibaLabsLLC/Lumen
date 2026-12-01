@@ -12,6 +12,7 @@
 
 #include "base/functional/bind.h"
 #include "base/task/sequenced_task_runner.h"
+#include "chromeos/ash/services/cros_safety/public/mojom/cros_safety.mojom.h"
 #include "components/manta/features.h"
 #include "components/manta/manta_service.h"
 

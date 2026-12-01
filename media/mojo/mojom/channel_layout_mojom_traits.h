@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_CHANNEL_LAYOUT_MOJOM_TRAITS_H_
 
 #include "media/base/channel_layout.h"
+#include "media/mojo/mojom/channel_layout.mojom-shared.h"
 #include "mojo/public/cpp/base/empty_mojom_traits.h"
 
 namespace mojo {

@@ -14,6 +14,7 @@
 #include "content/browser/media/cdm_storage_manager.h"
 #include "media/cdm/cdm_helpers.h"
 #include "media/cdm/cdm_type.h"
+#include "media/mojo/mojom/cdm_storage.mojom.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "storage/browser/quota/quota_manager.h"

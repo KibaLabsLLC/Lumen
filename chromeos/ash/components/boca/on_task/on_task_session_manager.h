@@ -25,6 +25,7 @@
 #include "chromeos/ash/components/boca/on_task/on_task_extensions_manager.h"
 #include "chromeos/ash/components/boca/on_task/on_task_notifications_manager.h"
 #include "chromeos/ash/components/boca/on_task/on_task_system_web_app_manager.h"
+#include "chromeos/ash/components/boca/proto/bundle.pb.h"
 #include "url/gurl.h"
 
 namespace ash::boca {

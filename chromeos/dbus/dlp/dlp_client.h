@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/functional/callback_forward.h"
 #include "base/observer_list_types.h"
+#include "chromeos/dbus/dlp/dlp_service.pb.h"
 
 namespace dbus {
 class Bus;

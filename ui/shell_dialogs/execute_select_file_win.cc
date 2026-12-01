@@ -26,6 +26,7 @@
 #include "ui/shell_dialogs/base_shell_dialog_win.h"
 #include "ui/shell_dialogs/safe_accept_file_dialog_event_handler_win.h"
 #include "ui/shell_dialogs/select_file_utils_win.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace ui {
 

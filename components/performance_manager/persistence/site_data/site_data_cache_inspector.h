@@ -12,6 +12,7 @@
 
 #include "base/byte_size.h"
 #include "base/functional/callback.h"
+#include "components/performance_manager/persistence/site_data/site_data.pb.h"
 #include "url/origin.h"
 
 namespace performance_manager {

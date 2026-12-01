@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/bindings/enum_utils.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_binding_for_core.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

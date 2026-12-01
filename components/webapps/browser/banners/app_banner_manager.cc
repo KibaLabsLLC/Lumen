@@ -48,6 +48,8 @@
 #include "services/service_manager/public/cpp/interface_provider.h"
 #include "third_party/blink/public/common/manifest/manifest.h"
 #include "third_party/blink/public/common/manifest/manifest_util.h"
+#include "third_party/blink/public/mojom/installation/installation.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace webapps {
 

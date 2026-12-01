@@ -20,6 +20,7 @@
 #include "remoting/base/http_status.h"
 #include "remoting/base/internal_headers.h"
 #include "remoting/host/host_config.h"
+#include "remoting/host/setup/buildflags.h"
 #include "remoting/host/setup/host_starter.h"
 #include "remoting/host/setup/host_starter_base.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"

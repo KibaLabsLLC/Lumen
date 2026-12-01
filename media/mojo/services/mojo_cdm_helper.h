@@ -13,10 +13,16 @@
 #include "base/memory/weak_ptr.h"
 #include "build/build_config.h"
 #include "media/cdm/cdm_auxiliary_helper.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/mojom/cdm_document_service.mojom.h"
+#include "media/mojo/mojom/cdm_storage.mojom.h"
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"
+#include "media/mojo/mojom/output_protection.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "media/mojo/services/mojo_cdm_file_io.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/metrics/public/cpp/mojo_ukm_recorder.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 
 namespace media {
 

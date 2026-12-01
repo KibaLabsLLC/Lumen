@@ -8,8 +8,11 @@
 #include "third_party/blink/renderer/core/dom/qualified_name.h"
 #include "third_party/blink/renderer/core/execution_context/security_context.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
+#include "third_party/blink/renderer/core/html_names.h"
 #include "third_party/blink/renderer/core/testing/core_unit_test_helper.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/fuzztest/src/fuzztest/googletest_fixture_adapter.h"
 
 namespace blink {
 

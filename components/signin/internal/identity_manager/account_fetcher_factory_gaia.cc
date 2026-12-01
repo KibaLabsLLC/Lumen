@@ -19,6 +19,8 @@
 #include "net/base/schemeful_site.h"
 #include "services/network/public/cpp/constants.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 AccountFetcherFactoryGaia::AccountFetcherFactoryGaia(
     ProfileOAuth2TokenService& token_service,

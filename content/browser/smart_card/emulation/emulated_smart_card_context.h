@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_SMART_CARD_EMULATION_EMULATED_SMART_CARD_CONTEXT_H_
 
 #include "base/memory/weak_ptr.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 
 namespace content {
 

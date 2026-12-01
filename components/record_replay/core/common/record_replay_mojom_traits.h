@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/record_replay/core/common/aliases.h"
+#include "components/record_replay/core/common/record_replay.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "components/enterprise/watermarking/mojom/watermark.mojom-forward.h"
+#include "third_party/skia/include/core/SkSize.h"
 
 namespace enterprise_watermark {
 

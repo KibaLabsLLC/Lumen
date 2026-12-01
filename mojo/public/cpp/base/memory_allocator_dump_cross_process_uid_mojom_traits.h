@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/trace_event/memory_allocator_dump_guid.h"
+#include "mojo/public/mojom/base/memory_allocator_dump_cross_process_uid.mojom-shared.h"
 
 namespace mojo {
 

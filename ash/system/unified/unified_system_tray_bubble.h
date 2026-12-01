@@ -18,6 +18,7 @@
 #include "ash/system/unified/quick_settings_view.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/widget/widget_observer.h"
 

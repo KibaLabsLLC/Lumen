@@ -13,6 +13,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/network/cellular_esim_profile_handler.h"
 #include "chromeos/ash/components/network/network_state.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::network_name_util {
 

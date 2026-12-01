@@ -5,6 +5,7 @@
 #include "third_party/blink/public/common/frame/view_transition_state_mojom_traits.h"
 
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
+#include "third_party/blink/public/mojom/frame/view_transition_state.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/mojom/transform_mojom_traits.h"
 

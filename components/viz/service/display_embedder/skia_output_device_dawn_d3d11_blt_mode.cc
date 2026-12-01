@@ -14,6 +14,7 @@
 #include "gpu/command_buffer/service/dawn_context_provider.h"
 #include "gpu/command_buffer/service/shared_context_state.h"
 #include "gpu/command_buffer/service/shared_image/d3d_image_utils.h"
+#include "third_party/skia/include/gpu/graphite/dawn/DawnTypes.h"
 #include "ui/gl/vsync_provider_win.h"
 
 namespace viz {

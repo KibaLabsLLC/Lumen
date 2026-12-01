@@ -7,6 +7,7 @@
 #include <string>
 
 #include "ash/auth/views/auth_textfield_timer.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/style/system_textfield.h"
 #include "ash/style/system_textfield_controller.h"
@@ -18,6 +19,8 @@
 #include "ui/base/ime/text_input_flags.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/mojom/menu_source_type.mojom.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/font_list.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/background.h"

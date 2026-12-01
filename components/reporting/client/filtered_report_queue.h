@@ -13,6 +13,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/values.h"
 #include "components/reporting/client/report_queue.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/status.h"
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"
 

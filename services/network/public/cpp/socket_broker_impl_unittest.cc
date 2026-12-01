@@ -18,6 +18,7 @@
 #include "net/socket/tcp_socket.h"
 #include "net/test/gtest_util.h"
 #include "services/network/public/cpp/socket_broker_client.h"
+#include "services/network/public/mojom/socket_broker.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if BUILDFLAG(IS_WIN)

@@ -13,6 +13,7 @@
 #include "base/files/file_path.h"
 #include "storage/common/file_system/file_system_info.h"
 #include "storage/common/file_system/file_system_types.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
 #include "third_party/blink/public/platform/web_file_system_type.h"
 
 class GURL;

@@ -32,6 +32,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_number_conversions.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace blink {
 

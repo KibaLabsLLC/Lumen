@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "extensions/browser/active_install_data.h"
 #include "extensions/browser/api/webstore_private/extension_install_status.h"
 #include "extensions/browser/extension_function.h"
@@ -21,6 +22,8 @@
 #include "extensions/browser/webstore_install_helper.h"
 #include "extensions/browser/webstore_install_result.h"
 #include "extensions/browser/webstore_installer.h"
+#include "extensions/buildflags/buildflags.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "components/enterprise/browser/promotion/promotion_eligibility_checker.h"  // nogncheck

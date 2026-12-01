@@ -13,6 +13,7 @@
 #include "components/metrics/structured/reporting/structured_metrics_reporting_service.h"
 #include "components/metrics/structured/structured_metrics_features.h"
 #include "components/metrics/structured/structured_metrics_scheduler.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics::structured {
 

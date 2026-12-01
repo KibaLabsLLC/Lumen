@@ -11,6 +11,7 @@
 #include "services/network/public/cpp/net_adapters.h"
 #include "storage/browser/blob/blob_data_handle.h"
 #include "third_party/blink/public/common/blob/blob_utils.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace storage {
 namespace {

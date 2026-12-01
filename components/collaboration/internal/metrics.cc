@@ -11,6 +11,7 @@
 #include "base/strings/stringprintf.h"
 #include "components/collaboration/public/collaboration_flow_entry_point.h"
 #include "components/data_sharing/public/logger.h"
+#include "components/data_sharing/public/logger_common.mojom.h"
 #include "components/data_sharing/public/logger_utils.h"
 #include "ui/base/page_transition_types.h"
 

@@ -9,6 +9,8 @@
 
 #include "base/test/insecure_random_generator.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/skia/include/core/SkRegion.h"
 
 namespace skia {
 

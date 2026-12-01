@@ -6,6 +6,7 @@
 #define DEVICE_BLUETOOTH_PUBLIC_MOJOM_GATT_SERVICE_MOJOM_TRAITS_H_
 
 #include "device/bluetooth/bluetooth_gatt_service.h"
+#include "device/bluetooth/public/mojom/gatt_service_error_code.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

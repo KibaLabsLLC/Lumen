@@ -9,6 +9,7 @@
 #include "base/component_export.h"
 #include "base/i18n/language_tag.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/language_tag.mojom-shared.h"
 
 namespace mojo {
 

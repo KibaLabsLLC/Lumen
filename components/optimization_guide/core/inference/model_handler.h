@@ -27,6 +27,7 @@
 #include "components/optimization_guide/core/delivery/optimization_target_model_observer.h"
 #include "components/optimization_guide/core/inference/model_executor.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

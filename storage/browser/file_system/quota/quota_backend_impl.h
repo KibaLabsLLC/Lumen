@@ -14,6 +14,7 @@
 #include "base/memory/weak_ptr.h"
 #include "storage/browser/file_system/quota/quota_reservation_manager.h"
 #include "storage/browser/file_system/sandbox_file_system_backend_delegate.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
 #include "url/origin.h"
 
 namespace base {

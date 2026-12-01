@@ -20,6 +20,7 @@
 #include "components/translate/core/browser/translate_ui_languages_manager.h"
 #include "components/translate/core/common/translate_util.h"
 #include "net/base/url_util.h"
+#include "third_party/metrics_proto/translate_event.pb.h"
 
 namespace {
 

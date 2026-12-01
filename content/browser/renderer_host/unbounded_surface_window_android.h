@@ -21,6 +21,7 @@
 #include "content/browser/renderer_host/unbounded_surface_window.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "third_party/blink/public/mojom/unbounded_element/unbounded_element.mojom.h"
 #include "ui/android/window_android.h"
 #include "ui/gfx/geometry/rect.h"
 

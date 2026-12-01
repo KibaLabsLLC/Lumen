@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/memory/scoped_refptr.h"
+#include "components/chromeos_camera/common/dmabuf.mojom.h"
 #include "media/base/video_types.h"
 #include "ui/gfx/geometry/size.h"
 

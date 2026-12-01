@@ -31,6 +31,7 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_ASSOCIATED_URL_LOADER_OPTIONS_H_
 #define THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_ASSOCIATED_URL_LOADER_OPTIONS_H_
 
+#include "services/network/public/mojom/cors.mojom-shared.h"
 
 namespace blink {
 

@@ -8,6 +8,7 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "components/grit/components_resources.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "url/gurl.h"

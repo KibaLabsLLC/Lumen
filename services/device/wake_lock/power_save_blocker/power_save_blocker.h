@@ -13,6 +13,8 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/threading/sequence_bound.h"
 #include "build/build_config.h"
+#include "build/config/linux/dbus/buildflags.h"
+#include "services/device/public/mojom/wake_lock.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "ui/android/view_android.h"

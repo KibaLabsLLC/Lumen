@@ -13,7 +13,9 @@
 #include "base/values.h"
 #include "components/metrics/structured/lib/key_data.h"
 #include "components/metrics/structured/lib/key_util.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 #include "components/metrics/structured/project_validator.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
 #include "components/prefs/scoped_user_pref_update.h"
 
 namespace metrics::structured {

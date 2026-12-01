@@ -19,11 +19,16 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "base/unguessable_token.h"
+#include "chromeos/dbus/power_manager/backlight.pb.h"
+#include "chromeos/dbus/power_manager/suspend.pb.h"
+#include "chromeos/dbus/power_manager/thermal.pb.h"
 #include "dbus/mock_bus.h"
 #include "dbus/mock_object_proxy.h"
 #include "dbus/object_path.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/power_manager/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 using ::testing::_;
 using ::testing::Return;

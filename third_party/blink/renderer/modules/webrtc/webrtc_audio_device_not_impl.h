@@ -9,6 +9,7 @@
 
 #include "build/build_config.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
+#include "third_party/webrtc/modules/audio_device/include/audio_device.h"
 
 namespace blink {
 

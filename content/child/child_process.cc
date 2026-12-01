@@ -6,6 +6,7 @@
 
 #include <string.h>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/functional/bind.h"
 #include "base/message_loop/message_pump_type.h"
 #include "base/process/process_handle.h"
@@ -17,7 +18,9 @@
 #include "base/threading/thread.h"
 #include "base/threading/thread_id_name_manager.h"
 #include "build/build_config.h"
+#include "build/config/compiler/compiler_buildflags.h"
 #include "content/child/child_thread_impl.h"
+#include "content/common/process_priority_tracker.h"
 #include "content/public/common/content_features.h"
 #include "mojo/public/cpp/bindings/interface_endpoint_client.h"
 #include "net/base/features.h"

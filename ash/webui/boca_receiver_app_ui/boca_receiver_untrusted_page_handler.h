@@ -10,14 +10,17 @@
 #include <string>
 #include <vector>
 
+#include "ash/webui/boca_receiver_app_ui/mojom/boca_receiver.mojom.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/boca/boca_request.h"
 #include "chromeos/ash/components/boca/invalidations/fcm_handler.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 #include "chromeos/ash/components/boca/receiver/receiver_connection_info_poller.h"
 #include "chromeos/ash/components/boca/retriable_request_sender.h"
 #include "chromeos/services/network_config/public/cpp/cros_network_config_observer.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"

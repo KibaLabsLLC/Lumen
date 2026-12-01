@@ -17,6 +17,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/media_session/audio_focus_request.h"
 #include "services/media_session/public/cpp/features.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 
 namespace media_session {
 

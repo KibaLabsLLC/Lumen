@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "remoting/base/session_options.h"
 #include "remoting/base/session_policies.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
 
 namespace remoting {
 

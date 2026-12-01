@@ -10,6 +10,7 @@
 #include "ash/quick_pair/common/account_key_failure.h"
 #include "ash/quick_pair/common/fast_pair/fast_pair_http_result.h"
 #include "ash/quick_pair/common/pair_failure.h"
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "base/component_export.h"
 #include "base/time/time.h"
 #include "device/bluetooth/bluetooth_device.h"

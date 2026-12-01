@@ -15,6 +15,7 @@
 #include "base/apple/bundle_locations.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/scoped_feature_list.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "google_apis/api_key_cache.h"
 #include "google_apis/default_api_keys.h"

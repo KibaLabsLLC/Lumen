@@ -6,6 +6,8 @@
 
 #include <cstddef>
 
+#include "ash/webui/help_app_ui/search/search.mojom.h"
+#include "ash/webui/help_app_ui/search/search_concept.pb.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/functional/bind.h"

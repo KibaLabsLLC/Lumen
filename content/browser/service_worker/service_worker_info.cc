@@ -8,7 +8,10 @@
 #include "content/browser/service_worker/service_worker_consts.h"
 #include "content/common/service_worker/service_worker_router_evaluator.h"
 #include "content/public/browser/child_process_host.h"
+#include "ipc/constants.mojom.h"
 #include "third_party/blink/public/common/service_worker/embedded_worker_status.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_object.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_registration.mojom.h"
 
 namespace content {
 

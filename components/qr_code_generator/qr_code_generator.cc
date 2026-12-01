@@ -11,6 +11,8 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/numerics/safe_conversions.h"
+#include "third_party/crubit/support/rs_std/slice_ref.h"
+#include "third_party/rust/qr_code/v2/qr_code.h"
 
 namespace qr_code_generator {
 

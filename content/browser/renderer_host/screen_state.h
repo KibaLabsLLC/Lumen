@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_RENDERER_HOST_SCREEN_STATE_H_
 
 #include "components/viz/common/surfaces/local_surface_id.h"
+#include "ui/display/mojom/screen_orientation.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace content {

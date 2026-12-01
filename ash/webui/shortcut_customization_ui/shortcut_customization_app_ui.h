@@ -6,7 +6,10 @@
 #define ASH_WEBUI_SHORTCUT_CUSTOMIZATION_UI_SHORTCUT_CUSTOMIZATION_APP_UI_H_
 
 #include "ash/accelerators/accelerator_prefs.h"
+#include "ash/webui/common/mojom/shortcut_input_provider.mojom.h"
+#include "ash/webui/shortcut_customization_ui/backend/search/search.mojom.h"
 #include "ash/webui/shortcut_customization_ui/backend/search/search_handler.h"
+#include "ash/webui/shortcut_customization_ui/mojom/shortcut_customization.mojom.h"
 #include "ash/webui/shortcut_customization_ui/url_constants.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

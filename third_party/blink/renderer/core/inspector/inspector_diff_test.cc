@@ -7,6 +7,7 @@
 #include "base/memory/raw_ref.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace blink {
 

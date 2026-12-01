@@ -11,6 +11,7 @@
 #include "ash/ash_export.h"
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_provider_source_observer.h"
 #include "ui/decoration/highlight_border_value.h"
 #include "ui/gfx/geometry/rect.h"

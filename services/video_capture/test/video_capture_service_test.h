@@ -11,6 +11,10 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
+#include "services/video_capture/public/mojom/video_source.mojom.h"
+#include "services/video_capture/public/mojom/video_source_provider.mojom.h"
+#include "services/video_capture/public/mojom/virtual_device.mojom.h"
 #include "services/video_capture/video_capture_service_impl.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

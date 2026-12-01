@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_SERVICES_HOTSPOT_CONFIG_IN_PROCESS_INSTANCE_H_
 
 #include "base/component_export.h"
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash::hotspot_config {

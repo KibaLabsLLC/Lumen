@@ -7,6 +7,7 @@
 #include <array>
 #include <utility>
 
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 
 namespace os_crypt_async {
 

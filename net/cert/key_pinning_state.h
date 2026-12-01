@@ -15,8 +15,10 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "crypto/hash.h"
+#include "net/base/cronet_buildflags.h"
 #include "net/base/hash_value.h"
 #include "net/base/net_export.h"
+#include "net/net_buildflags.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace net {

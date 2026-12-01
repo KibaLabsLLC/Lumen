@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "content/public/browser/supported_delegations.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace payments {
 

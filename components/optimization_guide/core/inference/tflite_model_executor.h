@@ -28,6 +28,8 @@
 #include "components/optimization_guide/core/inference/model_execution_timeout_watchdog.h"
 #include "components/optimization_guide/core/inference/model_executor.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
+#include "components/optimization_guide/machine_learning_tflite_buildflags.h"
+#include "third_party/tflite/src/tensorflow/lite/c/common.h"
 #include "third_party/tflite_support/src/tensorflow_lite_support/cc/task/core/base_task_api.h"
 
 namespace optimization_guide {

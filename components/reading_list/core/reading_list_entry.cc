@@ -13,7 +13,9 @@
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
 #include "components/reading_list/core/offline_url_utils.h"
+#include "components/reading_list/core/proto/reading_list.pb.h"
 #include "components/reading_list/core/reading_list_sync_bridge.h"
+#include "components/sync/protocol/reading_list_specifics.pb.h"
 #include "net/base/backoff_entry_serializer.h"
 
 namespace {

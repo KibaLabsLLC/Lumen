@@ -14,6 +14,7 @@
 #include "base/sequence_checker.h"
 #include "base/types/strong_alias.h"
 #include "components/leveldb_proto/internal/leveldb_database.h"
+#include "components/leveldb_proto/internal/proto/shared_db_metadata.pb.h"
 #include "components/leveldb_proto/internal/unique_proto_database.h"
 #include "components/leveldb_proto/public/shared_proto_database_client_list.h"
 

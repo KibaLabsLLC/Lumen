@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "remoting/host/mojom/remote_url_opener.mojom.h"
 #include "url/gurl.h"
 
 namespace remoting {

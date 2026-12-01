@@ -9,10 +9,13 @@
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/notimplemented.h"
 #include "base/task/bind_post_task.h"
+#include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
 #include "components/mirroring/service/mirroring_features.h"
 #include "media/base/video_frame.h"
 #include "media/base/video_frame_pool.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 
 namespace mirroring {
 

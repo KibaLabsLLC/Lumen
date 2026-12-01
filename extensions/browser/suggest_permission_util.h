@@ -5,6 +5,7 @@
 #ifndef EXTENSIONS_BROWSER_SUGGEST_PERMISSION_UTIL_H_
 #define EXTENSIONS_BROWSER_SUGGEST_PERMISSION_UTIL_H_
 
+#include "extensions/common/mojom/api_permission_id.mojom-shared.h"
 #include "extensions/common/permissions/api_permission.h"
 
 namespace content {

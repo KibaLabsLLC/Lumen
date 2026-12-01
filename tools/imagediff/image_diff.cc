@@ -34,6 +34,7 @@
 #include "tools/imagediff/image_diff_png.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "windows.h"
 #endif
 
 // Causes the app to remain open, waiting for pairs of filenames on stdin.

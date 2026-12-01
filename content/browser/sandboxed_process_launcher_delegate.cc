@@ -8,6 +8,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "content/public/common/zygote/zygote_buildflags.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "base/mac/process_requirement.h"

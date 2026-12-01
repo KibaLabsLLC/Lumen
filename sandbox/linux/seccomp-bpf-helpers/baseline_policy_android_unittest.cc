@@ -17,6 +17,7 @@
 #include <sys/syscall.h>
 #include <sys/types.h>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/compiler_specific.h"
 #include "base/files/scoped_file.h"
 #include "base/posix/eintr_wrapper.h"

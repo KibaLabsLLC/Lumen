@@ -12,6 +12,7 @@
 
 #include "media/base/media_log.h"
 #include "media/base/win/mf_helpers.h"
+#include "media/media_buildflags.h"
 #include "media/renderers/win/media_foundation_stream_wrapper.h"
 
 namespace media {

@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "base/values.h"
+#include "components/sync/protocol/account_setting_specifics.pb.h"
 
 namespace account_settings {
 

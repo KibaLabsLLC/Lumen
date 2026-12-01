@@ -12,6 +12,8 @@
 #include "base/json/json_reader.h"
 #include "base/values.h"
 #include "extensions/browser/permissions/permissions_test_util.h"
+#include "extensions/buildflags/buildflags.h"
+#include "extensions/common/api/permissions.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/permissions/permission_set.h"
 #include "extensions/common/permissions/permissions_info.h"

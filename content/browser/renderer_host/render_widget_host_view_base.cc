@@ -45,6 +45,8 @@
 #include "content/public/browser/render_widget_host_view.h"
 #include "content/public/common/page_visibility_state.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/blink/public/mojom/frame/intrinsic_sizing_info.mojom.h"
+#include "third_party/blink/public/mojom/unbounded_element/unbounded_element.mojom.h"
 #include "ui/accessibility/ax_tree_id.h"
 #include "ui/base/ui_base_types.h"
 #include "ui/display/display_util.h"

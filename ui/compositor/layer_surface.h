@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "cc/layers/deadline_policy.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/geometry/size.h"

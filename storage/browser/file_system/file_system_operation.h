@@ -17,6 +17,7 @@
 #include "base/functional/callback.h"
 #include "base/process/process.h"
 #include "base/types/pass_key.h"
+#include "components/services/filesystem/public/mojom/types.mojom.h"
 #include "storage/browser/blob/blob_reader.h"
 #include "storage/browser/file_system/file_system_operation_context.h"
 

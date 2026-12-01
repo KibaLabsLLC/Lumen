@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 #include "ui/display/types/display_types_export.h"
 #include "ui/display/types/gamma_ramp_rgb_entry.h"
 

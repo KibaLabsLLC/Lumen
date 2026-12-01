@@ -11,6 +11,7 @@
 
 #include "ash/accelerators/keyboard_code_util.h"
 #include "ash/capture_mode/key_item_view.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_codes_posix.h"

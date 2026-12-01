@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "components/tab_groups/tab_group_color.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace tab_groups {
 

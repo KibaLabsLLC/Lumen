@@ -12,6 +12,7 @@
 #include "base/files/file_util.h"
 #include "base/logging.h"
 #include "base/memory/ptr_util.h"
+#include "media/cdm/api/content_decryption_module_ext.h"
 
 namespace media {
 

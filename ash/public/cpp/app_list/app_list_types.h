@@ -18,6 +18,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/task/thread_pool.h"
 #include "components/sync/model/string_ordinal.h"
+#include "components/sync/protocol/app_list_specifics.pb.h"
 #include "ui/base/models/image_model.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/range/range.h"

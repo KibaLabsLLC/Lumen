@@ -7,6 +7,7 @@
 #include <variant>
 
 #include "build/build_config.h"
+#include "components/js_injection/common/interfaces.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/messaging/string_message_codec.h"

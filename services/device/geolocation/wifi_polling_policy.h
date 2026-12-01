@@ -9,6 +9,7 @@
 
 #include "base/check.h"
 #include "base/time/time.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 
 namespace device {
 

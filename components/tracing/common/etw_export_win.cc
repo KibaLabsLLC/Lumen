@@ -10,6 +10,10 @@
 #include "base/no_destructor.h"
 #include "base/trace_event/etw_interceptor_win.h"
 #include "base/trace_event/trace_logging_minimal_win.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
+#include "third_party/perfetto/protos/perfetto/config/interceptor_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"
 
 namespace tracing {
 namespace {

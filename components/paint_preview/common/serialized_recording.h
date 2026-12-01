@@ -10,9 +10,11 @@
 #include "base/files/file.h"
 #include "base/gtest_prod_util.h"
 #include "base/unguessable_token.h"
+#include "components/paint_preview/common/mojom/paint_preview_types.mojom-shared.h"
 #include "components/paint_preview/common/serial_utils.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkPicture;
 

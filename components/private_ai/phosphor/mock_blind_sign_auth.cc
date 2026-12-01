@@ -11,6 +11,7 @@
 
 #include "base/notreached.h"
 #include "base/threading/platform_thread.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 namespace private_ai::phosphor {

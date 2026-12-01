@@ -9,6 +9,7 @@
 #include "base/containers/flat_set.h"
 #include "components/viz/common/resources/shared_image_format.h"
 #include "gpu/command_buffer/common/capabilities.h"
+#include "gpu/ipc/common/capabilities.mojom-shared.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 #include "services/viz/public/cpp/compositing/shared_image_format_mojom_traits.h"
 

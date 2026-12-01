@@ -10,6 +10,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "base/threading/thread_restrictions.h"
+#include "components/data_sharing/migration/internal/protocol/migration_state.pb.h"
 #include "components/data_sharing/public/data_sharing_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

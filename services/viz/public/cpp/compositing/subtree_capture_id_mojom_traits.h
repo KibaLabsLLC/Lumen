@@ -7,6 +7,7 @@
 
 #include "components/viz/common/surfaces/subtree_capture_id.h"
 #include "mojo/public/cpp/base/token_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/subtree_capture_id.mojom-shared.h"
 
 namespace mojo {
 

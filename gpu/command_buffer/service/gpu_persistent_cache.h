@@ -29,6 +29,9 @@
 #include "gpu/command_buffer/common/shm_count.h"
 #include "gpu/gpu_gles2_export.h"
 #include "gpu/ipc/common/gpu_disk_cache_type.h"
+#include "skia/buildflags.h"
+#include "third_party/skia/include/gpu/ganesh/GrContextOptions.h"
+#include "ui/gl/buildflags.h"
 
 #if BUILDFLAG(USE_DAWN) || BUILDFLAG(SKIA_USE_DAWN)
 #include "gpu/command_buffer/service/dawn_caching_interface.h"

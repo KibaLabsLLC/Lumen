@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "base/files/file.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "url/gurl.h"
 
 namespace web_package {

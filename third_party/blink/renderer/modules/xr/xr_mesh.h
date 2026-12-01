@@ -9,6 +9,7 @@
 
 #include "device/vr/public/mojom/mesh_id.h"
 #include "device/vr/public/mojom/pose.h"
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/frozen_array.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/core/typed_arrays/dom_typed_array.h"

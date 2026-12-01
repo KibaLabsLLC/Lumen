@@ -14,6 +14,8 @@
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_view_host.h"
 #include "content/public/common/content_client.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "ui/android/window_android.h"
 

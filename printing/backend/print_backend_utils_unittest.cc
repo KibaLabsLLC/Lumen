@@ -7,6 +7,7 @@
 #include <map>
 #include <memory>
 
+#include "printing/buildflags/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/size.h"
 

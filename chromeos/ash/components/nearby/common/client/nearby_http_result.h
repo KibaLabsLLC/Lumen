@@ -9,6 +9,7 @@
 #include <ostream>
 #include <string>
 
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace ash::nearby {
 

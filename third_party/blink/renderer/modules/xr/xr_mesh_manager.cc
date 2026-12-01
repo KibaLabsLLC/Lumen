@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/xr/xr_mesh_manager.h"
 
 #include "base/trace_event/trace_event.h"
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/renderer/modules/xr/xr_mesh.h"
 #include "third_party/blink/renderer/modules/xr/xr_mesh_set.h"
 #include "third_party/blink/renderer/modules/xr/xr_session.h"

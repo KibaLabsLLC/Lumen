@@ -15,6 +15,7 @@
 #include "base/notreached.h"
 #include "base/strings/string_util.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "third_party/blink/public/mojom/handwriting/handwriting.mojom.h"
 
 namespace {
 // Supported language tags. At the moment, CrOS only ships two models.

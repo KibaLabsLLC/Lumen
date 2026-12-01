@@ -23,6 +23,7 @@
 #include "cc/trees/layer_tree_settings.h"
 #include "content/child/child_process.h"
 #include "media/base/media.h"
+#include "media/media_buildflags.h"
 #include "mojo/public/cpp/bindings/binder_map.h"
 #include "net/cookies/cookie_monster.h"
 #include "third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h"
@@ -35,7 +36,10 @@
 #include "third_party/blink/public/platform/web_runtime_features.h"
 #include "third_party/blink/public/platform/web_string.h"
 #include "third_party/blink/public/platform/web_url.h"
+#include "third_party/blink/public/strings/grit/blink_strings.h"
 #include "third_party/blink/public/web/blink.h"
+#include "tools/v8_context_snapshot/buildflags.h"
+#include "v8/include/v8.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include "base/apple/foundation_util.h"
@@ -46,6 +50,7 @@
 #include "gin/v8_initializer.h"  // nogncheck
 #endif
 
+#include "third_party/webrtc/rtc_base/rtc_certificate.h"  // nogncheck
 
 using blink::WebString;
 

@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "services/network/public/cpp/content_security_policy/content_security_policy.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 
 class GURL;
 

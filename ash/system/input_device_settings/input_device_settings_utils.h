@@ -8,8 +8,10 @@
 #include <string_view>
 
 #include "ash/ash_export.h"
+#include "ash/public/mojom/input_device_settings.mojom-forward.h"
 #include "base/export_template.h"
 #include "base/values.h"
+#include "ui/events/ash/mojom/extended_fkeys_modifier.mojom-shared.h"
 #include "ui/events/devices/input_device.h"
 
 class AccountId;

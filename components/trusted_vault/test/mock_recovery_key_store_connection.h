@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_TRUSTED_VAULT_TEST_MOCK_RECOVERY_KEY_STORE_CONNECTION_H_
 #define COMPONENTS_TRUSTED_VAULT_TEST_MOCK_RECOVERY_KEY_STORE_CONNECTION_H_
 
+#include "components/trusted_vault/proto/recovery_key_store.pb.h"
 #include "components/trusted_vault/recovery_key_store_connection.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

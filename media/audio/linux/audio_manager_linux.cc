@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 #include "media/audio/fake_audio_manager.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
 
 #if defined(USE_ALSA)
 #include "media/audio/alsa/audio_manager_alsa.h"

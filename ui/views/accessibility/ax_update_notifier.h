@@ -6,6 +6,7 @@
 #define UI_VIEWS_ACCESSIBILITY_AX_UPDATE_NOTIFIER_H_
 
 #include "base/observer_list.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/views/views_export.h"
 
 namespace views {

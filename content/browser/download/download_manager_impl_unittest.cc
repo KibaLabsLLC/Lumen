@@ -40,6 +40,7 @@
 #include "components/download/public/common/mock_download_file.h"
 #include "components/download/public/common/mock_download_item_impl.h"
 #include "components/download/public/common/mock_input_stream.h"
+#include "content/browser/download/embedder_download_data.pb.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/download_manager_delegate.h"
 #include "content/public/browser/storage_partition.h"

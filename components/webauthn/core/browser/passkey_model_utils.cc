@@ -25,6 +25,7 @@
 #include "base/strings/string_view_util.h"
 #include "base/time/time.h"
 #include "base/types/expected.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_features.h"
 #include "crypto/aead.h"
 #include "crypto/hash.h"

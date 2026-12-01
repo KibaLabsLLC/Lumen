@@ -13,6 +13,9 @@
 #include "crypto/subtle_passkey.h"
 #include "net/ssl/crypto_private_key.h"
 #include "net/ssl/ssl_private_key.h"
+#include "third_party/boringssl/src/include/openssl/bio.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/pem.h"
 
 namespace net::key_util {
 

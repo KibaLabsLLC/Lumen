@@ -8,6 +8,7 @@
 #include "base/functional/callback_forward.h"
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/background_sync/background_sync.mojom.h"
 #include "url/origin.h"
 
 #if BUILDFLAG(IS_ANDROID)

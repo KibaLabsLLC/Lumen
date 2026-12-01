@@ -4,6 +4,7 @@
 
 #include "components/autofill/content/renderer/a11y_util.h"
 
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "content/public/test/render_view_test.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/web/web_ax_context.h"

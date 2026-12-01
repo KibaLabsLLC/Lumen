@@ -8,6 +8,7 @@
 
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "media/mojo/mojom/mediadrm_support.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/widevine/cdm/widevine_cdm_common.h"

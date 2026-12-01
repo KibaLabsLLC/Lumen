@@ -38,6 +38,7 @@
 #include "extensions/browser/install_prefs_helper.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/switches.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "url/origin.h"
 

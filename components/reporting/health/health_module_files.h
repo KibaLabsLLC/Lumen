@@ -12,6 +12,7 @@
 #include "base/files/file.h"
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/util/file.h"
 #include "components/reporting/util/status.h"
 #include "components/reporting/util/status_macros.h"

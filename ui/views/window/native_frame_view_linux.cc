@@ -14,6 +14,7 @@
 #include "ui/gfx/canvas.h"
 #include "ui/linux/window_frame_provider.h"
 #include "ui/native_theme/native_theme.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/widget/widget.h"

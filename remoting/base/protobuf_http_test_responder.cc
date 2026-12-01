@@ -10,6 +10,7 @@
 #include "base/run_loop.h"
 #include "net/http/http_status_code.h"
 #include "remoting/base/http_status.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"
 

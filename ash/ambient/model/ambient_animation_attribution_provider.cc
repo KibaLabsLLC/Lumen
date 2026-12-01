@@ -8,6 +8,7 @@
 #include <string>
 
 #include "ash/ambient/model/ambient_backend_model.h"
+#include "ash/public/cpp/ambient/proto/photo_cache_entry.pb.h"
 #include "ash/utility/lottie_util.h"
 #include "base/check.h"
 #include "base/containers/flat_set.h"
@@ -17,6 +18,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "cc/paint/skottie_wrapper.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "ui/lottie/animation.h"
 
 namespace ash {

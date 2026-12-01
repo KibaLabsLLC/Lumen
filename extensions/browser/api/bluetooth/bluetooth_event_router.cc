@@ -28,6 +28,7 @@
 #include "extensions/browser/api/bluetooth/bluetooth_private_api.h"
 #include "extensions/browser/event_router.h"
 #include "extensions/browser/extension_host.h"
+#include "extensions/common/api/bluetooth.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension_id.h"
 

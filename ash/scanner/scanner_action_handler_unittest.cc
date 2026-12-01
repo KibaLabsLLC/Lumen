@@ -24,6 +24,7 @@
 #include "components/drive/drive_api_util.h"
 #include "components/drive/service/drive_service_interface.h"
 #include "components/drive/service/fake_drive_service.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "google_apis/common/api_error_codes.h"
 #include "google_apis/common/dummy_auth_service.h"
 #include "google_apis/common/request_sender.h"

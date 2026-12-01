@@ -14,6 +14,7 @@
 #include "net/base/schemeful_site.h"
 #include "services/network/public/cpp/network_isolation_partition_mojom_traits.h"
 #include "services/network/public/cpp/schemeful_site_mojom_traits.h"
+#include "services/network/public/mojom/network_anonymization_key.mojom-shared.h"
 
 namespace base {
 class UnguessableToken;

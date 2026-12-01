@@ -6,9 +6,11 @@
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_ADAPTERS_TRANSLATION_ADAPTER_H_
 
 #include "base/types/expected.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/browser_apis/tab_strip/types/tab.h"
 #include "components/tabs/public/tab_collection.h"
 #include "components/tabs/public/tab_interface.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api {
 

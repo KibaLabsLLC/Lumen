@@ -28,6 +28,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time_delta_from_string.h"
 #include "components/url_formatter/url_fixer.h"
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/color/color_variant.h"
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/geometry/rect.h"

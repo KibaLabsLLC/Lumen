@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_CROSS_ORIGIN_STORAGE_CROSS_ORIGIN_STORAGE_MANAGER_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_CROSS_ORIGIN_STORAGE_CROSS_ORIGIN_STORAGE_MANAGER_H_
 
+#include "third_party/blink/public/mojom/cross_origin_storage/cross_origin_storage.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"

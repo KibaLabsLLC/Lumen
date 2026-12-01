@@ -9,6 +9,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "build/build_config.h"
+#include "media/mojo/mojom/cdm_service.mojom.h"
 #include "media/mojo/services/cdm_service.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

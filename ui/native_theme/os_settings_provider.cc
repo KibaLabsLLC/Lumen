@@ -17,6 +17,7 @@
 #include "base/sequence_checker.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_provider_key.h"
 #include "ui/gfx/color_conversions.h"
 #include "ui/gfx/color_utils.h"

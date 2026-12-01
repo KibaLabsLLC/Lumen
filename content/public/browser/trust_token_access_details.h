@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/trust_token_access_observer.mojom.h"
+#include "services/network/public/mojom/trust_tokens.mojom-forward.h"
 #include "url/origin.h"
 
 namespace content {

@@ -7,6 +7,7 @@
 #include "base/files/file_util.h"
 #include "base/no_destructor.h"
 #include "base/path_service.h"
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using pc_preserved_file_test =

@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkSize.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 // We can build SSE2 optimized versions for all x86 CPUs
 // except when building for the IOS emulator.

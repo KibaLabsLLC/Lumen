@@ -10,6 +10,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/types/expected.h"
 #include "components/browser_apis/tab_drag/tab_drag_types.h"
+#include "mojo/public/mojom/base/error.mojom-forward.h"
 
 namespace tabs_api {
 

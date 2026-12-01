@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_TRACING_TRACES_INTERNALS_TRACES_INTERNALS_MOJOM_TRAITS_H_
 #define CONTENT_BROWSER_TRACING_TRACES_INTERNALS_TRACES_INTERNALS_MOJOM_TRAITS_H_
 
+#include "content/browser/tracing/traces_internals/traces_internals.mojom.h"
 #include "services/tracing/public/cpp/background_tracing/trace_report_database.h"
 #include "services/tracing/public/cpp/background_tracing/tracing_scenario.h"
 

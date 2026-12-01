@@ -5,6 +5,9 @@
 #ifndef COMPONENTS_OMNIBOX_BROWSER_FUSEBOX_ACTION_MOJO_UTILS_H_
 #define COMPONENTS_OMNIBOX_BROWSER_FUSEBOX_ACTION_MOJO_UTILS_H_
 
+#include "components/omnibox/browser/fusebox_action.mojom.h"
+#include "components/omnibox/browser/searchbox.mojom.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 
 namespace fusebox_action {
 

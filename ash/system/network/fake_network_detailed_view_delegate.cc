@@ -4,6 +4,7 @@
 
 #include "ash/system/network/fake_network_detailed_view_delegate.h"
 
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 
 namespace ash {
 

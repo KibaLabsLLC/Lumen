@@ -11,6 +11,8 @@
 #include "base/strings/string_view_util.h"
 #include "net/cert/cert_net_fetcher.h"
 #include "net/cert/x509_util.h"
+#include "third_party/boringssl/src/pki/cert_errors.h"
+#include "third_party/boringssl/src/pki/pem.h"
 #include "url/gurl.h"
 
 namespace net {

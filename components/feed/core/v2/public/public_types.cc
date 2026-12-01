@@ -6,6 +6,7 @@
 
 #include <ostream>
 #include <tuple>
+#include "components/feed/core/proto/v2/ui.pb.h"
 
 namespace feed {
 

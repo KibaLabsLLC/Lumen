@@ -10,6 +10,7 @@
 #include "ash/public/cpp/notification_utils.h"
 #include "ash/public/cpp/system/toast_data.h"
 #include "ash/public/cpp/system/toast_manager.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/functional/bind.h"
 #include "base/memory/ptr_util.h"
 #include "base/sequence_checker.h"

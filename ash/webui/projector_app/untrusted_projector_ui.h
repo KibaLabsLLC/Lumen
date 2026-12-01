@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/projector_app/mojom/untrusted_projector.mojom.h"
 #include "base/memory/raw_ptr.h"
 #include "components/account_id/account_id.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

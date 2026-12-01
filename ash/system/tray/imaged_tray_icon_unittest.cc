@@ -11,6 +11,7 @@
 #include "ash/public/cpp/session/session_controller.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/system/tray/tray_container.h"
 #include "ash/test/ash_test_base.h"

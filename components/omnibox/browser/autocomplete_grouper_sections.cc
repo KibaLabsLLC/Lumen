@@ -17,6 +17,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_match_type.h"
 #include "components/omnibox/browser/omnibox_field_trial.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 
 namespace {
 constexpr size_t kMobileMostVisitedTilesLimit = 10;

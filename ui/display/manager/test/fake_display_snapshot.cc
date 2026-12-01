@@ -16,6 +16,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_split.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "ui/display/manager/util/display_manager_test_util.h"
 #include "ui/gfx/geometry/size.h"
 

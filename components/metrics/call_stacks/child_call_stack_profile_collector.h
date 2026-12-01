@@ -11,6 +11,8 @@
 #include "base/synchronization/lock.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
+#include "components/metrics/public/mojom/call_stack_profile_collector.mojom.h"
+#include "components/metrics/public/mojom/profile_params.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

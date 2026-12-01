@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_VRP_FLAGS_VRP_FLAGS_FACTORY_IMPL_H_
 #define CONTENT_BROWSER_VRP_FLAGS_VRP_FLAGS_FACTORY_IMPL_H_
 
+#include "components/vrp_flags/vrp_flags.mojom.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

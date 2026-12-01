@@ -6,6 +6,7 @@
 #define COMPONENTS_SERVICES_PATCH_PUBLIC_MOJOM_FILE_PATCHER_MOJOM_TRAITS_H_
 
 #include "base/notreached.h"
+#include "components/services/patch/public/mojom/file_patcher.mojom-shared.h"
 #include "components/zucchini/zucchini.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 

@@ -18,6 +18,7 @@
 #include "build/build_config.h"
 #include "components/policy/core/common/cloud/network_name_cache.h"
 #include "components/policy/core/common/policy_logger.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "net/base/load_flags.h"
 #include "net/base/net_errors.h"
 #include "net/base/proxy_chain.h"
@@ -27,6 +28,7 @@
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace em = enterprise_management;

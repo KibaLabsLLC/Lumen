@@ -43,6 +43,7 @@
 #include "components/omnibox/common/string_cleaning.h"
 #include "components/search_engines/template_url_service.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 namespace {
 

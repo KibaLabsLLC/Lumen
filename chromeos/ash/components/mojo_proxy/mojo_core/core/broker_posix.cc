@@ -13,6 +13,7 @@
 #include "base/logging.h"
 #include "base/memory/platform_shared_memory_region.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/broker_messages.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/channel.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.h"

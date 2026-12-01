@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "content/public/browser/content_browser_client.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom-forward.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)

@@ -22,6 +22,7 @@
 #include "components/gcm_driver/crypto/gcm_message_cryptographer.h"
 #include "components/gcm_driver/crypto/message_payload_parser.h"
 #include "components/gcm_driver/crypto/p256_key_util.h"
+#include "components/gcm_driver/crypto/proto/gcm_encryption_data.pb.h"
 #include "components/gcm_driver/crypto/rfc8291_util.h"
 #include "crypto/keypair.h"
 #include "crypto/random.h"

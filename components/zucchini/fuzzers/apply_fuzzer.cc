@@ -11,6 +11,7 @@
 #include "base/environment.h"
 #include "base/logging.h"
 #include "components/zucchini/buffer_view.h"
+#include "components/zucchini/fuzzers/file_pair.pb.h"
 #include "components/zucchini/patch_reader.h"
 #include "components/zucchini/zucchini.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"

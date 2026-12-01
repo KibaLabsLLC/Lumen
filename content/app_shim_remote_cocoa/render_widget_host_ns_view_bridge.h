@@ -17,10 +17,12 @@
 #import "content/app_shim_remote_cocoa/render_widget_host_view_cocoa.h"
 #import "content/app_shim_remote_cocoa/sharing_service_picker.h"
 #include "content/app_shim_remote_cocoa/sharing_service_picker.h"
+#include "content/common/render_widget_host_ns_view.mojom.h"
 #include "content/public/common/widget_type.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "ui/accelerated_widget_mac/display_ca_layer_tree.h"
+#include "ui/base/mojom/attributed_string.mojom-forward.h"
 #include "ui/display/display_observer.h"
 
 namespace remote_cocoa {

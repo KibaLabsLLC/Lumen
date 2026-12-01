@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "content/public/browser/contacts_picker_properties.h"
+#include "third_party/blink/public/mojom/contacts/contacts_manager.mojom.h"
 
 namespace content {
 

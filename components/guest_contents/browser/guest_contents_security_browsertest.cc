@@ -7,6 +7,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "components/guest_contents/browser/guest_contents_handle.h"
 #include "components/guest_contents/browser/guest_contents_host_impl.h"
+#include "components/guest_contents/common/guest_contents.mojom.h"
 #include "content/public/browser/unowned_inner_web_contents_client.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/content_features.h"

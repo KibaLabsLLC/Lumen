@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/power_monitor/power_observer.h"
+#include "mojo/public/mojom/base/battery_power_status.mojom-shared.h"
 
 namespace mojo {
 

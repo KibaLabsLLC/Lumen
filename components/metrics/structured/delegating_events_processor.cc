@@ -4,6 +4,7 @@
 
 #include "components/metrics/structured/delegating_events_processor.h"
 #include "delegating_events_processor.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 namespace metrics::structured {
 

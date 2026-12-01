@@ -19,6 +19,7 @@
 #include "base/task/current_thread.h"
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
+#include "third_party/icu/source/common/unicode/locid.h"
 
 namespace ash {
 namespace {

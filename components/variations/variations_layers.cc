@@ -19,6 +19,7 @@
 #include "base/numerics/checked_math.h"
 #include "components/variations/entropy_provider.h"
 #include "components/variations/experiment_group_ids.h"
+#include "components/variations/proto/layer.pb.h"
 
 namespace variations {
 

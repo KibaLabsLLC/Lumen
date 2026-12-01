@@ -11,6 +11,8 @@
 
 #include "components/sync/engine/commit_and_get_updates_types.h"
 #include "components/sync/model/metadata_change_list.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 
 namespace syncer {
 

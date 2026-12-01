@@ -6,6 +6,7 @@
 #define COMPONENTS_EMBEDDER_SUPPORT_ORIGIN_TRIALS_ORIGIN_TRIALS_SETTINGS_STORAGE_H_
 
 #include "base/values.h"
+#include "third_party/blink/public/mojom/origin_trials/origin_trials_settings.mojom.h"
 
 namespace embedder_support {
 // This class maintains the state for Origin Trial Settings. This class is

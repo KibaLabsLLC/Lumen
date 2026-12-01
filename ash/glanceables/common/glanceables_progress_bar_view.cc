@@ -9,6 +9,7 @@
 
 #include "ash/glanceables/common/glanceables_view_id.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/controls/progress_bar.h"

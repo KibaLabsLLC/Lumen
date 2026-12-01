@@ -4,6 +4,8 @@
 
 #include "components/payments/content/android_app_communication_helpers.h"
 
+#include "chromeos/components/payments/mojom/payment_app.mojom.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom.h"
 #include "components/payments/core/chrome_os_error_strings.h"
 #include "components/payments/core/method_strings.h"
 #include "content/public/browser/browser_thread.h"

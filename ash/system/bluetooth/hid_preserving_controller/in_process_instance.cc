@@ -5,6 +5,7 @@
 #include "ash/system/bluetooth/hid_preserving_controller/in_process_instance.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/public/mojom/hid_preserving_bluetooth_state_controller.mojom.h"
 #include "ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_state_controller.h"
 #include "base/check.h"
 #include "base/functional/bind.h"

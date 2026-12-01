@@ -7,6 +7,7 @@
 
 #include "chromeos/dbus/common/dbus_callback.h"
 #include "chromeos/dbus/common/dbus_client.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

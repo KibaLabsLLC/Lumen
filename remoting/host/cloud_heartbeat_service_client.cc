@@ -15,6 +15,10 @@
 #include "remoting/base/instance_identity_token_getter.h"
 #include "remoting/base/oauth_token_getter_impl.h"
 #include "remoting/base/protobuf_http_client.h"
+#include "remoting/host/version.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/empty.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/remote_access_host.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/remote_access_service.pb.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace remoting {

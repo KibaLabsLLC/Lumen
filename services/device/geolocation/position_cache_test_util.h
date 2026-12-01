@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_GEOLOCATION_POSITION_CACHE_TEST_UTIL_H_
 
 #include "services/device/geolocation/wifi_data.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 namespace testing {

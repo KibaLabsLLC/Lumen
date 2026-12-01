@@ -5,6 +5,8 @@
 #include "components/saved_tab_groups/internal/migration/tab_group_entity_converter.h"
 
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/saved_tab_group_specifics.pb.h"
+#include "components/sync/protocol/shared_tab_group_data_specifics.pb.h"
 
 namespace tab_groups {
 

@@ -8,6 +8,7 @@
 
 #include "base/mac/mac_util.h"
 #include "components/remote_cocoa/app_shim/native_widget_ns_window_bridge.h"
+#include "components/remote_cocoa/common/native_widget_ns_window_host.mojom.h"
 
 namespace {
 // Workaround for https://crbug.com/1369643

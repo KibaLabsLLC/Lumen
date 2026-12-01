@@ -6,6 +6,7 @@
 
 #include "gpu/command_buffer/service/shared_image/dawn_image_backing.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 
 namespace gpu {
 namespace {

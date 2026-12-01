@@ -11,6 +11,8 @@
 #include "net/cookies/cookie_inclusion_status.h"
 #include "net/cookies/site_for_cookies.h"
 #include "services/network/public/cpp/schemeful_site_mojom_traits.h"
+#include "services/network/public/mojom/cookie_manager.mojom-shared.h"
+#include "services/network/public/mojom/site_for_cookies.mojom-shared.h"
 
 namespace mojo {
 

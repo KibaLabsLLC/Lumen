@@ -5,6 +5,8 @@
 #include "ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_state_controller.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/public/mojom/hid_preserving_bluetooth_state_controller.mojom.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/shell.h"
 #include "ash/system/bluetooth/hid_preserving_controller/disable_bluetooth_dialog_controller_impl.h"
 #include "ash/system/bluetooth/hid_preserving_controller/hid_preserving_bluetooth_metrics.h"

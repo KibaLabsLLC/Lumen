@@ -23,6 +23,7 @@
 #include "net/log/net_log_with_source.h"
 #include "net/test/gtest_util.h"
 #include "services/network/public/cpp/resource_request_body.h"
+#include "services/network/public/mojom/chunked_data_pipe_getter.mojom.h"
 #include "services/network/test_chunked_data_pipe_getter.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

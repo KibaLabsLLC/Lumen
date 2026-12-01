@@ -5,6 +5,7 @@
 #ifndef CONTENT_WEB_TEST_RENDERER_TEST_PREFERENCES_H_
 #define CONTENT_WEB_TEST_RENDERER_TEST_PREFERENCES_H_
 
+#include "third_party/blink/public/mojom/webpreferences/web_preferences.mojom.h"
 #include "third_party/blink/public/platform/web_string.h"
 #include "third_party/blink/public/platform/web_url.h"
 

@@ -45,6 +45,7 @@
 #include "remoting/host/win/wts_terminal_observer.h"
 #include "remoting/host/worker_process_ipc_delegate.h"
 #include "remoting/host/worker_process_launcher.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 using base::win::ScopedHandle;
 

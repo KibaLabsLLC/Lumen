@@ -11,6 +11,7 @@
 #include "base/check.h"
 #include "base/memory/weak_ptr.h"
 #include "content/browser/indexed_db/instance/transaction.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-forward.h"
 #include "third_party/leveldatabase/env_chromium.h"
 
 // Since functions in this file use templates, they must be in a header file

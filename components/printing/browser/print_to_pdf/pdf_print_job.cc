@@ -13,6 +13,8 @@
 #include "base/strings/string_view_util.h"
 #include "components/printing/browser/print_composite_client.h"
 #include "components/printing/browser/print_to_pdf/pdf_print_utils.h"
+#include "components/printing/common/print.mojom.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/page_range.h"
 #include "printing/printing_utils.h"
 

@@ -5,6 +5,8 @@
 #ifndef SERVICES_NETWORK_TEST_MOCK_DEVICE_BOUND_SESSION_MANAGER_H_
 #define SERVICES_NETWORK_TEST_MOCK_DEVICE_BOUND_SESSION_MANAGER_H_
 
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace network {

@@ -9,7 +9,9 @@
 
 #include "ash/public/cpp/ash_web_view.h"
 #include "ash/system/eche/eche_tray.h"
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 
+#include "ash/webui/eche_app_ui/proto/accessibility_mojom.pb.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

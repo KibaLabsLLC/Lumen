@@ -9,6 +9,7 @@
 #include "base/gtest_prod_util.h"
 #include "cc/resources/ui_resource_client.h"
 #include "cc/slim/layer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/point_f.h"
 
 namespace cc::slim {

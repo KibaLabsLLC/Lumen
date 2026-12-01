@@ -8,6 +8,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/synchronization/waitable_event.h"
+#include "third_party/leveldatabase/src/include/leveldb/env.h"
 
 namespace content::indexed_db {
 

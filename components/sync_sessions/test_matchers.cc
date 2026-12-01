@@ -6,6 +6,7 @@
 
 #include "components/sessions/core/session_id.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/session_specifics.pb.h"
 #include "components/sync_sessions/synced_session.h"
 
 namespace sync_sessions {

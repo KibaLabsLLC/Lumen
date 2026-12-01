@@ -12,6 +12,7 @@
 #include "content/public/browser/document_service.h"
 #include "content/public/browser/eye_dropper_listener.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/choosers/color_chooser.mojom.h"
 
 namespace content {
 

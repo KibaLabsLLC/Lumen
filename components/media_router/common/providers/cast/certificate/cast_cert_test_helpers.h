@@ -12,6 +12,7 @@
 
 #include "base/files/file_path.h"
 #include "base/time/time.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
 
 namespace cast_certificate {
 namespace testing {

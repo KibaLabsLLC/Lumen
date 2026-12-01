@@ -5,6 +5,7 @@
 #include "ash/webui/sample_system_web_app_ui/url_constants.h"
 #include "ash/webui/web_applications/test/sandboxed_web_ui_test_base.h"
 #include "base/strings/stringprintf.h"
+#include "build/config/coverage/buildflags.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 

@@ -11,6 +11,7 @@
 #include "base/no_destructor.h"
 #include "components/payments/core/features.h"
 #include "content/public/common/content_features.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

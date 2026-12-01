@@ -10,6 +10,9 @@
 #include "cc/trees/browser_controls_params.h"
 #include "components/viz/common/surfaces/local_surface_id.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/manifest/application_context.mojom.h"
+#include "third_party/blink/public/mojom/manifest/display_mode.mojom.h"
+#include "ui/base/mojom/window_show_state.mojom-shared.h"
 #include "ui/display/screen_infos.h"
 #include "ui/gfx/geometry/size.h"
 

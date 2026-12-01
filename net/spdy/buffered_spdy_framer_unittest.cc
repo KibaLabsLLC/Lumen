@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "net/log/net_log_with_source.h"
 #include "net/spdy/spdy_test_util_common.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 #include "testing/platform_test.h"
 
 namespace net {

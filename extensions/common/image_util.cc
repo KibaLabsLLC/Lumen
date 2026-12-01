@@ -19,6 +19,10 @@
 #include "base/time/time.h"
 #include "base/timer/elapsed_timer.h"
 #include "content/public/common/color_parser.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkImage.h"
 #include "ui/gfx/codec/png_codec.h"
 
 namespace extensions::image_util {

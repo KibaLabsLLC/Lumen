@@ -6,6 +6,12 @@
 
 #include "base/run_loop.h"
 #include "content/public/test/browser_task_environment.h"
+#include "services/network/public/mojom/connection_allowlist.mojom.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/integrity_policy.mojom.h"
+#include "services/network/public/mojom/ip_address_space.mojom-shared.h"
+#include "services/network/public/mojom/referrer_policy.mojom-shared.h"
+#include "services/network/public/mojom/web_sandbox_flags.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -32,6 +32,7 @@
 #include "remoting/host/linux/portal_display_info_loader.h"
 #include "remoting/host/linux/portal_utils.h"
 #include "remoting/host/polling_desktop_display_info_monitor.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 
 namespace remoting {
 

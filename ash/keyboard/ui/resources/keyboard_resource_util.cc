@@ -4,6 +4,8 @@
 
 #include "ash/keyboard/ui/resources/keyboard_resource_util.h"
 
+#include "ash/keyboard/ui/grit/keyboard_resources.h"
+#include "ash/keyboard/ui/grit/keyboard_resources_map.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/path_service.h"

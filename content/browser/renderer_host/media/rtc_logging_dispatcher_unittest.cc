@@ -23,6 +23,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/webrtc/rtc_logging_utils.h"
+#include "third_party/blink/public/mojom/webrtc/rtc_logging.mojom.h"
 
 namespace content {
 

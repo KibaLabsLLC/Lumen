@@ -8,6 +8,7 @@
 
 #include "components/omnibox/browser/fusebox_action_mojo_test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 
 namespace fusebox_action {
 namespace {

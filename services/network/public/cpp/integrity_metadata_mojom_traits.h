@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/containers/span.h"
 #include "services/network/public/cpp/integrity_metadata.h"
+#include "services/network/public/mojom/integrity_metadata.mojom-shared.h"
 
 namespace mojo {
 

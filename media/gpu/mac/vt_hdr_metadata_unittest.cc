@@ -14,6 +14,7 @@
 
 #include "base/apple/scoped_cftyperef.h"
 #include "base/check_op.h"
+#include "media/media_buildflags.h"
 #include "media/parsers/h264_parser.h"
 #include "media/parsers/h26x_parser.h"
 #include "testing/gtest/include/gtest/gtest.h"

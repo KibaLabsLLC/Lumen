@@ -29,6 +29,7 @@
 #include "components/soda/soda_installer_impl_chromeos.h"
 #include "media/base/media_switches.h"
 #include "ui/accessibility/accessibility_features.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/label.h"

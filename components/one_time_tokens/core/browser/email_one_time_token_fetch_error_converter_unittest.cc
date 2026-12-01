@@ -4,6 +4,7 @@
 
 #include "components/one_time_tokens/core/browser/email_one_time_token_fetch_error_converter.h"
 
+#include "components/one_time_tokens/core/browser/fetch_email_one_time_token_error_details.pb.h"
 #include "components/one_time_tokens/core/browser/one_time_token_retrieval_error.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

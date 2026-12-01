@@ -19,6 +19,7 @@
 #include "base/win/post_async_results.h"
 #include "base/win/vector.h"
 #include "content/browser/installedapp/native_win_app_fetcher_impl.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 namespace content {
 

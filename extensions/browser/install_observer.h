@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/observer_list_types.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension_id.h"
 #include "ui/gfx/image/image_skia.h"
 

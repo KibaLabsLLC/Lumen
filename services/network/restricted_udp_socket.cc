@@ -12,6 +12,7 @@
 #include "net/base/network_anonymization_key.h"
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/simple_host_resolver.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 #include "services/network/udp_socket.h"
 
 namespace network {

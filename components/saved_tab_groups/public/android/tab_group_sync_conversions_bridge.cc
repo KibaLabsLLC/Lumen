@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/android/jni_string.h"
+#include "base/android/token_android.h"
 #include "base/uuid.h"
 #include "components/saved_tab_groups/public/android/tab_group_sync_conversions_utils.h"
 #include "components/saved_tab_groups/public/saved_tab_group.h"

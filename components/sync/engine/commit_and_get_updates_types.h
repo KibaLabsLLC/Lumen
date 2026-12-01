@@ -16,6 +16,7 @@
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/base/unique_position.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/sync.pb.h"
 
 namespace syncer {
 

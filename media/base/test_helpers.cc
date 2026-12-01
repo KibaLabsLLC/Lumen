@@ -26,6 +26,7 @@
 #include "media/base/media_util.h"
 #include "media/base/mock_filters.h"
 #include "media/base/video_frame_converter_internals.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/geometry/rect.h"
 
 using ::testing::_;

@@ -10,11 +10,13 @@
 #include "base/check.h"
 #include "base/lazy_instance.h"
 #include "base/no_destructor.h"
+#include "components/guest_view/buildflags/buildflags.h"
 #include "content/public/common/url_constants.h"
 #include "content/public/renderer/render_frame.h"
 #include "content/public/renderer/render_thread.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/permissions/permissions_data.h"
+#include "extensions/grit/extensions_renderer_generated_resources.h"
 #include "extensions/renderer/extension_frame_helper.h"
 #include "extensions/renderer/injection_host.h"
 #include "extensions/renderer/script_context.h"
@@ -27,6 +29,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(ENABLE_GUEST_VIEW)
+#include "extensions/common/mojom/guest_view.mojom.h"
 #endif
 
 namespace extensions {

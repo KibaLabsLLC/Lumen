@@ -17,6 +17,7 @@
 #include "base/test/gmock_callback_support.h"
 #include "base/test/scoped_feature_list.h"
 #include "chromeos/ash/components/game_mode/game_mode_controller.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "ui/aura/window_tree_host.h"
 #include "ui/compositor/compositor.h"

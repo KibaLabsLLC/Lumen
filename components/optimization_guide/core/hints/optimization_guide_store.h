@@ -21,6 +21,7 @@
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "components/optimization_guide/core/hints/memory_hint.h"
 #include "components/optimization_guide/core/hints/store_update_data.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace base {
 class SequencedTaskRunner;

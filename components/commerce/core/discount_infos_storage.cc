@@ -18,6 +18,7 @@
 #include "components/commerce/core/commerce_feature_list.h"
 #include "components/commerce/core/commerce_types.h"
 #include "components/commerce/core/commerce_utils.h"
+#include "components/commerce/core/proto/discounts_db_content.pb.h"
 #include "components/session_proto_db/session_proto_storage.h"
 
 namespace commerce {

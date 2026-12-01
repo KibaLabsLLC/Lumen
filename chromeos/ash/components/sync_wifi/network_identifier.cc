@@ -9,6 +9,9 @@
 #include "base/strings/stringprintf.h"
 #include "chromeos/ash/components/network/network_state.h"
 #include "chromeos/ash/components/sync_wifi/network_type_conversions.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::sync_wifi {
 

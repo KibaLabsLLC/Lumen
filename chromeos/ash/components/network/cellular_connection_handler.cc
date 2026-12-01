@@ -19,6 +19,7 @@
 #include "chromeos/ash/components/network/network_event_log.h"
 #include "chromeos/ash/components/network/network_state.h"
 #include "chromeos/ash/components/network/network_type_pattern.h"
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace ash {
 namespace {

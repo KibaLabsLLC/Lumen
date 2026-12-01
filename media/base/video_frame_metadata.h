@@ -15,6 +15,7 @@
 #include "media/base/capture_version.h"
 #include "media/base/media_export.h"
 #include "media/base/video_transformation.h"
+#include "media/gpu/buildflags.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 

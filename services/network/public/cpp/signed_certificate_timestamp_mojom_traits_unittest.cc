@@ -7,6 +7,7 @@
 #include "base/test/gtest_util.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/cert/signed_certificate_timestamp.h"
+#include "services/network/public/mojom/signed_certificate_timestamp.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

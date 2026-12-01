@@ -8,6 +8,7 @@
 #include "base/sequence_checker.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/input/text_input_host.mojom.h"
 
 namespace base {
 class UnguessableToken;

@@ -10,6 +10,7 @@
 #include "ash/login/ui/management_disclosure_dialog.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/test/pixel/ash_pixel_differ.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/views/controls/button/md_text_button.h"
 

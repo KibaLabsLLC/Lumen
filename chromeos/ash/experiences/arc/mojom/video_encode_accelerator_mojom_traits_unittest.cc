@@ -6,6 +6,7 @@
 
 #include <limits>
 
+#include "chromeos/ash/experiences/arc/mojom/video_common.mojom.h"
 #include "media/base/bitrate.h"
 #include "media/video/video_encode_accelerator.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

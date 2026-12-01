@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "gpu/command_buffer/common/constants.h"
+#include "services/viz/privileged/mojom/gl/context_lost_reason.mojom-shared.h"
 
 namespace mojo {
 

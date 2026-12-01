@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "third_party/blink/public/mojom/input/gesture_event.mojom-blink.h"
 #include "third_party/blink/renderer/platform/widget/input/event_with_callback.h"
 #include "third_party/blink/renderer/platform/widget/input/prediction/filter_factory.h"
 #include "ui/base/prediction/input_predictor.h"

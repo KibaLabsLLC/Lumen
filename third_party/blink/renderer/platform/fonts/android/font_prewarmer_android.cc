@@ -7,6 +7,8 @@
 #include "base/task/thread_pool.h"
 #include "skia/ext/font_utils.h"
 #include "third_party/blink/renderer/platform/instrumentation/tracing/trace_event.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 

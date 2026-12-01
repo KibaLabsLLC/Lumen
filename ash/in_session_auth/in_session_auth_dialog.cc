@@ -11,6 +11,8 @@
 #include "ash/in_session_auth/auth_dialog_contents_view.h"
 #include "ash/public/cpp/session/user_info.h"
 #include "ui/aura/window.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/base/ui_base_types.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/geometry/size.h"

@@ -9,6 +9,7 @@
 #include "base/files/scoped_file.h"
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "content/public/common/zygote/zygote_buildflags.h"
 
 #if !BUILDFLAG(USE_ZYGOTE)
 #error "Can not use zygote without USE_ZYGOTE"

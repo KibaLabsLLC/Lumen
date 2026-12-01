@@ -6,6 +6,7 @@
 
 #include "ash/events/event_rewriter_controller_impl.h"
 #include "ash/public/cpp/accelerators_util.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/shell.h"
 #include "base/strings/utf_string_conversions.h"
 #include "ui/base/accelerators/ash/quick_insert_event_property.h"

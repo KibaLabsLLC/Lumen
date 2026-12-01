@@ -16,11 +16,14 @@
 #include "base/notreached.h"
 #include "base/win/scoped_gdi_object.h"
 #include "base/win/windows_types.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/cursor/cursor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/base/cursor/platform_cursor.h"
 #include "ui/base/resource/resource_bundle_win.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/win/icon_util.h"
+#include "ui/resources/grit/ui_unscaled_resources.h"
 
 namespace ui {
 

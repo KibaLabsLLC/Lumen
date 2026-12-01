@@ -13,6 +13,7 @@
 #include "ash/rotator/screen_rotation_animator.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "base/check.h"
 #include "base/functional/bind.h"

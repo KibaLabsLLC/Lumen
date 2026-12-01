@@ -5,7 +5,9 @@
 #include "ash/system/accessibility/autoclick_menu_view.h"
 
 #include "ash/accessibility/accessibility_controller.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/accessibility/floating_menu_button.h"
 #include "ash/system/tray/tray_constants.h"
 #include "base/functional/bind.h"

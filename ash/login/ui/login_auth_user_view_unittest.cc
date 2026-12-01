@@ -19,6 +19,7 @@
 #include "ash/login/ui/login_user_view.h"
 #include "ash/login/ui/smart_lock_auth_factor_model.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/functional/callback_helpers.h"
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"

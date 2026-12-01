@@ -13,6 +13,7 @@
 #include "base/unguessable_token.h"
 #include "chromeos/ash/services/nearby/public/cpp/mock_quick_start_decoder.h"
 #include "chromeos/ash/services/nearby/public/cpp/nearby_process_manager.h"
+#include "chromeos/ash/services/nearby/public/mojom/quick_start_decoder.mojom.h"
 
 namespace ash::nearby {
 

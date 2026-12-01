@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
 #include "url/origin.h"
 
 namespace webnn {

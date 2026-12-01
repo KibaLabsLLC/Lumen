@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_REQUEST_MODE_H_
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 
 namespace network {
 

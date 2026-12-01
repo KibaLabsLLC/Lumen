@@ -7,12 +7,16 @@
 #include <memory>
 
 #include "ash/webui/eche_app_ui/eche_app_manager.h"
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "ash/webui/eche_app_ui/url_constants.h"
+#include "ash/webui/grit/ash_eche_app_resources.h"
+#include "ash/webui/grit/ash_eche_bundle_resources.h"
 #include "ash/webui/web_applications/webui_test_prod_util.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/url_constants.h"
+#include "mojo/public/js/grit/mojo_bindings_resources.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
 #include "ui/webui/webui_allowlist.h"
 

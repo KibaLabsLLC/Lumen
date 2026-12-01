@@ -32,6 +32,7 @@
 #include "components/omnibox/browser/autocomplete_provider_listener.h"
 #include "components/omnibox/browser/autocomplete_result.h"
 #include "components/omnibox/browser/autocomplete_scoring_signals_annotator.h"
+#include "third_party/omnibox_proto/types.pb.h"
 
 class BookmarkProvider;
 class ClipboardProvider;

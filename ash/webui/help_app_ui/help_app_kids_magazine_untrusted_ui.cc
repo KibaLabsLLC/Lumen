@@ -7,6 +7,8 @@
 #include <string_view>
 
 #include "ash/webui/help_app_ui/url_constants.h"
+#include "chromeos/grit/chromeos_help_app_kids_magazine_bundle_resources.h"
+#include "chromeos/grit/chromeos_help_app_kids_magazine_bundle_resources_map.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"

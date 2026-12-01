@@ -13,6 +13,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/uuid.h"
 #include "components/web_distiller/core/distilled_content_store.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
 #include "components/web_distiller/core/task_tracker.h"
 #include "url/gurl.h"
 

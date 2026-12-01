@@ -23,6 +23,7 @@
 #include "components/variations/variations_client.h"
 #include "components/variations/variations_features.h"
 #include "components/variations/variations_ids_provider.h"
+#include "content/common/renderer_variations_configuration.mojom.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_process_host.h"

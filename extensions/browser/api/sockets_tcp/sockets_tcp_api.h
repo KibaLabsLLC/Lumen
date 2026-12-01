@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "extensions/browser/api/socket/socket_api.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 
 namespace extensions {
 class ResumableTCPSocket;

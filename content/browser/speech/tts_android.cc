@@ -12,6 +12,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "content/browser/speech/tts_controller_impl.h"
 #include "content/browser/speech/tts_environment_android_impl.h"
+#include "content/common/buildflags.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/common/content_client.h"
 

@@ -9,9 +9,11 @@
 #include <string>
 #include <string_view>
 
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 class PrefService;
 

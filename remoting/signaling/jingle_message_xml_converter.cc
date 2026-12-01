@@ -24,6 +24,7 @@
 #include "remoting/signaling/jingle_data_structures.h"
 #include "third_party/libjingle_xmpp/xmllite/xmlconstants.h"
 #include "third_party/libjingle_xmpp/xmllite/xmlelement.h"
+#include "third_party/webrtc/api/jsep.h"
 
 using jingle_xmpp::QName;
 using jingle_xmpp::XmlElement;

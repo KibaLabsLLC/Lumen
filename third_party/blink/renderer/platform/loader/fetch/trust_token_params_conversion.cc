@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/loader/fetch/trust_token_params_conversion.h"
 #include "services/network/public/cpp/optional_trust_token_params.h"
+#include "services/network/public/mojom/trust_tokens.mojom-blink.h"
 
 namespace blink {
 

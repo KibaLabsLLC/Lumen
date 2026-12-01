@@ -21,6 +21,7 @@
 #include "build/buildflag.h"
 #include "components/crash/core/common/crash_key.h"
 #include "components/variations/active_field_trials.h"
+#include "components/variations/buildflags.h"
 #include "components/variations/hashing.h"
 #include "components/variations/synthetic_trials.h"
 #include "components/variations/variations_switches.h"

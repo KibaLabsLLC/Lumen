@@ -9,6 +9,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "components/messages/android/mock_message_dispatcher_bridge.h"
 #include "components/resources/android/theme_resources.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.h"
 #include "content/public/test/test_renderer_host.h"
 #include "testing/gmock/include/gmock/gmock.h"

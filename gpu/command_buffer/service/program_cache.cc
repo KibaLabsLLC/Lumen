@@ -14,6 +14,7 @@
 #include "base/containers/span_writer.h"
 #include "base/hash/hash.h"
 #include "gpu/command_buffer/service/shader_manager.h"
+#include "third_party/angle/src/common/angle_version_info.h"
 
 namespace gpu {
 namespace gles2 {

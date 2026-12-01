@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_CPP_ANNOTATOR_ANNOTATOR_TOOL_H_
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

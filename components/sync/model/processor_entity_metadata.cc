@@ -18,7 +18,10 @@
 #include "components/sync/engine/commit_and_get_updates_types.h"
 #include "components/sync/protocol/collaboration_metadata.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 #include "components/sync/protocol/proto_memory_estimations.h"
+#include "components/sync/protocol/unique_position.pb.h"
 #include "components/version_info/version_info.h"
 #include "url/gurl.h"
 

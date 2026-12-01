@@ -5,6 +5,7 @@
 #include "services/webnn/ort/context_provider_ort.h"
 
 #include "base/feature_list.h"
+#include "services/webnn/public/mojom/features.mojom.h"
 
 namespace webnn::ort {
 

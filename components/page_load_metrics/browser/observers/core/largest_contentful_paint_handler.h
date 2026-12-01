@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "base/trace_event/traced_value.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "components/page_load_metrics/common/page_load_timing.h"
 #include "content/public/browser/frame_tree_node_id.h"
 #include "third_party/blink/public/common/performance/largest_contentful_paint_type.h"

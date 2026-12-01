@@ -34,6 +34,7 @@
 #include "components/drive/drive_api_util.h"
 #include "components/drive/service/drive_api_service.h"
 #include "components/drive/service/drive_service_interface.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "google_apis/common/api_error_codes.h"
 #include "google_apis/common/request_sender.h"
 #include "google_apis/drive/drive_api_parser.h"

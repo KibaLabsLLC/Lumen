@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "services/device/geolocation/position_cache.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

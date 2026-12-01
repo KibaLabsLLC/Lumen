@@ -5,6 +5,7 @@
 #include "services/device/public/cpp/device_features.h"
 
 #include "build/build_config.h"
+#include "services/device/public/cpp/geolocation/buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/windows_version.h"

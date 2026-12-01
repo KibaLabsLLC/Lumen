@@ -14,6 +14,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "ui/gl/buildflags.h"
 
 #if BUILDFLAG(USE_DAWN)
 #include <dawn/wire/Wire.h>

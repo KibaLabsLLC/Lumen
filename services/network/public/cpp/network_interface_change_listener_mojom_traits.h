@@ -9,6 +9,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/address_map_linux.h"
+#include "services/network/public/mojom/network_interface_change_listener.mojom-shared.h"
 
 namespace mojo {
 

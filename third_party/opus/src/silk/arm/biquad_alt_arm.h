@@ -28,6 +28,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #ifndef SILK_BIQUAD_ALT_ARM_H
 # define SILK_BIQUAD_ALT_ARM_H
 
+# include "celt/arm/armcpu.h"
 
 # if defined(OPUS_ARM_MAY_HAVE_NEON_INTR)
 void silk_biquad_alt_stride2_neon(

@@ -8,6 +8,8 @@
 #include <cmath>
 
 #include "skia/ext/skcolorspace_primaries.h"
+#include "skia/public/mojom/skcolorspace_primaries.mojom.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 namespace mojo {
 

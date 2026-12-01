@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "chromeos/ash/services/boca/babelorca/mojom/tachyon_parsing_service.mojom-forward.h"
 
 namespace ash::babelorca {
 

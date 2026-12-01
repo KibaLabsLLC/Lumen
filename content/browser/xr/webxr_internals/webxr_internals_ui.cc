@@ -6,8 +6,11 @@
 
 #include "base/feature_list.h"
 #include "content/browser/xr/webxr_internals/webxr_internals_handler_impl.h"
+#include "content/grit/webxr_internals_resources.h"
+#include "content/grit/webxr_internals_resources_map.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui_data_source.h"
+#include "device/vr/buildflags/buildflags.h"
 
 #include "device/vr/public/cpp/features.h"
 

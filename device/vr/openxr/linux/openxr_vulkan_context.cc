@@ -19,6 +19,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "device/vr/openxr/openxr_util.h"
 #include "gpu/vulkan/vulkan_function_pointers.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/extension_set.h"
 #include "ui/gfx/linux/dmabuf_uapi.h"
 #include "ui/gfx/native_pixmap_handle.h"

@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "base/containers/span.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
 // On Windows don't use FilePath.

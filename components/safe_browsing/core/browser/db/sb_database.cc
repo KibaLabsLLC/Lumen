@@ -27,6 +27,8 @@
 #include "components/safe_browsing/core/browser/db/v4_store.h"
 #include "components/safe_browsing/core/browser/db/v5_store.h"
 #include "components/safe_browsing/core/common/features.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
+#include "components/safe_browsing/core/common/proto/webui.pb.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include "base/apple/backup_util.h"

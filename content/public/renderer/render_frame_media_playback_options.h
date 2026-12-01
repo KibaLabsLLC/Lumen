@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_RENDERER_RENDER_FRAME_MEDIA_PLAYBACK_OPTIONS_H_
 
 #include "content/common/content_export.h"
+#include "content/public/common/media_playback_renderer_type.mojom.h"
 
 namespace content {
 

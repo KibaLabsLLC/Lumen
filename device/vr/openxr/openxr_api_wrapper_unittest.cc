@@ -24,7 +24,10 @@
 #include "device/vr/openxr/openxr_graphics_binding.h"
 #include "device/vr/openxr/test/openxr_mock_helper.h"
 #include "device/vr/openxr/test/openxr_test_helper.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

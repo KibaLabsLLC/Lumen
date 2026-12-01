@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom-forward.h"
+#include "remoting/host/mojom/remote_security_key.mojom.h"
 
 namespace remoting {
 

@@ -11,6 +11,7 @@
 #include "components/page_load_metrics/browser/fake_page_load_metrics_observer_delegate.h"
 #include "components/page_load_metrics/browser/features.h"
 #include "components/page_load_metrics/browser/soft_navigation_data.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

@@ -10,6 +10,7 @@
 #include "build/build_config.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/renderer/platform/scheduler/test/fuzzer/proto/sequence_manager_test_description.pb.h"
 #include "third_party/protobuf/src/google/protobuf/text_format.h"
 #include "third_party/protobuf/src/google/protobuf/util/message_differencer.h"
 

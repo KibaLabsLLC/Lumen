@@ -11,6 +11,7 @@
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/mutable_network_traffic_annotation_tag_mojom_traits.h"
 #include "services/network/public/cpp/proxy_config_mojom_traits.h"
+#include "services/network/public/mojom/proxy_config_with_annotation.mojom-shared.h"
 
 // This file handles the serialization of net::ProxyConfigWithAnnotation.
 

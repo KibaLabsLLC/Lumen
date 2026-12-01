@@ -21,6 +21,8 @@
 #include "chromeos/ash/services/secure_channel/fake_message_receiver.h"
 #include "chromeos/ash/services/secure_channel/fake_nearby_connection_state_listener.h"
 #include "chromeos/ash/services/secure_channel/fake_single_client_proxy.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel_types.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

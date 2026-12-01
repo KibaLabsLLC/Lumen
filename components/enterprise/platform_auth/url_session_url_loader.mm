@@ -22,6 +22,7 @@
 #include "net/base/apple/url_conversions.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_version.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/origin.h"
 #include "url/scheme_host_port.h"
 

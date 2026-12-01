@@ -13,6 +13,8 @@
 
 #include "ash/public/cpp/accelerator_actions.h"
 #include "ash/public/cpp/accelerators.h"
+#include "ash/public/mojom/accelerator_info.mojom.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/webui/shortcut_customization_ui/backend/text_accelerator_part.h"
 #include "base/containers/fixed_flat_set.h"
 #include "ui/base/accelerators/accelerator.h"

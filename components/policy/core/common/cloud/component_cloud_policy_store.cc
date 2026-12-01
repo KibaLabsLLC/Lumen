@@ -26,6 +26,8 @@
 #include "components/policy/core/common/policy_logger.h"
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_proto_decoders.h"
+#include "components/policy/proto/chrome_extension_policy.pb.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/hash.h"
 #include "google_apis/gaia/gaia_auth_util.h"
 #include "url/gurl.h"

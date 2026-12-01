@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "media/capture/capture_switches.h"
+#include "media/capture/mojom/video_capture_types.mojom-shared.h"
 
 namespace media {
 

@@ -6,6 +6,7 @@
 
 #include <array>
 
+#include "third_party/skia/include/core/SkData.h"
 
 namespace media {
 

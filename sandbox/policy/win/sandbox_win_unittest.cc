@@ -26,6 +26,8 @@
 #include "base/win/sid.h"
 #include "base/win/windows_version.h"
 #include "build/build_config.h"
+#include "sandbox/policy/features.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 #include "sandbox/policy/switches.h"
 #include "sandbox/policy/win/lpac_capability.h"

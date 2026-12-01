@@ -10,6 +10,7 @@
 
 #include "media/renderers/win/media_foundation_stream_wrapper.h"
 
+#include "media/media_buildflags.h"
 
 namespace media {
 

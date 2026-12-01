@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/files/safe_base_name.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/safe_base_name.mojom-shared.h"
 
 namespace mojo {
 

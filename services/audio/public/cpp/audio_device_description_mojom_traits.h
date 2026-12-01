@@ -8,6 +8,7 @@
 #include <string>
 
 #include "media/audio/audio_device_description.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
 
 namespace mojo {
 

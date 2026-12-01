@@ -9,6 +9,7 @@
 #include <utility>
 #include <variant>
 
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 #include "third_party/blink/public/common/messaging/cloneable_message.h"
 
 namespace extensions {

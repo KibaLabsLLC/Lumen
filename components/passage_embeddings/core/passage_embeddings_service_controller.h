@@ -15,9 +15,11 @@
 #include "base/observer_list.h"
 #include "base/types/optional_ref.h"
 #include "components/optimization_guide/core/delivery/model_info.h"
+#include "components/optimization_guide/proto/passage_embeddings_model_metadata.pb.h"
 #include "components/passage_embeddings/core/passage_embeddings_service_launcher.h"
 #include "components/passage_embeddings/core/passage_embeddings_types.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/passage_embeddings/public/mojom/passage_embeddings.mojom.h"
 
 namespace base {
 class ElapsedTimer;

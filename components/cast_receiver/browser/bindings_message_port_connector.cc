@@ -10,6 +10,7 @@
 #include "base/functional/bind.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/cast/message_port/cast/message_port_cast.h"
+#include "components/cast/named_message_port_connector/grit/named_message_port_connector_resources.h"
 #include "content/public/browser/message_port_provider.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/web_contents.h"

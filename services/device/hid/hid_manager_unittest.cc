@@ -20,6 +20,7 @@
 #include "services/device/hid/hid_manager_impl.h"
 #include "services/device/public/cpp/test/mock_hid_connection.h"
 #include "services/device/public/cpp/test/mock_hid_service.h"
+#include "services/device/public/mojom/hid.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

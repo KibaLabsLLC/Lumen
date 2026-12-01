@@ -12,7 +12,9 @@
 #include "components/autofill/core/common/autofill_regexes.h"
 #include "components/autofill/core/common/form_data.h"
 #include "components/autofill/core/common/form_field_data.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom.h"
 #include "components/password_manager/core/common/password_manager_constants.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace password_manager::util {
 

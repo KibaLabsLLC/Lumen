@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/notification_center/message_center_constants.h"
 #include "ash/system/notification_center/message_center_utils.h"
 #include "ui/base/l10n/l10n_util.h"

@@ -13,6 +13,7 @@
 #include "components/download/public/common/download_job.h"
 #include "components/download/public/common/url_loader_factory_provider.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 namespace download {
 class DownloadItem;

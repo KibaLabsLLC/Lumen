@@ -4,6 +4,7 @@
 
 #include "ash/system/bluetooth/bluetooth_device_list_controller_impl.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/bluetooth/bluetooth_detailed_view.h"
 #include "ash/system/bluetooth/bluetooth_device_list_item_view.h"
 #include "base/check.h"

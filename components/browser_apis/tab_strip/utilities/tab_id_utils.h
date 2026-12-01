@@ -8,6 +8,7 @@
 #include "base/types/expected.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/browser_apis/tab_strip/types/path.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api::utils {
 

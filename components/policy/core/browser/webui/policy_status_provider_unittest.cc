@@ -9,6 +9,8 @@
 #include <utility>
 
 #include "base/values.h"
+#include "components/policy/proto/device_management_backend.pb.h"
+#include "components/policy/resources/webui/mojom/policy.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

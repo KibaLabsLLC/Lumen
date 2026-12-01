@@ -15,6 +15,7 @@
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/tether/connection_preserver.h"
 #include "chromeos/ash/components/tether/message_wrapper.h"
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 #include "chromeos/ash/components/tether/tether_host_response_recorder.h"
 
 namespace ash::tether {

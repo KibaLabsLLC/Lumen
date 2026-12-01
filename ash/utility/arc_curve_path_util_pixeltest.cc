@@ -12,6 +12,7 @@
 #include "ash/test/pixel/ash_pixel_differ.h"
 #include "ash/utility/arc_curve_path_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/window.h"
 #include "ui/compositor/layer_solid_color.h"
 #include "ui/compositor/layer_type.h"

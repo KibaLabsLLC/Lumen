@@ -11,6 +11,9 @@
 #include "base/command_line.h"
 #include "base/metrics/histogram_functions.h"
 #include "components/one_time_tokens/core/browser/email_one_time_token_fetch_error_converter.h"
+#include "components/one_time_tokens/core/browser/fetch_email_one_time_token_error_details.pb.h"
+#include "components/one_time_tokens/core/browser/fetch_email_one_time_token_request.pb.h"
+#include "components/one_time_tokens/core/browser/fetch_email_one_time_token_response.pb.h"
 #include "components/one_time_tokens/core/browser/one_time_token.h"
 #include "components/one_time_tokens/core/browser/one_time_token_log_sink.h"
 #include "components/one_time_tokens/core/browser/one_time_token_retrieval_error.h"
@@ -26,6 +29,7 @@
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace one_time_tokens {
 

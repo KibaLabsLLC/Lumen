@@ -13,6 +13,7 @@
 #include "base/synchronization/lock.h"
 #include "base/time/time.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 #include "services/network/trust_tokens/types.h"
 #include "url/gurl.h"
 namespace network {

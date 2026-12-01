@@ -20,6 +20,7 @@
 #include "extensions/browser/api/bluetooth_socket/bluetooth_api_socket.h"
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/extension_function_histogram_value.h"
+#include "extensions/common/api/bluetooth_socket.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace device {

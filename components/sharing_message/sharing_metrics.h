@@ -6,9 +6,12 @@
 #define COMPONENTS_SHARING_MESSAGE_SHARING_METRICS_H_
 
 #include "base/time/time.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
+#include "components/sharing_message/proto/sharing_message_type.pb.h"
 #include "components/sharing_message/shared_clipboard/remote_copy_handle_message_result.h"
 #include "components/sharing_message/sharing_constants.h"
 #include "components/sharing_message/sharing_send_message_result.h"
+#include "components/sync/protocol/unencrypted_sharing_message.pb.h"
 
 enum class SharingDeviceRegistrationResult;
 

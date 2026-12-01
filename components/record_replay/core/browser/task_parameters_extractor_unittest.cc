@@ -7,6 +7,7 @@
 #include "base/functional/callback.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace record_replay {

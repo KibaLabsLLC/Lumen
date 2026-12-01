@@ -5,6 +5,7 @@
 #ifndef ASH_HUD_DISPLAY_HUD_CONSTANTS_H_
 #define ASH_HUD_DISPLAY_HUD_CONSTANTS_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 namespace hud_display {

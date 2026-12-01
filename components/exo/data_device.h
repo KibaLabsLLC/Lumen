@@ -17,6 +17,7 @@
 #include "ui/aura/client/drag_drop_delegate.h"
 #include "ui/aura/window_tracker.h"
 #include "ui/base/clipboard/clipboard_observer.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-forward.h"
 
 namespace base {
 class ScopedClosureRunner;

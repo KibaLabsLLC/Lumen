@@ -8,6 +8,7 @@
 
 #include "base/base64.h"
 #include "base/test/task_environment.h"
+#include "components/supervised_user/core/browser/proto/parent_access_callback.pb.h"
 #include "components/supervised_user/core/browser/supervised_user_test_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

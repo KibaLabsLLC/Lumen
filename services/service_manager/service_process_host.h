@@ -10,7 +10,9 @@
 #include "base/functional/callback.h"
 #include "base/process/process_handle.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "services/service_manager/public/cpp/identity.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace service_manager {
 

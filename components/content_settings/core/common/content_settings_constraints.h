@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "base/values.h"
+#include "components/content_settings/core/common/content_settings_enums.mojom.h"
 
 namespace content_settings {
 // Constraints to be applied when setting a content setting.

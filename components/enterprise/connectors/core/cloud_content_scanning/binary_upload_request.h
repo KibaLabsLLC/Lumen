@@ -11,6 +11,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/types/id_type.h"
 #include "base/types/optional_ref.h"
+#include "components/enterprise/common/proto/connectors.pb.h"
 #include "components/enterprise/connectors/core/analysis_settings.h"
 #include "components/enterprise/connectors/core/cloud_content_scanning/common.h"
 #include "url/gurl.h"

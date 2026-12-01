@@ -6,6 +6,9 @@
 #define COMPONENTS_DOWNLOAD_INTERNAL_BACKGROUND_SERVICE_PROTO_CONVERSIONS_H_
 
 #include "components/download/internal/background_service/entry.h"
+#include "components/download/internal/background_service/proto/entry.pb.h"
+#include "components/download/internal/background_service/proto/request.pb.h"
+#include "components/download/internal/background_service/proto/scheduling.pb.h"
 
 namespace download {
 

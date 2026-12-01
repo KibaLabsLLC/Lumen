@@ -14,8 +14,11 @@
 #include "base/strings/strcat.h"
 #include "base/types/fixed_array.h"
 #include "services/webnn/public/cpp/webnn_errors.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
+#include "third_party/xnnpack/src/include/xnnpack.h"  // nogncheck
 #endif  // BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
 
 namespace webnn {

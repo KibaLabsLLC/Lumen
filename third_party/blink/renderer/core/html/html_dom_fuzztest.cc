@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "third_party/blink/renderer/core/html_names.h"
+#include "third_party/blink/renderer/core/mathml_names.h"
+#include "third_party/blink/renderer/core/svg_names.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/css_domains.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/dom_scenario_runner.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/html_domains.h"

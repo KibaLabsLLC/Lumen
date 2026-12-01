@@ -9,6 +9,11 @@
 
 #include "components/optimization_guide/core/model_execution/configs/string_substitution_builder.h"
 #include "components/optimization_guide/core/model_execution/configs/substitution_builder.h"
+#include "components/optimization_guide/proto/features/summarize.pb.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "components/optimization_guide/proto/on_device_model_execution_config.pb.h"
+#include "components/optimization_guide/proto/string_value.pb.h"
+#include "components/optimization_guide/proto/substitution.pb.h"
 
 namespace optimization_guide {
 

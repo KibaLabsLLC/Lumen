@@ -17,6 +17,7 @@
 #include "components/private_ai/connection.h"
 #include "components/private_ai/connection_factory.h"
 #include "components/private_ai/private_ai_common.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 
 namespace private_ai {
 

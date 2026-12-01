@@ -10,6 +10,7 @@
 #include "components/keyed_service/content/browser_context_keyed_service_factory.h"
 #include "extensions/browser/extension_registry_factory.h"
 #include "extensions/browser/extensions_browser_client.h"
+#include "extensions/common/api/storage.h"
 
 using base::trace_event::EstimateMemoryUsage;
 

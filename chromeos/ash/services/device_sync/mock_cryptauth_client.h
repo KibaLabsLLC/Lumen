@@ -8,6 +8,9 @@
 #include "base/functional/callback.h"
 #include "base/observer_list.h"
 #include "chromeos/ash/services/device_sync/cryptauth_client.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_devicesync.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_enrollment.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace ash {

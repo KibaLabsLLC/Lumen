@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "build/build_config.h"
+#include "components/services/quarantine/public/mojom/quarantine.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

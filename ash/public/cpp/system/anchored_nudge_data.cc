@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/time/time.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/views/view.h"

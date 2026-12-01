@@ -8,6 +8,8 @@
 #include <string>
 #include <string_view>
 
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/font.h"
 
 namespace base::i18n {

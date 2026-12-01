@@ -17,6 +17,7 @@
 #include "extensions/common/features/simple_feature.h"
 #include "extensions/common/permissions/permissions_data.h"
 #include "extensions/common/switches.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 
 namespace app_current_window_internal =

@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
+#include "ui/base/ime/mojom/text_edit_commands.mojom-shared.h"
 #include "ui/base/ime/text_edit_commands.h"
 
 namespace mojo {

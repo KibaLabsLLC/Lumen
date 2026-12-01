@@ -16,6 +16,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/sequenced_task_runner.h"
 #include "remoting/protocol/audio_sample_info.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
 
 namespace remoting {
 class FifoBufferWriter;

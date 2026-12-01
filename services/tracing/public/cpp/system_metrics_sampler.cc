@@ -14,6 +14,9 @@
 #include "base/trace_event/common/trace_event_common.h"
 #include "base/trace_event/trace_event.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_descriptor.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/system_metrics.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/data_source_config.gen.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

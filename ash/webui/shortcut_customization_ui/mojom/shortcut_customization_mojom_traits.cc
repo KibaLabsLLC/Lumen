@@ -4,6 +4,7 @@
 
 #include "ash/webui/shortcut_customization_ui/mojom/shortcut_customization_mojom_traits.h"
 
+#include "ash/webui/shortcut_customization_ui/mojom/shortcut_customization.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/events/event_constants.h"

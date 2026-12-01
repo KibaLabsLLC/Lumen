@@ -28,7 +28,10 @@
 #include "components/sync/nigori/pending_local_nigori_commit.h"
 #include "components/sync/nigori/required_passphrase_verifier_impl.h"
 #include "components/sync/nigori/sync_encryption_handler_observer_list.h"
+#include "components/sync/protocol/encryption.pb.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/nigori_local_data.pb.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

@@ -24,6 +24,7 @@
 #include "third_party/blink/renderer/core/svg/svg_a_element.h"
 #include "third_party/blink/renderer/core/svg/svg_text_element.h"
 #include "third_party/blink/renderer/core/svg/svg_text_path_element.h"
+#include "third_party/blink/renderer/core/svg_names.h"
 
 namespace blink {
 

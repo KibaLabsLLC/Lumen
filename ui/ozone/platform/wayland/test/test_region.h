@@ -7,6 +7,7 @@
 
 #include <wayland-server-protocol.h>
 
+#include "third_party/skia/include/core/SkRegion.h"
 
 namespace wl {
 

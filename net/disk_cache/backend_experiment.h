@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "net/base/net_export.h"
+#include "net/disk_cache/buildflags.h"
 
 namespace disk_cache {
 

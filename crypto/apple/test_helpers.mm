@@ -10,6 +10,11 @@
 #include "base/containers/span.h"
 #include "base/numerics/safe_conversions.h"
 #include "crypto/evp.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/ec_key.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
 
 namespace crypto::apple {
 

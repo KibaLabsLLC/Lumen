@@ -5,6 +5,7 @@
 #include "ash/quick_pair/repository/fast_pair/proto_conversions.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/quick_pair/proto/fastpair_data.pb.h"
 #include "ash/quick_pair/repository/fast_pair/device_metadata.h"
 #include "ash/quick_pair/repository/fast_pair_repository.h"
 #include "base/memory/ref_counted_memory.h"

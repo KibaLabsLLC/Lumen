@@ -12,6 +12,7 @@
 #include <utility>
 
 #include "base/functional/callback.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_variant.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/views/controls/label.h"

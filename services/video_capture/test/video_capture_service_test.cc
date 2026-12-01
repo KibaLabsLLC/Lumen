@@ -8,6 +8,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "media/base/media_switches.h"
 #include "services/video_capture/public/cpp/mock_producer.h"
+#include "services/video_capture/public/mojom/constants.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {

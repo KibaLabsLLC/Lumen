@@ -12,6 +12,8 @@
 #include "base/strings/stringprintf.h"
 #include "base/time/time.h"
 #include "media/base/video_types.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/video_common.h"
 
 namespace media {
 

@@ -18,6 +18,7 @@
 #include "ui/display/win/dpi.h"
 #include "ui/display/win/screen_win.h"
 #include "ui/gfx/system_fonts_win.h"
+#include "ui/strings/grit/app_locale_settings.h"
 
 namespace {
 

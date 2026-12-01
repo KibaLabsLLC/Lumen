@@ -8,6 +8,7 @@
 #include "base/containers/flat_map.h"
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/device/public/mojom/sensor_provider.mojom-shared.h"
 
 namespace content {
 

@@ -8,6 +8,8 @@
 #include "base/metrics/field_trial.h"
 #include "components/variations/entropy_provider.h"
 #include "components/variations/processed_study.h"
+#include "components/variations/proto/study.pb.h"
+#include "components/variations/proto/study_fuzzable.pb.h"
 #include "components/variations/variations_layers.h"
 #include "components/variations/variations_seed_processor.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"

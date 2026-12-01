@@ -27,6 +27,7 @@
 #include "media/base/video_codecs.h"
 #include "media/cdm/supported_audio_codecs.h"
 #include "media/cdm/supported_cdm_versions.h"
+#include "media/media_buildflags.h"
 
 #if !BUILDFLAG(ENABLE_LIBRARY_CDMS)
 #error This file should only be compiled when library CDMs are enabled

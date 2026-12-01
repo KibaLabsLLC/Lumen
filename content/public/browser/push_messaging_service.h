@@ -14,6 +14,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/time/time.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom.h"
 #include "url/gurl.h"
 
 namespace blink {

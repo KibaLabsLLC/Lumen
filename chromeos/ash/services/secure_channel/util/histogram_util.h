@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_SERVICES_SECURE_CHANNEL_UTIL_HISTOGRAM_UTIL_H_
 #define CHROMEOS_ASH_SERVICES_SECURE_CHANNEL_UTIL_HISTOGRAM_UTIL_H_
 
+#include "chromeos/ash/services/nearby/public/mojom/nearby_connections_types.mojom.h"
 
 namespace ash {
 namespace secure_channel {

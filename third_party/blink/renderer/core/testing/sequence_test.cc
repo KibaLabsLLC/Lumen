@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/testing/sequence_test.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_double_doublesequence.h"
 
 namespace blink {
 

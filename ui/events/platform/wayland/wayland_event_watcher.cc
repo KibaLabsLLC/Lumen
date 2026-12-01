@@ -18,6 +18,7 @@
 #include "base/task/current_thread.h"
 #include "base/threading/thread.h"
 #include "components/crash/core/common/crash_key.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace ui {
 

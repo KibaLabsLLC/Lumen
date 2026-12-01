@@ -21,6 +21,9 @@
 #include "net/base/network_anonymization_key.h"
 #include "net/base/reconnect_notifier.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "url/gurl.h"
 #include "url/scheme_host_port.h"
 

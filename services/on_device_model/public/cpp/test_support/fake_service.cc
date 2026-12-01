@@ -21,6 +21,9 @@
 #include "base/trace_event/trace_event.h"
 #include "services/on_device_model/ml/chrome_ml_audio_buffer.h"
 #include "services/on_device_model/ml/chrome_ml_types.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom-shared.h"
+#include "third_party/re2/src/re2/re2.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace on_device_model {
 

@@ -14,6 +14,7 @@
 #include "base/strings/string_util.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/template_expressions.h"
+#include "ui/webui/resources/grit/webui_resources.h"
 
 namespace webui {
 

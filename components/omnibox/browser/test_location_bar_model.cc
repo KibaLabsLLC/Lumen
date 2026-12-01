@@ -8,6 +8,7 @@
 #include "ui/base/ui_base_features.h"
 
 #if defined(TOOLKIT_VIEWS)
+#include "components/omnibox/browser/vector_icons.h"  // nogncheck
 #endif
 
 TestLocationBarModel::TestLocationBarModel() {

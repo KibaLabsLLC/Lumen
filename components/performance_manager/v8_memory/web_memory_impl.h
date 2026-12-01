@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/sequence_checker.h"
+#include "components/performance_manager/public/mojom/web_memory.mojom.h"
 #include "components/performance_manager/public/v8_memory/v8_detailed_memory.h"
 #include "components/performance_manager/public/v8_memory/web_memory.h"
 #include "third_party/blink/public/common/tokens/tokens.h"

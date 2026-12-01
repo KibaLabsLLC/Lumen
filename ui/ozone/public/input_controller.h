@@ -15,6 +15,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "ui/ozone/public/mojom/gesture_properties_service.mojom.h"
 
 namespace base {
 class TimeDelta;

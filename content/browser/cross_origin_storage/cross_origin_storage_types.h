@@ -17,6 +17,7 @@
 #include "base/containers/flat_set.h"
 #include "base/containers/span.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/cross_origin_storage/cross_origin_storage.mojom.h"
 #include "url/origin.h"
 
 namespace net {

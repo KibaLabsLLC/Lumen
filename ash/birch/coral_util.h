@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "base/values.h"
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "components/prefs/pref_service.h"
 
 namespace aura {

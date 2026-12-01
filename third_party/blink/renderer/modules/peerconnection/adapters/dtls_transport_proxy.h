@@ -12,6 +12,8 @@
 #include "third_party/blink/renderer/platform/heap/cross_thread_handle.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/heap/visitor.h"
+#include "third_party/webrtc/api/dtls_transport_interface.h"
+#include "third_party/webrtc/api/rtc_error.h"
 
 // The DtlsTransportProxy class takes care of thread-jumping when
 // connecting callbacks from a webrtc::DtlsTransport to a

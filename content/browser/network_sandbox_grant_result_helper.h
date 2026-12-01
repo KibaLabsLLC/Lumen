@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_NETWORK_SANDBOX_GRANT_RESULT_HELPER_H_
 
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 namespace content {
 

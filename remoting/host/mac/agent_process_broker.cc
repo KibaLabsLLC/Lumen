@@ -28,6 +28,8 @@
 #include "remoting/host/ipc_constants.h"
 #include "remoting/host/mac/agent_process_broker_constants.h"
 #include "remoting/host/mojo_caller_security_checker.h"
+#include "remoting/host/mojom/agent_process_broker.mojom.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 
 namespace remoting {
 

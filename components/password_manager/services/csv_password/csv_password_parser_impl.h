@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/password_manager/services/csv_password/public/mojom/csv_password_parser.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

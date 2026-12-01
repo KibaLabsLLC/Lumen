@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_EXPERIENCES_ARC_AUDIO_AUDIO_MOJOM_TRAITS_H_
 
 #include "chromeos/ash/components/audio/audio_device.h"
+#include "chromeos/ash/experiences/arc/mojom/audio.mojom-shared.h"
 
 namespace mojo {
 

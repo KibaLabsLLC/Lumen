@@ -13,6 +13,8 @@
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/font_list_impl.h"
 
 #if BUILDFLAG(IS_MAC)

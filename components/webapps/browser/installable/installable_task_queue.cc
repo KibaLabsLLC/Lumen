@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "components/webapps/browser/installable/installable_data.h"
+#include "third_party/blink/public/mojom/manifest/manifest.mojom.h"
 
 namespace webapps {
 

@@ -14,6 +14,7 @@
 #include "chromeos/ash/services/cellular_setup/public/cpp/fake_activation_delegate.h"
 #include "chromeos/ash/services/cellular_setup/public/cpp/fake_carrier_portal_handler.h"
 #include "chromeos/ash/services/cellular_setup/public/cpp/fake_cellular_setup.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/cellular_setup.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -21,9 +21,11 @@
 #include "components/facilitated_payments/core/metrics/facilitated_payments_metrics.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
 #include "components/wallet/content/browser/walletable_pass_barcode_detector_impl.h"
+#include "components/wallet/content/common/mojom/image_extractor.mojom.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/render_frame_host.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
 #include "url/gurl.h"
 
 namespace payments::facilitated {

@@ -24,6 +24,7 @@
 #include "base/notreached.h"
 #include "base/run_loop.h"
 #include "base/task/current_thread.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"

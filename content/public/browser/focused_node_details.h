@@ -7,6 +7,7 @@
 
 #include "content/public/browser/editable_level.h"
 #include "content/public/browser/global_dom_node_id.h"
+#include "third_party/blink/public/mojom/input/focus_type.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace content {

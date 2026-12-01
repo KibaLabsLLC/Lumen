@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
+#include "content/shell/browser/protocol/browser.h"
 #include "content/shell/browser/protocol/domain_handler.h"
 
 namespace content {

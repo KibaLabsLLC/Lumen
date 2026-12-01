@@ -16,6 +16,7 @@
 #include "base/memory/weak_ptr.h"
 #include "content/browser/webid/idp_network_request_manager.h"
 #include "content/browser/webid/metrics.h"
+#include "third_party/blink/public/mojom/devtools/inspector_issue.mojom.h"
 
 namespace content {
 class RenderFrameHost;

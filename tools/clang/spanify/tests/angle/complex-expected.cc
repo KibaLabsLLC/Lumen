@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "common/span.h"
 
 // Expected rewrite:
 // void process(angle::Span<int> p, size_t n) {

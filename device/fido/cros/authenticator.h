@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/containers/span.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/dbus/u2f/u2f_interface.pb.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"

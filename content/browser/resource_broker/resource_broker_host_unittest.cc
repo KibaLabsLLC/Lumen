@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "base/unguessable_token.h"
 #include "content/public/common/content_features.h"
+#include "content/services/resource_broker/public/mojom/resource_broker.mojom.h"
 #include "content/services/resource_broker/resource_broker_service_impl.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "testing/gtest/include/gtest/gtest.h"

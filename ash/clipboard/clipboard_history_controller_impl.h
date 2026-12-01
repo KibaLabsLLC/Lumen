@@ -27,6 +27,7 @@
 #include "chromeos/ui/clipboard_history/clipboard_history_types.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 class PrefRegistrySimple;
 

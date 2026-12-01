@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "third_party/openscreen/src/cast/common/public/cast_streaming_app_ids.h"
 
 namespace cast_streaming {
 

@@ -24,6 +24,7 @@
 #include "components/dbus/utils/call_method.h"
 #include "components/dbus/utils/name_has_owner.h"
 #include "components/dbus/xdg/portal.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "crypto/kdf.h"

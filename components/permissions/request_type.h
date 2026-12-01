@@ -9,6 +9,8 @@
 
 #include "build/build_config.h"
 #include "components/content_settings/core/common/content_settings_types.h"
+#include "printing/buildflags/buildflags.h"
+#include "third_party/blink/public/public_buildflags.h"
 
 namespace gfx {
 struct VectorIcon;

@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_PHONEHUB_UTIL_HISTOGRAM_UTIL_H_
 #define CHROMEOS_ASH_COMPONENTS_PHONEHUB_UTIL_HISTOGRAM_UTIL_H_
 
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 
 namespace ash {
 namespace phonehub {

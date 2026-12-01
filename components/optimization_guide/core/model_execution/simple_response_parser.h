@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "components/optimization_guide/core/model_execution/response_parser.h"
+#include "components/optimization_guide/proto/descriptors.pb.h"
 
 namespace optimization_guide {
 

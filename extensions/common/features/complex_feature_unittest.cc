@@ -17,6 +17,7 @@
 #include "extensions/common/features/simple_feature.h"
 #include "extensions/common/features/simple_feature_test_constants.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/test/test_context_data.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

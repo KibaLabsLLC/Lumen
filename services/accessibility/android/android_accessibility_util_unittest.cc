@@ -8,6 +8,7 @@
 
 #include "services/accessibility/android/accessibility_node_info_data_wrapper.h"
 #include "services/accessibility/android/android_accessibility_util.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom.h"
 #include "services/accessibility/android/test/android_accessibility_test_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

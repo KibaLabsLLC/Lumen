@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "base/profiler/metadata_recorder.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

@@ -10,6 +10,7 @@
 #include <variant>
 
 #include "build/build_config.h"
+#include "device_management_backend.pb.h"
 
 namespace enterprise_reporting {
 

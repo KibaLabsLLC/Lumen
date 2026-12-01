@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "net/proxy_resolution/proxy_list.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace {
 

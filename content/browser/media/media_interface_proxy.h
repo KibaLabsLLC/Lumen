@@ -18,15 +18,22 @@
 #include "content/public/browser/document_user_data.h"
 #include "content/public/common/cdm_info.h"
 #include "media/cdm/cdm_type.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
+#include "media/mojo/mojom/decryptor.mojom.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
 #include "media/mojo/services/media_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
+#include "services/service_manager/public/mojom/interface_provider.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/task/sequenced_task_runner.h"
+#include "media/mojo/mojom/media_foundation_service.mojom.h"
 #endif
 
 namespace content {

@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/feature_list.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 
 class PrefService;
 

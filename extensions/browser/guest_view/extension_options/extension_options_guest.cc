@@ -28,6 +28,8 @@
 #include "extensions/common/constants.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_handlers/options_page_info.h"
+#include "extensions/strings/grit/extensions_strings.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 
 using content::WebContents;
 using guest_view::GuestViewBase;

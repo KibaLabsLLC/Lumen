@@ -16,6 +16,7 @@
 #include "base/win/com_init_util.h"
 #include "base/win/core_winrt_util.h"
 #include "services/device/generic_sensor/generic_sensor_consts.h"
+#include "services/device/public/mojom/sensor.mojom.h"
 
 namespace device {
 

@@ -5,6 +5,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "third_party/openscreen/src/cast/common/channel/message_framer.h"
+#include "third_party/openscreen/src/platform/base/span.h"
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   openscreen::ByteView buffer(data, size);

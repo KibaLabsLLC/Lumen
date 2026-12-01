@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "base/trace_event/process_memory_dump.h"
+#include "third_party/perfetto/include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h"
 
 namespace memory_instrumentation {
 

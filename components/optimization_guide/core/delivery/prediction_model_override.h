@@ -14,6 +14,7 @@
 #include "base/command_line.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace base {

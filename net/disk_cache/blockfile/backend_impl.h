@@ -26,6 +26,7 @@
 #include "net/disk_cache/blockfile/stats.h"
 #include "net/disk_cache/blockfile/stress_support.h"
 #include "net/disk_cache/disk_cache.h"
+#include "net/net_buildflags.h"
 
 namespace base {
 class SingleThreadTaskRunner;

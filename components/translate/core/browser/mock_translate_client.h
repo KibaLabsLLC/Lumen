@@ -17,6 +17,7 @@
 #include "components/translate/core/browser/translate_prefs.h"
 #include "components/translate/core/common/language_detection_details.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/metrics_proto/translate_event.pb.h"
 
 namespace translate {
 

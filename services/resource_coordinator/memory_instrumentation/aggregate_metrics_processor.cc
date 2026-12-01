@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "base/android/library_loader/anchor_functions_buildflags.h"
 #include "base/bits.h"
 #include "base/command_line.h"
 #include "base/containers/span.h"

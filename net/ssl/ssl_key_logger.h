@@ -10,6 +10,7 @@
 
 #include "base/no_destructor.h"
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

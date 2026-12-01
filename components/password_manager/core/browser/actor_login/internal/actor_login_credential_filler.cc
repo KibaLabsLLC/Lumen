@@ -36,6 +36,7 @@
 #include "components/password_manager/core/browser/password_manager_util.h"
 #include "components/password_manager/core/browser/password_store/password_form_converters.h"
 #include "components/password_manager/core/browser/password_store/stored_credential.h"
+#include "components/strings/grit/components_strings.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
 #include "services/network/public/cpp/is_potentially_trustworthy.h"
 

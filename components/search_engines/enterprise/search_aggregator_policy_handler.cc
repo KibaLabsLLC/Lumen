@@ -9,10 +9,12 @@
 #include "components/omnibox/common/omnibox_features.h"
 #include "components/policy/core/browser/policy_error_map.h"
 #include "components/policy/core/common/policy_map.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_value_map.h"
 #include "components/search_engines/default_search_manager.h"
 #include "components/search_engines/enterprise/enterprise_search_manager.h"
 #include "components/search_engines/enterprise/search_engine_fields_validators.h"
+#include "components/strings/grit/components_strings.h"
 #include "url/gurl.h"
 
 namespace policy {

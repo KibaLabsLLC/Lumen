@@ -13,6 +13,7 @@
 #include "components/omnibox/browser/suggestion_group_util.h"
 #include "components/omnibox/common/input_state.h"
 #include "components/omnibox/common/omnibox_feature_configs.h"
+#include "third_party/omnibox_proto/tool_mode.pb.h"
 
 class Section;
 using Groups = std::vector<Group>;

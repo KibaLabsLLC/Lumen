@@ -40,6 +40,7 @@
 #include "extensions/common/utils/base_string.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/mime_util.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "third_party/blink/public/common/mime_util/mime_util.h"
 
 namespace extensions {

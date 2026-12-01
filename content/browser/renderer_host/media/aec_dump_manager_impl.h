@@ -11,6 +11,7 @@
 #include "base/process/process_handle.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "third_party/blink/public/mojom/mediastream/aec_dump.mojom.h"
 
 namespace base {
 class File;

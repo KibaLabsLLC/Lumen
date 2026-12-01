@@ -5,6 +5,7 @@
 #include "ui/touch_selection/touch_selection_magnifier_aura.h"
 
 #include "cc/paint/paint_flags.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_provider.h"
 #include "ui/color/color_provider_manager.h"

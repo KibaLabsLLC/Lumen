@@ -32,6 +32,7 @@
 #include "services/preferences/tracked/pref_hash_filter.h"
 #include "template_url_prepopulate_data_resolver.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/search_engines_data/resources/definitions/prepopulated_engines.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)

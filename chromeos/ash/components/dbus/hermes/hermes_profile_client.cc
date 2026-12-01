@@ -15,6 +15,7 @@
 #include "dbus/bus.h"
 #include "dbus/object_manager.h"
 #include "dbus/property.h"
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace dbus {
 

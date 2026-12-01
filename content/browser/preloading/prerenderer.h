@@ -7,6 +7,7 @@
 
 #include "content/browser/preloading/preloading_confidence.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom.h"
 
 namespace content {
 

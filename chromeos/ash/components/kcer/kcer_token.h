@@ -12,6 +12,7 @@
 #include "chromeos/ash/components/kcer/chaps/high_level_chaps_client.h"
 #include "chromeos/ash/components/kcer/chaps/session_chaps_client.h"
 #include "chromeos/ash/components/kcer/kcer.h"
+#include "chromeos/ash/components/kcer/key_permissions.pb.h"
 #include "crypto/scoped_nss_types.h"
 
 namespace kcer::internal {

@@ -10,6 +10,7 @@
 #include "components/optimization_guide/core/inference/base_model_executor.h"
 #include "components/optimization_guide/core/inference/model_executor.h"
 #include "components/optimization_guide/core/inference/model_handler.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

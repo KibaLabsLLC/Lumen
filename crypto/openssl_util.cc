@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/logging.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
 
 namespace crypto {
 

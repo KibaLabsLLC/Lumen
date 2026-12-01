@@ -15,6 +15,7 @@
 #include "base/run_loop.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
+#include "chromeos/ash/components/dbus/oobe_config/oobe_config.pb.h"
 #include "chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.h"
 #include "dbus/message.h"
 #include "dbus/mock_bus.h"
@@ -22,6 +23,8 @@
 #include "dbus/object_path.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/oobe_config/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 using ::testing::_;
 using ::testing::Invoke;

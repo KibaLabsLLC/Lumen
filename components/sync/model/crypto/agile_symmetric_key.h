@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "components/sync/protocol/agile_encryption_keys.pb.h"
 #include "crypto/aead.h"
 
 namespace syncer {

@@ -19,6 +19,8 @@
 #include "media/gpu/svc_layers.h"
 #include "media/gpu/vaapi/vaapi_common.h"
 #include "media/gpu/vaapi/vaapi_wrapper.h"
+#include "third_party/libaom/source/libaom/av1/ratectrl_rtc.h"
+#include "third_party/libgav1/src/src/utils/constants.h"
 
 namespace media {
 namespace {

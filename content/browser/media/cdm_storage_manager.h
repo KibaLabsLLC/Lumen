@@ -20,6 +20,7 @@
 #include "content/public/browser/cdm_storage_data_model.h"
 #include "content/public/browser/storage_partition.h"
 #include "media/cdm/cdm_type.h"
+#include "media/mojo/mojom/cdm_storage.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 

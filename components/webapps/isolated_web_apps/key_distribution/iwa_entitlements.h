@@ -12,6 +12,7 @@
 
 #include "base/component_export.h"
 #include "base/values.h"
+#include "components/webapps/isolated_web_apps/key_distribution/proto/key_distribution.pb.h"
 
 namespace web_app {
 

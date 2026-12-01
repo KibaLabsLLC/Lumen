@@ -22,6 +22,7 @@
 #include "remoting/client/common/client_status_observer.h"
 #include "remoting/protocol/frame_consumer.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace remoting {
 class AudioPacket;

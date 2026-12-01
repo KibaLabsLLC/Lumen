@@ -15,6 +15,7 @@
 #include "ash/public/cpp/wallpaper/sea_pen_image.h"
 #include "ash/public/cpp/wallpaper/wallpaper_info.h"
 #include "ash/public/cpp/wallpaper/wallpaper_types.h"
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
 #include "base/containers/hashing_lru_cache.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_helpers.h"

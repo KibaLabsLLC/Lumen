@@ -5,6 +5,7 @@
 #include "components/page_content_annotations/content/mock_page_content_services.h"
 
 #include "base/memory/scoped_refptr.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "components/passage_embeddings/core/passage_embeddings_types.h"
 
 namespace page_content_annotations {

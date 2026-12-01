@@ -25,7 +25,12 @@
 #include "components/omnibox/common/logger.h"
 #include "components/omnibox/common/omnibox_metrics_utils.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
+#include "third_party/metrics_proto/omnibox_input_type.pb.h"
+#include "third_party/metrics_proto/omnibox_scoring_signals.pb.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 using metrics::OmniboxEventProto;
 

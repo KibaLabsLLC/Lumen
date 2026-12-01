@@ -32,6 +32,7 @@
 #include "base/types/pass_key.h"
 #include "components/reporting/compression/compression_module.h"
 #include "components/reporting/encryption/encryption_module_interface.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/resources/resource_managed_buffer.h"
 #include "components/reporting/storage/storage_configuration.h"
 #include "components/reporting/storage/storage_uploader_interface.h"

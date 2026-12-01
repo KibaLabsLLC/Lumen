@@ -8,6 +8,7 @@
 #include "base/memory/ref_counted.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 
 namespace page_content_annotations {
 

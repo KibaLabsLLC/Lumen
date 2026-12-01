@@ -4,6 +4,7 @@
 
 #include "remoting/protocol/port_allocator_factory.h"
 
+#include "third_party/webrtc/p2p/base/port_allocator.h"
 
 namespace remoting::protocol {
 

@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "services/device/compute_pressure/cpu_probe_manager.h"
 #include "services/device/public/cpp/compute_pressure/cpu_pressure_converter.h"
+#include "services/device/public/mojom/pressure_update.mojom-shared.h"
 
 namespace device {
 

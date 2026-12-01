@@ -11,6 +11,7 @@
 
 #include "base/containers/span.h"
 #include "net/device_bound_sessions/registration_fetcher.h"
+#include "net/net_buildflags.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 
 class GURL;

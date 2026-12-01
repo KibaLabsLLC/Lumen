@@ -4,6 +4,7 @@
 
 #include "extensions/browser/test_runtime_api_delegate.h"
 
+#include "extensions/common/api/runtime.h"
 #include "extensions/common/extension_id.h"
 
 namespace extensions {

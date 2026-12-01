@@ -38,6 +38,8 @@
 #include "media/base/channel_layout.h"
 #include "media/base/win/mf_helpers.h"
 #include "media/gpu/command_buffer_helper.h"
+#include "media/media_buildflags.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 #if BUILDFLAG(ENABLE_PLATFORM_AC4_AUDIO)
 #include "media/formats/mp4/ac4.h"

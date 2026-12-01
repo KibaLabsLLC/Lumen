@@ -17,7 +17,11 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/supports_user_data.h"
+#include "build/blink_buildflags.h"
 #include "components/download/public/common/download_danger_type.h"
+#include "components/enterprise/common/proto/connectors.pb.h"
+#include "components/enterprise/common/proto/synced/browser_events.pb.h"
+#include "components/enterprise/common/proto/synced_from_google3/chrome_reporting_entity.pb.h"
 #include "components/enterprise/connectors/core/reporting_constants.h"
 #include "url/gurl.h"
 

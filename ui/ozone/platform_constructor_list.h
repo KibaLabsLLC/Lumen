@@ -6,6 +6,7 @@
 #define UI_OZONE_PLATFORM_CONSTRUCTOR_LIST_H_
 
 
+#include "ui/ozone/platform_list.h"
 
 namespace ui {
 

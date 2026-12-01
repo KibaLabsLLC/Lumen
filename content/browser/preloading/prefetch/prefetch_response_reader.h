@@ -12,6 +12,9 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "net/http/http_cookie_indices.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace ukm::builders {
 class PrefetchProxy_PrefetchedResource;

@@ -15,6 +15,7 @@
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "third_party/private_membership/src/private_membership_rlwe.pb.h"
 
 namespace psm_rlwe = private_membership::rlwe;
 

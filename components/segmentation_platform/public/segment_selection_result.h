@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 namespace segmentation_platform {
 

@@ -16,6 +16,7 @@
 #include "base/strings/stringprintf.h"
 #include "chromeos/ash/components/kcer/kcer.h"
 #include "net/ssl/ssl_private_key.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace kcer {
 namespace {

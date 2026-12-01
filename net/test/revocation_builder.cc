@@ -8,6 +8,7 @@
 
 #include "base/containers/span.h"
 #include "base/functional/callback.h"
+#include "base/hash/sha1.h"
 #include "base/strings/string_util.h"
 #include "base/strings/string_view_util.h"
 #include "base/test/bind.h"
@@ -19,6 +20,9 @@
 #include "net/cert/x509_util.h"
 #include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
+#include "third_party/boringssl/src/pki/input.h"
 
 namespace net {
 

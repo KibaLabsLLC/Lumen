@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/core/animation/effect_model.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_iteration_composite_operation.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_keyframe_effect_options.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 
 namespace blink {

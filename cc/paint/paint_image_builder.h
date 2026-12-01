@@ -15,6 +15,7 @@
 #include "cc/paint/paint_worklet_input.h"
 #include "cc/paint/skia_paint_image_generator.h"
 #include "cc/paint/texture_backing.h"
+#include "third_party/skia/include/core/SkImage.h"
 
 namespace cc {
 

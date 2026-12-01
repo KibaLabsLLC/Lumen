@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <span>
 
+#include "rtc_base/numerics/safe_conversions.h"
 
 namespace webrtc {
 

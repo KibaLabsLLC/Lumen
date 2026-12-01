@@ -52,6 +52,8 @@
 #include "net/cert/x509_util_nss.h"
 #include "net/proxy_resolution/proxy_config.h"
 #include "net/proxy_resolution/proxy_host_matching_rules.h"
+#include "third_party/boringssl/src/pki/pem.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 

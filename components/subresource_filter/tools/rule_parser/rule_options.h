@@ -7,6 +7,7 @@
 
 #include <limits>
 
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "components/url_pattern_index/url_pattern_index.h"
 
 namespace subresource_filter {

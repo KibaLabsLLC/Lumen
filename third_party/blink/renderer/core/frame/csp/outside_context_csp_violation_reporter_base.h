@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_CSP_OUTSIDE_CONTEXT_CSP_VIOLATION_REPORTER_BASE_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_CSP_OUTSIDE_CONTEXT_CSP_VIOLATION_REPORTER_BASE_H_
 
+#include "third_party/blink/public/mojom/security_context/outside_context_csp_violation_reporter.mojom-blink.h"
 #include "third_party/blink/renderer/core/core_export.h"
 
 namespace blink {

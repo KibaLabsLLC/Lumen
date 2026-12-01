@@ -6,6 +6,7 @@
 #define UI_ACCESSIBILITY_MOJOM_AX_MODE_MOJOM_TRAITS_H_
 
 #include "ui/accessibility/ax_mode.h"
+#include "ui/accessibility/mojom/ax_mode.mojom-shared.h"
 
 namespace mojo {
 

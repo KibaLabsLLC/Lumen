@@ -13,6 +13,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/boca/babelorca/caption_controller.h"
+#include "media/mojo/mojom/speech_recognition.mojom-forward.h"
 
 namespace captions {
 class CaptionBubbleController;

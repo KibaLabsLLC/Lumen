@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "components/commerce/core/commerce_types.h"
+#include "components/commerce/core/proto/price_tracking.pb.h"
 #include "components/optimization_guide/core/hints/optimization_metadata.h"
 #include "url/gurl.h"
 

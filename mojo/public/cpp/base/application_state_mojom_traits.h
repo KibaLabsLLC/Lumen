@@ -8,6 +8,7 @@
 #include "base/android/application_status_listener.h"
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/application_state.mojom-shared.h"
 
 namespace mojo {
 

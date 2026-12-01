@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/data_decoder/public/cpp/data_decoder.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace data_decoder {
 

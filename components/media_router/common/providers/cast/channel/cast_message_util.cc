@@ -14,6 +14,7 @@
 #include "build/build_config.h"
 #include "components/media_router/common/providers/cast/channel/cast_auth_util.h"
 #include "components/media_router/common/providers/cast/channel/enum_table.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 using cast_util::EnumToString;
 using cast_util::StringToEnum;

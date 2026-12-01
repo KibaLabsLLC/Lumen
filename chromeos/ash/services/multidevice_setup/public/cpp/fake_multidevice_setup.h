@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "chromeos/ash/services/multidevice_setup/multidevice_setup_base.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/remote_set.h"

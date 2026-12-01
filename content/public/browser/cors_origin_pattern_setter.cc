@@ -13,6 +13,7 @@
 #include "content/public/browser/shared_cors_origin_access_list.h"
 #include "content/public/browser/storage_partition.h"
 #include "mojo/public/cpp/bindings/clone_traits.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace content {
 

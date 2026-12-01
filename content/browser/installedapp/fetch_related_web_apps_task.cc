@@ -11,6 +11,7 @@
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/common/content_client.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 namespace content {
 

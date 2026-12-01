@@ -33,6 +33,7 @@
 
 #include "base/dcheck_is_on.h"
 #include "base/task/single_thread_task_runner.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom-blink.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/fileapi/file_error.h"

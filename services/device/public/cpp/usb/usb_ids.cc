@@ -14,6 +14,7 @@
 #include "base/no_destructor.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/numerics/checked_math.h"
+#include "services/device/public/cpp/usb/grit/usb_ids_resources.h"  // nogncheck
 #include "ui/base/resource/resource_bundle.h"
 
 namespace device {

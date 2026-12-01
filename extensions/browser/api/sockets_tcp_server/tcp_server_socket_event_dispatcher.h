@@ -15,6 +15,7 @@
 #include "extensions/browser/api/sockets_tcp_server/sockets_tcp_server_api.h"
 #include "extensions/common/extension_id.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 
 namespace content {
 class BrowserContext;

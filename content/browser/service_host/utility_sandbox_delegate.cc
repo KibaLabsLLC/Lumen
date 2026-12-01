@@ -10,6 +10,9 @@
 #include "build/build_config.h"
 #include "content/browser/sandboxed_process_launcher_delegate.h"
 #include "content/common/features.h"
+#include "content/public/common/zygote/zygote_buildflags.h"
+#include "media/gpu/buildflags.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "content/public/browser/content_browser_client.h"
@@ -22,6 +25,7 @@
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "media/media_buildflags.h"
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 
 #if BUILDFLAG(IS_MAC)

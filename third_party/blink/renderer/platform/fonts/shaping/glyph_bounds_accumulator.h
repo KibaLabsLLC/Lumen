@@ -39,6 +39,7 @@
 #include "ui/gfx/geometry/rect_f.h"
 
 #if defined(USE_SIMD_FOR_COMPUTING_GLYPH_BOUNDS)
+#include "third_party/highway/src/hwy/highway.h"
 #endif  // defined(USE_SIMD_FOR_COMPUTING_GLYPH_BOUNDS)
 
 namespace blink {

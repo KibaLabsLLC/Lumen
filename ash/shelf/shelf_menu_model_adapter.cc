@@ -17,6 +17,7 @@
 #include "base/types/expected.h"
 #include "ui/aura/env.h"
 #include "ui/base/accelerators/accelerator.h"
+#include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
 #include "ui/events/event_target.h"

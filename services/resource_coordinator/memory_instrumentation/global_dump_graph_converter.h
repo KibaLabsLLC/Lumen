@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "services/resource_coordinator/memory_instrumentation/graph.h"
+#include "third_party/perfetto/include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h"
 
 namespace memory_instrumentation {
 

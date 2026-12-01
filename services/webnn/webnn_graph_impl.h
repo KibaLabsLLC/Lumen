@@ -17,6 +17,7 @@
 #include "services/webnn/public/cpp/operand_descriptor.h"
 #include "services/webnn/public/cpp/webnn_trace.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_device.mojom.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 
 namespace webnn {

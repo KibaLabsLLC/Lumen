@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom.h"
 
 namespace content::indexed_db {
 

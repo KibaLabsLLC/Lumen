@@ -9,6 +9,7 @@
 
 #include <cmath>
 
+#include "remoting/proto/event.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 // This file contains matchers for protocol events.

@@ -9,6 +9,7 @@
 #include "net/log/file_net_log_observer.h"
 #include "net/log/net_log_capture_mode.h"
 #include "net/log/net_log_event_type.h"
+#include "services/network/public/mojom/net_log.mojom-shared.h"
 
 namespace mojo {
 

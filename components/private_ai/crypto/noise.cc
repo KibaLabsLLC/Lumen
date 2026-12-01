@@ -12,6 +12,8 @@
 #include "crypto/aead.h"
 #include "crypto/hash.h"
 #include "crypto/kdf.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
 
 namespace private_ai {
 

@@ -20,6 +20,7 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/user_manager/known_user.h"
+#include "ui/chromeos/styles/cros_styles.h"
 
 namespace ash {
 

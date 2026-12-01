@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "ash/public/mojom/accelerator_info.mojom.h"
 
 namespace ash::shortcut_ui {
 

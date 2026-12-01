@@ -17,6 +17,7 @@
 #include "components/lens/lens_entrypoints.h"
 #include "components/lens/lens_features.h"
 #include "components/lens/lens_metadata.h"
+#include "components/lens/lens_metadata.mojom.h"
 #include "net/base/url_util.h"
 #include "url/gurl.h"
 

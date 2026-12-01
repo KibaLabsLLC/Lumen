@@ -10,6 +10,7 @@
 #include <string_view>
 #include <vector>
 
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

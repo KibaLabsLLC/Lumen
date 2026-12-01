@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_COLOR_INTERNALS_COLOR_INTERNALS_UI_H_
 #define ASH_WEBUI_COLOR_INTERNALS_COLOR_INTERNALS_UI_H_
 
+#include "ash/webui/color_internals/mojom/color_internals.mojom.h"
 #include "ash/webui/color_internals/url_constants.h"
 #include "content/public/browser/webui_config.h"
 #include "content/public/common/url_constants.h"

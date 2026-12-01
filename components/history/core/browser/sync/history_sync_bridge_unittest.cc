@@ -26,6 +26,8 @@
 #include "components/sync/model/data_type_local_change_processor.h"
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/model/metadata_change_list.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/history_specifics.pb.h"
 #include "components/sync/protocol/proto_value_conversions.h"
 #include "components/sync/test/forwarding_data_type_local_change_processor.h"
 #include "google_apis/gaia/gaia_id.h"

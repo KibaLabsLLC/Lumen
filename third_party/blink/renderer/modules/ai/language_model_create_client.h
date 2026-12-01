@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/task/sequenced_task_runner.h"
+#include "third_party/blink/public/mojom/ai/ai_common.mojom-blink.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_language_model_create_options.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/modules/ai/ai_context_observer.h"
 #include "third_party/blink/renderer/modules/ai/language_model.h"

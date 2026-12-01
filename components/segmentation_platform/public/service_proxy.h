@@ -11,6 +11,7 @@
 
 #include "base/observer_list_types.h"
 #include "base/time/time.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 namespace segmentation_platform {
 

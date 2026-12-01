@@ -10,6 +10,7 @@
 #include "base/android/jni_android.h"
 #include "base/android/jni_array.h"
 #include "base/android/jni_string.h"
+#include "build/branding_buildflags.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_data.h"
 #include "ui/base/resource/resource_bundle.h"
@@ -18,6 +19,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(ENABLE_BUILTIN_SEARCH_PROVIDER_ASSETS)
+#include "third_party/search_engines_data/search_engines_scaled_resources_map.h"
 #endif
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

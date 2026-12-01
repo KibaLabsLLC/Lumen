@@ -8,6 +8,8 @@
 
 #include "base/test/task_environment.h"
 #include "components/media_router/common/discovery/media_sink_internal.h"
+#include "components/media_router/common/mojom/media_router.mojom.h"
+#include "components/media_router/common/mojom/media_router_traits_test_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

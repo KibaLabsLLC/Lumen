@@ -4,6 +4,8 @@
 
 #include "ash/system/phonehub/camera_roll_thumbnail.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
@@ -12,6 +14,7 @@
 #include "chromeos/ash/components/phonehub/camera_roll_item.h"
 #include "chromeos/ash/components/phonehub/fake_camera_roll_manager.h"
 #include "chromeos/ash/components/phonehub/fake_user_action_recorder.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/class_property.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/compositor/property_change_reason.h"

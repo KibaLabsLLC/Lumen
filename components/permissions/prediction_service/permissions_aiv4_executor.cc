@@ -11,6 +11,7 @@
 #include "base/types/optional_ref.h"
 #include "build/build_config.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/permissions/prediction_service/permissions_aiv4_model_metadata.pb.h"
 #include "third_party/tflite_support/src/tensorflow_lite_support/cc/task/core/task_utils.h"
 
 namespace permissions {

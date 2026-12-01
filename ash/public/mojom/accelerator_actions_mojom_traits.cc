@@ -5,6 +5,7 @@
 #include "ash/public/mojom/accelerator_actions_mojom_traits.h"
 
 #include "ash/public/cpp/accelerator_actions.h"
+#include "ash/public/mojom/accelerator_actions.mojom.h"
 #include "base/notreached.h"
 
 namespace mojo {

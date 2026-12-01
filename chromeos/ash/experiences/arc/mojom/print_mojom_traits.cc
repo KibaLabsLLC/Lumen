@@ -5,6 +5,7 @@
 #include "chromeos/ash/experiences/arc/mojom/print_mojom_traits.h"
 
 #include "base/strings/stringprintf.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/units.h"
 
 namespace mojo {

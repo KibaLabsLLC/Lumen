@@ -6,6 +6,7 @@
 
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/accelerators/accelerator.h"
+#include "ui/base/accelerators/mojom/accelerator.mojom.h"
 #include "ui/events/event_constants.h"
 
 namespace ui {

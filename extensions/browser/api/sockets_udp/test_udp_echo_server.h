@@ -10,6 +10,7 @@
 #include "base/threading/thread.h"
 #include "net/base/completion_once_callback.h"
 #include "net/base/host_port_pair.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "services/network/test/udp_socket_test_util.h"
 
 namespace net {

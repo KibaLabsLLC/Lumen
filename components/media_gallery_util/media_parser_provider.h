@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_MEDIA_GALLERY_UTIL_MEDIA_PARSER_PROVIDER_H_
 #define COMPONENTS_MEDIA_GALLERY_UTIL_MEDIA_PARSER_PROVIDER_H_
 
+#include "components/media_gallery_util/public/mojom/media_parser.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

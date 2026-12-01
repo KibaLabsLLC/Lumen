@@ -13,6 +13,7 @@
 
 #include "base/base64.h"
 #include "base/compiler_specific.h"
+#include "base/feature_list.h"
 #include "base/memory_coordinator/memory_coordinator_features.h"
 #include "base/memory_coordinator/traits.h"
 #include "base/memory_coordinator/utils.h"

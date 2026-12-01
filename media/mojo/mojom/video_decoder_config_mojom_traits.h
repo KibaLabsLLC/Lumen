@@ -9,6 +9,7 @@
 
 #include "media/base/ipc/media_param_traits.h"
 #include "media/base/video_decoder_config.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "media/mojo/mojom/video_aspect_ratio_mojom_traits.h"
 #include "media/mojo/mojom/video_color_space_mojom_traits.h"
 #include "media/mojo/mojom/video_spatial_format_mojom_traits.h"

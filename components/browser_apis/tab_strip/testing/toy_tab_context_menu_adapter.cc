@@ -4,6 +4,7 @@
 
 #include "components/browser_apis/tab_strip/testing/toy_tab_context_menu_adapter.h"
 
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api::testing {
 

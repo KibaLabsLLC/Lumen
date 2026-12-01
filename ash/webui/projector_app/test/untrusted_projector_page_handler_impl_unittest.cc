@@ -7,6 +7,8 @@
 #include "ash/constants/ash_pref_names.h"
 #include "ash/public/cpp/projector/projector_new_screencast_precondition.h"
 #include "ash/public/cpp/test/mock_projector_controller.h"
+#include "ash/webui/projector_app/mojom/untrusted_projector.mojom.h"
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom.h"
 #include "ash/webui/projector_app/test/mock_app_client.h"
 #include "base/files/safe_base_name.h"
 #include "base/run_loop.h"

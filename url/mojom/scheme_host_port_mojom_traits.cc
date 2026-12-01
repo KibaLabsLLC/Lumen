@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "url/mojom/scheme_host_port.mojom-shared.h"
 #include "url/scheme_host_port.h"
 
 namespace mojo {

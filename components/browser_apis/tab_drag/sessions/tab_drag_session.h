@@ -17,6 +17,7 @@
 #include "components/browser_apis/tab_drag/destinations/drop_target_id.h"
 #include "components/browser_apis/tab_drag/tab_drag_types.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
+#include "mojo/public/mojom/base/error.mojom-forward.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/vector2d.h"
 

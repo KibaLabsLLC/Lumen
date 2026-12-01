@@ -15,6 +15,7 @@
 #include "base/scoped_multi_source_observation.h"
 #include "components/input/render_widget_host_view_input_observer.h"
 #include "ui/base/cursor/cursor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 
 namespace input {
 

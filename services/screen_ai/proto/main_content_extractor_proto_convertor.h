@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_tree_update_forward.h"
 #include "ui/gfx/geometry/size_f.h"
 

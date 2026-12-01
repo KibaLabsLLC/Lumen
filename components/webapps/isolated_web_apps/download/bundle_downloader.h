@@ -13,6 +13,7 @@
 #include "base/files/scoped_temp_file.h"
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
 #include "url/gurl.h"
 
 namespace network {

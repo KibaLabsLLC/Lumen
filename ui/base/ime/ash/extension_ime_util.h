@@ -9,6 +9,7 @@
 
 #include "base/auto_reset.h"
 #include "base/component_export.h"
+#include "build/branding_buildflags.h"
 
 // Extension IME related utilities.
 namespace ash::extension_ime_util {

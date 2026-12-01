@@ -13,9 +13,11 @@
 #include "ash/root_window_controller.h"
 #include "ash/shell.h"
 #include "ash/test/pixel/ash_pixel_differ.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/strings/strcat.h"
 #include "services/media_session/public/cpp/media_metadata.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/display/display.h"
 
 namespace ash {

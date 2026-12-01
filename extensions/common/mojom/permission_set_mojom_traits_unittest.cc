@@ -6,6 +6,7 @@
 
 #include "extensions/common/manifest_handler.h"
 #include "extensions/common/manifest_handler_registry.h"
+#include "extensions/common/mojom/permission_set.mojom.h"
 #include "extensions/common/permissions/api_permission_set.h"
 #include "extensions/common/permissions/mock_manifest_permission.h"
 #include "extensions/common/permissions/permissions_info.h"

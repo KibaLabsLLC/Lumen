@@ -19,6 +19,8 @@
 #include "chromeos/ash/services/secure_channel/fake_secure_channel_disconnector.h"
 #include "chromeos/ash/services/secure_channel/nearby_connection.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/client/fake_nearby_connector.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom-shared.h"
 #include "chromeos/ash/services/secure_channel/secure_channel.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/values.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 
 namespace ash {
 

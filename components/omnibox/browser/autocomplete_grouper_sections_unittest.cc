@@ -13,6 +13,7 @@
 #include "components/omnibox/common/omnibox_feature_configs.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 
 namespace {
 AutocompleteMatch CreateMatch(int relevance,

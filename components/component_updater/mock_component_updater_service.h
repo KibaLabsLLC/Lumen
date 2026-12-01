@@ -18,6 +18,7 @@
 
 #include "base/functional/callback.h"
 #include "base/version.h"
+#include "build/branding_buildflags.h"
 #include "components/component_updater/component_installer.h"
 #include "components/component_updater/component_updater_service.h"
 #include "components/update_client/cancellation.h"

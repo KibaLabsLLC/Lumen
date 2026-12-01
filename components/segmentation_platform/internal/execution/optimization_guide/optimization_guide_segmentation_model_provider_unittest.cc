@@ -17,6 +17,8 @@
 #include "components/optimization_guide/core/delivery/optimization_target_model_observer.h"
 #include "components/optimization_guide/core/delivery/test_optimization_guide_model_provider.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/models.pb.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using testing::_;

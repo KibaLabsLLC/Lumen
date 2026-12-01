@@ -16,6 +16,7 @@
 #include "base/sequence_checker.h"
 #include "base/types/expected.h"
 #include "remoting/host/terminal_error.h"
+#include "remoting/proto/terminal.pb.h"
 
 namespace remoting {
 

@@ -9,6 +9,7 @@
 
 #include "base/run_loop.h"
 #include "base/test/task_environment.h"
+#include "components/cast_streaming/common/public/mojom/renderer_controller.mojom.h"
 #include "components/cast_streaming/renderer/public/resource_provider.h"
 #include "components/cast_streaming/renderer/public/resource_provider_factory.h"
 #include "media/base/mock_filters.h"

@@ -8,6 +8,7 @@
 #include "base/byte_size.h"
 #include "base/files/file_path.h"
 #include "base/memory/raw_ptr.h"
+#include "chromeos/ash/services/recording/public/mojom/recording_service.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace recording {

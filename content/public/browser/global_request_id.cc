@@ -8,6 +8,7 @@
 
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value.h"
 
 namespace content {
 

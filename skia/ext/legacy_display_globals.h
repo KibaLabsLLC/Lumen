@@ -5,6 +5,7 @@
 #ifndef SKIA_EXT_LEGACY_DISPLAY_GLOBALS_H_
 #define SKIA_EXT_LEGACY_DISPLAY_GLOBALS_H_
 
+#include "third_party/skia/include/core/SkSurfaceProps.h"
 
 namespace skia {
 

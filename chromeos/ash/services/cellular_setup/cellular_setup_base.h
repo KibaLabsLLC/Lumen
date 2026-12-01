@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_SERVICES_CELLULAR_SETUP_CELLULAR_SETUP_BASE_H_
 #define CHROMEOS_ASH_SERVICES_CELLULAR_SETUP_CELLULAR_SETUP_BASE_H_
 
+#include "chromeos/ash/services/cellular_setup/public/mojom/cellular_setup.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 

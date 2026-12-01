@@ -20,6 +20,8 @@
 #include "device/vr/public/cpp/xr_session_feature_set.h"
 #include "device/vr/public/mojom/anchor_id.h"
 #include "device/vr/public/mojom/plane_id.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 
 namespace device {
 

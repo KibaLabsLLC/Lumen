@@ -17,6 +17,7 @@
 #include "build/buildflag.h"
 #include "components/autofill/core/browser/data_model/payments/payment_instrument.h"
 #include "components/autofill/core/common/dense_set.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID)

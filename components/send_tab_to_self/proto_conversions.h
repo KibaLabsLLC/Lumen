@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "components/autofill/core/browser/field_types.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
 
 class GURL;
 

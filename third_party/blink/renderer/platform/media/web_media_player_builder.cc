@@ -16,6 +16,7 @@
 #include "media/base/media_log.h"
 #include "media/base/media_observer.h"
 #include "media/base/renderer_factory_selector.h"
+#include "media/mojo/mojom/media_metrics_provider.mojom-shared.h"
 #include "third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/media/web_media_player_delegate.h"

@@ -10,6 +10,8 @@
 
 #include "base/functional/callback.h"
 #include "components/metrics/metrics_log_uploader.h"
+#include "components/regional_capabilities/regional_capabilities_country_id.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 namespace metrics {
 

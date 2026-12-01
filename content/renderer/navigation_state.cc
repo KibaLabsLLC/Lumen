@@ -8,7 +8,9 @@
 #include <utility>
 
 #include "base/memory/ptr_util.h"
+#include "content/common/frame_messages.mojom.h"
 #include "third_party/blink/public/common/navigation/navigation_params.h"
+#include "third_party/blink/public/mojom/commit_result/commit_result.mojom.h"
 
 namespace content {
 

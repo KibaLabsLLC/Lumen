@@ -6,6 +6,7 @@
 #define COMPONENTS_THEMES_THEME_UTILS_H_
 
 #include "base/values.h"
+#include "components/sync/protocol/theme_types.pb.h"
 
 namespace themes {
 

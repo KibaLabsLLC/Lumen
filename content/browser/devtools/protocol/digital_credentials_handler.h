@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
+#include "content/browser/devtools/protocol/digital_credentials.h"
 #include "content/common/content_export.h"
 
 namespace content {

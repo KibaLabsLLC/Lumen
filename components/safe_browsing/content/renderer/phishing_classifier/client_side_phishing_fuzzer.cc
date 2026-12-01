@@ -9,6 +9,8 @@
 #include "base/command_line.h"
 #include "base/containers/span.h"
 #include "base/memory/read_only_shared_memory_region.h"
+#include "components/safe_browsing/content/renderer/phishing_classifier/client_side_phishing_fuzzer.pb.h"
+#include "components/safe_browsing/content/renderer/phishing_classifier/client_side_phishing_fuzzer_fuzzable.pb.h"
 #include "components/safe_browsing/core/common/phishing_classifier/features.h"
 #include "components/safe_browsing/core/common/phishing_classifier/flatbuffer_utils.h"
 #include "components/safe_browsing/core/common/phishing_classifier/scorer.h"

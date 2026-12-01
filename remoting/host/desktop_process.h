@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/system/message_pipe.h"
 #include "remoting/host/base/host_exit_codes.h"
 #include "remoting/host/desktop_session_agent.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 
 namespace base {
 class Location;

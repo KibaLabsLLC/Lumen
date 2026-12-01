@@ -17,6 +17,7 @@
 #include "media/base/video_transformation.h"
 #include "media/base/video_types.h"
 #include "media/cdm/cdm_document_service.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
 
 // Most enums have automatically generated traits, in media_types.mojom.h, due
 // to their [native] attribute. This file defines traits for enums that are used

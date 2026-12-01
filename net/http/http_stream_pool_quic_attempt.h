@@ -19,6 +19,7 @@
 #include "net/http/http_stream_pool_attempt_manager.h"
 #include "net/quic/quic_session_attempt_request.h"
 #include "net/quic/quic_session_pool.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 
 namespace net {
 

@@ -6,6 +6,8 @@
 #define GPU_IPC_SERVICE_GPU_INIT_OZONE_H_
 
 #include "base/memory/stack_allocated.h"
+#include "gpu/vulkan/buildflags.h"
+#include "skia/buildflags.h"
 
 namespace gpu {
 

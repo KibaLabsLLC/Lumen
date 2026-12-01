@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/base/address_family.h"
+#include "services/network/public/mojom/address_family.mojom-shared.h"
 
 namespace mojo {
 

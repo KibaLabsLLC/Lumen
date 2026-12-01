@@ -22,6 +22,8 @@
 #include "content/public/browser/webid/identity_request_dialog_controller.h"
 #include "content/public/browser/webid/native_idp_fetcher.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "services/network/public/mojom/client_security_state.mojom-forward.h"
+#include "third_party/blink/public/mojom/webid/federated_request.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

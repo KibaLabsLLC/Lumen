@@ -6,6 +6,7 @@
 
 #include "base/time/default_tick_clock.h"
 #include "components/page_load_metrics/browser/navigation_scenario.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 
 namespace page_load_metrics {

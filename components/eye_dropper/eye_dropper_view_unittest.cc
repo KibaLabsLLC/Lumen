@@ -5,6 +5,10 @@
 #include "components/eye_dropper/eye_dropper_view.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 namespace eye_dropper {
 namespace {

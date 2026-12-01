@@ -12,6 +12,8 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "base/metrics/histogram_functions.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 
 namespace web_distiller {
 

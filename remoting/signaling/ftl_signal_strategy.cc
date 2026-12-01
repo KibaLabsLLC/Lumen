@@ -21,6 +21,7 @@
 #include "remoting/base/http_status.h"
 #include "remoting/base/logging.h"
 #include "remoting/base/oauth_token_getter.h"
+#include "remoting/proto/ftl/v1/chromoting_message.pb.h"
 #include "remoting/signaling/ftl_device_id_provider.h"
 #include "remoting/signaling/ftl_messaging_client.h"
 #include "remoting/signaling/ftl_registration_manager.h"

@@ -6,6 +6,7 @@
 #define COMPONENTS_ENTERPRISE_BROWSER_REPORTING_SAAS_USAGE_SAAS_USAGE_REPORT_UPLOADER_H_
 
 #include "base/functional/callback.h"
+#include "components/enterprise/common/proto/synced/saas_usage_report_event.pb.h"
 #include "components/policy/core/common/cloud/cloud_policy_client.h"
 
 namespace enterprise_reporting {

@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "build/build_config.h"
 #include "ui/gfx/gpu_fence_handle.h"
+#include "ui/gfx/mojom/gpu_fence_handle.mojom-shared.h"
 
 namespace mojo {
 

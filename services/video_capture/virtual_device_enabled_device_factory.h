@@ -14,6 +14,9 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/video_capture/device_factory.h"
+#include "services/video_capture/public/mojom/device.mojom.h"
+#include "services/video_capture/public/mojom/devices_changed_observer.mojom.h"
+#include "services/video_capture/public/mojom/virtual_device.mojom.h"
 
 namespace video_capture {
 

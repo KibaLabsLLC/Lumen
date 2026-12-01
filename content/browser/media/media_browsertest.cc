@@ -24,6 +24,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/supported_types.h"
 #include "media/base/test_data_util.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/services/gpu_mojo_media_client_test_util.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "url/url_util.h"

@@ -19,6 +19,7 @@
 #include "cc/layers/recording_source.h"
 #include "cc/paint/image_id.h"
 #include "gpu/command_buffer/client/raster_interface.h"
+#include "third_party/skia/include/core/SkPicture.h"
 #include "ui/gfx/color_space.h"
 
 namespace base {

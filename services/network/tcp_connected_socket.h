@@ -17,6 +17,10 @@
 #include "net/socket/tcp_client_socket.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/net_adapters.h"
+#include "services/network/public/mojom/address_family.mojom.h"
+#include "services/network/public/mojom/ip_endpoint.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 #include "services/network/socket_data_pump.h"
 #include "services/network/tls_socket_factory.h"
 

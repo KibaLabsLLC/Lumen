@@ -8,11 +8,13 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/desktop_capture.h"
 #include "content/public/browser/desktop_media_id.h"
+#include "media/capture/mojom/video_capture_types.mojom-shared.h"
 #include "media/capture/video/video_capture_device.h"
 #include "media/capture/video/video_capture_device_info.h"
 #include "media/capture/video/video_frame_receiver.h"
 #include "media/capture/video_capture_types.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace content {
 

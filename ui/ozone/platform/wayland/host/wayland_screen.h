@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/values.h"
+#include "build/config/linux/dbus/buildflags.h"
 #include "ui/display/display_list.h"
 #include "ui/display/display_observer.h"
 #include "ui/gfx/buffer_types.h"

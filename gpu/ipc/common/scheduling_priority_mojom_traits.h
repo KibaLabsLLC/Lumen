@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "gpu/command_buffer/common/scheduling_priority.h"
+#include "gpu/ipc/common/gpu_channel.mojom-shared.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 

@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"
 #include "media/mojo/services/mojo_media_drm_storage.h"
 #include "media/mojo/services/mojo_provision_fetcher.h"
 

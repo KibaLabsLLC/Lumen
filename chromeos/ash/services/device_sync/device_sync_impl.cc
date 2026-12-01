@@ -35,6 +35,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_v2_enrollment_manager_impl.h"
 #include "chromeos/ash/services/device_sync/device_sync_type_converters.h"
 #include "chromeos/ash/services/device_sync/group_private_key_and_better_together_metadata_status.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
 #include "chromeos/ash/services/device_sync/proto/device_classifier_util.h"
 #include "chromeos/ash/services/device_sync/remote_device_provider_impl.h"
 #include "chromeos/ash/services/device_sync/synced_bluetooth_address_tracker_impl.h"

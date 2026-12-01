@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "third_party/blink/renderer/modules/indexeddb/idb_value.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

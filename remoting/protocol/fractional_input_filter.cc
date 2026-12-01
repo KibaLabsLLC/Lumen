@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "base/check.h"
+#include "remoting/proto/event.pb.h"
 
 namespace remoting::protocol {
 

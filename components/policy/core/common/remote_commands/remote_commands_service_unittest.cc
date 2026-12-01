@@ -33,6 +33,7 @@
 #include "components/policy/core/common/remote_commands/test_support/echo_remote_command_job.h"
 #include "components/policy/core/common/remote_commands/test_support/remote_command_builders.h"
 #include "components/policy/core/common/remote_commands/test_support/testing_remote_commands_server.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "remote_commands_service.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"

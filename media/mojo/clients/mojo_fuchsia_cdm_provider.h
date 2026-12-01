@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "media/cdm/fuchsia/fuchsia_cdm_provider.h"
+#include "media/mojo/mojom/fuchsia_media.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace blink {

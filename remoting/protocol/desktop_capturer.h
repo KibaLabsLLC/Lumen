@@ -9,6 +9,8 @@
 #include <memory>
 
 #include "base/time/time.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/shared_memory.h"
 
 namespace remoting {
 

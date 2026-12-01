@@ -28,6 +28,7 @@
 #include "components/cbor/values.h"
 #include "components/cbor/writer.h"
 #include "components/device_event_log/device_event_log.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "crypto/hash.h"
 #include "crypto/random.h"
 #include "device/fido/attestation_statement.h"

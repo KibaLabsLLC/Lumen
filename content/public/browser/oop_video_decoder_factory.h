@@ -6,7 +6,9 @@
 #define CONTENT_PUBLIC_BROWSER_OOP_VIDEO_DECODER_FACTORY_H_
 
 #include "content/common/content_export.h"
+#include "media/mojo/mojom/interface_factory.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/viz/public/mojom/gpu.mojom-forward.h"
 
 namespace content {
 

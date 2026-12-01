@@ -6,6 +6,7 @@
 #define COMPONENTS_VARIATIONS_VARIATIONS_CLIENT_H_
 
 #include "base/component_export.h"
+#include "components/variations/variations.mojom.h"
 
 namespace variations {
 

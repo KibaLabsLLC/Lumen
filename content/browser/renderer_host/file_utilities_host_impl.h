@@ -9,6 +9,7 @@
 #include "content/common/content_export.h"
 #include "content/public/common/child_process_id.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/file/file_utilities.mojom.h"
 
 namespace content {
 

@@ -9,6 +9,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "content/browser/renderer_host/popup_menu_interaction_delegate.h"
+#include "third_party/blink/public/mojom/choosers/popup_menu.mojom.h"
 
 @interface WebMenuRunner : NSObject
 

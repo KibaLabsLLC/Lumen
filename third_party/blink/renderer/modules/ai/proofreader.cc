@@ -7,6 +7,7 @@
 #include "base/check_deref.h"
 #include "base/containers/span.h"
 #include "base/metrics/histogram_functions.h"
+#include "third_party/blink/public/mojom/ai/model_streaming_responder.mojom-blink.h"
 #include "third_party/blink/renderer/modules/ai/ai_interface_proxy.h"
 #include "third_party/blink/renderer/modules/ai/ai_metrics.h"
 #include "third_party/blink/renderer/modules/ai/ai_writing_assistance_create_client.h"
@@ -18,6 +19,7 @@
 #include "third_party/blink/renderer/platform/wtf/casting.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
 #include "third_party/blink/renderer/platform/wtf/text/unicode_string.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace blink {
 

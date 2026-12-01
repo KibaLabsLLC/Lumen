@@ -11,6 +11,7 @@
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/browser/renderer_host/render_widget_host_view_mac.h"
 #include "content/public/test/test_utils.h"
+#include "ui/base/mojom/attributed_string.mojom.h"
 
 namespace content {
 

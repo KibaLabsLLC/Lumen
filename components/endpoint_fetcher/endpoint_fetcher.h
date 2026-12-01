@@ -16,6 +16,7 @@
 #include "components/signin/public/identity_manager/primary_account_access_token_fetcher.h"
 #include "net/http/http_response_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/fetch_api.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace base {

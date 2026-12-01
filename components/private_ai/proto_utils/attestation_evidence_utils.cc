@@ -7,6 +7,10 @@
 #include "base/containers/span.h"
 #include "base/containers/to_vector.h"
 #include "components/private_ai/attestation/server_evidence.h"
+#include "third_party/oak/chromium/proto/attestation/endorsement.pb.h"
+#include "third_party/oak/chromium/proto/crypto/certificate.pb.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
+#include "third_party/oak/chromium/proto/variant.pb.h"
 
 namespace private_ai {
 

@@ -20,6 +20,7 @@
 #include "dbus/object_path.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/device_management/dbus-constants.h"
 
 using ::base::test::EqualsProto;
 using ::testing::_;

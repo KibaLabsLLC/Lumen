@@ -24,6 +24,7 @@
 #include "content/public/common/profiling_utils.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "sandbox/policy/mojom/sandbox.mojom-shared.h"
 #endif
 
 namespace content {

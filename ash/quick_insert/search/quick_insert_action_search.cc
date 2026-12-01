@@ -14,6 +14,7 @@
 #include "ash/quick_insert/quick_insert_search_result.h"
 #include "ash/quick_insert/quick_insert_shortcuts.h"
 #include "ash/quick_insert/views/quick_insert_strings.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "chromeos/ash/components/string_matching/prefix_matcher.h"

@@ -11,6 +11,7 @@
 #include "components/cast_receiver/browser/streaming_input_capabilities_observer.h"
 #include "components/cast_receiver/browser/streaming_receiver_channel.h"
 #include "components/cast_receiver/browser/streaming_receiver_session_client.h"
+#include "components/cast_receiver/proto/input_event.pb.h"
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/network_context_getter.h"
 

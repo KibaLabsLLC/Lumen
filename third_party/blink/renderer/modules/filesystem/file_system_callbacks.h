@@ -32,6 +32,13 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_FILESYSTEM_FILE_SYSTEM_CALLBACKS_H_
 
 #include "base/functional/callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_void_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_entry_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_error_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_file_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_file_system_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_file_writer_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_metadata_callback.h"
 #include "third_party/blink/renderer/core/fileapi/file_error.h"
 #include "third_party/blink/renderer/modules/filesystem/entry_heap_vector.h"
 #include "third_party/blink/renderer/platform/blob/blob_data.h"

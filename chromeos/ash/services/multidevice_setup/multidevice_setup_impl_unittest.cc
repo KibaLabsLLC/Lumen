@@ -39,6 +39,7 @@
 #include "chromeos/ash/services/multidevice_setup/host_verifier_impl.h"
 #include "chromeos/ash/services/multidevice_setup/public/cpp/fake_auth_token_validator.h"
 #include "chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "chromeos/ash/services/multidevice_setup/wifi_sync_notification_controller.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
 #include "testing/gtest/include/gtest/gtest.h"

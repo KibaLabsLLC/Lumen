@@ -14,6 +14,8 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "media/base/media_export.h"
+#include "media/gpu/buildflags.h"
+#include "media/media_buildflags.h"
 #include "ui/gl/angle_implementation.h"
 
 namespace gpu {

@@ -10,6 +10,7 @@
 #include "chromeos/dbus/common/dbus_client.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
+#include "third_party/cros_system_api/dbus/u2f/dbus-constants.h"
 
 namespace ash {
 // GnubbyClient is used to communicate with the Gnubby service.

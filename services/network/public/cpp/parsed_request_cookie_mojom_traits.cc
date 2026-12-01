@@ -5,6 +5,7 @@
 #include "services/network/public/cpp/parsed_request_cookie_mojom_traits.h"
 
 #include "net/cookies/cookie_util.h"
+#include "services/network/public/mojom/parsed_request_cookie.mojom-shared.h"
 
 namespace mojo {
 

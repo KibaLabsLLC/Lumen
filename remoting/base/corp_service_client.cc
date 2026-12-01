@@ -12,9 +12,11 @@
 #include "remoting/base/protobuf_http_request.h"
 #include "remoting/base/protobuf_http_request_config.h"
 #include "remoting/base/service_urls.h"
+#include "remoting/base/version.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 #if BUILDFLAG(REMOTING_INTERNAL)
+#include "remoting/internal/base/api_keys.h"
 #endif
 
 namespace remoting {

@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "remoting/client/common/logging.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

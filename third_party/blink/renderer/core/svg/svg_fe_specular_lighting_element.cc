@@ -21,6 +21,7 @@
 
 #include "third_party/blink/renderer/core/svg/svg_fe_specular_lighting_element.h"
 
+#include "third_party/blink/renderer/core/css/properties/longhands.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/core/layout/layout_object.h"

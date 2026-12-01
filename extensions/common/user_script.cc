@@ -19,6 +19,7 @@
 #include "base/strings/pattern.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 #include "extensions/common/switches.h"
 
 namespace {

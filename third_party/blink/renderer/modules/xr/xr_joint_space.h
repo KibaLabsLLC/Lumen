@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/renderer/modules/xr/xr_hand.h"
 #include "third_party/blink/renderer/modules/xr/xr_space.h"
 #include "ui/gfx/geometry/transform.h"

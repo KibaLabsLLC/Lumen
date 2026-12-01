@@ -13,6 +13,7 @@
 #include "base/logging.h"
 #include "base/numerics/clamped_math.h"
 #include "build/build_config.h"
+#include "mojo/buildflags.h"
 #include "mojo/core/embedder/features.h"
 
 #if BUILDFLAG(IS_WIN)

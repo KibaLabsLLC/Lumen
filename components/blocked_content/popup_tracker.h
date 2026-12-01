@@ -14,6 +14,7 @@
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/scoped_visibility_tracker.h"
 
 namespace content {

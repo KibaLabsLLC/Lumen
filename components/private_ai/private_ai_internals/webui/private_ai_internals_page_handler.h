@@ -9,6 +9,7 @@
 #include "base/scoped_multi_source_observation.h"
 #include "components/private_ai/client.h"
 #include "components/private_ai/common/private_ai_logger.h"
+#include "components/private_ai/private_ai_internals/webui/private_ai_internals.mojom.h"
 #include "components/private_ai/private_ai_network_driver.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
 #include "components/version_info/channel.h"

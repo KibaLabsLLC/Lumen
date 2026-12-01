@@ -44,6 +44,8 @@
 #include "gpu/ipc/client/command_buffer_proxy_impl.h"
 #include "gpu/ipc/client/gpu_channel_host.h"
 #include "services/viz/public/cpp/gpu/command_buffer_metrics.h"
+#include "skia/buildflags.h"
+#include "third_party/skia/include/core/SkTraceMemoryDump.h"
 
 class SkDiscardableMemory;
 

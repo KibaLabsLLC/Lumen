@@ -7,7 +7,9 @@
 
 #include <optional>
 
+#include "components/segmentation_platform/internal/proto/client_results.pb.h"
 #include "components/segmentation_platform/public/config.h"
+#include "components/segmentation_platform/public/proto/output_config.pb.h"
 
 namespace segmentation_platform::test_utils {
 

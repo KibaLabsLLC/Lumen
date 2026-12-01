@@ -17,6 +17,7 @@
 #include "base/test/scoped_command_line.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/version_info/version_info.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/embedder_support/switches.h"
 #include "components/version_info/version_info.h"
@@ -25,6 +26,7 @@
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/user_agent/user_agent_brand_version_type.h"
 #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"
+#include "third_party/re2/src/re2/re2.h"
 
 #if BUILDFLAG(IS_IOS)
 #include "ui/base/device_form_factor.h"

@@ -15,6 +15,7 @@
 #include "base/types/pass_key.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/url_loader_factory.mojom-forward.h"
 #include "url/origin.h"
 
 class ChromeContentBrowserClient;

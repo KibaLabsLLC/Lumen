@@ -6,6 +6,9 @@
 #define COMPONENTS_PRIVATE_INSIGHTS_FCP_SIMPLE_TASK_ENVIRONMENT_H_
 
 #include "base/memory/ref_counted.h"
+#include "third_party/federated_compute/src/fcp/client/attestation/attestation_verifier.h"
+#include "third_party/federated_compute/src/fcp/client/example_query_result.pb.h"
+#include "third_party/federated_compute/src/fcp/client/simple_task_environment.h"
 
 namespace private_insights {
 

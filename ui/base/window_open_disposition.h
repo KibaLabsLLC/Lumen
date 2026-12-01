@@ -5,6 +5,7 @@
 #ifndef UI_BASE_WINDOW_OPEN_DISPOSITION_H_
 #define UI_BASE_WINDOW_OPEN_DISPOSITION_H_
 
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 
 // Alias until all clients of `WindowOpenDisposition` have been migrated to
 // `ui::mojom::WindowOpenDisposition`. Will be removed once that is complete.

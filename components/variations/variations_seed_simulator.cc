@@ -14,6 +14,7 @@
 #include "base/types/optional_ref.h"
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/processed_study.h"
+#include "components/variations/proto/study.pb.h"
 #include "components/variations/study_filtering.h"
 #include "components/variations/variations_layers.h"
 #include "components/variations/variations_seed_processor.h"

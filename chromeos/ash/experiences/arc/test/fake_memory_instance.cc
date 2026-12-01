@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/experiences/arc/test/fake_memory_instance.h"
 
+#include "chromeos/ash/experiences/arc/mojom/memory.mojom-shared.h"
 
 namespace arc {
 

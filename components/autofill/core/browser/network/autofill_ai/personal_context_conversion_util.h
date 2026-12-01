@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/personal_context/proto/features/common_data.pb.h"
 #include "url/gurl.h"
 
 namespace autofill {

@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/system/simple_watcher.h"
 #include "net/base/completion_once_callback.h"
 #include "services/network/public/cpp/net_adapters.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace {
 

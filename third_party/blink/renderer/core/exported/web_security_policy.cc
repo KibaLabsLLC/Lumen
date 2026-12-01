@@ -31,6 +31,7 @@
 #include "third_party/blink/public/web/web_security_policy.h"
 
 #include "base/types/pass_key.h"
+#include "services/network/public/mojom/referrer_policy.mojom-blink.h"
 #include "third_party/blink/public/common/scheme_registry.h"
 #include "third_party/blink/public/platform/web_security_origin.h"
 #include "third_party/blink/public/platform/web_string.h"

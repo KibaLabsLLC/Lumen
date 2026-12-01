@@ -13,6 +13,7 @@
 #include "components/enterprise/browser/reporting/profile_report_generator.h"
 #include "components/enterprise/browser/reporting/report_request.h"
 #include "components/enterprise/browser/reporting/report_util.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace enterprise_reporting {
 

@@ -5,6 +5,8 @@
 #include "chromeos/ash/components/demo_mode/utils/dimensions_utils.h"
 
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
+#include "third_party/icu/source/common/unicode/bytestream.h"
+#include "third_party/icu/source/common/unicode/casemap.h"
 
 namespace ash::demo_mode {
 

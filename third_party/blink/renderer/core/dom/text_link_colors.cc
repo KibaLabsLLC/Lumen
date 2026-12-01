@@ -29,6 +29,7 @@
 
 #include "third_party/blink/renderer/core/dom/text_link_colors.h"
 
+#include "third_party/blink/public/mojom/frame/color_scheme.mojom-blink.h"
 
 namespace blink {
 

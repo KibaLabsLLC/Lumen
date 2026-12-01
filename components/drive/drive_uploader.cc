@@ -16,6 +16,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "components/drive/service/drive_service_interface.h"
 #include "google_apis/drive/drive_api_parser.h"
+#include "services/device/public/mojom/wake_lock.mojom.h"
 
 using google_apis::ApiErrorCode;
 using google_apis::CancelCallbackOnce;

@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/modules/canvas/canvas2d/mesh_2d_buffer.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
+#include "third_party/skia/include/core/SkPoint.h"
 
 namespace blink {
 

@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "ui/base/cursor/cursor_factory.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 
 namespace ui {
 class BitmapCursor;

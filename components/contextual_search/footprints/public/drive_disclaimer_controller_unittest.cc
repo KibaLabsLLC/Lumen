@@ -13,6 +13,7 @@
 #include "base/test/test_future.h"
 #include "build/build_config.h"
 #include "components/contextual_search/footprints/public/fpop_service.h"
+#include "components/contextual_search/footprints/public/proto/footprints_oneplatform.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -18,6 +18,8 @@
 #include "base/strings/sys_string_conversions.h"
 #include "build/build_config.h"
 #include "components/metal_util/device.h"
+#include "third_party/skia/include/core/SkM44.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/hdr_metadata.h"
 #include "ui/gfx/hdr_metadata_mac.h"

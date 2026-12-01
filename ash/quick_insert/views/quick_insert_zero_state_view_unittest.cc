@@ -27,6 +27,7 @@
 #include "ash/quick_insert/views/quick_insert_section_view.h"
 #include "ash/quick_insert/views/quick_insert_submenu_controller.h"
 #include "ash/quick_insert/views/quick_insert_zero_state_view_delegate.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/pill_button.h"
 #include "ash/test/view_drawn_waiter.h"
 #include "base/containers/span.h"
@@ -35,6 +36,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "base/time/time.h"
+#include "build/branding_buildflags.h"
 #include "chromeos/ash/components/editor_menu/public/cpp/preset_text_query.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/testing_pref_service.h"
@@ -48,6 +50,7 @@
 #include "ui/views/widget/widget.h"
 
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+#include "chromeos/ash/resources/internal/strings/grit/ash_internal_strings.h"
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
 
 namespace ash {

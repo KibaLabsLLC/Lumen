@@ -22,6 +22,7 @@
 #include "components/autofill/core/browser/filling/filling_product.h"
 #include "components/autofill/core/browser/suggestions/suggestion.h"
 #include "components/autofill/core/common/dense_set.h"
+#include "components/optimization_guide/proto/features/amount_extraction.pb.h"
 
 namespace autofill {
 class AutofillDriver;

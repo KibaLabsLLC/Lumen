@@ -7,6 +7,8 @@
 
 #include <ostream>
 
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 class Rect;

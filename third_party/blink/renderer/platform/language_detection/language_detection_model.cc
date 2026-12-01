@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/no_destructor.h"
 #include "base/types/expected.h"
+#include "components/language_detection/content/common/language_detection.mojom-blink.h"
 #include "components/language_detection/content/renderer/language_detection_model_manager.h"
 #include "components/language_detection/core/chinese_script_classifier.h"
 #include "components/language_detection/core/language_detection_model.h"

@@ -15,6 +15,7 @@
 #include "components/history/core/browser/keyword_id.h"
 #include "components/omnibox/browser/actions/omnibox_action.h"
 #include "components/omnibox/browser/lens_suggest_inputs_utils.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 class AiModeButtonService;
 class AimEligibilityService;

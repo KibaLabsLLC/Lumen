@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/proxy_lookup_client.mojom.h"
 
 class GURL;
 

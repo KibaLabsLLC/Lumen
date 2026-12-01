@@ -26,6 +26,7 @@
 #include "media/base/mock_filters.h"
 #include "media/base/test_helpers.h"
 #include "media/base/waiting.h"
+#include "media/mojo/mojom/audio_encoder.mojom.h"
 #include "media/mojo/services/mojo_audio_encoder_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

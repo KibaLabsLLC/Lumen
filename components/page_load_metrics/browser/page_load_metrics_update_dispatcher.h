@@ -18,6 +18,7 @@
 #include "components/page_load_metrics/browser/page_load_metrics_observer.h"
 #include "components/page_load_metrics/browser/page_load_metrics_observer_delegate.h"
 #include "components/page_load_metrics/browser/soft_navigation_tracker.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 
 namespace content {
 class NavigationHandle;

@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class GrDirectContext;
 class SkData;

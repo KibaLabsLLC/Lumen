@@ -6,6 +6,7 @@
 #define CC_TEST_PIXEL_COMPARATOR_H_
 
 #include "base/compiler_specific.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace cc {
 

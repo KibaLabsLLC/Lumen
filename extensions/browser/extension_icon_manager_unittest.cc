@@ -14,6 +14,7 @@
 #include "base/test/scoped_command_line.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "components/crx_file/id_util.h"
 #include "extensions/browser/extensions_test.h"
 #include "extensions/common/extension.h"

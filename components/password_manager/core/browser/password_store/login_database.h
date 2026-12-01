@@ -24,6 +24,7 @@
 #include "components/password_manager/core/browser/password_store/statistics_table.h"
 #include "components/password_manager/core/browser/password_store/stored_credential.h"
 #include "components/password_manager/core/browser/sync/password_store_sync.h"
+#include "components/sync/protocol/data_type_state.pb.h"
 #include "sql/database.h"
 #include "sql/meta_table.h"
 

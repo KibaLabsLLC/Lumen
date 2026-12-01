@@ -26,6 +26,8 @@
 #include "net/http/http_response_headers.h"
 #include "pdf/pdf_features.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace pdf {

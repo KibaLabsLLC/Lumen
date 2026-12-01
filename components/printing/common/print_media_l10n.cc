@@ -13,6 +13,7 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
+#include "components/strings/grit/components_strings.h"
 #include "printing/backend/print_backend_utils.h"
 #include "printing/units.h"
 #include "ui/base/l10n/l10n_util.h"

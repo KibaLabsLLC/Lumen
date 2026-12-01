@@ -5,6 +5,7 @@
 #include "ash/system/input_device_settings/device_image.h"
 
 #include "ash/system/input_device_settings/input_device_settings_utils.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/webui/web_ui_util.h"
 
 namespace ash {

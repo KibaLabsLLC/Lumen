@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/web_distiller/core/distiller_options.h"
 #include "components/web_distiller/core/distiller_page.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
 #include "url/gurl.h"
 
 namespace web_distiller {

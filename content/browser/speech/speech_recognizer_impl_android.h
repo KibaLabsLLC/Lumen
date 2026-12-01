@@ -13,6 +13,8 @@
 #include "content/browser/speech/speech_recognizer.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/browser_thread.h"
+#include "media/mojo/mojom/speech_recognition_error.mojom.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 
 namespace content {
 

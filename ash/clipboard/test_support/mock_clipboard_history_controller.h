@@ -13,6 +13,7 @@
 #include "ash/public/cpp/scoped_clipboard_history_pause.h"
 #include "base/functional/callback.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace gfx {
 class Rect;

@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_VIDEO_ASPECT_RATIO_MOJOM_TRAITS_H_
 
 #include "media/base/video_aspect_ratio.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace mojo {
 

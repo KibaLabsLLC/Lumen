@@ -15,6 +15,7 @@
 #include "media/base/video_codecs.h"
 #include "media/capabilities/webrtc_video_stats_db.h"
 #include "media/capabilities/webrtc_video_stats_db_provider.h"
+#include "media/mojo/mojom/webrtc_video_perf.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"

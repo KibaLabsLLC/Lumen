@@ -9,6 +9,7 @@
 #include "components/segmentation_platform/internal/metadata/metadata_utils.h"
 #include "components/segmentation_platform/internal/stats.h"
 #include "components/segmentation_platform/public/config.h"
+#include "components/segmentation_platform/public/proto/prediction_result.pb.h"
 
 namespace segmentation_platform {
 

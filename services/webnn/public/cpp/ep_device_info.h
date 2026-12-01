@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "services/webnn/public/mojom/webnn_device.mojom.h"
 
 namespace webnn {
 

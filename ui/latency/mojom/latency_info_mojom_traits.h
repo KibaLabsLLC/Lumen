@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "ui/latency/latency_info.h"
+#include "ui/latency/mojom/latency_info.mojom-shared.h"
 
 namespace mojo {
 

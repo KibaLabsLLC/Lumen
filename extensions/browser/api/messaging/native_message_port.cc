@@ -17,6 +17,7 @@
 #include "extensions/browser/api/messaging/native_message_port_dispatcher.h"
 #include "extensions/common/api/messaging/message.h"
 #include "extensions/common/api/messaging/port_id.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace extensions {
 

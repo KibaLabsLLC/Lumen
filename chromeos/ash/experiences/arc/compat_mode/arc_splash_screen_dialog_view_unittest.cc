@@ -11,6 +11,7 @@
 #include "chromeos/ash/experiences/arc/compat_mode/test/compat_mode_test_base.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/aura/client/aura_constants.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/views/controls/button/md_text_button.h"
 #include "ui/views/widget/widget.h"
 

@@ -32,6 +32,7 @@
 #include "base/time/time.h"
 #include "base/types/optional_util.h"
 #include "third_party/jni_zero/default_conversions.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/clipboard/clipboard_change_notifier.h"
 #include "ui/base/clipboard/clipboard_constants.h"

@@ -7,6 +7,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "mojo/public/cpp/base/ref_counted_memory_mojom_traits.h"
 #include "third_party/blink/public/platform/platform.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/scheduler/public/post_cross_thread_task.h"
 #include "third_party/blink/renderer/platform/scheduler/public/worker_pool.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"

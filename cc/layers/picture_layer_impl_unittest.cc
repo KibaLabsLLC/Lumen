@@ -15,6 +15,7 @@
 
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
+#include "base/sanitizer_buildflags.h"
 #include "base/test/scoped_feature_list.h"
 #include "build/build_config.h"
 #include "cc/animation/animation_host.h"

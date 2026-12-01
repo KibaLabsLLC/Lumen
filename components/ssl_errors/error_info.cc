@@ -12,6 +12,7 @@
 #include "base/notreached.h"
 #include "base/strings/escape.h"
 #include "base/strings/utf_string_conversions.h"
+#include "components/strings/grit/components_strings.h"
 #include "net/base/features.h"
 #include "net/base/net_errors.h"
 #include "net/cert/cert_status_flags.h"

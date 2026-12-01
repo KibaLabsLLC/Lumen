@@ -6,6 +6,7 @@
 #define GOOGLE_APIS_DEFAULT_API_KEYS_H_
 
 #include "build/build_config.h"
+#include "google_apis/buildflags.h"
 
 namespace google_apis {
 

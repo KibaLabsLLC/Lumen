@@ -13,6 +13,7 @@
 #include "base/process/launch.h"
 #include "base/process/process.h"
 #include "remoting/host/mac/constants_mac.h"
+#include "remoting/host/version.h"
 
 namespace remoting::mac {
 

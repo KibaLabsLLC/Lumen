@@ -10,6 +10,8 @@
 #include "base/memory/ref_counted.h"
 #include "base/trace_event/trace_event.h"
 #include "components/services/font/public/cpp/font_service_thread.h"
+#include "pdf/buildflags.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
 
 namespace font_service {
 

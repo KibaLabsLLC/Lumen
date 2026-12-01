@@ -8,6 +8,7 @@
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "services/metrics/public/cpp/metrics_export.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 
 namespace metrics {
 

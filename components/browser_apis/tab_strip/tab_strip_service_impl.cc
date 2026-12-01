@@ -19,6 +19,7 @@
 #include "components/browser_apis/tab_strip/events/tab_strip_event_recorder.h"
 #include "components/browser_apis/tab_strip/utilities/tab_id_utils.h"
 #include "components/browser_apis/tab_strip/utilities/tab_strip_api_utilities.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "url/gurl.h"
 
 namespace tabs_api {

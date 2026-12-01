@@ -5,6 +5,7 @@
 #include "content/browser/ai/echo_ai_rewriter.h"
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/ai/model_streaming_responder.mojom.h"
 
 namespace content {
 

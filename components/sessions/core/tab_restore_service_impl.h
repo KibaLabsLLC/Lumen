@@ -18,6 +18,7 @@
 #include "components/sessions/core/tab_restore_service_client.h"
 #include "components/sessions/core/tab_restore_service_helper.h"
 #include "components/split_tabs/split_tab_id.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 class PrefService;
 class TabRestoreServiceImplTest;

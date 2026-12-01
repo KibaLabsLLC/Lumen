@@ -5,6 +5,7 @@
 #include "media/base/libvpx_thread_wrapper.h"
 
 #include "media/base/codec_worker_impl.h"
+#include "third_party/libvpx/source/libvpx/vpx_util/vpx_thread.h"
 
 namespace media {
 

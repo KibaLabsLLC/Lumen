@@ -16,6 +16,8 @@
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/cross_origin_embedder_policy.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 #include "services/network/web_bundle/web_bundle_url_loader_factory.h"
 
 namespace network {

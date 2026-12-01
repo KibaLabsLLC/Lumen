@@ -12,6 +12,10 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkColorType.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkPixmap.h"
+#include "third_party/skia/include/encode/SkJpegEncoder.h"
 #include "ui/gfx/codec/codec_export.h"
 
 class SkBitmap;

@@ -9,6 +9,7 @@
 #include "base/scoped_native_library.h"
 #include "device/vr/openxr/openxr_platform.h"
 #include "device/vr/vr_export.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace gfx {

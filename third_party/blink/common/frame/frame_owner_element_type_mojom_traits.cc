@@ -5,6 +5,7 @@
 #include "third_party/blink/public/common/frame/frame_owner_element_type_mojom_traits.h"
 #include "base/notreached.h"
 #include "third_party/blink/public/common/frame/frame_owner_element_type.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-shared.h"
 
 namespace mojo {
 

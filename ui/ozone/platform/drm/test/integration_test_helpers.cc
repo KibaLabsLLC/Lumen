@@ -14,6 +14,7 @@
 #include "base/logging.h"
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/libdrm/src/xf86drm.h"
 #include "ui/ozone/platform/drm/common/scoped_drm_types.h"
 
 namespace ui::test {

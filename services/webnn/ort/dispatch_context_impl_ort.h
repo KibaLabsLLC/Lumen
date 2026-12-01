@@ -16,6 +16,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/webnn/ort/context_impl_ort.h"
 #include "services/webnn/public/cpp/ep_device_info.h"
+#include "services/webnn/public/mojom/webnn_browser_host.mojom.h"
+#include "services/webnn/public/mojom/webnn_model_loader.mojom.h"
 
 namespace webnn::ort {
 

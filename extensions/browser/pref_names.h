@@ -8,6 +8,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "extensions/common/api/types.h"
 
 // Preference keys which are needed by both the ExtensionPrefs and by external
 // clients, such as APIs.

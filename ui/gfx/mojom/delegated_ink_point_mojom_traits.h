@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "ui/gfx/delegated_ink_point.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
+#include "ui/gfx/mojom/delegated_ink_point.mojom-shared.h"
 
 namespace mojo {
 

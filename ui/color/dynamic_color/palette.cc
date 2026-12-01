@@ -5,6 +5,7 @@
 #include "ui/color/dynamic_color/palette.h"
 
 #include "base/check_op.h"
+#include "third_party/material_color_utilities/src/cpp/cam/cam.h"
 
 namespace ui {
 

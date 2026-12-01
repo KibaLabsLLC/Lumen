@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/functional/function_ref.h"
+#include "third_party/skia/include/core/SkRRect.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/shadow_value.h"

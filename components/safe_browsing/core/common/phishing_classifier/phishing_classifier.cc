@@ -18,7 +18,9 @@
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
 #include "components/safe_browsing/core/common/phishing_classifier/scorer.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "components/safe_browsing/core/common/visual_utils.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/image/image.h"
 #include "url/gurl.h"
 

@@ -8,6 +8,7 @@
 
 #include "base/notimplemented.h"
 #include "base/notreached.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/base/owned_window_anchor.h"
 #include "ui/gfx/display_color_spaces.h"
 #include "ui/gfx/geometry/point_f.h"

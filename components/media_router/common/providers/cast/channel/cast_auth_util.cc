@@ -19,6 +19,8 @@
 #include "crypto/random.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util.h"
+#include "third_party/boringssl/src/pki/parse_values.h"
+#include "third_party/boringssl/src/pki/signature_algorithm.h"
 
 namespace cast_channel {
 

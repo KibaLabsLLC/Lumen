@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
 #include "device/vr/util/gamepad_builder.h"
 
 namespace device {

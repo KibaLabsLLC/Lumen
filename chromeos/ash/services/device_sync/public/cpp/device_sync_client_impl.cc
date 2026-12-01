@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/multidevice/expiring_remote_device_cache.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/multidevice/remote_device.h"
+#include "chromeos/ash/services/device_sync/public/mojom/device_sync.mojom.h"
 
 namespace ash {
 

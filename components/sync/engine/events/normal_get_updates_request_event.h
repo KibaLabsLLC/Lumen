@@ -12,6 +12,7 @@
 #include "base/values.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/engine/events/protocol_event.h"
+#include "components/sync/protocol/sync.pb.h"
 
 namespace syncer {
 

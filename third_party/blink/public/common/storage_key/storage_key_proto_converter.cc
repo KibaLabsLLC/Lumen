@@ -6,6 +6,7 @@
 
 #include "base/unguessable_token.h"
 #include "net/base/schemeful_site.h"
+#include "third_party/blink/public/common/storage_key/proto/storage_key.pb.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "url/origin.h"
 

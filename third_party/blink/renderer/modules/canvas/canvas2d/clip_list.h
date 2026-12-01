@@ -10,6 +10,7 @@
 #include "third_party/blink/renderer/platform/graphics/graphics_context_types.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "third_party/skia/include/core/SkPath.h"
 
 // https://github.com/include-what-you-use/include-what-you-use/issues/1546
 // IWYU pragma: no_forward_declare internal::__thisIsHereToForceASemicolonAfterThisMacro

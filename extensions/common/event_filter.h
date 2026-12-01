@@ -15,6 +15,7 @@
 #include "base/values.h"
 #include "components/url_matcher/url_matcher.h"
 #include "extensions/common/event_matcher.h"
+#include "extensions/common/mojom/event_dispatcher.mojom-forward.h"
 
 namespace extensions {
 

@@ -23,6 +23,7 @@
 #include "third_party/blink/renderer/platform/mojo/heap_mojo_associated_receiver.h"
 #include "third_party/blink/renderer/platform/mojo/heap_mojo_associated_remote.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

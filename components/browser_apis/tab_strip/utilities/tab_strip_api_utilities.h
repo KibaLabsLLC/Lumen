@@ -11,10 +11,13 @@
 #include <vector>
 
 #include "base/types/expected.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_data_model.mojom.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_types.mojom.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/browser_apis/tab_strip/types/tab.h"
 #include "components/tab_groups/tab_group_id.h"
 #include "components/tab_groups/tab_group_visual_data.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api {
 class TabStripModelAdapter;

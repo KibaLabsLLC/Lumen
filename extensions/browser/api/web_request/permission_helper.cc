@@ -5,6 +5,7 @@
 #include "extensions/browser/api/web_request/permission_helper.h"
 
 #include "base/no_destructor.h"
+#include "build/android_buildflags.h"
 #include "extensions/browser/api/extensions_api_client.h"
 #include "extensions/browser/extension_prefs_factory.h"
 #include "extensions/browser/extension_registry.h"
@@ -12,6 +13,7 @@
 #include "extensions/browser/extension_util.h"
 #include "extensions/browser/process_map.h"
 #include "extensions/browser/process_map_factory.h"
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

@@ -13,6 +13,7 @@
 #include "components/enterprise/browser/reporting/real_time_report_generator.h"
 #include "components/enterprise/browser/reporting/real_time_report_type.h"
 #include "components/policy/core/common/cloud/dm_token.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 
 namespace enterprise_reporting {
 

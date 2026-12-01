@@ -18,6 +18,7 @@
 #include "build/build_config.h"
 #include "components/segmentation_platform/public/input_context.h"
 #include "components/segmentation_platform/public/types/processed_value.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/url_deduplication/deduplication_strategy.h"
 #include "components/url_deduplication/docs_url_strip_handler.h"
 #include "components/url_deduplication/url_deduplication_helper.h"

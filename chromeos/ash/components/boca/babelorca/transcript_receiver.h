@@ -13,6 +13,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/timer/timer.h"
 #include "chromeos/ash/components/boca/babelorca/tachyon_streaming_client.h"
+#include "chromeos/ash/services/boca/babelorca/mojom/tachyon_parsing_service.mojom-forward.h"
 
 namespace media {
 struct SpeechRecognitionResult;

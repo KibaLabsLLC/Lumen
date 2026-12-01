@@ -5,6 +5,7 @@
 #include "content/browser/buckets/bucket_host.h"
 
 #include "base/functional/bind.h"
+#include "components/services/storage/privileged/mojom/indexed_db_control.mojom.h"
 #include "content/browser/buckets/bucket_context.h"
 #include "content/browser/buckets/bucket_manager.h"
 #include "content/browser/buckets/bucket_manager_host.h"

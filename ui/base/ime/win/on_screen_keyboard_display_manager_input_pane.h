@@ -16,6 +16,7 @@
 #include "base/observer_list.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/win/windows_types.h"
+#include "ui/base/ime/mojom/virtual_keyboard_types.mojom-shared.h"
 #include "ui/base/ime/virtual_keyboard_controller.h"
 #include "ui/base/ime/win/virtual_keyboard_debounce_timer.h"
 #include "ui/gfx/geometry/rect.h"

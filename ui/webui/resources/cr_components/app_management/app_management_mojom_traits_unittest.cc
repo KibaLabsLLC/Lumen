@@ -9,6 +9,7 @@
 #include "components/services/app_service/public/cpp/run_on_os_login_types.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/webui/resources/cr_components/app_management/app_management.mojom.h"
 #include "ui/webui/resources/cr_components/app_management/app_management_mojom_traits.h"
 
 TEST(AppManagementMojomTraitsTest, RoundTripAppType) {

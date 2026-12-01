@@ -17,6 +17,8 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "components/os_crypt/async/browser/test_utils.h"
 #include "components/trusted_vault/local_recovery_factor.h"
+#include "components/trusted_vault/proto/local_domains_data.pb.h"
+#include "components/trusted_vault/proto/local_trusted_vault.pb.h"
 #include "components/trusted_vault/proto_string_bytes_conversion.h"
 #include "components/trusted_vault/standalone_trusted_vault_server_constants.h"
 #include "components/trusted_vault/test/fake_local_domains_storage_file_access.h"

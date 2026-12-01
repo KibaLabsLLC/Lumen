@@ -4,6 +4,7 @@
 
 #import <Cocoa/Cocoa.h>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_mixer.h"
 #include "ui/color/color_transform.h"

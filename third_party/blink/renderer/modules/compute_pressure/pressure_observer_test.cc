@@ -13,6 +13,9 @@
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_binding_for_testing.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_pressure_observer_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_pressure_record.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_pressure_state.h"
 #include "third_party/blink/renderer/modules/compute_pressure/pressure_observer_test_utils.h"
 #include "third_party/blink/renderer/modules/compute_pressure/pressure_record.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
@@ -20,6 +23,7 @@
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 #include "third_party/blink/renderer/platform/testing/unit_test_helpers.h"
 #include "third_party/blink/renderer/platform/wtf/wtf_size_t.h"
+#include "v8/include/v8.h"
 
 using device::mojom::blink::PressureState;
 

@@ -23,6 +23,7 @@
 #include "crypto/hmac.h"
 #include "crypto/kdf.h"
 #include "net/cert/x509_certificate.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace chromeos::onc {
 namespace {

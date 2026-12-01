@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/audio/public/cpp/fake_system_info.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
 
 namespace media_effects {
 

@@ -12,6 +12,8 @@
 #include "base/strings/stringprintf.h"
 #include "base/trace_event/trace_event.h"
 #include "components/viz/common/frame_sinks/copy_output_result.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace {
 

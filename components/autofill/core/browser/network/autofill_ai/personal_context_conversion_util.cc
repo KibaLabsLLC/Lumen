@@ -24,6 +24,8 @@
 #include "build/build_config.h"
 #include "components/autofill/core/browser/data_model/autofill_ai/entity_instance.h"
 #include "components/autofill/core/browser/data_model/autofill_ai/entity_type.h"
+#include "components/autofill/core/browser/data_model/autofill_ai/entity_type_names.h"
+#include "components/personal_context/proto/features/common_data.pb.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 #include "ui/base/device_form_factor.h"
 #include "url/gurl.h"

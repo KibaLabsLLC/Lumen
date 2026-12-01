@@ -11,6 +11,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/content_decoding_interceptor.h"
 #include "services/network/public/cpp/loading_params.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace blink {
 

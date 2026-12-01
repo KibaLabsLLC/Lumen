@@ -15,6 +15,7 @@
 #include "base/containers/span.h"
 #include "services/webnn/public/cpp/graph_validation_utils.h"
 #include "services/webnn/public/cpp/operand_descriptor.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
 
 namespace webnn {
 

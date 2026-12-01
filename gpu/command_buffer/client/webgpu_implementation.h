@@ -26,6 +26,7 @@
 #include "gpu/command_buffer/client/webgpu_cmd_helper.h"
 #include "gpu/command_buffer/client/webgpu_export.h"
 #include "gpu/command_buffer/client/webgpu_interface.h"
+#include "ui/gl/buildflags.h"
 
 namespace gpu {
 namespace webgpu {

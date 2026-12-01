@@ -27,6 +27,8 @@
 #include "media/cdm/default_cdm_factory.h"
 #include "media/gfx/video_overlay_factory.h"
 #include "media/mojo/common/media_type_converters.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
+#include "media/mojo/mojom/renderer.mojom.h"
 #include "media/mojo/services/mojo_cdm_service.h"
 #include "media/mojo/services/mojo_cdm_service_context.h"
 #include "media/mojo/services/mojo_renderer_service.h"

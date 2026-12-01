@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "net/base/ip_address.h"
+#include "services/network/public/mojom/socket_connection_tracker.mojom.h"
 
 namespace net {
 class IPEndPoint;

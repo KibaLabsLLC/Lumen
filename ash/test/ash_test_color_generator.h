@@ -5,6 +5,7 @@
 #ifndef ASH_TEST_ASH_TEST_COLOR_GENERATOR_H_
 #define ASH_TEST_ASH_TEST_COLOR_GENERATOR_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

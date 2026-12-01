@@ -5,6 +5,8 @@
 #include "components/desktop_to_mobile_promos/desktop_to_mobile_promo_utils.h"
 
 #include "build/build_config.h"
+#include "components/strings/grit/components_branded_strings.h"
+#include "components/strings/grit/components_strings.h"
 
 namespace desktop_to_mobile_promos {
 

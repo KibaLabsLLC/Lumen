@@ -20,6 +20,7 @@
 #include "cc/trees/debug_rect_history.h"
 #include "cc/trees/layer_tree_impl.h"
 #include "cc/trees/raster_capabilities.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkTypeface;
 struct SkRect;

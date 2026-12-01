@@ -17,6 +17,7 @@
 #include "base/test/bind.h"
 #include "base/test/test_file_util.h"
 #include "build/build_config.h"
+#include "components/performance_manager/persistence/site_data/site_data.pb.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/leveldb_chrome.h"

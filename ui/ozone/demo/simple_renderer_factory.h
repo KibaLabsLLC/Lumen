@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/ozone/demo/renderer_factory.h"
 
 #if BUILDFLAG(ENABLE_VULKAN)

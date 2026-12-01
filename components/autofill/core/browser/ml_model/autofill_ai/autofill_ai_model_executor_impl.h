@@ -19,6 +19,7 @@
 #include "components/autofill/core/common/unique_ids.h"
 #include "components/optimization_guide/core/model_execution/remote_model_executor.h"
 #include "components/optimization_guide/core/model_quality/model_quality_logs_uploader_service.h"
+#include "components/optimization_guide/proto/features/forms_classifications.pb.h"
 
 namespace autofill {
 

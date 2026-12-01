@@ -8,6 +8,9 @@
 #include <memory>
 #include <string>
 
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/numfmt.h"
 
 namespace payments {
 

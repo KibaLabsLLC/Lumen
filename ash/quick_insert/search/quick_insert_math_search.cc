@@ -8,8 +8,10 @@
 #include <string_view>
 
 #include "ash/quick_insert/quick_insert_search_result.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/strings/utf_string_conversions.h"
 #include "third_party/rust/fend_core/v1/wrapper/fend_core.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 
 namespace ash {
 namespace {

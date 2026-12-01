@@ -21,6 +21,7 @@
 #include "base/types/expected.h"
 #include "services/webnn/coreml/graph_builder_coreml.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom-forward.h"
 #include "services/webnn/webnn_context_impl.h"
 #include "services/webnn/webnn_graph_impl.h"
 

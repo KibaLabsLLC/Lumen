@@ -10,6 +10,7 @@
 #include <ostream>
 
 #include "components/subresource_filter/tools/ruleset_converter/ruleset_format.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
 
 namespace subresource_filter {
 

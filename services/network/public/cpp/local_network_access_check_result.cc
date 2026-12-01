@@ -6,6 +6,7 @@
 
 #include <ostream>
 
+#include "services/network/public/mojom/cors.mojom-shared.h"
 
 namespace network {
 

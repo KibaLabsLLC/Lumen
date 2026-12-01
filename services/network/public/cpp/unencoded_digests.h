@@ -6,6 +6,8 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_UNENCODED_DIGESTS_H_
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
+#include "services/network/public/mojom/unencoded_digest.mojom.h"
 #include "url/gurl.h"
 
 namespace net {

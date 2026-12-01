@@ -12,6 +12,7 @@
 #include "base/files/file_util.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_logging.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace quiche {

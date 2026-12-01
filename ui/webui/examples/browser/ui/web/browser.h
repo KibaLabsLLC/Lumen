@@ -7,9 +7,11 @@
 
 #include <memory>
 
+#include "components/guest_contents/common/guest_contents.mojom.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui_controller.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "ui/webui/examples/browser/ui/web/browser.mojom.h"
 #include "ui/webui/mojo_web_ui_controller.h"
 
 namespace webui_examples {

@@ -13,6 +13,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/common/omnibox_feature_configs.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 #include "url/gurl.h"
 
 namespace {

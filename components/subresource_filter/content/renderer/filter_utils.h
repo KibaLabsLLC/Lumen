@@ -5,6 +5,8 @@
 #ifndef COMPONENTS_SUBRESOURCE_FILTER_CONTENT_RENDERER_FILTER_UTILS_H_
 #define COMPONENTS_SUBRESOURCE_FILTER_CONTENT_RENDERER_FILTER_UTILS_H_
 
+#include "components/url_pattern_index/proto/rules.pb.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom.h"
 
 namespace subresource_filter {
 

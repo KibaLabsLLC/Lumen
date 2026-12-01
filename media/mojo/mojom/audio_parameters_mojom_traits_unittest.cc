@@ -8,6 +8,7 @@
 
 #include "media/base/audio_parameters.h"
 #include "media/base/limits.h"
+#include "media/mojo/mojom/audio_parameters.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -5,9 +5,11 @@
 #ifndef COMPONENTS_PRIVATE_AI_SECURE_SESSION_ASYNC_IMPL_H_
 #define COMPONENTS_PRIVATE_AI_SECURE_SESSION_ASYNC_IMPL_H_
 
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
 #include "components/private_ai/secure_session.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 
 namespace private_ai {
 

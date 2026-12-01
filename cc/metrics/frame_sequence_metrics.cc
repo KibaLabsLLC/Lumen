@@ -18,6 +18,7 @@
 #include "cc/metrics/frame_sequence_tracker.h"
 #include "cc/metrics/histogram_macros.h"
 #include "components/viz/common/frame_sinks/begin_frame_args.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace cc {
 

@@ -18,9 +18,11 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/values.h"
+#include "build/branding_buildflags.h"
 #include "components/subscription_eligibility/ai_subscription_tier_name_types.h"
 
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+#include "components/internal/subscription_eligibility/ai_subscription_tier_names_branded.h"
 #else
 #include "components/subscription_eligibility/ai_subscription_tier_names_specs.h"
 #endif

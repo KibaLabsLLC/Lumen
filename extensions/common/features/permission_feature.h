@@ -6,6 +6,7 @@
 #define EXTENSIONS_COMMON_FEATURES_PERMISSION_FEATURE_H_
 
 #include "extensions/common/features/simple_feature.h"
+#include "extensions/common/mojom/context_type.mojom-forward.h"
 
 namespace extensions {
 

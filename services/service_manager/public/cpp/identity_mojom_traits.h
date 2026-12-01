@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "services/service_manager/public/cpp/identity.h"
+#include "services/service_manager/public/mojom/connector.mojom-shared.h"
 
 namespace mojo {
 

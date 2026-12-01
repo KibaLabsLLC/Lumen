@@ -8,6 +8,7 @@
 
 #include "base/functional/bind.h"
 #include "base/test/task_environment.h"
+#include "remoting/proto/audio.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

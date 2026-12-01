@@ -12,6 +12,7 @@
 #include "base/memory/ref_counted.h"
 #include "build/build_config.h"
 #include "components/network_time/time_tracker/time_tracker.h"
+#include "crypto/crypto_buildflags.h"
 #include "net/base/hash_value.h"
 #include "net/base/ip_address.h"
 #include "net/base/net_export.h"
@@ -20,6 +21,8 @@
 #include "net/cert/ct_verifier.h"
 #include "net/cert/key_pinning_state.h"
 #include "net/cert/require_ct_delegate.h"
+#include "net/net_buildflags.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
 
 #if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
 #include "net/cert/internal/trust_store_chrome.h"

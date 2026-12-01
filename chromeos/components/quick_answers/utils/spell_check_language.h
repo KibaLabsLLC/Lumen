@@ -14,6 +14,7 @@
 #include "base/scoped_observation.h"
 #include "base/task/sequenced_task_runner.h"
 #include "chromeos/components/quick_answers/public/cpp/quick_answers_state.h"
+#include "chromeos/components/quick_answers/public/mojom/spell_check.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace network {

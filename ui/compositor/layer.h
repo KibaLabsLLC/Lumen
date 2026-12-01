@@ -22,6 +22,7 @@
 #include "cc/layers/layer.h"
 #include "cc/paint/filter_operation.h"
 #include "components/viz/common/surfaces/subtree_capture_id.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/interaction/safe_castable.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/compositor/layer_animation_delegate.h"

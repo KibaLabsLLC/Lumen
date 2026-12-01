@@ -11,6 +11,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/observer_list_types.h"
 #include "chromeos/ui/clipboard_history/clipboard_history_types.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace gfx {
 class Rect;

@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "media/audio/audio_input_device.h"
 #include "media/base/audio_processing.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace audio {

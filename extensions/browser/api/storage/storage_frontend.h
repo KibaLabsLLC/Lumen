@@ -19,6 +19,7 @@
 #include "extensions/browser/api/storage/settings_observer.h"
 #include "extensions/browser/api/storage/value_store_cache.h"
 #include "extensions/browser/browser_context_keyed_api_factory.h"
+#include "extensions/common/api/storage.h"
 #include "extensions/common/extension_id.h"
 
 namespace content {

@@ -12,6 +12,7 @@
 
 #include "storage/browser/file_system/file_system_operation.h"
 #include "storage/common/file_system/file_system_types.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
 
 namespace blink {
 class StorageKey;

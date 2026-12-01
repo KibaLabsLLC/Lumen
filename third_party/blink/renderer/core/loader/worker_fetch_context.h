@@ -9,6 +9,7 @@
 
 #include "base/task/single_thread_task_runner.h"
 #include "base/types/optional_ref.h"
+#include "third_party/blink/public/mojom/loader/content_security_notifier.mojom-blink.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/loader/base_fetch_context.h"
 #include "third_party/blink/renderer/platform/heap/cross_thread_persistent.h"

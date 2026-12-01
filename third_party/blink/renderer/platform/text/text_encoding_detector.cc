@@ -35,9 +35,11 @@
 
 #include "base/numerics/safe_conversions.h"
 #include "build/build_config.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_view.h"
 #include "third_party/blink/renderer/platform/wtf/text/text_encoding.h"
+#include "third_party/ced/src/compact_enc_det/compact_enc_det.h"
 #include "url/url_util.h"
 
 // third_party/ced/src/util/encodings/encodings.h, which is included

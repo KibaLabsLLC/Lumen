@@ -24,6 +24,7 @@
 #include "content/public/browser/web_contents_delegate.h"
 #include "content/public/common/content_features.h"
 #include "mojo/public/cpp/bindings/clone_traits.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "content/browser/installedapp/fetch_related_win_apps_task.h"

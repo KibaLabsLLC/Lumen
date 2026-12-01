@@ -10,6 +10,7 @@
 #include <array>
 
 #include "media/base/media_export.h"
+#include "media/cdm/api/content_decryption_module.h"
 
 // A library CDM interface is "supported" if it's implemented by CdmAdapter and
 // CdmWrapper. Typically multiple CDM interfaces are supported:

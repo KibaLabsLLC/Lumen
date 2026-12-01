@@ -16,6 +16,7 @@
 #include "build/build_config.h"
 #include "device/bluetooth/bluetooth_advertisement.h"
 #include "device/bluetooth/gatt_service.h"
+#include "device/bluetooth/public/mojom/adapter.mojom.h"
 #include "device/bluetooth/test/fake_local_gatt_service.h"
 #include "device/bluetooth/test/mock_bluetooth_adapter.h"
 #include "device/bluetooth/test/mock_bluetooth_advertisement.h"

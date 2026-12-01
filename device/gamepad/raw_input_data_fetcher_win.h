@@ -21,6 +21,7 @@
 #include "base/win/message_window.h"
 #include "device/gamepad/gamepad_data_fetcher.h"
 #include "device/gamepad/public/cpp/gamepad.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 #include "device/gamepad/raw_input_gamepad_device_win.h"
 
 namespace device {

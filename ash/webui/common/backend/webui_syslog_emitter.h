@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_COMMON_BACKEND_WEBUI_SYSLOG_EMITTER_H_
 #define ASH_WEBUI_COMMON_BACKEND_WEBUI_SYSLOG_EMITTER_H_
 
+#include "ash/webui/common/mojom/webui_syslog_emitter.mojom.h"
 #include "base/values.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

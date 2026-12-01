@@ -13,6 +13,7 @@
 #include "base/test/task_environment.h"
 #include "components/sqlite_proto/key_value_data.h"
 #include "components/sqlite_proto/key_value_table.h"
+#include "components/sqlite_proto/test_proto.pb.h"
 #include "sql/database.h"
 #include "sql/meta_table.h"
 #include "sql/test/test_helpers.h"

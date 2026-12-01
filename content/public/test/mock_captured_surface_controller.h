@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "content/browser/media/captured_surface_controller.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 
 namespace content {
 

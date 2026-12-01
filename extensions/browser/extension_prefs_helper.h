@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "extensions/common/api/types.h"
 #include "extensions/common/extension_id.h"
 
 class ExtensionPrefValueMap;

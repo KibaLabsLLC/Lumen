@@ -18,6 +18,7 @@
 #include "net/dns/public/resolve_error_info.h"
 #include "net/http/http_response_headers.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/blink/public/mojom/navigation/renderer_content_settings.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

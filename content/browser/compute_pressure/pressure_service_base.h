@@ -21,6 +21,8 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/device/public/cpp/compute_pressure/cpu_pressure_converter.h"
+#include "services/device/public/mojom/pressure_manager.mojom.h"
+#include "third_party/blink/public/mojom/compute_pressure/web_pressure_manager.mojom.h"
 
 namespace content {
 

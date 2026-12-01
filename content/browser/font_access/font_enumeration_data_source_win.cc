@@ -17,6 +17,7 @@
 #include "base/threading/scoped_blocking_call.h"
 #include "content/browser/font_access/font_enumeration_cache.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/blink/public/common/font_access/font_enumeration_table.pb.h"
 #include "ui/gfx/win/direct_write.h"
 
 namespace content {

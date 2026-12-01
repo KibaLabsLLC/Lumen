@@ -22,6 +22,7 @@
 #include "components/lens/lens_features.h"
 #include "components/url_deduplication/docs_url_strip_handler.h"
 #include "components/url_deduplication/url_deduplication_helper.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "ui/gfx/skia_util.h"
 #include "url/gurl.h"
 

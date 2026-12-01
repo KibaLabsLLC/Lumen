@@ -8,6 +8,7 @@
 #include "base/compiler_specific.h"
 #include "base/component_export.h"
 #include "base/memory/raw_span.h"
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/gfx/animation/tween.h"
 
 namespace gfx {

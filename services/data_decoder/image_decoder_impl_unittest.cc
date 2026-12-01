@@ -24,6 +24,8 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/public/web/blink.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 
 #if defined(V8_USE_EXTERNAL_STARTUP_DATA)

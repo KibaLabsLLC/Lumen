@@ -21,6 +21,7 @@
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 #include "third_party/blink/renderer/platform/wtf/thread_safe_ref_counted.h"
 #include "third_party/blink/renderer/platform/wtf/uuid.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
 
 namespace base {
 class SingleThreadTaskRunner;

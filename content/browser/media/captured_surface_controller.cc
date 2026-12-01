@@ -19,6 +19,7 @@
 #include "content/public/browser/web_contents_media_capture_id.h"
 #include "third_party/blink/public/common/input/synthetic_web_input_event_builders.h"
 #include "third_party/blink/public/common/page/page_zoom.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 #include "ui/events/types/scroll_types.h"
 #include "ui/gfx/geometry/size.h"
 

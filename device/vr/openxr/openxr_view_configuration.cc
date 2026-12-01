@@ -17,6 +17,8 @@
 #include "base/system/sys_info.h"
 #include "build/build_config.h"
 #include "device/vr/public/cpp/switches.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

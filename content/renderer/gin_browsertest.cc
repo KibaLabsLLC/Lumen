@@ -12,6 +12,9 @@
 #include "third_party/blink/public/common/switches.h"
 #include "third_party/blink/public/web/web_local_frame.h"
 #include "third_party/blink/public/web/web_view.h"
+#include "v8/include/cppgc/allocation.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-cppgc.h"
 
 namespace content {
 

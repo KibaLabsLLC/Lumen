@@ -32,6 +32,7 @@
 #include "components/optimization_guide/core/optimization_guide_util.h"
 #include "components/prefs/pref_service.h"
 #include "components/services/unzip/public/cpp/unzip.h"
+#include "components/services/unzip/public/mojom/unzipper.mojom.h"
 #include "components/variations/variations_switches.h"
 #include "crypto/hash.h"
 #include "google_apis/common/api_key_request_util.h"

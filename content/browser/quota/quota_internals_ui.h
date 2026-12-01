@@ -9,6 +9,7 @@
 #include "content/public/browser/webui_config.h"
 #include "content/public/common/url_constants.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "storage/browser/quota/quota_internals.mojom-forward.h"
 
 namespace content {
 

@@ -12,6 +12,7 @@
 #include "base/containers/span.h"
 #include "base/test/values_test_util.h"
 #include "base/values.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

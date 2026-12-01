@@ -37,7 +37,9 @@
 #include "extensions/browser/api_unittest.h"
 #include "extensions/browser/extensions_browser_client.h"
 #include "extensions/browser/test_extensions_browser_client.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "google_apis/gaia/gaia_id.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace extensions {
 

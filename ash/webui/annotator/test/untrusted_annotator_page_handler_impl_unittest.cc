@@ -8,6 +8,8 @@
 
 #include "ash/public/cpp/annotator/annotator_tool.h"
 #include "ash/public/cpp/test/mock_annotator_controller.h"
+#include "ash/webui/annotator/mojom/untrusted_annotator.mojom.h"
+#include "ash/webui/annotator/public/mojom/annotator_structs.mojom.h"
 #include "ash/webui/annotator/test/mock_annotator_client.h"
 #include "ash/webui/annotator/test/mock_untrusted_annotator_page.h"
 #include "base/test/task_environment.h"
@@ -17,6 +19,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

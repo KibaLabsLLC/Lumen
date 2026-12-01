@@ -16,6 +16,7 @@
 #include "device/vr/android/cardboard/cardboard_render_loop.h"
 #include "device/vr/android/xr_activity_state_handler.h"
 #include "device/vr/public/cpp/features.h"
+#include "ipc/constants.mojom-forward.h"
 
 namespace device {
 

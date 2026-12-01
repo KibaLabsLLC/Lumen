@@ -10,8 +10,10 @@
 #include <vector>
 
 #include "skia/public/mojom/bitmap_skbitmap_mojom_traits.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_rep.h"
+#include "ui/gfx/image/mojom/image.mojom-shared.h"
 
 namespace mojo {
 

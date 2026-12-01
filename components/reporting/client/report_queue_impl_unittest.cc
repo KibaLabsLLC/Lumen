@@ -19,6 +19,8 @@
 #include "base/values.h"
 #include "components/reporting/client/mock_report_queue.h"
 #include "components/reporting/client/report_queue_configuration.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
+#include "components/reporting/proto/test.pb.h"
 #include "components/reporting/storage/storage_module_interface.h"
 #include "components/reporting/storage/test_storage_module.h"
 #include "components/reporting/util/rate_limiter_interface.h"

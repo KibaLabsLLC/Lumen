@@ -6,6 +6,7 @@
 #define COMPONENTS_OMNIBOX_BROWSER_LENS_SUGGEST_INPUTS_UTILS_H_
 
 #include "base/functional/callback.h"
+#include "components/lens/proto/server/lens_overlay_response.pb.h"
 
 // A callback that returns the LensOverlaySuggestInputs when they are ready if
 // they exist. Returns std::nullopt if they do not exist.

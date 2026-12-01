@@ -14,6 +14,7 @@
 #include "content/public/browser/gpu_feature_checker.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_handlers/requirements_info.h"
+#include "extensions/strings/grit/extensions_strings.h"
 #include "gpu/config/gpu_feature_type.h"
 #include "ui/base/l10n/l10n_util.h"
 

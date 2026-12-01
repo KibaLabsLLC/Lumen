@@ -18,6 +18,8 @@
 #include "remoting/host/base/switches.h"
 #include "remoting/host/evaluate_capability.h"
 #include "remoting/host/win/evaluate_3d_display_mode.h"
+#include "third_party/webrtc/modules/desktop_capture/win/dxgi_duplicator_controller.h"
+#include "third_party/webrtc/modules/desktop_capture/win/screen_capturer_win_directx.h"
 
 namespace remoting {
 

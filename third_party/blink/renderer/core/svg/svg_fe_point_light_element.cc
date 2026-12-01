@@ -19,6 +19,7 @@
 
 #include "third_party/blink/renderer/core/svg/svg_fe_point_light_element.h"
 
+#include "third_party/blink/renderer/core/svg_names.h"
 #include "third_party/blink/renderer/platform/graphics/filters/filter.h"
 #include "third_party/blink/renderer/platform/graphics/filters/point_light_source.h"
 

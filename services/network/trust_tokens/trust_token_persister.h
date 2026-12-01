@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 #include "services/network/trust_tokens/suitable_trust_token_origin.h"
 
 namespace network {

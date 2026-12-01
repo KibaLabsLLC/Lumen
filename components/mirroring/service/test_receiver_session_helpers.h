@@ -14,6 +14,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"
+#include "components/mirroring/mojom/cast_message_channel.mojom.h"
 #include "media/base/video_codecs.h"
 #include "media/base/video_frame.h"
 #include "media/filters/vpx_video_decoder.h"
@@ -21,6 +22,11 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/openscreen/src/cast/streaming/public/constants.h"
+#include "third_party/openscreen/src/cast/streaming/public/environment.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver_session.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
 
 namespace mirroring {
 

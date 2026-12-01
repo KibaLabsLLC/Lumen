@@ -5,6 +5,7 @@
 #include <array>
 #include <vector>
 
+#include "common/span.h"
 
 void f() {
   std::vector<int> ctn = {1, 2, 3, 4};

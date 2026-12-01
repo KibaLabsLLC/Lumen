@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "services/screen_ai/proto/chrome_screen_ai.pb.h"
 
 namespace screen_ai {
 

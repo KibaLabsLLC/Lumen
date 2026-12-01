@@ -12,6 +12,7 @@
 #include "base/timer/timer.h"
 #include "services/network/p2p/socket_udp.h"
 #include "services/network/throttling/network_conditions.h"
+#include "third_party/webrtc/call/simulated_network.h"
 
 namespace network {
 

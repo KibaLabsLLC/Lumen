@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/map_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
+#include "mojo/public/mojom/base/values.mojom-shared.h"
 
 namespace mojo {
 

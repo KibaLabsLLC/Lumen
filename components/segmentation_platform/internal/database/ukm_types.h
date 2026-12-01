@@ -11,6 +11,7 @@
 #include "base/containers/flat_set.h"
 #include "base/time/time.h"
 #include "base/types/id_type.h"
+#include "components/segmentation_platform/public/proto/types.pb.h"
 #include "components/segmentation_platform/public/types/processed_value.h"
 
 namespace segmentation_platform {

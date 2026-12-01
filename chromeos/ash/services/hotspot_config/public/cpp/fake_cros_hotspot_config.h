@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_SERVICES_HOTSPOT_CONFIG_PUBLIC_CPP_FAKE_CROS_HOTSPOT_CONFIG_H_
 #define CHROMEOS_ASH_SERVICES_HOTSPOT_CONFIG_PUBLIC_CPP_FAKE_CROS_HOTSPOT_CONFIG_H_
 
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 

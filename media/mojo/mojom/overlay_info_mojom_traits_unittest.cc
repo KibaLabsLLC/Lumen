@@ -6,6 +6,7 @@
 
 #include "base/unguessable_token.h"
 #include "media/base/overlay_info.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

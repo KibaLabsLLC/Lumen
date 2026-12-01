@@ -9,6 +9,7 @@
 #include "base/task/thread_pool.h"
 #include "remoting/protocol/video_channel_state_observer.h"
 #include "remoting/protocol/webrtc_video_encoder_wrapper.h"
+#include "third_party/webrtc/api/video_codecs/video_codec.h"
 
 #if defined(USE_H264_ENCODER)
 #include "remoting/codec/webrtc_video_encoder_gpu.h"

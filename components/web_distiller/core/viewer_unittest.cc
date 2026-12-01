@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "base/test/scoped_feature_list.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/web_distiller/core/distilled_page_prefs.h"
 #include "components/web_distiller/core/distiller_ui_handle.h"
 #include "components/web_distiller/core/task_tracker.h"

@@ -10,6 +10,8 @@
 
 #include "base/component_export.h"
 #include "base/containers/enum_set.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-shared.h"
 
 namespace optimization_guide {
 

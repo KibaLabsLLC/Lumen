@@ -11,6 +11,7 @@
 
 #include "base/containers/fixed_flat_set.h"
 #include "base/strings/string_number_conversions.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/encrypted_reporting_json_keys.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 

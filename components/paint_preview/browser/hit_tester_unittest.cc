@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "components/paint_preview/common/proto/paint_preview.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/rect.h"
 #include "url/gurl.h"

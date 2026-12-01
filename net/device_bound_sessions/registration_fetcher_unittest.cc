@@ -49,6 +49,7 @@
 #include "net/cookies/cookie_store_test_callbacks.h"
 #include "net/cookies/parsed_cookie.h"
 #include "net/device_bound_sessions/mock_session_service.h"
+#include "net/device_bound_sessions/proto/storage.pb.h"
 #include "net/device_bound_sessions/registration_request_param.h"
 #include "net/device_bound_sessions/registration_result.h"
 #include "net/device_bound_sessions/session_error.h"

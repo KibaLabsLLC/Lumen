@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "device/vr/public/cpp/xr_frame_sink_client.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace content {

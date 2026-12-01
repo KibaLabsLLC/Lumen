@@ -21,6 +21,8 @@
 #include "chromeos/ash/services/device_sync/cryptauth_key_creator.h"
 #include "chromeos/ash/services/device_sync/cryptauth_v2_enroller.h"
 #include "chromeos/ash/services/device_sync/network_request_error.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_directive.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_enrollment.pb.h"
 
 namespace cryptauthv2 {
 class ClientAppMetadata;

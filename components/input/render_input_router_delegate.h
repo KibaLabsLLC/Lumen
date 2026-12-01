@@ -10,6 +10,8 @@
 #include "cc/trees/render_frame_metadata.h"
 #include "components/viz/common/resources/peak_gpu_memory_tracker.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom.h"
 #include "ui/gfx/delegated_ink_point.h"
 
 namespace input {

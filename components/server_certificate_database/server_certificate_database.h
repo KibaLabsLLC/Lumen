@@ -11,8 +11,10 @@
 #include "base/files/file_path.h"
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
+#include "components/server_certificate_database/server_certificate_database.pb.h"
 #include "sql/database.h"
 #include "sql/init_status.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
 
 namespace net {
 

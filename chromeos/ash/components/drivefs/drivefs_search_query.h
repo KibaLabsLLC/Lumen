@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom.h"
 #include "components/drive/file_errors.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

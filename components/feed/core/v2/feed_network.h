@@ -9,6 +9,12 @@
 #include <string_view>
 
 #include "base/functional/callback.h"
+#include "components/feed/core/proto/v2/wire/consistency_token.pb.h"
+#include "components/feed/core/proto/v2/wire/feed_query.pb.h"
+#include "components/feed/core/proto/v2/wire/request.pb.h"
+#include "components/feed/core/proto/v2/wire/response.pb.h"
+#include "components/feed/core/proto/v2/wire/upload_actions_request.pb.h"
+#include "components/feed/core/proto/v2/wire/upload_actions_response.pb.h"
 #include "components/feed/core/v2/enums.h"
 #include "components/feed/core/v2/public/types.h"
 #include "components/feed/core/v2/types.h"

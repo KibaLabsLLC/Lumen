@@ -7,7 +7,9 @@
 #include "base/strings/string_number_conversions.h"
 #include "components/sync/base/time.h"
 #include "components/sync/model/entity_change.h"
+#include "components/sync/protocol/collaboration_group_specifics.pb.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 #include "components/sync/test/entity_builder_factory.h"
 #include "components/sync/test/fake_server.h"
 

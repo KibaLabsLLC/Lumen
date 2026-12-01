@@ -5,6 +5,7 @@
 #ifndef DEVICE_VR_OPENXR_TEST_FAKE_OPENXR_IMPL_API_H_
 #define DEVICE_VR_OPENXR_TEST_FAKE_OPENXR_IMPL_API_H_
 
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 // Returns the main process xrGetInstanceProcAddr function pointer for the mock
 // implementation.

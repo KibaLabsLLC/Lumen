@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "third_party/blink/renderer/platform/image-decoders/skia/skia_image_decoder_base.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace blink {
 

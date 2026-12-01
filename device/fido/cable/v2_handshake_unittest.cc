@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/compiler_specific.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "base/numerics/checked_math.h"
 #include "base/rand_util.h"
@@ -22,6 +23,9 @@
 #include "device/fido/public/features.h"
 #include "device/fido/public/fido_constants.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/ec_key.h"
+#include "third_party/boringssl/src/include/openssl/obj.h"
 #include "url/gurl.h"
 
 namespace device::cablev2 {

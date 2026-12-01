@@ -8,9 +8,12 @@
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
+#include "components/on_device_translation/public/mojom/translator.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "third_party/blink/public/mojom/ai/model_streaming_responder.mojom-forward.h"
+#include "third_party/blink/public/mojom/on_device_translation/translator.mojom.h"
 
 namespace on_device_translation {
 

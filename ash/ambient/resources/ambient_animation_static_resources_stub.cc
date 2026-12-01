@@ -5,6 +5,7 @@
 #include "ash/ambient/resources/ambient_animation_static_resources.h"
 
 #include "ash/ambient/ambient_ui_settings.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/logging.h"
 
 namespace ash {

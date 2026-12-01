@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-forward.h"
 
 // Utilities for testing implementations of the Authenticator mojo interface.
 

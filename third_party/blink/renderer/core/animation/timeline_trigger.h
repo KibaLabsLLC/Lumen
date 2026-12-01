@@ -7,6 +7,7 @@
 
 #include "cc/animation/animation_events.h"
 #include "cc/animation/timeline_trigger.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_timeline_trigger_options.h"
 #include "third_party/blink/renderer/core/animation/animation_trigger.h"
 #include "third_party/blink/renderer/core/animation/scroll_timeline.h"
 #include "third_party/blink/renderer/core/animation/timeline_trigger_range_list.h"

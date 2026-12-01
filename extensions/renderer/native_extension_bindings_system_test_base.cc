@@ -9,6 +9,8 @@
 #include "base/run_loop.h"
 #include "content/public/test/mock_render_thread.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/context_type.mojom.h"
+#include "extensions/common/mojom/frame.mojom.h"
 #include "extensions/common/permissions/permissions_data.h"
 #include "extensions/common/utils/extension_utils.h"
 #include "extensions/renderer/module_system.h"

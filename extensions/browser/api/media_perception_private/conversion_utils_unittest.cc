@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "chromeos/ash/components/dbus/media_perception/media_perception.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

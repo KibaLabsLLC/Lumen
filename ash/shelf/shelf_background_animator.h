@@ -14,6 +14,7 @@
 #include "ash/shelf/shelf_observer.h"
 #include "base/memory/raw_ptr.h"
 #include "base/observer_list.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/animation/animation_delegate.h"
 
 namespace gfx {

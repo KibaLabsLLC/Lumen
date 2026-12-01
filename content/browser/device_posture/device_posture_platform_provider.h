@@ -9,6 +9,7 @@
 
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "third_party/blink/public/mojom/device_posture/device_posture_provider.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace content {

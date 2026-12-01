@@ -19,6 +19,7 @@
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/model/metadata_change_list.h"
 #include "components/sync/model/model_error.h"
+#include "components/sync/protocol/gemini_thread_specifics.pb.h"
 
 namespace contextual_tasks {
 

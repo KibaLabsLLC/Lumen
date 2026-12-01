@@ -11,6 +11,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/types/expected.h"
 #include "base/values.h"
+#include "extensions/buildflags/buildflags.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));

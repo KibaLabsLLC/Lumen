@@ -33,6 +33,8 @@
 #include "services/network/test/test_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/aim_eligibility_client_request.pb.h"
+#include "third_party/omnibox_proto/aim_eligibility_response.pb.h"
 #include "url/gurl.h"
 
 using testing::ReturnRef;

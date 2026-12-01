@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "extensions/common/mojom/view_type.mojom-forward.h"
 
 namespace extensions {
 

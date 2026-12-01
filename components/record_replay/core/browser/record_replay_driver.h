@@ -13,6 +13,7 @@
 #include "base/unguessable_token.h"
 #include "components/record_replay/core/common/aliases.h"
 #include "components/record_replay/core/common/element_id.h"
+#include "components/record_replay/core/common/record_replay.mojom-forward.h"
 
 namespace record_replay {
 

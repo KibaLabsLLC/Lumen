@@ -6,6 +6,7 @@
 
 #include "build/build_config.h"
 #include "components/spellcheck/common/spelling_marker.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 #include "content/public/browser/browser_thread.h"
 
 #if BUILDFLAG(USE_BROWSER_SPELLCHECKER) && !BUILDFLAG(ENABLE_SPELLING_SERVICE)

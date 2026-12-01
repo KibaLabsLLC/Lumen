@@ -6,6 +6,8 @@
 
 #include <ostream>
 
+#include "components/grit/components_resources.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/webui/web_ui_util.h"

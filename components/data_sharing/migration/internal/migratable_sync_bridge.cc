@@ -9,6 +9,7 @@
 #include "components/prefs/pref_service.h"
 #include "components/sync/model/data_type_local_change_processor.h"
 #include "components/sync/model/metadata_change_list.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace data_sharing::migration {
 

@@ -15,6 +15,7 @@
 #include "base/strings/to_string.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 
 namespace ash::diagnostics {
 

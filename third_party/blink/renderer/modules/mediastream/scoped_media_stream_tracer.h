@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_MEDIASTREAM_SCOPED_MEDIA_STREAM_TRACER_H_
 
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/perfetto/include/perfetto/tracing/string_helpers.h"
 
 namespace blink {
 // The class traces with "mediastream" category with passed event name.

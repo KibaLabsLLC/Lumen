@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "components/feature_engagement/internal/condition_validator.h"
+#include "components/feature_engagement/internal/proto/feature_event.pb.h"
 #include "components/feature_engagement/public/configuration.h"
 #include "components/feature_engagement/public/tracker.h"
 

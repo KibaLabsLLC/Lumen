@@ -5,6 +5,7 @@
 #include "components/services/storage/public/mojom/buckets/bucket_id_mojom_traits.h"
 
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
+#include "components/services/storage/public/mojom/buckets/bucket_id.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -32,6 +32,7 @@
 #include "net/quic/quic_session_attempt_request.h"
 #include "net/quic/quic_session_key.h"
 #include "net/quic/quic_session_pool.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 
 namespace net {
 

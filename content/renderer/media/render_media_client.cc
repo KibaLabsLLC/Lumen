@@ -16,6 +16,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/supported_types.h"
 #include "media/base/video_color_space.h"
+#include "media/mojo/buildflags.h"
 #include "media/video/video_encode_accelerator.h"
 #include "ui/display/display_switches.h"
 

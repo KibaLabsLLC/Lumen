@@ -18,6 +18,7 @@
 #include "chromeos/ash/components/network/test_cellular_esim_profile_handler.h"
 #include "net/base/net_errors.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

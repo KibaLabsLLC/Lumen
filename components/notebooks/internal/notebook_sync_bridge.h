@@ -17,6 +17,7 @@
 #include "components/sync/model/data_type_store.h"
 #include "components/sync/model/data_type_sync_bridge.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/notebook_specifics.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace notebooks {

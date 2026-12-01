@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "base/feature_list.h"
+#include "build/config/linux/dbus/buildflags.h"
 #include "printing/print_dialog_linux_interface.h"
 #include "printing/printing_context_linux.h"
 #include "printing/printing_features.h"

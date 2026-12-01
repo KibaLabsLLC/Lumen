@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_PUBLIC_CPP_TEST_SCOPED_NFC_OVERRIDER_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/device/public/mojom/nfc_provider.mojom.h"
 
 namespace device {
 

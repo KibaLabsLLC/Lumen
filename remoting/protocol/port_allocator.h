@@ -13,6 +13,8 @@
 #include "remoting/protocol/ice_config.h"
 #include "remoting/protocol/network_settings.h"
 #include "remoting/protocol/transport_context.h"
+#include "third_party/webrtc/api/environment/environment.h"
+#include "third_party/webrtc/p2p/client/basic_port_allocator.h"
 
 namespace remoting::protocol {
 

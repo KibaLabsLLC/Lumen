@@ -19,6 +19,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/scanner.pb.h"
 
 namespace ash {
 

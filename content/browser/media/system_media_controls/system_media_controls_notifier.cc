@@ -17,6 +17,7 @@
 #include "content/public/browser/media_session_service.h"
 #include "content/public/common/content_client.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "ui/gfx/image/image_skia.h"
 
 #if BUILDFLAG(IS_WIN)

@@ -5,6 +5,7 @@
 #include "ui/accessibility/mojom/ax_location_and_scroll_updates_mojom_traits.h"
 
 #include "ui/accessibility/ax_location_and_scroll_updates.h"
+#include "ui/accessibility/mojom/ax_location_and_scroll_updates.mojom-shared.h"
 #include "ui/accessibility/mojom/ax_relative_bounds_mojom_traits.h"
 #include "ui/accessibility/mojom/ax_tree_update_mojom_traits.h"
 

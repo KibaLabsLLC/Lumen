@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "ui/gfx/font_render_params.h"
+#include "ui/gfx/mojom/font_render_params.mojom.h"
 
 namespace mojo {
 

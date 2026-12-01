@@ -10,6 +10,7 @@
 #include <string>
 #include <string_view>
 
+#include "base/allocator/buildflags.h"
 #include "base/strings/strcat.h"
 #include "base/trace_event/malloc_dump_provider_internal.h"
 #include "base/trace_event/memory_dump_manager.h"

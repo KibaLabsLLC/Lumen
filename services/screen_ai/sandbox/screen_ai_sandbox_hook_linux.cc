@@ -10,6 +10,7 @@
 #include "base/logging.h"
 #include "sandbox/linux/syscall_broker/broker_command.h"
 #include "sandbox/linux/syscall_broker/broker_file_permission.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "services/screen_ai/public/cpp/utilities.h"
 
 using sandbox::syscall_broker::BrokerFilePermission;

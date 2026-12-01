@@ -26,6 +26,8 @@
 #include "remoting/host/file_transfer/local_file_operations.h"
 #include "remoting/host/file_transfer/session_file_operations_handler.h"
 #include "remoting/host/file_transfer/test_byte_vector_utils.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "remoting/proto/file_transfer.pb.h"
 #include "remoting/protocol/file_transfer_helpers.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

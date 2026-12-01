@@ -10,6 +10,9 @@
 #include "gpu/command_buffer/service/shared_image/dcomp_surface_image_backing.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_backing.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_manager.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkColorType.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_context.h"
 

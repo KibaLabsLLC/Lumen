@@ -20,6 +20,8 @@
 #include "base/metrics/histogram_base.h"
 #include "base/time/time.h"
 #include "components/metrics/metrics_reporting_default_state.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 class PrefService;
 

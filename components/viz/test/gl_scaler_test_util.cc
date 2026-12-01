@@ -15,6 +15,8 @@
 #include "base/containers/span.h"
 #include "base/notreached.h"
 #include "skia/ext/rgba_to_yuva.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace viz {

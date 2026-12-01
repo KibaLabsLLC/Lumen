@@ -11,6 +11,7 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
 #include "components/segmentation_platform/internal/database/client_result_prefs.h"
+#include "components/segmentation_platform/public/proto/prediction_result.pb.h"
 
 namespace segmentation_platform {
 struct Config;

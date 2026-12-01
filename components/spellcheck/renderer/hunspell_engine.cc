@@ -14,6 +14,7 @@
 #include "base/files/memory_mapped_file.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
+#include "components/spellcheck/common/spellcheck.mojom.h"
 #include "components/spellcheck/common/spellcheck_common.h"
 #include "content/public/renderer/render_thread.h"
 #include "mojo/public/cpp/bindings/remote.h"

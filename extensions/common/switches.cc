@@ -6,6 +6,7 @@
 
 #include "base/command_line.h"
 #include "base/feature_list.h"
+#include "build/chromeos_buildflags.h"
 #include "extensions/common/extension_features.h"
 
 namespace extensions::switches {

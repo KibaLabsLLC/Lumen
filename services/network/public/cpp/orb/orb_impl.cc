@@ -12,9 +12,11 @@
 #include "net/base/mime_sniffer.h"
 #include "net/http/http_util.h"
 #include "net/url_request/url_request.h"
+#include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/orb/orb_mimetypes.h"
 #include "services/network/public/cpp/orb/orb_sniffers.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 using Decision = network::orb::ResponseAnalyzer::Decision;
 

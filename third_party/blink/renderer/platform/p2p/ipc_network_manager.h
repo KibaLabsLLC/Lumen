@@ -13,6 +13,8 @@
 #include "third_party/blink/renderer/platform/p2p/network_list_manager.h"
 #include "third_party/blink/renderer/platform/p2p/network_list_observer.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/webrtc/rtc_base/mdns_responder_interface.h"
+#include "third_party/webrtc/rtc_base/network.h"
 
 namespace net {
 class IPAddress;

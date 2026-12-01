@@ -4,6 +4,7 @@
 
 #include "remoting/host/linux/x11_display_util.h"
 
+#include "remoting/proto/control.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/vector2d.h"
 

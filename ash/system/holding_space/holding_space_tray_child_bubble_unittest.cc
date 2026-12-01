@@ -24,6 +24,7 @@
 #include "base/files/file_path.h"
 #include "base/memory/raw_ptr.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/layer.h"
 #include "ui/views/widget/unique_widget_ptr.h"
 

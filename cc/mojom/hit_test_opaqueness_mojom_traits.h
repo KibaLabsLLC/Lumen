@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "cc/input/hit_test_opaqueness.h"
+#include "cc/mojom/hit_test_opaqueness.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

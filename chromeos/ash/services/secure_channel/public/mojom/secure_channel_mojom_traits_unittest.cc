@@ -5,6 +5,7 @@
 #include "chromeos/ash/services/secure_channel/public/mojom/secure_channel_mojom_traits.h"
 
 #include "chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

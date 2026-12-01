@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/frame/directive.h"
 
 #include "base/notreached.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_directive_type.h"
 
 namespace blink {
 

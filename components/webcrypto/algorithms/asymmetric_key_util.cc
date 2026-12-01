@@ -13,6 +13,7 @@
 #include "components/webcrypto/status.h"
 #include "crypto/evp.h"
 #include "crypto/openssl_util.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace webcrypto {
 

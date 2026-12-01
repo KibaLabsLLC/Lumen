@@ -9,6 +9,7 @@
 
 #include "base/memory/stack_allocated.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/content_extraction/inner_text.mojom-blink.h"
 #include "third_party/blink/renderer/core/dom/text_visitor.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"

@@ -8,6 +8,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/enterprise/common/proto/synced/saas_usage_report_event.pb.h"
 #include "components/prefs/pref_service.h"
 #include "net/ssl/ssl_connection_status_flags.h"
 

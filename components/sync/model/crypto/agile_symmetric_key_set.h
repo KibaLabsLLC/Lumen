@@ -11,6 +11,8 @@
 
 #include "base/containers/flat_map.h"
 #include "base/containers/span.h"
+#include "components/sync/protocol/agile_encryption_keys.pb.h"
+#include "components/sync/protocol/encryption.pb.h"
 
 namespace syncer {
 

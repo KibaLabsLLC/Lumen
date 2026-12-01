@@ -16,12 +16,14 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/dbus/u2f/u2f_client.h"
+#include "chromeos/dbus/u2f/u2f_interface.pb.h"
 #include "components/cbor/reader.h"
 #include "components/device_event_log/device_event_log.h"
 #include "device/fido/attestation_statement_formats.h"
 #include "device/fido/authenticator_data.h"
 #include "device/fido/opaque_attestation_statement.h"
 #include "device/fido/public/fido_transport_protocol.h"
+#include "third_party/cros_system_api/dbus/u2f/dbus-constants.h"
 
 namespace device {
 

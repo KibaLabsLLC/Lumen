@@ -9,6 +9,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/screen_orientation_delegate.h"
+#include "services/device/public/mojom/screen_orientation_lock_types.mojom-shared.h"
 
 namespace content {
 

@@ -14,6 +14,7 @@
 #include "content/common/features.h"
 #include "content/public/browser/android/compositor.h"
 #include "content/public/common/content_switches.h"
+#include "device/vr/buildflags/buildflags.h"
 #if BUILDFLAG(IS_ANDROID) && BUILDFLAG(ENABLE_VR)
 #include "device/vr/public/cpp/features.h"
 #endif

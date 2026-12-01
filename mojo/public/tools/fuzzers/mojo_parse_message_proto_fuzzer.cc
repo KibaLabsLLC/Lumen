@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/system/message.h"
 #include "mojo/public/tools/fuzzers/fuzz_impl.h"
+#include "mojo/public/tools/fuzzers/mojo_fuzzer.pb.h"
 #include "mojo/public/tools/fuzzers/suppress_validation_error_logging.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 

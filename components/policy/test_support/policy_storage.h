@@ -15,6 +15,7 @@
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
 #include "base/time/time.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/signature_provider.h"
 
 namespace policy {

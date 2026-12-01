@@ -4,11 +4,14 @@
 
 #include "components/segmentation_platform/embedder/home_modules/ntp_theme_promo.h"
 
+#include "base/metrics/field_trial_params.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/segmentation_platform/embedder/home_modules/constants.h"
 #include "components/segmentation_platform/embedder/home_modules/ephemeral_module_utils.h"
 #include "components/segmentation_platform/embedder/home_modules/home_modules_card_registry_android.h"
+#include "components/segmentation_platform/public/features.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 
 namespace {
 

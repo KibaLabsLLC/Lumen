@@ -15,9 +15,11 @@
 #include "base/time/time.h"
 #include "build/buildflag.h"
 #include "components/page_content_annotations/content/browser/script_tools_ready_waiter.h"
+#include "components/page_content_annotations/content/mojom/page_stability.mojom.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "pdf/buildflags.h"
 
 namespace actor {
 class TestObservationDelayController;

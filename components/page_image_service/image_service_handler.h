@@ -6,6 +6,7 @@
 #define COMPONENTS_PAGE_IMAGE_SERVICE_IMAGE_SERVICE_HANDLER_H_
 
 #include "base/memory/weak_ptr.h"
+#include "components/page_image_service/mojom/page_image_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace page_image_service {

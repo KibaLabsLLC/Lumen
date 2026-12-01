@@ -20,6 +20,7 @@
 #include "components/subresource_filter/core/common/style_rule_indexer.h"
 #include "components/subresource_filter/core/common/style_rule_matcher.h"
 #include "components/url_pattern_index/url_pattern_index.h"
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
 
 class GURL;
 

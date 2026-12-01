@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "base/containers/span.h"
 #include "gpu/command_buffer/service/shared_image/copy_image_plane.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/skia_span_util.h"
 
 namespace gpu {

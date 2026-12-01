@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/layout/layout_theme_ios.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/public/mojom/frame/color_scheme.mojom-shared.h"
 #include "ui/base/ui_base_features.h"
 
 namespace blink {

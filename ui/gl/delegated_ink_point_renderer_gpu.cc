@@ -14,6 +14,8 @@
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 #include "base/win/windows_version.h"
+#include "third_party/perfetto/include/perfetto/tracing/string_helpers.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 
 namespace gl {

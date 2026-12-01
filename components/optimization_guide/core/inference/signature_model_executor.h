@@ -10,6 +10,7 @@
 #include "base/notreached.h"
 #include "components/optimization_guide/core/inference/base_model_executor.h"
 #include "components/optimization_guide/core/inference/execution_status.h"
+#include "third_party/tflite/src/tensorflow/lite/signature_runner.h"
 
 namespace optimization_guide {
 

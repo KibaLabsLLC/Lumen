@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/memory/memory_pressure_level.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/memory_pressure_level.mojom-shared.h"
 
 namespace mojo {
 

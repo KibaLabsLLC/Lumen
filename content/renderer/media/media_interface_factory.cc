@@ -9,6 +9,9 @@
 #include "base/functional/bind.h"
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
+#include "media/mojo/mojom/renderer.mojom.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "third_party/blink/public/platform/browser_interface_broker_proxy.h"
 
 namespace content {

@@ -7,9 +7,14 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "components/media_gallery_util/public/mojom/media_parser.mojom.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/service_process_host.h"
+#include "media/media_buildflags.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 #if BUILDFLAG(ENABLE_FFMPEG)
+#include "third_party/ffmpeg/ffmpeg_features.h"  // nogncheck
 extern "C" {
 #include <libavutil/cpu.h>
 }

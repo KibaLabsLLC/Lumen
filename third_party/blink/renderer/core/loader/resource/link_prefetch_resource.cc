@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/loader/resource/link_prefetch_resource.h"
 
+#include "third_party/blink/public/mojom/loader/request_context_frame_type.mojom-blink.h"
 #include "third_party/blink/renderer/platform/loader/fetch/fetch_parameters.h"
 #include "third_party/blink/renderer/platform/loader/fetch/resource_fetcher.h"
 

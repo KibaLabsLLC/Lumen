@@ -16,7 +16,9 @@
 #include "base/memory/weak_ptr.h"
 #include "components/live_caption/caption_bubble_controller.h"
 #include "components/live_caption/views/caption_bubble.h"
+#include "components/on_device_translation/buildflags/buildflags.h"
 #include "components/soda/soda_installer.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 
 #if BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION)
 #include "components/on_device_translation/installer.h"

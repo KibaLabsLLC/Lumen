@@ -8,6 +8,9 @@
 #include <string_view>
 
 #include "base/strings/string_view_util.h"
+#include "third_party/boringssl/src/pki/input.h"
+#include "third_party/boringssl/src/pki/parse_certificate.h"
+#include "third_party/boringssl/src/pki/parser.h"
 
 namespace net::asn1 {
 

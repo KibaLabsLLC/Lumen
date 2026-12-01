@@ -9,6 +9,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/trash_service/public/mojom/trash_service.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace ash::trash_service {

@@ -24,6 +24,7 @@
 
 #include "third_party/blink/renderer/core/dom/attr.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_string_trustedscript.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/element.h"
 #include "third_party/blink/renderer/core/dom/events/scoped_event_queue.h"

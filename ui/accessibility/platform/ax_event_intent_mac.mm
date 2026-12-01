@@ -4,6 +4,7 @@
 
 #include "ui/accessibility/platform/ax_event_intent_mac.h"
 
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_event_intent.h"
 
 namespace ui {

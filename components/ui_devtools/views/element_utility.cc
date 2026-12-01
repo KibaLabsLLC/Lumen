@@ -10,6 +10,7 @@
 #include "base/strings/to_string.h"
 #include "base/strings/utf_string_conversions.h"
 #include "cc/trees/layer_tree_host.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/metadata/base_type_conversion.h"
 #include "ui/compositor/layer_owner.h"
 #include "ui/compositor/layer_solid_color.h"

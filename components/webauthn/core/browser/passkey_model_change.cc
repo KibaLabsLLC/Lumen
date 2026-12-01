@@ -4,6 +4,7 @@
 
 #include "components/webauthn/core/browser/passkey_model_change.h"
 
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 
 namespace webauthn {
 

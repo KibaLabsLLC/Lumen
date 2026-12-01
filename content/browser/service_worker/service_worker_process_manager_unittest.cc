@@ -23,6 +23,7 @@
 #include "content/public/test/test_browser_context.h"
 #include "content/public/test/test_content_client.h"
 #include "content/public/test/test_utils.h"
+#include "services/network/public/mojom/cross_origin_embedder_policy.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

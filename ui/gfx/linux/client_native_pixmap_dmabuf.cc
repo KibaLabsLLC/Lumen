@@ -23,6 +23,7 @@
 #include "base/process/process_metrics.h"
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
 #include "ui/gfx/linux/dmabuf_uapi.h"
 #include "ui/gfx/switches.h"

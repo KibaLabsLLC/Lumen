@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_visibility_mask_change_event.h"
 
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 
 namespace blink {
 

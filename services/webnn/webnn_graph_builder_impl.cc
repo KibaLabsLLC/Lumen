@@ -6,6 +6,7 @@
 
 #include <variant>
 
+#include "base/check_is_test.h"
 #include "base/containers/fixed_flat_map.h"
 #include "base/containers/flat_map.h"
 #include "base/feature_list.h"
@@ -26,12 +27,15 @@
 #include "services/webnn/public/cpp/supported_data_types.h"
 #include "services/webnn/public/cpp/webnn_trace.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
 #include "services/webnn/webnn_constant_operand.h"
 #include "services/webnn/webnn_graph_impl.h"
 #include "services/webnn/webnn_pending_constant_operand.h"
 #include "services/webnn/webnn_utils.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
+#include "third_party/xnnpack/src/include/xnnpack.h"  // nogncheck
 #endif  // BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
 
 // Evaluate `condition`, and if it returns false then return false.

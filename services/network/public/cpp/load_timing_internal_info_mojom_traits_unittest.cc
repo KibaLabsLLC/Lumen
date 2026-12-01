@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/base/load_timing_internal_info.h"
 #include "net/spdy/multiplexed_session_creation_initiator.h"
+#include "services/network/public/mojom/load_timing_internal_info.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

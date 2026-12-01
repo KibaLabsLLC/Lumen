@@ -13,6 +13,7 @@
 #include "base/files/scoped_temp_dir.h"
 #include "base/strings/strcat.h"
 #include "base/test/gmock_expected_support.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "components/sqlite_vfs/client.h"
 #include "components/sqlite_vfs/constants.h"

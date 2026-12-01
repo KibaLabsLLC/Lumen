@@ -21,6 +21,7 @@
 #include "services/network/public/cpp/ocsp_verify_result_mojom_traits.h"
 #include "services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.h"
 #include "services/network/public/cpp/x509_certificate_mojom_traits.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
 
 namespace mojo {
 

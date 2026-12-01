@@ -14,6 +14,14 @@
 #include "base/notreached.h"
 #include "components/media_router/common/providers/cast/certificate/net_parsed_certificate.h"
 #include "net/cert/x509_util.h"
+#include "third_party/boringssl/src/pki/cert_issuer_source_static.h"
+#include "third_party/boringssl/src/pki/common_cert_errors.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
+#include "third_party/boringssl/src/pki/path_builder.h"
+#include "third_party/boringssl/src/pki/pem.h"
+#include "third_party/boringssl/src/pki/simple_path_builder_delegate.h"
+#include "third_party/openscreen/src/cast/common/public/trust_store.h"
+#include "third_party/openscreen/src/platform/base/span.h"
 
 namespace {
 

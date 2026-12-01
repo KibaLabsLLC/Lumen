@@ -16,6 +16,7 @@
 #include "net/nqe/effective_connection_type.h"
 #include "net/nqe/effective_connection_type_observer.h"
 #include "net/nqe/rtt_throughput_estimates_observer.h"
+#include "services/network/public/mojom/network_quality_estimator_manager.mojom.h"
 
 namespace net {
 class NetworkQualityEstimator;

@@ -10,6 +10,7 @@
 #include "build/build_config.h"
 #include "net/socket/transport_client_socket_pool.h"
 #include "net/test/net_test_suite.h"
+#include "url/buildflags.h"
 
 namespace {
 

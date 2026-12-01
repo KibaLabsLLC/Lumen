@@ -11,6 +11,8 @@
 #include <sstream>
 
 #include "content/test/fuzzer/fuzzer_support.h"
+#include "content/test/fuzzer/html_tree_fuzzable.pb.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 namespace content {
 

@@ -16,6 +16,7 @@
 #include "components/safe_browsing/core/browser/db/hash_prefix_list.h"
 #include "components/safe_browsing/core/browser/db/sb_store.h"
 #include "components/safe_browsing/core/browser/db/sb_store_file_format.h"
+#include "components/safe_browsing/core/common/proto/webui.pb.h"
 
 namespace safe_browsing {
 

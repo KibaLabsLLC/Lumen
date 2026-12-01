@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 
 namespace ash::bluetooth_config {
 

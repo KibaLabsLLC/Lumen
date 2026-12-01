@@ -16,6 +16,7 @@
 #include "ash/shelf/shelf_view.h"
 #include "ash/shelf/shelf_widget.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/toast/anchored_nudge_manager_impl.h"
 #include "base/check.h"
 #include "base/metrics/histogram_functions.h"

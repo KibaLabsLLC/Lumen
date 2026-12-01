@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "base/types/id_type.h"
 #include "base/types/strong_alias.h"
+#include "components/autofill/core/browser/data_model/payments/enum_types.mojom.h"
 #include "url/origin.h"
 
 namespace autofill {

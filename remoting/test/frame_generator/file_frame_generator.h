@@ -9,6 +9,7 @@
 
 #include "base/files/file_path.h"
 #include "remoting/test/frame_generator/frame_generator.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace webrtc {
 class DesktopFrame;

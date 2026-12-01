@@ -20,6 +20,8 @@
 #include "base/threading/sequence_bound.h"
 #include "base/types/pass_key.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/common/font_access/font_enumeration_table.pb.h"
+#include "third_party/blink/public/mojom/font_access/font_access.mojom.h"
 
 namespace content {
 

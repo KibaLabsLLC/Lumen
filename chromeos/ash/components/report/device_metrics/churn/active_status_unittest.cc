@@ -7,6 +7,7 @@
 #include "base/check.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/report/proto/fresnel_service.pb.h"
 #include "chromeos/ash/components/report/report_controller.h"
 #include "chromeos/ash/components/report/utils/test_utils.h"
 #include "chromeos/ash/components/report/utils/time_utils.h"

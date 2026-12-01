@@ -11,6 +11,7 @@
 #include "base/test/test_future.h"
 #include "base/types/expected.h"
 #include "base/values.h"
+#include "components/optimization_guide/proto/features/compose.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

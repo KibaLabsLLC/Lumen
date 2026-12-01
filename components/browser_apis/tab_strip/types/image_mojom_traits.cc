@@ -8,6 +8,7 @@
 #include "base/containers/span.h"
 #include "net/base/data_url.h"
 #include "skia/ext/codec_utils.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/image/image_skia.h"
 

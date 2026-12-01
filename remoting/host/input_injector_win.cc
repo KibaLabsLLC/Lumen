@@ -27,6 +27,7 @@
 #include "remoting/host/clipboard.h"
 #include "remoting/host/touch_injector_win.h"
 #include "remoting/host/win/input_extra_info.h"
+#include "remoting/proto/event.pb.h"
 #include "ui/events/keycodes/dom/keycode_converter.h"
 
 namespace remoting {

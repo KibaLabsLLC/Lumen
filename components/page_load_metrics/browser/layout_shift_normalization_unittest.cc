@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "components/page_load_metrics/browser/layout_shift_normalization.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 constexpr auto NEW_SHIFT_BUFFER_WINDOW_DURATION = 5000;

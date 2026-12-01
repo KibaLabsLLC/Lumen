@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "skia/public/mojom/skcolor_mojom_traits.h"
 #include "ui/gfx/delegated_ink_metadata.h"
+#include "ui/gfx/mojom/delegated_ink_metadata.mojom-shared.h"
 #include "ui/gfx/mojom/rrect_f_mojom_traits.h"
 
 namespace mojo {

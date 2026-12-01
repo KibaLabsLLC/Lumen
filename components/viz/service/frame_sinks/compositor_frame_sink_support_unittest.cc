@@ -50,8 +50,11 @@
 #include "components/viz/test/test_shared_image_interface_provider.h"
 #include "components/viz/test/viz_test_suite.h"
 #include "gpu/config/gpu_finch_features.h"
+#include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom.h"
+#include "services/viz/public/mojom/compositing/compositor_frame_sink.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/angle/include/GLES2/gl2.h"
 #include "ui/gfx/geometry/rrect_f.h"
 
 using testing::_;

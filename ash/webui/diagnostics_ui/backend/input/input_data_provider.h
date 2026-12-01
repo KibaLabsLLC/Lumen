@@ -7,6 +7,7 @@
 
 #include "ash/accelerators/accelerator_controller_impl.h"
 #include "ash/public/cpp/tablet_mode_observer.h"
+#include "ash/system/diagnostics/mojom/input.mojom.h"
 #include "ash/webui/diagnostics_ui/backend/input/event_watcher_factory.h"
 #include "ash/webui/diagnostics_ui/backend/input/healthd_event_reporter.h"
 #include "ash/webui/diagnostics_ui/backend/input/input_data_event_watcher.h"
@@ -14,6 +15,7 @@
 #include "ash/webui/diagnostics_ui/backend/input/input_data_provider_touch.h"
 #include "ash/webui/diagnostics_ui/backend/input/input_device_information.h"
 #include "ash/webui/diagnostics_ui/backend/input/keyboard_input_data_event_watcher.h"
+#include "ash/webui/diagnostics_ui/mojom/input_data_provider.mojom.h"
 #include "base/containers/flat_map.h"
 #include "base/files/file_path.h"
 #include "base/memory/raw_ptr.h"

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string_view>
 
+#include "base/debug/debugging_buildflags.h"
 #include "base/memory/ref_counted.h"
 
 namespace base::debug::tracer {

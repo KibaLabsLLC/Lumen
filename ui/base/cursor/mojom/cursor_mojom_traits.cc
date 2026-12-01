@@ -5,6 +5,7 @@
 #include "ui/base/cursor/mojom/cursor_mojom_traits.h"
 
 #include "skia/public/mojom/bitmap_skbitmap_mojom_traits.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/cursor/cursor.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/geometry/point.h"

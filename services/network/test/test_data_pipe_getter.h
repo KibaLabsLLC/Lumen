@@ -10,6 +10,7 @@
 
 #include "mojo/public/c/system/data_pipe.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
 
 namespace network {
 

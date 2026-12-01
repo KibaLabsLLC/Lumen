@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/idle/idle_manager.mojom.h"
 
 namespace url {
 class Origin;

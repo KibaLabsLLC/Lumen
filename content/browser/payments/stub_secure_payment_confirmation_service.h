@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "content/public/browser/document_service.h"
+#include "third_party/blink/public/mojom/payments/secure_payment_confirmation_service.mojom.h"
 
 namespace content {
 

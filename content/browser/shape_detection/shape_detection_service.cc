@@ -5,7 +5,9 @@
 #include "content/public/browser/shape_detection_service.h"
 
 #include "base/no_destructor.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "services/shape_detection/public/mojom/shape_detection_service.mojom.h"
 
 #if BUILDFLAG(IS_WIN) && BUILDFLAG(GOOGLE_CHROME_BRANDING)
 #include "content/public/browser/service_process_host_passkeys.h"

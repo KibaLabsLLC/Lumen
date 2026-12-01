@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/pki/encode_values.h"
 
 namespace base {
 class Time;

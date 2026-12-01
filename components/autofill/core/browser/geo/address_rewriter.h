@@ -13,6 +13,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/autofill/core/browser/country_type.h"
+#include "third_party/icu/source/i18n/unicode/regex.h"
 
 namespace autofill {
 

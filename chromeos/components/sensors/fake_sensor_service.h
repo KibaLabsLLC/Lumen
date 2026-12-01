@@ -11,6 +11,7 @@
 
 #include "base/sequence_checker.h"
 #include "chromeos/components/sensors/fake_sensor_device.h"
+#include "chromeos/components/sensors/mojom/sensor.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 

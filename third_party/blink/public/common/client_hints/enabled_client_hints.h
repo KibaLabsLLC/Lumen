@@ -7,6 +7,7 @@
 
 #include <array>
 
+#include "services/network/public/mojom/web_client_hints_types.mojom-shared.h"
 #include "third_party/blink/public/common/common_export.h"
 
 namespace blink {

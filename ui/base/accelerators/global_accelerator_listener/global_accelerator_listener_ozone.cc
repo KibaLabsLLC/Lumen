@@ -6,6 +6,7 @@
 
 #include "base/memory/ptr_util.h"
 #include "base/no_destructor.h"
+#include "build/config/linux/dbus/buildflags.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/ozone/public/ozone_platform.h"
 
@@ -15,6 +16,7 @@
 #include "base/environment.h"
 #include "base/feature_list.h"
 #include "base/version_info/nix/version_extra_utils.h"
+#include "build/branding_buildflags.h"
 #include "ui/base/accelerators/global_accelerator_listener/global_accelerator_listener_linux.h"
 #endif
 

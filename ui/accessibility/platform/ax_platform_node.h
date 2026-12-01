@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback.h"
 #include "build/build_config.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_mode.h"
 #include "ui/accessibility/platform/ax_platform_node_id.h"
 #include "ui/gfx/native_ui_types.h"

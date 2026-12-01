@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "remoting/host/mojom/remote_security_key.mojom.h"
 
 namespace remoting {
 

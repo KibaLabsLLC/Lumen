@@ -27,6 +27,7 @@
 #include "base/values.h"
 #include "components/proxy_config/proxy_config_dictionary.h"
 #include "extensions/browser/api/proxy/proxy_api_constants.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/error_utils.h"
 #include "net/base/data_url.h"
 #include "net/base/proxy_server.h"

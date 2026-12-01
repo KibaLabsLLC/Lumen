@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "components/exo/wayland/fuzzer/harness.h"
 
 #include "base/files/scoped_temp_dir.h"
 #include "base/functional/callback_helpers.h"
@@ -10,6 +11,7 @@
 #include "components/exo/display.h"
 #include "components/exo/test/exo_test_base.h"
 #include "components/exo/test/test_security_delegate.h"
+#include "components/exo/wayland/fuzzer/actions.pb.h"
 #include "components/exo/wayland/server.h"
 
 namespace exo {

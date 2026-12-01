@@ -8,6 +8,7 @@
 #include <string>
 
 #include "net/base/url_util.h"
+#include "third_party/icu/fuzzers/fuzzer_utils.h"
 #include "url/url_canon.h"
 
 struct Environment {

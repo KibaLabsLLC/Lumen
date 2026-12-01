@@ -10,6 +10,7 @@
 #include "gpu/command_buffer/service/texture_manager.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_context_stub.h"
 #include "ui/gl/gl_mock.h"

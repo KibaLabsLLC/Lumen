@@ -4,6 +4,7 @@
 
 #include "services/network/public/cpp/cors/origin_access_entry.h"
 
+#include "services/network/public/mojom/cors_origin_pattern.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 #include "url/origin.h"

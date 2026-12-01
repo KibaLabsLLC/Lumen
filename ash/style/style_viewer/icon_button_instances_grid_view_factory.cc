@@ -7,6 +7,8 @@
 
 #include <memory>
 
+#include "ash/public/cpp/resources/grit/ash_public_unscaled_resources.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/style_viewer/system_ui_components_grid_view.h"
 #include "ui/base/resource/resource_bundle.h"

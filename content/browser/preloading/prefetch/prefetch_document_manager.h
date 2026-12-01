@@ -12,6 +12,8 @@
 #include "content/browser/preloading/prefetch/prefetch_container.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/document_user_data.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom.h"
+#include "third_party/blink/public/mojom/tokens/tokens.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

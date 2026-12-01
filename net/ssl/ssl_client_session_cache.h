@@ -25,6 +25,7 @@
 #include "net/base/privacy_mode.h"
 #include "net/base/proxy_chain.h"
 #include "net/base/session_usage.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace base {
 class Clock;

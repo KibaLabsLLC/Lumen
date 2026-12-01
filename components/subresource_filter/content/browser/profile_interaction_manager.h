@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 #include "components/subresource_filter/content/browser/safe_browsing_page_activation_throttle.h"
 #include "components/subresource_filter/core/common/activation_decision.h"
+#include "components/subresource_filter/core/mojom/subresource_filter.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/subresource_filter/content/browser/ads_blocked_message_delegate.h"

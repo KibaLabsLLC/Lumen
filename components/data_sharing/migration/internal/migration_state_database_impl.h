@@ -14,6 +14,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/sequenced_task_runner.h"
 #include "components/data_sharing/migration/internal/migration_state_database.h"
+#include "components/data_sharing/migration/internal/protocol/migration_state.pb.h"
 #include "components/data_sharing/migration/public/context_id.h"
 #include "components/sqlite_proto/key_value_data.h"
 #include "components/sqlite_proto/key_value_table.h"

@@ -26,6 +26,7 @@
 #include "media/base/video_frame.h"
 #include "media/base/video_types.h"
 #include "media/base/win/dxgi_device_manager.h"
+#include "media/media_buildflags.h"
 
 struct ID3D11DeviceChild;
 struct ID3D11Device;

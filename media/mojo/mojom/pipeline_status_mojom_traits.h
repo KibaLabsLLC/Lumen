@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_PIPELINE_STATUS_MOJOM_TRAITS_H_
 
 #include "media/base/pipeline_status.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace mojo {
 

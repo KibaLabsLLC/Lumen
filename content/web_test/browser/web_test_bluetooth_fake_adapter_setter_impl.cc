@@ -11,6 +11,7 @@
 #include "content/browser/bluetooth/bluetooth_device_chooser_controller.h"
 #include "content/public/test/bluetooth_test_utils.h"
 #include "content/web_test/browser/web_test_bluetooth_adapter_provider.h"
+#include "content/web_test/common/web_test_bluetooth_fake_adapter_setter.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 

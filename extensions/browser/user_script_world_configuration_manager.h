@@ -15,6 +15,7 @@
 #include "extensions/browser/extension_registry_observer.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/renderer.mojom.h"
 
 class BrowserContextKeyedServiceFactory;
 

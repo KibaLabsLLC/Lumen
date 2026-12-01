@@ -21,6 +21,9 @@
 #include "gpu/config/gpu_feature_info.h"
 #include "gpu/config/gpu_preferences.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/dawn/include/dawn/native/DawnNative.h"
+#include "third_party/skia/include/gpu/graphite/ContextOptions.h"
+#include "third_party/skia/include/gpu/graphite/dawn/DawnTypes.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <d3d11.h>

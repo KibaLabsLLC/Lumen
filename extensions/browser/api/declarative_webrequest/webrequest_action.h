@@ -18,6 +18,7 @@
 #include "extensions/browser/api/declarative/declarative_rule.h"
 #include "extensions/browser/api/declarative_webrequest/request_stage.h"
 #include "extensions/browser/api/web_request/web_request_api_helpers.h"
+#include "extensions/common/api/events.h"
 #include "extensions/common/extension_id.h"
 #include "url/gurl.h"
 

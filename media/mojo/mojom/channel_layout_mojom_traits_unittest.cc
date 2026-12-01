@@ -5,6 +5,7 @@
 #include "media/mojo/mojom/channel_layout_mojom_traits.h"
 
 #include "media/base/channel_layout.h"
+#include "media/mojo/mojom/channel_layout.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

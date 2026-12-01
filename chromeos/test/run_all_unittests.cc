@@ -6,6 +6,7 @@
 #include "base/command_line.h"
 #include "base/functional/bind.h"
 #include "base/test/launcher/unit_test_launcher.h"
+#include "build/chromeos_buildflags.h"
 #include "chromeos/ash/components/test/ash_test_suite.h"
 #include "mojo/core/embedder/embedder.h"
 

@@ -7,6 +7,7 @@
 
 #include "base/values.h"
 #include "components/guest_contents/browser/guest_contents_handle.h"
+#include "components/guest_contents/common/guest_contents.mojom.h"
 #include "content/public/browser/global_routing_id.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

@@ -5,6 +5,7 @@
 #ifndef SKIA_EXT_OPACITY_FILTER_CANVAS_H_
 #define SKIA_EXT_OPACITY_FILTER_CANVAS_H_
 
+#include "third_party/skia/include/utils/SkPaintFilterCanvas.h"
 
 namespace skia {
 

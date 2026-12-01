@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/values.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 class WebFrame;

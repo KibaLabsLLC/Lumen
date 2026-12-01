@@ -35,6 +35,7 @@
 #include <vector>
 
 #include "services/network/public/cpp/integrity_metadata.h"
+#include "services/network/public/mojom/content_security_policy.mojom-shared.h"
 #include "third_party/blink/public/platform/web_string.h"
 
 namespace blink {

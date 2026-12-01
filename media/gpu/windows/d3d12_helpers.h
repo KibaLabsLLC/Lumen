@@ -5,6 +5,7 @@
 #ifndef MEDIA_GPU_WINDOWS_D3D12_HELPERS_H_
 #define MEDIA_GPU_WINDOWS_D3D12_HELPERS_H_
 
+#include "third_party/microsoft_dxheaders/src/include/directx/d3d12.h"
 // Windows SDK headers should be included after DirectX headers.
 
 #include <array>
@@ -20,6 +21,7 @@
 #include "media/parsers/h265_parser.h"
 #include "media/parsers/vp9_parser.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/libgav1/src/src/utils/constants.h"
 
 namespace media {
 

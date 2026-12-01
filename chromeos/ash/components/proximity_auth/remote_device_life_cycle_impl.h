@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/proximity_auth/remote_device_life_cycle.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/client/connection_attempt.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_client.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 
 namespace ash {
 namespace secure_channel {

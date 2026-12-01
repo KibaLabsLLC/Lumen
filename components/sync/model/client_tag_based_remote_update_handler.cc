@@ -22,6 +22,8 @@
 #include "components/sync/model/processor_entity.h"
 #include "components/sync/model/processor_entity_tracker.h"
 #include "components/sync/protocol/data_type_state_helper.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
+#include "components/sync/protocol/unique_position.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace syncer {

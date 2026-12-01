@@ -4,6 +4,7 @@
 
 #include "ui/gfx/mojom/hdr_metadata_mojom_traits.h"
 
+#include "third_party/skia/include/private/SkHdrMetadata.h"
 
 namespace mojo {
 

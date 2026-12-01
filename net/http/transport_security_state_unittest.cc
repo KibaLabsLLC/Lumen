@@ -50,6 +50,7 @@
 #include "net/http/http_status_code.h"
 #include "net/http/http_util.h"
 #include "net/http/transport_security_state_source.h"
+#include "net/net_buildflags.h"
 #include "net/ssl/ssl_info.h"
 #include "net/test/cert_test_util.h"
 #include "net/test/test_data_directory.h"
@@ -70,6 +71,7 @@ namespace net {
 namespace {
 
 namespace test_default {
+#include "net/http/transport_security_state_static_unittest_default.h"
 }
 
 #if BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)

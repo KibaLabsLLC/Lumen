@@ -24,6 +24,7 @@
 #include "components/saved_tab_groups/test_support/saved_tab_group_test_utils.h"
 #include "components/sync/model/data_type_store.h"
 #include "components/sync/model/metadata_change_list.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "components/sync/test/data_type_store_test_util.h"
 #include "components/sync/test/mock_data_type_local_change_processor.h"
 #include "testing/gmock/include/gmock/gmock.h"

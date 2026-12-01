@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ash/birch/coral_constants.h"
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 
 class AccountId;
 

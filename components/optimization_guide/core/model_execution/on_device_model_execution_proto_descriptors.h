@@ -13,6 +13,8 @@
 #include "base/notreached.h"
 #include "base/values.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_status.h"
+#include "components/optimization_guide/proto/descriptors.pb.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
 
 namespace optimization_guide {
 

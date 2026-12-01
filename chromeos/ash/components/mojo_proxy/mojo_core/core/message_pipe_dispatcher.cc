@@ -17,6 +17,8 @@
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_filter.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/request_context.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/user_message_impl.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/bindings/mojo_buildflags.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace mojo_legacy {
 namespace core {

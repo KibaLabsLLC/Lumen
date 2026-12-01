@@ -17,6 +17,7 @@
 #include "dbus/bus.h"
 #include "dbus/object_manager.h"
 #include "dbus/values_util.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

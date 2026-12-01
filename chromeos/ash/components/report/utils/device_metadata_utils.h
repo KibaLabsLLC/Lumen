@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/ash/components/report/proto/fresnel_service.pb.h"
 
 namespace version_info {
 enum class Channel;

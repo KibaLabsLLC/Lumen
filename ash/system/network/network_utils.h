@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "ash/ash_export.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 
 namespace ash {
 

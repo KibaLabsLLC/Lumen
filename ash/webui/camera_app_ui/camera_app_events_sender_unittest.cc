@@ -6,6 +6,7 @@
 
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/test/test_structured_metrics_recorder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

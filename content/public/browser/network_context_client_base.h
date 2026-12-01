@@ -7,6 +7,8 @@
 
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
+#include "services/network/public/mojom/network_context_client.mojom.h"
 
 namespace content {
 

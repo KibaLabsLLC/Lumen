@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PDF_BROWSER_PDF_DOCUMENT_HELPER_CLIENT_H_
 #define COMPONENTS_PDF_BROWSER_PDF_DOCUMENT_HELPER_CLIENT_H_
 
+#include "services/screen_ai/buildflags/buildflags.h"
 
 namespace content {
 class RenderFrameHost;

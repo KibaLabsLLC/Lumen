@@ -7,6 +7,7 @@
 
 #include "base/memory/singleton.h"
 #include "base/trace_event/memory_dump_provider.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace skia {
 

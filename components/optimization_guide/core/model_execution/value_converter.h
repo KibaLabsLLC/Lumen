@@ -11,6 +11,7 @@
 #include <type_traits>
 
 #include "base/types/expected.h"
+#include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_enum_templates.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_status.h"
 
 namespace optimization_guide {

@@ -16,6 +16,7 @@
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "components/leveldb_proto/testing/fake_db.h"
 #include "components/origin_trials/common/persisted_trial_token.h"
+#include "components/origin_trials/proto/db_trial_token.pb.h"
 #include "components/origin_trials/proto/proto_util.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"

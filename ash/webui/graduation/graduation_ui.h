@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "ash/webui/common/chrome_os_webui_config.h"
+#include "ash/webui/graduation/mojom/graduation_ui.mojom.h"
 #include "ash/webui/graduation/url_constants.h"
 #include "base/memory/weak_ptr.h"
 #include "content/public/common/url_constants.h"

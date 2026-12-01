@@ -5,6 +5,8 @@
 #include "content/browser/renderer_host/render_frame_host_csp_context.h"
 
 #include "content/browser/renderer_host/render_frame_host_impl.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/source_location.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

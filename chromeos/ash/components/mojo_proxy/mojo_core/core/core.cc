@@ -23,6 +23,7 @@
 #include "base/trace_event/memory_dump_manager.h"
 #include "base/trace_event/trace_id_helper.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/channel.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/configuration.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/data_pipe_consumer_dispatcher.h"
@@ -41,6 +42,7 @@
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/shared_buffer_dispatcher.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/user_message_impl.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/watcher_dispatcher.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/bindings/mojo_buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle_internal.h"
 
 namespace mojo_legacy {

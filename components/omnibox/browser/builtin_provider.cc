@@ -16,6 +16,8 @@
 #include "components/omnibox/browser/autocomplete_match_classification.h"
 #include "components/omnibox/browser/autocomplete_provider_client.h"
 #include "components/url_formatter/url_fixer.h"
+#include "third_party/metrics_proto/omnibox_focus_type.pb.h"
+#include "third_party/metrics_proto/omnibox_input_type.pb.h"
 #include "url/url_constants.h"
 
 const int BuiltinProvider::kRelevance = 860;

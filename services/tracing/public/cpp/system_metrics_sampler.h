@@ -12,6 +12,8 @@
 #include "base/timer/timer.h"
 #include "build/build_config.h"
 #include "components/system_cpu/cpu_probe.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/forward_decls.h"
+#include "third_party/perfetto/include/perfetto/tracing/data_source.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/system_cpu/cpu_freq_android.h"

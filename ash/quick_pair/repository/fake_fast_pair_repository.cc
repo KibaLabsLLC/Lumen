@@ -5,6 +5,7 @@
 #include "ash/quick_pair/repository/fake_fast_pair_repository.h"
 
 #include "ash/quick_pair/common/logging.h"
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "base/base64.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"

@@ -7,6 +7,8 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "chromeos/ash/experiences/arc/mojom/bitmap.mojom-shared.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace mojo {
 

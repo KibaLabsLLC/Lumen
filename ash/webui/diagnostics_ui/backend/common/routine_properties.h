@@ -10,7 +10,9 @@
 #include <cstdint>
 #include <string>
 
+#include "ash/webui/diagnostics_ui/mojom/system_routine_controller.mojom.h"
 #include "base/containers/span.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd.mojom.h"
 
 namespace ash {
 namespace diagnostics {

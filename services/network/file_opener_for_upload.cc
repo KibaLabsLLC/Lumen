@@ -7,6 +7,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/task/thread_pool.h"
 #include "net/base/net_errors.h"
+#include "services/network/public/mojom/network_context_client.mojom.h"
 
 namespace network {
 

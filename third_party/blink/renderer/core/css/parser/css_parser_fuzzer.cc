@@ -14,6 +14,7 @@
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 #include "third_party/blink/renderer/platform/wtf/gc_plugin.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 auto AnyCSSParserMode() {
   return fuzztest::ElementOf<blink::CSSParserMode>(

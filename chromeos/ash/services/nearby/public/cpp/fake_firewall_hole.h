@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_SERVICES_NEARBY_PUBLIC_CPP_FAKE_FIREWALL_HOLE_H_
 #define CHROMEOS_ASH_SERVICES_NEARBY_PUBLIC_CPP_FAKE_FIREWALL_HOLE_H_
 
+#include "chromeos/ash/services/nearby/public/mojom/firewall_hole.mojom.h"
 
 namespace ash::nearby {
 

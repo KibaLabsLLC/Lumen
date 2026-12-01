@@ -10,6 +10,7 @@
 
 #include "base/feature_list.h"
 #include "build/build_config.h"
+#include "google_apis/buildflags.h"
 #include "google_apis/google_api_keys.h"
 
 namespace google_apis {

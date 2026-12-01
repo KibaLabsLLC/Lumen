@@ -24,6 +24,7 @@
 #include "ash/wm/native_cursor_manager_ash.h"
 #include "base/command_line.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/env.h"
 #include "ui/aura/window.h"
 #include "ui/aura/window_delegate.h"

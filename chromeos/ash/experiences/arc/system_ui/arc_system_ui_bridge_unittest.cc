@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "ash/style/mojom/color_scheme.mojom-shared.h"
 #include "base/logging.h"
 #include "base/memory/raw_ptr.h"
 #include "base/test/mock_log.h"

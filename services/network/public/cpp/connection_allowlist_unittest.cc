@@ -7,8 +7,11 @@
 #include "base/strings/strcat.h"
 #include "net/http/http_response_headers.h"
 #include "services/network/public/cpp/connection_allowlist_parser.h"
+#include "services/network/public/mojom/connection_allowlist.mojom-shared.h"
+#include "services/network/public/mojom/origin_or_wildcard_header_value.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

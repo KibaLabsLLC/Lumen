@@ -23,6 +23,7 @@
 #include "net/quic/quic_chromium_client_session.h"
 #include "net/quic/quic_session_alias_key.h"
 #include "net/spdy/multiplexed_session_creation_initiator.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 
 #ifndef NET_QUIC_QUIC_SESSION_ATTEMPT_H_
 #define NET_QUIC_QUIC_SESSION_ATTEMPT_H_

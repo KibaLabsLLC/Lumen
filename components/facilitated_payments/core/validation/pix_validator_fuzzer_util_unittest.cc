@@ -5,6 +5,7 @@
 #include "components/facilitated_payments/core/validation/pix_validator_fuzzer_util.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace payments::facilitated {
 namespace {

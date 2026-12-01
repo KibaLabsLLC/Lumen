@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ref.h"
 #include "base/notreached.h"
+#include "third_party/blink/renderer/core/css/css_property_names.h"
 #include "third_party/blink/renderer/core/style/computed_style.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
 

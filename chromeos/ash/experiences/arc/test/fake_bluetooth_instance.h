@@ -8,6 +8,7 @@
 #include <memory>
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/bluetooth.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

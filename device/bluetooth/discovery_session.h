@@ -7,6 +7,7 @@
 
 #include "base/memory/ptr_util.h"
 #include "device/bluetooth/bluetooth_discovery_session.h"
+#include "device/bluetooth/public/mojom/adapter.mojom.h"
 
 namespace bluetooth {
 

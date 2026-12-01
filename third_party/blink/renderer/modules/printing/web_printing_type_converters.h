@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_PRINTING_WEB_PRINTING_TYPE_CONVERTERS_H_
 
 #include "mojo/public/cpp/bindings/type_converter.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_print_job_state.h"
 
 namespace blink {
 class WebPrinterAttributes;

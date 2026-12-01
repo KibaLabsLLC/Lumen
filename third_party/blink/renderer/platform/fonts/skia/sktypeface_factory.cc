@@ -7,9 +7,12 @@
 #include "base/notreached.h"
 #include "build/build_config.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/ports/SkFontConfigInterface.h"
 
 #if !BUILDFLAG(IS_APPLE) && !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_WIN) && \
     !BUILDFLAG(IS_FUCHSIA)
+#include "third_party/skia/include/ports/SkFontMgr_Fontations.h"
 #endif
 
 namespace blink {

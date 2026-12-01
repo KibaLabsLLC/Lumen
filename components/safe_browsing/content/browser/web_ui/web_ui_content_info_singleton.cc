@@ -9,6 +9,7 @@
 #include "components/safe_browsing/content/browser/web_ui/safe_browsing_ui.h"
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton_event_observer.h"
 #include "content/public/browser/browser_context.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace safe_browsing {
 WebUIContentInfoSingleton::WebUIContentInfoSingleton() = default;

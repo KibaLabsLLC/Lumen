@@ -13,6 +13,10 @@
 #include "base/memory/raw_ptr.h"
 #include "base/unguessable_token.h"
 #include "components/paint_preview/common/glyph_usage.h"
+#include "third_party/skia/include/core/SkPicture.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkSerialProcs.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/geometry/rect_f.h"
 
 namespace paint_preview {

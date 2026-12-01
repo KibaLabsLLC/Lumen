@@ -6,6 +6,7 @@
 #define COMPONENTS_TRUSTED_VAULT_TEST_FAKE_LOCAL_DOMAINS_STORAGE_FILE_ACCESS_H_
 
 #include "components/trusted_vault/local_domains_storage.h"
+#include "components/trusted_vault/proto/local_domains_data.pb.h"
 
 namespace trusted_vault {
 

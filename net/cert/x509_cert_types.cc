@@ -5,6 +5,8 @@
 #include "net/cert/x509_cert_types.h"
 
 #include "base/notreached.h"
+#include "third_party/boringssl/src/pki/input.h"
+#include "third_party/boringssl/src/pki/parse_name.h"
 
 namespace net {
 

@@ -14,6 +14,9 @@
 #include "cc/paint/paint_op_reader.h"
 #include "cc/paint/paint_op_writer.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/skia/include/core/SkPathEffect.h"
+#include "third_party/skia/include/effects/SkCornerPathEffect.h"
+#include "third_party/skia/include/effects/SkDashPathEffect.h"
 
 namespace cc {
 

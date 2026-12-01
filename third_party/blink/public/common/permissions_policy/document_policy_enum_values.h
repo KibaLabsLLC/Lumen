@@ -13,6 +13,7 @@
 
 #include "base/notreached.h"
 #include "third_party/blink/public/common/permissions_policy/js_profiling_mode.h"
+#include "third_party/blink/public/mojom/permissions_policy/document_policy_feature.mojom-shared.h"
 
 namespace blink {
 

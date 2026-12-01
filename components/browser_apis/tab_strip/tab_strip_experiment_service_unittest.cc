@@ -5,6 +5,7 @@
 #include "base/run_loop.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/test/bind.h"
+#include "components/browser_apis/tab_strip/tab_strip_experiment_api.mojom.h"
 #include "components/browser_apis/tab_strip/tab_strip_service_impl.h"
 #include "components/browser_apis/tab_strip/testing/injector.h"
 #include "components/browser_apis/tab_strip/testing/toy_tab_strip.h"
@@ -15,6 +16,7 @@
 #include "components/tabs/public/tab_interface.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace tabs_api {

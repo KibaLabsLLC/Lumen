@@ -29,9 +29,11 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/platform/platform_channel.h"
 #include "mojo/public/cpp/system/invitation.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 #include "sandbox/policy/switches.h"
 #include "services/service_manager/public/cpp/service_executable/switches.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 #include "services/service_manager/switches.h"
 
 #if BUILDFLAG(IS_MAC)

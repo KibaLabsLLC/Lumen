@@ -5,6 +5,7 @@
 #include "components/safe_browsing/core/browser/realtime/fake_url_lookup_service.h"
 
 #include "base/functional/callback_helpers.h"
+#include "components/enterprise/common/proto/connectors.pb.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace safe_browsing::testing {

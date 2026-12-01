@@ -29,6 +29,7 @@
 #include "base/test/test_future.h"
 #include "base/time/time.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/ime/ash/input_method_ash.h"
 #include "ui/base/ime/fake_text_input_client.h"
 #include "ui/gfx/codec/jpeg_codec.h"

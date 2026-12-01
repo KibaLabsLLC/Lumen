@@ -15,6 +15,7 @@
 #include "base/functional/callback.h"
 #include "base/time/time.h"
 #include "base/version.h"
+#include "components/variations/proto/study.pb.h"
 
 namespace variations {
 

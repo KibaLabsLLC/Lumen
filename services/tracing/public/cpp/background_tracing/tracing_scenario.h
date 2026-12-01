@@ -15,6 +15,8 @@
 #include "base/unguessable_token.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_rule.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/scenario_config.gen.h"
 
 namespace tracing {
 

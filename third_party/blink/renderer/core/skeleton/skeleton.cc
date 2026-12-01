@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/skeleton/skeleton.h"
 
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-shared.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/document_init.h"
 #include "third_party/blink/renderer/core/html/parser/text_resource_decoder.h"

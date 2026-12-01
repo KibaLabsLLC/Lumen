@@ -5,6 +5,7 @@
 #include "third_party/blink/public/common/frame/user_activation_state.h"
 
 #include "base/metrics/histogram_functions.h"
+#include "third_party/blink/public/mojom/frame/user_activation_notification_type.mojom-shared.h"
 
 using blink::mojom::UserActivationNotificationType;
 

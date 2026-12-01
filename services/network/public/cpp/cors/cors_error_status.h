@@ -11,6 +11,8 @@
 #include "base/component_export.h"
 #include "base/unguessable_token.h"
 #include "mojo/public/cpp/bindings/default_construct_tag.h"
+#include "services/network/public/mojom/cors.mojom-shared.h"
+#include "services/network/public/mojom/ip_address_space.mojom-shared.h"
 
 namespace network {
 

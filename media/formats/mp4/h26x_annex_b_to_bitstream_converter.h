@@ -14,6 +14,7 @@
 #include "media/base/video_encoder.h"
 #include "media/formats/mp4/h264_annex_b_to_avc_bitstream_converter.h"
 #include "media/formats/mp4/mp4_status.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(ENABLE_HEVC_PARSER_AND_HW_DECODER)
 #include "media/formats/mp4/h265_annex_b_to_hevc_bitstream_converter.h"

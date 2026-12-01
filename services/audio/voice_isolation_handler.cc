@@ -32,6 +32,7 @@
 #include "media/webrtc/voice_isolation/voice_isolation_component.h"
 #include "services/audio/ml_model_manager.h"
 #include "services/audio/processing_audio_fifo.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace audio {
 

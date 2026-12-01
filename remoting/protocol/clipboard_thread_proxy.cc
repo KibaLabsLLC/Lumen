@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "remoting/proto/event.pb.h"
 
 namespace remoting::protocol {
 

@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_css_math_operator.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_typedefs.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/css/css_math_expression_node.h"
 #include "third_party/blink/renderer/core/css/cssom/css_math_value.h"

@@ -17,6 +17,7 @@
 #include "base/json/json_value_converter.h"
 #include "base/path_service.h"
 #include "base/rand_util.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 
 namespace supervised_user {
 

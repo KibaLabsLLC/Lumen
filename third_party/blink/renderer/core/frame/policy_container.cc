@@ -7,6 +7,7 @@
 #include <tuple>
 
 #include "services/network/public/cpp/web_sandbox_flags.h"
+#include "services/network/public/mojom/integrity_policy.mojom-blink.h"
 #include "third_party/blink/renderer/platform/loader/fetch/policy_container_utils.h"
 
 namespace blink {

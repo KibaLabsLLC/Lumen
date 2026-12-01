@@ -5,6 +5,7 @@
 #ifndef CONTENT_RENDERER_WORKER_FETCH_CLIENT_SETTINGS_OBJECT_HELPERS_H_
 #define CONTENT_RENDERER_WORKER_FETCH_CLIENT_SETTINGS_OBJECT_HELPERS_H_
 
+#include "third_party/blink/public/mojom/loader/fetch_client_settings_object.mojom.h"
 
 namespace blink {
 struct WebFetchClientSettingsObject;

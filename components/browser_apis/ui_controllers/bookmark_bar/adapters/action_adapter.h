@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "base/functional/callback_forward.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 namespace bookmarks {
 class BookmarkNode;

@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/declarative_performance_observer.mojom.h"
 
 namespace network {
 

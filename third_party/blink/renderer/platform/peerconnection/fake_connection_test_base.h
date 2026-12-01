@@ -12,6 +12,8 @@
 #include "base/test/task_environment.h"
 #include "components/webrtc/thread_wrapper.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/candidate.h"
+#include "third_party/webrtc/p2p/base/connection.h"
 #include "third_party/webrtc_overrides/p2p/base/fake_connection_factory.h"
 
 namespace blink {

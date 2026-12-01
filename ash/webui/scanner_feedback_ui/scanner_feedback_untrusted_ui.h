@@ -6,6 +6,7 @@
 #define ASH_WEBUI_SCANNER_FEEDBACK_UI_SCANNER_FEEDBACK_UNTRUSTED_UI_H_
 
 #include "ash/webui/common/chrome_os_webui_config.h"
+#include "ash/webui/scanner_feedback_ui/mojom/scanner_feedback_ui.mojom-forward.h"
 #include "ash/webui/scanner_feedback_ui/scanner_feedback_page_handler.h"
 #include "content/public/browser/web_ui_controller.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

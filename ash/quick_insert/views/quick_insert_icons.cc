@@ -5,10 +5,13 @@
 #include "ash/quick_insert/views/quick_insert_icons.h"
 
 #include "ash/quick_insert/quick_insert_category.h"
+#include "build/branding_buildflags.h"
 #include "ui/base/models/image_model.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/vector_icon_types.h"
 
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+#include "chromeos/ash/resources/internal/icons/vector_icons.h"
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
 
 namespace ash {

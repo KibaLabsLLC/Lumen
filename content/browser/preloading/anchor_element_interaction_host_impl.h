@@ -7,6 +7,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
+#include "third_party/blink/public/mojom/preloading/anchor_element_interaction_host.mojom.h"
 
 namespace content {
 

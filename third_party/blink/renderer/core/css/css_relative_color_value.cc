@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/css/css_relative_color_value.h"
 
 #include "base/memory/values_equivalent.h"
+#include "third_party/blink/renderer/core/css_value_keywords.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 

@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/css/style_scope_data.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_css_style_sheet_init.h"
 #include "third_party/blink/renderer/core/css/css_style_sheet.h"
 #include "third_party/blink/renderer/core/css/style_scope.h"
 #include "third_party/blink/renderer/core/dom/document.h"

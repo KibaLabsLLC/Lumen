@@ -7,6 +7,7 @@
 
 #include "base/containers/enum_set.h"
 #include "third_party/blink/renderer/core/core_export.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

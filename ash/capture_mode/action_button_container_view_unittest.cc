@@ -9,6 +9,7 @@
 
 #include "ash/capture_mode/action_button_view.h"
 #include "ash/capture_mode/capture_mode_types.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/test/view_drawn_waiter.h"
 #include "base/test/test_future.h"
 #include "testing/gmock/include/gmock/gmock-matchers.h"

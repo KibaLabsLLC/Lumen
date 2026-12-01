@@ -13,6 +13,7 @@
 #include "base/unguessable_token.h"
 #include "components/viz/common/resources/shared_image_format.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/geometry/size.h"
 

@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/workers/shared_worker_client.h"
 
 #include "base/check_op.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_exception_details.mojom-blink.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
 #include "third_party/blink/renderer/core/events/error_event.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"

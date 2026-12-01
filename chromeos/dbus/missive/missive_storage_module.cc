@@ -12,6 +12,8 @@
 #include "base/memory/ptr_util.h"
 #include "base/task/bind_post_task.h"
 #include "chromeos/dbus/missive/missive_client.h"
+#include "components/reporting/proto/synced/record.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/status.h"
 
 namespace chromeos {

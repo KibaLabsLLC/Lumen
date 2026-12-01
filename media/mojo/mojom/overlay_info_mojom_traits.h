@@ -9,6 +9,7 @@
 
 #include "base/unguessable_token.h"
 #include "media/base/overlay_info.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
 
 namespace mojo {

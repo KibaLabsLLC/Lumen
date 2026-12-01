@@ -32,6 +32,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/blink/public/common/dom/dom_node_id.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/latency/latency_info.h"
 
 using blink::WebGestureEvent;

@@ -7,6 +7,7 @@
 
 #include "base/values.h"
 #include "components/performance_manager/graph/node_inline_data.h"
+#include "components/performance_manager/public/mojom/lifecycle.mojom.h"
 
 namespace performance_manager {
 

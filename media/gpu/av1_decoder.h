@@ -18,11 +18,14 @@
 #include "media/gpu/accelerated_video_decoder.h"
 #include "media/gpu/av1_picture.h"
 #include "media/gpu/media_gpu_export.h"
+#include "third_party/libgav1/src/src/utils/constants.h"
 
 // For libgav1::RefCountedBufferPtr.
+#include "third_party/libgav1/src/src/buffer_pool.h"
 // For libgav1::ObuSequenceHeader. std::optional demands ObuSequenceHeader to
 // fulfill std::is_trivially_constructible if it is forward-declared. But
 // ObuSequenceHeader doesn't.
+#include "third_party/libgav1/src/src/obu_parser.h"
 #include "ui/gfx/hdr_metadata.h"
 
 namespace libgav1 {

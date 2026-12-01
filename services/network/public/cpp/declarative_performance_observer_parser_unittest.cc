@@ -4,6 +4,7 @@
 
 #include "services/network/public/cpp/declarative_performance_observer_parser.h"
 
+#include "services/network/public/mojom/declarative_performance_observer.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

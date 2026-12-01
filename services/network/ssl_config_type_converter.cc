@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "base/notreached.h"
 #include "net/ssl/ssl_config_service.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace mojo {
 

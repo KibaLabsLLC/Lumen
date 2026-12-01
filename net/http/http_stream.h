@@ -29,6 +29,7 @@
 #include "net/base/net_export.h"
 #include "net/base/request_priority.h"
 #include "net/http/http_raw_request_headers.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_error_codes.h"
 
 namespace net {
 

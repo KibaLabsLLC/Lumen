@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "ash/webui/graduation/graduation_state_tracker.h"
+#include "ash/webui/graduation/mojom/graduation_ui.mojom.h"
 #include "ash/webui/graduation/webview_auth_handler.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"

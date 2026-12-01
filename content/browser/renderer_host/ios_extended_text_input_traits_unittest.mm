@@ -5,6 +5,7 @@
 #include "content/browser/renderer_host/ios_extended_text_input_traits.h"
 
 #include "testing/platform_test.h"
+#include "ui/base/ime/mojom/text_input_state.mojom.h"
 #include "ui/base/ime/text_input_flags.h"
 
 namespace content {

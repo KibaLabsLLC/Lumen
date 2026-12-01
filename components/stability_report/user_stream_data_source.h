@@ -6,6 +6,7 @@
 #define COMPONENTS_STABILITY_REPORT_USER_STREAM_DATA_SOURCE_H_
 
 #include "base/process/process.h"
+#include "components/stability_report/stability_report.pb.h"
 #include "third_party/crashpad/crashpad/handler/user_stream_data_source.h"
 
 namespace crashpad {

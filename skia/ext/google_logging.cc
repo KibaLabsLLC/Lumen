@@ -8,6 +8,7 @@
 
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 void SkLog_FileLine(const char* file,
                     int line,

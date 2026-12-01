@@ -5,6 +5,9 @@
 #include "content/browser/xr/webxr_internals/webxr_logger_manager.h"
 
 #include "base/time/time.h"
+#include "content/browser/xr/webxr_internals/mojom/webxr_internals.mojom.h"
+#include "device/vr/public/mojom/xr_device.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 

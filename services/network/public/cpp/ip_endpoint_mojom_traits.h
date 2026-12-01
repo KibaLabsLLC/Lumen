@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/ip_endpoint.h"
+#include "services/network/public/mojom/ip_endpoint.mojom-shared.h"
 
 namespace mojo {
 template <>

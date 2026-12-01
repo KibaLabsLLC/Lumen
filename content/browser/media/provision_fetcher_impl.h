@@ -12,6 +12,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
 #include "media/base/provision_fetcher.h"
+#include "media/mojo/mojom/provision_fetcher.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace network {

@@ -14,6 +14,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/protobuf_http_request_config.h"
+#include "remoting/proto/ftl/v1/chromoting_message.pb.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 #include "remoting/signaling/message_tracker.h"
 
 namespace google {

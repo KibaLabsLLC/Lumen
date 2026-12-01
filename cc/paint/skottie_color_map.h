@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "cc/paint/paint_export.h"
 #include "cc/paint/skottie_resource_metadata.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

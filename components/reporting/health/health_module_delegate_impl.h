@@ -13,6 +13,7 @@
 #include "base/thread_annotations.h"
 #include "components/reporting/health/health_module_delegate.h"
 #include "components/reporting/health/health_module_files.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/util/status.h"
 #include "components/reporting/util/statusor.h"
 

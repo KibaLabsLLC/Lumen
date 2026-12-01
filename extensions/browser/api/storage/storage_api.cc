@@ -24,8 +24,10 @@
 #include "extensions/browser/api/storage/storage_frontend.h"
 #include "extensions/browser/api/storage/storage_utils.h"
 #include "extensions/browser/quota_service.h"
+#include "extensions/common/api/storage.h"
 #include "extensions/common/features/feature.h"
 #include "extensions/common/features/feature_channel.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 
 using base::trace_event::EstimateMemoryUsage;
 using value_store::ValueStore;

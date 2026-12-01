@@ -7,7 +7,12 @@
 #include <string>
 
 #include "base/time/time.h"
+#include "components/digital_goods/mojom/digital_goods.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/digital_goods/digital_goods.mojom-blink.h"
+#include "third_party/blink/public/mojom/digital_goods/digital_goods.mojom-shared.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_item_details.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_payment_currency_amount.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 
 namespace blink {

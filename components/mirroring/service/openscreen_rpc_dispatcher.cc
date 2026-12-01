@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/check_op.h"
+#include "third_party/openscreen/src/platform/base/span.h"
 
 namespace mirroring {
 

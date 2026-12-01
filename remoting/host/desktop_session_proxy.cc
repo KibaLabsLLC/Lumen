@@ -41,11 +41,16 @@
 #include "remoting/host/ipc_screen_controls.h"
 #include "remoting/host/ipc_url_forwarder_configurator.h"
 #include "remoting/host/ipc_video_frame_capturer.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/remote_open_url/remote_open_url_util.h"
 #include "remoting/host/webauthn/remote_webauthn_delegated_state_change_notifier.h"
+#include "remoting/proto/audio.pb.h"
+#include "remoting/proto/control.pb.h"
+#include "remoting/proto/event.pb.h"
 #include "remoting/protocol/audio_sample_info.h"
 #include "remoting/protocol/capability_names.h"
 #include "remoting/protocol/desktop_capturer_proxy.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 namespace remoting {
 

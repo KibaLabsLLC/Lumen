@@ -43,6 +43,7 @@
 #include "third_party/blink/renderer/core/page/page.h"
 #include "third_party/blink/renderer/core/scroll/scroll_types.h"
 #include "third_party/blink/renderer/platform/cursors.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "ui/base/cursor/cursor.h"
 
 namespace blink {

@@ -9,6 +9,7 @@
 #include "ash/public/cpp/desk_template.h"
 #include "ash/public/cpp/window_properties.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/rounded_label.h"
 #include "ash/style/typography.h"
 #include "ash/wm/desks/desk_mini_view.h"

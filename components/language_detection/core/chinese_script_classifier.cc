@@ -10,6 +10,8 @@
 
 #include "base/logging.h"
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/common/unicode/uniset.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 
 namespace language_detection {
 

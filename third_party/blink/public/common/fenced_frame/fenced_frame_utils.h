@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "services/network/public/cpp/web_sandbox_flags.h"
+#include "services/network/public/mojom/web_sandbox_flags.mojom-shared.h"
 #include "third_party/blink/public/common/common_export.h"
 
 class GURL;

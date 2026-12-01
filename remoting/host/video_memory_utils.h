@@ -11,6 +11,7 @@
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/memory/ref_counted.h"
 #include "base/memory/shared_memory_mapping.h"
+#include "third_party/webrtc/modules/desktop_capture/shared_memory.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/scoped_handle.h"

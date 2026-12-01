@@ -9,6 +9,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/auto_spanification_helper.h"
 #include "base/numerics/safe_conversions.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace gfx {
 

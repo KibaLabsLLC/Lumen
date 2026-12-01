@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/network_change_notifier.h"
 #include "net/base/network_interfaces.h"
+#include "services/network/public/mojom/network_interface.mojom-shared.h"
 
 namespace mojo {
 

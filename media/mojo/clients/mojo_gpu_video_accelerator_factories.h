@@ -19,6 +19,7 @@
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
 #include "components/viz/common/gpu/context_lost_observer.h"
+#include "media/mojo/buildflags.h"
 #include "media/mojo/clients/mojo_codec_factory.h"
 #include "media/video/gpu_video_accelerator_factories.h"
 

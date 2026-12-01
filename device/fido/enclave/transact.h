@@ -14,6 +14,7 @@
 #include "base/types/expected.h"
 #include "device/fido/enclave/types.h"
 #include "device/fido/network_context_factory.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 namespace cbor {
 class Value;

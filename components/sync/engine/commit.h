@@ -16,6 +16,7 @@
 #include "components/sync/engine/commit_contribution.h"
 #include "components/sync/engine/cycle/nudge_tracker.h"
 #include "components/sync/engine/syncer_error.h"
+#include "components/sync/protocol/sync.pb.h"
 
 namespace syncer {
 

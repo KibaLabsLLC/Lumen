@@ -29,6 +29,8 @@
 #include "base/compiler_specific.h"
 #include "base/types/optional_util.h"
 #include "third_party/blink/public/common/view_source/rendering_preferences.h"
+#include "third_party/blink/public/mojom/persistent_renderer_prefs.mojom-blink.h"
+#include "third_party/blink/public/strings/grit/blink_strings.h"
 #include "third_party/blink/renderer/core/css/css_value_id_mappings.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
 #include "third_party/blink/renderer/core/dom/events/native_event_listener.h"

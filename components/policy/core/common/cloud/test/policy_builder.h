@@ -15,10 +15,14 @@
 #include "base/compiler_specific.h"
 #include "build/build_config.h"
 #include "components/account_id/account_id.h"
+#include "components/policy/proto/cloud_policy.pb.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/keypair.h"
 #include "google_apis/gaia/gaia_id.h"
 
+#include "extensions/buildflags/buildflags.h"
 #if (!BUILDFLAG(IS_ANDROID) || BUILDFLAG(ENABLE_EXTENSIONS_CORE)) && !BUILDFLAG(IS_IOS)
+#include "components/policy/proto/chrome_extension_policy.pb.h"
 #endif
 
 namespace enterprise_management {

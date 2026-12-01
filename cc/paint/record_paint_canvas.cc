@@ -17,6 +17,12 @@
 #include "cc/paint/paint_recorder.h"
 #include "cc/paint/skottie_frame_data.h"
 #include "cc/paint/skottie_wrapper.h"
+#include "third_party/skia/include/core/SkAnnotation.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkPaint.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
+#include "third_party/skia/include/utils/SkNWayCanvas.h"
 
 namespace cc {
 namespace {

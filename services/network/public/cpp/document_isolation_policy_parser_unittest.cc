@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

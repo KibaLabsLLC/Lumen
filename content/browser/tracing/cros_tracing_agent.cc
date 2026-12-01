@@ -24,6 +24,7 @@
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_traced_process.h"
 #include "services/tracing/public/cpp/perfetto/system_trace_writer.h"
+#include "services/tracing/public/mojom/constants.mojom.h"
 
 namespace content {
 

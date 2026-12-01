@@ -24,6 +24,7 @@
 #include "components/sync/model/entity_change.h"
 #include "components/sync/model/metadata_change_list.h"
 #include "components/sync/model/model_error.h"
+#include "components/sync/protocol/autofill_specifics.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace syncer {

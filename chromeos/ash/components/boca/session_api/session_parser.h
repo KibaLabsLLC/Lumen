@@ -8,6 +8,9 @@
 #include <string>
 
 #include "base/values.h"
+#include "chromeos/ash/components/boca/proto/bundle.pb.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 
 namespace ash::boca {
 

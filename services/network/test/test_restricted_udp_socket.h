@@ -5,6 +5,7 @@
 #ifndef SERVICES_NETWORK_TEST_TEST_RESTRICTED_UDP_SOCKET_H_
 #define SERVICES_NETWORK_TEST_TEST_RESTRICTED_UDP_SOCKET_H_
 
+#include "services/network/public/mojom/restricted_udp_socket.mojom.h"
 #include "services/network/test/test_udp_socket.h"
 
 namespace network {

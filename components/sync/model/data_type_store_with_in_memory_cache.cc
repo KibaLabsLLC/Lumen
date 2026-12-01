@@ -10,6 +10,9 @@
 #include "base/memory/ptr_util.h"
 #include "components/sync/model/in_memory_metadata_change_list.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/cookie_specifics.pb.h"
+#include "components/sync/protocol/security_event_specifics.pb.h"
+#include "components/sync/protocol/user_event_specifics.pb.h"
 
 namespace syncer {
 

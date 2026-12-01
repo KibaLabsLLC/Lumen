@@ -11,6 +11,7 @@
 #include "base/check_op.h"
 #include "base/containers/span.h"
 #include "base/types/to_address.h"
+#include "third_party/boringssl/src/include/openssl/aes.h"
 
 namespace crypto::aes_ctr {
 

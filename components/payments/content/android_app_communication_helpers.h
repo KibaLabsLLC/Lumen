@@ -11,6 +11,7 @@
 #include <string>
 
 #include "base/functional/callback_helpers.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom-forward.h"
 #include "components/payments/content/android_app_communication.h"
 
 class GURL;

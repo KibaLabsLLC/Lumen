@@ -19,6 +19,7 @@
 #include "base/win/nt_status.h"
 #include "base/win/scoped_handle.h"
 #include "base/win/win_util.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle_security_util_win.h"
 #endif
 
 namespace mojo_legacy {

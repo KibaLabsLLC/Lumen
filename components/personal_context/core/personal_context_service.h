@@ -9,6 +9,8 @@
 
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/personal_context/core/personal_context_types.h"
+#include "components/personal_context/proto/context_memory_service.pb.h"
+#include "components/personal_context/proto/features/common_data.pb.h"
 
 namespace personal_context {
 

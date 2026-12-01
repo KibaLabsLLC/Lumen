@@ -32,6 +32,7 @@
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/loading_params.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 
 namespace embedder_support {
 

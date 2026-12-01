@@ -25,6 +25,7 @@
 
 #include "third_party/blink/renderer/core/html/track/loadable_text_track.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_text_track_kind.h"
 #include "third_party/blink/renderer/core/dom/element_traversal.h"
 #include "third_party/blink/renderer/core/html/track/html_track_element.h"
 

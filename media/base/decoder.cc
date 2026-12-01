@@ -7,6 +7,7 @@
 #include "base/feature_list.h"
 #include "base/notreached.h"
 #include "media/base/media_switches.h"
+#include "media/gpu/buildflags.h"
 
 namespace media {
 

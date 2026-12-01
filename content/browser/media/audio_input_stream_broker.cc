@@ -20,6 +20,8 @@
 #include "content/public/browser/browser_thread.h"
 #include "media/audio/audio_logging.h"
 #include "media/base/media_switches.h"
+#include "media/mojo/mojom/audio_processing.mojom.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace content {
 

@@ -5,6 +5,7 @@
 #include "components/page_load_metrics/browser/interaction_to_next_paint_calculator.h"
 
 #include "base/test/scoped_feature_list.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "content/public/test/test_renderer_host.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

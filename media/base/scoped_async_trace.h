@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "media/base/media_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

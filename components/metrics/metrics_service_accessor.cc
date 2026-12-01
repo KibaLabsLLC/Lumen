@@ -8,6 +8,7 @@
 
 #include "base/base_switches.h"
 #include "base/feature_list.h"
+#include "build/branding_buildflags.h"
 #include "components/metrics/metrics_features.h"
 #include "components/metrics/metrics_pref_names.h"
 #include "components/metrics/metrics_reporting_choice_service.h"

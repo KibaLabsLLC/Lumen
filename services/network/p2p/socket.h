@@ -24,6 +24,7 @@
 #include "net/socket/datagram_socket.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/p2p_socket_type.h"
+#include "services/network/public/mojom/p2p.mojom.h"
 
 namespace net {
 class NetLog;

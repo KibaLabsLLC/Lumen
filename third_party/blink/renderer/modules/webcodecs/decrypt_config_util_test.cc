@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/modules/webcodecs/decrypt_config_util.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_encryption_pattern.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_subsample_entry.h"
 #include "third_party/blink/renderer/modules/webcodecs/test_helpers.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 

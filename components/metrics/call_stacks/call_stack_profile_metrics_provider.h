@@ -12,6 +12,9 @@
 #include "base/time/time.h"
 #include "build/buildflag.h"
 #include "components/metrics/metrics_provider.h"
+#include "components/metrics/public/mojom/call_stack_profile_collector.mojom-forward.h"
+#include "third_party/metrics_proto/execution_context.pb.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

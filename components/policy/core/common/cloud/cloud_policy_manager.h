@@ -20,6 +20,7 @@
 #include "components/policy/core/common/policy_types.h"
 #include "components/policy/policy_export.h"
 #include "components/prefs/pref_member.h"
+#include "extensions/buildflags/buildflags.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
 
 namespace base {

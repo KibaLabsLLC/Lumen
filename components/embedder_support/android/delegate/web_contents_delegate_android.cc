@@ -41,6 +41,7 @@
 #include "ui/android/resources/capture_result.h"
 #include "ui/android/view_android.h"
 #include "ui/android/window_android.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/gfx/android/java_bitmap.h"
 #include "ui/gfx/android/rect_jni_conversion.h"
 #include "url/android/gurl_android.h"

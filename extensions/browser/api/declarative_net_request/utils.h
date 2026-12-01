@@ -19,6 +19,7 @@
 #include "extensions/common/api/declarative_net_request/constants.h"
 #include "extensions/common/api/web_request/web_request_resource_type.h"
 #include "extensions/common/extension.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace base {
 class FilePath;

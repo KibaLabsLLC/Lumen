@@ -11,6 +11,11 @@
 #include <vector>
 
 #include "components/optimization_guide/core/model_execution/configs/substitution_builder.h"
+#include "components/optimization_guide/proto/descriptors.pb.h"
+#include "components/optimization_guide/proto/features/example_for_testing.pb.h"
+#include "components/optimization_guide/proto/on_device_model_execution_config.pb.h"
+#include "components/optimization_guide/proto/redaction.pb.h"
+#include "components/optimization_guide/proto/substitution.pb.h"
 
 namespace optimization_guide {
 

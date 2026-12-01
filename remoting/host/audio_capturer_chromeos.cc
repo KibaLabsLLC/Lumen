@@ -17,6 +17,7 @@
 #include "media/audio/audio_manager.h"
 #include "remoting/host/chromeos/audio_helper_chromeos.h"
 #include "remoting/host/chromeos/audio_helper_chromeos_impl.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

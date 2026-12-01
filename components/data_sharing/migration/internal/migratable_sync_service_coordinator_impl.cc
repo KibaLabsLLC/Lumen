@@ -9,6 +9,7 @@
 #include "base/logging.h"
 #include "base/notimplemented.h"
 #include "components/data_sharing/migration/internal/migration_state_database_impl.h"
+#include "components/data_sharing/migration/internal/protocol/migration_state.pb.h"
 #include "components/data_sharing/migration/public/migratable_sync_service.h"
 
 namespace data_sharing {

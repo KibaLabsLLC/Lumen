@@ -9,6 +9,7 @@
 
 #include "components/viz/service/display/delegated_ink_point_renderer_base.h"
 #include "components/viz/service/viz_service_export.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "ui/gfx/geometry/transform.h"
 
 class SkCanvas;

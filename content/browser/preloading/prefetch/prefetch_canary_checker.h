@@ -17,6 +17,7 @@
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/backoff_entry.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 #include "url/gurl.h"
 
 namespace net {

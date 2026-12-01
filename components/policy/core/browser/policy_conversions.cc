@@ -12,6 +12,8 @@
 #include "base/values.h"
 #include "build/build_config.h"
 #include "components/policy/core/browser/policy_conversions_client.h"
+#include "components/policy/resources/webui/mojom/policy.mojom.h"
+#include "extensions/buildflags/buildflags.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace policy {

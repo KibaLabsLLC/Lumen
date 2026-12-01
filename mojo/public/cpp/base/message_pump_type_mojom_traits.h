@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/message_loop/message_pump_type.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/message_pump_type.mojom-shared.h"
 
 namespace mojo {
 

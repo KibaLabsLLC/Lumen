@@ -12,6 +12,7 @@
 #include "ash/public/cpp/system/anchored_nudge_manager.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/phonehub/phone_hub_metrics.h"
 #include "ash/system/phonehub/phone_hub_ui_controller.h"
 #include "ash/system/toast/anchored_nudge_manager_impl.h"

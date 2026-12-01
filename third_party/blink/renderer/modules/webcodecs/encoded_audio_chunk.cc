@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_decrypt_config.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_encoded_audio_chunk_init.h"
 #include "third_party/blink/renderer/modules/webcodecs/decrypt_config_util.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"

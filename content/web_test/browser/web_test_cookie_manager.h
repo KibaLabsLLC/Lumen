@@ -9,6 +9,7 @@
 #include "base/memory/raw_ref.h"
 #include "net/base/isolation_info.h"
 #include "net/cookies/cookie_partition_key.h"
+#include "services/network/public/mojom/cookie_manager.mojom-forward.h"
 
 class GURL;
 

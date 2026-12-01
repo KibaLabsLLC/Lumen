@@ -9,6 +9,7 @@
 #include <string>
 
 #include "ash/webui/graduation/graduation_state_tracker.h"
+#include "ash/webui/graduation/mojom/graduation_ui.mojom.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

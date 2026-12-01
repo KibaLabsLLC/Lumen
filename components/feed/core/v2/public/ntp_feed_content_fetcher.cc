@@ -5,6 +5,8 @@
 #include "components/feed/core/v2/public/ntp_feed_content_fetcher.h"
 
 #include <memory>
+#include "components/feed/core/proto/v2/wire/client_info.pb.h"
+#include "components/feed/core/proto/v2/wire/stream_structure.pb.h"
 #include "components/feed/core/v2/feed_network_impl.h"
 #include "components/feed/core/v2/proto_util.h"
 #include "components/feed/feed_feature_list.h"

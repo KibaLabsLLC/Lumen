@@ -7,6 +7,7 @@
 #include "base/strings/string_util.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

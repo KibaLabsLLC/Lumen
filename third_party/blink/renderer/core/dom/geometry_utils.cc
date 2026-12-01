@@ -4,6 +4,11 @@
 
 #include "third_party/blink/renderer/core/dom/geometry_utils.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_box_quad_options.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_convert_coordinate_options.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_css_box_type.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_dom_quad_init.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_csspseudoelement_document_element_text.h"
 #include "third_party/blink/renderer/core/dom/css_pseudo_element.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/element.h"

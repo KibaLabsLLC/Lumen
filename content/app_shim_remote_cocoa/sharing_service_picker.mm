@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/strings/sys_string_conversions.h"
+#include "third_party/blink/public/mojom/webshare/webshare.mojom.h"
 #include "url/gurl.h"
 
 @implementation SharingServicePicker {

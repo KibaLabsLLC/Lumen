@@ -29,6 +29,12 @@
 // TODO(crbug.com/567908337): Remove //third_party/android_opengl/etc1 once the
 // Rust ETC1 decoder launches.
 #include "third_party/android_opengl/etc1/etc1.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkMallocPixelRef.h"
+#include "third_party/skia/include/core/SkPixelRef.h"
 #include "ui/android/ui_android_features.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/geometry/size.h"

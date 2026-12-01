@@ -11,6 +11,7 @@
 #include "base/functional/bind.h"
 #include "build/build_config.h"
 #include "cc/input/input_handler.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/widget/input/elastic_overscroll_controller_bezier.h"
 #include "third_party/blink/renderer/platform/widget/input/elastic_overscroll_controller_exponential.h"
 #include "ui/base/ui_base_features.h"

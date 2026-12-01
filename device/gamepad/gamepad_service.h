@@ -23,6 +23,7 @@
 #include "device/gamepad/gamepad_export.h"
 #include "device/gamepad/gamepad_provider.h"
 #include "device/gamepad/normalization.h"
+#include "device/gamepad/public/mojom/gamepad.mojom-forward.h"
 #include "device/gamepad/simulated_gamepad_params.h"
 
 namespace device {

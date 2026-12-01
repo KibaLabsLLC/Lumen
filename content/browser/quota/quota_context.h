@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "storage/browser/quota/quota_settings.h"
 #include "storage/browser/quota/special_storage_policy.h"
+#include "third_party/blink/public/mojom/quota/quota_manager_host.mojom-forward.h"
 
 namespace base {
 class FilePath;

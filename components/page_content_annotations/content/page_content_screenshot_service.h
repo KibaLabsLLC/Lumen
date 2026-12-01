@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/types/expected.h"
 #include "components/paint_preview/browser/paint_preview_base_service.h"
+#include "components/paint_preview/common/mojom/paint_preview_types.mojom.h"
 #include "components/paint_preview/common/redaction_params.h"
 #include "components/paint_preview/public/paint_preview_compositor_service.h"
 

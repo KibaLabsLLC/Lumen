@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "printing/buildflags/buildflags.h"
 
 #if BUILDFLAG(USE_CUPS)
 #include "printing/backend/cups_printer.h"

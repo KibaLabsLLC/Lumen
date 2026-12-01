@@ -11,6 +11,7 @@
 
 #include "base/containers/span.h"
 #include "base/values.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_handler.h"
 

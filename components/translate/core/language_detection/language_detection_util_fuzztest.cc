@@ -5,6 +5,7 @@
 #include <string>
 
 #include "components/translate/core/language_detection/language_detection_util.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace {
 

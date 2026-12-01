@@ -41,6 +41,7 @@
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/pref_names.h"
 #include "components/variations/processed_study.h"
+#include "components/variations/proto/study.pb.h"
 #include "components/variations/sticky_activation_manager.h"
 #include "components/variations/study_filtering.h"
 #include "components/variations/variations_associated_data.h"

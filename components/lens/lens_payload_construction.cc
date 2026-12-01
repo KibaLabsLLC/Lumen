@@ -8,8 +8,10 @@
 #include "build/build_config.h"
 #include "components/lens/lens_features.h"
 #include "components/lens/lens_overlay_mime_type.h"
+#include "third_party/lens_server_proto/lens_overlay_service_deps.pb.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+#include "third_party/zstd/src/lib/zstd.h"  // nogncheck
 #endif  // !BUILDFLAG(IS_ANDROID)
 
 namespace lens {

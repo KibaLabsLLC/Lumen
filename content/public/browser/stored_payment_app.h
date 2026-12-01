@@ -11,6 +11,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/supported_delegations.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 
 namespace content {

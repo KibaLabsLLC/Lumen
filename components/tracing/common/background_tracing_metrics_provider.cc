@@ -10,10 +10,13 @@
 #include "base/task/bind_post_task.h"
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
+#include "build/blink_buildflags.h"
 #include "components/metrics/cpu_metrics_provider.h"
 #include "components/metrics/metrics_features.h"
 #include "components/metrics/metrics_log.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_manager.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
+#include "third_party/metrics_proto/trace_log.pb.h"
 
 #if BUILDFLAG(USE_BLINK)
 #include "components/metrics/content/gpu_metrics_provider.h"

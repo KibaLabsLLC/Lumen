@@ -6,6 +6,7 @@
 #define ASH_AMBIENT_UI_AMBIENT_ANIMATION_BACKGROUND_COLOR_H_
 
 #include "ash/ash_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 class SkottieWrapper;

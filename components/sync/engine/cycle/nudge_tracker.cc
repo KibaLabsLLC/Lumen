@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <utility>
 
+#include "components/sync/protocol/data_type_progress_marker.pb.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 
 namespace syncer {
 

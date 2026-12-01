@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/files/file_path.h"
+#include "components/services/storage/public/mojom/filesystem/directory.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

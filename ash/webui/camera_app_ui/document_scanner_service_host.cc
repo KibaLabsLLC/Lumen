@@ -6,6 +6,7 @@
 
 #include "base/memory/singleton.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace ash {
 

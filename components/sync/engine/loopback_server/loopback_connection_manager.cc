@@ -4,6 +4,7 @@
 #include "components/sync/engine/loopback_server/loopback_connection_manager.h"
 
 #include "components/sync/engine/net/server_connection_manager.h"
+#include "components/sync/protocol/sync.pb.h"
 #include "net/http/http_status_code.h"
 
 namespace syncer {

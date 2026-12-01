@@ -9,6 +9,7 @@
 #include "base/observer_list_types.h"
 #include "base/types/optional_ref.h"
 #include "components/optimization_guide/core/delivery/model_info.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

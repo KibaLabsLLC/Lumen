@@ -35,6 +35,10 @@
 #include "media/gpu/test/video_frame_helpers.h"
 #include "media/parsers/vp9_parser.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/ffmpeg/libavformat/avformat.h"
+#include "third_party/ffmpeg/libavutil/avutil.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace media::test {
 

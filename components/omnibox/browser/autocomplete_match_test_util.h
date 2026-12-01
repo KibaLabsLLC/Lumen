@@ -7,6 +7,7 @@
 
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_match_type.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 
 AutocompleteMatch CreateAutocompleteMatch(std::string name,
                                           omnibox::AutocompleteMatchType type,

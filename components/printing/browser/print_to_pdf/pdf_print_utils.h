@@ -11,6 +11,7 @@
 #include <variant>
 
 #include "components/printing/browser/print_to_pdf/pdf_print_result.h"
+#include "components/printing/common/print.mojom.h"
 #include "printing/page_range.h"
 #include "url/gurl.h"
 

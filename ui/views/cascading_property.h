@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/class_property.h"
 #include "ui/color/color_id.h"
 #include "ui/views/view.h"

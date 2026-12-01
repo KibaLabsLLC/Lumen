@@ -7,6 +7,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/http_response_headers_test_util.h"
 #include "net/http/http_util.h"
+#include "services/network/public/mojom/http_response_headers.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojo {

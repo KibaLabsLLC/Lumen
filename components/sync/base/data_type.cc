@@ -14,6 +14,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace syncer {
 

@@ -10,6 +10,7 @@
 #include "base/metrics/histogram_macros.h"
 #include "base/trace_event/trace_event.h"
 #include "gpu/config/gpu_finch_features.h"
+#include "third_party/angle/src/gpu_info_util/SystemInfo.h"
 #include "ui/gfx/extension_set.h"
 #include "ui/gl/gl_display.h"
 #include "ui/gl/gl_implementation.h"

@@ -4,7 +4,9 @@
 
 #include "components/sharing_message/sharing_utils.h"
 
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_constants.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "components/sync/service/sync_service.h"
 #include "components/sync_device_info/device_info.h"
 

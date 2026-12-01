@@ -20,6 +20,7 @@
 #include "content/public/common/process_type.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/content_browser_test.h"
+#include "content/public/test/test_service.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

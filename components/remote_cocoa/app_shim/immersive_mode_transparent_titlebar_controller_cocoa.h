@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "components/remote_cocoa/app_shim/remote_cocoa_app_shim_export.h"
+#include "components/remote_cocoa/common/native_widget_ns_window.mojom-shared.h"
 #include "ui/gfx/geometry/rect.h"
 
 @class ImmersiveModeTransparentTitlebarViewController;

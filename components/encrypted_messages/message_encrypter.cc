@@ -8,6 +8,7 @@
 
 #include "base/logging.h"
 #include "base/strings/string_view_util.h"
+#include "components/encrypted_messages/encrypted_message.pb.h"
 #include "crypto/aead.h"
 #include "crypto/kdf.h"
 #include "crypto/kex.h"

@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "components/viz/common/resources/shared_image_format.h"
+#include "services/viz/public/mojom/compositing/shared_image_format.mojom-shared.h"
 
 namespace mojo {
 

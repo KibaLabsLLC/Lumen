@@ -32,6 +32,7 @@
 #include "components/exo/test/test_data_offer_delegate.h"
 #include "components/exo/test/test_security_delegate.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/clipboard/clipboard_format_type.h"
 #include "ui/base/clipboard/scoped_clipboard_writer.h"

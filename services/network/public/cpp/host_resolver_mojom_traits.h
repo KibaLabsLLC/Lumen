@@ -29,6 +29,7 @@
 #include "net/dns/public/mdns_listener_update_type.h"
 #include "net/dns/public/secure_dns_mode.h"
 #include "net/dns/public/secure_dns_policy.h"
+#include "services/network/public/mojom/host_resolver.mojom-shared.h"
 
 namespace mojo {
 

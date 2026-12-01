@@ -27,6 +27,7 @@
 #include "device/fido/public/public_key_credential_user_entity.h"
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace webauthn {
 namespace {

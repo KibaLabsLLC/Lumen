@@ -15,10 +15,12 @@
 #include "base/memory/weak_ptr.h"
 #include "content/browser/webui/url_data_manager_backend.h"
 #include "content/common/content_export.h"
+#include "content/common/web_ui.mojom.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/common/bindings_policy.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "third_party/blink/public/mojom/loader/local_resource_loader_config.mojom.h"
 #include "url/origin.h"
 
 namespace content {

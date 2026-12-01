@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/address_list.h"
 #include "net/dns/public/host_resolver_results.h"
+#include "third_party/blink/public/mojom/direct_sockets/direct_sockets.mojom.h"
 
 namespace network {
 class SimpleHostResolver;

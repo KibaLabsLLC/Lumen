@@ -29,6 +29,7 @@
 #include "base/test/test_timeouts.h"
 #include "base/win/object_watcher.h"
 #include "services/device/public/cpp/device_features.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 #include "services/device/usb/usb_descriptors.h"
 #include "services/device/usb/usb_device_win.h"
 #include "testing/gmock/include/gmock/gmock.h"

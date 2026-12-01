@@ -9,6 +9,7 @@
 
 #include "base/observer_list_types.h"
 #include "chromeos/ash/services/secure_channel/connection.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
 
 namespace ash::secure_channel {
 

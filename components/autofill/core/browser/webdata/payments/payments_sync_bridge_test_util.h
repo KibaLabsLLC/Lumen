@@ -9,6 +9,7 @@
 
 #include "components/autofill/core/browser/data_model/payments/credit_card.h"
 #include "components/autofill/core/browser/data_model/payments/iban.h"
+#include "components/sync/protocol/autofill_specifics.pb.h"
 
 namespace sync_pb {
 class AutofillWalletSpecifics;

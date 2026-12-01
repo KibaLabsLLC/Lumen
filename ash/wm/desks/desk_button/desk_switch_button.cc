@@ -4,10 +4,12 @@
 
 #include "ash/wm/desks/desk_button/desk_switch_button.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shelf/desk_button_widget.h"
 #include "ash/shelf/hotseat_widget.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shelf/shelf_view.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/wm/desks/desk.h"
 #include "ash/wm/desks/desk_button/desk_button_container.h"
 #include "ash/wm/desks/desks_constants.h"
@@ -17,6 +19,7 @@
 #include "base/strings/string_util.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/layer.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/background.h"

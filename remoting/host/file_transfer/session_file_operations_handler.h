@@ -10,6 +10,7 @@
 #include "base/files/file_path.h"
 #include "mojo/public/cpp/bindings/unique_associated_receiver_set.h"
 #include "remoting/host/file_transfer/file_operations.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 
 namespace remoting {
 

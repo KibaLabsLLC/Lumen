@@ -27,6 +27,9 @@
 #include "services/tracing/public/cpp/perfetto/track_name_recorder.h"
 #include "services/tracing/public/cpp/stack_sampling/tracing_sampler_profiler.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/chrome_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/histogram_samples.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_user_event.pbzero.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include "base/test/bind.h"
@@ -34,6 +37,8 @@
 #include "base/tracing/perfetto_platform.h"
 #include "base/tracing/perfetto_task_runner.h"
 #include "services/tracing/public/cpp/tracing_features.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/ipc/service_ipc_host.h"  // nogncheck
+#include "third_party/perfetto/protos/perfetto/common/tracing_service_state.gen.h"
 #endif
 
 namespace content {

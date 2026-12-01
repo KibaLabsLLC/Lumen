@@ -10,6 +10,7 @@
 #include "base/time/default_clock.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/tether/message_wrapper.h"
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 
 namespace ash::tether {
 

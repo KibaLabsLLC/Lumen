@@ -7,9 +7,11 @@
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/call_stack_generator/call_stack_generator.mojom-blink.h"
 #include "third_party/blink/renderer/controller/controller_export.h"
 #include "third_party/blink/renderer/controller/javascript_call_stack_collector.h"
 #include "third_party/blink/renderer/platform/wtf/hash_map.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "content/public/browser/global_request_id.h"
 
 namespace page_load_metrics {

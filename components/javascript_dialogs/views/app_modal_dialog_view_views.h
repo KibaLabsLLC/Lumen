@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/javascript_dialogs/app_modal_dialog_view.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
 #include "ui/views/window/dialog_delegate.h"
 
 namespace views {

@@ -5,6 +5,8 @@
 #include "content/browser/media/capture/desktop_capturer_ash.h"
 
 #include "content/browser/media/capture/desktop_frame_skia.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 #include "ui/aura/env.h"
 #include "ui/aura/window.h"
 #include "ui/aura/window_tree_host.h"

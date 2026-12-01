@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_TRUST_TOKENS_TRUST_TOKEN_OPERATION_METRICS_RECORDER_H_
 
 #include "base/time/time.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 
 namespace network {
 

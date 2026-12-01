@@ -26,6 +26,7 @@
 #include "components/send_tab_to_self/stub_send_tab_to_self_sync_service.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/model/data_type_store.h"
+#include "components/sync/protocol/data_type_state.pb.h"
 #include "components/sync/test/data_type_store_test_util.h"
 #include "components/sync/test/mock_sync_service.h"
 #include "components/sync/test/test_sync_service.h"

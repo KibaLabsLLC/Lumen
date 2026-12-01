@@ -7,6 +7,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/stringprintf.h"
 #include "net/http/http_status_code.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
 
 namespace remoting {
 

@@ -21,10 +21,13 @@
 //    xproto \
 //    xtest
 
+#include "ui/gfx/x/extension_manager.h"
 
 #include <xcb/xcb.h>
 
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/shape.h"
+#include "ui/gfx/x/sync.h"
 #include "ui/gfx/x/xproto_internal.h"
 #include "ui/gfx/x/xproto_types.h"
 

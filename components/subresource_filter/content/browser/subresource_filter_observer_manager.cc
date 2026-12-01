@@ -6,6 +6,7 @@
 
 #include "base/observer_list.h"
 #include "base/trace_event/trace_event.h"
+#include "components/subresource_filter/core/mojom/subresource_filter.mojom.h"
 
 namespace subresource_filter {
 

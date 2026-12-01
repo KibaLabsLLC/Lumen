@@ -21,6 +21,7 @@
 #include "base/test/scoped_command_line.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "remoting/proto/audio.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

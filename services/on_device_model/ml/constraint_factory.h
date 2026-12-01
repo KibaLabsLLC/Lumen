@@ -10,6 +10,7 @@
 #include "base/synchronization/waitable_event.h"
 #include "base/task/sequenced_task_runner.h"
 #include "services/on_device_model/ml/chrome_ml.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 struct LlgTokenizer;
 

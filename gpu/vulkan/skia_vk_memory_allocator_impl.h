@@ -7,6 +7,8 @@
 
 #include "base/component_export.h"
 #include "gpu/vulkan/vma_wrapper.h"
+#include "third_party/skia/include/gpu/vk/VulkanMemoryAllocator.h"
+#include "third_party/skia/include/gpu/vk/VulkanTypes.h"
 
 namespace gpu {
 

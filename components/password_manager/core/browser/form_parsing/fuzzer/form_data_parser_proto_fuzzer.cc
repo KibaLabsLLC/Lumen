@@ -11,6 +11,7 @@
 #include "base/i18n/icu_util.h"
 #include "base/no_destructor.h"
 #include "components/password_manager/core/browser/form_parsing/form_data_parser.h"
+#include "components/password_manager/core/browser/form_parsing/fuzzer/form_data_essentials.pb.h"
 #include "components/password_manager/core/browser/form_parsing/fuzzer/form_data_proto_producer.h"
 #include "components/password_manager/core/browser/password_form.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"

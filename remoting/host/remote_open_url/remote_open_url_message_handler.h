@@ -12,6 +12,8 @@
 #include "base/sequence_checker.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "remoting/host/mojom/remote_url_opener.mojom.h"
+#include "remoting/proto/remote_open_url.pb.h"
 #include "remoting/protocol/named_message_pipe_handler.h"
 
 class GURL;

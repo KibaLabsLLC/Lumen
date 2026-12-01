@@ -5,6 +5,7 @@
 #include "components/omnibox/common/omnibox_features.h"
 
 #include "base/feature_list.h"
+#include "build/android_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_ANDROID)

@@ -14,6 +14,7 @@
 #include "base/timer/timer.h"
 #include "remoting/host/desktop_display_info_monitor.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 
 namespace remoting {
 

@@ -4,6 +4,7 @@
 
 #include "components/services/app_service/public/cpp/app_types.h"
 
+#include "components/services/app_service/public/protos/app_types.pb.h"
 
 namespace apps {
 

@@ -31,6 +31,7 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_PLATFORM_MODULES_SERVICE_WORKER_WEB_SERVICE_WORKER_ERROR_H_
 #define THIRD_PARTY_BLINK_PUBLIC_PLATFORM_MODULES_SERVICE_WORKER_WEB_SERVICE_WORKER_ERROR_H_
 
+#include "third_party/blink/public/mojom/service_worker/service_worker_error_type.mojom-shared.h"
 #include "third_party/blink/public/platform/web_string.h"
 
 namespace blink {

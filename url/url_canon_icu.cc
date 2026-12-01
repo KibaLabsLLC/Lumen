@@ -15,6 +15,9 @@
 #include "base/memory/stack_allocated.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/span_printf.h"
+#include "third_party/icu/source/common/unicode/ucnv.h"
+#include "third_party/icu/source/common/unicode/ucnv_cb.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
 #include "url/url_canon_internal.h"  // for _itoa_s
 
 namespace url {

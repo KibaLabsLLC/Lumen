@@ -14,10 +14,12 @@
 #include "ash/rgb_keyboard/rgb_keyboard_manager.h"
 #include "ash/rgb_keyboard/rgb_keyboard_manager_observer.h"
 #include "ash/session/session_controller_impl.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/scoped_observation.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "components/session_manager/session_manager_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class PrefRegistrySimple;
 

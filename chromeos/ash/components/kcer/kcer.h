@@ -21,7 +21,9 @@
 #include "base/task/task_runner.h"
 #include "base/types/expected.h"
 #include "base/types/strong_alias.h"
+#include "chromeos/ash/components/kcer/key_permissions.pb.h"
 #include "net/cert/x509_certificate.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace kcer {
 

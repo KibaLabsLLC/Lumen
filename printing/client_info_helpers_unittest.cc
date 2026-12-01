@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/strings/string_split.h"
+#include "printing/mojom/print.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

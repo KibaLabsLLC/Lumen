@@ -11,6 +11,7 @@
 #include "base/json/values_util.h"
 #include "base/notreached.h"
 #include "base/values.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace ui {
 

@@ -10,6 +10,7 @@
 #include "base/values.h"
 #include "cc/base/math_util.h"
 #include "components/viz/common/traced_value.h"
+#include "third_party/skia/include/core/SkImageFilter.h"
 
 namespace viz {
 

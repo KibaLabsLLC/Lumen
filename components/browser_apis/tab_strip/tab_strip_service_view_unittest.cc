@@ -10,6 +10,9 @@
 
 #include "base/observer_list.h"
 #include "base/time/time.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_data_model.mojom.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_events.mojom.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/browser_apis/tab_strip/types/path.h"
 #include "components/browser_apis/tab_strip/types/position.h"

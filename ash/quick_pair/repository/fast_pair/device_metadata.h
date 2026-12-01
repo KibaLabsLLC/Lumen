@@ -6,6 +6,7 @@
 #define ASH_QUICK_PAIR_REPOSITORY_FAST_PAIR_DEVICE_METADATA_H_
 
 #include "ash/quick_pair/common/device.h"
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "ui/gfx/image/image.h"
 
 namespace ash {

@@ -12,6 +12,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "components/metrics/metrics_log.h"
 #include "components/metrics/metrics_log_uploader.h"
+#include "third_party/metrics_proto/reporting_info.pb.h"
 #include "url/gurl.h"
 
 namespace network {

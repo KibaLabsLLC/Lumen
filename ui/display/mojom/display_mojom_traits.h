@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "ui/display/display.h"
+#include "ui/display/mojom/display.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/mojom/display_color_spaces_mojom_traits.h"
 

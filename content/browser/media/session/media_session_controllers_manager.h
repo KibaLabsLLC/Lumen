@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/web_contents_observer.h"  // For MediaPlayerId.
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 namespace media {
 enum class MediaContentType;

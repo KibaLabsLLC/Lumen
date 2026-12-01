@@ -6,6 +6,7 @@
 
 #include "base/strings/string_view_util.h"
 #include "crypto/keypair.h"
+#include "net/cert/root_store_proto_lite/signer_set.pb.h"
 #include "net/cert/x509_util.h"
 
 namespace net::test {

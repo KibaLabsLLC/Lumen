@@ -17,6 +17,7 @@
 #include "components/input/render_widget_host_view_input.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "ui/events/blink/blink_event_util.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/latency/latency_info.h"

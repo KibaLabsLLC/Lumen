@@ -10,6 +10,7 @@
 #include "base/system/sys_info.h"
 #include "base/threading/thread_restrictions.h"
 #include "base/trace_event/optional_trace_event.h"
+#include "build/blink_buildflags.h"
 #include "content/public/common/content_switches.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
 #include "ui/base/pointer/pointer_device.h"

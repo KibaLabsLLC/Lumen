@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_SMBFS_IP_ADDRESS_MOJOM_TRAITS_H_
 
 #include "base/containers/span.h"
+#include "chromeos/ash/components/smbfs/mojom/ip_address.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/ip_address.h"
 

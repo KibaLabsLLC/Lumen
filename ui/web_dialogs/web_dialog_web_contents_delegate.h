@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "content/public/browser/web_contents_delegate.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 #include "ui/web_dialogs/web_dialogs_export.h"
 
 namespace blink {

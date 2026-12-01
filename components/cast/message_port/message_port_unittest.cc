@@ -11,6 +11,7 @@
 #include "components/cast/message_port/cast/message_port_cast.h"
 #include "components/cast/message_port/cast_core/create_message_port_core.h"
 #include "components/cast/message_port/message_port.h"
+#include "components/cast/message_port/message_port_buildflags.h"
 #include "components/cast/message_port/platform_message_port.h"
 #include "components/cast/message_port/test_message_port_receiver.h"
 #include "testing/gtest/include/gtest/gtest.h"

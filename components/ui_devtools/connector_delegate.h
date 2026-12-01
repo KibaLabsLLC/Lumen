@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_UI_DEVTOOLS_CONNECTOR_DELEGATE_H_
 #define COMPONENTS_UI_DEVTOOLS_CONNECTOR_DELEGATE_H_
 
+#include "services/tracing/public/mojom/perfetto_service.mojom.h"
 
 namespace ui_devtools {
 

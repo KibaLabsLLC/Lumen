@@ -6,6 +6,7 @@
 #define COMPONENTS_URL_REWRITE_COMMON_URL_REQUEST_REWRITE_RULES_H_
 
 #include "base/memory/ref_counted.h"
+#include "components/url_rewrite/mojom/url_request_rewrite.mojom.h"
 
 namespace url_rewrite {
 

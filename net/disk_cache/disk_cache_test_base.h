@@ -17,6 +17,7 @@
 #include "base/threading/thread.h"
 #include "build/buildflag.h"
 #include "net/base/cache_type.h"
+#include "net/disk_cache/buildflags.h"
 #include "net/disk_cache/disk_cache.h"
 #include "net/test/test_with_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"

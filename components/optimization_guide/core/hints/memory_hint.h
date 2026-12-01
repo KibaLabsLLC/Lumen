@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/time/time.h"
+#include "components/optimization_guide/proto/hint_cache.pb.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 
 namespace optimization_guide {
 

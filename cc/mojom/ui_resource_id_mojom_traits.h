@@ -5,6 +5,7 @@
 #ifndef CC_MOJOM_UI_RESOURCE_ID_MOJOM_TRAITS_H_
 #define CC_MOJOM_UI_RESOURCE_ID_MOJOM_TRAITS_H_
 
+#include "cc/mojom/ui_resource_id.mojom-shared.h"
 #include "cc/resources/ui_resource_client.h"
 
 namespace mojo {

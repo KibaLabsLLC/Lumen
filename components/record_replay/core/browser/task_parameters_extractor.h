@@ -14,6 +14,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "components/record_replay/core/common/aliases.h"
 #include "url/gurl.h"
 

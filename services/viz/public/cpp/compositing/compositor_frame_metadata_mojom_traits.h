@@ -24,6 +24,7 @@
 #include "services/viz/public/cpp/compositing/region_capture_bounds_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/surface_range_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/tracked_element_rects_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/compositor_frame_metadata.mojom-shared.h"
 #include "ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h"
 #include "ui/gfx/mojom/overlay_transform_mojom_traits.h"
 

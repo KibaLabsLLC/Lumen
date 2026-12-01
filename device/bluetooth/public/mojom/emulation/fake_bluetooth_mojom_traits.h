@@ -10,6 +10,7 @@
 #include <tuple>
 
 #include "device/bluetooth/bluetooth_device.h"
+#include "device/bluetooth/public/mojom/emulation/fake_bluetooth.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

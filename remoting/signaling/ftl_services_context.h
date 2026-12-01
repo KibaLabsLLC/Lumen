@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "net/base/backoff_entry.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 
 namespace remoting {
 

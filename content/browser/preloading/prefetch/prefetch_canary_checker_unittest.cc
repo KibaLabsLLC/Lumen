@@ -19,6 +19,7 @@
 #include "net/base/host_port_pair.h"
 #include "net/base/net_errors.h"
 #include "net/dns/public/resolve_error_info.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 #include "services/network/test/test_network_connection_tracker.h"
 #include "services/network/test/test_network_context.h"
 #include "testing/gtest/include/gtest/gtest.h"

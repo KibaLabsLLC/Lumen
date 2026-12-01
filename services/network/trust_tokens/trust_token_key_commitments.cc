@@ -10,6 +10,7 @@
 #include "base/command_line.h"
 #include "base/values.h"
 #include "services/network/public/cpp/network_switches.h"
+#include "services/network/public/mojom/trust_tokens.mojom-forward.h"
 #include "services/network/trust_tokens/suitable_trust_token_origin.h"
 #include "services/network/trust_tokens/trust_token_key_commitment_parser.h"
 #include "services/network/trust_tokens/trust_token_key_filtering.h"

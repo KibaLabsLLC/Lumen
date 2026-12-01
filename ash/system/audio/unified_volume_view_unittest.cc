@@ -4,6 +4,7 @@
 
 #include "ash/system/audio/unified_volume_view.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/audio/unified_volume_slider_controller.h"
 #include "ash/system/unified/unified_system_tray.h"
 #include "ash/system/unified/unified_system_tray_bubble.h"

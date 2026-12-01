@@ -18,6 +18,7 @@
 #include "components/segmentation_platform/internal/database/ukm_url_table.h"
 #include "components/segmentation_platform/internal/database/uma_metrics_table.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 #include "sql/database.h"
 #include "sql/transaction.h"
 #include "url/gurl.h"

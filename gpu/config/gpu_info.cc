@@ -12,6 +12,7 @@
 #include "gpu/config/gpu_util.h"
 
 #if BUILDFLAG(ENABLE_VULKAN)
+#include "gpu/ipc/common/vulkan_info.mojom.h"
 #endif
 
 namespace {

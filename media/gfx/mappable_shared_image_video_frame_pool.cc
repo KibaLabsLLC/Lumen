@@ -55,6 +55,8 @@
 #include "media/base/video_types.h"
 #include "media/base/video_util.h"
 #include "media/video/gpu_video_accelerator_factories.h"
+#include "third_party/libyuv/include/libyuv.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/color_space.h"
 

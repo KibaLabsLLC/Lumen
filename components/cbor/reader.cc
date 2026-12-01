@@ -30,9 +30,11 @@
 #include "base/time/time.h"
 #include "base/timer/elapsed_timer.h"
 #include "build/build_config.h"
+#include "components/cbor/cbor_buildflags.h"
 #include "components/cbor/constants.h"
 #include "components/cbor/experiment_metrics.h"
 
+#include "components/cbor/rust/cbor_rust.h"
 namespace cbor {
 
 BASE_FEATURE(kUseRustCborParser, base::FEATURE_ENABLED_BY_DEFAULT);

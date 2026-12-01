@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/uuid.h"
 #include "components/download/internal/background_service/entry.h"
+#include "components/download/internal/background_service/proto/entry.pb.h"
 #include "components/download/internal/background_service/proto_conversions.h"
 #include "components/download/internal/background_service/test/entry_utils.h"
 #include "components/leveldb_proto/testing/fake_db.h"

@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/continuous_search/common/public/mojom/continuous_search.mojom.h"
 #include "content/public/renderer/render_frame.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"

@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_DRIVEFS_DRIVEFS_UTIL_H_
 #define CHROMEOS_ASH_COMPONENTS_DRIVEFS_DRIVEFS_UTIL_H_
 
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom.h"
 
 namespace drivefs {
 

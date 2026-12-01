@@ -20,6 +20,8 @@
 #include "base/thread_annotations.h"
 #include "remoting/host/linux/pipewire_capture_stream.h"
 #include "remoting/protocol/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 namespace remoting {
 

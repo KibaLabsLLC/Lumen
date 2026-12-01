@@ -14,6 +14,8 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/timer/timer.h"
 #include "content/common/content_export.h"
+#include "services/viz/privileged/mojom/compositing/frame_sink_video_capture.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/cursor/cursor.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect_f.h"

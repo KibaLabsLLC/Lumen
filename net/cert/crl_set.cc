@@ -22,6 +22,8 @@
 #include "crypto/openssl_util.h"
 #include "net/base/features.h"
 #include "net/base/trace_constants.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
 
 namespace net {
 

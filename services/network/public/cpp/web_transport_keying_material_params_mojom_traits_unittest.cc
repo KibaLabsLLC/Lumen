@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "services/network/public/mojom/web_transport.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojo {

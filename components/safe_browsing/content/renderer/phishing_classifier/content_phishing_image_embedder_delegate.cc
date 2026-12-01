@@ -9,8 +9,10 @@
 #include <utility>
 
 #include "base/metrics/histogram_macros.h"
+#include "components/safe_browsing/content/common/safe_browsing.mojom-shared.h"
 #include "components/safe_browsing/content/renderer/phishing_classifier/content_phishing_image_embedder.h"
 #include "components/safe_browsing/core/common/phishing_classifier/scorer.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "content/public/renderer/render_frame.h"
 #include "mojo/public/cpp/base/proto_wrapper.h"
 #include "third_party/blink/public/common/associated_interfaces/associated_interface_registry.h"

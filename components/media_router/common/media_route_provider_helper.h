@@ -8,6 +8,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/media_router/common/mojom/media_route_provider_id.mojom-forward.h"
 
 namespace media_router {
 

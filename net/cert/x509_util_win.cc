@@ -12,6 +12,8 @@
 #include "crypto/sha2.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util.h"
+#include "net/net_buildflags.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
 
 namespace net {
 

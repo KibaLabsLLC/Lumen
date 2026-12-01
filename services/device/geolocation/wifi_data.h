@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 
 namespace device {
 

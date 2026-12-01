@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/memory/raw_ptr_exclusion.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/print_job_constants.h"
 #include "printing/printing_context.h"
 

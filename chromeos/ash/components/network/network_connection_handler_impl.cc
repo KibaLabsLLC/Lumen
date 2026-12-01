@@ -42,6 +42,7 @@
 #include "dbus/object_path.h"
 #include "net/cert/x509_certificate.h"
 #include "network_connection_observer.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

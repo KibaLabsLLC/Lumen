@@ -10,6 +10,8 @@
 #include <array>
 
 #include "media/base/video_codecs.h"
+#include "media/mojo/mojom/media_types.mojom.h"
+#include "media/mojo/mojom/webrtc_video_perf.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "media/mojo/services/webrtc_video_perf_history.h"
 

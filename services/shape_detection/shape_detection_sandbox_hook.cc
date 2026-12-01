@@ -7,6 +7,7 @@
 #include <dlfcn.h>
 
 #include "base/logging.h"
+#include "build/branding_buildflags.h"
 
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
 #include "services/shape_detection/shape_detection_library_holder.h"

@@ -14,6 +14,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/ref_counted.h"
 #include "base/sequence_checker.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
 #include "ui/base/x/x11_util.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/x/event.h"

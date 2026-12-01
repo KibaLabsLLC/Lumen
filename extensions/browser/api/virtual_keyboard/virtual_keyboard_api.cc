@@ -7,6 +7,7 @@
 #include "base/functional/bind.h"
 #include "extensions/browser/api/virtual_keyboard_private/virtual_keyboard_delegate.h"
 #include "extensions/browser/api/virtual_keyboard_private/virtual_keyboard_private_api.h"
+#include "extensions/common/api/virtual_keyboard.h"
 #include "ui/base/ime/ash/input_method_manager.h"
 
 namespace extensions {

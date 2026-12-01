@@ -8,9 +8,12 @@
 #include "base/functional/callback_helpers.h"
 #include "base/test/task_environment.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/extra_response_data.mojom.h"
+#include "extensions/common/mojom/frame.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-shared.h"
 
 namespace extensions {
 

@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "media/base/encryption_scheme.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_decrypt_config.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 
 namespace media {

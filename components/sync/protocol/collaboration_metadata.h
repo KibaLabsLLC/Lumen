@@ -9,6 +9,8 @@
 #include <string>
 
 #include "components/sync/base/collaboration_id.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/sync_entity.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 
 namespace syncer {

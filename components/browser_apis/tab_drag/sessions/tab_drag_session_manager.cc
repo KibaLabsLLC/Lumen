@@ -13,6 +13,7 @@
 #include "components/browser_apis/tab_drag/sessions/tab_drag_session.h"
 #include "components/browser_apis/tab_drag/sessions/tab_drag_session_injector.h"
 #include "components/browser_apis/tab_drag/sessions/tab_drag_window_registry.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api {
 

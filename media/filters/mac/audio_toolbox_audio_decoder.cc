@@ -25,6 +25,7 @@
 #include "media/base/status.h"
 #include "media/base/timestamp_constants.h"
 #include "media/formats/mp4/es_descriptor.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

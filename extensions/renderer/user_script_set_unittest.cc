@@ -7,6 +7,7 @@
 #include "base/containers/span.h"
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/pickle.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 #include "extensions/common/user_script.h"
 #include "extensions/renderer/extensions_renderer_client.h"
 #include "extensions/renderer/test_extensions_renderer_client.h"

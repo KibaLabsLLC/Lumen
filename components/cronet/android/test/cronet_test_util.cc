@@ -26,6 +26,7 @@
 #include "net/url_request/url_request_context.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "net/third_party/quiche/src/quiche/quic/core/quic_tag.h"
 
 namespace cronet {
 namespace {

@@ -35,6 +35,9 @@
 #include "components/policy/core/common/policy_types.h"
 #include "components/policy/core/common/proxy_settings_constants.h"
 #include "components/policy/core/common/values_util.h"
+#include "components/policy/policy_constants.h"
+#include "components/strings/grit/components_strings.h"
+#include "extensions/buildflags/buildflags.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 #if BUILDFLAG(IS_ANDROID)

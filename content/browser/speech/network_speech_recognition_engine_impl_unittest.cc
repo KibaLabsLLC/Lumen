@@ -22,6 +22,9 @@
 #include "base/test/task_environment.h"
 #include "components/speech/audio_buffer.h"
 #include "content/browser/speech/speech_recognition_engine.h"
+#include "content/public/browser/google_streaming_api.pb.h"
+#include "media/mojo/mojom/speech_recognition_error.mojom.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/net_errors.h"
 #include "net/base/url_util.h"
@@ -29,6 +32,7 @@
 #include "net/http/http_util.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

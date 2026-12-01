@@ -12,6 +12,8 @@
 #include "base/containers/span.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/rand_util.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
+#include "net/third_party/quiche/src/quiche/http2/hpack/hpack_constants.h"
 
 namespace spdy {
 

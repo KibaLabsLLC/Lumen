@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/cert/ct_policy_status.h"
+#include "services/network/public/mojom/ct_policy_status.mojom-shared.h"
 
 namespace mojo {
 

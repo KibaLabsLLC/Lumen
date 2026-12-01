@@ -17,6 +17,7 @@
 #include "device/gamepad/abstract_haptic_gamepad.h"
 #include "device/gamepad/gamepad_data_fetcher.h"
 #include "device/gamepad/public/cpp/gamepad.h"
+#include "device/gamepad/public/mojom/gamepad.mojom-forward.h"
 #include "device/gamepad/simulated_gamepad_inputs.h"
 #include "device/gamepad/simulated_gamepad_params.h"
 

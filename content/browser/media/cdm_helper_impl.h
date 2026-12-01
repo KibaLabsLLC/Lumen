@@ -11,6 +11,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "content/public/browser/cdm_helper.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

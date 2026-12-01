@@ -31,6 +31,7 @@
 #include "components/sync/base/user_selectable_type.h"
 #include "components/sync/service/sync_service.h"
 #include "components/sync/service/sync_user_settings.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace autofill {
 

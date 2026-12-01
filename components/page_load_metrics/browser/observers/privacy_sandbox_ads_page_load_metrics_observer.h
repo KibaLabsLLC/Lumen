@@ -9,6 +9,7 @@
 
 #include "base/containers/enum_set.h"
 #include "components/page_load_metrics/browser/page_load_metrics_observer.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom-forward.h"
 
 namespace page_load_metrics {
 class PrivacySandboxAdsPageLoadMetricsObserverTest;

@@ -9,6 +9,7 @@
 
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/print_management/url_constants.h"
+#include "chromeos/components/print_management/mojom/printing_manager.mojom-forward.h"
 #include "content/public/common/url_constants.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "ui/webui/mojo_web_ui_controller.h"

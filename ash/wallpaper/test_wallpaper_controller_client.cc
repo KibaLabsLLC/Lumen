@@ -4,6 +4,8 @@
 
 #include "ash/wallpaper/test_wallpaper_controller_client.h"
 
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
+#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "base/i18n/time_formatting.h"
 #include "base/logging.h"
 #include "base/time/time.h"

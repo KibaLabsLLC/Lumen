@@ -11,6 +11,10 @@
 #include "content/public/browser/render_frame_host_receiver_set.h"
 #include "extensions/common/api/messaging/signing_certificate.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/frame.mojom.h"
+#include "extensions/common/mojom/injection_type.mojom-shared.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
+#include "third_party/blink/public/mojom/page/draggable_region.mojom-forward.h"
 
 namespace content {
 class BrowserContext;

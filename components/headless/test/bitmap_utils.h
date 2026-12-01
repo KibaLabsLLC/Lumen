@@ -5,6 +5,8 @@
 #ifndef COMPONENTS_HEADLESS_TEST_BITMAP_UTILS_H_
 #define COMPONENTS_HEADLESS_TEST_BITMAP_UTILS_H_
 
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace headless {
 

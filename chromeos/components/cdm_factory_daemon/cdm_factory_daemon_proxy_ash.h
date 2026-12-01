@@ -8,6 +8,7 @@
 #include "chromeos/components/cdm_factory_daemon/cdm_factory_daemon_proxy.h"
 
 #include "base/component_export.h"
+#include "chromeos/components/cdm_factory_daemon/mojom/cdm_factory_daemon.mojom.h"
 #include "chromeos/components/cdm_factory_daemon/output_protection_impl.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

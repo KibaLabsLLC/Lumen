@@ -23,6 +23,7 @@
 #include "components/remote_cocoa/app_shim/native_widget_ns_window_host_helper.h"
 #import "components/remote_cocoa/app_shim/views_nswindow_delegate.h"
 #import "components/remote_cocoa/app_shim/window_touch_bar_delegate.h"
+#include "components/remote_cocoa/common/native_widget_ns_window_host.mojom.h"
 #include "ui/accessibility/platform/ax_platform_node.h"
 #import "ui/base/cocoa/default_command_dispatcher_delegate.h"
 #import "ui/base/cocoa/user_interface_item_command_handler.h"

@@ -12,6 +12,8 @@
 #include "cc/paint/skottie_color_map.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/blink/renderer/platform/graphics/paint/paint_image.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
 
 namespace cc {
 class PaintFilter;

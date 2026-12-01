@@ -18,6 +18,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/audio/public/cpp/debug_recording_session.h"
+#include "services/audio/public/mojom/debug_recording.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 using testing::_;

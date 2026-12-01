@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/system/data_pipe_drainer.h"
 #include "sql/streaming_blob_handle.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace content::indexed_db {
 

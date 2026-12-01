@@ -4,6 +4,7 @@
 
 #include "components/blocked_content/test/test_popup_navigation_delegate.h"
 
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 namespace blocked_content {
 

@@ -12,6 +12,7 @@
 #include "ash/system/tray/tray_background_view.h"
 #include "ash/system/tray/tray_constants.h"
 #include "ash/wm/collision_detection/collision_detection_utils.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/compositor/layer.h"
 #include "ui/views/border.h"
 

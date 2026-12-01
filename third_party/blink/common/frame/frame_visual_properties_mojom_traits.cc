@@ -4,6 +4,9 @@
 
 #include "third_party/blink/public/common/frame/frame_visual_properties_mojom_traits.h"
 
+#include "services/viz/public/mojom/compositing/local_surface_id.mojom.h"
+#include "ui/display/mojom/screen_infos.mojom.h"
+#include "ui/gfx/mojom/display_color_spaces.mojom.h"
 
 namespace mojo {
 

@@ -21,6 +21,7 @@
 #include "net/test/cert_builder.h"
 #include "net/test/test_data_directory.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/chaps/dbus-constants.h"
 
 using base::test::RunOnceCallback;
 using base::test::RunOnceCallbackRepeatedly;

@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 #include "media/gfx/video_overlay_factory.h"
 #include "media/mojo/clients/mojo_renderer.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "media/renderers/decrypting_renderer.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 

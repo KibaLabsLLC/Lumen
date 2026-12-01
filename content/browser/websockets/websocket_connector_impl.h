@@ -16,6 +16,11 @@
 #include "net/base/isolation_info.h"
 #include "net/base/network_handle.h"
 #include "net/storage_access_api/status.h"
+#include "services/network/public/mojom/client_security_state.mojom.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/websocket.mojom.h"
+#include "third_party/blink/public/mojom/websockets/websocket_connector.mojom.h"
 #include "url/origin.h"
 
 class GURL;

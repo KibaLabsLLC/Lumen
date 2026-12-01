@@ -10,6 +10,7 @@
 #include "base/gtest_prod_util.h"
 #include "base/version.h"
 #include "extensions/common/manifest.h"
+#include "third_party/blink/public/mojom/manifest/manifest.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace content {

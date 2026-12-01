@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_TABS_PUBLIC_MOJOM_TABS_MOJOM_TRAITS_H_
 #define COMPONENTS_TABS_PUBLIC_MOJOM_TABS_MOJOM_TRAITS_H_
 
+#include "components/tabs/public/mojom/tabs.mojom.h"
 #include "components/tabs/public/tab_alert.h"
 #include "components/tabs/public/tab_network_state.h"
 

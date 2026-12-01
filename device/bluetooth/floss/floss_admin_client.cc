@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 #include "device/bluetooth/floss/floss_admin_client.h"
 
+#include "base/memory/weak_ptr.h"
 #include "base/no_destructor.h"
 namespace floss {
 PolicyEffect::PolicyEffect() = default;

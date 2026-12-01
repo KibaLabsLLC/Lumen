@@ -13,6 +13,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/scoped_observation.h"
 #include "components/commerce/core/commerce_types.h"
+#include "components/commerce/core/proto/discount_infos_db_content.pb.h"
 #include "components/history/core/browser/history_service.h"
 #include "components/history/core/browser/history_service_observer.h"
 #include "components/history/core/browser/history_types.h"

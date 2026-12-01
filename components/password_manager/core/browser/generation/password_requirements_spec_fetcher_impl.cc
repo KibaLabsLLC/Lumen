@@ -15,6 +15,8 @@
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
 #include "base/time/time.h"
+#include "components/autofill/core/browser/proto/password_requirements.pb.h"
+#include "components/autofill/core/browser/proto/password_requirements_shard.pb.h"
 #include "components/password_manager/core/browser/generation/password_requirements_spec_printer.h"
 #include "crypto/obsolete/md5.h"
 #include "net/base/load_flags.h"
@@ -24,6 +26,7 @@
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/url_canon.h"
 
 namespace autofill {

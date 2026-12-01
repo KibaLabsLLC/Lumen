@@ -9,6 +9,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/blink/public/mojom/contacts/contacts_manager.mojom.h"
 
 namespace content {
 

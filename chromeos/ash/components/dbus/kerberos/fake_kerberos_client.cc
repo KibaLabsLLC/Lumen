@@ -18,6 +18,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/cros_system_api/dbus/kerberos/dbus-constants.h"
 
 namespace ash {
 namespace {

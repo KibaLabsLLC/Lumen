@@ -6,6 +6,7 @@
 
 #include "base/command_line.h"
 #include "extensions/common/dom_action_types.h"
+#include "extensions/common/mojom/renderer_host.mojom.h"
 #include "extensions/renderer/extensions_renderer_client.h"
 #include "extensions/renderer/policy_activity_log_filter.h"
 #include "extensions/renderer/test_extensions_renderer_client.h"

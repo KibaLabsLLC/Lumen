@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/dbus/hermes/hermes_response_status.h"
 #include "dbus/message.h"
 
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace ash {
 

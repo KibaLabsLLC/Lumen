@@ -16,6 +16,7 @@
 #include "base/sequence_checker.h"
 #include "base/timer/timer.h"
 #include "components/metrics/histogram_child_process.h"
+#include "components/metrics/public/mojom/histogram_fetcher.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace metrics {

@@ -5,6 +5,7 @@
 #ifndef UI_VIEWS_CONTROLS_COMBOBOX_COMBOBOX_UTIL_H_
 #define UI_VIEWS_CONTROLS_COMBOBOX_COMBOBOX_UTIL_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/size.h"
 
 // Constants and functions common to combobox-like controls so we can reuse code

@@ -5,6 +5,7 @@
 #include "components/viz/test/test_types.h"
 
 #include "build/build_config.h"
+#include "components/viz/test/buildflags.h"
 
 namespace viz {
 

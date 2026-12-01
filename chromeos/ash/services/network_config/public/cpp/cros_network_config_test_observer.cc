@@ -5,6 +5,7 @@
 #include "chromeos/ash/services/network_config/public/cpp/cros_network_config_test_observer.h"
 
 #include "chromeos/ash/services/network_config/cros_network_config.h"
+#include "chromeos/services/network_config/public/mojom/constants.mojom.h"
 
 namespace ash::network_config {
 

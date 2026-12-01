@@ -6,6 +6,7 @@
 #define UI_OZONE_PLATFORM_SELECTION_H_
 
 #include "base/component_export.h"
+#include "ui/ozone/platform_list.h"
 
 namespace ui {
 

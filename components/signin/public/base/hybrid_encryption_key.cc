@@ -6,7 +6,10 @@
 
 #include "base/check_is_test.h"
 #include "base/containers/to_vector.h"
+#include "components/signin/public/base/hybrid_encryption_key.pb.h"
+#include "components/signin/public/base/tink_key.pb.h"
 #include "crypto/hpke.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace {
 

@@ -9,6 +9,8 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/child_process_id.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace content {
 

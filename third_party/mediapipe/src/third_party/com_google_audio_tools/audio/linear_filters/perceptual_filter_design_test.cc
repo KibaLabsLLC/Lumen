@@ -17,6 +17,8 @@
 #include "audio/linear_filters/perceptual_filter_design.h"
 
 #include "audio/dsp/decibels.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "audio/dsp/porting.h"  // auto-added.
 

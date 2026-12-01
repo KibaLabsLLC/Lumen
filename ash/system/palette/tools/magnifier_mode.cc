@@ -5,7 +5,9 @@
 #include "ash/system/palette/tools/magnifier_mode.h"
 
 #include "ash/accessibility/magnifier/partial_magnifier_controller.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/palette/palette_ids.h"
 #include "ui/base/l10n/l10n_util.h"
 

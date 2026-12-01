@@ -7,6 +7,7 @@
 #include "base/containers/span.h"
 #include "services/network/trust_tokens/trust_token_parameterization.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/trust_token.h"
 
 namespace network {
 

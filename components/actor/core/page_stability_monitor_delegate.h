@@ -9,6 +9,7 @@
 
 #include "components/actor/core/shared_types.h"
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom.h"
 #include "components/page_content_annotations/core/page_stability_monitor_delegate.h"
 
 namespace actor {

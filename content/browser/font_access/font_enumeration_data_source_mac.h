@@ -10,6 +10,7 @@
 #include "base/apple/foundation_util.h"
 #include "base/sequence_checker.h"
 #include "content/browser/font_access/font_enumeration_data_source.h"
+#include "third_party/blink/public/common/font_access/font_enumeration_table.pb.h"
 
 namespace content {
 

@@ -12,6 +12,7 @@
 #include "components/autofill/core/common/form_field_data.h"
 #include "components/autofill/core/common/signatures.h"
 #include "components/send_tab_to_self/page_context.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
 #include "url/gurl.h"
 
 namespace send_tab_to_self {

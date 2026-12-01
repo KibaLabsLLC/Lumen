@@ -4,6 +4,10 @@
 
 #include "third_party/blink/renderer/core/animation/timeline_trigger_range.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_timeline_range_offset.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_timeline_trigger_options.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_string_timelinerangeoffset.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_string_timelinerangeoffset_undefined.h"
 #include "third_party/blink/renderer/core/animation/animation_timeline.h"
 #include "third_party/blink/renderer/core/animation/document_timeline.h"
 #include "third_party/blink/renderer/core/animation/scroll_timeline.h"

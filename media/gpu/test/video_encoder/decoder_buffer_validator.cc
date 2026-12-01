@@ -13,6 +13,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "build/buildflag.h"
 #include "media/base/decoder_buffer.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/h264_decoder.h"
 #include "media/gpu/macros.h"
 #include "media/parsers/bit_reader_macros.h"

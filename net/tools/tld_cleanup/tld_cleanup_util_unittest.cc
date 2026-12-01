@@ -15,6 +15,7 @@
 #include "net/base/registry_controlled_domain_constants.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/buildflags.h"
 
 namespace net::tld_cleanup {
 

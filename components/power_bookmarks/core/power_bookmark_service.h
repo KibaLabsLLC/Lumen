@@ -18,6 +18,7 @@
 #include "base/uuid.h"
 #include "components/bookmarks/browser/base_bookmark_model_observer.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/sync/protocol/power_bookmark_specifics.pb.h"
 
 namespace bookmarks {
 class BookmarkModel;

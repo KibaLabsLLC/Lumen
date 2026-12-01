@@ -8,8 +8,11 @@
 
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/blink/public/mojom/messaging/static_bitmap_image.mojom-blink.h"
+#include "third_party/blink/public/mojom/messaging/transferable_message.mojom-blink.h"
 #include "third_party/blink/renderer/core/imagebitmap/image_bitmap.h"
 #include "third_party/blink/renderer/platform/graphics/static_bitmap_image_transform.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace blink::mojom::internal {
 

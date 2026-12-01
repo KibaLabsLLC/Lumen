@@ -24,6 +24,7 @@
 #include "components/autofill/core/common/form_data.h"
 #include "components/autofill/core/common/form_data_fuzzed_producer.h"
 #include "components/autofill/core/common/form_field_data.h"
+#include "third_party/icu/fuzzers/fuzzer_utils.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/resource/resource_scale_factor.h"
 #include "ui/base/ui_base_paths.h"

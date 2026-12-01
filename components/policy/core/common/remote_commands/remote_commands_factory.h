@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "components/policy/policy_export.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

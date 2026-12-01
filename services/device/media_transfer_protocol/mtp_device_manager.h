@@ -21,6 +21,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/device/media_transfer_protocol/media_transfer_protocol_daemon_client.h"
+#include "services/device/public/mojom/mtp_manager.mojom.h"
 
 #if !BUILDFLAG(IS_CHROMEOS)
 #error "Only used on ChromeOS"

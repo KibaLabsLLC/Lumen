@@ -5,6 +5,7 @@
 #include "components/skills/internal/skills_downloader.h"
 
 #include "base/functional/bind.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skills_metrics.h"
 #include "components/skills/public/skills_types.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
@@ -14,6 +15,7 @@
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace skills {
 

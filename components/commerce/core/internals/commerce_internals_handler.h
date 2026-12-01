@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_COMMERCE_CORE_INTERNALS_COMMERCE_INTERNALS_HANDLER_H_
 #define COMPONENTS_COMMERCE_CORE_INTERNALS_COMMERCE_INTERNALS_HANDLER_H_
 
+#include "components/commerce/core/internals/mojom/commerce_internals.mojom.h"
 
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"

@@ -10,7 +10,9 @@
 #include "components/policy/core/browser/policy_error_map.h"
 #include "components/policy/core/common/cloud/dm_token.h"
 #include "components/policy/core/common/policy_map.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_value_map.h"
+#include "components/strings/grit/components_strings.h"
 
 #if !BUILDFLAG(IS_CHROMEOS)
 #include "components/enterprise/browser/controller/browser_dm_token_storage.h"

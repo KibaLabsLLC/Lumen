@@ -18,8 +18,11 @@
 #include "device/vr/openxr/openxr_platform.h"
 #include "device/vr/openxr/openxr_util.h"
 #include "device/vr/openxr/openxr_view_configuration.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "device/vr/test/webxr_test_gamepad_utils.h"
 #include "mojo/public/cpp/bindings/sync_call_restrictions.h"
+#include "third_party/openxr/src/src/common/hex_and_handles.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/transform_util.h"
 

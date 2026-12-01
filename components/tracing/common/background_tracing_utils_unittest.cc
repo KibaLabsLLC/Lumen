@@ -26,6 +26,7 @@
 #include "services/tracing/public/cpp/background_tracing/background_tracing_manager.h"
 #include "services/tracing/public/cpp/trace_startup_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/snappy/src/snappy.h"
 
 namespace {
 

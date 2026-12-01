@@ -17,6 +17,8 @@
 #include "content/public/browser/navigation_throttle.h"
 #include "content/public/browser/weak_document_ptr.h"
 #include "net/http/structured_headers.h"
+#include "services/data_decoder/public/cpp/data_decoder.h"
+#include "third_party/blink/public/mojom/webid/federated_request.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

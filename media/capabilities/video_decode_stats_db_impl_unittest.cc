@@ -22,6 +22,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/test_data_util.h"
 #include "media/base/video_codecs.h"
+#include "media/capabilities/video_decode_stats.pb.h"
 #include "media/capabilities/video_decode_stats_db_impl.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

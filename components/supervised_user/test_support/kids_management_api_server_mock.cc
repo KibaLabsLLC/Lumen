@@ -10,6 +10,7 @@
 #include "base/functional/bind.h"
 #include "base/strings/strcat.h"
 #include "components/supervised_user/core/browser/fetcher_config.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 #include "components/supervised_user/test_support/kids_chrome_management_test_utils.h"
 #include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/http_request.h"

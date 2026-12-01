@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 
 namespace skia {
 

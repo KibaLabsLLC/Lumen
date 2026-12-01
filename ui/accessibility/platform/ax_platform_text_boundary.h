@@ -9,6 +9,8 @@
 
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
+#include "ui/base/buildflags.h"
 
 #if BUILDFLAG(USE_ATK)
 #include <atk/atk.h>

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "services/network/public/mojom/dhcp_wpad_url_client.mojom.h"
 
 namespace network {
 class MockMojoDhcpWpadUrlClient : public network::mojom::DhcpWpadUrlClient {

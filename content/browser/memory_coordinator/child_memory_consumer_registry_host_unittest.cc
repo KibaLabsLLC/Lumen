@@ -17,6 +17,7 @@
 #include "base/memory_coordinator/traits.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/test/gmock_callback_support.h"
+#include "content/common/buildflags.h"
 #include "content/common/memory_coordinator/constants.h"
 #include "content/common/memory_coordinator/memory_consumer_group_controller.h"
 #include "content/common/memory_coordinator/memory_consumer_group_host.h"

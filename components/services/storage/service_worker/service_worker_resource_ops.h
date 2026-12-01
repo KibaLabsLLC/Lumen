@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/pickle.h"
 #include "components/services/storage/public/cpp/big_io_buffer.h"
+#include "components/services/storage/public/mojom/service_worker_storage_control.mojom.h"
 #include "components/services/storage/service_worker/service_worker_disk_cache.h"
 #include "crypto/hash.h"
 #include "mojo/public/cpp/bindings/receiver.h"

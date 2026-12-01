@@ -15,6 +15,8 @@
 #include "components/personal_context/core/personal_context_features.h"
 #include "components/personal_context/core/personal_context_prefs.h"
 #include "components/prefs/pref_service.h"
+#include "components/signin/public/base/hybrid_encryption_key.pb.h"
+#include "components/signin/public/base/tink_key.pb.h"
 #include "components/sync_device_info/device_info_sync_service.h"
 
 namespace personal_context {

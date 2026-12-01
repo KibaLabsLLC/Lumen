@@ -17,6 +17,7 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "media/midi/midi_export.h"
+#include "media/midi/midi_service.mojom.h"
 
 namespace base {
 class SingleThreadTaskRunner;

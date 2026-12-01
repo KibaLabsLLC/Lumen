@@ -8,6 +8,7 @@
 #include <memory>
 #include <vector>
 
+#include "components/sync/protocol/user_event_specifics.pb.h"
 #include "components/sync/test/fake_data_type_controller_delegate.h"
 #include "components/sync_user_events/user_event_service.h"
 

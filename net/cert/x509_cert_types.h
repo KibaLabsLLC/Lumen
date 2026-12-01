@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/pki/input.h"
 
 namespace net {
 

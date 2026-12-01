@@ -9,6 +9,7 @@
 
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 
 namespace ash::bluetooth_config {
 

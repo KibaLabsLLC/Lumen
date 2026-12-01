@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "components/keyed_service/core/dependency_node.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace {
 

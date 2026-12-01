@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/http_request_headers.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

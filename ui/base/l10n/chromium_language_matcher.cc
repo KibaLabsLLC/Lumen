@@ -11,6 +11,7 @@
 #include "base/i18n/language_tag.h"
 #include "base/i18n/language_tag_matcher.h"
 #include "base/no_destructor.h"
+#include "ui/base/buildflags.h"
 
 namespace ui_l10n {
 namespace {

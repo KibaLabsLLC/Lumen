@@ -7,6 +7,7 @@
 
 #include <stddef.h>
 
+#include "third_party/leveldatabase/src/db/filename.h"
 
 namespace base {
 class FilePath;

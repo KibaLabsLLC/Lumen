@@ -6,6 +6,7 @@
 #define COMPONENTS_SAMPLING_PROFILER_CALL_STACK_PROFILE_PARAMS_H_
 
 #include "base/time/time.h"
+#include "components/metrics/public/mojom/profile_params.mojom.h"
 #include "components/sampling_profiler/process_type.h"
 
 namespace sampling_profiler {

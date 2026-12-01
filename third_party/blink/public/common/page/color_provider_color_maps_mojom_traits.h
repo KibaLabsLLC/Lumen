@@ -7,6 +7,7 @@
 
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/page/color_provider_color_maps.h"
+#include "third_party/blink/public/mojom/page/page.mojom.h"
 #include "ui/color/color_provider_utils.h"
 
 namespace mojo {

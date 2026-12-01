@@ -23,11 +23,16 @@
 #include "gpu/config/gpu_feature_type.h"
 #include "gpu/ipc/common/command_buffer_id.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/webnn/buildflags.h"
 #include "services/webnn/error.h"
 #include "services/webnn/gpu_task_scheduler.h"
 #include "services/webnn/public/cpp/context_properties.h"
 #include "services/webnn/public/cpp/webnn_features.h"
 #include "services/webnn/public/cpp/webnn_trace.h"
+#include "services/webnn/public/mojom/features.mojom.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
+#include "services/webnn/public/mojom/webnn_service_introspection.mojom-forward.h"
 #include "services/webnn/webnn_context_impl.h"
 
 #if BUILDFLAG(IS_WIN)
@@ -42,6 +47,7 @@
 #include "services/webnn/ort/ort_session_options.h"        // nogncheck
 #include "services/webnn/public/cpp/execution_providers_info.h"
 #include "services/webnn/public/cpp/win_app_runtime_package_info.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom.h"
 #include "services/webnn/webnn_switches.h"
 #endif
 

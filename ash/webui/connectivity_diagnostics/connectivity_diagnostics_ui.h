@@ -10,6 +10,8 @@
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/connectivity_diagnostics/url_constants.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom-forward.h"
+#include "chromeos/services/network_health/public/mojom/network_health.mojom-forward.h"
 #include "content/public/common/url_constants.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "ui/webui/mojo_web_ui_controller.h"

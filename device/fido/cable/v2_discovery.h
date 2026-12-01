@@ -24,6 +24,7 @@
 #include "device/fido/fido_device_discovery.h"
 #include "device/fido/network_context_factory.h"
 #include "device/fido/public/fido_constants.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "device/bluetooth/bluetooth_low_energy_scan_session.h"

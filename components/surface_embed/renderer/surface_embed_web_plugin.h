@@ -12,6 +12,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "cc/layers/content_layer_client.h"
 #include "cc/layers/surface_layer.h"
+#include "components/surface_embed/common/surface_embed.mojom.h"
 #include "components/surface_embed/renderer/surface_embed_paint_holding_helper.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
 #include "components/viz/common/surfaces/parent_local_surface_id_allocator.h"

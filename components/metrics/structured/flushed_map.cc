@@ -20,6 +20,7 @@
 #include "base/types/expected.h"
 #include "base/uuid.h"
 #include "components/metrics/structured/lib/resource_info.h"
+#include "components/metrics/structured/proto/event_storage.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace metrics::structured {

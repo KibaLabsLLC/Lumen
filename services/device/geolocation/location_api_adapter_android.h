@@ -12,6 +12,7 @@
 #include "base/memory/singleton.h"
 #include "base/synchronization/lock.h"
 #include "base/threading/thread_checker.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace base {
 class SingleThreadTaskRunner;

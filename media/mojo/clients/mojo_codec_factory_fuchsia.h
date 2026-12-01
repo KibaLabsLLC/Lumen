@@ -10,6 +10,7 @@
 #include "media/base/overlay_info.h"
 #include "media/base/video_decoder.h"
 #include "media/mojo/clients/mojo_codec_factory.h"
+#include "media/mojo/mojom/fuchsia_media.mojom.h"
 #include "media/video/gpu_video_accelerator_factories.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"
 

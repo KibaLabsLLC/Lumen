@@ -23,6 +23,7 @@
 #include "components/private_ai/transport.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 
 namespace private_ai {
 

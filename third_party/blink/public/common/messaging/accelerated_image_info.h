@@ -10,6 +10,7 @@
 #include "gpu/command_buffer/client/client_shared_image.h"
 #include "gpu/command_buffer/common/sync_token.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace blink {

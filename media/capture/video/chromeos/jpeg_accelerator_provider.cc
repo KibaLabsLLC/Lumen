@@ -4,6 +4,7 @@
 
 #include "media/capture/video/chromeos/jpeg_accelerator_provider.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace media {
 

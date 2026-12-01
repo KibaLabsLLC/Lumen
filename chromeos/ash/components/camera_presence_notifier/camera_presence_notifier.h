@@ -10,6 +10,7 @@
 #include "base/supports_user_data.h"
 #include "base/timer/timer.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/video_capture/public/mojom/video_source_provider.mojom.h"
 
 namespace ash {
 

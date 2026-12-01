@@ -5,6 +5,7 @@
 #ifndef SERVICES_PREFERENCES_PUBLIC_CPP_TRACKED_CONFIGURATION_H_
 #define SERVICES_PREFERENCES_PUBLIC_CPP_TRACKED_CONFIGURATION_H_
 
+#include "services/preferences/public/mojom/preferences.mojom.h"
 
 namespace prefs {
 

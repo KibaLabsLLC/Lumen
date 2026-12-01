@@ -21,6 +21,8 @@
 #include "services/device/geolocation/network_location_provider.h"
 #include "services/device/geolocation/position_cache.h"
 #include "services/device/public/cpp/geolocation/location_provider.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 #include "url/gurl.h"
 
 namespace network {

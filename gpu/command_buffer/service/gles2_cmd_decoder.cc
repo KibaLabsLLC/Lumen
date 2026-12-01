@@ -86,6 +86,7 @@
 #include "gpu/config/gpu_finch_features.h"
 #include "gpu/config/gpu_preferences.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/point.h"
@@ -113,6 +114,7 @@
 #include "ui/gl/scoped_make_current.h"
 
 // Note: this undefs far and near so include this after other Windows headers.
+#include "third_party/angle/src/image_util/loadimage.h"
 
 namespace gpu {
 namespace gles2 {

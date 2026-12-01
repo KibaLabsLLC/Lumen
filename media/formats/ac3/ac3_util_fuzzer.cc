@@ -8,6 +8,7 @@
 
 #include "base/containers/span.h"
 #include "media/formats/ac3/ac3_util.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace media {
 

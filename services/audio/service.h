@@ -10,8 +10,16 @@
 
 #include "base/threading/thread_checker.h"
 #include "build/build_config.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
+#include "services/audio/public/mojom/debug_recording.mojom.h"
+#include "services/audio/public/mojom/device_notifications.mojom.h"
+#include "services/audio/public/mojom/log_factory_manager.mojom.h"
+#include "services/audio/public/mojom/ml_model_manager.mojom.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
+#include "services/audio/public/mojom/testing_api.mojom.h"
 #include "services/audio/stream_factory.h"
 #include "services/audio/testing_api_binder.h"
 

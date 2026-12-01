@@ -7,6 +7,7 @@
 #include "components/segmentation_platform/internal/scheduler/execution_service.h"
 #include "components/segmentation_platform/internal/ukm_data_manager.h"
 #include "components/segmentation_platform/public/database_client.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 
 namespace segmentation_platform {
 namespace {

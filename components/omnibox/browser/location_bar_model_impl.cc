@@ -19,6 +19,7 @@
 #include "components/omnibox/common/omnibox_features.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/security_state/core/security_state.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/web_distiller/core/url_constants.h"
 #include "components/web_distiller/core/url_utils.h"
 #include "net/cert/cert_status_flags.h"
@@ -33,6 +34,7 @@
 #include "url/url_canon.h"
 
 #if !BUILDFLAG(IS_IOS)
+#include "components/omnibox/browser/vector_icons.h"  // nogncheck
 #endif
 
 using metrics::OmniboxEventProto;

@@ -12,6 +12,7 @@
 #include "content/public/common/content_descriptor_keys.h"
 #include "content/public/common/content_features.h"
 #include "content/public/common/content_switches.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 
 namespace content {
 

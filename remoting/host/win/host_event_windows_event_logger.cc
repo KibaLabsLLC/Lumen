@@ -10,6 +10,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "remoting/host/win/event_trace_data.h"
+#include "remoting/host/win/remoting_host_messages.h"
 
 constexpr char kApplicationName[] = "chromoting";
 

@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/dbus/common/pipe_reader.h"
+#include "third_party/cros_system_api/dbus/debugd/dbus-constants.h"
 
 namespace cryptohome {
 class AccountIdentifier;

@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace net {
 

@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "third_party/blink/renderer/core/css/css_property_names.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 enum class CSSValueID;

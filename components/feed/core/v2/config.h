@@ -7,6 +7,7 @@
 
 #include "base/containers/flat_set.h"
 #include "base/time/time.h"
+#include "components/feed/core/proto/v2/wire/capability.pb.h"
 
 namespace feed {
 class StreamType;

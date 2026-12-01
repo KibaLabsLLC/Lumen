@@ -6,6 +6,7 @@
 #define SERVICES_SHAPE_DETECTION_BARCODE_DETECTION_PROVIDER_CHROME_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
 
 namespace shape_detection {
 

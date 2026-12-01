@@ -10,6 +10,7 @@
 
 #include "content/browser/loader/navigation_url_loader_delegate.h"
 #include "net/url_request/redirect_info.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace base {
 class RunLoop;

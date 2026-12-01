@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
 #include "mojo/public/cpp/base/proto_wrapper.h"
+#include "mojo/public/mojom/base/proto_wrapper.mojom-shared.h"
 
 namespace mojo {
 

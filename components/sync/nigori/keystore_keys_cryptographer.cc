@@ -10,6 +10,8 @@
 #include "base/memory/ptr_util.h"
 #include "components/sync/model/crypto/key_derivation_params.h"
 #include "components/sync/nigori/nigori_key_bag.h"
+#include "components/sync/protocol/encryption.pb.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "v8/include/v8-forward.h"
 
 namespace extensions {
 

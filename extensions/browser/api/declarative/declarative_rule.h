@@ -23,6 +23,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/url_matcher/url_matcher.h"
+#include "extensions/common/api/events.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_id.h"
 

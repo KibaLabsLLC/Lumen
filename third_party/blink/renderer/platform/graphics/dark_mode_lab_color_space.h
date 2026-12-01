@@ -9,6 +9,7 @@
 #include <cmath>
 
 #include "base/check.h"
+#include "third_party/skia/include/core/SkM44.h"
 
 namespace blink {
 

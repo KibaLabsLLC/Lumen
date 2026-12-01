@@ -14,6 +14,7 @@
 #include "base/test/test_timeouts.h"
 #include "gin/v8_initializer.h"
 #include "third_party/blink/public/platform/web_runtime_features.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 
 namespace content {
 

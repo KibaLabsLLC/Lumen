@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 
 namespace base {
 class UnguessableToken;

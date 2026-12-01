@@ -7,6 +7,8 @@
 
 #include "net/base/net_export.h"
 #include "net/http/http_connection_info.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_error_codes.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
 
 namespace net {
 

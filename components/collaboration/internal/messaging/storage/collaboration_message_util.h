@@ -6,6 +6,7 @@
 #define COMPONENTS_COLLABORATION_INTERNAL_MESSAGING_STORAGE_COLLABORATION_MESSAGE_UTIL_H_
 
 #include "components/collaboration/internal/messaging/storage/messaging_backend_store.h"
+#include "components/collaboration/internal/messaging/storage/protocol/message.pb.h"
 
 namespace collaboration::messaging {
 

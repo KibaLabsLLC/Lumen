@@ -10,7 +10,11 @@
 
 #include "base/memory/weak_ptr.h"
 #include "components/wallet/content/browser/walletable_pass_barcode_detector.h"
+#include "components/wallet/content/common/mojom/image_extractor.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace wallet {
 

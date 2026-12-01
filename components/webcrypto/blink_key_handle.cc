@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/check_op.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace webcrypto {
 

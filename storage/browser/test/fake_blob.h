@@ -9,6 +9,7 @@
 #include <string>
 
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace storage {
 

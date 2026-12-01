@@ -9,7 +9,12 @@
 
 #include "content/common/content_export.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/script/script_type.mojom.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_creation_context_type.mojom.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_info.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

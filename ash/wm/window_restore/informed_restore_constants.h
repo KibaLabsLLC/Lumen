@@ -5,6 +5,7 @@
 #ifndef ASH_WM_WINDOW_RESTORE_INFORMED_RESTORE_CONSTANTS_H_
 #define ASH_WM_WINDOW_RESTORE_INFORMED_RESTORE_CONSTANTS_H_
 
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/size.h"
 

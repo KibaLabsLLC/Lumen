@@ -4,6 +4,8 @@
 
 #include <memory>
 
+#include "components/grit/components_resources.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
 #include "components/web_distiller/core/test_request_view_handle.h"
 #include "testing/gmock/include/gmock/gmock.h"

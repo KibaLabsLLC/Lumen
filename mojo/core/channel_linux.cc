@@ -44,6 +44,7 @@
 #include "base/task/task_runner.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "mojo/buildflags.h"
 #include "mojo/core/embedder/features.h"
 
 namespace mojo::core {

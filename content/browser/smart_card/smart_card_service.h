@@ -17,6 +17,8 @@
 #include "content/public/browser/smart_card_delegate.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
+#include "third_party/blink/public/mojom/smart_card/smart_card.mojom.h"
 
 namespace content {
 

@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom.h"
 
 namespace ash {
 

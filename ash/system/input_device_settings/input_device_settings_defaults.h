@@ -7,6 +7,8 @@
 
 #include "ash/constants/ash_constants.h"
 #include "base/time/time.h"
+#include "ui/events/ash/mojom/extended_fkeys_modifier.mojom-shared.h"
+#include "ui/events/ash/mojom/simulate_right_click_modifier.mojom-shared.h"
 
 namespace ash {
 

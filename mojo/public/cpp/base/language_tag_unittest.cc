@@ -5,6 +5,7 @@
 #include "mojo/public/cpp/base/language_tag_mojom_traits.h"
 #include "mojo/public/cpp/bindings/lib/default_construct_tag_internal.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "mojo/public/mojom/base/language_tag.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 namespace mojo_base {
 

@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.h"
+#include "components/enterprise/common/proto/synced/saas_usage_report_event.pb.h"
 #include "components/prefs/pref_service.h"
 
 namespace enterprise_reporting {

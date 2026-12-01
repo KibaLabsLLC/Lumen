@@ -17,6 +17,7 @@
 #include "chromeos/services/network_config/public/cpp/cros_network_config_util.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 #include "ui/gfx/scoped_animation_duration_scale_mode.h"
 
 namespace ash {

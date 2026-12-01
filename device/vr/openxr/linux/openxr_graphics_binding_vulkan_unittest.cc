@@ -18,6 +18,7 @@
 #include "device/vr/openxr/openxr_platform.h"
 #include "device/vr/openxr/test/openxr_mock_helper.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 

@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "base/strings/string_view_util.h"
 #include "base/time/time.h"
+#include "components/record_replay/core/browser/recording.pb.h"
 #include "components/record_replay/core/common/aliases.h"
 #include "url/gurl.h"
 

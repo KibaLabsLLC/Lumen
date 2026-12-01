@@ -12,6 +12,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "chromeos/ash/components/dbus/arc/arc.pb.h"
 #include "chromeos/ash/experiences/arc/session/arc_start_params.h"
 #include "chromeos/ash/experiences/arc/session/arc_upgrade_params.h"
 #include "chromeos/dbus/common/dbus_callback.h"

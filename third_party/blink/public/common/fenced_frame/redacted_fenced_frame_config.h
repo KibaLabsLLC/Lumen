@@ -14,7 +14,9 @@
 #include <vector>
 
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/fenced_frame/fenced_frame_config.mojom-forward.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"
 #include "url/origin.h"

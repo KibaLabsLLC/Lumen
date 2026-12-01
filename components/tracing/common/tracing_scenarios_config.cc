@@ -17,6 +17,7 @@
 #include "base/task/task_traits.h"
 #include "components/tracing/common/preset_tracing_config.h"
 #include "components/tracing/common/tracing_switches.h"
+#include "third_party/snappy/src/snappy.h"
 
 namespace tracing {
 

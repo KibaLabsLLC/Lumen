@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/observer_list_types.h"
+#include "chromeos/ash/experiences/arc/mojom/intent_helper.mojom-forward.h"
 
 namespace arc {
 

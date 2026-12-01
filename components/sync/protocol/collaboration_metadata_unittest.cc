@@ -5,6 +5,7 @@
 #include "components/sync/protocol/collaboration_metadata.h"
 
 #include "base/test/protobuf_matchers.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 
 namespace syncer {
 namespace {

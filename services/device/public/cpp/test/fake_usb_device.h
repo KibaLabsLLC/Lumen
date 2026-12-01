@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "services/device/public/cpp/test/fake_usb_device_info.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 
 namespace device {
 

@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "base/rand_util.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 namespace network {
 

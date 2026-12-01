@@ -25,7 +25,9 @@
 #include "content/public/browser/web_contents_delegate.h"
 #include "content/public/common/content_features.h"
 #include "content/public/common/content_switches.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/public/common/sms/webotp_constants.h"
+#include "third_party/blink/public/mojom/sms/webotp_service.mojom-shared.h"
 
 namespace content {
 

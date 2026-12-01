@@ -13,6 +13,7 @@
 #include "base/test/test_future.h"
 #include "base/test/test_simple_task_runner.h"
 #include "components/signin/public/identity_manager/identity_test_environment.h"
+#include "components/sync/protocol/password_sharing_recipients.pb.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"

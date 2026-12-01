@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "base/strings/string_util.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

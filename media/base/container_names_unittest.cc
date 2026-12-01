@@ -15,6 +15,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "media/base/test_data_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace media {
 

@@ -14,6 +14,7 @@
 #include "base/json/json_writer.h"
 #include "base/values.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "crypto/sha2.h"
 #include "ui/display/screen.h"
 #include "ui/display/tablet_state.h"

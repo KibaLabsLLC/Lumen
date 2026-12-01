@@ -5,6 +5,7 @@
 #ifndef UI_ANDROID_PROGRESS_BAR_CONFIG_H_
 #define UI_ANDROID_PROGRESS_BAR_CONFIG_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/android/ui_android_export.h"
 
 namespace ui {

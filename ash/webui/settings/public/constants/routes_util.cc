@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "ash/constants/webui_url_constants.h"
+#include "ash/webui/settings/public/constants/routes.h"
 #include "base/logging.h"
 #include "base/strings/strcat.h"
 #include "url/gurl.h"

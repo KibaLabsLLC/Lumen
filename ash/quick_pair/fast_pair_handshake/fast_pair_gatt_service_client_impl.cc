@@ -21,6 +21,7 @@
 #include "device/bluetooth/bluetooth_remote_gatt_service.h"
 #include "device/bluetooth/public/cpp/bluetooth_address.h"
 #include "device/bluetooth/public/cpp/bluetooth_uuid.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 namespace {
 

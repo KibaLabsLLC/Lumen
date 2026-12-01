@@ -7,7 +7,9 @@
 #include "base/containers/span.h"
 #include "base/sequence_checker.h"
 #include "chromeos/ash/components/kcer/chaps/session_chaps_client.h"
+#include "chromeos/ash/components/kcer/key_permissions.pb.h"
 #include "chromeos/constants/pkcs11_definitions.h"
+#include "third_party/cros_system_api/dbus/chaps/dbus-constants.h"
 
 namespace kcer {
 

@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "third_party/federated_compute/src/fcp/client/flags.h"
 
 namespace private_insights {
 

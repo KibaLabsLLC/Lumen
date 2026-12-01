@@ -23,6 +23,7 @@
 #include "base/notimplemented.h"
 #include "base/strings/string_view_util.h"
 #include "base/unguessable_token.h"
+#include "ui/base/buildflags.h"
 #include "ui/events/base_event_utils.h"
 #include "ui/events/event.h"
 #include "ui/events/keycodes/dom/dom_code.h"

@@ -15,7 +15,9 @@
 #include "gpu/command_buffer/common/shared_image_info.h"
 #include "gpu/command_buffer/service/shared_image/dcomp_surface_image_representation.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_backing.h"
+#include "third_party/skia/include/core/SkSurfaceProps.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/scoped_make_current.h"
 
 namespace gpu {

@@ -24,6 +24,7 @@
 
 #include "base/containers/span.h"
 #include "components/subresource_filter/tools/rule_parser/rule_options.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
 
 namespace subresource_filter {
 

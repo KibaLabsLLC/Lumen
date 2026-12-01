@@ -34,6 +34,7 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "build/build_config.h"
+#include "components/headless/command_handler/grit/headless_command_resources.h"
 #include "components/headless/command_handler/headless_command_switches.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"

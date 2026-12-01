@@ -8,6 +8,7 @@
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/strings/string_view_util.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace crypto::pem {
 

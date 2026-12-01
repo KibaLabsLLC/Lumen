@@ -5,6 +5,7 @@
 #ifndef UI_GFX_COLOR_PALETTE_H_
 #define UI_GFX_COLOR_PALETTE_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 

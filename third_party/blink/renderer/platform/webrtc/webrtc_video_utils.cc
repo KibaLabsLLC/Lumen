@@ -6,8 +6,12 @@
 
 #include "base/logging.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/webrtc/api/video_codecs/h264_profile_level_id.h"
 #if BUILDFLAG(RTC_USE_H265)
+#include "third_party/webrtc/api/video_codecs/h265_profile_tier_level.h"
 #endif  // BUILDFLAG(RTC_USE_H265)
+#include "third_party/webrtc/api/video_codecs/video_codec.h"
+#include "third_party/webrtc/api/video_codecs/vp9_profile.h"
 
 namespace blink {
 

@@ -39,6 +39,7 @@
 #include "remoting/base/crash/crash_reporting_crashpad.h"
 #include "remoting/base/typed_buffer.h"
 #include "remoting/host/base/switches.h"
+#include "remoting/host/usage_stats_consent.h"
 #include "remoting/host/win/launch_process_with_token.h"
 #include "remoting/host/win/security_descriptor.h"
 #include "remoting/host/win/window_station_and_desktop.h"

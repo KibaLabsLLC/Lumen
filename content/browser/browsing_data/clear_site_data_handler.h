@@ -19,6 +19,7 @@
 #include "content/public/browser/storage_partition_config.h"
 #include "net/cookies/cookie_partition_key.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

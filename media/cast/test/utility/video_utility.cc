@@ -12,6 +12,7 @@
 #include <cstdio>
 
 #include "base/rand_util.h"
+#include "third_party/libyuv/include/libyuv/compare.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace media::cast {

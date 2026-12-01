@@ -13,6 +13,8 @@
 #include "ash/public/cpp/notification_utils.h"
 #include "base/check.h"
 #include "base/functional/bind.h"
+#include "components/strings/grit/components_strings.h"
+#include "components/vector_icons/vector_icons.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/message_center/message_center.h"

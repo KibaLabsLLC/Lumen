@@ -22,6 +22,7 @@
 #include "build/build_config.h"
 #include "gl_display.h"
 #include "gl_switches.h"
+#include "ui/base/ozone_buildflags.h"
 #include "ui/gl/angle_platform_impl.h"
 #include "ui/gl/egl_util.h"
 #include "ui/gl/gl_bindings.h"

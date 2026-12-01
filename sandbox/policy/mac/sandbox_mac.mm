@@ -13,6 +13,7 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "base/posix/eintr_wrapper.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 
 namespace sandbox::policy {
 

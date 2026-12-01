@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "chromeos/ash/services/cros_safety/public/mojom/cros_safety.mojom.h"
 #include "components/manta/manta_service.h"
 #include "components/manta/walrus_provider.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"

@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "components/captive_portal/core/buildflags.h"
 #include "components/history/core/browser/history_service.h"
 #include "content/public/browser/web_contents.h"
 

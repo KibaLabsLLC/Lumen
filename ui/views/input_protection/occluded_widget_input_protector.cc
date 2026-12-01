@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "base/check.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/base/ui_base_types.h"
 #include "ui/events/event.h"
 #include "ui/gfx/geometry/rect.h"

@@ -4,6 +4,7 @@
 
 #include "ash/webui/boca_ui/provider/content_settings_handler.h"
 
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "base/check_deref.h"
 #include "components/content_settings/core/browser/content_settings_utils.h"
 #include "components/content_settings/core/browser/host_content_settings_map.h"

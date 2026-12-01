@@ -9,6 +9,7 @@
 #include <map>
 #include <vector>
 
+#include "objects.h"
 
 using ReturnAddress = uint64_t;
 using FramePtr = uintptr_t*;

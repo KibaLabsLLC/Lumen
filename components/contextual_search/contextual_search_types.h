@@ -13,6 +13,7 @@
 #include "base/unguessable_token.h"
 #include "components/lens/contextual_input.h"
 #include "components/sessions/core/session_id.h"
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
 #include "url/gurl.h"
 
 namespace lens {

@@ -7,6 +7,7 @@
 
 #include "base/observer_list.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/viz/privileged/mojom/compositing/begin_frame_observer.mojom.h"
 #include "ui/compositor/compositor_export.h"
 
 namespace base {

@@ -9,6 +9,11 @@
 #include <vector>
 
 #include "extensions/common/constants.h"
+#include "extensions/common/mojom/code_injection.mojom.h"
+#include "extensions/common/mojom/css_origin.mojom-shared.h"
+#include "extensions/common/mojom/execution_world.mojom-shared.h"
+#include "extensions/common/mojom/injection_type.mojom-shared.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
 #include "extensions/common/permissions/permissions_data.h"
 #include "extensions/common/user_script.h"
 #include "third_party/blink/public/web/web_document.h"

@@ -12,6 +12,8 @@
 
 #include "base/component_export.h"
 #include "base/notreached.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-shared.h"
 
 class PrefRegistrySimple;
 

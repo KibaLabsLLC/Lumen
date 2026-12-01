@@ -47,6 +47,7 @@
 #include "ash/shelf/shelf_widget.h"
 #include "ash/shelf/shelf_window_preview_bubble.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/progress_indicator/progress_indicator.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/test/ash_test_base.h"

@@ -60,6 +60,8 @@
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/user_browser_context.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/devtools/inspector_issue.mojom.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/window_open_disposition_utils.h"
 #include "ui/display/screen.h"
 #include "ui/display/types/display_constants.h"

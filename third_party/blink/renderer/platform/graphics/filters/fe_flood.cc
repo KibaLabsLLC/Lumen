@@ -25,6 +25,7 @@
 
 #include "base/types/optional_util.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder_stream.h"
+#include "third_party/skia/include/core/SkColorFilter.h"
 
 namespace blink {
 

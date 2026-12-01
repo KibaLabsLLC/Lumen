@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "components/input/event_with_latency_info.h"
 #include "components/input/timeout_monitor.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 namespace input {
 

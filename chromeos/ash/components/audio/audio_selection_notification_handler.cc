@@ -7,6 +7,7 @@
 #include <cstring>
 #include <optional>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/functional/bind.h"
 #include "base/notreached.h"
 #include "base/strings/string_split.h"
@@ -17,6 +18,7 @@
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
+#include "ui/message_center/vector_icons.h"
 
 namespace ash {
 

@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/memory/scoped_refptr.h"
 #include "ui/base/cursor/cursor_factory.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/base/win/win_cursor.h"
 
 class SkBitmap;

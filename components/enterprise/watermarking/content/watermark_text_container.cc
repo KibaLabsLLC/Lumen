@@ -7,6 +7,9 @@
 #include <utility>
 
 #include "base/containers/span.h"
+#include "components/enterprise/watermarking/mojom/watermark.mojom.h"
+#include "third_party/skia/include/core/SkSerialProcs.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace enterprise_watermark {
 

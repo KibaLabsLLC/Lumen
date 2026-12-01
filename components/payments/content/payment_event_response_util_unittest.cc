@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/payments/payment_app.mojom.h"
 
 namespace payments {
 namespace {

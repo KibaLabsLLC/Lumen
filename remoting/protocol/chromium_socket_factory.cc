@@ -30,6 +30,13 @@
 #include "remoting/protocol/session_options_provider.h"
 #include "remoting/protocol/socket_util.h"
 #include "remoting/protocol/stream_packet_socket.h"
+#include "third_party/webrtc/api/units/timestamp.h"
+#include "third_party/webrtc/rtc_base/async_dns_resolver.h"
+#include "third_party/webrtc/rtc_base/async_packet_socket.h"
+#include "third_party/webrtc/rtc_base/net_helpers.h"
+#include "third_party/webrtc/rtc_base/network/received_packet.h"
+#include "third_party/webrtc/rtc_base/socket.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace remoting::protocol {
 

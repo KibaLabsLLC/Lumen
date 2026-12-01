@@ -16,6 +16,7 @@
 #include "base/uuid.h"
 #include "build/build_config.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/skills/features.h"
 #include "components/skills/internal/skills_downloader.h"
@@ -27,6 +28,7 @@
 #include "components/sync/base/report_unrecoverable_error.h"
 #include "components/sync/model/client_tag_based_data_type_processor.h"
 #include "components/sync/model/data_type_controller_delegate.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 
 namespace skills {
 

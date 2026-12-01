@@ -11,6 +11,7 @@
 #include "net/quic/quic_chromium_client_session.h"
 #include "net/socket/socket_test_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 using quic::CLIENT;
 using quic::ConnectionCloseBehavior;

@@ -15,6 +15,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/video_capture/device.h"
 #include "services/video_capture/public/cpp/video_frame_access_handler.h"
+#include "services/video_capture/public/mojom/producer.mojom.h"
+#include "services/video_capture/public/mojom/video_frame_handler.mojom.h"
+#include "services/video_capture/public/mojom/virtual_device.mojom.h"
 
 namespace video_capture {
 

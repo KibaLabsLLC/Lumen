@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

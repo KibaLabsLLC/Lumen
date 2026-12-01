@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/unguessable_token.h"
+#include "mojo/public/mojom/base/unguessable_token.mojom-shared.h"
 
 namespace mojo {
 

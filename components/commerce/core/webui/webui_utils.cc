@@ -10,8 +10,11 @@
 #include "components/bookmarks/browser/bookmark_model.h"
 #include "components/commerce/core/commerce_constants.h"
 #include "components/commerce/core/commerce_types.h"
+#include "components/commerce/core/mojom/shared.mojom.h"
+#include "components/commerce/core/proto/price_tracking.pb.h"
 #include "components/payments/core/currency_formatter.h"
 #include "components/power_bookmarks/core/power_bookmark_utils.h"
+#include "components/power_bookmarks/core/proto/power_bookmark_meta.pb.h"
 #include "components/url_formatter/elide_url.h"
 #include "url/gurl.h"
 

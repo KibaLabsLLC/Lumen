@@ -11,6 +11,9 @@
 #include "base/time/time.h"
 #include "gpu/command_buffer/service/graphite_image_provider.h"
 #include "gpu/command_buffer/service/graphite_shared_context.h"
+#include "skia/buildflags.h"
+#include "third_party/skia/include/gpu/graphite/Context.h"
+#include "third_party/skia/include/gpu/graphite/Recorder.h"
 
 #if BUILDFLAG(SKIA_USE_DAWN)
 #include "gpu/command_buffer/service/dawn_context_provider.h"

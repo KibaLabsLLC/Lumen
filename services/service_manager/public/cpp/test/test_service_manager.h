@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/service_manager/public/cpp/identity.h"
 #include "services/service_manager/public/cpp/manifest.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace service_manager {
 

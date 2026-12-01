@@ -16,6 +16,9 @@
 #include "base/sync_socket.h"
 #include "base/timer/timer.h"
 #include "base/unguessable_token.h"
+#include "media/mojo/mojom/audio_data_pipe.mojom.h"
+#include "media/mojo/mojom/audio_logging.mojom.h"
+#include "media/mojo/mojom/audio_output_stream.mojom.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -27,6 +30,7 @@
 #include "services/audio/loopback_coordinator.h"
 #include "services/audio/output_controller.h"
 #include "services/audio/sync_reader.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace base {
 class UnguessableToken;

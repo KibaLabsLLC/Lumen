@@ -4,6 +4,7 @@
 
 #include "components/password_manager/core/browser/first_cct_page_load_passwords_ukm_recorder.h"
 
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 
 namespace password_manager {

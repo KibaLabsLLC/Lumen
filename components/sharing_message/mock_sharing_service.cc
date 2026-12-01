@@ -4,11 +4,13 @@
 
 #include "components/sharing_message/mock_sharing_service.h"
 
+#include "components/sharing_message/sharing_channel_sender.h"
 #include "components/sharing_message/sharing_device_source.h"
 #include "components/sharing_message/sharing_fcm_handler.h"
 #include "components/sharing_message/sharing_handler_registry.h"
 #include "components/sharing_message/sharing_message_sender.h"
 #include "components/sharing_message/sharing_sync_preference.h"
+#include "components/sync/protocol/device_info_specifics.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 class FakeSharingDeviceRegistration : public SharingDeviceRegistration {

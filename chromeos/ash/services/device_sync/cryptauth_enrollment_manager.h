@@ -11,6 +11,7 @@
 
 #include "base/observer_list.h"
 #include "base/time/time.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
 
 namespace ash {
 

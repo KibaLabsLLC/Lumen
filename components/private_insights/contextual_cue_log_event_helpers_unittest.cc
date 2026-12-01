@@ -8,6 +8,9 @@
 
 #include "base/test/values_test_util.h"
 #include "components/metrics/version_utils.h"
+#include "components/optimization_guide/proto/features/contextual_cueing.pb.h"
+#include "components/private_insights/events/coarse_system_profile.pb.h"
+#include "components/private_insights/events/contextual_cue_log_event.pb.h"
 #include "components/version_info/version_info.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

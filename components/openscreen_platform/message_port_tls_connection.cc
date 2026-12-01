@@ -6,6 +6,8 @@
 
 #include <string_view>
 
+#include "third_party/openscreen/src/platform/api/task_runner.h"
+#include "third_party/openscreen/src/platform/base/error.h"
 
 namespace openscreen_platform {
 

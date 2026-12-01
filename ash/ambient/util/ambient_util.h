@@ -11,6 +11,8 @@
 #include "ash/ash_export.h"
 #include "ash/login/ui/lock_screen.h"
 #include "ash/public/cpp/ambient/ambient_backend_controller.h"
+#include "ash/public/cpp/ambient/proto/photo_cache_entry.pb.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/shadow_value.h"

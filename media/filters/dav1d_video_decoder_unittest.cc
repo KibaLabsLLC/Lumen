@@ -23,6 +23,7 @@
 #include "media/base/test_helpers.h"
 #include "media/base/video_frame.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkData.h"
 #include "ui/gfx/switches.h"
 
 using ::testing::_;

@@ -28,6 +28,10 @@
 #include "net/test/test_data_directory.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/stack.h"
+#include "third_party/boringssl/src/include/openssl/x509.h"
 
 namespace chromeos {
 namespace {

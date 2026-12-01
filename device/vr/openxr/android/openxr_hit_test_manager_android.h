@@ -8,6 +8,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "device/vr/openxr/openxr_hit_test_manager.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

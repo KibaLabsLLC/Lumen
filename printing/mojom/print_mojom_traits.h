@@ -5,6 +5,7 @@
 #ifndef PRINTING_MOJOM_PRINT_MOJOM_TRAITS_H_
 #define PRINTING_MOJOM_PRINT_MOJOM_TRAITS_H_
 
+#include "printing/mojom/print.mojom.h"
 #include "printing/page_range.h"
 
 namespace mojo {

@@ -7,6 +7,8 @@
 #include "base/check_deref.h"
 #include "base/containers/to_vector.h"
 #include "components/autofill/core/browser/metrics/prediction_quality_metrics.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
+#include "services/metrics/public/cpp/ukm_decode.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

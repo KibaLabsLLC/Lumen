@@ -43,6 +43,9 @@
 #include "components/optimization_guide/core/model_execution/remote_model_executor.h"
 #include "components/optimization_guide/core/model_quality/model_quality_log_entry.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/features/amount_extraction.pb.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace autofill::payments {
 

@@ -17,6 +17,7 @@
 #include "base/i18n/language_tag.h"
 #include "base/values.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
 
 namespace base {
 class FilePath;

@@ -11,6 +11,7 @@
 #include <string>
 
 #include "media/base/video_types.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/media_gpu_export.h"
 
 namespace media {

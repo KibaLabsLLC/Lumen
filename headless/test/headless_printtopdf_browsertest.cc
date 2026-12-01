@@ -25,6 +25,7 @@
 #include "headless/test/headless_devtooled_browsertest.h"
 #include "headless/test/headless_pdf_browsertest.h"
 #include "pdf/pdf.h"
+#include "printing/buildflags/buildflags.h"
 #include "printing/pdf_render_settings.h"
 #include "printing/units.h"
 #include "testing/gmock/include/gmock/gmock.h"

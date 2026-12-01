@@ -11,6 +11,7 @@
 #include "components/autofill/core/browser/logging/log_manager.h"
 #include "components/password_manager/core/browser/browser_save_password_progress_logger.h"
 #include "components/password_manager/core/browser/password_reuse_manager.h"
+#include "components/safe_browsing/buildflags.h"
 #include "components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h"
 #include "ui/events/keycodes/keyboard_codes_posix.h"
 

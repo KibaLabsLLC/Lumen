@@ -16,6 +16,7 @@
 #include "base/test/task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/platform/api/connection.h"
 
 using ::testing::_;
 using ::testing::Mock;

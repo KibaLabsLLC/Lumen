@@ -8,6 +8,9 @@
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
 #include "crypto/openssl_util.h"
+#include "third_party/boringssl/src/include/openssl/aes.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 // Notes on using OpenSSL:
 // https://www.openssl.org/docs/man1.1.0/crypto/EVP_DecryptUpdate.html

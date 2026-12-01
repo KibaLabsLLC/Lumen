@@ -15,6 +15,10 @@
 #include "base/sequence_checker.h"
 #include "base/time/time.h"
 #include "remoting/host/win/input_extra_info.h"
+#include "remoting/proto/event.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/win/screen_capture_utils.h"
 
 namespace remoting {
 

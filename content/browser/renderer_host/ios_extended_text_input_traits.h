@@ -8,6 +8,7 @@
 #import <BrowserEngineKit/BrowserEngineKit.h>
 #import <UIKit/UIKit.h>
 
+#include "ui/base/ime/mojom/text_input_state.mojom-forward.h"
 
 @interface IOSExtendedTextInputTraits : NSObject <BEExtendedTextInputTraits>
 @property(nonatomic) UITextAutocapitalizationType autocapitalizationType;

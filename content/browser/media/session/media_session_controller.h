@@ -19,6 +19,7 @@
 #include "media/base/media_content_type.h"
 #include "media/base/picture_in_picture_events_info.h"
 #include "services/media_session/public/cpp/media_position.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace content {

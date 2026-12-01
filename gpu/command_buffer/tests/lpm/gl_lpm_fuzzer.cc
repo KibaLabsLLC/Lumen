@@ -26,6 +26,7 @@
 #include "gpu/command_buffer/client/gles2_lib.h"
 #include "gpu/command_buffer/tests/gl_manager.h"
 #include "gpu/command_buffer/tests/gl_test_utils.h"
+#include "gpu/command_buffer/tests/lpm/gl_lpm_fuzzer.pb.h"
 #include "gpu/command_buffer/tests/lpm/gl_lpm_shader_to_string.h"
 #include "gpu/config/gpu_test_config.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"

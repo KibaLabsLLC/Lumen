@@ -7,6 +7,8 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/gfx_skia_export.h"
 
 namespace gfx {

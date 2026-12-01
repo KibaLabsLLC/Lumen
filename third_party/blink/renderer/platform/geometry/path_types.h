@@ -6,6 +6,8 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_GEOMETRY_PATH_TYPES_H_
 
 #include "base/notreached.h"
+#include "third_party/skia/include/core/SkPaint.h"
+#include "third_party/skia/include/core/SkPathTypes.h"
 
 namespace blink {
 

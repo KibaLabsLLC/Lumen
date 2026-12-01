@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/run_loop.h"
 #include "base/test/task_environment.h"
+#include "components/services/patch/public/mojom/file_patcher.mojom.h"
 #include "components/update_client/update_client_errors.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"

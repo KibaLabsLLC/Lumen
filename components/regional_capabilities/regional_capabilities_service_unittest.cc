@@ -32,6 +32,7 @@
 #include "regional_capabilities_metrics.h"
 #include "regional_capabilities_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/search_engines_data/resources/definitions/prepopulated_engines.h"
 #include "ui/base/device_form_factor.h"
 
 namespace regional_capabilities {

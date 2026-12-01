@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <string>
 
+#include "RawPtrHelpers.h"
+#include "Util.h"
 #include "project.h"
 
 class DawnProject : public Project {

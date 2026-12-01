@@ -5,6 +5,7 @@
 #ifndef MEDIA_CAST_COMMON_RTP_TIME_H_
 #define MEDIA_CAST_COMMON_RTP_TIME_H_
 
+#include "third_party/openscreen/src/cast/streaming/rtp_time.h"
 
 namespace media::cast {
 

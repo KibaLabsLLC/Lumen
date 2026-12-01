@@ -14,6 +14,7 @@
 #include "media/base/media_switches.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/media_session/public/cpp/features.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 
 namespace content {
 

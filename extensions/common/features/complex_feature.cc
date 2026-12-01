@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "extensions/common/features/manifest_feature.h"
 #include "extensions/common/features/permission_feature.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 
 namespace extensions {
 

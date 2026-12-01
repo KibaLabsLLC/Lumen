@@ -6,7 +6,9 @@
 
 #include "base/memory/raw_ptr_exclusion.h"
 #include "services/network/public/cpp/integrity_policy.h"
+#include "services/network/public/mojom/integrity_policy.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/frame/policy_container.mojom-blink.h"
 #include "third_party/blink/renderer/core/frame/policy_container.h"
 #include "third_party/blink/renderer/core/testing/mock_policy_container_host.h"
 #include "third_party/blink/renderer/core/testing/null_execution_context.h"

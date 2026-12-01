@@ -8,6 +8,7 @@
 
 #include "base/files/file_path.h"
 #include "content/browser/plugin_list.h"
+#include "content/common/renderer.mojom.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/plugin_service_filter.h"
 #include "content/public/browser/render_process_host.h"

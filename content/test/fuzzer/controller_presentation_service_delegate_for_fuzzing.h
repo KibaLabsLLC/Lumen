@@ -13,7 +13,9 @@
 #include "content/public/browser/global_routing_id.h"
 #include "content/public/browser/presentation_screen_availability_listener.h"
 #include "content/public/browser/presentation_service_delegate.h"
+#include "content/test/fuzzer/controller_presentation_service_delegate_for_fuzzing.pb.h"
 #include "media/base/flinging_controller.h"
+#include "third_party/blink/public/mojom/presentation/presentation.mojom.h"
 
 // Fake for the `ControllerPresentationServiceDelegate` interface
 //

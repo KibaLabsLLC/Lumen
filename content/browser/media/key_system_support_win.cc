@@ -10,6 +10,8 @@
 #include "media/base/cdm_capability.h"
 #include "media/base/key_system_capability.h"
 #include "media/cdm/win/media_foundation_cdm.h"
+#include "media/mojo/mojom/key_system_support.mojom.h"
+#include "media/mojo/mojom/media_foundation_service.mojom.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "url/gurl.h"
 

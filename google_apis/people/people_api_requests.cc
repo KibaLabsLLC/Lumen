@@ -22,6 +22,7 @@
 #include "google_apis/gaia/gaia_urls.h"
 #include "google_apis/people/people_api_request_types.h"
 #include "google_apis/people/people_api_response_types.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace google_apis::people {

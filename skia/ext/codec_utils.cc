@@ -6,6 +6,11 @@
 
 #include "base/base64.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/skia/include/codec/SkCodec.h"
+#include "third_party/skia/include/codec/SkPngRustDecoder.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/encode/SkPngRustEncoder.h"
+#include "third_party/skia/include/private/SkGainmapInfo.h"
 
 namespace skia {
 

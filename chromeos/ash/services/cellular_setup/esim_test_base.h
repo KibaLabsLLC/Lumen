@@ -7,6 +7,7 @@
 
 #include "base/test/task_environment.h"
 #include "chromeos/ash/services/cellular_setup/public/cpp/esim_manager_test_observer.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

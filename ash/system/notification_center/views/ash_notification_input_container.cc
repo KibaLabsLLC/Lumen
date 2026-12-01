@@ -4,9 +4,12 @@
 
 #include "ash/system/notification_center/views/ash_notification_input_container.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/typography.h"
 #include "ash/system/notification_center/message_center_constants.h"
+#include "components/vector_icons/vector_icons.h"
 #include "ui/base/ui_base_features.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/rrect_f.h"

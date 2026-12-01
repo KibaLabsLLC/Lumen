@@ -7,6 +7,7 @@
 // This file is used to verify that the C++ bindings can be `#include`d
 // without manually depending on `//build/rust/crubit`. See also
 // https://crbug.com/546044516
+#include "build/rust/tests/test_cpp_api_from_rust/rust_lib.h"
 
 namespace target_depending_only_on_bindings {
 

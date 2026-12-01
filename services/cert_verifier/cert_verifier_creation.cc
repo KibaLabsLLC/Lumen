@@ -17,6 +17,9 @@
 #include "net/cert/key_pinning_state.h"
 #include "net/cert/multi_threaded_cert_verifier.h"
 #include "net/cert/x509_util.h"
+#include "net/net_buildflags.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
+#include "services/network/public/mojom/cert_verifier_service_updater.mojom.h"
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
 #include "net/cert/multi_log_ct_verifier.h"

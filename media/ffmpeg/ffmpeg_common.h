@@ -26,6 +26,7 @@
 #include "media/base/video_codecs.h"
 #include "media/base/video_types.h"
 #include "media/ffmpeg/ffmpeg_deleters.h"
+#include "third_party/ffmpeg/ffmpeg_features.h"
 
 // Include FFmpeg header files.
 extern "C" {

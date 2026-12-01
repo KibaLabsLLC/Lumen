@@ -7,6 +7,7 @@
 #import <GameController/GameController.h>
 
 #include "base/memory/singleton.h"
+#include "build/blink_buildflags.h"
 
 #if !BUILDFLAG(USE_BLINK)
 #error File can only be included when USE_BLINK is true

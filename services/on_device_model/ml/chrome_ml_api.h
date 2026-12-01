@@ -12,6 +12,8 @@
 #include <vector>
 
 #include "services/on_device_model/ml/chrome_ml_types.h"
+#include "third_party/dawn/include/dawn/dawn_proc_table.h"
+#include "third_party/dawn/include/dawn/webgpu.h"
 
 // This header defines the public interface to the ChromeML shared library. The
 // interface is exposed via a C API to encapsulate the C++ types used in its

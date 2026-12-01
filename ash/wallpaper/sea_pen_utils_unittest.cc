@@ -6,6 +6,7 @@
 
 #include "ash/test/ash_test_base.h"
 #include "ash/wallpaper/wallpaper_utils/sea_pen_metadata_utils.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/display/test/display_manager_test_api.h"
 #include "ui/gfx/geometry/size.h"

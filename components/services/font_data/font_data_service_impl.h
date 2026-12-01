@@ -19,8 +19,11 @@
 #include "base/sequence_checker.h"
 #include "base/strings/string_util.h"
 #include "components/services/font_data/local_font_matcher.h"
+#include "components/services/font_data/public/mojom/font_data_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace font_data_service {
 

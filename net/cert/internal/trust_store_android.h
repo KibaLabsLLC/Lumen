@@ -14,6 +14,8 @@
 #include "net/base/net_export.h"
 #include "net/cert/cert_database.h"
 #include "net/cert/internal/platform_trust_store.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
 
 namespace net {
 

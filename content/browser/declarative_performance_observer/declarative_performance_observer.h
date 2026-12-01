@@ -20,6 +20,8 @@
 #include "content/public/browser/visibility.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/base/network_anonymization_key.h"
+#include "services/network/public/mojom/declarative_performance_observer.mojom.h"
+#include "third_party/blink/public/mojom/timing/declarative_performance_observer.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

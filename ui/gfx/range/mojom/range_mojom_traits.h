@@ -5,6 +5,7 @@
 #ifndef UI_GFX_RANGE_MOJOM_RANGE_MOJOM_TRAITS_H_
 #define UI_GFX_RANGE_MOJOM_RANGE_MOJOM_TRAITS_H_
 
+#include "ui/gfx/range/mojom/range.mojom-shared.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/range/range_f.h"
 

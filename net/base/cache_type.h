@@ -5,6 +5,7 @@
 #ifndef NET_BASE_CACHE_TYPE_H_
 #define NET_BASE_CACHE_TYPE_H_
 
+#include "net/disk_cache/buildflags.h"
 
 namespace net {
 

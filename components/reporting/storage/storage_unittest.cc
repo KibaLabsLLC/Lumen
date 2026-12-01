@@ -12,6 +12,7 @@
 #include <utility>
 
 #include "base/compiler_specific.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/span_writer.h"
 #include "base/files/scoped_temp_dir.h"
@@ -34,6 +35,8 @@
 #include "components/reporting/encryption/encryption_module_interface.h"
 #include "components/reporting/encryption/test_encryption_module.h"
 #include "components/reporting/encryption/testing_primitives.h"
+#include "components/reporting/proto/synced/record.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/resources/resource_manager.h"
 #include "components/reporting/storage/storage_configuration.h"
 #include "components/reporting/storage/storage_uploader_interface.h"

@@ -14,6 +14,7 @@
 #include "skia/ext/event_tracer_impl.h"
 #include "skia/ext/font_utils.h"
 #include "skia/ext/skia_memory_dump_provider.h"
+#include "third_party/skia/include/core/SkGraphics.h"
 
 namespace content {
 namespace {

@@ -10,6 +10,7 @@
 #include "base/files/platform_file.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/memory/unsafe_shared_memory_region.h"
+#include "components/persistent_cache/mojom/persistent_cache.mojom.h"
 #include "components/persistent_cache/pending_backend.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -15,6 +15,8 @@
 #include "base/memory/ref_counted.h"
 #include "base/strings/string_view_util.h"
 #include "net/base/io_buffer.h"
+#include "net/third_party/quiche/src/quiche/http2/core/spdy_protocol.h"
+#include "net/third_party/quiche/src/quiche/http2/test_tools/spdy_test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace net {

@@ -15,6 +15,7 @@
 #include "media/gpu/media_gpu_export.h"
 #include "media/gpu/windows/d3d_com_defs.h"
 #include "media/gpu/windows/d3d_video_decoder_backend.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

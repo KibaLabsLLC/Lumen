@@ -8,6 +8,7 @@
 
 #include "base/check_op.h"
 #include "base/notreached.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

@@ -7,6 +7,7 @@
 
 #include "base/atomicops.h"
 #include "base/trace_event/trace_arguments.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace content {
 

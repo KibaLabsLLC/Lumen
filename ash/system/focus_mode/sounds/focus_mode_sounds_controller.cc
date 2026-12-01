@@ -34,6 +34,7 @@
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/media_session/public/cpp/media_session_service.h"
 #include "services/media_session/public/cpp/util.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "url/gurl.h"
 
 namespace ash {

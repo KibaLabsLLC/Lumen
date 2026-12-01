@@ -18,6 +18,7 @@
 #include "gpu/command_buffer/client/test_shared_image_interface.h"
 #include "media/base/video_decoder.h"
 #include "media/gpu/test/video_player/decoder_wrapper.h"
+#include "media/media_buildflags.h"
 #include "media/video/video_decode_accelerator.h"
 
 namespace media {

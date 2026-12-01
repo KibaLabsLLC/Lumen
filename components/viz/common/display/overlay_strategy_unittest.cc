@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "components/viz/common/buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

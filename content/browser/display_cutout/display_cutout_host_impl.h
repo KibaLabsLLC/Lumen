@@ -11,6 +11,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/render_frame_host_receiver_set.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "third_party/blink/public/mojom/page/display_cutout.mojom.h"
 #include "ui/gfx/geometry/insets.h"
 
 namespace content {

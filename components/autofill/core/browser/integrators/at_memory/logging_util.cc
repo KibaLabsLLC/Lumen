@@ -19,6 +19,7 @@
 #include "components/autofill/core/common/autofill_internals/log_message.h"
 #include "components/autofill/core/common/autofill_internals/logging_scope.h"
 #include "components/autofill/core/common/logging/log_buffer.h"
+#include "components/personal_context/proto/features/at_memory.pb.h"
 
 namespace autofill {
 

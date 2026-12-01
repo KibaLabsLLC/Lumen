@@ -15,6 +15,8 @@
 #include "base/values.h"
 #include "services/device/geolocation/wifi_data_provider.h"
 #include "services/device/public/cpp/geolocation/network_location_request_source.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace net {
 struct PartialNetworkTrafficAnnotationTag;

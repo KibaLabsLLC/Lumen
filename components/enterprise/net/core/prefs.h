@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ENTERPRISE_NET_CORE_PREFS_H_
 #define COMPONENTS_ENTERPRISE_NET_CORE_PREFS_H_
 
+#include "components/enterprise/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENTERPRISE_PROXY)
 

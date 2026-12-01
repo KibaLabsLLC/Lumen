@@ -24,6 +24,7 @@
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "services/device/public/cpp/test/scoped_pressure_manager_overrider.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
 #include "third_party/blink/public/common/features.h"
 #include "url/gurl.h"
 

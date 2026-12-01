@@ -20,6 +20,7 @@
 #include "extensions/browser/process_map.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_handlers/background_info.h"
+#include "extensions/common/mojom/view_type.mojom.h"
 
 namespace extensions {
 

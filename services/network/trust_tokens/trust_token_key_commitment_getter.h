@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_TRUST_TOKENS_TRUST_TOKEN_KEY_COMMITMENT_GETTER_H_
 
 #include "base/functional/callback.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 #include "url/origin.h"
 
 namespace network {

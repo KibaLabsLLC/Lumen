@@ -11,6 +11,8 @@
 #include "content/common/content_export.h"
 #include "net/base/network_anonymization_key.h"
 #include "services/network/public/cpp/connection_allowlist.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 class GURL;
 namespace net {

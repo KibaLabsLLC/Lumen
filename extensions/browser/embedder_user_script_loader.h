@@ -14,6 +14,7 @@
 #include "base/functional/callback.h"
 #include "extensions/browser/url_fetcher.h"
 #include "extensions/browser/user_script_loader.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 
 namespace content {
 class BrowserContext;

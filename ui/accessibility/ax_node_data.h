@@ -20,6 +20,7 @@
 #include "ui/accessibility/ax_attributes.h"
 #include "ui/accessibility/ax_base_export.h"
 #include "ui/accessibility/ax_bitset.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_node_id_forward.h"
 #include "ui/accessibility/ax_relative_bounds.h"
 #include "ui/accessibility/ax_states.h"

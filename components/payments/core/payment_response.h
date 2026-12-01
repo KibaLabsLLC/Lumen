@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "components/payments/mojom/payment_request_data.mojom.h"
 
 // C++ bindings for the PaymentRequest API PaymentResponse. Conforms to the
 // following spec:

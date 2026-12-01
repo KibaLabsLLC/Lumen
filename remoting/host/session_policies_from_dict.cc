@@ -9,6 +9,7 @@
 #include "base/logging.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "components/policy/policy_constants.h"
 #include "remoting/base/port_range.h"
 #include "remoting/base/session_policies.h"
 

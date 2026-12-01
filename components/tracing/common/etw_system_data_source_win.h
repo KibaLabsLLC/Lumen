@@ -14,6 +14,7 @@
 #include "base/thread_annotations.h"
 #include "base/win/event_trace_controller.h"
 #include "components/tracing/tracing_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/data_source.h"
 
 namespace perfetto {
 class TraceWriterBase;

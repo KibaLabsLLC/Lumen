@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/blink/public/mojom/window_features/window_features.mojom-forward.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 class GURL;
 

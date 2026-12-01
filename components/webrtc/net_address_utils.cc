@@ -15,6 +15,8 @@
 #include "base/values.h"
 #include "net/base/ip_address.h"
 #include "net/base/ip_endpoint.h"
+#include "third_party/webrtc/rtc_base/byte_order.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 
 namespace webrtc {
 

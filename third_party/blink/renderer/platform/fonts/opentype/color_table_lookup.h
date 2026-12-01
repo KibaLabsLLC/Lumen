@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_FONTS_OPENTYPE_COLOR_TABLE_LOOKUP_H_
 
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 

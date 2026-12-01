@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/types/pass_key.h"
+#include "components/autofill/content/common/mojom/autofill_driver.mojom.h"
 #include "components/password_manager/core/browser/password_generation_frame_helper.h"
 #include "components/password_manager/core/browser/password_manager.h"
 #include "content/public/browser/web_contents_observer.h"

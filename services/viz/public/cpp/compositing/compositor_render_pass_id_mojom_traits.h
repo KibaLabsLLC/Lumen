@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_COMPOSITOR_RENDER_PASS_ID_MOJOM_TRAITS_H_
 
 #include "components/viz/common/quads/compositor_render_pass.h"
+#include "services/viz/public/mojom/compositing/compositor_render_pass_id.mojom-shared.h"
 
 namespace mojo {
 

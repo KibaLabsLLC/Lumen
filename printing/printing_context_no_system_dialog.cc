@@ -12,6 +12,7 @@
 
 #include "base/logging.h"
 #include "base/values.h"
+#include "printing/buildflags/buildflags.h"
 #include "printing/metafile.h"
 #include "printing/print_job_constants.h"
 #include "printing/units.h"

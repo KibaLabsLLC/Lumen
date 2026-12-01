@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/accessibility/testing/internals_accessibility.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_accessibility_properties.h"
 #include "third_party/blink/renderer/core/dom/element.h"
 #include "third_party/blink/renderer/core/testing/internals.h"
 #include "third_party/blink/renderer/modules/accessibility/ax_object.h"

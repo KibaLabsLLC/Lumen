@@ -5,6 +5,7 @@
 #include "ash/webui/personalization_app/test/fake_personalization_app_user_provider.h"
 
 #include "ash/public/cpp/personalization_app/user_display_info.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-forward.h"
 #include "content/public/browser/web_ui.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 

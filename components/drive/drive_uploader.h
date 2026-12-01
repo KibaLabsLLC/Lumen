@@ -21,6 +21,7 @@
 #include "google_apis/common/api_error_codes.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 class GURL;
 

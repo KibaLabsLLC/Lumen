@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "media/mojo/mojom/mediadrm_support.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"

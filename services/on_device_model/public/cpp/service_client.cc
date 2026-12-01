@@ -11,6 +11,7 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom-shared.h"
 
 namespace on_device_model {
 

@@ -10,7 +10,9 @@
 #include "media/base/audio_latency.h"
 #include "media/base/audio_parameters.h"
 #include "media/base/audio_point.h"
+#include "media/mojo/mojom/audio_parameters.mojom-shared.h"
 #include "media/mojo/mojom/channel_layout_mojom_traits.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
 #include "media/mojo/mojom/media_types_enum_mojom_traits.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 

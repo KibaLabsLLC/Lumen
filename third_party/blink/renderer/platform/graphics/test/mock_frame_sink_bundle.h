@@ -10,10 +10,12 @@
 #include "base/memory/read_only_shared_memory_region.h"
 #include "build/build_config.h"
 #include "components/viz/common/quads/compositor_frame.h"
+#include "gpu/ipc/common/mailbox.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/public/mojom/compositing/frame_sink_bundle.mojom-blink.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace blink {

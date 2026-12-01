@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "chromeos/components/mahi/ax_tree_extractor.h"
+#include "chromeos/components/mahi/public/mojom/content_extraction.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"

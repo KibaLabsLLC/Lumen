@@ -4,6 +4,7 @@
 
 #include "ash/accelerators/shortcut_input_handler.h"
 
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/test/ash_test_base.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/accelerators/ash/quick_insert_event_property.h"

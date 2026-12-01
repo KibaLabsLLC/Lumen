@@ -18,6 +18,7 @@
 #include <set>
 #include <string>
 
+#include "llvm/Support/MemoryBuffer.h"
 
 #include "EditTracker.h"
 

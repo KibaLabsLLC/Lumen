@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_EXPERIENCES_ARC_MESSAGE_CENTER_ARC_NOTIFICATION_ITEM_H_
 
 #include "base/observer_list_types.h"
+#include "chromeos/ash/experiences/arc/mojom/notifications.mojom.h"
 #include "ui/gfx/image/image_skia.h"
 
 namespace ash {

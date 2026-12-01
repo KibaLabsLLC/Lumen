@@ -23,6 +23,9 @@
 #include "base/time/time.h"
 #include "base/types/strong_alias.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/chunked_data_pipe_getter.mojom-forward.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom-forward.h"
+#include "services/network/public/mojom/url_request.mojom-shared.h"
 
 namespace network {
 

@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/deserialization_error.h"
 #include "mojo/public/cpp/bindings/optional_as_pointer.h"
 #include "services/viz/public/cpp/compositing/offset_tag_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/shared_quad_state.mojom-shared.h"
 #include "skia/public/mojom/blend_mode_mojom_traits.h"
 #include "ui/gfx/geometry/mask_filter_info.h"
 #include "ui/gfx/mojom/mask_filter_info_mojom_traits.h"

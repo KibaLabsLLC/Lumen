@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ash/ambient/ambient_constants.h"
+#include "ash/public/cpp/ambient/proto/photo_cache_entry.pb.h"
 #include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
 #include "base/barrier_closure.h"

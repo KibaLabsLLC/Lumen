@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 
+#include "ash/webui/firmware_update_ui/mojom/firmware_update.mojom.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/fwupd/firmware_update_manager.h"
 

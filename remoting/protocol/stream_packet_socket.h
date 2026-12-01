@@ -12,6 +12,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
+#include "third_party/webrtc/api/packet_socket_factory.h"
+#include "third_party/webrtc/rtc_base/async_packet_socket.h"
 
 namespace net {
 

@@ -11,6 +11,7 @@
 #include "ash/public/cpp/system/anchored_nudge_manager.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/camera/autozoom_controller_impl.h"
 #include "base/json/values_util.h"
 #include "components/prefs/pref_registry_simple.h"

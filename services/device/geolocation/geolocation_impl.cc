@@ -13,6 +13,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "components/content_settings/core/common/features.h"
 #include "services/device/geolocation/geolocation_context.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

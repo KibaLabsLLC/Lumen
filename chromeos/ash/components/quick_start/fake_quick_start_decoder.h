@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/containers/queue.h"
+#include "chromeos/ash/services/nearby/public/mojom/quick_start_decoder.mojom.h"
+#include "chromeos/ash/services/nearby/public/mojom/quick_start_decoder_types.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 
 namespace ash::quick_start {

@@ -17,6 +17,7 @@
 #include "components/search_engines/template_url_service.h"
 #include "components/search_engines/ui_utils.h"
 #include "components/search_engines/util.h"
+#include "third_party/search_engines_data/resources/definitions/prepopulated_engines.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"

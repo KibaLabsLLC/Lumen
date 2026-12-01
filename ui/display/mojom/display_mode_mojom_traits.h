@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 
+#include "ui/display/mojom/display_mode.mojom.h"
 #include "ui/display/types/display_mode.h"
 #include "ui/gfx/geometry/size.h"
 

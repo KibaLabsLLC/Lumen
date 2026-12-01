@@ -15,6 +15,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/sequence_checker.h"
 #include "components/optimization_guide/core/delivery/prediction_model_fetcher.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "url/gurl.h"
 
 namespace network {

@@ -20,6 +20,7 @@
 #include "ui/events/event.h"
 #include "ui/gfx/render_text.h"
 #include "ui/gfx/render_text_test_api.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield_test_api.h"
 #include "ui/views/controls/textfield/textfield_unittest.h"
 #include "ui/views/style/platform_style.h"

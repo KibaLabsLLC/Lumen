@@ -6,6 +6,8 @@
 #define SKIA_PUBLIC_MOJOM_TILE_MODE_MOJOM_TRAITS_H_
 
 #include "base/notreached.h"
+#include "skia/public/mojom/tile_mode.mojom-shared.h"
+#include "third_party/skia/include/core/SkTileMode.h"
 
 namespace mojo {
 

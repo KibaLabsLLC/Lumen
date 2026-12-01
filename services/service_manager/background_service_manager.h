@@ -11,6 +11,8 @@
 #include "base/threading/thread.h"
 #include "build/build_config.h"
 #include "services/service_manager/public/cpp/manifest.h"
+#include "services/service_manager/public/mojom/connector.mojom.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace base {
 class WaitableEvent;

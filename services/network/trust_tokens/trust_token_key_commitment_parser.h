@@ -8,6 +8,7 @@
 #include <memory>
 #include <string_view>
 
+#include "services/network/public/mojom/trust_tokens.mojom-forward.h"
 #include "services/network/trust_tokens/suitable_trust_token_origin.h"
 #include "services/network/trust_tokens/trust_token_key_commitment_controller.h"
 

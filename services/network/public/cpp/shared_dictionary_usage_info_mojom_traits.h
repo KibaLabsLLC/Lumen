@@ -9,6 +9,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/extras/shared_dictionary/shared_dictionary_usage_info.h"
+#include "services/network/public/mojom/shared_dictionary_usage_info.mojom-shared.h"
 
 namespace mojo {
 

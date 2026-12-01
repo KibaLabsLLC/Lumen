@@ -36,6 +36,9 @@
 #include <string>
 #include <vector>
 
+#include "RawPtrHelpers.h"
+#include "RawPtrManualPathsToIgnore.h"
+#include "SeparateRepositoryPaths.h"
 
 using namespace clang::ast_matchers;
 

@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "remoting/protocol/audio_stream.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
 
 namespace base {
 class SingleThreadTaskRunner;

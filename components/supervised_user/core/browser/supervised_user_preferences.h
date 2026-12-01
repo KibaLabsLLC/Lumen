@@ -8,6 +8,7 @@
 #include "base/containers/flat_map.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 
 // Functions in this module should take a preferences service as an argument and
 // perform operations on it that manipulate the preferences related to the

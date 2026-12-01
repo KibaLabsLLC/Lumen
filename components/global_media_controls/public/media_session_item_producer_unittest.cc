@@ -22,6 +22,8 @@
 #include "services/media_session/public/cpp/test/mock_audio_focus_manager.h"
 #include "services/media_session/public/cpp/test/mock_media_controller_manager.h"
 #include "services/media_session/public/cpp/test/test_media_controller.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

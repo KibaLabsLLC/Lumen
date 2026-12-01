@@ -9,6 +9,7 @@
 #include <set>
 #include <string>
 
+#include "components/optimization_guide/content/mojom/page_text_service.mojom.h"
 #include "content/public/browser/global_routing_id.h"
 
 namespace optimization_guide {

@@ -6,6 +6,7 @@
 #define CHROMEOS_COMPONENTS_CDM_FACTORY_DAEMON_MOJOM_CDM_KEY_INFORMATION_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "chromeos/components/cdm_factory_daemon/mojom/content_decryption_module.mojom.h"
 #include "media/base/cdm_key_information.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"

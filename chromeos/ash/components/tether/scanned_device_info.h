@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_TETHER_SCANNED_DEVICE_INFO_H_
 
 #include "base/types/expected.h"
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 
 namespace ash::tether {
 

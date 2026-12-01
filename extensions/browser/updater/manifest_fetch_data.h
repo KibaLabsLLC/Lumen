@@ -15,6 +15,7 @@
 #include "extensions/browser/updater/extension_downloader_types.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace extensions {

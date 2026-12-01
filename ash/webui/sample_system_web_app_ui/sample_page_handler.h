@@ -7,12 +7,14 @@
 
 #include <memory>
 
+#include "ash/webui/sample_system_web_app_ui/mojom/sample_system_web_app_ui.mojom.h"
 #include "base/memory/weak_ptr.h"
 #include "base/one_shot_event.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "mojo/public/mojom/base/string16.mojom.h"
 
 namespace ash {
 

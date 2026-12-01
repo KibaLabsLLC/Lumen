@@ -20,6 +20,7 @@
 #include "components/omnibox/common/omnibox_features.h"
 #include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 using CacheEntry = ZeroSuggestCacheService::CacheEntry;
 

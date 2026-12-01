@@ -8,6 +8,7 @@
 
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "media/mojo/buildflags.h"
 #include "media/mojo/services/gpu_mojo_media_client.h"
 #include "media/mojo/services/media_service.h"
 #include "media/mojo/services/test_mojo_media_client.h"

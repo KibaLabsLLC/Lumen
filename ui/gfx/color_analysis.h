@@ -13,6 +13,7 @@
 #include "base/component_export.h"
 #include "base/containers/span.h"
 #include "base/functional/callback_forward.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class SkBitmap;
 

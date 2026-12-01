@@ -5,6 +5,7 @@
 #include "components/services/storage/dom_storage/leveldb_status_helper.h"
 
 #include "components/services/storage/dom_storage/db_status.h"
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace storage {
 

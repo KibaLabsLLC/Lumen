@@ -6,6 +6,7 @@
 
 #include <iostream>
 
+#include "third_party/zstd/src/lib/zstd.h"
 
 ZstCompressor::ZstCompressor(std::ostream& output_stream, int compression_level)
     : output_stream_(output_stream) {

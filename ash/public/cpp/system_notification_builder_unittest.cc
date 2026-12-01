@@ -5,6 +5,7 @@
 #include "ash/public/cpp/system_notification_builder.h"
 
 #include "base/functional/callback_helpers.h"
+#include "components/vector_icons/vector_icons.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/gfx/vector_icon_types.h"

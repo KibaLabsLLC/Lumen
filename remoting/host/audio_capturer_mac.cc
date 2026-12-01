@@ -20,6 +20,7 @@
 #include "remoting/base/logging.h"
 #include "remoting/host/host_setting_keys.h"
 #include "remoting/host/mac/permission_utils.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

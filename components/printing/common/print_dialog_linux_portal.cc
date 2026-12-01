@@ -33,6 +33,7 @@
 #include "components/dbus/utils/write_value.h"
 #include "components/dbus/xdg/portal.h"
 #include "components/dbus/xdg/request.h"
+#include "components/strings/grit/components_strings.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"

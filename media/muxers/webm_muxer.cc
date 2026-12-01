@@ -33,6 +33,7 @@
 #include "media/base/video_frame.h"
 #include "media/formats/common/opus_constants.h"
 #include "media/muxers/muxer.h"
+#include "third_party/libwebm/source/mkvmuxer.hpp"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/size.h"
 

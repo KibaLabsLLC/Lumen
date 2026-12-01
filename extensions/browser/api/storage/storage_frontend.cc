@@ -32,8 +32,10 @@
 #include "extensions/browser/event_router.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/extension_system.h"
+#include "extensions/common/api/storage.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "third_party/leveldatabase/env_chromium.h"
 
 using content::BrowserContext;

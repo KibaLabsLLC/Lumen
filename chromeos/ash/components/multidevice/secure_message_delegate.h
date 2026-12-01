@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/functional/callback_forward.h"
+#include "third_party/securemessage/proto/securemessage.pb.h"
 
 namespace ash::multidevice {
 

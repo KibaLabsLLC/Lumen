@@ -8,6 +8,8 @@
 #include "ash/webui/camera_app_ui/document_scanner_service_client.h"
 #include "base/memory/singleton.h"
 #include "base/sequence_checker.h"
+#include "chromeos/ash/components/mojo_service_manager/mojom/mojo_service_manager.mojom.h"
+#include "media/capture/video/chromeos/mojom/document_scanner.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 

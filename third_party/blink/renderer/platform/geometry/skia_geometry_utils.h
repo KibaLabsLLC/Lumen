@@ -7,6 +7,7 @@
 
 #include <concepts>
 
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/gfx/geometry/clamp_float_geometry.h"
 #include "ui/gfx/geometry/point_f.h"
 

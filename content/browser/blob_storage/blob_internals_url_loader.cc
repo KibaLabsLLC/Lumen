@@ -10,6 +10,7 @@
 #include "content/browser/blob_storage/chrome_blob_storage_context.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "storage/browser/blob/view_blob_internals_job.h"
 
 namespace content {

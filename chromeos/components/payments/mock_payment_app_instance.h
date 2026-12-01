@@ -5,6 +5,8 @@
 #ifndef CHROMEOS_COMPONENTS_PAYMENTS_MOCK_PAYMENT_APP_INSTANCE_H_
 #define CHROMEOS_COMPONENTS_PAYMENTS_MOCK_PAYMENT_APP_INSTANCE_H_
 
+#include "chromeos/components/payments/mojom/payment_app.mojom.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

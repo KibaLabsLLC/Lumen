@@ -12,6 +12,7 @@
 #include "net/base/io_buffer.h"
 #include "net/base/ip_endpoint.h"
 #include "net/socket/udp_socket.h"
+#include "third_party/openscreen/src/platform/api/udp_socket.h"
 
 namespace net {
 class IPEndPoint;

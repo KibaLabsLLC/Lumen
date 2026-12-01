@@ -6,6 +6,7 @@
 
 #include <stdint.h>
 
+#include "components/grit/components_resources.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace about_ui {

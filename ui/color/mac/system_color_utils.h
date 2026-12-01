@@ -6,6 +6,7 @@
 #define UI_COLOR_MAC_SYSTEM_COLOR_UTILS_H_
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ui {
 

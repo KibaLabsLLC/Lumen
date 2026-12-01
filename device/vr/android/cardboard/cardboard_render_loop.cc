@@ -15,6 +15,8 @@
 #include "components/viz/common/gpu/context_provider.h"
 #include "device/vr/android/cardboard/cardboard_image_transport.h"
 #include "device/vr/android/cardboard/cardboard_sdk.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
+#include "device/vr/public/mojom/vr_service.mojom-shared.h"
 #include "device/vr/util/transform_utils.h"
 #include "gpu/command_buffer/client/client_shared_image.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"

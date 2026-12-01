@@ -12,6 +12,7 @@
 #include "base/android/jni_array.h"
 #include "base/android/scoped_java_ref.h"
 #include "ui/base/ime/ime_text_span.h"
+#include "ui/base/ime/mojom/text_input_state.mojom.h"
 
 namespace content {
 

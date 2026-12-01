@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "base/notreached.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/gl/gl_bindings.h"
 
 namespace viz {

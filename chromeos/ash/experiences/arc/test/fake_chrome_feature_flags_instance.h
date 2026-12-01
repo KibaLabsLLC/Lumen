@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_TEST_FAKE_CHROME_FEATURE_FLAGS_INSTANCE_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_TEST_FAKE_CHROME_FEATURE_FLAGS_INSTANCE_H_
 
+#include "chromeos/ash/experiences/arc/mojom/chrome_feature_flags.mojom.h"
 
 namespace arc {
 

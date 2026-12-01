@@ -7,6 +7,7 @@
 #include "base/check_op.h"
 #include "base/observer_list.h"
 #include "extensions/browser/install/sandboxed_unpacker_failure_reason.h"
+#include "extensions/buildflags/buildflags.h"
 #include "net/base/net_errors.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));

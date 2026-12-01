@@ -20,6 +20,7 @@
 #include "components/permissions/android/permissions_android_feature_map.h"
 #endif
 #include "components/permissions/permission_util.h"
+#include "third_party/blink/public/public_buildflags.h"
 #include "url/gurl.h"
 
 namespace permissions {

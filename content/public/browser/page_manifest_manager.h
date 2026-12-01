@@ -11,6 +11,7 @@
 #include "base/callback_list.h"
 #include "base/types/expected.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/manifest/manifest_manager.mojom-forward.h"
 
 class GURL;
 

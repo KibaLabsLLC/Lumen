@@ -9,12 +9,14 @@
 #include "base/logging.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_view_util.h"
+#include "third_party/boringssl/src/pki/input.h"
 
 #if defined(PLATFORM_USES_CHROMIUM_EV_METADATA)
 #include "base/containers/span.h"
 #include "base/memory/ptr_util.h"
 #include "crypto/openssl_util.h"
 #include "net/cert/internal/chrome_root_store_data.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
 #endif
 
 namespace net {

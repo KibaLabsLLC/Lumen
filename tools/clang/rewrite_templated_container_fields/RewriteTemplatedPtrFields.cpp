@@ -40,6 +40,10 @@
 #include <string_view>
 #include <vector>
 
+#include "RawPtrHelpers.h"
+#include "RawPtrManualPathsToIgnore.h"
+#include "SeparateRepositoryPaths.h"
+#include "llvm/Support/MemoryBuffer.h"
 
 using namespace clang::ast_matchers;
 

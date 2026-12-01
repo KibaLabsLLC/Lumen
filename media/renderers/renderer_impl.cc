@@ -30,6 +30,7 @@
 #include "media/base/video_decoder_config.h"
 #include "media/base/video_renderer.h"
 #include "media/base/wall_clock_time_source.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

@@ -6,6 +6,7 @@
 #define GPU_IPC_COMMON_GPU_DISK_CACHE_TYPE_MOJOM_TRAITS_H_
 
 #include "gpu/ipc/common/gpu_disk_cache_type.h"
+#include "gpu/ipc/common/gpu_disk_cache_type.mojom.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 
 namespace mojo {

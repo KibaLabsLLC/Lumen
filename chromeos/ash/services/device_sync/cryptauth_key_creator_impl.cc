@@ -9,6 +9,7 @@
 #include "base/strings/string_util.h"
 #include "chromeos/ash/components/multidevice/secure_message_delegate_impl.h"
 #include "chromeos/ash/services/device_sync/cryptauth_enrollment_constants.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "crypto/kdf.h"
 
 namespace ash {

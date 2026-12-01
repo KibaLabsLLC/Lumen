@@ -7,6 +7,7 @@
 
 #include "base/functional/callback.h"
 #include "components/viz/service/viz_service_export.h"
+#include "services/viz/privileged/mojom/compositing/frame_sink_video_capture.mojom.h"
 
 namespace viz {
 

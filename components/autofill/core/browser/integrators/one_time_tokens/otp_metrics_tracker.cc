@@ -25,6 +25,7 @@
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/translate/core/browser/language_state.h"
 #include "google_apis/gaia/gaia_auth_util.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 
 namespace autofill {

@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_SMART_CARD_MOCK_SMART_CARD_CONTEXT_FACTORY_H_
 
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace content {

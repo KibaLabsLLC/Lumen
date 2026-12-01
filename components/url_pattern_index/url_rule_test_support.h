@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "components/url_pattern_index/url_pattern.h"
 
 class GURL;

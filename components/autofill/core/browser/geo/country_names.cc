@@ -23,6 +23,8 @@
 #include "build/build_config.h"
 #include "components/autofill/core/browser/geo/country_data.h"
 #include "components/autofill/core/browser/geo/country_names_for_locale.h"
+#include "components/autofill/core/browser/geo/country_native_names_inl.h"
+#include "third_party/icu/source/common/unicode/locid.h"
 
 namespace autofill {
 

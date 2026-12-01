@@ -9,6 +9,7 @@
 #include <string>
 
 #include "chromeos/ash/components/dbus/private_computing/private_computing_client.h"
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace ash {

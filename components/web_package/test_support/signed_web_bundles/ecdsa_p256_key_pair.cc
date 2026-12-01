@@ -12,6 +12,9 @@
 #include "base/compiler_specific.h"
 #include "base/strings/string_number_conversions.h"
 #include "crypto/sha2.h"
+#include "third_party/boringssl/src/include/openssl/ec_key.h"
+#include "third_party/boringssl/src/include/openssl/ecdsa.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
 
 namespace web_package::test {
 namespace {

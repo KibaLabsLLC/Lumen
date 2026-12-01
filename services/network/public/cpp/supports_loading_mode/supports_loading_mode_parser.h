@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/supports_loading_mode.mojom-forward.h"
 
 namespace net {
 class HttpResponseHeaders;

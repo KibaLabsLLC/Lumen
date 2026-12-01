@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "net/socket/socket_test_util.h"
+#include "net/third_party/quiche/src/quiche/quic/tools/quic_simple_server_session.h"
 
 namespace net {
 

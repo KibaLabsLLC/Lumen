@@ -14,6 +14,7 @@
 #include "components/services/storage/dom_storage/leveldb/dom_storage_batch_operation_leveldb.h"
 #include "components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb.h"
 #include "components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb_utils.h"
+#include "components/services/storage/dom_storage/leveldb/local_storage_database.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace storage {

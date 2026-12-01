@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "RawPtrHelpers.h"
 #include "project.h"
 
 class WebrtcProject : public Project {

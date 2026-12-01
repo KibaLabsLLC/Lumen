@@ -14,6 +14,7 @@
 #include "remoting/host/linux/gdbus_connection_ref.h"
 #include "remoting/host/linux/gvariant_ref.h"
 #include "remoting/host/linux/portal_utils.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 
 namespace remoting {
 

@@ -14,8 +14,10 @@
 #include "base/hash/sha1.h"
 #include "base/strings/string_view_util.h"
 #include "components/policy/core/common/cloud/test/policy_builder.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
+#include "device_management_backend.pb.h"
 
 namespace em = enterprise_management;
 

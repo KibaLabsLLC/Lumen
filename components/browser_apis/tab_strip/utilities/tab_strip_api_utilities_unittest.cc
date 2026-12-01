@@ -6,11 +6,13 @@
 
 #include "base/strings/string_number_conversions.h"
 #include "components/browser_apis/tab_strip/adapters/tab_strip_model_adapter.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/browser_apis/tab_strip/testing/toy_tab_strip.h"
 #include "components/browser_apis/tab_strip/testing/toy_tab_strip_model_adapter.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/tab_groups/tab_group_id.h"
 #include "components/tab_groups/tab_group_visual_data.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace tabs_api::utils {

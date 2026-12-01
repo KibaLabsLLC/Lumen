@@ -21,6 +21,7 @@
 #include "components/component_updater/component_updater_service.h"
 #include "components/optimization_guide/core/model_execution/on_device_capability.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/on_device_model/public/mojom/download_observer.mojom.h"
 
 namespace optimization_guide {
 

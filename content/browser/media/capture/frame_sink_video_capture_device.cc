@@ -29,7 +29,9 @@
 #include "content/public/browser/device_service.h"
 #include "gpu/command_buffer/common/capabilities.h"
 #include "media/base/video_types.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "media/capture/video_capture_types.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 #if !BUILDFLAG(IS_IOS)
 #include "content/browser/media/capture/mouse_cursor_overlay_controller.h"

@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/scoped_observation.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/accessibility/android/accessibility_state.h"
 #include "ui/native_theme/os_settings_provider.h"
 

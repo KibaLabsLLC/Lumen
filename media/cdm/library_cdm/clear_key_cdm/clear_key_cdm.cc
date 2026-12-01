@@ -31,6 +31,7 @@
 #include "media/base/decrypt_config.h"
 #include "media/base/encryption_pattern.h"
 #include "media/base/media.h"
+#include "media/cdm/api/content_decryption_module_ext.h"
 #include "media/cdm/cdm_type_conversion.h"
 #include "media/cdm/clear_key_cdm_common.h"
 #include "media/cdm/json_web_key.h"
@@ -38,6 +39,7 @@
 #include "media/cdm/library_cdm/cdm_host_proxy_impl.h"
 #include "media/cdm/library_cdm/clear_key_cdm/cdm_file_io_test.h"
 #include "media/cdm/library_cdm/clear_key_cdm/cdm_video_decoder.h"
+#include "media/media_buildflags.h"
 
 #if defined(CLEAR_KEY_CDM_USE_FFMPEG_DECODER)
 #include "media/cdm/library_cdm/clear_key_cdm/ffmpeg_cdm_audio_decoder.h"

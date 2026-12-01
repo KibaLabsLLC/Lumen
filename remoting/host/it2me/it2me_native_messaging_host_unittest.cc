@@ -25,6 +25,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/policy/core/common/fake_async_policy_loader.h"
+#include "components/policy/policy_constants.h"
 #include "remoting/base/auto_thread_task_runner.h"
 #include "remoting/base/oauth_token_getter.h"
 #include "remoting/host/chromeos/chromeos_enterprise_params.h"

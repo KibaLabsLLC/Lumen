@@ -15,6 +15,8 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "remoting/base/source_location.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/proto/control.pb.h"
 #include "remoting/protocol/errors.h"
 
 #if BUILDFLAG(REMOTING_MULTI_PROCESS)

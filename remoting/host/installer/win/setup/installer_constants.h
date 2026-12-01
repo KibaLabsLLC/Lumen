@@ -6,6 +6,8 @@
 #define REMOTING_HOST_INSTALLER_WIN_SETUP_INSTALLER_CONSTANTS_H_
 
 #include "base/files/file_path.h"
+#include "build/branding_buildflags.h"
+#include "remoting/host/installer/win/setup/payload_files.h"
 
 namespace remoting::installer {
 

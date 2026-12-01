@@ -8,6 +8,7 @@
 #include "base/containers/circular_deque.h"
 #include "base/functional/callback.h"
 #include "chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.h"
+#include "chromeos/ash/services/nearby/public/mojom/tcp_socket_factory.mojom.h"
 #include "net/base/ip_address.h"
 #include "net/base/ip_endpoint.h"
 

@@ -29,8 +29,12 @@
 #include "components/endpoint_fetcher/endpoint_fetcher.h"
 #include "components/lens/lens_overlay_request_id_generator.h"
 #include "components/lens/lens_upload_chunker.h"
+#include "components/lens/proto/server/lens_overlay_response.pb.h"
 #include "net/base/backoff_entry.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/lens_server_proto/lens_overlay_cluster_info.pb.h"
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
+#include "third_party/lens_server_proto/lens_overlay_server.pb.h"
 
 namespace base {
 class TaskRunner;

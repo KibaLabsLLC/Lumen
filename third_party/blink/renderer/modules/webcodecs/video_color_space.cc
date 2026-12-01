@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/webcodecs/video_color_space.h"
 
 #include "media/base/video_color_space.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_video_color_space_init.h"
 #include "ui/gfx/color_space.h"
 
 namespace blink {

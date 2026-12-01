@@ -16,6 +16,8 @@
 #include "gpu/command_buffer/service/graphite_shared_context.h"
 #include "gpu/command_buffer/service/vulkan_context_provider.h"
 #include "gpu/gpu_gles2_export.h"
+#include "gpu/vulkan/buildflags.h"
+#include "third_party/skia/include/gpu/ganesh/GrContextOptions.h"
 
 namespace gpu {
 

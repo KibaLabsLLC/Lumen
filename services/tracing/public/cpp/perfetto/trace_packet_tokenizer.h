@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/containers/span.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/perfetto/include/perfetto/protozero/proto_utils.h"
 
 namespace perfetto {
 class TracePacket;

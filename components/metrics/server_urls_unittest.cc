@@ -4,6 +4,7 @@
 
 #include "components/metrics/server_urls.h"
 
+#include "build/branding_buildflags.h"
 #include "build/buildflag.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

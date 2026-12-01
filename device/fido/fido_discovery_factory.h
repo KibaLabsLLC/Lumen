@@ -23,6 +23,8 @@
 #include "device/fido/network_context_factory.h"
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/fido_transport_protocol.h"
+#include "services/device/public/mojom/usb_manager.mojom.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "base/apple/owned_objc.h"

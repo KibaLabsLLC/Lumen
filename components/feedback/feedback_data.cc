@@ -14,6 +14,7 @@
 #include "base/task/thread_pool.h"
 #include "base/values.h"
 #include "components/feedback/feedback_util.h"
+#include "components/feedback/proto/extension.pb.h"
 #include "components/feedback/tracing_manager.h"
 
 namespace feedback {

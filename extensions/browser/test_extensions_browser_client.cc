@@ -8,6 +8,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "components/update_client/configurator.h"
 #include "components/update_client/test_configurator.h"
 #include "content/public/browser/browser_context.h"
@@ -16,10 +17,12 @@
 #include "extensions/browser/safe_browsing_delegate.h"
 #include "extensions/browser/test_runtime_api_delegate.h"
 #include "extensions/browser/updater/null_extension_cache.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/switches.h"
 #include "extensions/common/url_pattern_set.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 #include "ui/base/l10n/l10n_util.h"
 
 using content::BrowserContext;

@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "base/containers/span.h"
+#include "components/variations/proto/study.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace variations {

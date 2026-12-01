@@ -18,6 +18,8 @@
 #include "base/numerics/safe_conversions.h"
 #include "net/base/io_buffer.h"
 #include "net/filter/source_stream_type.h"
+#include "third_party/zstd/src/lib/zstd.h"
+#include "third_party/zstd/src/lib/zstd_errors.h"
 
 namespace net {
 

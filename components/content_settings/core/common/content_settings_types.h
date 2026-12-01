@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "components/content_settings/core/common/content_settings_types.mojom.h"
 
 // The enum is defined in content_settings_types.mojo.
 using ContentSettingsType = content_settings::mojom::ContentSettingsType;

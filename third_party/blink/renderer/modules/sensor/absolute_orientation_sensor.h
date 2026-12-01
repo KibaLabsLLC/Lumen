@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_SENSOR_ABSOLUTE_ORIENTATION_SENSOR_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_SENSOR_ABSOLUTE_ORIENTATION_SENSOR_H_
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_spatial_sensor_options.h"
 #include "third_party/blink/renderer/modules/sensor/orientation_sensor.h"
 
 namespace blink {

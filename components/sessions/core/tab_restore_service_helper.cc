@@ -45,6 +45,8 @@
 #include "components/tab_groups/tab_group_id.h"
 #include "components/tab_groups/tab_group_visual_data.h"
 #include "components/web_distiller/core/url_constants.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace sessions {
 namespace {

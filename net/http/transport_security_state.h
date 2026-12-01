@@ -32,6 +32,7 @@
 #include "net/cert/signed_certificate_timestamp_and_status.h"
 #include "net/http/transport_security_state_source.h"
 #include "net/log/net_log_with_source.h"
+#include "net/net_buildflags.h"
 
 #if BUILDFLAG(CRONET_BUILD)
 #include "net/cert/key_pinning_state_dynamic.h"

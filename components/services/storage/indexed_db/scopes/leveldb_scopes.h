@@ -20,6 +20,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/task_runner.h"
 #include "components/services/storage/indexed_db/locks/partitioned_lock.h"
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace content::indexed_db {
 class LevelDBScope;

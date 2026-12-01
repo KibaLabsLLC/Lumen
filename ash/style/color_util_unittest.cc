@@ -10,6 +10,7 @@
 #include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "ash/wallpaper/wallpaper_controller_test_api.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_calculated_colors.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/test/sk_color_eq.h"
 
 namespace ash {

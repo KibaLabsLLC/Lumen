@@ -11,9 +11,11 @@
 
 #include "ash/ash_export.h"
 #include "ash/public/cpp/wallpaper/sea_pen_image.h"
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
 #include "base/functional/callback_forward.h"
 #include "base/time/time.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/manta.pb.h"
 #include "components/manta/snapper_provider.h"
 
 namespace ash {

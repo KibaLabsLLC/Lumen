@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/unguessable_token.h"
+#include "components/services/paint_preview_compositor/public/mojom/paint_preview_compositor.mojom.h"
 #include "url/gurl.h"
 
 namespace gfx {

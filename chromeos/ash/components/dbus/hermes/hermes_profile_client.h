@@ -11,6 +11,7 @@
 #include "base/observer_list.h"
 #include "chromeos/ash/components/dbus/hermes/hermes_response_status.h"
 #include "dbus/property.h"
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace dbus {
 class Bus;

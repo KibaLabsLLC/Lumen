@@ -14,6 +14,9 @@
 #include "base/containers/lru_cache.h"
 #include "cc/paint/paint_export.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
+#include "third_party/skia/include/effects/SkRuntimeEffect.h"
 
 namespace cc {
 

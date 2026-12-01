@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/modules/webgpu/gpu_resource_table.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_gpu_buffer_binding.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_gpu_resource_table_descriptor.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_gpubuffer_gpubufferbinding_gpuexternaltexture_gpusampler_gputexture_gputextureview.h"
 #include "third_party/blink/renderer/modules/webgpu/dawn_conversions.h"
 #include "third_party/blink/renderer/modules/webgpu/gpu_buffer.h"
 #include "third_party/blink/renderer/modules/webgpu/gpu_device.h"

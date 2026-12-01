@@ -6,6 +6,8 @@
 
 #include "ash/public/cpp/annotator/annotator_tool.h"
 #include "ash/public/cpp/test/mock_annotator_controller.h"
+#include "ash/webui/annotator/mojom/untrusted_annotator.mojom.h"
+#include "ash/webui/annotator/public/mojom/annotator_structs.mojom.h"
 #include "ash/webui/annotator/test/mock_untrusted_annotator_page.h"
 #include "ash/webui/annotator/untrusted_annotator_page_handler_impl.h"
 #include "base/test/task_environment.h"

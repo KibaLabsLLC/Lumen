@@ -14,6 +14,8 @@
 #include "components/metrics/structured/event.h"
 #include "components/metrics/structured/events_processor_interface.h"
 #include "components/metrics/structured/structured_metrics_client.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 namespace metrics::structured {
 namespace {

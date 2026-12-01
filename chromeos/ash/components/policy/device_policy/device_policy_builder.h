@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_POLICY_DEVICE_POLICY_DEVICE_POLICY_BUILDER_H_
 
 #include "components/policy/core/common/cloud/test/policy_builder.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
 
 namespace policy {
 

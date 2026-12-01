@@ -25,6 +25,7 @@
 #include "extensions/browser/json_file_sanitizer.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
 #include "services/data_decoder/public/cpp/data_decoder.h"
 
 class SkBitmap;

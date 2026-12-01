@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "chromeos/ash/components/policy/value_validation/onc_policy_value_validator_base.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
 
 namespace policy {
 

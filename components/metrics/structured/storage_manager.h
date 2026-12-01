@@ -7,6 +7,7 @@
 
 #include "components/metrics/structured/lib/event_buffer.h"
 #include "components/metrics/structured/lib/event_storage.h"
+#include "third_party/metrics_proto/structured_data.pb.h"
 
 namespace metrics::structured {
 

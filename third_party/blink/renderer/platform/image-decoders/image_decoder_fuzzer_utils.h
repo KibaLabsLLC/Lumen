@@ -7,6 +7,7 @@
 
 #include <fuzzer/FuzzedDataProvider.h>
 
+#include "third_party/blink/public/common/buildflags.h"
 #include "third_party/blink/renderer/platform/image-decoders/image_decoder.h"
 
 namespace blink {

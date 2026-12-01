@@ -8,6 +8,9 @@
 #include <optional>
 
 #include "base/task/single_thread_task_runner.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_position_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_position_error_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_position_options.h"
 #include "third_party/blink/renderer/platform/bindings/name_client.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/timer.h"

@@ -4,6 +4,7 @@
 
 #include "content/browser/installedapp/test/installed_app_provider_impl_test_utils.h"
 
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 namespace content {
 

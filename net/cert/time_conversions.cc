@@ -5,7 +5,10 @@
 #include "net/cert/time_conversions.h"
 
 #include "base/time/time.h"
+#include "third_party/boringssl/src/pki/encode_values.h"
+#include "third_party/boringssl/src/pki/parse_values.h"
 
+#include "third_party/boringssl/src/include/openssl/time.h"
 
 namespace net {
 

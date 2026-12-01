@@ -15,6 +15,7 @@
 #include "net/http/http_connection_info.h"
 #include "net/socket/next_proto.h"
 #include "net/spdy/multiplexed_session_creation_initiator.h"
+#include "services/network/public/mojom/load_timing_internal_info.mojom-shared.h"
 
 namespace mojo {
 

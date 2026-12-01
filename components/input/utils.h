@@ -7,7 +7,9 @@
 
 #include "base/component_export.h"
 #include "base/gtest_prod_util.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 namespace input {
 

@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "components/web_package/mojom/web_bundle_parser.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 class GURL;
 

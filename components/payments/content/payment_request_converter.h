@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PAYMENTS_CONTENT_PAYMENT_REQUEST_CONVERTER_H_
 #define COMPONENTS_PAYMENTS_CONTENT_PAYMENT_REQUEST_CONVERTER_H_
 
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 
 // TODO(crbug.com/41342247): Write unit tests for these functions.
 

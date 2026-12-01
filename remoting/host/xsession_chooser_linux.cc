@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "base/compiler_specific.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 
 // This file implements a dialog allowing the user to pick between installed
 // X session types. It finds sessions by looking for .desktop files in
@@ -38,7 +40,10 @@
 #include "base/strings/string_util.h"
 #include "base/task/single_thread_task_executor.h"
 #include "remoting/base/logging.h"
+#include "remoting/base/string_resources.h"
 #include "remoting/host/xsession_chooser_ui.inc"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 #include "ui/base/glib/scoped_gobject.h"
 #include "ui/base/glib/scoped_gsignal.h"
 #include "ui/base/l10n/l10n_util.h"

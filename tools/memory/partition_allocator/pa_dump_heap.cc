@@ -34,6 +34,7 @@
 #include "partition_alloc/internal/partition_root_internal.h"  // nogncheck
 #include "partition_alloc/internal/thread_cache_internal.h"    // nogncheck
 #include "partition_alloc/partition_alloc_config.h"
+#include "third_party/snappy/src/snappy.h"
 #include "tools/memory/partition_allocator/inspect_utils.h"
 
 namespace partition_alloc::tools {

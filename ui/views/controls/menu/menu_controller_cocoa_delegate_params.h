@@ -5,6 +5,7 @@
 #ifndef UI_VIEWS_CONTROLS_MENU_MENU_CONTROLLER_COCOA_DELEGATE_PARAMS_H_
 #define UI_VIEWS_CONTROLS_MENU_MENU_CONTROLLER_COCOA_DELEGATE_PARAMS_H_
 
+#include "components/remote_cocoa/common/menu.mojom-forward.h"
 #include "ui/views/views_export.h"
 
 namespace views {

@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/types/expected.h"
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 #include "google_apis/common/base_requests.h"
 
 namespace google_apis {

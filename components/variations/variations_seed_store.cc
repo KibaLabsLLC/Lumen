@@ -33,6 +33,7 @@
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/metrics.h"
 #include "components/variations/pref_names.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/seed_reader_writer.h"
 #include "components/variations/variations_safe_seed_store.h"
 #include "components/variations/variations_switches.h"
@@ -40,6 +41,8 @@
 #include "crypto/hash.h"
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/mldsa.h"
 #include "third_party/protobuf/src/google/protobuf/io/coded_stream.h"
 #include "third_party/zlib/google/compression_utils.h"
 

@@ -4,6 +4,7 @@
 
 #include "ash/webui/eche_app_ui/apps_launch_info_provider.h"
 
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom-shared.h"
 
 namespace ash::eche_app {
 

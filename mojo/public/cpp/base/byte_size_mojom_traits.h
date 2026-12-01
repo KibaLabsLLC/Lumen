@@ -7,6 +7,7 @@
 
 #include "base/byte_size.h"
 #include "base/component_export.h"
+#include "mojo/public/mojom/base/byte_size.mojom-shared.h"
 
 namespace mojo {
 

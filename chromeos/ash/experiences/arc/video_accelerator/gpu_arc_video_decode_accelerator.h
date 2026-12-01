@@ -15,6 +15,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/unsafe_shared_memory_region.h"
 #include "base/threading/thread_checker.h"
+#include "chromeos/ash/experiences/arc/mojom/video_decode_accelerator.mojom.h"
 #include "gpu/config/gpu_driver_bug_workarounds.h"
 #include "gpu/config/gpu_preferences.h"
 #include "media/video/video_decode_accelerator.h"

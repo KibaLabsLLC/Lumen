@@ -17,6 +17,7 @@
 #include "components/memory_pressure/reclaim_target.h"
 #include "dbus/dbus_result.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/dbus/resource_manager/dbus-constants.h"
 
 namespace dbus {
 class Bus;

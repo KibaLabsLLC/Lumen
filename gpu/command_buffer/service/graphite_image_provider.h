@@ -9,6 +9,8 @@
 
 #include "base/containers/lru_cache.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkTiledImageUtils.h"
+#include "third_party/skia/include/gpu/graphite/ImageProvider.h"
 
 namespace gpu {
 

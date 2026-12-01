@@ -13,6 +13,7 @@
 
 #include "base/callback_list.h"
 #include "base/check.h"
+#include "base/containers/flat_set.h"
 #include "base/containers/map_util.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"

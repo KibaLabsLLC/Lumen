@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/events/android/motion_event_android_factory.h"
+#include "ui/events/mojom/motion_event_android.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

@@ -8,6 +8,7 @@
 #include "ash/webui/eche_app_ui/fake_eche_connector.h"
 #include "ash/webui/eche_app_ui/fake_eche_message_receiver.h"
 #include "ash/webui/eche_app_ui/fake_feature_status_provider.h"
+#include "ash/webui/eche_app_ui/proto/exo_messages.pb.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"

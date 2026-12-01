@@ -11,6 +11,7 @@
 #include "extensions/browser/service_worker/worker_id.h"
 #include "extensions/common/api/messaging/port_id.h"
 #include "extensions/common/api/messaging/signing_certificate.h"
+#include "extensions/common/mojom/message_port.mojom-forward.h"
 
 namespace content {
 class BrowserContext;

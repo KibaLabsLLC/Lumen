@@ -31,7 +31,10 @@
 #include "extensions/common/constants.h"
 #include "extensions/common/features/feature.h"
 #include "extensions/common/features/feature_provider.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
+#include "extensions/common/mojom/view_type.mojom.h"
 #include "extensions/common/utils/extension_utils.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_object.mojom-forward.h"
 
 #if BUILDFLAG(ENABLE_PLATFORM_APPS)
 #include "extensions/browser/guest_view/app_view/app_view_guest.h"

@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_EXPERIENCES_ARC_TEST_FAKE_COMPATIBILITY_MODE_INSTANCE_H_
 
 #include "base/containers/flat_set.h"
+#include "chromeos/ash/experiences/arc/mojom/compatibility_mode.mojom.h"
 
 namespace arc {
 

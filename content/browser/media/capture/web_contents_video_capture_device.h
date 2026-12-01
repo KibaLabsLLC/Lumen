@@ -16,6 +16,7 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/global_routing_id.h"
 #include "content/public/browser/web_contents_media_capture_id.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 
 namespace content {
 

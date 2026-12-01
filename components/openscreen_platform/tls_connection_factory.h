@@ -8,6 +8,11 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
+#include "services/network/public/mojom/tls_socket.mojom.h"
+#include "third_party/openscreen/src/platform/api/tls_connection_factory.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
+#include "third_party/openscreen/src/platform/base/tls_connect_options.h"
 
 namespace net {
 class IPEndPoint;

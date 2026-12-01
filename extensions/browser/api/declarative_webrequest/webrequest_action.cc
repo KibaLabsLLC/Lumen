@@ -31,6 +31,7 @@
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "net/http/http_util.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
+#include "third_party/re2/src/re2/re2.h"
 
 using extension_web_request_api_helpers::EventResponseDelta;
 

@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/values.h"
 #include "components/web_distiller/core/distiller_options.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"
 

@@ -47,6 +47,8 @@
 #include "media/base/video_decoder_config.h"
 #include "media/ffmpeg/scoped_av_packet.h"
 #include "media/filters/blocking_url_protocol.h"
+#include "media/media_buildflags.h"
+#include "third_party/ffmpeg/libavutil/rational.h"
 
 // FFmpeg forward declarations.
 struct AVFormatContext;

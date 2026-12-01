@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/proxy_resolving_client_socket_factory.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom.h"
 #include "services/network/tls_socket_factory.h"
 
 namespace net {

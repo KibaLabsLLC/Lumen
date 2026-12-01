@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_OS_FEEDBACK_UI_BACKEND_HISTOGRAM_UTIL_H_
 #define ASH_WEBUI_OS_FEEDBACK_UI_BACKEND_HISTOGRAM_UTIL_H_
 
+#include "ash/webui/os_feedback_ui/mojom/os_feedback_ui.mojom.h"
 
 namespace base {
 class TimeDelta;

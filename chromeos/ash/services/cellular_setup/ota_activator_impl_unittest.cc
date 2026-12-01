@@ -19,6 +19,8 @@
 #include "chromeos/ash/services/cellular_setup/public/cpp/fake_activation_delegate.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::cellular_setup {
 

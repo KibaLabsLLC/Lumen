@@ -8,6 +8,7 @@
 #include <ostream>
 
 #include "base/component_export.h"
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 #include "ui/base/ui_base_types.h"
 
 namespace chromeos {

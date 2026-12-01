@@ -10,6 +10,7 @@
 #include "components/sync/base/deletion_origin.h"
 #include "components/sync/model/data_batch.h"
 #include "components/sync/model/mutable_data_batch.h"
+#include "components/sync/protocol/gemini_thread_specifics.pb.h"
 
 namespace {
 

@@ -9,6 +9,7 @@
 #include "base/memory/ref_counted_memory.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/ref_counted_memory.mojom-shared.h"
 
 namespace mojo {
 

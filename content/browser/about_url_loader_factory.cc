@@ -5,6 +5,8 @@
 #include "content/browser/about_url_loader_factory.h"
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace content {
 

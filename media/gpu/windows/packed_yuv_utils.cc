@@ -10,6 +10,7 @@
 #include "base/numerics/checked_math.h"
 #include "base/numerics/safe_conversions.h"
 #include "media/base/video_frame.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace media {
 

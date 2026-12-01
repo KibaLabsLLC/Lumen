@@ -16,6 +16,8 @@
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/peerconnection/webrtc_ip_handling_url_entry.h"
 #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"
+#include "third_party/blink/public/mojom/peerconnection/webrtc_ip_handling_policy.mojom.h"
+#include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/font_render_params.h"
 
 namespace blink {

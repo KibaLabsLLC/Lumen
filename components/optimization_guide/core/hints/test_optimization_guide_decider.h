@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 
 namespace optimization_guide {
 

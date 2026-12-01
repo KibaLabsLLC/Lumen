@@ -26,6 +26,7 @@
 
 #include "third_party/blink/renderer/core/xml/xpath_expression.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_xpath_ns_resolver.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/xml/xpath_expression_node.h"
 #include "third_party/blink/renderer/core/xml/xpath_parser.h"

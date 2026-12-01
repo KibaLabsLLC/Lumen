@@ -16,11 +16,13 @@
 #include "base/time/time.h"
 #include "google_apis/gcm/engine/connection_event_tracker.h"
 #include "google_apis/gcm/engine/connection_handler.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "net/base/backoff_entry.h"
 #include "net/log/net_log_with_source.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom.h"
 #include "url/gurl.h"
 
 namespace gcm {

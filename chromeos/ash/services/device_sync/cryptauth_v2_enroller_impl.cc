@@ -17,6 +17,8 @@
 #include "chromeos/ash/services/device_sync/cryptauth_key_proof_computer_impl.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_registry.h"
 #include "chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_client_app_metadata.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "chromeos/ash/services/device_sync/public/cpp/gcm_constants.h"
 
 namespace ash {

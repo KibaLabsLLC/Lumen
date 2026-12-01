@@ -14,6 +14,7 @@
 #include "base/apple/scoped_cftyperef.h"
 #include "base/containers/span.h"
 #include "base/memory/scoped_policy.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 #include "ui/gfx/color_space.h"
 
 namespace gfx {

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_AUTOFILL_CONTENT_RENDERER_A11Y_UTIL_H_
 #define COMPONENTS_AUTOFILL_CONTENT_RENDERER_A11Y_UTIL_H_
 
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "third_party/blink/public/web/web_form_control_element.h"
 
 namespace autofill {

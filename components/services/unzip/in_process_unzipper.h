@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SERVICES_UNZIP_IN_PROCESS_UNZIPPER_H_
 #define COMPONENTS_SERVICES_UNZIP_IN_PROCESS_UNZIPPER_H_
 
+#include "components/services/unzip/public/mojom/unzipper.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace unzip {

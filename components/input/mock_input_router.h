@@ -12,6 +12,7 @@
 #include "cc/input/touch_action.h"
 #include "components/input/event_with_latency_info.h"
 #include "components/input/input_router.h"
+#include "third_party/blink/public/mojom/input/touch_event.mojom.h"
 
 namespace input {
 class InputRouterClient;

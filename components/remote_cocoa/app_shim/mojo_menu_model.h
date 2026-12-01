@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/memory/weak_ptr.h"
+#include "components/remote_cocoa/common/menu.mojom.h"
 #include "ui/base/models/menu_model.h"
 
 namespace remote_cocoa {

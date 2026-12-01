@@ -9,6 +9,7 @@
 #include "base/notreached.h"
 #include "chromeos/ash/components/network/network_event_log.h"
 #include "chromeos/ash/components/network/tether_constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

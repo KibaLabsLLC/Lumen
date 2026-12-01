@@ -5,6 +5,7 @@
 #ifndef MEDIA_CAPTURE_MOJOM_IMAGE_CAPTURE_TYPES_H_
 #define MEDIA_CAPTURE_MOJOM_IMAGE_CAPTURE_TYPES_H_
 
+#include "media/capture/mojom/image_capture.mojom.h"
 
 namespace mojo {
 

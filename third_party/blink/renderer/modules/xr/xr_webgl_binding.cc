@@ -4,6 +4,13 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_webgl_binding.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_webgl2renderingcontext_webglrenderingcontext.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_cube_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_cylinder_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_equirect_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_eye.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_projection_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_quad_layer_init.h"
 #include "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.h"
 #include "third_party/blink/renderer/modules/webgl/webgl_texture.h"
 #include "third_party/blink/renderer/modules/webgl/webgl_unowned_texture.h"

@@ -12,6 +12,7 @@
 #include "base/command_line.h"
 #include "base/json/json_writer.h"
 #include "base/values.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/update_client/activity_data_service.h"
 

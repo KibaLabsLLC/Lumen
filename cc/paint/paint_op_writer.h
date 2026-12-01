@@ -21,6 +21,11 @@
 #include "cc/paint/paint_filter.h"
 #include "cc/paint/paint_op_buffer_serializer.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkPathTypes.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkYUVAInfo.h"
+#include "third_party/skia/include/effects/SkGradient.h"
 
 struct SkGainmapInfo;
 struct SkHighContrastConfig;

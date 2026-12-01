@@ -16,6 +16,7 @@
 #include "extensions/common/extension_features.h"
 #include "extensions/common/manifest_handlers/background_info.h"
 #include "extensions/common/manifest_handlers/incognito_info.h"
+#include "extensions/common/mojom/view_type.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace extensions {

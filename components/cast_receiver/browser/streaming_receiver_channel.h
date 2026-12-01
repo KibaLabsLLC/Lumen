@@ -15,6 +15,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "components/cast/message_port/message_port.h"
+#include "components/cast_receiver/proto/display_info.pb.h"
+#include "components/cast_receiver/proto/exo_bootstrap.pb.h"
 
 namespace google::protobuf {
 class MessageLite;

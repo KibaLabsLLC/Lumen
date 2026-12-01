@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/platform/bindings/thread_debugger.h"
 #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
+#include "v8/include/v8-inspector.h"
 
 namespace blink {
 

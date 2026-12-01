@@ -29,6 +29,7 @@
 #include "net/log/net_log_event_type.h"
 #include "net/log/net_log_values.h"
 #include "net/log/net_log_with_source.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
 
 using net::ct::CTPolicyCompliance;
 

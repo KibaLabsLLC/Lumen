@@ -47,9 +47,12 @@
 #include "remoting/host/ipc_audio_injector.h"
 #include "remoting/host/ipc_keyboard_layout_monitor.h"
 #include "remoting/host/keyboard_layout_monitor.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 #include "remoting/host/remote_open_url/url_forwarder_configurator.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
 #include "remoting/signaling/signaling_id_util.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

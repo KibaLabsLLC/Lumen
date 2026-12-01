@@ -6,6 +6,7 @@
 #define DEVICE_VR_UTIL_TRANSFORM_UTILS_H_
 
 #include "base/component_export.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 
 namespace gfx {
 class Transform;

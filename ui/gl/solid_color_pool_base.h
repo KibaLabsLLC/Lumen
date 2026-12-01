@@ -17,6 +17,7 @@
 
 #include "base/functional/callback.h"
 #include "base/types/expected.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/dc_commit_error.h"
 #include "ui/gl/gl_export.h"

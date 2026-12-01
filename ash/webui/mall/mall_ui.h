@@ -7,6 +7,7 @@
 
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/mall/mall_page_handler.h"
+#include "ash/webui/mall/mall_ui.mojom.h"
 #include "ash/webui/mall/url_constants.h"
 #include "content/public/browser/web_ui_controller.h"
 #include "content/public/common/url_constants.h"

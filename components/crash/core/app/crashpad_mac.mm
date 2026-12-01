@@ -23,6 +23,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/sys_string_conversions.h"
+#include "build/branding_buildflags.h"
 #include "components/crash/core/app/crash_reporter_client.h"
 #include "components/crash/core/app/shared_memory_user_stream_mach_port.h"
 #include "third_party/crashpad/crashpad/client/crash_report_database.h"

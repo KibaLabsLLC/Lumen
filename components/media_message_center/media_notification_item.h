@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/time/time.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 namespace base {
 class UnguessableToken;

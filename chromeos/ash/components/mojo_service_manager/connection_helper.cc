@@ -8,6 +8,7 @@
 
 #include "base/command_line.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
+#include "chromeos/features.h"
 #include "content/public/common/content_switches.h"
 
 #if !BUILDFLAG(USE_REAL_CHROMEOS_SERVICES)

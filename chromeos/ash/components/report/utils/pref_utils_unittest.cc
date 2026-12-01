@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/components/report/utils/pref_utils.h"
 
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 #include "chromeos/ash/components/report/prefs/fresnel_pref_names.h"
 #include "chromeos/ash/components/report/report_controller.h"
 #include "components/prefs/pref_service.h"

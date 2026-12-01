@@ -9,6 +9,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "extensions/common/manifest_constants.h"
 #include "services/device/public/cpp/usb/usb_utils.h"
+#include "services/device/public/mojom/usb_enumeration_options.mojom.h"
 
 namespace extensions {
 

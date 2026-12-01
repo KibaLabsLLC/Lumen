@@ -4,8 +4,10 @@
 
 #include "ash/public/cpp/test/in_process_data_decoder.h"
 
+#include "services/data_decoder/public/mojom/image_decoder.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 #include "ui/gfx/codec/png_codec.h"
 

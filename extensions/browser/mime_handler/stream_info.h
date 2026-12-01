@@ -10,6 +10,7 @@
 #include <string>
 
 #include "content/public/browser/frame_tree_node_id.h"
+#include "extensions/common/mojom/guest_view.mojom.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 
 namespace extensions {

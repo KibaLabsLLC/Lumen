@@ -13,6 +13,8 @@
 #include "base/observer_list.h"
 #include "base/task/sequenced_task_runner.h"
 #include "chromeos/dbus/missive/missive_client.h"
+#include "components/reporting/proto/synced/record.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 
 namespace chromeos {
 

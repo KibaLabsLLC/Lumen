@@ -8,6 +8,7 @@
 #include "base/notreached.h"
 #include "base/strings/strcat.h"
 #include "components/search_engines/search_engine_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace shared_highlighting {
 

@@ -6,6 +6,7 @@
 #define ASH_WEBUI_COMMON_BACKEND_ACCESSIBILITY_FEATURES_H_
 
 #include "ash/accessibility/accessibility_observer.h"
+#include "ash/webui/common/mojom/accessibility_features.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"

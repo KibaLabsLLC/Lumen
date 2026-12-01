@@ -17,6 +17,8 @@
 #include "base/files/file_path.h"
 #include "base/functional/function_ref.h"
 #include "base/memory/scoped_refptr.h"
+#include "components/trusted_vault/proto/local_domains_data.pb.h"
+#include "components/trusted_vault/proto/local_trusted_vault.pb.h"
 #include "components/trusted_vault/standalone_trusted_vault_storage.h"
 #include "components/trusted_vault/trusted_vault_server_constants.h"
 #include "crypto/process_bound_string.h"

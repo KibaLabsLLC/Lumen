@@ -4,6 +4,7 @@
 
 #include "services/media_session/public/cpp/util.h"
 
+#include "services/media_session/public/mojom/constants.mojom.h"
 
 namespace {
 

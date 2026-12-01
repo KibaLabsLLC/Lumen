@@ -4,6 +4,7 @@
 
 #include "chromeos/dbus/regmon/fake_regmon_client.h"
 
+#include "chromeos/dbus/regmon/regmon_service.pb.h"
 
 namespace chromeos {
 

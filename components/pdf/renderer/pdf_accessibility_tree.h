@@ -19,6 +19,7 @@
 #include "pdf/accessibility_structs.h"
 #include "pdf/page_character_index.h"
 #include "pdf/pdf_accessibility_data_handler.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "third_party/blink/public/web/web_ax_object.h"
 #include "third_party/blink/public/web/web_local_frame_observer.h"
 #include "ui/accessibility/ax_node.h"
@@ -26,6 +27,7 @@
 #include "ui/accessibility/ax_tree.h"
 #include "ui/accessibility/ax_tree_id.h"
 #include "ui/accessibility/ax_tree_source.h"
+#include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 
 namespace blink {

@@ -14,6 +14,7 @@
 #include "components/segmentation_platform/internal/metadata/feature_query.h"
 #include "components/segmentation_platform/internal/metadata/metadata_writer.h"
 #include "components/segmentation_platform/public/features.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 #include "components/send_tab_to_self/features.h"
 
 namespace {

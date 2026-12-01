@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "printing/mojom/print.mojom-shared.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace blink {

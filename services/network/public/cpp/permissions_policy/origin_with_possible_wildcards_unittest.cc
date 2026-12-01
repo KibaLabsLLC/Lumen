@@ -7,6 +7,7 @@
 #include "base/test/gtest_util.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_mojom_traits.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 #include "url/origin.h"

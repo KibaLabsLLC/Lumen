@@ -13,6 +13,7 @@
 #include "base/logging.h"
 #include "base/numerics/clamped_math.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

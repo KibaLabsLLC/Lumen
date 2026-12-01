@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/common/widget/device_emulation_params_mojom_traits.h"
 
+#include "ui/gfx/geometry/mojom/geometry.mojom.h"
 
 namespace mojo {
 

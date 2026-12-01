@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/mediacapturefromelement/on_request_canvas_draw_listener.h"
 
+#include "third_party/skia/include/core/SkImage.h"
 
 namespace blink {
 

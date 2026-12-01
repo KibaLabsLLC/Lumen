@@ -15,6 +15,7 @@
 #include "components/exo/pointer.h"
 #include "components/exo/pointer_constraint_delegate.h"
 #include "components/exo/wayland/server_util.h"
+#include "third_party/skia/include/core/SkRegion.h"
 
 namespace exo {
 namespace wayland {

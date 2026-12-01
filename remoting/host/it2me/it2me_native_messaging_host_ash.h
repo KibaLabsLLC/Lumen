@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "remoting/host/chromeos/chromeos_enterprise_params.h"
+#include "remoting/host/mojom/remote_support.mojom.h"
 
 namespace extensions {
 class NativeMessageHost;

@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/filter/source_stream_type.h"
+#include "services/network/public/mojom/source_type.mojom-shared.h"
 
 namespace mojo {
 

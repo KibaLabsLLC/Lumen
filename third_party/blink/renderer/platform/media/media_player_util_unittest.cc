@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/media/media_player_util.h"
 
+#include "media/mojo/mojom/media_metrics_provider.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/scheme_registry.h"
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"

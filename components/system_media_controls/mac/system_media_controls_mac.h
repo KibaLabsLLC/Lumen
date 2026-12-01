@@ -9,7 +9,9 @@
 
 #include "base/observer_list.h"
 #include "components/remote_cocoa/browser/application_host.h"
+#include "components/remote_cocoa/common/application.mojom.h"
 #include "components/system_media_controls/mac/now_playing_info_center_delegate.h"
+#include "components/system_media_controls/mac/remote_cocoa/system_media_controls.mojom.h"
 #include "components/system_media_controls/mac/remote_command_center_delegate.h"
 #include "components/system_media_controls/system_media_controls.h"
 #include "mojo/public/cpp/bindings/receiver.h"

@@ -12,10 +12,12 @@
 #include "base/feature_list.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "base/containers/span.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/passkey_model_utils.h"
 #endif  // !BUILDFLAG(IS_ANDROID)
 

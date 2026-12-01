@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_SUPPORTED_DELEGATIONS_H_
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 
 namespace content {
 

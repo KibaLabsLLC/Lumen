@@ -19,6 +19,7 @@
 #include "chromeos/ash/services/device_sync/fake_cryptauth_scheduler.h"
 #include "chromeos/ash/services/device_sync/fake_synced_bluetooth_address_tracker.h"
 #include "chromeos/ash/services/device_sync/mock_cryptauth_client.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "chromeos/ash/services/device_sync/proto/cryptauth_v2_test_util.h"
 #include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"

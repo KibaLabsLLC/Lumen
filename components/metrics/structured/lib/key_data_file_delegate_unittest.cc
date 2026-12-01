@@ -23,6 +23,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/metrics/structured/lib/histogram_util.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace metrics::structured {

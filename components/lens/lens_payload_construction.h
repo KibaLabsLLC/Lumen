@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "components/lens/lens_overlay_mime_type.h"
+#include "third_party/lens_server_proto/lens_overlay_service_deps.pb.h"
 
 namespace lens {
 

@@ -10,6 +10,8 @@
 #include <string>
 #include <utility>
 
+#include "build/branding_buildflags.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "components/autofill/core/common/unique_ids.h"
 #include "password_string.h"
 #include "url/origin.h"

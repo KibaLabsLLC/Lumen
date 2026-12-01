@@ -7,9 +7,11 @@
 #include <string>
 #include <utility>
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/check.h"
 #include "base/files/file.h"
 #include "base/functional/callback.h"
+#include "build/branding_buildflags.h"
 
 namespace ash {
 

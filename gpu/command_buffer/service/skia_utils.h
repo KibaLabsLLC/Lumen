@@ -11,9 +11,16 @@
 #include "gpu/config/gpu_driver_bug_workarounds.h"
 #include "gpu/config/gpu_preferences.h"
 #include "gpu/gpu_gles2_export.h"
+#include "gpu/vulkan/buildflags.h"
 #include "gpu/vulkan/vulkan_ycbcr_info.h"
+#include "skia/buildflags.h"
+#include "third_party/skia/include/core/SkSurface.h"
+#include "third_party/skia/include/gpu/ganesh/GrContextOptions.h"
+#include "third_party/skia/include/gpu/ganesh/GrTypes.h"
+#include "third_party/skia/include/gpu/graphite/ContextOptions.h"
 
 #if BUILDFLAG(ENABLE_VULKAN)
+#include "third_party/skia/include/gpu/ganesh/vk/GrVkTypes.h"
 namespace skgpu {
 struct VulkanYcbcrConversionInfo;
 }

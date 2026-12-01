@@ -6,6 +6,7 @@
 #define UI_BASE_WINDOW_OPEN_DISPOSITION_UTILS_H_
 
 #include "base/component_export.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 
 namespace ui {
 

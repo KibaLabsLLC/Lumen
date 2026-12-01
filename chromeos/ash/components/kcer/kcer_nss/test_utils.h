@@ -17,6 +17,7 @@
 #include "chromeos/ash/components/kcer/kcer.h"
 #include "chromeos/ash/components/kcer/kcer_impl.h"
 #include "chromeos/ash/components/kcer/kcer_nss/kcer_token_impl_nss.h"
+#include "chromeos/ash/components/kcer/key_permissions.pb.h"
 #include "crypto/scoped_test_nss_db.h"
 #include "net/test/cert_builder.h"
 

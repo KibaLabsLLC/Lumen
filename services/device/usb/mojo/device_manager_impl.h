@@ -20,6 +20,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/device/public/mojom/usb_manager.mojom.h"
 #include "services/device/usb/usb_service.h"
 
 namespace device {

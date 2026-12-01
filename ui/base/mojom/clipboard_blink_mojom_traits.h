@@ -5,6 +5,7 @@
 #ifndef UI_BASE_MOJOM_CLIPBOARD_BLINK_MOJOM_TRAITS_H_
 #define UI_BASE_MOJOM_CLIPBOARD_BLINK_MOJOM_TRAITS_H_
 
+#include "third_party/blink/public/mojom/clipboard/clipboard.mojom-shared.h"
 #include "ui/base/clipboard/clipboard_buffer.h"
 
 namespace mojo {

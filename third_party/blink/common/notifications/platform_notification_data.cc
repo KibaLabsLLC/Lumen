@@ -5,6 +5,7 @@
 #include "third_party/blink/public/common/notifications/platform_notification_data.h"
 
 #include "mojo/public/cpp/bindings/clone_traits.h"
+#include "third_party/blink/public/mojom/notifications/notification.mojom.h"
 
 namespace blink {
 

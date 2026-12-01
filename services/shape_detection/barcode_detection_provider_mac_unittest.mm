@@ -20,6 +20,7 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "services/shape_detection/barcode_detection_impl_mac_vision.h"
 #include "services/shape_detection/barcode_detection_provider_mac.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using base::test::RunClosure;

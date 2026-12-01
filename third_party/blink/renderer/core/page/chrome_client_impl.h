@@ -39,6 +39,7 @@
 #include "cc/input/overscroll_behavior.h"
 #include "third_party/blink/public/common/widget/constants.h"
 #include "third_party/blink/public/web/web_navigation_policy.h"
+#include "third_party/blink/renderer/core/buildflags.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/page/chrome_client.h"
 #include "third_party/blink/renderer/platform/graphics/touch_action.h"

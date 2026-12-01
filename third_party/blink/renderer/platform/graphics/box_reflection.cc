@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/graphics/box_reflection.h"
 
 #include "third_party/blink/renderer/platform/graphics/skia/skia_utils.h"
+#include "third_party/skia/include/core/SkMatrix.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 

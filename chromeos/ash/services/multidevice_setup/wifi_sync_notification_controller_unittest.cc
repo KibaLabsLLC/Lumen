@@ -19,6 +19,7 @@
 #include "chromeos/ash/services/multidevice_setup/fake_global_state_feature_manager.h"
 #include "chromeos/ash/services/multidevice_setup/fake_host_status_provider.h"
 #include "chromeos/ash/services/multidevice_setup/public/cpp/prefs.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "components/session_manager/core/fake_session_manager_delegate.h"
 #include "components/session_manager/core/session_manager.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"

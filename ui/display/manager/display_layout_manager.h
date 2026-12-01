@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 #include "ui/display/manager/display_configurator.h"
 #include "ui/display/types/display_constants.h"
 

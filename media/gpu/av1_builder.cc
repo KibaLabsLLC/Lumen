@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "base/containers/span.h"
 #include "base/numerics/safe_conversions.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 namespace media {
 

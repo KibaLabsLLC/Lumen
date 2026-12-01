@@ -7,6 +7,7 @@
 
 #include <cstddef>
 
+#include "components/enterprise/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENTERPRISE_PROXY)
 

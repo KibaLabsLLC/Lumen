@@ -12,6 +12,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/types/id_type.h"
+#include "components/feed/core/proto/v2/store.pb.h"
 #include "components/feed/core/v2/proto_util.h"
 #include "components/feed/core/v2/types.h"
 

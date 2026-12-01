@@ -4,6 +4,7 @@
 
 #include "ash/wm/window_restore/informed_restore_item_view.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/typography.h"

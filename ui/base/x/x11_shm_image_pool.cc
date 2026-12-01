@@ -22,6 +22,7 @@
 #include "ui/events/platform/platform_event_source.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/switches.h"
+#include "ui/gfx/x/extension_manager.h"
 
 namespace ui {
 

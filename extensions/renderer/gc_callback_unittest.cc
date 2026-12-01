@@ -19,6 +19,7 @@
 #include "gin/function_template.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/web/web_frame.h"
+#include "v8/include/v8.h"
 
 namespace extensions {
 namespace {

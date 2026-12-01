@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/views/widget/widget_delegate.h"
 #include "ui/wm/core/coordinate_conversion.h"
 

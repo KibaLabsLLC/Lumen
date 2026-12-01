@@ -8,6 +8,7 @@
 
 #include "components/segmentation_platform/internal/migration/adaptive_toolbar_migration.h"
 #include "components/segmentation_platform/internal/migration/binary_classifier_migration.h"
+#include "components/segmentation_platform/public/proto/output_config.pb.h"
 
 namespace segmentation_platform::pref_migration_utils {
 

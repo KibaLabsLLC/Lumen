@@ -12,6 +12,7 @@
 #include "content/browser/installedapp/installed_app_provider_impl.h"
 #include "content/browser/installedapp/native_win_app_fetcher.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

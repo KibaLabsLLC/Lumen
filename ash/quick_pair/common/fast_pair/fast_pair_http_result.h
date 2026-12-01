@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace ash::quick_pair {
 

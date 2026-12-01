@@ -7,6 +7,7 @@
 
 #include "third_party/blink/renderer/core/paint/paint_flags.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 
 namespace gfx {
 class RectF;

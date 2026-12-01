@@ -7,6 +7,7 @@
 #include "base/notreached.h"
 #include "media/base/eme_constants.h"
 #include "media/base/key_systems.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "third_party/blink/public/web/web_local_frame_client.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"

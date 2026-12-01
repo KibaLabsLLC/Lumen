@@ -66,6 +66,7 @@
 #include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/user_selectable_type.h"
+#include "components/sync/protocol/autofill_specifics.pb.h"
 #include "components/sync/test/test_sync_service.h"
 #include "components/version_info/version_info.h"
 #include "testing/gmock/include/gmock/gmock.h"

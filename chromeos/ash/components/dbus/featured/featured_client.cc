@@ -20,9 +20,12 @@
 #include "base/strings/string_split.h"
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/components/dbus/featured/fake_featured_client.h"
+#include "chromeos/ash/components/dbus/featured/featured.pb.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/constants/featured.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash::featured {
 

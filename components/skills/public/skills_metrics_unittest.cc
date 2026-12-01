@@ -13,6 +13,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/metrics/histogram_variants_reader.h"
 #include "base/threading/thread_restrictions.h"
+#include "components/skills/public/skill_metrics.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace skills {

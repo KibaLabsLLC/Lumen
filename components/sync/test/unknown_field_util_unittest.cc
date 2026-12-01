@@ -4,6 +4,7 @@
 
 #include "components/sync/test/unknown_field_util.h"
 
+#include "components/sync/test/unknown_fields.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer::test {

@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "content/common/memory_coordinator/mojom/memory_coordinator.mojom.h"
 #include "content/public/child/child_thread.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 

@@ -8,6 +8,7 @@
 #include <variant>
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/empty.mojom-shared.h"
 
 namespace mojo {
 

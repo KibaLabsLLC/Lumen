@@ -5,6 +5,7 @@
 #include "extensions/common/extension_features.h"
 
 #include "base/feature_list.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
 namespace extensions_features {

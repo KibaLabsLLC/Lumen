@@ -15,6 +15,7 @@
 #include "base/timer/timer.h"
 #include "net/base/backoff_entry.h"
 #include "remoting/host/heartbeat_service_client.h"
+#include "remoting/proto/remoting/v1/directory_messages.pb.h"
 #include "remoting/signaling/signal_strategy.h"
 
 namespace base {

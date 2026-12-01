@@ -9,6 +9,7 @@
 #include <string>
 
 #include "ui/display/display_export.h"
+#include "ui/display/mojom/screen_orientation.mojom-shared.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/gfx/display_color_spaces.h"
 #include "ui/gfx/geometry/rect.h"

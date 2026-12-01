@@ -24,23 +24,29 @@
 #include "gpu/config/gpu_feature_info.h"
 #include "gpu/ipc/client/command_buffer_proxy_impl.h"
 #include "gpu/ipc/client/gpu_channel_host.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/common/mock_gpu_channel.h"
 #include "media/base/decoder.h"
 #include "media/base/media_util.h"
 #include "media/base/supported_video_decoder_config.h"
 #include "media/base/video_codecs.h"
 #include "media/base/video_decoder_config.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
 #include "media/mojo/clients/mojo_codec_factory.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "services/viz/public/cpp/gpu/context_provider_command_buffer.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest-death-test.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkImage.h"
 
 #if BUILDFLAG(ENABLE_MOJO_VIDEO_DECODER)
 #include "media/filters/fake_video_decoder.h"
 #include "media/mojo/clients/mojo_codec_factory_mojo_decoder.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
 #include "media/mojo/services/mojo_cdm_service_context.h"
 #include "media/mojo/services/mojo_media_client.h"
 #include "media/mojo/services/mojo_video_decoder_service.h"
@@ -49,6 +55,7 @@
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include "media/mojo/clients/mojo_codec_factory_fuchsia.h"
+#include "media/mojo/mojom/fuchsia_media.mojom.h"
 #endif
 
 using ::testing::_;

@@ -38,6 +38,8 @@
 #include "third_party/blink/renderer/platform/wtf/forward.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/private/SkGainmapInfo.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace blink {

@@ -16,6 +16,7 @@
 #include "services/network/pervasive_resources/shared_resource_checker_patterns.h"
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "third_party/zstd/src/lib/zstd.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

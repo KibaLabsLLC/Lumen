@@ -25,6 +25,7 @@
 #include "gpu/command_buffer/client/test_shared_image_interface.h"
 #include "gpu/config/gpu_feature_info.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 namespace viz {
 class TestGLES2Interface;

@@ -15,6 +15,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
 #include "components/url_formatter/spoof_checks/idn_spoof_checker_types.h"
+#include "third_party/icu/source/common/unicode/uniset.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 #include "url/gurl.h"
 
 // 'icu' does not work. Use U_ICU_NAMESPACE.

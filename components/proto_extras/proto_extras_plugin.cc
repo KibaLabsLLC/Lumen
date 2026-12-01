@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 
+#include "components/proto_extras/proto_extras_options.pb.h"
 #include "third_party/abseil-cpp/absl/base/optimization.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
 #include "third_party/protobuf/src/google/protobuf/compiler/code_generator.h"

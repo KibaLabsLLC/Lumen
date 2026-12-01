@@ -8,6 +8,7 @@
 #include "base/containers/flat_set.h"
 #include "base/functional/callback.h"
 #include "base/threading/platform_thread.h"
+#include "services/viz/privileged/mojom/viz_main.mojom.h"
 
 namespace base {
 class SingleThreadTaskRunner;

@@ -14,6 +14,7 @@
 #include "content/public/test/content_browser_test.h"
 #include "media/base/video_types.h"
 #include "media/capture/video_capture_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace net {

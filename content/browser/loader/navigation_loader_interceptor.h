@@ -17,6 +17,8 @@
 #include "net/base/load_timing_info.h"
 #include "net/url_request/redirect_info.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace blink {
 class ThrottlingURLLoader;

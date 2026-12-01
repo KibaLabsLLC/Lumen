@@ -32,6 +32,7 @@
 #include "media/formats/mp4/eac3.h"
 #include "media/formats/mp4/fourccs.h"
 #include "media/formats/mp4/stream_parser_metadata_track.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 namespace mp4 {

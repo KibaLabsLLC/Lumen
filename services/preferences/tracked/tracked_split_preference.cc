@@ -10,6 +10,7 @@
 #include "base/notreached.h"
 #include "base/values.h"
 #include "services/preferences/public/cpp/tracked/pref_names.h"
+#include "services/preferences/public/mojom/tracked_preference_validation_delegate.mojom.h"
 #include "services/preferences/tracked/pref_hash_store_transaction.h"
 
 using ValueState =

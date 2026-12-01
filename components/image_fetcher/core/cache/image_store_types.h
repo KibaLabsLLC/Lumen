@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "components/image_fetcher/core/cache/proto/cached_image_metadata.pb.h"
 
 namespace base {
 class TimeDelta;

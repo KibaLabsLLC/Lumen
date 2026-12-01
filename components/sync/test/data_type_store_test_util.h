@@ -12,6 +12,7 @@
 
 #include "components/sync/base/storage_type.h"
 #include "components/sync/model/data_type_store.h"
+#include "components/sync/protocol/data_type_state.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

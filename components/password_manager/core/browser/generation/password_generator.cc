@@ -14,6 +14,7 @@
 #include "base/check.h"
 #include "base/rand_util.h"
 #include "base/strings/utf_string_conversions.h"
+#include "components/autofill/core/browser/proto/password_requirements.pb.h"
 #include "components/password_manager/core/browser/password_string.h"
 #include "components/password_manager/core/common/password_manager_constants.h"
 

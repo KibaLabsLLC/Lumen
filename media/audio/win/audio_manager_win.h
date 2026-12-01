@@ -9,6 +9,7 @@
 #include <string>
 
 #include "media/audio/audio_manager_base.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

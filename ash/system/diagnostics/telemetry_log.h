@@ -8,6 +8,7 @@
 #include <string>
 
 #include "ash/ash_export.h"
+#include "ash/webui/diagnostics_ui/mojom/system_data_provider.mojom.h"
 
 namespace ash {
 namespace diagnostics {

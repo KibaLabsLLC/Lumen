@@ -11,6 +11,7 @@
 #include <optional>
 
 #include "base/scoped_observation.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "components/page_content_annotations/core/web_state_wrapper.h"
 
 namespace base {

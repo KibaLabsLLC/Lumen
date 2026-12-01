@@ -4,6 +4,7 @@
 
 #include "cc/test/test_skcanvas.h"
 
+#include "third_party/skia/include/gpu/ganesh/gl/GrGLInterface.h"
 
 namespace cc {
 SaveCountingCanvas::SaveCountingCanvas() : SkNoDrawCanvas(100, 100) {}

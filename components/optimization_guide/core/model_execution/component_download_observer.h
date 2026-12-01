@@ -14,6 +14,7 @@
 #include "base/time/time.h"
 #include "components/component_updater/component_updater_service.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/on_device_model/public/mojom/download_observer.mojom.h"
 
 namespace optimization_guide {
 

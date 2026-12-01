@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
 #include "base/time/time.h"
+#include "components/sync/protocol/password_specifics.pb.h"
 
 namespace signin {
 class IdentityManager;

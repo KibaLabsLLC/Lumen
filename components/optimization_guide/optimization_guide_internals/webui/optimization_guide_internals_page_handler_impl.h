@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/optimization_guide/core/optimization_guide_logger.h"
+#include "components/optimization_guide/optimization_guide_internals/webui/optimization_guide_internals.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 // Handler for the internals page to receive and forward the log messages.

@@ -10,6 +10,7 @@
 #include "content/browser/installedapp/fetch_related_apps_task.h"
 #include "content/browser/installedapp/installed_app_provider_impl.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom-forward.h"
 
 namespace content {
 

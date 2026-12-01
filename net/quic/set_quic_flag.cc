@@ -5,6 +5,8 @@
 #include "net/quic/set_quic_flag.h"
 
 #include "base/strings/string_number_conversions.h"
+#include "net/third_party/quiche/src/quiche/common/platform/api/quiche_flags.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_flags.h"
 
 namespace net {
 
@@ -64,6 +66,7 @@ void SetQuicFlagByName(const std::string& flag_name, const std::string& value) {
     SetQuicFlagByName_##type(&FLAGS_##flag, value);                  \
     return;                                                          \
   }
+#include "net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h"
 #undef QUICHE_FLAG
 
 #define QUICHE_PROTOCOL_FLAG(type, flag, ...)       \
@@ -71,6 +74,7 @@ void SetQuicFlagByName(const std::string& flag_name, const std::string& value) {
     SetQuicFlagByName_##type(&FLAGS_##flag, value); \
     return;                                         \
   }
+#include "net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h"
 #undef QUICHE_PROTOCOL_FLAG
 }
 

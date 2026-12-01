@@ -11,6 +11,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "components/notebooks/internals/webui/notebooks_internals.mojom.h"
 #include "components/notebooks/public/features.h"
 #include "components/notebooks/public/notebooks_eligibility_service.h"
 #include "mojo/public/cpp/bindings/receiver.h"

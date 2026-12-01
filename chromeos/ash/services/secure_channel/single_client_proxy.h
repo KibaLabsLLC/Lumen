@@ -11,6 +11,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/unguessable_token.h"
 #include "chromeos/ash/services/secure_channel/file_transfer_update_callback.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom-forward.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel_types.mojom-forward.h"
 
 namespace ash::secure_channel {
 

@@ -15,6 +15,7 @@
 #include "device/bluetooth/emulation/fake_read_response.h"
 #include "device/bluetooth/emulation/fake_remote_gatt_descriptor.h"
 #include "device/bluetooth/public/cpp/bluetooth_uuid.h"
+#include "device/bluetooth/public/mojom/emulation/fake_bluetooth.mojom.h"
 
 namespace device {
 class BluetoothRemoteGattService;

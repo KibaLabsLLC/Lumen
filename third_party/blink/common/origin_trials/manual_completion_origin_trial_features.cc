@@ -10,6 +10,7 @@
 #include <algorithm>
 
 #include "third_party/blink/public/common/origin_trials/origin_trials.h"
+#include "third_party/blink/public/mojom/origin_trials/origin_trial_feature.mojom-shared.h"
 
 namespace blink::origin_trials {
 

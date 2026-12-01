@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "library_loaders/remoting_libpipewire.h"
 
 namespace remoting {
 

@@ -14,6 +14,7 @@
 #include "net/http/http_request_headers.h"
 #include "third_party/abseil-cpp/absl/status/status.h"
 #include "third_party/abseil-cpp/absl/status/statusor.h"
+#include "third_party/federated_compute/src/fcp/client/http/http_client.h"
 
 namespace net {
 class HttpResponseHeaders;

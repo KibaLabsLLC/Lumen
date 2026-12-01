@@ -13,6 +13,7 @@
 #include "base/test/values_test_util.h"
 #include "base/values.h"
 #include "extensions/common/event_filter.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
 #include "extensions/renderer/bindings/api_binding_test.h"
 #include "extensions/renderer/bindings/api_binding_test_util.h"
 #include "extensions/renderer/bindings/api_binding_types.h"

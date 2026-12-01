@@ -4,6 +4,7 @@
 
 #include "components/sync/engine/loopback_server/persistent_permanent_entity.h"
 
+#include "components/sync/protocol/sync_entity.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

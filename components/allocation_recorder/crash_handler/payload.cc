@@ -8,7 +8,9 @@
 #include <string>
 
 #include "base/debug/allocation_trace.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/strings/stringprintf.h"
+#include "components/allocation_recorder/crash_handler/memory_operation_report.pb.h"
 
 namespace allocation_recorder::crash_handler {
 namespace {

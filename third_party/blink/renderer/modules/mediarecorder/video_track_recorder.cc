@@ -31,6 +31,7 @@
 #include "media/base/video_frame.h"
 #include "media/base/video_util.h"
 #include "media/gfx/paint_canvas_video_renderer.h"
+#include "media/media_buildflags.h"
 #include "media/muxers/muxer.h"
 #include "media/muxers/webm_muxer.h"
 #include "media/video/gpu_video_accelerator_factories.h"
@@ -52,6 +53,7 @@
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 #include "third_party/blink/renderer/platform/wtf/sequence_bound.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/geometry/size.h"
 
 #if BUILDFLAG(ENABLE_OPENH264)

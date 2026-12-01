@@ -25,6 +25,7 @@
 #include "device/fido/authenticator_make_credential_response.h"
 #include "device/fido/fido_request_handler_base.h"
 #include "device/fido/make_credential_request_handler.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace device {
 

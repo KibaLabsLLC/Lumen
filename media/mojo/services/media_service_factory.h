@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "build/build_config.h"
+#include "media/mojo/mojom/media_service.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "media/mojo/services/media_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

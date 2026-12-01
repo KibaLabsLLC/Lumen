@@ -17,6 +17,7 @@
 #include "base/sequence_checker.h"
 #include "content/browser/haptics/haptics_manager.h"
 #include "content/common/content_export.h"
+#include "services/device/public/mojom/haptics.mojom.h"
 
 namespace content {
 

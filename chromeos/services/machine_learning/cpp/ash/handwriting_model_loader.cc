@@ -13,6 +13,7 @@
 #include "base/metrics/histogram_macros.h"
 #include "chromeos/services/machine_learning/public/cpp/ml_switches.h"
 #include "chromeos/services/machine_learning/public/cpp/service_connection.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 namespace machine_learning {

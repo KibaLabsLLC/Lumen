@@ -18,6 +18,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
+#include "media/cdm/api/content_decryption_module.h"
 
 namespace media {
 

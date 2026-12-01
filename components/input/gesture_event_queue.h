@@ -17,6 +17,7 @@
 #include "components/input/event_with_latency_info.h"
 #include "components/input/fling_controller.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 namespace input {
 class GestureEventQueueTest;

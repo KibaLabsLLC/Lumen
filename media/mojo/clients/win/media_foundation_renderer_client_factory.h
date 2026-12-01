@@ -12,6 +12,7 @@
 #include "media/base/renderer_factory.h"
 #include "media/base/win/dcomp_texture_wrapper.h"
 #include "media/mojo/clients/mojo_renderer_factory.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace media {

@@ -43,6 +43,7 @@
 #include "skia/ext/image_operations.h"
 #include "third_party/brotli/src/c/include/brotli/decode.h"
 #include "third_party/zlib/google/compression_utils.h"
+#include "ui/base/buildflags.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/resource/data_pack.h"
 #include "ui/base/resource/lottie_resource.h"
@@ -57,6 +58,7 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/image/image_skia_source.h"
+#include "ui/strings/grit/app_locale_settings.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID)

@@ -18,6 +18,7 @@
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/fenced_frame/redacted_fenced_frame_config.h"
+#include "third_party/blink/public/mojom/fenced_frame/fenced_frame_config.mojom.h"
 #include "url/origin.h"
 
 namespace content {

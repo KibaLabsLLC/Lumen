@@ -26,6 +26,7 @@
 #include "base/win/scoped_hdc.h"
 #include "skia/ext/image_operations.h"
 #include "skia/ext/skia_utils_win.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_family.h"

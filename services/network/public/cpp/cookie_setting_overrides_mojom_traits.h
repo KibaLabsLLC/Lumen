@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "net/cookies/cookie_setting_override.h"
+#include "services/network/public/mojom/cookie_setting_overrides.mojom.h"
 
 namespace mojo {
 

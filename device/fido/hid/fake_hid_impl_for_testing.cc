@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/device/public/cpp/hid/hid_blocklist.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

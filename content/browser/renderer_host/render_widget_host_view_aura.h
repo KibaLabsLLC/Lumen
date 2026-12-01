@@ -37,6 +37,8 @@
 #include "content/public/browser/context_menu_params.h"
 #include "content/public/browser/visibility.h"
 #include "third_party/blink/public/common/page/content_to_visible_time_request.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom-forward.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/accessibility/platform/browser_accessibility_manager.h"
 #include "ui/aura/client/cursor_client_observer.h"
 #include "ui/aura/client/focus_change_observer.h"
@@ -47,6 +49,7 @@
 #include "ui/display/display_observer.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/vector2d_f.h"
 #include "ui/gfx/selection_bound.h"
 #include "ui/wm/public/activation_delegate.h"
 

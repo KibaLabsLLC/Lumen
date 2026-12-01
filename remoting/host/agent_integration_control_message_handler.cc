@@ -16,6 +16,7 @@
 #include "remoting/base/compound_buffer.h"
 #include "remoting/base/logging.h"
 #include "remoting/host/agent_integration_configurator.h"
+#include "remoting/proto/agent_integration_control.pb.h"
 #include "remoting/protocol/message_serialization.h"
 
 namespace remoting {

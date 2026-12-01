@@ -14,6 +14,7 @@
 #include "mojo/public/cpp/bindings/deserialization_error.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "services/viz/public/cpp/compositing/copy_output_result_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/copy_output_request.mojom.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
 namespace mojo {

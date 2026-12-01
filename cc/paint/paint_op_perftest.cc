@@ -17,6 +17,10 @@
 #include "cc/test/test_options_provider.h"
 #include "skia/ext/font_utils.h"
 #include "testing/perf/perf_result_reporter.h"
+#include "third_party/skia/include/core/SkBlurTypes.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 
 namespace cc {
 namespace {

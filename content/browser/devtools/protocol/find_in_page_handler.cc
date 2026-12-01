@@ -11,6 +11,7 @@
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/browser/web_contents/web_contents_impl.h"
 #include "content/public/common/stop_find_action.h"
+#include "third_party/blink/public/mojom/frame/find_in_page.mojom.h"
 
 namespace content::protocol {
 

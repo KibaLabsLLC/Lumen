@@ -5,9 +5,12 @@
 #include "third_party/blink/renderer/core/testing/internals_get_named_cookie.h"
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/cookie_manager.mojom-blink.h"
 #include "third_party/blink/public/platform/browser_interface_broker_proxy.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_cookie.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_cookie_same_site.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/core/testing/internals_cookies.h"
 

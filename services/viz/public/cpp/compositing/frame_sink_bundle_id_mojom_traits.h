@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_FRAME_SINK_BUNDLE_ID_MOJOM_TRAITS_H_
 
 #include "components/viz/common/surfaces/frame_sink_bundle_id.h"
+#include "services/viz/public/mojom/compositing/frame_sink_bundle_id.mojom-shared.h"
 
 namespace mojo {
 

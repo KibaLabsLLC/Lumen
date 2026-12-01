@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_GUEST_VIEW_BROWSER_SLIM_WEB_VIEW_SLIM_WEB_VIEW_PAGE_HANDLER_FACTORY_H_
 #define COMPONENTS_GUEST_VIEW_BROWSER_SLIM_WEB_VIEW_SLIM_WEB_VIEW_PAGE_HANDLER_FACTORY_H_
 
+#include "components/guest_view/browser/slim_web_view/slim_web_view.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace content {

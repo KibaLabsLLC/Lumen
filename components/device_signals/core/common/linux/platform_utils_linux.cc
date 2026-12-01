@@ -28,6 +28,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/system/sys_info.h"
+#include "build/chromeos_buildflags.h"
 #if BUILDFLAG(IS_CHROMEOS)
 #include "chromeos/dbus/power/power_policy_controller.h"
 #endif

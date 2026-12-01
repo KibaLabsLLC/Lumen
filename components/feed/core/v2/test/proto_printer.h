@@ -8,6 +8,13 @@
 #include <ostream>
 #include <string>
 
+#include "components/feed/core/proto/v2/store.pb.h"
+#include "components/feed/core/proto/v2/ui.pb.h"
+#include "components/feed/core/proto/v2/wire/client_user_profiles.pb.h"
+#include "components/feed/core/proto/v2/wire/info_card.pb.h"
+#include "components/feed/core/proto/v2/wire/upload_actions_request.pb.h"
+#include "components/feed/core/proto/v2/wire/upload_actions_response.pb.h"
+#include "components/feed/core/proto/v2/xsurface.pb.h"
 
 namespace feedwire {
 class ActionPayload;

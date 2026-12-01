@@ -8,13 +8,17 @@
 #include <string_view>
 
 #include "ash/constants/ash_features.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "ash/webui/common/sea_pen_provider.h"
 #include "ash/webui/common/sea_pen_resources.h"
 #include "ash/webui/common/sea_pen_resources_generated.h"
 #include "ash/webui/common/trusted_types_util.h"
+#include "ash/webui/grit/ash_vc_background_resources.h"
+#include "ash/webui/grit/ash_vc_background_resources_map.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"
 #include "ash/webui/vc_background_ui/url_constants.h"
 #include "chromeos/ash/components/system_web_apps/system_web_app_type.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"

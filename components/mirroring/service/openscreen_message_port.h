@@ -9,10 +9,12 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "components/mirroring/mojom/cast_message_channel.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/openscreen/src/cast/common/public/message_port.h"
 
 namespace mirroring {
 

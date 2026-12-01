@@ -14,6 +14,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/storage_monitor/storage_monitor.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
+#include "services/device/public/mojom/mtp_manager.mojom.h"
 
 namespace base {
 class FilePath;

@@ -15,6 +15,7 @@
 #include "base/no_destructor.h"
 #include "base/observer_list_threadsafe.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/mojom/dxgi_info.mojom.h"
 #include "ui/gl/gl_export.h"
 #include "ui/gl/solid_color_pool_base.h"
 

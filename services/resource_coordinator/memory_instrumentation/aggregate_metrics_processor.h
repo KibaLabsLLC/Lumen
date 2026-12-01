@@ -9,6 +9,7 @@
 
 #include "base/process/process_handle.h"
 #include "build/build_config.h"
+#include "services/resource_coordinator/public/mojom/memory_instrumentation/memory_instrumentation.mojom.h"
 
 namespace memory_instrumentation {
 mojom::AggregatedMetricsPtr ComputeGlobalNativeCodeResidentMemoryKb(

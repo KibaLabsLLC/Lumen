@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "components/content_settings/core/common/content_settings_pattern.h"
+#include "third_party/icu/fuzzers/fuzzer_utils.h"
 
 namespace content_settings {
 

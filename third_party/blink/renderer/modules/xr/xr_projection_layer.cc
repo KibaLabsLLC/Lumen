@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_projection_layer.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_projection_layer_init.h"
 #include "third_party/blink/renderer/modules/xr/xr_frame_provider.h"
 #include "third_party/blink/renderer/modules/xr/xr_rigid_transform.h"
 #include "third_party/blink/renderer/modules/xr/xr_session.h"

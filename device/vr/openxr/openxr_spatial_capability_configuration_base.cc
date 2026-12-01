@@ -7,6 +7,7 @@
 #include "base/notreached.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "third_party/openxr/dev/xr_android.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

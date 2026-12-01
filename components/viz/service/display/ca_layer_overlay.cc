@@ -22,6 +22,7 @@
 #include "components/viz/common/quads/texture_draw_quad.h"
 #include "components/viz/common/quads/tile_draw_quad.h"
 #include "components/viz/service/display/display_resource_provider.h"
+#include "third_party/skia/include/effects/SkColorMatrix.h"
 #include "ui/base/cocoa/ca_backdrop_filter_api.h"
 #include "ui/base/cocoa/remote_layer_api.h"
 #include "ui/gfx/buffer_types.h"

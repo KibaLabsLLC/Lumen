@@ -8,6 +8,8 @@
 
 #include "base/files/file_path.h"
 #include "base/path_service.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace test {
 

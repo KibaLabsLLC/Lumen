@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/view_transition/page_swap_event.h"
 
 #include "third_party/blink/public/common/page_state/page_state.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_page_swap_event_init.h"
 #include "third_party/blink/renderer/core/frame/dom_window.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/core/loader/history_item.h"
@@ -12,6 +13,7 @@
 #include "third_party/blink/renderer/core/navigation_api/navigation_api.h"
 #include "third_party/blink/renderer/core/navigation_api/navigation_type_util.h"
 #include "third_party/blink/renderer/core/view_transition/dom_view_transition.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/uuid.h"
 
 namespace blink {

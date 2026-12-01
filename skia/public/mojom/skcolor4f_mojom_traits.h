@@ -7,6 +7,8 @@
 
 #include <cmath>
 
+#include "skia/public/mojom/skcolor4f.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace mojo {
 

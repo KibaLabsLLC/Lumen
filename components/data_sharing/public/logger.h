@@ -7,6 +7,7 @@
 
 #include "base/observer_list.h"
 #include "base/time/time.h"
+#include "components/data_sharing/public/logger_common.mojom.h"
 
 namespace data_sharing {
 

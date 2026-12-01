@@ -29,6 +29,7 @@
 #include "remoting/base/constants.h"
 #include "remoting/host/base/switches.h"
 #include "remoting/host/ipc_constants.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

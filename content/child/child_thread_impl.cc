@@ -12,6 +12,7 @@
 #include <utility>
 
 #include "base/base_switches.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/compiler_specific.h"
 #include "base/debug/alias.h"
@@ -48,8 +49,10 @@
 #include "content/child/child_process_synthetic_trial_syncer.h"
 #include "content/child/host_receiver_batcher.h"
 #include "content/child/memory_coordinator/child_memory_coordinator.h"
+#include "content/common/child_process.mojom.h"
 #include "content/common/content_constants_internal.h"
 #include "content/common/features.h"
+#include "content/common/field_trial_recorder.mojom.h"
 #include "content/common/in_process_child_thread_params.h"
 #include "content/public/child/child_thread.h"
 #include "content/public/common/content_client.h"
@@ -72,6 +75,7 @@
 #include "sandbox/policy/sandbox_type.h"
 #include "services/device/public/cpp/power_monitor/power_monitor_broadcast_source.h"
 #include "services/resource_coordinator/public/cpp/memory_instrumentation/client_process_impl.h"
+#include "services/resource_coordinator/public/mojom/memory_instrumentation/memory_instrumentation.mojom.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_agent_provider_impl.h"
 #include "third_party/blink/public/common/features.h"
@@ -92,6 +96,7 @@
 #if BUILDFLAG(CLANG_PROFILING_INSIDE_SANDBOX)
 #include <stdio.h>
 #include "base/test/clang_profiling.h"
+#include "build/config/compiler/compiler_buildflags.h"
 #if BUILDFLAG(IS_POSIX)
 #include "base/files/scoped_file.h"
 #endif

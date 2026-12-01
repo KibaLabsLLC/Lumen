@@ -14,6 +14,9 @@
 #include "extensions/browser/suggest_permission_util.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/permissions/api_permission.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom.h"
+#include "third_party/blink/public/mojom/input/pointer_lock_result.mojom.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 
 namespace extensions {
 

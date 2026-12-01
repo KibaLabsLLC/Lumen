@@ -5,6 +5,7 @@
 #include "components/sharing_message/ack_message_handler.h"
 
 #include "base/memory/ptr_util.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_message_sender.h"
 
 AckMessageHandler::AckMessageHandler(

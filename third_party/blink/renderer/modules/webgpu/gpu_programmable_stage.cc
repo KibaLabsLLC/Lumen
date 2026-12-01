@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/webgpu/gpu_programmable_stage.h"
 
 #include "base/compiler_specific.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_gpu_programmable_stage.h"
 #include "third_party/blink/renderer/modules/webgpu/string_utils.h"
 
 namespace blink {

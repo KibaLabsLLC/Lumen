@@ -8,6 +8,7 @@
 #include "build/build_config.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 #include "gpu/ipc/common/surface_handle.h"
+#include "gpu/ipc/common/surface_handle.mojom-shared.h"
 
 namespace mojo {
 

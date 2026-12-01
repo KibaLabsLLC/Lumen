@@ -8,6 +8,7 @@
 #include <optional>
 #include <utility>
 
+#include "chromeos/ash/experiences/arc/mojom/process.mojom.h"
 
 namespace arc {
 

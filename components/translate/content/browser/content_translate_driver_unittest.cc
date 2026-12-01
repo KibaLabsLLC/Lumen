@@ -30,6 +30,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "pdf/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/accessibility/accessibility_features.h"
 
@@ -37,6 +38,7 @@
 #include "components/pdf/browser/pdf_document_helper.h"
 #include "components/pdf/browser/pdf_document_helper_client.h"
 #include "components/translate/content/browser/pdf_translation_coordinator.h"
+#include "pdf/mojom/pdf.mojom.h"
 #include "ui/gfx/geometry/point_f.h"
 #endif
 

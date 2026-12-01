@@ -23,9 +23,11 @@
 #include "base/test/bind.h"
 #include "base/time/time.h"
 #include "base/timer/lap_timer.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "services/screen_ai/public/cpp/utilities.h"
 #include "services/screen_ai/screen_ai_library_wrapper.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 
 #if BUILDFLAG(USE_FAKE_SCREEN_AI)

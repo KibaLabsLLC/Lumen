@@ -8,6 +8,7 @@
 #include <concepts>
 
 #include "chromeos/ash/components/settings/device_settings_cache.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 class PrefService;
 

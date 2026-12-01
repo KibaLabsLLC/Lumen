@@ -14,15 +14,19 @@
 #include "base/scoped_observation.h"
 #include "build/build_config.h"
 #include "content/public/browser/render_widget_host_observer.h"
+#include "ipc/constants.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-test-utils.h"
+#include "third_party/blink/public/mojom/page/widget.mojom-test-utils.h"
 #include "ui/gfx/geometry/rect.h"
 
 #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
 #include <vector>
 
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/blink/public/mojom/choosers/popup_menu.mojom-forward.h"
 #endif
 
 // Test helpers that intercept popup widget creation and display. They live

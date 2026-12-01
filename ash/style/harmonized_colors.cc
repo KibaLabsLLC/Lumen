@@ -10,6 +10,9 @@
 #include <iterator>
 #include <utility>
 
+#include "third_party/material_color_utilities/src/cpp/palettes/tones.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_recipe.h"
 

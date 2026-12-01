@@ -9,6 +9,7 @@
 #include "media/gpu/vaapi/vaapi_utils.h"
 #include "media/gpu/vp8_picture.h"
 #include "media/gpu/vp9_picture.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(ENABLE_HEVC_PARSER_AND_HW_DECODER)
 #include "media/gpu/h265_dpb.h"

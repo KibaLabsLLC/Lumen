@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "components/collaboration/internal/messaging/storage/protocol/message.pb.h"
 
 namespace collaboration::messaging {
 

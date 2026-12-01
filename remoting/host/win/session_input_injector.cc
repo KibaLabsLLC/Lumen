@@ -17,6 +17,9 @@
 #include "base/logging.h"
 #include "base/task/single_thread_task_runner.h"
 #include "remoting/host/sas_injector.h"
+#include "remoting/proto/event.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/win/desktop.h"
+#include "third_party/webrtc/modules/desktop_capture/win/scoped_thread_desktop.h"
 #include "ui/events/keycodes/dom/dom_code.h"
 
 namespace {

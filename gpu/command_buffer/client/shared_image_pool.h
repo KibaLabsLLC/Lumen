@@ -20,6 +20,7 @@
 #include "gpu/command_buffer/common/shared_image_pool_id.h"
 #include "gpu/command_buffer/common/shared_image_usage.h"
 #include "gpu/command_buffer/common/sync_token.h"
+#include "gpu/ipc/common/shared_image_pool_client_interface.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/geometry/size.h"

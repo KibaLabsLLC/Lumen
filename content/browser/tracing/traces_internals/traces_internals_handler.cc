@@ -22,6 +22,11 @@
 #include "services/tracing/public/cpp/background_tracing/trace_report_database.h"
 #include "services/tracing/public/cpp/background_tracing/trace_upload_list.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_session.h"
+#include "third_party/perfetto/protos/perfetto/common/data_source_descriptor.gen.h"
+#include "third_party/perfetto/protos/perfetto/common/tracing_service_state.gen.h"
+#include "third_party/perfetto/protos/perfetto/common/track_event_descriptor.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/trace_config.gen.h"
+#include "third_party/snappy/src/snappy.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/functional/bind.h"
@@ -29,6 +34,8 @@
 #include "base/location.h"
 #include "base/task/thread_pool.h"
 #include "skia/ext/codec_utils.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/win/get_elevation_icon.h"
 #endif
 

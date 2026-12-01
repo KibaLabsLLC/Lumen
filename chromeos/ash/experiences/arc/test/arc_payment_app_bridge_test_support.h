@@ -12,6 +12,8 @@
 #include "chromeos/ash/experiences/arc/pay/arc_payment_app_bridge.h"
 #include "chromeos/ash/experiences/arc/session/arc_service_manager.h"
 #include "chromeos/components/payments/mock_payment_app_instance.h"
+#include "chromeos/components/payments/mojom/payment_app.mojom.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom.h"
 #include "components/user_prefs/test/test_browser_context_with_prefs.h"
 #include "content/public/test/browser_task_environment.h"
 

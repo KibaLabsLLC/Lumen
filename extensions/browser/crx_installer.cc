@@ -24,6 +24,7 @@
 #include "base/time/time.h"
 #include "base/version.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "components/crx_file/crx_verifier.h"
 #include "components/keyed_service/content/browser_context_keyed_service_shutdown_notifier_factory.h"
 #include "components/keyed_service/core/keyed_service_shutdown_notifier.h"
@@ -61,6 +62,7 @@
 #include "extensions/browser/requirements_checker.h"
 #include "extensions/browser/scoped_extension_keep_alive.h"
 #include "extensions/browser/ui_util.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension_features.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/extension_urls.h"
@@ -76,6 +78,8 @@
 #include "extensions/common/switches.h"
 #include "extensions/common/user_script.h"
 #include "extensions/common/verifier_formats.h"
+#include "extensions/strings/grit/extensions_strings.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/l10n/l10n_util.h"
 
 #if BUILDFLAG(IS_CHROMEOS)

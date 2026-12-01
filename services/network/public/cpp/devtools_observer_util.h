@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_DEVTOOLS_OBSERVER_UTIL_H_
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
 
 namespace network {
 struct ResourceRequest;

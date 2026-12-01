@@ -14,6 +14,7 @@
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/model/data_type_sync_bridge.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/password_sharing_invitation_specifics.pb.h"
 
 namespace syncer {
 class DataTypeLocalChangeProcessor;

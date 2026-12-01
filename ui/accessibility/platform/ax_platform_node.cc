@@ -10,6 +10,7 @@
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/accessibility/platform/ax_platform.h"
 #include "ui/accessibility/platform/ax_platform_node_delegate.h"
+#include "ui/base/buildflags.h"
 
 namespace ui {
 

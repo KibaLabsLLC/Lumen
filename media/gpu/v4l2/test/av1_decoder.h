@@ -18,6 +18,7 @@
 // ObuSequenceHeader doesn't.
 #include <optional>
 
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 struct v4l2_ctrl_av1_frame;
 

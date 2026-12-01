@@ -5,6 +5,7 @@
 #ifndef ASH_SYSTEM_NOTIFICATION_CENTER_NOTIFICATION_STYLE_UTILS_H_
 #define ASH_SYSTEM_NOTIFICATION_CENTER_NOTIFICATION_STYLE_UTILS_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/font.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/controls/button/button.h"

@@ -4,6 +4,7 @@
 
 #include "components/autofill/core/browser/ml_model/logging/ml_log_router.h"
 
+#include "components/autofill/core/browser/ml_model/logging/autofill_ml_internals.mojom.h"
 
 namespace autofill {
 

@@ -14,6 +14,7 @@
 #include "cc/cc_export.h"
 #include "cc/paint/image_id.h"
 #include "cc/tiles/image_controller.h"
+#include "third_party/skia/include/core/SkImage.h"
 
 namespace cc {
 

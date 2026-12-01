@@ -17,6 +17,7 @@
 #include "base/time/default_clock.h"
 #include "build/build_config.h"
 #include "net/base/features.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

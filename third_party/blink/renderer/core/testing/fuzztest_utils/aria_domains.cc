@@ -5,7 +5,10 @@
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/aria_domains.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/core/accessibility/ax_utilities_generated.h"
+#include "third_party/blink/renderer/core/html_names.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/common_domains.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 

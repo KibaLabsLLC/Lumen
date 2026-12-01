@@ -16,6 +16,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/time/time.h"
 #include "net/nqe/effective_connection_type.h"
+#include "services/network/public/mojom/web_client_hints_types.mojom-shared.h"
 
 namespace url {
 class Origin;

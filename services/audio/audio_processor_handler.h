@@ -14,6 +14,7 @@
 #include "media/audio/aecdump_recording_manager.h"
 #include "media/base/audio_glitch_info.h"
 #include "media/base/audio_processing.h"
+#include "media/mojo/mojom/audio_processing.mojom.h"
 #include "media/webrtc/audio_processor.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "services/audio/reference_output.h"

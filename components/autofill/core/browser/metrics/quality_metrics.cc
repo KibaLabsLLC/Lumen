@@ -34,6 +34,9 @@
 #include "components/autofill/core/common/autofill_features.h"
 #include "components/autofill/core/common/html_field_types.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/icu/source/common/unicode/urename.h"
+#include "third_party/icu/source/common/unicode/uscript.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
 
 namespace autofill::autofill_metrics {
 

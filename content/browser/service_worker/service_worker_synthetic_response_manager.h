@@ -15,6 +15,9 @@
 #include "content/common/service_worker/race_network_request_write_buffer_manager.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/blink/public/common/service_worker/service_worker_status_code.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_response.mojom-forward.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_fetch_response_callback.mojom-forward.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_stream_handle.mojom-forward.h"
 
 namespace content {
 class ServiceWorkerClient;

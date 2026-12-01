@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/cert/sct_status_flags.h"
+#include "services/network/public/mojom/sct_status_flags.mojom-shared.h"
 
 namespace mojo {
 

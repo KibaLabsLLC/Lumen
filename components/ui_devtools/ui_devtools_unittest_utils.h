@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/ui_devtools/protocol.h"
 #include "components/ui_devtools/ui_element.h"
 #include "components/ui_devtools/ui_element_delegate.h"
 #include "testing/gmock/include/gmock/gmock.h"

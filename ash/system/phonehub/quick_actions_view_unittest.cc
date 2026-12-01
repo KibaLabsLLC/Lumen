@@ -9,6 +9,7 @@
 #include "ash/test/ash_test_base.h"
 #include "base/test/scoped_feature_list.h"
 #include "chromeos/ash/components/phonehub/fake_phone_hub_manager.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/events/test/test_event.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/test/button_test_api.h"

@@ -15,6 +15,7 @@
 #include "base/json/json_writer.h"
 #include "base/values.h"
 #include "content/public/common/url_constants.h"
+#include "extensions/common/api/permissions.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/permissions/permission_set.h"

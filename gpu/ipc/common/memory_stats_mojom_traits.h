@@ -8,6 +8,7 @@
 #include "build/build_config.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 #include "gpu/ipc/common/memory_stats.h"
+#include "gpu/ipc/common/memory_stats.mojom-shared.h"
 
 namespace mojo {
 

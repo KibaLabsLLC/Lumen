@@ -18,7 +18,9 @@
 #include "base/values.h"
 #include "extensions/browser/api/usb/usb_device_manager.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/usb.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 
 namespace extensions {
 

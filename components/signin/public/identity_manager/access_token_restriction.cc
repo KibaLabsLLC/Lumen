@@ -10,6 +10,7 @@
 #include "google_apis/gaia/gaia_constants.h"
 
 #if !BUILDFLAG(IS_FUCHSIA)
+#include "pdf/buildflags.h"  // nogncheck
 #endif                       // !BUILDFLAG(IS_FUCHSIA)
 
 namespace signin {

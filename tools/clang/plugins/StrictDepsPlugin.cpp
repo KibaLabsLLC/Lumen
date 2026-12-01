@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "DiagnosticConsumer.h"
+#include "llvm/Support/MemoryBuffer.h"
 
 namespace chrome_checker {
 

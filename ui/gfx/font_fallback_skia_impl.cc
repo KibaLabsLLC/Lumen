@@ -17,6 +17,10 @@
 #include "base/i18n/language_tag.h"
 #include "base/strings/utf_string_conversion_utils.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
+#include "third_party/icu/source/common/unicode/utf16.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace gfx {
 

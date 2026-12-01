@@ -8,6 +8,9 @@
 
 #include "base/check_op.h"
 #include "base/logging.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
+#include "third_party/skia/include/core/SkPoint.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace ash::util {

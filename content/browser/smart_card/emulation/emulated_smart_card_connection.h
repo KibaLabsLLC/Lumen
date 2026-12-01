@@ -10,6 +10,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 
 namespace content {
 

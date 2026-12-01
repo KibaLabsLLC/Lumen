@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "base/functional/callback_helpers.h"
+#include "components/cast_receiver/proto/input_event.pb.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_widget_host_view.h"
 #include "content/public/browser/web_contents.h"

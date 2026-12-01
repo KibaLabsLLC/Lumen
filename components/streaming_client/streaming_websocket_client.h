@@ -22,6 +22,7 @@
 #include "mojo/public/cpp/system/simple_watcher.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/network_context_getter.h"
+#include "services/network/public/mojom/websocket.mojom.h"
 #include "url/gurl.h"
 
 namespace streaming_client {

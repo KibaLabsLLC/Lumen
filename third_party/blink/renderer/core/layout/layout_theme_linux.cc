@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/layout/layout_theme_linux.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/public/resources/grit/blink_resources.h"
 #include "third_party/blink/renderer/core/html/forms/html_select_element.h"
 #include "third_party/blink/renderer/platform/data_resource_helper.h"
 

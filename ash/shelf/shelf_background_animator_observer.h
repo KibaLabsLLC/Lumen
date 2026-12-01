@@ -6,6 +6,7 @@
 #define ASH_SHELF_SHELF_BACKGROUND_ANIMATOR_OBSERVER_H_
 
 #include "ash/ash_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

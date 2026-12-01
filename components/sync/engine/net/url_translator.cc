@@ -4,6 +4,7 @@
 
 #include "components/sync/engine/net/url_translator.h"
 
+#include "build/branding_buildflags.h"
 #include "net/base/url_util.h"
 
 namespace syncer {

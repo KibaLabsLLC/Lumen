@@ -10,6 +10,7 @@
 #include "base/feature_list.h"
 #include "base/time/time.h"
 #include "components/history/core/browser/features.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace history {

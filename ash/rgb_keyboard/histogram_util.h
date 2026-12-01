@@ -8,6 +8,7 @@
 #include <string>
 
 #include "ash/ash_export.h"
+#include "third_party/cros_system_api/dbus/rgbkbd/dbus-constants.h"
 
 namespace ash::rgb_keyboard::metrics {
 constexpr char kRgbKeyboardHistogramPrefix[] = "ChromeOS.RgbKeyboard.";

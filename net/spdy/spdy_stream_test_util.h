@@ -17,6 +17,7 @@
 #include "net/log/net_log_source.h"
 #include "net/spdy/spdy_read_queue.h"
 #include "net/spdy/spdy_stream.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 
 namespace net::test {
 

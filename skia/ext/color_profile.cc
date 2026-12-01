@@ -10,6 +10,9 @@
 #include "base/check.h"
 #include "base/notreached.h"
 #include "skia/ext/cicp.h"
+#include "third_party/skia/include/codec/SkCodec.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/private/chromium/SkCodecsICCProfileChromium.h"
 
 namespace skia {
 

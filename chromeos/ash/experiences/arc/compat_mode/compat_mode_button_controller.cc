@@ -10,14 +10,17 @@
 #include "ash/public/cpp/arc_compat_mode_util.h"
 #include "ash/public/cpp/arc_resize_lock_type.h"
 #include "ash/public/cpp/window_properties.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/functional/bind.h"
 #include "chromeos/ash/experiences/arc/compat_mode/arc_resize_lock_pref_delegate.h"
 #include "chromeos/ash/experiences/arc/compat_mode/arc_window_property_util.h"
 #include "chromeos/ash/experiences/arc/compat_mode/compat_mode_button.h"
 #include "chromeos/constants/chromeos_features.h"
 #include "chromeos/ui/frame/default_frame_header.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/views/accessibility/view_accessibility.h"
+#include "ui/views/vector_icons.h"
 
 namespace arc {
 

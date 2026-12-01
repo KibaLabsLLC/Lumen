@@ -20,6 +20,7 @@
 #include "components/storage_monitor/storage_info.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "services/device/public/mojom/mtp_manager.mojom-forward.h"
 #endif
 
 class MediaFileSystemRegistryTest;

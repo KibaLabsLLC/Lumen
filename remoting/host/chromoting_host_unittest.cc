@@ -37,6 +37,7 @@
 #include "remoting/host/client_session.h"
 #include "remoting/host/fake_desktop_environment.h"
 #include "remoting/host/host_mock_objects.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
 #include "remoting/host/peer_session_impl.h"
 #include "remoting/protocol/connection_to_client.h"
 #include "remoting/protocol/fake_connection_to_client.h"

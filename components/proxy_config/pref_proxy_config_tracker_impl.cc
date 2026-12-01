@@ -26,6 +26,7 @@
 #include "net/base/proxy_server.h"
 #include "net/base/proxy_string_util.h"
 #include "net/base/url_util.h"
+#include "net/net_buildflags.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 

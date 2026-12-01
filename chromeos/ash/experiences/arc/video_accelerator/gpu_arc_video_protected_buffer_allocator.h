@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/threading/thread_checker.h"
+#include "chromeos/ash/experiences/arc/mojom/video_protected_buffer_allocator.mojom.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 
 namespace arc {

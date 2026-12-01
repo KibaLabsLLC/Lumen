@@ -11,6 +11,7 @@
 #include <variant>
 
 #include "base/notreached.h"
+#include "third_party/cardboard/src/sdk/include/cardboard.h"
 
 namespace device {
 

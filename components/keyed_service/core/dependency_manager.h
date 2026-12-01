@@ -11,6 +11,7 @@
 #include "base/dcheck_is_on.h"
 #include "base/memory/raw_ptr.h"
 #include "components/keyed_service/core/dependency_graph.h"
+#include "components/keyed_service/core/features_buildflags.h"
 #include "components/keyed_service/core/keyed_service_export.h"
 
 class KeyedServiceBaseFactory;

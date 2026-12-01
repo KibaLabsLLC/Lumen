@@ -25,6 +25,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "build/chromecast_buildflags.h"
 #include "cc/trees/layer_tree_settings.h"
 #include "components/viz/common/features.h"
 #include "content/public/common/content_client.h"
@@ -45,6 +46,10 @@
 #include "media/base/key_systems_impl.h"
 #include "media/base/media_switches.h"
 #include "media/base/renderer_factory_selector.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/key_system_support.mojom.h"
+#include "media/mojo/mojom/media_metrics_provider.mojom.h"
 #include "media/renderers/default_decoder_factory.h"
 #include "media/renderers/renderer_impl_factory.h"
 #include "media/video/gpu_video_accelerator_factories.h"
@@ -127,6 +132,7 @@
 #include "media/base/win/mf_feature_checks.h"
 #include "media/cdm/win/media_foundation_cdm.h"
 #include "media/mojo/clients/win/media_foundation_renderer_client_factory.h"
+#include "media/mojo/mojom/speech_recognition_service.mojom.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace {

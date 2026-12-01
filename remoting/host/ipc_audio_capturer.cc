@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "remoting/host/desktop_session_proxy.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

@@ -6,6 +6,7 @@
 #define UI_VIEWS_WINDOW_FRAME_BACKGROUND_H_
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/views_export.h"

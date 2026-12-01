@@ -20,6 +20,7 @@
 #include "components/enterprise/device_trust/core/attestation/attestation_switches.h"
 #include "components/enterprise/device_trust/core/attestation/attestation_utils.h"
 #include "components/enterprise/device_trust/core/attestation/crypto_utility.h"
+#include "components/enterprise/device_trust/core/attestation/proto/device_trust_attestation_ca.pb.h"
 #include "components/enterprise/device_trust/core/common_types.h"
 #include "crypto/aes_cbc.h"
 #include "crypto/hash.h"

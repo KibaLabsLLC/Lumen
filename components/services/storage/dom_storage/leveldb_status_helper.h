@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SERVICES_STORAGE_DOM_STORAGE_LEVELDB_STATUS_HELPER_H_
 #define COMPONENTS_SERVICES_STORAGE_DOM_STORAGE_LEVELDB_STATUS_HELPER_H_
 
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace storage {
 

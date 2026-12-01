@@ -7,8 +7,10 @@
 
 #include <string>
 
+#include "remoting/base/buildflags.h"
 
 #if BUILDFLAG(REMOTING_MULTI_PROCESS)
+#include "remoting/host/mojom/remoting_host.mojom.h"
 #endif
 
 namespace remoting {

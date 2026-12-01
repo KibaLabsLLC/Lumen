@@ -5,6 +5,7 @@
 #include "components/autofill/core/browser/geo/alternative_state_name_map_test_util.h"
 
 #include "base/strings/utf_string_conversions.h"
+#include "components/autofill/core/browser/proto/states.pb.h"
 
 namespace autofill::test {
 

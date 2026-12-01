@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
 #include "base/observer_list_types.h"
+#include "chromeos/ash/components/dbus/rmad/rmad.pb.h"
 #include "chromeos/dbus/common/dbus_callback.h"
 
 namespace dbus {

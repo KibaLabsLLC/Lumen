@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "components/js_injection/common/enum.mojom-forward.h"
+#include "components/js_injection/common/interfaces.mojom-forward.h"
 #include "third_party/blink/public/common/messaging/string_message_codec.h"
 
 namespace content {

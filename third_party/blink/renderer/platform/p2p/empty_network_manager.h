@@ -8,6 +8,8 @@
 #include "base/memory/weak_ptr.h"
 #include "base/threading/thread_checker.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/webrtc/rtc_base/network.h"
+#include "third_party/webrtc/rtc_base/ip_address.h"
 
 namespace blink {
 

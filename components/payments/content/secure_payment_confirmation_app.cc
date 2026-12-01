@@ -12,6 +12,7 @@
 #include "base/base64.h"
 #include "base/base64url.h"
 #include "base/check.h"
+#include "base/containers/flat_tree.h"
 #include "base/containers/to_vector.h"
 #include "base/feature_list.h"
 #include "base/json/json_writer.h"
@@ -37,6 +38,7 @@
 #include "device/fido/public/fido_types.h"
 #include "device/fido/public/public_key_credential_descriptor.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 #include "url/url_constants.h"
 
 namespace payments {

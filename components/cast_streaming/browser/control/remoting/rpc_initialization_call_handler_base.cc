@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "media/cast/openscreen/remoting_message_factories.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 
 namespace cast_streaming::remoting {
 

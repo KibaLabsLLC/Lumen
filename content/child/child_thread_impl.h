@@ -21,13 +21,19 @@
 #include "build/build_config.h"
 #include "components/variations/child_process_field_trial_syncer.h"
 #include "content/child/child_process_synthetic_trial_syncer.h"
+#include "content/common/associated_interfaces.mojom.h"
+#include "content/common/child_process.mojom.h"
 #include "content/public/child/child_thread.h"
+#include "ipc/ipc.mojom.h"
 #include "ipc/ipc_listener.h"
 #include "mojo/public/cpp/bindings/generic_pending_receiver.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"
 #include "mojo/public/cpp/system/message_pipe.h"
+#include "services/tracing/public/mojom/background_tracing_agent.mojom.h"
+#include "third_party/blink/public/mojom/associated_interfaces/associated_interfaces.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "content/public/common/font_cache_win.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #endif
 

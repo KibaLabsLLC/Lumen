@@ -6,6 +6,7 @@
 
 #include "DiagnosticConsumer.h"
 #include "Util.h"
+#include "llvm/Support/MemoryBuffer.h"
 
 namespace chrome_checker {
 

@@ -19,6 +19,8 @@
 #include "chromeos/ash/components/dbus/cicerone/fake_cicerone_client.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
+#include "third_party/cros_system_api/dbus/vm_cicerone/dbus-constants.h"
 
 namespace ash {
 

@@ -17,6 +17,7 @@
 #include "base/win/scoped_co_mem.h"
 #include "remoting/host/audio_capturer.h"
 #include "remoting/host/win/audio_volume_filter_win.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_TAB_STRIP_TESTING_EVENT_MATCHERS_H_
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_TESTING_EVENT_MATCHERS_H_
 
+#include "components/browser_apis/tab_strip/tab_strip_api_events.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace tabs_api {

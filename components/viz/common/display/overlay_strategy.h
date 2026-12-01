@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "components/viz/common/buildflags.h"
 #include "components/viz/common/viz_common_export.h"
 
 namespace viz {

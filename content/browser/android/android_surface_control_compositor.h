@@ -18,6 +18,7 @@
 #include "components/viz/host/host_frame_sink_client.h"
 #include "gpu/ipc/common/surface_handle.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "services/viz/privileged/mojom/compositing/display_private.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace ui {

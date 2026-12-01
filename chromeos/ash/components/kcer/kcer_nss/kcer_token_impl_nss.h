@@ -23,6 +23,7 @@
 #include "net/cert/cert_database.h"
 #include "net/cert/scoped_nss_types.h"
 #include "net/cert/x509_certificate.h"
+#include "third_party/cros_system_api/constants/pkcs11_custom_attributes.h"
 
 namespace kcer::internal {
 

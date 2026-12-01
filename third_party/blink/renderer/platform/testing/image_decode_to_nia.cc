@@ -38,6 +38,7 @@
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/platform/image-decoders/image_decoder.h"
 #include "third_party/blink/renderer/platform/wtf/shared_buffer.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 static inline void set_u32le(base::span<uint8_t> ptr, uint32_t val) {
   ptr[0] = val >> 0;

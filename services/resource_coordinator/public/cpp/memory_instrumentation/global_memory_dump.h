@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "services/resource_coordinator/public/mojom/memory_instrumentation/memory_instrumentation.mojom.h"
 
 namespace memory_instrumentation {
 

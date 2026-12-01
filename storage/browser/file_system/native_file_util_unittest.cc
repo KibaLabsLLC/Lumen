@@ -21,6 +21,7 @@
 #endif
 
 #if BUILDFLAG(IS_WIN)
+#include "windows.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace storage {

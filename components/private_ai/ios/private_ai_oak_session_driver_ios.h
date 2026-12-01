@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "base/memory/weak_ptr.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/oak_session_service/oak_session_service.h"
 #include "components/private_ai/oak_session_service/oak_tls_session_service.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"

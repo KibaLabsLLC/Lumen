@@ -22,6 +22,7 @@
 
 #include <algorithm>
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_svg_path_data_settings.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/core/style/computed_style.h"

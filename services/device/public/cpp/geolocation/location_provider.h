@@ -7,6 +7,8 @@
 
 #include "base/compiler_specific.h"
 #include "base/functional/callback.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

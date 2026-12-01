@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "third_party/boringssl/src/include/openssl/pool.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

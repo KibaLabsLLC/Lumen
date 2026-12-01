@@ -6,6 +6,7 @@
 
 #include <tuple>
 
+#include "third_party/blink/public/mojom/frame/policy_container.mojom.h"
 
 namespace content {
 

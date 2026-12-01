@@ -14,7 +14,10 @@
 #include "base/memory/ptr_util.h"
 #include "base/notreached.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_descriptors.h"
+#include "components/optimization_guide/proto/descriptors.pb.h"
+#include "components/optimization_guide/proto/model_quality_metadata.pb.h"
 #include "services/on_device_model/ml/chrome_ml_audio_buffer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace optimization_guide {
 

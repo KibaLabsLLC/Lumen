@@ -11,6 +11,8 @@
 #include "base/observer_list_types.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/serial_chooser.h"
+#include "services/device/public/mojom/serial.mojom.h"
+#include "third_party/blink/public/mojom/serial/serial.mojom.h"
 
 namespace url {
 class Origin;

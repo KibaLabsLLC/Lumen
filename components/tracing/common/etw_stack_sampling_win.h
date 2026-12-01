@@ -7,6 +7,8 @@
 
 #include "build/build_config.h"
 #include "components/tracing/tracing_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
 
 static_assert(BUILDFLAG(IS_WIN));
 

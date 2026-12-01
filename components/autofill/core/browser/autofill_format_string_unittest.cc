@@ -5,6 +5,7 @@
 #include "components/autofill/core/browser/autofill_format_string.h"
 
 #include "components/autofill/core/browser/field_types.h"
+#include "components/autofill/core/browser/proto/server.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace autofill {

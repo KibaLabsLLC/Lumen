@@ -10,6 +10,7 @@
 #include "base/test/test_future.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/ip_address.h"
+#include "services/network/public/mojom/mdns_responder.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

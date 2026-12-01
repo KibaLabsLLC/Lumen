@@ -17,6 +17,7 @@
 #include "components/variations/active_field_trials.h"
 #include "components/variations/variations_client.h"
 #include "components/variations/variations_features.h"
+#include "content/common/renderer_variations_configuration.mojom.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
@@ -24,6 +25,7 @@
 #include "content/public/browser/storage_partition.h"
 #include "ipc/ipc_channel_proxy.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace content {

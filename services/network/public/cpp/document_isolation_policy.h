@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom-shared.h"
 
 namespace network {
 

@@ -7,6 +7,7 @@
 #include "base/strings/stringize_macros.h"
 #include "base/system/sys_info.h"
 #include "build/build_config.h"
+#include "remoting/base/version.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #include "base/linux_util.h"

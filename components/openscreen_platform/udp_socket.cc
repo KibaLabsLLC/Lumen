@@ -14,6 +14,8 @@
 #include "net/base/address_family.h"
 #include "net/base/ip_endpoint.h"
 #include "net/base/net_errors.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
+#include "third_party/openscreen/src/platform/base/udp_packet.h"
 
 // Open Screen expects us to provide linked implementations of some of its
 // static create methods, which have to be in their namespace.

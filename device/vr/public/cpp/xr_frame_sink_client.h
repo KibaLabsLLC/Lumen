@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
 #include "services/network/public/cpp/renderer_process_id.h"
+#include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom-forward.h"
 
 namespace viz {
 class FrameSinkId;

@@ -11,6 +11,8 @@
 #include <string>
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "services/tracing/public/mojom/perfetto_service.mojom-shared.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_descriptor.h"
 
 namespace mojo {
 template <>

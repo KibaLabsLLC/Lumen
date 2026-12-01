@@ -24,6 +24,7 @@
 #include "components/supervised_user/core/browser/supervised_user_url_filtering_service.h"
 #include "components/supervised_user/core/common/features.h"
 #include "components/supervised_user/core/common/pref_names.h"
+#include "extensions/buildflags/buildflags.h"
 
 namespace supervised_user {
 namespace {

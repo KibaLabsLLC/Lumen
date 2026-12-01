@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/core/dom/scroll_marker_group_pseudo_element.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_axis.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_into_view_options.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/focus_params.h"
 #include "third_party/blink/renderer/core/dom/scroll_marker_pseudo_element.h"

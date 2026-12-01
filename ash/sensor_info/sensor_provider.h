@@ -16,6 +16,7 @@
 #include "ash/sensor_info/sensor_types.h"
 #include "base/gtest_prod_util.h"
 #include "base/observer_list.h"
+#include "chromeos/components/sensors/mojom/cros_sensor_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

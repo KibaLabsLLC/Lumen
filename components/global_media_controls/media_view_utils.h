@@ -5,6 +5,8 @@
 #ifndef COMPONENTS_GLOBAL_MEDIA_CONTROLS_MEDIA_VIEW_UTILS_H_
 #define COMPONENTS_GLOBAL_MEDIA_CONTROLS_MEDIA_VIEW_UTILS_H_
 
+#include "services/media_session/public/mojom/media_session.mojom.h"
+#include "third_party/icu/source/i18n/unicode/measfmt.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace global_media_controls {

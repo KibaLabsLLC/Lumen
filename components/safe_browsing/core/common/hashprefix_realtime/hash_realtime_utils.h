@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 #include "url/gurl.h"
 
 class PrefService;

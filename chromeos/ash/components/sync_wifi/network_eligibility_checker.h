@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom-forward.h"
+#include "chromeos/services/network_config/public/mojom/network_types.mojom-forward.h"
 
 namespace ash::sync_wifi {
 

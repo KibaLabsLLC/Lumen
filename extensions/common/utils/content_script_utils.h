@@ -11,6 +11,7 @@
 #include "base/files/file_path.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_resource.h"
+#include "extensions/common/mojom/match_origin_as_fallback.mojom-forward.h"
 #include "extensions/common/user_script.h"
 
 // Contains helper methods for parsing content script fields.

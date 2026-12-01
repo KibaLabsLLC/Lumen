@@ -11,6 +11,7 @@
 #include "base/run_loop.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 #ifndef ML_INTERNAL_TEXT_SAFETY_SESSION_MIGRATION
 #define ML_INTERNAL_TEXT_SAFETY_SESSION_MIGRATION 1

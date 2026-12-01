@@ -5,6 +5,7 @@
 #include "components/content_extraction/content/browser/inner_text.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/content_extraction/inner_text.mojom.h"
 
 namespace content_extraction {
 

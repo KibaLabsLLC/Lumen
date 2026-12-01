@@ -21,6 +21,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/types/expected.h"
 #include "gpu/ipc/service/gpu_ipc_service_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/win/d3d_shared_fence.h"
 #include "ui/gl/dc_commit_error.h"
 #include "ui/gl/solid_color_pool_base.h"

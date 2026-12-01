@@ -13,6 +13,7 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/task/thread_pool.h"
+#include "components/record_replay/core/browser/recording.pb.h"
 #include "components/record_replay/core/browser/task_database.h"
 #include "components/record_replay/core/common/record_replay_features.h"
 #include "components/record_replay/core/common/record_replay_switches.h"

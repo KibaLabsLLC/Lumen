@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/browser_apis/tab_strip/tab_strip_api_types.mojom-shared.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/browser_apis/tab_strip/types/node_id_mojom_traits.h"
 #include "components/browser_apis/tab_strip/types/path.h"

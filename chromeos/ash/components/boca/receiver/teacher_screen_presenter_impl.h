@@ -16,6 +16,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/boca/notifications/boca_notification_handler.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "chromeos/ash/components/boca/teacher_screen_presenter.h"
 
 namespace google_apis {

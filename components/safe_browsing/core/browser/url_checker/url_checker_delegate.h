@@ -12,6 +12,7 @@
 #include "base/types/optional_ref.h"
 #include "base/unguessable_token.h"
 #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 
 namespace content {
 class WebContents;

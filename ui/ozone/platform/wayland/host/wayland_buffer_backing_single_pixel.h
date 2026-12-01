@@ -5,6 +5,7 @@
 #ifndef UI_OZONE_PLATFORM_WAYLAND_HOST_WAYLAND_BUFFER_BACKING_SINGLE_PIXEL_H_
 #define UI_OZONE_PLATFORM_WAYLAND_HOST_WAYLAND_BUFFER_BACKING_SINGLE_PIXEL_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/ozone/platform/wayland/host/wayland_buffer_backing.h"
 
 namespace ui {

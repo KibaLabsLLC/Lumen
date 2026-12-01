@@ -12,6 +12,7 @@
 #include "ash/login/ui/login_test_utils.h"
 #include "ash/shell.h"
 #include "ash/system/model/system_tray_model.h"
+#include "components/strings/grit/components_strings.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"

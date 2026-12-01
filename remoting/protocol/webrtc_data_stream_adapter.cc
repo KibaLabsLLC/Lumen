@@ -20,6 +20,7 @@
 #include "remoting/base/compound_buffer.h"
 #include "remoting/base/logging.h"
 #include "remoting/protocol/message_serialization.h"
+#include "third_party/webrtc/api/data_channel_interface.h"
 
 namespace remoting::protocol {
 

@@ -17,6 +17,7 @@
 #include "components/payments/core/payment_details.h"
 #include "components/payments/core/payment_details_validation.h"
 #include "components/payments/core/payments_validators.h"
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 #include "url/origin.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

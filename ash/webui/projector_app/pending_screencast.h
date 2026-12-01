@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom.h"
 #include "base/files/file_path.h"
 #include "base/time/time.h"
 

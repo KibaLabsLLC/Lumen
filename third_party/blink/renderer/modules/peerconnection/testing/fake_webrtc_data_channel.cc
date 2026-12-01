@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/modules/peerconnection/testing/fake_webrtc_data_channel.h"
 
+#include "third_party/webrtc/api/make_ref_counted.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
 
 namespace blink {
 

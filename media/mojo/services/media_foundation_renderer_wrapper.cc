@@ -8,6 +8,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "media/base/media_switches.h"
 #include "media/base/win/mf_helpers.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "media/mojo/services/media_foundation_gpu_info_monitor.h"
 #include "media/mojo/services/mojo_media_log.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"

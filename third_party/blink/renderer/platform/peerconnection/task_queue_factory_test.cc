@@ -16,6 +16,10 @@
 #include "base/test/test_waitable_event.h"
 #include "base/time/time.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/field_trials_view.h"
+#include "third_party/webrtc/api/task_queue/task_queue_base.h"
+#include "third_party/webrtc/api/task_queue/task_queue_factory.h"
+#include "third_party/webrtc/api/task_queue/task_queue_test.h"
 #include "third_party/webrtc_overrides/test/metronome_like_task_queue_test.h"
 #include "third_party/webrtc_overrides/timer_based_tick_provider.h"
 

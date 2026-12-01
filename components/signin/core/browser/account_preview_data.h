@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace signin {

@@ -8,6 +8,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/feature_list.h"
+#include "components/privacy_sandbox/privacy_sandbox_attestations/proto/privacy_sandbox_attestations.pb.h"
 #include "net/base/schemeful_site.h"
 #include "third_party/blink/public/common/features.h"
 #include "url/gurl.h"

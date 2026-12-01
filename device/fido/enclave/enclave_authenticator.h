@@ -19,6 +19,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/metrics/field_trial_params.h"
 #include "base/types/expected.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "device/fido/authenticator_get_assertion_response.h"
 #include "device/fido/authenticator_make_credential_response.h"
 #include "device/fido/cable/v2_constants.h"
@@ -32,6 +33,7 @@
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/fido_types.h"
 #include "services/data_decoder/public/cpp/data_decoder.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace device::enclave {
 

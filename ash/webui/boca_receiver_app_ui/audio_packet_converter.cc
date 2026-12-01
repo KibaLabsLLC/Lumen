@@ -8,8 +8,10 @@
 #include <cstdint>
 #include <string>
 
+#include "ash/webui/boca_receiver_app_ui/mojom/boca_receiver.mojom.h"
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace ash::boca_receiver {
 

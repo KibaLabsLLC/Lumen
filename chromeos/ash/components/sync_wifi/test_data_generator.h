@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_SYNC_WIFI_TEST_DATA_GENERATOR_H_
 #define CHROMEOS_ASH_COMPONENTS_SYNC_WIFI_TEST_DATA_GENERATOR_H_
 
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
 
 namespace ash::sync_wifi {
 

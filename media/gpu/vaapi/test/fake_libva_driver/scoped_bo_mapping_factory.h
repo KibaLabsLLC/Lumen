@@ -11,6 +11,7 @@
 #include "base/files/scoped_file.h"
 #include "base/memory/raw_ref.h"
 #include "base/synchronization/lock.h"
+#include "third_party/minigbm/src/gbm.h"
 #include "ui/gfx/linux/scoped_gbm_device.h"
 
 namespace media::internal {

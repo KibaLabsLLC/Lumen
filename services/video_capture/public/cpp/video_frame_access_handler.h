@@ -11,6 +11,7 @@
 #include "base/memory/ref_counted.h"
 #include "media/capture/video/video_capture_device.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/video_capture/public/mojom/video_frame_handler.mojom.h"
 
 namespace video_capture {
 

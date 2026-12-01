@@ -10,6 +10,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/crash/core/common/crash_key.h"
+#include "components/optimization_guide/core/optimization_guide_features.h"
 #include "gpu/config/gpu_info_collector.h"
 #include "gpu/config/gpu_util.h"
 #include "gpu/config/webgpu_blocklist_impl.h"

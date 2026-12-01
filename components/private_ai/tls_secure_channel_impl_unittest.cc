@@ -19,6 +19,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "components/private_ai/common/private_ai_logger.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/status_code.h"
 #include "components/private_ai/tls_certificate_downloader.h"
 #include "components/private_ai/tls_certificate_repository.h"

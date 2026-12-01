@@ -51,6 +51,8 @@
 #include "components/personal_context/core/context_memory_error.h"
 #include "components/personal_context/core/personal_context_debug_features.h"
 #include "components/personal_context/core/personal_context_service.h"
+#include "components/personal_context/proto/context_memory_service.pb.h"
+#include "components/personal_context/proto/features/at_memory.pb.h"
 #include "components/prefs/pref_service.h"
 #include "net/base/network_change_notifier.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"

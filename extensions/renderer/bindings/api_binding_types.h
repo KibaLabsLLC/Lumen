@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "v8/include/v8.h"
 
 namespace extensions {
 namespace binding {

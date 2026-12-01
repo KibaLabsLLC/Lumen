@@ -14,6 +14,7 @@
 #include "cc/base/tiling_data.h"
 #include "cc/cc_export.h"
 #include "cc/layers/tile_based_layer_impl.h"
+#include "cc/mojom/missing_tile_reason.mojom.h"
 #include "cc/tiles/tile_draw_info.h"
 #include "cc/tiles/tile_index.h"
 #include "cc/tiles/tile_priority.h"

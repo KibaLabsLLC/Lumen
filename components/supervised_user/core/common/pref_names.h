@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SUPERVISED_USER_CORE_COMMON_PREF_NAMES_H_
 #define COMPONENTS_SUPERVISED_USER_CORE_COMMON_PREF_NAMES_H_
 
+#include "extensions/buildflags/buildflags.h"
 
 namespace prefs {
 

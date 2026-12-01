@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 
+#include "components/media_router/common/mojom/media_router.mojom.h"
+#include "third_party/blink/public/mojom/presentation/presentation.mojom.h"
 
 namespace base {
 class Value;

@@ -11,6 +11,7 @@
 
 #include "ash/constants/ash_features.h"
 #include "base/logging.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "chromeos/ash/components/phonehub/util/histogram_util.h"
 
 namespace ash::phonehub {

@@ -12,6 +12,8 @@
 #include "content/public/browser/network_service_util.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/network_change_notifier.h"
+#include "services/network/public/mojom/network_service.mojom.h"
+#include "services/network/public/mojom/network_service_test.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "net/base/network_change_notifier_passive.h"

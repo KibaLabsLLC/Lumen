@@ -7,9 +7,11 @@
 #include "base/memory/raw_ptr.h"
 #include "base/strings/string_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/accessibility/ax_tree_data.h"
 #include "ui/accessibility/ax_tree_source.h"
+#include "ui/accessibility/mojom/ax_tree_data.mojom.h"
 
 namespace ui {
 namespace {

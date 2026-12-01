@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/webui/help_app_ui/help_app_ui.mojom.h"
 
 class GURL;
 

@@ -18,6 +18,9 @@
 #include "base/thread_annotations.h"
 #include "components/ui_devtools/devtools_client.h"
 #include "components/ui_devtools/devtools_export.h"
+#include "components/ui_devtools/dom.h"
+#include "components/ui_devtools/forward.h"
+#include "components/ui_devtools/protocol.h"
 #include "net/server/http_server_request_info.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 

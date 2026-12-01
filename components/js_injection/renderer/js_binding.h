@@ -11,11 +11,15 @@
 
 #include "base/auto_reset.h"
 #include "base/memory/weak_ptr.h"
+#include "components/js_injection/common/interfaces.mojom.h"
 #include "gin/arguments.h"
 #include "gin/public/wrappable_pointer_tags.h"
 #include "gin/wrappable.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "third_party/blink/public/common/messaging/string_message_codec.h"
+#include "v8/include/cppgc/persistent.h"
+#include "v8/include/cppgc/prefinalizer.h"
+#include "v8/include/v8.h"
 
 namespace v8 {
 template <typename T>

@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "components/viz/common/resources/shared_image_format.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/rect.h"

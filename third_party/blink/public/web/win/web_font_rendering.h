@@ -8,6 +8,7 @@
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_font_prewarmer.h"
 #include "third_party/blink/public/platform/web_string.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 namespace blink {
 

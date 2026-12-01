@@ -10,6 +10,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/common/child_process_id.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 
 namespace content {
 

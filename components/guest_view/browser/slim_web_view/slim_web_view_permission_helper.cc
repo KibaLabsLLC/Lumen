@@ -7,6 +7,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/values.h"
 #include "components/guest_view/browser/guest_view_event.h"
+#include "components/guest_view/browser/slim_web_view/slim_web_view.mojom.h"
 #include "components/guest_view/browser/slim_web_view/slim_web_view_constants.h"
 #include "components/guest_view/browser/slim_web_view/slim_web_view_guest.h"
 #include "content/public/browser/browser_context.h"
@@ -14,6 +15,7 @@
 #include "content/public/browser/permission_descriptor_util.h"
 #include "content/public/browser/permission_request_description.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 
 namespace guest_view {
 

@@ -10,6 +10,7 @@
 #include "base/strings/stringprintf.h"
 #include "components/services/storage/indexed_db/scopes/leveldb_scopes_coding.h"
 #include "components/services/storage/indexed_db/scopes/leveldb_scopes_test_utils.h"
+#include "components/services/storage/indexed_db/scopes/scopes_metadata.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content::indexed_db {

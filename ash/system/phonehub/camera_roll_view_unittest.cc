@@ -11,6 +11,7 @@
 #include "chromeos/ash/components/phonehub/camera_roll_item.h"
 #include "chromeos/ash/components/phonehub/fake_camera_roll_manager.h"
 #include "chromeos/ash/components/phonehub/fake_user_action_recorder.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/compositor/property_change_reason.h"
 #include "ui/gfx/image/image.h"
 #include "ui/views/accessibility/view_accessibility.h"

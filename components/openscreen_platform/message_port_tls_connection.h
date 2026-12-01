@@ -13,6 +13,8 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
 #include "components/cast/message_port/message_port.h"
+#include "third_party/openscreen/src/platform/api/tls_connection.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
 
 namespace openscreen {
 class TaskRunner;

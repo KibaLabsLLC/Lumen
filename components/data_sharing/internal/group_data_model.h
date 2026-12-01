@@ -17,6 +17,7 @@
 #include "components/data_sharing/internal/group_data_store.h"
 #include "components/data_sharing/public/data_sharing_sdk_delegate.h"
 #include "components/data_sharing/public/group_data.h"
+#include "components/data_sharing/public/protocol/data_sharing_sdk.pb.h"
 
 class GaiaId;
 

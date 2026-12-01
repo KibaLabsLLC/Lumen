@@ -17,6 +17,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
+#include "services/device/public/mojom/serial.mojom.h"
 
 namespace device {
 

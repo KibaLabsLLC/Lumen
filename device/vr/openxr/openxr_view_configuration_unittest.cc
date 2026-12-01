@@ -10,6 +10,7 @@
 #include "build/build_config.h"
 #include "device/vr/public/cpp/switches.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace device {

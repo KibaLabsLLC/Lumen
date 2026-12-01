@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/font_list.h"
 
 namespace gfx {

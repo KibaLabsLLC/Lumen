@@ -47,6 +47,7 @@
 #include "media/base/channel_layout.h"
 #include "media/base/localized_strings.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(ENABLE_PASSTHROUGH_AUDIO_CODECS)
 #include "media/audio/android/audio_track_output_stream.h"

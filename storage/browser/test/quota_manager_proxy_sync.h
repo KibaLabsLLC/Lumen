@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/services/storage/public/cpp/quota_error_or.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
 
 namespace blink {
 class StorageKey;

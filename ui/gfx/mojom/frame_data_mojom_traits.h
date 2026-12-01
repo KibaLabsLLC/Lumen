@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/gfx/frame_data.h"
+#include "ui/gfx/mojom/frame_data.mojom-shared.h"
 
 namespace mojo {
 

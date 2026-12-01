@@ -27,6 +27,7 @@
 #include "chromeos/ash/services/multidevice_setup/host_verifier_impl.h"
 #include "chromeos/ash/services/multidevice_setup/public/cpp/auth_token_validator.h"
 #include "chromeos/ash/services/multidevice_setup/public/cpp/oobe_completion_tracker.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "chromeos/ash/services/multidevice_setup/wifi_sync_notification_controller.h"
 
 namespace ash {

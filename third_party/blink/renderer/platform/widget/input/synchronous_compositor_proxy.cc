@@ -7,6 +7,10 @@
 #include "base/functional/bind.h"
 #include "base/memory/shared_memory_mapping.h"
 #include "components/viz/common/features.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace blink {

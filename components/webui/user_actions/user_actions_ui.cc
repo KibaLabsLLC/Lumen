@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "components/grit/user_actions_ui_resources.h"
+#include "components/grit/user_actions_ui_resources_map.h"
 #include "components/webui/user_actions/user_actions_ui_constants.h"
 #include "components/webui/user_actions/user_actions_ui_handler.h"
 #include "content/public/browser/web_contents.h"

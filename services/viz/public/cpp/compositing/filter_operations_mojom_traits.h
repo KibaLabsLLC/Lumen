@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "cc/paint/filter_operations.h"
+#include "services/viz/public/mojom/compositing/filter_operations.mojom-shared.h"
 
 namespace mojo {
 

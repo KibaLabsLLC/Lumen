@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/public/mojom/accelerator_info.mojom.h"
 #include "ui/events/event_constants.h"
 
 namespace ash {

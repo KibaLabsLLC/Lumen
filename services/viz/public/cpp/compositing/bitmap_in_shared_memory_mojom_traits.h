@@ -10,7 +10,10 @@
 #include "base/memory/writable_shared_memory_region.h"
 #include "components/viz/common/frame_sinks/copy_output_result.h"
 #include "mojo/public/cpp/base/shared_memory_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/bitmap_in_shared_memory.mojom-shared.h"
 #include "skia/public/mojom/image_info_mojom_traits.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 
 namespace mojo {
 

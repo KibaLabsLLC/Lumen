@@ -9,6 +9,7 @@
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 
 namespace remoting {
 

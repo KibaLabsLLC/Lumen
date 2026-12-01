@@ -23,6 +23,10 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "crypto/hash.h"
+#include "net/cert/root_store_proto_full/signer_set.pb.h"
+#include "third_party/boringssl/src/include/openssl/bio.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
+#include "third_party/boringssl/src/include/openssl/pem.h"
 #include "third_party/protobuf/src/google/protobuf/text_format.h"
 
 using chrome_root_store::SignerSet;

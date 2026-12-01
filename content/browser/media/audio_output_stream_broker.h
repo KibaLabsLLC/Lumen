@@ -17,6 +17,8 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/audio_stream_broker.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/audio_output_stream.mojom.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"

@@ -18,6 +18,7 @@
 #include "ui/accessibility/accessibility_switches.h"
 #include "ui/accessibility/platform/inspect/ax_api_type.h"
 #include "ui/accessibility/platform/inspect/ax_inspect_scenario.h"
+#include "ui/base/buildflags.h"
 
 #if BUILDFLAG(USE_ATK)
 extern "C" {

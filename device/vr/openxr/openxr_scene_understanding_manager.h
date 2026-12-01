@@ -9,6 +9,8 @@
 #include "device/vr/openxr/openxr_hit_test_manager.h"
 #include "device/vr/openxr/openxr_mesh_manager.h"
 #include "device/vr/openxr/openxr_plane_manager.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

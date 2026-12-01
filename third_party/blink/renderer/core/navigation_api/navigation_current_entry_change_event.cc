@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/navigation_api/navigation_current_entry_change_event.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_navigation_current_entry_change_event_init.h"
 #include "third_party/blink/renderer/core/navigation_api/navigation_history_entry.h"
 
 namespace blink {

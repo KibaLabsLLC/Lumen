@@ -9,6 +9,7 @@
 namespace net {
 
 namespace test_default {
+#include "net/http/transport_security_state_static_unittest_default.h"
 }  // namespace test_default
 
 ScopedTransportSecurityStateSource::ScopedTransportSecurityStateSource() {

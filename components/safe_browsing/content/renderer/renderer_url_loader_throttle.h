@@ -9,6 +9,8 @@
 #include <string>
 
 #include "base/gtest_prod_util.h"
+#include "components/safe_browsing/content/common/safe_browsing.mojom.h"
+#include "extensions/buildflags/buildflags.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/blink/public/common/loader/url_loader_throttle.h"

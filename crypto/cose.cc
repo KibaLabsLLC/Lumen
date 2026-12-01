@@ -10,6 +10,10 @@
 #include "base/notreached.h"
 #include "components/cbor/values.h"
 #include "components/cbor/writer.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
 
 namespace crypto {
 

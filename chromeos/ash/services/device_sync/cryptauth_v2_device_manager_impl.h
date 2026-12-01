@@ -20,6 +20,8 @@
 #include "chromeos/ash/services/device_sync/cryptauth_gcm_manager.h"
 #include "chromeos/ash/services/device_sync/cryptauth_scheduler.h"
 #include "chromeos/ash/services/device_sync/cryptauth_v2_device_manager.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_client_app_metadata.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 
 class PrefService;
 

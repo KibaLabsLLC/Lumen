@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "components/version_info/channel.h"
+#include "extensions/common/mojom/channel.mojom-shared.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 
 namespace mojo {

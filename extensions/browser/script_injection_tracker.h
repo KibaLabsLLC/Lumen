@@ -10,6 +10,9 @@
 #include "base/debug/crash_logging.h"
 #include "base/types/pass_key.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/context_type.mojom-forward.h"
+#include "extensions/common/mojom/host_id.mojom-forward.h"
+#include "extensions/common/mojom/injection_type.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace content {

@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "remoting/host/input_injector.h"
 #include "remoting/host/linux/capture_stream_manager.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

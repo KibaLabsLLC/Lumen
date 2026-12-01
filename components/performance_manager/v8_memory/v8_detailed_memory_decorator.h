@@ -16,6 +16,7 @@
 #include "components/performance_manager/public/graph/process_node.h"
 #include "components/performance_manager/public/v8_memory/v8_detailed_memory.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/performance_manager/v8_detailed_memory_reporter.mojom.h"
 
 namespace performance_manager {
 

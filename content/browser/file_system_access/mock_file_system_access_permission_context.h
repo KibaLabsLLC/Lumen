@@ -10,6 +10,7 @@
 #include "base/files/file_path.h"
 #include "content/public/browser/file_system_access_permission_context.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_manager.mojom-forward.h"
 
 namespace content {
 // Mock FileSystemAccessPermissionContext implementation.

@@ -18,6 +18,11 @@
 #include "net/cert/x509_util.h"
 #include "net/ssl/ssl_info.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
+#include "third_party/openscreen/src/platform/api/tls_connection.h"
+#include "third_party/openscreen/src/platform/base/tls_connect_options.h"
+#include "third_party/openscreen/src/platform/base/tls_credentials.h"
+#include "third_party/openscreen/src/platform/base/tls_listen_options.h"
 
 namespace openscreen {
 

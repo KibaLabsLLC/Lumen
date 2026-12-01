@@ -20,6 +20,7 @@
 #include "components/omnibox/browser/url_prefix.h"
 #include "components/query_parser/snippet.h"
 #include "components/url_formatter/url_formatter.h"
+#include "third_party/metrics_proto/omnibox_scoring_signals.pb.h"
 
 namespace bookmarks {
 namespace {

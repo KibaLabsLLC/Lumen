@@ -9,10 +9,14 @@
 #include "ash/quick_insert/model/quick_insert_search_results_section.h"
 #include "ash/quick_insert/quick_insert_category.h"
 #include "ash/quick_insert/views/quick_insert_category_type.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/notreached.h"
+#include "build/branding_buildflags.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+#include "chromeos/ash/resources/internal/strings/grit/ash_internal_strings.h"
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
 
 namespace ash {

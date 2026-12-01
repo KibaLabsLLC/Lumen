@@ -7,6 +7,7 @@
 
 #include "base/callback_list.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer_animator.h"
 #include "ui/compositor/layer_not_drawn.h"
 #include "ui/compositor/layer_textured.h"

@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 
 namespace device {
 

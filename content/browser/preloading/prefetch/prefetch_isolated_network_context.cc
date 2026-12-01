@@ -8,6 +8,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "content/browser/preloading/prefetch/prefetch_url_loader_factory_utils.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "third_party/blink/public/common/navigation/preloading_headers.h"
 
 namespace content {

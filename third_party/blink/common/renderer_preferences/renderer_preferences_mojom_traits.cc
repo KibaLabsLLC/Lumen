@@ -7,6 +7,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/renderer_preferences.mojom-shared.h"
 
 namespace mojo {
 

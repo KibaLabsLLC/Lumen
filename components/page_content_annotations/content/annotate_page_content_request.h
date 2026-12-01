@@ -25,6 +25,8 @@
 #include "components/page_content_annotations/core/page_content_extraction_types.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "pdf/buildflags.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom.h"
 #include "ui/base/unowned_user_data/scoped_unowned_user_data.h"
 
 namespace base {

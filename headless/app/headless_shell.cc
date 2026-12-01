@@ -15,6 +15,7 @@
 #include "base/logging.h"
 #include "base/task/thread_pool.h"
 #include "base/version_info/version_info.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/os_crypt/common/os_crypt_switches.h"
 #include "content/public/app/content_main.h"

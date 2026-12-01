@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace ash::string_matching {
 

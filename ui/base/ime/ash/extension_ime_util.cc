@@ -6,6 +6,7 @@
 
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
+#include "build/branding_buildflags.h"
 
 namespace ash {
 

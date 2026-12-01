@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/dom/scroll_button_pseudo_element.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_mouse_event_init.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/events/mouse_event.h"
 #include "third_party/blink/renderer/core/html/html_element.h"

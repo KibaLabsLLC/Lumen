@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/display/display.h"
 
 class SkBitmap;

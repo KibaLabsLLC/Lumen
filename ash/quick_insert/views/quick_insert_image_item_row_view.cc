@@ -14,6 +14,7 @@
 #include "ash/quick_insert/views/quick_insert_pseudo_focus.h"
 #include "ash/quick_insert/views/quick_insert_traversable_item_container.h"
 #include "ash/style/icon_button.h"
+#include "components/vector_icons/vector_icons.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/gfx/geometry/insets.h"

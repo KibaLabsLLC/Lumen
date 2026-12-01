@@ -13,6 +13,7 @@
 #include "base/hash/hash.h"
 #include "base/notreached.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/metrics_proto/ukm/source.pb.h"
 
 namespace ukm {
 

@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_variant.h"
 #include "ui/gfx/color_palette.h"

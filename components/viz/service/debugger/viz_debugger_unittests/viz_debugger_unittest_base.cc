@@ -16,6 +16,9 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/values.h"
 #include "components/viz/service/debugger/viz_debugger.h"
+#include "third_party/skia/include/codec/SkCodec.h"
+#include "third_party/skia/include/codec/SkPngRustDecoder.h"
+#include "third_party/skia/include/core/SkStream.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/skia_span_util.h"
 

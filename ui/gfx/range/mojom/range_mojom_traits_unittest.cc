@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/gfx/range/mojom/range_traits_test_service.mojom.h"
 
 namespace gfx {
 

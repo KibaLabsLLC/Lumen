@@ -8,6 +8,7 @@
 #include <string>
 #include <utility>
 
+#include "content/common/navigation_client.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/page_state/page_state.h"
 

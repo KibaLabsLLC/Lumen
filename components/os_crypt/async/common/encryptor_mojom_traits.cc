@@ -12,7 +12,9 @@
 #include <vector>
 
 #include "base/memory/scoped_refptr.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/os_crypt/async/common/encryptor.h"
+#include "components/os_crypt/async/common/encryptor.mojom.h"
 #include "mojo/public/cpp/bindings/default_construct_tag.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

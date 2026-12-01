@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "ash/constants/ash_features.h"
+#include "ash/public/cpp/app_list/vector_icons/vector_icons.h"
 #include "ash/quick_insert/quick_insert_search_result.h"
 #include "base/barrier_callback.h"
 #include "base/strings/string_util.h"
@@ -14,6 +15,7 @@
 #include "components/favicon_base/favicon_types.h"
 #include "components/history/core/browser/history_service.h"
 #include "ui/base/models/image_model.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 
 namespace {
 

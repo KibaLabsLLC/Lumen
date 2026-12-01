@@ -16,8 +16,10 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "services/shape_detection/barcode_detection_impl_mac_vision.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/utils/mac/SkCGUtils.h"
 #include "ui/gl/gl_switches.h"
 
 using ::testing::TestWithParam;

@@ -17,9 +17,11 @@
 #include "base/component_export.h"
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_node.h"
 #include "ui/accessibility/platform/ax_platform_node_id.h"
 #include "ui/accessibility/platform/child_iterator.h"
+#include "ui/base/buildflags.h"
 
 #if BUILDFLAG(IS_MAC) && __OBJC__
 @class BrowserAccessibilityCocoa;

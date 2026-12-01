@@ -12,6 +12,8 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "net/base/load_flags.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
+#include "third_party/blink/public/mojom/renderer_preference_watcher.mojom.h"
 
 namespace blink {
 class URLLoaderThrottle;

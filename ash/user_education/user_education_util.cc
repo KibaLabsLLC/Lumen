@@ -24,6 +24,7 @@
 #include "components/user_education/common/help_bubble/help_bubble.h"
 #include "components/user_education/common/user_education_events.h"
 #include "ui/aura/window.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
 #include "ui/gfx/vector_icon_types.h"
 #include "ui/views/interaction/element_tracker_views.h"
 #include "ui/views/view.h"

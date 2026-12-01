@@ -11,6 +11,7 @@
 #include "media/base/audio_bus.h"
 #include "media/base/audio_sample_types.h"
 #include "media/base/sample_format.h"
+#include "media/mojo/mojom/audio_data.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace media {

@@ -4,6 +4,8 @@
 
 #include "ash/accessibility/autoclick/autoclick_scroll_position_handler.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/animation/tween.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/color_palette.h"

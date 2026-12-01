@@ -13,6 +13,8 @@
 #include "base/test/test_future.h"
 #include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "components/sync/model/crypto/agile_symmetric_key.h"
+#include "components/sync/protocol/agile_encryption_keys.pb.h"
+#include "components/sync_tab_context/proto/ephemeral_key_service.pb.h"
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "ash/system/diagnostics/log_test_helpers.h"
+#include "ash/webui/diagnostics_ui/mojom/system_routine_controller.mojom.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/run_loop.h"

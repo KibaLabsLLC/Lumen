@@ -11,6 +11,9 @@
 #include "content/test/mock_render_input_router.h"
 #include "content/test/mock_widget_input_handler.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom.h"
+#include "third_party/blink/public/mojom/input/pointer_lock_result.mojom-shared.h"
 
 namespace content {
 

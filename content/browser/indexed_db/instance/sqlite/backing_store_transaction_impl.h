@@ -11,6 +11,7 @@
 #include "base/types/pass_key.h"
 #include "components/services/storage/indexed_db/locks/partitioned_lock.h"
 #include "content/browser/indexed_db/instance/backing_store.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-forward.h"
 
 namespace content::indexed_db::sqlite {
 

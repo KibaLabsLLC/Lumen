@@ -33,6 +33,7 @@
 #include "gpu/command_buffer/service/texture_manager.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 #include "ui/gfx/win/d3d_shared_fence.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/scoped_egl_image.h"
 
 namespace gpu {

@@ -9,6 +9,7 @@
 #include "ash/test/ash_test_helper.h"
 #include "base/run_loop.h"
 #include "chromeos/ash/services/bluetooth_config/fake_adapter_state_controller.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom-shared.h"
 
 namespace ash {
 

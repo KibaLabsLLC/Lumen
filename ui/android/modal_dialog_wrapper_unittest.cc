@@ -13,6 +13,8 @@
 #include "base/test/bind.h"
 #include "base/test/gtest_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/android/fake_modal_dialog_manager_bridge.h"
 #include "ui/android/window_android.h"
 #include "ui/base/interaction/element_identifier.h"
@@ -27,6 +29,7 @@
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/gfx/vector_icon_types.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace ui {
 

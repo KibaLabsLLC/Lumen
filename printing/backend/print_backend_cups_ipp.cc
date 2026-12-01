@@ -17,6 +17,7 @@
 #include "printing/backend/cups_connection.h"
 #include "printing/backend/cups_ipp_helper.h"
 #include "printing/backend/print_backend_consts.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/units.h"
 
 #if BUILDFLAG(IS_LINUX)

@@ -30,6 +30,7 @@
 #include "components/desks_storage/core/desk_template_util.h"
 #include "components/services/app_service/public/cpp/app_registry_cache.h"
 #include "components/services/app_service/public/cpp/app_registry_cache_wrapper.h"
+#include "components/sync/protocol/workspace_desk_specifics.pb.h"
 
 namespace desks_storage {
 

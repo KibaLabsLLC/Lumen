@@ -11,6 +11,8 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/desktop_capture.h"
 #include "content/public/browser/desktop_media_id.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace content::desktop_capture {
 

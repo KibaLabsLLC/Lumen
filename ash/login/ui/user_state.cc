@@ -5,6 +5,7 @@
 #include "ash/login/ui/user_state.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "chromeos/ash/components/proximity_auth/public/mojom/auth_type.mojom.h"
 
 namespace ash {
 

@@ -4,6 +4,7 @@
 
 #include "net/quic/set_quic_flag.h"
 
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_flags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace net::test {

@@ -16,6 +16,7 @@
 #include "content/browser/smart_card/emulation/emulated_smart_card_transaction.h"
 #include "content/browser/smart_card/emulation/smart_card_emulation_manager.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

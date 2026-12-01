@@ -44,6 +44,7 @@
 #include "components/favicon_base/favicon_types.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "components/signin/public/base/signin_switches.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/favicon_size.h"
 

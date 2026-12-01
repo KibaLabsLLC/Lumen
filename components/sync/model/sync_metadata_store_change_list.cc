@@ -7,6 +7,8 @@
 #include <utility>
 
 #include "base/location.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 
 namespace syncer {
 

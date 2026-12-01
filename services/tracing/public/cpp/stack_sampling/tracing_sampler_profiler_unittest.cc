@@ -37,6 +37,9 @@
 #include "services/tracing/tracing_service.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/stack_sampling_profiler.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/data_source_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pb.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "base/profiler/core_unwinders.h"

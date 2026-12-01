@@ -8,6 +8,7 @@
 #include <stddef.h>
 
 #include "ash/ash_export.h"
+#include "ash/public/mojom/hid_preserving_bluetooth_state_controller.mojom.h"
 
 namespace ash::bluetooth {
 

@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "printing/mojom/print.mojom.h"
 #endif
 
 namespace printing {

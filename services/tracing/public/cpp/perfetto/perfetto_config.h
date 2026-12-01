@@ -10,6 +10,8 @@
 
 #include "base/byte_size.h"
 #include "base/component_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/chrome_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
 
 namespace base {
 namespace trace_event {

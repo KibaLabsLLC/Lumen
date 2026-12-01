@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "components/sync/protocol/session_specifics.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace sync_sessions {

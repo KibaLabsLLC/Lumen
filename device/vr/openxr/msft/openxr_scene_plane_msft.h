@@ -7,6 +7,7 @@
 #include "base/types/id_type.h"
 #include "base/types/strong_alias.h"
 #include "device/vr/openxr/msft/openxr_scene_object_msft.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

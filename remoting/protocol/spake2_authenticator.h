@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "remoting/protocol/authenticator.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace remoting {
 

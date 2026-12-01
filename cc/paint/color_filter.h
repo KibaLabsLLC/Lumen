@@ -6,6 +6,9 @@
 #define CC_PAINT_COLOR_FILTER_H_
 
 #include "cc/paint/paint_export.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkColorFilter;
 class SkColorTable;

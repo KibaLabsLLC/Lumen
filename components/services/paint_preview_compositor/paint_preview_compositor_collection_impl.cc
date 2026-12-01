@@ -16,6 +16,9 @@
 #include "components/crash/core/common/crash_key.h"
 #include "content/public/utility/utility_thread.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkGraphics.h"
+#include "third_party/skia/include/ports/SkFontConfigInterface.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "content/public/child/font_integration_init.h"

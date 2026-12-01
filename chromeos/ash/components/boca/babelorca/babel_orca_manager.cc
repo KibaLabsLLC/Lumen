@@ -25,6 +25,7 @@
 #include "chromeos/ash/components/boca/babelorca/tachyon_registrar.h"
 #include "chromeos/ash/components/boca/babelorca/token_manager_impl.h"
 #include "chromeos/ash/components/boca/boca_session_manager.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "components/live_caption/caption_bubble_context.h"
 #include "components/live_caption/translation_dispatcher.h"
 #include "components/pref_registry/pref_registry_syncable.h"

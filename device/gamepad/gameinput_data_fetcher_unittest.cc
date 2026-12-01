@@ -28,6 +28,7 @@
 #include "device/gamepad/gamepad_standard_mappings.h"
 #include "device/gamepad/gamepad_uma.h"
 #include "device/gamepad/public/cpp/gamepad.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 #include "device/gamepad/public/mojom/gamepad_hardware_buffer.h"
 #include "device/gamepad/test_support/fake_gameinput_environment.h"
 #include "device/gamepad/test_support/fake_igameinput.h"

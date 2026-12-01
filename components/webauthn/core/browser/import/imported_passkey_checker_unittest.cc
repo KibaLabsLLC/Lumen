@@ -5,6 +5,7 @@
 #include "components/webauthn/core/browser/import/imported_passkey_checker.h"
 
 #include "base/rand_util.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/import/passkey_import_candidate.h"
 #include "components/webauthn/core/browser/passkey_model_utils.h"
 #include "crypto/keypair.h"

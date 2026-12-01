@@ -7,6 +7,7 @@
 
 #include "base/containers/span.h"
 #include "net/base/hash_value.h"
+#include "services/network/public/mojom/hash_value.mojom-shared.h"
 
 namespace mojo {
 

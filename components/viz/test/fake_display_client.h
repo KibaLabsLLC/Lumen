@@ -8,6 +8,8 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/viz/privileged/mojom/compositing/display_private.mojom.h"
+#include "ui/base/ozone_buildflags.h"
 
 namespace viz {
 

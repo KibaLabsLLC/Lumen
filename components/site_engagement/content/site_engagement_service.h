@@ -16,8 +16,10 @@
 #include "build/build_config.h"
 #include "components/browsing_data/core/browsing_data_utils.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/site_engagement/core/mojom/site_engagement_details.mojom.h"
 #include "components/site_engagement/core/site_engagement_score_provider.h"
 #include "components/webapps/common/web_app_id.h"
+#include "third_party/blink/public/mojom/site_engagement/site_engagement.mojom.h"
 #include "ui/base/page_transition_types.h"
 
 namespace base {

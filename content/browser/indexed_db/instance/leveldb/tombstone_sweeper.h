@@ -16,6 +16,7 @@
 #include "content/browser/indexed_db/instance/backing_store_pre_close_task_queue.h"
 #include "content/browser/indexed_db/status.h"
 #include "content/common/content_export.h"
+#include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
 
 namespace blink {
 struct IndexedDBDatabaseMetadata;

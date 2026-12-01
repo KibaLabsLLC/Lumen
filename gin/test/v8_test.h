@@ -12,6 +12,9 @@
 #include "base/test/task_environment.h"
 #include "gin/public/isolate_holder.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "v8/include/v8-forward.h"
+#include "v8/include/v8-locker.h"
+#include "v8/include/v8-persistent-handle.h"
 
 namespace gin {
 

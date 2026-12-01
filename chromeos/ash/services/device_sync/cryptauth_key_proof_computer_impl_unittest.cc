@@ -14,6 +14,7 @@
 #include "base/strings/strcat.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_proof_computer.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "crypto/hmac.h"
 #include "crypto/keypair.h"
 #include "crypto/sign.h"

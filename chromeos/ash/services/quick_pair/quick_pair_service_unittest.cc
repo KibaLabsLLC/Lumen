@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "base/test/task_environment.h"
+#include "chromeos/ash/services/quick_pair/public/mojom/fast_pair_data_parser.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"

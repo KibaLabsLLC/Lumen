@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "chromeos/ash/services/cellular_setup/cellular_setup_base.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/cellular_setup.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

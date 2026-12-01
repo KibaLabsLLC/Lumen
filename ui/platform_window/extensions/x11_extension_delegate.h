@@ -6,6 +6,7 @@
 #define UI_PLATFORM_WINDOW_EXTENSIONS_X11_EXTENSION_DELEGATE_H_
 
 #include "base/component_export.h"
+#include "ui/base/buildflags.h"
 #include "ui/gfx/geometry/rect.h"
 
 #if BUILDFLAG(USE_ATK)

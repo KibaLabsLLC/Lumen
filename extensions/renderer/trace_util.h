@@ -6,6 +6,7 @@
 #define EXTENSIONS_RENDERER_TRACE_UTIL_H_
 
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "content/public/renderer/render_thread.h"
 #include "extensions/common/trace_util.h"
 

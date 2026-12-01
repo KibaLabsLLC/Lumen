@@ -11,6 +11,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/frame_tree_node_id.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 #include "storage/browser/file_system/file_system_context.h"
 
 namespace blink {

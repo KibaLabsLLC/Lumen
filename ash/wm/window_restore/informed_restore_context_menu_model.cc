@@ -7,6 +7,7 @@
 #include "ash/constants/ash_pref_names.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/wm/window_restore/window_restore_util.h"
 #include "base/notreached.h"
 #include "components/prefs/pref_registry_simple.h"

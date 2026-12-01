@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "components/prefs/pref_service.h"
 #include "services/on_device_model/public/cpp/service_client.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom-shared.h"
 
 namespace optimization_guide {
 

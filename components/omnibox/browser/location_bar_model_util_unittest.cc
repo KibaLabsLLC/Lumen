@@ -5,9 +5,11 @@
 #include "components/omnibox/browser/location_bar_model_util.h"
 
 #include "base/test/scoped_feature_list.h"
+#include "components/omnibox/browser/vector_icons.h"
 #include "components/safe_browsing/core/common/features.h"
 #include "components/security_interstitials/core/features.h"
 #include "components/security_state/core/security_state.h"
+#include "components/vector_icons/vector_icons.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/gfx/vector_icon_types.h"

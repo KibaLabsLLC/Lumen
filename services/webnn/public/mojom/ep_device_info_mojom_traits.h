@@ -10,6 +10,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/webnn/public/cpp/ep_device_info.h"
+#include "services/webnn/public/mojom/ep_device_info.mojom-shared.h"
 
 namespace mojo {
 

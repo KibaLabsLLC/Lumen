@@ -6,6 +6,7 @@
 #define MEDIA_CAPTURE_VIDEO_CHROMEOS_CAPTURE_METADATA_DISPATCHER_H_
 
 #include "media/capture/capture_export.h"
+#include "media/capture/video/chromeos/mojom/camera_common.mojom.h"
 
 namespace media {
 

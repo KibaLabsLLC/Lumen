@@ -8,6 +8,8 @@
 #include <memory>
 #include <string_view>
 
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace autofill::l10n {
 

@@ -19,6 +19,7 @@
 
 namespace language {
 namespace {
+#include "components/language/content/browser/ulp_language_code_locator/ulp_language_code_locator_helper.h"
 }  // namespace
 
 const std::map<S2LatLng, std::string> GetData(int rank) {

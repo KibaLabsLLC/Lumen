@@ -8,6 +8,8 @@
 #include "net/http/http_request_headers.h"
 #include "net/http/http_request_info.h"
 #include "net/http/http_response_headers.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 #include "url/gurl.h"
 
 namespace net {

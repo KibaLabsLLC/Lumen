@@ -14,6 +14,8 @@
 #include "base/types/pass_key.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/tracing/public/mojom/traced_process.mojom.h"
+#include "services/tracing/public/mojom/tracing_service.mojom.h"
 
 namespace content {
 

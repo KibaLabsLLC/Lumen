@@ -4,6 +4,8 @@
 
 #include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_descriptors.h"
 
+#include "components/optimization_guide/proto/features/compose.pb.h"
+#include "components/optimization_guide/proto/features/history_answer.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace optimization_guide {

@@ -13,9 +13,11 @@
 #include "components/safe_browsing/core/browser/web_ui/safe_browsing_ui_handler.h"
 #include "components/safe_browsing/core/browser/web_ui/safe_browsing_ui_util.h"
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton_event_observer.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_ui_message_handler.h"
 #include "net/cookies/canonical_cookie.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 
 namespace os_crypt_async {
 class OSCryptAsync;

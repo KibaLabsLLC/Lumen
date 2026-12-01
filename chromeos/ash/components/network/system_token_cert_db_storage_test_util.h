@@ -8,6 +8,7 @@
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/network/system_token_cert_db_storage.h"
 
+#include "memory"
 
 #include "base/memory/weak_ptr.h"
 #include "base/run_loop.h"

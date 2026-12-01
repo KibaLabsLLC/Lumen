@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/events/event_latency_metadata.h"
+#include "ui/events/mojom/event_latency_metadata.mojom-shared.h"
 
 namespace mojo {
 

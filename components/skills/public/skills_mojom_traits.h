@@ -8,7 +8,10 @@
 #include <optional>
 
 #include "base/notreached.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skill.h"
+#include "components/skills/public/skill.mojom-shared.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "url/gurl.h"
 

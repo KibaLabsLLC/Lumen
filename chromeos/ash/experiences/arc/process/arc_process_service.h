@@ -20,6 +20,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/process_snapshot/process_snapshot_server.h"
+#include "chromeos/ash/experiences/arc/mojom/process.mojom-forward.h"
 #include "chromeos/ash/experiences/arc/process/arc_process.h"
 #include "chromeos/ash/experiences/arc/session/arc_bridge_service.h"
 #include "chromeos/ash/experiences/arc/session/connection_observer.h"

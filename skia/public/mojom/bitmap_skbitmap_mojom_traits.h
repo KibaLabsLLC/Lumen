@@ -10,7 +10,9 @@
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
 #include "mojo/public/cpp/bindings/array_traits.h"
+#include "skia/public/mojom/bitmap.mojom-shared.h"
 #include "skia/public/mojom/image_info_mojom_traits.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace mojo {
 

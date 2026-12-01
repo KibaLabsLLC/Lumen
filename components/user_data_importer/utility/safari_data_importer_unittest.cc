@@ -18,6 +18,7 @@
 #include "base/test/scoped_mock_clock_override.h"
 #include "base/test/task_environment.h"
 #include "base/time/default_clock.h"
+#include "build/blink_buildflags.h"
 #include "components/affiliations/core/browser/fake_affiliation_service.h"
 #include "components/autofill/core/browser/foundations/test_autofill_client.h"
 #include "components/autofill/core/common/autofill_prefs.h"
@@ -53,6 +54,7 @@
 #if !BUILDFLAG(IS_IOS)
 #include "components/user_data_importer/content/content_bookmark_parser.h"
 #include "components/user_data_importer/content/fake_bookmark_html_parser.h"
+#include "components/user_data_importer/mojom/bookmark_html_parser.mojom.h"
 #endif  // !BUILDFLAG(IS_IOS)
 
 #if BUILDFLAG(USE_BLINK)

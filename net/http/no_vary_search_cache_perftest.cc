@@ -23,6 +23,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/no_vary_search_cache_test_utils.h"
 #include "third_party/abseil-cpp/absl/base/call_once.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 #include "url/gurl.h"
 
 namespace net {

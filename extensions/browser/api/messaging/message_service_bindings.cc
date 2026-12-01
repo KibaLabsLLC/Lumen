@@ -27,6 +27,7 @@
 #include "extensions/common/extension_features.h"
 #include "extensions/common/manifest.h"
 #include "extensions/common/trace_util.h"
+#include "ipc/constants.mojom.h"
 #include "url/origin_debug.h"
 
 using content::BrowserThread;

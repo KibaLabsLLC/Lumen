@@ -23,6 +23,9 @@
 #include "components/omnibox/browser/on_device_tail_model_executor_constants.h"
 #include "components/optimization_guide/core/delivery/model_util.h"
 #include "components/optimization_guide/core/tflite_op_resolver.h"
+#include "third_party/tflite/src/tensorflow/lite/c/c_api_types.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/register.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 
 namespace {
 // The names of the subgraphs.

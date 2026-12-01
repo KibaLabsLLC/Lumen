@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/boca_receiver_app_ui/mojom/boca_receiver.mojom.h"
 
 namespace remoting {
 class AudioPacket;

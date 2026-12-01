@@ -17,6 +17,7 @@
 #include "base/functional/bind.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_number_conversions.h"
+#include "build/branding_buildflags.h"
 #include "components/cbor/writer.h"
 #include "crypto/apple/keychain_v2.h"
 #include "crypto/hash.h"

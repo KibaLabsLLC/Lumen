@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_DEVTOOLS_PROTOCOL_DEBUGGER_HANDLER_H_
 #define CONTENT_BROWSER_DEVTOOLS_PROTOCOL_DEBUGGER_HANDLER_H_
 
+#include "content/browser/devtools/protocol/debugger.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
 
 namespace content {

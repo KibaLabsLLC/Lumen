@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/webmidi/midi_output_map.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_midi_output.h"
 
 namespace blink {
 

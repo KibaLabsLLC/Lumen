@@ -8,6 +8,8 @@
 #include "build/build_config.h"
 #include "media/base/media_switches.h"
 #include "media/base/media_util.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 

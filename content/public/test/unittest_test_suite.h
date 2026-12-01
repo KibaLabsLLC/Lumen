@@ -12,6 +12,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "build/build_config.h"
 #include "mojo/core/embedder/configuration.h"
+#include "v8/include/v8-forward.h"
 
 namespace base {
 class TestSuite;

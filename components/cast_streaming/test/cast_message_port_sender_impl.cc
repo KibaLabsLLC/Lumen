@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "components/cast_streaming/common/message_serialization.h"
+#include "third_party/openscreen/src/platform/base/error.h"
 
 namespace cast_streaming {
 

@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/values.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_channel {
 

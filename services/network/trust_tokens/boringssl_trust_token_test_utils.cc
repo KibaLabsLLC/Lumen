@@ -15,6 +15,10 @@
 #include "base/containers/span.h"
 #include "services/network/trust_tokens/scoped_boringssl_bytes.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/trust_token.h"
 
 namespace network {
 

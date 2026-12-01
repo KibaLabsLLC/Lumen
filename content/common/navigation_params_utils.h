@@ -5,6 +5,7 @@
 #ifndef CONTENT_COMMON_NAVIGATION_PARAMS_UTILS_H_
 #define CONTENT_COMMON_NAVIGATION_PARAMS_UTILS_H_
 
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom-shared.h"
 
 namespace content {
 

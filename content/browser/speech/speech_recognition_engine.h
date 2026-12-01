@@ -10,7 +10,9 @@
 #include "components/speech/audio_buffer.h"
 #include "content/common/content_export.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/speech_recognition_error.mojom.h"
 #include "media/mojo/mojom/speech_recognition_recognition_context.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 
 namespace blink {
 namespace mojom {

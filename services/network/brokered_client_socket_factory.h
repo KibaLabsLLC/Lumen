@@ -14,6 +14,7 @@
 #include "net/socket/transport_client_socket.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/socket_broker_client.h"
+#include "services/network/public/mojom/socket_broker.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "services/network/broker_helper_win.h"

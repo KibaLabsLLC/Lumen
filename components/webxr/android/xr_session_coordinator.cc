@@ -14,6 +14,7 @@
 #include "content/public/browser/global_routing_id.h"
 #include "content/public/common/child_process_id_util.h"
 #include "device/vr/android/compositor_delegate_provider.h"
+#include "device/vr/buildflags/buildflags.h"
 #include "gpu/ipc/common/gpu_surface_tracker.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "ui/android/window_android.h"

@@ -15,6 +15,9 @@
 #include "build/build_config.h"
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/entropy_provider.h"
+#include "components/variations/proto/layer.pb.h"
+#include "components/variations/proto/study.pb.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/variations_layers.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -11,6 +11,8 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/url_loader.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 // Do NOT include `content/browser/preloading/` files,
 // especially do NOT include `prefetch_streaming_url_loader.h`,

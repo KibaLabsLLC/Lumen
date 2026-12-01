@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/process/launch.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h"
 
 namespace mojo_legacy {

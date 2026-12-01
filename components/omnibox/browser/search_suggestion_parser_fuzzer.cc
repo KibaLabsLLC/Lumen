@@ -18,6 +18,7 @@
 #include "base/values.h"
 #include "components/omnibox/browser/test_scheme_classifier.h"
 #include "components/search_engines/search_engine_type.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 // From crbug.com/774858
 struct IcuEnvironment {

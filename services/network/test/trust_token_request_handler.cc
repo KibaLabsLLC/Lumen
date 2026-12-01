@@ -24,6 +24,9 @@
 #include "services/network/public/cpp/trust_token_http_headers.h"
 #include "services/network/trust_tokens/scoped_boringssl_bytes.h"
 #include "services/network/trust_tokens/types.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/trust_token.h"
 
 namespace network::test {
 namespace {

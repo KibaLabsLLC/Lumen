@@ -9,14 +9,18 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/shell.h"
+#include "ash/webui/boca_ui/mojom/boca.mojom-shared.h"
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "base/functional/bind.h"
 #include "base/test/bind.h"
+#include "chromeos/ash/components/boca/proto/bundle.pb.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 #include "ui/views/widget/any_widget_observer.h"
 
 using ::testing::_;

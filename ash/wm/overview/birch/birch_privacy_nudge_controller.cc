@@ -10,6 +10,7 @@
 #include "ash/public/cpp/system/anchored_nudge_data.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/toast/anchored_nudge_manager_impl.h"
 #include "base/command_line.h"
 #include "components/pref_registry/pref_registry_syncable.h"

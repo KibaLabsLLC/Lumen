@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "components/keyed_service/content/browser_context_keyed_service_factory.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace base {
 class UnguessableToken;

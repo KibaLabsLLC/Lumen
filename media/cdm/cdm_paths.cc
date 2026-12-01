@@ -7,6 +7,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

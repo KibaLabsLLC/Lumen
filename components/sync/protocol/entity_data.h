@@ -15,6 +15,8 @@
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/protocol/attachment_metadata.h"
 #include "components/sync/protocol/collaboration_metadata.h"
+#include "components/sync/protocol/deletion_origin.pb.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace syncer {
 

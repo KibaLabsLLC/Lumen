@@ -10,6 +10,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "components/mirroring/service/rpc_dispatcher.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver_message.h"
+#include "third_party/openscreen/src/cast/streaming/public/session_messenger.h"
+#include "third_party/openscreen/src/platform/base/error.h"
 
 namespace mirroring {
 

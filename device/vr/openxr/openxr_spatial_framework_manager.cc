@@ -19,6 +19,7 @@
 #include "device/vr/public/cpp/xr_session_feature_set.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/openxr/dev/xr_android.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 #define OPENXR_LOAD_FN(fn)             \
   PFN_##fn fn = nullptr;               \

@@ -10,6 +10,7 @@
 #include "ash/ash_element_identifiers.h"
 #include "ash/quick_insert/views/quick_insert_item_view.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/accessibility/view_accessibility.h"

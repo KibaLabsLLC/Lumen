@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/memory_coordinator/memory_limit.h"
+#include "mojo/public/mojom/base/memory_limit.mojom-shared.h"
 
 namespace mojo {
 

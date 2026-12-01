@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/continuous_search/common/public/mojom/continuous_search.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 
 namespace continuous_search {

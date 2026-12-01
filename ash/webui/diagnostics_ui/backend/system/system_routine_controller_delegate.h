@@ -6,6 +6,7 @@
 #define ASH_WEBUI_DIAGNOSTICS_UI_BACKEND_SYSTEM_SYSTEM_ROUTINE_CONTROLLER_DELEGATE_H_
 
 #include "base/functional/callback.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 
 namespace ash::diagnostics {
 

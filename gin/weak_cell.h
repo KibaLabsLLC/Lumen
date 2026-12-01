@@ -8,6 +8,13 @@
 #include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/types/pass_key.h"
+#include "v8/include/cppgc/allocation.h"
+#include "v8/include/cppgc/garbage-collected.h"
+#include "v8/include/cppgc/member.h"
+#include "v8/include/cppgc/persistent.h"
+#include "v8/include/cppgc/visitor.h"
+#include "v8/include/v8-cppgc.h"
+#include "v8/include/v8-isolate.h"
 
 namespace gin {
 

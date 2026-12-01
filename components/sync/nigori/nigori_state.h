@@ -14,6 +14,7 @@
 #include "components/sync/model/crypto/key_derivation_params.h"
 #include "components/sync/model/crypto/nigori.h"
 #include "components/sync/nigori/cross_user_sharing_public_key.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace sync_pb {
 class EncryptedData;

@@ -9,6 +9,7 @@
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
 #include "printing/backend/win_helper.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/print_settings.h"
 #include "printing/printing_utils.h"
 

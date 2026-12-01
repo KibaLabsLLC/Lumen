@@ -15,6 +15,7 @@
 #include "net/dns/host_resolver_system_task.h"
 #include "net/log/net_log_source_type.h"
 #include "net/log/net_log_with_source.h"
+#include "services/network/public/mojom/system_dns_resolution.mojom.h"
 
 namespace content {
 

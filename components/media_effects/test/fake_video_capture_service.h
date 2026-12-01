@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/media_effects/test/fake_video_source_provider.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
 
 namespace media_effects {
 

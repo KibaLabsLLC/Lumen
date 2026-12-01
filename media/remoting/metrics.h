@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "media/base/pipeline_metadata.h"
+#include "media/mojo/mojom/remoting_common.mojom.h"
 #include "media/remoting/triggers.h"
 #include "ui/gfx/geometry/size.h"
 

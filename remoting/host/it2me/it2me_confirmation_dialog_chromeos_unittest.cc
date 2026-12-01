@@ -25,6 +25,7 @@
 #include "chromeos/ash/components/test/ash_test_suite.h"
 #include "components/user_manager/user_type.h"
 #include "remoting/base/email_utils.h"
+#include "remoting/base/string_resources.h"
 #include "remoting/host/chromeos/features.h"
 #include "remoting/host/it2me/it2me_confirmation_dialog.h"
 #include "testing/gmock/include/gmock/gmock.h"

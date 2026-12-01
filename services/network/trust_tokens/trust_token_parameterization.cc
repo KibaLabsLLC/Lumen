@@ -4,6 +4,7 @@
 
 #include "services/network/trust_tokens/trust_token_parameterization.h"
 
+#include "services/network/public/mojom/trust_tokens.mojom-forward.h"
 
 namespace network {
 

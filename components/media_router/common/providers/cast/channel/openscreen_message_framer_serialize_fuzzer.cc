@@ -8,6 +8,9 @@
 
 #include "base/check.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
+#include "third_party/openscreen/src/cast/common/channel/message_framer.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel_fuzzable.pb.h"
 
 namespace cast_channel {
 namespace fuzz {

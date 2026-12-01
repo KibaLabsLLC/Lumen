@@ -14,6 +14,8 @@
 #include "components/network_time/network_time_tracker.h"
 #include "components/prefs/pref_service.h"
 #include "components/sync/test/fake_server.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
+#include "third_party/metrics_proto/user_demographics.pb.h"
 
 // Helpers to support testing the reporting of user demographic metrics in
 // browser tests.

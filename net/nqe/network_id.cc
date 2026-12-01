@@ -6,6 +6,7 @@
 
 #include "base/base64.h"
 #include "base/strings/string_number_conversions.h"
+#include "net/nqe/proto/network_id_proto.pb.h"
 
 namespace net::nqe::internal {
 

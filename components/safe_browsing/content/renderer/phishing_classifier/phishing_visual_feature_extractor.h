@@ -17,6 +17,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "cc/paint/paint_recorder.h"
 #include "third_party/blink/public/web/web_local_frame.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace safe_browsing {
 

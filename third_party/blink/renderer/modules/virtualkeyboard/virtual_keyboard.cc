@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/virtualkeyboard/virtual_keyboard.h"
 
 #include "base/trace_event/trace_event.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-blink.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/editing/ime/input_method_controller.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"

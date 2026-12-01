@@ -15,6 +15,7 @@
 #include "components/exo/keyboard_modifiers.h"
 #include "components/exo/wayland/server_util.h"
 #include "components/exo/wayland/wayland_input_delegate.h"
+#include "ui/base/buildflags.h"
 #include "ui/events/keycodes/dom/keycode_converter.h"
 
 struct wl_client;

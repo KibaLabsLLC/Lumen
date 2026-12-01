@@ -11,6 +11,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/webaudio/audio_context_manager.mojom.h"
 
 namespace base {
 class TickClock;

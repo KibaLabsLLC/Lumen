@@ -20,8 +20,10 @@
 #include "device/vr/openxr/openxr_scene_understanding_manager.h"
 #include "device/vr/openxr/openxr_stage_bounds_provider.h"
 #include "device/vr/openxr/openxr_unbounded_space_provider.h"
+#include "device/vr/public/mojom/xr_session.mojom-forward.h"
 #include "device/vr/vr_export.h"
 #include "third_party/openxr/dev/xr_android.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 // Helper macro to facilitate declaring the method names of functions that will

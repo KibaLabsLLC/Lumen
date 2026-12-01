@@ -8,6 +8,7 @@
 #include "base/containers/span.h"
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/core/trace_packet.h"
 
 namespace actor {
 

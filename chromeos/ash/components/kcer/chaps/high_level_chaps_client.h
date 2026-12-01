@@ -14,8 +14,11 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/sequence_checker.h"
+#include "chromeos/ash/components/kcer/attributes.pb.h"
 #include "chromeos/ash/components/kcer/chaps/session_chaps_client.h"
 #include "chromeos/constants/pkcs11_definitions.h"
+#include "third_party/cros_system_api/constants/pkcs11_custom_attributes.h"
+#include "third_party/cros_system_api/dbus/chaps/dbus-constants.h"
 
 namespace kcer {
 

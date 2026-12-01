@@ -25,6 +25,7 @@
 #include "components/policy/core/common/policy_logger.h"
 #include "components/policy/core/common/remote_commands/remote_commands_factory.h"
 #include "components/policy/core/common/remote_commands/remote_commands_fetch_reason.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

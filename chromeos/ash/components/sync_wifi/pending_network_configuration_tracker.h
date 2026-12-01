@@ -9,6 +9,7 @@
 #include <string>
 
 #include "chromeos/ash/components/sync_wifi/pending_network_configuration_update.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
 
 namespace ash::sync_wifi {
 

@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/data_decoder/public/mojom/data_decoder_service.mojom.h"
 
 namespace data_decoder {
 

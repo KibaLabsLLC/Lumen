@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "media/capture/video/chromeos/mojom/cros_camera_service.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace ash {

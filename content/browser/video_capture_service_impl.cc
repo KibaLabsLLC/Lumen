@@ -27,6 +27,7 @@
 #include "gpu/command_buffer/client/shared_image_interface.h"
 #include "media/base/media_switches.h"
 #include "media/capture/video/video_capture_gpu_channel_host.h"
+#include "media/media_buildflags.h"
 #endif
 
 #if BUILDFLAG(IS_WIN)

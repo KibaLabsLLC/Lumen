@@ -23,6 +23,7 @@
 #include "media/capture/video/video_capture_buffer_pool_constants.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 namespace media {
 

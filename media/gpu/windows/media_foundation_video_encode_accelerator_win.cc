@@ -62,6 +62,9 @@
 #include "media/gpu/windows/mf_video_encoder_switches.h"
 #include "media/gpu/windows/vp9_video_rate_control_wrapper.h"
 #include "media/parsers/temporal_scalability_id_extractor.h"
+#include "third_party/libaom/source/libaom/av1/ratectrl_rtc.h"
+#include "third_party/libvpx/source/libvpx/vp9/ratectrl_rtc.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/color_space_win.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 

@@ -6,6 +6,7 @@
 
 #include "ash/public/cpp/ash_view_ids.h"
 #include "ash/public/cpp/system_notification_builder.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/pill_button.h"
 #include "ash/test/ash_test_base.h"

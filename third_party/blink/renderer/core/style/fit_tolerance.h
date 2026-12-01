@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_STYLE_FIT_TOLERANCE_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_STYLE_FIT_TOLERANCE_H_
 
+#include "third_party/blink/renderer/core/css_value_keywords.h"
 #include "third_party/blink/renderer/platform/geometry/length.h"
 
 namespace blink {

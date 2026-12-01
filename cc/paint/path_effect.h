@@ -6,6 +6,7 @@
 #define CC_PAINT_PATH_EFFECT_H_
 
 #include "cc/paint/paint_export.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkPathEffect;
 

@@ -12,6 +12,7 @@
 #include "base/synchronization/lock.h"
 #include "skia/ext/skia_utils_base.h"
 #include "third_party/blink/renderer/platform/wtf/shared_buffer.h"
+#include "third_party/skia/include/core/SkData.h"
 
 namespace blink {
 

@@ -12,6 +12,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
+#include "third_party/cros_system_api/dbus/attestation/dbus-constants.h"
 
 namespace ash {
 namespace {

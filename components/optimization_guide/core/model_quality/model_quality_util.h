@@ -7,6 +7,8 @@
 
 #include "base/time/time.h"
 #include "components/optimization_guide/core/feature_registry/feature_keys.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "components/optimization_guide/proto/model_quality_service.pb.h"
 
 class PrefService;
 namespace optimization_guide {

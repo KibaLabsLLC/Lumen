@@ -17,6 +17,10 @@
 #include "base/no_destructor.h"
 #include "base/strings/string_view_util.h"
 #include "chromeos/ash/services/quick_pair/fast_pair_decryption.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
 
 namespace {
 

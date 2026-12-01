@@ -11,6 +11,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/nearby/common/connections_manager/nearby_connections_manager.h"
+#include "chromeos/ash/services/nearby/public/mojom/nearby_connections_types.mojom.h"
 #include "components/cross_device/logging/logging.h"
 #include "components/cross_device/nearby/nearby_features.h"
 #include "crypto/random.h"

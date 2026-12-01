@@ -8,6 +8,7 @@
 #include "base/types/expected.h"
 #include "components/viz/common/quads/trees_in_viz_timing.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/trees_in_viz_timing.mojom-shared.h"
 
 namespace mojo {
 

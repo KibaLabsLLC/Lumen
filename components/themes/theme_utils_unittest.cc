@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/values.h"
+#include "components/sync/protocol/theme_types.pb.h"
 #include "components/themes/ntp_custom_background_service_constants.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

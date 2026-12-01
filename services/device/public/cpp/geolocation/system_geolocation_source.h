@@ -11,6 +11,8 @@
 #include "build/build_config.h"
 #include "build/buildflag.h"
 #include "location_system_permission_status.h"
+#include "services/device/public/cpp/geolocation/buildflags.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

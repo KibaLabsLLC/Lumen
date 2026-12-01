@@ -6,6 +6,7 @@
 #define SERVICES_SHAPE_DETECTION_TEXT_DETECTION_IMPL_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/shape_detection/public/mojom/textdetection.mojom.h"
 
 namespace shape_detection {
 

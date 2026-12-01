@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "components/optimization_guide/core/feature_registry/mqls_feature_registry.h"
 #include "components/optimization_guide/core/model_quality/model_quality_logs_uploader_service.h"
+#include "components/optimization_guide/proto/model_quality_service.pb.h"
 
 class PrefService;
 

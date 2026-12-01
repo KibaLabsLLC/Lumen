@@ -5,6 +5,7 @@
 #include "ui/color/sys_color_mixer.h"
 
 #include "base/feature_list.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_mixer.h"

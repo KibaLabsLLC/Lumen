@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/sequence_checker.h"
 #include "remoting/protocol/frame_consumer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 namespace ash::boca {
 

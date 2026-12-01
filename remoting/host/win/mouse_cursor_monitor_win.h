@@ -16,6 +16,8 @@
 #include "remoting/host/desktop_display_info_monitor.h"
 #include "remoting/host/win/desktop_event_handler.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 namespace remoting {
 

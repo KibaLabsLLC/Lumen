@@ -16,6 +16,9 @@
 #include "dbus/message.h"
 #include "dbus/object_path.h"
 #include "dbus/object_proxy.h"
+#include "services/device/media_transfer_protocol/mtp_file_entry.pb.h"
+#include "services/device/media_transfer_protocol/mtp_storage_info.pb.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace device {
 

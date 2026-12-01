@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "ash/public/mojom/accelerator_info.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_codes.h"

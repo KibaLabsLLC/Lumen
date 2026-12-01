@@ -34,6 +34,7 @@
 #include "third_party/blink/public/web/web_option_element.h"
 #include "third_party/blink/renderer/core/html/forms/html_option_element.h"
 #include "third_party/blink/renderer/core/html/forms/html_select_element.h"
+#include "third_party/blink/renderer/core/html_names.h"
 
 namespace blink {
 

@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_ANIMATION_ANIMATION_TIME_DELTA_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_ANIMATION_ANIMATION_TIME_DELTA_H_
 
+#include "third_party/blink/renderer/core/animation/buildflags.h"
 
 #include "base/time/time.h"
 #include "third_party/blink/renderer/core/core_export.h"

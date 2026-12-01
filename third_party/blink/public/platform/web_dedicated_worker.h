@@ -8,6 +8,10 @@
 #include <memory>
 #include <optional>
 
+#include "third_party/blink/public/mojom/browser_interface_broker.mojom-shared.h"
+#include "third_party/blink/public/mojom/frame/back_forward_cache_controller.mojom-shared.h"
+#include "third_party/blink/public/mojom/frame/reporting_observer.mojom-shared.h"
+#include "third_party/blink/public/mojom/worker/dedicated_worker_host.mojom-shared.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/web_security_origin.h"
 

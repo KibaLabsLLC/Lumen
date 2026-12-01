@@ -7,8 +7,10 @@
 #include <optional>
 #include <string>
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/system/notification_center/message_center_utils.h"
 #include "ash/system/tray/tray_constants.h"

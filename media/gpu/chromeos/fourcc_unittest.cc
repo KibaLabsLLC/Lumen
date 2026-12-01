@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "media/gpu/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if BUILDFLAG(USE_V4L2_CODEC)

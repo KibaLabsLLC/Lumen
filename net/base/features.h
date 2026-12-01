@@ -16,6 +16,7 @@
 #include "base/task/task_traits.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "crypto/crypto_buildflags.h"
 #include "net/base/net_export.h"
 #include "net/base/request_priority.h"
 

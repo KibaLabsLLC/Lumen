@@ -10,6 +10,8 @@
 
 #include "base/sequence_checker.h"
 #include "components/optimization_guide/core/filters/bloom_filter.h"
+#include "components/optimization_guide/proto/hints.pb.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 namespace optimization_guide {

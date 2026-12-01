@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_context.h"
 #include "ui/gfx/native_ui_types.h"
 

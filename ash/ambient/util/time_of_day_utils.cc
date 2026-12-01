@@ -17,8 +17,10 @@
 #include "base/location.h"
 #include "base/logging.h"
 #include "base/no_destructor.h"
+#include "chromeos/ash/components/dbus/dlcservice/dlcservice.pb.h"
 #include "chromeos/ash/components/dbus/dlcservice/dlcservice_client.h"
 #include "chromeos/ash/components/system/statistics_provider.h"
+#include "third_party/cros_system_api/dbus/dlcservice/dbus-constants.h"
 
 namespace ash {
 

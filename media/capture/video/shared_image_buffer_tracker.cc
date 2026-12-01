@@ -7,6 +7,8 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
 #include "gpu/command_buffer/client/client_shared_image.h"
+#include "gpu/ipc/common/exported_shared_image.mojom.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 
 namespace media {
 

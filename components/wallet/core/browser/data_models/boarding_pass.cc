@@ -11,6 +11,7 @@
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
 #include "components/wallet/core/browser/data_models/wallet_barcode.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace wallet {
 namespace {

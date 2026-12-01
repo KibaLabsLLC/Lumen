@@ -4,6 +4,7 @@
 
 #include "ash/system/brightness/quick_settings_display_detailed_view_controller.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/brightness/display_detailed_view.h"
 #include "ash/system/tray/detailed_view_delegate.h"
 #include "ui/base/l10n/l10n_util.h"

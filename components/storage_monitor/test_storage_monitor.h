@@ -14,6 +14,7 @@
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/mtp_manager.mojom.h"
 #endif
 
 namespace storage_monitor {

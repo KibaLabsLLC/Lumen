@@ -12,6 +12,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/ref_counted.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace network {
 struct URLLoaderCompletionStatus;

@@ -21,7 +21,9 @@
 #include "content/public/browser/context_menu_params.h"
 #include "content/public/browser/page_navigator.h"
 #include "content/public/browser/site_instance.h"
+#include "content/public/common/buildflags.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/menus/simple_menu_model.h"
 

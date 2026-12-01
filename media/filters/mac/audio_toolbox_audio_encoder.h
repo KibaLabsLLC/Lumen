@@ -13,6 +13,7 @@
 #include "media/base/audio_encoder.h"
 #include "media/base/media_export.h"
 #include "media/formats/mp4/aac.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 class AudioTimestampHelper;

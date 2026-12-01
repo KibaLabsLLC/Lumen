@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 #include "gpu/config/gpu_finch_features.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/gl/progress_reporter.h"
 
 #if BUILDFLAG(ENABLE_VULKAN)

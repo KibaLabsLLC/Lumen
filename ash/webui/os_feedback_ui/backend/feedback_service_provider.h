@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/os_feedback_ui/mojom/os_feedback_ui.mojom.h"
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

@@ -7,6 +7,8 @@
 #include <optional>
 
 #include "base/functional/callback_helpers.h"
+#include "components/cast_receiver/proto/keyboard_input_service.pb.h"
+#include "components/cast_receiver/proto/touch_input_service.pb.h"
 #include "content/public/browser/render_widget_host_view.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/test_renderer_host.h"

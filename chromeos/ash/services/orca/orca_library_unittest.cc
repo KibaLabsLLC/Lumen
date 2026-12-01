@@ -9,6 +9,7 @@
 #include "base/path_service.h"
 #include "base/test/gmock_expected_support.h"
 #include "base/test/task_environment.h"
+#include "chromeos/ash/services/orca/public/mojom/orca_service.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

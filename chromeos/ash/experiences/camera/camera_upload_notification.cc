@@ -6,6 +6,8 @@
 
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/experiences/camera/camera_save_handler.h"
+#include "chromeos/ui/vector_icons/vector_icons.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/message_center/message_center.h"
 

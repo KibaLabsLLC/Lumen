@@ -20,6 +20,9 @@
 #include "components/webapps/isolated_web_apps/test_support/signing_keys.h"
 #include "net/base/mime_util.h"
 #include "skia/ext/codec_utils.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkData.h"
 
 namespace web_app {
 

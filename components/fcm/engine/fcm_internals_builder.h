@@ -14,6 +14,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "net/base/backoff_entry.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace base {

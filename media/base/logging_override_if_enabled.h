@@ -10,6 +10,7 @@
 // TODO(xhwang): Provide a way to choose which |verboselevel| to override.
 
 #include "build/build_config.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(ENABLE_LOGGING_OVERRIDE)
 #if !defined(DVLOG)

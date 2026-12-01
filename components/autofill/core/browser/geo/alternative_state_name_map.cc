@@ -13,6 +13,7 @@
 #include "base/strings/string_util.h"
 #include "base/synchronization/lock.h"
 #include "base/types/optional_util.h"
+#include "components/autofill/core/browser/proto/states.pb.h"
 
 namespace autofill {
 

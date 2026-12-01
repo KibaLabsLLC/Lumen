@@ -17,6 +17,8 @@
 #include "base/i18n/icubridge/icu_bridge.h"
 #include "base/i18n/number_formatting.h"
 #include "base/i18n/time_formatting.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/views/layout/table_layout.h"
 
 namespace ash::calendar_utils {

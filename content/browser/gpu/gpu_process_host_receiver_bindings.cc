@@ -12,12 +12,15 @@
 #include "content/public/common/content_client.h"
 #include "mojo/public/cpp/bindings/generic_pending_receiver.h"
 #include "services/service_manager/public/cpp/interface_provider.h"
+#include "services/webnn/public/mojom/webnn_browser_host.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "content/public/browser/android/java_interfaces.h"
+#include "media/mojo/mojom/android_overlay.mojom.h"
 #endif
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "components/services/font/public/mojom/font_service.mojom.h"  // nogncheck
 #include "content/browser/font_service.h"  // nogncheck
 #endif
 

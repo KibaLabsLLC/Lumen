@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "url/gurl.h"
 
 namespace record_replay {

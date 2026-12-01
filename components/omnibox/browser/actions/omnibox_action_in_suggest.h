@@ -11,6 +11,8 @@
 #include "components/omnibox/browser/actions/omnibox_action.h"
 #include "components/omnibox/browser/autocomplete_result.h"
 #include "components/search_engines/template_url.h"
+#include "components/strings/grit/components_strings.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 
 class OmniboxActionInSuggest : public OmniboxAction {
  public:

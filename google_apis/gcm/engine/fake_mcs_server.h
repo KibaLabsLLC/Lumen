@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/threading/thread.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "url/gurl.h"
 
 namespace gcm {

@@ -11,6 +11,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "remoting/protocol/port_allocator_factory.h"
+#include "third_party/webrtc/p2p/client/basic_port_allocator.h"
 
 namespace remoting {
 

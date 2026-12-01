@@ -24,6 +24,7 @@
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "build/chromeos_buildflags.h"
 #include "components/embedder_support/user_agent_utils.h"
 #include "components/feedback/feedback_data.h"
 #include "components/feedback/feedback_report.h"
@@ -48,11 +49,14 @@
 #include "content/public/browser/storage_partition.h"
 #include "crypto/hpke.h"
 #include "crypto/keypair.h"
+#include "extensions/browser/api/feedback_private/proto/hpke.pb.h"
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
+#include "third_party/cros_system_api/dbus/debugd/dbus-constants.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 #if !BUILDFLAG(IS_CHROMEOS)

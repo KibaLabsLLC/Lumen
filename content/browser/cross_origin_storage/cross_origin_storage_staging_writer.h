@@ -24,6 +24,7 @@
 #include "crypto/hash.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "mojo/public/cpp/system/simple_watcher.h"
+#include "third_party/blink/public/mojom/cross_origin_storage/cross_origin_storage.mojom.h"
 
 namespace content {
 

@@ -4,6 +4,7 @@
 
 #include "extensions/renderer/script_context_set_iterable.h"
 
+#include "extensions/common/mojom/host_id.mojom.h"
 
 namespace extensions {
 

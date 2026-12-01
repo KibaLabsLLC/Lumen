@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_CPP_CONNECTIVITY_SERVICES_H_
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "chromeos/ash/services/connectivity/public/mojom/passpoint.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash {

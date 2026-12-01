@@ -4,6 +4,8 @@
 
 #include "components/subresource_filter/content/renderer/filter_utils.h"
 
+#include "components/url_pattern_index/proto/rules.pb.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom.h"
 
 namespace subresource_filter {
 

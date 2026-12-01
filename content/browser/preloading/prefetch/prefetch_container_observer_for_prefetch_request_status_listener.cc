@@ -8,6 +8,7 @@
 #include "content/browser/preloading/prefetch/prefetch_container.h"
 #include "content/browser/preloading/prefetch/prefetch_status.h"
 #include "content/public/browser/prefetch_request_status_listener.h"
+#include "services/network/public/mojom/url_loader_completion_status.mojom.h"
 
 namespace content {
 

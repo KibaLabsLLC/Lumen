@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/clipboard/clipboard_format_type.h"
 #include "ui/base/clipboard/clipboard_sequence_number_token.h"
 #include "ui/base/clipboard/clipboard_url_info.h"

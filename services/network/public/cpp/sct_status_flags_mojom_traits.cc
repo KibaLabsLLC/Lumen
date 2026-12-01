@@ -6,6 +6,7 @@
 
 #include "base/notreached.h"
 #include "net/cert/sct_status_flags.h"
+#include "services/network/public/mojom/sct_status_flags.mojom-shared.h"
 
 namespace mojo {
 

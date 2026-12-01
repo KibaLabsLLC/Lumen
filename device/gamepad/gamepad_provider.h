@@ -24,6 +24,7 @@
 #include "device/gamepad/gamepad_shared_buffer.h"
 #include "device/gamepad/normalization.h"
 #include "device/gamepad/public/cpp/gamepads.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 #include "device/gamepad/simulated_gamepad_inputs.h"
 #include "device/gamepad/simulated_gamepad_params.h"
 #include "mojo/public/cpp/system/buffer.h"

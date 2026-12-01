@@ -38,6 +38,7 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/login/auth/auth_events_recorder.h"
 #include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 #include "components/account_id/account_id.h"
 #include "components/user_manager/multi_user/multi_user_sign_in_policy.h"
 #include "ui/base/metadata/metadata_header_macros.h"

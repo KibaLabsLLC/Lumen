@@ -15,6 +15,10 @@
 #include "cc/paint/paint_flags.h"
 #include "cc/paint/paint_image.h"
 #include "cc/paint/paint_record.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkScalar.h"
+#include "third_party/skia/include/effects/SkGradient.h"
+#include "third_party/skia/include/effects/SkRuntimeEffect.h"
 #include "ui/gfx/geometry/size_f.h"
 
 class SkShader;

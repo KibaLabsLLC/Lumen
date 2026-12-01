@@ -8,6 +8,7 @@
 #include <optional>
 #include <variant>
 
+#include "third_party/blink/public/mojom/frame/agent_cluster_key.mojom-shared.h"
 #include "third_party/blink/public/platform/web_security_origin.h"
 #include "third_party/blink/public/platform/web_url.h"
 

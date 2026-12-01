@@ -13,6 +13,7 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
 #include "components/unexportable_keys/background_task_priority.h"
+#include "components/unexportable_keys/mojom/unexportable_key_service.mojom.h"
 #include "components/unexportable_keys/unexportable_key_service.h"
 #include "crypto/sign.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

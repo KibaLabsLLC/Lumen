@@ -10,6 +10,8 @@
 #include "base/native_library.h"
 #include "base/path_service.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
+#include "services/on_device_model/ml_internal_buildflags.h"
 
 #if BUILDFLAG(ENABLE_ML_INTERNAL)
 #include "services/on_device_model/ml/chrome_ml.h"      // nogncheck
@@ -33,6 +35,9 @@
 #if !BUILDFLAG(IS_FUCHSIA) && \
     !(BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CAST_RECEIVER))
 #include "base/feature_list.h"
+#include "third_party/dawn/include/dawn/dawn_proc.h"          // nogncheck
+#include "third_party/dawn/include/dawn/native/DawnNative.h"  // nogncheck
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"         // nogncheck
 #endif
 
 namespace on_device_model {

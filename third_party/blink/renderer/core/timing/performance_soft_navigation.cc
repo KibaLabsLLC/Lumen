@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/timing/performance_soft_navigation.h"
 
 #include "base/check_deref.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_navigation_type.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/core/timing/interaction_contentful_paint.h"

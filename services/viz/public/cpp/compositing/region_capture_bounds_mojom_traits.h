@@ -10,6 +10,7 @@
 
 #include "components/viz/common/surfaces/region_capture_bounds.h"
 #include "mojo/public/cpp/base/token_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/region_capture_bounds.mojom-shared.h"
 
 namespace mojo {
 // Intermediary struct for mapping RegionCaptureBounds map key value pairs.

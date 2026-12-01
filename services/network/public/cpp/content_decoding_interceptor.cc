@@ -24,6 +24,9 @@
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/loading_params.h"
 #include "services/network/public/cpp/source_stream_to_data_pipe.h"
+#include "services/network/public/mojom/early_hints.mojom.h"
+#include "services/network/public/mojom/network_service.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace network {
 

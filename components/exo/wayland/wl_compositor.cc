@@ -12,6 +12,7 @@
 #include "components/exo/surface.h"
 #include "components/exo/wayland/server.h"
 #include "components/exo/wayland/server_util.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/display/types/display_constants.h"
 
 namespace exo {

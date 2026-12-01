@@ -10,6 +10,7 @@
 
 #include <vector>
 
+#include "media/cdm/api/content_decryption_module.h"
 
 namespace media {
 

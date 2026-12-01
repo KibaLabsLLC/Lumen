@@ -10,6 +10,7 @@
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
 #include "components/commerce/core/commerce_types.h"
+#include "components/commerce/core/proto/discount_infos_db_content.pb.h"
 #include "components/session_proto_db/session_proto_storage.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

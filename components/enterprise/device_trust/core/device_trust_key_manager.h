@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/sign.h"
 
 namespace enterprise_connectors {

@@ -9,6 +9,9 @@
 
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "content/public/common/buildflags.h"
+#include "media/media_buildflags.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 
 namespace switches {
 

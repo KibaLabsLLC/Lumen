@@ -13,6 +13,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "components/record_replay/content/renderer/record_replay_agent_test_api.h"
 #include "components/record_replay/core/common/aliases.h"
+#include "components/record_replay/core/common/record_replay.mojom.h"
 #include "components/record_replay/core/common/record_replay_features.h"
 #include "content/public/renderer/render_frame.h"
 #include "content/public/test/render_view_test.h"

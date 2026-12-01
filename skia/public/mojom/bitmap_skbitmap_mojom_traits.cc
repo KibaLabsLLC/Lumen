@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "base/compiler_specific.h"
+#include "third_party/skia/include/core/SkPixelRef.h"
 
 namespace mojo {
 namespace {

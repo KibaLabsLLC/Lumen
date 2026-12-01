@@ -6,6 +6,7 @@
 #define GPU_IPC_COMMON_CONSTANTS_MOJOM_TRAITS_H_
 
 #include "gpu/command_buffer/common/constants.h"
+#include "gpu/ipc/common/constants.mojom-shared.h"
 
 namespace mojo {
 

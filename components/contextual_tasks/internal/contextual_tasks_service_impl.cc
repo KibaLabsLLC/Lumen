@@ -31,6 +31,7 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/report_unrecoverable_error.h"
 #include "components/sync/model/client_tag_based_data_type_processor.h"
+#include "components/sync/protocol/gemini_thread_specifics.pb.h"
 #include "net/base/url_util.h"
 #include "url/gurl.h"
 

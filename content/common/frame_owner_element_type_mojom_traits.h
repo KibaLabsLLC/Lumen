@@ -6,6 +6,7 @@
 #define CONTENT_COMMON_FRAME_OWNER_ELEMENT_TYPE_MOJOM_TRAITS_H_
 
 #include "content/common/content_export.h"
+#include "content/common/frame.mojom-shared.h"
 #include "third_party/blink/public/common/frame/frame_owner_element_type.h"
 
 namespace mojo {

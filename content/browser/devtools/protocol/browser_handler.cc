@@ -28,6 +28,7 @@
 #include "base/types/expected_macros.h"
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
+#include "build/util/chromium_git_revision.h"
 #include "components/download/public/common/download_item.h"
 #include "content/browser/devtools/browser_devtools_agent_host.h"
 #include "content/browser/devtools/devtools_agent_host_impl.h"
@@ -48,9 +49,11 @@
 #include "content/public/common/content_switches.h"
 #include "media/capture/video/video_capture_device_descriptor.h"
 #include "net/base/filename_util.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
 #include "third_party/blink/public/common/global_privacy_control/global_privacy_control_util.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
 #include "url/gurl.h"
+#include "v8/include/v8-version-string.h"
 
 using blink::PermissionType;
 

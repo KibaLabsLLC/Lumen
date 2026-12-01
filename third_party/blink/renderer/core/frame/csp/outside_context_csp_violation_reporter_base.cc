@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/core/frame/csp/outside_context_csp_violation_reporter_base.h"
 
 #include "mojo/public/cpp/bindings/message.h"
+#include "services/network/public/mojom/content_security_policy.mojom-blink.h"
+#include "services/network/public/mojom/source_location.mojom-blink.h"
 #include "third_party/blink/renderer/core/frame/csp/content_security_policy.h"
 #include "third_party/blink/renderer/platform/bindings/source_location.h"
 

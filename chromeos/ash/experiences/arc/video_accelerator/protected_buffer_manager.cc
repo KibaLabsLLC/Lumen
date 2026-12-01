@@ -16,6 +16,7 @@
 #include "base/threading/thread_checker.h"
 #include "chromeos/ash/experiences/arc/video_accelerator/protected_buffer_allocator.h"
 #include "media/gpu/macros.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/ozone/public/ozone_platform.h"
 #include "ui/ozone/public/surface_factory_ozone.h"

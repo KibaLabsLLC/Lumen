@@ -5,6 +5,7 @@
 #include "components/device_signals/core/browser/browser_utils.h"
 
 #include "base/check.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "components/policy/core/browser/url_list/policy_blocklist_service.h"
 #include "components/policy/core/common/cloud/cloud_policy_manager.h"

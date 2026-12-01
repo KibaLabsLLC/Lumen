@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "device/vr/public/mojom/anchor_id.h"
 #include "device/vr/public/mojom/plane_id.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace device {

@@ -14,6 +14,7 @@
 #include "media/audio/audio_features.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_timestamp_helper.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 using Helper = media::AudioTimestampHelper;
 

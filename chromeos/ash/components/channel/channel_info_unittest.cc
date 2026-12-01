@@ -9,6 +9,7 @@
 #include "base/check_op.h"
 #include "base/test/scoped_chromeos_version_info.h"
 #include "base/time/time.h"
+#include "build/branding_buildflags.h"
 #include "components/version_info/version_info.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

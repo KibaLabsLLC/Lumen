@@ -41,6 +41,7 @@
 #include "services/device/usb/usb_device_handle.h"
 #include "services/device/usb/webusb_descriptors.h"
 #include "services/device/utils/setupdi_utils_win.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace device {
 

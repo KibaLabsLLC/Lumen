@@ -8,6 +8,7 @@
 #include "components/permissions/permission_request_enums.h"
 #include "components/permissions/prediction_service/permission_ui_selector.h"
 #include "components/permissions/request_type.h"
+#include "third_party/blink/public/public_buildflags.h"
 
 namespace test {
 std::string_view ToString(

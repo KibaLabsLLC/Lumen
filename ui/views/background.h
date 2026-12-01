@@ -12,6 +12,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/interaction/safe_castable.h"
 #include "ui/base/themed_vector_icon.h"
 #include "ui/color/color_id.h"

@@ -16,8 +16,10 @@
 #include "content/renderer/render_frame_impl.h"
 #include "media/base/media_permission.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "media/mojo/mojom/media_foundation_preferences.mojom.h"
 #endif
 
 namespace base {

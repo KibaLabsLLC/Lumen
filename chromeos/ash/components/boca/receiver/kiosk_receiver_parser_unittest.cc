@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

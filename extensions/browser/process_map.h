@@ -16,6 +16,7 @@
 #include "content/public/common/child_process_id.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/features/feature.h"
+#include "extensions/common/mojom/context_type.mojom-forward.h"
 
 namespace content {
 class BrowserContext;

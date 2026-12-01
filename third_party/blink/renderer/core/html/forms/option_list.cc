@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/html/forms/option_list.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_into_view_options.h"
 #include "third_party/blink/renderer/core/dom/element_traversal.h"
 #include "third_party/blink/renderer/core/dom/focus_params.h"
 #include "third_party/blink/renderer/core/html/forms/html_option_element.h"

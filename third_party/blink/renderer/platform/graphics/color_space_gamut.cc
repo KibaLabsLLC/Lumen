@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/graphics/color_space_gamut.h"
 
 #include "skia/ext/skcolorspace_primaries.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/display/screen_info.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/display_color_spaces.h"

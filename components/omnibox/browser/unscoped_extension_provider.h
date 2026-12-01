@@ -13,6 +13,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_provider.h"
 #include "components/omnibox/browser/omnibox_suggestions_watcher.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 
 class AutocompleteInput;
 class AutocompleteProviderClient;

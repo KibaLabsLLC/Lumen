@@ -10,6 +10,7 @@
 #include "third_party/blink/renderer/core/css/css_primitive_value.h"
 #include "third_party/blink/renderer/core/css/css_syntax_component.h"
 #include "third_party/blink/renderer/core/css/css_syntax_string_parser.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace blink {
 

@@ -23,6 +23,12 @@
 #include "cc/paint/skottie_mru_resource_provider.h"
 #include "cc/paint/skottie_wrapper.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/modules/skottie/include/Skottie.h"
+#include "third_party/skia/modules/skottie/include/SkottieProperty.h"
+#include "third_party/skia/modules/skresources/include/SkResources.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace cc {

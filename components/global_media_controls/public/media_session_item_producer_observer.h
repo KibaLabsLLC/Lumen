@@ -11,6 +11,7 @@
 
 #include "base/observer_list_types.h"
 #include "services/media_session/public/cpp/media_position.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 namespace global_media_controls {
 

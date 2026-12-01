@@ -58,6 +58,8 @@
 #endif  // BUILDFLAG(IS_WIN)
 
 #if defined(HEADLESS_USE_EMBEDDED_RESOURCES)
+#include "headless/embedded_resource_pack_data.h"     // nogncheck
+#include "headless/embedded_resource_pack_strings.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -72,6 +74,7 @@
 #include <signal.h>
 
 #if !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_ANDROID)
+#include "v8/include/v8-wasm-trap-handler-posix.h"
 #endif
 #endif  // BUILDFLAG(IS_POSIX)
 

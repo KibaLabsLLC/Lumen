@@ -15,6 +15,7 @@
 #include "media/base/video_types.h"
 #include "media/gpu/test/video_frame_helpers.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv/compare.h"
 #include "ui/gfx/geometry/point.h"
 
 #define ASSERT_TRUE_OR_RETURN(predicate, return_value) \

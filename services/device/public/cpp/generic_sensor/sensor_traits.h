@@ -5,6 +5,7 @@
 #ifndef SERVICES_DEVICE_PUBLIC_CPP_GENERIC_SENSOR_SENSOR_TRAITS_H_
 #define SERVICES_DEVICE_PUBLIC_CPP_GENERIC_SENSOR_SENSOR_TRAITS_H_
 
+#include "services/device/public/mojom/sensor.mojom.h"
 
 namespace device {
 

@@ -14,6 +14,7 @@
 #include "components/signin/public/base/signin_switches.h"
 #include "google_apis/gaia/oauth2_api_call_flow.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 class GURL;
 

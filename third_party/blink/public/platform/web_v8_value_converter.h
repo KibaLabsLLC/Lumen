@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "third_party/blink/public/platform/web_common.h"
+#include "v8/include/v8-forward.h"
 
 namespace base {
 class Value;

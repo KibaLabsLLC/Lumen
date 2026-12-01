@@ -7,6 +7,7 @@
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/storage_access_api/status.h"
+#include "services/network/public/mojom/storage_access_api.mojom-shared.h"
 
 namespace mojo {
 

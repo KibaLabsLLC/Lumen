@@ -28,6 +28,7 @@
 #include "base/time/time.h"
 #include "chromeos/ui/clipboard_history/clipboard_history_types.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/clipboard/clipboard_buffer.h"
 #include "ui/base/clipboard/clipboard_non_backed.h"

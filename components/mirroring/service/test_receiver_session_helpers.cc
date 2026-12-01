@@ -14,6 +14,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/base/media_util.h"
 #include "media/base/video_decoder_config.h"
+#include "third_party/openscreen/src/platform/base/udp_packet.h"
 
 namespace mirroring {
 

@@ -5,8 +5,10 @@
 #include "components/autofill/core/browser/ui/autofill_resource_util.h"
 
 #include "base/containers/fixed_flat_map.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/autofill/core/browser/suggestions/suggestion.h"
+#include "components/grit/components_scaled_resources.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/resources/android/theme_resources.h"

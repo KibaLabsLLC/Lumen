@@ -13,6 +13,7 @@
 #include "chromeos/ash/components/phonehub/combined_access_setup_operation.h"
 #include "chromeos/ash/components/phonehub/fake_message_receiver.h"
 #include "chromeos/ash/components/phonehub/fake_multidevice_feature_access_manager.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash::phonehub {

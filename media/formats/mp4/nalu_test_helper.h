@@ -10,6 +10,7 @@
 
 #include "media/base/subsample_entry.h"
 #include "media/formats/mp4/bitstream_converter.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 namespace mp4 {

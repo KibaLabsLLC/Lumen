@@ -4,6 +4,7 @@
 
 #include "ash/webui/recorder_app_ui/recorder_app_ui.h"
 
+#include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/test/test_structured_metrics_recorder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

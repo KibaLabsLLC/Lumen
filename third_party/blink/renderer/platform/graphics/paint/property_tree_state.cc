@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "cc/trees/sticky_position_constraint.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
 

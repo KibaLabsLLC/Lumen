@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_TETHER_DEVICE_STATUS_UTIL_H_
 #define CHROMEOS_ASH_COMPONENTS_TETHER_DEVICE_STATUS_UTIL_H_
 
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 
 namespace ash {
 

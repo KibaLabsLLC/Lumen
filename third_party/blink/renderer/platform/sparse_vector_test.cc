@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "third_party/blink/renderer/platform/heap/persistent.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace blink {
 namespace {

@@ -28,6 +28,7 @@
 #include "base/test/test_file_util.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_parameters.h"
 #include "media/base/audio_processing.h"
@@ -37,6 +38,8 @@
 #include "media/webrtc/ml_model_handle.h"
 #include "media/webrtc/webrtc_features.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/make_ref_counted.h"
+#include "third_party/webrtc/modules/audio_processing/include/mock_audio_processing.h"
 
 using ::testing::_;
 using ::testing::AnyNumber;

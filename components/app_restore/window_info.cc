@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "base/values.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace app_restore {
 

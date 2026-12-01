@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "base/time/time.h"
+#include "components/record_replay/core/browser/recording.pb.h"
 #include "components/record_replay/core/common/aliases.h"
 
 class GURL;

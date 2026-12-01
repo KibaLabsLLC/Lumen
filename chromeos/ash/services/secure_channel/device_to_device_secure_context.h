@@ -11,6 +11,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/services/secure_channel/secure_context.h"
+#include "third_party/ukey2/proto/device_to_device_messages.pb.h"
 
 namespace securemessage {
 class Header;

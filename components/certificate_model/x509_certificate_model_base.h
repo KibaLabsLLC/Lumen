@@ -14,6 +14,10 @@
 #include "base/containers/span.h"
 #include "base/time/time.h"
 #include "components/certificate_model/x509_certificate_constants.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
+#include "third_party/boringssl/src/pki/general_names.h"
+#include "third_party/boringssl/src/pki/parse_certificate.h"
+#include "third_party/boringssl/src/pki/parse_name.h"
 
 // This namespace defines a base set of functions for parsing and accessing
 // X.509 certificate data.

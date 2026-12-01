@@ -14,6 +14,7 @@
 #include "ash/shell_delegate.h"
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "url/gurl.h"

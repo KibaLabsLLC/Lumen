@@ -27,6 +27,8 @@
 #include "google_apis/gaia/gaia_id.h"
 #include "google_apis/gaia/google_service_auth_error.h"
 #include "net/base/network_change_notifier.h"
+#include "third_party/omnibox_proto/aim_eligibility_client_request.pb.h"
+#include "third_party/omnibox_proto/aim_eligibility_response.pb.h"
 
 class PrefRegistrySimple;
 class PrefService;

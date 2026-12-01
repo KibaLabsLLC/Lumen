@@ -11,7 +11,9 @@
 #include "base/metrics/field_trial_params.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/media_gpu_export.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

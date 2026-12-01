@@ -24,6 +24,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/platform/named_platform_channel.h"
 #include "remoting/host/chromoting_host_services_server.h"
+#include "remoting/host/mojom/agent_process_broker.mojom.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 
 namespace remoting {
 

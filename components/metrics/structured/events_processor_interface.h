@@ -7,6 +7,8 @@
 
 #include "base/files/file_path.h"
 #include "components/metrics/structured/event.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
+#include "third_party/metrics_proto/structured_data.pb.h"
 
 namespace metrics::structured {
 

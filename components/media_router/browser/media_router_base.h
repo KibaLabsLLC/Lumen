@@ -14,6 +14,7 @@
 #include "components/media_router/browser/media_router.h"
 #include "components/media_router/common/media_route.h"
 #include "content/public/browser/presentation_service_delegate.h"
+#include "third_party/blink/public/mojom/presentation/presentation.mojom.h"
 
 namespace media_router {
 

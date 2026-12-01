@@ -15,6 +15,7 @@
 #include "base/test/task_environment.h"
 #include "media/base/media_switches.h"
 #include "media/capabilities/webrtc_video_stats_db.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "media/mojo/services/webrtc_video_perf_history.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

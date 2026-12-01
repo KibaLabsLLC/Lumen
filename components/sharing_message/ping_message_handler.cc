@@ -4,6 +4,7 @@
 
 #include "components/sharing_message/ping_message_handler.h"
 
+#include "components/sharing_message/proto/sharing_message.pb.h"
 
 PingMessageHandler::PingMessageHandler() = default;
 

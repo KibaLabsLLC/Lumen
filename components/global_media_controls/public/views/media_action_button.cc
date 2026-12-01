@@ -4,6 +4,7 @@
 
 #include "components/global_media_controls/public/views/media_action_button.h"
 
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/views/controls/button/image_button_factory.h"

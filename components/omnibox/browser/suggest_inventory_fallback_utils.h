@@ -10,6 +10,7 @@
 
 #include "components/omnibox/browser/autocomplete_input.h"
 #include "components/omnibox/browser/autocomplete_match.h"
+#include "third_party/omnibox_proto/suggest_inventory.pb.h"
 
 class AutocompleteProvider;
 class AutocompleteProviderClient;

@@ -15,6 +15,7 @@
 #include "content/public/browser/web_contents_delegate.h"
 #include "content/public/common/content_client.h"
 #include "gpu/ipc/common/gpu_surface_tracker.h"
+#include "media/mojo/mojom/android_overlay.mojom.h"
 #include "mojo/public/cpp/bindings/sync_call_restrictions.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "ui/android/view_android_observer.h"

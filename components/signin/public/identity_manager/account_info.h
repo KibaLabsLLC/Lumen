@@ -13,6 +13,7 @@
 #include "base/gtest_prod_util.h"
 #include "build/build_config.h"
 #include "components/signin/internal/identity_manager/account_info_util.h"
+#include "components/signin/public/base/signin_buildflags.h"
 #include "components/signin/public/base/signin_metrics.h"
 #include "components/signin/public/identity_manager/account_capabilities.h"
 #include "components/signin/public/identity_manager/tribool.h"

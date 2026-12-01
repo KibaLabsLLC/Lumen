@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/path_service.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 // Contains methods that are helpful in the context of the AIvX model handler
 // tests.

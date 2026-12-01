@@ -11,6 +11,9 @@
 #include "base/gtest_prod_util.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/navigation_throttle.h"
+#include "services/network/public/mojom/content_security_policy.mojom-forward.h"
+#include "services/network/public/mojom/x_frame_options.mojom-forward.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-shared.h"
 
 class GURL;
 

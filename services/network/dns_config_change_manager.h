@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "net/base/network_change_notifier.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace network {
 

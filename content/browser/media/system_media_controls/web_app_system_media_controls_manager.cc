@@ -18,6 +18,8 @@
 #include "content/public/common/content_client.h"
 #include "media/audio/audio_manager.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
+#include "services/media_session/public/mojom/media_controller.mojom.h"
 #include "ui/gfx/native_ui_types.h"
 
 #if BUILDFLAG(IS_MAC)

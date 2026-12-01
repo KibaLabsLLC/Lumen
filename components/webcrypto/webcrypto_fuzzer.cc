@@ -12,6 +12,7 @@
 #include "third_party/blink/public/platform/web_crypto_algorithm_params.h"
 #include "third_party/blink/public/platform/web_crypto_key.h"
 #include "third_party/blink/public/platform/web_crypto_key_algorithm.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace {
 

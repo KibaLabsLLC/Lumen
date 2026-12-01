@@ -31,7 +31,10 @@
 #include "components/policy/core/common/cloud/cloud_policy_refresh_scheduler.h"
 #include "components/policy/core/common/cloud/cloud_policy_store.h"
 #include "components/policy/core/common/policy_logger.h"
+#include "components/policy/resources/webui/mojom/policy.mojom-forward.h"
+#include "components/policy/resources/webui/mojom/policy.mojom.h"
 #include "components/prefs/pref_service.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/l10n/time_format.h"
 

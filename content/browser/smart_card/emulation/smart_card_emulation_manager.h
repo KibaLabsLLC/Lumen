@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_SMART_CARD_EMULATION_SMART_CARD_EMULATION_MANAGER_H_
 #define CONTENT_BROWSER_SMART_CARD_EMULATION_SMART_CARD_EMULATION_MANAGER_H_
 
+#include "services/device/public/mojom/smart_card.mojom.h"
 
 namespace content {
 

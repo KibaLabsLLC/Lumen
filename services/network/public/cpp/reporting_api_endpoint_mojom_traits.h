@@ -12,6 +12,7 @@
 #include "net/base/network_anonymization_key.h"
 #include "net/reporting/reporting_endpoint.h"
 #include "services/network/public/cpp/network_anonymization_key_mojom_traits.h"
+#include "services/network/public/mojom/reporting_service.mojom-shared.h"
 #include "url/mojom/url_gurl_mojom_traits.h"
 
 namespace mojo {

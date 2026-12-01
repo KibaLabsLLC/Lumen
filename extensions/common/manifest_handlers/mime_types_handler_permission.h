@@ -12,6 +12,7 @@
 
 #include "base/containers/flat_set.h"
 #include "base/values.h"
+#include "extensions/common/mojom/api_permission_id.mojom-shared.h"
 #include "extensions/common/permissions/manifest_permission.h"
 
 namespace extensions {

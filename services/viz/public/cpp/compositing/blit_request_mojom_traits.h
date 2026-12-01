@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_BLIT_REQUEST_MOJOM_TRAITS_H_
 
 #include "components/viz/common/frame_sinks/blit_request.h"
+#include "services/viz/public/mojom/compositing/blit_request.mojom-shared.h"
 
 namespace gpu {
 struct ExportedSharedImage;

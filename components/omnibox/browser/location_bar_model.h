@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "components/omnibox/common/omnibox_focus_state.h"
 #include "components/security_state/core/security_state.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 #include "ui/base/unowned_user_data/scoped_unowned_user_data.h"
 #include "url/gurl.h"
 

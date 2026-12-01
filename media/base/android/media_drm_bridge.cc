@@ -41,6 +41,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/provision_fetcher.h"
 #include "media/cdm/clear_key_cdm_common.h"
+#include "third_party/jni_zero/jni_zero.h"
 #include "third_party/widevine/cdm/widevine_cdm_common.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

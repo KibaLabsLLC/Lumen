@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 

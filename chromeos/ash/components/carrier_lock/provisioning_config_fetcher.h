@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
+#include "chromeos/ash/components/carrier_lock/carrier_lock.pb.h"
 #include "chromeos/ash/components/carrier_lock/common.h"
 
 namespace ash::carrier_lock {

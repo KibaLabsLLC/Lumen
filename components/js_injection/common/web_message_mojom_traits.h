@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "base/memory/unsafe_shared_memory_region.h"
+#include "components/js_injection/common/interfaces.mojom-shared.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
 #include "mojo/public/cpp/bindings/union_traits.h"

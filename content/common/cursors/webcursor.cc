@@ -4,6 +4,7 @@
 
 #include "content/common/cursors/webcursor.h"
 
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 
 namespace content {
 

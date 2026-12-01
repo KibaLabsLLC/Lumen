@@ -6,6 +6,7 @@
 #define CC_TILES_MIPMAP_UTIL_H_
 
 #include "cc/cc_export.h"
+#include "third_party/skia/include/core/SkSize.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace cc {

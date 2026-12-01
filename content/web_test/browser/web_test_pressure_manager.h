@@ -8,6 +8,7 @@
 #include "base/containers/flat_map.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/device/public/mojom/pressure_update.mojom-shared.h"
 
 namespace content {
 

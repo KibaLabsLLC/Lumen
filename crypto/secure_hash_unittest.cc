@@ -16,6 +16,7 @@
 #include "base/types/fixed_array.h"
 #include "crypto/sha2.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 class SecureHashTest : public testing::Test,
                        public testing::WithParamInterface<

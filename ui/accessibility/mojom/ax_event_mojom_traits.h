@@ -9,6 +9,8 @@
 
 #include "ui/accessibility/ax_event.h"
 #include "ui/accessibility/ax_event_intent.h"
+#include "ui/accessibility/mojom/ax_event.mojom.h"
+#include "ui/accessibility/mojom/ax_event_intent.mojom.h"
 #include "ui/accessibility/mojom/ax_event_intent_mojom_traits.h"
 
 namespace mojo {

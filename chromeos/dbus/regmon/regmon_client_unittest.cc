@@ -6,12 +6,14 @@
 
 #include "base/test/mock_log.h"
 #include "base/test/task_environment.h"
+#include "chromeos/dbus/regmon/regmon_service.pb.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/mock_bus.h"
 #include "dbus/mock_object_proxy.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/regmon/dbus-constants.h"
 
 using ::logging::LOGGING_ERROR;
 

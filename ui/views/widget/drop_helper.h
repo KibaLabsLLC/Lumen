@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-forward.h"
 #include "ui/compositor/layer_tree_owner.h"
 #include "ui/views/view.h"
 #include "ui/views/views_export.h"

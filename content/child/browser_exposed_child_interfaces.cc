@@ -11,6 +11,7 @@
 #include "content/public/common/content_client.h"
 #include "mojo/public/cpp/bindings/binder_map.h"
 #include "services/tracing/public/cpp/traced_process.h"
+#include "services/tracing/public/mojom/traced_process.mojom.h"
 
 namespace content {
 

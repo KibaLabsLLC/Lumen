@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/uuid.h"
+#include "mojo/public/mojom/base/uuid.mojom-shared.h"
 
 namespace mojo {
 

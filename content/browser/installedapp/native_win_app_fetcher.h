@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

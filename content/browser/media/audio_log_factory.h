@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_MEDIA_AUDIO_LOG_FACTORY_H_
 #define CONTENT_BROWSER_MEDIA_AUDIO_LOG_FACTORY_H_
 
+#include "media/mojo/mojom/audio_logging.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

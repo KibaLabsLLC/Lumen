@@ -10,6 +10,7 @@
 #include "base/i18n/time_formatting.h"
 #include "base/strings/string_util.h"
 #include "components/history/core/browser/history_service.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace page_info {

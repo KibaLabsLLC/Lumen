@@ -26,6 +26,8 @@
 #include "content/browser/renderer_host/render_widget_host_impl.h"
 #include "content/browser/renderer_host/spare_render_process_host_manager_impl.h"
 #include "content/browser/security/cpsp/child_process_security_policy_impl.h"
+#include "content/common/renderer.mojom.h"
+#include "content/common/renderer_variations_configuration.mojom.h"
 #include "content/public/browser/android/child_process_importance.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/global_request_id.h"
@@ -35,6 +37,8 @@
 #include "content/test/fake_network_url_loader_factory.h"
 #include "gpu/config/gpu_finch_features.h"
 #include "ipc/ipc_channel_proxy.h"
+#include "media/media_buildflags.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace content {
 

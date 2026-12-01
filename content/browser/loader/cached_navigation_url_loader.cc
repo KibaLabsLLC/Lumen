@@ -14,6 +14,7 @@
 #include "content/public/browser/global_request_id.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/web_contents.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 
 namespace content {
 

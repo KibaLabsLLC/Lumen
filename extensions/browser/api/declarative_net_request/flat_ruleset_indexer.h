@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "components/url_pattern_index/url_pattern_index.h"
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
 
 namespace extensions::declarative_net_request {
 

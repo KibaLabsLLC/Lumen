@@ -5,6 +5,7 @@
 #ifndef CONTENT_RENDERER_WEB_UI_HISTOGRAMS_EXTENSION_H_
 #define CONTENT_RENDERER_WEB_UI_HISTOGRAMS_EXTENSION_H_
 
+#include "v8/include/v8-forward.h"
 
 namespace content {
 

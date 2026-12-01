@@ -16,6 +16,7 @@
 #include "base/time/clock.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom.h"
 
 class AccountId;
 class GoogleServiceAuthError;

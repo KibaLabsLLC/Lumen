@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/observer_list.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom-shared.h"
 
 namespace ash::secure_channel {
 

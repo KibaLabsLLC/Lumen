@@ -4,6 +4,7 @@
 
 #include "ash/webui/common/mojom/sea_pen_mojom_traits.h"
 
+#include "ash/webui/common/mojom/sea_pen.mojom-shared.h"
 #include "base/notreached.h"
 #include "components/manta/manta_status.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"

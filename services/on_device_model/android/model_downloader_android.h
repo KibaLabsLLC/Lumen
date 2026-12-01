@@ -12,6 +12,8 @@
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
 #include "base/types/expected.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "services/on_device_model/android/downloader_params.mojom.h"
 #include "services/on_device_model/android/sequence_checker_helper.h"
 
 namespace on_device_model {

@@ -7,9 +7,12 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/supports_user_data.h"
+#include "components/wallet/content/common/mojom/image_extractor.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "services/service_manager/public/cpp/binder_registry.h"
+#include "skia/public/mojom/bitmap.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace blink {
 class WebDocument;

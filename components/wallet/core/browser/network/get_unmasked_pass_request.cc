@@ -6,6 +6,7 @@
 
 #include "base/notimplemented.h"
 #include "base/time/time.h"
+#include "components/wallet/core/browser/proto/api_v1.pb.h"
 
 namespace wallet {
 

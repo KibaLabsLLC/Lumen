@@ -20,6 +20,8 @@
 #include "media/base/cdm_context.h"
 #include "media/base/media_switches.h"
 #include "media/cdm/cdm_type.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/mojom/cdm_service.mojom.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 
 #if BUILDFLAG(IS_MAC)
@@ -30,6 +32,7 @@
 #if BUILDFLAG(IS_WIN)
 #include "content/public/browser/gpu_data_manager.h"
 #include "content/public/browser/gpu_data_manager_observer.h"
+#include "media/mojo/mojom/media_foundation_service.mojom.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace content {

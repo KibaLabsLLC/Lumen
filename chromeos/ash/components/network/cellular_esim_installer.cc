@@ -25,7 +25,9 @@
 #include "chromeos/ash/components/network/network_state_handler.h"
 #include "chromeos/ash/components/network/network_ui_data.h"
 #include "chromeos/ash/components/network/shill_property_util.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom.h"
 #include "components/onc/onc_constants.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 using ash::cellular_setup::mojom::ProfileInstallMethod;
 

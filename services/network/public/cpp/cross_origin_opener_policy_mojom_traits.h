@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/network/public/cpp/cross_origin_opener_policy.h"
+#include "services/network/public/mojom/cross_origin_opener_policy.mojom-shared.h"
 
 namespace mojo {
 

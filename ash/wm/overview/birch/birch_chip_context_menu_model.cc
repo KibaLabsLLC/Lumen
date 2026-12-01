@@ -8,9 +8,11 @@
 
 #include "ash/birch/coral_util.h"
 #include "ash/constants/ash_pref_names.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/shell_delegate.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/wm/overview/birch/birch_bar_controller.h"
 #include "ash/wm/overview/overview_utils.h"
 #include "components/prefs/pref_service.h"

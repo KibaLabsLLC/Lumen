@@ -18,6 +18,8 @@
 #include "content/public/browser/render_process_host_observer.h"
 #include "content/public/common/child_process_id.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/renderer.mojom.h"
+#include "extensions/common/mojom/renderer_host.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"

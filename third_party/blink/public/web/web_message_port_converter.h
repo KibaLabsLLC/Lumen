@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "third_party/blink/public/platform/web_common.h"
+#include "v8/include/v8-local-handle.h"
 
 namespace v8 {
 class Isolate;

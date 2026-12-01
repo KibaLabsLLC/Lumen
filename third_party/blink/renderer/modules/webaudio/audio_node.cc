@@ -26,6 +26,9 @@
 #include "third_party/blink/renderer/modules/webaudio/audio_node.h"
 
 #include "third_party/blink/public/platform/modules/webrtc/webrtc_logging.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_audio_node_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_channel_count_mode.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_channel_interpretation.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_graph_tracer.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_handler.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_node_output.h"

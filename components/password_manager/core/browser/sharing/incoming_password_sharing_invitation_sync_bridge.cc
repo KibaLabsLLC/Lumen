@@ -14,6 +14,7 @@
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/model/metadata_change_list.h"
 #include "components/sync/model/mutable_data_batch.h"
+#include "components/sync/protocol/password_sharing_invitation_specifics.pb.h"
 
 namespace password_manager {
 

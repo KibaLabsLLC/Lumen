@@ -5,6 +5,7 @@
 #include "base/logging.h"
 #include "media/base/codec_worker_impl.h"
 #include "media/base/libvpx_thread_wrapper.h"
+#include "third_party/libaom/source/libaom/aom_util/aom_thread.h"
 
 namespace media {
 

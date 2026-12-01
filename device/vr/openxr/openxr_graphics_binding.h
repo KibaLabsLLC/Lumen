@@ -14,7 +14,9 @@
 #include "device/vr/openxr/openxr_composition_layer.h"
 #include "device/vr/openxr/openxr_layers.h"
 #include "device/vr/openxr/openxr_swapchain_info.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size.h"
 

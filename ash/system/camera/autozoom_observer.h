@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_CAMERA_AUTOZOOM_OBSERVER_H_
 
 #include "base/observer_list_types.h"
+#include "media/capture/video/chromeos/mojom/cros_camera_service.mojom.h"
 
 namespace ash {
 

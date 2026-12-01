@@ -11,6 +11,7 @@
 
 #include "third_party/blink/renderer/core/dom/qualified_name.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/css_domains.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 

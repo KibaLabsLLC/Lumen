@@ -7,6 +7,9 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/content_browser_client.h"
+#include "services/network/public/mojom/client_security_state.mojom-forward.h"
+#include "services/network/public/mojom/ip_address_space.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

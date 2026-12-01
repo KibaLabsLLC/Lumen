@@ -6,6 +6,7 @@
 #define UI_ACCESSIBILITY_AX_ROLE_PROPERTIES_H_
 
 #include "ui/accessibility/ax_base_export.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace ui {
 

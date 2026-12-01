@@ -8,6 +8,7 @@
 #include "base/types/expected.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/frame_sink_id.mojom-shared.h"
 
 namespace mojo {
 

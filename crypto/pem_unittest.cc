@@ -9,6 +9,7 @@
 #include "base/path_service.h"
 #include "base/strings/string_view_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace {
 

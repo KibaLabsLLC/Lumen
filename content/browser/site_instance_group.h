@@ -18,6 +18,7 @@
 #include "content/public/browser/browsing_instance_id.h"
 #include "content/public/browser/render_process_host_observer.h"
 #include "content/public/browser/site_instance.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_proto.h"
 
 namespace perfetto::protos::pbzero {
 class SiteInstanceGroup;

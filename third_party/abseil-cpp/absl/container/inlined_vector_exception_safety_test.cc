@@ -24,6 +24,7 @@
 #include <memory>
 #include <utility>
 
+#include "gtest/gtest.h"
 #include "absl/base/internal/exception_safety_testing.h"
 
 namespace {

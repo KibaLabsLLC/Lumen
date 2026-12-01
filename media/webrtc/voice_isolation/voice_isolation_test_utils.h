@@ -10,6 +10,8 @@
 #include <memory>
 #include <vector>
 
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 
 namespace media {
 

@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "remoting/host/linux/scoped_glib.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

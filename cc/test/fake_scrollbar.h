@@ -7,6 +7,7 @@
 
 #include "base/compiler_specific.h"
 #include "cc/input/scrollbar.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

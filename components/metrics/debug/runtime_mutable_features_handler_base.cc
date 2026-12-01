@@ -15,6 +15,7 @@
 #include "base/metrics/field_trial.h"
 #include "base/metrics/runtime_field_trial_overrides.h"
 #include "base/strings/strcat.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/service/variations_service.h"
 
 namespace metrics {

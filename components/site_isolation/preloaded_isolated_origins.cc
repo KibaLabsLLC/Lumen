@@ -5,6 +5,7 @@
 #include "components/site_isolation/preloaded_isolated_origins.h"
 
 #include "base/strings/string_tokenizer.h"
+#include "components/grit/components_resources.h"
 #include "content/public/browser/site_isolation_policy.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "url/gurl.h"

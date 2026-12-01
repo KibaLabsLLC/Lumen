@@ -24,6 +24,7 @@
 #include "gpu/command_buffer/service/memory_cache.h"
 #include "gpu/gpu_gles2_export.h"
 #include "gpu/ipc/common/gpu_disk_cache_type.h"
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"
 
 namespace wgpu::detail {
 // Template specializations for the cache data callbacks to use Dawn's headers

@@ -7,7 +7,9 @@
 
 #include <optional>
 
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "content/common/content_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_proto.h"
 #include "url/origin.h"
 
 namespace content {

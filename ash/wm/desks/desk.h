@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "base/uuid.h"
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "ui/aura/window_observer.h"
 
 namespace ash {

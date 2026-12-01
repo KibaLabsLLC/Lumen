@@ -5,6 +5,7 @@
 #include "components/enterprise/browser/promotion/promotion_prefs.h"
 
 #include "base/time/time.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 
 namespace enterprise_promotion {

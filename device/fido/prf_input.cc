@@ -9,6 +9,9 @@
 #include "base/containers/to_array.h"
 #include "components/cbor/values.h"
 #include "device/fido/public/fido_constants.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/hmac.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 namespace device {
 

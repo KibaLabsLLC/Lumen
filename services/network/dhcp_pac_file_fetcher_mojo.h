@@ -15,6 +15,7 @@
 #include "net/base/completion_once_callback.h"
 #include "net/proxy_resolution/dhcp_pac_file_fetcher.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/dhcp_wpad_url_client.mojom.h"
 #include "url/gurl.h"
 
 namespace net {

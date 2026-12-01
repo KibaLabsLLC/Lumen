@@ -6,9 +6,11 @@
 
 #include <map>
 
+#include "ash/webui/diagnostics_ui/mojom/network_health_provider.mojom-shared.h"
 #include "base/containers/fixed_flat_map.h"
 #include "base/test/bind.h"
 #include "base/test/task_environment.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom-shared.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"

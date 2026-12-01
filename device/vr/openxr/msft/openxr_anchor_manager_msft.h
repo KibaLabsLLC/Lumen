@@ -9,6 +9,8 @@
 
 #include "base/memory/raw_ref.h"
 #include "device/vr/openxr/openxr_space_based_anchor_manager.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

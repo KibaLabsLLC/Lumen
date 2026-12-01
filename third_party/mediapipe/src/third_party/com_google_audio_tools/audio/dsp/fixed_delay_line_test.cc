@@ -19,6 +19,8 @@
 #include <random>
 
 #include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "third_party/eigen3/Eigen/Core"
 
 #include "audio/dsp/porting.h"  // auto-added.

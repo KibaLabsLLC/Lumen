@@ -12,6 +12,7 @@
 #include "build/build_config.h"
 #include "components/chromeos_camera/fake_mjpeg_decode_accelerator.h"
 #include "media/base/media_switches.h"
+#include "media/gpu/buildflags.h"
 
 #if BUILDFLAG(USE_V4L2_CODEC) && defined(ARCH_CPU_ARM_FAMILY)
 #define USE_V4L2_MJPEG_DECODE_ACCELERATOR

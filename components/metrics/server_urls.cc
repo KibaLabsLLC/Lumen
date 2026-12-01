@@ -13,6 +13,7 @@
 
 #include <string>
 
+#include "components/metrics/grit/metrics_server_urls.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
 

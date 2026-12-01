@@ -41,6 +41,8 @@
 #include "services/tracing/public/cpp/background_tracing/triggers_data_source.h"
 #include "services/tracing/public/cpp/trace_startup_config.h"
 #include "services/tracing/public/cpp/tracing_features.h"
+#include "third_party/perfetto/include/perfetto/tracing/data_source.h"
+#include "third_party/perfetto/protos/perfetto/common/data_source_descriptor.gen.h"
 #include "third_party/zlib/google/compression_utils.h"
 
 namespace tracing {

@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "ash/public/cpp/accelerators_util.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/shell.h"
 #include "ash/system/input_device_settings/input_device_settings_pref_names.h"
 #include "base/containers/fixed_flat_set.h"
@@ -22,6 +23,9 @@
 #include "components/account_id/account_id.h"
 #include "components/user_manager/known_user.h"
 #include "ui/events/ash/keyboard_capability.h"
+#include "ui/events/ash/mojom/extended_fkeys_modifier.mojom-shared.h"
+#include "ui/events/ash/mojom/meta_key.mojom-shared.h"
+#include "ui/events/ash/mojom/modifier_key.mojom.h"
 #include "ui/events/event.h"
 #include "ui/events/event_constants.h"
 #include "ui/events/keycodes/dom/dom_code.h"

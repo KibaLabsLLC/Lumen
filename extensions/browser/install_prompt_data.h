@@ -12,6 +12,7 @@
 #include "base/observer_list_types.h"
 #include "extensions/browser/extension_install_prompt_client.h"
 #include "extensions/browser/install_prompt_permissions.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/permissions/permission_message.h"
 #include "ui/gfx/image/image.h"

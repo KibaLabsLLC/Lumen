@@ -26,6 +26,7 @@
 #include "remoting/host/linux/portal_display_info_loader.h"
 #include "remoting/host/linux/portal_remote_desktop_session.h"
 #include "remoting/protocol/desktop_capturer_proxy.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace remoting {
 

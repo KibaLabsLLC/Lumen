@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/layout/forms/layout_fieldset.h"
 
+#include "third_party/blink/renderer/core/css/properties/longhands.h"
 #include "third_party/blink/renderer/core/dom/layout_tree_builder_traversal.h"
 
 namespace blink {

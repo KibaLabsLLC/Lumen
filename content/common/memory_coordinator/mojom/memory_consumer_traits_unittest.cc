@@ -8,6 +8,7 @@
 #include "base/memory_coordinator/traits.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "content/common/memory_coordinator/mojom/memory_consumer_traits_test.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

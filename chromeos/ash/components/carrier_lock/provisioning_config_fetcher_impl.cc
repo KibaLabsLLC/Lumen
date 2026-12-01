@@ -17,6 +17,7 @@
 #include "base/task/task_runner.h"
 #include "base/values.h"
 #include "google_apis/google_api_keys.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace ash::carrier_lock {

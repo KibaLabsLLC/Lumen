@@ -22,6 +22,9 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/reconnect_notifier.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom-forward.h"
+#include "services/network/public/mojom/fetch_api.mojom-forward.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 #include "url/gurl.h"
 #include "url/scheme_host_port.h"
 

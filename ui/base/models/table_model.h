@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "base/types/pass_key.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 #include "ui/gfx/text_constants.h"
 
 namespace views {

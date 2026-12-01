@@ -14,6 +14,7 @@
 #include "media/base/sample_format.h"
 #include "media/base/video_codecs.h"
 #include "media/base/video_types.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 
 namespace media::cast {
 

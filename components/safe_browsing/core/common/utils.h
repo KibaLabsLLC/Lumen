@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "components/safe_browsing/core/common/safebrowsing_constants.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "url/gurl.h"

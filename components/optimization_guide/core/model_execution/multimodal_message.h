@@ -32,7 +32,9 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
+#include "components/optimization_guide/proto/descriptors.pb.h"
 #include "services/on_device_model/ml/chrome_ml_audio_buffer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace optimization_guide {
 

@@ -22,6 +22,7 @@
 #include "components/saved_tab_groups/public/types.h"
 #include "components/saved_tab_groups/public/utils.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/saved_tab_group_specifics.pb.h"
 #include "url/gurl.h"
 
 namespace tab_groups {

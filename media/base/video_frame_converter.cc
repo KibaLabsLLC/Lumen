@@ -7,6 +7,7 @@
 #include "base/trace_event/trace_event.h"
 #include "media/base/video_frame_converter_internals.h"
 #include "media/base/video_util.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 namespace media {
 

@@ -12,6 +12,7 @@
 #include "base/types/expected.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_execution_proto_descriptors.h"
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace optimization_guide {
 

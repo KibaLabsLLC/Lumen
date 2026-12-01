@@ -16,6 +16,7 @@
 #include "net/dns/host_resolver.h"
 #include "net/dns/public/dns_query_type.h"
 #include "net/dns/public/mdns_listener_update_type.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace net {
 class HostPortPair;

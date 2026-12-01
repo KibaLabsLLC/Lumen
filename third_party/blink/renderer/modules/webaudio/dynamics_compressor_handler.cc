@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/webaudio/dynamics_compressor_handler.h"
 
 #include "base/trace_event/typed_macros.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_dynamics_compressor_options.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_graph_tracer.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_node_input.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_node_output.h"

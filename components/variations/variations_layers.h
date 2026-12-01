@@ -13,6 +13,8 @@
 #include "base/types/optional_ref.h"
 #include "components/variations/entropy_provider.h"
 #include "components/variations/processed_study.h"
+#include "components/variations/proto/layer.pb.h"
+#include "components/variations/proto/variations_seed.pb.h"
 
 namespace variations {
 

@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/boca/session_api/json_proto_converters.h"
 
 #include "base/values.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"
 
 namespace ash::boca {

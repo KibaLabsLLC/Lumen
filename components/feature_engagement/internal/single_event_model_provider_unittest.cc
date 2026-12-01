@@ -10,6 +10,7 @@
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
 #include "components/feature_engagement/internal/event_model.h"
+#include "components/feature_engagement/internal/proto/feature_event.pb.h"
 #include "components/feature_engagement/internal/test/event_util.h"
 #include "components/feature_engagement/public/configuration.h"
 #include "testing/gmock/include/gmock/gmock.h"

@@ -16,6 +16,7 @@
 #include "components/cast_streaming/renderer/public/decoder_buffer_provider.h"
 #include "media/base/decoder_buffer.h"
 #include "media/cast/openscreen/decoder_buffer_reader.h"
+#include "media/mojo/mojom/media_types.mojom-forward.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 
 namespace cast_streaming {

@@ -14,6 +14,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/version.h"
 #include "components/metrics/metrics_service.h"
+#include "components/variations/proto/study.pb.h"
 #include "components/variations/seed_response.h"
 #include "components/version_info/channel.h"
 

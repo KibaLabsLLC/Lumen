@@ -6,6 +6,8 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_TESTING_COLOR_SCHEME_HELPER_H_
 
 #include "base/memory/raw_ref.h"
+#include "third_party/blink/public/mojom/css/preferred_color_scheme.mojom-shared.h"
+#include "third_party/blink/public/mojom/css/preferred_contrast.mojom-shared.h"
 
 namespace blink {
 

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "components/lookalikes/core/safety_tip_test_utils.h"
+#include "components/lookalikes/core/safety_tips.pb.h"
 #include "components/lookalikes/core/safety_tips_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

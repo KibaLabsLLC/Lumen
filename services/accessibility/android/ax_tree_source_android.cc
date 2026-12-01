@@ -19,6 +19,8 @@
 #include "services/accessibility/android/auto_complete_handler.h"
 #include "services/accessibility/android/drawer_layout_handler.h"
 #include "services/accessibility/android/pane_title_handler.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom-shared.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_tree_source_checker.h"
 #include "ui/gfx/geometry/rect.h"
 

@@ -13,6 +13,8 @@
 
 #include "base/json/json_writer.h"
 #include "base/values.h"
+#include "components/private_insights/events/coarse_system_profile.pb.h"
+#include "components/private_insights/events/contextual_cue_log_event.pb.h"
 
 class GURL;
 

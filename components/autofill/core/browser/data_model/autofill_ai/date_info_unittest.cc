@@ -13,6 +13,7 @@
 #include "base/i18n/language_tag.h"
 #include "build/build_config.h"
 #include "components/autofill/core/browser/data_model/data_model_util.h"
+#include "components/personal_context/proto/features/common_data.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

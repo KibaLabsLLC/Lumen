@@ -9,6 +9,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "components/version_info/version_info.h"
+#include "components/wallet/core/browser/proto/api_v1.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace wallet {

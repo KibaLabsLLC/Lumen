@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/cookies/cookie_partition_key.h"
+#include "services/network/public/mojom/shared_dictionary_access_observer.mojom.h"
 
 class GURL;
 

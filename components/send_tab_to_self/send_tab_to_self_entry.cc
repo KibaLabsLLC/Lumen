@@ -14,8 +14,10 @@
 #include "base/feature_list.h"
 #include "components/send_tab_to_self/features.h"
 #include "components/send_tab_to_self/page_context.h"
+#include "components/send_tab_to_self/proto/send_tab_to_self.pb.h"
 #include "components/send_tab_to_self/proto_conversions.h"
 #include "components/sessions/core/session_constants.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
 #include "components/sync_sessions/synced_session.h"
 
 namespace send_tab_to_self {

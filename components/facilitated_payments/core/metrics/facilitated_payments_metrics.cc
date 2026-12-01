@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "components/facilitated_payments/core/utils/facilitated_payments_utils.h"
 #include "components/facilitated_payments/core/validation/payment_link_validator.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace payments::facilitated {
 namespace {

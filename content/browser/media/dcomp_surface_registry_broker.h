@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_MEDIA_DCOMP_SURFACE_REGISTRY_BROKER_H_
 #define CONTENT_BROWSER_MEDIA_DCOMP_SURFACE_REGISTRY_BROKER_H_
 
+#include "media/mojo/mojom/dcomp_surface_registry.mojom.h"
 
 namespace content {
 

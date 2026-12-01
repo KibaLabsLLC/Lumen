@@ -13,6 +13,7 @@
 #include "base/containers/span.h"
 #include "content/common/content_export.h"
 #include "net/filter/filter_source_stream.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 namespace content {
 

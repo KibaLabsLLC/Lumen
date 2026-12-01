@@ -13,6 +13,7 @@
 #include "components/viz/common/surfaces/tracked_element_rects.h"
 #include "mojo/public/cpp/base/token_mojom_traits.h"
 #include "mojo/public/cpp/bindings/map_traits_absl.h"
+#include "services/viz/public/mojom/compositing/tracked_element_rects.mojom-shared.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/blink/public/common/tokens/tokens_mojom_traits.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"

@@ -14,6 +14,7 @@
 #include "base/trace_event/trace_event.h"
 #include "device/vr/openxr/openxr_util.h"
 #include "device/vr/public/mojom/hit_test_subscription_id.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

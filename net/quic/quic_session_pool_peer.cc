@@ -25,6 +25,8 @@
 #include "net/socket/socket_tag.h"
 #include "net/test/cert_test_util.h"
 #include "net/test/test_data_directory.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/quic_crypto_client_config.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_server_id.h"
 #include "url/scheme_host_port.h"
 
 using std::string;

@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/http/http_request_headers.h"
 #include "services/network/public/cpp/http_request_headers_update_params.h"
+#include "services/network/public/mojom/http_request_headers.mojom-shared.h"
 
 namespace mojo {
 

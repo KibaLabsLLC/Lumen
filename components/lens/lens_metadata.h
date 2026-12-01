@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "components/lens/lens_metadata.mojom.h"
 
 namespace LensMetadata {
 

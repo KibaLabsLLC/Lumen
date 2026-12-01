@@ -46,6 +46,7 @@
 #include "net/socket/socket_test_util.h"
 #include "net/ssl/test_ssl_config_service.h"
 #include "net/test/test_with_task_environment.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_session.h"
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 #include "net/url_request/static_http_user_agent_settings.h"
 

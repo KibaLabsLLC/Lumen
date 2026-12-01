@@ -8,6 +8,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_feature_type.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_bundle.h"
 #include "chromeos/ash/services/device_sync/pref_names.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "components/gcm_driver/fake_gcm_driver.h"
 #include "components/gcm_driver/instance_id/instance_id_driver.h"
 #include "components/prefs/testing_pref_service.h"

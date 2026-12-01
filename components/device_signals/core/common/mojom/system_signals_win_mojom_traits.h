@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/device_signals/core/common/mojom/system_signals.mojom-shared.h"
 #include "components/device_signals/core/common/win/win_types.h"
 
 namespace mojo {

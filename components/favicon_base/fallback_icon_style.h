@@ -6,6 +6,7 @@
 #define COMPONENTS_FAVICON_BASE_FALLBACK_ICON_STYLE_H_
 
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace favicon_base {
 

@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/animation/event_trigger.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_event_trigger_options.h"
 #include "third_party/blink/renderer/core/animation/animation.h"
 #include "third_party/blink/renderer/core/dom/events/add_event_listener_options_resolved.h"
 #include "third_party/blink/renderer/core/dom/events/native_event_listener.h"

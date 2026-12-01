@@ -13,6 +13,7 @@
 #include "remoting/base/auto_thread_task_runner.h"
 #include "remoting/host/video_memory_utils.h"
 #include "remoting/protocol/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/shared_memory.h"
 
 namespace remoting {
 

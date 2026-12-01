@@ -17,6 +17,7 @@
 #include "base/notreached.h"
 #include "base/stl_util.h"
 #include "base/version_info/version_info.h"
+#include "build/chromeos_buildflags.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/devtools_agent_host.h"

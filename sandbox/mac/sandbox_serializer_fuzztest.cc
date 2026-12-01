@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "sandbox/mac/sandbox_serializer.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace sandbox {
 

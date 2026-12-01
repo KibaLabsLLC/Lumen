@@ -24,6 +24,7 @@
 #include "net/url_request/url_request_test_util.h"
 #include "services/network/public/cpp/orb/orb_impl.h"
 #include "services/network/public/cpp/orb/orb_mimetypes.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

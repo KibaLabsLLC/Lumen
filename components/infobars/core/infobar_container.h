@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "components/infobars/core/infobar_delegate.h"
 #include "components/infobars/core/infobar_manager.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace infobars {
 

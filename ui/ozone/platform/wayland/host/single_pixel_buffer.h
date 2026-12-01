@@ -5,6 +5,7 @@
 #ifndef UI_OZONE_PLATFORM_WAYLAND_HOST_SINGLE_PIXEL_BUFFER_H_
 #define UI_OZONE_PLATFORM_WAYLAND_HOST_SINGLE_PIXEL_BUFFER_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/ozone/platform/wayland/common/wayland_object.h"
 
 namespace gfx {

@@ -9,6 +9,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/supported_types.h"
 #include "media/base/test_data_util.h"
+#include "media/media_buildflags.h"
 
 
 namespace content {

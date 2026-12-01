@@ -13,6 +13,7 @@
 #include "net/base/net_errors.h"
 #include "net/log/net_log_source.h"
 #include "net/socket/udp_server_socket.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 
 namespace mirroring {

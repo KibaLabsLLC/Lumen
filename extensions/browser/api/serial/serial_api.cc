@@ -14,6 +14,7 @@
 #include "extensions/browser/api/api_resource_manager.h"
 #include "extensions/browser/api/serial/serial_connection.h"
 #include "extensions/browser/api/serial/serial_port_manager.h"
+#include "extensions/common/api/serial.h"
 #include "extensions/common/extension_id.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

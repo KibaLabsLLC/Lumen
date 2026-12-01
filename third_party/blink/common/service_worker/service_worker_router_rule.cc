@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "third_party/blink/public/common/service_worker/service_worker_router_rule.h"
+#include "services/network/public/mojom/service_worker_router_info.mojom-shared.h"
 
 namespace blink {
 

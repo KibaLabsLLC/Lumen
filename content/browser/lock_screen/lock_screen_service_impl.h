@@ -14,6 +14,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/lock_screen/lock_screen.mojom.h"
 
 namespace content {
 

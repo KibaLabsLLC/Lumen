@@ -4,6 +4,7 @@
 
 #include "components/translate/content/browser/content_translate_driver.h"
 
+#include "pdf/buildflags.h"
 #if BUILDFLAG(ENABLE_PDF)
 #include "components/translate/content/browser/pdf_translation_coordinator.h"
 #endif

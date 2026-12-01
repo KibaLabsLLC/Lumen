@@ -18,6 +18,7 @@
 #include "extensions/browser/event_router.h"
 #include "extensions/browser/event_router_factory.h"
 #include "extensions/browser/extension_prefs.h"
+#include "extensions/common/api/test.h"
 #include "extensions/common/event_args.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

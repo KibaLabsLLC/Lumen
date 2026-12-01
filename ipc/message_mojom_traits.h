@@ -9,8 +9,10 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "ipc/ipc.mojom-shared.h"
 #include "ipc/message_view.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/interfaces/bindings/native_struct.mojom.h"
 
 namespace mojo {
 

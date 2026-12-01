@@ -23,6 +23,8 @@
 #include "build/build_config.h"
 #include "media/base/audio_parameters.h"
 #include "media/base/audio_processing.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/mojom/audio_processing.mojom.h"
 #include "services/audio/loopback_mixin.h"
 
 namespace media {

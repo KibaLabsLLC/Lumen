@@ -6,6 +6,7 @@
 #define UI_ACCESSIBILITY_MOJOM_AX_TREE_DATA_MOJOM_TRAITS_H_
 
 #include "ui/accessibility/ax_tree_data.h"
+#include "ui/accessibility/mojom/ax_tree_data.mojom-shared.h"
 #include "ui/accessibility/mojom/ax_tree_id_mojom_traits.h"
 
 namespace mojo {

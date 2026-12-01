@@ -15,6 +15,8 @@
 #include "media/base/audio_parameters.h"
 #include "media/base/encoder_status.h"
 #include "media/mojo/clients/mojo_audio_encoder.h"
+#include "media/mojo/mojom/audio_encoder.mojom-blink.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
 #include "third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"

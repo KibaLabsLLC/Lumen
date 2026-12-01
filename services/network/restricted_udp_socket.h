@@ -9,8 +9,10 @@
 #include "net/base/address_list.h"
 #include "net/base/net_error_details.h"
 #include "net/dns/public/host_resolver_results.h"
+#include "services/network/public/mojom/restricted_udp_socket.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "services/network/public/mojom/socket_connection_tracker.mojom.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 namespace network {

@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "src/utils/span.h"
 
 namespace dawn::internal {
 

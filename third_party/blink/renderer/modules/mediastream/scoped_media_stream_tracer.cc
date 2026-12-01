@@ -4,6 +4,7 @@
 #include "third_party/blink/renderer/modules/mediastream/scoped_media_stream_tracer.h"
 
 #include "base/trace_event/typed_macros.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace blink {
 

@@ -11,6 +11,7 @@
 #include "base/threading/thread_checker.h"
 #include "base/values.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 
 namespace data_decoder {
 

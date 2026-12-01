@@ -13,6 +13,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/base/decoder_status.h"
 #include "media/base/media_log.h"
+#include "media/cdm/api/content_decryption_module.h"
 
 namespace media {
 

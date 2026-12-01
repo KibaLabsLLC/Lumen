@@ -23,6 +23,7 @@
 #include "net/proxy_resolution/linux/linux_proxy_resolution_status.h"
 #include "net/proxy_resolution/linux/linux_system_proxy_resolver.h"
 #include "net/proxy_resolution/proxy_list.h"
+#include "services/proxy_resolver/public/mojom/system_proxy_resolver.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

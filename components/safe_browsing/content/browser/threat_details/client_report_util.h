@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SAFE_BROWSING_CONTENT_BROWSER_THREAT_DETAILS_CLIENT_REPORT_UTIL_H_
 #define COMPONENTS_SAFE_BROWSING_CONTENT_BROWSER_THREAT_DETAILS_CLIENT_REPORT_UTIL_H_
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "components/security_interstitials/core/base_safe_browsing_error_ui.h"
 #include "components/security_interstitials/core/unsafe_resource.h"
 

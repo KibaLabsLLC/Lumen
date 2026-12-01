@@ -18,6 +18,8 @@
 #include "media/base/pipeline_status.h"
 #include "media/base/test_helpers.h"
 #include "media/base/watch_time_keys.h"
+#include "media/mojo/mojom/media_metrics_provider.mojom-blink.h"
+#include "media/mojo/mojom/watch_time_recorder.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "testing/gmock/include/gmock/gmock.h"

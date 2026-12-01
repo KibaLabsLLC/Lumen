@@ -5,6 +5,8 @@
 #include "build/build_config.h"
 #include "gpu/config/webgpu_blocklist_impl.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/dawn/include/dawn/webgpu.h"
+#include "ui/gl/buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"

@@ -12,6 +12,8 @@
 
 #include "base/time/time.h"
 #include "base/values.h"
+#include "third_party/webrtc/p2p/base/port_allocator.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 
 namespace remoting {
 

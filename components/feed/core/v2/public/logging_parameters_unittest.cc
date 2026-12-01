@@ -4,6 +4,7 @@
 
 #include "components/feed/core/v2/public/logging_parameters.h"
 
+#include "components/feed/core/proto/v2/ui.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace feed {

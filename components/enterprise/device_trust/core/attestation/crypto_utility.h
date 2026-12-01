@@ -6,6 +6,8 @@
 #define COMPONENTS_ENTERPRISE_DEVICE_TRUST_CORE_ATTESTATION_CRYPTO_UTILITY_H_
 
 #include "base/containers/span.h"
+#include "components/enterprise/device_trust/core/attestation/proto/device_trust_attestation_ca.pb.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
 
 namespace enterprise_connectors {
 

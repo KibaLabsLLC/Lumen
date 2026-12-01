@@ -13,6 +13,7 @@
 #include "base/metrics/histogram.h"
 #include "base/types/optional_ref.h"
 #include "components/download/public/common/download_item.h"
+#include "content/browser/devtools/protocol/browser.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
 #include "content/browser/devtools/protocol/devtools_download_manager_delegate.h"
 

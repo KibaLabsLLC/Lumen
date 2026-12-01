@@ -11,6 +11,7 @@
 #include "components/lens/ref_counted_lens_overlay_client_logs.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/platform_test.h"
+#include "third_party/lens_server_proto/lens_overlay_image_data.pb.h"
 #include "ui/gfx/image/image.h"
 
 namespace composebox {

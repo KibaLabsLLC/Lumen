@@ -16,6 +16,7 @@
 #include "content/browser/indexed_db/instance/transaction.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-forward.h"
 
 namespace storage {
 struct BucketLocator;

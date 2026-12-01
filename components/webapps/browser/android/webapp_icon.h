@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 
+#include "components/webapk/webapk.pb.h"
 #include "url/gurl.h"
 
 namespace webapps {

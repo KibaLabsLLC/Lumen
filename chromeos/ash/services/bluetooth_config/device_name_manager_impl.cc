@@ -8,12 +8,14 @@
 #include "base/containers/span.h"
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 #include "components/device_event_log/device_event_log.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "device/bluetooth/chromeos/bluetooth_utils.h"
 #include "device/bluetooth/floss/floss_features.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace ash::bluetooth_config {
 

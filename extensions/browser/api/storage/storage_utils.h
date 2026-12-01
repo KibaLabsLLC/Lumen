@@ -8,6 +8,7 @@
 #include "content/public/browser/browser_context.h"
 #include "extensions/browser/api/storage/session_storage_manager.h"
 #include "extensions/browser/api/storage/storage_area_namespace.h"
+#include "extensions/common/api/storage.h"
 #include "extensions/common/extension_id.h"
 
 namespace content {

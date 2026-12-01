@@ -20,6 +20,7 @@
 #include "base/scoped_observation.h"
 #include "base/timer/timer.h"
 #include "base/token.h"
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "ui/aura/window_observer.h"
 

@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "components/media_gallery_util/metadata_types.h"
+#include "components/media_gallery_util/public/mojom/media_parser.mojom-shared.h"
 #include "mojo/public/cpp/bindings/array_traits_span.h"
 
 namespace mojo {

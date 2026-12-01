@@ -7,6 +7,8 @@
 
 #include "base/memory/raw_ref.h"
 #include "chromeos/ash/components/policy/device_policy/device_policy_builder.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
+#include "components/policy/proto/cloud_policy.pb.h"
 
 namespace ash {
 class FakeSessionManagerClient;

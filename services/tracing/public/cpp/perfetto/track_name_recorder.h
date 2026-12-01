@@ -16,7 +16,11 @@
 #include "base/threading/thread_id_name_manager.h"
 #include "base/trace_event/trace_config.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_enums.pbzero.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/perfetto/include/perfetto/tracing/internal/track_event_internal.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/track_descriptor.gen.h"
 
 namespace base {
 template <typename T>

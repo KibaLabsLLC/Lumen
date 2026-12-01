@@ -23,9 +23,11 @@
 #include "media/base/media_switches.h"
 #include "media/base/pipeline_status.h"
 #include "media/base/test_data_util.h"
+#include "media/media_buildflags.h"
 #include "media/test/pipeline_integration_test_base.h"
 #include "media/test/test_media_source.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
+#include "third_party/googletest/src/googletest/src/gtest-internal-inl.h"
 
 namespace {
 

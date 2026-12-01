@@ -18,6 +18,7 @@
 #include "media/base/video_bitrate_allocation.h"
 #include "media/base/video_codecs.h"
 #include "media/base/video_decoder_config.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/gpu_video_encode_accelerator_helpers.h"
 #include "media/gpu/test/raw_video.h"
 #include "media/gpu/test/video_encoder/bitstream_file_writer.h"

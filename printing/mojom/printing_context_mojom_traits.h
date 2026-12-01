@@ -8,6 +8,8 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "printing/mojom/print.mojom.h"
+#include "printing/mojom/printing_context.mojom-shared.h"
 #include "printing/page_setup.h"
 #include "printing/print_settings.h"
 #include "ui/gfx/geometry/size.h"

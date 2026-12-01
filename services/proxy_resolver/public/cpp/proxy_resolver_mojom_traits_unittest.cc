@@ -8,8 +8,11 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/base/proxy_chain.h"
 #include "net/base/proxy_server.h"
+#include "net/net_buildflags.h"
 #include "net/proxy_resolution/proxy_info.h"
 #include "services/network/public/cpp/network_param_mojom_traits.h"
+#include "services/network/public/mojom/network_param.mojom.h"
+#include "services/proxy_resolver/public/mojom/proxy_resolver.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "absl/container/flat_hash_map.h"
 #include "base/base_paths.h"
 #include "base/command_line.h"
 #include "base/path_service.h"

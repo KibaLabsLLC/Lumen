@@ -6,8 +6,10 @@
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_TAB_STRIP_SERVICE_H_
 
 #include "build/build_config.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+#include "components/browser_apis/tab_strip/tab_strip_experiment_api.mojom.h"
 #endif
 
 namespace tabs_api {

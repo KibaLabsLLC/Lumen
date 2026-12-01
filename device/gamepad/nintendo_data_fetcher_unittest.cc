@@ -17,6 +17,7 @@
 #include "services/device/device_service_test_base.h"
 #include "services/device/hid/hid_manager_impl.h"
 #include "services/device/public/cpp/test/mock_hid_service.h"
+#include "services/device/public/mojom/hid.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace device {

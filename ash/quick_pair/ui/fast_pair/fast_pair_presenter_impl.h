@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "ash/quick_pair/common/protocol.h"
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "ash/quick_pair/ui/actions.h"
 #include "ash/quick_pair/ui/fast_pair/fast_pair_notification_controller.h"
 #include "ash/quick_pair/ui/fast_pair/fast_pair_presenter.h"

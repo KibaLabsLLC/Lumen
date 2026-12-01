@@ -11,6 +11,7 @@
 
 #include "base/memory_coordinator/memory_consumer_registry.h"
 #include "content/browser/memory_coordinator/zero_limit_policy.h"
+#include "content/common/buildflags.h"
 #include "content/common/content_export.h"
 #include "content/common/memory_coordinator/memory_consumer_registry.h"
 #include "content/common/memory_coordinator/memory_coordinator_policy_manager.h"

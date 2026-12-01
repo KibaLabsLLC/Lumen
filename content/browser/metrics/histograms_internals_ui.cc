@@ -18,6 +18,8 @@
 #include "base/values.h"
 #include "content/browser/metrics/histogram_synchronizer.h"
 #include "content/browser/metrics/histograms_monitor.h"
+#include "content/grit/histograms_resources.h"
+#include "content/grit/histograms_resources_map.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
@@ -25,6 +27,7 @@
 #include "content/public/browser/web_ui_message_handler.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 
 namespace content {
 namespace {

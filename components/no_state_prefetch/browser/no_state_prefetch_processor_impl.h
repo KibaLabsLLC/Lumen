@@ -7,6 +7,7 @@
 
 #include "components/no_state_prefetch/browser/no_state_prefetch_processor_impl_delegate.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/prerender/prerender.mojom.h"
 #include "url/origin.h"
 
 namespace content {

@@ -14,6 +14,7 @@
 #include "net/base/net_errors.h"
 #include "net/quic/address_utils.h"
 #include "net/socket/udp_server_socket.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_dispatcher.h"
 
 namespace net {
 

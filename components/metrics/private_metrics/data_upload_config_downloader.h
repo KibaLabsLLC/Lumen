@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "third_party/federated_compute/src/fcp/protos/confidentialcompute/data_upload_config.pb.h"
 
 namespace metrics::private_metrics {
 

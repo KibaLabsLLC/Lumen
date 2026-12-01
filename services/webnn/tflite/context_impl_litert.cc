@@ -6,6 +6,8 @@
 
 #include "services/webnn/gpu_task_scheduler.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom-shared.h"
 #include "services/webnn/tflite/graph_builder_tflite.h"
 #include "services/webnn/tflite/graph_impl_litert.h"
 #include "services/webnn/tflite/tensor_impl_tflite.h"

@@ -9,6 +9,8 @@
 #include "third_party/blink/renderer/platform/bindings/to_blink_string.h"
 #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
+#include "v8/include/v8-microtask-queue.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

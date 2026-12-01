@@ -9,6 +9,7 @@
 
 #include "base/check.h"
 #include "base/task/single_thread_task_runner.h"
+#include "remoting/proto/video.pb.h"
 #include "remoting/protocol/session_plugin.h"
 #include "remoting/protocol/video_stream.h"
 #include "remoting/signaling/signaling_address.h"

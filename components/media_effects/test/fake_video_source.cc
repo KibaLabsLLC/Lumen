@@ -4,8 +4,11 @@
 
 #include "components/media_effects/test/fake_video_source.h"
 
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/video_capture/public/cpp/mock_push_subscription.h"
+#include "services/video_capture/public/mojom/video_frame_handler.mojom.h"
+#include "services/video_capture/public/mojom/video_source.mojom.h"
 
 using testing::_;
 

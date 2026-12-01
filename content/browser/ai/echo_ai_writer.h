@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_AI_ECHO_AI_WRITER_H_
 #define CONTENT_BROWSER_AI_ECHO_AI_WRITER_H_
 
+#include "third_party/blink/public/mojom/ai/ai_writer.mojom.h"
 
 namespace content {
 

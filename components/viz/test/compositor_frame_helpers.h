@@ -19,6 +19,7 @@
 #include "components/viz/common/resources/transferable_resource.h"
 #include "components/viz/common/surfaces/surface_id.h"
 #include "components/viz/service/display/aggregated_frame.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 #include "ui/gfx/video_types.h"
 #include "ui/latency/latency_info.h"
 

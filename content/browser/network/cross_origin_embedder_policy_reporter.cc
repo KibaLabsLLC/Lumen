@@ -10,6 +10,7 @@
 #include "content/public/browser/storage_partition.h"
 #include "services/network/public/cpp/request_destination.h"
 #include "services/network/public/cpp/url_util.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace content {
 

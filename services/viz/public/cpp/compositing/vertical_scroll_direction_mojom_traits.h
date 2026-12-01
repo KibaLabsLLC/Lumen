@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "components/viz/common/vertical_scroll_direction.h"
+#include "services/viz/public/mojom/compositing/vertical_scroll_direction.mojom-shared.h"
 
 namespace mojo {
 

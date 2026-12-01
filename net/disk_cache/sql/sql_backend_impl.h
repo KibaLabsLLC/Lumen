@@ -25,6 +25,7 @@
 #include "net/base/net_errors.h"
 #include "net/base/net_export.h"
 #include "net/disk_cache/backend_cleanup_tracker.h"
+#include "net/disk_cache/buildflags.h"
 #include "net/disk_cache/disk_cache.h"
 #include "net/disk_cache/sql/cache_entry_key.h"
 #include "net/disk_cache/sql/entry_db_handle.h"

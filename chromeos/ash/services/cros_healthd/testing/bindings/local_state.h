@@ -9,6 +9,7 @@
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
+#include "chromeos/ash/services/cros_healthd/testing/bindings/mojom/state.mojom.h"
 
 namespace ash::cros_healthd::connectivity {
 

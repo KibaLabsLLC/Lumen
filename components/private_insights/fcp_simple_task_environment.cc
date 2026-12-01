@@ -6,8 +6,11 @@
 
 #include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
+#include "components/grit/components_resources.h"
 #include "components/private_insights/fcp_http_client.h"
 #include "third_party/federated_compute/chromium/fcp/client/attestation/attestation_transparency_verifier.h"
+#include "third_party/federated_compute/chromium/fcp/protos/confidentialcompute/access_policy_endorsement_options.pb.h"
+#include "third_party/federated_compute/src/fcp/client/attestation/attestation_verifier.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace private_insights {

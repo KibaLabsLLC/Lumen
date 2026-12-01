@@ -5,6 +5,8 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_FETCH_REQUEST_UTIL_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FETCH_REQUEST_UTIL_H_
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_request_destination.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_request_mode.h"
 #include "third_party/blink/renderer/core/core_export.h"
 
 namespace blink {

@@ -27,6 +27,7 @@
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "components/leveldb_proto/public/shared_proto_database_client_list.h"
 #include "components/origin_trials/common/persisted_trial_token.h"
+#include "components/origin_trials/proto/db_trial_token.pb.h"
 #include "components/origin_trials/proto/proto_util.h"
 #include "content/public/browser/browser_thread.h"
 #include "net/base/schemeful_site.h"

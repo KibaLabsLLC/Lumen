@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/soda/constants.h"
+#include "components/sync/protocol/user_consent_types.pb.h"
 
 namespace ash {
 // A delegate which exposes browser functionality from //chrome to the recorder

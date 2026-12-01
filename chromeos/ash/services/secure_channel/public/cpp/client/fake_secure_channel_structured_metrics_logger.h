@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "chromeos/ash/services/secure_channel/public/cpp/client/secure_channel_structured_metrics_logger.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
 
 namespace ash::secure_channel {
 class FakeSecureChannelStructuredMetricsLogger

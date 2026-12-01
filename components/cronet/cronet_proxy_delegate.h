@@ -7,6 +7,7 @@
 
 #include "base/types/expected.h"
 #include "components/cronet/cronet_context.h"
+#include "components/cronet/proto/request_context_config.pb.h"
 #include "net/base/completion_once_callback.h"
 #include "net/base/net_errors.h"
 #include "net/base/proxy_delegate.h"

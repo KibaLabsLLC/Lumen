@@ -11,6 +11,8 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/common/child_process_id.h"
 #include "third_party/blink/public/common/service_worker/service_worker_status_code.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker.mojom-test-utils.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker.mojom.h"
 
 class GURL;
 

@@ -9,6 +9,7 @@
 #include "content/browser/file_system_access/file_system_access_file_delegate_host_impl.h"
 #include "content/browser/file_system_access/file_system_access_file_modification_host_impl.h"
 #include "storage/browser/file_system/file_system_context.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace content {
 

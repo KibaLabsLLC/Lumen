@@ -9,6 +9,8 @@
 
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
+#include "services/network/public/mojom/web_client_hints_types.mojom-shared.h"
 
 namespace network {
 

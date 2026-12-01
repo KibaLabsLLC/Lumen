@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/span.h"
 #include "base/time/time.h"
@@ -21,6 +22,7 @@
 #include "build/build_config.h"
 #include "gpu/config/gpu_config_export.h"
 #include "gpu/config/gpu_preferences.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/gl_implementation.h"
 #include "ui/gl/gpu_preference.h"

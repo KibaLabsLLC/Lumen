@@ -17,6 +17,7 @@
 #include "services/on_device_model/ml/chrome_ml.h"
 #include "services/on_device_model/ml/chrome_ml_api.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace fake_ml {
 namespace {

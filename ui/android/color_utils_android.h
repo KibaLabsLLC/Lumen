@@ -11,6 +11,7 @@
 #include <optional>
 #include <string>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/android/ui_android_export.h"
 
 namespace ui {

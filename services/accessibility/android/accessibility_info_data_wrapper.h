@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace ui {

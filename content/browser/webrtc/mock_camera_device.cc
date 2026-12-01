@@ -19,6 +19,7 @@
 #include "media/base/video_frame.h"
 #include "media/base/video_types.h"
 #include "media/capture/video/video_capture_device_info.h"
+#include "services/video_capture/public/mojom/constants.mojom-forward.h"
 
 namespace content {
 namespace {

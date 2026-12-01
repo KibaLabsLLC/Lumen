@@ -8,6 +8,7 @@
 #include <google/protobuf/message_lite.h>
 #include <memory>
 
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 
 namespace ash {
 

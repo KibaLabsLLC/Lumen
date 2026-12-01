@@ -9,12 +9,16 @@
 #include <vector>
 
 #include "ash/public/cpp/kiosk_app_menu.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shelf/login_shelf_button.h"
 #include "ash/shell.h"
 #include "base/check.h"
 #include "base/functional/callback.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "skia/ext/image_operations.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/menus/simple_menu_model.h"
 #include "ui/views/controls/menu/menu_runner.h"

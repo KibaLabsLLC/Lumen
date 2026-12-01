@@ -5,6 +5,7 @@
 #ifndef CONTENT_PUBLIC_COMMON_PAGE_VISIBILITY_STATE_H_
 #define CONTENT_PUBLIC_COMMON_PAGE_VISIBILITY_STATE_H_
 
+#include "third_party/blink/public/mojom/page/page_visibility_state.mojom.h"
 
 namespace content {
 

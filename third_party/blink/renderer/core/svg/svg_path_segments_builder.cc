@@ -6,6 +6,7 @@
 
 #include "base/containers/span.h"
 #include "base/notreached.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_svg_path_segment.h"
 #include "third_party/blink/renderer/core/svg/svg_path_data.h"
 
 namespace blink {

@@ -11,9 +11,12 @@
 #include <vector>
 
 #include "ash/auth/views/auth_common.h"
+#include "ash/login/resources/grit/login_resources.h"
 #include "ash/login/ui/animated_rounded_image_view.h"
 #include "ash/login/ui/horizontal_image_sequence_animation_decoder.h"
 #include "ash/public/cpp/login_types.h"
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "base/check.h"
 #include "base/check_is_test.h"
@@ -29,6 +32,7 @@
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/resource/resource_bundle.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/animation/animation.h"
 #include "ui/gfx/geometry/size.h"

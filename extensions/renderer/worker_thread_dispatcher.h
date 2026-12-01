@@ -16,8 +16,13 @@
 #include "content/public/renderer/render_thread_observer.h"
 #include "content/public/renderer/worker_thread.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/automation_registry.mojom.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
+#include "extensions/common/mojom/event_router.mojom.h"
+#include "extensions/common/mojom/service_worker_host.mojom.h"
 #include "extensions/renderer/native_extension_bindings_system.h"
 #include "mojo/public/cpp/bindings/shared_associated_remote.h"
+#include "services/accessibility/public/mojom/automation.mojom.h"
 
 namespace base {
 class UnguessableToken;

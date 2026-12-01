@@ -22,6 +22,7 @@
 #include "media/audio/audio_device_name.h"
 #include "media/audio/audio_manager.h"
 #include "media/audio/audio_output_dispatcher.h"
+#include "media/media_buildflags.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace media {

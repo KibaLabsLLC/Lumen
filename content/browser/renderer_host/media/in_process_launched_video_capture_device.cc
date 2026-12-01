@@ -15,6 +15,9 @@
 #include "build/build_config.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
+#include "content/public/common/buildflags.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
+#include "media/media_buildflags.h"
 
 namespace content {
 

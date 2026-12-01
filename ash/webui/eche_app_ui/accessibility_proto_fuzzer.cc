@@ -5,6 +5,8 @@
 #include <string>
 
 #include "ash/webui/eche_app_ui/accessibility_tree_converter.h"
+#include "ash/webui/eche_app_ui/proto/accessibility_mojom.pb.h"
+#include "ash/webui/eche_app_ui/proto/accessibility_mojom_fuzzable.pb.h"
 #include "base/check.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 

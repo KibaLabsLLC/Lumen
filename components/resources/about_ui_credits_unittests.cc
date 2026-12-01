@@ -4,6 +4,8 @@
 
 #include <string>
 
+#include "components/grit/components_resources.h"
+#include "components/resources/generate_about_credits.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/resource/resource_bundle.h"

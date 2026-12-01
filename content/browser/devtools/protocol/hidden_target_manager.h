@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_DEVTOOLS_PROTOCOL_HIDDEN_TARGET_MANAGER_H_
 
 #include "base/containers/unique_ptr_adapters.h"
+#include "content/browser/devtools/protocol/protocol.h"
 #include "content/public/browser/web_contents_delegate.h"
 
 namespace content::protocol {

@@ -5,6 +5,7 @@
 #ifndef CONTENT_PUBLIC_BROWSER_GPU_UTILS_H_
 #define CONTENT_PUBLIC_BROWSER_GPU_UTILS_H_
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
 #include "gpu/config/gpu_preferences.h"

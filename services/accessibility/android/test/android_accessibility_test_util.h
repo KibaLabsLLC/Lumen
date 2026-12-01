@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/containers/flat_map.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom.h"
 
 namespace ax::android {
 

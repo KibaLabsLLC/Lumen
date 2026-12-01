@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "components/optimization_guide/core/delivery/model_util.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

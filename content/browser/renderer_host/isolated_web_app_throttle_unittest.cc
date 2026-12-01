@@ -24,7 +24,9 @@
 #include "content/test/test_render_frame_host.h"
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
 #include "ui/base/page_transition_types.h"
 #include "url/origin.h"
 

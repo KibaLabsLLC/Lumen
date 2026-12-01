@@ -7,6 +7,7 @@
 
 #include <streambuf>
 
+#include "components/gwp_asan/crash_handler/crash.pb.h"
 #include "third_party/crashpad/crashpad/util/file/file_reader.h"
 #include "tools/win/chromeexts/chrome_exts_command.h"
 #include "tools/win/chromeexts/commands/task_trace_utils.h"

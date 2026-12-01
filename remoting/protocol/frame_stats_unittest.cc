@@ -3,7 +3,9 @@
 // found in the LICENSE file.
 
 #include "remoting/protocol/frame_stats.h"
+#include "remoting/proto/video_stats.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/video/video_codec_type.h"
 
 namespace remoting::protocol {
 

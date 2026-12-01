@@ -44,6 +44,9 @@
 #include "remoting/protocol/desktop_capturer_proxy.h"
 #include "remoting/protocol/desktop_capturer_wrapper.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace remoting {
 

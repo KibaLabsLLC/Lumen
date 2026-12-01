@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/core/editing/ime/text_format.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_text_format_init.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_underline_style.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_underline_thickness.h"
 
 namespace blink {
 

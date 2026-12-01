@@ -12,6 +12,7 @@
 #include "base/files/file.h"
 #include "base/files/file_path.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
 #include "url/origin.h"
 
 namespace webnn {

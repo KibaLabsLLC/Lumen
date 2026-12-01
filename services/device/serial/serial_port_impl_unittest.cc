@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "mojo/public/cpp/system/simple_watcher.h"
 #include "services/device/device_service_test_base.h"
+#include "services/device/public/mojom/serial.mojom.h"
 #include "services/device/serial/serial_io_handler.h"
 
 namespace device {

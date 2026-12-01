@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "third_party/blink/renderer/core/css/parser/css.pb.h"
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 
@@ -223,6 +224,7 @@ const std::string Converter::kEncodingLookupTable[] = {
     "UTF-32",
 };
 
+#include "third_party/blink/renderer/core/css/parser/css_proto_converter_generated.h"
 
 Converter::Converter() = default;
 

@@ -9,6 +9,7 @@
 
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
+#include "components/data_sharing/migration/internal/protocol/migration_state.pb.h"
 #include "components/data_sharing/migration/public/context_id.h"
 
 namespace data_sharing {

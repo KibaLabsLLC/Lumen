@@ -18,6 +18,8 @@
 #include "components/safe_browsing/core/browser/url_checker/safe_browsing_lookup_mechanism_runner.h"
 #include "components/safe_browsing/core/browser/url_checker/url_checker_delegate.h"
 #include "components/safe_browsing/core/common/hashprefix_realtime/hash_realtime_utils.h"
+#include "components/safe_browsing/core/common/proto/realtimeapi.pb.h"
+#include "components/safe_browsing/core/common/safe_browsing_url_checker.mojom.h"
 #include "components/security_interstitials/core/unsafe_resource.h"
 #include "components/sessions/core/session_id.h"
 #include "net/http/http_request_headers.h"

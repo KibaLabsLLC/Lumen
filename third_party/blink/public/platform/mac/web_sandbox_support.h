@@ -32,6 +32,8 @@
 #define THIRD_PARTY_BLINK_PUBLIC_PLATFORM_MAC_WEB_SANDBOX_SUPPORT_H_
 
 #include "third_party/blink/public/common/sandbox_support/sandbox_support_mac.h"
+#include "third_party/blink/public/mojom/frame/color_scheme.mojom-shared.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 typedef struct CGFont* CGFontRef;
 

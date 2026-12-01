@@ -11,6 +11,7 @@
 #include "ui/gfx/geometry/size.h"
 
 #if !BUILDFLAG(IS_IOS)
+#include "third_party/skia/include/core/SkBitmap.h"
 #endif  // !BUILDFLAG(IS_IOS)
 
 namespace lens {

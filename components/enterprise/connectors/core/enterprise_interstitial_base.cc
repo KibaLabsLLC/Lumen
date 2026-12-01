@@ -6,6 +6,7 @@
 
 #include "components/enterprise/connectors/core/enterprise_interstitial_util.h"
 #include "components/security_interstitials/core/common_string_util.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace enterprise_connectors {

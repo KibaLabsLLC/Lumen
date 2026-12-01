@@ -13,6 +13,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "content/browser/renderer_host/clipboard_host_impl.h"
 #include "content/public/test/test_browser_context.h"
+#include "content/test/fuzzer/clipboard_host_mojolpm_fuzzer.pb.h"
 #include "content/test/fuzzer/mojolpm_fuzzer_support.h"
 #include "content/test/test_render_frame_host.h"
 #include "content/test/test_web_contents.h"
@@ -20,6 +21,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/clipboard/clipboard.mojom.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 const char* const kCmdline[] = {"clipboard_host_mojolpm_fuzzer", nullptr};
 

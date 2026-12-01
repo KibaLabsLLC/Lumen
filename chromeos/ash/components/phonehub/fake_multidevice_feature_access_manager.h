@@ -9,6 +9,7 @@
 
 #include "chromeos/ash/components/phonehub/feature_setup_connection_operation.h"
 #include "chromeos/ash/components/phonehub/multidevice_feature_access_manager.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 
 namespace ash::phonehub {
 

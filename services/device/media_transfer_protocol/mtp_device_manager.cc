@@ -8,6 +8,7 @@
 #include "base/functional/callback_helpers.h"
 #include "chromeos/ash/components/dbus/dbus_thread_manager.h"
 #include "dbus/bus.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace device {
 

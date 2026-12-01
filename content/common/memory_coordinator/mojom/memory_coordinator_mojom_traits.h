@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "content/common/memory_coordinator/mojom/memory_coordinator.mojom-shared.h"
 #include "content/public/common/memory_consumer_update.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

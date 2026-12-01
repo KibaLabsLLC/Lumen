@@ -9,6 +9,7 @@
 
 #include "ash/public/cpp/ash_public_export.h"
 #include "ash/public/cpp/scoped_singleton_resetter_for_test.h"
+#include "ash/public/mojom/input_device_settings.mojom-forward.h"
 #include "base/functional/callback_forward.h"
 #include "base/observer_list_types.h"
 

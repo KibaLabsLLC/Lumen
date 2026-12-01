@@ -13,6 +13,7 @@
 #include "content/browser/media/cdm_storage_common.h"
 #include "content/public/common/content_features.h"
 #include "media/cdm/cdm_type.h"
+#include "media/mojo/mojom/cdm_storage.mojom.h"
 
 namespace content {
 

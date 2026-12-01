@@ -21,10 +21,12 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/task/thread_pool.h"
+#include "components/commerce/core/proto/persisted_state_db_content.pb.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/leveldb_proto/public/proto_database.h"
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "components/session_proto_db/session_proto_storage.h"
+#include "third_party/leveldatabase/src/include/leveldb/options.h"
 
 namespace {
 const char kOrphanedDataCountHistogramName[] =

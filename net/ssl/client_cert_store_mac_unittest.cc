@@ -13,6 +13,8 @@
 #include "net/ssl/client_cert_store_unittest-inl.h"
 #include "net/ssl/ssl_private_key.h"
 #include "net/test/cert_builder.h"
+#include "third_party/boringssl/src/pki/extended_key_usage.h"
+#include "third_party/boringssl/src/pki/parse_certificate.h"
 
 namespace net {
 

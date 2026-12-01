@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/functional/callback.h"
+#include "components/cast_receiver/proto/input_capabilities.pb.h"
 #include "ui/events/devices/input_device_event_observer.h"
 
 namespace ui {

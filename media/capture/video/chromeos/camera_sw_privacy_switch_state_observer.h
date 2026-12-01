@@ -12,6 +12,7 @@
 #include "base/sequence_checker.h"
 #include "media/capture/capture_export.h"
 #include "media/capture/video/chromeos/mojo_service_manager_observer.h"
+#include "media/capture/video/chromeos/mojom/cros_camera_service.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

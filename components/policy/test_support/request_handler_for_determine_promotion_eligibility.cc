@@ -5,6 +5,7 @@
 #include "components/policy/test_support/request_handler_for_determine_promotion_eligibility.h"
 
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/test_server_helpers.h"
 #include "net/base/url_util.h"
 #include "net/http/http_status_code.h"

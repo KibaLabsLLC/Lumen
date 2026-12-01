@@ -12,6 +12,7 @@
 #include "base/process/process_handle.h"
 #include "base/rand_util.h"
 #include "components/metrics/histogram_subscriber.h"
+#include "components/metrics/public/mojom/histogram_fetcher.mojom.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 
 namespace metrics {

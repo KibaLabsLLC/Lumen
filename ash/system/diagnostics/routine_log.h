@@ -10,6 +10,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/system/diagnostics/async_log.h"
+#include "ash/webui/diagnostics_ui/mojom/system_routine_controller.mojom.h"
 #include "base/containers/flat_map.h"
 #include "base/files/file_path.h"
 

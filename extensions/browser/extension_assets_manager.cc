@@ -4,6 +4,7 @@
 
 #include "extensions/browser/extension_assets_manager.h"
 
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/file_util.h"
 

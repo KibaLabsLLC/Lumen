@@ -9,6 +9,7 @@
 
 #include "ash/login/ui/pin_request_widget.h"
 #include "ash/public/cpp/login_types.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/i18n/number_formatting.h"

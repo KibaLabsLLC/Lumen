@@ -15,6 +15,8 @@
 #include "content/public/browser/frame_tree_node_id.h"
 #include "net/base/ip_address.h"
 #include "net/base/network_isolation_key.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

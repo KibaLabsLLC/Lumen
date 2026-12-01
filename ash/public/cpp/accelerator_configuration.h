@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "ash/public/mojom/accelerator_configuration.mojom.h"
+#include "ash/public/mojom/accelerator_info.mojom.h"
 #include "base/functional/callback.h"
 #include "base/types/optional_ref.h"
 #include "ui/base/accelerators/accelerator.h"

@@ -32,6 +32,7 @@
 
 #include "base/check.h"
 #include "base/containers/span.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_periodic_wave_options.h"
 #include "third_party/blink/renderer/modules/webaudio/base_audio_context.h"
 #include "third_party/blink/renderer/modules/webaudio/oscillator_handler.h"
 #include "third_party/blink/renderer/modules/webaudio/periodic_wave_handler.h"
@@ -39,6 +40,7 @@
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
+#include "v8/include/v8-isolate.h"
 
 namespace blink {
 

@@ -13,6 +13,7 @@
 #include "base/containers/flat_set.h"
 #include "base/i18n/transliterator.h"
 #include "base/memory/raw_ptr.h"
+#include "third_party/icu/source/common/unicode/uniset.h"
 
 struct USpoofChecker;
 

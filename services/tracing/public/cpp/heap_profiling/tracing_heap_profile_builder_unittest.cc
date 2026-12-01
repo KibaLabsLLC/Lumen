@@ -11,6 +11,11 @@
 #include "base/profiler/module_cache.h"
 #include "services/tracing/public/cpp/heap_profiling/heap_profiling_data_source.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/include/perfetto/protozero/scattered_heap_buffer.h"
+#include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/profiling/profile_common.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/profiling/stack_sample.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pb.h"
 
 namespace tracing {
 namespace {

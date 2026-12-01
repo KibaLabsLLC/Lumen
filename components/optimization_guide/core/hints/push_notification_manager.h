@@ -11,6 +11,8 @@
 #include "base/functional/callback.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "components/optimization_guide/proto/hints.pb.h"
+#include "components/optimization_guide/proto/push_notification.pb.h"
 
 namespace optimization_guide {
 

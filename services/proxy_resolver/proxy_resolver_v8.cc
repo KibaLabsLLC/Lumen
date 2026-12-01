@@ -28,6 +28,7 @@
 #include "base/threading/platform_thread.h"
 #include "gin/array_buffer.h"
 #include "gin/converter.h"
+#include "gin/public/gin_embedders.h"
 #include "gin/public/isolate_holder.h"
 #include "gin/v8_initializer.h"
 #include "net/base/ip_address.h"
@@ -35,8 +36,10 @@
 #include "net/proxy_resolution/pac_file_data.h"
 #include "net/proxy_resolution/proxy_info.h"
 #include "services/proxy_resolver/pac_js_library.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 #include "url/gurl.h"
 #include "url/url_canon.h"
+#include "v8/include/v8.h"
 
 // Notes on the javascript environment:
 //

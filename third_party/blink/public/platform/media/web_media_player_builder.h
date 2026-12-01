@@ -15,6 +15,7 @@
 #include "cc/layers/surface_layer.h"
 #include "media/base/media_player_logging_id.h"
 #include "media/base/routing_token_callback.h"
+#include "media/mojo/mojom/media_metrics_provider.mojom-shared.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_media_player.h"

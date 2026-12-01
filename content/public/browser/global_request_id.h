@@ -10,6 +10,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "content/common/content_export.h"
 #include "services/network/public/cpp/originating_process_id.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"
 
 namespace content {
 

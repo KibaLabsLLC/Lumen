@@ -14,6 +14,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/time/time.h"
 #include "components/viz/common/resources/shared_image_format.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/events/platform_event.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"

@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "base/types/expected.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "ui/gfx/geometry/point.h"
 
 namespace tabs_api {

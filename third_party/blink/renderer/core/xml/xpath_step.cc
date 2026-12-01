@@ -34,6 +34,7 @@
 #include "third_party/blink/renderer/core/html/html_document.h"
 #include "third_party/blink/renderer/core/xml/xpath_parser.h"
 #include "third_party/blink/renderer/core/xml/xpath_util.h"
+#include "third_party/blink/renderer/core/xmlns_names.h"
 
 namespace blink {
 namespace xpath {

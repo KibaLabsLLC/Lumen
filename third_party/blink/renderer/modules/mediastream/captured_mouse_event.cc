@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/mediastream/captured_mouse_event.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_captured_mouse_event_init.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/bindings/v8_throw_exception.h"
 

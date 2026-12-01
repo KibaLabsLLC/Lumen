@@ -14,6 +14,7 @@
 #include "base/functional/bind.h"
 #include "base/values.h"
 #include "extensions/browser/api/api_resource_manager.h"
+#include "extensions/common/api/hid.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "services/device/public/cpp/hid/hid_device_filter.h"
 

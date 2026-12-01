@@ -12,6 +12,8 @@
 #include "chromeos/ash/components/hid_detection/hid_detection_manager.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/device_service.mojom.h"
+#include "services/device/public/mojom/input_service.mojom.h"
 
 namespace ash::hid_detection {
 

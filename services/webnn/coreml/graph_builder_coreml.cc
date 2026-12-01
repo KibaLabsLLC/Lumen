@@ -53,9 +53,14 @@
 #include "services/webnn/public/cpp/supported_tensors.h"
 #include "services/webnn/public/cpp/webnn_errors.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
 #include "services/webnn/webnn_constant_operand.h"
 #include "services/webnn/webnn_utils.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/coremltools/mlmodel/format/FeatureTypes.pb.h"
+#include "third_party/coremltools/mlmodel/format/MIL.pb.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace webnn::coreml {
 

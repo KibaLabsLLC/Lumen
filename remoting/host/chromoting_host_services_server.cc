@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/system/isolated_connection.h"
 #include "remoting/host/ipc_constants.h"
 #include "remoting/host/mojo_caller_security_checker.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include <unistd.h>

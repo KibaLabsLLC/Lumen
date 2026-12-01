@@ -22,6 +22,7 @@
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/perf/perf_result_reporter.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace media {
 namespace {

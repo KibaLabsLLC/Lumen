@@ -5,6 +5,7 @@
 #ifndef UI_VIEWS_WIDGET_NATIVE_WIDGET_DELEGATE_H_
 #define UI_VIEWS_WIDGET_NATIVE_WIDGET_DELEGATE_H_
 
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 #include "ui/events/event_constants.h"
 #include "ui/gfx/native_ui_types.h"
 #include "ui/views/views_export.h"

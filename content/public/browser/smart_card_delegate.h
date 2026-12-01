@@ -9,6 +9,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/device/public/mojom/smart_card.mojom-forward.h"
 #include "url/origin.h"
 
 namespace content {

@@ -10,6 +10,7 @@
 #include "base/threading/thread.h"
 #include "mojo/core/embedder/scoped_ipc_support.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace service_manager {
 

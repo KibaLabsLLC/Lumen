@@ -10,6 +10,8 @@
 
 #include "base/token.h"
 #include "components/themes/common/image_url_options.h"
+#include "components/themes/ntp_background.pb.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/gurl.h"
 
 // LINT.IfChange(ErrorType)

@@ -9,6 +9,7 @@
 #include "base/test/protobuf_matchers.h"
 #include "base/test/task_environment.h"
 #include "components/sqlite_proto/table_manager.h"
+#include "components/sqlite_proto/test_proto.pb.h"
 #include "sql/database.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

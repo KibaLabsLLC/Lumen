@@ -39,6 +39,7 @@
 #include "chromeos/ash/services/secure_channel/public/cpp/client/fake_nearby_connector.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/client/fake_secure_channel_structured_metrics_logger.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 #include "chromeos/ash/services/secure_channel/secure_channel_disconnector_impl.h"
 #include "chromeos/ash/services/secure_channel/secure_channel_initializer.h"
 #include "device/bluetooth/bluetooth_adapter_factory.h"

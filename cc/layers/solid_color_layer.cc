@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "cc/layers/solid_color_layer_impl.h"
+#include "third_party/skia/include/core/SkPictureRecorder.h"
 
 namespace cc {
 

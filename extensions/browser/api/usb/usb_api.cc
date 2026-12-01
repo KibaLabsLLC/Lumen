@@ -22,10 +22,13 @@
 #include "extensions/browser/api/usb/usb_device_resource.h"
 #include "extensions/browser/api/usb_device_permissions_prompt.h"
 #include "extensions/browser/extension_function_constants.h"
+#include "extensions/common/api/usb.h"
 #include "extensions/common/permissions/permissions_data.h"
 #include "extensions/common/permissions/usb_device_permission.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "services/device/public/cpp/usb/usb_utils.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
+#include "services/device/public/mojom/usb_enumeration_options.mojom.h"
 
 namespace usb = extensions::api::usb;
 namespace BulkTransfer = usb::BulkTransfer;

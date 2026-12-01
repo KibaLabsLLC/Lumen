@@ -15,6 +15,7 @@
 #include "ui/aura/client/drag_drop_client.h"
 #include "ui/aura/test/test_window_delegate.h"
 #include "ui/base/dragdrop/drag_drop_types.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom.h"
 #include "ui/base/dragdrop/os_exchange_data.h"
 #include "ui/events/event.h"
 #include "ui/events/event_utils.h"

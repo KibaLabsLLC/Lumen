@@ -15,6 +15,7 @@
 #include "net/base/net_export.h"
 #include "net/base/network_handle.h"
 #include "net/quic/quic_socket_config_step.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_socket_address.h"
 
 namespace net {
 

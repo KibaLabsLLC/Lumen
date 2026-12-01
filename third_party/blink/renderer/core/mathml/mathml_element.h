@@ -9,6 +9,7 @@
 
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/dom/element.h"
+#include "third_party/blink/renderer/core/mathml_names.h"
 #include "third_party/blink/renderer/platform/geometry/length.h"
 #include "third_party/blink/renderer/platform/wtf/casting.h"
 
@@ -79,5 +80,6 @@ inline bool Node::HasTagName(const MathMLQualifiedName& name) const {
 
 }  // namespace blink
 
+#include "third_party/blink/renderer/core/mathml_element_type_helpers.h"
 
 #endif  // THIRD_PARTY_BLINK_RENDERER_CORE_MATHML_MATHML_ELEMENT_H_

@@ -13,6 +13,7 @@
 #include "components/session_manager/core/session.h"
 #include "components/session_manager/core/session_manager.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace ash {
 

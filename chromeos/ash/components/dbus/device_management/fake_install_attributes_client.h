@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "chromeos/ash/components/dbus/device_management/device_management_interface.pb.h"
 #include "chromeos/ash/components/dbus/device_management/install_attributes_client.h"
 
 namespace ash {

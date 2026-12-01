@@ -17,6 +17,7 @@
 #include "content/public/browser/render_frame_host.h"
 #include "net/http/http_request_headers.h"
 #include "services/network/public/cpp/headers_matcher.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

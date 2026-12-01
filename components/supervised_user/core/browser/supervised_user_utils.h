@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "components/safe_search_api/url_checker.h"
+#include "components/supervised_user/core/browser/proto/families_common.pb.h"
+#include "components/supervised_user/core/browser/proto/parent_access_callback.pb.h"
 #include "components/supervised_user/core/common/supervised_user_constants.h"
 #include "url/gurl.h"
 

@@ -13,6 +13,7 @@
 #include "base/test/task_environment.h"
 #include "components/password_manager/core/browser/ode/on_device_encryption_state_tracker.h"
 #include "components/sync/base/user_selectable_type.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/sync/test/test_sync_service.h"
 #include "components/webauthn/core/browser/test_passkey_model.h"
 #include "testing/gmock/include/gmock/gmock.h"

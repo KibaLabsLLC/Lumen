@@ -27,6 +27,8 @@
 #include "gin/arguments.h"
 #include "gin/per_context_data.h"
 #include "gin/public/gin_embedders.h"
+#include "v8/include/cppgc/allocation.h"
+#include "v8/include/v8-cppgc.h"
 
 namespace extensions {
 

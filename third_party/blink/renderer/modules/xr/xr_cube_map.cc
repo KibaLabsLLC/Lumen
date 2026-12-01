@@ -9,6 +9,7 @@
 #include <cstring>
 
 #include "base/bit_cast.h"
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.h"
 #include "third_party/blink/renderer/modules/webgl/webgl_texture.h"
 #include "third_party/blink/renderer/platform/bindings/exception_code.h"

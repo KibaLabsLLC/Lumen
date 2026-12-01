@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/wallet/core/browser/network/wallet_http_client.h"
+#include "components/wallet/core/browser/proto/client_info.pb.h"
 #include "net/http/http_request_headers.h"
 
 namespace wallet {

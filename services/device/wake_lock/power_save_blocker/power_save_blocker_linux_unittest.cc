@@ -30,6 +30,7 @@
 #include "dbus/mock_object_proxy.h"
 #include "dbus/object_path.h"
 #include "services/device/public/cpp/device_features.h"
+#include "services/device/public/mojom/wake_lock.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/display/test/test_screen.h"

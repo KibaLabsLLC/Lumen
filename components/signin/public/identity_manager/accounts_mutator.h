@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "components/signin/public/base/signin_buildflags.h"
 #include "components/signin/public/base/signin_metrics.h"
 #include "components/signin/public/identity_manager/token_binding_info.h"
 

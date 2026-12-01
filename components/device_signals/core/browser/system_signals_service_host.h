@@ -6,6 +6,7 @@
 #define COMPONENTS_DEVICE_SIGNALS_CORE_BROWSER_SYSTEM_SIGNALS_SERVICE_HOST_H_
 
 #include "base/observer_list_types.h"
+#include "components/device_signals/core/common/mojom/system_signals.mojom-forward.h"
 #include "components/keyed_service/core/keyed_service.h"
 
 namespace device_signals {

@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/media_session/public/mojom/media_controller.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace media_session {

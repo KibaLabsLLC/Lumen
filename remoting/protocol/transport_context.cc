@@ -20,6 +20,7 @@
 #include "remoting/protocol/ice_config_fetcher.h"
 #include "remoting/protocol/port_allocator_factory.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 
 namespace remoting::protocol {
 

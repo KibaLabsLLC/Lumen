@@ -38,6 +38,11 @@
 #include "third_party/blink/renderer/platform/scheduler/public/post_cross_thread_task.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "v8/include/cppgc/heap-state.h"
+#include "v8/include/cppgc/testing.h"
+#include "v8/include/v8-initialization.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-snapshot.h"
 
 #if PA_BUILDFLAG(ENABLE_DANGLING_RAW_PTR_CHECKS)
 

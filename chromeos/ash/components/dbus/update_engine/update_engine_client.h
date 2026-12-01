@@ -16,8 +16,10 @@
 #include "base/notimplemented.h"
 #include "base/observer_list_types.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/dbus/update_engine/update_engine.pb.h"
 #include "chromeos/dbus/common/dbus_client.h"
 #include "dbus/message.h"
+#include "third_party/cros_system_api/dbus/update_engine/dbus-constants.h"
 
 namespace ash {
 

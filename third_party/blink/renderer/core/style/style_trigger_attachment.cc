@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/style/style_trigger_attachment.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_animation_trigger_behavior.h"
 #include "third_party/blink/renderer/core/animation/animation_trigger.h"
 #include "third_party/blink/renderer/core/animation/css/css_animation.h"
 

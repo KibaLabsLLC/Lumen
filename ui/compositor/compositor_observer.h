@@ -9,6 +9,7 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
+#include "ui/base/ozone_buildflags.h"
 #include "ui/compositor/compositor_export.h"
 
 namespace viz {

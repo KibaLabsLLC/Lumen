@@ -17,6 +17,7 @@
 #include "base/memory/ref_counted_memory.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/test/bind.h"
+#include "build/branding_buildflags.h"
 #include "components/dbus/utils/name_has_owner.h"
 #include "components/dbus/utils/read_value.h"
 #include "components/dbus/utils/signature.h"

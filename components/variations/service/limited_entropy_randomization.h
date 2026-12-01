@@ -8,6 +8,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/variations/proto/study.pb.h"
 
 // Provides functions to validate that the variations seed is
 // correctly configured to respect an entropy limit. See below for details.

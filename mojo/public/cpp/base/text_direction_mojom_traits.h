@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/i18n/rtl.h"
+#include "mojo/public/mojom/base/text_direction.mojom-shared.h"
 
 namespace mojo {
 

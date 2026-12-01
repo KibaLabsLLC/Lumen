@@ -9,6 +9,8 @@
 
 #include <string>
 
+#include "third_party/webrtc/api/data_channel_interface.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
 
 namespace webrtc {
 class DataChannelObserver;

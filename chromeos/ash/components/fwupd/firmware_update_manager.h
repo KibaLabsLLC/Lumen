@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/webui/firmware_update_ui/mojom/firmware_update.mojom.h"
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"

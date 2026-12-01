@@ -31,6 +31,7 @@
 #include "printing/backend/printing_info_win.h"
 #include "printing/backend/spooler_win.h"
 #include "printing/backend/win_helper.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_utils.h"
 #include "printing/units.h"
 #include "ui/gfx/geometry/rect.h"

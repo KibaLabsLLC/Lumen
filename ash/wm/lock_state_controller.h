@@ -22,6 +22,7 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/viz/client/frame_eviction_manager.h"
+#include "third_party/cros_system_api/dbus/power_manager/dbus-constants.h"
 #include "ui/aura/window_tree_host_observer.h"
 #include "ui/gfx/image/image.h"
 

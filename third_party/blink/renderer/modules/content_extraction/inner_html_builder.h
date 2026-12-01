@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_CONTENT_EXTRACTION_INNER_HTML_BUILDER_H_
 
 #include "base/memory/stack_allocated.h"
+#include "third_party/blink/public/mojom/content_extraction/inner_html.mojom-blink.h"
 #include "third_party/blink/renderer/core/editing/serializers/markup_accumulator.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 

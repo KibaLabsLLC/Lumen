@@ -15,6 +15,8 @@
 #include "base/files/file_path.h"
 #include "components/services/app_service/public/cpp/app_launch_util.h"
 #include "components/services/app_service/public/cpp/intent.h"
+#include "services/network/public/mojom/referrer_policy.mojom-shared.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/gfx/geometry/rect.h"
 #include "url/gurl.h"

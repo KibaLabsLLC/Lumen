@@ -6,6 +6,7 @@
 
 #include "base/time/time.h"
 #include "chromeos/ash/components/multidevice/beacon_seed.h"
+#include "chromeos/ash/components/multidevice/mojom/multidevice_types.mojom.h"
 #include "chromeos/ash/components/multidevice/remote_device.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

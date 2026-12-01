@@ -18,6 +18,7 @@
 #include "net/base/proxy_server.h"
 #include "net/base/url_util.h"
 #include "net/http/http_util.h"
+#include "net/net_buildflags.h"
 #include "url/third_party/mozilla/url_parse.h"
 
 namespace net {

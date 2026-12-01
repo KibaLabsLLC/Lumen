@@ -5,6 +5,7 @@
 #include "net/url_request/url_request_job_factory.h"
 
 #include "net/base/net_errors.h"
+#include "net/net_buildflags.h"
 #include "net/url_request/url_request.h"
 #include "net/url_request/url_request_error_job.h"
 #include "net/url_request/url_request_http_job.h"

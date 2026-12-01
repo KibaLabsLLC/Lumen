@@ -19,6 +19,8 @@
 #include "base/memory/raw_span.h"
 #include "components/pdf/renderer/pdf_accessibility_table_detector.h"
 #include "pdf/accessibility_structs.h"
+#include "services/screen_ai/buildflags/buildflags.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace chrome_pdf {
 struct AccessibilityCharInfo;

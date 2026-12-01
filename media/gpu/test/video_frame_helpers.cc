@@ -17,7 +17,9 @@
 #include "media/base/format_utils.h"
 #include "media/base/video_frame.h"
 #include "media/gpu/test/image.h"
+#include "media/media_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 
 #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)

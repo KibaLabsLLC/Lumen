@@ -14,6 +14,9 @@
 #include "net/cert/cert_verify_result.h"
 #include "net/cert/signed_certificate_timestamp_and_status.h"
 #include "net/cert/x509_certificate.h"
+#include "net/net_buildflags.h"
+#include "services/network/public/mojom/cert_verify_result.mojom-shared.h"
+#include "third_party/boringssl/src/include/openssl/pki/ocsp.h"
 
 namespace mojo {
 template <>

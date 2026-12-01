@@ -10,6 +10,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/sequence_checker.h"
+#include "components/content_settings/common/content_settings_manager.mojom.h"
 #include "components/content_settings/core/common/content_settings_types.h"
 #include "content/public/common/child_process_id.h"
 #include "third_party/blink/public/common/tokens/tokens.h"

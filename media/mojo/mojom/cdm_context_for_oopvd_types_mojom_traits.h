@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "media/base/cdm_context.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
 
 namespace mojo {
 

@@ -8,6 +8,7 @@
 #include "content/renderer/accessibility/blink_ax_action_target.h"
 #include "third_party/blink/public/web/web_ax_object.h"
 #include "third_party/blink/public/web/web_document.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/ax_node_id_forward.h"
 #include "ui/accessibility/null_ax_action_target.h"
 

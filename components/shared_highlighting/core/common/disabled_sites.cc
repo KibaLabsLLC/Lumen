@@ -11,6 +11,7 @@
 #include "base/feature_list.h"
 #include "base/strings/string_util.h"
 #include "components/shared_highlighting/core/common/shared_highlighting_features.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace shared_highlighting {
 

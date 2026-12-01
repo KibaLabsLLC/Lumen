@@ -15,6 +15,8 @@
 #if BUILDFLAG(IS_WIN)
 #include "services/webnn/public/cpp/ep_device_info.h"
 #endif
+#include "services/webnn/public/mojom/webnn_compiler_context.mojom.h"
+#include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
 
 namespace webnn {
 

@@ -7,6 +7,8 @@
 
 #include <memory>
 
+#include "chromeos/ash/experiences/arc/mojom/video_common.mojom-shared.h"
+#include "chromeos/ash/experiences/arc/mojom/video_decoder.mojom-shared.h"
 #include "chromeos/ash/experiences/arc/video_accelerator/video_frame_plane.h"
 #include "media/base/color_plane_layout.h"
 #include "media/base/decoder_status.h"

@@ -47,6 +47,7 @@
 #include "base/files/file_path.h"
 #include "base/notreached.h"
 #include "base/types/expected.h"
+#include "components/allocation_recorder/crash_handler/memory_operation_report.pb.h"
 #include "components/allocation_recorder/internal/internal.h"
 #include "third_party/crashpad/crashpad/snapshot/minidump/process_snapshot_minidump.h"
 #include "third_party/crashpad/crashpad/util/file/file_reader.h"

@@ -10,9 +10,12 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/switches.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "media/gpu/buildflags.h"  // nogncheck
+#include "media/media_buildflags.h"  // nogncheck
 #endif
 
 namespace sandbox::policy {

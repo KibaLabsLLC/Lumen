@@ -12,6 +12,7 @@
 #include "services/device/public/cpp/hid/hid_blocklist.h"
 #include "services/device/public/cpp/hid/hid_report_type.h"
 #include "services/device/public/cpp/hid/hid_report_utils.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

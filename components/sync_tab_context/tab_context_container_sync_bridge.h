@@ -16,6 +16,7 @@
 #include "components/sync/model/data_type_local_change_processor.h"
 #include "components/sync/model/data_type_store.h"
 #include "components/sync/model/data_type_sync_bridge.h"
+#include "components/sync/protocol/encrypted_tab_context_container_specifics.pb.h"
 #include "components/sync_tab_context/container_id.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 

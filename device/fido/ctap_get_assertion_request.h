@@ -22,6 +22,7 @@
 #include "device/fido/prf_input.h"
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/public_key_credential_descriptor.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-shared.h"
 
 namespace cbor {
 class Value;

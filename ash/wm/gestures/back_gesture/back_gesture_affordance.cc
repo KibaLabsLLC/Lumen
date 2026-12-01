@@ -16,6 +16,7 @@
 #include "ash/wm/splitview/split_view_types.h"
 #include "ash/wm/window_util.h"
 #include "base/i18n/rtl.h"
+#include "components/vector_icons/vector_icons.h"
 #include "ui/aura/window.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"

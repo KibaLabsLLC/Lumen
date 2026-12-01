@@ -8,6 +8,7 @@
 #include <array>
 #include <string>
 
+#include "ash/webui/personalization_app/search/search.mojom.h"
 
 namespace ash::personalization_app {
 

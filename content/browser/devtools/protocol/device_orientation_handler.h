@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "content/browser/devtools/protocol/device_orientation.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
 
 namespace content {

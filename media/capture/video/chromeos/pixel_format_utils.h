@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "components/viz/common/resources/shared_image_format.h"
+#include "media/capture/video/chromeos/mojom/camera3.mojom.h"
 #include "media/capture/video_capture_types.h"
 
 namespace media {

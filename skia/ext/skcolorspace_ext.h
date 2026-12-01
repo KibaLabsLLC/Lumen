@@ -5,6 +5,7 @@
 #ifndef SKIA_EXT_SKCOLORSPACE_EXT_H_
 #define SKIA_EXT_SKCOLORSPACE_EXT_H_
 
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 namespace skia {
 

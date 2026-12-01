@@ -10,6 +10,7 @@
 #include "ash/public/cpp/auth/active_session_auth_controller.h"
 #include "chromeos/ash/components/osauth/public/common_types.h"
 #include "chromeos/ash/components/osauth/public/request/auth_request.h"
+#include "chromeos/components/in_session_auth/mojom/in_session_auth.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 
 namespace chromeos::auth {

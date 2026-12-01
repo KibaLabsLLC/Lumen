@@ -32,6 +32,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "base/trace_event/trace_event.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/accessibility/accessibility_features.h"
 #include "ui/accessibility/ax_common.h"
 #include "ui/accessibility/ax_enum_util.h"
@@ -51,6 +52,7 @@
 #include "ui/accessibility/platform/one_shot_accessibility_tree_search.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/mac/coordinate_conversion.h"
+#include "ui/strings/grit/ax_strings.h"
 
 using AXPosition = ui::AXPlatformNodeDelegate::AXPosition;
 using AXRange = ui::AXPlatformNodeDelegate::AXRange;

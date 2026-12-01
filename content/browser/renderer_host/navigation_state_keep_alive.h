@@ -7,6 +7,7 @@
 
 #include "base/memory/safe_ref.h"
 #include "content/public/browser/initiator_navigation_state.h"
+#include "third_party/blink/public/mojom/frame/remote_frame.mojom.h"
 
 namespace content {
 

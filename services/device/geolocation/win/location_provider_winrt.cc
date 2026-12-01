@@ -19,6 +19,7 @@
 #include "components/device_event_log/device_event_log.h"
 #include "services/device/public/cpp/device_features.h"
 #include "services/device/public/cpp/geolocation/geoposition.h"
+#include "services/device/public/mojom/geolocation_internals.mojom-shared.h"
 
 namespace device {
 

@@ -17,6 +17,8 @@
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/signin/public/identity_manager/primary_account_access_token_fetcher.h"
 #include "components/sync/model/crypto/agile_symmetric_key_set.h"
+#include "components/sync/protocol/agile_encryption_keys.pb.h"
+#include "components/sync_tab_context/proto/ephemeral_key_service.pb.h"
 #include "google_apis/credentials_mode.h"
 #include "google_apis/gaia/gaia_constants.h"
 #include "net/base/load_flags.h"

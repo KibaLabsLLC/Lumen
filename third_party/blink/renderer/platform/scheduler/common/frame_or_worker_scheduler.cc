@@ -13,6 +13,7 @@
 #include "base/observer_list.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/renderer/platform/bindings/source_location.h"
+#include "v8/include/v8-isolate.h"
 
 namespace blink {
 

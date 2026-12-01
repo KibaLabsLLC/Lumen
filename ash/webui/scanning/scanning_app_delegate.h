@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "ash/webui/scanning/mojom/scanning.mojom-forward.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

@@ -10,6 +10,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/win/windows_types.h"
 #include "device/vr/vr_export.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

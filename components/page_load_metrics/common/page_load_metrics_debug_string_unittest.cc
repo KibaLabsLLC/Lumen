@@ -5,6 +5,7 @@
 #include "components/page_load_metrics/common/page_load_metrics_debug_string.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/navigation/navigation_type_for_navigation_api.mojom-shared.h"
 
 namespace page_load_metrics {
 

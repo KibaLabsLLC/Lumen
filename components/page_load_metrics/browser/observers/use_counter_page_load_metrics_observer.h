@@ -15,6 +15,11 @@
 #include "base/no_destructor.h"
 #include "components/page_load_metrics/browser/observers/use_counter/at_most_once_enum_uma_deferrer.h"
 #include "components/page_load_metrics/browser/page_load_metrics_observer.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
+#include "third_party/blink/public/mojom/use_counter/metrics/css_property_id.mojom.h"
+#include "third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom.h"
+#include "third_party/blink/public/mojom/use_counter/metrics/webdx_feature.mojom.h"
+#include "third_party/blink/public/mojom/use_counter/use_counter_feature.mojom-forward.h"
 
 class UseCounterMetricsRecorder {
  public:

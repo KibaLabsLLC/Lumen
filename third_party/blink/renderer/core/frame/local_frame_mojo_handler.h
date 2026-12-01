@@ -20,6 +20,7 @@
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
 
 #if BUILDFLAG(IS_MAC)
+#include "third_party/blink/public/mojom/input/text_input_host.mojom-blink.h"
 #endif
 
 namespace base {

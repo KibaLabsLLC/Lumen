@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "base/memory/shared_memory_switch.h"
 #include "base/no_destructor.h"
+#include "build/blink_buildflags.h"
 #include "content/public/common/content_switches.h"
 
 namespace content {

@@ -46,6 +46,7 @@
 #include "device/fido/virtual_fido_device_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 #include "url/origin.h"
 
 #if BUILDFLAG(IS_MAC)
@@ -63,6 +64,7 @@
 #include "device/fido/fido_test_data.h"
 #include "device/fido/win/fake_webauthn_api.h"
 #include "device/fido/win/util.h"
+#include "third_party/microsoft_webauthn/src/webauthn.h"  // nogncheck
 #endif
 
 namespace content {

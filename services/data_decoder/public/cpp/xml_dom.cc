@@ -13,6 +13,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/notreached.h"
 #include "base/types/pass_key.h"
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 namespace data_decoder::xml {

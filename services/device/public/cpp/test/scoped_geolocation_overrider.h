@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_PUBLIC_CPP_TEST_SCOPED_GEOLOCATION_OVERRIDER_H_
 
 #include "base/functional/bind.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

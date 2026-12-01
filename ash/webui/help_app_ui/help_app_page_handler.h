@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_HELP_APP_UI_HELP_APP_PAGE_HANDLER_H_
 #define ASH_WEBUI_HELP_APP_UI_HELP_APP_PAGE_HANDLER_H_
 
+#include "ash/webui/help_app_ui/help_app_ui.mojom.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

@@ -8,6 +8,7 @@
 #include <map>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
 #include "url/origin.h"
 
 namespace network {

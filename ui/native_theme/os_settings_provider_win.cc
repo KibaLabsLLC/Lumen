@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/win/dark_mode_support.h"
 #include "base/win/registry.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/win/accent_color_observer.h"
 #include "ui/color/win/native_color_mixers_win.h"
 #include "ui/native_theme/native_theme.h"

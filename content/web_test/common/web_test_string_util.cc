@@ -13,6 +13,7 @@
 #include "base/rand_util.h"
 #include "base/strings/string_util.h"
 #include "third_party/blink/public/web/web_navigation_policy.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace web_test_string_util {

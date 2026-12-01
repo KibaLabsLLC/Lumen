@@ -30,6 +30,7 @@
 #include "components/private_ai/phosphor/token_fetcher_helper.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_status_code.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"

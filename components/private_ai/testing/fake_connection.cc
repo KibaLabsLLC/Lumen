@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/status_code.h"
 
 namespace private_ai {

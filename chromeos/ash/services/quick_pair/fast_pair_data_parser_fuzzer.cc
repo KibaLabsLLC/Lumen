@@ -14,6 +14,7 @@
 #include "base/no_destructor.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_timeouts.h"
+#include "chromeos/ash/services/quick_pair/public/mojom/fast_pair_data_parser.mojom.h"
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

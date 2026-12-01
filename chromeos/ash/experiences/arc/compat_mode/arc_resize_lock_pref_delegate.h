@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/ash/experiences/arc/mojom/compatibility_mode.mojom.h"
 
 namespace arc {
 

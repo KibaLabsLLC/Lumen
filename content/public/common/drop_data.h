@@ -19,8 +19,11 @@
 #include "base/files/file_path.h"
 #include "base/unguessable_token.h"
 #include "content/common/content_export.h"
+#include "ipc/constants.mojom-forward.h"
+#include "services/network/public/mojom/referrer_policy.mojom.h"
 #include "ui/base/clipboard/clipboard_url_info.h"
 #include "ui/base/clipboard/file_info.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

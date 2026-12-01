@@ -11,6 +11,7 @@
 #include "base/test/test_future.h"
 #include "base/values.h"
 #include "components/guest_view/browser/guest_view_manager_delegate.h"
+#include "components/guest_view/browser/slim_web_view/slim_web_view.mojom.h"
 #include "components/guest_view/browser/slim_web_view/slim_web_view_constants.h"
 #include "components/guest_view/browser/slim_web_view/slim_web_view_guest.h"
 #include "components/guest_view/browser/test_guest_view_manager.h"
@@ -23,6 +24,7 @@
 #include "content/public/test/web_contents_tester.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 
 namespace guest_view {
 

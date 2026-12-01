@@ -11,6 +11,7 @@
 #include "base/types/expected.h"
 #include "content/common/content_export.h"
 #include "sql/sqlite_result_code.h"
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace sql {
 class Database;

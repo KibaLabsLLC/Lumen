@@ -10,6 +10,7 @@
 #include "components/pdf/browser/pdf_stream_delegate.h"
 #include "content/public/browser/navigation_handle.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/gurl.h"
 
 namespace pdf {

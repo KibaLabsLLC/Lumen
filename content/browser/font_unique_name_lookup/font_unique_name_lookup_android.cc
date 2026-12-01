@@ -26,7 +26,9 @@
 #include "content/common/features.h"
 #include "third_party/blink/public/common/font_unique_name_lookup/font_table_matcher.h"
 #include "third_party/blink/public/common/font_unique_name_lookup/font_table_persistence.h"
+#include "third_party/blink/public/common/font_unique_name_lookup/font_unique_name_table.pb.h"
 #include "third_party/blink/public/common/font_unique_name_lookup/icu_fold_case_util.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 #include "third_party/rust/cxx/v1/cxx.h"
 
 static_assert(BUILDFLAG(IS_ANDROID), "This implementation only works safely "

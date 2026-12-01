@@ -5,6 +5,7 @@
 #include "ui/views/controls/menu/menu_controller_cocoa_delegate_params.h"
 
 #include "base/numerics/safe_conversions.h"
+#include "components/remote_cocoa/common/menu.mojom.h"
 #include "ui/color/color_provider.h"
 #include "ui/views/badge_painter.h"
 #include "ui/views/controls/menu/menu_config.h"

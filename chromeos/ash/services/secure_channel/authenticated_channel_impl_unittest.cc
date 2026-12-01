@@ -19,6 +19,8 @@
 #include "chromeos/ash/services/secure_channel/fake_connection.h"
 #include "chromeos/ash/services/secure_channel/fake_secure_channel_connection.h"
 #include "chromeos/ash/services/secure_channel/file_transfer_update_callback.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel_types.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

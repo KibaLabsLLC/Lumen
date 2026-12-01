@@ -18,6 +18,9 @@
 #include "components/viz/service/display/overlay_processor_interface.h"
 #include "components/viz/service/display/render_pass_alpha_type.h"
 #include "gpu/command_buffer/common/shared_image_usage.h"
+#include "gpu/vulkan/buildflags.h"
+#include "media/gpu/buildflags.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/gpu_fence_handle.h"
 
 #if BUILDFLAG(IS_WIN)

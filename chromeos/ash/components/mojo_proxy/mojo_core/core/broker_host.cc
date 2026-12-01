@@ -15,6 +15,7 @@
 #include "base/memory/ref_counted.h"
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/broker_messages.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.h"
 

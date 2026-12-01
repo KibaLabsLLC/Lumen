@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/sensor/sensor_reading_remapper.h"
 
+#include "services/device/public/mojom/sensor.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace blink {

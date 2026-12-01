@@ -11,6 +11,7 @@
 #include "base/run_loop.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 
 namespace media_session {
 namespace test {

@@ -17,6 +17,7 @@
 #include "components/safe_browsing/core/browser/url_checker/hash_realtime_mechanism.h"
 #include "components/safe_browsing/core/browser/url_checker/safe_browsing_lookup_mechanism.h"
 #include "components/safe_browsing/core/browser/url_checker/url_checker_delegate.h"
+#include "components/safe_browsing/core/common/proto/realtimeapi.pb.h"
 #include "components/sessions/core/session_id.h"
 #include "url/gurl.h"
 

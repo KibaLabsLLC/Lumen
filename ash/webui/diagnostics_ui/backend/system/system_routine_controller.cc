@@ -28,7 +28,11 @@
 #include "base/timer/timer.h"
 #include "base/values.h"
 #include "chromeos/ash/services/cros_healthd/public/cpp/service_connection.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd_diagnostics.mojom.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/nullable_primitives.mojom.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 #include "content/public/browser/device_service.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 namespace ash::diagnostics {
 

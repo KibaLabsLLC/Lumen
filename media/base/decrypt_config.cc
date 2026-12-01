@@ -11,6 +11,7 @@
 #include "base/check_op.h"
 #include "base/memory/ptr_util.h"
 #include "base/strings/string_number_conversions.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

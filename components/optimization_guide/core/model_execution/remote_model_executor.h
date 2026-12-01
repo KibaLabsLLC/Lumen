@@ -15,8 +15,12 @@
 #include "base/types/expected.h"
 #include "components/optimization_guide/core/feature_registry/feature_keys.h"
 #include "components/optimization_guide/core/model_execution/optimization_guide_model_execution_error.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
+#include "components/optimization_guide/proto/model_quality_metadata.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-shared.h"
 #include "services/network/public/cpp/network_context_getter.h"
 #include "services/on_device_model/public/cpp/capabilities.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 class OptimizationGuideLogger;
 

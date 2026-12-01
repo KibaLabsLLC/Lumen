@@ -19,9 +19,11 @@
 #include "chromeos/ash/components/boca/spotlight/spotlight_constants.h"
 #include "chromeos/ash/components/boca/spotlight/spotlight_frame_consumer.h"
 #include "remoting/client/common/remoting_client.h"
+#include "remoting/proto/audio.pb.h"
 #include "remoting/protocol/audio_stub.h"
 #include "remoting/protocol/frame_consumer.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 namespace ash::boca {
 namespace {

@@ -7,6 +7,7 @@
 
 #include "base/sequence_checker.h"
 #include "gpu/ipc/client/gpu_channel_observer.h"
+#include "media/mojo/mojom/video_decoder_factory_process.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "media/mojo/services/oop_video_decoder_factory_service.h"
 #include "mojo/public/cpp/bindings/receiver.h"

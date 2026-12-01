@@ -9,6 +9,7 @@
 #include "ash/public/cpp/system/toast_data.h"
 #include "ash/public/cpp/system/toast_manager.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/power/power_notification_controller.h"
 #include "ash/system/system_notification_controller.h"
 #include "base/check_is_test.h"

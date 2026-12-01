@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "services/screen_ai/proto/chrome_screen_ai.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/accessibility/ax_tree_update.h"
 #include "ui/gfx/geometry/rect.h"

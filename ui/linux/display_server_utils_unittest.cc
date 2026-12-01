@@ -13,6 +13,7 @@
 #include "base/files/scoped_temp_dir.h"
 #include "base/scoped_environment_variable_override.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/ozone_buildflags.h"
 #include "ui/gfx/switches.h"
 #include "ui/ozone/public/ozone_switches.h"
 

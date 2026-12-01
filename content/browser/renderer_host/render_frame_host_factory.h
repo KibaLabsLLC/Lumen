@@ -13,6 +13,7 @@
 #include "base/unguessable_token.h"
 #include "content/browser/renderer_host/render_frame_host_lifecycle_state_impl.h"
 #include "content/common/content_export.h"
+#include "content/common/frame.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 

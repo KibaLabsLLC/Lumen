@@ -16,6 +16,7 @@
 #include "net/base/ip_endpoint.h"
 #include "net/socket/tcp_socket.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 #include "services/network/tcp_server_socket.h"
 
 namespace net {

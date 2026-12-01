@@ -24,6 +24,7 @@
 #include "components/policy/core/common/schema_registry.h"
 #include "components/policy/core/common/values_util.h"
 #include "components/policy/policy_export.h"
+#include "extensions/buildflags/buildflags.h"
 
 namespace base {
 class SequencedTaskRunner;

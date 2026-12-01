@@ -9,6 +9,8 @@
 #include <string>
 
 #include "ash/constants/ash_features.h"
+#include "ash/webui/grit/growth_internals_resources.h"
+#include "ash/webui/grit/growth_internals_resources_map.h"
 #include "ash/webui/growth_internals/constants.h"
 #include "ash/webui/growth_internals/growth_internals_page_handler.h"
 #include "base/containers/span.h"

@@ -15,6 +15,7 @@
 #include "base/containers/to_value_list.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/values.h"
+#include "components/manta/proto/scanner.pb.h"
 
 namespace ash {
 

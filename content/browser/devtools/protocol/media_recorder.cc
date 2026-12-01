@@ -29,8 +29,12 @@
 #include "media/base/audio_buffer.h"
 #include "media/base/audio_bus.h"
 #include "media/capture/video/video_frame_receiver.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/common/input_error_code_converter.h"
 #include "media/mojo/common/media_type_converters.h"
+#include "media/mojo/mojom/audio_data_pipe.mojom.h"
+#include "media/mojo/mojom/audio_input_stream.mojom.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "ui/gfx/geometry/size_conversions.h"
 
 namespace content::protocol {

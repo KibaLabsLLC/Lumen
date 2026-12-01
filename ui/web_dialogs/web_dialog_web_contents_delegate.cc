@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "content/public/browser/file_select_listener.h"
 #include "content/public/browser/web_contents.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 
 using content::BrowserContext;
 using content::OpenURLParams;

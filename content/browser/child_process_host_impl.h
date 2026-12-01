@@ -16,6 +16,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/process/process.h"
 #include "build/build_config.h"
+#include "content/common/child_process.mojom.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/child_process_host.h"
 #include "ipc/ipc_listener.h"

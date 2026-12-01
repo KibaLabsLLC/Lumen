@@ -15,6 +15,7 @@
 #include "build/build_config.h"
 #include "components/language/core/common/language_experiments.h"
 #include "components/language_detection/core/constants.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/translate/core/browser/language_state.h"
 #include "components/translate/core/browser/translate_client.h"
 #include "components/translate/core/browser/translate_download_manager.h"

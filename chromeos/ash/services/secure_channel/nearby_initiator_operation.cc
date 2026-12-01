@@ -11,6 +11,8 @@
 #include "chromeos/ash/services/secure_channel/connection_metrics_logger.h"
 #include "chromeos/ash/services/secure_channel/nearby_connection_manager.h"
 #include "chromeos/ash/services/secure_channel/nearby_connection_metrics_recorder.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom-shared.h"
 
 namespace ash::secure_channel {
 

@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "components/feed/core/proto/v2/wire/chrome_feed_response_metadata.pb.h"
 
 namespace feed {
 

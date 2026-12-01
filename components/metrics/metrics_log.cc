@@ -45,10 +45,15 @@
 #include "components/variations/hashing.h"
 #include "components/webui/flags/flags_ui_switches.h"
 #include "crypto/random.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
+#include "third_party/metrics_proto/histogram_event.pb.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
+#include "third_party/metrics_proto/user_action_event.pb.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 #include "base/android/apk_info.h"
+#include "base/win/current_module.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX)

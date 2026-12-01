@@ -14,6 +14,7 @@
 #include "base/functional/callback.h"
 #include "base/time/time.h"
 #include "base/types/pass_key.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer_animation_element.h"
 #include "ui/compositor/layer_owner.h"
 #include "ui/gfx/geometry/rect.h"

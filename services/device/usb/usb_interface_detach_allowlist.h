@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/no_destructor.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 
 namespace device {
 

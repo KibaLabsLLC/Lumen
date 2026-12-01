@@ -22,6 +22,7 @@
 #include "components/sync/engine/backoff_delay_provider.h"
 #include "components/sync/engine/sync_access_token_fetcher.h"
 #include "components/sync/engine/sync_protocol_error.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 
 using base::TimeTicks;
 

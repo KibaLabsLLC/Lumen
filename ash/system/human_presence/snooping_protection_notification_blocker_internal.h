@@ -10,6 +10,7 @@
 
 #include <string>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "components/account_id/account_id.h"
 #include "components/services/app_service/public/cpp/app_registry_cache.h"
 #include "components/services/app_service/public/cpp/app_registry_cache_wrapper.h"

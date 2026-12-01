@@ -16,6 +16,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/optimization_guide/content/browser/page_context_eligibility_api.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content_metadata.mojom.h"
 
 namespace optimization_guide {
 

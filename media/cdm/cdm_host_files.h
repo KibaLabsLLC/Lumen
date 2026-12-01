@@ -16,6 +16,7 @@
 #include "base/path_service.h"
 #include "build/build_config.h"
 #include "media/base/media_export.h"
+#include "media/cdm/api/content_decryption_module_ext.h"
 #include "media/cdm/cdm_host_file.h"
 
 namespace base {

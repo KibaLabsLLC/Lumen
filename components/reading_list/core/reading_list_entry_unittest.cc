@@ -8,6 +8,8 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "base/test/simple_test_tick_clock.h"
+#include "components/reading_list/core/proto/reading_list.pb.h"
+#include "components/sync/protocol/reading_list_specifics.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

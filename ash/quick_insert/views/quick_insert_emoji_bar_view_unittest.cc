@@ -13,6 +13,7 @@
 #include "ash/quick_insert/views/quick_insert_emoji_bar_view_delegate.h"
 #include "ash/quick_insert/views/quick_insert_emoji_item_view.h"
 #include "ash/quick_insert/views/quick_insert_pseudo_focus.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/icon_button.h"
 #include "ash/test/view_drawn_waiter.h"
 #include "testing/gmock/include/gmock/gmock.h"

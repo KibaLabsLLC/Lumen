@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/remoteplayback/remote_playback_metrics.h"
 
 #include "base/metrics/histogram_macros.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 
 namespace blink {

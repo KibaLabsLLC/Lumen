@@ -8,6 +8,10 @@
 #include <array>
 #include <vector>
 
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkPoint.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/skia/include/core/SkSize.h"
 
 namespace skia {
 

@@ -14,6 +14,7 @@
 #include "base/threading/thread.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/privileged/mojom/compositing/external_begin_frame_controller.mojom.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/display/display_observer.h"
 

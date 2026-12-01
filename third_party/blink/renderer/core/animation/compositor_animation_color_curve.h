@@ -6,7 +6,9 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_ANIMATION_COMPOSITOR_ANIMATION_COLOR_CURVE_H_
 
 #include "cc/paint/animation_curve_proxy.h"
+#include "third_party/blink/public/mojom/css/preferred_color_scheme.mojom-shared.h"
 #include "third_party/blink/renderer/core/animation/compositor_animation_curve.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 

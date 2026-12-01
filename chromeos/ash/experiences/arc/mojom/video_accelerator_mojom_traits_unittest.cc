@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/video_common.mojom.h"
 #include "media/base/video_frame_layout.h"
 #include "media/base/video_types.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

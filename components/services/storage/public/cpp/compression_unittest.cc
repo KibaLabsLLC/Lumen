@@ -11,8 +11,10 @@
 #include "base/test/gmock_expected_support.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/snappy/src/snappy.h"
 
 #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_FUCHSIA)
+#include "third_party/zstd/src/lib/zstd.h"
 #endif
 
 namespace storage {

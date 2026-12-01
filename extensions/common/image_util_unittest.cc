@@ -16,6 +16,8 @@
 #include "extensions/common/extension_paths.h"
 #include "extensions/test/logging_timer.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/color_utils.h"
 #include "url/gurl.h"

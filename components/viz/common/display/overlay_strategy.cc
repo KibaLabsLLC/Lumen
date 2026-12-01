@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "base/strings/string_split.h"
+#include "components/viz/common/buildflags.h"
 
 namespace viz {
 

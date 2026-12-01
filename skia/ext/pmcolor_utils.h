@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/private/chromium/SkPMColor.h"
 
 namespace skia {
 

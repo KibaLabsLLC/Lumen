@@ -25,6 +25,7 @@
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/generic_pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/scoped_interface_endpoint_handle.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/win/security_descriptor.h"
 #include "remoting/host/win/windows_process_delegate.h"
 

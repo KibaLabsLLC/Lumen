@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_PUBLIC_CPP_HID_HID_REPORT_UTILS_H_
 
 #include "services/device/public/cpp/hid/hid_report_type.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

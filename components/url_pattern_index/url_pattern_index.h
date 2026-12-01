@@ -16,8 +16,10 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
 #include "components/url_pattern_index/closed_hash_map.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "components/url_pattern_index/uint64_hasher.h"
 #include "components/url_pattern_index/url_pattern.h"
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
 
 class GURL;
 

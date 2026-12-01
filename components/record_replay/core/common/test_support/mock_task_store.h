@@ -10,6 +10,8 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "components/record_replay/core/browser/recording.pb.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "components/record_replay/core/browser/task_store.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

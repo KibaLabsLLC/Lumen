@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "content/public/browser/document_service.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom.h"
 
 namespace content {
 

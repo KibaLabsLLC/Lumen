@@ -13,6 +13,7 @@
 #include "chromeos/ui/frame/multitask_menu/multitask_menu_view.h"
 #include "chromeos/ui/wm/window_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/display/screen.h"
 #include "ui/display/tablet_state.h"
 #include "ui/views/layout/table_layout.h"

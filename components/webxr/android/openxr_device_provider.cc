@@ -26,6 +26,7 @@
 #include "device/vr/openxr/openxr_platform.h"
 #include "gpu/command_buffer/client/shared_memory_limits.h"
 #include "gpu/command_buffer/common/context_creation_attribs.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace webxr {
 

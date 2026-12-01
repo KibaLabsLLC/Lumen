@@ -7,6 +7,8 @@
 
 #include "base/check.h"
 #include "base/memory/raw_ptr.h"
+#include "components/safe_browsing/core/browser/db/v4_store.pb.h"
+#include "components/safe_browsing/core/common/proto/v5_store.pb.h"
 
 namespace safe_browsing {
 

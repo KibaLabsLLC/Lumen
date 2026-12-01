@@ -11,6 +11,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "components/subresource_filter/core/browser/verified_ruleset_dealer.h"
+#include "components/subresource_filter/core/mojom/subresource_filter.mojom.h"
 #include "content/public/browser/navigation_throttle.h"
 
 namespace content {

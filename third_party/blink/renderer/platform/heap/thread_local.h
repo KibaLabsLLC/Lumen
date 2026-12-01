@@ -7,6 +7,7 @@
 
 #include "base/compiler_specific.h"
 #include "build/build_config.h"
+#include "third_party/blink/renderer/platform/heap/heap_buildflags.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 
 // On component builds, always hide the thread_local variable behind a call.

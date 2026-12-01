@@ -7,7 +7,10 @@
 
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "mojo/public/cpp/bindings/scoped_interface_endpoint_handle.h"
+#include "services/device/public/mojom/screen_orientation.mojom.h"
+#include "services/device/public/mojom/screen_orientation_lock_types.mojom.h"
 #include "third_party/blink/public/web/web_view_observer.h"
+#include "ui/display/mojom/screen_orientation.mojom.h"
 
 namespace blink {
 class WebLocalFrame;

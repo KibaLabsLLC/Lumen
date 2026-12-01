@@ -4,6 +4,7 @@
 
 #include "services/service_manager/public/cpp/constants.h"
 
+#include "services/service_manager/public/mojom/constants.mojom.h"
 
 namespace service_manager {
 

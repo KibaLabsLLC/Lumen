@@ -10,6 +10,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/overlay_transform.h"
+#include "ui/ozone/platform/wayland/mojom/wayland_overlay_config_traits_test_service.mojom.h"
 
 namespace wl {
 

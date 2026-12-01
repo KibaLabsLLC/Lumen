@@ -14,6 +14,7 @@
 #include "components/omnibox/browser/autocomplete_controller.h"
 #include "components/omnibox/browser/autocomplete_provider.h"
 #include "components/omnibox/browser/autocomplete_result.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 #if !BUILDFLAG(IS_IOS)
 #include "base/feature_list.h"

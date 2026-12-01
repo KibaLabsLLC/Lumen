@@ -14,6 +14,8 @@
 #include "ui/gfx/mac/menu_text_elider_mac.h"
 #include "ui/menus/cocoa/text_services_context_menu.h"
 #include "ui/menus/simple_menu_model.h"
+#include "ui/resources/grit/ui_resources.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/controls/views_text_services_context_menu_base.h"
 #include "ui/views/widget/widget.h"

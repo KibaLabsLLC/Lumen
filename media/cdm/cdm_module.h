@@ -11,6 +11,8 @@
 #include "base/files/file_path.h"
 #include "base/scoped_native_library.h"
 #include "media/base/media_export.h"
+#include "media/cdm/api/content_decryption_module.h"
+#include "media/media_buildflags.h"
 
 #if !BUILDFLAG(ENABLE_LIBRARY_CDMS)
 #error This file only applies to builds that enable_library_cdms.

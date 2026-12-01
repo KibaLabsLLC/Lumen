@@ -6,6 +6,7 @@
 
 #include "components/optimization_guide/core/model_execution/json_response_parser.h"
 #include "components/optimization_guide/core/model_execution/simple_response_parser.h"
+#include "components/optimization_guide/proto/parser_kind.pb.h"
 
 namespace optimization_guide {
 

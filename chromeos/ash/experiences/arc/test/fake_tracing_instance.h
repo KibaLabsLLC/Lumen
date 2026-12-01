@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/tracing.mojom.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 
 namespace arc {

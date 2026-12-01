@@ -6,6 +6,7 @@
 #define REMOTING_HOST_INPUT_INJECTOR_METADATA_H_
 
 #if defined(WEBRTC_USE_PIPEWIRE)
+#include "third_party/webrtc/modules/portal/xdg_session_details.h"
 #endif  // defined(WEBRTC_USE_PIPEWIRE)
 
 namespace remoting {

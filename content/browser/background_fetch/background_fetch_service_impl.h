@@ -18,6 +18,7 @@
 #include "content/public/browser/global_routing_id.h"
 #include "net/base/isolation_info.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/background_fetch/background_fetch.mojom.h"
 
 namespace net {
 class NetworkAnonymizationKey;

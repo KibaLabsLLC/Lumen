@@ -6,6 +6,8 @@
 #include "ash/webui/files_internals/files_internals_ui.h"
 
 #include "ash/webui/files_internals/url_constants.h"
+#include "ash/webui/grit/ash_files_internals_resources.h"
+#include "ash/webui/grit/ash_files_internals_resources_map.h"
 #include "base/memory/ref_counted_memory.h"
 #include "base/strings/escape.h"
 #include "base/strings/string_split.h"

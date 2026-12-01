@@ -15,6 +15,7 @@
 #include "extensions/renderer/extension_throttle_test_support.h"
 #include "extensions/renderer/extension_url_loader_throttle.h"
 #include "net/url_request/redirect_info.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using base::TimeTicks;

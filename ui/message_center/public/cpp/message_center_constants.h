@@ -8,6 +8,7 @@
 #include <stddef.h>
 
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_palette.h"
 
 // TODO(estade): many of these constants could be internalized.

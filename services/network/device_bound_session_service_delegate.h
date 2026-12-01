@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/device_bound_sessions/session_service.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
 
 namespace net {
 class X509Certificate;

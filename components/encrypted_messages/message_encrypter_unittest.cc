@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/compiler_specific.h"
+#include "components/encrypted_messages/encrypted_message.pb.h"
 #include "crypto/keypair.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -12,6 +12,7 @@
 #include "extensions/browser/blocklist.h"
 #include "extensions/browser/blocklist_state_fetcher.h"
 #include "extensions/browser/scoped_database_manager_for_test.h"
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "base/uuid.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 #include "remoting/signaling/ftl_client_uuid_device_id_provider.h"
 #include "remoting/signaling/ftl_host_device_id_provider.h"
 #include "remoting/signaling/ftl_support_host_device_id_provider.h"

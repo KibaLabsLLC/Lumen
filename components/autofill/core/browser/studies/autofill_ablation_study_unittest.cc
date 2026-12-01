@@ -13,6 +13,8 @@
 #include "components/optimization_guide/core/hints/test_optimization_guide_decider.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 #include "url/gurl.h"
 
 using autofill::features::

@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_MESSAGE_CENTER_METRICS_UTILS_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_MESSAGE_CENTER_METRICS_UTILS_H_
 
+#include "chromeos/ash/experiences/arc/mojom/notifications.mojom.h"
 
 namespace ash::metrics_utils {
 

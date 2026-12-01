@@ -13,6 +13,7 @@
 #include "media/base/cross_origin_data_source.h"
 #include "media/formats/hls/types.h"
 #include "net/base/data_url.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "url/url_constants.h"
 #include "url/url_util.h"
 

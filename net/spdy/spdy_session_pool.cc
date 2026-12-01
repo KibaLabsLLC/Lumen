@@ -35,6 +35,8 @@
 #include "net/socket/stream_socket_handle.h"
 #include "net/spdy/multiplexed_session_creation_initiator.h"
 #include "net/spdy/spdy_session.h"
+#include "net/third_party/quiche/src/quiche/http2/hpack/hpack_constants.h"
+#include "net/third_party/quiche/src/quiche/http2/hpack/hpack_static_table.h"
 
 namespace net {
 

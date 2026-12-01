@@ -27,6 +27,7 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/content_client.h"
 #include "net/http/http_no_vary_search_data.h"
+#include "services/network/public/mojom/no_vary_search.mojom.h"
 
 namespace content {
 

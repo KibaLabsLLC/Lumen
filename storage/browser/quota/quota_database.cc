@@ -28,6 +28,7 @@
 #include "sql/transaction.h"
 #include "storage/browser/quota/quota_database_migrations.h"
 #include "storage/browser/quota/quota_features.h"
+#include "storage/browser/quota/quota_internals.mojom.h"
 #include "storage/browser/quota/special_storage_policy.h"
 #include "url/gurl.h"
 

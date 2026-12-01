@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "headless/lib/browser/protocol/domain_handler.h"
+#include "headless/lib/browser/protocol/headless_experimental.h"
 
 namespace content {
 class WebContents;

@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/functional/callback_helpers.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "components/web_package/test_support/mock_web_bundle_parser.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "url/gurl.h"

@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_IMAGE_REPLACEMENT_H_
 
 #include "base/types/expected.h"
+#include "third_party/blink/public/mojom/image_replacement/image_replacement.mojom-shared.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_string.h"

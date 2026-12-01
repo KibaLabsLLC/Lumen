@@ -22,6 +22,8 @@
 #include "components/sync/engine/events/protocol_event.h"
 #include "components/sync/invalidations/sync_invalidations_service.h"
 #include "components/sync/model/type_entities_count.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
+#include "components/sync/protocol/user_event_specifics.pb.h"
 #include "components/sync/service/sync_internals_util.h"
 #include "components/sync/service/sync_service.h"
 #include "components/sync/service/sync_user_settings.h"

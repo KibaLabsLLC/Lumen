@@ -9,6 +9,8 @@
 #include "components/permissions/permission_decision.h"
 #include "components/permissions/permission_request_id.h"
 #include "content/public/browser/render_frame_host.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
+#include "third_party/blink/public/mojom/frame/user_activation_notification_type.mojom.h"
 #if BUILDFLAG(IS_ANDROID)
 #include "base/feature_list.h"
 #include "base/metrics/histogram_functions.h"

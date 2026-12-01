@@ -14,6 +14,7 @@
 #include "base/functional/callback.h"
 #include "base/logging.h"
 #include "base/strings/sys_string_conversions.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace shape_detection {
 

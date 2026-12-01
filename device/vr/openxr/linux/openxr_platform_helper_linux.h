@@ -10,6 +10,7 @@
 
 #include "base/functional/callback.h"
 #include "device/vr/openxr/openxr_platform_helper.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom-forward.h"
 #include "device/vr/vr_export.h"
 
 namespace device {

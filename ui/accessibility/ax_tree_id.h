@@ -10,6 +10,7 @@
 
 #include "base/unguessable_token.h"
 #include "ui/accessibility/ax_base_export.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace mojo {
 template <typename DataViewType, typename T>

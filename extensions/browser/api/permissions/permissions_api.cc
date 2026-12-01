@@ -24,6 +24,7 @@
 #include "extensions/browser/install_prompt_data.h"
 #include "extensions/browser/permissions/permissions_updater.h"
 #include "extensions/browser/permissions_manager.h"
+#include "extensions/common/api/permissions.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_handlers/permissions_parser.h"

@@ -14,6 +14,10 @@
 #include "base/logging.h"
 #include "base/strings/string_view_util.h"
 #include "base/types/expected.h"
+#include "third_party/boringssl/src/include/openssl/x509_vfy.h"
+#include "third_party/boringssl/src/pki/pem.h"
+#include "third_party/oak/src/oak_session/tls/oak_session_tls.h"
+#include "third_party/oak/src/oak_session/tls/util.h"
 
 namespace private_ai {
 

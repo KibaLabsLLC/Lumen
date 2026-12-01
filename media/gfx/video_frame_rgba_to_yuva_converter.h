@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "media/base/media_export.h"
+#include "third_party/skia/include/gpu/ganesh/GrTypes.h"
 
 namespace gfx {
 class Size;

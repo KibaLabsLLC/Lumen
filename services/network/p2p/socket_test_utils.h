@@ -27,8 +27,10 @@
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 #include "services/network/p2p/socket.h"
 #include "services/network/public/cpp/p2p_param_traits.h"
+#include "services/network/public/mojom/p2p.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace network {
 

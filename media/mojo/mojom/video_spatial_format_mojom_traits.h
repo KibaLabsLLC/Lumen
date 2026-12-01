@@ -8,6 +8,7 @@
 #include "base/notreached.h"
 #include "media/base/ipc/media_param_traits.h"
 #include "media/base/video_spatial_format.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
 
 namespace mojo {
 

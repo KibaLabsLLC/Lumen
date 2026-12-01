@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/workers/worker_thread_test_helper.h"
 
 #include "base/numerics/safe_conversions.h"
+#include "third_party/blink/public/mojom/v8_cache_options.mojom-blink.h"
 #include "third_party/blink/renderer/core/frame/settings.h"
 #include "third_party/blink/renderer/core/loader/empty_clients.h"
 #include "third_party/blink/renderer/core/workers/worker_settings.h"

@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "base/debug/allocation_trace.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/strings/stringprintf.h"
 #include "components/allocation_recorder/crash_handler/payload.h"
 #include "components/allocation_recorder/internal/internal.h"

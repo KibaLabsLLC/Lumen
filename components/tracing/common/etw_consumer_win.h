@@ -12,6 +12,7 @@
 #include <string>
 #include <unordered_map>
 
+#include "absl/container/flat_hash_map.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/memory/raw_ptr.h"
@@ -23,6 +24,9 @@
 #include "components/tracing/common/inclusion_policy_win.h"
 #include "components/tracing/tracing_export.h"
 #include "services/tracing/public/cpp/perfetto/interning_index.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/core/trace_writer.h"
+#include "third_party/perfetto/include/perfetto/tracing/trace_writer_base.h"
+#include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 
 namespace perfetto::protos::pbzero {
 class EtwTraceEvent;

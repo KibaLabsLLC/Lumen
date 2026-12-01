@@ -12,6 +12,7 @@
 #include "base/strings/strcat.h"
 #include "ui/events/ash/keyboard_capability.h"
 #include "ui/events/ash/keyboard_info_metrics.h"
+#include "ui/events/ash/mojom/modifier_key.mojom-shared.h"
 
 namespace ui {
 namespace {

@@ -13,6 +13,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "base/metrics/histogram_macros.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/user_education/common/help_bubble/help_bubble_params.h"
 #include "components/user_education/common/user_education_metadata.h"
 #include "ui/base/interaction/element_identifier.h"

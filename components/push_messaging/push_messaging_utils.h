@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
+#include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom.h"
 
 class GURL;
 

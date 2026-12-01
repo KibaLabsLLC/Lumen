@@ -8,6 +8,8 @@
 #include "base/feature_list.h"
 #include "build/build_config.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
+#include "third_party/widevine/cdm/buildflags.h"
 #include "third_party/widevine/cdm/widevine_cdm_common.h"
 
 #if !BUILDFLAG(ENABLE_WIDEVINE)

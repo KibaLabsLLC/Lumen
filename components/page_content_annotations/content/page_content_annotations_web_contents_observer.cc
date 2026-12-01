@@ -7,6 +7,7 @@
 #include "base/functional/bind.h"
 #include "base/metrics/histogram_macros_local.h"
 #include "components/continuous_search/browser/search_result_extractor_client.h"
+#include "components/continuous_search/common/public/mojom/continuous_search.mojom.h"
 #include "components/google/core/common/google_util.h"
 #include "components/optimization_guide/content/browser/page_content_proto_provider.h"
 #include "components/page_content_annotations/core/page_content_annotations_features.h"

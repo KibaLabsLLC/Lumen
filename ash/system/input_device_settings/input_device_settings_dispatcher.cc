@@ -5,6 +5,7 @@
 #include "ash/system/input_device_settings/input_device_settings_dispatcher.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/shell.h"
 #include "ash/system/input_device_settings/input_device_settings_controller_impl.h"
 #include "ui/ozone/public/input_controller.h"

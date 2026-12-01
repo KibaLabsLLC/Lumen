@@ -8,7 +8,9 @@
 #include <cstdint>
 
 #include "base/functional/callback_forward.h"
+#include "components/services/unzip/public/mojom/unzipper.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/ced/src/util/encodings/encodings.h"
 
 namespace base {
 class FilePath;

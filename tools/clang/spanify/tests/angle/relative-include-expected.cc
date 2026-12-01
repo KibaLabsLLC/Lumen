@@ -4,6 +4,8 @@
 
 #include <array>
 
+#include "relative_include_helper.h"
+#include "third_party/relative_include_vendored.h"
 
 // Both headers are reachable only through the relative
 // `-I relative_include`, as in a standalone ANGLE build.

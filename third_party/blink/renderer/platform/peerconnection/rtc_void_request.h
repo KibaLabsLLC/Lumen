@@ -32,6 +32,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_PEERCONNECTION_RTC_VOID_REQUEST_H_
 
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+#include "third_party/webrtc/api/rtc_error.h"
 
 namespace blink {
 

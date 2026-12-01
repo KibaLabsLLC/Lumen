@@ -15,6 +15,8 @@
 #include "net/cert/cert_status_flags.h"
 #include "net/cert/ct_policy_status.h"
 #include "net/cert/signed_certificate_timestamp_and_status.h"
+#include "net/net_buildflags.h"
+#include "third_party/boringssl/src/include/openssl/pki/ocsp.h"
 
 namespace ct {
 enum class CTPolicyCompliance;

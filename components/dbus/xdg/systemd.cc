@@ -32,6 +32,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/task/thread_pool.h"
 #include "base/version_info/nix/version_extra_utils.h"
+#include "build/branding_buildflags.h"
 #include "components/dbus/utils/name_has_owner.h"
 #include "components/dbus/utils/variant.h"
 #include "components/dbus/utils/write_value.h"

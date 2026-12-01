@@ -8,6 +8,7 @@
 #include "components/segmentation_platform/internal/post_processor/post_processor.h"
 #include "components/segmentation_platform/public/config.h"
 #include "components/segmentation_platform/public/field_trial_register.h"
+#include "components/segmentation_platform/public/proto/prediction_result.pb.h"
 
 namespace segmentation_platform {
 

@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "third_party/blink/public/mojom/loader/local_resource_loader_config.mojom.h"
 #include "url/mojom/origin_mojom_traits.h"
 
 namespace mojo {

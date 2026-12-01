@@ -10,6 +10,7 @@ namespace net {
 
 namespace {
 
+#include "net/http/transport_security_state_static_pins.h"  // nogncheck
 
 }  // namespace
 

@@ -16,6 +16,12 @@
 #include "media/base/overlay_info.h"
 #include "media/base/supported_audio_decoder_config.h"
 #include "media/base/supported_video_decoder_config.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/audio_decoder.mojom.h"
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 
 namespace base {

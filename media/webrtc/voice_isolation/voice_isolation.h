@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "media/webrtc/voice_isolation/voice_isolation_component.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 
 namespace media {
 

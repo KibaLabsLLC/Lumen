@@ -6,8 +6,10 @@
 
 #include "ash/constants/notifier_catalogs.h"
 #include "ash/public/cpp/notification_utils.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/model/session_length_limit_model.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ui/base/l10n/l10n_util.h"

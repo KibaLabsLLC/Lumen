@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_data_model.mojom-shared.h"
 #include "components/browser_apis/tab_strip/types/image_mojom_traits.h"
 #include "components/browser_apis/tab_strip/types/node_id_mojom_traits.h"
 #include "components/browser_apis/tab_strip/types/tab.h"

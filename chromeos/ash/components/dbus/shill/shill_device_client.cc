@@ -19,6 +19,7 @@
 #include "dbus/object_proxy.h"
 #include "dbus/values_util.h"
 #include "net/base/ip_endpoint.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

@@ -8,6 +8,7 @@
 #include "components/shared_highlighting/core/common/shared_highlighting_metrics.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/link_to_text/link_to_text.mojom-shared.h"
 
 namespace mojo {
 

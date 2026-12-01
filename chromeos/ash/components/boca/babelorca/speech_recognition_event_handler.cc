@@ -8,6 +8,7 @@
 #include <string>
 
 #include "chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 #include "media/mojo/mojom/speech_recognition_result.h"
 
 namespace ash::babelorca {

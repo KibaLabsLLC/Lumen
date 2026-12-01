@@ -12,6 +12,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/choosers/popup_menu.mojom.h"
 
 // WebMenuRunner ---------------------------------------------------------------
 // A class for presenting a menu when a HTML select element is clicked, and

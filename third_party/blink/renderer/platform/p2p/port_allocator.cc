@@ -11,6 +11,7 @@
 
 #include "base/check.h"
 #include "third_party/blink/public/platform/platform.h"
+#include "third_party/webrtc/api/local_network_access_permission.h"
 #include "third_party/webrtc_overrides/environment.h"
 
 namespace blink {

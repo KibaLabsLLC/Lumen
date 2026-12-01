@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "ash/wallpaper/wallpaper_utils/wallpaper_calculated_colors.h"
+#include "ash/webui/color_internals/mojom/color_internals.mojom-shared.h"
 
 namespace mojo {
 

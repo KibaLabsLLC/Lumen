@@ -12,6 +12,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/services/machine_learning/public/mojom/text_classifier.mojom.h"
 
 namespace quick_answers {
 

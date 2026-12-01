@@ -13,6 +13,7 @@
 #include "base/files/file_path.h"
 #include "base/i18n/language_tag.h"
 #include "components/soda/pref_names.h"
+#include "components/strings/grit/components_strings.h"
 
 class PrefService;
 

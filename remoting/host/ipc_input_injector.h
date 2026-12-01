@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "remoting/host/input_injector.h"
+#include "remoting/proto/event.pb.h"
 
 namespace remoting {
 

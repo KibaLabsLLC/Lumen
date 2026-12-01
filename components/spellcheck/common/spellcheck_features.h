@@ -7,6 +7,7 @@
 
 #include "base/feature_list.h"
 #include "build/build_config.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 
 namespace spellcheck {
 

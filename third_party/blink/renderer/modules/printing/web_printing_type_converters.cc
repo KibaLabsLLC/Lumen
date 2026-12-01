@@ -4,6 +4,23 @@
 
 #include "third_party/blink/renderer/modules/printing/web_printing_type_converters.h"
 
+#include "third_party/blink/public/mojom/printing/web_printing.mojom-blink.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_unsignedlong_webprintingrange.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_print_color_mode.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_print_job_template_attributes.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printer_attributes.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printer_state.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_media_collection.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_media_collection_requested.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_media_size.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_media_size_requested.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_mime_media_type.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_multiple_document_handling.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_orientation_requested.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_range.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_resolution.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_resolution_units.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_printing_sides.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/resolution_units.h"
 

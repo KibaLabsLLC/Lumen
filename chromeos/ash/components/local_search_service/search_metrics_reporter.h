@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/timer/timer.h"
+#include "chromeos/ash/components/local_search_service/public/mojom/local_search_service.mojom.h"
 #include "chromeos/ash/components/local_search_service/shared_structs.h"
 #include "components/metrics/daily_event.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

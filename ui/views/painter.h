@@ -9,6 +9,8 @@
 
 #include <memory>
 
+#include "third_party/skia/include/core/SkBlendMode.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/nine_image_painter_factory.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/views_export.h"

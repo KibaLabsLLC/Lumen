@@ -21,6 +21,7 @@
 #include "components/media_router/browser/presentation_connection_message_observer.h"
 #include "components/media_router/browser/route_message_util.h"
 #include "components/media_router/common/route_request_result.h"
+#include "extensions/buildflags/buildflags.h"
 #include "url/gurl.h"
 
 namespace media_router {

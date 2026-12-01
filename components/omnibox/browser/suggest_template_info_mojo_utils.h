@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_OMNIBOX_BROWSER_SUGGEST_TEMPLATE_INFO_MOJO_UTILS_H_
 #define COMPONENTS_OMNIBOX_BROWSER_SUGGEST_TEMPLATE_INFO_MOJO_UTILS_H_
 
+#include "components/omnibox/browser/suggest_template_info.mojom.h"
 
 struct AutocompleteMatch;
 

@@ -4,6 +4,8 @@
 
 #include "crypto/obsolete/sha1.h"
 
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace crypto::obsolete {
 

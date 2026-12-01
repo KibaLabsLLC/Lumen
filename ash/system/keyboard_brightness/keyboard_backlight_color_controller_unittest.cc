@@ -17,6 +17,7 @@
 #include "chromeos/dbus/power/fake_power_manager_client.h"
 #include "components/session_manager/session_manager_types.h"
 #include "google_apis/gaia/gaia_id.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

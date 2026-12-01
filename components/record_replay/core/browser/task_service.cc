@@ -7,6 +7,8 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "components/record_replay/core/browser/record_replay_client.h"
+#include "components/record_replay/core/browser/recording.pb.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "components/record_replay/core/browser/task_observer.h"
 #include "components/record_replay/core/browser/task_store.h"
 #include "url/gurl.h"

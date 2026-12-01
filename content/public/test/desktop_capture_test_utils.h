@@ -9,6 +9,7 @@
 
 #include "build/build_config.h"
 #include "content/public/browser/desktop_media_id.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace webrtc {
 class DesktopCapturer;

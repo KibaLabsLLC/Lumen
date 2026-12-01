@@ -24,7 +24,9 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/browser_thread.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom-forward.h"
 #include "third_party/blink/public/common/service_worker/service_worker_status_code.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace content {
 

@@ -18,7 +18,9 @@
 #include "media/base/demuxer.h"
 #include "media/base/demuxer_stream.h"
 #include "media/base/video_decoder_config.h"
+#include "media/mojo/mojom/remoting.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 
 namespace base {
 class SingleThreadTaskRunner;

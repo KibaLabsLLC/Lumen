@@ -9,6 +9,7 @@
 #include "components/performance_manager/graph/page_node_impl.h"
 #include "components/performance_manager/public/graph/frame_node.h"
 #include "components/performance_manager/public/graph/node_data_describer_registry.h"
+#include "components/performance_manager/public/mojom/coordination_unit.mojom.h"
 
 namespace performance_manager {
 

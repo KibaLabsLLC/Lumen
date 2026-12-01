@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/values.h"
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom-forward.h"
 
 namespace ash {
 

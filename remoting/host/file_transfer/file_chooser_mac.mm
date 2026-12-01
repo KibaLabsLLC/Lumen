@@ -14,6 +14,7 @@
 #import "base/task/sequenced_task_runner.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/threading/sequence_bound.h"
+#include "remoting/base/string_resources.h"
 #include "ui/base/l10n/l10n_util_mac.h"
 
 @interface FileTransferOpenPanelDelegate : NSObject <NSOpenSavePanelDelegate> {

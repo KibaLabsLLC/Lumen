@@ -33,6 +33,7 @@
 #include "net/base/isolation_info.h"
 #include "net/base/net_errors.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-forward.h"
 #include "url/gurl.h"
 
 class GURL;

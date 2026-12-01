@@ -6,6 +6,7 @@
 
 #include "base/win/windows_types.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/base/cursor/platform_cursor.h"
 #include "ui/base/win/win_cursor.h"
 

@@ -6,6 +6,7 @@
 #define COMPONENTS_OPENSCREEN_PLATFORM_SOCKET_FACTORY_H_
 
 #include "base/functional/callback.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
 
 namespace openscreen_platform {
 

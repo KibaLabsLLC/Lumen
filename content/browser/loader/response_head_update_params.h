@@ -7,6 +7,7 @@
 
 #include "content/common/content_export.h"
 #include "net/base/load_timing_info.h"
+#include "services/network/public/mojom/service_worker_router_info.mojom.h"
 
 namespace content {
 

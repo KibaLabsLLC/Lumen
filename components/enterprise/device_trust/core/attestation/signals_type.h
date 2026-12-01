@@ -8,6 +8,7 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "chromeos/ash/components/dbus/attestation/attestation_ca.pb.h"
 
 namespace enterprise_connectors {
 
@@ -17,6 +18,7 @@ using SignalsType = ::attestation::DeviceTrustSignals;
 }  // namespace enterprise_connectors
 
 #else
+#include "components/enterprise/device_trust/core/attestation/proto/device_trust_attestation_ca.pb.h"  // nogncheck
 
 namespace enterprise_connectors {
 

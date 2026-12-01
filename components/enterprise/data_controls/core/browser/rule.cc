@@ -15,12 +15,14 @@
 #include "base/feature_list.h"
 #include "base/logging.h"
 #include "base/strings/string_util.h"
+#include "components/enterprise/buildflags/buildflags.h"
 #include "components/enterprise/data_controls/core/browser/conditions/and_condition.h"
 #include "components/enterprise/data_controls/core/browser/conditions/attributes_condition.h"
 #include "components/enterprise/data_controls/core/browser/conditions/not_condition.h"
 #include "components/enterprise/data_controls/core/browser/conditions/or_condition.h"
 #include "components/enterprise/data_controls/core/browser/features.h"
 #include "components/policy/core/browser/policy_error_map.h"
+#include "components/strings/grit/components_strings.h"
 
 namespace data_controls {
 namespace {

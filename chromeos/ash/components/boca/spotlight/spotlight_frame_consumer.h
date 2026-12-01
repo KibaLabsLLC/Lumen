@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/sequence_checker.h"
 #include "remoting/protocol/frame_consumer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace webrtc {
 class DesktopFrame;

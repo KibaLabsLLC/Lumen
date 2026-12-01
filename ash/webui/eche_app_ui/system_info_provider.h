@@ -6,6 +6,7 @@
 #define ASH_WEBUI_ECHE_APP_UI_SYSTEM_INFO_PROVIDER_H_
 
 #include "ash/public/cpp/screen_backlight_observer.h"
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/services/network_config/public/cpp/cros_network_config_observer.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

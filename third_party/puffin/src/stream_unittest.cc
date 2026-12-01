@@ -5,6 +5,7 @@
 #include <numeric>
 
 #include "base/rand_util.h"
+#include "gtest/gtest.h"
 
 #include "puffin/file_stream.h"
 #include "puffin/memory_stream.h"

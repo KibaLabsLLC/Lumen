@@ -15,6 +15,7 @@
 #include "base/containers/flat_map.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "ui/gfx/image/image.h"
 
 // Serves the same purpose as a forward declare to avoid an extra include.

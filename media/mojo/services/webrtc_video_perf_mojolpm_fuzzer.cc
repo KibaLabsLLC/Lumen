@@ -14,10 +14,13 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_timeouts.h"
 #include "components/leveldb_proto/testing/fake_db.h"
+#include "media/capabilities/webrtc_video_stats.pb.h"
 #include "media/capabilities/webrtc_video_stats_db_impl.h"
 #include "media/mojo/services/webrtc_video_perf_history.h"
+#include "media/mojo/services/webrtc_video_perf_mojolpm_fuzzer.pb.h"
 #include "media/mojo/services/webrtc_video_perf_recorder.h"
 #include "mojo/core/embedder/embedder.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 namespace media {
 

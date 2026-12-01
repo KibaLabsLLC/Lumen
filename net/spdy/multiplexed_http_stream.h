@@ -10,6 +10,7 @@
 
 #include "net/http/http_stream.h"
 #include "net/spdy/multiplexed_session.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 
 namespace net {
 

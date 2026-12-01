@@ -10,6 +10,8 @@
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
 #include "base/task/sequenced_task_runner.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
+#include "third_party/perfetto/protos/perfetto/common/track_event_descriptor.gen.h"
 
 namespace perfetto {
 namespace protos {

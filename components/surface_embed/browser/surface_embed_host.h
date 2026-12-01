@@ -9,6 +9,7 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
 #include "base/unguessable_token.h"
+#include "components/surface_embed/common/surface_embed.mojom.h"
 #include "components/viz/common/surfaces/local_surface_id.h"
 #include "content/public/browser/global_routing_id.h"
 #include "content/public/browser/surface_embed_connector.h"

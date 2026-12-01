@@ -22,6 +22,7 @@
 #include "net/base/schemeful_site.h"
 #include "net/dns/public/secure_dns_policy.h"
 #include "net/http/http_proxy_connect_job.h"
+#include "net/net_buildflags.h"
 #include "net/socket/connect_job_factory.h"
 #include "net/socket/next_proto.h"
 #include "net/socket/socks_connect_job.h"

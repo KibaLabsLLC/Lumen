@@ -39,12 +39,14 @@
 #include "components/variations/active_field_trials.h"
 #include "services/network/test/test_shared_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 #include "base/android/device_info.h"
 #include "components/metrics/version_utils.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "base/win/current_module.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX)

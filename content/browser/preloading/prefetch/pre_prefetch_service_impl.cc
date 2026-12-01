@@ -36,6 +36,9 @@
 #include "content/public/common/content_features.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/constants.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
+#include "third_party/blink/public/mojom/loader/referrer.mojom.h"
 
 namespace content {
 

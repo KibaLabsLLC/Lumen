@@ -23,6 +23,8 @@
 #include "net/disk_cache/cache_encryption_delegate.h"
 #include "services/network/enterprise/encryption/chunked_encryptor.h"
 #include "services/network/enterprise/encryption/encrypted_backend_file_operations_factory.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
+#include "services/network/public/mojom/cache_encryption_provider.mojom.h"
 
 namespace network::enterprise_encryption {
 

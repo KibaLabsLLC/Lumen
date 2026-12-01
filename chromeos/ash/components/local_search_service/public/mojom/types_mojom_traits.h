@@ -9,6 +9,8 @@
 #include <string_view>
 #include <vector>
 
+#include "chromeos/ash/components/local_search_service/public/mojom/local_search_service.mojom-shared.h"
+#include "chromeos/ash/components/local_search_service/public/mojom/types.mojom-shared.h"
 #include "chromeos/ash/components/local_search_service/shared_structs.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

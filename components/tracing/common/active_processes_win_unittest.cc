@@ -16,6 +16,7 @@
 #include "base/process/process.h"
 #include "base/test/scoped_path_override.h"
 #include "base/threading/platform_thread.h"
+#include "base/version_info/version_info_values.h"
 #include "base/win/access_token.h"
 #include "base/win/sid.h"
 #include "testing/gtest/include/gtest/gtest.h"

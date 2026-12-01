@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "components/sync/base/custom_passphrase_bootstrap_token.h"
 #include "components/sync/model/crypto/nigori.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

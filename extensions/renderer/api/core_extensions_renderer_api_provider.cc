@@ -5,6 +5,9 @@
 #include "extensions/renderer/api/core_extensions_renderer_api_provider.h"
 
 #include "base/containers/fixed_flat_map.h"
+#include "components/guest_view/buildflags/buildflags.h"
+#include "extensions/buildflags/buildflags.h"
+#include "extensions/grit/extensions_renderer_generated_resources.h"
 #include "extensions/renderer/api/context_menus_custom_bindings.h"
 #include "extensions/renderer/api/declarative_content_hooks_delegate.h"
 #include "extensions/renderer/api/dom_hooks_delegate.h"
@@ -38,6 +41,7 @@
 #include "extensions/renderer/utils_native_handler.h"
 #include "extensions/renderer/v8_context_native_handler.h"
 #include "extensions/renderer/v8_schema_registry.h"
+#include "mojo/public/js/grit/mojo_bindings_resources.h"
 
 // TODO(https://crbug.com/356905053): The following files don't compile
 // cleanly with the experimental desktop-android build. Either make them

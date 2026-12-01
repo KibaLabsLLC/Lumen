@@ -19,6 +19,7 @@
 #include "content/browser/renderer_host/navigation_request.h"
 #include "content/browser/renderer_host/render_frame_host_delegate.h"
 #include "content/public/browser/preloading_trigger_type.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 #include "url/origin.h"
 #include "url/url_constants.h"
 

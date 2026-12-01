@@ -18,6 +18,7 @@
 #include "media/video/video_encode_accelerator.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libgav1/src/src/utils/types.h"
 
 namespace media {
 

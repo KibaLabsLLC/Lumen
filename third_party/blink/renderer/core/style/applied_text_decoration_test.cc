@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/style/applied_text_decoration.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/renderer/core/style/computed_style_base_constants.h"
 #include "third_party/blink/renderer/core/style/text_decoration_thickness.h"
 
 namespace blink {

@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "components/grit/components_resources.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace web_distiller {

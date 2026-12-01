@@ -9,6 +9,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/metrics/field_trial.h"
+#include "chromeos/ash/components/dbus/featured/featured.pb.h"
 
 namespace dbus {
 class Bus;

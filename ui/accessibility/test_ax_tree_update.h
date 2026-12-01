@@ -9,6 +9,7 @@
 #include <unordered_map>
 
 #include "ui/accessibility/ax_enum_util.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_tree_update.h"
 
 namespace ui {

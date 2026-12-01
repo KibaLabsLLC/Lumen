@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
+#include "third_party/cros_system_api/dbus/typecd/dbus-constants.h"
 
 namespace ash {
 

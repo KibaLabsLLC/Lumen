@@ -14,6 +14,7 @@
 #include "components/account_settings/account_setting_sync_util.h"
 #include "components/account_settings/account_settings.h"
 #include "components/sync/base/features.h"
+#include "components/sync/protocol/account_setting_specifics.pb.h"
 #include "components/sync/test/mock_data_type_local_change_processor.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

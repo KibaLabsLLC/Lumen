@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/mobile_metrics/tap_friendliness_checker.h"
 
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/element.h"
 #include "third_party/blink/renderer/core/frame/local_frame.h"

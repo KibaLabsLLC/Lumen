@@ -11,6 +11,7 @@
 
 #include "base/files/file_path.h"
 #include "components/device_signals/core/common/common_types.h"
+#include "components/device_signals/core/common/mojom/system_signals.mojom-shared.h"
 
 namespace mojo {
 

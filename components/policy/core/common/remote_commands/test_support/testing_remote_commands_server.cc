@@ -19,6 +19,7 @@
 #include "base/time/tick_clock.h"
 #include "base/time/time.h"
 #include "components/policy/core/common/cloud/test/policy_builder.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
 #include "testing/gtest/include/gtest/gtest.h"

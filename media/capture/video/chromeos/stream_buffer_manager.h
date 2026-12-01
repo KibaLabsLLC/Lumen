@@ -18,6 +18,7 @@
 #include "base/memory/weak_ptr.h"
 #include "media/capture/video/chromeos/camera_device_context.h"
 #include "media/capture/video/chromeos/camera_device_delegate.h"
+#include "media/capture/video/chromeos/mojom/camera3.mojom.h"
 #include "media/capture/video_capture_types.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 

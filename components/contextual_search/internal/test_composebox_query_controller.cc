@@ -9,9 +9,11 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/endpoint_fetcher/endpoint_fetcher.h"
 #include "components/lens/lens_features.h"
+#include "components/variations/variations.mojom.h"
 #include "components/variations/variations_client.h"
 #include "google_apis/common/api_error_codes.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/lens_server_proto/lens_overlay_server.pb.h"
 
 using endpoint_fetcher::EndpointFetcher;
 using endpoint_fetcher::EndpointFetcherCallback;

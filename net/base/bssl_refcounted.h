@@ -6,6 +6,7 @@
 #define NET_BASE_BSSL_REFCOUNTED_H_
 
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace net {
 

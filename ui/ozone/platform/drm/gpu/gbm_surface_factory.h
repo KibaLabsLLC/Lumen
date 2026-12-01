@@ -16,6 +16,7 @@
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
 #include "base/threading/thread_checker.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/gfx/linux/scoped_gbm_device.h"
 #include "ui/gl/gl_implementation.h"
 #include "ui/gl/gl_surface.h"

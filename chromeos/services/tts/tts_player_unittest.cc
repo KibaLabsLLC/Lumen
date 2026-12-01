@@ -13,6 +13,7 @@
 #include "chromeos/services/tts/tts_test_utils.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/audio_data_pipe.mojom.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

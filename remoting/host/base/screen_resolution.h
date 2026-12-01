@@ -6,6 +6,7 @@
 #define REMOTING_HOST_BASE_SCREEN_RESOLUTION_H_
 
 #include "base/compiler_specific.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

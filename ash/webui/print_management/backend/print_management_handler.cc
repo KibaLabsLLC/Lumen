@@ -10,6 +10,7 @@
 #include "ash/webui/print_management/backend/print_management_delegate.h"
 #include "base/check.h"
 #include "base/metrics/histogram_functions.h"
+#include "chromeos/components/print_management/mojom/printing_manager.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash::printing::printing_manager {

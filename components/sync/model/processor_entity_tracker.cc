@@ -14,7 +14,9 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/model/processor_entity.h"
 #include "components/sync/protocol/data_type_state_helper.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "components/sync/protocol/proto_memory_estimations.h"
+#include "components/sync/protocol/unique_position.pb.h"
 
 namespace syncer {
 

@@ -12,6 +12,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/observer_list_types.h"
 #include "remoting/base/logging.h"
+#include "remoting/proto/ftl/v1/chromoting_message.pb.h"
 #include "remoting/proto/messaging_service.h"
 #include "remoting/signaling/jingle_data_structures.h"
 #include "remoting/signaling/jingle_message_xml_converter.h"

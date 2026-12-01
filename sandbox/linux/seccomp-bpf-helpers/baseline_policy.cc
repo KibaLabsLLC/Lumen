@@ -13,6 +13,7 @@
 #include <unistd.h>
 
 #include "base/check_op.h"
+#include "base/clang_profiling_buildflags.h"
 #include "build/build_config.h"
 #include "sandbox/linux/bpf_dsl/bpf_dsl.h"
 #include "sandbox/linux/seccomp-bpf-helpers/sigsys_handlers.h"

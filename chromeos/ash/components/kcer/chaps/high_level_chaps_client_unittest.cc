@@ -7,6 +7,7 @@
 #include "base/test/gmock_callback_support.h"
 #include "base/test/gmock_move_support.h"
 #include "base/test/test_future.h"
+#include "chromeos/ash/components/kcer/attributes.pb.h"
 #include "chromeos/ash/components/kcer/chaps/mock_session_chaps_client.h"
 #include "chromeos/ash/components/kcer/chaps/session_chaps_client.h"
 #include "testing/gmock/include/gmock/gmock.h"

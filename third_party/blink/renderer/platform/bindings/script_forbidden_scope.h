@@ -15,6 +15,7 @@
 #include "third_party/blink/renderer/platform/wtf/wtf.h"
 
 #if !DCHECK_IS_ON()
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #endif
 
 namespace blink {

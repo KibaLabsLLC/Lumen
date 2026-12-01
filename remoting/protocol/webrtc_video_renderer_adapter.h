@@ -14,6 +14,9 @@
 #include "base/time/time.h"
 #include "remoting/protocol/client_video_stats_dispatcher.h"
 #include "remoting/protocol/video_stats_stub.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
+#include "third_party/webrtc/api/video/video_sink_interface.h"
 
 namespace base {
 class SequencedTaskRunner;

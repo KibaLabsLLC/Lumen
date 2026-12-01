@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_CPP_NEARBY_SHARE_CONTROLLER_H_
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "chromeos/ash/services/nearby/public/mojom/nearby_share_settings.mojom.h"
 
 namespace ash {
 

@@ -16,6 +16,7 @@
 #include "base/sequence_checker.h"
 #include "device/gamepad/gameinput_gamepad_device.h"
 #include "device/gamepad/gamepad_data_fetcher.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 
 namespace device {
 

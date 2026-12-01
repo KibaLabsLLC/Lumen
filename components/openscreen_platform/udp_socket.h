@@ -10,6 +10,11 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/udp_socket.mojom.h"
+#include "third_party/openscreen/src/platform/api/udp_socket.h"
+#include "third_party/openscreen/src/platform/base/error.h"
+#include "third_party/openscreen/src/platform/base/interface_info.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
 
 namespace net {
 class IPEndPoint;

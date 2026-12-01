@@ -15,6 +15,7 @@
 #include "base/strings/string_util.h"
 #include "base/version.h"
 #include "components/variations/experiment_group_ids.h"
+#include "components/variations/proto/study.pb.h"
 #include "entropy_provider.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "variations_layers.h"

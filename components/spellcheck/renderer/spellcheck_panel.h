@@ -6,6 +6,8 @@
 #define COMPONENTS_SPELLCHECK_RENDERER_SPELLCHECK_PANEL_H_
 
 #include "base/memory/raw_ptr.h"
+#include "components/spellcheck/common/spellcheck_panel.mojom.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"

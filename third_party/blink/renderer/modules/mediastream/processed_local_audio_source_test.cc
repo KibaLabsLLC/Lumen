@@ -19,6 +19,7 @@
 #include "media/base/audio_processor_controls.h"
 #include "media/base/audio_timestamp_helper.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/platform/modules/mediastream/web_media_stream_audio_sink.h"

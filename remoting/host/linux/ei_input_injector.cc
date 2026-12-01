@@ -13,6 +13,8 @@
 #include "remoting/host/linux/ei_sender_session.h"
 #include "remoting/host/linux/lock_state_tracker.h"
 #include "remoting/host/linux/pipewire_capture_stream.h"
+#include "remoting/proto/event.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

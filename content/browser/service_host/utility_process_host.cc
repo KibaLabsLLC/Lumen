@@ -22,6 +22,8 @@
 #include "base/threading/thread.h"
 #include "build/build_config.h"
 #include "components/network_session_configurator/common/network_switches.h"
+#include "components/services/storage/public/mojom/storage_service.mojom.h"
+#include "components/vrp_flags/buildflags.h"
 #include "content/browser/browser_child_process_host_impl.h"
 #include "content/browser/child_process_host_impl.h"
 #include "content/browser/gpu/gpu_data_manager_impl.h"
@@ -39,8 +41,12 @@
 #include "content/public/common/content_features.h"
 #include "content/public/common/content_switches.h"
 #include "content/public/common/process_type.h"
+#include "content/public/common/zygote/zygote_buildflags.h"
+#include "device/vr/buildflags/buildflags.h"
 #include "media/base/media_switches.h"
 #include "media/capture/capture_switches.h"
+#include "media/media_buildflags.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 #include "sandbox/policy/switches.h"
 #include "services/network/public/cpp/ip_address_space_util.h"
@@ -50,6 +56,7 @@
 #include "ui/gl/gl_switches.h"
 
 #if BUILDFLAG(IS_ANDROID)
+#include "services/network/public/mojom/network_service.mojom.h"
 #endif
 
 #if BUILDFLAG(IS_OZONE)
@@ -69,12 +76,15 @@
 #if BUILDFLAG(IS_WIN)
 #include "base/synchronization/waitable_event.h"
 #include "components/app_launch_prefetch/app_launch_prefetch.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
+#include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
 #include "services/webnn/webnn_switches.h"
 #endif
 
 #if BUILDFLAG(ENABLE_GPU_CHANNEL_MEDIA_CAPTURE)
 #include "base/task/sequenced_task_runner.h"
 #include "components/viz/host/gpu_client.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
 #endif  // BUILDFLAG(ENABLE_GPU_CHANNEL_MEDIA_CAPTURE)
 
 #if BUILDFLAG(ENABLE_VR)

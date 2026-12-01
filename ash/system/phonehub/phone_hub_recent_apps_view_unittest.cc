@@ -15,6 +15,7 @@
 #include "chromeos/ash/components/phonehub/fake_phone_hub_manager.h"
 #include "chromeos/ash/components/phonehub/fake_recent_apps_interaction_handler.h"
 #include "chromeos/ash/components/phonehub/notification.h"
+#include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
 #include "ui/events/test/test_event.h"
 #include "ui/gfx/image/image.h"
 #include "ui/views/controls/button/image_button.h"

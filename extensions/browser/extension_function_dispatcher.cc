@@ -22,6 +22,7 @@
 #include "base/process/process.h"
 #include "base/scoped_observation.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "base/values.h"
 #include "build/build_config.h"
 #include "content/public/browser/browser_thread.h"
@@ -53,6 +54,7 @@
 #include "extensions/common/extension_api.h"
 #include "extensions/common/extension_set.h"
 #include "extensions/common/extension_urls.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/common/trace_util.h"
 #include "mojo/public/cpp/bindings/message.h"
 

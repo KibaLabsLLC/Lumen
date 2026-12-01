@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_BLUETOOTH_BLUETOOTH_STATE_CACHE_H_
 
 #include "ash/ash_export.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

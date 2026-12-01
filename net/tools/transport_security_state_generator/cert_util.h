@@ -9,6 +9,7 @@
 
 #include <string_view>
 
+#include "third_party/boringssl/src/include/openssl/x509v3.h"
 
 namespace net::transport_security_state {
 class SPKIHash;

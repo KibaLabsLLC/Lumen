@@ -12,6 +12,9 @@
 #include "base/task/single_thread_task_runner.h"
 #include "remoting/base/session_options.h"
 #include "remoting/protocol/video_stream_event_router.h"
+#include "third_party/webrtc/api/video_codecs/sdp_video_format.h"
+#include "third_party/webrtc/api/video_codecs/video_encoder_factory.h"
+#include "third_party/webrtc/modules/video_coding/include/video_codec_interface.h"
 
 namespace remoting::protocol {
 

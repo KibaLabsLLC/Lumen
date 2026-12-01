@@ -29,6 +29,9 @@
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/constants.h"
 #include "services/network/public/cpp/loading_params.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_loader_completion_status.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace web_app {
 

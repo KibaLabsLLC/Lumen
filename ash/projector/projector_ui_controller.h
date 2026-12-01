@@ -7,6 +7,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/projector/projector_metrics.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/memory/raw_ptr.h"
 
 namespace ash {

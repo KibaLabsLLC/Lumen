@@ -9,6 +9,7 @@
 
 #include "base/feature_list.h"
 #include "components/user_education/webui/whats_new_storage_service.h"
+#include "ui/webui/resources/js/browser_command/browser_command.mojom.h"
 
 namespace whats_new {
 

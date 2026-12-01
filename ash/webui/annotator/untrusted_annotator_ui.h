@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_ANNOTATOR_UNTRUSTED_ANNOTATOR_UI_H_
 #define ASH_WEBUI_ANNOTATOR_UNTRUSTED_ANNOTATOR_UI_H_
 
+#include "ash/webui/annotator/mojom/untrusted_annotator.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"

@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_MESSAGE_CENTER_METADATA_UTILS_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_MESSAGE_CENTER_METADATA_UTILS_H_
 
+#include "chromeos/ash/experiences/arc/mojom/notifications.mojom.h"
 #include "ui/message_center/public/cpp/notification.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
 #include "ui/message_center/public/cpp/notification_types.h"

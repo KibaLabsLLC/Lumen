@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
 #include "dbus/object_path.h"
+#include "dbus/test_proto.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace dbus {

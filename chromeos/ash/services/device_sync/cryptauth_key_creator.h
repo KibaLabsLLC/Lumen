@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_bundle.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 
 namespace ash {
 

@@ -9,6 +9,7 @@
 #include "components/policy/core/common/enterprise_management_status_util.h"
 #include "components/policy/core/common/management/management_service.h"
 #include "components/policy/core/common/policy_service.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace policy {
 

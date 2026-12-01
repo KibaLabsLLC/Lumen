@@ -8,6 +8,7 @@
 #include <queue>
 #include <vector>
 
+#include "ash/webui/camera_app_ui/camera_app_helper.mojom.h"
 #include "base/containers/enum_set.h"
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

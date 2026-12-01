@@ -8,6 +8,7 @@
 #include <memory>
 #include <vector>
 
+#include "components/web_distiller/core/proto/adaboost.pb.h"
 
 namespace web_distiller {
 

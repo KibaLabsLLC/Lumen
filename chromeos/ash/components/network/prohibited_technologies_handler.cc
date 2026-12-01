@@ -12,6 +12,7 @@
 #include "chromeos/ash/components/network/network_state_handler.h"
 #include "chromeos/ash/components/network/network_util.h"
 #include "chromeos/ash/components/network/technology_state_controller.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/bindings/string_traits_wtf.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/webrtc/rtc_logging_utils.h"
+#include "third_party/blink/public/mojom/webrtc/rtc_logging.mojom-shared.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_hash.h"
 
 namespace mojo {

@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/managed_device/navigator_managed_data.h"
 
 #include "base/types/expected_macros.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-blink.h"
 #include "third_party/blink/public/platform/browser_interface_broker_proxy.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"

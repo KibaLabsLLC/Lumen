@@ -8,6 +8,7 @@
 
 #include "base/i18n/rtl.h"
 #include "base/values.h"
+#include "components/grit/components_resources.h"
 #include "components/prefs/pref_service.h"
 #include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "components/security_interstitials/content/security_interstitial_controller_client.h"

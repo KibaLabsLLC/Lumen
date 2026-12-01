@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/private_ai/proto/google_rpc_code.pb.h"
 
 namespace private_ai {
 

@@ -18,6 +18,7 @@
 #include "components/history/core/test/test_history_database.h"
 #include "components/history/core/test/visit_annotations_test_utils.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "sql/init_status.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

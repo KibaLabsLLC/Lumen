@@ -7,6 +7,7 @@
 
 #include "base/containers/span.h"
 #include "build/build_config.h"
+#include "services/webnn/buildflags.h"
 
 namespace switches {
 

@@ -9,6 +9,7 @@
 
 #include "base/functional/bind.h"
 #include "components/webapps/common/constants.h"
+#include "components/webapps/common/web_page_metadata.mojom.h"
 #include "components/webapps/renderer/web_page_metadata_extraction.h"
 #include "content/public/renderer/render_frame.h"
 #include "services/service_manager/public/cpp/binder_registry.h"

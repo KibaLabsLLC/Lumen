@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/presentation/presentation_metrics.h"
 
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/modules/presentation/presentation_request.h"
 

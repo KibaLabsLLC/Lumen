@@ -5,6 +5,8 @@
 #include "services/network/public/cpp/devtools_observer_util.h"
 
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/service_worker_router_info.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace network {
 

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SHARING_MESSAGE_MOCK_SHARING_MESSAGE_HANDLER_H_
 #define COMPONENTS_SHARING_MESSAGE_MOCK_SHARING_MESSAGE_HANDLER_H_
 
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_message_handler.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

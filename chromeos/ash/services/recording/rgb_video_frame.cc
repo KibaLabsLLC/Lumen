@@ -8,6 +8,7 @@
 
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
+#include "third_party/skia/include/core/SkColorType.h"
 
 namespace recording {
 

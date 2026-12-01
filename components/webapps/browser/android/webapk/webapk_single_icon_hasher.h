@@ -15,6 +15,7 @@
 #include "base/timer/timer.h"
 #include "base/types/pass_key.h"
 #include "components/webapps/browser/android/webapp_icon.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"
 #include "url/origin.h"

@@ -13,6 +13,8 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "components/private_insights/events/contextual_cue_log_event.pb.h"
+#include "components/private_insights/events/storage_access_log_event.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace private_insights {

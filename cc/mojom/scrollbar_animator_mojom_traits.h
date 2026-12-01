@@ -5,6 +5,7 @@
 #ifndef CC_MOJOM_SCROLLBAR_ANIMATOR_MOJOM_TRAITS_H_
 #define CC_MOJOM_SCROLLBAR_ANIMATOR_MOJOM_TRAITS_H_
 
+#include "cc/mojom/scrollbar_animator.mojom-shared.h"
 #include "cc/trees/layer_tree_settings.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 

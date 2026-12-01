@@ -13,6 +13,7 @@
 #include "base/memory/weak_ptr.h"
 #include "remoting/base/logging.h"
 #include "remoting/host/linux/dbus_interfaces/org_gnome_Mutter_DisplayConfig.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 
 namespace remoting {
 

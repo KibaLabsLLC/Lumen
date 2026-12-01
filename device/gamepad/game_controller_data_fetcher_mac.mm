@@ -26,6 +26,7 @@
 #include "device/gamepad/gamepad_uma.h"
 #include "device/gamepad/public/cpp/gamepad.h"
 #include "device/gamepad/public/cpp/gamepad_features.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 
 @interface GameControllerNotificationHandler : NSObject
 - (instancetype)

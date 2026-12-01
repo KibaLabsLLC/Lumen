@@ -10,6 +10,8 @@
 #include "third_party/blink/renderer/platform/image-decoders/image_decoder.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "webp/decode.h"
+#include "webp/demux.h"
 
 class SkData;
 

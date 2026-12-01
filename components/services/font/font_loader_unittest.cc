@@ -13,7 +13,10 @@
 #include "base/task/thread_pool.h"
 #include "base/test/task_environment.h"
 #include "components/services/font/font_service_app.h"
+#include "components/services/font/public/mojom/font_service.mojom.h"
+#include "pdf/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkFontStyle.h"
 
 #if BUILDFLAG(ENABLE_PDF)
 #include "skia/ext/font_utils.h"

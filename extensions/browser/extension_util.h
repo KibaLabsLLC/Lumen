@@ -10,6 +10,7 @@
 
 #include "content/public/browser/render_process_host.h"
 #include "content/public/common/child_process_id.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
 #include "url/gurl.h"

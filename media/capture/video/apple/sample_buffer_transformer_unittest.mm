@@ -18,6 +18,7 @@
 #include "media/capture/video/apple/video_capture_device_avfoundation_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
 
 namespace media {
 

@@ -4,6 +4,8 @@
 
 #include "ui/display/mojom/screen_info_mojom_traits.h"
 
+#include "ui/gfx/geometry/mojom/geometry.mojom.h"
+#include "ui/gfx/mojom/display_color_spaces.mojom.h"
 
 namespace mojo {
 

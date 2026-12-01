@@ -14,6 +14,9 @@
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/site_isolation_policy.h"
 #include "services/network/public/cpp/web_sandbox_flags.h"
+#include "services/network/public/mojom/content_security_policy.mojom-forward.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
+#include "services/network/public/mojom/web_sandbox_flags.mojom.h"
 
 namespace content {
 namespace {

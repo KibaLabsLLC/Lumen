@@ -13,6 +13,7 @@
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
 #include "net/ssl/ssl_private_key.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace client_certificates {
 

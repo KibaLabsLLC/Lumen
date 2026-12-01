@@ -25,6 +25,7 @@
 #include "ash/capture_mode/search_results_panel.h"
 #include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/pill_button.h"
 #include "ash/style/style_util.h"
 #include "ash/style/tab_slider_button.h"

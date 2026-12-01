@@ -20,6 +20,7 @@
 #include "net/base/hash_value.h"
 #include "net/base/net_export.h"
 #include "net/cert/x509_cert_types.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace base {
 class Pickle;

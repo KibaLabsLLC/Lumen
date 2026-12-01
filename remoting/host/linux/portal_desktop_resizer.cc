@@ -9,6 +9,7 @@
 #include "remoting/base/constants.h"
 #include "remoting/host/base/screen_resolution.h"
 #include "remoting/host/linux/capture_stream.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

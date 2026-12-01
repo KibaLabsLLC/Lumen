@@ -30,6 +30,7 @@
 #include "components/sessions/core/tab_restore_types.h"
 #include "components/url_formatter/url_formatter.h"
 #include "content/public/common/url_constants.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID)

@@ -14,6 +14,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/thread_annotations.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing_backend.h"
 
 namespace tracing {
 namespace mojom {

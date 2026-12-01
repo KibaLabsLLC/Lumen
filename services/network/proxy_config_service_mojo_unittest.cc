@@ -19,6 +19,8 @@
 #include "net/proxy_resolution/proxy_config_service.h"
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/proxy_config.mojom.h"
+#include "services/network/public/mojom/proxy_config_with_annotation.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

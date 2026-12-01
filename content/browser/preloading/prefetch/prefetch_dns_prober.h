@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "net/base/address_list.h"
 #include "net/dns/public/host_resolver_results.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace content {
 

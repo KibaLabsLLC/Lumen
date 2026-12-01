@@ -29,6 +29,7 @@
 #include "net/quic/quic_session_alias_key.h"
 #include "net/socket/next_proto.h"
 #include "net/ssl/ssl_config.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 
 namespace net {
 

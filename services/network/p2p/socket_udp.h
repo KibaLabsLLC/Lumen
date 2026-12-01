@@ -29,6 +29,7 @@
 #include "services/network/p2p/socket.h"
 #include "services/network/public/cpp/p2p_socket_type.h"
 #include "services/network/throttling/scoped_throttling_token.h"
+#include "third_party/webrtc/rtc_base/async_packet_socket.h"
 
 namespace net {
 class NetLog;

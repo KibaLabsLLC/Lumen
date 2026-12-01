@@ -12,6 +12,7 @@
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "extensions/common/constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 

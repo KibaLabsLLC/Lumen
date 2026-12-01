@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/metrics/early_safe_metrics_provider.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 class PrefService;
 

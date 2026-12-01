@@ -16,6 +16,7 @@
 #include "base/test/test_future.h"
 #include "base/test/test_timeouts.h"
 #include "remoting/base/constants.h"
+#include "remoting/proto/event.pb.h"
 #include "remoting/protocol/clipboard_stub.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

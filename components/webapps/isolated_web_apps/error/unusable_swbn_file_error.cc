@@ -5,6 +5,7 @@
 
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/stringprintf.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 
 namespace web_app {
 namespace {

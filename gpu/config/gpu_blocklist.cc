@@ -5,6 +5,7 @@
 #include "gpu/config/gpu_blocklist.h"
 
 #include "gpu/config/gpu_feature_type.h"
+#include "gpu/config/software_rendering_list_autogen.h"
 
 namespace gpu {
 

@@ -5,6 +5,7 @@
 #ifndef ASH_QUICK_INSERT_VIEWS_QUICK_INSERT_FOCUS_INDICATOR_H_
 #define ASH_QUICK_INSERT_VIEWS_QUICK_INSERT_FOCUS_INDICATOR_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 class Canvas;

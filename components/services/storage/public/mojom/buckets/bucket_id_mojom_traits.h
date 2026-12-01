@@ -6,6 +6,7 @@
 #define COMPONENTS_SERVICES_STORAGE_PUBLIC_MOJOM_BUCKETS_BUCKET_ID_MOJOM_TRAITS_H_
 
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
+#include "components/services/storage/public/mojom/buckets/bucket_id.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

@@ -13,6 +13,7 @@
 #include "content/public/test/test_browser_context.h"
 #include "extensions/browser/extensions_test.h"
 #include "extensions/browser/test_extensions_browser_client.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace extensions {

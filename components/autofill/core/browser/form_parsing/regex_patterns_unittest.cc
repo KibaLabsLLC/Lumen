@@ -17,6 +17,8 @@
 #include "base/containers/flat_set.h"
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
+#include "components/autofill/core/browser/form_parsing/buildflags.h"
+#include "components/autofill/core/browser/form_parsing/regex_patterns_inl.h"
 #include "components/autofill/core/browser/form_parsing/regex_patterns_test_api.h"
 #include "components/autofill/core/common/autofill_features.h"
 #include "components/autofill/core/common/autofill_regexes.h"

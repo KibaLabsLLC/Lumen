@@ -8,6 +8,7 @@
 
 #include "ash/accessibility/accessibility_controller.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/system_dialog_delegate_view.h"
 #include "ash/style/typography.h"
 #include "ash/wm/desks/templates/saved_desk_grid_view.h"
@@ -22,6 +23,8 @@
 #include "base/strings/strcat.h"
 #include "ui/aura/env.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/layout/box_layout.h"
 #include "ui/views/metadata/view_factory.h"

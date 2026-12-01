@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_SPEECH_RECOGNITION_AUDIO_FORWARDER_CONFIG_H_
 
 #include "content/common/content_export.h"
+#include "media/mojo/mojom/speech_recognition_audio_forwarder.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

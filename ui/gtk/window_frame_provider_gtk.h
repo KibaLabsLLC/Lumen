@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/gtest_prod_util.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/glib/scoped_gsignal.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/linux/window_frame_provider.h"

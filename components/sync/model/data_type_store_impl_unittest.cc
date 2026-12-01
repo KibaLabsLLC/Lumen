@@ -18,6 +18,8 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/storage_type.h"
 #include "components/sync/model/model_error.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "components/sync/test/data_type_store_test_util.h"
 #include "components/sync/test/test_matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"

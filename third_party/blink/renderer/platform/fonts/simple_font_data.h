@@ -48,6 +48,7 @@
 #include "third_party/blink/renderer/platform/text/text_direction.h"
 #include "third_party/blink/renderer/platform/wtf/casting.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_hash.h"
+#include "third_party/skia/include/core/SkFont.h"
 #include "ui/gfx/geometry/rect_f.h"
 
 namespace blink {

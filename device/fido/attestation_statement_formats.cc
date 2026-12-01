@@ -8,6 +8,7 @@
 
 #include "base/containers/to_vector.h"
 #include "base/logging.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
 
 namespace device {
 

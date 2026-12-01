@@ -8,6 +8,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
 
 namespace network {
 

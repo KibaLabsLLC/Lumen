@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "components/supervised_user/core/browser/fetcher_config.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 #include "components/supervised_user/core/browser/proto_fetcher.h"
 
 namespace network {

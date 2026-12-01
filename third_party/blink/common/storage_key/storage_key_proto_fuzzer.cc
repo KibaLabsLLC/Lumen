@@ -9,6 +9,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "net/base/features.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
+#include "third_party/blink/public/common/storage_key/proto/storage_key.pb.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "third_party/blink/public/common/storage_key/storage_key_proto_converter.h"
 

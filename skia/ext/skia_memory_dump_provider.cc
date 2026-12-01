@@ -8,6 +8,7 @@
 #include "base/trace_event/memory_dump_manager.h"
 #include "base/trace_event/process_memory_dump.h"
 #include "skia/ext/skia_trace_memory_dump_impl.h"
+#include "third_party/skia/include/core/SkGraphics.h"
 
 namespace skia {
 

@@ -10,6 +10,7 @@
 
 #include "base/compiler_specific.h"
 #include "base/time/time.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
 
 namespace bssl {
 class TrustStore;

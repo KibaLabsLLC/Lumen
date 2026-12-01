@@ -4,6 +4,7 @@
 
 #include "ui/views/window/window_shape.h"
 
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace views {

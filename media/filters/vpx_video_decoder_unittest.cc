@@ -21,7 +21,10 @@
 #include "media/base/test_data_util.h"
 #include "media/base/test_helpers.h"
 #include "media/base/video_frame.h"
+#include "media/media_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/libvpx/libvpx_buildflags.h"
+#include "third_party/skia/include/core/SkData.h"
 
 #if BUILDFLAG(ENABLE_FFMPEG)
 #include "media/ffmpeg/ffmpeg_common.h"

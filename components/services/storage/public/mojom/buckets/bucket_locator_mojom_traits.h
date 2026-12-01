@@ -6,7 +6,9 @@
 #define COMPONENTS_SERVICES_STORAGE_PUBLIC_MOJOM_BUCKETS_BUCKET_LOCATOR_MOJOM_TRAITS_H_
 
 #include "components/services/storage/public/cpp/buckets/bucket_locator.h"
+#include "components/services/storage/public/mojom/buckets/bucket_locator.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "third_party/blink/public/mojom/storage_key/storage_key.mojom-shared.h"
 
 namespace mojo {
 

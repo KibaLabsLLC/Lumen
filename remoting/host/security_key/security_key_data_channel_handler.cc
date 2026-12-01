@@ -12,6 +12,7 @@
 #include "remoting/base/compound_buffer.h"
 #include "remoting/base/logging.h"
 #include "remoting/host/security_key/security_key_auth_handler.h"
+#include "remoting/proto/security_key.pb.h"
 
 namespace remoting {
 

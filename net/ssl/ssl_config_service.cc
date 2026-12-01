@@ -10,6 +10,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/observer_list.h"
 #include "net/base/features.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

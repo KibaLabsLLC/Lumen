@@ -34,6 +34,7 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/library_loader/anchor_functions.h"
+#include "base/android/library_loader/anchor_functions_buildflags.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 // Symbol with virtual address of the start of ELF header of the current binary.

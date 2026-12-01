@@ -28,6 +28,7 @@
 #include "crypto/hash.h"
 #include "mojo/public/c/system/types.h"
 #include "net/base/io_buffer.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/content_uri_utils.h"

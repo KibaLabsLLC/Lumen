@@ -9,6 +9,7 @@
 
 #include "base/check_op.h"
 #include "base/containers/span.h"
+#include "third_party/smhasher/src/src/MurmurHash3.h"
 
 namespace optimization_guide {
 

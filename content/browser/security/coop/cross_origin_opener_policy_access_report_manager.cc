@@ -13,6 +13,8 @@
 #include "content/browser/renderer_host/render_frame_proxy_host.h"
 #include "content/public/browser/site_instance.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/source_location.mojom.h"
 #include "url/origin.h"
 
 namespace content {

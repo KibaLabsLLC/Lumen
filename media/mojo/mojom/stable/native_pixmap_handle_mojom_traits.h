@@ -5,6 +5,7 @@
 #ifndef MEDIA_MOJO_MOJOM_STABLE_NATIVE_PIXMAP_HANDLE_MOJOM_TRAITS_H_
 #define MEDIA_MOJO_MOJOM_STABLE_NATIVE_PIXMAP_HANDLE_MOJOM_TRAITS_H_
 
+#include "media/mojo/mojom/stable/native_pixmap_handle.mojom.h"
 
 namespace gfx {
 struct NativePixmapHandle;

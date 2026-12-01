@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/device/fingerprint/fingerprint_export.h"
+#include "services/device/public/mojom/fingerprint.mojom.h"
 
 namespace device {
 

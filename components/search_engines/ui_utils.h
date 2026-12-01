@@ -9,6 +9,7 @@
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_prepopulate_data_resolver.h"
 #include "components/search_engines/template_url_starter_pack_data.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace internal {
 

@@ -21,6 +21,7 @@
 #include "gpu/ipc/client/gpu_channel_host.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/viz/public/mojom/gpu.mojom.h"
 
 namespace viz {
 

@@ -6,6 +6,8 @@
 #define ASH_CAPTURE_MODE_CAPTURE_MODE_CONSTANTS_H_
 
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/size.h"

@@ -10,6 +10,7 @@
 #include "base/functional/bind.h"
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/browser/renderer_host/render_widget_host_impl.h"
+#include "content/common/input/input_injector.mojom.h"
 #include "content/common/input/synthetic_gesture.h"
 #include "content/common/input/synthetic_pinch_gesture.h"
 #include "content/common/input/synthetic_pointer_action.h"

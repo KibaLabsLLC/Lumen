@@ -19,6 +19,7 @@
 #include "remoting/base/constants.h"
 #include "remoting/base/logging.h"
 #include "remoting/base/util.h"
+#include "ui/gfx/x/extension_manager.h"
 #include "ui/gfx/x/future.h"
 
 namespace remoting {

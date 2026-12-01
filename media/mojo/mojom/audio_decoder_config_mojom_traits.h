@@ -7,6 +7,7 @@
 
 #include "media/base/audio_decoder_config.h"
 #include "media/base/ipc/media_param_traits.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace mojo {
 

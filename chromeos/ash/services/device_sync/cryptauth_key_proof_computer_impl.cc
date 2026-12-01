@@ -12,6 +12,7 @@
 #include "base/strings/string_view_util.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "crypto/hmac.h"
 #include "crypto/kdf.h"
 #include "crypto/keypair.h"

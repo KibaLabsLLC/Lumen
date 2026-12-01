@@ -9,6 +9,8 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkScalar.h"
 
 namespace ui {
 

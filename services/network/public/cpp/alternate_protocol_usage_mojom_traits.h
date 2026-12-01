@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/http/alternate_protocol_usage.h"
+#include "services/network/public/mojom/alternate_protocol_usage.mojom-shared.h"
 
 namespace mojo {
 template <>

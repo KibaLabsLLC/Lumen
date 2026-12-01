@@ -7,6 +7,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/quick_insert/quick_insert_category.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 
 namespace ui {
 class ImageModel;

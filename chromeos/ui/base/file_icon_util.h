@@ -9,6 +9,7 @@
 
 #include "base/files/file_path.h"
 #include "chromeos/constants/chromeos_features.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/image/image_skia.h"
 

@@ -14,12 +14,16 @@
 #include "build/build_config.h"
 #include "content/common/content_export.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/pointer_lock_result.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/base/ime/mojom/virtual_keyboard_types.mojom-forward.h"
 #include "ui/display/screen_infos.h"
 #include "ui/gfx/geometry/point_conversions.h"
 #include "ui/gfx/native_ui_types.h"
 #include "ui/gfx/range/range.h"
 
 #if BUILDFLAG(IS_MAC)
+#include "third_party/blink/public/mojom/webshare/webshare.mojom.h"
 #endif
 
 namespace gfx {

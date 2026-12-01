@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 namespace remoting {
 

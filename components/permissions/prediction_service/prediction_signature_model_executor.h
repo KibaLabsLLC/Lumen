@@ -7,6 +7,8 @@
 
 #include "components/optimization_guide/core/inference/signature_model_executor.h"
 #include "components/permissions/prediction_service/prediction_model_executor.h"
+#include "components/permissions/prediction_service/prediction_model_metadata.pb.h"
+#include "components/permissions/prediction_service/prediction_service_messages.pb.h"
 #include "components/permissions/request_type.h"
 
 namespace permissions {

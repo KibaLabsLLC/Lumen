@@ -12,6 +12,7 @@
 #include "base/values.h"
 #include "net/url_request/url_request_context.h"
 #include "net/url_request/url_request_context_builder.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace network {
 

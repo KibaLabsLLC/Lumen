@@ -10,6 +10,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/metrics/structured/structured_metrics_validator.h"
 
 namespace metrics::structured {
 

@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include "build/build_config.h"
+#include "pdf/buildflags.h"
 
 #include <string>
 

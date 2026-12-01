@@ -6,6 +6,7 @@
 #define COMPONENTS_METRICS_UI_FORM_FACTOR_METRICS_PROVIDER_H_
 
 #include "components/metrics/metrics_provider.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

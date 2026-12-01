@@ -15,6 +15,8 @@
 #include "base/strings/strcat.h"
 #include "base/test/bind.h"
 #include "base/values.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash::boca_receiver {

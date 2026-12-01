@@ -10,6 +10,8 @@
 #include <string_view>
 
 #include "remoting/base/cpu_utils.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_region.h"
 
 namespace remoting {
 

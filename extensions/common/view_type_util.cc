@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "extensions/common/mojom/view_type.mojom.h"
 
 namespace extensions {
 

@@ -18,6 +18,7 @@
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
 #include "dbus/values_util.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

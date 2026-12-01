@@ -8,6 +8,7 @@
 
 #include "base/strings/string_number_conversions.h"
 #include "base/values.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 #include "components/web_distiller/core/web_distiller_features.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

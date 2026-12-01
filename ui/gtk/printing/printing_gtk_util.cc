@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/strings/utf_string_conversions.h"
+#include "printing/buildflags/buildflags.h"
 #include "printing/print_settings.h"
 #include "printing/printing_context_linux.h"
 #include "printing/units.h"

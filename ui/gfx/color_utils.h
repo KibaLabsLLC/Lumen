@@ -10,6 +10,7 @@
 #include <tuple>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace color_utils {
 

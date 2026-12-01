@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/native_theme/os_settings_provider.h"
 #include "ui/qt/qt_interface.h"
 

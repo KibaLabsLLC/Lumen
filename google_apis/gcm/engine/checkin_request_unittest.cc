@@ -14,6 +14,7 @@
 #include "build/build_config.h"
 #include "google_apis/gcm/engine/gcm_request_test_base.h"
 #include "google_apis/gcm/monitoring/fake_gcm_stats_recorder.h"
+#include "google_apis/gcm/protocol/checkin.pb.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace gcm {

@@ -12,6 +12,7 @@
 #include "base/compiler_specific.h"
 #include "base/memory/raw_ptr.h"
 #include "base/strings/sys_string_conversions.h"
+#include "remoting/base/string_resources.h"
 #include "ui/base/l10n/l10n_util_mac.h"
 
 // Handles the ContinueWindow.

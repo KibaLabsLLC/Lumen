@@ -9,6 +9,12 @@
 
 #include "base/numerics/checked_math.h"
 #include "third_party/blink/renderer/platform/image-decoders/skia/segment_stream.h"
+#include "third_party/skia/include/codec/SkCodec.h"
+#include "third_party/skia/include/codec/SkCodecAnimation.h"
+#include "third_party/skia/include/codec/SkEncodedImageFormat.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
+#include "third_party/skia/include/core/SkColorType.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace blink {

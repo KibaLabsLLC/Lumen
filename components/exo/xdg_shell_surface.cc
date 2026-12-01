@@ -6,6 +6,7 @@
 
 #include "ash/frame/frame_view_ash.h"
 #include "chromeos/ui/base/window_properties.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/geometry/rect.h"

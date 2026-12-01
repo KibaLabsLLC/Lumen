@@ -19,6 +19,8 @@
 #include "media/base/video_codecs.h"
 #include "media/base/video_types.h"
 #include "media/capabilities/bucket_utility.h"
+#include "media/mojo/mojom/media_types.mojom-blink.h"
+#include "media/mojo/mojom/video_decode_stats_recorder.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "testing/gmock/include/gmock/gmock.h"

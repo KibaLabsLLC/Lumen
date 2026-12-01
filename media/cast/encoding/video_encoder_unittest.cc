@@ -39,6 +39,7 @@
 #include "media/cast/test/utility/video_utility.h"
 #include "media/video/mock_gpu_video_accelerator_factories.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/cast/streaming/public/encoded_frame.h"
 
 namespace media::cast {
 

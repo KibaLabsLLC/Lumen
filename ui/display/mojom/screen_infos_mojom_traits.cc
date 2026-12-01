@@ -5,6 +5,7 @@
 #include "ui/display/mojom/screen_infos_mojom_traits.h"
 
 #include "ui/display/mojom/screen_info_mojom_traits.h"
+#include "ui/gfx/geometry/mojom/geometry.mojom.h"
 
 namespace mojo {
 

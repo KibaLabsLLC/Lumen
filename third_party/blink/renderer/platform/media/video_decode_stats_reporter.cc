@@ -10,6 +10,8 @@
 #include "base/logging.h"
 #include "base/task/single_thread_task_runner.h"
 #include "media/capabilities/bucket_utility.h"
+#include "media/mojo/mojom/media_types.mojom-blink.h"
+#include "media/mojo/mojom/video_decode_stats_recorder.mojom-blink.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 
 namespace blink {

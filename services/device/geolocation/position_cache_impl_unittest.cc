@@ -13,6 +13,7 @@
 #include "net/base/network_change_notifier.h"
 #include "services/device/geolocation/position_cache_test_util.h"
 #include "services/device/public/cpp/geolocation/geoposition.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace device {

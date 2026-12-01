@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace net {
 class AddressList;

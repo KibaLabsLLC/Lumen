@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/values.h"
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

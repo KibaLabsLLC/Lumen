@@ -5,6 +5,8 @@
 #include "ui/ozone/platform/x11/x11_canvas_surface.h"
 
 #include "base/functional/bind.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 #include "ui/base/x/x11_display_util.h"
 #include "ui/base/x/x11_xrandr_interval_only_vsync_provider.h"
 #include "ui/gfx/vsync_provider.h"

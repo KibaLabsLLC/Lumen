@@ -9,6 +9,7 @@
 
 #include "ash/hud_display/hud_constants.h"
 #include "base/containers/ring_buffer.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
 

@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/strings/sys_string_conversions.h"
+#include "components/password_manager/services/csv_password/ios/csv_passwords_parser_swift.h"
 
 namespace password_manager {
 

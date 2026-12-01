@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "components/autofill/core/browser/ml_model/field_classification_model_encoder_dictionary.h"
+#include "components/optimization_guide/proto/autofill_field_classification_model_metadata.pb.h"
 #include "third_party/protobuf/src/google/protobuf/repeated_ptr_field.h"
 
 namespace autofill {

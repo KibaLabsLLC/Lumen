@@ -18,6 +18,8 @@
 #include "media/base/audio_sample_types.h"
 #include "media/base/audio_timestamp_helper.h"
 #include "media/base/limits.h"
+#include "third_party/flac/include/FLAC/ordinals.h"
+#include "third_party/flac/include/FLAC/stream_decoder.h"
 
 namespace media {
 

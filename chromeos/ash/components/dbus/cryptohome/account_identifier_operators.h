@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_DBUS_CRYPTOHOME_ACCOUNT_IDENTIFIER_OPERATORS_H_
 
 #include "base/component_export.h"
+#include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 
 namespace cryptohome {
 

@@ -7,6 +7,7 @@
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "base/numerics/safe_conversions.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 #include "third_party/abseil-cpp/absl/numeric/int128.h"
 
 namespace safe_browsing::v5_hash_list_rice_decoder {

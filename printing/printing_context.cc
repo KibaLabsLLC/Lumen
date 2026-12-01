@@ -11,6 +11,8 @@
 #include "base/json/json_writer.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "printing/buildflags/buildflags.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/page_setup.h"
 #include "printing/print_job_constants.h"
 #include "printing/print_settings_conversion.h"

@@ -10,6 +10,7 @@
 #include "base/values.h"
 #include "components/cast_streaming/browser/cast_message_port_converter.h"
 #include "components/cast_streaming/common/message_serialization.h"
+#include "third_party/openscreen/src/platform/base/error.h"
 
 namespace cast_streaming {
 

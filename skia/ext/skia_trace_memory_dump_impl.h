@@ -11,6 +11,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/trace_event/memory_dump_request_args.h"
+#include "third_party/skia/include/core/SkTraceMemoryDump.h"
 
 namespace base {
 namespace trace_event {

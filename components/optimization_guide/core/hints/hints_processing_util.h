@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "components/optimization_guide/proto/hints.pb.h"
 
 class GURL;
 

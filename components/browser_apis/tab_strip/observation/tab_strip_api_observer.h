@@ -6,6 +6,8 @@
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_OBSERVATION_TAB_STRIP_API_OBSERVER_H_
 
 #include "components/browser_apis/tab_strip/observation/tab_strip_api_batched_observer.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_events.mojom.h"
 
 namespace tabs_api::observation {
 

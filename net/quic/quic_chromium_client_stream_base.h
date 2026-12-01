@@ -6,6 +6,8 @@
 #define NET_QUIC_QUIC_CHROMIUM_CLIENT_STREAM_BASE_H_
 
 #include "net/base/net_export.h"
+#include "net/third_party/quiche/src/quiche/quic/core/http/quic_spdy_client_session_base.h"
+#include "net/third_party/quiche/src/quiche/quic/core/http/quic_spdy_stream.h"
 
 namespace net {
 

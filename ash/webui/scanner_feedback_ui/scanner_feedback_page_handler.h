@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "ash/public/cpp/scanner/scanner_delegate.h"
+#include "ash/webui/scanner_feedback_ui/mojom/scanner_feedback_ui.mojom.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ref.h"
 #include "base/unguessable_token.h"

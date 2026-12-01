@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "ash/public/cpp/wallpaper/sea_pen_image.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "base/containers/span.h"
 #include "base/functional/bind.h"
 #include "base/strings/string_view_util.h"
@@ -16,6 +17,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "components/manta/manta_status.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 #include "ui/gfx/image/image_unittest_util.h"
 

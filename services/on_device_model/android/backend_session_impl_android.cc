@@ -25,6 +25,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "services/on_device_model/android/on_device_model_bridge.h"
 #include "services/on_device_model/ml/chrome_ml_types.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

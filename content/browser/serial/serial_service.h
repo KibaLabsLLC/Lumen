@@ -15,6 +15,8 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/device/public/mojom/serial.mojom.h"
+#include "third_party/blink/public/mojom/serial/serial.mojom.h"
 
 namespace content {
 

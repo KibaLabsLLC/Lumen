@@ -7,6 +7,7 @@
 
 #include <array>
 
+#include "third_party/skia/modules/skcms/skcms.h"
 
 // Functionality that is currently not provided by skcms, but may eventually
 // be rolled into skcms.

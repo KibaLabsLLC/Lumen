@@ -6,6 +6,7 @@
 
 #include "net/cookies/cookie_inclusion_status.h"
 #include "services/network/public/cpp/crash_keys.h"
+#include "services/network/public/mojom/cookie_manager.mojom-shared.h"
 
 namespace mojo {
 

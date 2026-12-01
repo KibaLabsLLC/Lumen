@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/password_manager/core/browser/import/csv_password.h"
+#include "components/password_manager/services/csv_password/public/mojom/csv_password_parser.mojom.h"
 #include "mojo/public/cpp/bindings/optional_as_pointer.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

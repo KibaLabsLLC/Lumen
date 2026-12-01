@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "third_party/blink/public/public.h"
 
 namespace cc {
 // Allowed, since type aliases are defined outside of blink:: namespace.

@@ -6,6 +6,7 @@
 #define GPU_COMMAND_BUFFER_SERVICE_SHARED_IMAGE_DCOMP_SURFACE_IMAGE_REPRESENTATION_H_
 
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
+#include "ui/gl/buildflags.h"
 
 namespace gpu {
 

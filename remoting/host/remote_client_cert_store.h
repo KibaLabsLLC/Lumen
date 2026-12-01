@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "net/ssl/client_cert_store.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 
 namespace net {
 class SSLCertRequestInfo;

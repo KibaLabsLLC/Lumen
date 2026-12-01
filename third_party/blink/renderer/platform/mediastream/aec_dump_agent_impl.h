@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/mediastream/aec_dump.mojom-blink.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 
 namespace blink {

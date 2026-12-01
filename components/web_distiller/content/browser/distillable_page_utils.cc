@@ -12,6 +12,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/values.h"
+#include "components/grit/components_resources.h"
 #include "components/web_distiller/content/browser/distillability_driver.h"
 #include "components/web_distiller/content/browser/distiller_javascript_utils.h"
 #include "components/web_distiller/core/distillable_page_detector.h"

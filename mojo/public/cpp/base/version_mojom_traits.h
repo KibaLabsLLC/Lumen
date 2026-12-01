@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/version.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/version.mojom-shared.h"
 
 namespace mojo {
 

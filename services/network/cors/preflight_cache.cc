@@ -24,6 +24,7 @@
 #include "net/log/net_log_event_type.h"
 #include "net/log/net_log_with_source.h"
 #include "services/network/data_remover_util.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 #include "url/gurl.h"
 
 namespace network::cors {

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_METRICS_CALL_STACKS_CALL_STACK_PROFILE_COLLECTOR_H_
 #define COMPONENTS_METRICS_CALL_STACKS_CALL_STACK_PROFILE_COLLECTOR_H_
 
+#include "components/metrics/public/mojom/call_stack_profile_collector.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace metrics {

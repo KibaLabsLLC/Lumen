@@ -18,6 +18,7 @@
 #include "components/commerce/core/pref_names.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace commerce {
 

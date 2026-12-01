@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SERVICES_APP_SERVICE_PUBLIC_CPP_APP_SHORTCUT_IMAGE_H_
 #define COMPONENTS_SERVICES_APP_SERVICE_PUBLIC_CPP_APP_SHORTCUT_IMAGE_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/image/canvas_image_source.h"
 
 namespace gfx {

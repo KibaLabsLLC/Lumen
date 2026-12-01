@@ -8,6 +8,7 @@
 #include "base/run_loop.h"
 #include "base/test/run_until.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom-blink.h"
 #include "third_party/blink/renderer/core/html/html_capability_element_base.h"
 
 namespace blink {

@@ -8,6 +8,7 @@
 
 #include "base/notreached.h"
 #include "base/trace_event/trace_event.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/base/win/hwnd_metrics.h"
 #include "ui/display/win/screen_win.h"
 #include "ui/display/win/screen_win_headless.h"

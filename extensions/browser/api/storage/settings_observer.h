@@ -10,6 +10,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/types/strong_alias.h"
 #include "base/values.h"
+#include "extensions/common/api/storage.h"
 
 namespace extensions {
 

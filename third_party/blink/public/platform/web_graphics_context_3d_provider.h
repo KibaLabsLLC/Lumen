@@ -35,6 +35,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "components/viz/common/resources/shared_image_format.h"
+#include "third_party/skia/include/core/SkColorType.h"
 
 namespace cc {
 class ImageDecodeCache;

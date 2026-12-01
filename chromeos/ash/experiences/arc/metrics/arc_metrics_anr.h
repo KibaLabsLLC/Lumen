@@ -8,6 +8,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/threading/thread_checker.h"
 #include "base/timer/timer.h"
+#include "chromeos/ash/experiences/arc/mojom/anr.mojom.h"
 
 class PrefService;
 

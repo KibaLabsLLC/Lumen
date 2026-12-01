@@ -21,6 +21,7 @@
 #include "content/public/test/test_renderer_host.h"
 #include "content/test/test_web_contents.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/speech/speech_synthesis.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "content/public/browser/tts_controller_delegate_chromeos.h"

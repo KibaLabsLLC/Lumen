@@ -23,6 +23,7 @@
 #include "base/test/task_environment.h"
 #include "components/safe_browsing/core/browser/db/hash_prefix_container.h"
 #include "components/safe_browsing/core/browser/db/sb_store_file_format.h"
+#include "components/safe_browsing/core/common/proto/v5_store.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/platform_test.h"
 

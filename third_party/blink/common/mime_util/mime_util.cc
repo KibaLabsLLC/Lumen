@@ -13,7 +13,9 @@
 #include "base/feature_list.h"
 #include "base/strings/string_util.h"
 #include "media/base/mime_util.h"
+#include "media/media_buildflags.h"
 #include "net/base/mime_util.h"
+#include "third_party/blink/public/common/buildflags.h"
 #include "third_party/blink/public/common/features.h"
 
 namespace blink {

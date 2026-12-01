@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"
 #include "google_apis/common/base_requests.h"
 

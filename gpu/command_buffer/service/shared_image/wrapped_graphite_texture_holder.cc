@@ -6,6 +6,7 @@
 
 #include "gpu/command_buffer/service/graphite_shared_context.h"
 #include "gpu/command_buffer/service/shared_context_state.h"
+#include "third_party/skia/include/gpu/graphite/Context.h"
 
 namespace gpu {
 

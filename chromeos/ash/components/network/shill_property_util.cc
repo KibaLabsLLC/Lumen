@@ -23,6 +23,7 @@
 #include "chromeos/ash/components/network/network_type_pattern.h"
 #include "chromeos/ash/components/network/network_ui_data.h"
 #include "chromeos/components/onc/onc_utils.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash::shill_property_util {
 

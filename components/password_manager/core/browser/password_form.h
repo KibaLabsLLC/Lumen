@@ -17,6 +17,7 @@
 #include "components/affiliations/core/browser/match_type.h"
 #include "components/autofill/core/browser/integrators/password_form_classification.h"
 #include "components/autofill/core/common/form_data.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "components/autofill/core/common/unique_ids.h"
 #include "components/password_manager/core/browser/password_string.h"
 #include "components/signin/public/base/gaia_id_hash.h"

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_NO_STATE_PREFETCH_RENDERER_NO_STATE_PREFETCH_RENDER_FRAME_OBSERVER_H_
 #define COMPONENTS_NO_STATE_PREFETCH_RENDERER_NO_STATE_PREFETCH_RENDER_FRAME_OBSERVER_H_
 
+#include "components/no_state_prefetch/common/render_frame_prerender_messages.mojom.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"

@@ -15,6 +15,8 @@
 #include "base/task/task_runner.h"
 #include "base/types/expected.h"
 #include "base/types/optional_ref.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-shared.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

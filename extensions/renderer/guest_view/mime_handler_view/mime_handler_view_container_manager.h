@@ -10,6 +10,8 @@
 #include <vector>
 
 #include "content/public/renderer/render_frame_observer.h"
+#include "extensions/common/api/mime_handler.mojom.h"
+#include "extensions/common/mojom/guest_view.mojom.h"
 #include "extensions/renderer/guest_view/mime_handler_view/post_message_support.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"

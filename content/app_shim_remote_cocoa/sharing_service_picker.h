@@ -7,6 +7,7 @@
 
 #include <AppKit/AppKit.h>
 
+#include "content/common/render_widget_host_ns_view.mojom.h"
 
 @interface SharingServicePicker
     : NSObject <NSSharingServiceDelegate, NSSharingServicePickerDelegate>

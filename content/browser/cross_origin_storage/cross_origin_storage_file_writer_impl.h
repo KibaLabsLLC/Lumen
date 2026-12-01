@@ -16,6 +16,7 @@
 #include "content/browser/cross_origin_storage/cross_origin_storage_types.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/system/data_pipe.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_file_writer.mojom.h"
 #include "url/origin.h"
 
 namespace content {

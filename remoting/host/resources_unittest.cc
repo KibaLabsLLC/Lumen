@@ -4,7 +4,9 @@
 
 #include "remoting/host/resources.h"
 
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "remoting/base/string_resources.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"
 

@@ -12,6 +12,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/logging.h"
 #include "components/private_ai/connection.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 
 namespace private_ai {
 

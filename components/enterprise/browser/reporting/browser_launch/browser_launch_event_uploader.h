@@ -6,6 +6,7 @@
 #define COMPONENTS_ENTERPRISE_BROWSER_REPORTING_BROWSER_LAUNCH_BROWSER_LAUNCH_EVENT_UPLOADER_H_
 
 #include "base/functional/callback_forward.h"
+#include "components/enterprise/common/proto/synced/browser_events.pb.h"
 #include "components/policy/core/common/cloud/cloud_policy_client.h"
 
 class PrefService;

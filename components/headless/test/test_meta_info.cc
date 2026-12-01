@@ -6,6 +6,7 @@
 
 #include "base/base_switches.h"
 #include "base/strings/string_util.h"
+#include "third_party/re2/src/re2/re2.h"
 
 using re2::RE2;
 

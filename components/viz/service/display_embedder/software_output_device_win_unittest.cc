@@ -8,6 +8,7 @@
 #include "base/test/gmock_callback_support.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/viz/privileged/mojom/compositing/layered_window_updater.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/frame_data.h"

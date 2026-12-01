@@ -12,6 +12,8 @@
 #include "base/task/sequenced_task_runner.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/image_annotation/public/mojom/image_annotation.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace image_annotation {
 

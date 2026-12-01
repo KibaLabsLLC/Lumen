@@ -10,9 +10,11 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "base/trace_event/trace_event.h"
+#include "content/common/download/mhtml_file_writer.mojom.h"
 #include "content/public/renderer/render_thread.h"
 #include "mojo/public/cpp/system/data_pipe_producer.h"
 #include "third_party/blink/public/platform/web_thread_safe_data.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace content {
 

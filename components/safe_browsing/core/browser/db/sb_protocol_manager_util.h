@@ -20,6 +20,7 @@
 
 #include "base/containers/enum_set.h"
 #include "base/gtest_prod_util.h"
+#include "components/safe_browsing/core/browser/db/safebrowsing.pb.h"
 #include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "url/gurl.h"
 

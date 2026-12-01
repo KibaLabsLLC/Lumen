@@ -17,6 +17,7 @@
 #include "base/functional/bind.h"
 #include "base/task/thread_pool.h"
 #include "base/types/expected.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/os_crypt/common/keychain_password_mac.h"
 #include "components/os_crypt/common/os_crypt_switches.h"
 #include "crypto/apple/fake_keychain_v2.h"

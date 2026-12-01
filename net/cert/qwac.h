@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "net/base/net_export.h"
+#include "third_party/boringssl/src/pki/input.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
 
 namespace net {
 

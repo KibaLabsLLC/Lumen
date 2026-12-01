@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_HOTSPOT_HOTSPOT_ICON_H_
 
 #include "ash/ash_export.h"
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom-forward.h"
 
 namespace gfx {
 struct VectorIcon;

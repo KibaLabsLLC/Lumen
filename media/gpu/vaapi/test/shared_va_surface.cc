@@ -14,6 +14,7 @@
 #include "media/base/video_types.h"
 #include "media/gpu/vaapi/test/macros.h"
 #include "media/gpu/vaapi/test/vaapi_device.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/codec/png_codec.h"
 
 namespace media {

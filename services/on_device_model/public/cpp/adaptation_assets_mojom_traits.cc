@@ -4,6 +4,7 @@
 
 #include "services/on_device_model/public/cpp/adaptation_assets_mojom_traits.h"
 
+#include "services/on_device_model/public/mojom/on_device_model.mojom-shared.h"
 
 namespace mojo {
 

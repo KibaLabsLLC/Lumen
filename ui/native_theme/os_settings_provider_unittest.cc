@@ -9,6 +9,7 @@
 #include "base/containers/flat_map.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/native_theme/native_theme.h"
 
 namespace ui {

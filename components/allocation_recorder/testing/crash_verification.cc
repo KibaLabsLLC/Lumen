@@ -10,6 +10,7 @@
 #include <ostream>
 #include <vector>
 
+#include "base/debug/debugging_buildflags.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/threading/platform_thread.h"
@@ -23,6 +24,7 @@
 #include "third_party/crashpad/crashpad/util/misc/uuid.h"
 
 #if BUILDFLAG(ENABLE_ALLOCATION_STACK_TRACE_RECORDER)
+#include "components/allocation_recorder/crash_handler/memory_operation_report.pb.h"
 #endif
 
 using testing::AssertionFailure;

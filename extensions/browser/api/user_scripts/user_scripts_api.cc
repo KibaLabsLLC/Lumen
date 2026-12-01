@@ -25,6 +25,8 @@
 #include "extensions/browser/user_script_world_configuration_manager.h"
 #include "extensions/common/api/scripts_internal/script_serialization.h"
 #include "extensions/common/extension_features.h"
+#include "extensions/common/mojom/code_injection.mojom-forward.h"
+#include "extensions/common/mojom/execution_world.mojom-shared.h"
 #include "extensions/common/user_script.h"
 #include "extensions/common/utils/content_script_utils.h"
 

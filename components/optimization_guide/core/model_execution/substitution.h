@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "components/optimization_guide/core/model_execution/multimodal_message.h"
+#include "components/optimization_guide/proto/substitution.pb.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 namespace optimization_guide {
 

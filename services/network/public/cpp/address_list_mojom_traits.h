@@ -10,6 +10,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/address_list.h"
+#include "services/network/public/mojom/address_list.mojom-shared.h"
 
 namespace mojo {
 

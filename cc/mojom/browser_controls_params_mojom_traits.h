@@ -6,6 +6,7 @@
 #define CC_MOJOM_BROWSER_CONTROLS_PARAMS_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "cc/mojom/browser_controls_params.mojom-shared.h"
 #include "cc/trees/browser_controls_params.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

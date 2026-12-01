@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/modules/mediacapturefromelement/on_request_canvas_draw_listener.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/timer.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 namespace blink {
 class ExecutionContext;

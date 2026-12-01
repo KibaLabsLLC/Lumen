@@ -30,6 +30,7 @@
 #include "net/base/net_errors.h"
 #include "services/network/network_service.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 #include "services/network/test/mock_url_loader_client.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

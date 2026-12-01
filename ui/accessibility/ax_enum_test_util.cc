@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "base/notreached.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 
 namespace ui {
 

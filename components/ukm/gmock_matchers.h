@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string_view>
 
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace ukm::testing {

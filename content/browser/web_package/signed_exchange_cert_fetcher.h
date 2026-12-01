@@ -20,6 +20,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/isolation_info.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 
 namespace network {
 class SharedURLLoaderFactory;

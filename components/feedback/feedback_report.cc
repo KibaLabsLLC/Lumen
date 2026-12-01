@@ -19,6 +19,7 @@
 #include "components/feedback/features.h"
 #include "components/feedback/feedback_common.h"
 #include "components/feedback/feedback_constants.h"
+#include "components/feedback/proto/extension.pb.h"
 
 namespace feedback {
 

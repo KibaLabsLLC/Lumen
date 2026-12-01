@@ -6,6 +6,8 @@
 #define CONTENT_PUBLIC_BROWSER_BACK_FORWARD_TRANSITION_ANIMATION_MANAGER_H_
 
 #include "content/common/content_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/events/back_gesture_event.h"
 
 namespace ui {

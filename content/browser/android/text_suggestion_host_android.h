@@ -10,6 +10,8 @@
 #include "components/input/timeout_monitor.h"
 #include "content/public/browser/document_user_data.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/input/input_host.mojom.h"
+#include "third_party/blink/public/mojom/input/input_messages.mojom.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 namespace content {

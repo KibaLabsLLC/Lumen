@@ -11,6 +11,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/ip_endpoint.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 
 namespace ash::nearby {
 

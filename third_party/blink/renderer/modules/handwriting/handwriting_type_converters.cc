@@ -4,6 +4,18 @@
 
 #include "third_party/blink/renderer/modules/handwriting/handwriting_type_converters.h"
 
+#include "third_party/blink/public/mojom/handwriting/handwriting.mojom-blink.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_drawing_segment.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_hints.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_hints_query_result.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_input_type.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_model_constraint.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_point.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_prediction.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_recognition_type.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_recognizer_query_result.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_segment.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_handwriting_stroke.h"
 #include "third_party/blink/renderer/modules/handwriting/handwriting_stroke.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 

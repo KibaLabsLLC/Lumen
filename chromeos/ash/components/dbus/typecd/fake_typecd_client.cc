@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "chromeos/ash/components/dbus/typecd/fake_typecd_client.h"
+#include "third_party/cros_system_api/dbus/typecd/dbus-constants.h"
 
 namespace ash {
 

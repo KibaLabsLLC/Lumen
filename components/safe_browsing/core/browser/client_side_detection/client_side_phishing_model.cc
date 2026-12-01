@@ -30,6 +30,7 @@
 #include "build/build_config.h"
 #include "components/optimization_guide/core/delivery/optimization_guide_model_provider.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/client_side_phishing_model_metadata.pb.h"
 #include "components/safe_browsing/core/common/features.h"
 #include "components/safe_browsing/core/common/phishing_classifier/flatbuffer_utils.h"
 #include "components/safe_browsing/core/common/safebrowsing_switches.h"

@@ -12,6 +12,7 @@
 #include "components/search_engines/search_engine_type.h"
 #include "components/search_engines/template_url_data.h"
 #include "components/search_engines/template_url_data_util.h"
+#include "components/strings/grit/components_strings.h"
 
 namespace template_url_starter_pack_data {
 

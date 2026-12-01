@@ -9,6 +9,8 @@
 #include "cc/test/layer_tree_test.h"
 #include "cc/trees/transform_node.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkFont.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
 
 namespace cc {
 namespace {

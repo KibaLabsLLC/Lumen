@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/ime/mojom/text_edit_commands.mojom.h"
 #include "ui/base/ime/text_edit_commands.h"
 
 namespace ui {

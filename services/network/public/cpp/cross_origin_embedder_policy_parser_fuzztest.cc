@@ -10,6 +10,7 @@
 #include "net/http/http_response_headers.h"
 #include "services/network/public/cpp/cross_origin_embedder_policy.h"
 #include "services/network/public/cpp/cross_origin_embedder_policy_parser.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 void CrossOriginEmbedderPolicyParserFuzzerTest(const std::string& value1,
                                                const std::string& value2) {

@@ -14,6 +14,7 @@
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/data_element.h"
 #include "services/network/public/cpp/resource_request_body.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
 
 namespace content {
 

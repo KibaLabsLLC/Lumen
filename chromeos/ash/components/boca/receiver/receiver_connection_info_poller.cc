@@ -15,6 +15,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/boca/boca_request.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 #include "chromeos/ash/components/boca/receiver/get_receiver_connection_info_request.h"
 #include "chromeos/ash/components/boca/retriable_request_sender.h"
 #include "google_apis/common/request_sender.h"

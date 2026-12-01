@@ -11,6 +11,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/values.h"
 #include "components/viz/common/frame_sinks/begin_frame_args.h"
+#include "content/common/input/input_injector.mojom.h"
 #include "ui/events/types/scroll_types.h"
 
 using Button = content::SyntheticPointerActionParams::Button;

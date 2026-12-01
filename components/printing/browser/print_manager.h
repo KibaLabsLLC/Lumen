@@ -9,9 +9,11 @@
 #include <memory>
 
 #include "build/build_config.h"
+#include "components/printing/common/print.mojom.h"
 #include "content/public/browser/render_frame_host_receiver_set.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "printing/buildflags/buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <utility>

@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/metrics/histogram_functions.h"
+#include "components/page_image_service/mojom/page_image_service.mojom.h"
 
 namespace page_image_service {
 

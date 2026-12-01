@@ -8,6 +8,7 @@
 
 #include "base/strings/stringprintf.h"
 #include "base/types/expected.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace web_package {
 

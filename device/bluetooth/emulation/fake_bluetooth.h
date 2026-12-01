@@ -9,6 +9,7 @@
 #include "base/compiler_specific.h"
 #include "device/bluetooth/bluetooth_adapter_factory.h"
 #include "device/bluetooth/emulation/fake_central.h"
+#include "device/bluetooth/public/mojom/emulation/fake_bluetooth.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace bluetooth {

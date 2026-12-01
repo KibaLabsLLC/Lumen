@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_DEVTOOLS_PROTOCOL_DEVICE_ACCESS_HANDLER_H_
 
 #include "content/browser/devtools/devtools_device_request_prompt_info.h"
+#include "content/browser/devtools/protocol/device_access.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
 
 namespace content {

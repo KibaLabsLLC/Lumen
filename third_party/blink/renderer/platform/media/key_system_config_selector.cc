@@ -23,6 +23,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/mime_util.h"
 #include "media/base/video_codec_string_parsers.h"
+#include "media/media_buildflags.h"
 #include "third_party/blink/public/platform/web_content_settings_client.h"
 #include "third_party/blink/public/platform/web_media_key_system_configuration.h"
 #include "third_party/blink/public/platform/web_string.h"

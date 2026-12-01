@@ -11,6 +11,7 @@
 #include <string>
 
 #include "ash/ash_export.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "base/containers/fixed_flat_map.h"
 #include "base/containers/span.h"
 

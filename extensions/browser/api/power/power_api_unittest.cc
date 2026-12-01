@@ -16,6 +16,7 @@
 #include "extensions/browser/unloaded_extension_reason.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_builder.h"
+#include "services/device/public/mojom/wake_lock.mojom-shared.h"
 
 namespace extensions {
 

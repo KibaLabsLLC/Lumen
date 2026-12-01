@@ -6,6 +6,8 @@
 #define CHROMEOS_ASH_COMPONENTS_SYNC_WIFI_NETWORK_TYPE_CONVERSIONS_H_
 
 #include "chromeos/ash/components/sync_wifi/network_identifier.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
 
 namespace ash {
 

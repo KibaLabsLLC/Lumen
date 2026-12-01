@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/test/simple_test_clock.h"
 #include "base/time/time.h"
+#include "components/sync/protocol/user_consent_specifics.pb.h"
 #include "components/sync/test/fake_data_type_controller_delegate.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

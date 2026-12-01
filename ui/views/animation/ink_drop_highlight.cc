@@ -10,6 +10,7 @@
 #include <variant>
 
 #include "base/functional/bind.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer_solid_color.h"
 #include "ui/compositor/layer_textured.h"
 #include "ui/gfx/animation/animation.h"

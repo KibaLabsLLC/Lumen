@@ -12,6 +12,7 @@
 
 #include "ui/accessibility/ax_action_data.h"
 #include "ui/accessibility/ax_tree_id.h"
+#include "ui/accessibility/mojom/ax_action_data.mojom-shared.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
 

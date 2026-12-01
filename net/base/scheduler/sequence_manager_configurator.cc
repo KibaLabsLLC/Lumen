@@ -5,6 +5,7 @@
 #include "net/base/scheduler/sequence_manager_configurator.h"
 
 #include "base/task/sequence_manager/sequence_manager.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "net/base/scheduler/net_task_priority.h"
 
 namespace net {

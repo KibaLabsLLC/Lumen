@@ -12,6 +12,7 @@
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
 #include "media/base/video_encoder_metrics_provider.h"
+#include "media/mojo/mojom/video_encoder_metrics_provider.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

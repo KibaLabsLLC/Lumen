@@ -11,6 +11,9 @@
 #include "net/http/http_response_headers.h"
 #include "services/network/public/cpp/content_decoding_interceptor.h"
 #include "services/network/public/cpp/record_ontransfersizeupdate_utils.h"
+#include "services/network/public/mojom/early_hints.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_error_type.mojom-blink.h"
 #include "third_party/blink/public/web/modules/service_worker/web_service_worker_context_client.h"
 
 namespace blink {

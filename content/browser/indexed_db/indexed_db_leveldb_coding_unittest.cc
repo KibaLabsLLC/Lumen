@@ -19,6 +19,7 @@
 #include "base/test/insecure_random_generator.h"
 #include "components/services/storage/indexed_db/scopes/varint_coding.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 using blink::IndexedDBKey;
 using blink::IndexedDBKeyPath;

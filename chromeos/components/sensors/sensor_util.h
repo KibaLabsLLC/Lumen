@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_COMPONENTS_SENSORS_SENSOR_UTIL_H_
 #define CHROMEOS_COMPONENTS_SENSORS_SENSOR_UTIL_H_
 
+#include "chromeos/components/sensors/mojom/cros_sensor_service.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace chromeos {

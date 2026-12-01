@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/modules/webgl/webgl2_rendering_context_webgpu.h"
 
 #include "base/notimplemented.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_offscreen_rendering_context.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_rendering_context.h"
 
 namespace blink {
 

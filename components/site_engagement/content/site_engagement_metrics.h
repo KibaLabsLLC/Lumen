@@ -6,6 +6,7 @@
 #define COMPONENTS_SITE_ENGAGEMENT_CONTENT_SITE_ENGAGEMENT_METRICS_H_
 
 #include "base/gtest_prod_util.h"
+#include "components/site_engagement/core/mojom/site_engagement_details.mojom.h"
 
 namespace site_engagement {
 

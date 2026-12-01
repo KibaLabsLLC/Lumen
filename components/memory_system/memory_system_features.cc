@@ -4,7 +4,9 @@
 
 #include "components/memory_system/memory_system_features.h"
 
+#include "base/clang_profiling_buildflags.h"
 #include "build/build_config.h"
+#include "build/config/compiler/compiler_buildflags.h"
 #include "partition_alloc/buildflags.h"
 
 namespace memory_system::features {

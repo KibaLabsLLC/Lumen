@@ -6,6 +6,7 @@
 #define COMPONENTS_BROWSING_DATA_CONTENT_SHARED_WORKER_INFO_H_
 
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_info.mojom.h"
 
 namespace browsing_data {
 // Contains information about a Shared Worker.

@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "ash/webui/scanning/mojom/scanning.mojom.h"
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"

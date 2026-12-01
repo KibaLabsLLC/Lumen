@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 

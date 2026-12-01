@@ -4,6 +4,7 @@
 
 #include "ui/base/ime/ash/input_method_ukm.h"
 
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "ui/base/ui_base_features.h"
 
 namespace ash {

@@ -12,6 +12,7 @@
 #include "device/vr/openxr/openxr_graphics_binding.h"
 #include "device/vr/openxr/openxr_platform.h"
 #include "device/vr/windows/d3d11_texture_helper.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

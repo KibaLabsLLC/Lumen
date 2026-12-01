@@ -14,6 +14,8 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/device/public/mojom/pressure_manager.mojom-forward.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
 
 namespace device {
 

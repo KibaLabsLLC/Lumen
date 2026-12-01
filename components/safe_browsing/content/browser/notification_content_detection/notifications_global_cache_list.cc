@@ -7,6 +7,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_tokenizer.h"
+#include "components/grit/components_resources.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace {

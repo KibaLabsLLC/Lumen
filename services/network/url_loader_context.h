@@ -10,6 +10,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/orb/orb_api.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace base {

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "components/subresource_filter/core/common/scoped_rule.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-shared.h"
 
 namespace blink {
 

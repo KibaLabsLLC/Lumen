@@ -19,6 +19,12 @@
 #include "third_party/blink/renderer/platform/webrtc/webrtc_video_frame_adapter.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
+#include "third_party/libyuv/include/libyuv/scale.h"
+#include "third_party/webrtc/api/video/i420_buffer.h"
+#include "third_party/webrtc/common_video/include/video_frame_buffer.h"
+#include "third_party/webrtc/rtc_base/ref_counted_object.h"
 
 namespace {
 

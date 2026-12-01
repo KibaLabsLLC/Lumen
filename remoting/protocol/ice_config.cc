@@ -16,6 +16,7 @@
 #include "base/strings/string_util.h"
 #include "base/values.h"
 #include "net/base/url_util.h"
+#include "remoting/proto/remoting/v1/network_traversal_messages.pb.h"
 
 namespace remoting::protocol {
 

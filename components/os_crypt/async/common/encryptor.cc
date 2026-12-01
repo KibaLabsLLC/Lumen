@@ -17,6 +17,7 @@
 #include "base/notreached.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/buildflag.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "crypto/aead.h"
 #include "crypto/aes_cbc.h"
 #include "crypto/random.h"

@@ -17,6 +17,7 @@
 #include "components/signin/public/base/oauth_consumer.h"
 #include "components/signin/public/base/oauth_consumer_id.h"
 #include "components/signin/public/base/oauth_consumer_registry.h"
+#include "components/signin/public/base/signin_buildflags.h"
 #include "components/signin/public/base/signin_metrics.h"
 
 namespace signin {

@@ -5,6 +5,7 @@
 #include "crypto/secure_util.h"
 
 #include "build/build_config.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

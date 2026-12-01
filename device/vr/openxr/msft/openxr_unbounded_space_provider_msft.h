@@ -7,6 +7,7 @@
 #include "device/vr/openxr/openxr_unbounded_space_provider.h"
 
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 namespace device {
 class OpenXrUnboundedSpaceProviderMsft : public OpenXrUnboundedSpaceProvider {
  public:

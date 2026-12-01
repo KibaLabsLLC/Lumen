@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/components/dbus/pciguard/fake_pciguard_client.h"
 
+#include "third_party/cros_system_api/dbus/pciguard/dbus-constants.h"
 
 namespace ash {
 

@@ -12,6 +12,7 @@
 #include "base/hash/hash.h"
 #include "base/notreached.h"
 #include "base/scoped_observation.h"
+#include "content/common/buildflags.h"
 #include "content/common/memory_coordinator/constants.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/render_process_host_observer.h"

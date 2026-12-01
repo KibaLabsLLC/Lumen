@@ -34,6 +34,8 @@
 #include "net/test/embedded_test_server/http_response.h"
 #include "net/test/embedded_test_server/request_handler_util.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/reporting_service.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace content {

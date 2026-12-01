@@ -15,6 +15,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/stack_allocated.h"
 #include "components/segmentation_platform/internal/database/ukm_types.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 
 // TODO(ssid): This file should be moved to public API of segmentation.
 

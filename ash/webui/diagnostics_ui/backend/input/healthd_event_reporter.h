@@ -5,6 +5,9 @@
 #ifndef ASH_WEBUI_DIAGNOSTICS_UI_BACKEND_INPUT_HEALTHD_EVENT_REPORTER_H_
 #define ASH_WEBUI_DIAGNOSTICS_UI_BACKEND_INPUT_HEALTHD_EVENT_REPORTER_H_
 
+#include "ash/system/diagnostics/mojom/input.mojom.h"
+#include "ash/webui/diagnostics_ui/mojom/input_data_provider.mojom.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd_event_reporters.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace ash::diagnostics {

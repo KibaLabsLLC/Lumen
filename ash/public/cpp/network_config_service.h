@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_CPP_NETWORK_CONFIG_SERVICE_H_
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash {

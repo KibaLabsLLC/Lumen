@@ -7,7 +7,10 @@
 
 #include <string_view>
 
+#include "components/enterprise/buildflags/buildflags.h"
+#include "components/enterprise/common/proto/synced/browser_events.pb.h"
 #include "components/enterprise/connectors/core/common.h"
+#include "components/safe_browsing/core/common/proto/realtimeapi.pb.h"
 #include "components/url_matcher/url_matcher.h"
 #include "url/gurl.h"
 #include "url/scheme_host_port.h"

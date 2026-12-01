@@ -10,6 +10,10 @@
 #include "cc/paint/frame_metadata.h"
 #include "cc/paint/paint_export.h"
 #include "cc/paint/paint_image.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkSize.h"
+#include "third_party/skia/include/core/SkYUVAPixmaps.h"
 #include "ui/gfx/hdr_metadata.h"
 
 namespace cc {

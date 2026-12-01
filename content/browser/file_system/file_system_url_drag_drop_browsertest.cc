@@ -23,6 +23,7 @@
 #include "storage/browser/file_system/isolated_context.h"
 #include "storage/common/file_system/file_system_util.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/filesystem/file_system.mojom.h"
 #include "url/origin.h"
 
 namespace content {

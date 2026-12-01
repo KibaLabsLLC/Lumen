@@ -10,6 +10,8 @@
 #include "base/android/jni_android.h"
 #include "base/android/jni_string.h"
 #include "base/task/sequenced_task_runner.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

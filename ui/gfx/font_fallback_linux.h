@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/files/file_path.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace gfx {
 

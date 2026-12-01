@@ -7,11 +7,14 @@
 
 #include <memory>
 
+#include "ash/webui/grit/ash_mall_cros_app_resources.h"
+#include "ash/webui/grit/ash_mall_cros_app_resources_map.h"
 #include "ash/webui/mall/mall_page_handler.h"
 #include "ash/webui/mall/mall_ui_delegate.h"
 #include "ash/webui/mall/url_constants.h"
 #include "base/strings/strcat.h"
 #include "chromeos/constants/url_constants.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui_controller.h"
 #include "content/public/browser/web_ui_data_source.h"

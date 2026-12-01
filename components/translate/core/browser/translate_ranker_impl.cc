@@ -21,12 +21,16 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "components/translate/core/browser/ranker_model.h"
+#include "components/translate/core/browser/ranker_model.pb.h"
 #include "components/translate/core/browser/ranker_model_loader_impl.h"
 #include "components/translate/core/browser/translate_download_manager.h"
 #include "components/translate/core/browser/translate_metrics_logger.h"
+#include "components/translate/core/browser/translate_ranker_model.pb.h"
 #include "components/translate/core/common/translate_switches.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/metrics_proto/translate_event.pb.h"
 #include "url/gurl.h"
 
 namespace translate {

@@ -7,6 +7,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/document_user_data.h"
+#include "third_party/blink/public/common/runtime_feature_state/runtime_feature_state_read_context.h"
 
 namespace content {
 

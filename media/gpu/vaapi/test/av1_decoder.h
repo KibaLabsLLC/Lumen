@@ -15,6 +15,7 @@
 // For libgav1::ObuSequenceHeader. std::optional demands ObuSequenceHeader to
 // fulfill std::is_trivially_constructible if it is forward-declared. But
 // ObuSequenceHeader doesn't.
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 namespace media {
 namespace vaapi_test {

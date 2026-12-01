@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_MEDIA_AUDIO_MUTING_SESSION_H_
 
 #include "base/unguessable_token.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 
 namespace content {

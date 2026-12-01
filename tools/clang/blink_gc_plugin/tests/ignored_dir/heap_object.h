@@ -5,6 +5,7 @@
 #ifndef TOOLS_CLANG_BLINK_GC_PLUGIN_TESTS_IGNORED_DIR_HEAP_OBJECT_H_
 #define TOOLS_CLANG_BLINK_GC_PLUGIN_TESTS_IGNORED_DIR_HEAP_OBJECT_H_
 
+#include "heap/stubs.h"
 
 namespace blink {
 

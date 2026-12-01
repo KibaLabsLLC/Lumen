@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "gpu/config/device_perf_info.h"
+#include "gpu/ipc/common/device_perf_info.mojom-shared.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 
 namespace mojo {

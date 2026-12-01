@@ -7,6 +7,8 @@
 
 #include <memory>
 
+#include "chromeos/ash/services/quick_pair/public/mojom/fast_pair_data_parser.mojom.h"
+#include "chromeos/ash/services/quick_pair/public/mojom/quick_pair_service.mojom.h"
 #include "chromeos/ash/services/quick_pair/quick_pair_process_manager.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

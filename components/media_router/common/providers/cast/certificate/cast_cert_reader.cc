@@ -8,6 +8,8 @@
 #include "base/logging.h"
 #include "base/path_service.h"
 #include "net/cert/x509_util.h"
+#include "third_party/boringssl/src/pki/common_cert_errors.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace cast_certificate {
 

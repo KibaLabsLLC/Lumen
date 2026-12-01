@@ -4,6 +4,7 @@
 
 #include "ui/views/test/views_drawing_test_utils.h"
 
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/compositor/canvas_painter.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/views/paint_info.h"

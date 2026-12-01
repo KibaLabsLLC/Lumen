@@ -14,6 +14,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/span.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace device {
 

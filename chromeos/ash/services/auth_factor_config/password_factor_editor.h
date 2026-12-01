@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/login/auth/auth_factor_editor.h"
 #include "chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h"
+#include "chromeos/ash/services/auth_factor_config/public/mojom/auth_factor_config.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 
 namespace ash::auth {

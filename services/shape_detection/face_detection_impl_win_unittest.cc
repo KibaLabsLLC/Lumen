@@ -16,6 +16,7 @@
 #include "base/win/scoped_com_initializer.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/shape_detection/face_detection_provider_win.h"
+#include "services/shape_detection/public/mojom/facedetection_provider.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 

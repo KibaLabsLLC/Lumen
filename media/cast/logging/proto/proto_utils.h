@@ -6,6 +6,7 @@
 #define MEDIA_CAST_LOGGING_PROTO_PROTO_UTILS_H_
 
 #include "media/cast/logging/logging_defines.h"
+#include "media/cast/logging/proto/raw_events.pb.h"
 
 // Utility functions for cast logging protos.
 namespace media {

@@ -12,6 +12,8 @@
 #include "base/process/process.h"
 #include "base/task/sequenced_task_runner.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 #include "services/service_manager/service_process_launcher_delegate.h"
 
 namespace mojo {

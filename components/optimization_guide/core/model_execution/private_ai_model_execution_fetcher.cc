@@ -14,7 +14,11 @@
 #include "components/optimization_guide/core/model_execution/private_ai_utils.h"
 #include "components/optimization_guide/core/model_execution/remote_model_execution_common.h"
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
+#include "components/optimization_guide/proto/features/zero_state_suggestions.pb.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
 #include "components/private_ai/client.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/status_code.h"
 
 namespace optimization_guide {

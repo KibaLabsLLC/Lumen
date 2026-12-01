@@ -5,7 +5,10 @@
 #ifndef CONTENT_BROWSER_INDEXED_DB_INSTANCE_BLOB_ENDPOINT_H_
 #define CONTENT_BROWSER_INDEXED_DB_INSTANCE_BLOB_ENDPOINT_H_
 
+#include "components/services/storage/public/mojom/blob_storage_context.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace content::indexed_db {
 

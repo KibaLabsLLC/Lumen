@@ -15,6 +15,8 @@
 #include "base/rand_util.h"
 #include "base/strings/string_number_conversions.h"
 #include "chromeos/ash/experiences/arc/arc_features.h"
+#include "chromeos/ash/experiences/arc/mojom/arc_bridge.mojom.h"
+#include "chromeos/ash/experiences/arc/mojom/power.mojom.h"
 
 namespace arc {
 

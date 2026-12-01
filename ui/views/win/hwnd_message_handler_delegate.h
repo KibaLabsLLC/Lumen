@@ -6,6 +6,7 @@
 #define UI_VIEWS_WIN_HWND_MESSAGE_HANDLER_DELEGATE_H_
 
 #include "base/win/windows_types.h"
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 #include "ui/gfx/native_ui_types.h"
 #include "ui/views/views_export.h"
 

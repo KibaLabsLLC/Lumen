@@ -9,6 +9,7 @@
 #include "base/types/expected.h"
 #include "base/types/id_type.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
+#include "mojo/public/mojom/base/error.mojom-forward.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/vector2d.h"

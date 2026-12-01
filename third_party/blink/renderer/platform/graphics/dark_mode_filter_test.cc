@@ -9,6 +9,7 @@
 #include "cc/paint/paint_flags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/platform/graphics/dark_mode_settings.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 namespace {

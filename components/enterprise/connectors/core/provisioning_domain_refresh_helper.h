@@ -11,6 +11,8 @@
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/timer/timer.h"
+#include "components/enterprise/buildflags/buildflags.h"
+#include "components/enterprise/connectors/connectors_internals.mojom.h"
 
 #if BUILDFLAG(ENTERPRISE_PROXY)
 #include "components/enterprise/net/core/enterprise_proxy_service.h"

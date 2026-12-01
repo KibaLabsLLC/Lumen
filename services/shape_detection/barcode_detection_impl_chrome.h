@@ -6,6 +6,9 @@
 #define SERVICES_SHAPE_DETECTION_BARCODE_DETECTION_IMPL_CHROME_H_
 
 #include "services/shape_detection/chrome_shape_detection_api.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace shape_detection {
 

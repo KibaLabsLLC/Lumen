@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 
 namespace ash {
 

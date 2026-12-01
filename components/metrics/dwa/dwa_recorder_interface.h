@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/metrics/dwa/dwa_recorder.h"
+#include "components/metrics/dwa/mojom/dwa_interface.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace metrics::dwa {

@@ -16,6 +16,7 @@
 #include "media/base/audio_bus_pool.h"
 #include "media/base/audio_capturer_source.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace capture_mode {

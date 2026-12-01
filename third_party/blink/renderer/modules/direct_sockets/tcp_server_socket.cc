@@ -8,6 +8,8 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/notreached.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_tcp_server_socket_open_info.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_tcp_server_socket_options.h"
 #include "third_party/blink/renderer/core/streams/readable_stream.h"
 #include "third_party/blink/renderer/modules/direct_sockets/tcp_server_readable_stream_wrapper.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"

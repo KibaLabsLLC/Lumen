@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "services/device/public/cpp/geolocation/buildflags.h"
 #include "services/device/public/cpp/geolocation/location_system_permission_status.h"
 
 #if BUILDFLAG(OS_LEVEL_GEOLOCATION_PERMISSION_SUPPORTED)
@@ -20,6 +21,7 @@
 #endif  // BUILDFLAG(OS_LEVEL_GEOLOCATION_PERMISSION_SUPPORTED)
 
 #if BUILDFLAG(IS_APPLE)
+#include "services/device/public/mojom/geoposition.mojom.h"
 #endif  // BUILDFLAG(IS_APPLE)
 
 namespace device {

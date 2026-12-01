@@ -5,6 +5,7 @@
 #include <algorithm>
 #include "skia/ext/convolver.h"
 #include "skia/ext/convolver_mips_dspr2.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace skia {
 // Convolves horizontally along a single row. The row data is given in

@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/css/resolver/cascade_map.h"
 #include <gtest/gtest.h>
 #include "third_party/blink/renderer/core/css/css_property_name.h"
+#include "third_party/blink/renderer/core/css/css_property_names.h"
 #include "third_party/blink/renderer/core/css/properties/css_property.h"
 #include "third_party/blink/renderer/core/css/resolver/cascade_priority.h"
 

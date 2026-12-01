@@ -8,6 +8,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "media/webrtc/ml_model_handle.h"
 #include "services/audio/ml_model_manager.h"
+#include "services/audio/public/mojom/ml_model_manager.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace audio {

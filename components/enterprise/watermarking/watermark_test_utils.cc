@@ -8,8 +8,16 @@
 
 #include "base/containers/span.h"
 #include "base/memory/shared_memory_mapping.h"
+#include "components/enterprise/watermarking/mojom/watermark.mojom.h"
 #include "components/enterprise/watermarking/watermark.h"
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPictureRecorder.h"
+#include "third_party/skia/include/core/SkSerialProcs.h"
+#include "third_party/skia/include/core/SkStream.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
 
 namespace enterprise_watermark {
 

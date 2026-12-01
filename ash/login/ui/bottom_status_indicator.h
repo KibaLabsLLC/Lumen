@@ -6,6 +6,7 @@
 #define ASH_LOGIN_UI_BOTTOM_STATUS_INDICATOR_H_
 
 #include "base/memory/weak_ptr.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/view.h"

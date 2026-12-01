@@ -10,10 +10,12 @@
 
 #include "base/apple/foundation_util.h"
 #include "base/containers/to_vector.h"
+#include "build/blink_buildflags.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/resize_image_dimensions.h"
 
 #if BUILDFLAG(USE_BLINK)
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 #endif  // BUILDFLAG(USE_BLINK)
 

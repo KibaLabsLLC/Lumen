@@ -6,6 +6,7 @@
 #define REMOTING_HOST_CHROMEOS_MOUSE_CURSOR_MONITOR_AURA_H_
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 #include "ui/base/cursor/cursor.h"
 #include "ui/gfx/geometry/point.h"
 

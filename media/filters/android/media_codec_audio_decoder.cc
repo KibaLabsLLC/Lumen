@@ -25,6 +25,7 @@
 #include "media/base/timestamp_constants.h"
 #include "media/formats/ac3/ac3_util.h"
 #include "media/formats/dts/dts_util.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

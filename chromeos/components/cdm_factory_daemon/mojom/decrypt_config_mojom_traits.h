@@ -16,6 +16,7 @@
 
 // This needs to be included last so it can pick up the media::Decryptor::Status
 // declaration. It's not possible to forward declare an inner class.
+#include "chromeos/components/cdm_factory_daemon/mojom/content_decryption_module.mojom.h"
 
 namespace mojo {
 

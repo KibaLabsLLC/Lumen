@@ -15,8 +15,10 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/network_change_notifier.h"
+#include "services/network/public/mojom/network_change_manager.mojom.h"
 
 #if BUILDFLAG(IS_LINUX)
+#include "services/network/public/mojom/network_interface_change_listener.mojom.h"
 #endif
 
 namespace network {

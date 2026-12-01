@@ -18,6 +18,7 @@
 #include "components/consent_auditor/consent_auditor.h"
 #include "components/google/core/common/google_util.h"
 #include "components/signin/public/base/consent_level.h"
+#include "components/sync/protocol/user_consent_types.pb.h"
 #include "components/wallet/core/common/wallet_features.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "url/gurl.h"

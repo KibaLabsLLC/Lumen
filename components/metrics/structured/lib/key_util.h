@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/values.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 
 namespace metrics::structured {
 

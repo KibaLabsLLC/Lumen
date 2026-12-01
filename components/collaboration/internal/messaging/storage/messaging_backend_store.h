@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/time/time.h"
 #include "base/uuid.h"
+#include "components/collaboration/internal/messaging/storage/protocol/message.pb.h"
 #include "components/data_sharing/public/group_data.h"
 
 namespace collaboration::messaging {

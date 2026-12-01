@@ -8,6 +8,7 @@
 
 #include "base/functional/bind.h"
 #include "chromeos/ash/components/phonehub/icon_decoder.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"

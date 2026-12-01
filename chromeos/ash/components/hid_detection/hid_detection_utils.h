@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_HID_DETECTION_HID_DETECTION_UTILS_H_
 #define CHROMEOS_ASH_COMPONENTS_HID_DETECTION_HID_DETECTION_UTILS_H_
 
+#include "services/device/public/mojom/input_service.mojom.h"
 
 namespace ash::hid_detection {
 

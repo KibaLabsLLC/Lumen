@@ -28,6 +28,7 @@
 #include "ui/accelerated_widget_mac/window_resize_helper_mac.h"
 #import "ui/base/cocoa/animation_utils.h"
 #import "ui/base/cocoa/cursor_utils.h"
+#include "ui/base/mojom/attributed_string.mojom.h"
 #include "ui/display/screen.h"
 #include "ui/events/blink/did_overscroll_params.h"
 #include "ui/events/keycodes/dom/dom_code.h"

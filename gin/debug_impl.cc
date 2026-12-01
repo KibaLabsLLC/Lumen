@@ -7,6 +7,7 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "v8/include/v8-initialization.h"
 #endif
 
 namespace gin {

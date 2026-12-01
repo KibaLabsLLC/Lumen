@@ -15,6 +15,9 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/structured_headers.h"
 #include "services/network/public/cpp/connection_allowlist.h"
+#include "services/network/public/mojom/connection_allowlist.mojom-shared.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
+#include "services/network/public/mojom/origin_or_wildcard_header_value.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

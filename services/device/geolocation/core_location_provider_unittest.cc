@@ -14,6 +14,7 @@
 #include "services/device/public/cpp/geolocation/system_geolocation_source.h"
 #include "services/device/public/cpp/test/fake_geolocation_system_permission_manager.h"
 #include "services/device/public/cpp/test/fake_system_geolocation_source.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace device {

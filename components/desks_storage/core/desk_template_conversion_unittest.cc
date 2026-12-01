@@ -29,6 +29,7 @@
 #include "components/tab_groups/tab_group_info.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace desks_storage {
 

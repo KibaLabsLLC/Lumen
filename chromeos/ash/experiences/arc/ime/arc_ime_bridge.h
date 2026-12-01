@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/functional/callback.h"
+#include "chromeos/ash/experiences/arc/mojom/ime.mojom-forward.h"
 #include "ui/base/ime/text_input_type.h"
 #include "ui/events/event.h"
 

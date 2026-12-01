@@ -10,6 +10,8 @@
 #include "base/functional/callback.h"
 #include "components/metrics/metrics_provider.h"
 #include "components/tracing/tracing_export.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
+#include "third_party/metrics_proto/trace_log.pb.h"
 
 namespace tracing {
 

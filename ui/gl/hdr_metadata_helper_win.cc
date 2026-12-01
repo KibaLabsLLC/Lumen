@@ -5,6 +5,7 @@
 #include "ui/gl/hdr_metadata_helper_win.h"
 
 #include "base/compiler_specific.h"
+#include "third_party/skia/include/private/SkHdrMetadata.h"
 
 namespace {
 

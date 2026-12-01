@@ -5,8 +5,11 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "components/viz/common/buildflags.h"
 #include "components/viz/common/display/renderer_settings.h"
+#include "services/viz/privileged/mojom/compositing/renderer_settings.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "ui/gfx/mojom/color_space_mojom_traits.h"
 
 namespace viz {

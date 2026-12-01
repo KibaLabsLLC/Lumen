@@ -37,6 +37,9 @@
 #include "services/metrics/public/cpp/delegating_ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_recorder_client_interface_registry.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/metrics_proto/ukm/report.pb.h"
+#include "third_party/metrics_proto/ukm/web_features.pb.h"
+#include "third_party/metrics_proto/user_demographics.pb.h"
 
 namespace ukm {
 

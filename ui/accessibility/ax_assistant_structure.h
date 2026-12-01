@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "base/strings/string_split.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/range/range.h"
 

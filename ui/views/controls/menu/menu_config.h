@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/font_list.h"
 #include "ui/views/layout/layout_provider.h"

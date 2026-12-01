@@ -14,6 +14,7 @@
 #include "components/permissions/permission_request_data.h"
 #include "content/public/browser/browser_context.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/geolocation_control.mojom.h"
 
 class PrefService;
 

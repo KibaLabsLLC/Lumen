@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/command_line.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 
 namespace supervised_user {

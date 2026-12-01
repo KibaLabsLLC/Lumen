@@ -6,6 +6,7 @@
 #define COMPONENTS_CONTEXTUAL_TASKS_INTERNAL_CONVERSIONS_H_
 
 #include "components/contextual_tasks/public/contextual_task.h"
+#include "components/sync/protocol/ai_thread_specifics.pb.h"
 
 namespace contextual_tasks {
 

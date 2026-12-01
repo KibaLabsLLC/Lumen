@@ -26,6 +26,7 @@
 #include "base/compiler_specific.h"
 #include "base/memory/raw_ptr.h"
 #include "base/notreached.h"
+#include "third_party/minigbm/src/gbm.h"
 
 #define PAGE_SIZE 4096
 #define ALIGN(x, y) (((x + y - 1) / y) * y)

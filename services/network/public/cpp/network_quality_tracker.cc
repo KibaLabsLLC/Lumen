@@ -11,6 +11,7 @@
 #include "base/functional/bind.h"
 #include "base/observer_list.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 
 namespace network {
 

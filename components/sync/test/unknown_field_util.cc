@@ -4,6 +4,7 @@
 
 #include "components/sync/test/unknown_field_util.h"
 
+#include "components/sync/test/unknown_fields.pb.h"
 #include "third_party/protobuf/src/google/protobuf/io/coded_stream.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl_lite.h"
 #include "third_party/protobuf/src/google/protobuf/wire_format_lite.h"

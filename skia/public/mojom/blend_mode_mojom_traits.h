@@ -7,6 +7,8 @@
 
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
+#include "skia/public/mojom/blend_mode.mojom-shared.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 
 namespace mojo {
 

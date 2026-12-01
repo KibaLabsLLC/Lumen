@@ -13,6 +13,7 @@
 #include "ash/public/cpp/message_center/arc_notification_manager_base.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/notification_center/arc_notification_manager_delegate_impl.h"
 #include "ash/system/notification_center/ash_message_center_lock_screen_controller.h"
 #include "ash/system/notification_center/ash_notification_drag_controller.h"

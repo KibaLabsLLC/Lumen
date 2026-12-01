@@ -10,6 +10,8 @@
 
 #include "base/component_export.h"
 #include "base/i18n/rtl.h"
+#include "third_party/icu/source/common/unicode/ubidi.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 #include "ui/gfx/ubidi_deleter.h"
 
 namespace ui {

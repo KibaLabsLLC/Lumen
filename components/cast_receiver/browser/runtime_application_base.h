@@ -20,6 +20,7 @@
 #include "components/cast_receiver/browser/public/content_window_controls.h"
 #include "components/cast_receiver/browser/public/embedder_application.h"
 #include "components/cast_receiver/browser/public/runtime_application.h"
+#include "components/url_rewrite/mojom/url_request_rewrite.mojom.h"
 #include "net/base/net_errors.h"
 
 namespace content {

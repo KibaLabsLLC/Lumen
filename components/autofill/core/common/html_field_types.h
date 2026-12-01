@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 
 namespace autofill {
 

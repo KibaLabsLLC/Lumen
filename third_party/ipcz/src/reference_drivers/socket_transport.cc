@@ -27,6 +27,7 @@
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 #include "util/ref_counted.h"
+#include "util/safe_math.h"
 
 namespace ipcz::reference_drivers {
 

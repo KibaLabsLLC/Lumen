@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/mediastream/crop_target.h"
 
+#include "third_party/blink/public/mojom/mediastream/media_devices.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/modules/mediastream/media_devices.h"
 #include "third_party/blink/renderer/modules/mediastream/sub_capture_target.h"

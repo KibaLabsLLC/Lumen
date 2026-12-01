@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/webui/os_feedback_ui/mojom/os_feedback_ui.mojom.h"
 
 class GURL;
 

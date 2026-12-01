@@ -14,6 +14,8 @@
 #include "media/base/demuxer_stream.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "mojo/public/cpp/system/simple_watcher.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver_session.h"
 
 namespace cast_streaming {
 

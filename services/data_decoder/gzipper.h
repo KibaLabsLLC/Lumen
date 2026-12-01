@@ -5,6 +5,7 @@
 #ifndef SERVICES_DATA_DECODER_GZIPPER_H_
 #define SERVICES_DATA_DECODER_GZIPPER_H_
 
+#include "services/data_decoder/public/mojom/gzipper.mojom.h"
 
 namespace data_decoder {
 

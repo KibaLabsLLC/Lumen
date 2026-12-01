@@ -6,6 +6,7 @@
 
 #include "base/test/bind.h"
 #include "components/browser_apis/tab_strip/events/event.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace tabs_api::events {

@@ -11,6 +11,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "extensions/browser/api/declarative/rules_registry.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/events.h"
 
 namespace extensions {
 

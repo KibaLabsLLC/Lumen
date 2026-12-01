@@ -32,6 +32,8 @@
 #include "net/cert/x509_util.h"
 #include "net/cert/x509_util_win.h"
 #include "net/third_party/mozilla_win/cert/win_util.h"
+#include "third_party/boringssl/src/pki/cert_errors.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
 
 namespace net {
 

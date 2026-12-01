@@ -6,6 +6,7 @@
 
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "extensions/common/api/types.h"
 
 namespace extensions {
 namespace pref_names {

@@ -17,6 +17,7 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "content/browser/bluetooth/bluetooth_adapter_factory_wrapper.h"
+#include "content/browser/devtools/protocol/bluetooth_emulation.h"
 #include "device/bluetooth/emulation/fake_central.h"
 
 using device::BluetoothAdapterFactory;

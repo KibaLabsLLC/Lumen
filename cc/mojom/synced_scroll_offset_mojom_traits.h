@@ -6,6 +6,7 @@
 #define CC_MOJOM_SYNCED_SCROLL_OFFSET_MOJOM_TRAITS_H_
 
 #include "base/memory/scoped_refptr.h"
+#include "cc/mojom/synced_scroll_offset.mojom-shared.h"
 #include "cc/trees/property_tree.h"
 
 namespace mojo {

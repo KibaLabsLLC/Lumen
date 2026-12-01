@@ -24,6 +24,8 @@
 #include "components/sync/engine/sync_protocol_error.h"
 #include "components/sync/engine/syncer.h"
 #include "components/sync/engine/traffic_logger.h"
+#include "components/sync/protocol/data_type_progress_marker.pb.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "google_apis/google_api_keys.h"
 #include "net/http/http_status_code.h"
 

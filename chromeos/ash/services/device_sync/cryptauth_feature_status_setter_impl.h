@@ -19,6 +19,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_feature_status_setter.h"
 #include "chromeos/ash/services/device_sync/feature_status_change.h"
 #include "chromeos/ash/services/device_sync/network_request_error.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_devicesync.pb.h"
 
 namespace ash {
 

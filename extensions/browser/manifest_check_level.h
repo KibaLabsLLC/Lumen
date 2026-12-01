@@ -5,6 +5,7 @@
 #ifndef EXTENSIONS_BROWSER_MANIFEST_CHECK_LEVEL_H_
 #define EXTENSIONS_BROWSER_MANIFEST_CHECK_LEVEL_H_
 
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

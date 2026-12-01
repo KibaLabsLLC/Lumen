@@ -12,6 +12,7 @@
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_features.h"
 #include "extensions/common/features/feature.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "url/gurl.h"
 
 namespace extensions::mime_handler_availability {

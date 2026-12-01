@@ -13,6 +13,8 @@
 
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/observer_list.h"
+#include "extensions/common/mojom/host_id.mojom-forward.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
 #include "extensions/common/user_script.h"
 #include "third_party/blink/public/platform/web_string.h"
 #include "third_party/blink/public/web/extension_script_streamer.h"

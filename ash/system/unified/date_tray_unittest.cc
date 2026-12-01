@@ -22,6 +22,7 @@
 #include "ash/shelf/shelf.h"
 #include "ash/shelf/shelf_focus_cycler.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/combobox.h"
 #include "ash/system/model/clock_model.h"
 #include "ash/system/status_area_widget.h"

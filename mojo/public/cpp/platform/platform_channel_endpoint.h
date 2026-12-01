@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/process/launch.h"
 #include "build/build_config.h"
+#include "mojo/buildflags.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 
 #if BUILDFLAG(IS_MAC)

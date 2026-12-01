@@ -16,6 +16,7 @@
 #include "components/payments/content/payment_request_converter.h"
 #include "components/payments/core/payment_method_data.h"
 #include "content/public/browser/browser_thread.h"
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

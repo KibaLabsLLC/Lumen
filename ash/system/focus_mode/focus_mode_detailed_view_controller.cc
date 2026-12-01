@@ -4,6 +4,7 @@
 
 #include "ash/system/focus_mode/focus_mode_detailed_view_controller.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/focus_mode/focus_mode_controller.h"
 #include "ash/system/focus_mode/focus_mode_detailed_view.h"
 #include "ash/system/tray/detailed_view_delegate.h"

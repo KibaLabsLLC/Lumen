@@ -6,6 +6,7 @@
 #include "base/json/json_writer.h"
 #include "base/rand_util.h"
 #include "base/test/fuzztest_support.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "third_party/inspector_protocol/crdtp/json.h"
 
 namespace content {

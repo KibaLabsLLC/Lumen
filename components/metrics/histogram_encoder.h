@@ -12,6 +12,7 @@
 
 #include "base/feature.h"
 #include "base/functional/function_ref.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 namespace base {
 class HistogramSamples;

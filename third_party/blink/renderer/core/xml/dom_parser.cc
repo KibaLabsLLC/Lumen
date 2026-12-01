@@ -19,6 +19,8 @@
 
 #include "third_party/blink/renderer/core/xml/dom_parser.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_supported_type.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_string_trustedhtml.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/document_init.h"
 #include "third_party/blink/renderer/core/frame/deprecation/deprecation.h"

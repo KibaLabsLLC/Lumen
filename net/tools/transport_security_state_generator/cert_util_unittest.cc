@@ -10,6 +10,7 @@
 #include "net/tools/transport_security_state_generator/spki_hash.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/x509v3.h"
 
 namespace net::transport_security_state {
 

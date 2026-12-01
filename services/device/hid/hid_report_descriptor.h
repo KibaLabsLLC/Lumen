@@ -13,6 +13,7 @@
 
 #include "base/containers/span.h"
 #include "services/device/hid/hid_collection.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

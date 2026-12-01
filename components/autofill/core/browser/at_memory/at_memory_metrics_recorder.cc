@@ -19,6 +19,7 @@
 #include "components/autofill/core/common/aliases.h"
 #include "components/optimization_guide/core/model_quality/model_quality_log_entry.h"
 #include "components/optimization_guide/core/model_quality/model_quality_logs_uploader_service.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace autofill {
 

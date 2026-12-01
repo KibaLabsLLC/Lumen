@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "printing/buildflags/buildflags.h"
 #include "printing/printing_context_linux.h"
 
 namespace printing {

@@ -15,6 +15,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/sequence_checker.h"
 #include "components/services/storage/indexed_db/scopes/leveldb_scopes_coding.h"
+#include "third_party/leveldatabase/src/include/leveldb/comparator.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
 
 namespace content::indexed_db {
 namespace {

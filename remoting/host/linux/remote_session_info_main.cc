@@ -27,6 +27,7 @@
 #include "remoting/host/base/host_exit_codes.h"
 #include "remoting/host/base/switches.h"
 #include "remoting/host/ipc_constants.h"
+#include "remoting/host/mojom/login_session.mojom.h"
 #include "remoting/host/security_key/security_key_auth_handler_posix.h"
 
 namespace remoting {

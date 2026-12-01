@@ -12,6 +12,7 @@
 #include "net/base/isolation_info.h"
 #include "net/base/network_isolation_partition.h"
 #include "net/cookies/site_for_cookies.h"
+#include "services/network/public/mojom/isolation_info.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 #include "url/origin.h"

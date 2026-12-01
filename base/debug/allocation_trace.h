@@ -14,6 +14,7 @@
 #include "base/allocator/dispatcher/notification_data.h"
 #include "base/base_export.h"
 #include "base/compiler_specific.h"
+#include "base/debug/debugging_buildflags.h"
 #include "base/debug/stack_trace.h"
 #include "base/memory/raw_ptr_exclusion.h"
 #include "build/build_config.h"

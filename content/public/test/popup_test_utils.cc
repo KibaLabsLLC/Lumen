@@ -22,6 +22,7 @@
 
 #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/choosers/popup_menu.mojom.h"
 #endif
 
 namespace content {

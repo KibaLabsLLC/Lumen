@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "base/location.h"
 #include "base/task/single_thread_task_runner.h"
+#include "remoting/proto/action.pb.h"
 
 namespace remoting {
 

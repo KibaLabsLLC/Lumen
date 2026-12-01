@@ -10,6 +10,7 @@
 #include "ash/style/color_util.h"
 #include "ash/wallpaper/views/wallpaper_view.h"
 #include "ui/aura/window.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/layer_animation_observer.h"
 #include "ui/compositor/layer_solid_color.h"
 #include "ui/compositor/layer_tree_owner.h"

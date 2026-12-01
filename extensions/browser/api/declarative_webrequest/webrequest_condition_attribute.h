@@ -12,6 +12,7 @@
 
 #include "base/memory/ref_counted.h"
 #include "extensions/browser/api/declarative_webrequest/request_stage.h"
+#include "extensions/common/api/events.h"
 
 namespace base {
 class Value;

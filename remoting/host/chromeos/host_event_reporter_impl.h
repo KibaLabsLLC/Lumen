@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "remoting/host/host_event_reporter.h"
 #include "remoting/host/host_status_monitor.h"
 #include "remoting/host/host_status_observer.h"

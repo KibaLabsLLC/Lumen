@@ -12,6 +12,7 @@
 #include "base/functional/bind.h"
 #include "base/memory/raw_ptr.h"
 #include "components/web_distiller/core/article_entry.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace web_distiller {

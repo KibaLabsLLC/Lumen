@@ -13,6 +13,7 @@
 #include "base/task/thread_pool.h"
 #include "base/test/bind.h"
 #include "components/services/filesystem/directory_impl.h"
+#include "components/services/filesystem/public/mojom/directory.mojom.h"
 #include "components/services/filesystem/shared_temp_dir.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 

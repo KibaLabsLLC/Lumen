@@ -8,6 +8,7 @@
 
 #include "base/logging.h"
 #include "base/time/time.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "remoting/protocol/transport.h"
 
 namespace remoting {

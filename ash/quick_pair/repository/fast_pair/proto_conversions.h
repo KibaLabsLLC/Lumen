@@ -4,6 +4,7 @@
 
 #include <optional>
 
+#include "ash/quick_pair/proto/fastpair.pb.h"
 
 #ifndef ASH_QUICK_PAIR_REPOSITORY_FAST_PAIR_PROTO_CONVERSIONS_H_
 #define ASH_QUICK_PAIR_REPOSITORY_FAST_PAIR_PROTO_CONVERSIONS_H_

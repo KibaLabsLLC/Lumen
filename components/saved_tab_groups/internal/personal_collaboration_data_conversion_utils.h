@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "base/uuid.h"
 #include "components/sync/base/collaboration_id.h"
+#include "components/sync/protocol/shared_tab_group_account_data_specifics.pb.h"
 
 namespace tab_groups {
 class SavedTabGroup;

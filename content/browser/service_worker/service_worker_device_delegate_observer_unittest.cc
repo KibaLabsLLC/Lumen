@@ -9,6 +9,7 @@
 #include "base/files/scoped_temp_dir.h"
 #include "base/strings/stringprintf.h"
 #include "base/test/test_future.h"
+#include "components/services/storage/public/mojom/service_worker_database.mojom-shared.h"
 #include "content/browser/service_worker/embedded_worker_test_helper.h"
 #include "content/browser/service_worker/service_worker_device_delegate_observer.h"
 #include "testing/gmock/include/gmock/gmock.h"

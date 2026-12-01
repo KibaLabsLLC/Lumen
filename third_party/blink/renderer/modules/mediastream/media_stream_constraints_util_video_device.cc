@@ -12,6 +12,7 @@
 #include "base/strings/stringprintf.h"
 #include "media/base/limits.h"
 #include "media/base/video_types.h"
+#include "media/mojo/mojom/display_media_information.mojom-blink.h"
 #include "media/webrtc/webrtc_features.h"
 #include "third_party/blink/public/platform/modules/webrtc/webrtc_logging.h"
 #include "third_party/blink/public/platform/web_string.h"

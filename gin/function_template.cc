@@ -6,6 +6,7 @@
 
 #include "base/strings/strcat.h"
 #include "gin/converter.h"
+#include "v8/include/v8-primitive.h"
 
 namespace gin::internal {
 

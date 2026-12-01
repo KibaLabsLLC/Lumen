@@ -22,6 +22,7 @@
 #include "media/capture/video/chromeos/camera_sw_privacy_switch_state_observer.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "net/base/url_util.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 #include "ui/aura/window.h"
 #include "ui/display/screen.h"
 #include "ui/display/tablet_state.h"

@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "components/autofill/core/browser/field_types.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/address_field.h"
 
 namespace i18n::addressinput {
 struct AddressData;

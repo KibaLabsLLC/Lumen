@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 
+#include "RawPtrHelpers.h"
+#include "Util.h"
 #include "project.h"
 
 class PartitionAllocProject : public Project {

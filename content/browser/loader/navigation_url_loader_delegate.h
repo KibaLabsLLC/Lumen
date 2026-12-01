@@ -9,6 +9,10 @@
 #include <optional>
 
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/early_hints.mojom-forward.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "third_party/blink/public/common/navigation/navigation_policy.h"
 #include "url/origin.h"
 

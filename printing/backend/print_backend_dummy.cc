@@ -8,6 +8,7 @@
 
 #include "printing/backend/print_backend.h"
 
+#include "printing/mojom/print.mojom.h"
 
 namespace printing {
 

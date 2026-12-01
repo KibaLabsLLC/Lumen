@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 
 namespace url {
 class Origin;

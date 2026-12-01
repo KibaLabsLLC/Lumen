@@ -10,6 +10,7 @@
 #include "base/task/single_thread_task_executor.h"
 #include "base/threading/simple_thread.h"
 #include "chromeos/ash/services/orca/public/cpp/orca_entry.h"
+#include "chromeos/ash/services/orca/public/mojom/orca_service.mojom.h"
 #include "mojo/public/c/system/thunks.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"

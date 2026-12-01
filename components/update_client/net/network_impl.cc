@@ -17,6 +17,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/task/sequenced_task_runner.h"
+#include "build/branding_buildflags.h"
 #include "components/update_client/net/network_chromium.h"
 #include "net/base/load_flags.h"
 #include "net/base/net_errors.h"
@@ -26,6 +27,7 @@
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(CHROME_FOR_TESTING)

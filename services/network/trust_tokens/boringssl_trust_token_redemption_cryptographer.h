@@ -9,7 +9,9 @@
 #include <optional>
 #include <string_view>
 
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
 #include "services/network/trust_tokens/trust_token_request_redemption_helper.h"
+#include "third_party/boringssl/src/include/openssl/trust_token.h"
 
 namespace network {
 

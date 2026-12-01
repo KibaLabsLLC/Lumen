@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_rule.h"
+#include "third_party/perfetto/include/perfetto/tracing/data_source.h"
 
 namespace tracing {
 

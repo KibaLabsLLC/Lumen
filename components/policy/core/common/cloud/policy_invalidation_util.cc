@@ -5,6 +5,7 @@
 #include "components/policy/core/common/cloud/policy_invalidation_util.h"
 
 #include "components/invalidation/invalidation_listener.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "ash/webui/boca_ui/url_constants.h"
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"

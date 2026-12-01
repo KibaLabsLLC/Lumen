@@ -4,6 +4,7 @@
 
 #include "gpu/command_buffer/service/graphite_image_provider.h"
 #include "base/metrics/histogram_macros.h"
+#include "third_party/skia/include/gpu/graphite/Image.h"
 
 namespace gpu {
 

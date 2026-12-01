@@ -13,6 +13,7 @@
 
 #include "base/compiler_specific.h"
 #include "base/numerics/safe_conversions.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/base/ime/input_method.h"
 #include "ui/base/metadata/metadata_impl_macros.h"

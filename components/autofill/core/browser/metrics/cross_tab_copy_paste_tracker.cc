@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "components/autofill/core/common/autofill_features.h"
 #include "components/sessions/core/session_id.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "ui/base/clipboard/clipboard.h"
 

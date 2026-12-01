@@ -12,6 +12,7 @@
 #include "base/power_monitor/power_monitor_source.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/device/public/mojom/power_monitor.mojom.h"
 
 namespace base {
 class SequencedTaskRunner;

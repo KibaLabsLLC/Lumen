@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/optimization_guide/core/model_execution/android/android_manifest.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
 
 namespace optimization_guide {
 

@@ -5,6 +5,8 @@
 #include "ash/hud_display/solid_source_background.h"
 
 #include "cc/paint/paint_flags.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "ui/gfx/canvas.h"
 #include "ui/views/view.h"
 

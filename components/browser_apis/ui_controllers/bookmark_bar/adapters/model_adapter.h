@@ -9,6 +9,7 @@
 
 #include <vector>
 
+#include "components/browser_apis/bookmarks/bookmarks_api.mojom-forward.h"
 
 namespace bookmarks {
 class BookmarkNode;

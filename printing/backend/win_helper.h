@@ -19,6 +19,7 @@
 #include "base/logging.h"
 #include "base/memory/free_deleter.h"
 #include "base/win/scoped_handle.h"
+#include "printing/mojom/print.mojom.h"
 
 // These are helper functions for dealing with Windows Printing.
 namespace printing {

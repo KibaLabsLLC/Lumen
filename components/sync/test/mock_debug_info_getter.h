@@ -7,6 +7,7 @@
 
 #include "base/compiler_specific.h"
 #include "components/sync/engine/cycle/debug_info_getter.h"
+#include "components/sync/protocol/client_debug_info.pb.h"
 
 namespace syncer {
 

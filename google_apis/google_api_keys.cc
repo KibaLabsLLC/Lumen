@@ -11,11 +11,15 @@
 #include "base/functional/callback_helpers.h"
 #include "base/no_destructor.h"
 #include "base/version_info/channel.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "google_apis/api_key_cache.h"
+#include "google_apis/buildflags.h"
 #include "google_apis/default_api_keys.h"
 
 #if defined(USE_OFFICIAL_GOOGLE_API_KEYS)
+#include "google_apis/internal/google_chrome_api_keys.h"
+#include "google_apis/internal/metrics_signing_key.h"
 #endif
 
 namespace google_apis {

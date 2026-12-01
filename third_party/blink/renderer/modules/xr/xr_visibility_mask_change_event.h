@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_XR_XR_VISIBILITY_MASK_CHANGE_EVENT_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_XR_XR_VISIBILITY_MASK_CHANGE_EVENT_H_
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_visibility_mask_change_event_init.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
 #include "third_party/blink/renderer/modules/xr/xr_session.h"
 

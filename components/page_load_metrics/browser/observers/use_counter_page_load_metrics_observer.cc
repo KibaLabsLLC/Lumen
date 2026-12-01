@@ -8,8 +8,10 @@
 #include "base/rand_util.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/render_frame_host.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/public/common/use_counter/webdx_feature_maps.h"
 #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"
+#include "third_party/blink/public/mojom/use_counter/use_counter_feature.mojom.h"
 
 using FeatureType = blink::mojom::UseCounterFeatureType;
 using UkmFeatureList = UseCounterMetricsRecorder::UkmFeatureList;

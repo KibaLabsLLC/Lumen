@@ -8,6 +8,8 @@
 #include <string>
 
 #include "base/unguessable_token.h"
+#include "services/network/public/mojom/cors.mojom-shared.h"
+#include "services/network/public/mojom/ip_address_space.mojom-shared.h"
 
 namespace network {
 

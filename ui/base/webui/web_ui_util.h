@@ -12,6 +12,7 @@
 
 #include "base/component_export.h"
 #include "base/values.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 #include "ui/base/template_expressions.h"
 
 class GURL;

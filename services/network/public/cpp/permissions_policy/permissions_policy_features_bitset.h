@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "base/gtest_prod_util.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
 
 namespace network {
 

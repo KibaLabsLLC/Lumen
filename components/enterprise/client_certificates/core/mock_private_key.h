@@ -8,6 +8,7 @@
 #include "base/values.h"
 #include "build/build_config.h"
 #include "components/enterprise/client_certificates/core/private_key.h"
+#include "components/enterprise/client_certificates/proto/client_certificates_database.pb.h"
 #include "net/ssl/ssl_private_key.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

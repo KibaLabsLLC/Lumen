@@ -10,6 +10,7 @@
 #include "base/base64.h"
 #include "base/containers/span.h"
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/embedded_policy_test_server_test_base.h"
 #include "components/policy/test_support/policy_storage.h"
 #include "crypto/keypair.h"

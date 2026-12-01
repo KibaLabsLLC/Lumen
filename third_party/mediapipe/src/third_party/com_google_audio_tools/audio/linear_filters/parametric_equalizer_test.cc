@@ -24,6 +24,8 @@
 #include "audio/linear_filters/biquad_filter_coefficients.h"
 #include "audio/linear_filters/biquad_filter_design.h"
 #include "audio/linear_filters/equalizer_filter_params.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "third_party/eigen3/Eigen/Core"
 
 #include "audio/dsp/porting.h"  // auto-added.

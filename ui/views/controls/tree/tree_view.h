@@ -14,6 +14,7 @@
 #include "ui/base/models/image_model.h"
 #include "ui/base/models/tree_model.h"
 #include "ui/base/models/tree_node_model.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/controls/prefix_delegate.h"

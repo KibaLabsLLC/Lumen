@@ -16,6 +16,7 @@
 
 #include "base/component_export.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/dbus/attestation/interface.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace ash {

@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/system/palette/palette_tool.h"
 #include "base/functional/bind.h"
 

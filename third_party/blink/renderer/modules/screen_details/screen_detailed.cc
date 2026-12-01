@@ -11,7 +11,9 @@
 #include "third_party/blink/renderer/core/frame/local_frame.h"
 #include "third_party/blink/renderer/core/frame/settings.h"
 #include "third_party/blink/renderer/core/page/chrome_client.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_statics.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/display/screen_info.h"
 #include "ui/display/screen_infos.h"
 

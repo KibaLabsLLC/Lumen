@@ -17,6 +17,7 @@
 #include "net/base/network_change_notifier.h"
 #include "services/device/geolocation/geolocation_context.h"
 #include "services/device/geolocation/geolocation_provider.h"
+#include "services/device/public/mojom/geolocation_client_id.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 #include "url/origin.h"

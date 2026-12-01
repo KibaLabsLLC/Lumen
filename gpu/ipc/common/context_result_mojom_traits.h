@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "gpu/command_buffer/common/context_result.h"
+#include "gpu/ipc/common/context_result.mojom-shared.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 
 namespace mojo {

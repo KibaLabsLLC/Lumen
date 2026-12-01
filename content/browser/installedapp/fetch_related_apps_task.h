@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/functional/callback_forward.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom-forward.h"
 
 class GURL;
 

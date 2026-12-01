@@ -14,6 +14,7 @@
 #include "base/time/time.h"
 #include "cc/animation/keyframe_model.h"
 #include "cc/trees/target_property.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/gfx/animation/tween.h"
 #include "ui/gfx/geometry/linear_gradient.h"

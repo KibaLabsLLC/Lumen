@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "ash/public/cpp/projector/projector_new_screencast_precondition.h"
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom-forward.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

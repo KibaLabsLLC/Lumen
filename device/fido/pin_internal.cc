@@ -17,6 +17,11 @@
 #include "crypto/kex.h"
 #include "crypto/keypair.h"
 #include "crypto/random.h"
+#include "third_party/boringssl/src/include/openssl/aes.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/hmac.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
 
 namespace device {
 namespace pin {

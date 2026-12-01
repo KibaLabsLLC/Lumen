@@ -13,6 +13,7 @@
 #include "base/run_loop.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/test/task_environment.h"
+#include "mojo/public/tools/fuzzers/mojolpm_unittest.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojolpm {

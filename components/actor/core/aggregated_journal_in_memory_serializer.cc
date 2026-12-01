@@ -5,6 +5,7 @@
 #include "components/actor/core/aggregated_journal_in_memory_serializer.h"
 
 #include "base/compiler_specific.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/core/trace_packet.h"
 
 namespace actor {
 

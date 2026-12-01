@@ -5,6 +5,7 @@
 #ifndef ASH_PUBLIC_MOJOM_ACCELERATOR_KEYS_MOJOM_TRAITS_H_
 #define ASH_PUBLIC_MOJOM_ACCELERATOR_KEYS_MOJOM_TRAITS_H_
 
+#include "ash/public/mojom/accelerator_keys.mojom.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "ui/events/keycodes/keyboard_codes_posix.h"
 

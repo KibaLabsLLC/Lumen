@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/functional/callback_helpers.h"
 #include "chromeos/ash/components/drivefs/drivefs_search_query.h"
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
 
 namespace drivefs {

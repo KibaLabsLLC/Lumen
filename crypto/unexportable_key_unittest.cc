@@ -34,6 +34,7 @@
 #include "crypto/unexportable_key_metrics.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "crypto/apple/scoped_fake_keychain_v2.h"

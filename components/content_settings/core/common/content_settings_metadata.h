@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "components/content_settings/core/common/content_settings_constraints.h"
+#include "components/content_settings/core/common/content_settings_enums.mojom.h"
 
 namespace base {
 class Clock;

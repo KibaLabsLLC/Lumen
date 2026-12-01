@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "components/optimization_guide/core/model_execution/manifest_broker/manifest.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
 
 namespace optimization_guide {
 

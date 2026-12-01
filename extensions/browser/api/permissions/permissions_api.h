@@ -8,6 +8,7 @@
 #include "base/auto_reset.h"
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/extension_install_prompt_client.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/permissions/permission_set.h"
 #include "ui/gfx/native_ui_types.h"
 

@@ -16,6 +16,8 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
 #include "remoting/test/fake_network_dispatcher.h"
+#include "third_party/webrtc/api/environment/environment.h"
+#include "third_party/webrtc/api/packet_socket_factory.h"
 
 namespace remoting {
 

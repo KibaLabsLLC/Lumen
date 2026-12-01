@@ -28,6 +28,7 @@
 #include "components/lens/lens_overlay_invocation_source.h"
 #include "components/sessions/core/session_id.h"
 #include "mojo/public/cpp/base/big_buffer.h"
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
 #include "url/gurl.h"
 
 class PrefService;

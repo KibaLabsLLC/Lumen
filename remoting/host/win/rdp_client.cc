@@ -23,6 +23,7 @@
 #include "remoting/base/util.h"
 #include "remoting/host/base/screen_resolution.h"
 #include "remoting/host/win/rdp_client_window.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

@@ -12,6 +12,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/to_string.h"
 #include "base/time/time.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash::diagnostics {

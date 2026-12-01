@@ -24,6 +24,7 @@
 #include "components/supervised_user/core/common/supervised_user_constants.h"
 #include "components/sync/base/user_selectable_type.h"
 #include "components/sync/service/sync_prefs.h"
+#include "extensions/buildflags/buildflags.h"
 
 namespace supervised_user {
 namespace {

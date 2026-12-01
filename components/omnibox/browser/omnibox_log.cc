@@ -6,6 +6,7 @@
 
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_result.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 OmniboxLog::OmniboxLog(
     const std::u16string& text,

@@ -13,6 +13,7 @@
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/services/device_sync/cryptauth_scheduler.h"
 #include "chromeos/ash/services/device_sync/pref_names.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 

@@ -6,7 +6,9 @@
 
 #include <map>
 
+#include "ash/webui/scanning/mojom/scanning.mojom.h"
 #include "base/containers/fixed_flat_map.h"
+#include "chromeos/ash/components/dbus/lorgnette/lorgnette_service.pb.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "testing/gmock/include/gmock/gmock-matchers.h"

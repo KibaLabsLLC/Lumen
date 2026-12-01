@@ -14,6 +14,7 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/multidevice/remote_device_ref.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
 #include "chromeos/ash/services/secure_channel/raw_eid_generator.h"
 #include "chromeos/ash/services/secure_channel/raw_eid_generator_impl.h"
 

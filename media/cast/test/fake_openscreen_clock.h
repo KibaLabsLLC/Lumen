@@ -5,6 +5,7 @@
 #ifndef MEDIA_CAST_TEST_FAKE_OPENSCREEN_CLOCK_H_
 #define MEDIA_CAST_TEST_FAKE_OPENSCREEN_CLOCK_H_
 
+#include "third_party/openscreen/src/platform/api/time.h"
 
 namespace base {
 class TickClock;

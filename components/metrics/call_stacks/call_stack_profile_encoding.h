@@ -5,7 +5,9 @@
 #ifndef COMPONENTS_METRICS_CALL_STACKS_CALL_STACK_PROFILE_ENCODING_H_
 #define COMPONENTS_METRICS_CALL_STACKS_CALL_STACK_PROFILE_ENCODING_H_
 
+#include "components/metrics/public/mojom/profile_params.mojom.h"
 #include "components/sampling_profiler/process_type.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

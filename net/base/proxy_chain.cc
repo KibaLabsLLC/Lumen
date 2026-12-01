@@ -16,6 +16,7 @@
 #include "build/buildflag.h"
 #include "net/base/proxy_server.h"
 #include "net/base/proxy_string_util.h"
+#include "net/net_buildflags.h"
 
 namespace net {
 

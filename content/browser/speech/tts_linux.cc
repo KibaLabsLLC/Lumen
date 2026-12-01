@@ -26,6 +26,7 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/tts_controller.h"
 #include "content/public/common/content_switches.h"
+#include "library_loaders/libspeechd.h"
 
 namespace content {
 

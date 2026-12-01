@@ -20,6 +20,8 @@
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/hashing.h"
 #include "components/variations/pref_names.h"
+#include "components/variations/proto/client_variations.pb.h"
+#include "components/variations/proto/stored_seed_info.pb.h"
 #include "components/variations/seed_reader_writer.h"
 #include "components/variations/synthetic_trial_registry.h"
 #include "components/variations/variations_associated_data.h"

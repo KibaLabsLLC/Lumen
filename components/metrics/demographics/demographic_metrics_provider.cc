@@ -10,6 +10,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/notreached.h"
 #include "components/sync/service/sync_service_utils.h"
+#include "third_party/metrics_proto/ukm/report.pb.h"
 
 namespace metrics {
 

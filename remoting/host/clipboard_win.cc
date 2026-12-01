@@ -27,6 +27,7 @@
 #include "base/win/scoped_hglobal.h"
 #include "remoting/base/constants.h"
 #include "remoting/base/util.h"
+#include "remoting/proto/event.pb.h"
 #include "remoting/protocol/clipboard_stub.h"
 
 namespace remoting {

@@ -8,6 +8,7 @@
 #include <stddef.h>
 
 #include "base/values.h"
+#include "third_party/skia/include/utils/SkNWayCanvas.h"
 
 namespace skia {
 

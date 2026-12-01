@@ -9,6 +9,7 @@
 
 #include "base/functional/bind.h"
 #include "content/child/child_thread_impl.h"
+#include "content/common/thread_type_switcher.mojom.h"
 
 namespace content {
 

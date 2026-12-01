@@ -9,6 +9,7 @@
 #include "components/viz/common/resources/returned_resource.h"
 #include "gpu/ipc/common/sync_token_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/resource_id_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/returned_resource.mojom-shared.h"
 
 namespace mojo {
 

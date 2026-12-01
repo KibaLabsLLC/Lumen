@@ -12,6 +12,7 @@
 #include "base/containers/flat_set.h"
 #include "components/autofill/core/common/form_field_data.h"
 #include "components/autofill/core/common/signatures.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
 
 namespace shared_highlighting {
 class TextFragment;

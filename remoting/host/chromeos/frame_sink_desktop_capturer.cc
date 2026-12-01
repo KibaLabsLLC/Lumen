@@ -9,6 +9,8 @@
 #include "media/base/video_types.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "remoting/host/chromeos/ash_proxy.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 #include "ui/display/display.h"
 
 namespace remoting {

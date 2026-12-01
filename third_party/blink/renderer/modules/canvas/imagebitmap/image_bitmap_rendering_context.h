@@ -8,6 +8,7 @@
 #include "base/byte_size.h"
 #include "base/memory/scoped_refptr.h"
 #include "cc/layers/texture_layer_client.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_typedefs.h"
 #include "third_party/blink/renderer/core/html/canvas/canvas_rendering_context.h"
 #include "third_party/blink/renderer/core/html/canvas/canvas_rendering_context_factory.h"
 #include "third_party/blink/renderer/modules/modules_export.h"

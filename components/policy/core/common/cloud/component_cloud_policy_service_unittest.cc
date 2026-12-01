@@ -33,6 +33,8 @@
 #include "components/policy/core/common/schema.h"
 #include "components/policy/core/common/schema_map.h"
 #include "components/policy/core/common/values_util.h"
+#include "components/policy/proto/chrome_extension_policy.pb.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/hash.h"
 #include "crypto/keypair.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"

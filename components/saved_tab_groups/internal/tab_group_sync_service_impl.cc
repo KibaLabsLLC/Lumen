@@ -19,6 +19,8 @@
 #include "components/data_sharing/public/logger.h"
 #include "components/data_sharing/public/logger_utils.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/optimization_guide/proto/hints.pb.h"
+#include "components/optimization_guide/proto/page_entities_metadata.pb.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/saved_tab_groups/delegate/tab_group_sync_delegate.h"
@@ -43,6 +45,7 @@
 #include "components/signin/public/identity_manager/primary_account_change_event.h"
 #include "components/sync/base/account_pref_utils.h"
 #include "components/sync/base/collaboration_id.h"
+#include "components/sync/base/features.h"
 #include "components/sync/model/data_type_controller_delegate.h"
 #include "google_apis/gaia/gaia_id.h"
 

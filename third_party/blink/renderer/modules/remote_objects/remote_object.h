@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/modules/remote_objects/remote_object_gateway_impl.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
 #include "third_party/blink/renderer/platform/mojo/heap_mojo_remote.h"
+#include "v8/include/cppgc/prefinalizer.h"
 
 namespace blink {
 

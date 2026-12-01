@@ -10,6 +10,7 @@
 #include <string>
 
 #include "base/memory/raw_ref.h"
+#include "components/enterprise/common/proto/synced/saas_usage_report_event.pb.h"
 #include "components/prefs/pref_service.h"
 
 namespace enterprise_reporting {

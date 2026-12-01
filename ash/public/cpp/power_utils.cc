@@ -6,6 +6,7 @@
 
 #include "base/numerics/safe_conversions.h"
 #include "base/time/time.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace ash {
 

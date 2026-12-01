@@ -9,6 +9,7 @@
 #include "base/base64.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/autofill/core/browser/crowdsourcing/autofill_crowdsourcing_encoding.h"
+#include "components/autofill/core/browser/proto/api_v1_fuzzable.pb.h"
 #include "components/autofill/core/browser/test_utils/autofill_test_util.h"
 #include "components/autofill/core/common/form_data.h"
 #include "components/autofill/core/common/form_data_test_api.h"

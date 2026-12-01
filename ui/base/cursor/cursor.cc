@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/check_op.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/skia_util.h"

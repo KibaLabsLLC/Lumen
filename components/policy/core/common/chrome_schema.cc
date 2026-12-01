@@ -6,6 +6,7 @@
 
 #include "base/no_destructor.h"
 #include "components/policy/core/common/schema.h"
+#include "components/policy/policy_constants.h"
 
 namespace policy {
 

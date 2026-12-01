@@ -16,6 +16,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/thread_annotations.h"
 #include "services/device/generic_sensor/platform_sensor_reader_win_base.h"
+#include "services/device/public/mojom/sensor.mojom.h"
 
 namespace base {
 class TimeDelta;

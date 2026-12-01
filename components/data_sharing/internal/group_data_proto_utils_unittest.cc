@@ -5,6 +5,7 @@
 #include "components/data_sharing/internal/group_data_proto_utils.h"
 
 #include "components/data_sharing/public/group_data.h"
+#include "components/data_sharing/public/protocol/group_data.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

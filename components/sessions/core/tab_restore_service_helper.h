@@ -21,6 +21,7 @@
 #include "components/sessions/core/sessions_export.h"
 #include "components/sessions/core/tab_restore_service.h"
 #include "components/sessions/core/tab_restore_types.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 namespace sessions {
 

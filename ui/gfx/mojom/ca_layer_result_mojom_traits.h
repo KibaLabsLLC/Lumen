@@ -9,6 +9,7 @@
 #include "ui/gfx/ca_layer_result.h"
 
 #if BUILDFLAG(IS_APPLE)
+#include "ui/gfx/mojom/ca_layer_result.mojom-shared.h"
 #endif
 
 namespace mojo {

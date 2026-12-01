@@ -48,6 +48,7 @@
 #include "third_party/blink/public/web/web_script_source.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
+#include "v8/include/v8.h"
 
 using blink::WebDocument;
 using blink::WebLanguageDetectionDetails;

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 
+#include "gpu/command_buffer/client/gl_helper.h"
 
 #include <GLES2/gl2chromium.h>
 #include <GLES2/gl2ext.h>
@@ -31,6 +32,7 @@
 #include "gpu/command_buffer/client/shared_memory_limits.h"
 #include "gpu/ipc/gl_in_process_context.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 

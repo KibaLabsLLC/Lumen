@@ -4,6 +4,7 @@
 
 #include "content/common/fetch/fetch_api_request_proto.h"
 
+#include "content/common/fetch/fetch_api_request.pb.h"
 #include "content/public/common/referrer.h"
 
 namespace content {

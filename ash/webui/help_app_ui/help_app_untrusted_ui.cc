@@ -5,13 +5,18 @@
 
 #include "ash/webui/help_app_ui/help_app_untrusted_ui.h"
 
+#include "ash/webui/grit/ash_help_app_resources.h"
 #include "ash/webui/help_app_ui/url_constants.h"
 #include "ash/webui/web_applications/webui_test_prod_util.h"
 #include "base/i18n/language_tag.h"
+#include "chromeos/grit/chromeos_help_app_bundle_resources.h"
+#include "chromeos/grit/chromeos_help_app_bundle_resources_map.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 
 namespace ash {
 

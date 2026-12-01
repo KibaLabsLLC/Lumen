@@ -11,6 +11,7 @@
 
 #include "components/viz/common/quads/offset_tag.h"
 #include "components/viz/common/viz_common_export.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 #include "ui/gfx/geometry/mask_filter_info.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rrect_f.h"

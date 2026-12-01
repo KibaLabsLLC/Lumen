@@ -4,6 +4,7 @@
 
 #include "google_apis/gcm/engine/connection_event_tracker.h"
 
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "net/base/net_errors.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

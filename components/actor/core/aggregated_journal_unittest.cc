@@ -6,6 +6,7 @@
 
 #include "base/test/task_environment.h"
 #include "components/actor/core/journal_details_builder.h"
+#include "components/optimization_guide/proto/features/actions_data.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

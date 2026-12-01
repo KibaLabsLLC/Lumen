@@ -4,6 +4,7 @@
 
 #include "content/browser/renderer_host/cookie_access_observers.h"
 
+#include "services/network/public/mojom/cookie_access_observer.mojom.h"
 
 namespace content {
 

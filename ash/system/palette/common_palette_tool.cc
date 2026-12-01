@@ -14,6 +14,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/resource/resource_bundle.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/views/controls/label.h"
 
 namespace ash {

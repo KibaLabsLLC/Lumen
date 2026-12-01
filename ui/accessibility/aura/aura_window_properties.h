@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_export.h"
 #include "ui/aura/client/aura_constants.h"
 #include "ui/aura/window.h"

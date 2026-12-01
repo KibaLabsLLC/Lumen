@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "components/variations/variations.mojom.h"
 #include "third_party/blink/public/common/loader/url_loader_throttle.h"
 #include "url/origin.h"
 

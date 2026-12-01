@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "base/values.h"
+#include "components/proto_extras/test_proto_edition/test_proto_edition.pb.h"
 
 namespace proto_extras {
 

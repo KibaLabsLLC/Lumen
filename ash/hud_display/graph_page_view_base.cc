@@ -23,6 +23,7 @@
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/layout/box_layout.h"
 #include "ui/views/layout/fill_layout.h"
+#include "ui/views/window/vector_icons/vector_icons.h"
 
 namespace ash {
 namespace hud_display {

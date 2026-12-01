@@ -22,6 +22,7 @@
 #include "chromeos/ash/components/boca/spotlight/spotlight_constants.h"
 #include "chromeos/ash/components/boca/spotlight/spotlight_frame_consumer.h"
 #include "chromeos/ash/components/boca/spotlight/spotlight_oauth_token_fetcher.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace network {
 class SharedURLLoaderFactory;

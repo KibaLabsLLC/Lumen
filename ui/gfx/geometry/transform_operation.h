@@ -7,6 +7,7 @@
 
 // TODO(crbug.com/40237414): Remove dependency to Skia.
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace gfx {

@@ -10,6 +10,7 @@
 #include "cc/paint/record_paint_canvas.h"
 #include "cc/paint/skia_paint_canvas.h"
 #include "skia/ext/legacy_display_globals.h"
+#include "third_party/skia/include/core/SkCanvas.h"
 #include "ui/gfx/color_palette.h"
 
 namespace gfx {

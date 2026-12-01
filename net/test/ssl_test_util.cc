@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/containers/to_vector.h"
+#include "third_party/boringssl/src/include/openssl/hpke.h"
 
 namespace net {
 

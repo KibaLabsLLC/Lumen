@@ -27,6 +27,7 @@
 #include "services/device/public/cpp/device_features.h"
 #include "services/device/public/cpp/hid/hid_blocklist.h"
 #include "services/device/public/cpp/test/test_report_descriptors.h"
+#include "services/device/public/mojom/hid.mojom.h"
 #include "services/device/test/usb_test_gadget.h"
 #include "services/device/usb/usb_device.h"
 #include "services/device/usb/usb_service.h"

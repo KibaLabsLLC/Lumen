@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_CRONET_ANDROID_CRONET_BASE_FEATURE_H_
 #define COMPONENTS_CRONET_ANDROID_CRONET_BASE_FEATURE_H_
 
+#include "components/cronet/android/proto/base_feature_overrides.pb.h"
 
 namespace cronet {
 

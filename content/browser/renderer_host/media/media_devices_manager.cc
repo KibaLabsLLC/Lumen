@@ -45,11 +45,14 @@
 #include "media/base/device_enumeration_outcome.h"
 #include "media/base/media_switches.h"
 #include "media/capture/capture_switches.h"
+#include "media/capture/mojom/video_capture_types.mojom-shared.h"
 #include "media/capture/video/video_capture_device_enumeration_mode_util.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/audio/public/mojom/device_notifications.mojom.h"
 #include "services/video_capture/public/cpp/features.h"
 #include "third_party/blink/public/common/mediastream/media_devices.h"
+#include "third_party/blink/public/mojom/mediastream/media_devices.mojom.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "base/functional/callback_helpers.h"

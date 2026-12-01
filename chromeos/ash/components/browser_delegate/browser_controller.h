@@ -18,6 +18,7 @@
 #include "chromeos/ash/components/browser_delegate/browser_type.h"
 #include "components/apps/link_capturing/intent_picker_info.h"
 #include "components/webapps/common/web_app_id.h"
+#include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/views/controls/webview/simple_web_view.h"
 #include "url/gurl.h"

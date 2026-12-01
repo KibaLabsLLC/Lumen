@@ -15,6 +15,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/types/optional_ref.h"
 #include "components/webapps/browser/installable/installable_logging.h"
+#include "components/webapps/common/web_page_metadata.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 
 namespace blink {

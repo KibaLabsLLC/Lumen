@@ -8,6 +8,8 @@
 #include <utility>
 
 #include "base/containers/heap_array.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_region.h"
 
 using DesktopRegionIterator = webrtc::DesktopRegion::Iterator;
 

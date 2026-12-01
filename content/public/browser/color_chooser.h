@@ -5,6 +5,7 @@
 #ifndef CONTENT_PUBLIC_BROWSER_COLOR_CHOOSER_H_
 #define CONTENT_PUBLIC_BROWSER_COLOR_CHOOSER_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace content {
 

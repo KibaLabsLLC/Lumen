@@ -4,7 +4,9 @@
 
 #include <vector>
 
+#include "ash/public/mojom/accelerator_info.mojom-shared.h"
 #include "ash/webui/shortcut_customization_ui/backend/search/fake_search_data.h"
+#include "ash/webui/shortcut_customization_ui/backend/search/search.mojom.h"
 #include "ui/base/accelerators/accelerator.h"
 
 namespace ash::shortcut_ui::fake_search_data {

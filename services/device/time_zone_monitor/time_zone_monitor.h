@@ -14,6 +14,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/device/public/mojom/time_zone_monitor.mojom.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 
 template <class T>
 class scoped_refptr;

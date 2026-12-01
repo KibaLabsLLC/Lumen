@@ -14,6 +14,7 @@
 #include "headless/lib/common/headless_features.h"
 #include "headless/public/switches.h"
 #include "media/base/video_codecs.h"
+#include "printing/buildflags/buildflags.h"
 #include "third_party/blink/public/platform/url_loader_throttle_provider.h"
 #include "third_party/blink/public/web/modules/credentialmanagement/throttle_helper.h"
 

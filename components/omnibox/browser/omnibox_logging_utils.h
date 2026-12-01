@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "components/omnibox/browser/omnibox_popup_selection.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 struct AutocompleteMatch;
 class AutocompleteResult;

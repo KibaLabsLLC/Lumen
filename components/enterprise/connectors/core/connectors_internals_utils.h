@@ -16,8 +16,10 @@
 #include "base/types/expected.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "components/enterprise/buildflags/buildflags.h"
 #include "components/enterprise/client_certificates/core/client_identity.h"
 #include "components/enterprise/client_certificates/core/upload_client_error.h"
+#include "components/enterprise/connectors/connectors_internals.mojom.h"
 #include "crypto/sign.h"
 
 #if BUILDFLAG(ENTERPRISE_PROXY)

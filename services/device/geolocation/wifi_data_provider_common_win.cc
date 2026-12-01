@@ -9,6 +9,7 @@
 
 #include "base/compiler_specific.h"
 #include "services/device/geolocation/wifi_data_provider_common.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 
 namespace device {
 

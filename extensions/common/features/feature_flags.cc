@@ -11,6 +11,7 @@
 #include "base/compiler_specific.h"
 #include "base/feature_list.h"
 #include "extensions/common/extension_features.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace extensions {
 

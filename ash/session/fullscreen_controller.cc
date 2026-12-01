@@ -17,6 +17,8 @@
 #include "ash/wm/wm_event.h"
 #include "base/check.h"
 #include "base/strings/string_util.h"
+#include "chromeos/dbus/power_manager/backlight.pb.h"
+#include "chromeos/dbus/power_manager/idle.pb.h"
 #include "chromeos/ui/base/window_properties.h"
 #include "chromeos/ui/wm/fullscreen/keep_fullscreen_for_url_checker.h"
 #include "components/prefs/pref_registry_simple.h"

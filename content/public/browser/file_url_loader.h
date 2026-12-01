@@ -13,6 +13,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/system/filtered_data_source.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace network::mojom {
 class URLLoaderFactory;

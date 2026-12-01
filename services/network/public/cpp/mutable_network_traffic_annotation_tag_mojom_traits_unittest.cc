@@ -4,6 +4,7 @@
 
 #include "services/network/public/cpp/mutable_network_traffic_annotation_tag_mojom_traits.h"
 
+#include "services/network/public/mojom/mutable_network_traffic_annotation_tag.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

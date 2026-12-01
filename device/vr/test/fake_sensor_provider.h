@@ -8,6 +8,7 @@
 #include "device/vr/vr_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/device/public/mojom/sensor_provider.mojom.h"
 
 namespace device {
 

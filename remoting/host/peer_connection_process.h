@@ -23,6 +23,8 @@
 #include "mojo/public/cpp/system/message_pipe.h"
 #include "remoting/base/source_location.h"
 #include "remoting/host/base/desktop_environment_options.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "remoting/host/mojom/peer_session.mojom.h"
 #include "remoting/host/peer_session.h"
 #include "remoting/protocol/errors.h"
 #include "remoting/signaling/jingle_data_structures.h"

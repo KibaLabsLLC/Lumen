@@ -5,6 +5,7 @@
 #include "ui/aura/test/test_window_delegate.h"
 
 #include "base/strings/stringprintf.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/aura/window.h"
 #include "ui/base/hit_test.h"
 #include "ui/compositor/paint_recorder.h"

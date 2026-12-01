@@ -7,6 +7,8 @@
 
 #include "base/byte_size.h"
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/loader/resource_load_info.mojom-forward.h"
+#include "third_party/blink/public/mojom/loader/resource_load_info_notifier.mojom.h"
 
 namespace blink {
 

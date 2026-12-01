@@ -14,6 +14,10 @@
 #include "base/test/task_environment.h"
 #include "content/public/test/desktop_capture_test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "base/task/bind_post_task.h"

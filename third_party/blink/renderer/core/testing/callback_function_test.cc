@@ -5,6 +5,12 @@
 #include "third_party/blink/renderer/core/testing/callback_function_test.h"
 
 #include "third_party/blink/renderer/bindings/core/v8/v8_binding_for_core.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_internal_enum.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_enum_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_interface_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_receiver_object_callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_sequence_callback.h"
 #include "third_party/blink/renderer/core/html/html_div_element.h"
 
 namespace blink {

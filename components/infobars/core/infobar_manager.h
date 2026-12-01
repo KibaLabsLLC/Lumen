@@ -14,6 +14,7 @@
 #include "base/observer_list.h"
 #include "base/supports_user_data.h"
 #include "components/infobars/core/infobar_delegate.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 class GURL;
 class TestInfoBar;

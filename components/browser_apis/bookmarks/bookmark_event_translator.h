@@ -11,6 +11,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/uuid.h"
+#include "components/browser_apis/bookmarks/bookmarks_api.mojom.h"
 #include "components/browser_apis/bookmarks/bookmarks_view.h"
 
 namespace bookmarks {

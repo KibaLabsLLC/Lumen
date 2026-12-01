@@ -4,6 +4,7 @@
 
 #include "media/webrtc/constants.h"
 
+#include "third_party/webrtc/modules/audio_processing/include/audio_processing.h"
 
 namespace media {
 

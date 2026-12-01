@@ -12,6 +12,7 @@
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/web_contents.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 using page_load_metrics::CalculateLCPEntropyBucket;
 using page_load_metrics::ContentfulPaintTimingInfo;

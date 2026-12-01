@@ -16,6 +16,8 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/http_util.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/declarative_performance_observer.mojom.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

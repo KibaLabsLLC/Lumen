@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "base/i18n/time_formatting.h"
 #include "ui/base/l10n/l10n_util.h"

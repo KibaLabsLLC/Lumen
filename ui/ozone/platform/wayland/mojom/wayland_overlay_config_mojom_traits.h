@@ -17,6 +17,7 @@
 #include "ui/gfx/mojom/transform_mojom_traits.h"
 #include "ui/gfx/overlay_plane_data.h"
 #include "ui/ozone/platform/wayland/common/wayland_overlay_config.h"
+#include "ui/ozone/platform/wayland/mojom/wayland_overlay_config.mojom-shared.h"
 
 namespace mojo {
 

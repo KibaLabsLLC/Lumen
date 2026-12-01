@@ -25,6 +25,7 @@
 #include "media/gpu/test/video_player/mappable_si_video_frame_converter.h"
 #include "media/gpu/test/video_player/test_vda_video_decoder.h"
 #include "media/gpu/test/video_test_helpers.h"
+#include "media/media_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)

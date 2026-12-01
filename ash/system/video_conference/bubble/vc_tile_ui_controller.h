@@ -13,6 +13,7 @@
 #include "ash/system/video_conference/effects/video_conference_tray_effects_manager_types.h"
 #include "base/containers/flat_set.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/ash/components/dbus/dlcservice/dlcservice.pb.h"
 #include "chromeos/ash/components/dbus/dlcservice/dlcservice_client.h"
 
 namespace ash {

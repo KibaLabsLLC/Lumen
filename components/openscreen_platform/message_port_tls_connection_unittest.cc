@@ -12,6 +12,10 @@
 #include "components/cast/message_port/message_port.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/platform/api/task_runner.h"
+#include "third_party/openscreen/src/platform/api/tls_connection.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
+#include "third_party/openscreen/src/platform/base/span.h"
 
 using ::testing::_;
 using ::testing::Mock;

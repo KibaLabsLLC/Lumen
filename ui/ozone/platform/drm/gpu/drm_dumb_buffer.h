@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include "base/memory/raw_ptr_exclusion.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/ozone/platform/drm/gpu/drm_framebuffer.h"
 
 class SkCanvas;

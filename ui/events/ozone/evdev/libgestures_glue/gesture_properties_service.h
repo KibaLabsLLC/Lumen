@@ -10,6 +10,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "ui/events/ozone/evdev/libgestures_glue/gesture_property_provider.h"
+#include "ui/ozone/public/mojom/gesture_properties_service.mojom.h"
 
 class GesturePropertyProvider;
 

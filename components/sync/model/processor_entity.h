@@ -17,6 +17,7 @@
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/base/deletion_origin.h"
 #include "components/sync/model/processor_entity_metadata.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 
 class GURL;
 

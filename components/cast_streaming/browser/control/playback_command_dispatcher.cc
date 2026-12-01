@@ -9,6 +9,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "components/cast_streaming/browser/control/remoting/renderer_rpc_call_translator.h"
 #include "media/cast/openscreen/rpc_call_message_handler.h"
+#include "media/mojo/mojom/renderer.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace cast_streaming {

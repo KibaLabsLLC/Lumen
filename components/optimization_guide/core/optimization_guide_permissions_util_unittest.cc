@@ -8,6 +8,7 @@
 #include "base/test/scoped_command_line.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"

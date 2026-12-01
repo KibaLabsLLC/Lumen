@@ -9,6 +9,8 @@
 #include <memory>
 
 #include "remoting/host/base/screen_resolution.h"
+#include "remoting/proto/control.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

@@ -10,6 +10,9 @@
 #include "base/files/file_util.h"
 #include "base/path_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
+#include "third_party/boringssl/src/pki/cert_errors.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace net {
 bool ReadCertChainFromFile(const std::string& file_path_ascii,

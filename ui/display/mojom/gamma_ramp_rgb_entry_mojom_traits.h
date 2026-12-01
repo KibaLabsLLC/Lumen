@@ -5,6 +5,7 @@
 #ifndef UI_DISPLAY_MOJOM_GAMMA_RAMP_RGB_ENTRY_MOJOM_TRAITS_H_
 #define UI_DISPLAY_MOJOM_GAMMA_RAMP_RGB_ENTRY_MOJOM_TRAITS_H_
 
+#include "ui/display/mojom/gamma_ramp_rgb_entry.mojom.h"
 #include "ui/display/types/gamma_ramp_rgb_entry.h"
 
 namespace mojo {

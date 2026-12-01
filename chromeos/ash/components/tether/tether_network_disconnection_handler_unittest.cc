@@ -21,6 +21,7 @@
 #include "chromeos/ash/components/tether/network_configuration_remover.h"
 #include "chromeos/ash/components/tether/tether_session_completion_logger.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash {
 

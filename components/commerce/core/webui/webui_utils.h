@@ -9,6 +9,7 @@
 
 #include "components/bookmarks/browser/bookmark_model.h"
 #include "components/commerce/core/commerce_types.h"
+#include "components/commerce/core/mojom/shared.mojom.h"
 
 class GURL;
 

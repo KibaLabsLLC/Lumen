@@ -5,6 +5,7 @@
 #include "extensions/browser/api/power/activity_reporter_delegate.h"
 
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "extensions/browser/api/power/activity_reporter_delegate_ash.h"

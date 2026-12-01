@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/network/fake_network_list_network_header_view_delegate.h"
 #include "ash/system/network/network_list_header_view.h"
 #include "ash/system/tray/hover_highlight_view.h"

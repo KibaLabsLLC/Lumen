@@ -12,6 +12,7 @@
 #include "base/hash/hash.h"
 #include "base/location.h"
 #include "base/strings/string_util.h"
+#include "components/sync/protocol/deletion_origin.pb.h"
 
 namespace syncer {
 namespace {

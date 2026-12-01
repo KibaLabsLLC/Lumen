@@ -11,6 +11,7 @@
 #include "base/hash/hash.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/component_updater/component_updater_service.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

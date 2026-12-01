@@ -18,6 +18,7 @@
 #include <limits>
 #include <tuple>
 #if USE_EIGEN
+#include "third_party/eigen3/Eigen/Core"
 #endif
 namespace darkmode_tfnative_model {
 namespace {

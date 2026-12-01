@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/media_app_ui/media_app_ui.mojom.h"
 #include "ash/webui/media_app_ui/media_app_ui_delegate.h"
 #include "ash/webui/media_app_ui/url_constants.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"

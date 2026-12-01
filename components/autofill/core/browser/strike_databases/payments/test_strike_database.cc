@@ -4,6 +4,7 @@
 
 #include "components/autofill/core/browser/strike_databases/payments/test_strike_database.h"
 
+#include "components/strike_database/strike_data.pb.h"
 
 namespace autofill {
 

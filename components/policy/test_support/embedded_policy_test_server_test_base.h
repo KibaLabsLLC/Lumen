@@ -12,6 +12,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/test/task_environment.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/embedded_policy_test_server.h"
 #include "components/policy/test_support/remote_commands_state.h"
 #include "testing/gtest/include/gtest/gtest.h"

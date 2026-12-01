@@ -12,6 +12,7 @@
 
 #include "base/containers/extend.h"
 #include "base/containers/to_vector.h"
+#include "base/feature_list.h"
 #include "base/i18n/language_tag.h"
 #include "base/i18n/language_tag_list_helper.h"
 #include "base/metrics/histogram_functions.h"
@@ -20,12 +21,15 @@
 #include "base/strings/string_util.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "components/language/core/browser/incognito_language_list_map.h"
 #include "components/language/core/browser/pref_names.h"
+#include "components/language/core/common/language_experiments.h"
 #include "components/language/core/common/language_util.h"
 #include "components/language/core/common/locale_util.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
+#include "components/strings/grit/components_locale_settings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace language {

@@ -6,6 +6,7 @@
 
 #include "net/socket/ssl_client_socket.h"
 #include "net/ssl/ssl_config.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

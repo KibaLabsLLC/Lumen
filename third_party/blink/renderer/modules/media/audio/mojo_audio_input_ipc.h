@@ -14,10 +14,13 @@
 #include "media/audio/audio_input_ipc.h"
 #include "media/audio/audio_source_parameters.h"
 #include "media/base/audio_processor_controls.h"
+#include "media/mojo/mojom/audio_input_stream.mojom-blink.h"
+#include "media/mojo/mojom/audio_processing.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/media/renderer_audio_input_stream_factory.mojom-blink.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 
 namespace blink {

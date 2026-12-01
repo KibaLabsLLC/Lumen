@@ -7,6 +7,8 @@
 #include <memory>
 #include <string>
 
+#include "base/cfi_buildflags.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/functional/bind.h"
 #include "base/location.h"
@@ -61,6 +63,8 @@
 #include "ui/gl/gl_switches.h"
 
 #if BUILDFLAG(SKIA_USE_DAWN)
+#include "third_party/dawn/include/dawn/dawn_proc.h"
+#include "third_party/dawn/include/dawn/native/DawnNative.h"  // nogncheck
 #endif
 
 namespace cc {

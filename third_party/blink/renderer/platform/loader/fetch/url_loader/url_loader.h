@@ -37,6 +37,7 @@
 #include <optional>
 
 #include "base/memory/scoped_refptr.h"
+#include "third_party/blink/public/mojom/loader/keep_alive_handle.mojom-blink.h"
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_url_request.h"
 #include "third_party/blink/renderer/platform/loader/fetch/loader_freeze_mode.h"

@@ -12,6 +12,7 @@
 #include "base/strings/string_view_util.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util.h"
+#include "services/network/public/mojom/x509_certificate.mojom-shared.h"
 
 namespace mojo {
 

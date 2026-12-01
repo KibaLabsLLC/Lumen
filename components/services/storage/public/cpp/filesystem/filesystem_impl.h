@@ -11,6 +11,7 @@
 #include "base/files/file_error_or.h"
 #include "base/files/file_path.h"
 #include "base/types/pass_key.h"
+#include "components/services/storage/public/mojom/filesystem/directory.mojom.h"
 
 namespace storage {
 

@@ -8,6 +8,7 @@
 #include "media/gpu/codec_picture.h"
 #include "media/gpu/media_gpu_export.h"
 #include "media/video/video_encode_accelerator.h"
+#include "third_party/libgav1/src/src/utils/types.h"
 
 namespace media {
 

@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/disk_cache/disk_cache.h"
+#include "services/network/public/mojom/http_cache_backend_file_operations.mojom.h"
 
 namespace mojo {
 

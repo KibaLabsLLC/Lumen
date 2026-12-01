@@ -12,6 +12,7 @@
 #include "base/compiler_specific.h"
 #include "build/build_config.h"
 #include "device/bluetooth/bluetooth_adapter.h"
+#include "device/bluetooth/public/mojom/emulation/fake_bluetooth.mojom.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"

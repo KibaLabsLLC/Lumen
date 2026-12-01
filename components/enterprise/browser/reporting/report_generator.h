@@ -16,6 +16,7 @@
 #include "components/enterprise/browser/reporting/report_request_queue_generator.h"
 #include "components/enterprise/browser/reporting/report_type.h"
 #include "components/enterprise/browser/reporting/report_util.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace enterprise_reporting {
 

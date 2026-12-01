@@ -24,6 +24,7 @@
 #include "extensions/browser/extensions_browser_client.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/permissions/api_permission.h"
+#include "extensions/strings/grit/extensions_strings.h"
 #include "services/device/public/cpp/usb/usb_ids.h"
 #include "ui/base/l10n/l10n_util.h"
 

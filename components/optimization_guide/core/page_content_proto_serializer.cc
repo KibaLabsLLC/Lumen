@@ -5,6 +5,7 @@
 #include "components/optimization_guide/core/page_content_proto_serializer.h"
 
 #include "base/unguessable_token.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "url/origin.h"
 
 namespace optimization_guide {

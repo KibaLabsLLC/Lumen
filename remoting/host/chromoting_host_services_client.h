@@ -16,6 +16,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/platform/named_platform_channel.h"
 #include "remoting/host/chromoting_host_services_provider.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/proto/terminal.pb.h"
 
 namespace base {
 class CommandLine;

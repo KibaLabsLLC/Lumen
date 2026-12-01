@@ -18,6 +18,7 @@
 #include "device/gamepad/public/cpp/gamepad.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

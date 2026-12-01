@@ -21,6 +21,8 @@
 #include "services/webnn/public/cpp/context_properties.h"
 #include "services/webnn/public/cpp/execution_providers_info.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_error.mojom-forward.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom-forward.h"
 
 namespace webnn {
 

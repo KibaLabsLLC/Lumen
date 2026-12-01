@@ -19,6 +19,7 @@
 #include "base/values.h"
 
 #if DCHECK_IS_ON()
+#include "third_party/re2/src/re2/re2.h"  // nogncheck
 #endif
 
 namespace {

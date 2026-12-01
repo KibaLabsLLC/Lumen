@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 #include "content/browser/sandboxed_process_launcher_delegate.h"
 #include "content/common/content_export.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "content/public/browser/content_browser_client.h"

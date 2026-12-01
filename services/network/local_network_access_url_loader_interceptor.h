@@ -14,6 +14,7 @@
 #include "net/base/net_errors.h"
 #include "services/network/local_network_access_checker.h"
 #include "services/network/public/cpp/cors/cors_error_status.h"
+#include "services/network/public/mojom/client_security_state.mojom-forward.h"
 
 namespace net {
 class NetLogWithSource;

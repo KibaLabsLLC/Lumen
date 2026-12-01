@@ -7,6 +7,7 @@
 #include "base/feature_list.h"
 #include "base/metrics/field_trial_params.h"
 #include "base/time/time.h"
+#include "components/password_manager/core/browser/password_manager_buildflags.h"
 
 namespace password_manager::features {
 #if !BUILDFLAG(IS_IOS)  // Desktop and Android

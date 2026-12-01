@@ -6,6 +6,7 @@
 #define COMPONENTS_OPTIMIZATION_GUIDE_CORE_DELIVERY_PREDICTION_MODEL_DOWNLOAD_OBSERVER_H_
 
 #include "base/observer_list_types.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

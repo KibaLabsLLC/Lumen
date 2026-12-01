@@ -16,9 +16,15 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "remoting/host/desktop_display_info_monitor.h"
+#include "remoting/proto/coordinates.pb.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 
 using ::testing::_;
 using ::testing::Return;

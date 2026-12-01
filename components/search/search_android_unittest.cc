@@ -5,6 +5,7 @@
 #include "components/search/search.h"
 
 #include "base/test/scoped_feature_list.h"
+#include "build/android_buildflags.h"
 #include "components/search/ntp_features.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

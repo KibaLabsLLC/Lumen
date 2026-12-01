@@ -6,6 +6,7 @@
 #define COMPONENTS_PDF_COMMON_PDF_UTIL_H_
 
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/origin.h"
 
 // Must be kept in sync with PDFLoadStatus enum in histograms.xml.

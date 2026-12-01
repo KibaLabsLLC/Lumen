@@ -11,6 +11,8 @@
 #include "base/gtest_prod_util.h"
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkRRect.h"
 #include "ui/base/metadata/base_type_conversion.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_variant.h"

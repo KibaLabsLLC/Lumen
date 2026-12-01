@@ -15,6 +15,8 @@
 #include "components/cast_streaming/common/public/cast_streaming_url.h"
 #include "media/base/video_decoder_config.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
 
 namespace cast_receiver {
 

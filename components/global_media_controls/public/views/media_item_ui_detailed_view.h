@@ -14,6 +14,7 @@
 #include "components/global_media_controls/public/views/media_item_ui_footer.h"
 #include "components/media_message_center/media_notification_view.h"
 #include "components/media_message_center/notification_theme.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "components/global_media_controls/public/views/chapter_item_view.h"

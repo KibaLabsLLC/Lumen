@@ -4,6 +4,7 @@
 
 #include "ash/system/unified/quick_settings_slider.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/color_util.h"
 #include "base/notreached.h"
 #include "base/strings/stringprintf.h"
@@ -11,6 +12,7 @@
 #include "cc/paint/paint_flags.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_provider.h"
 #include "ui/events/event.h"

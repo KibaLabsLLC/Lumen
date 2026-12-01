@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

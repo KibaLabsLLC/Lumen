@@ -18,6 +18,7 @@
 #include "base/memory/raw_span.h"
 #include "base/rand_util.h"
 #include "base/strings/string_number_conversions.h"
+#include "components/sync/protocol/unique_position.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

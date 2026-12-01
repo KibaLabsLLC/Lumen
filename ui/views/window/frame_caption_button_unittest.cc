@@ -5,6 +5,7 @@
 #include "ui/views/window/frame_caption_button.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/hit_test.h"
 #include "ui/color/color_id.h"
 #include "ui/gfx/color_palette.h"

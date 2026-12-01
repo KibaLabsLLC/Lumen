@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/compositor_render_pass_id_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/view_transition_element_resource_id_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/compositor_frame_transition_directive.mojom-shared.h"
 #include "third_party/blink/public/common/tokens/tokens_mojom_traits.h"
 #include "ui/gfx/display_color_spaces.h"
 #include "ui/gfx/mojom/display_color_spaces_mojom_traits.h"

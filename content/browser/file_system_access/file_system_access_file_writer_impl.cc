@@ -14,6 +14,7 @@
 #include "storage/browser/file_system/file_system_context.h"
 #include "storage/browser/file_system/file_system_operation.h"
 #include "storage/browser/file_system/file_system_operation_runner.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 using blink::mojom::FileSystemAccessStatus;
 using storage::FileSystemOperation;

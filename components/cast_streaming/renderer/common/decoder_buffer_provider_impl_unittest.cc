@@ -13,6 +13,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/mojo/common/media_type_converters.h"
 #include "media/mojo/common/mojo_data_pipe_read_write.h"
+#include "media/mojo/mojom/media_types.mojom-forward.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

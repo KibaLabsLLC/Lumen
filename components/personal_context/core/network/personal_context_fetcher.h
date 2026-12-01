@@ -19,6 +19,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/personal_context/core/context_memory_error.h"
+#include "components/personal_context/proto/context_memory_service.pb.h"
 #include "url/gurl.h"
 
 namespace google::protobuf {

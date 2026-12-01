@@ -8,6 +8,10 @@
 #include <optional>
 
 #include "base/functional/callback.h"
+#include "components/cast_receiver/proto/input_event.pb.h"
+#include "components/cast_receiver/proto/keyboard_input_service.pb.h"
+#include "components/cast_receiver/proto/mouse_input_service.pb.h"
+#include "components/cast_receiver/proto/touch_input_service.pb.h"
 #include "content/public/browser/render_widget_host.h"
 #include "content/public/browser/render_widget_host_observer.h"
 #include "content/public/browser/web_contents_observer.h"

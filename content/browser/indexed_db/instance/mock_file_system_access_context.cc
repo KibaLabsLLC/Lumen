@@ -6,6 +6,7 @@
 
 #include "base/notreached.h"
 #include "base/task/sequenced_task_runner.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_transfer_token.mojom.h"
 
 namespace content::indexed_db::test {
 

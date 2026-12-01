@@ -10,6 +10,7 @@
 #include "base/files/file_path.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/file_path.mojom-shared.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/containers/span.h"

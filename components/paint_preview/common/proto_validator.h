@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PAINT_PREVIEW_COMMON_PROTO_VALIDATOR_H_
 #define COMPONENTS_PAINT_PREVIEW_COMMON_PROTO_VALIDATOR_H_
 
+#include "components/paint_preview/common/proto/paint_preview.pb.h"
 
 namespace paint_preview {
 

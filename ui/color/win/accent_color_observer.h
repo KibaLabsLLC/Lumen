@@ -11,6 +11,7 @@
 #include "base/callback_list.h"
 #include "base/component_export.h"
 #include "base/win/registry.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ui {
 

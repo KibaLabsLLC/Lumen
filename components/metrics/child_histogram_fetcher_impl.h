@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/memory/unsafe_shared_memory_region.h"
+#include "components/metrics/public/mojom/histogram_fetcher.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace base {

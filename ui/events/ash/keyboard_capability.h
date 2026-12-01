@@ -15,6 +15,8 @@
 #include "base/files/scoped_file.h"
 #include "base/functional/callback.h"
 #include "ui/base/accelerators/accelerator.h"
+#include "ui/events/ash/mojom/meta_key.mojom-shared.h"
+#include "ui/events/ash/mojom/modifier_key.mojom-shared.h"
 #include "ui/events/ash/top_row_action_keys.h"
 #include "ui/events/devices/input_device_event_observer.h"
 #include "ui/events/devices/keyboard_device.h"

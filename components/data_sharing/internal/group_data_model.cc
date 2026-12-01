@@ -16,6 +16,8 @@
 #include "components/data_sharing/internal/group_data_store.h"
 #include "components/data_sharing/public/features.h"
 #include "components/data_sharing/public/group_data.h"
+#include "components/data_sharing/public/protocol/data_sharing_sdk.pb.h"
+#include "components/sync/protocol/collaboration_group_specifics.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 
 namespace data_sharing {

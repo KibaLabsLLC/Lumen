@@ -12,6 +12,7 @@
 #include "ash/style/style_util.h"
 #include "base/time/time.h"
 #include "ui/aura/window.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
 #include "ui/compositor/layer_owner.h"
 #include "ui/compositor/layer_solid_color.h"
 #include "ui/compositor/layer_textured.h"

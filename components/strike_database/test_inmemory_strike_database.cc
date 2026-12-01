@@ -11,6 +11,7 @@
 
 #include "base/metrics/histogram_functions.h"
 #include "base/time/time.h"
+#include "components/strike_database/strike_data.pb.h"
 
 namespace strike_database {
 

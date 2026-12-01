@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "base/logging.h"
+#include "third_party/boringssl/src/pki/parser.h"
 
 namespace net {
 

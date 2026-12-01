@@ -13,6 +13,7 @@
 #include "remoting/host/host_mock_objects.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 #include "ui/aura/env.h"
 #include "ui/events/event.h"
 #include "ui/events/event_constants.h"

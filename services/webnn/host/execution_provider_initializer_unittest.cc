@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/files/file_path.h"
 #include "services/webnn/public/cpp/execution_providers_info.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom.h"
 #include "services/webnn/webnn_switches.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

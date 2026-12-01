@@ -8,6 +8,7 @@
 #include "base/containers/flat_map.h"
 #include "base/memory/weak_ptr.h"
 #include "services/device/generic_sensor/platform_sensor_provider.h"
+#include "services/device/public/mojom/sensor_provider.mojom-forward.h"
 
 namespace device {
 

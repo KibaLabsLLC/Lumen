@@ -23,6 +23,8 @@
 #include "media/base/video_frame.h"
 #include "media/base/video_util.h"
 #include "media/video/video_encoder_info.h"
+#include "third_party/libvpx/source/libvpx/vpx/vp8cx.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
 
 namespace media {
 

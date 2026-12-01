@@ -4,6 +4,7 @@
 
 #include "components/safe_browsing/core/browser/referring_app_info/referring_app_info.h"
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace safe_browsing {

@@ -4,6 +4,7 @@
 
 #include "ash/keyboard/ui/keyboard_ukm_recorder.h"
 
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "ui/base/ui_base_features.h"
 
 namespace keyboard {

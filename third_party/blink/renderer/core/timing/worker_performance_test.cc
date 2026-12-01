@@ -6,6 +6,7 @@
 #include "base/test/tracing/trace_test_utils.h"
 #include "third_party/blink/renderer/core/workers/worker_thread_test_helper.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace blink {
 class WorkerPerformanceTest : public testing::Test {

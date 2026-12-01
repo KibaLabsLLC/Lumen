@@ -7,6 +7,7 @@
 
 #include "content/browser/date_time_chooser/date_time_chooser.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/choosers/date_time_chooser.mojom-forward.h"
 
 @class DateTimeChooserCoordinator;
 

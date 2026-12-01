@@ -28,6 +28,7 @@
 #include "components/sync/base/features.h"
 #include "components/sync/model/data_batch.h"
 #include "components/sync/model/entity_change.h"
+#include "components/sync/protocol/autofill_valuable_metadata_specifics.pb.h"
 #include "components/sync/protocol/entity_data.h"
 #include "components/sync/test/mock_data_type_local_change_processor.h"
 #include "components/sync/test/unknown_field_util.h"

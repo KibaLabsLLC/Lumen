@@ -6,6 +6,7 @@
 #define EXTENSIONS_BROWSER_API_RUNTIME_RUNTIME_API_DELEGATE_H_
 
 #include "base/functional/callback.h"
+#include "extensions/common/api/runtime.h"
 #include "extensions/common/extension_id.h"
 
 class GURL;

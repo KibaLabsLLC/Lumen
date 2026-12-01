@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/containers/span.h"
+#include "third_party/dawn/include/dawn/wire/WireServer.h"
 
 namespace gpu::webgpu {
 

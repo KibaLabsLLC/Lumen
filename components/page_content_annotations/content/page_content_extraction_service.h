@@ -21,6 +21,7 @@
 #include "base/observer_list.h"
 #include "base/supports_user_data.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "components/page_content_annotations/content/producer.h"
 
 #if BUILDFLAG(IS_ANDROID)

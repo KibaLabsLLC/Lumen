@@ -8,6 +8,7 @@
 #include <memory>
 #include <utility>
 
+#include "third_party/skia/include/core/SkRRect.h"
 #include "ui/base/hit_test.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
@@ -20,8 +21,10 @@
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/shadow_value.h"
 #include "ui/linux/linux_ui.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/layout/layout_provider.h"
+#include "ui/views/vector_icons.h"
 #include "ui/views/views_delegate.h"
 #include "ui/views/widget/widget.h"
 #include "ui/views/widget/widget_delegate.h"
@@ -31,6 +34,7 @@
 #include "ui/views/window/frame_caption_button.h"
 #include "ui/views/window/frame_view_layout_linux.h"
 #include "ui/views/window/frame_view_utils_linux.h"
+#include "ui/views/window/vector_icons/vector_icons.h"
 
 namespace views {
 

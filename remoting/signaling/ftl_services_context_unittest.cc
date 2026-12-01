@@ -4,6 +4,7 @@
 
 #include "remoting/signaling/ftl_services_context.h"
 
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

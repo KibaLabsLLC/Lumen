@@ -7,6 +7,7 @@
 
 #include "base/no_destructor.h"
 #include "base/scoped_observation.h"
+#include "content/common/renderer.mojom-forward.h"
 #include "ui/native_theme/native_theme.h"
 #include "ui/native_theme/native_theme_observer.h"
 

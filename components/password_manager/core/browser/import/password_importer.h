@@ -17,6 +17,7 @@
 #include "components/password_manager/core/browser/password_store/stored_credential.h"
 #include "components/password_manager/core/browser/ui/credential_ui_entry.h"
 #include "components/password_manager/services/csv_password/csv_password_parser_service.h"
+#include "components/password_manager/services/csv_password/public/mojom/csv_password_parser.mojom.h"
 
 namespace password_manager {
 

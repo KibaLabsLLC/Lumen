@@ -9,6 +9,7 @@
 #include "base/test/task_environment.h"
 #include "components/collaboration/internal/messaging/storage/collaboration_message_util.h"
 #include "components/collaboration/internal/messaging/storage/messaging_backend_database.h"
+#include "components/collaboration/internal/messaging/storage/protocol/message.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

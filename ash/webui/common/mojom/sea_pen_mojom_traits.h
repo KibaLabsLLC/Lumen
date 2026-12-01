@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_COMMON_MOJOM_SEA_PEN_MOJOM_TRAITS_H_
 #define ASH_WEBUI_COMMON_MOJOM_SEA_PEN_MOJOM_TRAITS_H_
 
+#include "ash/webui/common/mojom/sea_pen.mojom-shared.h"
 #include "components/manta/manta_status.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 

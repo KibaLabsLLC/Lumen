@@ -24,6 +24,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/dns/dns_query.h"
 #include "net/dns/dns_response.h"
+#include "services/network/public/mojom/mdns_responder.mojom.h"
 
 namespace net {
 class IOBufferWithSize;

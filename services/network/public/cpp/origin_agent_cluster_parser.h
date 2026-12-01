@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 
 namespace network {
 

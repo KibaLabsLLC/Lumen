@@ -55,6 +55,7 @@
 #include "media/gpu/v4l2/v4l2_utils.h"
 #include "media/parsers/h264_level_limits.h"
 #include "media/parsers/h264_parser.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 #ifndef V4L2_CID_MPEG_VIDEO_H264_HIER_CODING_L0_BR
 #define V4L2_CID_MPEG_VIDEO_H264_HIER_CODING_L0_BR (V4L2_CID_CODEC_BASE + 391)

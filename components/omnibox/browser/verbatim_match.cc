@@ -13,6 +13,8 @@
 #include "components/omnibox/browser/in_memory_url_index_types.h"
 #include "components/search_engines/template_url_service.h"
 #include "content/public/common/url_constants.h"
+#include "extensions/buildflags/buildflags.h"
+#include "third_party/metrics_proto/omnibox_scoring_signals.pb.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 

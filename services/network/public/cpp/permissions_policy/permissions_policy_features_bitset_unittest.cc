@@ -6,6 +6,7 @@
 
 #include <array>
 
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

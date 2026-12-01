@@ -11,6 +11,7 @@
 #include "base/test/task_environment.h"
 #include "components/browser_apis/tab_strip/adapters/browser_adapter.h"
 #include "components/browser_apis/tab_strip/adapters/tab_strip_model_adapter.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/browser_apis/tab_strip/testing/injector.h"
 #include "components/browser_apis/tab_strip/testing/toy_tab_strip.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
@@ -18,6 +19,7 @@
 #include "components/tabs/public/tab_interface.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace tabs_api {

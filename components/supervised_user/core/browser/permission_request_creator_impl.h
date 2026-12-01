@@ -7,6 +7,7 @@
 
 #include "components/supervised_user/core/browser/parallel_fetch_manager.h"
 #include "components/supervised_user/core/browser/permission_request_creator.h"
+#include "components/supervised_user/core/browser/proto/kidsmanagement_messages.pb.h"
 #include "components/supervised_user/core/browser/proto_fetcher.h"
 
 namespace network {

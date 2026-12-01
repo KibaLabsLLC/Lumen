@@ -17,6 +17,9 @@
 #include "components/omnibox/browser/omnibox_field_trial.h"
 #include "components/omnibox/browser/omnibox_popup_selection.h"
 #include "components/omnibox/common/omnibox_feature_configs.h"
+#include "components/strings/grit/components_strings.h"
+#include "third_party/omnibox_proto/formatted_string.pb.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace omnibox {

@@ -20,6 +20,7 @@
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 #include "content/public/browser/render_process_host_creation_observer.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 #include "extensions/common/user_script.h"
 
 namespace base {

@@ -8,6 +8,7 @@
 
 #include "ash/public/cpp/accelerator_actions.h"
 #include "ash/public/cpp/accelerators.h"
+#include "ash/public/mojom/accelerator_info.mojom-shared.h"
 #include "ash/test/ash_test_util.h"
 #include "base/strings/strcat.h"
 #include "base/strings/stringprintf.h"

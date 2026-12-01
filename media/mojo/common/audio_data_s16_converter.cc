@@ -14,6 +14,8 @@
 #include "media/base/audio_timestamp_helper.h"
 #include "media/base/channel_layout.h"
 #include "media/base/channel_mixer.h"
+#include "media/mojo/mojom/audio_data.mojom.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace media {
 

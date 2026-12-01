@@ -6,6 +6,7 @@
 
 #include "base/test/scoped_feature_list.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkData.h"
 #include "ui/gfx/switches.h"
 
 namespace media {

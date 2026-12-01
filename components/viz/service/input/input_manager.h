@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/memory/weak_ptr.h"
 #include "components/input/render_input_router.h"
+#include "components/input/render_input_router.mojom.h"
 #include "components/input/render_widget_host_input_event_router.h"
 #include "components/input/utils.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"

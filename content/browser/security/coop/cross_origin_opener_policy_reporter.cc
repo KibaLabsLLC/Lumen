@@ -15,6 +15,8 @@
 #include "content/public/browser/storage_partition.h"
 #include "net/base/network_anonymization_key.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/source_location.mojom.h"
 #include "url/origin.h"
 
 namespace content {

@@ -6,6 +6,7 @@
 #define COMPONENTS_PAINT_PREVIEW_COMMON_MOJOM_PAINT_PREVIEW_TYPES_MOJOM_TRAITS_H_
 
 #include "base/notreached.h"
+#include "components/paint_preview/common/mojom/paint_preview_types.mojom-shared.h"
 #include "components/paint_preview/common/serialized_recording.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/union_traits.h"

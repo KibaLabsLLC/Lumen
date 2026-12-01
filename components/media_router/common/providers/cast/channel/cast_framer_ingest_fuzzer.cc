@@ -13,6 +13,7 @@
 #include "components/media_router/common/providers/cast/channel/cast_framer.h"
 #include "net/base/io_buffer.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_channel {
 

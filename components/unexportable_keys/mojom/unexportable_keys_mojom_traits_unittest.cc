@@ -6,6 +6,7 @@
 
 #include "base/unguessable_token.h"
 #include "components/unexportable_keys/background_task_priority.h"
+#include "components/unexportable_keys/mojom/unexportable_key_service.mojom.h"
 #include "components/unexportable_keys/unexportable_key_id.h"
 #include "crypto/sign.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

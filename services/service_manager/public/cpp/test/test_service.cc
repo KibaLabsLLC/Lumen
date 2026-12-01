@@ -5,6 +5,7 @@
 #include "services/service_manager/public/cpp/test/test_service.h"
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/service_manager/public/mojom/connector.mojom.h"
 
 namespace service_manager {
 

@@ -7,9 +7,12 @@
 #include <string>
 #include <utility>
 
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/memory/ref_counted_memory.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/notreached.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace ash {

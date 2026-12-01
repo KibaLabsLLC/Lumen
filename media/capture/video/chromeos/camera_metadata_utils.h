@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "base/numerics/checked_math.h"
 #include "media/capture/capture_export.h"
+#include "media/capture/video/chromeos/mojom/camera_metadata.mojom.h"
 
 namespace media {
 

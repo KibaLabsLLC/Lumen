@@ -22,6 +22,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/scoped_logging_settings.h"
 #include "base/version_info/channel.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "google_apis/api_key_cache.h"
 #include "google_apis/default_api_keys.h"
@@ -124,6 +125,8 @@ namespace official_build {
 // Undef include guard so things get defined again, within this namespace.
 #undef GOOGLE_APIS_INTERNAL_GOOGLE_CHROME_API_KEYS_
 #undef GOOGLE_APIS_INTERNAL_METRICS_SIGNING_KEY_H_
+#include "google_apis/internal/google_chrome_api_keys.h"
+#include "google_apis/internal/metrics_signing_key.h"
 
 // This file must be included after the internal files defining official keys.
 #include "google_apis/default_api_keys-inc.cc"

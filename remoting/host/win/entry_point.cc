@@ -4,6 +4,7 @@
 
 #include <windows.h>
 
+#include "base/clang_profiling_buildflags.h"
 #include "remoting/host/host_main.h"
 
 // The common entry point for remoting_host.exe and remoting_desktop.exe. In

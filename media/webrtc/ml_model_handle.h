@@ -12,6 +12,7 @@
 // issues on 32-bit platforms.
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wshorten-64-to-32"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 #pragma clang diagnostic pop
 
 namespace media {

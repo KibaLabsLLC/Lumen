@@ -23,6 +23,7 @@
 #include "base/time/time.h"
 #include "base/types/expected_macros.h"
 #include "base/values.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/google/core/common/google_util.h"
 #include "components/ntp_tiles/features.h"
@@ -43,6 +44,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#include "components/grit/components_resources.h"
 #include "ui/base/resource/resource_bundle.h"
 #endif
 

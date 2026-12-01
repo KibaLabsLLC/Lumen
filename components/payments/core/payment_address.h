@@ -6,6 +6,7 @@
 #define COMPONENTS_PAYMENTS_CORE_PAYMENT_ADDRESS_H_
 
 #include "base/values.h"
+#include "components/payments/mojom/payment_request_data.mojom.h"
 
 // C++ bindings for the PaymentRequest API PaymentAddress. Conforms to the
 // following spec:

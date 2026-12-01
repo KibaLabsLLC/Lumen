@@ -6,6 +6,7 @@
 #define COMPONENTS_ENTERPRISE_CONNECTORS_CORE_CONNECTORS_PREFS_H_
 
 #include "build/build_config.h"
+#include "components/enterprise/buildflags/buildflags.h"
 
 class PrefRegistrySimple;
 

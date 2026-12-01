@@ -20,6 +20,7 @@
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/url_constants.h"
 #include "content/public/test/scoped_web_ui_controller_factory_registration.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "ui/webui/mojo_web_ui_controller.h"
 #include "url/gurl.h"
 

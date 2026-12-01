@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/enterprise/common/proto/synced_from_google3/chrome_reporting_entity.pb.h"
 
 namespace enterprise_connectors {
 

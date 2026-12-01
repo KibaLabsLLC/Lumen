@@ -18,6 +18,7 @@
 #include "ash/public/cpp/accessibility_focus_ring_controller.h"
 #include "base/functional/bind.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace ash {

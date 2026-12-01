@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_FIELD_TRIAL_RECORDER_H_
 
 #include "base/threading/thread_checker.h"
+#include "content/common/field_trial_recorder.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

@@ -12,6 +12,7 @@
 
 #include "base/functional/callback.h"
 #include "base/values.h"
+#include "extensions/common/mojom/event_dispatcher.mojom-forward.h"
 #include "extensions/renderer/bindings/api_binding.h"
 #include "extensions/renderer/bindings/api_binding_types.h"
 #include "extensions/renderer/bindings/api_event_handler.h"

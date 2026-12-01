@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/metrics/structured/event.h"
+#include "components/metrics/structured/mojom/event.mojom.h"
 
 namespace mojo {
 

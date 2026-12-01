@@ -17,6 +17,8 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
+#include "ui/accessibility/ax_constants.mojom.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_id_forward.h"
 #include "ui/accessibility/ax_role_properties.h"
 #include "ui/accessibility/ax_selection.h"
@@ -24,15 +26,18 @@
 #include "ui/accessibility/platform/ax_platform.h"
 #include "ui/accessibility/platform/ax_platform_tree_manager_delegate.h"
 #include "ui/accessibility/platform/browser_accessibility_manager.h"
+#include "ui/base/buildflags.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/strings/grit/auto_image_annotation_strings.h"
 
 // Fuchsia WebEngine doesn't use these strings, so they are excluded to save
 // space.
 // TODO(https://crbug.com/358567091): Move this logic outside of
 // BrowserAccessibility to avoid platform-specific code in the base class.
 #if !BUILDFLAG(IS_FUCHSIA)
+#include "ui/strings/grit/ax_strings.h"
 #endif  // !BUILDFLAG(IS_FUCHSIA)
 
 namespace ui {

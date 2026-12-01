@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_DICTATION_DICTATION_AGENT_IMPL_H_
 
 #include "base/types/pass_key.h"
+#include "third_party/blink/public/mojom/dictation/dictation_agent.mojom-blink.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"

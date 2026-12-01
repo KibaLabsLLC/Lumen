@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/display/mojom/screen_infos.mojom.h"
 #include "ui/display/screen_infos.h"
 
 namespace {

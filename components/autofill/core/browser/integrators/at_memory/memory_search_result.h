@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "components/autofill/core/browser/integrators/at_memory/memory_data_type.h"
+#include "components/personal_context/proto/features/at_memory.pb.h"
 
 namespace autofill {
 

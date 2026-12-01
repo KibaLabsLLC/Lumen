@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/span.h"
+#include "services/network/public/mojom/integrity_algorithm.mojom.h"
 
 namespace network {
 

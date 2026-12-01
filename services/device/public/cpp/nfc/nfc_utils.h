@@ -11,6 +11,7 @@
 #if BUILDFLAG(IS_IOS)
 #include <CoreNFC/CoreNFC.h>
 
+#include "services/device/public/mojom/nfc.mojom.h"
 #endif
 
 namespace device {

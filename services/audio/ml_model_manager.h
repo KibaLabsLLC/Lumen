@@ -15,6 +15,7 @@
 #include "base/thread_annotations.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/audio/public/mojom/ml_model_manager.mojom.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace media {

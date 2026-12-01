@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "ui/display/display_layout.h"
+#include "ui/display/mojom/display_layout.mojom.h"
 
 namespace mojo {
 

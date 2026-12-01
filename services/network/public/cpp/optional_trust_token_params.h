@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 
 namespace network {
 

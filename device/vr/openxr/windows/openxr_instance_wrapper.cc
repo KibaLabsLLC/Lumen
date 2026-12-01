@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "base/memory/singleton.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

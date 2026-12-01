@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_CONNECTION_ALLOWLIST_VIOLATION_REPORT_BODY_H_
 
 #include "services/network/public/cpp/connection_allowlist.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_connection_allowlist_disposition.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/frame/location_report_body.h"

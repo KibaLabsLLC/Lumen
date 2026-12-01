@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_SERVICES_MEDIA_FOUNDATION_PREFERENCES_H_
 
 #include "base/functional/callback_forward.h"
+#include "media/mojo/mojom/media_foundation_preferences.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "url/gurl.h"
 

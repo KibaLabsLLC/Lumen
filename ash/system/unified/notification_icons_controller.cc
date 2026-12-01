@@ -9,9 +9,11 @@
 
 #include "ash/constants/ash_constants.h"
 #include "ash/public/cpp/vm_camera_mic_constants.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/system/notification_center/message_center_utils.h"
 #include "ash/system/notification_center/notification_center_tray.h"
@@ -31,6 +33,7 @@
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
+#include "ui/message_center/vector_icons.h"
 #include "ui/views/controls/image_view.h"
 
 namespace ash {

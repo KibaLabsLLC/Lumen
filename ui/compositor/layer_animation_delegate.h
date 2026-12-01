@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/compositor/property_change_reason.h"
 #include "ui/gfx/geometry/linear_gradient.h"

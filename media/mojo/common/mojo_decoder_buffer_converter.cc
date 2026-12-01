@@ -19,6 +19,7 @@
 #include "media/base/media_util.h"
 #include "media/mojo/common/media_type_converters.h"
 #include "media/mojo/common/mojo_pipe_read_write_util.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 using media::mojo_pipe_read_write_util::IsPipeReadWriteError;
 

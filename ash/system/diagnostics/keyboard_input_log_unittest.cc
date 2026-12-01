@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "ash/system/diagnostics/log_test_helpers.h"
+#include "ash/webui/diagnostics_ui/mojom/input_data_provider.mojom.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/logging.h"

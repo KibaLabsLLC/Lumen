@@ -11,6 +11,8 @@
 
 #include "ash/ash_export.h"
 #include "ash/public/cpp/accelerators.h"
+#include "ash/strings/grit/ash_strings.h"
+#include "build/branding_buildflags.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_codes.h"

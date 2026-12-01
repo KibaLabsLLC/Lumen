@@ -23,6 +23,7 @@
 #include "media/audio/test_audio_thread.h"
 #include "remoting/host/audio_capturer.h"
 #include "remoting/host/chromeos/audio_helper_chromeos.h"
+#include "remoting/proto/audio.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

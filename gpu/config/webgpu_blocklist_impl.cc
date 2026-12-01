@@ -13,11 +13,13 @@
 #include "base/strings/string_split.h"
 #include "build/build_config.h"
 #include "gpu/config/gpu_finch_features.h"
+#include "ui/gl/buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 #endif
 
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"
 
 namespace gpu {
 

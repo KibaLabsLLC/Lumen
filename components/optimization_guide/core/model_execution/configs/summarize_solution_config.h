@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "components/optimization_guide/proto/manifest.pb.h"
 
 namespace optimization_guide {
 

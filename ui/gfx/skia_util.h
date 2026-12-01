@@ -5,6 +5,7 @@
 #ifndef UI_GFX_SKIA_UTIL_H_
 #define UI_GFX_SKIA_UTIL_H_
 
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/gfx/gfx_skia_export.h"
 
 class SkBitmap;

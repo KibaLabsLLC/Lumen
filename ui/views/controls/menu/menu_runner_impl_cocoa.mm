@@ -25,6 +25,7 @@
 #include "ui/gfx/platform_font_mac.h"
 #import "ui/menus/cocoa/menu_controller.h"
 #include "ui/native_theme/native_theme.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/menu/menu_config.h"
 #include "ui/views/controls/menu/menu_controller_cocoa_delegate_params.h"
 #include "ui/views/interaction/element_tracker_views.h"

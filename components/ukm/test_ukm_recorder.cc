@@ -13,6 +13,7 @@
 #include "base/metrics/metrics_hashes.h"
 #include "components/metrics/metrics_reporting_choice_service.h"
 #include "services/metrics/public/cpp/delegating_ukm_recorder.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_source.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

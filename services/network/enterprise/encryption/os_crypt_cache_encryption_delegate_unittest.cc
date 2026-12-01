@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/base/net_errors.h"
 #include "net/disk_cache/cache_encryption_delegate.h"
+#include "services/network/public/mojom/cache_encryption_provider.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network::enterprise_encryption {

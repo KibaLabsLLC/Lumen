@@ -8,6 +8,7 @@
 
 #include "base/time/time.h"
 #include "services/device/compute_pressure/virtual_cpu_probe_manager.h"
+#include "services/device/public/mojom/pressure_manager.mojom.h"
 
 namespace device {
 

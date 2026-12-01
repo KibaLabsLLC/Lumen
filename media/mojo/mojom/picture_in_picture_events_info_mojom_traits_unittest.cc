@@ -5,6 +5,7 @@
 #include "media/mojo/mojom/picture_in_picture_events_info_mojom_traits.h"
 
 #include "media/base/picture_in_picture_events_info.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

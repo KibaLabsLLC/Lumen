@@ -40,10 +40,13 @@
 #include "base/test/scoped_logging_settings.h"
 #include "build/buildflag.h"
 #include "sql/database.h"
+#include "sql/fuzzers/sql_disk_corruption.pb.h"
+#include "sql/fuzzers/sql_disk_corruption_fuzzable.pb.h"
 #include "sql/recovery.h"
 #include "sql/statement.h"
 #include "sql/test/test_helpers.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
+#include "third_party/sqlite/fuzz/sql_query_grammar.pb.h"
 #include "third_party/sqlite/fuzz/sql_query_proto_to_string.h"
 
 namespace {

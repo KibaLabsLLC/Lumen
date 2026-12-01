@@ -6,7 +6,9 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "ui/accessibility/ax_mode.h"
+#include "ui/accessibility/mojom/ax_mode.mojom.h"
 
 namespace {
 

@@ -12,6 +12,7 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/rect_f.h"
 
 namespace shape_detection {

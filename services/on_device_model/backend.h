@@ -9,6 +9,8 @@
 #include "base/types/expected.h"
 #include "services/on_device_model/backend_model.h"
 #include "services/on_device_model/public/cpp/service_client.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 
 namespace on_device_model {
 

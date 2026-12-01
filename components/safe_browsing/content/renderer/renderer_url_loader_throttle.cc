@@ -8,6 +8,7 @@
 #include "services/network/public/cpp/resource_request.h"
 
 #if BUILDFLAG(ENABLE_EXTENSIONS)
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "extensions/common/constants.h"  // nogncheck
 #endif
 

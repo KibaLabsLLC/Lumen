@@ -18,6 +18,8 @@
 #include "net/base/backoff_entry.h"
 #include "net/base/hash_value.h"
 #include "net/cert/signed_certificate_timestamp_and_status.h"
+#include "services/network/public/mojom/network_context.mojom-shared.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 #include "services/network/sct_auditing/sct_auditing_cache.h"
 #include "services/network/sct_auditing/sct_auditing_reporter.h"
 

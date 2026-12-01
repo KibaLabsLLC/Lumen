@@ -11,6 +11,7 @@
 #include "content/browser/webid/flags.h"
 #include "content/browser/webid/webid_utils.h"
 #include "net/base/schemeful_site.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-shared.h"
 #include "ui/gfx/color_utils.h"
 
 namespace content::webid {

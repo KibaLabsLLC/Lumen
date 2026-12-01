@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace {
 void AddAction(

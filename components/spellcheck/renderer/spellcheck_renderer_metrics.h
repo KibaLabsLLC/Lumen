@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "components/spellcheck/spellcheck_buildflags.h"
 
 // A namespace for recording spell-check related histograms.
 // This namespace encapsulates histogram names and metrics API for the renderer

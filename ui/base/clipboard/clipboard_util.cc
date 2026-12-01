@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/threading/thread_restrictions.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/gfx/codec/png_codec.h"
 

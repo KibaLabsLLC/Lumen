@@ -29,6 +29,7 @@
 #include "base/json/json_reader.h"
 #include "base/time/default_tick_clock.h"
 #include "base/time/time.h"
+#include "chromeos/dbus/power_manager/backlight.pb.h"
 #include "ui/compositor/layer.h"
 #include "ui/display/tablet_state.h"
 #include "ui/display/types/display_snapshot.h"

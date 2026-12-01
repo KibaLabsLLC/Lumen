@@ -4,6 +4,7 @@
 
 #include "ui/ozone/platform/drm/gpu/drm_overlay_candidates.h"
 
+#include "media/media_buildflags.h"
 #include "ui/ozone/platform/drm/gpu/drm_overlay_manager.h"
 #include "ui/ozone/public/overlay_surface_candidate.h"
 

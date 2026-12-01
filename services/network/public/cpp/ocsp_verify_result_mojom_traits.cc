@@ -5,6 +5,8 @@
 #include "services/network/public/cpp/ocsp_verify_result_mojom_traits.h"
 
 #include "base/notreached.h"
+#include "services/network/public/mojom/ocsp_verify_result.mojom-shared.h"
+#include "third_party/boringssl/src/include/openssl/pki/ocsp.h"
 
 namespace mojo {
 

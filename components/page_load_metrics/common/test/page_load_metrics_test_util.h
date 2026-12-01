@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/byte_size.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 
 // Helper that fills in any timing fields that page load metrics requires but
 // that are currently missing.

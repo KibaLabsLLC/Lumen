@@ -9,10 +9,12 @@
 
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "cc/mojom/render_frame_metadata.mojom-shared.h"
 #include "cc/trees/render_frame_metadata.h"
 #include "components/viz/common/surfaces/tracked_element_rects.h"
 #include "services/viz/public/cpp/compositing/local_surface_id_mojom_traits.h"
 #include "skia/public/mojom/skcolor4f_mojom_traits.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace mojo {
 

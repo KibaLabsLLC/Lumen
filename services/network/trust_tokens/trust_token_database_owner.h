@@ -15,6 +15,7 @@
 #include "components/sqlite_proto/key_value_data.h"
 #include "components/sqlite_proto/key_value_table.h"
 #include "components/sqlite_proto/proto_table_manager.h"
+#include "services/network/trust_tokens/proto/storage.pb.h"
 
 namespace sql {
 

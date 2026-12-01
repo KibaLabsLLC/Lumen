@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "components/input/event_with_latency_info.h"
+#include "components/input/render_input_router.mojom.h"
 #include "components/input/render_input_router_delegate.h"
 #include "components/input/render_input_router_iterator.h"
 #include "components/viz/common/resources/peak_gpu_memory_tracker.h"

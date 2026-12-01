@@ -17,6 +17,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "components/omnibox/browser/on_device_tail_tokenizer.h"
+#include "components/optimization_guide/proto/on_device_tail_suggest_model_metadata.pb.h"
+#include "third_party/tflite/src/tensorflow/lite/interpreter.h"
+#include "third_party/tflite/src/tensorflow/lite/signature_runner.h"
 
 // The on device tail model executor implements a beam search algorithm
 // (https://en.wikipedia.org/wiki/Beam_search) to generate complete suggestions

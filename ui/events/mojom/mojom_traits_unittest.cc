@@ -13,6 +13,7 @@
 #include "ui/events/event.h"
 #include "ui/events/ipc/ui_events_param_traits_macros.h"
 #include "ui/events/keycodes/dom/dom_code.h"
+#include "ui/events/mojom/event.mojom.h"
 #include "ui/events/mojom/event_mojom_traits.h"
 #include "ui/events/test/keyboard_layout.h"
 #include "ui/gfx/geometry/clamp_float_geometry.h"

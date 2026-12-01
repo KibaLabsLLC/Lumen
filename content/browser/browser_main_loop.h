@@ -19,6 +19,10 @@
 #include "content/browser/browser_process_io_thread.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/browser_main_runner.h"
+#include "media/media_buildflags.h"
+#include "services/viz/public/mojom/compositing/compositing_mode_watcher.mojom.h"
+#include "ui/base/buildflags.h"
+#include "ui/base/ozone_buildflags.h"
 
 #if defined(USE_AURA)
 namespace aura {

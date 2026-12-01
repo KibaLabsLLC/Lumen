@@ -8,6 +8,8 @@
 #include <memory>
 
 #include "ash/webui/common/chrome_os_webui_config.h"
+#include "ash/webui/common/mojom/accessibility_features.mojom.h"
+#include "ash/webui/scanning/mojom/scanning.mojom-forward.h"
 #include "ash/webui/scanning/scanning_handler.h"
 #include "ash/webui/scanning/url_constants.h"
 #include "base/functional/callback.h"

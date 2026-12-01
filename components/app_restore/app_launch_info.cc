@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 namespace app_restore {
 

@@ -19,6 +19,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
 #include "net/base/module/net_module.h"
+#include "net/grit/net_resources.h"
 
 namespace net {
 

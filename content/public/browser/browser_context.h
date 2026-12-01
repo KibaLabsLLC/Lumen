@@ -30,6 +30,10 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/schemeful_site.h"
 #include "net/http/http_request_headers.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom-forward.h"
+#include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom-forward.h"
+#include "third_party/blink/public/mojom/push_messaging/push_messaging_status.mojom-forward.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"
 
 class GURL;
 

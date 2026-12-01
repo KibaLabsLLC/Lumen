@@ -10,6 +10,7 @@
 #include "content/public/browser/file_system_access_entry_factory.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "storage/browser/quota/quota_manager.h"
 

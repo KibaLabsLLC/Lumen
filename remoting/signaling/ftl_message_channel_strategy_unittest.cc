@@ -23,6 +23,7 @@
 #include "base/time/time.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/scoped_protobuf_http_request.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 #include "remoting/signaling/ftl_services_context.h"
 #include "remoting/signaling/message_channel.h"
 #include "remoting/signaling/signaling_tracker.h"

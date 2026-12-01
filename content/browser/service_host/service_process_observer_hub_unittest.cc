@@ -9,6 +9,7 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/service_process_info.h"
 #include "content/public/test/browser_task_environment.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

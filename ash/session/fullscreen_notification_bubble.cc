@@ -15,10 +15,12 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "components/fullscreen_control/subtle_notification_view.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/aura/window.h"
 #include "ui/aura/window_observer.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 

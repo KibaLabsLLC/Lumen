@@ -29,9 +29,12 @@
 #include "content/public/browser/user_browser_context.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/content_switches.h"
+#include "ipc/constants.mojom.h"
 #include "media/base/media_switches.h"
+#include "media/mojo/mojom/speech_recognizer.mojom.h"
 #include "mojo/public/cpp/bindings/message.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 

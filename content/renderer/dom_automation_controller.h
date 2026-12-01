@@ -7,9 +7,12 @@
 
 #include <stdint.h>
 
+#include "content/common/dom_automation_controller.mojom.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "gin/wrappable.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
+#include "v8/include/cppgc/persistent.h"
+#include "v8/include/cppgc/prefinalizer.h"
 
 namespace blink {
 class WebLocalFrame;

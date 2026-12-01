@@ -12,6 +12,7 @@
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
 #include "device/bluetooth/dbus/bluetooth_metrics_helper.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

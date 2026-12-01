@@ -14,6 +14,7 @@
 #include "base/types/expected.h"
 #include "chromeos/ash/components/login/auth/public/user_context.h"
 #include "chromeos/ash/components/osauth/public/auth_session_storage.h"
+#include "chromeos/ash/services/auth_factor_config/public/mojom/auth_factor_config.mojom.h"
 
 namespace cryptohome {
 class AuthFactor;

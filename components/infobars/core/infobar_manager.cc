@@ -9,6 +9,7 @@
 
 #include "base/command_line.h"
 #include "base/observer_list.h"
+#include "build/branding_buildflags.h"
 #include "components/infobars/core/confirm_infobar_delegate.h"
 #include "components/infobars/core/infobar.h"
 #include "components/infobars/core/infobars_switches.h"

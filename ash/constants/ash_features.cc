@@ -8,7 +8,9 @@
 #include "ash_features.h"
 #include "base/feature_list.h"
 #include "base/metrics/field_trial_params.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "chromeos/components/libsegmentation/buildflags.h"
 #include "chromeos/constants/chromeos_features.h"
 
 #if defined(ARCH_CPU_ARM_FAMILY)

@@ -6,6 +6,7 @@
 #define COMPONENTS_WEBAUTHN_JSON_VALUE_CONVERSIONS_H_
 
 #include "base/values.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-forward.h"
 
 namespace webauthn {
 

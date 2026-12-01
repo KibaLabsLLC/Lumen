@@ -5,6 +5,7 @@
 #include "net/base/scheduler/net_task_priority.h"
 
 #include "base/notreached.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 
 namespace net {
 

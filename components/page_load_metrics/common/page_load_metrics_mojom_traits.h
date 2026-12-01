@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "base/time/time.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/subresource_load_metrics.h"
 

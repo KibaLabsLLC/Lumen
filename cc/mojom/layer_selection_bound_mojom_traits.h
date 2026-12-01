@@ -6,6 +6,7 @@
 #define CC_MOJOM_LAYER_SELECTION_BOUND_MOJOM_TRAITS_H_
 
 #include "cc/input/layer_selection_bound.h"
+#include "cc/mojom/layer_selection_bound.mojom.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/mojom/selection_bound_mojom_traits.h"
 

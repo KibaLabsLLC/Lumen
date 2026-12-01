@@ -5,6 +5,8 @@
 #ifndef ASH_WM_CORAL_FAKE_CORAL_PROCESSOR_H_
 #define ASH_WM_CORAL_FAKE_CORAL_PROCESSOR_H_
 
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
+#include "chromeos/services/machine_learning/public/mojom/machine_learning_service.mojom.h"
 
 namespace ash {
 

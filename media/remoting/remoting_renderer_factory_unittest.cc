@@ -21,6 +21,7 @@
 #include "media/remoting/test_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 #include "ui/gfx/color_space.h"
 
 using openscreen::cast::RpcMessenger;

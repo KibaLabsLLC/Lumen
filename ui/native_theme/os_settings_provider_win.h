@@ -10,6 +10,7 @@
 #include "base/containers/flat_map.h"
 #include "base/functional/bind.h"
 #include "base/win/registry.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/win/accent_color_observer.h"
 #include "ui/gfx/win/singleton_hwnd.h"
 #include "ui/native_theme/os_settings_provider.h"

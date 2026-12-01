@@ -17,6 +17,7 @@
 #include "media/cdm/cdm_allocator.h"
 #include "media/cdm/cdm_document_service.h"
 #include "media/cdm/output_protection.h"
+#include "media/media_buildflags.h"
 #include "url/origin.h"
 
 namespace cdm {

@@ -9,6 +9,8 @@
 #include "remoting/base/compound_buffer.h"
 #include "remoting/base/constants.h"
 #include "remoting/base/logging.h"
+#include "remoting/proto/control.pb.h"
+#include "remoting/proto/internal.pb.h"
 #include "remoting/protocol/clipboard_stub.h"
 #include "remoting/protocol/host_stub.h"
 #include "remoting/protocol/message_pipe.h"

@@ -10,6 +10,8 @@
 #include "base/component_export.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
+#include "services/accessibility/public/mojom/automation.mojom.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/ax_event.h"
 #include "ui/accessibility/ax_event_generator.h"
 #include "ui/accessibility/ax_relative_bounds.h"
@@ -18,6 +20,7 @@
 #include "ui/accessibility/platform/automation/automation_api_util.h"
 #include "ui/accessibility/platform/automation/automation_ax_tree_wrapper.h"
 #include "ui/gfx/geometry/point.h"
+#include "v8/include/v8-isolate.h"
 
 namespace ui {
 class AutomationV8Bindings;

@@ -6,6 +6,8 @@
 #define ASH_WEBUI_COMMON_BACKEND_SHORTCUT_INPUT_PROVIDER_H_
 
 #include "ash/accelerators/shortcut_input_handler.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
+#include "ash/webui/common/mojom/shortcut_input_provider.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "ui/events/event.h"

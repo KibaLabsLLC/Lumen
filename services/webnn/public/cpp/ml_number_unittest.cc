@@ -5,6 +5,7 @@
 #include "services/webnn/public/cpp/ml_number.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace webnn {
 

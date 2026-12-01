@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_WORKERS_SHARED_WORKER_CLIENT_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_WORKERS_SHARED_WORKER_CLIENT_H_
 
+#include "third_party/blink/public/mojom/worker/shared_worker_client.mojom-blink.h"
 
 #include "third_party/blink/renderer/platform/heap/persistent.h"
 

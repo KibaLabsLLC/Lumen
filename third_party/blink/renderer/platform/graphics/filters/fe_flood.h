@@ -24,6 +24,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_FILTERS_FE_FLOOD_H_
 
 #include "third_party/blink/renderer/platform/graphics/filters/filter_effect.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 

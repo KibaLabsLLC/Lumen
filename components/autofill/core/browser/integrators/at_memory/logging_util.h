@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/personal_context/proto/features/at_memory.pb.h"
 
 namespace autofill {
 

@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/boca/babelorca/tachyon_utils.h"
 
 #include "base/uuid.h"
+#include "chromeos/ash/components/boca/babelorca/proto/tachyon_common.pb.h"
 #include "chromeos/ash/components/boca/babelorca/tachyon_constants.h"
 
 namespace ash::babelorca {

@@ -4,6 +4,12 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_media_binding.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_cylinder_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_equirect_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_media_cylinder_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_media_equirect_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_media_quad_layer_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_quad_layer_init.h"
 #include "third_party/blink/renderer/core/html/media/html_video_element.h"
 #include "third_party/blink/renderer/modules/xr/xr_cylinder_layer.h"
 #include "third_party/blink/renderer/modules/xr/xr_equirect_layer.h"

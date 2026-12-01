@@ -11,6 +11,7 @@
 #include "base/containers/span.h"
 #include "crypto/crypto_export.h"
 #include "crypto/subtle_passkey.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace crypto::keypair {
 

@@ -19,11 +19,19 @@
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "ui/base/webui/resource_path.h"
 #include "ui/base/webui/web_ui_util.h"
+#include "ui/webui/resources/grit/webui_resources.h"
+#include "ui/webui/resources/grit/webui_resources_map.h"
 #include "url/origin.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "ash/webui/grit/ash_webui_common_resources_map.h"
+#include "content/grit/content_resources.h"
+#include "content/grit/content_resources_map.h"
+#include "mojo/public/js/grit/mojo_bindings_resources.h"
+#include "mojo/public/js/grit/mojo_bindings_resources_map.h"
 #endif
 
 namespace content {

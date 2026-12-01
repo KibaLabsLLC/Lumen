@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_SPEECH_RECOGNITION_RECOGNITION_CONTEXT_MOJOM_TRAITS_H_
 
 #include "media/mojo/mojom/speech_recognition_recognition_context.h"
+#include "media/mojo/mojom/speech_recognition_recognition_context.mojom.h"
 
 namespace mojo {
 

@@ -7,6 +7,7 @@
 #include "ash/constants/ash_features.h"
 #include "ash/events/event_rewriter_controller_impl.h"
 #include "ash/public/cpp/input_device_settings_controller.h"
+#include "ash/public/mojom/input_device_settings.mojom.h"
 #include "ash/shell.h"
 #include "ash/test/ash_test_base.h"
 #include "base/test/scoped_feature_list.h"

@@ -17,6 +17,10 @@
 #include "net/base/net_string_util.h"
 #include "net/ntlm/ntlm_buffer_writer.h"
 #include "net/ntlm/ntlm_constants.h"
+#include "third_party/boringssl/src/include/openssl/des.h"
+#include "third_party/boringssl/src/include/openssl/hmac.h"
+#include "third_party/boringssl/src/include/openssl/md4.h"
+#include "third_party/boringssl/src/include/openssl/md5.h"
 
 namespace net::ntlm {
 

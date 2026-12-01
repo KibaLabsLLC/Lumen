@@ -10,6 +10,7 @@
 #include "ash/login_status.h"
 #include "ash/public/cpp/ash_view_ids.h"
 #include "ash/public/cpp/test/test_system_tray_client.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/icon_button.h"
 #include "ash/system/network/fake_network_detailed_view_delegate.h"
 #include "ash/system/network/network_feature_tile.h"

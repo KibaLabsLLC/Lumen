@@ -7,6 +7,7 @@
 #include "base/check.h"
 #include "base/i18n/string_compare.h"
 #include "base/notreached.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/models/image_model.h"
 

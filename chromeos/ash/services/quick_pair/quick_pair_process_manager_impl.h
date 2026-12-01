@@ -11,6 +11,8 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/weak_ptr.h"
 #include "base/unguessable_token.h"
+#include "chromeos/ash/services/quick_pair/public/mojom/fast_pair_data_parser.mojom.h"
+#include "chromeos/ash/services/quick_pair/public/mojom/quick_pair_service.mojom.h"
 #include "chromeos/ash/services/quick_pair/quick_pair_process_manager.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"

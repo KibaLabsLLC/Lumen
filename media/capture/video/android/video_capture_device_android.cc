@@ -39,6 +39,7 @@
 #include "media/capture/video/android/photo_capabilities.h"
 #include "media/capture/video/android/video_capture_device_factory_android.h"
 #include "media/capture/video/video_capture_gpu_channel_host.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/size.h"

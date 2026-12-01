@@ -15,6 +15,7 @@
 
 #include "base/types/expected.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gl/dc_commit_error.h"
 
 namespace gl {

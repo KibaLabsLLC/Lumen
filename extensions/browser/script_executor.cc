@@ -35,7 +35,10 @@
 #include "extensions/browser/script_injection_tracker.h"
 #include "extensions/browser/scripting_utils.h"
 #include "extensions/common/content_script_injection_url_getter.h"
+#include "extensions/common/mojom/host_id.mojom.h"
+#include "extensions/common/mojom/match_origin_as_fallback.mojom-shared.h"
 #include "extensions/common/permissions/permissions_data.h"
+#include "pdf/buildflags.h"
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_PDF)

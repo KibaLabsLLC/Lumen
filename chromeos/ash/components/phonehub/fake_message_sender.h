@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 
 namespace ash::phonehub {
 

@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "components/subresource_filter/core/mojom/subresource_filter.mojom.h"
 
 namespace subresource_filter {
 

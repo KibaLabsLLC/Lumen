@@ -12,6 +12,8 @@
 #include <vector>
 
 #include "extensions/common/install_warning.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
+#include "third_party/icu/fuzzers/fuzzer_utils.h"
 
 namespace extensions {
 

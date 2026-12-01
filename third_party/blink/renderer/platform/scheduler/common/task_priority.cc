@@ -7,6 +7,7 @@
 #include "base/task/sequence_manager/sequence_manager.h"
 #include "base/task/sequence_manager/task_queue.h"
 #include "base/task/thread_type.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 
 namespace blink::scheduler {
 

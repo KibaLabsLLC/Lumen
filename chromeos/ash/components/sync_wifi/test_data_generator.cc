@@ -5,6 +5,8 @@
 #include "base/notreached.h"
 #include "base/strings/string_number_conversions.h"
 #include "chromeos/ash/components/sync_wifi/network_identifier.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::sync_wifi {
 

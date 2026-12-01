@@ -7,6 +7,7 @@
 #include <array>
 
 #include "base/containers/fixed_flat_map.h"
+#include "third_party/blink/renderer/core/css_value_keywords.h"
 #include "third_party/blink/renderer/platform/graphics/color.h"
 
 namespace blink {

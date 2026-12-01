@@ -39,6 +39,7 @@
 #include "third_party/blink/renderer/platform/graphics/scrollbar_theme_settings.h"
 #include "third_party/blink/renderer/platform/renderer_process_security_state.h"
 #include "third_party/blink/renderer/platform/runtime_enabled_feature_checks.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

@@ -12,6 +12,8 @@
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/dom_scenario.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/fuzztest/src/fuzztest/googletest_fixture_adapter.h"
 
 namespace blink {
 

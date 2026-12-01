@@ -4,6 +4,7 @@
 
 #include "components/password_manager/services/csv_password/csv_password_parser_service.h"
 
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/service_process_host.h"
 
 namespace password_manager {

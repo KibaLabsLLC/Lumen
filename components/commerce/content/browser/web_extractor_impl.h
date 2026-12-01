@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_COMMERCE_CONTENT_BROWSER_WEB_EXTRACTOR_IMPL_H_
 #define COMPONENTS_COMMERCE_CONTENT_BROWSER_WEB_EXTRACTOR_IMPL_H_
 
+#include "components/commerce/core/mojom/commerce_web_extractor.mojom.h"
 #include "components/commerce/core/web_extractor.h"
 #include "components/commerce/core/web_wrapper.h"
 #include "mojo/public/cpp/bindings/remote.h"

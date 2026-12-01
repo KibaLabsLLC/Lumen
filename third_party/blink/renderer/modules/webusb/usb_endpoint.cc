@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/modules/webusb/usb_endpoint.h"
 
+#include "services/device/public/mojom/usb_device.mojom-blink.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_usb_direction.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_usb_endpoint_type.h"
 #include "third_party/blink/renderer/core/dom/dom_exception.h"
 #include "third_party/blink/renderer/modules/webusb/usb_alternate_interface.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"

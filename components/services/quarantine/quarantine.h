@@ -8,6 +8,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "components/services/quarantine/public/mojom/quarantine.mojom.h"
 
 class GURL;
 

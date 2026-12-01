@@ -4,6 +4,7 @@
 
 #include "components/media_router/common/media_sink.h"
 
+#include "components/media_router/common/mojom/media_route_provider_id.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace media_router {

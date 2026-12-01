@@ -11,6 +11,7 @@
 #include "components/feature_engagement/internal/event_storage_validator.h"
 #include "components/feature_engagement/internal/event_store.h"
 #include "components/feature_engagement/internal/in_memory_event_store.h"
+#include "components/feature_engagement/internal/proto/feature_event.pb.h"
 #include "components/feature_engagement/internal/test/event_util.h"
 #include "components/leveldb_proto/public/proto_database.h"
 #include "components/leveldb_proto/testing/fake_db.h"

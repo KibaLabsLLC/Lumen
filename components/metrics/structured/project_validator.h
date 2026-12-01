@@ -11,6 +11,7 @@
 
 #include "components/metrics/structured/enums.h"
 #include "components/metrics/structured/event_validator.h"
+#include "third_party/metrics_proto/structured_data.pb.h"
 
 namespace metrics::structured {
 

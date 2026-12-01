@@ -9,6 +9,7 @@
 
 #include "ash/ambient/ambient_controller.h"
 #include "ash/ambient/ambient_photo_cache.h"
+#include "ash/public/cpp/ambient/proto/photo_cache_entry.pb.h"
 #include "ash/public/cpp/image_util.h"
 #include "ash/shell.h"
 #include "base/check.h"

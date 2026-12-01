@@ -6,6 +6,7 @@
 
 #include "components/segmentation_platform/internal/config_parser.h"
 #include "components/segmentation_platform/internal/metadata/metadata_utils.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 namespace segmentation_platform {
 

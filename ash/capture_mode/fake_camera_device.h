@@ -16,6 +16,9 @@
 #include "media/capture/video_capture_types.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/video_capture/public/mojom/video_frame_handler.mojom.h"
+#include "services/video_capture/public/mojom/video_source.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace ash {
 

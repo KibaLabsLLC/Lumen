@@ -19,8 +19,11 @@
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
+#include "components/vrp_flags/buildflags.h"
 #include "content/common/features.h"
+#include "content/common/frame.mojom.h"
 #include "content/public/common/content_client.h"
+#include "content/public/common/resource_usage_reporter.mojom.h"
 #include "content/public/common/resource_usage_reporter_type_converters.h"
 #include "content/public/renderer/content_renderer_client.h"
 #include "content/renderer/render_thread_impl.h"
@@ -29,9 +32,14 @@
 #include "mojo/public/cpp/bindings/binder_map.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "v8/include/cppgc/heap-statistics.h"
+#include "v8/include/v8-cppgc.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-statistics.h"
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)
 #include "components/vrp_flags/vrp_flags.h"        // nogncheck
+#include "components/vrp_flags/vrp_flags.mojom.h"  // nogncheck
 #include "components/vrp_flags/vrp_flags_impl.h"   // nogncheck
 #endif
 

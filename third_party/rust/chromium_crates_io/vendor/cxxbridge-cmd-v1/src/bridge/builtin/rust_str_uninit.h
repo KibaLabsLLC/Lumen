@@ -1,4 +1,5 @@
 #pragma once
+#include "../../../include/cxx.h"
 
 namespace rust {
 inline namespace cxxbridge1 {

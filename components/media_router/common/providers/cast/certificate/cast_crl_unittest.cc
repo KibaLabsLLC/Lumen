@@ -11,6 +11,9 @@
 #include "components/media_router/common/providers/cast/certificate/cast_cert_test_helpers.h"
 #include "components/media_router/common/providers/cast/certificate/cast_cert_validator.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/pki/cert_errors.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
+#include "third_party/openscreen/src/cast/common/certificate/proto/test_suite.pb.h"
 
 using openscreen::cast::proto::DeviceCertTest;
 using openscreen::cast::proto::DeviceCertTestSuite;

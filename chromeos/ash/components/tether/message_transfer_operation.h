@@ -14,6 +14,7 @@
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/tether/host_connection.h"
 #include "chromeos/ash/components/tether/message_wrapper.h"
+#include "chromeos/ash/components/tether/proto/tether.pb.h"
 #include "chromeos/ash/components/tether/tether_host.h"
 
 namespace ash::timer_factory {

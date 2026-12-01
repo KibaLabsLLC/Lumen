@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "base/strings/string_number_conversions.h"
+#include "components/feed/core/proto/v2/store.pb.h"
+#include "components/feed/core/proto/v2/wire/content_id.pb.h"
 #include "components/feed/core/v2/protocol_translator.h"
 #include "components/feed/core/v2/test/stream_builder.h"
 #include "components/feed/core/v2/types.h"

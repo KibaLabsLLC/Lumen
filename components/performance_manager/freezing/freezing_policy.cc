@@ -35,6 +35,7 @@
 #include "components/performance_manager/public/resource_attribution/resource_types.h"
 #include "content/public/common/url_constants.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "url/gurl.h"

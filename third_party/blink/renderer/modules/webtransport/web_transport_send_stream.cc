@@ -7,7 +7,9 @@
 #include <optional>
 #include <utility>
 
+#include "services/network/public/mojom/web_transport.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_transport_send_stream_stats.h"
 #include "third_party/blink/renderer/modules/webtransport/outgoing_stream_client.h"
 #include "third_party/blink/renderer/modules/webtransport/web_transport.h"
 #include "third_party/blink/renderer/modules/webtransport/web_transport_send_group.h"

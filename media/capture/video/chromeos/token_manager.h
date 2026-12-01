@@ -13,6 +13,7 @@
 #include "base/thread_annotations.h"
 #include "base/unguessable_token.h"
 #include "media/capture/capture_export.h"
+#include "media/capture/video/chromeos/mojom/cros_camera_service.mojom.h"
 
 namespace media {
 

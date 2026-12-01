@@ -5,12 +5,16 @@
 #ifndef DEVICE_VR_PUBLIC_MOJOM_TEST_XR_TEST_HOOK_MOJOM_TRAITS_H_
 #define DEVICE_VR_PUBLIC_MOJOM_TEST_XR_TEST_HOOK_MOJOM_TRAITS_H_
 
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 #include "device/vr/public/mojom/test/controller_frame_data.h"
 #include "device/vr/public/mojom/test/device_config.h"
 #include "device/vr/public/mojom/test/layer_data.h"
 #include "device/vr/public/mojom/test/view_data.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "device/vr/public/mojom/xr_hand_tracking_data.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "skia/public/mojom/skcolor_mojom_traits.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/mojom/transform_mojom_traits.h"
 

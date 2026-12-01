@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/views/controls/button/button.h"
 #include "ui/views/views_export.h"

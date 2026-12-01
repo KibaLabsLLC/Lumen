@@ -11,6 +11,7 @@
 #include "content/browser/webui/url_data_manager.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 
 namespace {
 // A chrome-untrusted data source's name starts with chrome-untrusted://.

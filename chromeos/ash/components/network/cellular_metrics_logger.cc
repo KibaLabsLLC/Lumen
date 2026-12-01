@@ -25,6 +25,7 @@
 #include "chromeos/ash/components/network/network_state_handler.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

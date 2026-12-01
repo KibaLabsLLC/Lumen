@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 // TODO(https://crbug.com/skia/13721): Add these operators to Skia source.
 #if !defined(SKIA_COLOR_SPACE_PRIMARIES_OPERATOR_EQUAL)

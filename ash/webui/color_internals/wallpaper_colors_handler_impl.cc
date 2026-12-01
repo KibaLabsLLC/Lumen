@@ -7,6 +7,7 @@
 #include "ash/public/cpp/wallpaper/wallpaper_controller_observer.h"
 #include "ash/shell.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
+#include "ash/webui/color_internals/mojom/color_internals.mojom.h"
 #include "base/scoped_observation.h"
 
 namespace ash {

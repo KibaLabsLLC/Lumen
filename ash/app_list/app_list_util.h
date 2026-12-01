@@ -6,6 +6,7 @@
 #define ASH_APP_LIST_APP_LIST_UTIL_H_
 
 #include "ash/ash_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/views/widget/widget.h"
 

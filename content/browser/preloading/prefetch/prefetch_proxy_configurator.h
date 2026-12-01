@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "net/base/proxy_chain.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace content {
 

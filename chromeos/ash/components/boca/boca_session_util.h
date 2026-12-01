@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 
 namespace ash::boca {
 

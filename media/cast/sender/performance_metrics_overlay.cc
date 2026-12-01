@@ -18,6 +18,8 @@
 #include "base/strings/stringprintf.h"
 #include "media/base/video_frame.h"
 #include "media/base/video_types.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace media::cast {

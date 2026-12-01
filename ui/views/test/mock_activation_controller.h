@@ -10,6 +10,7 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
+#include "ui/views/buildflags.h"
 #include "ui/views/widget/widget_activation_delegate.h"
 #include "ui/views/widget/widget_observer.h"
 

@@ -10,6 +10,7 @@
 #include "components/page_load_metrics/browser/page_load_metrics_observer.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/content_extraction/frame_metadata_observer_registry.mojom.h"
 
 namespace content {
 class NavigationHandle;

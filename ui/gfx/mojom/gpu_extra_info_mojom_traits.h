@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "ui/gfx/gpu_extra_info.h"
+#include "ui/gfx/mojom/gpu_extra_info.mojom-shared.h"
 
 namespace mojo {
 

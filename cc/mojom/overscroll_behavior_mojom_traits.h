@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "cc/input/overscroll_behavior.h"
+#include "cc/mojom/overscroll_behavior.mojom-shared.h"
 
 namespace mojo {
 

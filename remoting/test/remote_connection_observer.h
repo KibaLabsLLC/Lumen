@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "remoting/proto/control.pb.h"
 #include "remoting/protocol/connection_to_host.h"
 #include "remoting/protocol/errors.h"
 #include "remoting/protocol/transport.h"

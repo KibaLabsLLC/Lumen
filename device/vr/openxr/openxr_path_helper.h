@@ -10,6 +10,8 @@
 #include <vector>
 
 #include "device/vr/openxr/openxr_interaction_profiles.h"
+#include "device/vr/public/mojom/openxr_interaction_profile_type.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "components/payments/content/payment_app.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace payments {
 

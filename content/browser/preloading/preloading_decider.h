@@ -12,6 +12,8 @@
 #include "content/browser/preloading/preloading_confidence.h"
 #include "content/browser/preloading/prerenderer.h"
 #include "content/public/browser/document_user_data.h"
+#include "third_party/blink/public/mojom/preloading/anchor_element_interaction_host.mojom-forward.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom-forward.h"
 
 namespace content {
 

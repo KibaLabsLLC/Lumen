@@ -16,6 +16,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/shape_detection/public/mojom/facedetection.mojom.h"
 
 class SkBitmap;
 

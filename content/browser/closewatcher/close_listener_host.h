@@ -8,6 +8,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/document_user_data.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/close_watcher/close_listener.mojom.h"
 
 namespace content {
 

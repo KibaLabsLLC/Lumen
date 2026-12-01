@@ -29,6 +29,7 @@
 #include "google_apis/drive/request_util.h"
 #include "net/base/url_util.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace google_apis::drive {
 namespace {

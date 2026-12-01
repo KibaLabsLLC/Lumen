@@ -6,6 +6,7 @@
 #define SERVICES_DEVICE_USB_USB_ENDPOINT_ANDROID_H_
 
 #include "base/android/scoped_java_ref.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 
 namespace device {
 

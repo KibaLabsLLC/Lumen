@@ -17,6 +17,7 @@
 #include "pdf/accessibility_structs.h"
 #include "pdf/page_character_index.h"
 #include "third_party/blink/public/web/web_ax_object.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 
 namespace blink {
 class WebAXObject;

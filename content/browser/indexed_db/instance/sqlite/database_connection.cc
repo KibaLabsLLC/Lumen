@@ -53,6 +53,9 @@
 #include "third_party/blink/public/common/indexeddb/indexeddb_key.h"
 #include "third_party/blink/public/common/indexeddb/indexeddb_key_path.h"
 #include "third_party/blink/public/common/indexeddb/indexeddb_metadata.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom.h"
+#include "third_party/snappy/src/snappy.h"
+#include "third_party/zstd/src/lib/zstd.h"
 
 // TODO(crbug.com/40253999): Rename the file to indicate that it contains
 // backend-agnostic utils to encode/decode IDB types, and potentially move the

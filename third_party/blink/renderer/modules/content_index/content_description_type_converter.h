@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_CONTENT_INDEX_CONTENT_DESCRIPTION_TYPE_CONVERTER_H_
 
 #include "mojo/public/cpp/bindings/type_converter.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_content_description.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 
 namespace mojo {

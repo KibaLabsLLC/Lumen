@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_FONTS_MAC_ATTRIBUTED_STRING_TYPE_CONVERTER_H_
 
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "ui/base/mojom/attributed_string.mojom-blink.h"
 
 #include <CoreFoundation/CoreFoundation.h>
 

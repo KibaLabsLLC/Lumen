@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "crypto/hpke.h"
 #include "crypto/keypair.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace syncer {
 

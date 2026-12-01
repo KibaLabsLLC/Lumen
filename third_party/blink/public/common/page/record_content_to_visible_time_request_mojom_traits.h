@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/page/content_to_visible_time_request.h"
+#include "third_party/blink/public/mojom/widget/record_content_to_visible_time_request.mojom-shared.h"
 
 namespace mojo {
 

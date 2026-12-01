@@ -10,6 +10,7 @@
 #include "components/services/app_service/public/cpp/app_types.h"
 #include "components/services/app_service/public/cpp/permission.h"
 #include "components/services/app_service/public/cpp/run_on_os_login_types.h"
+#include "ui/webui/resources/cr_components/app_management/app_management.mojom.h"
 
 namespace mojo {
 

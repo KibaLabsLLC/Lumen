@@ -15,6 +15,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/audio_output_stream.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "services/audio/public/cpp/fake_stream_factory.h"
 #include "services/audio/sync_reader.h"

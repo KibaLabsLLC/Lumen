@@ -11,6 +11,7 @@
 #include "base/uuid.h"
 #include "remoting/base/fake_oauth_token_getter.h"
 #include "remoting/base/http_status.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 #include "remoting/signaling/ftl_client_uuid_device_id_provider.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

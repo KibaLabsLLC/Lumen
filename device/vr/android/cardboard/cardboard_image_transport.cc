@@ -11,6 +11,8 @@
 #include "device/vr/android/mailbox_to_surface_bridge.h"
 #include "device/vr/android/web_xr_presentation_state.h"
 #include "device/vr/android/xr_image_transport_base.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/cardboard/src/sdk/include/cardboard.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gl/gl_bindings.h"

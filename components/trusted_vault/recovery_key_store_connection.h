@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/types/expected.h"
+#include "components/trusted_vault/proto/recovery_key_store.pb.h"
 #include "components/trusted_vault/recovery_key_store_certificate.h"
 #include "components/trusted_vault/trusted_vault_connection.h"
 

@@ -8,6 +8,7 @@
 #include "base/logging.h"
 #include "build/build_config.h"
 #include "device/vr/openxr/openxr_extension_helper.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

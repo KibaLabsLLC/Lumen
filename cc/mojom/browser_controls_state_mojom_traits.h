@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "cc/input/browser_controls_state.h"
+#include "cc/mojom/browser_controls_state.mojom-shared.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 
 namespace mojo {

@@ -9,6 +9,7 @@
 
 #include "media/base/cdm_capability.h"
 #include "media/base/key_system_capability.h"
+#include "media/mojo/mojom/key_system_support.mojom.h"
 #include "mojo/public/cpp/bindings/optional_as_pointer.h"
 
 namespace mojo {

@@ -11,6 +11,7 @@
 
 #include "ash/public/cpp/accelerators_util.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/strings/strcat.h"
 #include "base/types/optional_ref.h"
 #include "ui/base/l10n/l10n_util.h"

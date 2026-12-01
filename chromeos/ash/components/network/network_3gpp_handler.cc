@@ -21,6 +21,7 @@
 #include "chromeos/ash/components/dbus/shill/shill_manager_client.h"
 #include "components/device_event_log/device_event_log.h"
 #include "dbus/object_path.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

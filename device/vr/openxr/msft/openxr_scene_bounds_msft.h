@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

@@ -26,6 +26,7 @@
 #include "ui/events/platform_event.h"
 #include "ui/gfx/geometry/clamp_float_geometry.h"
 #include "ui/gfx/image/image.h"
+#include "ui/resources/grit/ui_resources.h"
 
 using content::DropData;
 using remote_cocoa::mojom::DraggingInfo;

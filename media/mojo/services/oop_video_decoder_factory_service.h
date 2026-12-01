@@ -8,6 +8,8 @@
 #include "base/functional/callback.h"
 #include "base/sequence_checker.h"
 #include "gpu/config/gpu_feature_info.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "media/mojo/services/mojo_cdm_service_context.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

@@ -16,9 +16,11 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "content/public/common/socket_permission_request.h"
 #include "extensions/browser/api/api_resource_manager.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/socket.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/permissions/api_permission.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -29,6 +31,8 @@
 #include "net/dns/public/host_resolver_results.h"
 #include "net/socket/tcp_client_socket.h"
 #include "services/network/public/cpp/resolve_host_client_base.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
+#include "services/network/public/mojom/udp_socket.mojom.h"
 
 namespace content {
 class BrowserContext;

@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
 
 namespace webnn {
 

@@ -23,6 +23,7 @@
 #include "content/public/test/content_test_suite_base.h"
 #include "extensions/common/extensions_client.h"
 #include "extensions/common/install_warning.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
 #include "extensions/test/test_extensions_client.h"
 
 namespace extensions {

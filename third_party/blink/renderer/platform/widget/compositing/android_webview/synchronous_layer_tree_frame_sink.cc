@@ -37,6 +37,8 @@
 #include "gpu/ipc/client/client_shared_image_interface.h"
 #include "third_party/blink/public/common/switches.h"
 #include "third_party/blink/public/platform/platform.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/skia/include/core/SkCanvas.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/geometry/transform.h"

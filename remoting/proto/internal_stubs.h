@@ -10,6 +10,7 @@
 #include <string>
 #include <string_view>
 
+#include "remoting/proto/do_nothing.pb.h"
 #include "remoting/proto/logging_service.h"
 #include "remoting/proto/messaging_service.h"
 #include "remoting/proto/remote_support_service.h"

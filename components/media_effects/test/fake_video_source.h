@@ -10,6 +10,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/video_capture/public/cpp/mock_push_subscription.h"
 #include "services/video_capture/public/cpp/mock_video_frame_handler.h"
+#include "services/video_capture/public/mojom/video_frame_handler.mojom.h"
+#include "services/video_capture/public/mojom/video_source.mojom.h"
 
 class FakeVideoSource : public video_capture::mojom::VideoSource {
  public:

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_HEAP_PROFILING_IN_PROCESS_CHILD_PROCESS_SNAPSHOT_CONTROLLER_H_
 #define COMPONENTS_HEAP_PROFILING_IN_PROCESS_CHILD_PROCESS_SNAPSHOT_CONTROLLER_H_
 
+#include "components/heap_profiling/in_process/mojom/snapshot_controller.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace heap_profiling {

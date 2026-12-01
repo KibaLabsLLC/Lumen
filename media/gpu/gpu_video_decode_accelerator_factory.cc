@@ -9,7 +9,9 @@
 #include "base/memory/scoped_refptr.h"
 #include "build/build_config.h"
 #include "gpu/config/gpu_preferences.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/media_gpu_export.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(USE_V4L2_CODEC) && (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS))
 #include "media/gpu/v4l2/legacy/v4l2_video_decode_accelerator.h"

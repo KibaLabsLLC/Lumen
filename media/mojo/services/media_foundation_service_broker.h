@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "gpu/config/gpu_info.h"
 #include "gpu/config/gpu_util.h"
+#include "media/mojo/mojom/media_foundation_service.mojom.h"
 #include "media/mojo/services/media_foundation_service.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

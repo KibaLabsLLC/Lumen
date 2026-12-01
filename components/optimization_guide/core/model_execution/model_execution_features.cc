@@ -11,6 +11,7 @@
 #include "base/notreached.h"
 #include "components/optimization_guide/core/feature_registry/feature_keys.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide::features::internal {
 

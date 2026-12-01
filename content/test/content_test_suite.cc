@@ -7,6 +7,7 @@
 #include "base/base_paths.h"
 #include "base/base_switches.h"
 #include "base/command_line.h"
+#include "base/sanitizer_buildflags.h"
 #include "build/build_config.h"
 #include "content/browser/webui/content_web_ui_configs.h"
 #include "content/public/browser/network_service_util.h"

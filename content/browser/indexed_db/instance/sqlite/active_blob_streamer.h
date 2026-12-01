@@ -11,13 +11,16 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/memory/weak_ptr.h"
+#include "components/services/storage/public/mojom/blob_storage_context.mojom.h"
 #include "content/browser/indexed_db/indexed_db_external_object.h"
 #include "content/browser/indexed_db/instance/blob_endpoint.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "net/base/net_errors.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
 #include "sql/streaming_blob_handle.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace content::indexed_db::sqlite {
 

@@ -17,6 +17,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "services/media_session/public/cpp/features.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 
 namespace arc {
 namespace {

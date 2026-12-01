@@ -4,6 +4,7 @@
 
 #include "sd_jwt.h"
 
+#include "base/base64.h"
 #include "base/base64url.h"
 #include "base/containers/span.h"
 #include "base/json/json_reader.h"

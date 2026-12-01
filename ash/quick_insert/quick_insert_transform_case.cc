@@ -9,6 +9,7 @@
 
 #include "base/i18n/case_conversion.h"
 #include "base/i18n/unicodestring.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 
 namespace ash {
 

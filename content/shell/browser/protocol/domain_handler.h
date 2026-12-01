@@ -5,6 +5,7 @@
 #ifndef CONTENT_SHELL_BROWSER_PROTOCOL_DOMAIN_HANDLER_H_
 #define CONTENT_SHELL_BROWSER_PROTOCOL_DOMAIN_HANDLER_H_
 
+#include "content/shell/browser/protocol/protocol.h"
 
 namespace content::shell::protocol {
 

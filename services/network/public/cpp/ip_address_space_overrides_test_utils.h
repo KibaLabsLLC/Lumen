@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/containers/span.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
 
 namespace base {
 class CommandLine;

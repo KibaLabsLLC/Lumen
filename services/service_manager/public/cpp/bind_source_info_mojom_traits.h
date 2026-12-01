@@ -8,6 +8,7 @@
 #include "services/service_manager/public/cpp/bind_source_info.h"
 #include "services/service_manager/public/cpp/identity_mojom_traits.h"
 #include "services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h"
+#include "services/service_manager/public/mojom/service.mojom-shared.h"
 
 namespace mojo {
 

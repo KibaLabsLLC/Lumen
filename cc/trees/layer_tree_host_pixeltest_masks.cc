@@ -20,6 +20,8 @@
 #include "cc/test/pixel_comparator.h"
 #include "cc/test/solid_color_content_layer_client.h"
 #include "cc/test/test_layer_tree_frame_sink.h"
+#include "components/viz/test/buildflags.h"
+#include "third_party/skia/include/core/SkImage.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 

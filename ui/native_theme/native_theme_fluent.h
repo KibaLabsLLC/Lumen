@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/no_destructor.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/native_theme/native_theme_base.h"
 

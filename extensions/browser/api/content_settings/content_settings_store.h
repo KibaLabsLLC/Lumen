@@ -17,6 +17,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/content_settings/core/common/content_settings.h"
+#include "extensions/common/api/types.h"
 #include "extensions/common/extension_id.h"
 
 class GURL;

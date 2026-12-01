@@ -32,6 +32,8 @@
 #include "components/autofill/core/browser/geo/alternative_state_name_map.h"
 #include "components/autofill/core/browser/geo/alternative_state_name_map_constants.h"
 #include "components/autofill/core/browser/geo/country_data.h"
+#include "components/autofill/core/browser/geo/grit/autofill_alternative_state_name_map_resources.h"
+#include "components/autofill/core/browser/proto/states.pb.h"
 #include "components/autofill/core/common/autofill_l10n_util.h"
 #include "ui/base/resource/resource_bundle.h"
 

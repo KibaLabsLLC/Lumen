@@ -10,6 +10,8 @@
 #include "ash/public/cpp/tab_strip_delegate.h"
 #include "ash/public/cpp/window_properties.h"
 #include "ash/shell.h"
+#include "ash/webui/boca_ui/mojom/boca.mojom-forward.h"
+#include "ash/webui/boca_ui/mojom/boca.mojom-shared.h"
 #include "ash/wm/mru_window_tracker.h"
 #include "base/base64.h"
 #include "base/check_is_test.h"

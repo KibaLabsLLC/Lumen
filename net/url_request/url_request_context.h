@@ -24,6 +24,7 @@
 #include "net/base/request_priority.h"
 #include "net/disk_cache/cache_encryption_delegate.h"
 #include "net/log/net_log_source.h"
+#include "net/net_buildflags.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "net/url_request/url_request.h"
 

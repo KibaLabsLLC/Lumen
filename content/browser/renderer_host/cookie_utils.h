@@ -7,6 +7,7 @@
 
 #include "content/browser/renderer_host/navigation_request.h"
 #include "content/public/browser/cookie_access_details.h"
+#include "services/network/public/mojom/cookie_access_observer.mojom.h"
 
 namespace content {
 

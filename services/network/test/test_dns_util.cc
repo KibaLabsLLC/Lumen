@@ -15,6 +15,7 @@
 #include "net/dns/public/host_resolver_results.h"
 #include "net/dns/public/resolve_error_info.h"
 #include "services/network/public/cpp/simple_host_resolver.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace network {
 

@@ -12,6 +12,7 @@
 #include <string>
 
 #include "base/timer/elapsed_timer.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
 #include "extensions/common/user_script.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 

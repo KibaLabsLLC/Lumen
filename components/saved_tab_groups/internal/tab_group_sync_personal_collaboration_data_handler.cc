@@ -11,6 +11,7 @@
 #include "components/saved_tab_groups/internal/personal_collaboration_data_conversion_utils.h"
 #include "components/saved_tab_groups/internal/saved_tab_group_model.h"
 #include "components/saved_tab_groups/public/saved_tab_group.h"
+#include "components/sync/protocol/shared_tab_group_account_data_specifics.pb.h"
 
 namespace tab_groups {
 

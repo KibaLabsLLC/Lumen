@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
+#include "components/contextual_search/footprints/public/proto/footprints_oneplatform.pb.h"
 
 namespace network {
 class SharedURLLoaderFactory;

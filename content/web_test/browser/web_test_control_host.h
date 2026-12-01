@@ -35,10 +35,12 @@
 #include "content/public/test/file_system_chooser_test_helpers.h"
 #include "content/web_test/browser/leak_detector.h"
 #include "content/web_test/browser/web_test_tracing_controller.h"
+#include "content/web_test/common/web_test.mojom.h"
 #include "content/web_test/common/web_test_runtime_flags.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
+#include "third_party/blink/public/mojom/lcp_critical_path_predictor/lcp_critical_path_predictor.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 class SkBitmap;

@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "components/printing/browser/print_to_pdf/pdf_print_result.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_utils.h"
 
 #if BUILDFLAG(ENABLE_PRINT_PREVIEW)

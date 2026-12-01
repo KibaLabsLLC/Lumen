@@ -4,6 +4,7 @@
 
 #include "components/cronet/android/url_request_close_source.h"
 
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
 
 namespace cronet {
 

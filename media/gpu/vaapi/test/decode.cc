@@ -25,6 +25,7 @@
 #include "media/gpu/vaapi/test/video_decoder.h"
 #include "media/gpu/vaapi/test/vp8_decoder.h"
 #include "media/gpu/vaapi/test/vp9_decoder.h"
+#include "media/media_buildflags.h"
 #include "media/parsers/ivf_parser.h"
 #include "ui/gfx/geometry/size.h"
 

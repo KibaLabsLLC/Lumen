@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_transport_send_options.h"
 #include "third_party/blink/renderer/modules/webtransport/web_transport_datagrams_writable.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 

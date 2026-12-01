@@ -23,6 +23,7 @@
 #include "ui/webui/examples/browser/devtools/devtools_manager_delegate.h"
 #include "ui/webui/examples/browser/devtools/devtools_server.h"
 #include "ui/webui/examples/browser/webui_controller_factory.h"
+#include "ui/webui/examples/grit/webui_examples_resources.h"
 
 namespace webui_examples {
 

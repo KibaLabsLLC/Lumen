@@ -14,6 +14,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/types/expected.h"
+#include "chromeos/ash/components/emoji/tenor_types.mojom.h"
 
 namespace endpoint_fetcher {
 class EndpointFetcher;

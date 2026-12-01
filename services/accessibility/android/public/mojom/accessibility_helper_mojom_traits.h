@@ -5,6 +5,7 @@
 #ifndef SERVICES_ACCESSIBILITY_ANDROID_PUBLIC_MOJOM_ACCESSIBILITY_HELPER_MOJOM_TRAITS_H_
 #define SERVICES_ACCESSIBILITY_ANDROID_PUBLIC_MOJOM_ACCESSIBILITY_HELPER_MOJOM_TRAITS_H_
 
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom-shared.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace mojo {

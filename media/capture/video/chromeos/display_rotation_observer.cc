@@ -5,6 +5,7 @@
 #include "media/capture/video/chromeos/display_rotation_observer.h"
 
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace media {
 

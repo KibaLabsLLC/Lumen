@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 
+#include "third_party/federated_compute/src/fcp/client/log_manager.h"
 
 namespace private_insights {
 

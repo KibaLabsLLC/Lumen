@@ -16,11 +16,15 @@
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
+#include "components/services/font_data/public/mojom/font_data_service.mojom.h"
 #include "content/common/features.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "skia/ext/font_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkFourByteTag.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace content {
 

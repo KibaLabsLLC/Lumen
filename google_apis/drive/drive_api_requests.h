@@ -26,6 +26,7 @@
 #include "google_apis/drive/drive_api_url_generator.h"
 #include "google_apis/drive/drive_base_requests.h"
 #include "google_apis/drive/drive_common_callbacks.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace google_apis {
 

@@ -15,6 +15,7 @@
 #include "chromeos/ash/components/boca/util.h"
 #include "google_apis/common/api_error_codes.h"
 #include "google_apis/common/base_requests.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace ash::boca {

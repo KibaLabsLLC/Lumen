@@ -5,6 +5,7 @@
 #ifndef ASH_DBUS_PRIVACY_SCREEN_SERVICE_PROVIDER_H_
 #define ASH_DBUS_PRIVACY_SCREEN_SERVICE_PROVIDER_H_
 
+#include "ash/dbus/privacy_screen/privacy_screen.pb.h"
 #include "ash/display/privacy_screen_controller.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"

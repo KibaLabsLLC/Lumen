@@ -9,6 +9,7 @@
 #include <cmath>
 
 #include "base/notreached.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_svg_path_segment.h"
 
 namespace blink {
 

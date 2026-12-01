@@ -15,6 +15,8 @@
 #include "base/system/sys_info.h"
 #include "base/uuid.h"
 #include "chromeos/ash/components/phonehub/pref_names.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
+#include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/structured_metrics_client.h"
 #include "components/metrics/structured/structured_metrics_features.h"
 #include "crypto/sha2.h"

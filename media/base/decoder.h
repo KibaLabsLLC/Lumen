@@ -10,6 +10,7 @@
 
 #include "media/base/media_export.h"
 #include "media/base/status.h"
+#include "media/gpu/buildflags.h"
 
 namespace media {
 

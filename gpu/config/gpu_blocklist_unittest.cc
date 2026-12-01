@@ -7,9 +7,12 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "gpu/config/gpu_driver_bug_list_autogen.h"
 #include "gpu/config/gpu_feature_type.h"
 #include "gpu/config/gpu_info.h"
+#include "gpu/config/software_rendering_list_autogen.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/re2/src/re2/re2.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <d3dcommon.h>

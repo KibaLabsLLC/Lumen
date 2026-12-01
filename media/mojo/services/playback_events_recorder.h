@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/time/time.h"
+#include "media/mojo/mojom/playback_events_recorder.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 
 namespace media {

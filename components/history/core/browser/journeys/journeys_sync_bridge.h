@@ -17,6 +17,7 @@
 #include "components/history/core/browser/history_backend_observer.h"
 #include "components/sync/model/data_type_local_change_processor.h"
 #include "components/sync/model/data_type_sync_bridge.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 #include "url/gurl.h"
 
 namespace history {

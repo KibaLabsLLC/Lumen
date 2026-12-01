@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "components/segmentation_platform/internal/execution/execution_request.h"
+#include "components/segmentation_platform/internal/proto/model_prediction.pb.h"
 
 namespace segmentation_platform {
 

@@ -20,6 +20,8 @@
 #include "content/public/browser/storage_partition.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "net/base/network_anonymization_key.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "third_party/blink/public/mojom/reporting/reporting.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

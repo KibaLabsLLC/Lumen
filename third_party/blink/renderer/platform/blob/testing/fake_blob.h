@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom-blink.h"
 
 namespace blink {
 

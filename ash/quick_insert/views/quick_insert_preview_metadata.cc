@@ -4,6 +4,7 @@
 
 #include "ash/quick_insert/views/quick_insert_preview_metadata.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/i18n/icubridge/date_time_formatter.h"
 #include "base/i18n/icubridge/icu_bridge.h"
 #include "base/i18n/time_formatting.h"

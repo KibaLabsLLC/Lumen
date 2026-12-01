@@ -22,6 +22,7 @@
 #include "components/url_matcher/url_matcher.h"
 #include "net/base/filename_util.h"
 #include "net/base/url_util.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 using url_matcher::URLMatcher;

@@ -13,6 +13,8 @@
 #include "remoting/host/linux/capture_stream.h"
 #include "remoting/host/linux/capture_stream_manager.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

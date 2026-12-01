@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "components/cast/message_port/message_port.h"
+#include "third_party/openscreen/src/cast/common/public/message_port.h"
 
 namespace cast_streaming {
 

@@ -10,6 +10,7 @@
 #define COMPONENTS_SAFE_BROWSING_CONTENT_RENDERER_WEBSOCKET_SB_EXTENSIONS_HANDSHAKE_THROTTLE_H_
 
 #include "base/memory/raw_ptr.h"
+#include "components/safe_browsing/content/common/safe_browsing.mojom.h"
 #include "third_party/blink/public/platform/websocket_handshake_throttle.h"
 #include "url/gurl.h"
 

@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr_exclusion.h"
 #include "content/public/browser/frame_tree_node_id.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/gurl.h"
 
 namespace content {

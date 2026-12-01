@@ -10,10 +10,12 @@
 #include <optional>
 
 #include "base/types/pass_key.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_transport_error_source.h"
 #include "third_party/blink/renderer/core/dom/dom_exception.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

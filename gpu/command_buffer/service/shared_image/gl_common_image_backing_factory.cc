@@ -17,6 +17,7 @@
 #include "gpu/config/gpu_preferences.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gl/gl_version_info.h"
 #include "ui/gl/progress_reporter.h"
 
 namespace gpu {

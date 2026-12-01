@@ -11,6 +11,7 @@
 #include "base/metrics/histogram_macros.h"
 #include "media/audio/audio_device_description.h"
 #include "media/mojo/common/input_error_code_converter.h"
+#include "media/mojo/mojom/audio_data_pipe.mojom-blink.h"
 #include "mojo/public/cpp/system/platform_handle.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 

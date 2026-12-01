@@ -9,6 +9,7 @@
 #include "base/functional/bind.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/permissions/mock_chooser_controller_view.h"
+#include "components/strings/grit/components_strings.h"
 #include "device/base/public/cpp/string_util.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace web_package {

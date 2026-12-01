@@ -24,6 +24,7 @@
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "net/android/network_library.h"

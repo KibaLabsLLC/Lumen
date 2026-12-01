@@ -6,12 +6,14 @@
 
 #include <string>
 
+#include "components/strings/grit/components_strings.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "base/rand_util.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace password_manager {

@@ -31,6 +31,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/memory/raw_ptr.h"
 #include "base/metrics/histogram_functions.h"
+#include "base/metrics/histogram_macros.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/task/bind_post_task.h"
@@ -42,6 +43,8 @@
 #include "base/types/pass_key.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
+#include "components/vrp_flags/buildflags.h"
 #include "components/webrtc/features.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
@@ -76,6 +79,7 @@
 #include "net/log/net_log.h"
 #include "net/log/net_log_capture_mode.h"
 #include "net/log/net_log_util.h"
+#include "net/net_buildflags.h"
 #include "net/nqe/network_quality_estimator.h"
 #include "net/socket/client_socket_pool_manager.h"
 #include "net/ssl/ssl_key_logger_impl.h"
@@ -93,8 +97,11 @@
 #include "services/network/public/cpp/network_switches.h"
 #include "services/network/public/cpp/parsed_headers.h"
 #include "services/network/public/cpp/source_stream_to_data_pipe.h"
+#include "services/network/public/mojom/network_service_test.mojom.h"
+#include "services/network/public/mojom/system_dns_resolution.mojom-forward.h"
 #include "services/network/restricted_cookie_manager.h"
 #include "services/network/url_loader.h"
+#include "third_party/boringssl/src/include/openssl/cpu.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "services/network/network_change_notifier_passive_factory.h"
@@ -116,6 +123,7 @@
 
 #if BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)
 #include "net/http/transport_security_state.h"
+#include "services/network/public/mojom/key_pinning.mojom.h"
 #endif  // BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)

@@ -25,6 +25,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 #include "test/errors.h"
 #include "test/main_arguments.h"
 #include "test/multiprocess.h"

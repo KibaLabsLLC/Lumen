@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/process/process.h"
+#include "mojo/public/mojom/base/process_priority.mojom-shared.h"
 
 namespace mojo {
 

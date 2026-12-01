@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback.h"
+#include "chromeos/ash/components/dbus/oobe_config/oobe_config.pb.h"
 #include "chromeos/dbus/common/dbus_client.h"
 
 namespace ash {

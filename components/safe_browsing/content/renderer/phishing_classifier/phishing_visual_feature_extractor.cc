@@ -16,6 +16,7 @@
 #include "skia/ext/legacy_display_globals.h"
 #include "third_party/blink/public/web/web_local_frame.h"
 #include "third_party/blink/public/web/web_view.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 
 namespace {

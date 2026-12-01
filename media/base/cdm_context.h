@@ -12,6 +12,7 @@
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
 #include "media/base/media_export.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "media/base/win/media_foundation_cdm_proxy.h"

@@ -16,6 +16,8 @@
 #include "crypto/kdf.h"
 #include "crypto/openssl_util.h"
 #include "crypto/sha2.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
 #include "third_party/private-join-and-compute/src/private_join_and_compute/crypto/ec_commutative_cipher.h"
 
 namespace password_manager {

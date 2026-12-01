@@ -15,6 +15,7 @@
 #include "base/strings/string_util.h"
 #include "components/subresource_filter/tools/rule_parser/rule_parser.h"
 #include "components/subresource_filter/tools/ruleset_converter/ruleset_test_util.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

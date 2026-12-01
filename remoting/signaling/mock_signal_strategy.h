@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "remoting/proto/ftl/v1/chromoting_message.pb.h"
 #include "remoting/signaling/ftl_signal_strategy.h"
 #include "remoting/signaling/iq_sender.h"
 #include "remoting/signaling/signal_strategy.h"

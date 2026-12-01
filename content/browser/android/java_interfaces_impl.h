@@ -7,6 +7,7 @@
 
 #include "content/public/browser/android/java_interfaces.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/service_manager/public/mojom/interface_provider.mojom.h"
 
 namespace content {
 class RenderFrameHostImpl;

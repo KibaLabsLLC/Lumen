@@ -11,6 +11,7 @@
 #include "base/test/test_future.h"
 #include "remoting/host/input_monitor/local_input_monitor.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 #include "ui/events/event.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"

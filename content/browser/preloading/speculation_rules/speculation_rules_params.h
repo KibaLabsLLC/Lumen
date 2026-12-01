@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "content/browser/preloading/speculation_rules/speculation_rules_tags.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom-shared.h"
 
 namespace content {
 

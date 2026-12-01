@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 
 namespace optimization_guide {
 

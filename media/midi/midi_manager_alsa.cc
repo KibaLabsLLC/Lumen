@@ -28,6 +28,7 @@
 #include "build/build_config.h"
 #include "crypto/hash.h"
 #include "media/midi/midi_service.h"
+#include "media/midi/midi_service.mojom.h"
 #include "media/midi/task_service.h"
 
 namespace midi {

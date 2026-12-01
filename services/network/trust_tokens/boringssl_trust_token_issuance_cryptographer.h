@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/containers/flat_map.h"
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
 #include "services/network/trust_tokens/trust_token_request_issuance_helper.h"
 
 namespace network {

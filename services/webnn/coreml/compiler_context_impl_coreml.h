@@ -24,6 +24,10 @@
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 #include "services/webnn/graph_builder_context.h"
 #include "services/webnn/public/cpp/context_properties.h"
+#include "services/webnn/public/mojom/webnn_compiler_context.mojom.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph_builder.mojom.h"
+#include "services/webnn/public/mojom/webnn_model_loader.mojom.h"
 #include "services/webnn/webnn_compiler_service_impl.h"
 
 namespace webnn::coreml {

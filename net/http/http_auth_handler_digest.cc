@@ -27,6 +27,7 @@
 #include "net/http/http_auth_scheme.h"
 #include "net/http/http_request_info.h"
 #include "net/http/http_util.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
 #include "url/gurl.h"
 
 namespace net {

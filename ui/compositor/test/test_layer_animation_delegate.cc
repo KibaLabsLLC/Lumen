@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer.h"
 
 namespace ui {

@@ -28,6 +28,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #ifndef SILK_LPC_INV_PRED_GAIN_ARM_H
 # define SILK_LPC_INV_PRED_GAIN_ARM_H
 
+# include "celt/arm/armcpu.h"
 
 # if defined(OPUS_ARM_MAY_HAVE_NEON_INTR)
 opus_int32 silk_LPC_inverse_pred_gain_neon(         /* O   Returns inverse prediction gain in energy domain, Q30        */

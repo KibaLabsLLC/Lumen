@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "components/media_control/mojom/media_playback_options.mojom.h"
 #include "content/public/browser/web_contents.h"
 #include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
 

@@ -11,6 +11,8 @@
 #include <string_view>
 
 #include "base/i18n/language_tag.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace autofill {
 

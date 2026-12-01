@@ -13,7 +13,9 @@
 #include "device/vr/openxr/openxr_depth_sensor.h"
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
 #include "device/vr/openxr/openxr_view_configuration.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "third_party/openxr/dev/xr_android.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 class OpenXrDepthSensorAndroid : public OpenXrDepthSensor {

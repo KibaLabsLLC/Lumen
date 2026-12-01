@@ -11,6 +11,7 @@
 #include "net/base/connection_endpoint_metadata.h"
 #include "net/base/ip_endpoint.h"
 #include "net/dns/public/host_resolver_results.h"
+#include "services/network/public/mojom/host_resolver_endpoint_result.mojom-shared.h"
 
 namespace mojo {
 

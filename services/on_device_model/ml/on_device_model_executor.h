@@ -26,6 +26,8 @@
 #include "services/on_device_model/ml/constraint_factory.h"
 #include "services/on_device_model/ml/session_accessor.h"
 #include "services/on_device_model/public/cpp/model_assets.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace ml {

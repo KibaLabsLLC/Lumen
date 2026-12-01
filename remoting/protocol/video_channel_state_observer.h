@@ -6,6 +6,7 @@
 #define REMOTING_PROTOCOL_VIDEO_CHANNEL_STATE_OBSERVER_H_
 
 #include "remoting/codec/webrtc_video_encoder.h"
+#include "third_party/webrtc/api/video_codecs/video_encoder.h"
 
 namespace remoting::protocol {
 

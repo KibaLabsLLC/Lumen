@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash::system {
 

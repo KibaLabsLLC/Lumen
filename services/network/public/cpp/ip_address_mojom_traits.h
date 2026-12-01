@@ -8,6 +8,7 @@
 #include "base/containers/span.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/ip_address.h"
+#include "services/network/public/mojom/ip_address.mojom-shared.h"
 
 namespace mojo {
 template <>

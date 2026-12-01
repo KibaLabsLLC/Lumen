@@ -5,6 +5,7 @@
 #include "extensions/browser/core_browser_context_keyed_service_factories.h"
 
 #include "build/build_config.h"
+#include "components/guest_view/buildflags/buildflags.h"
 #include "extensions/browser/api/web_request/web_request_event_router_factory.h"
 #include "extensions/browser/crx_installer.h"
 #include "extensions/browser/delayed_install_manager_factory.h"
@@ -28,6 +29,7 @@
 #include "extensions/browser/unpacked_installer.h"
 #include "extensions/browser/updater/update_service_factory.h"
 #include "extensions/browser/user_script_world_configuration_manager.h"
+#include "extensions/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "extensions/browser/guest_view/mime_handler_view/mime_handler_stream_manager.h"

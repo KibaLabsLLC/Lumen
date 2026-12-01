@@ -7,6 +7,7 @@
 
 #include "base/containers/flat_map.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_bundle.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_enrollment.pb.h"
 
 namespace ash {
 

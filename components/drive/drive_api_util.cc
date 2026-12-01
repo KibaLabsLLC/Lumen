@@ -17,6 +17,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/synchronization/atomic_flag.h"
 #include "crypto/obsolete/md5.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace drive {
 namespace util {

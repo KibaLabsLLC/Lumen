@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/test/mock_callback.h"
+#include "components/strings/grit/components_strings.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"
 

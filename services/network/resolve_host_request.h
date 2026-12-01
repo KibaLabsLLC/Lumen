@@ -17,6 +17,7 @@
 #include "net/dns/host_resolver.h"
 #include "net/dns/public/host_resolver_results.h"
 #include "net/dns/public/resolve_error_info.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace net {
 class NetLog;

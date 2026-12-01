@@ -11,6 +11,7 @@
 #include "components/cbor/values.h"
 #include "components/device_event_log/device_event_log.h"
 #include "device/fido/authenticator_data.h"
+#include "third_party/boringssl/src/include/openssl/ecdsa.h"
 
 namespace device {
 

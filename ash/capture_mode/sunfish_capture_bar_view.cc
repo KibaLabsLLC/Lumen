@@ -4,6 +4,7 @@
 
 #include "ash/capture_mode/sunfish_capture_bar_view.h"
 
+#include "ash/strings/grit/ash_strings.h"
 
 namespace ash {
 

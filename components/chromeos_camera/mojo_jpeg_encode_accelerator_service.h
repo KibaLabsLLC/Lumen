@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "base/threading/thread_checker.h"
+#include "components/chromeos_camera/common/jpeg_encode_accelerator.mojom.h"
 #include "components/chromeos_camera/gpu_jpeg_encode_accelerator_factory.h"
 #include "components/chromeos_camera/jpeg_encode_accelerator.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

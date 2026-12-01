@@ -12,6 +12,7 @@
 
 #include "content/common/content_export.h"
 #include "net/base/isolation_info.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/origin.h"
 
 namespace content {

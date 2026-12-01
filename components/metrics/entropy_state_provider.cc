@@ -4,6 +4,7 @@
 
 #include "components/metrics/entropy_state_provider.h"
 
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_SMS_SMS_METRICS_H_
 
 #include "content/browser/sms/sms_parser.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/public/common/sms/webotp_service_outcome.h"
 
 namespace base {

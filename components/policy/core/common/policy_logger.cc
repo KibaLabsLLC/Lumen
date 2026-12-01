@@ -26,6 +26,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/timer/elapsed_timer.h"
 #include "components/policy/core/common/features.h"
+#include "components/policy/resources/webui/mojom/policy.mojom.h"
 #include "components/version_info/version_info.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
 #include "third_party/zlib/google/compression_utils.h"

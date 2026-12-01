@@ -5,6 +5,7 @@
 #include "vp9_video_rate_control_wrapper.h"
 
 #include "base/compiler_specific.h"
+#include "third_party/libvpx/source/libvpx/vp9/ratectrl_rtc.h"
 
 namespace {
 

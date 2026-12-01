@@ -6,6 +6,7 @@
 #define ASH_QUICK_INSERT_VIEWS_QUICK_INSERT_STYLE_H_
 
 #include "ash/style/system_decoration.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 
 namespace ash {

@@ -16,6 +16,11 @@
 #include "base/values.h"
 #include "extensions/browser/extension_api_frame_id_map.h"
 #include "extensions/common/constants.h"
+#include "extensions/common/mojom/code_injection.mojom.h"
+#include "extensions/common/mojom/css_origin.mojom-shared.h"
+#include "extensions/common/mojom/host_id.mojom-forward.h"
+#include "extensions/common/mojom/match_origin_as_fallback.mojom-forward.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
 
 class GURL;
 

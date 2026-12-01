@@ -21,6 +21,7 @@
 #include "media/muxers/mp4_movie_box_writer.h"
 #include "media/muxers/mp4_muxer_delegate_fragment.h"
 #include "media/muxers/mp4_type_conversion.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 #if BUILDFLAG(USE_PROPRIETARY_CODECS) || \
     BUILDFLAG(ENABLE_HEVC_PARSER_AND_HW_DECODER)

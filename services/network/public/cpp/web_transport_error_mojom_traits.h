@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/quic/web_transport_error.h"
+#include "services/network/public/mojom/web_transport.mojom-shared.h"
 
 namespace mojo {
 

@@ -9,6 +9,7 @@
 
 #include "components/prefs/pref_service.h"
 #include "components/site_token_provider/site_token_provider_prefs.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace site_token_provider {
 

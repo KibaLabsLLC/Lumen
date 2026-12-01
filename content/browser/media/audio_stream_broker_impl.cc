@@ -10,6 +10,7 @@
 #include "content/browser/media/audio_loopback_stream_broker.h"
 #include "content/browser/media/audio_output_stream_broker.h"
 #include "content/public/browser/audio_stream_broker.h"
+#include "media/mojo/mojom/audio_processing.mojom.h"
 
 namespace content {
 

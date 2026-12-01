@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/accessibility/aria_notification.h"
 
+#include "ui/accessibility/ax_enums.mojom-blink.h"
 
 namespace blink {
 

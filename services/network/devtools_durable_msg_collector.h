@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "services/network/devtools_durable_msg.h"
 #include "services/network/devtools_durable_msg_accounting_delegate.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace network {

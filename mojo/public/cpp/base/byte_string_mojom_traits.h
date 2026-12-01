@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/array_traits_span.h"
+#include "mojo/public/mojom/base/byte_string.mojom-shared.h"
 
 namespace mojo {
 

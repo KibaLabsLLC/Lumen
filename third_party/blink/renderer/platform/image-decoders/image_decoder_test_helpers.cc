@@ -15,6 +15,7 @@
 #include "third_party/blink/renderer/platform/wtf/hash_functions_memory.h"
 #include "third_party/blink/renderer/platform/wtf/shared_buffer.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
+#include "third_party/skia/include/private/chromium/SkPMColor.h"
 
 namespace blink {
 

@@ -9,13 +9,17 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/webui/common/trusted_types_util.h"
+#include "ash/webui/grit/ash_sanitize_app_resources.h"
+#include "ash/webui/grit/ash_sanitize_app_resources_map.h"
 #include "ash/webui/sanitize_ui/sanitize_ui_delegate.h"
 #include "ash/webui/sanitize_ui/sanitize_ui_uma.h"
 #include "base/metrics/histogram_functions.h"
 #include "chromeos/ash/components/install_attributes/install_attributes.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui_data_source.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "ui/webui/resources/grit/webui_resources.h"
 
 namespace {
 

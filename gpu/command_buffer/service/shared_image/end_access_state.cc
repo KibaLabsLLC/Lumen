@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "base/logging.h"
 #include "gpu/command_buffer/service/graphite_shared_context.h"
+#include "third_party/skia/include/gpu/MutableTextureState.h"
 
 namespace gpu {
 

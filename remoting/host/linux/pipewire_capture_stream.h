@@ -19,6 +19,13 @@
 #include "base/thread_annotations.h"
 #include "base/timer/timer.h"
 #include "remoting/host/linux/capture_stream.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/linux/wayland/shared_screencast_stream.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 namespace remoting {
 

@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/style/pill_button.h"
 #include "ash/style/style_viewer/system_ui_components_grid_view.h"
 

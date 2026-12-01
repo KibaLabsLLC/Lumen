@@ -19,11 +19,14 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/accessibility/android/accessibility_state.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/platform/ax_android_constants.h"
 #include "ui/accessibility/platform/ax_unique_id.h"
 #include "ui/accessibility/platform/browser_accessibility_manager.h"
 #include "ui/accessibility/platform/test_ax_node_id_delegate.h"
 #include "ui/accessibility/platform/test_ax_platform_tree_manager_delegate.h"
+#include "ui/strings/grit/auto_image_annotation_strings.h"
+#include "ui/strings/grit/ax_strings.h"
 
 namespace content {
 

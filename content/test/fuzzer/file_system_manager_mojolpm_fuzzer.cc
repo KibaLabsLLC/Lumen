@@ -21,6 +21,7 @@
 #include "content/public/common/child_process_id.h"
 #include "content/public/test/browser_task_environment.h"
 #include "content/public/test/test_content_client_initializer.h"
+#include "content/test/fuzzer/file_system_manager_mojolpm_fuzzer.pb.h"
 #include "content/test/fuzzer/mojolpm_fuzzer_support.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
 #include "storage/browser/file_system/file_permission_policy.h"
@@ -29,8 +30,10 @@
 #include "storage/browser/test/mock_special_storage_policy.h"
 #include "storage/browser/test/test_file_system_context.h"
 #include "testing/libfuzzer/proto/url_proto_converter.h"
+#include "third_party/blink/public/common/storage_key/proto/storage_key.pb.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "third_party/blink/public/common/storage_key/storage_key_proto_converter.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

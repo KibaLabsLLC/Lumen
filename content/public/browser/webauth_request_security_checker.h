@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/ref_counted.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-forward.h"
 #include "url/origin.h"
 
 namespace webauthn {

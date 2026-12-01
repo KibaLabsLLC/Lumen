@@ -17,6 +17,7 @@
 #include "components/cast_streaming/browser/public/socket_factory_getter.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/network_context_getter.h"
+#include "services/network/public/mojom/socket_factory.mojom.h"
 
 namespace base {
 class SequencedTaskRunner;

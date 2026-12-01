@@ -11,6 +11,7 @@
 #include "components/enterprise/browser/reporting/report_util.h"
 #include "components/enterprise/browser/reporting/reporting_delegate_factory.h"
 #include "components/policy/core/common/cloud/cloud_policy_util.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/version_info/version_info.h"
 
 namespace em = ::enterprise_management;

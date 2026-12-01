@@ -12,6 +12,7 @@
 #include "components/browser_apis/tab_drag/sessions/tab_drag_session_injector.h"
 #include "components/browser_apis/tab_drag/testing/toy_drop_target_registry.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 
 namespace tabs_api {
 

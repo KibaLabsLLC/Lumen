@@ -12,6 +12,7 @@
 
 #include "base/metrics/histogram_snapshot_manager.h"
 #include "base/synchronization/lock.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
 
 namespace metrics {
 

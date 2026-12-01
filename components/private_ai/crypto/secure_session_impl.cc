@@ -15,6 +15,8 @@
 #include "base/logging.h"
 #include "components/private_ai/crypto/constants.h"
 #include "components/private_ai/crypto/handshake_message.h"
+#include "third_party/boringssl/src/include/openssl/ecdh.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
 
 namespace private_ai {
 

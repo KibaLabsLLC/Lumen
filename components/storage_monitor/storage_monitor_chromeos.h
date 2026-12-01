@@ -20,6 +20,7 @@
 #include "components/storage_monitor/storage_monitor.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/mtp_manager.mojom.h"
 
 #if !BUILDFLAG(IS_CHROMEOS)
 #error "Should only be used on ChromeOS."

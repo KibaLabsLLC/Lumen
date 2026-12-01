@@ -15,6 +15,7 @@
 #include "base/strings/to_string.h"
 #include "components/actor/core/actor_ui_mode.h"
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom.h"
 
 namespace actor {
 

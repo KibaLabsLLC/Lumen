@@ -20,6 +20,7 @@
 #include "base/task/task_runner.h"
 #include "base/values.h"
 #include "components/ownership/owner_key_util.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/scoped_nss_types.h"
 
 namespace em = enterprise_management;

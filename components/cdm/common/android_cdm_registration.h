@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "content/public/common/cdm_info.h"
+#include "third_party/widevine/cdm/buildflags.h"
 
 namespace cdm {
 

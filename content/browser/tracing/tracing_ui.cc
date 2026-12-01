@@ -4,6 +4,7 @@
 
 #include "content/browser/tracing/tracing_ui.h"
 
+#include "content/browser/tracing/grit/tracing_resources.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"

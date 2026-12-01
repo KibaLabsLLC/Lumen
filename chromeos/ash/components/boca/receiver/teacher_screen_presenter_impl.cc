@@ -20,6 +20,8 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/boca/boca_metrics_util.h"
 #include "chromeos/ash/components/boca/boca_request.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.h"
 #include "chromeos/ash/components/boca/receiver/start_kiosk_receiver_request.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"

@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "RawPtrHelpers.h"
 
 struct RangedReplacement {
   clang::SourceRange range;

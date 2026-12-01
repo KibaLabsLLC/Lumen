@@ -17,6 +17,7 @@
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
 #include "components/url_pattern/simple_url_pattern_matcher.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
 #include "services/network/throttling/network_conditions.h"
 
 namespace network {

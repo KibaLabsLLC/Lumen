@@ -15,6 +15,8 @@
 #include "remoting/signaling/signaling_id_util.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/candidate.h"
+#include "third_party/webrtc/api/jsep.h"
 
 namespace remoting {
 

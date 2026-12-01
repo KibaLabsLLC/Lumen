@@ -10,6 +10,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/cert/x509_certificate.h"
+#include "services/network/public/mojom/x509_certificate.mojom-shared.h"
 
 namespace mojo {
 

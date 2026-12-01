@@ -4,6 +4,7 @@
 
 #include "device/vr/openxr/openxr_hand_utils.h"
 
+#include "device/vr/public/mojom/xr_hand_tracking_data.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/vector3d_f.h"

@@ -22,6 +22,7 @@
 #include "components/no_state_prefetch/browser/no_state_prefetch_manager.h"
 #include "components/no_state_prefetch/common/no_state_prefetch_final_status.h"
 #include "components/no_state_prefetch/common/no_state_prefetch_utils.h"
+#include "components/no_state_prefetch/common/render_frame_prerender_messages.mojom.h"
 #include "components/paint_preview/browser/paint_preview_client.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/browser_task_traits.h"

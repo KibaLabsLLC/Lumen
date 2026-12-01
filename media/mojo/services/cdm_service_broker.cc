@@ -13,6 +13,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
 #include "media/cdm/cdm_module.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <vector>

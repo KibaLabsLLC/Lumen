@@ -4,9 +4,18 @@
 
 #include "third_party/blink/renderer/modules/service_worker/service_worker_router_type_converter.h"
 
+#include "services/network/public/mojom/service_worker_router_info.mojom-shared.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/safe_url_pattern.h"
 #include "third_party/blink/public/common/service_worker/service_worker_router_rule.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_typedefs.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_urlpattern_urlpatterninit_usvstring.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_router_condition.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_router_rule.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_router_source.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_router_source_enum.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_typedefs.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_union_routersource_routersourceenum.h"
 #include "third_party/blink/renderer/core/fetch/request_util.h"
 #include "third_party/blink/renderer/core/url_pattern/url_pattern.h"
 #include "third_party/blink/renderer/platform/loader/fetch/fetch_utils.h"

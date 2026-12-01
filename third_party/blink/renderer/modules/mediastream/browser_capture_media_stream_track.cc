@@ -13,6 +13,7 @@
 #include "base/types/expected.h"
 #include "base/uuid.h"
 #include "build/build_config.h"
+#include "media/capture/mojom/video_capture_types.mojom-blink.h"
 #include "media/capture/video_capture_types.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/web/modules/mediastream/media_stream_video_source.h"

@@ -12,6 +12,10 @@
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/webnn/public/cpp/webnn_buildflags.h"
+#include "services/webnn/public/mojom/webnn_service_introspection.mojom-forward.h"
+#include "services/webnn/public/mojom/webnn_service_introspection.mojom.h"
+#include "third_party/blink/public/mojom/webnn/webnn_introspection.mojom.h"
 
 namespace content {
 

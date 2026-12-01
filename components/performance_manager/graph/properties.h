@@ -11,6 +11,7 @@
 #include "base/trace_event/trace_event.h"
 #include "components/performance_manager/graph/tracing_observer.h"
 #include "components/performance_manager/public/graph/node_state.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace performance_manager {
 

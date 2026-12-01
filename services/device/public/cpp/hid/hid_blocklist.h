@@ -8,6 +8,7 @@
 #include "base/feature_list.h"
 #include "base/metrics/field_trial_params.h"
 #include "base/no_destructor.h"
+#include "services/device/public/mojom/hid.mojom-forward.h"
 
 namespace device {
 

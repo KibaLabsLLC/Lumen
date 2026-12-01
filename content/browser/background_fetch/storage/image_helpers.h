@@ -10,6 +10,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace content {
 namespace background_fetch {

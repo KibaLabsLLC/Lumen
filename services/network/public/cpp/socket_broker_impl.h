@@ -12,6 +12,7 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "net/base/address_family.h"
+#include "services/network/public/mojom/socket_broker.mojom.h"
 
 namespace network {
 

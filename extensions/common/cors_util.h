@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "services/network/public/mojom/cors_origin_pattern.mojom.h"
 
 namespace extensions {
 

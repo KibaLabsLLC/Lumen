@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "base/task/task_traits.h"
 #include "base/time/time.h"
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
 
 namespace network {
 

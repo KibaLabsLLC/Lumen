@@ -38,6 +38,7 @@
 #include "media/midi/midi_features.h"
 #include "media/midi/midi_manager_winrt.h"
 #include "media/midi/midi_service.h"
+#include "media/midi/midi_service.mojom.h"
 #include "services/device/public/cpp/usb/usb_ids.h"
 
 namespace midi {

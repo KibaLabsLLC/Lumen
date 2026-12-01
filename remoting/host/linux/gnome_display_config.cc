@@ -15,6 +15,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_number_conversions.h"
 #include "remoting/base/logging.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace remoting {

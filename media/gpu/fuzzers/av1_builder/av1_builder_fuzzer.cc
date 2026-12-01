@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "base/numerics/safe_conversions.h"
+#include "media/gpu/fuzzers/av1_builder/av1_builder_fuzzer_inputs.pb.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 
 namespace {

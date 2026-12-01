@@ -18,8 +18,10 @@
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "content/public/common/content_switches.h"
+#include "third_party/blink/public/mojom/v8_cache_options.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/debug/debugger.h"

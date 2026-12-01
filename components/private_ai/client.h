@@ -14,6 +14,7 @@
 #include "components/private_ai/phosphor/token_manager.h"
 #include "components/private_ai/private_ai_network_driver.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/status_code.h"
 #include "components/version_info/channel.h"
 #include "services/network/public/cpp/network_context_getter.h"

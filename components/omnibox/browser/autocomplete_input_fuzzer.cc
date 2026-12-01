@@ -14,6 +14,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/utf_string_conversion_utils.h"
 #include "components/omnibox/browser/test_scheme_classifier.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 // From crbug.com/774858
 struct IcuEnvironment {

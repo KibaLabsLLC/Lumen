@@ -5,6 +5,7 @@
 #include "services/network/test/client_security_state_builder.h"
 
 #include "services/network/public/cpp/cross_origin_embedder_policy.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
 
 namespace network {
 

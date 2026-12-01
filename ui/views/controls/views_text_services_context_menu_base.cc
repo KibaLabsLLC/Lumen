@@ -13,6 +13,8 @@
 #include "ui/events/event.h"
 #include "ui/events/event_constants.h"
 #include "ui/menus/simple_menu_model.h"
+#include "ui/resources/grit/ui_resources.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/widget/widget.h"
 

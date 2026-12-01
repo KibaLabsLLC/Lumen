@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/ime/mojom/ime_mojom_traits_test.mojom.h"
 #include "ui/base/ime/mojom/ime_types_mojom_traits.h"
 
 namespace ui {

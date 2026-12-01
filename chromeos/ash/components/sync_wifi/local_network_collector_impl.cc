@@ -17,8 +17,11 @@
 #include "chromeos/ash/components/sync_wifi/network_eligibility_checker.h"
 #include "chromeos/ash/components/sync_wifi/network_identifier.h"
 #include "chromeos/ash/components/sync_wifi/network_type_conversions.h"
+#include "chromeos/services/network_config/public/mojom/network_types.mojom-shared.h"
 #include "components/device_event_log/device_event_log.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
 #include "dbus/object_path.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::network_config {
 namespace mojom = ::chromeos::network_config::mojom;

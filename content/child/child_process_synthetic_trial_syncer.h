@@ -10,6 +10,7 @@
 
 #include "components/variations/synthetic_trials.h"
 #include "content/common/content_export.h"
+#include "content/common/synthetic_trial_configuration.mojom.h"
 
 namespace content {
 

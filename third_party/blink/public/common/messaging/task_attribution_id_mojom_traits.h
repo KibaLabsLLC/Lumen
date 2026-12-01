@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/scheduler/task_attribution_id.h"
+#include "third_party/blink/public/mojom/messaging/task_attribution_id.mojom.h"
 
 namespace mojo {
 

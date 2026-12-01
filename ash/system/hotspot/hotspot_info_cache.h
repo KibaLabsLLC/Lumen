@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_HOTSPOT_HOTSPOT_INFO_CACHE_H_
 
 #include "ash/ash_export.h"
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

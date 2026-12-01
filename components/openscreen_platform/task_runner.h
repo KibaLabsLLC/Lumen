@@ -7,6 +7,8 @@
 
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
+#include "third_party/openscreen/src/platform/api/task_runner.h"
+#include "third_party/openscreen/src/platform/api/time.h"
 
 namespace openscreen_platform {
 

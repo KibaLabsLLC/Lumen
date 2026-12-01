@@ -8,9 +8,11 @@
 #include <memory>
 
 #include "base/memory/scoped_refptr.h"
+#include "components/input/render_input_router.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "third_party/blink/public/common/input/web_coalesced_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 namespace content {
 

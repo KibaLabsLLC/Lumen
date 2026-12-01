@@ -8,6 +8,7 @@
 #include <string>
 #include <unordered_map>
 
+#include "components/strike_database/strike_data.pb.h"
 #include "components/strike_database/strike_database.h"
 
 namespace autofill {

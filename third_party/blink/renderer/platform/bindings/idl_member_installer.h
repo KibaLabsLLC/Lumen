@@ -9,6 +9,8 @@
 #include "base/memory/raw_ptr.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
+#include "v8/include/v8-fast-api-calls.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_TAB_STRIP_ADAPTERS_TAB_STRIP_MODEL_ADAPTER_H_
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_ADAPTERS_TAB_STRIP_MODEL_ADAPTER_H_
 
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/tab_groups/tab_group_id.h"
 #include "components/tab_groups/tab_group_visual_data.h"
 #include "components/tabs/public/tab_interface.h"

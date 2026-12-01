@@ -12,6 +12,7 @@
 #include "components/base32/base32.h"
 #include "components/lens/lens_features.h"
 #include "lens_overlay_request_id_generator.h"
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
 
 namespace lens {
 

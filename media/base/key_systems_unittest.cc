@@ -20,6 +20,7 @@
 #include "media/base/media.h"
 #include "media/base/media_client.h"
 #include "media/cdm/clear_key_cdm_common.h"
+#include "media/media_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/widevine/cdm/widevine_cdm_common.h"
 

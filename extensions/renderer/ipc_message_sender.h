@@ -11,9 +11,12 @@
 
 #include "base/values.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/frame.mojom-forward.h"
+#include "extensions/common/mojom/message_port.mojom-forward.h"
 #include "extensions/renderer/bindings/api_binding_types.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
+#include "services/accessibility/public/mojom/automation.mojom.h"
 
 namespace base {
 class Uuid;

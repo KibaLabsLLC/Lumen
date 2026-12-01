@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom.h"
 
 namespace device {
 class BluetoothUUID;

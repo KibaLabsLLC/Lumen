@@ -5,6 +5,7 @@
 #ifndef CONTENT_WEB_TEST_BROWSER_MOJO_ECHO_H_
 #define CONTENT_WEB_TEST_BROWSER_MOJO_ECHO_H_
 
+#include "content/web_test/common/mojo_echo.mojom.h"
 
 namespace content {
 

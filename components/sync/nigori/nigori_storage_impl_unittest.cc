@@ -12,6 +12,7 @@
 #include "components/os_crypt/async/browser/test_utils.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "components/os_crypt/async/common/test_encryptor.h"
+#include "components/sync/protocol/nigori_local_data.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

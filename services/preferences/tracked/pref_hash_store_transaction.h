@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/values.h"
+#include "services/preferences/public/mojom/tracked_preference_validation_delegate.mojom.h"
 
 // Used to perform a series of checks/transformations on a PrefHashStore.
 class PrefHashStoreTransaction {

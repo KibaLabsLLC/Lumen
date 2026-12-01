@@ -6,14 +6,20 @@
 
 #include <utility>
 
+#include "ash/webui/grit/ash_media_app_resources.h"
+#include "ash/webui/media_app_ui/buildflags.h"
 #include "ash/webui/media_app_ui/media_app_page_handler.h"
 #include "ash/webui/web_applications/webui_test_prod_util.h"
+#include "chromeos/grit/chromeos_media_app_bundle_resources.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "components/content_settings/core/common/content_settings_types.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
+#include "content/public/common/extra_mojo_js_features.mojom.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "ui/base/webui/web_ui_util.h"
 #include "ui/webui/webui_allowlist.h"
 

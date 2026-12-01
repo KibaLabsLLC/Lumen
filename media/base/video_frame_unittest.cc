@@ -27,6 +27,8 @@
 #include "media/base/limits.h"
 #include "media/base/simple_sync_token_client.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv.h"
+#include "third_party/skia/include/core/SkYUVAPixmaps.h"
 
 namespace {
 // Creates the backing storage for a frame suitable for WrapExternalData. Note

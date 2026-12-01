@@ -8,6 +8,7 @@
 #include "testing/platform_test.h"
 #include "third_party/blink/public/common/input/web_keyboard_event.h"
 #include "ui/base/device_form_factor.h"
+#include "ui/base/ime/mojom/text_input_state.mojom.h"
 #include "ui/base/ime/text_input_flags.h"
 
 @interface RenderWidgetUIView (Testing)

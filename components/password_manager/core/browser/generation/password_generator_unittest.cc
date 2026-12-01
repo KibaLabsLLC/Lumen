@@ -11,6 +11,7 @@
 
 #include "base/notreached.h"
 #include "base/test/scoped_feature_list.h"
+#include "components/autofill/core/browser/proto/password_requirements.pb.h"
 #include "components/password_manager/core/browser/features/password_features.h"
 #include "components/password_manager/core/browser/password_string.h"
 #include "testing/gtest/include/gtest/gtest.h"

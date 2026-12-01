@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/html/canvas/unique_font_selector.h"
 
+#include "base/feature_list.h"
 #include "base/memory_coordinator/memory_coordinator_features.h"
 #include "base/memory_coordinator/traits.h"
 #include "base/memory_coordinator/utils.h"

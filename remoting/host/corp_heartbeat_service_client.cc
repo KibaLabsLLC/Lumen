@@ -10,6 +10,7 @@
 #include "base/strings/stringize_macros.h"
 #include "remoting/base/environment_details.h"
 #include "remoting/base/protobuf_http_client.h"
+#include "remoting/host/version.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace remoting {

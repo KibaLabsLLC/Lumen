@@ -5,6 +5,7 @@
 #include "components/private_insights/contextual_cue_log_event_helpers.h"
 
 #include "components/metrics/version_utils.h"
+#include "components/optimization_guide/proto/features/contextual_cueing.pb.h"
 #include "components/version_info/version_info.h"
 #include "url/gurl.h"
 

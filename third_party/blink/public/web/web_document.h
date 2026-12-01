@@ -40,6 +40,8 @@
 #include "net/storage_access_api/status.h"
 #include "net/url_request/referrer_policy.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "services/network/public/mojom/referrer_policy.mojom-shared.h"
+#include "services/network/public/mojom/restricted_cookie_manager.mojom-shared.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/web_common.h"
@@ -49,6 +51,8 @@
 #include "third_party/blink/public/web/web_draggable_region.h"
 #include "third_party/blink/public/web/web_node.h"
 #include "third_party/blink/public/web/web_script_tool_types.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/accessibility/ax_error_types.h"
 
 namespace base {
 class UnguessableToken;

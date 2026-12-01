@@ -13,6 +13,10 @@
 
 #include "base/strings/strcat.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/webrtc/api/rtc_error.h"
+#include "third_party/webrtc/p2p/base/connection.h"
+#include "third_party/webrtc/p2p/base/ice_controller_interface.h"
+#include "third_party/webrtc/p2p/base/ice_switch_reason.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_switch_proposal.h"
 
 namespace webrtc {

@@ -13,6 +13,11 @@
 #include "cc/paint/paint_op_buffer.h"
 #include "cc/test/skia_common.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
+#include "third_party/skia/include/core/SkTileMode.h"
+#include "third_party/skia/include/effects/SkLumaColorFilter.h"
+#include "third_party/skia/include/private/chromium/Slug.h"
 
 namespace cc {
 namespace {

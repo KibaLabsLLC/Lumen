@@ -7,6 +7,7 @@
 
 #include "components/crash/core/common/crash_export.h"
 #include "components/crash/core/common/crash_key.h"
+#include "third_party/breakpad/breakpad/src/common/simple_string_dictionary.h"
 
 namespace crash_reporter {
 namespace internal {

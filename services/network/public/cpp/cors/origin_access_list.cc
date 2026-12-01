@@ -5,6 +5,7 @@
 #include "services/network/public/cpp/cors/origin_access_list.h"
 
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/cors_origin_pattern.mojom.h"
 
 namespace network::cors {
 

@@ -28,6 +28,7 @@
 #include "build/build_config.h"
 #include "media/audio/audio_device_description.h"
 #include "media/base/audio_timestamp_helper.h"
+#include "media/media_buildflags.h"
 #include "services/audio/device_listener_output_stream.h"
 
 namespace audio {

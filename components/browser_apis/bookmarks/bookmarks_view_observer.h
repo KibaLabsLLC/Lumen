@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/observer_list_types.h"
+#include "components/browser_apis/bookmarks/bookmarks_api.mojom.h"
 
 namespace bookmarks_api {
 

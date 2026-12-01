@@ -4,6 +4,9 @@
 
 #include "base/at_exit.h"
 #include "base/no_destructor.h"
+#include "components/exo/wayland/fuzzer/actions.pb.h"
+#include "components/exo/wayland/fuzzer/actions_fuzzable.pb.h"
+#include "components/exo/wayland/fuzzer/harness.h"
 #include "components/exo/wayland/fuzzer/server_environment.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 

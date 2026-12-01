@@ -7,6 +7,8 @@
 
 #include "base/memory/weak_ptr.h"
 #include "base/timer/timer.h"
+#include "components/enterprise/common/proto/synced_from_google3/chrome_reporting_entity.pb.h"
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
 #include "components/enterprise/connectors/core/common.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/policy/core/common/cloud/cloud_policy_client.h"

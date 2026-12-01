@@ -5,6 +5,7 @@
 #include "components/sessions/core/tab_restore_types.h"
 
 #include "base/trace_event/memory_usage_estimator.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace sessions::tab_restore {
 

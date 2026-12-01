@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "ash/wallpaper/wallpaper_utils/sea_pen_utils_generated.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
+#include "ash/webui/common/mojom/sea_pen_generated.mojom.h"
 #include "base/files/file_path.h"
 #include "base/i18n/time_formatting.h"
 #include "base/json/json_reader.h"
@@ -21,6 +23,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace ash {
 

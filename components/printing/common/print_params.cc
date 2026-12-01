@@ -4,6 +4,7 @@
 
 #include "components/printing/common/print_params.h"
 
+#include "components/printing/common/print.mojom.h"
 
 namespace printing {
 

@@ -11,6 +11,7 @@
 
 #include "base/containers/heap_array.h"
 #include "media/base/media_export.h"
+#include "third_party/skia/include/private/SkHdrMetadata.h"
 
 namespace media {
 

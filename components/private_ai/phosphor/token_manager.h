@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "base/types/expected.h"
 #include "components/private_ai/phosphor/data_types.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 
 namespace private_ai::phosphor {
 

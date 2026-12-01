@@ -19,6 +19,7 @@
 #include "base/sequence_checker.h"
 #include "base/supports_user_data.h"
 #include "ui/gfx/x/event_observer.h"
+#include "ui/gfx/x/extension_manager.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/window_event_manager.h"
 #include "ui/gfx/x/xlib_support.h"

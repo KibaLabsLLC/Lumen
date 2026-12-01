@@ -8,6 +8,7 @@
 #include "components/omnibox/browser/autocomplete_match_type.h"
 #include "components/omnibox/browser/omnibox_field_trial.h"
 #include "components/omnibox/browser/page_classification_functions.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 using PageClassification = metrics::OmniboxEventProto::PageClassification;
 

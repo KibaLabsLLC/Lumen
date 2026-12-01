@@ -14,6 +14,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/test/test_timeouts.h"
 #include "cc/paint/skottie_wrapper.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/resource/lottie_resource.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/image/canvas_image_source.h"

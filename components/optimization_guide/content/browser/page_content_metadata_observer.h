@@ -18,6 +18,8 @@
 #include "content/public/browser/web_contents_user_data.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/content_extraction/frame_metadata_observer_registry.mojom.h"
+#include "third_party/blink/public/mojom/page/page.mojom-forward.h"
 
 namespace content {
 class NavigationHandle;

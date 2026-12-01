@@ -9,6 +9,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/test/gtest_util.h"
 #include "components/performance_manager/public/execution_context/execution_context_registry.h"
+#include "components/performance_manager/public/mojom/v8_contexts.mojom.h"
 #include "components/performance_manager/test_support/graph_test_harness.h"
 #include "components/performance_manager/test_support/mock_graphs.h"
 #include "components/performance_manager/v8_memory/v8_context_tracker.h"

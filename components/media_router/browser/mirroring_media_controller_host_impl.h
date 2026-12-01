@@ -10,6 +10,8 @@
 #include "base/timer/timer.h"
 #include "components/media_router/browser/mirroring_media_controller_host.h"
 #include "components/media_router/common/media_route.h"
+#include "components/media_router/common/mojom/media_controller.mojom.h"
+#include "components/media_router/common/mojom/media_status.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

@@ -21,6 +21,7 @@
 #endif
 
 #include "build/build_config.h"
+#include "build/rust/allocator/buildflags.h"
 
 #if BUILDFLAG(RUST_ALLOCATOR_USES_PARTITION_ALLOC)
 #include "partition_alloc/partition_alloc_constants.h"  // nogncheck

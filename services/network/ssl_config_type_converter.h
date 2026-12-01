@@ -7,6 +7,7 @@
 
 #include "net/cert/cert_verifier.h"
 #include "net/ssl/ssl_config_service.h"
+#include "services/network/public/mojom/ssl_config.mojom.h"
 
 namespace mojo {
 

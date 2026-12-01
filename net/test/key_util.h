@@ -6,6 +6,7 @@
 #define NET_TEST_KEY_UTIL_H_
 
 #include "base/memory/scoped_refptr.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace base {
 class FilePath;

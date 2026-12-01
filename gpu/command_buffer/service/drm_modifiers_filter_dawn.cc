@@ -11,6 +11,8 @@
 #include "base/containers/flat_map.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"
+#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
 #include "ui/gfx/linux/drm_util_linux.h"
 
 namespace gpu {

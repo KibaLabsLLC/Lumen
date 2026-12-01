@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PRIVATE_AI_TESTING_FAKE_PRIVATE_AI_OAK_SESSION_DRIVER_H_
 #define COMPONENTS_PRIVATE_AI_TESTING_FAKE_PRIVATE_AI_OAK_SESSION_DRIVER_H_
 
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

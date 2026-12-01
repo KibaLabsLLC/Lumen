@@ -12,6 +12,9 @@
 #include <memory>
 
 #include "base/component_export.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/msgfmt.h"
+#include "third_party/icu/source/i18n/unicode/plurrule.h"
 #include "ui/base/l10n/time_format.h"
 
 namespace ui {

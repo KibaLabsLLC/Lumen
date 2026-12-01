@@ -5,6 +5,7 @@
 #include "components/optimization_guide/core/filters/optimization_filter.h"
 
 #include "components/optimization_guide/core/filters/bloom_filter.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

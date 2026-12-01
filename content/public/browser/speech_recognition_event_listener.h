@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_SPEECH_RECOGNITION_EVENT_LISTENER_H_
 
 #include "content/common/content_export.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 
 namespace media::mojom {
 class SpeechRecognitionError;

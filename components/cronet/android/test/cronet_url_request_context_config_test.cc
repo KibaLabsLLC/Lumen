@@ -11,6 +11,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "base/check_op.h"
 #include "components/cronet/url_request_context_config.h"
+#include "components/cronet/version.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

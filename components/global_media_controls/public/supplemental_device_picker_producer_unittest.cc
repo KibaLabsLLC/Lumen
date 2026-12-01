@@ -9,6 +9,7 @@
 
 #include "base/test/task_environment.h"
 #include "base/unguessable_token.h"
+#include "components/global_media_controls/public/mojom/device_service.mojom.h"
 #include "components/global_media_controls/public/test/mock_device_service.h"
 #include "components/global_media_controls/public/test/mock_media_item_manager.h"
 #include "content/public/test/browser_task_environment.h"

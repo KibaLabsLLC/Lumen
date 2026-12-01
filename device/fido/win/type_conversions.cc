@@ -26,6 +26,7 @@
 #include "device/fido/opaque_attestation_statement.h"
 #include "device/fido/public/fido_transport_protocol.h"
 #include "device/fido/public/fido_types.h"
+#include "third_party/microsoft_webauthn/src/webauthn.h"
 
 namespace device {
 

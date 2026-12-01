@@ -9,6 +9,7 @@
 #include "base/trace_event/trace_event.h"
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/unique_position.pb.h"
 
 namespace syncer {
 

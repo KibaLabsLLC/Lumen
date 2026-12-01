@@ -16,6 +16,7 @@
 #include "ash/app_list/views/search_result_view.h"
 #include "ash/constants/ash_features.h"
 #include "ash/public/cpp/app_list/app_list_config.h"
+#include "ash/public/cpp/app_list/vector_icons/vector_icons.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/style_util.h"
 #include "base/functional/bind.h"

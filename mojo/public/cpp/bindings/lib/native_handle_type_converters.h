@@ -7,6 +7,7 @@
 
 #include "ipc/ipc_message_attachment.h"
 #include "mojo/public/cpp/bindings/type_converter.h"
+#include "mojo/public/interfaces/bindings/native_struct.mojom-shared.h"
 
 namespace mojo {
 

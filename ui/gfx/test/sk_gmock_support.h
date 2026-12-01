@@ -6,6 +6,7 @@
 #define UI_GFX_TEST_SK_GMOCK_SUPPORT_H_
 
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/test/sk_color_eq.h"

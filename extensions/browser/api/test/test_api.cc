@@ -23,6 +23,7 @@
 #include "extensions/browser/event_router_factory.h"
 #include "extensions/browser/extension_function_dispatcher.h"
 #include "extensions/browser/extension_system.h"
+#include "extensions/common/api/test.h"
 #include "extensions/common/event_args.h"
 
 namespace {

@@ -8,6 +8,8 @@
 #include "base/containers/span.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "third_party/snappy/src/snappy.h"
+#include "third_party/zstd/src/lib/zstd.h"
 
 namespace storage {
 

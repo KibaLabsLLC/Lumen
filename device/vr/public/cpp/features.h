@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/feature_list.h"
+#include "device/vr/buildflags/buildflags.h"
 
 namespace device::features {
 COMPONENT_EXPORT(VR_FEATURES) BASE_DECLARE_FEATURE(kWebXRWebGPUBinding);

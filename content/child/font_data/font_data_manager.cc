@@ -27,10 +27,13 @@
 #include "skia/ext/font_utils.h"
 #if BUILDFLAG(IS_WIN)
 #include "third_party/blink/public/web/win/web_font_rendering.h"
+#include "third_party/skia/src/ports/SkTypeface_win_dw.h"  // nogncheck
 #endif
 #if !BUILDFLAG(IS_WIN)
 #if BUILDFLAG(ENABLE_FREETYPE)
+#include "third_party/skia/include/ports/SkFontMgr_empty.h"
 #endif
+#include "third_party/skia/include/ports/SkTypeface_fontations.h"
 #endif
 
 namespace font_data_service {

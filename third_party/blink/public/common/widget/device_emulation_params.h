@@ -7,6 +7,9 @@
 
 #include <optional>
 
+#include "third_party/blink/public/mojom/device_posture/device_posture_provider.mojom-shared.h"
+#include "third_party/blink/public/mojom/widget/device_emulation_params.mojom-shared.h"
+#include "ui/display/mojom/screen_orientation.mojom.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"

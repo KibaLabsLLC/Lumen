@@ -16,6 +16,7 @@
 #include "chromeos/dbus/common/dbus_callback.h"
 #include "dbus/dbus_result.h"
 #include "dbus/property.h"
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace ash {
 

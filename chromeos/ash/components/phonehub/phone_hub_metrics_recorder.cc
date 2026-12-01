@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/components/phonehub/phone_hub_metrics_recorder.h"
 #include "base/metrics/histogram_functions.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 
 namespace ash::phonehub {
 

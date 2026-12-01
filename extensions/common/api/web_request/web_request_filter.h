@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/api/web_request/web_request_resource_type.h"
 #include "extensions/common/url_pattern.h"
 #include "extensions/common/url_pattern_set.h"

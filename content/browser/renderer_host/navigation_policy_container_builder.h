@@ -11,7 +11,10 @@
 #include "base/unguessable_token.h"
 #include "content/browser/renderer_host/policy_container_host.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/ip_address_space.mojom-forward.h"
+#include "services/network/public/mojom/web_sandbox_flags.mojom-forward.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/frame/policy_container.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

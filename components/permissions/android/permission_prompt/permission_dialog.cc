@@ -6,7 +6,9 @@
 
 #include "base/android/jni_string.h"
 #include "components/permissions/android/permission_prompt/permission_dialog_delegate.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace permissions {
 

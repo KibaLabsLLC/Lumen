@@ -15,6 +15,7 @@
 #include "net/device_bound_sessions/session_service.h"
 #include "services/network/cookie_manager.h"
 #include "services/network/public/cpp/device_bound_sessions_mojom_traits.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 
 namespace network {
 

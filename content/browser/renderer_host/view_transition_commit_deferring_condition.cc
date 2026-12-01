@@ -10,6 +10,7 @@
 #include "content/browser/renderer_host/navigation_request.h"
 #include "content/browser/renderer_host/view_transition_opt_in_state.h"
 #include "content/public/common/content_features.h"
+#include "third_party/blink/public/common/features_generated.h"
 #include "third_party/blink/public/common/frame/view_transition_state.h"
 
 namespace content {

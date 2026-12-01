@@ -14,6 +14,8 @@
 #include "ui/gl/gl_surface.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #endif
 
 namespace gl {

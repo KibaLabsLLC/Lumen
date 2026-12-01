@@ -8,9 +8,11 @@
 #include "base/token.h"
 #include "build/build_config.h"
 #include "content/public/common/cdm_info.h"
+#include "media/mojo/mojom/cdm_service.mojom-forward.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "media/mojo/mojom/media_foundation_service.mojom-forward.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace content {

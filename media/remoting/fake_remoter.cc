@@ -13,6 +13,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "build/buildflag.h"
 #include "media/cast/openscreen/decoder_buffer_reader.h"
+#include "media/media_buildflags.h"
 #include "media/remoting/renderer_controller.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "testing/gtest/include/gtest/gtest.h"

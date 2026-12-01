@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "components/system_cpu/cpu_sample.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
 
 namespace system_cpu {
 class CpuProbe;

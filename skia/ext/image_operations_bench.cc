@@ -31,6 +31,8 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "skia/ext/image_operations.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkRect.h"
 
 namespace {
 

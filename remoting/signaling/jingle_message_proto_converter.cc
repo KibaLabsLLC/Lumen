@@ -18,6 +18,7 @@
 #include "remoting/signaling/jingle_data_structures.h"
 #include "remoting/signaling/signaling_address.h"
 #include "remoting/signaling/signaling_id_util.h"
+#include "third_party/webrtc/api/jsep.h"
 
 namespace remoting {
 

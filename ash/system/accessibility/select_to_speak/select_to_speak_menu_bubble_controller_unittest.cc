@@ -8,6 +8,7 @@
 #include "ash/accessibility/test_accessibility_controller_client.h"
 #include "ash/public/cpp/accessibility_controller_enums.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/accessibility/floating_menu_button.h"
 #include "ash/system/accessibility/select_to_speak/select_to_speak_menu_view.h"
 #include "ash/test/ash_test_base.h"

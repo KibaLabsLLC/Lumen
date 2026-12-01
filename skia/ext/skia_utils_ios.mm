@@ -13,6 +13,7 @@
 #include "base/compiler_specific.h"
 #include "base/ios/ios_util.h"
 #include "base/logging.h"
+#include "third_party/skia/include/utils/mac/SkCGUtils.h"
 
 namespace {
 

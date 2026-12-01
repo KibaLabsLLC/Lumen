@@ -10,6 +10,7 @@
 #include "media/base/video_decoder_config.h"
 #include "media/cast/openscreen/remoting_proto_enum_utils.h"
 #include "media/cast/openscreen/remoting_proto_utils.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 
 namespace media::cast {
 namespace {

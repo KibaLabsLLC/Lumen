@@ -16,6 +16,7 @@
 #include "base/strings/string_split.h"
 #include "base/trace_event/memory_dump_manager.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
 #include "gpu/command_buffer/common/shared_image_info.h"
 #include "gpu/command_buffer/common/shared_image_trace_utils.h"
@@ -39,6 +40,7 @@
 #include "gpu/command_buffer/service/shared_image/dawn_copy_strategy.h"
 #endif
 #include "gpu/config/gpu_preferences.h"
+#include "ui/base/ozone_buildflags.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 #include "ui/gl/gl_display.h"
 #include "ui/gl/gl_implementation.h"

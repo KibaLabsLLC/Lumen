@@ -10,6 +10,8 @@
 
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "device/vr/buildflags/buildflags.h"
+#include "third_party/skia/include/core/SkSurfaceProps.h"
 #include "ui/gfx/font.h"
 
 namespace gfx {

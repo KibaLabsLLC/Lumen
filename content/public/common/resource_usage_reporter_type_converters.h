@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_COMMON_RESOURCE_USAGE_REPORTER_TYPE_CONVERTERS_H_
 
 #include "content/common/content_export.h"
+#include "content/public/common/resource_usage_reporter.mojom.h"
 #include "mojo/public/cpp/bindings/type_converter.h"
 #include "third_party/blink/public/platform/web_cache.h"
 

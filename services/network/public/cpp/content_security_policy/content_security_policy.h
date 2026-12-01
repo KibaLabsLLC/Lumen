@@ -8,6 +8,8 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/origin_or_wildcard_header_value.mojom.h"
 
 class GURL;
 

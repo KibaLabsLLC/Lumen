@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/webui/os_feedback_ui/mojom/os_feedback_ui.mojom.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/values.h"

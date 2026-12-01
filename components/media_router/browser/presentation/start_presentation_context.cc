@@ -4,6 +4,7 @@
 
 #include "components/media_router/browser/presentation/start_presentation_context.h"
 
+#include "components/media_router/common/mojom/media_router.mojom.h"
 #include "components/media_router/common/route_request_result.h"
 
 namespace media_router {

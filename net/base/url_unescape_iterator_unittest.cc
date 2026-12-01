@@ -17,6 +17,7 @@
 #include "base/strings/stringprintf.h"
 #include "net/base/url_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace net {
 

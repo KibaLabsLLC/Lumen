@@ -21,6 +21,7 @@
 #include "components/crash/core/common/crash_key.h"
 #include "gpu/config/device_perf_info.h"
 #include "gpu/config/gpu_util.h"
+#include "third_party/re2/src/re2/re2.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/windows_version.h"

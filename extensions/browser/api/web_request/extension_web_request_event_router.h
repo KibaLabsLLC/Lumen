@@ -32,14 +32,17 @@
 #include "extensions/browser/extension_event_histogram_value.h"
 #include "extensions/browser/process_manager.h"
 #include "extensions/browser/process_manager_observer.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/api/web_request/web_request_filter.h"
 #include "extensions/common/api/web_request/web_request_resource_type.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/web_request_host.mojom.h"
 #include "extensions/common/url_pattern_set.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "net/base/completion_once_callback.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_database.mojom.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

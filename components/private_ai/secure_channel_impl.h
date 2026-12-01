@@ -27,6 +27,7 @@
 #include "components/private_ai/secure_session.h"
 #include "components/private_ai/transport.h"
 #include "services/network/public/cpp/network_context_getter.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 #include "url/gurl.h"
 
 namespace private_ai {

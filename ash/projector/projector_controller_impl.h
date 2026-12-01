@@ -16,6 +16,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/timer/timer.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class PrefRegistrySimple;
 

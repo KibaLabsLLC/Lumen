@@ -18,6 +18,7 @@
 #include "ipcz/parcel.h"
 #include "ipcz/remote_router_link.h"
 #include "ipcz/router.h"
+#include "util/safe_math.h"
 
 namespace ipcz {
 

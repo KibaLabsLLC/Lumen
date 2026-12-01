@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/test/multiprocess_test_helper.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/trap.h"

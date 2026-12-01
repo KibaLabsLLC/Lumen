@@ -32,6 +32,7 @@
 #include "net/nqe/network_quality_estimator.h"
 #include "net/nqe/network_quality_observation_source.h"
 #include "net/nqe/rtt_throughput_estimates_observer.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_tag.h"
 
 class PrefService;
 

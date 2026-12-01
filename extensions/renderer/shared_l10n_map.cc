@@ -6,6 +6,7 @@
 
 #include "base/no_destructor.h"
 #include "extensions/common/message_bundle.h"
+#include "extensions/common/mojom/renderer_host.mojom.h"
 
 namespace extensions {
 

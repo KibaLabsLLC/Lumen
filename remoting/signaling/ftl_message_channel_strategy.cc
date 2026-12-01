@@ -12,6 +12,7 @@
 #include "base/logging.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/scoped_protobuf_http_request.h"
+#include "remoting/proto/ftl/v1/ftl_messages.pb.h"
 
 namespace remoting {
 

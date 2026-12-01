@@ -12,8 +12,16 @@
 #include "base/metrics/field_trial_params.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "media/base/media_switches.h"
 #include "media/webrtc/webrtc_features.h"
+#include "third_party/webrtc/api/audio/audio_processing.h"
+#include "third_party/webrtc/api/audio/builtin_audio_processing_builder.h"
+#include "third_party/webrtc/api/audio/echo_canceller3_config.h"
+#include "third_party/webrtc/api/audio/neural_residual_echo_estimator_creator.h"
+#include "third_party/webrtc/api/audio/tflite_model_handle.h"
+#include "third_party/webrtc/api/make_ref_counted.h"
+#include "third_party/webrtc/modules/audio_processing/aec_dump/aec_dump_factory.h"
 #include "third_party/webrtc_overrides/environment.h"
 
 #if !BUILDFLAG(IS_FUCHSIA)

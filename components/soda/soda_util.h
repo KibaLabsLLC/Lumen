@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "media/mojo/mojom/speech_recognizer.mojom.h"
 
 namespace speech {
 

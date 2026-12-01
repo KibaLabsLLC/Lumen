@@ -10,6 +10,7 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "crypto/obsolete/sha1.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

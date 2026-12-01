@@ -12,7 +12,9 @@
 #include "base/functional/callback.h"
 #include "base/memory/ref_counted.h"
 #include "base/task/thread_pool.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/resources/resource_manager.h"
+#include "third_party/snappy/src/snappy.h"
 
 namespace reporting {
 

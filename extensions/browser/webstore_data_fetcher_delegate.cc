@@ -4,6 +4,7 @@
 
 #include "extensions/browser/webstore_data_fetcher_delegate.h"
 
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

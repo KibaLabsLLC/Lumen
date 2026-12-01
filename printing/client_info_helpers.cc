@@ -6,6 +6,8 @@
 
 #include "base/no_destructor.h"
 #include "base/types/optional_util.h"
+#include "printing/mojom/print.mojom.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace printing {
 

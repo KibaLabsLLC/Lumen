@@ -6,6 +6,7 @@
 #define ASH_WEBUI_DIAGNOSTICS_UI_BACKEND_SYSTEM_FAKE_SYSTEM_ROUTINE_CONTROLLER_DELEGATE_H_
 
 #include "ash/webui/diagnostics_ui/backend/system/system_routine_controller_delegate.h"
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 
 namespace ash::diagnostics {
 

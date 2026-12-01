@@ -17,6 +17,7 @@
 #include "base/android/jni_string.h"
 #include "base/android/scoped_java_ref.h"
 #include "base/containers/span.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

@@ -5,6 +5,7 @@
 #include "components/contextual_cueing/contextual_cueing_utils.h"
 
 #include "base/no_destructor.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 namespace contextual_cueing {

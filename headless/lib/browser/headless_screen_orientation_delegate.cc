@@ -9,6 +9,8 @@
 #include "content/public/browser/render_widget_host.h"
 #include "content/public/browser/web_contents.h"
 #include "headless/lib/browser/headless_screen.h"
+#include "services/device/public/mojom/screen_orientation_lock_types.mojom.h"
+#include "ui/display/mojom/screen_orientation.mojom-shared.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/geometry/rect_f.h"
 

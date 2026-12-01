@@ -18,6 +18,7 @@
 #include "gpu/command_buffer/client/gles2_interface.h"
 #include "gpu/command_buffer/common/capabilities.h"
 #include "gpu/command_buffer/common/mailbox.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "media/base/media_export.h"
 #include "media/base/overlay_info.h"
 #include "media/base/supported_video_decoder_config.h"

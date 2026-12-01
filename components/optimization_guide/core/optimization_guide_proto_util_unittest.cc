@@ -5,6 +5,7 @@
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
 
 #include "components/autofill/core/common/form_data.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace optimization_guide {

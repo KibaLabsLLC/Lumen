@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_GUEST_VIEW_RENDERER_SLIM_WEB_VIEW_SLIM_WEB_VIEW_BINDINGS_H_
 #define COMPONENTS_GUEST_VIEW_RENDERER_SLIM_WEB_VIEW_SLIM_WEB_VIEW_BINDINGS_H_
 
+#include "components/guest_view/common/guest_view.mojom-forward.h"
 
 namespace content {
 class RenderFrame;

@@ -17,6 +17,7 @@
 #include "components/omnibox/browser/suggest_inventory_fallback_prompts.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/page_transition_types.h"
 #include "url/gurl.h"

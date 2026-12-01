@@ -12,6 +12,7 @@
 #include "build/build_config.h"
 #include "gpu/config/gpu_preferences.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
+#include "gpu/ipc/common/gpu_preferences.mojom-shared.h"
 
 #if BUILDFLAG(IS_OZONE)
 #include "base/message_loop/message_pump_type.h"

@@ -21,6 +21,7 @@
 #include "media/gpu/windows/d3d_decoder_configurator.h"
 #include "media/gpu/windows/d3d_picture_buffer.h"
 #include "media/gpu/windows/supported_profile_helpers.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/size.h"
 

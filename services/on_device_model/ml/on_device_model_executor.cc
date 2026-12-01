@@ -40,6 +40,8 @@
 #include "services/on_device_model/ml/session_accessor.h"
 #include "services/on_device_model/public/cpp/cpu.h"
 #include "services/on_device_model/public/cpp/features.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "base/apple/foundation_util.h"

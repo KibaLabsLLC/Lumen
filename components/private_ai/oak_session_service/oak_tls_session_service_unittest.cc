@@ -15,11 +15,14 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "base/types/expected.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/cert/x509_certificate.h"
 #include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/oak/src/oak_session/tls/oak_session_tls.h"
+#include "third_party/oak/src/oak_session/tls/util.h"
 
 namespace private_ai {
 namespace {

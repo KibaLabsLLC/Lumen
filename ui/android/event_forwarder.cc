@@ -7,6 +7,7 @@
 #include "base/android/jni_array.h"
 #include "base/numerics/ranges.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "ui/android/window_android.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/events/android/drag_event_android.h"

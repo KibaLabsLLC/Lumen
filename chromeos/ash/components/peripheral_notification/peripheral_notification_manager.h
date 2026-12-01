@@ -14,6 +14,7 @@
 #include "base/scoped_observation.h"
 #include "chromeos/ash/components/dbus/pciguard/pciguard_client.h"
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
+#include "third_party/cros_system_api/dbus/typecd/dbus-constants.h"
 
 namespace device {
 namespace mojom {

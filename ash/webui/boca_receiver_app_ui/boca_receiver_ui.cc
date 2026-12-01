@@ -6,9 +6,12 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/webui/boca_receiver_app_ui/url_constants.h"
+#include "ash/webui/grit/ash_boca_receiver_ui_resources.h"
+#include "ash/webui/grit/ash_boca_receiver_ui_resources_map.h"
 #include "base/strings/stringprintf.h"
 #include "base/version_info/channel.h"
 #include "chromeos/ash/components/channel/channel_info.h"
+#include "chromeos/strings/grit/chromeos_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_controller.h"

@@ -20,6 +20,9 @@
 #include "net/base/hash_value.h"
 #include "net/cert/signed_certificate_timestamp_and_status.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/network_service.mojom-forward.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
+#include "services/network/public/proto/sct_audit_report.pb.h"
 
 namespace net {
 class HttpResponseHeaders;

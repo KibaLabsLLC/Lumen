@@ -9,6 +9,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/values.h"
 #include "extensions/common/event_args.h"
+#include "extensions/common/mojom/event_dispatcher.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

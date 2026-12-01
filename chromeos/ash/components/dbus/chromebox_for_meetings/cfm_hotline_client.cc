@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/dbus/chromebox_for_meetings/fake_cfm_hotline_client.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

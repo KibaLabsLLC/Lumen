@@ -9,6 +9,8 @@
 #include "base/files/file_util.h"
 #include "base/path_service.h"
 #include "base/system/sys_info.h"
+#include "build/branding_buildflags.h"
+#include "build/chromeos_buildflags.h"
 
 namespace ash {
 

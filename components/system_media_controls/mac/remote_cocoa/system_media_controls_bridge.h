@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "components/system_media_controls/mac/now_playing_info_center_delegate.h"
+#include "components/system_media_controls/mac/remote_cocoa/system_media_controls.mojom.h"
 #include "components/system_media_controls/mac/remote_command_center_delegate.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

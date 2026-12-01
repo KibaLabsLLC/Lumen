@@ -12,6 +12,7 @@
 #include "components/metrics/metrics_state_manager.h"
 #include "components/metrics/test/test_enabled_state_provider.h"
 #include "components/prefs/testing_pref_service.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/service/test_variations_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

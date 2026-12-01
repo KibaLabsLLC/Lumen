@@ -11,6 +11,7 @@
 #include "base/feature_list.h"
 #include "base/notreached.h"
 #include "base/time/time.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/user_education/common/feature_promo/feature_promo_precondition.h"
 #include "components/user_education/common/user_education_features.h"
 #include "ui/base/accelerators/accelerator.h"

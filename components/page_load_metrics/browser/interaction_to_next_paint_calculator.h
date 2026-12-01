@@ -12,6 +12,7 @@
 
 #include "base/containers/span.h"
 #include "base/time/time.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "content/public/browser/global_routing_id.h"
 
 namespace content {

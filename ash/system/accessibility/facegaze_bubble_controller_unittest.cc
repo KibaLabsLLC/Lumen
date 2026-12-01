@@ -12,6 +12,7 @@
 #include "ash/test/ash_test_base.h"
 #include "base/test/task_environment.h"
 #include "ui/accessibility/accessibility_features.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_provider.h"
 #include "ui/display/manager/display_manager.h"
 #include "ui/views/accessibility/view_accessibility.h"

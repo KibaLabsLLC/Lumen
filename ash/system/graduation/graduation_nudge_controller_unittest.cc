@@ -29,6 +29,8 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/time/time.h"
 #include "components/prefs/testing_pref_service.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/wm/core/window_util.h"
 

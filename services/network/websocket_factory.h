@@ -15,6 +15,10 @@
 #include "net/base/network_handle.h"
 #include "net/log/net_log.h"
 #include "net/storage_access_api/status.h"
+#include "services/network/public/mojom/client_security_state.mojom.h"
+#include "services/network/public/mojom/ip_address_space.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/websocket.mojom.h"
 #include "services/network/websocket.h"
 #include "services/network/websocket_throttler.h"
 

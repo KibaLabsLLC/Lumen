@@ -22,12 +22,14 @@
 #include "components/private_ai/attestation/handler_impl.h"
 #include "components/private_ai/features.h"
 #include "components/private_ai/private_ai_common.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/proto_utils/attestation_evidence_utils.h"
 #include "components/private_ai/secure_session.h"
 #include "components/private_ai/secure_session_async_impl.h"
 #include "components/private_ai/transport.h"
 #include "components/private_ai/websocket_client.h"
 #include "services/network/public/cpp/network_context_getter.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 #include "url/gurl.h"
 
 namespace private_ai {

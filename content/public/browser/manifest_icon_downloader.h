@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 class GURL;
 

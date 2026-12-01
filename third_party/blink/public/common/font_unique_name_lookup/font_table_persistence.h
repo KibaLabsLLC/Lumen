@@ -8,6 +8,7 @@
 #include "base/files/file.h"
 #include "base/memory/read_only_shared_memory_region.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/common/font_unique_name_lookup/font_unique_name_table.pb.h"
 
 namespace blink {
 

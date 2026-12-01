@@ -4,6 +4,8 @@
 
 #include "components/viz/service/display/renderer_utils.h"
 
+#include "third_party/skia/include/core/SkMatrix.h"
+#include "third_party/skia/include/core/SkScalar.h"
 
 namespace viz {
 

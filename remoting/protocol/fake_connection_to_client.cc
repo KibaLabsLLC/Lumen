@@ -12,6 +12,7 @@
 #include "remoting/protocol/audio_stream.h"
 #include "remoting/protocol/fake_message_pipe_wrapper.h"
 #include "remoting/protocol/session.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace remoting::protocol {
 

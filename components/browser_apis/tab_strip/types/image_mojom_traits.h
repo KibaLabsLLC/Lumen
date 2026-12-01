@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_TAB_STRIP_TYPES_IMAGE_MOJOM_TRAITS_H_
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_TYPES_IMAGE_MOJOM_TRAITS_H_
 
+#include "components/browser_apis/tab_strip/tab_strip_api_data_model.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/gfx/image/image_skia.h"
 #include "url/gurl.h"

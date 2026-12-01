@@ -6,6 +6,7 @@
 
 #include <string>
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/x_frame_options.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {

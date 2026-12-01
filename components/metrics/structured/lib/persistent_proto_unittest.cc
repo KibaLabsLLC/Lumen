@@ -14,6 +14,7 @@
 #include "components/metrics/structured/lib/arena_persistent_proto.h"
 #include "components/metrics/structured/lib/persistent_proto.h"
 #include "components/metrics/structured/lib/persistent_proto_internal.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace metrics::structured {

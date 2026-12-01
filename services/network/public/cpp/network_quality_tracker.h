@@ -12,6 +12,8 @@
 #include "base/time/time.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/nqe/effective_connection_type.h"
+#include "services/network/public/mojom/network_quality_estimator_manager.mojom.h"
+#include "services/network/public/mojom/network_service.mojom-forward.h"
 
 namespace network {
 

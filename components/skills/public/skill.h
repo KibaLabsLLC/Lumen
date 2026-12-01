@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/time/time.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 #include "url/gurl.h"
 
 namespace skills {

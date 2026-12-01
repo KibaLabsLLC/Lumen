@@ -4,6 +4,7 @@
 
 #include "components/cast_streaming/common/public/features.h"
 
+#include "components/cast_streaming/buildflags.h"
 
 namespace cast_streaming {
 

@@ -8,6 +8,7 @@
 #include <linux/kcmp.h>
 
 #include "base/notreached.h"
+#include "media/gpu/buildflags.h"
 #include "sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.h"
 #include "sandbox/linux/seccomp-bpf-helpers/syscall_sets.h"
 #include "sandbox/linux/seccomp-bpf/sandbox_bpf.h"

@@ -7,6 +7,7 @@
 
 #include "ash/webui/personalization_app/personalization_app_keyboard_backlight_provider.h"
 
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

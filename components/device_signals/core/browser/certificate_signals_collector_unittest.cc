@@ -20,6 +20,7 @@
 #include "components/device_signals/core/browser/metrics_utils.h"
 #include "components/device_signals/core/browser/signals_types.h"
 #include "components/device_signals/core/browser/user_permission_service.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/keypair.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util.h"
@@ -28,6 +29,7 @@
 #include "net/ssl/ssl_cert_request_info.h"
 #include "net/ssl/ssl_private_key.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace device_signals {
 

@@ -11,7 +11,9 @@
 
 #include "ash/ambient/ambient_ui_settings.h"
 #include "ash/ambient/resources/ambient_animation_resource_constants.h"
+#include "ash/ambient/resources/grit/ash_ambient_lottie_resources.h"
 #include "ash/ambient/util/ambient_util.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "base/logging.h"

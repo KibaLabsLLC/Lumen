@@ -14,6 +14,7 @@
 #include "base/sampling_heap_profiler/sampling_heap_profiler.h"
 #include "base/threading/sequence_bound.h"
 #include "services/tracing/public/cpp/perfetto/interning_index.h"
+#include "third_party/perfetto/include/perfetto/tracing/data_source.h"
 
 namespace perfetto {
 class TraceWriterBase;

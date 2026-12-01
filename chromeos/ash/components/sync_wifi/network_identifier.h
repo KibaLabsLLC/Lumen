@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom-forward.h"
 
 namespace sync_pb {
 class WifiConfigurationSpecifics;

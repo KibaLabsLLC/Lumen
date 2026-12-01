@@ -11,6 +11,7 @@
 
 #include "base/base64.h"
 #include "base/strings/string_util.h"
+#include "third_party/boringssl/src/include/openssl/sha2.h"
 
 namespace net::transport_security_state {
 

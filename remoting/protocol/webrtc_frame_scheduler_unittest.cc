@@ -12,6 +12,7 @@
 #include "remoting/protocol/frame_stats.h"
 #include "remoting/protocol/webrtc_frame_scheduler_constant_rate.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 
 using webrtc::BasicDesktopFrame;
 using webrtc::DesktopRect;

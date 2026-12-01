@@ -25,6 +25,7 @@
 #include "cc/paint/paint_op_buffer_iterator.h"
 #include "cc/paint/paint_shader.h"
 #include "cc/paint/skottie_wrapper.h"
+#include "third_party/skia/include/utils/SkNoDrawCanvas.h"
 #include "ui/gfx/display_color_spaces.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/skia_conversions.h"

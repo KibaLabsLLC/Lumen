@@ -9,6 +9,7 @@
 
 #include "media/base/audio_buffer.h"
 #include "media/base/audio_bus.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace media {
 

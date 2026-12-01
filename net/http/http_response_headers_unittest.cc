@@ -21,12 +21,14 @@
 #include "base/trace_event/trace_event.h"
 #include "base/types/optional_util.h"
 #include "base/values.h"
+#include "net/base/cronet_buildflags.h"
 #include "net/base/features.h"
 #include "net/http/http_byte_range.h"
 #include "net/http/http_response_headers_test_util.h"
 #include "net/http/http_util.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/include/perfetto/test/traced_value_test_support.h"
 
 namespace net {
 

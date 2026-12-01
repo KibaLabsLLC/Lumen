@@ -27,6 +27,9 @@
 #include "remoting/host/linux/pipewire_capture_stream.h"
 #include "remoting/host/linux/portal_utils.h"
 #include "remoting/host/linux/scoped_portal_request.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 
 namespace remoting {
 

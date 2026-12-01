@@ -10,6 +10,8 @@
 #include "base/functional/bind.h"
 #include "base/memory/ptr_util.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_devicesync.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_enrollment.pb.h"
 #include "chromeos/ash/services/device_sync/proto/cryptauth_proto_to_query_parameters_util.h"
 #include "chromeos/ash/services/device_sync/switches.h"
 #include "components/signin/public/base/consent_level.h"

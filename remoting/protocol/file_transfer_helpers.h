@@ -11,6 +11,7 @@
 
 #include "base/location.h"
 #include "remoting/base/result.h"
+#include "remoting/proto/file_transfer.pb.h"
 
 namespace remoting::protocol {
 

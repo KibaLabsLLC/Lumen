@@ -5,6 +5,7 @@
 #ifndef CC_MOJOM_ELEMENT_ID_MOJOM_TRAITS_H_
 #define CC_MOJOM_ELEMENT_ID_MOJOM_TRAITS_H_
 
+#include "cc/mojom/element_id.mojom-shared.h"
 #include "cc/paint/element_id.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

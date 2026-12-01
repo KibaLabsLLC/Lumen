@@ -36,6 +36,7 @@
 #include "crypto/hash.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/cross_origin_storage/cross_origin_storage.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

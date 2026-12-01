@@ -22,6 +22,8 @@
 #include "mojo/public/cpp/bindings/message.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/tracing_support.h"
+#include "third_party/blink/public/mojom/frame/lifecycle.mojom.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace performance_manager {
 namespace {

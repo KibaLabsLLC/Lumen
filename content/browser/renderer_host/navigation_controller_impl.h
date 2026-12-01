@@ -27,13 +27,17 @@
 #include "content/browser/renderer_host/navigation_type.h"
 #include "content/browser/ssl/ssl_manager.h"
 #include "content/common/content_export.h"
+#include "content/common/navigation_client.mojom-forward.h"
 #include "content/public/browser/invalidate_type.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/reload_type.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "net/storage_access_api/status.h"
+#include "services/network/public/mojom/source_location.mojom-forward.h"
 #include "third_party/blink/public/common/scheduler/task_attribution_id.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/navigation/navigation_api_history_entry_arrays.mojom-forward.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace blink {

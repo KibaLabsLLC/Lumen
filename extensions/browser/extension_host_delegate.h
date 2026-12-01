@@ -10,6 +10,7 @@
 #include "content/public/browser/media_stream_request.h"
 #include "extensions/common/extension_id.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 namespace content {
 enum class PictureInPictureResult;

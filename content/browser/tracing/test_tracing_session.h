@@ -8,6 +8,7 @@
 #include <functional>
 
 #include "base/token.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace content {
 

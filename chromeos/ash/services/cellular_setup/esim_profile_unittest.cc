@@ -14,6 +14,7 @@
 #include "chromeos/ash/components/network/fake_network_connection_handler.h"
 #include "chromeos/ash/services/cellular_setup/esim_test_base.h"
 #include "chromeos/ash/services/cellular_setup/esim_test_utils.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom-shared.h"
 #include "components/account_id/account_id_literal.h"
 #include "components/prefs/testing_pref_service.h"
 #include "components/session_manager/test/user_session_test_environment.h"

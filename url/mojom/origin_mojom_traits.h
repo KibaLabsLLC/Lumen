@@ -11,6 +11,7 @@
 #include "base/unguessable_token.h"
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
 #include "mojo/public/cpp/bindings/optional_as_pointer.h"
+#include "url/mojom/origin.mojom-shared.h"
 #include "url/origin.h"
 
 namespace mojo {

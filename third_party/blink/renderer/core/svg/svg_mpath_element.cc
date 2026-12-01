@@ -23,6 +23,7 @@
 #include "third_party/blink/renderer/core/dom/id_target_observer.h"
 #include "third_party/blink/renderer/core/svg/svg_animate_motion_element.h"
 #include "third_party/blink/renderer/core/svg/svg_path_element.h"
+#include "third_party/blink/renderer/core/svg_names.h"
 
 namespace blink {
 

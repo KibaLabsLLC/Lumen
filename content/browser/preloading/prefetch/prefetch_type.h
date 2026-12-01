@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom-forward.h"
 
 namespace content {
 

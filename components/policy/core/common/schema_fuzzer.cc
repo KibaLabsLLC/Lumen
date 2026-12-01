@@ -13,6 +13,7 @@
 #include "base/check.h"
 #include "base/json/json_reader.h"
 #include "base/values.h"
+#include "components/policy/policy_constants.h"
 
 namespace policy {
 

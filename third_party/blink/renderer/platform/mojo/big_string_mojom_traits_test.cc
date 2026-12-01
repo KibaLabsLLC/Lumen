@@ -5,6 +5,7 @@
 #include "base/rand_util.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "mojo/public/mojom/base/big_string.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/platform/mojo/big_string_mojom_traits.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"

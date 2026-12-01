@@ -24,6 +24,7 @@
 #include "base/types/expected.h"
 #include "chromeos/ash/components/emoji/emoji_search.h"
 #include "chromeos/ash/components/emoji/gif_tenor_api_fetcher.h"
+#include "chromeos/ash/components/emoji/tenor_types.mojom.h"
 
 class PrefService;
 

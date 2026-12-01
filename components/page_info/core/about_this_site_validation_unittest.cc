@@ -6,6 +6,7 @@
 
 #include "base/test/scoped_feature_list.h"
 #include "components/page_info/core/features.h"
+#include "components/page_info/core/proto/about_this_site_metadata.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace page_info::about_this_site_validation {

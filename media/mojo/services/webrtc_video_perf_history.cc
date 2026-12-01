@@ -21,6 +21,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/video_codecs.h"
 #include "media/capabilities/bucket_utility.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace media {
 

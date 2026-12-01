@@ -10,6 +10,7 @@
 #include "content/browser/accessibility/accessibility_test_helpers.h"
 #include "content/public/test/content_browser_test.h"
 #include "content/public/test/scoped_accessibility_mode_override.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/ax_mode.h"
 
 namespace ui {

@@ -13,6 +13,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "net/base/network_handle.h"
 #include "net/quic/quic_context.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_tag.h"
 
 namespace net {
 class URLRequest;

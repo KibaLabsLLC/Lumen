@@ -16,6 +16,7 @@
 #include <string_view>
 
 #include "base/memory/raw_ptr.h"
+#include "third_party/icu/source/common/unicode/uscript.h"
 
 namespace base {
 namespace i18n {

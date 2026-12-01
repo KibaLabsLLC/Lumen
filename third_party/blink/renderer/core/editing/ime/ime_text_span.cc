@@ -8,6 +8,7 @@
 
 #include "base/numerics/safe_conversions.h"
 #include "ui/base/ime/ime_text_span.h"
+#include "ui/base/ime/mojom/ime_types.mojom-blink.h"
 
 namespace blink {
 

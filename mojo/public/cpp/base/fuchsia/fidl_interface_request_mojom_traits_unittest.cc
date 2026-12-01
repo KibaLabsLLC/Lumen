@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "base/test/task_environment.h"
+#include "base/testfidl/cpp/fidl.h"
 #include "mojo/public/cpp/base/fuchsia/test_interface_request_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"

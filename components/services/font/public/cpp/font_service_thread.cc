@@ -15,6 +15,7 @@
 #include "base/task/thread_pool.h"
 #include "base/timer/elapsed_timer.h"
 #include "components/services/font/public/cpp/mapped_font_file.h"
+#include "pdf/buildflags.h"
 
 namespace font_service {
 namespace internal {

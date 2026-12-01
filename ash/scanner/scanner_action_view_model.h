@@ -11,6 +11,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/memory/ref_counted_memory.h"
 #include "base/memory/scoped_refptr.h"
+#include "components/manta/proto/scanner.pb.h"
 
 namespace gfx {
 struct VectorIcon;

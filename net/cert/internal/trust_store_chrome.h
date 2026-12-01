@@ -17,7 +17,12 @@
 #include "net/base/bssl_refcounted.h"
 #include "net/base/net_export.h"
 #include "net/cert/internal/chrome_root_store_data.h"
+#include "net/cert/root_store_proto_lite/signer_set.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/boringssl/src/pki/path_builder.h"
+#include "third_party/boringssl/src/pki/signature_algorithm.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
 
 namespace chrome_root_store {
 class RootStore;

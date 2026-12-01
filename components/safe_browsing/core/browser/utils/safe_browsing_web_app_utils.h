@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 
 class GURL;
 

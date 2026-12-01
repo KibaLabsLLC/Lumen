@@ -8,6 +8,8 @@
 #include "base/metrics/field_trial_params.h"
 #include "build/build_config.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
+#include "third_party/webrtc/modules/audio_processing/include/audio_processing.h"
 
 namespace features {
 

@@ -7,6 +7,7 @@
 
 #include "gpu/command_buffer/common/shared_image_pool_id.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
+#include "gpu/ipc/common/shared_image_pool_id.mojom.h"
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

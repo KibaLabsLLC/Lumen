@@ -8,6 +8,8 @@
 #include <stddef.h>
 
 #include "base/values.h"
+#include "components/strings/grit/components_branded_strings.h"
+#include "components/strings/grit/components_strings.h"
 
 class UploadList;
 

@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_CROSS_ORIGIN_MODE_CONVERTER_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_CROSS_ORIGIN_MODE_CONVERTER_H_
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_cross_origin_mode.h"
 #include "third_party/blink/renderer/platform/loader/fetch/cross_origin_attribute_value.h"
 
 namespace blink {

@@ -12,6 +12,9 @@
 
 #include "mojo/public/cpp/bindings/optional_as_pointer.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "services/tracing/public/mojom/perfetto_service.mojom-shared.h"
+#include "third_party/perfetto/protos/perfetto/config/interceptor_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/interceptors/console_config.gen.h"
 
 namespace mojo {
 

@@ -14,6 +14,7 @@
 #include "components/lens/lens_overlay_invocation_source.h"
 #include "components/lens/lens_overlay_mime_type.h"
 #include "components/lens/lens_overlay_non_blocking_privacy_notice_user_action.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace lens {
 

@@ -7,6 +7,7 @@
 
 #include "base/functional/bind.h"
 #include "services/device/device_service.h"
+#include "services/device/public/mojom/nfc.mojom.h"
 
 namespace device {
 

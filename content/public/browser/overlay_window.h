@@ -11,6 +11,7 @@
 #include "content/public/browser/immersive_playback_options.h"
 #include "services/media_session/public/cpp/media_image.h"
 #include "services/media_session/public/cpp/media_position.h"
+#include "third_party/blink/public/mojom/picture_in_picture/picture_in_picture.mojom-forward.h"
 #include "ui/gfx/native_ui_types.h"
 
 namespace gfx {

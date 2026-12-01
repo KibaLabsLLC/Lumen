@@ -18,6 +18,13 @@
 #include "remoting/base/protobuf_http_request.h"
 #include "remoting/base/protobuf_http_request_config.h"
 #include "remoting/base/service_urls.h"
+#include "remoting/base/version.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/empty.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/network_traversal_service.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/remote_access_host.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/remote_access_service.pb.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/session_authz_service.pb.h"
+#include "remoting/proto/google/remoting/cloud/v1/provisioning_service.pb.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace {

@@ -30,6 +30,7 @@
 #include "components/private_ai/private_ai_common.h"
 #include "components/private_ai/private_ai_network_driver.h"
 #include "components/private_ai/private_ai_oak_session_driver.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/secure_channel.h"
 #include "components/private_ai/status_code.h"
 #include "components/private_ai/testing/fake_private_ai_network_driver.h"

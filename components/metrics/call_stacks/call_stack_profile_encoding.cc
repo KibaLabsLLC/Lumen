@@ -7,6 +7,7 @@
 #include "base/notreached.h"
 #include "components/sampling_profiler/call_stack_profile_params.h"
 #include "components/sampling_profiler/process_type.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

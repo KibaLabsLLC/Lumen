@@ -7,6 +7,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/mojom/url_test.mojom-blink.h"
 #include "url/url_constants.h"
 
 namespace blink {

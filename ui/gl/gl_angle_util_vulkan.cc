@@ -4,6 +4,8 @@
 
 #include "ui/gl/gl_angle_util_vulkan.h"
 
+#include "third_party/angle/include/EGL/egl.h"
+#include "third_party/angle/include/EGL/eglext.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_surface_egl.h"
 

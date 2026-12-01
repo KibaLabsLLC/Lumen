@@ -5,7 +5,9 @@
 #include "components/security_interstitials/content/known_interception_disclosure_ui.h"
 
 #include "build/build_config.h"
+#include "components/grit/components_resources.h"
 #include "components/security_interstitials/content/urls.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"

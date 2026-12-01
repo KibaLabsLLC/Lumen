@@ -12,6 +12,7 @@
 #include <optional>
 #include <string>
 
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/views_export.h"

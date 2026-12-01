@@ -23,6 +23,8 @@
 #include "content/public/browser/web_contents_user_data.h"
 #include "content/public/common/content_client.h"
 #include "services/device/public/cpp/device_features.h"
+#include "services/device/public/mojom/sensor_provider.mojom-shared.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 
 using device::mojom::SensorType;
 

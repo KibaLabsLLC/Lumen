@@ -20,9 +20,13 @@
 #include "media/base/sample_format.h"
 #include "media/base/test_data_util.h"
 #include "media/base/test_helpers.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
 #if BUILDFLAG(ENABLE_SYMPHONIA)
 #include "media/filters/symphonia_audio_decoder.h"
 #endif
+#include "media/mojo/mojom/audio_decoder.mojom.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
 #include "media/mojo/services/interface_factory_impl.h"
 #include "media/mojo/services/mojo_audio_decoder_service.h"
 #include "media/mojo/services/mojo_cdm_service_context.h"

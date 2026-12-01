@@ -35,6 +35,7 @@
 #include "media/video/mock_video_encode_accelerator.h"
 #include "media/video/video_encoder_info.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/color_space.h"
 
 using ::testing::_;

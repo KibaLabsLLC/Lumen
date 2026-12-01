@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "base/containers/span.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "components/web_package/signed_web_bundles/ed25519_public_key.h"
 #include "components/web_package/signed_web_bundles/ed25519_signature.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

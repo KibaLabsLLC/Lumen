@@ -16,6 +16,7 @@
 #include "components/segmentation_platform/public/database_client.h"
 #include "components/segmentation_platform/public/input_context.h"
 #include "components/segmentation_platform/public/prediction_options.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 #include "components/segmentation_platform/public/result.h"
 #include "components/segmentation_platform/public/trigger.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"

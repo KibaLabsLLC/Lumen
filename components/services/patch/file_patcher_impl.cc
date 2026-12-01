@@ -8,6 +8,7 @@
 
 #include "base/files/file.h"
 #include "base/functional/callback.h"
+#include "components/services/patch/public/mojom/file_patcher.mojom.h"
 #include "components/zucchini/zucchini_integration.h"
 #include "third_party/puffin/src/include/puffin/puffpatch.h"
 

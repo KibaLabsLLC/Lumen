@@ -8,6 +8,7 @@
 
 #include "base/i18n/language_tag.h"
 #include "base/strings/utf_string_conversions.h"
+#include "chromeos/ash/components/local_search_service/public/mojom/types.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -31,6 +31,8 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_FILESYSTEM_DIRECTORY_READER_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_FILESYSTEM_DIRECTORY_READER_H_
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_entries_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_error_callback.h"
 #include "third_party/blink/renderer/modules/filesystem/directory_reader_base.h"
 #include "third_party/blink/renderer/modules/filesystem/dom_file_system.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"

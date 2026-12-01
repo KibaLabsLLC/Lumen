@@ -13,6 +13,7 @@
 #include "base/scoped_observation.h"
 #include "chromeos/ash/components/settings/cros_settings_provider.h"
 #include "chromeos/ash/components/settings/timezone_settings.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace base {
 class Value;

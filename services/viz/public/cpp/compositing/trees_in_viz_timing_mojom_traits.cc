@@ -4,6 +4,7 @@
 
 #include "services/viz/public/cpp/compositing/trees_in_viz_timing_mojom_traits.h"
 
+#include "services/viz/public/mojom/compositing/trees_in_viz_timing.mojom.h"
 
 namespace mojo {
 

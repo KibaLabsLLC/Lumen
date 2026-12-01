@@ -9,6 +9,7 @@
 #include "base/containers/flat_set.h"
 #include "base/notreached.h"
 #include "base/trace_event/typed_macros.h"
+#include "extensions/common/mojom/match_origin_as_fallback.mojom-shared.h"
 #include "url/scheme_host_port.h"
 
 namespace extensions {

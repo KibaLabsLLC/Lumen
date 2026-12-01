@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_provider_key.h"
 #include "ui/native_theme/native_theme.h"
 

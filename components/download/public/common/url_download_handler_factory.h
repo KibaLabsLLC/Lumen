@@ -10,6 +10,7 @@
 #include "components/download/public/common/download_utils.h"
 #include "components/download/public/common/url_download_handler.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 namespace download {
 class DownloadUrlParameters;

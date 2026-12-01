@@ -16,9 +16,11 @@
 #include "base/memory/raw_ref.h"
 #include "base/task/bind_post_task.h"
 #include "base/task/sequenced_task_runner.h"
+#include "library_loaders/remoting_libpipewire.h"
 #include "remoting/base/logging.h"
 #include "remoting/host/audio_silence_detector.h"
 #include "remoting/host/linux/pipewire_utils.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

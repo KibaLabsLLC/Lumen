@@ -4,6 +4,7 @@
 
 #include "ash/quick_insert/views/quick_insert_caps_lock_state_view.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/i18n/rtl.h"
 #include "base/i18n/test/scoped_rtl_for_testing.h"
 #include "base/test/icu_test_util.h"

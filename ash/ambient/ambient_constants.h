@@ -5,6 +5,7 @@
 #ifndef ASH_AMBIENT_AMBIENT_CONSTANTS_H_
 #define ASH_AMBIENT_AMBIENT_CONSTANTS_H_
 
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/time/time.h"
 
 namespace ash {

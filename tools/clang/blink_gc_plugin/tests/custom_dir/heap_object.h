@@ -5,6 +5,7 @@
 #ifndef TOOLS_CLANG_BLINK_GC_PLUGIN_TESTS_CUSTOM_DIR_HEAP_OBJECT_H_
 #define TOOLS_CLANG_BLINK_GC_PLUGIN_TESTS_CUSTOM_DIR_HEAP_OBJECT_H_
 
+#include "heap/stubs.h"
 
 // This class is not in a checked namespace, but lives in a checked directory.
 // It should produce diagnostics when check-directory=custom_dir/ is passed.

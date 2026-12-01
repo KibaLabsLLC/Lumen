@@ -13,6 +13,7 @@
 #include "build/build_config.h"
 #include "content/public/browser/background_sync_controller.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/blink/public/mojom/background_sync/background_sync.mojom-forward.h"
 #include "url/origin.h"
 
 class HostContentSettingsMap;

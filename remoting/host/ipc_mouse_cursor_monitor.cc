@@ -5,6 +5,7 @@
 #include "remoting/host/ipc_mouse_cursor_monitor.h"
 
 #include "remoting/host/desktop_session_proxy.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 namespace remoting {
 

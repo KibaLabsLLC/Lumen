@@ -13,6 +13,7 @@
 
 #include "gin/gin_export.h"
 #include "partition_alloc/page_allocator.h"
+#include "v8/include/v8-platform.h"
 
 namespace gin {
 

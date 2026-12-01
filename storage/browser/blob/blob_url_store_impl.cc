@@ -20,6 +20,7 @@
 #include "storage/browser/blob/blob_url_utils.h"
 #include "storage/browser/blob/features.h"
 #include "third_party/blink/public/common/blob/blob_url.h"
+#include "third_party/blink/public/mojom/devtools/inspector_issue.mojom.h"
 #include "url/url_util.h"
 
 namespace storage {

@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 
+#include "components/enterprise/common/proto/connectors.pb.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 
 class GURL;
 

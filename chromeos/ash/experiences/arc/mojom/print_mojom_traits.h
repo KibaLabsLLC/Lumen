@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/print_common.mojom.h"
 #include "printing/backend/print_backend.h"
 #include "printing/page_range.h"
 #include "ui/gfx/geometry/size.h"

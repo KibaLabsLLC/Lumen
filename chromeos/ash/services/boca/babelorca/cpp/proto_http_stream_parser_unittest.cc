@@ -9,6 +9,9 @@
 #include <vector>
 
 #include "base/strings/strcat.h"
+#include "chromeos/ash/components/boca/babelorca/proto/stream_body.pb.h"
+#include "chromeos/ash/components/boca/babelorca/proto/testing_message.pb.h"
+#include "chromeos/ash/services/boca/babelorca/mojom/tachyon_parsing_service.mojom-shared.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

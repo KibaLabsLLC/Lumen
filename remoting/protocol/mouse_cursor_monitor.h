@@ -8,6 +8,9 @@
 #include <memory>
 
 #include "base/time/time.h"
+#include "remoting/proto/coordinates.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 namespace remoting::protocol {
 

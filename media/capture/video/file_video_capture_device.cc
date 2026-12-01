@@ -31,6 +31,7 @@
 #include "media/capture/video/video_capture_gpu_channel_host.h"
 #include "media/capture/video_capture_types.h"
 #include "media/parsers/jpeg_parser.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 namespace media {
 

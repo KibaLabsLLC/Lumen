@@ -8,6 +8,7 @@
 #include "net/base/hash_value.h"
 #include "net/test/cert_test_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/pki/input.h"
 
 namespace net {
 

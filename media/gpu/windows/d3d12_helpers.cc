@@ -13,6 +13,7 @@
 #include "media/gpu/windows/d3d_picture_buffer.h"
 #include "media/gpu/windows/format_utils.h"
 #include "media/gpu/windows/supported_profile_helpers.h"
+#include "third_party/microsoft_dxheaders/src/include/directx/d3dx12_core.h"
 
 namespace media {
 

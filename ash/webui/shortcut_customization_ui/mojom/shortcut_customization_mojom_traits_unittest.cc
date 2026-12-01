@@ -4,6 +4,7 @@
 
 #include "ash/webui/shortcut_customization_ui/mojom/shortcut_customization_mojom_traits.h"
 
+#include "ash/webui/shortcut_customization_ui/mojom/shortcut_customization.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/events/event_constants.h"

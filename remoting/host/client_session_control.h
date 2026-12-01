@@ -6,6 +6,7 @@
 #define REMOTING_HOST_CLIENT_SESSION_CONTROL_H_
 
 #include "remoting/base/source_location.h"
+#include "remoting/proto/control.pb.h"
 #include "remoting/protocol/errors.h"
 #include "ui/events/event.h"
 

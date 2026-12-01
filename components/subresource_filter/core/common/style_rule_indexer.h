@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "components/url_pattern_index/proto/rules.pb.h"
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
 #include "third_party/protobuf/src/google/protobuf/repeated_field.h"
 
 namespace subresource_filter {

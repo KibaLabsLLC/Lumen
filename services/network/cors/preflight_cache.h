@@ -19,6 +19,8 @@
 #include "net/base/schemeful_site.h"
 #include "net/http/http_request_headers.h"
 #include "services/network/cors/preflight_result.h"
+#include "services/network/public/mojom/clear_data_filter.mojom-forward.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 #include "url/origin.h"
 
 class GURL;

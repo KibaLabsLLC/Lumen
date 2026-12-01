@@ -14,6 +14,7 @@
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/services/device_sync/cryptauth_api_call_flow.h"
 #include "chromeos/ash/services/device_sync/cryptauth_client.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 
 namespace signin {

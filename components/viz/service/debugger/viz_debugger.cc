@@ -20,6 +20,9 @@
 #include "base/values.h"
 #include "skia/ext/codec_utils.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkStream.h"
+#include "third_party/skia/include/core/SkSwizzle.h"
 
 #if VIZ_DEBUGGER_IS_ON()
 

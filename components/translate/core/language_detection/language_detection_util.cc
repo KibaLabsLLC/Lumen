@@ -25,6 +25,7 @@
 #include "components/language_detection/core/constants.h"
 #include "components/translate/core/common/translate_language_matcher.h"
 #include "components/translate/core/common/translate_metrics.h"
+#include "third_party/cld_3/src/src/nnet_language_identifier.h"
 
 namespace translate {
 namespace {

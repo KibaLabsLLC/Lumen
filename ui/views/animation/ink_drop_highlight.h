@@ -12,6 +12,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer_solid_color.h"
 #include "ui/compositor/layer_textured.h"
 #include "ui/gfx/geometry/point.h"

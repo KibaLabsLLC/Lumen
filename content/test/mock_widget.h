@@ -17,6 +17,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/blink/public/common/page/content_to_visible_time_request.h"
 #include "third_party/blink/public/common/widget/visual_properties.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom.h"
+#include "third_party/blink/public/mojom/widget/platform_widget.mojom.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace content {
 

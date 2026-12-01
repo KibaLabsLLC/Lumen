@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "ui/base/buildflags.h"
 
 #if BUILDFLAG(USE_XKBCOMMON)
 #include <xkbcommon/xkbcommon.h>

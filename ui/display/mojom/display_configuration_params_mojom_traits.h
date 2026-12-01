@@ -5,6 +5,7 @@
 #ifndef UI_DISPLAY_MOJOM_DISPLAY_CONFIGURATION_PARAMS_MOJOM_TRAITS_H_
 #define UI_DISPLAY_MOJOM_DISPLAY_CONFIGURATION_PARAMS_MOJOM_TRAITS_H_
 
+#include "ui/display/mojom/display_configuration_params.mojom.h"
 #include "ui/display/types/display_configuration_params.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 

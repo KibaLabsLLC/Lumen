@@ -11,6 +11,7 @@
 #include "components/optimization_guide/content/browser/page_content_proto_provider.h"
 #include "components/optimization_guide/content/browser/page_context_eligibility_api.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content_metadata.mojom.h"
 
 TEST(PageContextEligibilityTest, GetFrameMetadataFromPageContent) {
   optimization_guide::AIPageContentResult result;

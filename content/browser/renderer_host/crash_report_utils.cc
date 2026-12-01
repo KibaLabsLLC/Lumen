@@ -35,8 +35,10 @@
 #include "mojo/public/cpp/bindings/message.h"
 #include "net/base/isolation_info.h"
 #include "partition_alloc/page_allocator.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <signal.h>

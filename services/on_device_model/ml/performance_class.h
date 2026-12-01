@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "services/on_device_model/ml/chrome_ml.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 namespace ml {
 

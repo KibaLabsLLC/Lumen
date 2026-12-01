@@ -13,6 +13,7 @@
 #include "components/policy/core/common/cloud/cloud_external_data_manager.h"
 #include "components/policy/core/common/cloud/cloud_policy_util.h"
 #include "components/policy/core/common/policy_logger.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

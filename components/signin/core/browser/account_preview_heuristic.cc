@@ -15,8 +15,10 @@
 #include "base/notreached.h"
 #include "build/build_config.h"
 #include "components/signin/core/browser/account_preview_data_service.h"
+#include "components/signin/public/base/signin_buildflags.h"
 #include "components/signin/public/base/signin_switches.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 
 namespace signin {
 

@@ -11,6 +11,7 @@
 #include "base/types/expected.h"
 #include "components/viz/common/quads/frame_interval_inputs.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/frame_interval_inputs.mojom-shared.h"
 
 namespace mojo {
 

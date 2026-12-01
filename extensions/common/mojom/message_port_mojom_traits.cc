@@ -5,8 +5,10 @@
 #include "extensions/common/mojom/message_port_mojom_traits.h"
 
 #include "extensions/common/api/messaging/message.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
+#include "mojo/public/mojom/base/unguessable_token.mojom.h"
 #include "third_party/blink/public/common/messaging/cloneable_message_mojom_traits.h"
 
 namespace mojo {

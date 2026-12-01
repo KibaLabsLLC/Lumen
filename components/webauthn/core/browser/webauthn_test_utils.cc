@@ -6,6 +6,7 @@
 
 #include <array>
 
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace webauthn::test {
 

@@ -13,6 +13,8 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "components/reporting/health/health_module_delegate.h"
+#include "components/reporting/proto/synced/health.pb.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/util/status.h"
 
 namespace reporting {

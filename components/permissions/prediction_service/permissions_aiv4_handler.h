@@ -10,7 +10,11 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/timer/timer.h"
 #include "components/optimization_guide/core/inference/model_handler.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "components/permissions/prediction_service/permissions_aiv4_executor.h"
+#include "components/permissions/prediction_service/permissions_aiv4_model_metadata.pb.h"
+#include "components/permissions/prediction_service/prediction_model_metadata.pb.h"
+#include "components/permissions/prediction_service/prediction_service_messages.pb.h"
 
 namespace permissions {
 

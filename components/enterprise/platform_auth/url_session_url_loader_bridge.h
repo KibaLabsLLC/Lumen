@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 
 namespace enterprise_auth {
 

@@ -17,6 +17,7 @@
 #include "build/build_config.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #endif  // !BUILDFLAG(IS_ANDROID)
 
 namespace password_manager {

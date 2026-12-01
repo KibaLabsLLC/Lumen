@@ -9,6 +9,9 @@
 #include "net/base/ip_address.h"
 #include "net/base/ip_address_util.h"
 #include "net/base/ip_endpoint.h"
+#include "net/third_party/quiche/src/quiche/common/quiche_ip_address.h"
+#include "net/third_party/quiche/src/quiche/common/quiche_ip_address_family.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_socket_address.h"
 
 namespace net {
 

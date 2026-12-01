@@ -13,6 +13,7 @@
 #include "base/system/sys_info.h"
 #include "gpu/config/gpu_finch_features.h"
 #include "gpu/config/gpu_switches.h"
+#include "gpu/ipc/common/gpu_preferences.mojom.h"
 
 namespace gpu {
 

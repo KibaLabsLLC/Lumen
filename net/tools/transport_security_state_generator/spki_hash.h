@@ -12,6 +12,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "third_party/boringssl/src/include/openssl/sha2.h"
 
 namespace net::transport_security_state {
 

@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/components/boca/boca_session_util.h"
 
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 #include "chromeos/ash/components/boca/session_api/constants.h"
 
 namespace ash::boca {

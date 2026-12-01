@@ -5,6 +5,7 @@
 #ifndef UI_GFX_UBIDI_DELETER_H_
 #define UI_GFX_UBIDI_DELETER_H_
 
+#include "third_party/icu/source/common/unicode/ubidi.h"
 
 namespace ui::gfx {
 

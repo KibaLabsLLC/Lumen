@@ -20,6 +20,7 @@
 #include "build/build_config.h"
 // To use CreateVectorIconFromSource.
 #define GFX_VECTOR_ICONS_UNSAFE
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/gfx/vector_icon_types.h"
 #include "ui/gfx/vector_icon_utils.h"

@@ -9,7 +9,9 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "content/public/common/alternative_error_page_override_info.mojom-forward.h"
 #include "content/public/renderer/content_renderer_client.h"
+#include "media/mojo/buildflags.h"
 
 namespace blink {
 class URLLoaderThrottleProvider;

@@ -23,6 +23,7 @@
 #include "content/public/browser/child_process_launcher_utils.h"
 #include "content/public/common/content_switches.h"
 #include "gpu/ipc/common/surface_handle.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 #include "ui/accelerated_widget_mac/ca_layer_frame_sink_provider.h"
 
 namespace content {

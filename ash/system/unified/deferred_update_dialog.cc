@@ -4,8 +4,11 @@
 
 #include "ash/system/unified/deferred_update_dialog.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "chromeos/ash/components/dbus/update_engine/update_engine_client.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
+#include "ui/chromeos/resources/grit/ui_chromeos_resources.h"
 #include "ui/views/bubble/bubble_dialog_model_host.h"
 #include "ui/views/window/dialog_delegate.h"
 

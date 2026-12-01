@@ -20,6 +20,7 @@
 #include "content/public/common/child_process_id.h"
 #include "extensions/common/event_filter.h"
 #include "extensions/common/extension_id.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_database.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

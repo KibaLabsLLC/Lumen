@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "ash/display/display_util.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/test/ash_test_base.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/chromeos/devicetype_utils.h"

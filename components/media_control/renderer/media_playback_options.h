@@ -9,6 +9,8 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/sequence_checker.h"
+#include "components/media_control/mojom/media_playback_options.mojom.h"
+#include "content/public/common/media_playback_renderer_type.mojom.h"
 #include "content/public/renderer/render_frame_media_playback_options.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "content/public/renderer/render_frame_observer_tracker.h"

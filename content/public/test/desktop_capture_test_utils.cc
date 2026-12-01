@@ -12,6 +12,7 @@
 #include "base/functional/callback_helpers.h"
 #include "content/browser/media/capture/screenshot_capture_request_impl.h"
 #include "content/public/browser/desktop_capture.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace content::desktop_capture {
 

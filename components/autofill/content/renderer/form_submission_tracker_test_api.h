@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ref.h"
 #include "components/autofill/content/renderer/form_submission_tracker.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace autofill {

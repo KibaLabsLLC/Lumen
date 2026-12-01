@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/observer_list_types.h"
 #include "chromeos/ash/components/settings/cros_settings_provider.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash::system {
 

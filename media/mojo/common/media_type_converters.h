@@ -9,6 +9,8 @@
 #include <optional>
 
 #include "base/memory/scoped_refptr.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "mojo/public/cpp/bindings/type_converter.h"
 
 namespace media {

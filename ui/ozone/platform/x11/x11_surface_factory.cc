@@ -8,6 +8,7 @@
 
 #include "base/supports_user_data.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/events/platform/x11/x11_event_source.h"
 #include "ui/gfx/linux/gbm_buffer.h"
 #include "ui/gfx/linux/gbm_support_x11.h"

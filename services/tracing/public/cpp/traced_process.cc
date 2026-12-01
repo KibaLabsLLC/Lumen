@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(USE_BLINK)

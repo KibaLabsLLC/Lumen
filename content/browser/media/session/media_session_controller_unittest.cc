@@ -21,6 +21,7 @@
 #include "content/test/test_web_contents.h"
 #include "media/audio/audio_device_description.h"
 #include "media/base/picture_in_picture_events_info.h"
+#include "media/mojo/mojom/media_player.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"

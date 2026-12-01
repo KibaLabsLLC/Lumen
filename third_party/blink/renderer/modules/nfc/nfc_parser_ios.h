@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_NFC_NFC_PARSER_IOS_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_NFC_NFC_PARSER_IOS_H_
 
+#include "services/device/public/mojom/nfc.mojom-blink.h"
 
 namespace blink {
 

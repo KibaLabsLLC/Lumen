@@ -9,6 +9,7 @@
 #include "components/viz/common/quads/compositor_render_pass_draw_quad.h"
 #include "components/viz/common/quads/draw_quad.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/overlay_layer_id.h"
 
 // This file contains gmock matchers for verifying DrawQuads are of the expected

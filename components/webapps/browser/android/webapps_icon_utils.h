@@ -7,6 +7,7 @@
 
 #include "base/android/scoped_java_ref.h"
 #include "base/task/sequenced_task_runner.h"
+#include "components/webapk/webapk.pb.h"
 
 class SkBitmap;
 class GURL;

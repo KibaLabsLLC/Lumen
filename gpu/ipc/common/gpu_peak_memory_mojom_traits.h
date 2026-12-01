@@ -8,6 +8,7 @@
 #include "base/notreached.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
 #include "gpu/ipc/common/gpu_peak_memory.h"
+#include "gpu/ipc/common/gpu_peak_memory.mojom-shared.h"
 
 namespace mojo {
 

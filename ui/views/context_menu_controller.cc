@@ -4,6 +4,7 @@
 
 #include "ui/views/context_menu_controller.h"
 
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace views {
 

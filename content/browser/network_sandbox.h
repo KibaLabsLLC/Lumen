@@ -8,6 +8,8 @@
 #include "base/functional/callback.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 
 // As of 2022-03 there is no plan to sandbox the network service in any special
 // way on Android.

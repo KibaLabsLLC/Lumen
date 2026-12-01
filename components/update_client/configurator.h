@@ -16,6 +16,7 @@
 #include "base/functional/callback_forward.h"
 #include "base/memory/ref_counted.h"
 #include "base/time/time.h"
+#include "build/branding_buildflags.h"
 
 class GURL;
 class PrefService;

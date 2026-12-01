@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_NOTIFICATION_CENTER_MESSAGE_CENTER_STYLE_H_
 
 #include "ash/system/tray/tray_constants.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/insets.h"
 
 namespace ash {

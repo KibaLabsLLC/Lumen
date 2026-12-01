@@ -23,6 +23,7 @@
 #include "media/base/video_color_space.h"
 #include "media/base/video_frame.h"
 #include "media/formats/mp4/box_definitions.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/clients/mojo_audio_encoder.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

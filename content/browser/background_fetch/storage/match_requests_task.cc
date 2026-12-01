@@ -14,6 +14,8 @@
 #include "content/browser/service_worker/service_worker_context_wrapper.h"
 #include "services/network/public/cpp/cors/cors.h"
 #include "third_party/blink/public/common/cache_storage/cache_storage_utils.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace content {
 namespace background_fetch {

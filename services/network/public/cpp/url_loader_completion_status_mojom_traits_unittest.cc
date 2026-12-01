@@ -6,6 +6,9 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/base/host_port_pair.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
+#include "services/network/public/mojom/cors.mojom.h"
+#include "services/network/public/mojom/trust_tokens.mojom.h"
+#include "services/network/public/mojom/url_loader_completion_status.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

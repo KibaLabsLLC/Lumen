@@ -5,6 +5,8 @@
 #ifndef ASH_WEBUI_SCANNING_MOJOM_SCANNING_MOJOM_TRAITS_H_
 #define ASH_WEBUI_SCANNING_MOJOM_SCANNING_MOJOM_TRAITS_H_
 
+#include "ash/webui/scanning/mojom/scanning.mojom.h"
+#include "chromeos/ash/components/dbus/lorgnette/lorgnette_service.pb.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

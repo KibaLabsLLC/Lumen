@@ -8,6 +8,7 @@
 
 #include "base/functional/callback.h"
 #include "base/strings/string_util.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
 
 namespace {
 const char kUrlFiltersKey[] = "url";

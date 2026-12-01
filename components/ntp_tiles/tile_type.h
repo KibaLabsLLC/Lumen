@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_NTP_TILES_TILE_TYPE_H_
 #define COMPONENTS_NTP_TILES_TILE_TYPE_H_
 
+#include "components/ntp_tiles/tile_type.mojom.h"
 
 namespace ntp_tiles {
 

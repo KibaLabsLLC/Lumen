@@ -27,6 +27,7 @@
 #endif
 
 #if BUILDFLAG(SAFE_BROWSING_DOWNLOAD_PROTECTION)
+#include "components/enterprise/common/proto/connectors.pb.h"
 #endif
 
 using sync_pb::GaiaPasswordReuse;

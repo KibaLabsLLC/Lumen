@@ -16,6 +16,8 @@
 #include "base/containers/span.h"
 #include "base/mac/mac_util.h"
 #include "skia/ext/platform_canvas.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/utils/mac/SkCGUtils.h"
 
 namespace {
 

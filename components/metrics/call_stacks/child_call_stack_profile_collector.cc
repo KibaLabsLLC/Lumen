@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "components/metrics/call_stacks/call_stack_profile_encoding.h"
 #include "mojo/public/cpp/base/proto_wrapper.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

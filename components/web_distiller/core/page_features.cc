@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/json/json_reader.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 namespace web_distiller {

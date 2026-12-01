@@ -7,7 +7,9 @@
 
 #include <optional>
 
+#include "components/omnibox/browser/fusebox_action.mojom-shared.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
+#include "third_party/omnibox_proto/suggest_inventory.pb.h"
 
 namespace mojo {
 

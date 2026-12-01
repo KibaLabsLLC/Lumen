@@ -14,6 +14,7 @@
 #include "base/lazy_instance.h"
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "content/public/common/buildflags.h"
 #include "content/public/common/webplugininfo.h"
 
 #if !BUILDFLAG(ENABLE_PLUGINS)

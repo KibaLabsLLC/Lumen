@@ -4,6 +4,7 @@
 
 #include "components/safe_browsing/content/browser/threat_details/client_report_util.h"
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 const char kPhishingUrl[] = "https://phishing.com/";

@@ -5,6 +5,7 @@
 #ifndef CONTENT_PUBLIC_TEST_POLICY_CONTAINER_UTILS_H_
 #define CONTENT_PUBLIC_TEST_POLICY_CONTAINER_UTILS_H_
 
+#include "third_party/blink/public/mojom/frame/policy_container.mojom-forward.h"
 
 namespace content {
 

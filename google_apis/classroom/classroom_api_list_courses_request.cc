@@ -19,6 +19,7 @@
 #include "google_apis/common/request_sender.h"
 #include "google_apis/gaia/gaia_urls.h"
 #include "net/base/url_util.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace google_apis::classroom {

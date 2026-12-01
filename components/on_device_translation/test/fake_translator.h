@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ON_DEVICE_TRANSLATION_TEST_FAKE_TRANSLATOR_H_
 #define COMPONENTS_ON_DEVICE_TRANSLATION_TEST_FAKE_TRANSLATOR_H_
 
+#include "components/on_device_translation/public/mojom/translator.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

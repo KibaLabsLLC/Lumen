@@ -10,6 +10,7 @@
 #include "components/content_settings/core/common/features.h"
 #include "components/permissions/features.h"
 #include "media/base/media_switches.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

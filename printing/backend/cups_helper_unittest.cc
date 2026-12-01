@@ -9,6 +9,7 @@
 #include "base/scoped_environment_variable_override.h"
 #include "base/strings/stringprintf.h"
 #include "printing/backend/print_backend.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/print_settings.h"
 #include "printing/printing_utils.h"
 #include "printing/units.h"

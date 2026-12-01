@@ -25,6 +25,7 @@
 #include "gpu/config/gpu_switches.h"
 #include "gpu/ipc/raster_in_process_context.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkImage.h"
 #include "ui/gl/gl_implementation.h"
 
 namespace cc {

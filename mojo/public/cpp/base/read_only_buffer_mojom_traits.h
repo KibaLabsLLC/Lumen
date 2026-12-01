@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/span.h"
+#include "mojo/public/mojom/base/read_only_buffer.mojom-shared.h"
 
 namespace mojo {
 

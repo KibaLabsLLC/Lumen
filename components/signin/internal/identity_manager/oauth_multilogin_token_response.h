@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/signin/public/base/signin_buildflags.h"
 
 namespace signin {
 

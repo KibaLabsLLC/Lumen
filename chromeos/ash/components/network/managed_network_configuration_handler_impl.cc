@@ -54,6 +54,7 @@
 #include "chromeos/components/onc/onc_utils.h"
 #include "chromeos/components/onc/onc_validator.h"
 #include "components/onc/onc_constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

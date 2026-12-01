@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/network/public/cpp/document_isolation_policy.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom-shared.h"
 
 namespace mojo {
 

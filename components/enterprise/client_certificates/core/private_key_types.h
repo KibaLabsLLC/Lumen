@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/enterprise/client_certificates/proto/client_certificates_database.pb.h"
 
 namespace client_certificates {
 

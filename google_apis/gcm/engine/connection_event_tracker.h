@@ -9,6 +9,7 @@
 
 #include "base/containers/circular_deque.h"
 #include "google_apis/gcm/base/gcm_export.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "net/base/net_errors.h"
 
 namespace gcm {

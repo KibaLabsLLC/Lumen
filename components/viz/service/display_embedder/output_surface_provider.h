@@ -10,6 +10,7 @@
 #include "components/viz/service/display/display_compositor_memory_and_task_controller.h"
 #include "gpu/command_buffer/service/gpu_task_scheduler_helper.h"
 #include "gpu/ipc/common/surface_handle.h"
+#include "services/viz/privileged/mojom/compositing/display_private.mojom.h"
 
 namespace gpu {
 class Scheduler;

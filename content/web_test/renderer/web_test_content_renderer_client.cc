@@ -23,6 +23,7 @@
 #include "content/web_test/renderer/web_frame_test_proxy.h"
 #include "media/base/audio_latency.h"
 #include "media/base/mime_util.h"
+#include "media/media_buildflags.h"
 #include "third_party/blink/public/common/unique_name/unique_name_helper.h"
 #include "third_party/blink/public/platform/web_audio_latency_hint.h"
 #include "third_party/blink/public/platform/web_dedicated_or_shared_worker_global_scope_context.h"
@@ -32,6 +33,7 @@
 #include "third_party/blink/public/web/web_frame_widget.h"
 #include "third_party/blink/public/web/web_plugin_params.h"
 #include "third_party/blink/public/web/web_testing_support.h"
+#include "v8/include/v8.h"
 
 #if BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_APPLE)
 #include "skia/ext/test_fonts.h"

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ALLOCATION_RECORDER_TESTING_CRASH_VERIFICATION_H_
 #define COMPONENTS_ALLOCATION_RECORDER_TESTING_CRASH_VERIFICATION_H_
 
+#include "base/debug/debugging_buildflags.h"
 #include "base/functional/callback.h"
 
 namespace allocation_recorder {

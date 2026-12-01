@@ -32,6 +32,9 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_future.h"
+#include "media/capture/video/chromeos/mojom/cros_camera_service.mojom-shared.h"
+#include "media/capture/video/chromeos/mojom/effects_pipeline.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 
 namespace ash {

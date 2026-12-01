@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "media/base/media_log.h"
+#include "media/mojo/mojom/media_log.mojom.h"
 
 namespace media {
 

@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include "base/logging.h"
+#include "remoting/proto/event.pb.h"
 
 namespace {
 

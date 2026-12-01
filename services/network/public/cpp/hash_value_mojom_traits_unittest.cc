@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/base/hash_value.h"
+#include "services/network/public/mojom/hash_value.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

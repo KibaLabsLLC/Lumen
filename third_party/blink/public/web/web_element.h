@@ -36,10 +36,12 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/time/time.h"
+#include "third_party/blink/public/mojom/input/scroll_direction.mojom-shared.h"
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/web/web_node.h"
 #include "ui/events/types/scroll_types.h"
 #include "ui/gfx/geometry/vector2d_f.h"
+#include "v8/include/v8-forward.h"
 
 class SkBitmap;
 

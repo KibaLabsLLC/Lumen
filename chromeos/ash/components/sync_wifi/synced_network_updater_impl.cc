@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/timer_factory/timer_factory.h"
 #include "components/device_event_log/device_event_log.h"
 #include "components/proxy_config/proxy_config_dictionary.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::network_config {
 namespace mojom = ::chromeos::network_config::mojom;

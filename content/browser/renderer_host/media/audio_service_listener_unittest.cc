@@ -13,6 +13,7 @@
 #include "content/public/browser/audio_service.h"
 #include "content/public/common/content_features.h"
 #include "content/public/test/browser_task_environment.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

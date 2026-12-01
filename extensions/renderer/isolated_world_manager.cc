@@ -10,6 +10,7 @@
 
 #include "base/check.h"
 #include "base/no_destructor.h"
+#include "extensions/common/mojom/execution_world.mojom.h"
 #include "extensions/renderer/extensions_renderer_client.h"
 #include "extensions/renderer/injection_host.h"
 #include "third_party/blink/public/platform/web_isolated_world_info.h"

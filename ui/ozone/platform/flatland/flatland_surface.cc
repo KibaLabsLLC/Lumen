@@ -15,6 +15,7 @@
 #include "base/fuchsia/process_context.h"
 #include "base/functional/bind.h"
 #include "base/trace_event/trace_event.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/ozone/platform/flatland/flatland_connection.h"

@@ -9,6 +9,7 @@
 
 #include "base/notreached.h"
 #include "chromeos/ash/experiences/arc/app/arc_playstore_search_request_state.h"
+#include "chromeos/ash/experiences/arc/mojom/app.mojom-shared.h"
 
 namespace mojo {
 

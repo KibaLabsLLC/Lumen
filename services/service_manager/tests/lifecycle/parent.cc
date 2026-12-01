@@ -15,6 +15,7 @@
 #include "services/service_manager/public/cpp/service.h"
 #include "services/service_manager/public/cpp/service_executable/service_main.h"
 #include "services/service_manager/public/cpp/service_receiver.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace {
 

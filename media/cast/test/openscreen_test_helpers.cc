@@ -7,6 +7,7 @@
 #include "crypto/random.h"
 #include "media/cast/test/fake_openscreen_clock.h"
 #include "media/cast/test/mock_openscreen_environment.h"
+#include "third_party/openscreen/src/cast/streaming/sender_packet_router.h"
 
 namespace media::cast {
 

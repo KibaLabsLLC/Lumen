@@ -10,6 +10,8 @@
 #include "base/check_op.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/widget/visual_properties.h"
+#include "third_party/blink/public/mojom/widget/visual_properties.mojom-shared.h"
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 
 namespace mojo {
 

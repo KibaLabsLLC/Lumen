@@ -12,6 +12,7 @@
 #include "base/types/pass_key.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
+#include "services/webnn/public/mojom/webnn_tensor.mojom.h"
 #include "services/webnn/webnn_tensor_impl.h"
 
 namespace webnn {

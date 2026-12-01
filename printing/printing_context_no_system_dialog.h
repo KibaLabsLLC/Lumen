@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_context.h"
 
 namespace printing {

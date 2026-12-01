@@ -12,6 +12,7 @@
 #include "ash/public/cpp/image_downloader.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 class GaiaId;
 

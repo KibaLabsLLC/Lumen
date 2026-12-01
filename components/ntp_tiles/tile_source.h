@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_NTP_TILES_TILE_SOURCE_H_
 #define COMPONENTS_NTP_TILES_TILE_SOURCE_H_
 
+#include "components/ntp_tiles/tile_source.mojom.h"
 
 namespace ntp_tiles {
 

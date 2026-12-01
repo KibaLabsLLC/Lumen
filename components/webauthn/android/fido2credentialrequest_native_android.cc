@@ -17,6 +17,7 @@
 #include "base/logging.h"
 #include "base/values.h"
 #include "components/webauthn/json/value_conversions.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

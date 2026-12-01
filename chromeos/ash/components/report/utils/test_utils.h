@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_REPORT_UTILS_TEST_UTILS_H_
 
 #include "base/files/file_path.h"
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 
 namespace ash::report::utils {
 

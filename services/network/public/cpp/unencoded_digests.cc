@@ -11,6 +11,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/structured_headers.h"
 #include "services/network/public/cpp/integrity_metadata.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
 #include "url/gurl.h"
 
 namespace network {

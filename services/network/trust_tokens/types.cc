@@ -6,6 +6,7 @@
 
 #include "base/json/values_util.h"
 #include "base/time/time.h"
+#include "services/network/trust_tokens/proto/public.pb.h"
 
 namespace network::internal {
 

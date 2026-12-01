@@ -7,11 +7,13 @@
 #include "base/notreached.h"
 #include "base/unguessable_token.h"
 #include "components/unexportable_keys/background_task_priority.h"
+#include "components/unexportable_keys/mojom/unexportable_key_service.mojom.h"
 #include "components/unexportable_keys/service_error.h"
 #include "crypto/sign.h"
 #include "crypto/unexportable_key.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "mojo/public/mojom/base/unguessable_token.mojom.h"
 
 namespace mojo {
 unexportable_keys::mojom::SignatureAlgorithm EnumTraits<

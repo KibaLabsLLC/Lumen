@@ -7,6 +7,8 @@
 #include <memory>
 #include <utility>
 
+#include "third_party/webrtc/rtc_base/data_rate_limiter.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace network {
 

@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "extensions/browser/blocklist.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));

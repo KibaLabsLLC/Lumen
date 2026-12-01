@@ -12,6 +12,7 @@
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"
 #include "base/uuid.h"
+#include "components/grit/components_resources.h"
 #include "components/web_distiller/core/url_constants.h"
 #include "crypto/sha2.h"
 #include "net/base/url_util.h"

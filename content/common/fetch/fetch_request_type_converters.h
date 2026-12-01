@@ -7,6 +7,7 @@
 
 #include "content/common/content_export.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom.h"
 
 // This is used only by Service Workers for now.
 

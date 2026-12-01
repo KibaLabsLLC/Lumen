@@ -14,6 +14,9 @@
 #include "services/network/prefetch_cache.h"
 #include "services/network/prefetch_matches.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/early_hints.mojom.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace network {
 

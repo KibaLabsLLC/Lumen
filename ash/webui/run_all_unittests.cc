@@ -6,6 +6,7 @@
 #include "base/functional/bind.h"
 #include "base/test/launcher/unit_test_launcher.h"
 #include "base/test/test_suite.h"
+#include "build/chromeos_buildflags.h"
 #include "content/public/test/unittest_test_suite.h"
 
 #if BUILDFLAG(IS_CHROMEOS_DEVICE)

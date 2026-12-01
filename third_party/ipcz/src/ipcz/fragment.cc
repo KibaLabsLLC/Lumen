@@ -10,6 +10,7 @@
 #include "ipcz/driver_memory_mapping.h"
 #include "ipcz/fragment_descriptor.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/safe_math.h"
 
 namespace ipcz {
 

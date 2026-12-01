@@ -21,6 +21,8 @@
 #include <string>
 
 #include "glog/logging.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "absl/types/span.h"
 #include "third_party/eigen3/Eigen/Core"
 

@@ -4,6 +4,7 @@
 
 #include "components/wallet/core/browser/ingestion/walletable_pass_ingestion_utils.h"
 
+#include "components/optimization_guide/proto/features/walletable_pass_extraction.pb.h"
 #include "components/wallet/core/browser/data_models/wallet_barcode.h"
 #include "components/wallet/core/browser/data_models/wallet_pass.h"
 #include "testing/gmock/include/gmock/gmock.h"

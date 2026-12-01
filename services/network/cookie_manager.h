@@ -20,6 +20,7 @@
 #include "net/cookies/cookie_change_dispatcher.h"
 #include "net/cookies/cookie_deletion_info.h"
 #include "services/network/cookie_settings.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 
 namespace net {
 class CookieStore;

@@ -8,6 +8,7 @@
 #include "base/no_destructor.h"
 #include "base/synchronization/lock.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/origin_trials/origin_trials_settings.mojom.h"
 
 namespace blink {
 

@@ -13,6 +13,7 @@
 #include "base/rand_util.h"
 #include "base/timer/timer.h"
 #include "build/build_config.h"
+#include "components/safe_browsing/buildflags.h"
 #include "components/safe_browsing/core/common/features.h"
 #include "components/safe_browsing/core/common/safebrowsing_switches.h"
 #include "components/safe_browsing/core/common/utils.h"

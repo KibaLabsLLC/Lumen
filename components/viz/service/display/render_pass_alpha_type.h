@@ -8,6 +8,7 @@
 #include <type_traits>
 
 #include "base/check.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
 
 namespace viz {
 

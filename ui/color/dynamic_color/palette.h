@@ -6,6 +6,7 @@
 #define UI_COLOR_DYNAMIC_COLOR_PALETTE_H_
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ui {
 

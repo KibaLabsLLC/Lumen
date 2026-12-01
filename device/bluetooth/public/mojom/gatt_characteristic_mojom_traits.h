@@ -6,6 +6,8 @@
 #define DEVICE_BLUETOOTH_PUBLIC_MOJOM_GATT_CHARACTERISTIC_MOJOM_TRAITS_H_
 
 #include "device/bluetooth/bluetooth_local_gatt_characteristic.h"
+#include "device/bluetooth/public/mojom/gatt_characteristic_permissions.mojom-shared.h"
+#include "device/bluetooth/public/mojom/gatt_characteristic_properties.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

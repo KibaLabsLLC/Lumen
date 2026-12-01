@@ -15,6 +15,7 @@
 #include "base/sequence_checker.h"
 #include "base/threading/thread.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace media {
 class VideoFrame;

@@ -25,6 +25,7 @@
 
 #include "third_party/blink/renderer/modules/speech/speech_recognition_error_event.h"
 
+#include "media/mojo/mojom/speech_recognition_error_code.mojom-blink.h"
 
 namespace blink {
 

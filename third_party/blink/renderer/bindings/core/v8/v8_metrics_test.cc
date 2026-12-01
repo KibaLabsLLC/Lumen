@@ -11,6 +11,8 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_binding_for_testing.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-metrics.h"
 
 namespace blink {
 namespace {

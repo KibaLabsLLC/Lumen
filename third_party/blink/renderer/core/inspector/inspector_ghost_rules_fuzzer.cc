@@ -11,6 +11,7 @@
 #include "third_party/blink/renderer/platform/testing/blink_fuzzer_test_support.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 void PopulateFuzzer(const std::string& input) {
   static blink::BlinkFuzzerTestSupport test_support;

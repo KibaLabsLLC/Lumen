@@ -9,6 +9,12 @@
 #include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/skia/include/core/SkRegion.h"
+#include "third_party/skia/include/core/SkUnPreMultiply.h"
+#include "third_party/skia/include/private/chromium/SkPMColor.h"
 
 namespace {
 

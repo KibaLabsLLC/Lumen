@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "ash/clipboard/clipboard_history_util.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/callback_list.h"
 #include "base/check.h"
 #include "base/notreached.h"
@@ -24,6 +25,7 @@
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/models/image_model.h"
 #include "ui/gfx/image/image.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace ash {
 

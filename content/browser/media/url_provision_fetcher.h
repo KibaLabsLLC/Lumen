@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "media/base/provision_fetcher.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace net {
 struct RedirectInfo;

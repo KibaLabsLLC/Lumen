@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_GEOMETRY_GEOMETRY_HASH_TRAITS_H_
 
 #include "third_party/blink/renderer/platform/wtf/hash_traits.h"
+#include "third_party/skia/include/core/SkRect.h"
 #include "ui/gfx/geometry/size_f.h"
 
 namespace blink {

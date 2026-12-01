@@ -10,6 +10,7 @@
 #include "components/viz/common/surfaces/surface_id.h"
 #include "services/viz/public/cpp/compositing/frame_sink_id_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/local_surface_id_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/surface_id.mojom-shared.h"
 
 namespace mojo {
 

@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "components/private_ai/private_ai_network_driver.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
 
 namespace private_ai {
 

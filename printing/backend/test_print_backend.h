@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "build/build_config.h"
 #include "printing/backend/print_backend.h"
+#include "printing/mojom/print.mojom.h"
 
 namespace printing {
 

@@ -24,6 +24,7 @@
 #include "rlz/lib/net_response_check.h"
 #include "rlz/lib/rlz_value_store.h"
 #include "rlz/lib/string_utils.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "rlz/lib/machine_deal_win.h"

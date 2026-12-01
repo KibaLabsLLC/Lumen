@@ -15,6 +15,7 @@
 #include "base/time/clock.h"
 #include "components/optimization_guide/core/hints/memory_hint.h"
 #include "components/optimization_guide/core/hints/optimization_guide_store.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 
 class GURL;
 

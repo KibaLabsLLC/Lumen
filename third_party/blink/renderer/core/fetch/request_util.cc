@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/fetch/request_util.h"
 
+#include "services/network/public/mojom/fetch_api.mojom-blink.h"
 
 namespace blink {
 

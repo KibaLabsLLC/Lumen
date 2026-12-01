@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/core/preferences/preference_overrides.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/css/preferred_color_scheme.mojom-blink.h"
+#include "third_party/blink/renderer/core/css/media_feature_names.h"
 
 namespace blink {
 

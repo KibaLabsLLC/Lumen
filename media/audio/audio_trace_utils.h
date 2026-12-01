@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "media/base/media_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace base {
 class UnguessableToken;

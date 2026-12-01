@@ -7,6 +7,8 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
+#include "components/performance_manager/public/mojom/coordination_unit.mojom-blink.h"
+#include "components/performance_manager/public/mojom/v8_contexts.mojom-blink.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/renderer/controller/controller_export.h"

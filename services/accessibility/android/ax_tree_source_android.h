@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "extensions/browser/api/automation_internal/automation_event_router.h"
 #include "services/accessibility/android/accessibility_info_data_wrapper.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom-forward.h"
 #include "ui/accessibility/ax_action_handler.h"
 #include "ui/accessibility/ax_node.h"
 #include "ui/accessibility/ax_node_data.h"

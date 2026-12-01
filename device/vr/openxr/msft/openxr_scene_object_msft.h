@@ -6,6 +6,7 @@
 
 #include "base/types/id_type.h"
 #include "base/types/strong_alias.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

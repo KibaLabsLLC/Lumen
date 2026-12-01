@@ -17,6 +17,7 @@
 #import "base/mac/mac_util.h"
 #import "base/strings/sys_string_conversions.h"
 #include "base/trace_event/trace_event.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 #include "ui/gfx/font.h"
 #include "ui/gfx/font_fallback_skia_impl.h"
 #include "ui/gfx/platform_font.h"

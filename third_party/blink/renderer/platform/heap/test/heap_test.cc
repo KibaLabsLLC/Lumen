@@ -63,6 +63,7 @@
 #include "third_party/blink/renderer/platform/wtf/leak_annotations.h"
 #include "third_party/blink/renderer/platform/wtf/ref_counted.h"
 #include "third_party/blink/renderer/platform/wtf/thread_specific.h"
+#include "v8/include/cppgc/internal/api-constants.h"
 
 namespace blink {
 

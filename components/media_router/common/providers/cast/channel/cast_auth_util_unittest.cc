@@ -18,6 +18,9 @@
 #include "components/media_router/common/providers/cast/channel/cast_channel_enum.h"
 #include "net/cert/x509_certificate.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
+#include "third_party/openscreen/src/cast/common/certificate/proto/test_suite.pb.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_pb = openscreen::cast::proto;
 

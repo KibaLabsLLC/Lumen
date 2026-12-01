@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "net/cert/cert_verifier.h"
 #include "net/cert/x509_certificate.h"
+#include "services/network/public/mojom/cert_verifier_service.mojom.h"
 
 namespace mojo {
 

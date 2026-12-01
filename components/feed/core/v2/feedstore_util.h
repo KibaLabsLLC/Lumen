@@ -11,6 +11,7 @@
 
 #include "base/containers/flat_set.h"
 #include "base/time/time.h"
+#include "components/feed/core/proto/v2/store.pb.h"
 #include "components/feed/core/v2/public/stream_type.h"
 #include "components/feed/core/v2/types.h"
 

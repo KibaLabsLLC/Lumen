@@ -6,6 +6,7 @@
 
 #include <string.h>
 
+#include "build/branding_buildflags.h"
 
 #define FPL FILE_PATH_LITERAL
 #define IME_DIR_STRING "input_methods"

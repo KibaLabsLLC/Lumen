@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "services/network/public/mojom/trust_tokens.mojom.h"
 
 namespace network {
 

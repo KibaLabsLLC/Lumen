@@ -12,6 +12,7 @@
 #include "base/version.h"
 #include "components/autofill/core/browser/metrics/payments/amount_extraction_metrics.h"
 #include "components/autofill/core/browser/payments/amount_extraction_heuristic_regexes.h"
+#include "components/autofill/core/browser/payments/amount_extraction_heuristic_regexes.pb.h"
 #include "components/component_updater/mock_component_updater_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

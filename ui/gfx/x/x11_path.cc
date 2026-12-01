@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkRegion.h"
 
 namespace x11 {
 

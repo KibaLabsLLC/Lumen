@@ -9,6 +9,7 @@
 
 #include "base/logging.h"
 #include "skia/ext/legacy_display_globals.h"
+#include "third_party/skia/include/core/SkSurface.h"
 #include "ui/ozone/platform/drm/gpu/drm_device.h"
 
 namespace ui {

@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "media/base/picture_in_picture_events_info.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
 
 namespace mojo {
 

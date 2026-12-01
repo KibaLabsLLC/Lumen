@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 #include "net/ssl/openssl_private_key.h"
 #include "net/ssl/ssl_private_key.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "net/ssl/ssl_platform_key_win.h"

@@ -7,6 +7,7 @@
 
 #include "base/files/file_path.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/http_cache_backend_file_operations.mojom.h"
 
 namespace content {
 

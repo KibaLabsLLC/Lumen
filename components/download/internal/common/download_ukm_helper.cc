@@ -5,6 +5,7 @@
 #include "components/download/public/common/download_ukm_helper.h"
 
 #include "base/numerics/safe_conversions.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace download {
 

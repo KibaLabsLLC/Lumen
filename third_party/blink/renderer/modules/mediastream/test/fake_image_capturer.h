@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_MEDIASTREAM_TEST_FAKE_IMAGE_CAPTURER_H_
 
 #include "base/memory/weak_ptr.h"
+#include "media/capture/mojom/image_capture.mojom-blink.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 
 namespace blink {

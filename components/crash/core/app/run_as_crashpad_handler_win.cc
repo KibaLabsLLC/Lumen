@@ -20,6 +20,7 @@
 #include "base/threading/platform_thread.h"
 #include "components/crash/core/app/shared_memory_user_stream_args.h"
 #include "components/crash/core/app/shared_memory_user_stream_data_source.h"
+#include "components/gwp_asan/buildflags/buildflags.h"
 #include "components/stability_report/user_stream_data_source_win.h"
 #include "third_party/crashpad/crashpad/client/crashpad_info.h"
 #include "third_party/crashpad/crashpad/client/simple_string_dictionary.h"

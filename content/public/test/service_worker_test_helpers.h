@@ -11,6 +11,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/test/simple_test_tick_clock.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_database.mojom-forward.h"
 
 class GURL;
 

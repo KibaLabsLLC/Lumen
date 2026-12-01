@@ -13,6 +13,7 @@
 #include "net/dns/public/dns_protocol.h"
 #include "services/network/public/cpp/ip_address_mojom_traits.h"
 #include "services/network/public/cpp/ip_endpoint_mojom_traits.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

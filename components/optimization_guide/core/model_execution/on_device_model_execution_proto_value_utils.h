@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "components/optimization_guide/proto/descriptors.pb.h"
 
 namespace optimization_guide {
 

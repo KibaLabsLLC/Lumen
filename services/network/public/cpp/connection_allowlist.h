@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "base/unguessable_token.h"
+#include "services/network/public/mojom/connection_allowlist.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace network {

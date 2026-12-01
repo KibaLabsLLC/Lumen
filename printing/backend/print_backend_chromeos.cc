@@ -6,6 +6,8 @@
 
 #include "base/memory/ref_counted.h"
 #include "base/notreached.h"
+#include "printing/buildflags/buildflags.h"
+#include "printing/mojom/print.mojom.h"
 
 #if BUILDFLAG(USE_CUPS)
 #include "printing/backend/cups_connection.h"

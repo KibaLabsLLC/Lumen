@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "components/media_router/common/providers/cast/channel/cast_channel_enum.h"
 #include "net/base/io_buffer.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_channel {
 using ::openscreen::cast::proto::CastMessage;

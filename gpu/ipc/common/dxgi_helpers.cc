@@ -12,6 +12,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/synchronization/waitable_event.h"
 #include "base/time/time.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace {
 

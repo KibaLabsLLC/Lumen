@@ -16,6 +16,7 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "media/base/limits.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"

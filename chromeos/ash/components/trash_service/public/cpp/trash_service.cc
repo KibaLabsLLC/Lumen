@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/no_destructor.h"
+#include "chromeos/ash/components/trash_service/public/mojom/trash_service.mojom.h"
 #include "content/public/browser/service_process_host.h"
 
 namespace ash::trash_service {

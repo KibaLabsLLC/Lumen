@@ -10,6 +10,9 @@
 #include <cstdint>
 #include <string_view>
 
+#include "ash/webui/diagnostics_ui/mojom/system_routine_controller.mojom.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd.mojom.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd_probe.mojom-shared.h"
 
 namespace base {
 class TimeDelta;

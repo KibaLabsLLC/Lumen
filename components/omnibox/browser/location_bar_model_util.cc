@@ -16,6 +16,8 @@
 #include "ui/gfx/vector_icon_types.h"
 
 #if !BUILDFLAG(IS_IOS)
+#include "components/omnibox/browser/vector_icons.h"  // nogncheck
+#include "components/vector_icons/vector_icons.h"     // nogncheck
 #endif
 
 namespace location_bar_model {

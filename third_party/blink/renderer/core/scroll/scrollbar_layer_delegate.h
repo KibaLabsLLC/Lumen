@@ -8,6 +8,7 @@
 #include "cc/input/scrollbar.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/platform/heap/persistent.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 

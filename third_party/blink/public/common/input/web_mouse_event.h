@@ -9,6 +9,7 @@
 #include "base/time/time.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
 #include "third_party/blink/public/common/input/web_pointer_properties.h"
+#include "ui/base/mojom/menu_source_type.mojom-shared.h"
 
 namespace blink {
 

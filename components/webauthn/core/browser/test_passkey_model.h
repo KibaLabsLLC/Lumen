@@ -10,6 +10,7 @@
 
 #include "base/observer_list.h"
 #include "base/time/time.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/passkey_model.h"
 #include "components/webauthn/core/browser/passkey_model_change.h"
 

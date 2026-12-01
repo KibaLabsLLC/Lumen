@@ -23,6 +23,9 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/threading/thread_local.h"
 #include "base/timer/timer.h"
+#include "remoting/proto/control.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/win/desktop.h"
+#include "third_party/webrtc/modules/desktop_capture/win/scoped_thread_desktop.h"
 #include "ui/events/keycodes/dom/dom_code.h"
 #include "ui/events/keycodes/dom/keycode_converter.h"
 

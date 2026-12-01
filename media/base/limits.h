@@ -8,6 +8,7 @@
 #define MEDIA_BASE_LIMITS_H_
 
 #include "build/build_config.h"
+#include "media/media_buildflags.h"
 
 namespace media::limits {
 

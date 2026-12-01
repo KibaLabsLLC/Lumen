@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ash/ash_export.h"
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "base/values.h"

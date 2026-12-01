@@ -12,6 +12,7 @@
 #include "base/scoped_observation.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
+#include "components/page_image_service/mojom/page_image_service.mojom.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/service/sync_service_observer.h"
 

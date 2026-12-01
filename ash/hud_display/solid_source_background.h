@@ -5,6 +5,8 @@
 #ifndef ASH_HUD_DISPLAY_SOLID_SOURCE_BACKGROUND_H_
 #define ASH_HUD_DISPLAY_SOLID_SOURCE_BACKGROUND_H_
 
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/views/background.h"
 
 namespace gfx {

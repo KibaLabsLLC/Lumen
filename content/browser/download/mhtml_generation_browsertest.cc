@@ -23,6 +23,7 @@
 #include "components/download/public/common/download_task_runner.h"
 #include "content/browser/download/mhtml_generation_manager.h"
 #include "content/browser/renderer_host/render_process_host_impl.h"
+#include "content/common/download/mhtml_file_writer.mojom.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/mhtml_extra_parts.h"
@@ -47,6 +48,7 @@
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
 #include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/blink/public/mojom/frame/find_in_page.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/path_utils.h"

@@ -6,8 +6,10 @@
 #define REMOTING_PROTOCOL_FRACTIONAL_INPUT_FILTER_H_
 
 #include "base/memory/raw_ptr.h"
+#include "remoting/proto/control.pb.h"
 #include "remoting/protocol/coordinate_converter.h"
 #include "remoting/protocol/input_filter.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting::protocol {
 

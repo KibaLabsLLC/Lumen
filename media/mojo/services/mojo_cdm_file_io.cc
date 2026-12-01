@@ -18,6 +18,7 @@
 #include "base/trace_event/trace_event.h"
 #include "media/cdm/cdm_helpers.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

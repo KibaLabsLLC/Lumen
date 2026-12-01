@@ -8,12 +8,16 @@
 #include "base/metrics/histogram_base.h"
 #include "base/metrics/statistics_recorder.h"
 #include "base/strings/string_util.h"
+#include "content/common/renderer_host.mojom.h"
 #include "content/renderer/render_thread_impl.h"
 #include "gin/object_template_builder.h"
 #include "gin/public/wrappable_pointer_tags.h"
 #include "third_party/blink/public/platform/scheduler/web_agent_group_scheduler.h"
 #include "third_party/blink/public/web/web_local_frame.h"
 #include "third_party/blink/public/web/web_view.h"
+#include "v8/include/cppgc/allocation.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-cppgc.h"
 
 namespace content {
 

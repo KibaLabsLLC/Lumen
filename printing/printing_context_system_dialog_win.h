@@ -12,6 +12,7 @@
 #include <string>
 
 #include "base/containers/span.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_context_win.h"
 #include "ui/gfx/native_ui_types.h"
 

@@ -21,6 +21,8 @@
 #include "chromeos/ui/frame/caption_buttons/frame_size_button.h"
 #include "chromeos/ui/frame/multitask_menu/multitask_menu_metrics.h"
 #include "crypto/hash.h"
+#include "services/data_decoder/public/mojom/image_decoder.mojom-shared.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/window.h"
 #include "ui/gfx/image/image_skia.h"
 

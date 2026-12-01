@@ -6,6 +6,7 @@
 
 #include "base/command_line.h"
 #include "base/time/time.h"
+#include "components/data_sharing/public/logger_common.mojom.h"
 #include "components/data_sharing/public/switches.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

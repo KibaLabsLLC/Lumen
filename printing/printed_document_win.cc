@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "base/synchronization/lock.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printed_page_win.h"
 #include "printing/printing_context.h"
 

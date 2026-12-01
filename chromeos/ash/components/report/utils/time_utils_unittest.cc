@@ -8,6 +8,7 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/system/fake_statistics_provider.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash::report::utils {
 

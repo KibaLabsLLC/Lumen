@@ -7,6 +7,7 @@
 
 #include "ash/drag_drop/drag_drop_capture_delegate.h"
 #include "base/functional/bind.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-forward.h"
 
 namespace aura {
 class Window;

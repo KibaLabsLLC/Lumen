@@ -5,6 +5,8 @@
 #include "chromeos/dbus/missive/history_tracker.h"
 
 #include "base/test/task_environment.h"
+#include "components/reporting/proto/synced/health.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/test_support_callbacks.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

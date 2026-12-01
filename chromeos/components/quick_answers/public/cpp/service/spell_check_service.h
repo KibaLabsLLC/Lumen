@@ -9,6 +9,7 @@
 #include <string>
 
 #include "chromeos/components/quick_answers/public/cpp/service/spell_check_dictionary.h"
+#include "chromeos/components/quick_answers/public/mojom/spell_check.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

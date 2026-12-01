@@ -19,6 +19,7 @@
 #include "components/segmentation_platform/internal/metadata/metadata_utils.h"
 #include "components/segmentation_platform/public/input_delegate.h"
 #include "components/segmentation_platform/public/local_state_helper.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/segmentation_platform/internal/android/execution/processing/custom_device_utils.h"

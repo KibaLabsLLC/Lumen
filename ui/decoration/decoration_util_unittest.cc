@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/decoration/decoration_details.h"
 #include "ui/decoration/highlight_border_value.h"
 #include "ui/decoration/shadow.h"

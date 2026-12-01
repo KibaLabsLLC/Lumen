@@ -5,6 +5,7 @@
 #include "components/omnibox/browser/fusebox_action_mojo_utils.h"
 
 #include "base/notreached.h"
+#include "components/omnibox/browser/searchbox.mojom.h"
 
 namespace fusebox_action {
 

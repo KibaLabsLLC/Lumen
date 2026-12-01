@@ -6,6 +6,8 @@
 #define ASH_WEBUI_COMMON_BACKEND_ACCELERATOR_FETCHER_H_
 
 #include "ash/accelerators/ash_accelerator_configuration.h"
+#include "ash/public/mojom/accelerator_actions.mojom.h"
+#include "ash/webui/common/mojom/accelerator_fetcher.mojom.h"
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"

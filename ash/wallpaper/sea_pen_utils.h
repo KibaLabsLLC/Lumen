@@ -10,6 +10,8 @@
 #include <string_view>
 
 #include "ash/ash_export.h"
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
+#include "components/manta/proto/manta.pb.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace ash {

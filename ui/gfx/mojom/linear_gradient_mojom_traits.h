@@ -6,6 +6,7 @@
 #define UI_GFX_MOJOM_LINEAR_GRADIENT_MOJOM_TRAITS_H_
 
 #include "ui/gfx/geometry/linear_gradient.h"
+#include "ui/gfx/mojom/linear_gradient.mojom-shared.h"
 
 namespace mojo {
 

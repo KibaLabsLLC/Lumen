@@ -17,6 +17,7 @@
 #include "services/network/network_service.h"
 #include "services/network/public/cpp/constants.h"
 #include "services/network/public/cpp/websocket_utils.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "services/network/websocket.h"
 #include "url/origin.h"
 #include "url/url_constants.h"

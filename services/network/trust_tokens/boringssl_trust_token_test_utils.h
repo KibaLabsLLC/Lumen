@@ -10,6 +10,8 @@
 #include <string>
 #include <vector>
 
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/trust_token.h"
 
 namespace network {
 

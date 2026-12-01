@@ -8,6 +8,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "services/device/public/cpp/device_features.h"
 #include "services/device/public/cpp/geolocation/location_system_permission_status.h"
+#include "services/device/public/mojom/geolocation_internals.mojom-shared.h"
 
 namespace device {
 

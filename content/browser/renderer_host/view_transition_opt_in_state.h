@@ -7,6 +7,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/document_user_data.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom.h"
 
 namespace content {
 class RenderFrameHost;

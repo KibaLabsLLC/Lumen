@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/strings/string_number_conversions.h"
+#include "remoting/proto/ftl/v1/chromoting_message.pb.h"
 
 namespace remoting {
 

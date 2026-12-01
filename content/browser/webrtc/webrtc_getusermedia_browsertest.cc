@@ -31,6 +31,7 @@
 #include "media/audio/fake_audio_input_stream.h"
 #include "media/base/media_switches.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
+#include "services/audio/public/mojom/testing_api.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/windows_version.h"

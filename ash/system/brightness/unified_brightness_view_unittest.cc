@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/brightness/unified_brightness_slider_controller.h"
 #include "ash/system/unified/unified_system_tray.h"
 #include "ash/system/unified/unified_system_tray_bubble.h"

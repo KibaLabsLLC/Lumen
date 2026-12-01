@@ -16,6 +16,8 @@
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
 #include "extensions/common/message_bundle.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class ExtensionIconSet;
 class GURL;

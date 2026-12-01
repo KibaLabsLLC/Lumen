@@ -25,6 +25,8 @@
 #include "components/download/public/common/url_download_handler.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/system/data_pipe.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace network {

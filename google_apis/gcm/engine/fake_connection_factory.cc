@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "google_apis/gcm/engine/fake_connection_handler.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "net/socket/stream_socket.h"
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"

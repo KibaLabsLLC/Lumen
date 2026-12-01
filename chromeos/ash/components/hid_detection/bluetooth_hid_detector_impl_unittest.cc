@@ -19,6 +19,7 @@
 #include "chromeos/ash/services/bluetooth_config/fake_device_pairing_handler.h"
 #include "chromeos/ash/services/bluetooth_config/fake_discovered_devices_provider.h"
 #include "chromeos/ash/services/bluetooth_config/fake_discovery_session_manager.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 #include "chromeos/ash/services/bluetooth_config/scoped_bluetooth_config_test_helper.h"
 #include "components/session_manager/core/fake_session_manager_delegate.h"
 #include "components/session_manager/core/session_manager.h"

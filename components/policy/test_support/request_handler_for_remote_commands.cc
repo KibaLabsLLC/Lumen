@@ -5,6 +5,7 @@
 #include "components/policy/test_support/request_handler_for_remote_commands.h"
 
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/client_storage.h"
 #include "components/policy/test_support/policy_storage.h"
 #include "components/policy/test_support/remote_commands_state.h"

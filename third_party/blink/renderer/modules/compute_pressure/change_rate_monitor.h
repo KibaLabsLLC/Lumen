@@ -8,6 +8,7 @@
 #include <array>
 
 #include "base/timer/timer.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_pressure_source.h"
 #include "third_party/blink/renderer/modules/compute_pressure/pressure_record.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_hash_map.h"
 

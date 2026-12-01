@@ -10,6 +10,7 @@
 #include "base/test/scoped_command_line.h"
 #include "components/translate/core/common/translate_switches.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "url/gurl.h"
 
 namespace translate {

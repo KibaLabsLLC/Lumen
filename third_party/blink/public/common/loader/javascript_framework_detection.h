@@ -9,6 +9,7 @@
 
 #include <map>
 
+#include "third_party/blink/public/mojom/loader/javascript_framework_detection.mojom-shared.h"
 
 namespace blink {
 

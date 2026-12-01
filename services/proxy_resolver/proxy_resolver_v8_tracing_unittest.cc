@@ -35,6 +35,7 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
+#include "v8/include/v8.h"
 
 using net::test::IsError;
 using net::test::IsOk;

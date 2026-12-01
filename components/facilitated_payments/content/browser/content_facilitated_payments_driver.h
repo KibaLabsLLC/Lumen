@@ -8,12 +8,14 @@
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
 #include "components/facilitated_payments/core/browser/facilitated_payments_driver.h"
+#include "components/facilitated_payments/core/mojom/facilitated_payments_agent.mojom.h"
 #include "content/public/browser/global_routing_id.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/facilitated_payments/payment_link_handler.mojom.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 class GURL;

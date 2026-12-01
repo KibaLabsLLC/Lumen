@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "chromeos/ash/components/dbus/login_manager/policy_descriptor.pb.h"
 
 namespace ash {
 

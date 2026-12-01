@@ -15,6 +15,7 @@
 #include "base/containers/span.h"
 #include "base/test/scoped_feature_list.h"
 #include "chromeos/ash/experiences/arc/arc_features.h"
+#include "chromeos/ash/experiences/arc/mojom/arc_bridge.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace arc {

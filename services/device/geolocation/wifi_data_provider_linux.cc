@@ -36,6 +36,7 @@
 #include "dbus/object_proxy.h"
 #include "services/device/geolocation/wifi_data.h"
 #include "services/device/geolocation/wifi_data_provider_handle.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 
 namespace device {
 namespace {

@@ -17,6 +17,9 @@
 #include "components/manta/features.h"
 #include "components/manta/manta_service_callbacks.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/common.pb.h"
+#include "components/manta/proto/manta.pb.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 
 namespace manta {

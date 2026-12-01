@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "components/lookalikes/core/safety_tips.pb.h"
 #include "components/security_state/core/security_state.h"
 
 class GURL;

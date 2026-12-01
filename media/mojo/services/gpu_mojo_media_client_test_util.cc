@@ -15,6 +15,7 @@
 #include "media/base/media_types.h"
 #include "media/base/supported_types.h"
 #include "media/base/video_codecs.h"
+#include "media/mojo/buildflags.h"
 #include "media/mojo/services/gpu_mojo_media_client.h"
 
 namespace media {

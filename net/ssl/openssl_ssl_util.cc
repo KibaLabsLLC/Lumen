@@ -19,6 +19,8 @@
 #include "net/cert/x509_util.h"
 #include "net/log/net_log_with_source.h"
 #include "net/ssl/ssl_connection_status_flags.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 
 namespace net {
 

@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/no_vary_search.mojom.h"
 
 class GURL;
 

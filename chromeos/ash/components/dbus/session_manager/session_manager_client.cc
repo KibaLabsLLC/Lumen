@@ -31,14 +31,20 @@
 #include "base/strings/string_util.h"
 #include "base/strings/string_view_util.h"
 #include "base/unguessable_token.h"
+#include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
+#include "chromeos/ash/components/dbus/login_manager/login_screen_storage.pb.h"
+#include "chromeos/ash/components/dbus/login_manager/policy_descriptor.pb.h"
 #include "chromeos/ash/components/dbus/session_manager/fake_session_manager_client.h"
 #include "chromeos/ash/components/dbus/session_manager/policy_descriptor.h"
 #include "chromeos/dbus/common/blocking_method_caller.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "dbus/bus.h"
 #include "dbus/error.h"
 #include "dbus/message.h"
 #include "dbus/object_path.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

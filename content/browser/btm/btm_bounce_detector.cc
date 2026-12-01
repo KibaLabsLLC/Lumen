@@ -45,9 +45,11 @@
 #include "net/cookies/cookie_access_result.h"
 #include "net/cookies/cookie_setting_override.h"
 #include "net/http/http_response_headers.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/blink/public/mojom/devtools/inspector_issue.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

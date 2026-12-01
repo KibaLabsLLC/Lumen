@@ -9,6 +9,7 @@
 
 #include "base/hash/hash.h"
 #include "base/location.h"
+#include "components/sync/protocol/deletion_origin.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace syncer {

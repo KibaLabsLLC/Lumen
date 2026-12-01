@@ -4,6 +4,7 @@
 
 #include "components/pdf/common/pdf_util.h"
 
+#include "extensions/buildflags/buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 #include "url/origin.h"

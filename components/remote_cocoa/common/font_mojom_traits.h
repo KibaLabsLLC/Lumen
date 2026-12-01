@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
+#include "components/remote_cocoa/common/font.mojom.h"
 #include "ui/gfx/font.h"
 #include "ui/gfx/platform_font_mac.h"
 

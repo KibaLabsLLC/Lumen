@@ -8,6 +8,7 @@
 #include <string>
 
 #include "media/base/media_export.h"
+#include "media/media_buildflags.h"
 
 namespace media::mp4 {
 

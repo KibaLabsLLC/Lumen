@@ -14,6 +14,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_device_sync_result.h"
 #include "chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer.h"
 #include "chromeos/ash/services/device_sync/cryptauth_group_private_key_sharer_impl.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_devicesync.pb.h"
 
 namespace ash {
 namespace device_sync {

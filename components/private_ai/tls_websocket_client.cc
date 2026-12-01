@@ -16,9 +16,11 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "components/private_ai/common/private_ai_logger.h"
+#include "components/private_ai/proto/private_tls_service.pb.h"
 #include "components/private_ai/proto_utils/google_rpc_code.h"
 #include "net/base/net_errors.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace private_ai {
 

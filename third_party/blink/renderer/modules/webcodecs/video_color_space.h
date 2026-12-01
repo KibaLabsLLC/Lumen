@@ -8,6 +8,9 @@
 #include <optional>
 
 #include "media/base/video_color_space.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_video_color_primaries.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_video_matrix_coefficients.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_video_transfer_characteristics.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
 #include "ui/gfx/color_space.h"

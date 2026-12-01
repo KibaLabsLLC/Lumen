@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_HAPTICS_HAPTICS_MANAGER_H_
 #define CONTENT_BROWSER_HAPTICS_HAPTICS_MANAGER_H_
 
+#include "services/device/public/mojom/haptics.mojom-forward.h"
 
 namespace content {
 

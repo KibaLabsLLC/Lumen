@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 
 namespace ash::boca_receiver {
 

@@ -8,6 +8,8 @@
 #include "base/component_export.h"
 #include "base/threading/sequence_bound.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 
 namespace on_device_model {
 

@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/disk_cache/disk_cache.h"
+#include "services/network/public/mojom/http_cache_backend_file_operations.mojom.h"
 
 namespace network {
 

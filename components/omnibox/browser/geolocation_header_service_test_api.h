@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "components/omnibox/browser/geolocation_header_service.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 class GeolocationHeaderServiceTestApi {
  public:

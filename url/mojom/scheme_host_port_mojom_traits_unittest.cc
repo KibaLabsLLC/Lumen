@@ -8,6 +8,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/mojom/scheme_host_port.mojom.h"
 #include "url/scheme_host_port.h"
 
 namespace url {

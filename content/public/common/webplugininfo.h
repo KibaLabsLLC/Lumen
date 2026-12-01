@@ -12,6 +12,7 @@
 
 #include "base/files/file_path.h"
 #include "content/common/content_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace content {
 

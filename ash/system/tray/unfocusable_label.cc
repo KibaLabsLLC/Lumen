@@ -4,6 +4,7 @@
 
 #include "ash/system/tray/unfocusable_label.h"
 
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 

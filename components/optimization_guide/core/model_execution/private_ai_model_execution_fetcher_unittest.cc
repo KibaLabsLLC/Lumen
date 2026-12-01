@@ -11,6 +11,8 @@
 #include "components/optimization_guide/core/model_execution/optimization_guide_model_execution_error.h"
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/features/zero_state_suggestions.pb.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/testing/mock_private_ai_client.h"
 #include "components/variations/scoped_variations_ids_provider.h"
 #include "testing/gmock/include/gmock/gmock.h"

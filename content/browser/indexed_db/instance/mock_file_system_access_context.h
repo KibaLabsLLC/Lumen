@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/services/storage/public/mojom/file_system_access_context.mojom.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 
 namespace content::indexed_db::test {

@@ -16,6 +16,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/test/test_proto_loader.h"
 #include "build/build_config.h"
+#include "services/screen_ai/proto/view_hierarchy.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/accessibility/accessibility_features.h"
 #include "ui/accessibility/ax_node_data.h"

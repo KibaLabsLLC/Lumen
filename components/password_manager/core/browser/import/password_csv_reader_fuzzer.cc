@@ -15,6 +15,7 @@
 #include "base/types/expected.h"
 #include "components/password_manager/core/browser/import/csv_password.h"
 #include "components/password_manager/core/browser/import/csv_password_sequence.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace password_manager {
 

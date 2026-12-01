@@ -15,6 +15,7 @@
 #include "chromeos/ash/services/secure_channel/connection_attempt_details.h"
 #include "chromeos/ash/services/secure_channel/pending_connection_manager.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 
 namespace ash::timer_factory {
 class TimerFactory;

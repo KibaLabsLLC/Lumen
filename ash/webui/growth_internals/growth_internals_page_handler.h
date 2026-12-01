@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_GROWTH_INTERNALS_GROWTH_INTERNALS_PAGE_HANDLER_H_
 #define ASH_WEBUI_GROWTH_INTERNALS_GROWTH_INTERNALS_PAGE_HANDLER_H_
 
+#include "ash/webui/growth_internals/growth_internals.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

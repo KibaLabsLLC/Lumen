@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/loader/fetch/cross_origin_attribute_value.h"
 
+#include "services/network/public/mojom/link_header.mojom-blink.h"
 
 namespace blink {
 

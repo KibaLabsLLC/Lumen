@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 
 namespace net {
 class HostPortPair;

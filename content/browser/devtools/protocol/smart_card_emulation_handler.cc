@@ -11,6 +11,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/types/expected_macros.h"
 #include "base/uuid.h"
+#include "content/browser/devtools/protocol/smart_card_emulation.h"
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/browser/smart_card/emulation/emulated_smart_card_connection.h"
 #include "content/browser/smart_card/emulation/emulated_smart_card_context.h"
@@ -20,6 +21,7 @@
 #include "content/public/browser/smart_card_delegate.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/content_client.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 
 namespace content::protocol {
 

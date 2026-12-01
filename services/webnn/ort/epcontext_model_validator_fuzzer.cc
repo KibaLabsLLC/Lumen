@@ -6,6 +6,7 @@
 
 #include "base/containers/span.h"
 #include "services/webnn/ort/epcontext_model_validator_test_support.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace webnn::ort {
 namespace {

@@ -5,6 +5,7 @@
 #include "components/paint_preview/player/android/convert_to_java_bitmap.h"
 
 #include "base/trace_event/trace_event.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/android/java_bitmap.h"
 
 namespace paint_preview {

@@ -10,6 +10,10 @@
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/timer/elapsed_timer.h"
+#include "third_party/material_color_utilities/src/cpp/quantize/celebi.h"
+#include "third_party/material_color_utilities/src/cpp/score/score.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/color_palette.h"
 
 namespace ash {

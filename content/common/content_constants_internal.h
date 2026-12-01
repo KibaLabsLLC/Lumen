@@ -11,6 +11,8 @@
 #include "base/byte_size.h"
 #include "build/build_config.h"
 #include "content/common/content_export.h"
+#include "media/media_buildflags.h"
+#include "third_party/blink/public/common/buildflags.h"
 
 namespace content {
 

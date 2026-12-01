@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "net/cert/x509_certificate.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace net {
 

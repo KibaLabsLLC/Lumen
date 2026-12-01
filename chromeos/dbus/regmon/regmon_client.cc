@@ -13,9 +13,11 @@
 #include "base/strings/strcat.h"
 #include "base/task/single_thread_task_runner.h"
 #include "chromeos/dbus/regmon/fake_regmon_client.h"
+#include "chromeos/dbus/regmon/regmon_service.pb.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/dbus/regmon/dbus-constants.h"
 
 namespace chromeos {
 namespace {

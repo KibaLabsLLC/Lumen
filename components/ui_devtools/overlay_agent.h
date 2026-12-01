@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/ui_devtools/dom_agent.h"
+#include "components/ui_devtools/overlay.h"
 
 namespace ui_devtools {
 

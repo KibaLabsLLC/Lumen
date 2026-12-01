@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PASSWORD_MANAGER_SERVICES_CSV_PASSWORD_FAKE_PASSWORD_PARSER_SERVICE_H_
 #define COMPONENTS_PASSWORD_MANAGER_SERVICES_CSV_PASSWORD_FAKE_PASSWORD_PARSER_SERVICE_H_
 
+#include "components/password_manager/services/csv_password/public/mojom/csv_password_parser.mojom.h"
 
 namespace password_manager {
 

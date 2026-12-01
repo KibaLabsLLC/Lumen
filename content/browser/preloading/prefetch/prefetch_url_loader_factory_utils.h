@@ -8,6 +8,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/unguessable_token.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace network {
 class SharedURLLoaderFactory;

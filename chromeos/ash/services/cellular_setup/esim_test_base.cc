@@ -23,6 +23,7 @@
 #include "chromeos/ash/components/network/test_cellular_esim_profile_handler.h"
 #include "chromeos/ash/services/cellular_setup/esim_manager.h"
 #include "chromeos/ash/services/cellular_setup/esim_test_utils.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom-forward.h"
 
 namespace ash::cellular_setup {
 

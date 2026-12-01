@@ -11,6 +11,11 @@
 
 #include "gpu/command_buffer/service/graphite_precompile.h"
 
+#include "third_party/skia/include/gpu/graphite/PrecompileContext.h"
+#include "third_party/skia/include/gpu/graphite/precompile/PaintOptions.h"
+#include "third_party/skia/include/gpu/graphite/precompile/Precompile.h"
+#include "third_party/skia/include/gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "third_party/skia/include/gpu/graphite/precompile/PrecompileShader.h"
 
 namespace gpu {
 namespace {

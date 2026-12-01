@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
+#include "ui/base/mojom/color_mode.mojom.h"
 #include "ui/color/color_provider_key.h"
 
 namespace mojo {

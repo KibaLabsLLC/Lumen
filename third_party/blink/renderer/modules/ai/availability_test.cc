@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/ai/availability.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/ai/ai_manager.mojom-blink.h"
 #include "third_party/blink/renderer/modules/ai/ai_metrics.h"
 
 namespace blink {

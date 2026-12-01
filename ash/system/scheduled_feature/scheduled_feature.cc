@@ -14,6 +14,7 @@
 #include "ash/public/cpp/notification_utils.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/geolocation/geolocation_controller.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/system/scheduled_feature/schedule_utils.h"
@@ -27,6 +28,7 @@
 #include "base/time/time.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/icu/source/i18n/astro.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/geometry/vector3d_f.h"
 

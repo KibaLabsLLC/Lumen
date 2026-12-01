@@ -8,6 +8,8 @@
 #include <string>
 
 #include "base/containers/span.h"
+#include "components/services/storage/public/mojom/blob_storage_context.mojom.h"
+#include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
 namespace storage {
 

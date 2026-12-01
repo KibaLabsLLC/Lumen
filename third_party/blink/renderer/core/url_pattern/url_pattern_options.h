@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_URL_PATTERN_URL_PATTERN_OPTIONS_H_
 
 #include "base/check.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_url_pattern_options.h"
 
 namespace blink {
 

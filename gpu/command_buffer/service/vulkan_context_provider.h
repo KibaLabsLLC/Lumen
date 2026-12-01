@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/ref_counted.h"
 #include "gpu/gpu_gles2_export.h"
+#include "gpu/vulkan/buildflags.h"
 
 #if BUILDFLAG(ENABLE_VULKAN)
 #include <vulkan/vulkan_core.h>

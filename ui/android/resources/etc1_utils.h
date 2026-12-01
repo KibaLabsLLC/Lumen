@@ -5,6 +5,7 @@
 #ifndef UI_ANDROID_RESOURCES_ETC1_UTILS_H_
 #define UI_ANDROID_RESOURCES_ETC1_UTILS_H_
 
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/android/ui_android_export.h"
 
 namespace base {

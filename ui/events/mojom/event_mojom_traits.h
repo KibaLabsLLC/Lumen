@@ -13,6 +13,8 @@
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/type_converter.h"
 #include "ui/events/event_constants.h"
+#include "ui/events/mojom/event.mojom.h"
+#include "ui/events/mojom/event_constants.mojom.h"
 #include "ui/events/pointer_details.h"
 #include "ui/events/types/event_type.h"
 

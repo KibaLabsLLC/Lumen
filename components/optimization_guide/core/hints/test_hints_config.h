@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "url/gurl.h"
 
 namespace optimization_guide {

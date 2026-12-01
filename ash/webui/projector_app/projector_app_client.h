@@ -8,6 +8,7 @@
 #include <set>
 
 #include "ash/webui/projector_app/pending_screencast.h"
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/observer_list_types.h"

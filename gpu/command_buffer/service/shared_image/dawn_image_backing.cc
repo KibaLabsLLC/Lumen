@@ -14,6 +14,7 @@
 #include "gpu/command_buffer/service/shared_image/dawn_copy_strategy.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 
 namespace gpu {
 

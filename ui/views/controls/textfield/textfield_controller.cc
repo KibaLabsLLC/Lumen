@@ -8,6 +8,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom.h"
 #include "ui/events/event.h"
 
 namespace views {

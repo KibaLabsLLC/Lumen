@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
 
 namespace policy {
 

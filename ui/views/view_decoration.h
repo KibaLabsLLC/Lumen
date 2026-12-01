@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/decoration/decoration.h"
 #include "ui/decoration/highlight_border.h"
 #include "ui/decoration/shadow.h"

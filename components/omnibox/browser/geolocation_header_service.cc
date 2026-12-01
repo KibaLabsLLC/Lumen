@@ -16,6 +16,7 @@
 #include "components/content_settings/core/common/content_settings_utils.h"
 #include "components/google/core/common/google_util.h"
 #include "components/omnibox/browser/autocomplete_match.h"
+#include "components/omnibox/browser/proto/partner_location_descriptor.pb.h"
 #include "components/omnibox/common/omnibox_features.h"
 #include "components/permissions/permissions_client.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
@@ -29,6 +30,7 @@
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
 #include "content/public/browser/device_service.h"
+#include "services/device/public/mojom/geolocation_client_id.mojom.h"
 
 namespace {
 constexpr base::TimeDelta kMaxLocationAgeForPriming = base::Minutes(5);

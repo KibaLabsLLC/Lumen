@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/decoration/decoration_source.h"
 #include "ui/decoration/highlight_border_value.h"
 #include "ui/gfx/geometry/rect.h"

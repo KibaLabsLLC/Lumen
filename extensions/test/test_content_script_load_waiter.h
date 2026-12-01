@@ -8,6 +8,7 @@
 #include "base/run_loop.h"
 #include "base/scoped_observation.h"
 #include "extensions/browser/user_script_loader.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 
 namespace content {
 class BrowserContext;

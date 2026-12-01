@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_SERVICES_CELLULAR_SETUP_ESIM_TEST_UTILS_H_
 #define CHROMEOS_ASH_SERVICES_CELLULAR_SETUP_ESIM_TEST_UTILS_H_
 
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom-forward.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace ash::cellular_setup {

@@ -10,6 +10,8 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "components/url_matcher/url_matcher_factory.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
+#include "ipc/constants.mojom.h"
 
 using url_matcher::URLMatcher;
 using url_matcher::URLMatcherConditionSet;

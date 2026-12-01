@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/messages/android/message_enums.h"
 #include "components/messages/android/message_wrapper.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

@@ -26,6 +26,7 @@
 #include "remoting/host/linux/gdbus_fd_list.h"
 #include "remoting/host/linux/gvariant_dict_builder.h"
 #include "remoting/host/linux/portal_utils.h"
+#include "remoting/proto/event.pb.h"
 #include "remoting/protocol/clipboard_stub.h"
 
 namespace remoting {

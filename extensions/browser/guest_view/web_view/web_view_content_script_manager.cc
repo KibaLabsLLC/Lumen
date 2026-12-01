@@ -17,6 +17,7 @@
 #include "extensions/browser/guest_view/web_view/web_view_renderer_state.h"
 #include "extensions/browser/user_script_loader.h"
 #include "extensions/browser/user_script_manager.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 
 using content::BrowserThread;
 

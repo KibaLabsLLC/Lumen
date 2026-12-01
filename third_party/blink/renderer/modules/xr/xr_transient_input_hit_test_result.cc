@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_transient_input_hit_test_result.h"
 
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/frozen_array.h"
 #include "third_party/blink/renderer/modules/xr/xr_hit_test_result.h"
 #include "third_party/blink/renderer/modules/xr/xr_input_source.h"

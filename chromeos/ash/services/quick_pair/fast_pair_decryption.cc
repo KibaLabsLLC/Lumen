@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "chromeos/ash/services/quick_pair/public/cpp/decrypted_passkey.h"
 #include "chromeos/ash/services/quick_pair/public/cpp/decrypted_response.h"
+#include "third_party/boringssl/src/include/openssl/aes.h"
 
 namespace ash {
 namespace quick_pair {

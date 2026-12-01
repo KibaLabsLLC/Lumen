@@ -11,6 +11,8 @@
 #include "base/memory/raw_ptr.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom-test-utils.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom.h"
 
 namespace content {
 class RenderFrameHost;

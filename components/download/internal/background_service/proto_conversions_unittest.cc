@@ -10,6 +10,7 @@
 #include "base/uuid.h"
 #include "components/download/internal/background_service/entry.h"
 #include "components/download/internal/background_service/test/entry_utils.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {

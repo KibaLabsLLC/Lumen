@@ -11,6 +11,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_timeouts.h"
 #include "build/build_config.h"
+#include "media/gpu/buildflags.h"
 #include "mojo/core/embedder/embedder.h"
 
 #if BUILDFLAG(USE_V4L2_CODEC)

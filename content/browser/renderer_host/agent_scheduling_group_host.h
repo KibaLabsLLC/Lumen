@@ -7,17 +7,24 @@
 
 #include <stdint.h>
 
+#include "base/containers/id_map.h"
 #include "base/memory/raw_ref.h"
 #include "base/memory/safe_ref.h"
 #include "base/state_transitions.h"
 #include "base/supports_user_data.h"
+#include "content/common/agent_scheduling_group.mojom.h"
+#include "content/common/associated_interfaces.mojom.h"
+#include "content/common/buildflags.h"
 #include "content/common/content_export.h"
+#include "content/common/renderer.mojom-forward.h"
 #include "content/public/browser/render_process_host_observer.h"
 #include "content/public/common/content_features.h"
 #include "ipc/ipc_listener.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/frame/frame_replication_state.mojom-forward.h"
+#include "third_party/blink/public/mojom/worker/worklet_global_scope_creation_params.mojom-forward.h"
 
 namespace IPC {
 class ChannelProxy;

@@ -13,6 +13,7 @@
 #include "components/autofill/content/renderer/javascript_autofill_tracker.h"
 #endif
 #include "components/autofill/content/renderer/password_autofill_agent.h"
+#include "third_party/blink/public/mojom/scroll/scroll_enums.mojom-shared.h"
 
 namespace autofill {
 

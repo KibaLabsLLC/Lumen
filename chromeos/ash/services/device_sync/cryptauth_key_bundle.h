@@ -11,6 +11,7 @@
 #include "base/containers/flat_set.h"
 #include "base/values.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_directive.pb.h"
 
 namespace ash::device_sync {
 

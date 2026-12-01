@@ -14,6 +14,7 @@
 #include "components/performance_manager/public/scenarios/process_performance_scenario_observer.h"
 #include "components/performance_manager/scenario_api/performance_scenario_memory_forward.h"
 #include "components/performance_manager/scenario_api/performance_scenario_observer.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace base {
 class SharedMemoryMapper;

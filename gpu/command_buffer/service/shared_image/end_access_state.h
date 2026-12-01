@@ -10,6 +10,8 @@
 
 #include "base/memory/raw_ptr.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/gpu/graphite/BackendSemaphore.h"
+#include "third_party/skia/include/gpu/graphite/BackendTexture.h"
 
 namespace gpu {
 

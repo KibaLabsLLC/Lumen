@@ -12,6 +12,7 @@
 #include "ash/ash_export.h"
 #include "base/time/time.h"
 #include "google_apis/calendar/calendar_api_response_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/insets.h"
 
 namespace views {

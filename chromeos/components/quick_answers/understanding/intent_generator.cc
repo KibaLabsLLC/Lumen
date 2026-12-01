@@ -19,6 +19,7 @@
 #include "chromeos/components/quick_answers/utils/spell_checker.h"
 #include "chromeos/components/quick_answers/utils/translation_v2_utils.h"
 #include "chromeos/services/machine_learning/public/cpp/service_connection.h"
+#include "chromeos/services/machine_learning/public/mojom/machine_learning_service.mojom.h"
 #include "components/translate/core/browser/translate_download_manager.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
 #include "ui/base/l10n/l10n_util.h"

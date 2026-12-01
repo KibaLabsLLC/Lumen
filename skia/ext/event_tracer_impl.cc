@@ -9,6 +9,7 @@
 #include "base/compiler_specific.h"
 #include "base/feature_list.h"
 #include "base/trace_event/trace_event.h"
+#include "third_party/skia/include/utils/SkEventTracer.h"
 
 namespace skia {
 

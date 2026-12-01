@@ -7,6 +7,7 @@
 
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/metrics_proto/user_demographics.pb.h"
 
 class PrefService;
 class PrefRegistrySimple;

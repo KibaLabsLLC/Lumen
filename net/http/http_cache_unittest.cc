@@ -102,6 +102,7 @@
 #include "url/origin.h"
 
 #if !defined(NET_DISABLE_ZSTD)
+#include "third_party/zstd/src/lib/zstd.h"
 #endif
 
 using base::test::RunClosure;

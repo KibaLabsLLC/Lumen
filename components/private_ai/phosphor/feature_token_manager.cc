@@ -30,6 +30,7 @@
 #include "components/private_ai/phosphor/token_fetcher.h"
 #include "components/private_ai/phosphor/token_manager.h"
 #include "net/base/features.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 
 namespace private_ai::phosphor::internal {
 

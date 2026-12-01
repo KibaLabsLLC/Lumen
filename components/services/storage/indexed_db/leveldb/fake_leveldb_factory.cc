@@ -16,6 +16,9 @@
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
 #include "components/services/storage/indexed_db/leveldb/leveldb_state.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
+#include "third_party/leveldatabase/src/include/leveldb/slice.h"
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace content::indexed_db {
 namespace {

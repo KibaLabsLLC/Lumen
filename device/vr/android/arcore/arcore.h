@@ -14,7 +14,10 @@
 #include "base/time/time.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
 #include "device/vr/public/mojom/anchor_id.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
 #include "device/vr/public/mojom/plane_id.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 #include "ui/display/display.h"
 #include "ui/gfx/geometry/transform.h"
 

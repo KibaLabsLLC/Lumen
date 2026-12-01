@@ -7,6 +7,8 @@
 
 #include "mojo/public/cpp/bindings/shared_remote.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/webrtc/rtc_base/ip_address.h"
+#include "third_party/webrtc/rtc_base/mdns_responder_interface.h"
 
 namespace blink {
 

@@ -38,6 +38,7 @@
 #include "storage/browser/blob/shareable_blob_data_item.h"
 #include "storage/browser/blob/write_blob_to_file.h"
 #include "third_party/blink/public/common/blob/blob_utils.h"
+#include "third_party/blink/public/mojom/blob/data_element.mojom.h"
 #include "url/gurl.h"
 
 namespace storage {

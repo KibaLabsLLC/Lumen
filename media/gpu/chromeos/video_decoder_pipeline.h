@@ -26,6 +26,7 @@
 #include "media/gpu/chromeos/frame_resource_converter.h"
 #include "media/gpu/chromeos/image_processor_with_pool.h"
 #include "media/gpu/media_gpu_export.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/native_pixmap.h"
 #include "ui/gfx/native_pixmap_handle.h"

@@ -6,6 +6,7 @@
 #define EXTENSIONS_COMMON_CONTENT_SCRIPT_INJECTION_URL_GETTER_H_
 
 #include "extensions/common/frame_context_data.h"
+#include "extensions/common/mojom/match_origin_as_fallback.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace extensions {

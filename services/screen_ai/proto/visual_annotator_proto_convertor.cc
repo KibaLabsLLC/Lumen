@@ -4,6 +4,7 @@
 
 #include "services/screen_ai/proto/visual_annotator_proto_convertor.h"
 
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
@@ -20,6 +21,8 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/utf_string_conversions.h"
+#include "services/strings/grit/services_strings.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/accessibility/ax_node_id_forward.h"

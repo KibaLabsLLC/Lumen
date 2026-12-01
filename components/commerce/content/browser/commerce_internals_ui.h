@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "components/commerce/core/internals/commerce_internals_handler.h"
 #include "components/commerce/core/internals/commerce_internals_ui_base.h"
+#include "components/commerce/core/internals/mojom/commerce_internals.mojom.h"
 #include "ui/base/webui/resource_path.h"
 #include "ui/webui/mojo_web_ui_controller.h"
 

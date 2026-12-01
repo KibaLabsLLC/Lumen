@@ -43,6 +43,8 @@
 #include "cc/trees/property_tree.h"
 #include "components/viz/client/client_resource_provider.h"
 #include "gpu/command_buffer/client/shared_image_interface.h"
+#include "services/viz/public/mojom/compositing/layer.mojom.h"
+#include "services/viz/public/mojom/compositing/layer_context.mojom.h"
 #include "ui/gfx/animation/keyframe/animation_curve.h"
 #include "ui/gfx/animation/keyframe/keyframed_animation_curve.h"
 #include "ui/gfx/animation/keyframe/timing_function.h"

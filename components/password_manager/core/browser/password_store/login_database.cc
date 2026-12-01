@@ -56,6 +56,8 @@
 #include "components/password_manager/core/common/password_manager_features.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "crypto/process_bound_string.h"
 #include "crypto/secure_util.h"
 #include "sql/database.h"
@@ -64,6 +66,7 @@
 #include "sql/statement.h"
 #include "sql/transaction.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/origin.h"
 #include "url/url_constants.h"
 

@@ -18,6 +18,7 @@
 #include "base/scoped_multi_source_observation.h"
 #include "base/timer/timer.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/viz/public/mojom/compositing/video_detector_observer.mojom.h"
 #include "ui/aura/env_observer.h"
 #include "ui/aura/window.h"
 #include "ui/aura/window_observer.h"

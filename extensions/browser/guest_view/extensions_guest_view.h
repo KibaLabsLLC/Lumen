@@ -11,6 +11,7 @@
 
 #include "components/guest_view/browser/guest_view_message_handler.h"
 #include "content/public/browser/global_routing_id.h"
+#include "extensions/common/mojom/guest_view.mojom.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 
 namespace extensions {

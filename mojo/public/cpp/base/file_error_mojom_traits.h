@@ -7,6 +7,7 @@
 
 #include "base/files/file.h"
 #include "base/notreached.h"
+#include "mojo/public/mojom/base/file_error.mojom-shared.h"
 
 namespace mojo {
 

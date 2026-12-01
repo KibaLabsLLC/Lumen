@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_SERVICES_TTS_PLAYBACK_TTS_STREAM_H_
 #define CHROMEOS_SERVICES_TTS_PLAYBACK_TTS_STREAM_H_
 
+#include "chromeos/services/tts/public/mojom/tts_service.mojom.h"
 #include "chromeos/services/tts/tts_player.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

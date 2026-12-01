@@ -15,6 +15,7 @@
 #include "build/build_config.h"
 #include "ui/gfx/extension_set.h"
 #include "ui/gl/angle_implementation.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/gl_export.h"
 #include "ui/gl/gl_switches.h"
 

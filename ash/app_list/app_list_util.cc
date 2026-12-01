@@ -14,6 +14,7 @@
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/events/event.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/rect.h"

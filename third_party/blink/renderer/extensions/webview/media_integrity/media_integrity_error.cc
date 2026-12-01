@@ -4,7 +4,9 @@
 
 #include "third_party/blink/renderer/extensions/webview/media_integrity/media_integrity_error.h"
 
+#include "third_party/blink/public/mojom/webview/webview_media_integrity.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_throw_dom_exception.h"
+#include "third_party/blink/renderer/bindings/extensions_webview/v8/v8_media_integrity_error_options.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 
 namespace blink {

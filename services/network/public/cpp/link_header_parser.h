@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/link_header.mojom.h"
 #include "url/gurl.h"
 
 namespace net {

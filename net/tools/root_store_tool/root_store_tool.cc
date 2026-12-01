@@ -30,6 +30,10 @@
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
 #include "crypto/hash.h"
+#include "net/cert/root_store_proto_full/root_store.pb.h"
+#include "third_party/boringssl/src/include/openssl/bio.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
+#include "third_party/boringssl/src/include/openssl/pem.h"
 #include "third_party/protobuf/src/google/protobuf/text_format.h"
 
 using chrome_root_store::RootStore;

@@ -18,6 +18,7 @@
 #include "ash/test/test_window_builder.h"
 #include "base/command_line.h"
 #include "base/functional/bind.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/fake_text_input_client.h"
 #include "ui/compositor/compositor_switches.h"

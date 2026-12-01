@@ -12,6 +12,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/no_destructor.h"
 #include "base/types/pass_key.h"
+#include "third_party/blink/public/mojom/frame/agent_cluster_key.mojom-blink.h"
 #include "third_party/blink/public/web/web_agent_cluster_key.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/platform/weborigin/security_origin.h"

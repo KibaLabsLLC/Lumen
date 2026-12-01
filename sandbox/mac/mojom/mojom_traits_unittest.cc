@@ -6,6 +6,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "sandbox/mac/mojom/seatbelt_extension_token_mojom_traits.h"
+#include "sandbox/mac/mojom/traits_test_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace sandbox {

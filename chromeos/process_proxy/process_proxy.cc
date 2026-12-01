@@ -28,6 +28,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "base/uuid.h"
+#include "third_party/cros_system_api/switches/chrome_switches.h"
 
 namespace {
 

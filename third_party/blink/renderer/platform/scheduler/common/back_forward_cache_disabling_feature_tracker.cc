@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/scheduler/common/back_forward_cache_disabling_feature_tracker.h"
 
 #include "third_party/blink/renderer/platform/scheduler/common/thread_scheduler_base.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace blink {
 namespace scheduler {

@@ -5,6 +5,7 @@
 #include "sandbox/policy/sandbox_type.h"
 
 #include "base/command_line.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/switches.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -15,6 +15,8 @@
 #include "base/memory/raw_ref.h"
 #include "base/types/pass_key.h"
 #include "components/variations/entropy_provider.h"
+#include "components/variations/proto/study.pb.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/sticky_activation_manager.h"
 
 namespace base {

@@ -17,6 +17,7 @@
 #include "base/scoped_observation.h"
 #include "base/test/scoped_feature_list.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/glib/scoped_gsignal.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/color/color_provider_key.h"

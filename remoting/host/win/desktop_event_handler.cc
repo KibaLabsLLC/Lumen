@@ -27,6 +27,7 @@
 #include "base/timer/timer.h"
 #include "remoting/base/auto_thread.h"
 #include "remoting/base/logging.h"
+#include "third_party/webrtc/modules/desktop_capture/win/desktop.h"
 
 namespace remoting {
 

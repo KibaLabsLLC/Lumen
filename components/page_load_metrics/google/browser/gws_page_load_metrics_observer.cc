@@ -39,8 +39,11 @@
 #include "net/dns/public/resolution_details.h"
 #include "net/http/http_connection_info.h"
 #include "net/http/http_response_headers.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 #include "third_party/blink/public/common/loader/loading_behavior_flag.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 using page_load_metrics::PageAbortReason;
 

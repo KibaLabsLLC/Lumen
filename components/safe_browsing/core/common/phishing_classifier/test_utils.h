@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "components/safe_browsing/core/common/phishing_classifier/scorer.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace safe_browsing {

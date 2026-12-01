@@ -14,6 +14,7 @@
 #include "gpu/config/gpu_info.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/viz/privileged/mojom/gl/info_collection_gpu_service.mojom.h"
 
 namespace viz {
 // This runs in the info-collection GPU process, and communicates with the gpu

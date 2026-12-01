@@ -8,7 +8,9 @@
 #include <array>
 #include <vector>
 
+#include "device/vr/public/mojom/vr_service.mojom-forward.h"
 #include "device/vr/vr_export.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace device {

@@ -10,6 +10,7 @@
 #include "base/containers/span.h"
 #include "base/strings/string_number_conversions.h"
 #include "build/build_config.h"
+#include "components/enterprise/common/proto/connectors.pb.h"
 #include "components/enterprise/connectors/core/analysis_settings.h"
 #include "crypto/secure_hash.h"
 #include "net/test/embedded_test_server/http_response.h"

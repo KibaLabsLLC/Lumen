@@ -8,6 +8,8 @@
 #include "base/containers/flat_map.h"
 #include "base/stl_util.h"
 #include "device/gamepad/public/cpp/gamepad.h"
+#include "device/vr/public/mojom/openxr_interaction_profile_type.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 #include "services/tracing/perfetto/consumer_host.h"
+#include "services/tracing/public/mojom/perfetto_service.mojom.h"
 
 namespace perfetto {
 class TracingService;

@@ -13,6 +13,7 @@
 #include "base/threading/thread_checker.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "remoting/host/chromoting_host_services_provider.h"
+#include "remoting/host/mojom/remote_security_key.mojom.h"
 
 namespace remoting {
 

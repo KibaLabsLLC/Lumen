@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 
+#include "third_party/blink/public/mojom/ai/ai_language_model.mojom-blink.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_language_model_message_content.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 
 namespace blink {

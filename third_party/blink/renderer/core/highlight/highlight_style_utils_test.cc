@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/highlight/highlight_style_utils.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/renderer/core/css/properties/longhands.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/editing/dom_selection.h"
 #include "third_party/blink/renderer/core/editing/markers/custom_highlight_marker.h"

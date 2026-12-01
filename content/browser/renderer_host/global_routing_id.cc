@@ -6,6 +6,7 @@
 
 #include "base/pickle.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 
 namespace content {
 

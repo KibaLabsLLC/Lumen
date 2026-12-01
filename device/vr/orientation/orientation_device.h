@@ -11,9 +11,11 @@
 #include "base/functional/callback_forward.h"
 #include "base/threading/simple_thread.h"
 #include "build/build_config.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "device/vr/vr_device_base.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/sensor_provider.mojom.h"
 #include "ui/gfx/geometry/quaternion.h"
 
 namespace device {

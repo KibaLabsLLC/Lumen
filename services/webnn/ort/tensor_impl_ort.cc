@@ -12,6 +12,7 @@
 #include "services/webnn/ort/ort_data_type.h"
 #include "services/webnn/ort/ort_status.h"
 #include "services/webnn/ort/platform_functions_ort.h"
+#include "services/webnn/public/mojom/webnn_tensor.mojom.h"
 #include "ui/gfx/win/d3d_shared_fence.h"
 
 namespace webnn::ort {

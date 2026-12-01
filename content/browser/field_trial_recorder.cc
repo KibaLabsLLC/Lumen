@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "base/metrics/field_trial.h"
+#include "content/common/field_trial_recorder.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 

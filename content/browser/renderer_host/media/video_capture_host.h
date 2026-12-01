@@ -19,6 +19,7 @@
 #include "content/browser/renderer_host/media/video_capture_manager.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"
+#include "media/capture/mojom/video_capture.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace content {

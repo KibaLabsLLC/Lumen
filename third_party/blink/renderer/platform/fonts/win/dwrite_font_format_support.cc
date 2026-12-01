@@ -7,6 +7,9 @@
 #include "base/no_destructor.h"
 #include "skia/ext/font_utils.h"
 #include "third_party/blink/renderer/platform/wtf/thread_specific.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkFontStyle.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 namespace {

@@ -18,6 +18,7 @@
 #include "extensions/browser/service_worker/worker_id.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/extension_id.h"
+#include "ipc/constants.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

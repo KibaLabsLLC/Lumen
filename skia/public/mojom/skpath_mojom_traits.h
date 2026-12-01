@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "skia/public/mojom/skpath.mojom-shared.h"
+#include "third_party/skia/include/core/SkPath.h"
 
 namespace mojo {
 

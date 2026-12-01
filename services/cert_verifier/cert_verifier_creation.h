@@ -12,6 +12,8 @@
 #include "net/cert/cert_net_fetcher.h"
 #include "net/cert/cert_verifier.h"
 #include "net/cert/cert_verify_proc.h"
+#include "services/cert_verifier/public/mojom/cert_verifier_service_factory.mojom.h"
+#include "services/network/public/mojom/cert_verifier_service_updater.mojom.h"
 
 // Set of utility functions to help with creation of CertVerifiers for
 // CertVerifyServiceFactory.

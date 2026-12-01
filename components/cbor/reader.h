@@ -13,6 +13,7 @@
 #include "base/feature_list.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
+#include "components/cbor/cbor_buildflags.h"
 #include "components/cbor/cbor_export.h"
 #include "components/cbor/values.h"
 

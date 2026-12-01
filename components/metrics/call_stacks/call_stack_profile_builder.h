@@ -23,6 +23,7 @@
 #include "components/metrics/call_stacks/child_call_stack_profile_collector.h"
 #include "components/sampling_profiler/call_stack_profile_params.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

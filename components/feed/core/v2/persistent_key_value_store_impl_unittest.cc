@@ -15,6 +15,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/test/bind.h"
 #include "base/test/task_environment.h"
+#include "components/feed/core/proto/v2/keyvalue_store.pb.h"
 #include "components/feed/core/v2/config.h"
 #include "components/feed/core/v2/public/persistent_key_value_store.h"
 #include "components/feed/core/v2/test/callback_receiver.h"

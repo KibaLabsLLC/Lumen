@@ -24,9 +24,11 @@
 #include "base/values.h"
 #include "base/version.h"
 #include "base/version_info/version_info.h"
+#include "build/branding_buildflags.h"
 #include "components/country_codes/country_codes.h"
 #include "components/metrics/profile_metrics_service.h"
 #include "components/policy/core/common/policy_service.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_service.h"
 #include "components/regional_capabilities/program_settings.h"
 #include "components/regional_capabilities/regional_capabilities_service.h"
@@ -40,6 +42,7 @@
 #include "components/search_engines/template_url_prepopulate_data.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/signin/public/base/signin_switches.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 using ::country_codes::CountryId;

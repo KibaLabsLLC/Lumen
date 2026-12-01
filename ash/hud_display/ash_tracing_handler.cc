@@ -18,6 +18,8 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace ash {
 namespace hud_display {

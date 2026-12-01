@@ -18,7 +18,9 @@
 #include "base/synchronization/lock.h"
 #include "base/time/clock.h"
 #include "base/types/pass_key.h"
+#include "components/variations/proto/study.pb.h"
 #include "components/variations/synthetic_trials.h"
+#include "components/variations/variations.mojom.h"
 #include "components/variations/variations_associated_data.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

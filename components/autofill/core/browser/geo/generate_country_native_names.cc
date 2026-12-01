@@ -20,6 +20,8 @@
 #include "base/i18n/unicodestring.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/autofill/core/browser/geo/country_data.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 
 std::map<std::u16string, std::string> GenerateCountryNativeNamesMap() {
   const autofill::CountryDataMap* country_data_map =

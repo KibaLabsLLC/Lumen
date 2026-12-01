@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "device/vr/gl_bindings.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 #define SHADER(Src) "#version 100\n" #Src
 #define SHADER_ES3(Src) "#version 300 es\n" #Src

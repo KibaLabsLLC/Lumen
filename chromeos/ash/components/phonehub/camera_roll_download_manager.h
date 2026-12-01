@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/functional/callback.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel_types.mojom.h"
 
 namespace ash::phonehub {
 

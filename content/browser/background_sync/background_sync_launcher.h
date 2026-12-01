@@ -16,6 +16,7 @@
 #include "base/android/scoped_java_ref.h"
 #endif
 
+#include "third_party/blink/public/mojom/background_sync/background_sync.mojom.h"
 
 namespace content {
 

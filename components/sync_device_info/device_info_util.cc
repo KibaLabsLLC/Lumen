@@ -8,6 +8,7 @@
 
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
+#include "components/sync/protocol/device_info_specifics.pb.h"
 
 namespace syncer {
 

@@ -11,10 +11,12 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/safe_ref.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/message_port.mojom.h"
 #include "extensions/renderer/api/messaging/gin_port.h"
 #include "extensions/renderer/api/messaging/one_time_message_handler.h"
 #include "extensions/renderer/bindings/api_binding_types.h"
 #include "gin/handle.h"
+#include "v8/include/v8-forward.h"
 
 namespace content {
 class RenderFrame;

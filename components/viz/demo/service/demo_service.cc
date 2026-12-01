@@ -14,6 +14,7 @@
 #include "components/viz/demo/common/switches.h"
 #include "components/viz/service/main/viz_compositor_thread_runner_impl.h"
 #include "gpu/ipc/service/gpu_init.h"
+#include "services/viz/privileged/mojom/gl/gpu_host.mojom.h"
 #include "ui/gl/gl_utils.h"
 #include "ui/gl/init/gl_factory.h"
 

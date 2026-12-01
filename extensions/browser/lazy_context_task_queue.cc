@@ -7,6 +7,7 @@
 #include "extensions/browser/extension_host.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/extension.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_object.mojom.h"
 
 namespace extensions {
 

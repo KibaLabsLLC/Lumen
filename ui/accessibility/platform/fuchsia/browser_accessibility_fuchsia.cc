@@ -6,6 +6,7 @@
 
 #include "base/fuchsia/fuchsia_logging.h"
 #include "ui/accessibility/accessibility_features.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/platform/fuchsia/accessibility_bridge_fuchsia_registry.h"
 #include "ui/accessibility/platform/fuchsia/browser_accessibility_manager_fuchsia.h"
 #include "ui/gfx/geometry/rect_conversions.h"

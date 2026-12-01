@@ -23,6 +23,8 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "base/system/sys_info.h"
+#include "build/branding_buildflags.h"
+#include "build/chromeos_buildflags.h"
 #include "components/crash/core/app/crash_reporter_client.h"
 #include "components/crash/core/app/crash_switches.h"
 #include "components/crash/core/app/shared_memory_user_stream_args.h"
@@ -41,6 +43,7 @@
 #include "base/files/file.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
+#include "third_party/cros_system_api/constants/crash_reporter.h"
 #endif
 
 namespace crash_reporter {

@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "services/device/public/mojom/serial.mojom-forward.h"
 
 namespace content {
 

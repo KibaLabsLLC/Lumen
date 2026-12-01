@@ -26,6 +26,7 @@
 #include "chromeos/ash/services/cellular_setup/esim_manager.h"
 #include "chromeos/ash/services/cellular_setup/esim_mojo_utils.h"
 #include "chromeos/ash/services/cellular_setup/esim_profile.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom-shared.h"
 #include "components/device_event_log/device_event_log.h"
 #include "components/qr_code_generator/qr_code_generator.h"
 #include "dbus/object_path.h"

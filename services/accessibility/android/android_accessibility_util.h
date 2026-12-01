@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "base/containers/flat_map.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom-forward.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace ax::android {
 

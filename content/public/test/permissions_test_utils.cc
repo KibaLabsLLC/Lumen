@@ -8,6 +8,7 @@
 #include "base/types/optional_ref.h"
 #include "content/browser/permissions/permission_controller_impl.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom-forward.h"
 
 namespace content {
 

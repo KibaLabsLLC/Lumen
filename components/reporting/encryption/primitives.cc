@@ -14,6 +14,9 @@
 #include "base/check_op.h"
 #include "base/strings/string_view_util.h"
 #include "crypto/aead.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/hkdf.h"
 
 
 namespace reporting {

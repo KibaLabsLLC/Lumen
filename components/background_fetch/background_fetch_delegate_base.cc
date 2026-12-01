@@ -27,6 +27,7 @@
 #include "content/public/browser/download_manager.h"
 #include "content/public/browser/download_manager_delegate.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/background_fetch/background_fetch.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace background_fetch {

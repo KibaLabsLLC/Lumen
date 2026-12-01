@@ -9,6 +9,8 @@
 
 #include "base/test/mock_callback.h"
 #include "remoting/base/http_status.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
+#include "remoting/base/protobuf_http_client_test_messages.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -4,6 +4,7 @@
 
 #include "content/browser/gpu/peak_gpu_memory_tracker_impl.h"
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/run_loop.h"
@@ -21,8 +22,10 @@
 #include "content/public/test/content_browser_test.h"
 #include "content/public/test/test_utils.h"
 #include "gpu/ipc/common/gpu_peak_memory.h"
+#include "media/media_buildflags.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/privileged/mojom/gl/gpu_service.mojom.h"
 
 namespace content {
 

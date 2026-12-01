@@ -6,6 +6,7 @@
 
 #include "base/metrics/histogram_macros.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace blink {
 

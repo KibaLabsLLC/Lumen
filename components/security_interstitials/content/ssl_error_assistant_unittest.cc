@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "components/security_interstitials/content/ssl_error_assistant.pb.h"
 #include "content/public/test/test_renderer_host.h"
 #include "crypto/sha2.h"
 #include "net/cert/asn1_util.h"

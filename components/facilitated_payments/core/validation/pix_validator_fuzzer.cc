@@ -6,6 +6,7 @@
 
 #include "base/strings/string_view_rust.h"
 #include "components/facilitated_payments/core/validation/pix_validator_fuzzer_util.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace payments::facilitated {
 

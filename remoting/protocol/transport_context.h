@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "remoting/protocol/ice_config.h"
 #include "remoting/protocol/transport.h"
+#include "third_party/webrtc/api/video_codecs/sdp_video_format.h"
 
 namespace remoting::protocol {
 

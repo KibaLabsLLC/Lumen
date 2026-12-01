@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "base/containers/flat_map.h"
 #include "components/omnibox/browser/autocomplete_match.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 
 namespace {
 constexpr bool is_android = !!BUILDFLAG(IS_ANDROID);

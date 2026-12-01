@@ -13,6 +13,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "content/common/child_process.mojom.h"
 #include "mojo/public/cpp/system/platform_handle.h"
 
 #if BUILDFLAG(IS_MAC)

@@ -7,8 +7,10 @@
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/logging.h"
+#include "remoting/base/buildflags.h"
 
 #if BUILDFLAG(REMOTING_INTERNAL)
+#include "remoting/internal/base/service_urls.h"
 #endif
 
 // Configurable service data.

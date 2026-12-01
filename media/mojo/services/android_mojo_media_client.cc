@@ -15,6 +15,8 @@
 #include "media/base/cdm_factory.h"
 #include "media/base/media_log.h"
 #include "media/filters/android/media_codec_audio_decoder.h"
+#include "media/mojo/mojom/media_drm_storage.mojom.h"
+#include "media/mojo/mojom/provision_fetcher.mojom.h"
 #include "media/mojo/services/android_mojo_util.h"
 
 using media::android_mojo_util::CreateProvisionFetcher;

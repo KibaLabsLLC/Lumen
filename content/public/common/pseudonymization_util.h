@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "content/common/content_export.h"
+#include "stdint.h"
 
 // Forward-declarations of classes approved for using the PseudonymizationUtil.
 //

@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/dbus/hps/hps_service.pb.h"
 
 namespace base {
 class TimeDelta;

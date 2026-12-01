@@ -6,6 +6,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "base/test/protobuf_matchers.h"
+#include "components/sqlite_proto/test_proto.pb.h"
 #include "sql/database.h"
 #include "sql/test/test_helpers.h"
 #include "testing/gmock/include/gmock/gmock.h"

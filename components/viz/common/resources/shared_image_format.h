@@ -17,6 +17,7 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
+#include "services/viz/public/mojom/compositing/internal/singleplanar_format.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace viz {

@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 #include "base/types/pass_key.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/models/menu_separator_types.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_provider_key.h"

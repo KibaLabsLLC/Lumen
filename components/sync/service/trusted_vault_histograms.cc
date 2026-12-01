@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "components/sync/base/time.h"
 #include "components/sync/engine/sync_status.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

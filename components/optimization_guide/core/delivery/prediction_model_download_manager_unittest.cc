@@ -19,6 +19,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/uuid.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/component_updater/component_updater_service.h"
 #include "components/download/public/background_service/test/mock_download_service.h"

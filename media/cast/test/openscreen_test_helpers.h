@@ -15,6 +15,14 @@
 #include "media/cast/cast_config.h"
 #include "media/cast/test/mock_openscreen_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/openscreen/src/cast/streaming/impl/rtp_defines.h"  // nogncheck
+#include "third_party/openscreen/src/cast/streaming/public/environment.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver.h"
+#include "third_party/openscreen/src/cast/streaming/public/sender.h"
+#include "third_party/openscreen/src/cast/streaming/sender_packet_router.h"
+#include "third_party/openscreen/src/platform/api/task_runner.h"
+#include "third_party/openscreen/src/platform/api/time.h"
+#include "third_party/openscreen/src/platform/base/trivial_clock_traits.h"
 
 namespace media::cast {
 

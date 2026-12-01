@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "components/reporting/encryption/encryption_module_interface.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/util/statusor.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

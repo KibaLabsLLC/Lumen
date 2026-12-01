@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_CDM_CONFIG_MOJOM_TRAITS_H_
 
 #include "media/base/cdm_config.h"
+#include "media/mojo/mojom/content_decryption_module.mojom.h"
 
 namespace mojo {
 

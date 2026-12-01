@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "base/observer_list.h"
 #include "build/build_config.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-forward.h"
 
 class SkBitmap;
 

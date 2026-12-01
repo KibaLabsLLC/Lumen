@@ -13,6 +13,8 @@
 #include "content/public/browser/global_routing_id.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 #include "net/base/network_anonymization_key.h"
+#include "services/network/public/mojom/cross_origin_opener_policy.mojom.h"
+#include "services/network/public/mojom/source_location.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace content {

@@ -5,6 +5,7 @@
 #include "gpu/config/gpu_info_collector.h"
 
 #include "base/trace_event/trace_event.h"
+#include "third_party/angle/src/gpu_info_util/SystemInfo.h"
 #include "ui/gl/gl_display.h"
 #include "ui/gl/gl_utils.h"
 

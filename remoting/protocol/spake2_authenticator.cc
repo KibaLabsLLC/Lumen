@@ -18,6 +18,7 @@
 #include "remoting/base/constants.h"
 #include "remoting/base/rsa_key_pair.h"
 #include "remoting/protocol/authenticator.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace remoting::protocol {
 

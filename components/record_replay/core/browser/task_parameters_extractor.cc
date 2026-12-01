@@ -6,6 +6,7 @@
 
 #include "base/functional/callback.h"
 #include "base/task/sequenced_task_runner.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 
 namespace record_replay {
 

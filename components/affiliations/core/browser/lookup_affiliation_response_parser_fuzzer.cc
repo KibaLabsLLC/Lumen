@@ -8,6 +8,8 @@
 
 #include "base/at_exit.h"
 #include "base/i18n/icu_util.h"
+#include "components/affiliations/core/browser/affiliation_api.pb.h"
+#include "components/affiliations/core/browser/affiliation_api_fuzzable.pb.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 
 namespace affiliations {

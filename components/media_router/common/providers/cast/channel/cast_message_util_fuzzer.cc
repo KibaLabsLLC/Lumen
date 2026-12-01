@@ -12,6 +12,8 @@
 #include "base/strings/string_util.h"
 #include "base/values.h"
 #include "components/media_router/common/providers/cast/channel/enum_table.h"
+#include "components/media_router/common/providers/cast/channel/fuzz_proto/fuzzer_inputs.pb.h"
+#include "components/media_router/common/providers/cast/channel/fuzz_proto/fuzzer_inputs_fuzzable.pb.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
 
 using cast_util::EnumToString;

@@ -18,6 +18,7 @@
 #include "base/types/pass_key.h"
 #include "components/performance_manager/graph/process_node_impl.h"
 #include "components/performance_manager/public/graph/node_attached_data.h"
+#include "components/performance_manager/public/mojom/v8_contexts.mojom.h"
 #include "components/performance_manager/v8_memory/v8_context_tracker.h"
 #include "components/performance_manager/v8_memory/v8_context_tracker_helpers.h"
 #include "third_party/blink/public/common/tokens/tokens.h"

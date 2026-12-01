@@ -6,6 +6,7 @@
 
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/platform/wtf/hash_table_deleted_value_type.h"
+#include "ui/accessibility/ax_enums.mojom-blink.h"
 
 namespace blink {
 namespace test {

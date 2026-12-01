@@ -7,6 +7,8 @@
 #include "gin/public/context_holder.h"
 #include "gin/public/wrappable_pointer_tags.h"
 #include "gin/public/wrapper_info.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-isolate.h"
 
 namespace gin {
 

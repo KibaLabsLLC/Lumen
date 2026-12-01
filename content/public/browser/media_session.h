@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "base/unguessable_token.h"
 #include "content/common/content_export.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 namespace content {
 

@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "gin/public/context_holder.h"
+#include "v8/include/v8-forward.h"
+#include "v8/include/v8-util.h"
 
 namespace extensions {
 class NativeHandler;

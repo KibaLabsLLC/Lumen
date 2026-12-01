@@ -9,6 +9,7 @@
 #include "ash/shell.h"
 #include "ash/test/ash_test_base.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace ash {
 

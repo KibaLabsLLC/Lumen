@@ -13,6 +13,7 @@
 #include "base/strings/string_util.h"
 #include "media/formats/hls/parse_status.h"
 #include "media/formats/hls/source_string.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace media::hls::types {
 

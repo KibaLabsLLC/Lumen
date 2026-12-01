@@ -10,6 +10,9 @@
 #include "base/logging.h"
 #include "base/memory/ref_counted_memory.h"
 #include "gpu/command_buffer/service/graphite_shared_context.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/gpu/graphite/Context.h"
 #include "ui/base/x/x11_util.h"
 #include "ui/gfx/geometry/rect.h"
 

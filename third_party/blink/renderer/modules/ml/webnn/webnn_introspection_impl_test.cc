@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/ml/webnn/webnn_introspection_impl.h"
 
+#include "services/webnn/public/cpp/webnn_buildflags.h"
 
 #if BUILDFLAG(WEBNN_ENABLE_GRAPH_DUMP)
 
@@ -15,6 +16,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webnn/webnn_introspection.mojom-blink.h"  // nogncheck
 #include "third_party/blink/renderer/platform/scheduler/public/main_thread.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"

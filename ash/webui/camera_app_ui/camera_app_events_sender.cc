@@ -7,6 +7,7 @@
 #include "base/metrics/histogram_base.h"
 #include "base/metrics/metrics_hashes.h"
 #include "base/notreached.h"
+#include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/structured_metrics_client.h"
 
 namespace ash {

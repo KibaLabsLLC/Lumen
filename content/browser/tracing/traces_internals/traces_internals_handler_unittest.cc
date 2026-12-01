@@ -15,6 +15,7 @@
 #include "base/token.h"
 #include "content/browser/tracing/background_tracing_manager_impl.h"
 #include "content/browser/tracing/test_tracing_session.h"
+#include "content/browser/tracing/traces_internals/traces_internals.mojom.h"
 #include "content/public/browser/tracing_delegate.h"
 #include "content/public/test/browser_task_environment.h"
 #include "mojo/public/cpp/base/big_buffer.h"

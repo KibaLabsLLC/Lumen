@@ -13,6 +13,7 @@
 #include <string>
 
 #include "base/trace_event/traced_value.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "cc/cc_export.h"
 #include "ui/gfx/geometry/size.h"
 

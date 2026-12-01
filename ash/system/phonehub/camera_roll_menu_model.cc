@@ -4,6 +4,8 @@
 
 #include "ash/system/phonehub/camera_roll_menu_model.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace ash {

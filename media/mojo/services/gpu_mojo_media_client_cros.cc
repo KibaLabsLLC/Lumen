@@ -11,6 +11,7 @@
 #include "media/base/decoder.h"
 #include "media/base/media_log.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
 #include "media/gpu/chromeos/mailbox_video_frame_converter.h"
 #include "media/gpu/chromeos/platform_video_frame_pool.h"
 #include "media/gpu/chromeos/simple_video_frame_converter.h"

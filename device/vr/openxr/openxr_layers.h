@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/memory/raw_ptr_exclusion.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 class OpenXrCompositionLayer;

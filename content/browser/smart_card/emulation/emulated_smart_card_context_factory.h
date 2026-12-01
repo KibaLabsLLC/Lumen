@@ -12,6 +12,7 @@
 #include "content/browser/smart_card/emulation/smart_card_emulation_manager.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/device/public/mojom/smart_card.mojom.h"
 
 namespace content {
 

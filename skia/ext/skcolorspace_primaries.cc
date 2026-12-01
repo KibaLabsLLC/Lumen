@@ -10,6 +10,8 @@
 #include <sstream>
 
 #include "skia/ext/geometry.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkPoint.h"
 
 #if !defined(SKIA_COLOR_SPACE_PRIMARIES_OPERATOR_EQUAL)
 bool operator==(const SkColorSpacePrimaries& a,

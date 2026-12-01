@@ -8,6 +8,7 @@
 #include "base/memory/ptr_util.h"
 #include "third_party/blink/renderer/platform/graphics/image.h"
 #include "third_party/blink/renderer/platform/graphics/paint/paint_shader.h"
+#include "third_party/skia/include/core/SkImage.h"
 
 namespace blink {
 

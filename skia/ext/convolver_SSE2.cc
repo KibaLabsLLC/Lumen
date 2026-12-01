@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "build/build_config.h"
 #include "skia/ext/convolver.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 // ARCH_CPU_X86_FAMILY was defined in build_config.h
 #include <emmintrin.h>

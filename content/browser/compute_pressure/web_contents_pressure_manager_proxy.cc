@@ -10,6 +10,8 @@
 #include "base/functional/callback_helpers.h"
 #include "base/unguessable_token.h"
 #include "content/public/browser/device_service.h"
+#include "services/device/public/mojom/pressure_manager.mojom.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
 
 namespace content {
 

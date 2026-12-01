@@ -10,6 +10,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "net/base/does_url_match_filter.h"
+#include "services/network/public/mojom/clear_data_filter.mojom-forward.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

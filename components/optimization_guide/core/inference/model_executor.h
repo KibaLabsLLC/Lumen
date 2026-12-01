@@ -14,6 +14,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "base/types/optional_ref.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

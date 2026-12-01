@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "components/omnibox/composebox/composebox_query.mojom-shared.h"
 
 namespace mojo {
 

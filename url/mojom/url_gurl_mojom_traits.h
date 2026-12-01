@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "url/gurl.h"
+#include "url/mojom/url.mojom-shared.h"
 
 namespace mojo {
 

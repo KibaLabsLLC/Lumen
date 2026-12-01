@@ -4,6 +4,7 @@
 
 #include "ui/views/examples/examples_color_mixer.h"
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_mixer.h"
 #include "ui/color/color_recipe.h"
 #include "ui/color/color_transform.h"

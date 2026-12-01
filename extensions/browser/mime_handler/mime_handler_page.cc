@@ -9,8 +9,11 @@
 
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
+#include "content/public/common/buildflags.h"
 #include "content/public/common/webplugininfo.h"
 #include "extensions/common/manifest_handlers/mime_types_handler.h"
+#include "extensions/grit/extensions_resources.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "url/gurl.h"
 

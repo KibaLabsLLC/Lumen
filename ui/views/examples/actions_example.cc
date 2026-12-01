@@ -42,6 +42,7 @@
 #include "ui/views/controls/textfield/textfield_model.h"
 #include "ui/views/examples/example_combobox_model.h"
 #include "ui/views/examples/examples_action_id.h"
+#include "ui/views/examples/grit/views_examples_resources.h"
 #include "ui/views/layout/box_layout_view.h"
 #include "ui/views/layout/layout_manager_base.h"
 #include "ui/views/layout/proposed_layout.h"

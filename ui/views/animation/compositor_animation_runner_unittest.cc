@@ -10,6 +10,7 @@
 #include "ui/compositor/test/draw_waiter_for_test.h"
 #include "ui/gfx/animation/linear_animation.h"
 #include "ui/views/animation/animation_delegate_views.h"
+#include "ui/views/buildflags.h"
 #include "ui/views/test/widget_test.h"
 
 namespace views::test {

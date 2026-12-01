@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "mojo/public/cpp/system/buffer.h"
+#include "mojo/public/mojom/base/big_buffer.mojom-shared.h"
 
 namespace mojo {
 

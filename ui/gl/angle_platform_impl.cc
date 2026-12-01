@@ -13,6 +13,7 @@
 #include "base/task/thread_pool.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "base/trace_event/trace_event.h"
+#include "third_party/angle/include/platform/PlatformMethods.h"
 #include "ui/gl/gl_bindings.h"
 
 namespace angle {

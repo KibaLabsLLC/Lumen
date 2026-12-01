@@ -5,6 +5,7 @@
 #include "components/cast/message_port/platform_message_port.h"
 
 #include "build/build_config.h"
+#include "components/cast/message_port/message_port_buildflags.h"
 
 #if BUILDFLAG(USE_MESSAGE_PORT_CORE)
 #include "components/cast/message_port/cast_core/create_message_port_core.h"  // nogncheck

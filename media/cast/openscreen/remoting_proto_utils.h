@@ -13,6 +13,7 @@
 #include "media/base/demuxer_stream.h"
 #include "media/base/pipeline_status.h"
 #include "media/base/video_decoder_config.h"
+#include "third_party/openscreen/src/cast/streaming/remoting.pb.h"
 
 namespace media::cast {
 

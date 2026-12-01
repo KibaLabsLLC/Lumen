@@ -4,6 +4,7 @@
 
 #include "ash/webui/projector_app/public/mojom/projector_types_mojom_traits.h"
 
+#include "ash/webui/projector_app/public/mojom/projector_types.mojom.h"
 #include "base/notreached.h"
 
 namespace mojo {

@@ -9,6 +9,8 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"
+#include "media/capture/mojom/image_capture.mojom-blink.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
 #include "third_party/blink/renderer/modules/modules_export.h"

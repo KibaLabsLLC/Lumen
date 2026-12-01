@@ -15,6 +15,7 @@
 #include "components/services/storage/test_api_stubs.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "third_party/leveldatabase/env_chromium.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
 
 namespace storage {
 

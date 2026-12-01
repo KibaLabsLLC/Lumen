@@ -11,6 +11,7 @@
 #include "base/test/test_discardable_memory_allocator.h"
 #include "content/public/test/test_content_client_initializer.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "v8/include/v8-forward.h"
 
 // This package provides functions used by blink_unittests.
 namespace content {

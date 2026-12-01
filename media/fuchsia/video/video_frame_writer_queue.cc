@@ -12,6 +12,7 @@
 #include "base/functional/bind.h"
 #include "base/strings/stringprintf.h"
 #include "media/base/video_frame.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 namespace media {
 

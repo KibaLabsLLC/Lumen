@@ -24,6 +24,7 @@
 #include "components/optimization_guide/core/hints/memory_hint.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/hint_cache.pb.h"
 
 namespace optimization_guide {
 

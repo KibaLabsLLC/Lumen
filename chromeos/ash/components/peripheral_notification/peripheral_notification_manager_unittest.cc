@@ -19,6 +19,7 @@
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
 #include "services/device/public/cpp/test/fake_usb_device_info.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/typecd/dbus-constants.h"
 
 namespace ash {
 

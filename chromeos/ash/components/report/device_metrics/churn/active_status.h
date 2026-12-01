@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/report/prefs/fresnel_pref_names.h"
+#include "chromeos/ash/components/report/proto/fresnel_service.pb.h"
 
 class PrefService;
 

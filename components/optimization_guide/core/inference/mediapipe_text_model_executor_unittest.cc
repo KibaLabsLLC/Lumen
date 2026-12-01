@@ -6,6 +6,7 @@
 
 #include "base/path_service.h"
 #include "base/test/task_environment.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace optimization_guide {

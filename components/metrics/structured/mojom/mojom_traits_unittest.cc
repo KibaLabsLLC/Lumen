@@ -6,6 +6,7 @@
 
 #include "base/values.h"
 #include "components/metrics/structured/event.h"
+#include "components/metrics/structured/mojom/event.mojom.h"
 #include "components/metrics/structured/mojom/event_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"

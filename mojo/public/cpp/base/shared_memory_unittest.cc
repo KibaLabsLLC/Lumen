@@ -4,8 +4,10 @@
 
 #include <string>
 
+#include "build/blink_buildflags.h"
 #include "mojo/public/cpp/base/shared_memory_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "mojo/public/mojom/base/shared_memory.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 TEST(SharedMemoryMojomTest, ReadOnly) {

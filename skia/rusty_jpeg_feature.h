@@ -6,6 +6,7 @@
 #define SKIA_RUSTY_JPEG_FEATURE_H_
 
 #include "base/feature_list.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace skia {
 

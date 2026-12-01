@@ -17,6 +17,7 @@
 #include "components/web_distiller/core/article_entry.h"
 #include "components/web_distiller/core/distiller.h"
 #include "components/web_distiller/core/distiller_page.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 
 class GURL;
 

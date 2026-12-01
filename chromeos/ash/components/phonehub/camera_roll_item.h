@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_PHONEHUB_CAMERA_ROLL_ITEM_H_
 #define CHROMEOS_ASH_COMPONENTS_PHONEHUB_CAMERA_ROLL_ITEM_H_
 
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "ui/gfx/image/image.h"
 
 namespace ash::phonehub {

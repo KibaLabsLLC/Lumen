@@ -5,6 +5,7 @@
 #ifndef SERVICES_VIDEO_CAPTURE_TESTING_CONTROLS_IMPL_H_
 #define SERVICES_VIDEO_CAPTURE_TESTING_CONTROLS_IMPL_H_
 
+#include "services/video_capture/public/mojom/testing_controls.mojom.h"
 
 namespace video_capture {
 

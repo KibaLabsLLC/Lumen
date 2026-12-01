@@ -13,6 +13,7 @@
 #include "components/security_interstitials/core/ssl_error_options_mask.h"
 #include "components/ssl_errors/error_classification.h"
 #include "components/ssl_errors/error_info.h"
+#include "components/strings/grit/components_strings.h"
 #include "net/base/features.h"
 #include "ui/base/l10n/l10n_util.h"
 

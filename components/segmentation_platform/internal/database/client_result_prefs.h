@@ -10,6 +10,7 @@
 #include "base/base64.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
+#include "components/segmentation_platform/internal/proto/client_results.pb.h"
 
 class PrefService;
 

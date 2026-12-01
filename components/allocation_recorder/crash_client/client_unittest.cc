@@ -11,6 +11,7 @@
 #include "base/compiler_specific.h"
 #include "base/debug/allocation_trace.h"
 #include "components/allocation_recorder/internal/internal.h"
+#include "components/crash/core/common/crash_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/crashpad/crashpad/client/annotation_list.h"
 

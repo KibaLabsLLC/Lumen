@@ -32,8 +32,10 @@
 #include "components/query_parser/query_parser.h"
 #include "components/saved_tab_groups/public/saved_tab_group_tab.h"
 #include "components/search_engines/template_url.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/url_formatter/url_formatter.h"
 #include "content/public/common/url_constants.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
 

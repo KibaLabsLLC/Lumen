@@ -6,6 +6,7 @@
 
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/rounded_label.h"
 #include "base/functional/bind.h"
 #include "base/time/time.h"

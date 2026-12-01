@@ -9,7 +9,10 @@
 
 #include "base/memory/ref_counted.h"
 #include "components/speech/audio_buffer.h"
+#include "media/mojo/mojom/audio_data.mojom.h"
+#include "media/mojo/mojom/speech_recognition_error.mojom.h"
 #include "media/mojo/mojom/speech_recognition_recognition_context.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 
 namespace speech {
 

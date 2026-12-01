@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_equirect_layer_init.h"
 #include "third_party/blink/renderer/modules/xr/xr_graphics_binding.h"
 #include "third_party/blink/renderer/modules/xr/xr_shaped_layer.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"

@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_MALL_MALL_PAGE_HANDLER_H_
 #define ASH_WEBUI_MALL_MALL_PAGE_HANDLER_H_
 
+#include "ash/webui/mall/mall_ui.mojom.h"
 #include "base/memory/raw_ref.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"

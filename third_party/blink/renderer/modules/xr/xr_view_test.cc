@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/xr/xr_view.h"
 
+#include "device/vr/public/mojom/vr_service.mojom-blink.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_value.h"

@@ -4,6 +4,7 @@
 
 #include "ui/events/devices/input_device_observer_ios.h"
 
+#include "build/blink_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/events/devices/input_device_event_observer.h"

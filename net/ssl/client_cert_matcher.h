@@ -15,6 +15,7 @@
 #include "net/base/net_export.h"
 #include "net/ssl/client_cert_identity.h"
 #include "net/ssl/ssl_cert_request_info.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace net {
 

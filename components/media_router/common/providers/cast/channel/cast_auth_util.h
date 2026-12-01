@@ -10,6 +10,7 @@
 #include "base/feature_list.h"
 #include "base/time/time.h"
 #include "components/media_router/common/providers/cast/channel/cast_channel_enum.h"
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_certificate {
 enum class CRLPolicy;

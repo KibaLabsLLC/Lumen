@@ -27,6 +27,7 @@
 #include "components/optimization_guide/core/delivery/prediction_model_component_configs.h"
 #include "components/optimization_guide/core/delivery/prediction_model_component_update_listener.h"
 #include "components/optimization_guide/core/optimization_guide_features.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "third_party/zlib/google/zip.h"
 
 namespace component_updater {

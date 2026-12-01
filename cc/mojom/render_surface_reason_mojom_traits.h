@@ -5,6 +5,7 @@
 #ifndef CC_MOJOM_RENDER_SURFACE_REASON_MOJOM_TRAITS_H_
 #define CC_MOJOM_RENDER_SURFACE_REASON_MOJOM_TRAITS_H_
 
+#include "cc/mojom/render_surface_reason.mojom-shared.h"
 #include "cc/trees/effect_node.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

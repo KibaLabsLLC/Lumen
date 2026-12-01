@@ -18,6 +18,7 @@
 #include "build/build_config.h"
 #include "services/passage_embeddings/passage_embedder_executor.h"
 #include "services/passage_embeddings/passage_embeddings_op_resolver.h"
+#include "third_party/sentencepiece/src/src/sentencepiece_model.pb.h"
 #include "third_party/sentencepiece/src/src/sentencepiece_processor.h"
 #include "third_party/tflite_support/src/tensorflow_lite_support/cc/task/core/tflite_engine.h"
 

@@ -4,6 +4,7 @@
 
 #include "components/policy/core/common/cloud/mock_cloud_policy_store.h"
 
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

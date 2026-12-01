@@ -16,6 +16,8 @@
 #include "base/observer_list.h"
 #include "base/task/single_thread_task_runner.h"
 #include "components/web_distiller/core/distilled_content_store.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 
 namespace web_distiller {
 

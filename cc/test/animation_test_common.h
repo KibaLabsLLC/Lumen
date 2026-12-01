@@ -15,6 +15,7 @@
 #include "cc/paint/animation_curve_proxy.h"
 #include "cc/paint/element_id.h"
 #include "cc/paint/filter_operations.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/animation/keyframe/animation_curve.h"
 #include "ui/gfx/geometry/transform_operations.h"
 

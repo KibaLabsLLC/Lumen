@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/commerce/core/proto/merchant_trust.pb.h"
 #include "components/page_info/core/page_info_types.h"
 
 namespace page_info::merchant_trust_validation {

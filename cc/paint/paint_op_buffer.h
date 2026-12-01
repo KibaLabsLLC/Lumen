@@ -20,6 +20,8 @@
 #include "base/memory/aligned_memory.h"
 #include "base/memory/stack_allocated.h"
 #include "cc/paint/paint_export.h"
+#include "third_party/skia/include/core/SkM44.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/display_color_spaces.h"
 
 class SkCanvas;

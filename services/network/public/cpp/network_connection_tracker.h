@@ -20,6 +20,7 @@
 #include "base/thread_annotations.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/base/network_change_notifier.h"
+#include "services/network/public/mojom/network_change_manager.mojom.h"
 
 namespace network {
 

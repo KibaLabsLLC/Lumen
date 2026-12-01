@@ -23,6 +23,7 @@
 #include "components/sync/engine/commit_queue.h"
 #include "components/sync/engine/data_type_activation_response.h"
 #include "components/sync/engine/data_type_processor.h"
+#include "components/sync/protocol/data_type_state.pb.h"
 
 namespace sync_pb {
 class GarbageCollectionDirective;

@@ -12,6 +12,7 @@
 #include "components/page_info/page_info_delegate.h"
 #include "components/page_info/page_info_ui_delegate.h"
 #include "components/security_state/core/security_state.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"

@@ -6,6 +6,7 @@
 #define COMPONENTS_PAINT_PREVIEW_COMMON_FILE_STREAM_H_
 
 #include "base/files/file.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace paint_preview {
 

@@ -11,6 +11,7 @@
 #include <optional>
 
 #include "base/check.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/functional/bind.h"
@@ -33,6 +34,7 @@
 #include "media/audio/audio_device_description.h"
 #include "media/base/video_frame.h"
 #include "media/base/video_util.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "media/gfx/paint_canvas_video_renderer.h"
 #include "services/audio/public/cpp/device_factory.h"
 #include "skia/ext/skia_utils_base.h"

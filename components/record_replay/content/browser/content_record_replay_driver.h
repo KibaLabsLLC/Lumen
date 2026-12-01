@@ -10,6 +10,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/record_replay/core/browser/record_replay_driver.h"
 #include "components/record_replay/core/common/aliases.h"
+#include "components/record_replay/core/common/record_replay.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"

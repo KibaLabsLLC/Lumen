@@ -69,6 +69,7 @@
 #include "components/autofill/core/common/logging/log_buffer.h"
 #include "components/autofill/core/common/logging/log_macros.h"
 #include "components/autofill/core/common/unique_ids.h"
+#include "third_party/icu/source/i18n/unicode/regex.h"
 
 namespace autofill {
 

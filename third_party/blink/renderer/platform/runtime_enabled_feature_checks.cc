@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "base/memory/protected_memory.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

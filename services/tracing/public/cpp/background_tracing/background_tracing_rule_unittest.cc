@@ -20,6 +20,7 @@
 #include "build/build_config.h"
 #include "services/tracing/public/cpp/background_tracing/fake_tracing_manager.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/scenario_config.gen.h"
 
 namespace tracing {
 

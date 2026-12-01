@@ -10,6 +10,7 @@
 #include "base/containers/flat_map.h"
 #include "components/viz/common/view_transition_element_resource_id.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/frame/view_transition_state.mojom-shared.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size_f.h"
 #include "ui/gfx/geometry/transform.h"

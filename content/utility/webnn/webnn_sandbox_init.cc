@@ -15,6 +15,7 @@
 #include "services/webnn/ort/environment.h"
 #include "services/webnn/ort/ort_data_type.h"
 #include "services/webnn/public/cpp/ep_device_info.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom.h"
 #include "services/webnn/webnn_switches.h"  // nogncheck
 #endif
 

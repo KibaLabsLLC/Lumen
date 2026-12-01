@@ -14,6 +14,8 @@
 #include "components/autofill/core/browser/webdata/autofill_table_util.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "components/webdata/common/web_database.h"
 #include "components/webdata/common/web_database_table.h"
 #include "sql/statement.h"

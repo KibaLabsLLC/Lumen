@@ -11,8 +11,10 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"
+#include "remoting/base/buildflags.h"
 #include "remoting/base/internal_headers.h"
 #include "remoting/base/protobuf_http_client.h"
+#include "remoting/proto/empty.pb.h"
 
 namespace google::protobuf {
 class MessageLite;

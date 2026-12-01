@@ -39,6 +39,7 @@
 #include "media/gpu/windows/d3d_picture_buffer.h"
 #include "media/gpu/windows/d3d_status.h"
 #include "media/gpu/windows/d3d_video_frame_mailbox_release_helper.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/hdr_metadata.h"

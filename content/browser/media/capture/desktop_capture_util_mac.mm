@@ -23,6 +23,7 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/web_contents.h"
 #include "media/capture/video/video_capture_device.h"
+#include "third_party/webrtc/modules/desktop_capture/mac/window_list_utils.h"
 
 namespace content {
 

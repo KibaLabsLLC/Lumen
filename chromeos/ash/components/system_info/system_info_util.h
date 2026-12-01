@@ -12,6 +12,8 @@
 #include "chromeos/ash/components/system_info/battery_health.h"
 #include "chromeos/ash/components/system_info/cpu_data.h"
 #include "chromeos/ash/components/system_info/cpu_usage_data.h"
+#include "chromeos/ash/services/cros_healthd/public/mojom/cros_healthd_probe.mojom.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace system_info {
 

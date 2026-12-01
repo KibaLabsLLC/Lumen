@@ -8,6 +8,8 @@
 #include "chromeos/ash/components/dbus/services/service_provider_test_helper.h"
 #include "dbus/message.h"
 #include "dbus/object_path.h"
+#include "gmock/gmock.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 #include "ui/ozone/testhelpers/mock_gesture_properties_service.h"
 
 using ::testing::_;

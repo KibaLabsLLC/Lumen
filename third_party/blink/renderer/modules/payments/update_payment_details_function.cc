@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/payments/update_payment_details_function.h"
 
 #include "third_party/blink/renderer/bindings/core/v8/script_value.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_payment_details_update.h"
 #include "third_party/blink/renderer/modules/payments/payment_request_delegate.h"
 
 namespace blink {

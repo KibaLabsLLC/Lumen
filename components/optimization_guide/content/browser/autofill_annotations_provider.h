@@ -6,6 +6,7 @@
 #define COMPONENTS_OPTIMIZATION_GUIDE_CONTENT_BROWSER_AUTOFILL_ANNOTATIONS_PROVIDER_H_
 
 #include "base/supports_user_data.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 
 namespace content {
 class RenderFrameHost;

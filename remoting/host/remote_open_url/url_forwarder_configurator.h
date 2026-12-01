@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "remoting/proto/url_forwarder_control.pb.h"
 
 namespace remoting {
 

@@ -15,6 +15,7 @@
 #include "components/enterprise/browser/reporting/saas_usage/saas_usage_aggregation_utils.h"
 #include "components/enterprise/browser/reporting/saas_usage/saas_usage_report_factory.h"
 #include "components/enterprise/browser/reporting/saas_usage/saas_usage_report_uploader.h"
+#include "components/enterprise/common/proto/synced/saas_usage_report_event.pb.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"

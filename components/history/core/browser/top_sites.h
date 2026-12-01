@@ -12,6 +12,7 @@
 #include "components/history/core/browser/history_types.h"
 #include "components/history/core/browser/top_sites_observer.h"
 #include "components/keyed_service/core/refcounted_keyed_service.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class GURL;
 

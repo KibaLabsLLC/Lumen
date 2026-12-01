@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "base/uuid.h"
 #include "base/values.h"
+#include "components/wallet/core/browser/proto/api_v1.pb.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 namespace wallet {

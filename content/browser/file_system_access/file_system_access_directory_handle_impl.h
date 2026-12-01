@@ -8,10 +8,12 @@
 #include "base/files/file.h"
 #include "base/memory/weak_ptr.h"
 #include "base/thread_annotations.h"
+#include "components/services/filesystem/public/mojom/types.mojom.h"
 #include "content/browser/file_system_access/file_system_access_handle_base.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "storage/browser/file_system/file_system_url.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_directory_handle.mojom.h"
 
 namespace content {
 

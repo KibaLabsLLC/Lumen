@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/memory/weak_ptr.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 class PredictionModelComponentConfig;

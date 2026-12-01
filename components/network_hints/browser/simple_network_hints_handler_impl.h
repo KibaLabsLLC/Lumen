@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "components/network_hints/common/network_hints.mojom.h"
 #include "content/public/browser/global_routing_id.h"
 
 namespace content {

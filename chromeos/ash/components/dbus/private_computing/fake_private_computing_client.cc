@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/functional/bind.h"
+#include "chromeos/ash/components/dbus/private_computing/private_computing_service.pb.h"
 
 namespace ash {
 

@@ -28,6 +28,8 @@
 #include "media/base/audio_bus.h"
 #include "media/base/audio_codecs.h"
 #include "media/base/channel_layout.h"
+#include "media/mojo/mojom/audio_output_stream.mojom.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "services/audio/public/cpp/output_device.h"
 #include "ui/base/resource/resource_bundle.h"
 

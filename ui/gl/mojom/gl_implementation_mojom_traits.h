@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "ui/gl/gl_implementation.h"
+#include "ui/gl/mojom/gl_implementation.mojom.h"
 
 namespace mojo {
 

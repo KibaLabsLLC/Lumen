@@ -9,8 +9,10 @@
 
 #include "base/check_op.h"
 #include "base/containers/flat_map.h"
+#include "services/viz/public/mojom/compositing/view_transition_element_resource_id.mojom.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/frame/view_transition_state.h"
+#include "third_party/blink/public/mojom/frame/view_transition_state.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/geometry/rect_f.h"
 

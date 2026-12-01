@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "content/browser/web_contents/web_contents_android.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 
 namespace content {
 

@@ -13,6 +13,7 @@
 #include "base/run_loop.h"
 #include "base/task/thread_pool.h"
 #include "components/leveldb_proto/testing/fake_db.h"
+#include "components/session_proto_db/session_proto_db_test_proto.pb.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/test/browser_task_environment.h"

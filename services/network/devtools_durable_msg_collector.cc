@@ -9,6 +9,7 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "services/network/devtools_durable_msg_collector_manager.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace network {
 

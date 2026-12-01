@@ -15,7 +15,10 @@
 #include "components/passage_embeddings/core/passage_embeddings_types.h"
 #include "components/permissions/permission_request_enums.h"
 #include "components/permissions/prediction_service/permissions_ai_encoder_base.h"
+#include "components/permissions/prediction_service/permissions_aiv4_model_metadata.pb.h"
+#include "components/permissions/prediction_service/prediction_service_messages.pb.h"
 #include "components/permissions/request_type.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace permissions {
 

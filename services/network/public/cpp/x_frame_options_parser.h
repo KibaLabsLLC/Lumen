@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_X_FRAME_OPTIONS_PARSER_H_
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/x_frame_options.mojom-forward.h"
 
 namespace net {
 class HttpResponseHeaders;

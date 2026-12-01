@@ -9,6 +9,8 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "chromeos/ash/experiences/camera/camera_notification_util.h"
+#include "chromeos/ui/vector_icons/vector_icons.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/image/image.h"
 #include "ui/message_center/message_center.h"

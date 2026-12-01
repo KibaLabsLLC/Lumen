@@ -17,6 +17,8 @@
 #include "components/global_media_controls/public/media_session_notification_item.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/media_session/public/cpp/media_position.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
+#include "services/media_session/public/mojom/media_controller.mojom.h"
 
 namespace global_media_controls {
 

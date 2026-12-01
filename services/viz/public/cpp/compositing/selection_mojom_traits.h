@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_SELECTION_MOJOM_TRAITS_H_
 
 #include "components/viz/common/quads/selection.h"
+#include "services/viz/public/mojom/compositing/selection.mojom-shared.h"
 #include "ui/gfx/selection_bound.h"
 
 namespace mojo {

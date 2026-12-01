@@ -26,6 +26,8 @@
 #include "remoting/base/session_policies.h"
 #include "remoting/base/source_location.h"
 #include "remoting/host/base/desktop_environment_options.h"
+#include "remoting/host/mojom/peer_session.mojom.h"
+#include "remoting/host/mojom/webrtc_types.mojom.h"
 #include "remoting/protocol/errors.h"
 #include "remoting/protocol/ice_config.h"
 #include "remoting/protocol/ice_config_fetcher.h"

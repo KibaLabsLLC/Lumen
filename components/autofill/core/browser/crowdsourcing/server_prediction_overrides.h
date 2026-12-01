@@ -12,6 +12,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/types/expected.h"
+#include "components/autofill/core/browser/proto/api_v1.pb.h"
 #include "components/autofill/core/common/signatures.h"
 
 namespace autofill {

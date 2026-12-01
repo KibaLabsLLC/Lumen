@@ -5,6 +5,7 @@
 #include "components/safe_browsing/content/browser/notification_content_detection/notifications_global_cache_list.h"
 
 #include "base/test/metrics/histogram_tester.h"
+#include "build/branding_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

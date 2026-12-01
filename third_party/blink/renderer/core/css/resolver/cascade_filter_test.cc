@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "third_party/blink/renderer/core/css/properties/longhands.h"
 
 namespace blink {
 

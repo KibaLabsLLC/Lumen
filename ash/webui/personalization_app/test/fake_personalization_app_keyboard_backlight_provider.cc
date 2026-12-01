@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "ash/webui/personalization_app/test/fake_personalization_app_keyboard_backlight_provider.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
 
 namespace ash::personalization_app {
 

@@ -7,6 +7,8 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/blocked_content/popup_navigation_delegate.h"
+#include "third_party/blink/public/mojom/window_features/window_features.mojom.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/gurl.h"
 
 namespace blocked_content {

@@ -16,6 +16,7 @@
 #include "remoting/base/http_status.h"
 #include "remoting/base/internal_headers.h"
 #include "remoting/host/heartbeat_service_client.h"
+#include "remoting/proto/empty.pb.h"
 
 namespace network {
 class SharedURLLoaderFactory;

@@ -15,6 +15,7 @@
 #include "base/time/default_clock.h"
 #include "base/time/time.h"
 #include "components/feed/core/common/pref_names.h"
+#include "components/feed/core/proto/v2/user_actions_store.pb.h"
 #include "components/feed/core/v2/config.h"
 #include "components/feed/core/v2/prefs.h"
 #include "components/feed/core/v2/public/common_enums.h"

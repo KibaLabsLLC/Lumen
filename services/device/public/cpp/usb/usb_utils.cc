@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "services/device/public/mojom/usb_enumeration_options.mojom.h"
 
 namespace device {
 

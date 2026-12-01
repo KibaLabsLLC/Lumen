@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/unguessable_token.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace extensions {
 

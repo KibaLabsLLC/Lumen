@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/memory/weak_ptr.h"
+#include "components/paint_preview/common/mojom/paint_preview_recorder.mojom.h"
 #include "components/paint_preview/common/paint_preview_tracker.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"

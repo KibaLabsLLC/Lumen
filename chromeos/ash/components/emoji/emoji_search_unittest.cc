@@ -5,6 +5,8 @@
 #include "chromeos/ash/components/emoji/emoji_search.h"
 
 #include "base/containers/span.h"
+#include "build/branding_buildflags.h"
+#include "chromeos/ash/components/emoji/grit/emoji.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/resource/mock_resource_bundle_delegate.h"

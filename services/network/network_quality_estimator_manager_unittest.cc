@@ -16,6 +16,7 @@
 #include "net/log/net_log.h"
 #include "net/nqe/effective_connection_type.h"
 #include "net/nqe/network_quality_estimator.h"
+#include "services/network/public/mojom/network_quality_estimator_manager.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

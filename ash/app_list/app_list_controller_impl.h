@@ -13,6 +13,7 @@
 
 #include "ash/app_list/app_list_metrics.h"
 #include "ash/app_list/app_list_view_delegate.h"
+#include "ash/app_list/app_waiter.h"
 #include "ash/app_list/home_launcher_animation_info.h"
 #include "ash/app_list/model/search/search_model.h"
 #include "ash/app_list/quick_app_access_model.h"
@@ -42,6 +43,7 @@
 #include "base/time/time.h"
 #include "components/prefs/pref_member.h"
 #include "ui/aura/window_observer.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 #include "ui/compositor/compositor_metrics_tracker.h"
 #include "ui/display/display_observer.h"
 #include "ui/display/manager/display_manager_observer.h"

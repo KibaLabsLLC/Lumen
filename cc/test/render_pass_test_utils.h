@@ -14,6 +14,7 @@
 #include "components/viz/common/quads/aggregated_render_pass.h"
 #include "components/viz/common/quads/compositor_render_pass.h"
 #include "components/viz/common/quads/solid_color_draw_quad.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 class Rect;

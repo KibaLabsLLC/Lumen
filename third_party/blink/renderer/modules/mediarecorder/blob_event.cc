@@ -6,6 +6,7 @@
 
 #include <cmath>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_blob_event_init.h"
 
 namespace blink {
 

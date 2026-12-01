@@ -9,6 +9,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/notreached.h"
 #include "services/accessibility/android/accessibility_info_data_wrapper.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom-shared.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace ax::android {
 

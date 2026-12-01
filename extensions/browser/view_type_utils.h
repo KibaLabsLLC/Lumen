@@ -5,6 +5,7 @@
 #ifndef EXTENSIONS_BROWSER_VIEW_TYPE_UTILS_H_
 #define EXTENSIONS_BROWSER_VIEW_TYPE_UTILS_H_
 
+#include "extensions/common/mojom/view_type.mojom.h"
 
 namespace content {
 class RenderFrameHost;

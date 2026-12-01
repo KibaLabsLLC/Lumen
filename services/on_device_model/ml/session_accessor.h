@@ -17,6 +17,7 @@
 #include "mojo/public/cpp/bindings/message.h"
 #include "services/on_device_model/ml/chrome_ml.h"
 #include "services/on_device_model/ml/constraint_factory.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 namespace ml {
 

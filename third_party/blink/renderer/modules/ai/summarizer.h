@@ -6,7 +6,10 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_AI_SUMMARIZER_H_
 
 #include "base/task/sequenced_task_runner.h"
+#include "third_party/blink/public/mojom/ai/ai_summarizer.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_summarizer_create_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_summarizer_summarize_options.h"
 #include "third_party/blink/renderer/modules/ai/ai_writing_assistance_base.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
 

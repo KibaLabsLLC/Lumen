@@ -17,6 +17,7 @@
 #include "media/parsers/h264_parser.h"
 #include "media/parsers/vp8_parser.h"
 #include "media/parsers/vp9_parser.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace media {

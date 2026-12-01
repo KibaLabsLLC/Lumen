@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "services/webnn/public/cpp/ml_number.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom-shared.h"
 
 namespace mojo {
 

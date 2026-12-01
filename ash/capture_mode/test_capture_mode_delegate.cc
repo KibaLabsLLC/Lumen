@@ -15,9 +15,11 @@
 #include "ash/system/video_conference/video_conference_common.h"
 #include "base/functional/callback.h"
 #include "base/threading/thread_restrictions.h"
+#include "chromeos/ash/services/recording/public/mojom/recording_service.mojom.h"
 #include "chromeos/ash/services/recording/recording_service_test_api.h"
 #include "services/network/test/test_shared_url_loader_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace ash {
 

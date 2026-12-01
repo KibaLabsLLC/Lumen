@@ -46,6 +46,7 @@
 #include "media/fuchsia/common/vmo_buffer.h"
 #include "media/fuchsia/video/video_frame_writer_queue.h"
 #include "media/video/video_encode_accelerator.h"
+#include "third_party/libyuv/include/libyuv/convert.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace media {

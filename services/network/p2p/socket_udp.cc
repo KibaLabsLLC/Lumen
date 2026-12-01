@@ -22,9 +22,12 @@
 #include "net/log/net_log_source.h"
 #include "services/network/p2p/socket_throttler.h"
 #include "services/network/public/cpp/p2p_socket_type.h"
+#include "services/network/public/mojom/p2p.mojom.h"
 #include "services/network/throttling/throttling_controller.h"
 #include "services/network/throttling/throttling_network_interceptor.h"
 #include "services/network/throttling/throttling_p2p_network_interceptor.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace {
 

@@ -29,6 +29,7 @@
 #include <string_view>
 #include <tuple>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/files/scoped_file.h"

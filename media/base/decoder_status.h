@@ -11,6 +11,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/base/media_export.h"
 #include "media/base/status.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

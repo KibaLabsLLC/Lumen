@@ -7,6 +7,7 @@
 
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/demo_mode_app_ui/demo_mode_app_delegate.h"
+#include "ash/webui/demo_mode_app_ui/mojom/demo_mode_app_untrusted_ui.mojom.h"
 #include "base/files/file_path.h"
 #include "content/public/browser/web_ui_data_source.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

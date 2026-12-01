@@ -9,7 +9,9 @@
 #include "base/functional/callback.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/observed_service_remote.h"
+#include "media/mojo/mojom/audio_stream_factory.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
 
 namespace media {
 class AudioSystem;

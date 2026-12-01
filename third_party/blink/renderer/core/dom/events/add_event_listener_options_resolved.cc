@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/dom/events/add_event_listener_options_resolved.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_add_event_listener_options.h"
 
 namespace blink {
 

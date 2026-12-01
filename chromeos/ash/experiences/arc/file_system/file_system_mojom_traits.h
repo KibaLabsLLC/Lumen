@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "chromeos/ash/experiences/arc/mojom/file_system.mojom-shared.h"
 #include "storage/browser/file_system/watcher_manager.h"
 
 namespace mojo {

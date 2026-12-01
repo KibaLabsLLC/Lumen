@@ -18,6 +18,8 @@
 #include "components/metrics/structured/lib/histogram_util.h"
 #include "components/metrics/structured/lib/key_data.h"
 #include "components/metrics/structured/lib/key_util.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/prefs/testing_pref_service.h"

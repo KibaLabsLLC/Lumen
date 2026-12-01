@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/types/id_type.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 
 namespace autofill {
 

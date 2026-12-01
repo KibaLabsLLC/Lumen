@@ -16,6 +16,7 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/values.h"
+#include "components/guest_view/buildflags/buildflags.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/web_contents.h"
@@ -25,7 +26,9 @@
 #include "extensions/browser/extension_system.h"
 #include "extensions/browser/rules_registry_ids.h"
 #include "extensions/common/api/declarative/declarative_constants.h"
+#include "extensions/common/api/events.h"
 #include "extensions/common/extension_api.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/common/permissions/permissions_data.h"
 
 #if BUILDFLAG(ENABLE_GUEST_VIEW)

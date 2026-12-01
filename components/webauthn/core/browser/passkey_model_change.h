@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_WEBAUTHN_CORE_BROWSER_PASSKEY_MODEL_CHANGE_H_
 #define COMPONENTS_WEBAUTHN_CORE_BROWSER_PASSKEY_MODEL_CHANGE_H_
 
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 
 namespace webauthn {
 

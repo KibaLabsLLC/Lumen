@@ -9,6 +9,7 @@
 #include "base/types/optional_ref.h"
 #include "base/types/optional_util.h"
 #include "third_party/blink/renderer/core/css/css_property_name.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 

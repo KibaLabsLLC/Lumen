@@ -15,8 +15,10 @@
 #include "base/test/bind.h"
 #include "base/test/task_environment.h"
 #include "components/metrics/structured/lib/event_buffer.h"
+#include "components/metrics/structured/proto/event_storage.pb.h"
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/structured_data.pb.h"
 
 namespace metrics::structured {
 namespace {

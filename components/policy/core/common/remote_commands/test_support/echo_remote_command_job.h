@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "components/policy/core/common/remote_commands/remote_command_job.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

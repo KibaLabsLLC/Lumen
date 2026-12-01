@@ -33,6 +33,7 @@
 #include "components/permissions/features.h"
 #include "content/public/browser/browser_thread.h"
 #include "extensions/browser/api/content_settings/content_settings_helpers.h"
+#include "extensions/common/api/types.h"
 #include "extensions/common/extension_id.h"
 #include "url/gurl.h"
 

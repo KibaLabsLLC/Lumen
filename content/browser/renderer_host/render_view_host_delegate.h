@@ -10,6 +10,7 @@
 #include "base/process/kill.h"
 #include "net/base/load_states.h"
 #include "third_party/blink/public/common/page/color_provider_color_maps.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 namespace web_pref {

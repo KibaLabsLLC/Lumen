@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/device/compute_pressure/probes_manager.h"
 #include "services/device/compute_pressure/virtual_probes_manager.h"
+#include "services/device/public/mojom/pressure_manager.mojom.h"
 
 namespace device {
 

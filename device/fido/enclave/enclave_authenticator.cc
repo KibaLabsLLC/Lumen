@@ -17,6 +17,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "components/cbor/values.h"
 #include "components/device_event_log/device_event_log.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "crypto/random.h"
 #include "device/fido/authenticator_get_assertion_response.h"
 #include "device/fido/authenticator_make_credential_response.h"

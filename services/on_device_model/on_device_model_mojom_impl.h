@@ -17,6 +17,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/on_device_model/backend_model.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 namespace on_device_model {
 

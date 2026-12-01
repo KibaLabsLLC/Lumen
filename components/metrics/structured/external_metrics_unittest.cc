@@ -16,6 +16,7 @@
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "components/metrics/structured/histogram_util.h"
+#include "components/metrics/structured/proto/event_storage.pb.h"
 #include "components/metrics/structured/structured_metrics_features.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

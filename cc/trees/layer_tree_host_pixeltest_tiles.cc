@@ -14,6 +14,7 @@
 #include "cc/test/pixel_comparator.h"
 #include "cc/test/test_layer_tree_frame_sink.h"
 #include "components/viz/common/frame_sinks/copy_output_request.h"
+#include "components/viz/test/buildflags.h"
 #include "gpu/command_buffer/client/raster_interface.h"
 
 #if !BUILDFLAG(IS_ANDROID)

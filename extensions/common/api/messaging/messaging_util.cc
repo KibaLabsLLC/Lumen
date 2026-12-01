@@ -7,6 +7,7 @@
 #include "base/feature_list.h"
 #include "extensions/common/extension_features.h"
 #include "extensions/common/manifest_handlers/message_serialization_info.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace extensions::messaging_util {
 

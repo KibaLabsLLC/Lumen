@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "printing/backend/mojom/print_backend.mojom-forward.h"
 #include "printing/backend/print_backend.h"
 #include "ui/gfx/geometry/size.h"
 

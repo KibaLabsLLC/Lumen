@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "content/browser/background_fetch/background_fetch.pb.h"
 #include "content/common/background_fetch/background_fetch_types.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/background_fetch_delegate.h"

@@ -39,6 +39,7 @@
 #include "net/dns/dns_names_util.h"
 #include "net/extras/preload_data/decoder.h"
 #include "net/http/http_security_headers.h"
+#include "net/net_buildflags.h"
 #include "net/ssl/ssl_info.h"
 
 #if BUILDFLAG(CRONET_BUILD)
@@ -52,6 +53,7 @@ namespace net {
 namespace {
 
 #if BUILDFLAG(INCLUDE_TRANSPORT_SECURITY_STATE_PRELOAD_LIST)
+#include "net/http/transport_security_state_static.h"  // nogncheck
 // Points to the active transport security state source.
 const TransportSecurityStateSource* const kDefaultHSTSSource = &kHSTSSource;
 #else

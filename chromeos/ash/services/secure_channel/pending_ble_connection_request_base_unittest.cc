@@ -13,6 +13,7 @@
 #include "chromeos/ash/services/secure_channel/fake_connection_delegate.h"
 #include "chromeos/ash/services/secure_channel/fake_pending_connection_request_delegate.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/shared/connection_priority.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 #include "device/bluetooth/test/mock_bluetooth_adapter.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

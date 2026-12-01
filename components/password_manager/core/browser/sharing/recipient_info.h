@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace password_manager {
 

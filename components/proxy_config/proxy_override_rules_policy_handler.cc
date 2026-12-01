@@ -12,9 +12,11 @@
 #include "components/policy/core/browser/configuration_policy_handler.h"
 #include "components/policy/core/browser/policy_error_map.h"
 #include "components/policy/core/common/schema.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_value_map.h"
 #include "components/proxy_config/proxy_config_pref_names.h"
 #include "components/proxy_config/proxy_prefs_utils.h"
+#include "components/strings/grit/components_strings.h"
 #include "net/base/scheme_host_port_matcher_rule.h"
 
 namespace proxy_config {

@@ -16,6 +16,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/types/expected.h"
 #include "services/on_device_model/decision/laya_query_adapter.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom-forward.h"
 
 namespace on_device_model {
 

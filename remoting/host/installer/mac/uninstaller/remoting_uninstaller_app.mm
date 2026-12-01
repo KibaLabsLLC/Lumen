@@ -7,6 +7,7 @@
 #import <Cocoa/Cocoa.h>
 
 #include "base/compiler_specific.h"
+#include "remoting/base/string_resources.h"
 #include "remoting/host/installer/mac/uninstaller/remoting_uninstaller.h"
 #include "ui/base/l10n/l10n_util_mac.h"
 

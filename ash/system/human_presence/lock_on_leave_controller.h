@@ -9,6 +9,7 @@
 #include "ash/system/human_presence/human_presence_orientation_controller.h"
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
+#include "chromeos/ash/components/dbus/hps/hps_service.pb.h"
 #include "chromeos/ash/components/dbus/human_presence/human_presence_dbus_client.h"
 
 namespace ash {

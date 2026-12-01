@@ -6,6 +6,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "content/browser/media/captured_surface_control_permission_manager.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 
 namespace content {
 

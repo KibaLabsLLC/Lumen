@@ -7,6 +7,7 @@
 
 #include <ostream>
 
+#include "components/autofill/core/browser/proto/password_requirements.pb.h"
 
 namespace autofill {
 

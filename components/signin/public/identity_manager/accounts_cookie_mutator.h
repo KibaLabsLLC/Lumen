@@ -11,6 +11,7 @@
 #include "base/check_is_test.h"
 #include "base/functional/callback_forward.h"
 #include "build/build_config.h"
+#include "components/signin/public/base/signin_buildflags.h"
 #include "google_apis/gaia/gaia_auth_fetcher.h"
 
 class GoogleServiceAuthError;

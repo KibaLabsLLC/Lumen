@@ -7,6 +7,7 @@
 #include <ostream>
 
 #include "base/check_op.h"
+#include "third_party/libvpx/source/libvpx/vpx/vpx_codec.h"
 
 namespace remoting {
 

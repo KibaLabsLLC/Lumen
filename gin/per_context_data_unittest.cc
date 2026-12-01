@@ -10,6 +10,9 @@
 #include "gin/public/isolate_holder.h"
 #include "gin/public/wrappable_pointer_tags.h"
 #include "gin/test/v8_test.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-template.h"
 
 namespace gin {
 

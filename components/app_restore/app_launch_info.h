@@ -13,6 +13,7 @@
 #include "components/app_restore/window_info.h"
 #include "components/services/app_service/public/cpp/app_launch_util.h"
 #include "components/services/app_service/public/cpp/intent.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 namespace app_restore {
 

@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "ash/webui/diagnostics_ui/mojom/input_data_provider.mojom.h"
 #include "base/memory/weak_ptr.h"
 #include "base/system/sys_info.h"
 #include "ui/events/ash/event_rewriter_ash.h"

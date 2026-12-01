@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "third_party/re2/src/re2/re2.h"
 #include "tools/binary_size/libsupersize/viewer/caspian/model.h"
 
 namespace {

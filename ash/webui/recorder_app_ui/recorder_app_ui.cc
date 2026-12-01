@@ -16,6 +16,8 @@
 #include "ash/webui/recorder_app_ui/model_constants.h"
 #include "ash/webui/recorder_app_ui/recorder_app_ui_delegate.h"
 #include "ash/webui/recorder_app_ui/resources.h"
+#include "ash/webui/recorder_app_ui/resources/grit/recorder_app_resources.h"
+#include "ash/webui/recorder_app_ui/resources/grit/recorder_app_resources_map.h"
 #include "ash/webui/recorder_app_ui/url_constants.h"
 #include "base/check_deref.h"
 #include "base/check_is_test.h"
@@ -40,7 +42,9 @@
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/url_constants.h"
 #include "google_apis/google_api_keys.h"
+#include "services/on_device_model/public/cpp/buildflags.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 #include "ui/message_center/message_center.h"
 #include "ui/webui/webui_allowlist.h"
 

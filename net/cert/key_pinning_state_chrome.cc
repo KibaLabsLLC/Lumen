@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr_exclusion.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/strings/string_util.h"
+#include "build/branding_buildflags.h"
 #include "net/base/features.h"
 #include "net/cert/key_pinning_state_chrome_data.h"
 #include "net/http/transport_security_state_pins_source.h"

@@ -16,6 +16,9 @@
 #include "chromeos/ash/services/network_config/in_process_instance.h"
 #include "chromeos/ash/services/network_health/network_health_constants.h"
 #include "chromeos/services/network_config/public/cpp/cros_network_config_util.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
+#include "chromeos/services/network_health/public/mojom/network_health_types.mojom.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace ash::network_health {
 

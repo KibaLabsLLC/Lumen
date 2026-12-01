@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/credentialmanagement/credential_metrics.h"
 
 #include "base/time/time.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/document_timing.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"

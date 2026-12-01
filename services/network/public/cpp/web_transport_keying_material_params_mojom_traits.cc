@@ -4,6 +4,7 @@
 
 #include "services/network/public/cpp/web_transport_keying_material_params_mojom_traits.h"
 
+#include "services/network/public/mojom/web_transport.mojom.h"
 
 namespace mojo {
 

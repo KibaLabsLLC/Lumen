@@ -15,6 +15,7 @@
 #include "device/vr/android/mailbox_to_surface_bridge.h"
 #include "device/vr/android/xr_activity_state_handler.h"
 #include "device/vr/android/xr_java_coordinator.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom-forward.h"
 #include "device/vr/vr_device_base.h"
 
 namespace device {

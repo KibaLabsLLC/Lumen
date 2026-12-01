@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "base/values.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace net {

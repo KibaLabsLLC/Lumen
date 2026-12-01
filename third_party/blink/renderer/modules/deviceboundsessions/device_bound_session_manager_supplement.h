@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_DEVICEBOUNDSESSIONS_DEVICE_BOUND_SESSION_MANAGER_SUPPLEMENT_H_
 
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/network/public/mojom/restricted_device_bound_sessions.mojom-blink.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_hash_map.h"

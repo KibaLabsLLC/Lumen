@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/files/file_path.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 
 namespace screen_ai {
 

@@ -36,6 +36,8 @@
 #include "chromeos/ash/components/dbus/audio/floss_media_client.h"
 #include "chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.h"
 #include "device/bluetooth/floss/floss_features.h"
+#include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 namespace {

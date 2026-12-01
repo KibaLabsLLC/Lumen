@@ -14,6 +14,9 @@
 #include "gpu/config/gpu_info.h"
 #include "gpu/config/gpu_preferences.h"
 #include "media/base/android_overlay_mojo_factory.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/media_service.mojom.h"
+#include "services/service_manager/public/mojom/service.mojom.h"
 
 namespace media {
 class MediaGpuChannelManager;

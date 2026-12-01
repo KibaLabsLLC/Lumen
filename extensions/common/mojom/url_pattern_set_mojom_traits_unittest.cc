@@ -4,6 +4,7 @@
 
 #include "extensions/common/mojom/url_pattern_set_mojom_traits.h"
 
+#include "extensions/common/mojom/url_pattern_set.mojom.h"
 #include "extensions/common/url_pattern.h"
 #include "extensions/common/url_pattern_set.h"
 #include "mojo/public/cpp/test_support/test_utils.h"

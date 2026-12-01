@@ -9,6 +9,8 @@
 #include <string>
 
 #include "base/trace_event/memory_usage_estimator.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/sync_entity.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 
 namespace syncer {

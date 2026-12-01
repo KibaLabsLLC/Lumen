@@ -10,6 +10,7 @@
 #include "base/feature_list.h"
 #include "components/viz/common/features.h"
 #include "ui/base/l10n/l10n_util_win.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/base/ui_base_switches.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"

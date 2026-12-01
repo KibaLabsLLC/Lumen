@@ -12,6 +12,8 @@
 #include "base/threading/thread_checker.h"
 #include "remoting/protocol/desktop_capturer.h"
 #include "remoting/protocol/webrtc_frame_scheduler_constant_rate.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/shared_memory.h"
 
 namespace remoting {
 

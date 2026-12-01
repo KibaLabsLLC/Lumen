@@ -13,6 +13,7 @@
 #include "extensions/common/core_extensions_api_provider.h"
 #include "extensions/common/extension_urls.h"
 #include "extensions/common/url_pattern_set.h"
+#include "extensions/grit/extensions_resources.h"
 #include "extensions/test/test_permission_message_provider.h"
 
 namespace extensions {

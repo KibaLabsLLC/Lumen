@@ -8,6 +8,7 @@
 
 #include "base/check_op.h"
 #include "base/uuid.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
 
 namespace device {
 namespace testing {

@@ -6,6 +6,7 @@
 
 #include "base/metrics/field_trial_params.h"
 #include "base/values.h"
+#include "ui/webui/resources/js/browser_command/browser_command.mojom.h"
 
 namespace whats_new {
 namespace {

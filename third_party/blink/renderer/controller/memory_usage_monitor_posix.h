@@ -14,6 +14,7 @@
 #include "third_party/blink/renderer/controller/memory_usage_monitor.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "third_party/blink/public/mojom/memory_usage_monitor_linux.mojom-blink.h"
 #endif
 
 namespace blink {

@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/nearby/common/connections_manager/nearby_connection.h"
 #include "base/sequence_checker.h"
+#include "chromeos/ash/services/nearby/public/mojom/nearby_connections_types.mojom.h"
 
 class NearbyConnectionsManager;
 

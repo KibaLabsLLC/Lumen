@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PRIVATE_AI_PROTO_UTILS_CLIENT_METADATA_UTILS_H_
 #define COMPONENTS_PRIVATE_AI_PROTO_UTILS_CLIENT_METADATA_UTILS_H_
 
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/version_info/channel.h"
 
 namespace private_ai {

@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkRRect.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/geometry/skia_conversions.h"

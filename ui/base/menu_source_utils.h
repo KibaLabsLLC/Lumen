@@ -6,7 +6,9 @@
 #define UI_BASE_MENU_SOURCE_UTILS_H_
 
 #include "base/component_export.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace ui {
 

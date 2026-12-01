@@ -18,6 +18,7 @@
 #include "build/buildflag.h"
 #include "media/base/bitrate.h"
 #include "media/base/media_switches.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/gpu_video_encode_accelerator_helpers.h"
 #include "media/gpu/macros.h"
 #include "media/gpu/test/raw_video.h"

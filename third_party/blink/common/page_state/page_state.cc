@@ -14,7 +14,9 @@
 #include "base/files/file_path.h"
 #include "base/strings/utf_string_conversions.h"
 #include "services/network/public/cpp/resource_request_body.h"
+#include "services/network/public/mojom/referrer_policy.mojom.h"
 #include "third_party/blink/public/common/page_state/page_state_serialization.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value.h"
 
 namespace blink {
 namespace {

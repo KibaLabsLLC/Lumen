@@ -4,6 +4,7 @@
 
 #include "content/browser/devtools/protocol/webauthn_handler.h"
 
+#include "content/browser/devtools/protocol/web_authn.h"
 #include "content/browser/webauth/authenticator_environment.h"
 #include "content/browser/webauth/virtual_authenticator.h"
 #include "content/browser/webauth/virtual_authenticator_manager_impl.h"

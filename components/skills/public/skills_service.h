@@ -18,7 +18,9 @@
 #include "base/time/time.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/skills/internal/skills_downloader.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skills_types.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 
 namespace syncer {
 class DataTypeControllerDelegate;

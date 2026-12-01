@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/cookies/cookie_util.h"
+#include "services/network/public/mojom/parsed_request_cookie.mojom-shared.h"
 
 namespace mojo {
 

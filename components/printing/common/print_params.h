@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PRINTING_COMMON_PRINT_PARAMS_H_
 #define COMPONENTS_PRINTING_COMMON_PRINT_PARAMS_H_
 
+#include "components/printing/common/print.mojom-forward.h"
 
 namespace printing {
 

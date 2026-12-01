@@ -35,6 +35,7 @@
 
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_string.h"
+#include "v8/include/v8-isolate.h"
 
 namespace mojo {
 class BinderMap;

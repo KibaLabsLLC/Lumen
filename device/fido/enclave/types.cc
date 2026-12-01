@@ -4,6 +4,7 @@
 
 #include "device/fido/enclave/types.h"
 
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 
 namespace device::enclave {
 

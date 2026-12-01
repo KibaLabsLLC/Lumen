@@ -10,6 +10,7 @@
 #include <tuple>
 #include <utility>
 
+#include "absl/container/flat_hash_map.h"
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
 #include "base/containers/buffer_iterator.h"
@@ -29,6 +30,12 @@
 #include "components/tracing/common/system_log_event_utils_win.h"
 #include "crypto/hmac.h"
 #include "services/tracing/public/cpp/perfetto/interning_index.h"
+#include "third_party/perfetto/protos/perfetto/trace/etw/etw.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/etw/etw_event.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/etw/etw_event_bundle.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/profiling/profile_common.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace tracing {
 

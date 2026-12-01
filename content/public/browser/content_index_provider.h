@@ -10,6 +10,7 @@
 
 #include "base/time/time.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/content_index/content_index.mojom.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"
 

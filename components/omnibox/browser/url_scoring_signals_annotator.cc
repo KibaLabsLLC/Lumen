@@ -21,6 +21,7 @@
 #include "components/omnibox/browser/scored_history_match.h"
 #include "components/omnibox/browser/url_index_private_data.h"
 #include "components/omnibox/common/string_cleaning.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 #include "url/gurl.h"
 
 void UrlScoringSignalsAnnotator::AnnotateResult(const AutocompleteInput& input,

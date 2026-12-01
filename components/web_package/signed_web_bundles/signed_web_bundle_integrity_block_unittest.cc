@@ -10,6 +10,7 @@
 #include "base/containers/span.h"
 #include "base/containers/to_vector.h"
 #include "base/test/gmock_expected_support.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "components/web_package/signed_web_bundles/ed25519_public_key.h"
 #include "components/web_package/signed_web_bundles/ed25519_signature.h"
 #include "components/web_package/signed_web_bundles/integrity_block_attributes.h"

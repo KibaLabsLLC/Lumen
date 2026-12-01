@@ -8,6 +8,7 @@
 
 #include "components/autofill/core/browser/field_types.h"
 #include "components/send_tab_to_self/page_context.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

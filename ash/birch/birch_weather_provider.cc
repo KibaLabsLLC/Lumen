@@ -17,6 +17,7 @@
 #include "ash/public/cpp/session/session_types.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/functional/bind.h"

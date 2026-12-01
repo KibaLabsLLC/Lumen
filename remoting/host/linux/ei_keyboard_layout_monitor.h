@@ -8,6 +8,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "remoting/host/keyboard_layout_monitor.h"
+#include "remoting/proto/control.pb.h"
 
 namespace remoting {
 

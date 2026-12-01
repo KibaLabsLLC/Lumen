@@ -8,6 +8,8 @@
 #include "components/viz/common/resources/shared_image_format_utils.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/blink/public/common/messaging/accelerated_image_info.h"
+#include "third_party/blink/public/mojom/messaging/static_bitmap_image.mojom.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace mojo {

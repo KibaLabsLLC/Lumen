@@ -5,6 +5,7 @@
 #include "services/screen_ai/public/cpp/metrics.h"
 
 #include "base/metrics/metrics_hashes.h"
+#include "services/screen_ai/proto/chrome_screen_ai.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace screen_ai {

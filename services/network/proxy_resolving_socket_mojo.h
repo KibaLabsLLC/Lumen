@@ -14,6 +14,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/proxy_resolving_client_socket.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom.h"
 #include "services/network/socket_data_pump.h"
 #include "services/network/tls_socket_factory.h"
 

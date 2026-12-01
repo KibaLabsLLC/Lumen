@@ -5,7 +5,11 @@
 #include "components/paint_preview/player/android/convert_to_java_bitmap.h"
 
 #include "base/test/bind.h"
+#include "components/services/paint_preview_compositor/public/mojom/paint_preview_compositor.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace paint_preview {
 

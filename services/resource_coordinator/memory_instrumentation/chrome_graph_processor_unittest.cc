@@ -8,6 +8,7 @@
 
 #include "base/memory/shared_memory_tracker.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h"
 
 namespace memory_instrumentation {
 

@@ -24,10 +24,12 @@
 #include "components/search_engines/template_url_service.h"
 #include "components/touch_to_search/core/browser/contextual_search_context.h"
 #include "components/touch_to_search/core/browser/resolved_search_term.h"
+#include "components/touch_to_search/core/proto/client_discourse_context.pb.h"
 #include "components/variations/scoped_variations_ids_provider.h"
 #include "components/variations/variations_ids_provider.h"
 #include "net/url_request/redirect_info.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

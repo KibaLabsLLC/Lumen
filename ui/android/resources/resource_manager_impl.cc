@@ -24,6 +24,9 @@
 #include "components/viz/common/features.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkColorFilter.h"
 #include "ui/android/window_android.h"
 #include "ui/gfx/android/java_bitmap.h"
 

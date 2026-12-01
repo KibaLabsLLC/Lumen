@@ -17,6 +17,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/file_system_access_permission_context.h"
 #include "content/public/browser/web_contents_based_canceller.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_manager.mojom.h"
 #include "ui/shell_dialogs/select_file_dialog.h"
 
 namespace content {

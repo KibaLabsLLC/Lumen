@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "components/sync/protocol/shared_tab_group_data_specifics_full_proto.pb.h"
+#include "components/sync/protocol/sync_collaboration_attribution_full_proto.pb.h"
+#include "google/protobuf/descriptor.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using sync_pb::SharedTab;

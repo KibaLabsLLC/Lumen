@@ -7,6 +7,9 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/uuid.h"
+#include "content/common/frame.mojom.h"
+#include "content/common/navigation_client.mojom.h"
+#include "content/public/common/alternative_error_page_override_info.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"

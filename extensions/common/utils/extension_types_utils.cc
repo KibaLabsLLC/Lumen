@@ -5,6 +5,7 @@
 #include "extensions/common/utils/extension_types_utils.h"
 
 #include "base/notreached.h"
+#include "extensions/common/mojom/execution_world.mojom-shared.h"
 
 namespace extensions {
 

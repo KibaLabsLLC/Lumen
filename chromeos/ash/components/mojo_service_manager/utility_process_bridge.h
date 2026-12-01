@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_MOJO_SERVICE_MANAGER_UTILITY_PROCESS_BRIDGE_H_
 #define CHROMEOS_ASH_COMPONENTS_MOJO_SERVICE_MANAGER_UTILITY_PROCESS_BRIDGE_H_
 
+#include "chromeos/ash/components/mojo_service_manager/mojom/mojo_service_manager.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash::mojo_service_manager {

@@ -11,6 +11,10 @@
 #include <memory>
 #include <optional>
 
+#include "remoting/proto/control.pb.h"
+#include "remoting/proto/coordinates.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

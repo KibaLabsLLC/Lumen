@@ -9,6 +9,7 @@
 #include "ash/public/cpp/style/dark_light_mode_controller.h"
 #include "ash/test/ash_test_base.h"
 #include "ui/aura/window.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_provider.h"
 #include "ui/compositor/layer.h"

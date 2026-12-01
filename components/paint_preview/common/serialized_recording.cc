@@ -17,6 +17,7 @@
 #include "components/paint_preview/common/serial_utils.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace paint_preview {
 

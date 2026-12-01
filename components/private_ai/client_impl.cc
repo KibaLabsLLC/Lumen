@@ -15,6 +15,7 @@
 #include "components/private_ai/common/private_ai_logger.h"
 #include "components/private_ai/connection.h"
 #include "components/private_ai/connection_manager.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/proto_utils/generate_content_response_utils.h"
 
 namespace private_ai {

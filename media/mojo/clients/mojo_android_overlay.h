@@ -7,6 +7,7 @@
 
 #include "base/unguessable_token.h"
 #include "media/base/android/android_overlay.h"
+#include "media/mojo/mojom/android_overlay.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"

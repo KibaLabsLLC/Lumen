@@ -10,6 +10,7 @@
 
 #include "base/time/time.h"
 #include "components/metrics/structured/key_data_prefs_delegate.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
 
 namespace metrics::structured {
 

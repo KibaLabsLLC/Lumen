@@ -12,6 +12,7 @@
 #include "base/functional/bind.h"
 #include "base/task/task_runner.h"
 #include "base/trace_event/trace_event.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

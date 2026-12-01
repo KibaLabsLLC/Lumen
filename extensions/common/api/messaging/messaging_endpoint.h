@@ -10,6 +10,7 @@
 
 #include "base/debug/crash_logging.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace extensions {
 

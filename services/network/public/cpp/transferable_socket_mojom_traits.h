@@ -10,6 +10,7 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/network/public/cpp/transferable_socket.h"
+#include "services/network/public/mojom/transferable_socket.mojom-shared.h"
 
 namespace mojo {
 

@@ -16,6 +16,7 @@
 #include "media/audio/audio_system.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
 
 namespace audio {
 

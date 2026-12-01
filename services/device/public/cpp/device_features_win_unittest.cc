@@ -6,6 +6,7 @@
 
 #include "base/test/scoped_feature_list.h"
 #include "base/test/scoped_os_info_override_win.h"
+#include "services/device/public/mojom/geolocation_internals.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace features {

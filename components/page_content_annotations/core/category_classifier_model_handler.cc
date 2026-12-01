@@ -11,6 +11,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "components/optimization_guide/core/delivery/optimization_guide_model_provider.h"
+#include "components/optimization_guide/proto/category_classifier_metadata.pb.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "components/page_content_annotations/core/category_classifier_model_executor.h"
 #include "components/passage_embeddings/core/passage_embeddings_types.h"
 

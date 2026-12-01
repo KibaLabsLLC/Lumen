@@ -10,6 +10,9 @@
 #include "base/containers/flat_map.h"
 #include "base/task/sequenced_task_runner.h"
 #include "remoting/host/linux/pipewire_capture_stream.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 
 namespace remoting {
 

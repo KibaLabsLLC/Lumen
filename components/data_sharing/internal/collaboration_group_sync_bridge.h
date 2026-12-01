@@ -22,6 +22,7 @@
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/model/metadata_change_list.h"
 #include "components/sync/model/model_error.h"
+#include "components/sync/protocol/collaboration_group_specifics.pb.h"
 
 namespace data_sharing {
 

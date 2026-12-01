@@ -6,6 +6,7 @@
 #define SERVICES_AUDIO_PUBLIC_CPP_DEBUG_RECORDING_MOJOM_TRAITS_H_
 
 #include "media/audio/audio_debug_recording_helper.h"
+#include "services/audio/public/mojom/debug_recording.mojom.h"
 
 namespace mojo {
 

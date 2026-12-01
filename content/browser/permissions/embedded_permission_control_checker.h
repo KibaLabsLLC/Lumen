@@ -18,6 +18,7 @@
 #include "content/public/browser/page_user_data.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom.h"
 
 namespace content {
 

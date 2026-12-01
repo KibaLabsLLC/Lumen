@@ -5,6 +5,7 @@
 #ifndef ASH_SEARCH_BOX_SEARCH_BOX_CONSTANTS_H_
 #define ASH_SEARCH_BOX_SEARCH_BOX_CONSTANTS_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

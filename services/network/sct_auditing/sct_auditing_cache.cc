@@ -22,7 +22,9 @@
 #include "net/url_request/url_request.h"
 #include "net/url_request/url_request_context.h"
 #include "services/network/network_context.h"
+#include "services/network/public/proto/sct_audit_report.pb.h"
 #include "services/network/sct_auditing/sct_auditing_handler.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
 
 namespace network {
 

@@ -20,6 +20,7 @@
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
 #include "components/data_sharing/internal/group_data_proto_utils.h"
+#include "components/data_sharing/internal/protocol/group_data_db.pb.h"
 #include "components/data_sharing/public/group_data.h"
 #include "components/sqlite_proto/proto_table_manager.h"
 #include "sql/database.h"

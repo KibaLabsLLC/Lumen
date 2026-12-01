@@ -14,6 +14,7 @@
 #include "components/performance_manager/public/graph/graph_registered.h"
 #include "components/performance_manager/public/graph/node_data_describer.h"
 #include "components/performance_manager/public/graph/process_node.h"
+#include "components/performance_manager/public/mojom/v8_contexts.mojom.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 
 namespace performance_manager {

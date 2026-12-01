@@ -7,6 +7,8 @@
 #include "chromeos/ash/experiences/arc/overlay/test/test_arc_overlay_manager.h"
 #include "chromeos/ash/experiences/arc/pay/arc_payment_app_bridge.h"
 #include "chromeos/ash/experiences/arc/test/arc_payment_app_bridge_test_support.h"
+#include "chromeos/components/payments/mojom/payment_app.mojom.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom.h"
 #include "components/payments/content/android_app_communication_test_support_chrome_os.h"
 #include "components/payments/core/method_strings.h"
 #include "components/payments/core/native_error_strings.h"

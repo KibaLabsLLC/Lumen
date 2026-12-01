@@ -19,6 +19,8 @@
 #include <vector>
 
 #include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "audio/dsp/porting.h"  // auto-added.
 

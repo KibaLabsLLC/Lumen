@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "components/affiliations/core/browser/affiliation_api.pb.h"
 #include "components/affiliations/core/browser/affiliation_fetcher_interface.h"
 #include "components/affiliations/core/browser/affiliation_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"

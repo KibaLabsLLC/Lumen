@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/sync/protocol/sharing_message_specifics.pb.h"
 
 namespace syncer {
 class DataTypeControllerDelegate;

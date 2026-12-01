@@ -14,6 +14,7 @@
 #include "base/feature_list.h"
 #include "chromeos/ash/components/dbus/services/cros_dbus_service.h"
 #include "dbus/object_path.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

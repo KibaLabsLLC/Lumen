@@ -11,6 +11,8 @@
 #include "base/component_export.h"
 #include "base/memory/raw_ptr.h"
 #include "base/types/optional_ref.h"
+#include "services/network/public/mojom/devtools_observer.mojom-forward.h"
+#include "services/network/public/mojom/origin_or_wildcard_header_value.mojom-forward.h"
 
 class GURL;
 

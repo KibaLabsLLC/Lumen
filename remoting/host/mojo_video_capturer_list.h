@@ -9,6 +9,8 @@
 #include <memory>
 
 #include "base/memory/scoped_refptr.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

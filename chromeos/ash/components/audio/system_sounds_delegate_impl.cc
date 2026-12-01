@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/audio/system_sounds_delegate_impl.h"
 
 #include "chromeos/ash/components/audio/sounds.h"
+#include "chromeos/ash/grit/ash_resources.h"
 #include "services/audio/public/cpp/sounds/global_sounds_manager.h"
 #include "services/audio/public/cpp/sounds/sounds_manager.h"
 

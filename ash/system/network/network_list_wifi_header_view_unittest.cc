@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "ash/public/cpp/test/test_system_tray_client.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/icon_button.h"
 #include "ash/system/network/fake_network_list_network_header_view_delegate.h"
 #include "ash/system/tray/hover_highlight_view.h"

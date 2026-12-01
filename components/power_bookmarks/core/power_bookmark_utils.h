@@ -11,6 +11,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/bookmarks/browser/bookmark_utils.h"
+#include "components/power_bookmarks/core/proto/power_bookmark_meta.pb.h"
 
 namespace bookmarks {
 class BookmarkModel;

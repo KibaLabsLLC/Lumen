@@ -10,6 +10,9 @@
 
 #include "build/build_config.h"
 #include "content/public/browser/frame_type.h"
+#include "services/network/public/mojom/referrer_policy.mojom-forward.h"
+#include "third_party/blink/public/mojom/frame/user_activation_update_types.mojom-forward.h"
+#include "third_party/blink/public/mojom/loader/referrer.mojom-forward.h"
 #include "ui/base/page_transition_types.h"
 
 class GURL;

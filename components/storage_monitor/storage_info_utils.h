@@ -11,6 +11,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/device/public/mojom/mtp_storage_info.mojom.h"
 
 namespace storage_monitor {
 

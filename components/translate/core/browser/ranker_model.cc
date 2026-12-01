@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "base/time/time.h"
+#include "components/translate/core/browser/ranker_model.pb.h"
 
 namespace translate {
 

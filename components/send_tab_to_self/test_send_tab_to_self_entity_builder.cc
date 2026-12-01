@@ -18,6 +18,9 @@
 #include "components/sync/engine/loopback_server/persistent_unique_client_entity.h"
 #include "components/sync/model/crypto/key_derivation_params.h"
 #include "components/sync/nigori/cryptographer_impl.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
+#include "components/sync/protocol/send_tab_to_self_specifics.pb.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "components/sync/test/fake_server.h"
 #include "url/gurl.h"
 

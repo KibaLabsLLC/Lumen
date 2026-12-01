@@ -9,10 +9,12 @@
 
 #include <map>
 
+#include "ash/webui/shimless_rma/mojom/shimless_rma.mojom.h"
 #include "ash/webui/shimless_rma/mojom/shimless_rma_mojom_traits.h"
 #include "base/containers/fixed_flat_map.h"
 #include "base/test/bind.h"
 #include "base/test/task_environment.h"
+#include "chromeos/ash/components/dbus/rmad/rmad.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash {

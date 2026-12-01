@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "net/cookies/canonical_cookie.h"
+#include "net/cookies/canonical_cookie.pb.h"
 
 namespace canonical_cookie_proto {
 

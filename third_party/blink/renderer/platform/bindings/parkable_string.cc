@@ -31,6 +31,7 @@
 #include "partition_alloc/partition_alloc_public_constants.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/platform/platform.h"
+#include "third_party/blink/renderer/platform/bindings/buildflags.h"
 #include "third_party/blink/renderer/platform/bindings/parkable_string_manager.h"
 #include "third_party/blink/renderer/platform/crypto.h"
 #include "third_party/blink/renderer/platform/disk_data_allocator.h"
@@ -50,6 +51,7 @@
 #if BUILDFLAG(HAS_ZSTD_COMPRESSION)
 // "GN check" doesn't know that this file is only included when
 // BUILDFLAG(HAS_ZSTD_COMPRESSION) is true. Disable it here.
+#include "third_party/zstd/src/lib/zstd.h"  // nogncheck
 #endif
 
 namespace blink {

@@ -9,6 +9,8 @@
 #include "base/memory/shared_memory_mapping.h"
 #include "base/memory/weak_ptr.h"
 #include "base/threading/thread_checker.h"
+#include "third_party/skia/include/core/SkRegion.h"
+#include "third_party/skia/include/core/SkSurface.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/ozone/platform/flatland/flatland_connection.h"
 #include "ui/ozone/public/surface_ozone_canvas.h"

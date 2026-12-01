@@ -22,9 +22,12 @@
 #include "gpu/command_buffer/service/memory_tracking.h"
 #include "gpu/config/gpu_driver_bug_workaround_type.h"
 #include "gpu/ipc/common/command_buffer_id.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/service/gpu_channel.h"
 #include "gpu/ipc/service/gpu_channel_test_common.h"
+#include "ipc/constants.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace gpu {
 

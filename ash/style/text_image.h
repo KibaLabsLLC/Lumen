@@ -7,6 +7,7 @@
 
 #include "ash/ash_export.h"
 #include "base/third_party/icu/icu_utf.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/models/image_model.h"
 #include "ui/color/color_variant.h"
 #include "ui/gfx/image/canvas_image_source.h"

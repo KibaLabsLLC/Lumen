@@ -11,6 +11,7 @@
 #include "base/values.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "extensions/common/extension_id.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 
 namespace content {
 class BrowserContext;

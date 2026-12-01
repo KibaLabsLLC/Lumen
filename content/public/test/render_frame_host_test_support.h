@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_TEST_RENDER_FRAME_HOST_TEST_SUPPORT_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom.h"
 
 namespace content {
 class RenderFrameHost;

@@ -9,6 +9,7 @@
 
 #include "base/run_loop.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace content {
 

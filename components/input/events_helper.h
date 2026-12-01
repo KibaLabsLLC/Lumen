@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_INPUT_EVENTS_HELPER_H_
 #define COMPONENTS_INPUT_EVENTS_HELPER_H_
 
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 namespace input {
 

@@ -11,6 +11,7 @@
 #include "base/logging.h"
 #include "media/capture/capture_switches.h"
 #include "media/capture/video/linux/video_capture_device_webrtc.h"
+#include "third_party/webrtc/modules/video_capture/video_capture_factory.h"
 
 namespace media {
 

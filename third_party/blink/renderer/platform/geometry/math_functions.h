@@ -18,6 +18,7 @@
 #include "base/numerics/angle_conversions.h"
 #include "third_party/blink/renderer/platform/geometry/progress_clamping.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "ui/gfx/geometry/sin_cos_degrees.h"
 
 namespace blink {

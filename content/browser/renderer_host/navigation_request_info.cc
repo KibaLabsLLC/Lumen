@@ -5,6 +5,7 @@
 #include "content/browser/renderer_host/navigation_request_info.h"
 
 #include "content/public/browser/weak_document_ptr.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
 
 namespace content {
 

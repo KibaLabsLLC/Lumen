@@ -7,6 +7,7 @@
 #include "ash/style/rounded_rect_cutout_path_builder.h"
 #include "ash/style/style_viewer/system_ui_components_grid_view.h"
 #include "ash/style/style_viewer/system_ui_components_grid_view_factories.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/views/background.h"
 #include "ui/views/view.h"
 

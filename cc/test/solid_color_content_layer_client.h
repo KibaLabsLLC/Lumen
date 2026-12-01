@@ -9,6 +9,7 @@
 
 #include "base/compiler_specific.h"
 #include "cc/layers/content_layer_client.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

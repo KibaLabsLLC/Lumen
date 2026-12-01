@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/integrity_policy.mojom-shared.h"
 
 namespace network {
 

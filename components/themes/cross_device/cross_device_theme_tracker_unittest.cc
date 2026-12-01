@@ -7,11 +7,15 @@
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "components/sync/protocol/theme_android_specifics.pb.h"
+#include "components/sync/protocol/theme_ios_specifics.pb.h"
+#include "components/sync/protocol/theme_specifics.pb.h"
 #include "components/themes/common/image_url_options.h"
 #include "components/themes/cross_device/theme_comparer.h"
 #include "components/themes/cross_device/theme_translation.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace themes {
 

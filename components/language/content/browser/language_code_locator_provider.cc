@@ -16,6 +16,7 @@
 
 namespace language {
 namespace {
+#include "components/language/content/browser/ulp_language_code_locator/ulp_language_code_locator_helper.h"
 }  // namespace
 
 std::unique_ptr<LanguageCodeLocator> GetLanguageCodeLocator(

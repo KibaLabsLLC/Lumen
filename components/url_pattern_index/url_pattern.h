@@ -9,6 +9,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/url_pattern_index/proto/rules.pb.h"
 #include "url/third_party/mozilla/url_parse.h"
 
 class GURL;

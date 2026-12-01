@@ -4,6 +4,7 @@
 
 #include "google_apis/credentials_mode.h"
 
+#include "services/network/public/mojom/fetch_api.mojom.h"
 
 namespace google_apis {
 

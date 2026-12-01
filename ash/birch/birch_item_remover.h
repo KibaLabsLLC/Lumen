@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/birch/birch_item.h"
+#include "ash/birch/removed_items.pb.h"
 #include "ash/utility/persistent_proto.h"
 #include "base/functional/callback_forward.h"
 

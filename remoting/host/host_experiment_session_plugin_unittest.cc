@@ -8,8 +8,11 @@
 #include <string>
 #include <utility>
 
+#include "base/functional/bind.h"
+#include "remoting/base/constants.h"
 #include "remoting/host/host_attributes.h"
 #include "remoting/signaling/jingle_data_structures.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

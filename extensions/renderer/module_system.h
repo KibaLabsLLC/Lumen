@@ -18,6 +18,9 @@
 #include "extensions/renderer/native_handler.h"
 #include "extensions/renderer/object_backed_native_handler.h"
 #include "third_party/blink/public/web/web_script_execution_callback.h"
+#include "v8/include/v8-forward.h"
+#include "v8/include/v8-object.h"
+#include "v8/include/v8-persistent-handle.h"
 
 namespace extensions {
 

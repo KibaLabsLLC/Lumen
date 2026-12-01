@@ -4,6 +4,7 @@
 
 #include "ash/quick_pair/repository/fake_device_metadata_http_fetcher.h"
 
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "base/base64.h"
 #include "base/logging.h"
 #include "base/strings/string_util.h"
@@ -11,6 +12,7 @@
 #include "device/bluetooth/bluetooth_device.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_status_code.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "services/network/test/test_utils.h"
 
 namespace ash {

@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "media/base/cdm_config.h"
 #include "media/base/media_switches.h"
+#include "media/cdm/api/content_decryption_module.h"
 #include "media/cdm/cdm_helpers.h"
 #include "media/cdm/supported_cdm_versions.h"
 

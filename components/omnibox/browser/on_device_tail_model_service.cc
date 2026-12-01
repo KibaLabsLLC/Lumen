@@ -25,6 +25,8 @@
 #include "components/omnibox/browser/on_device_tail_model_executor.h"
 #include "components/optimization_guide/core/delivery/optimization_guide_model_provider.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/models.pb.h"
+#include "components/optimization_guide/proto/on_device_tail_suggest_model_metadata.pb.h"
 
 namespace {
 // Constants for TFlite model validation.

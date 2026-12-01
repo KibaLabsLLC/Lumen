@@ -14,6 +14,7 @@
 #include "extensions/common/context_data.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/features/feature.h"
+#include "extensions/common/mojom/context_type.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace extensions {

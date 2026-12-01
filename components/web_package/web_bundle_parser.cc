@@ -25,6 +25,8 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "base/strings/string_view_util.h"
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
+#include "components/web_package/rust/web_package_rust.h"
 #include "components/web_package/signed_web_bundles/integrity_block_parser.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

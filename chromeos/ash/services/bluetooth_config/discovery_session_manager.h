@@ -12,6 +12,7 @@
 #include "chromeos/ash/services/bluetooth_config/device_pairing_handler.h"
 #include "chromeos/ash/services/bluetooth_config/discovered_devices_provider.h"
 #include "chromeos/ash/services/bluetooth_config/discovery_session_status_notifier.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 

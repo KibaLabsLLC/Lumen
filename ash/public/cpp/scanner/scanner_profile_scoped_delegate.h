@@ -10,6 +10,7 @@
 #include "base/memory/ref_counted_memory.h"
 #include "base/memory/scoped_refptr.h"
 #include "chromeos/ash/components/specialized_features/feature_access_checker.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "components/manta/scanner_provider.h"
 
 namespace drive {

@@ -8,6 +8,7 @@
 #include <optional>
 #include <ostream>
 
+#include "chromeos/ash/services/device_sync/proto/cryptauth_directive.pb.h"
 
 namespace ash {
 

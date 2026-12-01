@@ -12,6 +12,7 @@
 #include "components/viz/common/frame_sinks/begin_frame_args.h"
 #include "components/viz/common/frame_sinks/begin_frame_source.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
+#include "services/viz/privileged/mojom/compositing/external_begin_frame_controller.mojom.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/compositor_export.h"
 #include "ui/platform_window/extensions/begin_frame_source_extension.h"

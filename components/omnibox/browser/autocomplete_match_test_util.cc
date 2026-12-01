@@ -12,6 +12,7 @@
 #include "components/omnibox/browser/actions/contextual_search_action.h"
 #include "components/omnibox/browser/actions/omnibox_action_in_suggest.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 #include "url/gurl.h"
 
 AutocompleteMatch CreateHistoryURLMatch(std::string destination_url,

@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 
+#include "media/cdm/api/content_decryption_module.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace media {

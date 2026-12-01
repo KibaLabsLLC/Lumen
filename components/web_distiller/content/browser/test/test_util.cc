@@ -10,6 +10,7 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
+#include "components/grit/components_resources.h"
 #include "components/web_distiller/core/viewer.h"
 #include "components/web_distiller/core/web_distiller_features.h"
 #include "content/public/browser/web_contents.h"

@@ -7,6 +7,7 @@
 #include <string>
 
 #include "cc/paint/paint_record.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 class SkCanvas;
 struct SkSize;

@@ -16,6 +16,7 @@
 #include "ash/wm/splitview/split_view_observer.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/display/display_observer.h"
 #include "ui/gfx/animation/tween.h"

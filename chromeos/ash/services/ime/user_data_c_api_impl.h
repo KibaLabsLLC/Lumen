@@ -7,6 +7,7 @@
 
 #include "chromeos/ash/services/ime/ime_shared_library_wrapper.h"
 #include "chromeos/ash/services/ime/public/cpp/shared_lib/interfaces.h"
+#include "chromeos/ash/services/ime/public/cpp/shared_lib/proto/user_data_service.pb.h"
 #include "chromeos/ash/services/ime/user_data_c_api_interface.h"
 
 namespace ash::ime {

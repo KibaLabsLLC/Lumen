@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/notreached.h"
+#include "components/media_router/common/mojom/media_route_provider_id.mojom.h"
 
 constexpr const char kWiredDisplay[] = "WIRED_DISPLAY";
 constexpr const char kDial[] = "DIAL";

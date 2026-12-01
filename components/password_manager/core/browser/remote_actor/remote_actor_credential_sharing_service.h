@@ -14,6 +14,7 @@
 #include "components/password_manager/core/browser/sync/password_proto_utils.h"
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/password_specifics.pb.h"
 
 namespace password_manager {
 

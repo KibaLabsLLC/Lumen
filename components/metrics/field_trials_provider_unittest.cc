@@ -18,6 +18,7 @@
 #include "components/variations/synthetic_trial_registry.h"
 #include "components/variations/synthetic_trials.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace variations {
 

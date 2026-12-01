@@ -9,6 +9,7 @@
 #include "base/memory/raw_ptr.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/network/public/mojom/cookie_encryption_provider.mojom.h"
 
 namespace os_crypt_async {
 class OSCryptAsync;

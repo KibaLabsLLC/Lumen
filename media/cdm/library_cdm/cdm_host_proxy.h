@@ -5,6 +5,7 @@
 #ifndef MEDIA_CDM_LIBRARY_CDM_CDM_HOST_PROXY_H_
 #define MEDIA_CDM_LIBRARY_CDM_CDM_HOST_PROXY_H_
 
+#include "media/cdm/api/content_decryption_module.h"
 
 namespace media {
 

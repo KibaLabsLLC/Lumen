@@ -14,6 +14,7 @@
 #include "device/vr/public/cpp/vr_device_provider.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/sensor_provider.mojom.h"
 
 namespace device {
 

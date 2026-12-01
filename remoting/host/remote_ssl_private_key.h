@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/ssl/ssl_private_key.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
 
 namespace remoting {
 

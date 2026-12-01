@@ -10,6 +10,7 @@
 #include "base/containers/flat_map.h"
 #include "ui/display/display.h"
 #include "ui/display/headless/headless_screen_manager.h"
+#include "ui/display/mojom/screen_orientation.mojom-shared.h"
 #include "ui/display/screen_base.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"

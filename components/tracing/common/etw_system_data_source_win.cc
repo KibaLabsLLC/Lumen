@@ -11,6 +11,7 @@
 
 #include <ios>
 
+#include "absl/container/flat_hash_map.h"
 #include "base/check.h"
 #include "base/containers/to_vector.h"
 #include "base/files/file_path.h"
@@ -18,6 +19,10 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/thread_pool.h"
 #include "components/tracing/common/etw_consumer_win.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/core/trace_writer.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_descriptor.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/chrome_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/etw/etw_config.gen.h"
 
 namespace tracing {
 

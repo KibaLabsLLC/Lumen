@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_LOADER_CONTENT_SECURITY_NOTIFIER_H_
 
 #include "content/public/browser/weak_document_ptr.h"
+#include "third_party/blink/public/mojom/loader/content_security_notifier.mojom.h"
 
 namespace content {
 

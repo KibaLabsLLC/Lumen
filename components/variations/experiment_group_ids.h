@@ -6,6 +6,7 @@
 #define COMPONENTS_VARIATIONS_EXPERIMENT_GROUP_IDS_H_
 
 #include "base/component_export.h"
+#include "components/variations/proto/study.pb.h"
 
 namespace variations {
 

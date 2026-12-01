@@ -30,6 +30,7 @@
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/menus/simple_menu_model.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace {
 

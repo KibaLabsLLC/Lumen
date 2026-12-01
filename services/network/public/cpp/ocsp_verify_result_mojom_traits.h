@@ -8,6 +8,8 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "services/network/public/mojom/ocsp_verify_result.mojom-shared.h"
+#include "third_party/boringssl/src/include/openssl/pki/ocsp.h"
 
 namespace mojo {
 

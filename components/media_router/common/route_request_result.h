@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "components/media_router/common/mojom/route_request_result_code.mojom.h"
 #include "url/gurl.h"
 
 namespace media_router {

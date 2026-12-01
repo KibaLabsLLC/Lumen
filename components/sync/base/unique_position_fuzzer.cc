@@ -7,6 +7,7 @@
 #include <string>
 #include <string_view>
 
+#include "components/sync/protocol/unique_position.pb.h"
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   std::string_view data_piece(reinterpret_cast<const char*>(data), size);

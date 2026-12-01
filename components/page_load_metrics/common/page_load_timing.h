@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "components/page_load_metrics/common/page_load_metrics.mojom-forward.h"
 
 namespace page_load_metrics {
 

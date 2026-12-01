@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "components/private_ai/crypto/handshake_message.h"
 #include "components/private_ai/crypto/secure_session_impl.h"
+#include "components/private_ai/mojom/oak_session.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 

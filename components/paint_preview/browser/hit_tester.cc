@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "components/paint_preview/common/proto/paint_preview.pb.h"
 
 namespace paint_preview {
 

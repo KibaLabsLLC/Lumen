@@ -6,6 +6,7 @@
 #define HEADLESS_LIB_BROWSER_PROTOCOL_EMULATION_HANDLER_H_
 
 #include "headless/lib/browser/protocol/domain_handler.h"
+#include "headless/lib/browser/protocol/emulation.h"
 
 namespace headless::protocol {
 

@@ -10,6 +10,7 @@
 
 #include "build/build_config.h"
 #include "gpu/ipc/service/gpu_config.h"
+#include "ui/base/ozone_buildflags.h"
 
 #if BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)
 

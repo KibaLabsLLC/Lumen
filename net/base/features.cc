@@ -9,7 +9,11 @@
 
 #include "base/feature_list.h"
 #include "build/build_config.h"
+#include "net/base/cronet_buildflags.h"
+#include "net/disk_cache/buildflags.h"
+#include "net/net_buildflags.h"
 #include "net/socket/tcp_connect_job.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_constants.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include "net/base/network_change_notifier_apple_buildflags.h"

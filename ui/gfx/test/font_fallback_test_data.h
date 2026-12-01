@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "build/build_config.h"
+#include "third_party/icu/source/common/unicode/uscript.h"
 
 namespace gfx {
 

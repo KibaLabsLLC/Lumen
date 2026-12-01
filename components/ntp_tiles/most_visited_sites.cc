@@ -34,7 +34,10 @@
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "components/search/ntp_features.h"
+#include "components/supervised_user/core/common/buildflags.h"
 #include "components/webapps/common/constants.h"
+#include "extensions/buildflags/buildflags.h"
+#include "third_party/re2/src/re2/re2.h"
 
 #if BUILDFLAG(ENABLE_SUPERVISED_USERS)
 #include "components/supervised_user/core/browser/family_link_user_capabilities.h"

@@ -10,6 +10,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/browser/cpu_performance.h"
+#include "third_party/blink/public/mojom/cpu_performance.mojom-shared.h"
 
 namespace content::cpu_performance {
 

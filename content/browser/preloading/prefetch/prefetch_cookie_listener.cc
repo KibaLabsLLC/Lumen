@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

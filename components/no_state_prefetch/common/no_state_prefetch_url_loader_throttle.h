@@ -7,7 +7,9 @@
 
 #include "base/functional/callback.h"
 #include "base/timer/timer.h"
+#include "components/no_state_prefetch/common/no_state_prefetch_canceler.mojom.h"
 #include "net/base/request_priority.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 #include "third_party/blink/public/common/loader/url_loader_throttle.h"
 
 namespace prerender {

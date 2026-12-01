@@ -12,6 +12,8 @@
 #include "base/component_export.h"
 #include "base/memory/ref_counted.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/font.h"
 #include "ui/gfx/font_render_params.h"
 #include "ui/gfx/native_ui_types.h"

@@ -11,6 +11,7 @@
 #include "media/base/audio_codecs.h"
 #include "media/base/video_codecs.h"
 #include "media/cast/cast_config.h"
+#include "third_party/openscreen/src/platform/base/span.h"
 
 namespace media::cast {
 

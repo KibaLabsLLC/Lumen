@@ -7,6 +7,7 @@
 #include <string>
 
 #include "ash/public/cpp/ash_view_ids.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shell.h"
 #include "ash/style/checkbox_group.h"
 #include "ash/style/icon_button.h"
@@ -19,9 +20,12 @@
 #include "ash/wm/desks/desks_util.h"
 #include "base/run_loop.h"
 #include "base/strings/string_number_conversions.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/platform/ax_platform_node.h"
 #include "ui/base/interaction/expect_call_in_scope.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
 #include "ui/base/ui_base_types.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/test/draw_waiter_for_test.h"
 #include "ui/gfx/vector_icon_types.h"
 #include "ui/views/accessibility/view_accessibility.h"

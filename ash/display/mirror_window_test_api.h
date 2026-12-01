@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "ui/base/cursor/mojom/cursor_type.mojom-forward.h"
 
 namespace aura {
 class Window;

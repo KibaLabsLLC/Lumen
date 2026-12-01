@@ -20,6 +20,7 @@
 #include "base/types/expected.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "third_party/perfetto/include/perfetto/tracing/default_socket.h"
 
 namespace tracing {
 

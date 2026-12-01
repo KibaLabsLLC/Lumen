@@ -11,6 +11,7 @@
 #include "ash/ambient/ambient_constants.h"
 #include "ash/ash_export.h"
 #include "ash/constants/ambient_video.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/values.h"
 
 class PrefService;

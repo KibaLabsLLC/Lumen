@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/check.h"
+#include "chromeos/ash/experiences/arc/mojom/volume_mounter.mojom.h"
 
 namespace arc {
 

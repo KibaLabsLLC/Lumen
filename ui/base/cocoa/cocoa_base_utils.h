@@ -8,6 +8,7 @@
 #import <Cocoa/Cocoa.h>
 
 #include "base/component_export.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 namespace ui {
 

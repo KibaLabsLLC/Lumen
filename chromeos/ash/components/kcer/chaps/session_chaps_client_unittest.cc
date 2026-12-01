@@ -13,6 +13,7 @@
 #include "chromeos/constants/pkcs11_definitions.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/chaps/dbus-constants.h"
 
 using ObjectHandle = kcer::SessionChapsClient::ObjectHandle;
 using SessionId = kcer::SessionChapsClient::SessionId;

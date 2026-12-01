@@ -13,6 +13,7 @@
 #include "base/system/sys_info.h"
 #include "base/task/thread_pool.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/re2/src/re2/re2.h"
 
 // The implementation of the CPU Performance API is experimental and subject to
 // change.

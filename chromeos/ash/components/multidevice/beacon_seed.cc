@@ -10,6 +10,8 @@
 #include "base/base64.h"
 #include "base/i18n/time_formatting.h"
 #include "base/strings/utf_ostream_operators.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_better_together_device_metadata.pb.h"
 #include "third_party/protobuf/src/google/protobuf/repeated_ptr_field.h"
 
 namespace ash::multidevice {

@@ -9,6 +9,11 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "mojo/public/cpp/system/simple_watcher.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
+#include "services/network/public/mojom/tls_socket.mojom.h"
+#include "third_party/openscreen/src/platform/api/tls_connection.h"
+#include "third_party/openscreen/src/platform/base/error.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
 
 namespace openscreen_platform {
 

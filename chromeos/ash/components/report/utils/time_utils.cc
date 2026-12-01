@@ -15,6 +15,7 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/policy/weekly_time/time_utils.h"
 #include "chromeos/ash/components/system/statistics_provider.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash::report::utils {
 

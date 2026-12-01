@@ -7,6 +7,8 @@
 
 #include <cstddef>
 
+#include "third_party/webrtc/api/adaptation/resource.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
 
 namespace blink {
 

@@ -21,6 +21,7 @@
 #include "base/thread_annotations.h"
 #include "mojo/public/cpp/system/buffer.h"
 #include "services/device/public/cpp/generic_sensor/sensor_reading.h"
+#include "services/device/public/mojom/sensor.mojom.h"
 
 namespace device {
 

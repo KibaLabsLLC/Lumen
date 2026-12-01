@@ -4,11 +4,13 @@
 
 #include "third_party/blink/renderer/modules/credentialmanagement/identity_credential_error.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_identity_credential_error_init.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/inspector/console_message.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

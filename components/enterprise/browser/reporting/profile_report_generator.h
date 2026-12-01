@@ -12,6 +12,7 @@
 #include "components/enterprise/browser/reporting/report_generation_config.h"
 #include "components/enterprise/browser/reporting/report_type.h"
 #include "components/policy/core/browser/policy_conversions_client.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace base {
 class FilePath;

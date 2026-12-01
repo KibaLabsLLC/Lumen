@@ -6,6 +6,7 @@
 #define COMPONENTS_WEBAPPS_BROWSER_IMAGE_VISUAL_DIFF_H_
 
 #include "base/functional/callback_forward.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace web_app {
 

@@ -10,6 +10,8 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/types/expected.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
+#include "components/optimization_guide/proto/on_device_model_execution_config.pb.h"
 
 namespace optimization_guide {
 

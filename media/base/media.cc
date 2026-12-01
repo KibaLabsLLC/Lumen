@@ -15,9 +15,12 @@
 #include "media/base/libaom_thread_wrapper.h"
 #include "media/base/libvpx_thread_wrapper.h"
 #include "media/base/media_switches.h"
+#include "media/media_buildflags.h"
 #include "partition_alloc/buildflags.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 #if BUILDFLAG(ENABLE_FFMPEG)
+#include "third_party/ffmpeg/ffmpeg_features.h"  // nogncheck
 extern "C" {
 #include <libavutil/cpu.h>
 #include <libavutil/log.h>

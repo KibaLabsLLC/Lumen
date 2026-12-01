@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "components/viz/common/resources/shared_image_format.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gl/gl_surface.h"
 #include "ui/ozone/public/gl_ozone.h"

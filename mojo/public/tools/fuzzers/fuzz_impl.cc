@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "mojo/public/tools/fuzzers/fuzz.mojom.h"
 
 FuzzImpl::FuzzImpl(mojo::PendingReceiver<fuzz::mojom::FuzzInterface> receiver)
     : receiver_(this, std::move(receiver)) {}

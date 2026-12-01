@@ -32,6 +32,7 @@
 #include "content/browser/indexed_db/instance/pending_connection.h"
 #include "content/common/content_export.h"
 #include "third_party/blink/public/common/indexeddb/indexeddb_key.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-forward.h"
 
 namespace blink {
 class IndexedDBKeyRange;

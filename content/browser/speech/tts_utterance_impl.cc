@@ -8,6 +8,7 @@
 
 #include "base/values.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/speech/speech_synthesis.mojom.h"
 
 namespace content {
 

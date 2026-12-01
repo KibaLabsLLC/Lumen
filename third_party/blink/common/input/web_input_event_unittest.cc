@@ -11,6 +11,7 @@
 #include "third_party/blink/public/common/input/web_gesture_event.h"
 #include "third_party/blink/public/common/input/web_mouse_wheel_event.h"
 #include "third_party/blink/public/common/input/web_pointer_event.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom.h"
 #include "ui/events/event_constants.h"
 
 namespace blink {

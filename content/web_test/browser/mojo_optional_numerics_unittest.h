@@ -5,6 +5,7 @@
 #ifndef CONTENT_WEB_TEST_BROWSER_MOJO_OPTIONAL_NUMERICS_UNITTEST_H_
 #define CONTENT_WEB_TEST_BROWSER_MOJO_OPTIONAL_NUMERICS_UNITTEST_H_
 
+#include "content/web_test/common/mojo_optional_numerics_unittest.mojom.h"
 
 namespace content::optional_numerics_unittest {
 

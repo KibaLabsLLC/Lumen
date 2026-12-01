@@ -9,6 +9,7 @@
 
 #include "base/test/scoped_run_loop_timeout.h"
 #include "content/public/test/browser_test_base.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 template <typename T>
   requires(std::derived_from<T, content::BrowserTestBase>)

@@ -26,13 +26,25 @@
 #include "base/types/expected.h"
 #include "components/optimization_guide/core/tflite_op_resolver.h"
 #include "media/webrtc/voice_isolation/voice_isolation_component.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
+#include "third_party/tflite/src/tensorflow/lite/delegates/xnnpack/xnnpack_delegate.h"
 #endif
 
+#include "third_party/tflite/src/tensorflow/lite/builtin_ops.h"
+#include "third_party/tflite/src/tensorflow/lite/core/c/builtin_op_data.h"
+#include "third_party/tflite/src/tensorflow/lite/core/c/common.h"
+#include "third_party/tflite/src/tensorflow/lite/core/subgraph.h"
 // TODO(crbug.com/575409069): Add a LiteRT shim for resource_variable.h and
 // prepend //third_party/tflite:tflite_shim_config in BUILD.gn when
 // use_litert_tflite = true is supported.
+#include "third_party/tflite/src/tensorflow/lite/experimental/resource/resource_variable.h"
+#include "third_party/tflite/src/tensorflow/lite/interpreter.h"
+#include "third_party/tflite/src/tensorflow/lite/interpreter_builder.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/kernel_util.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+#include "third_party/tflite/src/tensorflow/lite/op_resolver.h"
 
 namespace media {
 namespace {

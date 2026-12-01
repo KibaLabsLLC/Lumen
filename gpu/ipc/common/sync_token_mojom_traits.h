@@ -7,6 +7,7 @@
 
 #include "gpu/command_buffer/common/sync_token.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
+#include "gpu/ipc/common/sync_token.mojom-shared.h"
 
 namespace mojo {
 

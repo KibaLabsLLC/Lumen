@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace base::i18n {
 class LanguageTag;

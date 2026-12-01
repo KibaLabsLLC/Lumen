@@ -15,6 +15,7 @@
 #include "ash/public/cpp/ambient/ambient_client.h"
 #include "ash/public/cpp/ambient/common/ambient_settings.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/assistant/internal/ambient/backdrop_client_config.h"
 
 namespace ash {
 

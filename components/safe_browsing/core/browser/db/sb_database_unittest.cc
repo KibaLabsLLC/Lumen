@@ -26,8 +26,11 @@
 #include "base/test/test_future.h"
 #include "base/test/test_simple_task_runner.h"
 #include "components/safe_browsing/core/browser/db/v4_store.h"
+#include "components/safe_browsing/core/browser/db/v4_store.pb.h"
 #include "components/safe_browsing/core/browser/db/v5_store.h"
 #include "components/safe_browsing/core/common/features.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
+#include "components/safe_browsing/core/common/proto/v5_store.pb.h"
 #include "crypto/hash.h"
 #include "testing/platform_test.h"
 

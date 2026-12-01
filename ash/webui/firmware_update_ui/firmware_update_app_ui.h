@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_FIRMWARE_UPDATE_UI_FIRMWARE_UPDATE_APP_UI_H_
 #define ASH_WEBUI_FIRMWARE_UPDATE_UI_FIRMWARE_UPDATE_APP_UI_H_
 
+#include "ash/webui/firmware_update_ui/mojom/firmware_update.mojom-forward.h"
 #include "ash/webui/firmware_update_ui/url_constants.h"
 #include "content/public/browser/webui_config.h"
 #include "content/public/common/url_constants.h"

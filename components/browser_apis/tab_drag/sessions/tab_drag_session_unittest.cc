@@ -23,6 +23,7 @@
 #include "components/browser_apis/tab_drag/testing/toy_tab_drag_session_listener.h"
 #include "components/browser_apis/tab_drag/testing/toy_tab_drag_window_adapter.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
+#include "mojo/public/mojom/base/error.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/point.h"

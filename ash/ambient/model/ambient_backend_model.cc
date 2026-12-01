@@ -13,6 +13,7 @@
 #include "ash/ambient/model/ambient_backend_model_observer.h"
 #include "ash/ambient/model/ambient_photo_config.h"
 #include "ash/public/cpp/ambient/ambient_ui_model.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 #include "base/check.h"
 #include "base/containers/flat_map.h"
 #include "base/logging.h"

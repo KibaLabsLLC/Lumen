@@ -5,6 +5,8 @@
 #include "components/skills/public/skills_mojom_traits.h"
 
 #include "base/uuid.h"
+#include "components/skills/proto/skill.pb.h"
+#include "components/skills/public/skill.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

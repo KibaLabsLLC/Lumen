@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/ukm/test_ukm_recorder.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 
 namespace ukm::testing {
 namespace {

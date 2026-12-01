@@ -5,6 +5,7 @@
 #include "remoting/host/audio_capturer.h"
 
 #include "base/notimplemented.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

@@ -8,6 +8,7 @@
 #include <string>
 
 #include "gpu/config/gpu_config_export.h"
+#include "gpu/config/gpu_driver_bug_workaround_autogen.h"
 
 namespace gpu {
 

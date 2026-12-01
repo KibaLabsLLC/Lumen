@@ -8,12 +8,16 @@
 #include "net/quic/platform/impl/quic_test_flags_utils.h"
 
 #include "base/check_op.h"
+#include "net/third_party/quiche/src/quiche/common/platform/api/quiche_flags.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_flags.h"
 
 QuicFlagSaverImpl::QuicFlagSaverImpl() {
 #define QUICHE_FLAG(type, flag, internal_value, external_value, doc) \
   saved_##flag##_ = FLAGS_##flag;
+#include "net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h"
 #undef QUICHE_FLAG
 #define QUICHE_PROTOCOL_FLAG(type, flag, ...) saved_##flag##_ = FLAGS_##flag;
+#include "net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h"
 #undef QUICHE_PROTOCOL_FLAG
 }
 

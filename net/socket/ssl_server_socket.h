@@ -23,6 +23,7 @@
 #include "net/base/net_export.h"
 #include "net/socket/ssl_socket.h"
 #include "net/socket/stream_socket.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace net {
 

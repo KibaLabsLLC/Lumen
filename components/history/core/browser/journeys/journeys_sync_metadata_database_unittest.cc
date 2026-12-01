@@ -5,6 +5,8 @@
 #include "components/history/core/browser/journeys/journeys_sync_metadata_database.h"
 
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "sql/database.h"
 #include "sql/meta_table.h"
 #include "sql/statement.h"

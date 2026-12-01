@@ -11,6 +11,7 @@
 #include <tuple>
 
 #include "base/containers/span.h"
+#include "third_party/leveldatabase/src/include/leveldb/slice.h"
 
 namespace content::indexed_db {
 namespace leveldb_scopes {

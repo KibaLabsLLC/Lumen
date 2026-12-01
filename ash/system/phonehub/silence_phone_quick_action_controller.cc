@@ -5,6 +5,8 @@
 #include "ash/system/phonehub/silence_phone_quick_action_controller.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/resources/vector_icons/vector_icons.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/phonehub/phone_hub_metrics.h"
 #include "ash/system/phonehub/quick_action_item.h"
 #include "base/functional/bind.h"

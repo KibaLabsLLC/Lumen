@@ -3,8 +3,13 @@
 // found in the LICENSE file.
 #include "components/optimization_guide/core/tflite_op_resolver.h"
 
+#include "third_party/tflite/buildflags.h"
+#include "third_party/tflite/src/tensorflow/lite/c/common.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/builtin_op_kernels.h"
+#include "third_party/tflite/src/tensorflow/lite/schema/schema_generated.h"
 
 #if BUILDFLAG(BUILD_TFLITE_WITH_XNNPACK)
+#include "third_party/tflite/src/tensorflow/lite/tflite_with_xnnpack_optional.h"
 #endif
 
 namespace optimization_guide {

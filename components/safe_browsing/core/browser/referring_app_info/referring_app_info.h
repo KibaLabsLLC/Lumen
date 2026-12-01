@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SAFE_BROWSING_CORE_BROWSER_REFERRING_APP_INFO_REFERRING_APP_INFO_H_
 #define COMPONENTS_SAFE_BROWSING_CORE_BROWSER_REFERRING_APP_INFO_REFERRING_APP_INFO_H_
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "url/gurl.h"
 
 namespace safe_browsing {

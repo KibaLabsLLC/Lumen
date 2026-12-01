@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "ash/webui/eche_app_ui/proto/accessibility_mojom.pb.h"
+#include "services/accessibility/android/public/mojom/accessibility_helper.mojom.h"
 #include "ui/accessibility/ax_action_data.h"
 
 namespace {

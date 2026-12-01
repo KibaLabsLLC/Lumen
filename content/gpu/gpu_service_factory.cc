@@ -14,6 +14,7 @@
 #include "gpu/ipc/service/gpu_channel_manager.h"
 #include "media/base/media_switches.h"
 #include "media/gpu/ipc/service/media_gpu_channel_manager.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(ENABLE_MOJO_MEDIA_IN_GPU_PROCESS)
 #include "base/functional/bind.h"

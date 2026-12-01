@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 namespace gfx {
 class Image;

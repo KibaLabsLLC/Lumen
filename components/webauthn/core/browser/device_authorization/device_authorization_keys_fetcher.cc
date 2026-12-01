@@ -16,6 +16,7 @@
 #include "components/sync/base/sync_util.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_metrics.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_switches.h"
+#include "components/webauthn/core/browser/device_authorization/proto/device_authorization_key.pb.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_status_code.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"

@@ -4,6 +4,7 @@
 
 #include "extensions/common/features/permission_feature.h"
 
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/common/permissions/permission_set.h"
 #include "extensions/common/permissions/permissions_data.h"
 

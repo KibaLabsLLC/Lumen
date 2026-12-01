@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "ash/quick_pair/proto/fastpair_data.pb.h"
 #include "base/values.h"
 
 class PrefRegistrySimple;

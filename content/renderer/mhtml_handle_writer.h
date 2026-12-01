@@ -11,6 +11,7 @@
 #include "base/files/file.h"
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "content/common/download/mhtml_file_writer.mojom-forward.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 
 namespace base {

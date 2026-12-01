@@ -15,6 +15,7 @@
 #include "content/public/browser/web_ui_controller_factory.h"
 #include "content/public/browser/webui_config.h"
 #include "content/public/common/bindings_policy.h"
+#include "services/network/public/mojom/cross_origin_opener_policy.mojom.h"
 
 namespace content {
 

@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/modules/canvas/offscreencanvas/offscreen_canvas_module.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_canvas_context_creation_attributes_module.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_offscreen_rendering_context_type.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/offscreencanvas/offscreen_canvas.h"
 #include "third_party/blink/renderer/modules/canvas/htmlcanvas/canvas_context_creation_attributes_helpers.h"

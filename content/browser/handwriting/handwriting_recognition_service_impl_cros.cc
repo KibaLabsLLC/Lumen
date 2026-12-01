@@ -12,6 +12,7 @@
 #include "content/browser/handwriting/handwriting_recognizer_impl_cros.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "third_party/blink/public/mojom/handwriting/handwriting.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "chromeos/services/machine_learning/public/cpp/ml_switches.h"

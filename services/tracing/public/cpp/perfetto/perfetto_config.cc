@@ -18,9 +18,12 @@
 #include "base/trace_event/trace_event.h"
 #include "base/tracing/trace_time.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "components/tracing/common/tracing_switches.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
 #include "services/tracing/public/cpp/trace_startup_config.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/histogram_samples.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "components/tracing/common/etw_stack_sampling_win.h"

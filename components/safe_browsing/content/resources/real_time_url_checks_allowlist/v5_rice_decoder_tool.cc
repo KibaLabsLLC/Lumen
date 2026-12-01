@@ -10,6 +10,7 @@
 
 #include "components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.h"
 #include "components/safe_browsing/core/browser/db/v5_rice.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 
 namespace {
 constexpr size_t kFullHashSize = 32;

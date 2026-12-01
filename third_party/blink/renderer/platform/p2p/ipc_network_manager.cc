@@ -19,6 +19,7 @@
 #include "net/base/network_interfaces.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 
 namespace blink {
 

@@ -6,6 +6,7 @@
 
 #include "base/strings/strcat.h"
 #include "content/public/browser/web_ui_data_source.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 
 namespace ash {
 

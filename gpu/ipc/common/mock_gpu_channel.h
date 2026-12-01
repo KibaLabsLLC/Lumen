@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "build/build_config.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace gpu {

@@ -21,6 +21,8 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/variations/hashing.h"
+#include "extensions/buildflags/buildflags.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>  // Needed for STATUS_* codes

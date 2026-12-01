@@ -52,6 +52,8 @@
 #include "remoting/host/ipc_constants.h"
 #include "remoting/host/linux/desktop_session_factory_linux.h"
 #include "remoting/host/linux/linux_process_launcher_delegate.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 #include "remoting/host/pairing_registry_delegate_linux.h"
 #include "remoting/host/usage_stats_consent.h"
 #include "remoting/host/worker_process_launcher.h"

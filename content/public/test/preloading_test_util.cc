@@ -14,6 +14,7 @@
 #include "content/browser/preloading/preloading_data_impl.h"
 #include "preloading_test_util.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

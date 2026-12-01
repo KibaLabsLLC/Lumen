@@ -12,6 +12,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/token.h"
 #include "content/public/browser/browser_context.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "media/capture/video/video_capture_buffer_pool_impl.h"
 #include "media/capture/video/video_capture_buffer_tracker_factory_impl.h"
 #include "media/capture/video/video_capture_device_client.h"

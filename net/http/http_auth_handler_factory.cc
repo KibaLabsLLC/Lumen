@@ -24,6 +24,7 @@
 #include "net/http/http_auth_preferences.h"
 #include "net/http/http_auth_scheme.h"
 #include "net/log/net_log_values.h"
+#include "net/net_buildflags.h"
 #include "net/ssl/ssl_info.h"
 #include "url/scheme_host_port.h"
 

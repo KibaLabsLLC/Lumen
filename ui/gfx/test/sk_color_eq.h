@@ -6,6 +6,7 @@
 #define UI_GFX_TEST_SK_COLOR_EQ_H_
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 

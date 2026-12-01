@@ -14,6 +14,7 @@
 #include <string_view>
 #include <utility>
 
+#include "base/android/android_info.h"
 #include "base/base64.h"
 #include "base/base64url.h"
 #include "base/byte_size.h"
@@ -53,6 +54,7 @@
 #include "build/buildflag.h"
 #include "crypto/hash.h"
 #include "net/base/chunked_upload_data_stream.h"
+#include "net/base/cronet_buildflags.h"
 #include "net/base/elements_upload_data_stream.h"
 #include "net/base/features.h"
 #include "net/base/hash_value.h"
@@ -121,6 +123,7 @@
 #include "net/log/net_log_source.h"
 #include "net/log/test_net_log.h"
 #include "net/log/test_net_log_util.h"
+#include "net/net_buildflags.h"
 #include "net/proxy_resolution/configured_proxy_resolution_service.h"
 #include "net/quic/mock_crypto_client_stream_factory.h"
 #include "net/quic/quic_server_info.h"
@@ -160,6 +163,7 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/platform_test.h"
+#include "third_party/boringssl/src/include/openssl/ssl.h"
 #include "url/origin.h"
 #include "url/url_constants.h"
 #include "url/url_util.h"

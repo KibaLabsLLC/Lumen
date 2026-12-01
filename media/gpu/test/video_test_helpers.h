@@ -25,6 +25,7 @@
 #include "media/base/video_frame_layout.h"
 #include "media/base/video_types.h"
 #include "media/gpu/test/raw_video.h"
+#include "media/media_buildflags.h"
 #include "media/parsers/ivf_parser.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"

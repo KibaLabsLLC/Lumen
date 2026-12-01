@@ -17,6 +17,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace aura {
 class Window;

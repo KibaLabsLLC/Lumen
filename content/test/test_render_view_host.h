@@ -38,6 +38,7 @@
 #endif
 
 #if BUILDFLAG(IS_MAC)
+#include "third_party/blink/public/mojom/webshare/webshare.mojom.h"
 #endif
 
 // This file provides a testing framework for mocking out the RenderProcessHost

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "base/memory/raw_ptr.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/renderer/api/automation/automation_internal_custom_bindings.h"
 
 #include "base/test/bind.h"

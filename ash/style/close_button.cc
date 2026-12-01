@@ -4,11 +4,13 @@
 
 #include "ash/style/close_button.h"
 
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/style/style_util.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
 #include "ui/gfx/vector_icon_types.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/background.h"
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/rect_based_targeting_utils.h"

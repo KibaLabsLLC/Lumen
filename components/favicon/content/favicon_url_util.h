@@ -6,6 +6,7 @@
 #define COMPONENTS_FAVICON_CONTENT_FAVICON_URL_UTIL_H_
 
 #include <vector>
+#include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
 
 namespace favicon {
 

@@ -12,6 +12,7 @@
 
 #include "components/sync/base/data_type.h"
 #include "components/sync/engine/loopback_server/loopback_server_entity.h"
+#include "components/sync/protocol/sync_entity.pb.h"
 
 namespace sync_pb {
 class EntitySpecifics;

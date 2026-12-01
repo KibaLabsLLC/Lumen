@@ -16,6 +16,7 @@
 #include "base/run_loop.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/ip_endpoint.h"
+#include "services/network/public/mojom/udp_socket.mojom.h"
 
 namespace network::test {
 

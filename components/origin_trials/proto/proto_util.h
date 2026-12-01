@@ -8,6 +8,7 @@
 #include "base/containers/flat_set.h"
 #include "base/time/time.h"
 #include "components/origin_trials/common/persisted_trial_token.h"
+#include "components/origin_trials/proto/db_trial_token.pb.h"
 #include "url/origin.h"
 
 namespace origin_trials_pb {

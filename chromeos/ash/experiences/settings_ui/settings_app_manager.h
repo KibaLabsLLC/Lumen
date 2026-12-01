@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "ash/webui/settings/public/constants/setting.mojom-shared.h"
 #include "base/component_export.h"
 #include "ui/display/types/display_constants.h"
 

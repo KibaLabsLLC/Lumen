@@ -19,6 +19,8 @@
 #include "components/prefs/testing_pref_service.h"
 #include "components/sync/base/time.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/session_specifics.pb.h"
 #include "components/sync/test/data_type_store_test_util.h"
 #include "components/sync/test/test_matchers.h"
 #include "components/sync_device_info/local_device_info_util.h"

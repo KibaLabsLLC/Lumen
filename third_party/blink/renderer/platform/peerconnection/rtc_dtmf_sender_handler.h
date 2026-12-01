@@ -12,6 +12,7 @@
 #include "third_party/blink/renderer/platform/heap/persistent.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/webrtc/api/dtmf_sender_interface.h"
 
 namespace base {
 class SingleThreadTaskRunner;

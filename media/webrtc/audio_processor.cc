@@ -25,6 +25,7 @@
 #include "base/task/thread_pool.h"
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_fifo.h"
 #include "media/base/audio_parameters.h"
@@ -36,6 +37,8 @@
 #include "media/webrtc/helpers.h"
 #include "media/webrtc/ml_model_handle.h"
 #include "media/webrtc/webrtc_features.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+#include "third_party/webrtc/modules/audio_processing/include/audio_processing.h"
 #include "third_party/webrtc_overrides/task_queue_factory.h"
 
 namespace media {

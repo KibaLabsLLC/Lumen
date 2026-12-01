@@ -7,6 +7,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/notreached.h"
 #include "base/time/time.h"
+#include "build/config/linux/dbus/buildflags.h"
 #include "ui/base/idle/idle_internal.h"
 #include "ui/display/screen.h"
 

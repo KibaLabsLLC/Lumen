@@ -18,6 +18,7 @@
 #include "base/system/sys_info.h"
 #include "media/base/android/media_codec_bridge.h"
 #include "media/base/video_codecs.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

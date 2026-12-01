@@ -6,6 +6,7 @@
 
 #include "gpu/ipc/service/image_transport_surface_overlay_mac.h"
 #include "ui/gfx/native_ui_types.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/gl_surface_stub.h"
 
 namespace gpu {

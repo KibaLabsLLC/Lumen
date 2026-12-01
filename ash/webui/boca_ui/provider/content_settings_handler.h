@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_BOCA_UI_PROVIDER_CONTENT_SETTINGS_HANDLER_H_
 #define ASH_WEBUI_BOCA_UI_PROVIDER_CONTENT_SETTINGS_HANDLER_H_
 
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "base/memory/raw_ref.h"
 
 class HostContentSettingsMap;

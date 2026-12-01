@@ -22,6 +22,7 @@
 #include "chromeos/ash/services/cellular_setup/esim_test_base.h"
 #include "chromeos/ash/services/cellular_setup/esim_test_utils.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash::cellular_setup {
 

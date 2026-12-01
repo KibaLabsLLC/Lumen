@@ -8,6 +8,8 @@
 #include <memory>
 
 #include "ash/webui/common/trusted_types_util.h"
+#include "ash/webui/grit/ash_status_area_internals_resources.h"
+#include "ash/webui/grit/ash_status_area_internals_resources_map.h"
 #include "ash/webui/status_area_internals/status_area_internals_handler.h"
 #include "ash/webui/status_area_internals/url_constants.h"
 #include "base/containers/span.h"
@@ -17,6 +19,7 @@
 #include "content/public/common/url_constants.h"
 #include "ui/base/webui/resource_path.h"
 #include "ui/webui/mojo_web_ui_controller.h"
+#include "ui/webui/resources/grit/webui_resources.h"
 
 namespace ash {
 

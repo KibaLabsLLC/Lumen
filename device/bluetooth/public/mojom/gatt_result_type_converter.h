@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "device/bluetooth/bluetooth_gatt_service.h"
+#include "device/bluetooth/public/mojom/device.mojom.h"
 #include "mojo/public/cpp/bindings/type_converter.h"
 
 namespace mojo {

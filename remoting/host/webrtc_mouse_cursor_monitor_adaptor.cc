@@ -10,7 +10,9 @@
 #include "base/logging.h"
 #include "base/memory/ptr_util.h"
 #include "base/sequence_checker.h"
+#include "remoting/proto/coordinates.pb.h"
 #include "remoting/protocol/coordinate_conversion.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 
 namespace remoting {
 

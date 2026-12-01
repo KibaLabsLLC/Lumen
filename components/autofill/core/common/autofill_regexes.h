@@ -15,6 +15,7 @@
 #include "base/sequence_checker.h"
 #include "base/synchronization/lock.h"
 #include "base/types/strong_alias.h"
+#include "third_party/icu/source/i18n/unicode/regex.h"
 
 namespace autofill {
 

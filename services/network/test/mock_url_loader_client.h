@@ -5,6 +5,9 @@
 #ifndef SERVICES_NETWORK_TEST_MOCK_URL_LOADER_CLIENT_H_
 #define SERVICES_NETWORK_TEST_MOCK_URL_LOADER_CLIENT_H_
 
+#include "services/network/public/mojom/early_hints.mojom.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace network {

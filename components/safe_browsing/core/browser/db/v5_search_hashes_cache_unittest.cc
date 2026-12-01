@@ -20,6 +20,7 @@
 #include "components/history/core/test/test_history_database.h"
 #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
 #include "components/safe_browsing/core/common/features.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 #include "components/safe_browsing/core/common/safebrowsing_switches.h"
 #include "crypto/hash.h"
 #include "testing/gtest/include/gtest/gtest.h"

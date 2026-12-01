@@ -10,6 +10,7 @@
 
 #include "base/strings/strcat.h"
 #include "net/base/url_util.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

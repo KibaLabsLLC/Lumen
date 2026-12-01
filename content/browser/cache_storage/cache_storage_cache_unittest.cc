@@ -44,6 +44,7 @@
 #include "base/types/expected.h"
 #include "build/build_config.h"
 #include "components/services/storage/public/cpp/buckets/constants.h"
+#include "components/services/storage/public/mojom/cache_storage_control.mojom.h"
 #include "content/browser/blob_storage/chrome_blob_storage_context.h"
 #include "content/browser/cache_storage/cache_storage.h"
 #include "content/browser/cache_storage/cache_storage_cache_handle.h"
@@ -74,6 +75,7 @@
 #include "storage/common/quota/padding_key.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom.h"
 #include "url/origin.h"
 
 using blink::FetchAPIRequestHeadersMap;

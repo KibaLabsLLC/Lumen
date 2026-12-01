@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/signin/internal/identity_manager/oauth_multilogin_token_fetcher.h"
 #include "components/signin/public/base/hybrid_encryption_key.h"
+#include "components/signin/public/base/signin_buildflags.h"
 #include "components/signin/public/identity_manager/accounts_cookie_mutator.h"
 #include "google_apis/gaia/core_account_id.h"
 #include "google_apis/gaia/gaia_auth_consumer.h"
@@ -22,6 +23,7 @@
 #include "google_apis/gaia/gaia_id.h"
 #include "google_apis/gaia/oauth_multilogin_result.h"
 #include "net/cookies/cookie_access_result.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 
 class GaiaAuthFetcher;
 class GoogleServiceAuthError;

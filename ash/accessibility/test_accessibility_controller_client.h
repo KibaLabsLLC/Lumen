@@ -10,6 +10,7 @@
 #include "ash/public/cpp/accessibility_controller_client.h"
 #include "ash/public/cpp/accessibility_controller_enums.h"
 #include "chromeos/ash/components/audio/sounds.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/gfx/geometry/point.h"
 
 namespace ash {

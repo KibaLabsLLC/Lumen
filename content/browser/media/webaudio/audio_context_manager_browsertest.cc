@@ -12,6 +12,7 @@
 #include "content/shell/browser/shell.h"
 #include "media/base/media_switches.h"
 #include "net/dns/mock_host_resolver.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace {
 

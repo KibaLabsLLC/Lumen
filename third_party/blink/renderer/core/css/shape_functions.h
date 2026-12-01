@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_CSS_SHAPE_FUNCTIONS_H_
 
 #include "third_party/blink/renderer/core/css/css_shape_value.h"
+#include "third_party/blink/renderer/core/css_value_keywords.h"
 #include "third_party/blink/renderer/core/style/style_shape.h"
 
 namespace blink {

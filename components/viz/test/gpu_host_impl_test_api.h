@@ -13,6 +13,7 @@
 #include "build/build_config.h"
 #include "components/viz/host/gpu_host_impl.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/privileged/mojom/gl/gpu_service.mojom.h"
 
 namespace viz {
 class GpuHostImpl;

@@ -5,6 +5,7 @@
 #ifndef ASH_WALLPAPER_WALLPAPER_UTILS_SCORED_SAMPLE_H_
 #define ASH_WALLPAPER_WALLPAPER_UTILS_SCORED_SAMPLE_H_
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/image/image_skia.h"
 
 namespace ash {

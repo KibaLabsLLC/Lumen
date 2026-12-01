@@ -13,7 +13,9 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/values.h"
+#include "components/grit/components_resources.h"
 #include "components/web_distiller/core/distiller_options.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 #include "components/web_distiller/core/web_distiller_features.h"
 #include "ui/base/resource/resource_bundle.h"
 

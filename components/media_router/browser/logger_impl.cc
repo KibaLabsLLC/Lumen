@@ -13,6 +13,7 @@
 #include "base/values.h"
 #include "components/media_router/browser/log_util.h"
 #include "components/media_router/common/media_source.h"
+#include "components/media_router/common/mojom/logger.mojom-shared.h"
 #include "url/gurl.h"
 
 namespace media_router {

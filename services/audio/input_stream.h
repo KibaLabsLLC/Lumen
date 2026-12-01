@@ -14,6 +14,9 @@
 #include "base/sequence_checker.h"
 #include "base/sync_socket.h"
 #include "base/unguessable_token.h"
+#include "media/mojo/mojom/audio_data_pipe.mojom.h"
+#include "media/mojo/mojom/audio_input_stream.mojom.h"
+#include "media/mojo/mojom/audio_logging.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
@@ -21,6 +24,7 @@
 #include "mojo/public/cpp/bindings/shared_remote.h"
 #include "services/audio/input_controller.h"
 #include "services/audio/loopback_mixin.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 class AecdumpRecordingManager;

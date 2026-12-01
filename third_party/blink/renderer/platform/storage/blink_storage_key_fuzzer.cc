@@ -13,6 +13,7 @@
 #include "net/base/features.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "third_party/blink/public/common/storage_key/storage_key_mojom_traits.h"
+#include "third_party/blink/public/mojom/storage_key/storage_key.mojom-shared.h"
 #include "third_party/blink/renderer/platform/storage/blink_storage_key_mojom_traits.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/partitions.h"
 #include "third_party/blink/renderer/platform/wtf/wtf.h"

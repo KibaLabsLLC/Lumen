@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 
+#include "components/metrics/dwa/mojom/dwa_interface.mojom.h"
 
 namespace metrics::dwa {
 class DwaRecorder;

@@ -50,6 +50,7 @@
 #include "sandbox/linux/services/namespace_sandbox.h"
 #include "sandbox/policy/linux/sandbox_linux.h"
 #include "sandbox/policy/sandbox.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 // See
 // https://chromium.googlesource.com/chromium/src/+/main/docs/linux/zygote.md

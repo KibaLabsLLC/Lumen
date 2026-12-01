@@ -10,6 +10,8 @@
 #include "base/test/test_future.h"
 #include "components/consent_auditor/consent_auditor.h"
 #include "components/version_info/version_info.h"
+#include "components/wallet/core/browser/proto/api_v1.pb.h"
+#include "components/wallet/core/browser/proto/private_pass.pb.h"
 #include "components/wallet/core/common/wallet_features.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

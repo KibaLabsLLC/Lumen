@@ -4,6 +4,7 @@
 
 #include "components/paint_preview/common/mock_paint_preview_recorder.h"
 
+#include "components/paint_preview/common/mojom/paint_preview_recorder.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace paint_preview {

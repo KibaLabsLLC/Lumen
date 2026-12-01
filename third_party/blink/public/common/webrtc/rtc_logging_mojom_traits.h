@@ -10,6 +10,7 @@
 #include "base/containers/flat_map.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/webrtc/rtc_logging.mojom-shared.h"
 
 namespace mojo {
 

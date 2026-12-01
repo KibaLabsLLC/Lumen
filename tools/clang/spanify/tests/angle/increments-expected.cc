@@ -5,6 +5,7 @@
 // Increments are rewritten with the span's own `subspan()`, as in every other
 // project.
 
+#include "common/span.h"
 
 int Sum(angle::Span<const int> values, int count) {
   int sum = 0;

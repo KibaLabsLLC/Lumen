@@ -9,6 +9,7 @@
 #include "base/functional/bind.h"
 #include "base/no_destructor.h"
 #include "components/messages/android/message_dispatcher_bridge.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/url_formatter/elide_url.h"
 #include "components/webapps/browser/android/installable/installable_ambient_badge_client.h"
 #include "components/webapps/browser/android/webapps_icon_utils.h"

@@ -25,7 +25,9 @@
 #include "components/download/public/common/input_stream.h"
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"

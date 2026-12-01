@@ -6,6 +6,7 @@
 
 #include <iosfwd>
 
+#include "components/optimization_guide/proto/model_execution.pb.h"
 #include "net/http/http_status_code.h"
 
 namespace optimization_guide {

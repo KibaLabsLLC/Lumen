@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "base/functional/callback.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
 #include "remoting/base/protobuf_http_request_config.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"

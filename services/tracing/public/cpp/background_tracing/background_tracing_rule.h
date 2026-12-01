@@ -12,6 +12,8 @@
 #include "base/observer_list_types.h"
 #include "base/timer/timer.h"
 #include "base/trace_event/named_trigger.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/scenario_config.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
 
 namespace tracing {
 

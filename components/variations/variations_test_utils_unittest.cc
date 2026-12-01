@@ -8,6 +8,7 @@
 
 #include "base/base64.h"
 #include "components/variations/metrics.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/variations_seed_store.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -13,6 +13,7 @@
 
 #include "base/memory/ref_counted.h"
 #include "base/types/pass_key.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "components/security_interstitials/content/security_interstitial_page.h"
 #include "components/security_interstitials/core/unsafe_resource.h"
 #include "content/public/browser/navigation_handle.h"

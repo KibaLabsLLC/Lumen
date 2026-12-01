@@ -14,6 +14,9 @@
 #include "base/task/sequenced_task_runner.h"
 #include "components/language/content/browser/language_code_locator.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/geolocation.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
+#include "services/device/public/mojom/public_ip_address_geolocation_provider.mojom.h"
 
 namespace base {
 template <typename T>

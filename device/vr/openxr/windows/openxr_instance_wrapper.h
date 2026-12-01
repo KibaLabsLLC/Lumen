@@ -7,6 +7,7 @@
 
 #include "base/memory/singleton.h"
 #include "device/vr/vr_export.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

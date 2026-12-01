@@ -5,6 +5,7 @@
 #ifndef HEADLESS_LIB_BROWSER_PROTOCOL_DOMAIN_HANDLER_H_
 #define HEADLESS_LIB_BROWSER_PROTOCOL_DOMAIN_HANDLER_H_
 
+#include "headless/lib/browser/protocol/protocol.h"
 
 namespace headless {
 

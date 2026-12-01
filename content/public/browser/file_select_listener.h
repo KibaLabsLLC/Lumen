@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/memory/ref_counted.h"
+#include "third_party/blink/public/mojom/choosers/file_chooser.mojom.h"
 
 namespace content {
 

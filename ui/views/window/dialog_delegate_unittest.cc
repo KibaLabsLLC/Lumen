@@ -12,6 +12,8 @@
 #include "base/test/bind.h"
 #include "build/build_config.h"
 #include "ui/base/hit_test.h"
+#include "ui/base/mojom/dialog_button.mojom.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/events/event_processor.h"
 #include "ui/gfx/native_ui_types.h"
 #include "ui/views/bubble/bubble_border.h"

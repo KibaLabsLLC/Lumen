@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "net/base/isolation_info.h"
 #include "net/base/schemeful_site.h"
+#include "services/network/public/mojom/restricted_device_bound_sessions.mojom.h"
 #include "url/origin.h"
 
 namespace net::device_bound_sessions {

@@ -4,6 +4,7 @@
 
 #include "net/quic/quic_endpoint.h"
 
+#include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 
 namespace net {
 

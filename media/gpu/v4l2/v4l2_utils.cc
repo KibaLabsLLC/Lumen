@@ -33,6 +33,7 @@
 #include "media/gpu/chromeos/fourcc.h"
 #include "media/gpu/macros.h"
 #include "media/gpu/v4l2/v4l2_device.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/geometry/size.h"
 
 // This has not been accepted upstream.

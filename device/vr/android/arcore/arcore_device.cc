@@ -22,6 +22,8 @@
 #include "device/vr/android/xr_java_coordinator.h"
 #include "device/vr/public/cpp/features.h"
 #include "device/vr/public/cpp/xr_frame_sink_client.h"
+#include "ipc/constants.mojom-forward.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "ui/android/window_android.h"
 #include "ui/display/display.h"
 

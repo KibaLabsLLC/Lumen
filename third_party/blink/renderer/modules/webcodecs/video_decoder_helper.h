@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "media/base/media_types.h"
+#include "media/media_buildflags.h"
 #include "third_party/blink/renderer/modules/modules_export.h"
 #include "ui/gfx/hdr_metadata.h"
 

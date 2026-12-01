@@ -16,6 +16,8 @@
 #include "third_party/blink/renderer/platform/scheduler/public/task_attribution_info.h"
 #include "third_party/blink/renderer/platform/scheduler/public/task_attribution_tracker.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "third_party/googletest/src/googlemock/include/gmock/gmock-matchers.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace blink::scheduler {
 

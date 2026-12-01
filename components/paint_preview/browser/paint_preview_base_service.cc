@@ -15,6 +15,7 @@
 #include "build/build_config.h"
 #include "components/paint_preview/browser/compositor_utils.h"
 #include "components/paint_preview/browser/paint_preview_client.h"
+#include "components/paint_preview/common/mojom/paint_preview_recorder.mojom.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/web_contents.h"
 #include "ui/gfx/geometry/rect.h"

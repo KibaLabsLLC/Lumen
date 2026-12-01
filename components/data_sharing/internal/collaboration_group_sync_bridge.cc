@@ -16,7 +16,9 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/model/data_type_sync_bridge.h"
 #include "components/sync/model/mutable_data_batch.h"
+#include "components/sync/protocol/collaboration_group_specifics.pb.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace data_sharing {
 

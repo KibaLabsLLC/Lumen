@@ -12,7 +12,9 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "ui/webui/examples/browser/ui/web/browser_page_handler.h"
+#include "ui/webui/examples/resources/browser/grit/webui_examples_browser_resources.h"
 
 namespace webui_examples {
 

@@ -14,6 +14,7 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/content_index_context.h"
 #include "content/public/browser/content_index_provider.h"
+#include "third_party/blink/public/mojom/content_index/content_index.mojom.h"
 
 class GURL;
 

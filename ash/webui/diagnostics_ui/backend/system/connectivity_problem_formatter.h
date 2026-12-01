@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "chromeos/services/network_health/public/mojom/network_diagnostics.mojom.h"
 
 namespace ash::diagnostics {
 

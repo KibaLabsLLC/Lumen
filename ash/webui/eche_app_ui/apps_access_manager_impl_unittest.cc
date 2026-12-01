@@ -10,6 +10,7 @@
 #include "ash/webui/eche_app_ui/fake_eche_message_receiver.h"
 #include "ash/webui/eche_app_ui/fake_feature_status_provider.h"
 #include "ash/webui/eche_app_ui/pref_names.h"
+#include "ash/webui/eche_app_ui/proto/exo_messages.pb.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/scoped_feature_list.h"
 #include "chromeos/ash/components/phonehub/multidevice_feature_access_manager.h"

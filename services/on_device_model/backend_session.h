@@ -6,6 +6,7 @@
 #define SERVICES_ON_DEVICE_MODEL_BACKEND_SESSION_H_
 
 #include "mojo/public/cpp/bindings/message.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 namespace on_device_model {
 

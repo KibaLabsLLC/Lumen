@@ -25,6 +25,11 @@
 #include "net/http/http_request_headers.h"
 #include "net/log/net_log_with_source.h"
 #include "net/quic/web_transport_client.h"
+#include "net/third_party/quiche/src/quiche/web_transport/web_transport.h"
+#include "services/network/public/mojom/client_security_state.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
+#include "services/network/public/mojom/web_transport.mojom.h"
 
 class GURL;
 

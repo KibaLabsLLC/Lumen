@@ -7,6 +7,9 @@
 #include <fuchsia/fonts/cpp/fidl.h>
 
 #include "skia/ext/font_utils.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/ports/SkFontMgr_fuchsia.h"
+#include "third_party/skia/include/ports/SkFontScanner_Fontations.h"
 
 namespace skia {
 

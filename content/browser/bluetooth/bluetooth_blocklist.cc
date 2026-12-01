@@ -13,6 +13,7 @@
 #include "content/public/browser/bluetooth_delegate.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/common/content_client.h"
+#include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom.h"
 
 using device::BluetoothUUID;
 using ManufacturerId = device::BluetoothDevice::ManufacturerId;

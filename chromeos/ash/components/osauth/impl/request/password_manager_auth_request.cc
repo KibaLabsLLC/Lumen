@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/login/auth/public/user_context.h"
 #include "ui/base/l10n/l10n_util.h"

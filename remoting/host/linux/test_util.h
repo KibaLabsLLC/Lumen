@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "remoting/host/linux/gnome_display_config.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <vector>
 
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

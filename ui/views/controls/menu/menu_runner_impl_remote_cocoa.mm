@@ -5,6 +5,7 @@
 #include "ui/views/controls/menu/menu_runner_impl_remote_cocoa.h"
 
 #include "components/remote_cocoa/browser/window.h"
+#include "components/remote_cocoa/common/native_widget_ns_window.mojom.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/models/menu_model.h"
 #include "ui/color/color_provider.h"

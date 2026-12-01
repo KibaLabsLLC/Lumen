@@ -10,6 +10,7 @@
 #include "base/time/time.h"
 #include "components/sync/base/sync_invalidation.h"
 #include "components/sync/engine/cycle/sync_cycle.h"
+#include "services/network/public/mojom/network_change_manager.mojom.h"
 
 namespace syncer {
 

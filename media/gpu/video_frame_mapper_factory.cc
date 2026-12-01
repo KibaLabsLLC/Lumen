@@ -6,6 +6,8 @@
 
 #include "build/build_config.h"
 #include "media/base/decoder.h"
+#include "media/gpu/buildflags.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
 // These includes are used for non-ChromeOS platforms as well.

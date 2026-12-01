@@ -6,6 +6,7 @@
 #define COMPONENTS_FEATURE_ENGAGEMENT_INTERNAL_EVENT_STORAGE_MIGRATION_H_
 
 #include "base/memory/weak_ptr.h"
+#include "components/feature_engagement/internal/proto/feature_event.pb.h"
 #include "components/leveldb_proto/public/proto_database.h"
 
 namespace feature_engagement {

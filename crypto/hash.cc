@@ -15,6 +15,8 @@
 #include "base/files/file.h"
 #include "base/memory/page_size.h"
 #include "base/notreached.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace crypto::hash {
 

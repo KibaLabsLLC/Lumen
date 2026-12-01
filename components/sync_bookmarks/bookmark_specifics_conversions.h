@@ -10,6 +10,7 @@
 #include <string>
 
 #include "base/uuid.h"
+#include "components/sync/protocol/bookmark_specifics.pb.h"
 
 namespace bookmarks {
 class BookmarkNode;

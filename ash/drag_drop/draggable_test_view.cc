@@ -5,6 +5,7 @@
 #include "ash/drag_drop/draggable_test_view.h"
 
 #include "base/files/file_path.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/dragdrop/drag_drop_types.h"
 #include "ui/base/dragdrop/os_exchange_data.h"
 #include "ui/base/dragdrop/os_exchange_data_provider.h"

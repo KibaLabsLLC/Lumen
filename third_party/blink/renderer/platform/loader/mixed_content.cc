@@ -31,6 +31,8 @@
 #include "third_party/blink/renderer/platform/loader/mixed_content.h"
 
 #include "base/notreached.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-blink.h"
+#include "third_party/blink/public/mojom/loader/mixed_content.mojom-blink.h"
 
 namespace blink {
 

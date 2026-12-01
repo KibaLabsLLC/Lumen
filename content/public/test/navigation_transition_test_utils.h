@@ -7,6 +7,7 @@
 
 #include "base/functional/callback.h"
 #include "base/run_loop.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace content {
 class NavigationController;

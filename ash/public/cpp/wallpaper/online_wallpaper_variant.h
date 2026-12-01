@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "ash/public/cpp/ash_public_export.h"
+#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "url/gurl.h"
 
 namespace ash {

@@ -6,6 +6,8 @@
 #define ASH_WALLPAPER_MOCK_SEA_PEN_FETCHER_H_
 
 #include "ash/wallpaper/sea_pen_fetcher.h"
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
+#include "components/manta/proto/manta.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace ash {

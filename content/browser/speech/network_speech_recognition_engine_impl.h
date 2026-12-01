@@ -25,6 +25,9 @@
 #include "content/browser/speech/speech_recognition_engine.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/speech_recognition_session_preamble.h"
+#include "media/mojo/mojom/speech_recognition_error.mojom.h"
+#include "media/mojo/mojom/speech_recognition_grammar.mojom.h"
+#include "media/mojo/mojom/speech_recognition_result.mojom.h"
 #include "services/network/public/cpp/simple_url_loader_stream_consumer.h"
 
 class AudioChunk;

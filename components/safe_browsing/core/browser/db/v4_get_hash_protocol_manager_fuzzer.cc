@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "components/safe_browsing/core/browser/db/safebrowsing.pb.h"
 
 namespace safe_browsing {
 

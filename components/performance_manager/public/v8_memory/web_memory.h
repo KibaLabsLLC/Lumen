@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
+#include "components/performance_manager/public/mojom/web_memory.mojom.h"
 
 namespace performance_manager {
 

@@ -14,6 +14,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/signin/public/identity_manager/account_info.h"
+#include "components/trusted_vault/proto/recovery_key_store.pb.h"
 #include "components/trusted_vault/proto_string_bytes_conversion.h"
 #include "components/trusted_vault/recovery_key_store_certificate.h"
 #include "components/trusted_vault/recovery_key_store_connection.h"

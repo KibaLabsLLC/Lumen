@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer.h"
 #include "ui/compositor/layer_nine_patch.h"
 #include "ui/decoration/highlight_border.h"

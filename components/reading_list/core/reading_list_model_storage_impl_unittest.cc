@@ -11,6 +11,7 @@
 #include "base/test/simple_test_clock.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "components/reading_list/core/proto/reading_list.pb.h"
 #include "components/reading_list/core/reading_list_entry.h"
 #include "components/sync/test/data_type_store_test_util.h"
 #include "components/sync/test/test_matchers.h"

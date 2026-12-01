@@ -7,6 +7,7 @@
 
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/fingerprinting_protection/noise_token.h"
+#include "third_party/blink/public/mojom/fingerprinting_protection/noise_token.mojom-shared.h"
 
 namespace mojo {
 

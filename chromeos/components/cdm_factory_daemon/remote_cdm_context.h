@@ -12,6 +12,7 @@
 #include "chromeos/components/cdm_factory_daemon/chromeos_cdm_context.h"
 #include "media/base/cdm_context.h"
 #include "media/base/decryptor.h"
+#include "media/mojo/mojom/cdm_context_for_oopvd.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace chromeos {

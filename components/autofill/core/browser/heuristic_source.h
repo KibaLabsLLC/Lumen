@@ -8,6 +8,7 @@
 #include <optional>
 #include <string_view>
 
+#include "components/autofill/core/browser/form_parsing/buildflags.h"
 #include "components/autofill/core/browser/form_parsing/regex_patterns.h"
 
 namespace autofill {

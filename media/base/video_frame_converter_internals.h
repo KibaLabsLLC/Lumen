@@ -6,6 +6,7 @@
 #define MEDIA_BASE_VIDEO_FRAME_CONVERTER_INTERNALS_H_
 
 #include "media/base/video_frame.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/color_space.h"
 
 namespace media::internals {

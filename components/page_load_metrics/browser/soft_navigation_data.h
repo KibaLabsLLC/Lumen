@@ -8,6 +8,7 @@
 #include "components/page_load_metrics/browser/interaction_to_next_paint_calculator.h"
 #include "components/page_load_metrics/browser/layout_shift_normalization.h"
 #include "components/page_load_metrics/browser/observers/core/largest_contentful_paint_handler.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 
 namespace page_load_metrics {
 

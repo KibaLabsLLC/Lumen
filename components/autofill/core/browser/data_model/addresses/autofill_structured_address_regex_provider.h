@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/no_destructor.h"
 #include "base/synchronization/lock.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace autofill {
 

@@ -15,6 +15,7 @@
 #include "base/memory/raw_ptr.h"
 #include "components/ukm/test_ukm_recorder.h"
 #include "content/public/browser/keep_alive_request_tracker.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
 
 namespace content {

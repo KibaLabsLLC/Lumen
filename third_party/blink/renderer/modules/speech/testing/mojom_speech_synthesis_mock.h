@@ -27,6 +27,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_SPEECH_TESTING_MOJOM_SPEECH_SYNTHESIS_MOCK_H_
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/speech/speech_synthesis.mojom-blink.h"
 #include "third_party/blink/renderer/platform/timer.h"
 #include "third_party/blink/renderer/platform/wtf/deque.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"

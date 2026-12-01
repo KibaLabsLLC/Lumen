@@ -12,6 +12,7 @@
 #include "components/autofill/core/browser/data_model/data_model_util.h"
 #include "components/autofill/core/browser/field_type_util.h"
 #include "components/autofill/core/browser/field_types.h"
+#include "components/autofill/core/browser/proto/server.pb.h"
 
 namespace autofill {
 

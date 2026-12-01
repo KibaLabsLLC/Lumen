@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-test-utils.h"
 
 namespace content {
 

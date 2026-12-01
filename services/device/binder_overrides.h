@@ -9,8 +9,13 @@
 #include "base/functional/callback.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/device/public/mojom/geolocation_context.mojom.h"
+#include "services/device/public/mojom/pressure_manager.mojom.h"
+#include "services/device/public/mojom/time_zone_monitor.mojom.h"
+#include "services/device/public/mojom/usb_manager.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
+#include "services/device/public/mojom/nfc_provider.mojom.h"
 #endif
 
 namespace device {

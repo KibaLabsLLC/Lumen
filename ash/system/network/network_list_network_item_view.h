@@ -9,6 +9,7 @@
 #include "ash/system/network/network_icon_animation_observer.h"
 #include "ash/system/network/network_list_item_view.h"
 #include "ash/system/tray/hover_highlight_view.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/views/view.h"
 

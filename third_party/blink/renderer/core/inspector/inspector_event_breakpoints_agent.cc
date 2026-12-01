@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/inspector/inspector_event_breakpoints_agent.h"
 
+#include "third_party/blink/renderer/core/inspector/protocol/debugger.h"
 #include "third_party/blink/renderer/core/inspector/v8_inspector_string.h"
 #include "third_party/blink/renderer/core/probe/core_probes.h"
 #include "third_party/inspector_protocol/crdtp/json.h"

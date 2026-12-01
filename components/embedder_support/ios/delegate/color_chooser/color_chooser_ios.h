@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "base/memory/raw_ptr.h"
 #include "content/public/browser/color_chooser.h"
+#include "third_party/blink/public/mojom/choosers/color_chooser.mojom.h"
 
 namespace content {
 class WebContents;

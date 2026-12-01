@@ -32,6 +32,7 @@
 #include "device/bluetooth/bluetooth_device.h"
 #include "device/bluetooth/floss/floss_features.h"
 #include "device/bluetooth/public/cpp/bluetooth_address.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 namespace {
 

@@ -17,6 +17,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "net/base/network_handle.h"
 #include "net/http/bidirectional_stream.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 
 namespace net {
 struct BidirectionalStreamRequestInfo;

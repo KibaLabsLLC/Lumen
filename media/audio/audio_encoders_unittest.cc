@@ -25,6 +25,7 @@
 #include "media/base/converting_audio_fifo.h"
 #include "media/base/media_serializers.h"
 #include "media/base/status.h"
+#include "media/media_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/opus/src/include/opus.h"
 

@@ -14,10 +14,14 @@
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
 #include "remoting/host/host_mock_objects.h"
+#include "remoting/proto/coordinates.pb.h"
+#include "remoting/proto/video.pb.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
 #include "remoting/protocol/protocol_mock_objects.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor.h"
 
 using ::remoting::protocol::MockClientStub;
 

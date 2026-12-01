@@ -4,6 +4,8 @@
 
 #include "ash/public/mojom/accelerator_keys_mojom_traits.h"
 
+#include "ash/public/mojom/accelerator_keys.mojom-shared.h"
+#include "ash/public/mojom/accelerator_keys.mojom.h"
 #include "base/notreached.h"
 #include "ui/events/keycodes/keyboard_codes_posix.h"
 

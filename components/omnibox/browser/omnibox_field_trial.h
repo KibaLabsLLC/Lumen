@@ -19,6 +19,7 @@
 #include "components/omnibox/browser/autocomplete_match_type.h"
 #include "components/omnibox/browser/autocomplete_provider.h"
 #include "components/omnibox/common/omnibox_features.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 namespace base {
 class TimeDelta;

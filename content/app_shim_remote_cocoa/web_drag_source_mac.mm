@@ -24,6 +24,7 @@
 #include "components/remote_cocoa/app_shim/application_bridge.h"
 #include "content/browser/download/drag_download_file.h"
 #include "content/browser/download/drag_download_util.h"
+#include "content/common/web_contents_ns_view_bridge.mojom.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/drop_data.h"

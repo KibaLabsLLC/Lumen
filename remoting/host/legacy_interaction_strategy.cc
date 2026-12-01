@@ -36,6 +36,10 @@
 #include "remoting/protocol/desktop_capturer_proxy.h"
 #include "remoting/protocol/desktop_capturer_wrapper.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "remoting/host/chromeos/frame_sink_desktop_capturer.h"
@@ -48,6 +52,7 @@
 #endif
 
 #if defined(REMOTING_USE_X11)
+#include "third_party/webrtc/modules/desktop_capture/linux/x11/shared_x_display.h"
 #endif
 
 namespace remoting {

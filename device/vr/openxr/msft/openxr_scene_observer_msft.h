@@ -12,6 +12,7 @@
 #include "device/vr/openxr/openxr_extension_handle.h"
 #include "device/vr/openxr/msft/openxr_scene_msft.h"
 #include "device/vr/openxr/msft/openxr_scene_bounds_msft.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

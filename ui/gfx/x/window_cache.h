@@ -19,6 +19,7 @@
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/shape.h"
 #include "ui/gfx/x/window_event_manager.h"
 
 namespace x11 {

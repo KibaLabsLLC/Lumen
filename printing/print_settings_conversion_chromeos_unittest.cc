@@ -9,6 +9,7 @@
 
 #include "base/test/values_test_util.h"
 #include "base/values.h"
+#include "printing/mojom/print.mojom.h"
 
 namespace printing {
 

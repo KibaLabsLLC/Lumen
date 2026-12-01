@@ -6,6 +6,7 @@
 #define CONTENT_RENDERER_POLICY_CONTAINER_UTIL_H_
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/frame/policy_container.mojom-forward.h"
 #include "third_party/blink/public/platform/web_policy_container.h"
 
 namespace content {

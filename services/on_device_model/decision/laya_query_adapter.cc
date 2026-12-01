@@ -14,6 +14,8 @@
 #include "base/strings/string_util.h"
 #include "base/types/expected.h"
 #include "base/types/expected_macros.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
+#include "third_party/sentencepiece/src/src/sentencepiece_model.pb.h"
 #include "third_party/sentencepiece/src/src/sentencepiece_processor.h"
 
 namespace on_device_model {

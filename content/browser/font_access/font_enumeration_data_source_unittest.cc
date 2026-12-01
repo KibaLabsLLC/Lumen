@@ -10,6 +10,7 @@
 #include "base/i18n/language_tag.h"
 #include "base/i18n/rtl.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/common/font_access/font_enumeration_table.pb.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include "content/browser/font_access/font_enumeration_data_source_mac.h"

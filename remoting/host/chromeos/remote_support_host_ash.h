@@ -15,6 +15,7 @@
 #include "base/sequence_checker.h"
 #include "remoting/host/chromeos/session_id.h"
 #include "remoting/host/it2me/it2me_native_messaging_host_ash.h"
+#include "remoting/host/mojom/remote_support.mojom-forward.h"
 
 namespace remoting {
 

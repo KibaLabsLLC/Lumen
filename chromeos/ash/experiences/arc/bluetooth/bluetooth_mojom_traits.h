@@ -9,6 +9,7 @@
 #include <optional>
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/bluetooth.mojom.h"
 #include "device/bluetooth/bluetooth_advertisement.h"
 #include "device/bluetooth/bluetooth_common.h"
 #include "device/bluetooth/bluez/bluetooth_service_attribute_value_bluez.h"

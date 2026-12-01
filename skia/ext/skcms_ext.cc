@@ -8,6 +8,7 @@
 #include <numeric>
 
 #include "base/check.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 namespace skcms {
 

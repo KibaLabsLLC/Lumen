@@ -53,6 +53,7 @@
 #include "crypto/unexportable_key_metrics.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
 
 namespace crypto {
 

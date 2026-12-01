@@ -5,8 +5,14 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_AI_DECISION_MODEL_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_AI_DECISION_MODEL_H_
 
+#include "third_party/blink/public/mojom/ai/ai_decision_model.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/idl_types.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_availability.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_decision_model_create_core_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_decision_model_create_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_decision_model_decide_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_performance_preference.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
 #include "third_party/blink/renderer/modules/ai/abort_manager.h"
 #include "third_party/blink/renderer/modules/modules_export.h"

@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "media/base/media_export.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 
 namespace media {
 

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "ash/public/mojom/accelerator_actions_mojom_traits.h"
+#include "ash/public/mojom/accelerator_actions.mojom.h"
 
 #include <algorithm>
 

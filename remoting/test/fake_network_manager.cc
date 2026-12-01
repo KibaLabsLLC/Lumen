@@ -10,6 +10,7 @@
 #include "base/location.h"
 #include "base/task/single_thread_task_runner.h"
 #include "components/webrtc/net_address_utils.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 
 namespace remoting {
 

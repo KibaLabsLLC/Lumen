@@ -14,6 +14,7 @@
 #include "base/timer/timer.h"
 #include "chromeos/ash/services/device_sync/cryptauth_device_activity_getter.h"
 #include "chromeos/ash/services/device_sync/network_request_error.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_devicesync.pb.h"
 #include "chromeos/ash/services/device_sync/public/cpp/client_app_metadata_provider.h"
 
 namespace ash {

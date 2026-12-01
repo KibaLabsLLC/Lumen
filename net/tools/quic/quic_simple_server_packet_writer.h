@@ -8,6 +8,9 @@
 #include <stddef.h>
 
 #include "base/memory/weak_ptr.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_connection.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_packet_writer.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_packets.h"
 
 namespace quic {
 class QuicDispatcher;

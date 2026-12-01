@@ -14,6 +14,7 @@
 #include "base/notreached.h"
 #include "base/numerics/checked_math.h"
 #include "media/gpu/vaapi/test/fake_libva_driver/fake_driver.h"
+#include "third_party/libyuv/include/libyuv.h"
 
 VAStatus FakeTerminate(VADriverContextP ctx) {
   delete static_cast<media::internal::FakeDriver*>(ctx->pDriverData);

@@ -12,6 +12,7 @@
 #include "components/device_signals/core/browser/system_signals_service_host.h"
 #include "components/device_signals/core/browser/user_permission_service.h"
 #include "components/device_signals/core/common/common_types.h"
+#include "components/device_signals/core/common/mojom/system_signals.mojom.h"
 
 namespace device_signals {
 

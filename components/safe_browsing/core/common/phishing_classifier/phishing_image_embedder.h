@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "ui/gfx/image/image.h"
 
 namespace safe_browsing {

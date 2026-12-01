@@ -6,6 +6,7 @@
 
 #include "content/public/browser/storage_partition.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace browsing_data {
 

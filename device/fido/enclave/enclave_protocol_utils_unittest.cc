@@ -24,6 +24,7 @@
 #include "components/cbor/values.h"
 #include "components/cbor/writer.h"
 #include "components/device_event_log/device_event_log.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "device/fido/ctap_make_credential_request.h"
 #include "device/fido/enclave/constants.h"
 #include "device/fido/json_request.h"

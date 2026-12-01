@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/extension_id.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -5,6 +5,7 @@
 #include "components/private_ai/ios/private_ai_network_driver_ios.h"
 
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/platform_test.h"
 

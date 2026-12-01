@@ -19,6 +19,7 @@
 #include "components/web_distiller/core/distilled_page_prefs.h"
 #include "components/web_distiller/core/fake_distiller.h"
 #include "components/web_distiller/core/fake_distiller_page.h"
+#include "components/web_distiller/core/proto/distilled_article.pb.h"
 #include "components/web_distiller/core/task_tracker.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

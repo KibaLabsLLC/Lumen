@@ -14,6 +14,7 @@
 #include "content/browser/media/media_keys_listener_manager_impl.h"
 #include "content/public/browser/media_keys_listener_manager.h"
 #include "content/public/browser/media_session_service.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/base/accelerators/media_keys_util.h"
 

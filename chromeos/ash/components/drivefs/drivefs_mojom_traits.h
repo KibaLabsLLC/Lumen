@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_DRIVEFS_DRIVEFS_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom-shared.h"
 #include "components/drive/file_errors.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 

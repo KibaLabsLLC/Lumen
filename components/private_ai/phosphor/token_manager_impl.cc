@@ -14,6 +14,7 @@
 #include "components/private_ai/features.h"
 #include "components/private_ai/phosphor/feature_token_manager.h"
 #include "components/private_ai/phosphor/token_fetcher.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 
 namespace private_ai::phosphor {
 

@@ -3,6 +3,10 @@
 // found in the LICENSE file.
 
 #include "components/proto_extras/proto_matchers.h"
+#include "components/proto_extras/test_proto/test_proto.pb.h"
+#include "components/proto_extras/test_proto/test_proto_dependency.pb.h"
+#include "components/proto_extras/test_proto2/test_proto2.pb.h"
+#include "components/proto_extras/test_proto_edition/test_proto_edition.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

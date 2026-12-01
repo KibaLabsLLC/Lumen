@@ -20,6 +20,7 @@
 #include "ui/views/border.h"
 #include "ui/views/controls/menu/menu_config.h"
 #include "ui/views/controls/menu/menu_separator.h"
+#include "ui/views/vector_icons.h"
 
 namespace {
 

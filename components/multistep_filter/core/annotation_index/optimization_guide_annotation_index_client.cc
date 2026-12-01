@@ -17,11 +17,13 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "components/multistep_filter/core/annotation_index/annotation_index_conversion_util.h"
+#include "components/multistep_filter/core/annotation_index/proto/annotation_index.pb.h"
 #include "components/multistep_filter/core/data_models/filter_annotation.h"
 #include "components/multistep_filter/core/data_models/filter_suggestion_candidate.h"
 #include "components/multistep_filter/core/logging/multistep_filter_logger.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
 #include "components/optimization_guide/core/hints/optimization_metadata.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "url/gurl.h"
 
 namespace multistep_filter {

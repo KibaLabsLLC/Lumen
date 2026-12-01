@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"
 #include "net/quic/quic_chromium_client_session.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_crypto_client_stream.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using std::string;

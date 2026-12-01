@@ -6,6 +6,7 @@
 #define CC_MOJOM_BROWSER_CONTROLS_OFFSET_TAG_MODIFICATIONS_MOJOM_TRAITS_H_
 
 #include "cc/input/browser_controls_offset_tag_modifications.h"
+#include "cc/mojom/browser_controls_offset_tag_modifications.mojom-shared.h"
 #include "services/viz/public/cpp/compositing/offset_tag_mojom_traits.h"
 
 namespace mojo {

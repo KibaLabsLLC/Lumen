@@ -23,6 +23,9 @@
 #include "ui/base/interaction/element_identifier.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/webui/resources/cr_components/help_bubble/help_bubble.mojom.h"
+#include "ui/webui/resources/js/tracked_element/tracked_element.mojom-forward.h"
+#include "ui/webui/resources/js/tracked_element/tracked_element.mojom.h"
 
 namespace content {
 class WebContents;

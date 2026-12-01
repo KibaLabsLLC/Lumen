@@ -23,6 +23,7 @@
 #include "remoting/base/constants.h"
 #include "remoting/host/base/switches.h"
 #include "remoting/host/mojo_caller_security_checker.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

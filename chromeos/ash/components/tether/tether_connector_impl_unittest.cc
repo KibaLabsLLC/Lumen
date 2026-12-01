@@ -33,6 +33,7 @@
 #include "chromeos/ash/components/tether/mock_tether_host_response_recorder.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 using testing::Eq;
 using testing::Optional;

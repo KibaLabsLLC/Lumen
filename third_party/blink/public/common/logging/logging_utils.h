@@ -7,6 +7,7 @@
 
 #include "base/logging.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-forward.h"
 
 namespace blink {
 

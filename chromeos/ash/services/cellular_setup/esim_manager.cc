@@ -13,8 +13,10 @@
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/services/cellular_setup/esim_profile.h"
 #include "chromeos/ash/services/cellular_setup/euicc.h"
+#include "chromeos/ash/services/cellular_setup/public/mojom/esim_manager.mojom.h"
 #include "components/device_event_log/device_event_log.h"
 #include "dbus/object_path.h"
+#include "third_party/cros_system_api/dbus/hermes/dbus-constants.h"
 
 namespace ash::cellular_setup {
 

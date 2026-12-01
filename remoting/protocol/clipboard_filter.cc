@@ -4,6 +4,7 @@
 
 #include "remoting/protocol/clipboard_filter.h"
 
+#include "remoting/proto/internal.pb.h"
 
 namespace remoting::protocol {
 

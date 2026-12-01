@@ -6,6 +6,7 @@
 
 #include "base/functional/bind.h"
 #include "media/base/video_codecs.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "media/mojo/services/webrtc_video_perf_recorder.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -5,6 +5,8 @@
 #ifndef GIN_PERSISTENT_H_
 #define GIN_PERSISTENT_H_
 
+#include "v8/include/cppgc/persistent.h"
+#include "v8/include/cppgc/source-location.h"
 
 namespace gin {
 

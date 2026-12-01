@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/web/web_v8_features.h"
 
+#include "third_party/blink/public/mojom/browser_interface_broker.mojom-forward.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/renderer/core/context_features/context_feature_settings.h"
 #include "third_party/blink/renderer/core/workers/worker_backing_thread.h"
@@ -13,6 +14,7 @@
 #include "third_party/blink/renderer/platform/scheduler/public/main_thread.h"
 #include "third_party/blink/renderer/platform/scheduler/public/main_thread_scheduler.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 namespace {

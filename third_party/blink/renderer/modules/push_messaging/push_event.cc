@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/modules/push_messaging/push_event.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_arraybuffer_arraybufferview_usvstring.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_push_event_init.h"
 #include "third_party/blink/renderer/core/typed_arrays/dom_array_buffer_util.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 

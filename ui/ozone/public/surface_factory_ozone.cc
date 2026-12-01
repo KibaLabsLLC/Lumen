@@ -11,6 +11,7 @@
 #include "base/command_line.h"
 #include "base/notimplemented.h"
 #include "components/viz/common/resources/shared_image_format_utils.h"
+#include "gpu/vulkan/buildflags.h"
 #include "ui/gfx/native_pixmap.h"
 #include "ui/gl/gl_implementation.h"
 #include "ui/ozone/public/overlay_surface.h"

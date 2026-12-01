@@ -25,6 +25,10 @@
 #include "chromeos/ash/components/chaps_util/chaps_slot_session.h"
 #include "crypto/chaps_support.h"
 #include "crypto/scoped_nss_types.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
+#include "third_party/boringssl/src/include/openssl/pkcs8.h"
+#include "third_party/boringssl/src/include/openssl/stack.h"
 
 namespace chromeos {
 

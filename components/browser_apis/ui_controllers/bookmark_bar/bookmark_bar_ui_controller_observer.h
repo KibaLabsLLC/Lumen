@@ -6,6 +6,7 @@
 #define COMPONENTS_BROWSER_APIS_UI_CONTROLLERS_BOOKMARK_BAR_BOOKMARK_BAR_UI_CONTROLLER_OBSERVER_H_
 
 #include "base/observer_list_types.h"
+#include "components/browser_apis/ui_controllers/bookmark_bar/bookmark_bar_api.mojom.h"
 
 namespace bookmark_bar_api {
 

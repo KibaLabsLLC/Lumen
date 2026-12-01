@@ -15,6 +15,7 @@
 #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
 #include "components/viz/test/fake_compositor_frame_sink_client.h"
 #include "gpu/GLES2/gl2extchromium.h"
+#include "services/viz/public/mojom/compositing/layer_context.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace viz {

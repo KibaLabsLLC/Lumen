@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "remoting/proto/control.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting::protocol {
 

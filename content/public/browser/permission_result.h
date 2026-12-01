@@ -7,6 +7,7 @@
 
 #include "components/content_settings/core/common/content_settings.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 
 namespace content {
 

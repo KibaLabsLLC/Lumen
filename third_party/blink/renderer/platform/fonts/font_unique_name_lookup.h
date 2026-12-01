@@ -11,6 +11,8 @@
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_WIN)
 #include "third_party/blink/public/common/font_unique_name_lookup/font_table_matcher.h"

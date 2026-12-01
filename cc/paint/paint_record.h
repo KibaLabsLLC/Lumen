@@ -8,6 +8,7 @@
 #include "base/containers/flat_map.h"
 #include "cc/paint/paint_export.h"
 #include "cc/paint/paint_op_buffer.h"
+#include "third_party/skia/include/core/SkPicture.h"
 
 class SkMatrix;
 struct SkRect;

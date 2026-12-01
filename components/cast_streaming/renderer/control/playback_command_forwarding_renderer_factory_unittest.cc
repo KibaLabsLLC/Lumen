@@ -14,6 +14,7 @@
 #include "media/base/mock_video_renderer_sink.h"
 #include "media/base/overlay_info.h"
 #include "media/base/video_renderer_sink.h"
+#include "media/mojo/mojom/renderer.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

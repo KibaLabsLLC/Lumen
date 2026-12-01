@@ -16,6 +16,7 @@
 #include "base/functional/callback.h"
 #include "base/values.h"
 #include "content/common/content_export.h"
+#include "services/network/public/mojom/content_security_policy.mojom-forward.h"
 #include "ui/base/webui/web_ui_util.h"
 #include "url/gurl.h"
 #include "url/origin.h"

@@ -19,7 +19,9 @@
 
 #include "base/containers/span.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/win/d3d_shared_fence.h"
+#include "ui/gl/buildflags.h"
 
 namespace gpu {
 

@@ -5,8 +5,11 @@
 #include "content/browser/tracing/traces_internals/traces_internals_ui.h"
 
 #include "content/browser/renderer_host/render_frame_host_impl.h"
+#include "content/browser/tracing/traces_internals/traces_internals.mojom.h"
 #include "content/browser/tracing/traces_internals/traces_internals_handler.h"
 #include "content/browser/webui/web_ui_impl.h"
+#include "content/grit/traces_internals_resources.h"
+#include "content/grit/traces_internals_resources_map.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"

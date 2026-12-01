@@ -5,9 +5,11 @@
 #include <memory>
 #include <utility>
 
+#include "base/debug/debugging_buildflags.h"
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/memory/scoped_refptr.h"
 #include "components/crash/core/app/shared_memory_user_stream_data_source.h"
+#include "components/gwp_asan/buildflags/buildflags.h"
 #include "third_party/crashpad/crashpad/handler/handler_main.h"
 #include "third_party/crashpad/crashpad/handler/user_stream_data_source.h"
 

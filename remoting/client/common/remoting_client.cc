@@ -27,6 +27,9 @@
 #include "remoting/client/common/client_status_observer.h"
 #include "remoting/client/common/frame_consumer_wrapper.h"
 #include "remoting/client/common/logging.h"
+#include "remoting/proto/control.pb.h"
+#include "remoting/proto/remoting/v1/host_info.pb.h"
+#include "remoting/proto/remoting/v1/remote_support_host_messages.pb.h"
 #include "remoting/protocol/chromium_port_allocator_factory.h"
 #include "remoting/protocol/chromium_socket_factory.h"
 #include "remoting/protocol/client_authentication_config.h"
@@ -46,6 +49,7 @@
 #include "remoting/signaling/signaling_address.h"
 #include "remoting/signaling/signaling_id_util.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/webrtc/api/video_codecs/sdp_video_format.h"
 
 namespace remoting {
 

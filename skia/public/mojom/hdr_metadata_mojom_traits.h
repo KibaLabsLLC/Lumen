@@ -7,7 +7,9 @@
 
 #include <cmath>
 
+#include "skia/public/mojom/hdr_metadata.mojom-shared.h"
 #include "skia/public/mojom/skcolorspace_primaries_mojom_traits.h"
+#include "third_party/skia/include/private/SkHdrMetadata.h"
 
 namespace mojo {
 

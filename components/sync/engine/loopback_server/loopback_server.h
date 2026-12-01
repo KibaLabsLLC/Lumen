@@ -23,6 +23,7 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/progress_marker_map.h"
 #include "components/sync/engine/loopback_server/loopback_server_entity.h"
+#include "components/sync/protocol/sync.pb.h"
 #include "net/http/http_status_code.h"
 
 namespace sync_pb {

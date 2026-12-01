@@ -6,6 +6,7 @@
 
 #include "cc/paint/color_filter.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/effects/SkHighContrastFilter.h"
 
 namespace blink {
 

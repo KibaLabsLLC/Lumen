@@ -6,6 +6,7 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/cookies/cookie_util.h"
+#include "services/network/public/mojom/parsed_request_cookie.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

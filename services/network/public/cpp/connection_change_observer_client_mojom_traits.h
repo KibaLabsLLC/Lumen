@@ -16,6 +16,8 @@
 #include "net/base/reconnect_notifier.h"
 #include "net/base/request_priority.h"
 #include "services/network/public/cpp/load_timing_internal_info_mojom_traits.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom-shared.h"
+#include "services/network/public/mojom/network_types.mojom.h"
 
 namespace network {
 

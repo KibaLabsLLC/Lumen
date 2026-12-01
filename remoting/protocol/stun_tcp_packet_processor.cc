@@ -11,6 +11,7 @@
 #include "base/notreached.h"
 #include "base/numerics/byte_conversions.h"
 #include "net/base/io_buffer.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace remoting::protocol {
 

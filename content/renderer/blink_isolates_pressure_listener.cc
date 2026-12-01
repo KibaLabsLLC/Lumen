@@ -7,8 +7,10 @@
 #include "base/feature_list.h"
 #include "base/memory_coordinator/traits.h"
 #include "base/memory_coordinator/utils.h"
+#include "content/common/buildflags.h"
 #include "content/public/common/content_features.h"
 #include "third_party/blink/public/web/blink.h"
+#include "v8/include/v8-isolate.h"
 
 namespace content {
 

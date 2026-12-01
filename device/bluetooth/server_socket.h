@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
+#include "device/bluetooth/public/mojom/adapter.mojom.h"
 
 namespace device {
 class BluetoothDevice;

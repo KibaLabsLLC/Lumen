@@ -14,6 +14,7 @@
 #include "components/private_ai/crypto/crypter.h"
 #include "components/private_ai/crypto/handshake_message.h"
 #include "components/private_ai/crypto/noise.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
 
 namespace private_ai {
 

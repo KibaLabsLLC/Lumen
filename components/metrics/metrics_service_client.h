@@ -18,6 +18,7 @@
 #include "components/metrics/metrics_log_store.h"
 #include "components/metrics/metrics_log_uploader.h"
 #include "components/metrics/metrics_reporting_default_state.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 #include "url/gurl.h"
 
 namespace ukm {

@@ -6,6 +6,7 @@
 #define MOJO_PUBLIC_CPP_BASE_THREAD_TYPE_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "mojo/public/mojom/base/thread_type.mojom-shared.h"
 
 namespace base {
 enum class ThreadType;

@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/device_bound_sessions/session_display.h"
 #include "net/device_bound_sessions/session_error.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 
 namespace net::device_bound_sessions {
 class SessionService;

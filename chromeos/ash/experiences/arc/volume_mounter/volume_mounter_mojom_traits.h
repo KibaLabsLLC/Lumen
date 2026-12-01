@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "chromeos/ash/components/disks/disk_mount_manager.h"
+#include "chromeos/ash/experiences/arc/mojom/volume_mounter.mojom-shared.h"
 
 namespace mojo {
 

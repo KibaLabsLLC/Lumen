@@ -20,6 +20,7 @@
 #include "net/dns/public/secure_dns_policy.h"
 #include "net/http/http_proxy_connect_job.h"
 #include "net/log/net_log_with_source.h"
+#include "net/net_buildflags.h"
 #include "net/socket/connect_job.h"
 #include "net/socket/connect_job_test_util.h"
 #include "net/socket/next_proto.h"

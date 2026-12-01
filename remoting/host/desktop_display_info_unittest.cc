@@ -6,6 +6,7 @@
 
 #include "base/location.h"
 #include "build/build_config.h"
+#include "remoting/proto/coordinates.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

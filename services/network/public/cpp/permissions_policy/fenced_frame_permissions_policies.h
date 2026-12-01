@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_PERMISSIONS_POLICY_FENCED_FRAME_PERMISSIONS_POLICIES_H_
 
 #include "base/containers/span.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
 
 namespace network {
 

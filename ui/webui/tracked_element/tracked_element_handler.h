@@ -25,6 +25,7 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "ui/base/interaction/element_identifier.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/webui/resources/js/tracked_element/tracked_element.mojom.h"
 
 namespace content {
 class RenderFrameHost;

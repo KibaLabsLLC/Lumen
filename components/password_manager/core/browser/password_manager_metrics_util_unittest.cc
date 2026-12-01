@@ -10,6 +10,7 @@
 #include "components/autofill/core/browser/suggestions/suggestion.h"
 #include "components/metrics/profile_metrics_service.h"
 #include "components/ukm/test_ukm_recorder.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_source.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

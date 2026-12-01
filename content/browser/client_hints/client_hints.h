@@ -13,6 +13,7 @@
 #include "net/http/http_request_headers.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/parsed_headers.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace net {

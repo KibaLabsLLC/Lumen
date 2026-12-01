@@ -9,6 +9,7 @@
 
 #include "ash/shell.h"
 #include "cc/paint/filter_operation.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/geometry/matrix3_f.h"
 

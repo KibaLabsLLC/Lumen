@@ -4,6 +4,8 @@
 
 #include "content/public/test/fake_remote_frame.h"
 
+#include "third_party/blink/public/mojom/frame/frame_replication_state.mojom.h"
+#include "third_party/blink/public/mojom/timing/resource_timing.mojom.h"
 
 namespace content {
 

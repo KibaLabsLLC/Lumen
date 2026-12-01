@@ -15,6 +15,8 @@
 #include "base/types/expected.h"
 #include "base/types/id_type.h"
 #include "base/types/strong_alias.h"
+#include "components/actor/public/mojom/actor_types.mojom-shared.h"
+#include "components/optimization_guide/proto/features/actor_login.pb.h"
 #include "ui/gfx/image/image.h"
 #include "url/origin.h"
 

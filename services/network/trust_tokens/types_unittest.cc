@@ -4,6 +4,7 @@
 
 #include "services/network/trust_tokens/types.h"
 #include "base/time/time.h"
+#include "services/network/trust_tokens/proto/public.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

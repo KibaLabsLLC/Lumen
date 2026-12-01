@@ -36,6 +36,7 @@
 #include "components/password_manager/core/browser/password_store/psl_matching_helper.h"
 #include "components/password_manager/core/common/password_manager_features.h"
 #include "components/sync/model/proxy_data_type_controller_delegate.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace password_manager {
 

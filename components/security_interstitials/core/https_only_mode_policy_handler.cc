@@ -5,6 +5,7 @@
 #include "components/security_interstitials/core/https_only_mode_policy_handler.h"
 
 #include "components/policy/core/common/policy_map.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_value_map.h"
 
 namespace policy {

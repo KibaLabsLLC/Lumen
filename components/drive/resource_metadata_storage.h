@@ -14,6 +14,7 @@
 
 #include "base/files/file_path.h"
 #include "base/memory/scoped_refptr.h"
+#include "components/drive/drive.pb.h"
 #include "components/drive/drive_export.h"
 #include "components/drive/file_errors.h"
 

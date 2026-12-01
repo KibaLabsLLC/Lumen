@@ -12,6 +12,7 @@
 #include "components/policy/core/common/features.h"
 #include "components/policy/core/common/mac_util.h"
 #include "components/policy/core/common/preferences_mac.h"
+#include "components/policy/policy_constants.h"
 
 // `CFPrefsManagedSource` and `_CFXPreferences` are used to determine the scope
 // of a policy. A policy can be read with `copyValueForKey()` below with

@@ -10,6 +10,9 @@
 
 #include "base/component_export.h"
 #include "base/memory/weak_ptr.h"
+#include "chromeos/components/cdm_factory_daemon/mojom/cdm_storage.mojom.h"
+#include "media/mojo/mojom/cdm_storage.mojom.h"
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"

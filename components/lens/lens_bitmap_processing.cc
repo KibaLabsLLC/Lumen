@@ -15,6 +15,7 @@
 #include "build/build_config.h"
 #include "components/lens/ref_counted_lens_overlay_client_logs.h"
 #include "components/lens/lens_features.h"
+#include "third_party/lens_server_proto/lens_overlay_image_data.pb.h"
 #include "ui/gfx/geometry/size.h"
 
 #if !BUILDFLAG(IS_IOS)

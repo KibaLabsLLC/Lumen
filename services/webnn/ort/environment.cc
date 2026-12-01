@@ -29,6 +29,7 @@
 #include "services/webnn/ort/platform_functions_ort.h"
 #include "services/webnn/ort/trivial_model.h"
 #include "services/webnn/public/cpp/webnn_device_util.h"
+#include "services/webnn/public/mojom/webnn_service_introspection.mojom-forward.h"
 #include "services/webnn/webnn_switches.h"
 #include "third_party/windows_app_sdk_headers/src/inc/abi/winml/winml/onnxruntime_ep_device_ep_metadata_keys.h"
 

@@ -7,6 +7,8 @@
 
 #include "base/memory/ref_counted.h"
 #include "cc/paint/paint_export.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 
 namespace gpu {
 struct Mailbox;

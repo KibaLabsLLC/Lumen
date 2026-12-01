@@ -20,6 +20,7 @@
 #include "base/one_shot_event.h"
 #include "base/time/time.h"
 #include "content/public/browser/browser_thread.h"
+#include "extensions/common/api/events.h"
 #include "extensions/common/extension_id.h"
 
 namespace content {

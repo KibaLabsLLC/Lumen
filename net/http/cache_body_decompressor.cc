@@ -12,6 +12,7 @@
 #include "net/base/net_errors.h"
 
 #if !defined(NET_DISABLE_ZSTD)
+#include "third_party/zstd/src/lib/zstd.h"
 #endif
 
 namespace net {

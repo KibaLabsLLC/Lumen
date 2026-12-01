@@ -23,6 +23,7 @@
 #include "net/log/net_log_source_type.h"
 #include "net/log/net_log_values.h"
 #include "net/log/net_log_with_source.h"
+#include "third_party/boringssl/src/pki/pem.h"
 
 namespace net {
 

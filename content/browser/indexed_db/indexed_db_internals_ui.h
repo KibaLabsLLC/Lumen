@@ -12,7 +12,9 @@
 
 #include "base/files/file_path.h"
 #include "components/download/public/common/download_interrupt_reasons.h"
+#include "components/services/storage/privileged/mojom/indexed_db_control.mojom.h"
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
+#include "content/browser/indexed_db/indexed_db_internals.mojom.h"
 #include "content/public/browser/web_ui_controller.h"
 #include "content/public/browser/webui_config.h"
 #include "content/public/common/url_constants.h"

@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "chromeos/dbus/dlp/dlp_service.pb.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 namespace data_controls {

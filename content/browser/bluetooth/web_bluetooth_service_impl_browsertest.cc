@@ -32,6 +32,7 @@
 #include "device/bluetooth/test/mock_bluetooth_gatt_service.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom.h"
 #include "url/gurl.h"
 
 using testing::_;

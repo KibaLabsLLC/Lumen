@@ -21,6 +21,9 @@
 #include "crypto/keypair.h"
 #include "crypto/openssl_util.h"
 #include "crypto/random.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/pkcs8.h"
 
 namespace gcm {
 

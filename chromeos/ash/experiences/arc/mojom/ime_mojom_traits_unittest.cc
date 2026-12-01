@@ -4,6 +4,7 @@
 
 #include <linux/input.h>
 
+#include "chromeos/ash/experiences/arc/mojom/ime.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/events/event.h"

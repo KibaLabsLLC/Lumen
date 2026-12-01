@@ -26,6 +26,8 @@
 #include "audio/dsp/signal_vector_util.h"
 #include "audio/dsp/testing_util.h"
 #include "audio/dsp/types.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "absl/strings/str_format.h"
 #include "absl/strings/str_join.h"
 

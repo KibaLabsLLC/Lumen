@@ -5,6 +5,7 @@
 #include "components/policy/core/browser/policy_error_map.h"
 
 #include "base/memory/raw_ptr.h"
+#include "components/strings/grit/components_strings.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/resource/resource_bundle.h"
 

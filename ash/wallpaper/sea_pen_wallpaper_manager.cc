@@ -21,6 +21,7 @@
 #include "ash/wallpaper/wallpaper_constants.h"
 #include "ash/wallpaper/wallpaper_utils/sea_pen_metadata_utils.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_file_utils.h"
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/files/file.h"
@@ -39,6 +40,7 @@
 #include "components/account_id/account_id.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "services/data_decoder/public/mojom/image_decoder.mojom-shared.h"
 #include "ui/gfx/image/image_skia.h"
 
 namespace ash {

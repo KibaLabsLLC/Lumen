@@ -12,8 +12,18 @@
 #include "base/containers/span.h"
 #include "components/contextual_search/contextual_search_types.h"
 #include "components/omnibox/common/input_state.h"
+#include "components/omnibox/composebox/composebox_query.mojom-forward.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "third_party/omnibox_proto/icon_resource_ids.pb.h"
+#include "third_party/omnibox_proto/input_type.pb.h"
+#include "third_party/omnibox_proto/input_type_config.pb.h"
+#include "third_party/omnibox_proto/model_config.pb.h"
+#include "third_party/omnibox_proto/model_mode.pb.h"
+#include "third_party/omnibox_proto/section_config.pb.h"
+#include "third_party/omnibox_proto/tool_config.pb.h"
+#include "third_party/omnibox_proto/tool_mode.pb.h"
+#include "third_party/omnibox_proto/url_param.pb.h"
 
 namespace mojo {
 

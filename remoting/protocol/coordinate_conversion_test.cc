@@ -5,6 +5,7 @@
 #include "remoting/protocol/coordinate_conversion.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting::protocol {
 

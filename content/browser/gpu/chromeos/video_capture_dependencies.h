@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_GPU_CHROMEOS_VIDEO_CAPTURE_DEPENDENCIES_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/viz/privileged/mojom/gl/gpu_service.mojom.h"
 
 namespace content {
 

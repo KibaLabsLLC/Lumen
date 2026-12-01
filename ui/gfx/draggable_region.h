@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "skia/ext/region_ops.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace gfx {

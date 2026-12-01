@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_CAMERA_APP_UI_RESOURCES_H_
 #define ASH_WEBUI_CAMERA_APP_UI_RESOURCES_H_
 
+#include "ash/webui/camera_app_ui/resources/strings/grit/ash_camera_app_strings.h"
 
 namespace ash {
 

@@ -8,6 +8,7 @@
 
 #include "base/notreached.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/blink/public/mojom/permissions_policy/policy_value.mojom.h"
 
 namespace blink {
 

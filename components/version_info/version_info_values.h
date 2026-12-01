@@ -5,5 +5,6 @@
 #ifndef COMPONENTS_VERSION_INFO_VERSION_INFO_VALUES_H_
 #define COMPONENTS_VERSION_INFO_VERSION_INFO_VALUES_H_
 
+#include "base/version_info/version_info_values.h"
 
 #endif  // COMPONENTS_VERSION_INFO_VERSION_INFO_VALUES_H_

@@ -12,6 +12,7 @@
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/time/time.h"
+#include "build/chromeos_buildflags.h"
 #include "extensions/common/extensions_export.h"
 
 namespace extensions {

@@ -9,6 +9,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/font_render_params.h"
 #include "ui/gfx/platform_font.h"
 

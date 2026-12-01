@@ -22,6 +22,7 @@
 #include "net/socket/read_multiple_emulator.h"
 #include "net/socket/udp_socket.h"
 #include "net/spdy/spdy_http_utils.h"
+#include "net/third_party/quiche/src/quiche/common/http/http_header_block.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "url/scheme_host_port.h"
 

@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/loader/fetch/service_worker_router_info.h"
 
 #include "base/memory/scoped_refptr.h"
+#include "services/network/public/mojom/service_worker_router_info.mojom-blink.h"
 
 namespace blink {
 

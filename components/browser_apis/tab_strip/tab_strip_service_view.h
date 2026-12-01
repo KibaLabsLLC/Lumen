@@ -13,6 +13,7 @@
 #include "base/scoped_observation.h"
 #include "components/browser_apis/tab_strip/observation/tab_strip_api_batched_observer.h"
 #include "components/browser_apis/tab_strip/observation/tab_strip_api_observer.h"
+#include "components/browser_apis/tab_strip/tab_strip_api_data_model.mojom.h"
 #include "components/browser_apis/tab_strip/tab_strip_service.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "components/browser_apis/tab_strip/types/position.h"

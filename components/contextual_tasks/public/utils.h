@@ -10,6 +10,7 @@
 #include <string>
 
 #include "components/lens/lens_overlay_invocation_source.h"
+#include "third_party/omnibox_proto/chrome_aim_entry_point.pb.h"
 
 class GURL;
 

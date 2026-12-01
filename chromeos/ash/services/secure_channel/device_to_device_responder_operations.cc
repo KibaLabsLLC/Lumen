@@ -9,7 +9,10 @@
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/multidevice/secure_message_delegate.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_api.pb.h"
 #include "chromeos/ash/services/secure_channel/session_keys.h"
+#include "third_party/securemessage/proto/securemessage.pb.h"
+#include "third_party/ukey2/proto/device_to_device_messages.pb.h"
 
 namespace ash::secure_channel {
 

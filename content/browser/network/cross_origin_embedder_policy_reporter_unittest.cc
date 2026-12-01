@@ -17,6 +17,7 @@
 #include "services/network/public/cpp/request_destination.h"
 #include "services/network/test/test_network_context.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/frame/reporting_observer.mojom.h"
 
 namespace content {
 namespace {

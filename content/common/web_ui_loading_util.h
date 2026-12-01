@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/http/http_byte_range.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 
 namespace content {
 

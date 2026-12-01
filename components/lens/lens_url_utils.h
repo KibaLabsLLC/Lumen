@@ -11,8 +11,10 @@
 #include <vector>
 
 #include "components/lens/lens_entrypoints.h"
+#include "components/lens/lens_metadata.mojom.h"
 #include "components/lens/lens_overlay_invocation_source.h"
 #include "components/lens/lens_overlay_mime_type.h"
+#include "third_party/lens_server_proto/lens_overlay_request_id.pb.h"
 
 class GURL;
 

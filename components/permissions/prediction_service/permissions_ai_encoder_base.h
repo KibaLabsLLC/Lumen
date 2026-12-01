@@ -13,6 +13,7 @@
 #include "components/optimization_guide/core/inference/model_executor.h"
 #include "components/permissions/permission_request_enums.h"
 #include "components/permissions/request_type.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace permissions {
 

@@ -11,6 +11,7 @@
 
 #include "components/page_content_annotations/content/page_context_fetcher.h"
 #include "components/page_content_annotations/content/page_context_fetcher_options.h"
+#include "pdf/mojom/pdf.mojom.h"
 #include "url/origin.h"
 
 namespace content {

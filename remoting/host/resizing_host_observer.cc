@@ -18,6 +18,7 @@
 #include "remoting/host/base/screen_resolution.h"
 #include "remoting/host/desktop_display_info_monitor.h"
 #include "remoting/host/desktop_resizer.h"
+#include "remoting/proto/control.pb.h"
 
 namespace remoting {
 namespace {

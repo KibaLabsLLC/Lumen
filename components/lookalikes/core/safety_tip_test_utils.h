@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "components/lookalikes/core/safety_tips.pb.h"
 
 namespace lookalikes {
 

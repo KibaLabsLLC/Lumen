@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_MOJOM_ARC_GFX_MOJOM_TRAITS_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_MOJOM_ARC_GFX_MOJOM_TRAITS_H_
 
+#include "chromeos/ash/experiences/arc/mojom/gfx.mojom-shared.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/range/range.h"
 

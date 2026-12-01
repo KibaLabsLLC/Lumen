@@ -8,6 +8,7 @@
 #include "net/http/http_util.h"
 #include "services/network/public/cpp/crash_keys.h"
 #include "services/network/public/cpp/http_request_headers_mojom_traits.h"
+#include "services/network/public/mojom/http_request_headers.mojom-shared.h"
 
 namespace mojo {
 

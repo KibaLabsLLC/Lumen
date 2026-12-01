@@ -15,6 +15,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "components/metrics/structured/lib/persistent_proto.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 
 namespace metrics::structured {
 

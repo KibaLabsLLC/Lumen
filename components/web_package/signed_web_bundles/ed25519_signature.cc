@@ -7,6 +7,8 @@
 #include <algorithm>
 
 #include "base/strings/stringprintf.h"
+#include "components/web_package/signed_web_bundles/rust/signed_web_bundles_rust.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace web_package {
 

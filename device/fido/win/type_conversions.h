@@ -11,6 +11,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "base/containers/flat_set.h"
 #include "device/fido/authenticator_get_assertion_response.h"
 #include "device/fido/authenticator_make_credential_response.h"
 #include "device/fido/ctap_get_assertion_request.h"
@@ -18,6 +19,8 @@
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/fido_transport_protocol.h"
 #include "device/fido/public/fido_types.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-shared.h"
+#include "third_party/microsoft_webauthn/src/webauthn.h"
 
 namespace device {
 

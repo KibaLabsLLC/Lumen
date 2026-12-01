@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/parsed_headers.mojom.h"
 #include "url/gurl.h"
 
 namespace web_app {

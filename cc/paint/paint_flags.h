@@ -14,6 +14,8 @@
 #include "cc/paint/paint_color.h"
 #include "cc/paint/paint_export.h"
 #include "cc/paint/path_effect.h"
+#include "third_party/skia/include/core/SkPaint.h"
+#include "third_party/skia/include/core/SkSamplingOptions.h"
 #include "ui/gfx/display_color_spaces.h"
 
 class SkCanvas;

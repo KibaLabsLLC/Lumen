@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/version.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
 

@@ -9,6 +9,7 @@
 #include "content/public/browser/browser_child_process_host_iterator.h"
 #include "content/public/browser/render_process_host.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/webnn/webnn_introspection.mojom.h"
 
 namespace content {
 

@@ -11,6 +11,7 @@
 #include "base/values.h"
 #include "extensions/browser/api/permissions/permissions_api_helpers.h"
 #include "extensions/browser/event_router.h"
+#include "extensions/common/api/permissions.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/permissions/permission_set.h"

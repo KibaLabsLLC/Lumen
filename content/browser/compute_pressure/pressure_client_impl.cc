@@ -5,6 +5,8 @@
 #include "content/browser/compute_pressure/pressure_client_impl.h"
 
 #include "content/browser/compute_pressure/pressure_service_base.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
+#include "third_party/blink/public/mojom/compute_pressure/web_pressure_update.mojom.h"
 
 namespace content {
 

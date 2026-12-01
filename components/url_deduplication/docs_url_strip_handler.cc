@@ -14,6 +14,7 @@
 #include "base/strings/string_util.h"
 #include "components/url_formatter/url_formatter.h"
 #include "net/base/url_util.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 // TODO(crbug.com/353966074) There is a plan to avoid/consolidate any

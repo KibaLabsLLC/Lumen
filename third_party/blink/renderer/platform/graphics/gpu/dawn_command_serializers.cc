@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/graphics/gpu/dawn_command_serializers.h"
 
+#include "ui/gl/buildflags.h"
 
 #if BUILDFLAG(USE_DAWN)
 

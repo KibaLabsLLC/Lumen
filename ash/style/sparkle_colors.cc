@@ -5,6 +5,9 @@
 #include "ash/style/sparkle_colors.h"
 
 #include "ash/style/harmonized_colors.h"
+#include "third_party/material_color_utilities/src/cpp/cam/hct.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_recipe.h"
 

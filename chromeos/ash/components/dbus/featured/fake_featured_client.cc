@@ -7,6 +7,7 @@
 #include "base/check_op.h"
 #include "base/containers/queue.h"
 #include "base/functional/callback.h"
+#include "chromeos/ash/components/dbus/featured/featured.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace ash::featured {

@@ -7,6 +7,7 @@
 #include <utility>
 #include <variant>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_authenticator_assertion_response_js_on.h"
 #include "third_party/blink/renderer/modules/credentialmanagement/json.h"
 
 namespace blink {

@@ -46,6 +46,7 @@
 #include "content/browser/indexed_db/instance/transaction.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
 #include "third_party/blink/public/common/indexeddb/indexeddb_metadata.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-shared.h"
 
 using blink::IndexedDBDatabaseMetadata;
 

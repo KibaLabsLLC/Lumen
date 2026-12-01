@@ -7,7 +7,11 @@
 
 #include <string>
 
+#include "base/clang_profiling_buildflags.h"
 #include "build/build_config.h"
+#include "components/vrp_flags/buildflags.h"
+#include "media/media_buildflags.h"
+#include "services/viz/privileged/mojom/gl/gpu_service.mojom.h"
 
 namespace viz {
 

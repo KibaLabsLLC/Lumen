@@ -14,6 +14,7 @@
 #include "base/strings/escape.h"
 #include "base/strings/string_util.h"
 #include "base/values.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "url/third_party/mozilla/url_parse.h"
 

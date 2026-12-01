@@ -6,6 +6,7 @@
 #define COMPONENTS_SERVICES_STORAGE_INDEXED_DB_LEVELDB_MOCK_LEVEL_DB_H_
 
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
 
 namespace leveldb {
 

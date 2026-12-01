@@ -14,6 +14,7 @@
 #include "base/threading/thread.h"
 #include "build/build_config.h"
 #include "gpu/ipc/gpu_in_process_thread_service.h"
+#include "gpu/vulkan/buildflags.h"
 
 #if BUILDFLAG(IS_OZONE) && !BUILDFLAG(IS_FUCHSIA)
 #include "mojo/public/cpp/bindings/binder_map.h"

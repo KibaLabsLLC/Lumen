@@ -11,6 +11,7 @@
 
 #include "base/threading/sequence_bound.h"
 #include "sandbox/policy/export.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 
 namespace base {
 class FilteredServiceDirectory;

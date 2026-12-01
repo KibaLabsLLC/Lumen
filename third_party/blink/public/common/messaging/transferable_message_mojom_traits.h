@@ -12,6 +12,8 @@
 #include "third_party/blink/public/common/messaging/task_attribution_id_mojom_traits.h"
 #include "third_party/blink/public/common/messaging/transferable_message.h"
 #include "third_party/blink/public/common/scheduler/task_attribution_id.h"
+#include "third_party/blink/public/mojom/messaging/transferable_message.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace mojo {
 

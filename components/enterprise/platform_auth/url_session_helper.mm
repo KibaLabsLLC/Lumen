@@ -27,6 +27,7 @@
 #include "net/http/http_util.h"
 #include "net/http/http_version.h"
 #include "services/network/public/cpp/data_element.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/origin.h"
 
 namespace url_session_helper {

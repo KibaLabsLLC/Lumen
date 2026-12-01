@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/color/color_variant.h"
 #include "ui/views/layout/layout_provider.h"

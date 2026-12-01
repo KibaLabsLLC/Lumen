@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace browser_ui {
 

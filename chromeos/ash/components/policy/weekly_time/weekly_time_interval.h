@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/values.h"
 #include "chromeos/ash/components/policy/weekly_time/weekly_time.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
 
 namespace policy {
 

@@ -13,6 +13,7 @@
 #include "content/public/browser/preload_pipeline_info.h"
 #include "content/public/browser/preloading_trigger_type.h"
 #include "content/public/test/test_renderer_host.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

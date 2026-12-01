@@ -14,6 +14,7 @@
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_api.h"
 #include "extensions/common/features/feature_provider.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/renderer/dispatcher.h"
 
 namespace extensions {

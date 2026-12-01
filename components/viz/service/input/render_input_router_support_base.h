@@ -10,6 +10,7 @@
 #include "components/viz/common/hit_test/hit_test_data_provider.h"
 #include "components/viz/common/quads/compositor_frame_metadata.h"
 #include "components/viz/service/viz_service_export.h"
+#include "ui/gfx/geometry/vector2d_f.h"
 
 namespace viz {
 

@@ -13,6 +13,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/color_space_export.h"
 
 struct skcms_Matrix3x3;

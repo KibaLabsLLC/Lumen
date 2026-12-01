@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_SHAPE_DETECTION_SERVICE_H_
 
 #include "content/common/content_export.h"
+#include "services/shape_detection/public/mojom/shape_detection_service.mojom.h"
 
 namespace content {
 

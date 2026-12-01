@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/webrtc/api/rtp_receiver_interface.h"
 
 namespace base {
 class TimeTicks;

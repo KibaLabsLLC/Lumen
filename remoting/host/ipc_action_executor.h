@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "remoting/host/action_executor.h"
+#include "remoting/proto/action.pb.h"
 
 namespace remoting {
 

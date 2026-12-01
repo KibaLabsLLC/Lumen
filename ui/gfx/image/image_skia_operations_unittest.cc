@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "build/blink_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/image/image_skia.h"

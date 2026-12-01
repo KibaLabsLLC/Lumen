@@ -5,6 +5,7 @@
 #ifndef EXTENSIONS_COMMON_API_MESSAGING_MESSAGING_UTIL_H_
 #define EXTENSIONS_COMMON_API_MESSAGING_MESSAGING_UTIL_H_
 
+#include "extensions/common/mojom/message_port.mojom-shared.h"
 
 namespace extensions {
 

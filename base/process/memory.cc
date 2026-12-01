@@ -6,6 +6,7 @@
 
 #include <string.h>
 
+#include "base/allocator/buildflags.h"
 #include "base/debug/alias.h"
 #include "base/immediate_crash.h"
 #include "base/logging.h"

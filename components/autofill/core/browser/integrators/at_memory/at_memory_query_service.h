@@ -17,6 +17,7 @@
 #include "components/autofill/core/browser/integrators/at_memory/memory_search_result.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/personal_context/core/personal_context_types.h"
+#include "components/personal_context/proto/features/at_memory.pb.h"
 #include "url/gurl.h"
 
 class PrefService;

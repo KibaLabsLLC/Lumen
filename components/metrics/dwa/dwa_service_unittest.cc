@@ -18,6 +18,9 @@
 #include "components/prefs/pref_service.h"
 #include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/cose.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/crypto.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/crypto_test_util.h"
 
 namespace metrics::dwa {
 namespace {

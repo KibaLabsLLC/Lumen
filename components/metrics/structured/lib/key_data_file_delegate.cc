@@ -16,6 +16,7 @@
 #include "components/metrics/structured/lib/histogram_util.h"
 #include "components/metrics/structured/lib/key_util.h"
 #include "components/metrics/structured/lib/persistent_proto.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 
 namespace metrics::structured {
 

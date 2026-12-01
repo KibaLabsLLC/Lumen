@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/task/thread_pool.h"
 #include "components/metrics/motherboard.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

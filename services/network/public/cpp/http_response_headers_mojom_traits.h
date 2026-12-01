@@ -11,6 +11,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/http_response_headers.mojom-shared.h"
 
 namespace mojo {
 

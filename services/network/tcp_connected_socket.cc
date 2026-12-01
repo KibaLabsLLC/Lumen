@@ -16,6 +16,7 @@
 #include "net/log/net_log.h"
 #include "net/socket/client_socket_factory.h"
 #include "net/socket/client_socket_handle.h"
+#include "services/network/public/mojom/tcp_socket.mojom.h"
 #include "services/network/tls_client_socket.h"
 
 namespace network {

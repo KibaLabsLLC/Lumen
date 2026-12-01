@@ -12,6 +12,8 @@
 
 #include "device/vr/openxr/openxr_controller.h"
 #include "device/vr/openxr/openxr_interaction_profiles.h"
+#include "device/vr/public/mojom/vr_service.mojom-forward.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

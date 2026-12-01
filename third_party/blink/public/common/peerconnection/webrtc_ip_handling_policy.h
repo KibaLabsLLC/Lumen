@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/peerconnection/webrtc_ip_handling_policy.mojom-shared.h"
 
 namespace blink {
 

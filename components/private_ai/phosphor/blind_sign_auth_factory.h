@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
 namespace private_ai::phosphor {

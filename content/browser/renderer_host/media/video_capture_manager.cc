@@ -36,6 +36,7 @@
 #include "content/public/common/content_features.h"
 #include "media/base/media_switches.h"
 #include "media/base/video_facing.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "media/capture/video/video_capture_device.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
 

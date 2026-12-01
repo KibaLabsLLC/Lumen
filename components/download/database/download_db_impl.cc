@@ -12,6 +12,7 @@
 #include "base/task/thread_pool.h"
 #include "components/download/database/download_db_conversions.h"
 #include "components/download/database/download_db_entry.h"
+#include "components/download/database/proto/download_entry.pb.h"
 #include "components/leveldb_proto/public/proto_database_provider.h"
 
 namespace download {

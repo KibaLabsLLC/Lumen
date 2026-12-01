@@ -11,6 +11,8 @@
 #include "base/component_export.h"
 #include "base/memory/raw_ref.h"
 #include "services/network/public/cpp/orb/orb_api.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

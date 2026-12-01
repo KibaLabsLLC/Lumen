@@ -4,6 +4,7 @@
 
 #include "chromeos/ash/components/auth_panel/impl/factor_auth_view_factory.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/functional/bind.h"
 #include "base/notreached.h"
 #include "chromeos/ash/components/auth_panel/impl/auth_panel_event_dispatcher.h"

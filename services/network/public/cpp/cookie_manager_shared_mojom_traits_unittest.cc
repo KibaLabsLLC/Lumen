@@ -6,6 +6,8 @@
 
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/cookies/cookie_inclusion_status.h"
+#include "services/network/public/mojom/cookie_manager.mojom.h"
+#include "services/network/public/mojom/site_for_cookies.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
 

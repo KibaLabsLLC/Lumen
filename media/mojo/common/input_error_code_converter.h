@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_COMMON_INPUT_ERROR_CODE_CONVERTER_H_
 
 #include "media/base/audio_capturer_source.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace media {
 AudioCapturerSource::ErrorCode ConvertToCaptureCallbackCode(

@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace performance_manager::power {
 

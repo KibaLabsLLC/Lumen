@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/experiences/arc/arc_browser_context_keyed_service_factory_base.h"
+#include "chromeos/ash/experiences/arc/mojom/keymint.mojom.h"
 #include "chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "mojo/public/cpp/bindings/remote.h"

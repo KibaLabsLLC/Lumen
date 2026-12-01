@@ -11,6 +11,7 @@
 #include "components/viz/common/resources/shared_image_format.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_copy_strategy.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace wgpu {

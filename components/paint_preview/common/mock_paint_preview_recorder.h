@@ -6,6 +6,7 @@
 #define COMPONENTS_PAINT_PREVIEW_COMMON_MOCK_PAINT_PREVIEW_RECORDER_H_
 
 #include "base/functional/callback.h"
+#include "components/paint_preview/common/mojom/paint_preview_recorder.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 
 namespace paint_preview {

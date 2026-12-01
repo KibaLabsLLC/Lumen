@@ -6,6 +6,7 @@
 #define CONTENT_BROWSER_RENDERER_HOST_RANDOMIZED_CONFIDENCE_UTILS_H_
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/confidence_level.mojom.h"
 
 namespace content {
 

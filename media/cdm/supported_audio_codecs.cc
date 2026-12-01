@@ -4,6 +4,7 @@
 
 #include "media/cdm/supported_audio_codecs.h"
 
+#include "media/media_buildflags.h"
 
 namespace media {
 

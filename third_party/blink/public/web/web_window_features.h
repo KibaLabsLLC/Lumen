@@ -35,6 +35,7 @@
 
 #include <optional>
 
+#include "third_party/blink/public/mojom/window_features/window_features.mojom-shared.h"
 #include "third_party/blink/public/platform/web_string.h"
 
 namespace blink {

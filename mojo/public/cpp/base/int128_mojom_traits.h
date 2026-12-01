@@ -6,6 +6,7 @@
 #define MOJO_PUBLIC_CPP_BASE_INT128_MOJOM_TRAITS_H_
 
 #include "base/component_export.h"
+#include "mojo/public/mojom/base/int128.mojom-shared.h"
 #include "third_party/abseil-cpp/absl/numeric/int128.h"
 
 namespace mojo {

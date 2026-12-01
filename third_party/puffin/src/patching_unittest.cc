@@ -10,6 +10,7 @@
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/path_service.h"
+#include "gtest/gtest.h"
 
 #include "puffin/memory_stream.h"
 #include "puffin/src/include/puffin/common.h"

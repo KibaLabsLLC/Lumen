@@ -11,6 +11,9 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "net/cert/x509_util.h"
+#include "third_party/boringssl/src/pki/cert_errors.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
+#include "third_party/openscreen/src/cast/common/public/trust_store.h"
 
 namespace cast_certificate {
 

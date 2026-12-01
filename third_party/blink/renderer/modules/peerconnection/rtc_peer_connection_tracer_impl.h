@@ -15,6 +15,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "third_party/blink/renderer/platform/heap/cross_thread_handle.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#include "third_party/webrtc/api/peer_connection_tracer_interface.h"
 
 namespace blink {
 

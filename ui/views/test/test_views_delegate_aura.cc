@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "build/build_config.h"
+#include "ui/views/buildflags.h"
 #include "ui/views/test/test_views_delegate.h"
 
 #if BUILDFLAG(ENABLE_DESKTOP_AURA)

@@ -17,7 +17,10 @@
 #include "base/notreached.h"
 #include "cc/paint/skottie_wrapper.h"
 #include "skia/ext/image_operations.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/cursor/cursor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/resource/resource_scale_factor.h"
 #include "ui/display/display_transform.h"
@@ -30,6 +33,8 @@
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/skbitmap_operations.h"
 #include "ui/lottie/animation.h"
+#include "ui/resources/grit/ui_lottie_resources.h"
+#include "ui/resources/grit/ui_resources.h"
 
 namespace wm {
 

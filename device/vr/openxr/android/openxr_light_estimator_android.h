@@ -9,7 +9,9 @@
 #include "base/time/time.h"
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
 #include "device/vr/openxr/openxr_light_estimator.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "third_party/openxr/dev/xr_android.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 class OpenXrLightEstimatorAndroid : public OpenXrLightEstimator {

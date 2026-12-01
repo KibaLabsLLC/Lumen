@@ -18,6 +18,7 @@
 #include "base/values.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "components/safe_browsing/buildflags.h"
 #include "features.h"
 
 namespace safe_browsing {

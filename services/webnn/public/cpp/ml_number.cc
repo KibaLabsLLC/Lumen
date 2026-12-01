@@ -13,6 +13,7 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace webnn {
 

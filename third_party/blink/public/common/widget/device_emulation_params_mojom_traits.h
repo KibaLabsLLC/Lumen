@@ -9,6 +9,7 @@
 
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/widget/device_emulation_params.h"
+#include "third_party/blink/public/mojom/widget/device_emulation_params.mojom-shared.h"
 
 namespace mojo {
 

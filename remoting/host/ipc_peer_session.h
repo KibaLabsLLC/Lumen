@@ -19,6 +19,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "remoting/host/mojom/peer_session.mojom.h"
 #include "remoting/host/peer_session.h"
 #include "remoting/protocol/ice_config_fetcher.h"
 #include "remoting/protocol/transport.h"

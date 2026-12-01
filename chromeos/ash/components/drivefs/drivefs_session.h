@@ -15,6 +15,7 @@
 #include "base/timer/timer.h"
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/disks/disk_mount_manager.h"
+#include "chromeos/ash/components/drivefs/mojom/drivefs.mojom.h"
 
 namespace drivefs {
 

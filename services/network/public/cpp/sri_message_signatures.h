@@ -11,6 +11,10 @@
 #include "base/component_export.h"
 #include "base/types/expected.h"
 #include "net/http/http_response_headers.h"
+#include "services/network/public/mojom/blocked_by_response_reason.mojom.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
+#include "services/network/public/mojom/sri_message_signature.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace net {
 class URLRequest;

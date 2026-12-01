@@ -28,6 +28,7 @@
 #include "components/safe_browsing/core/browser/db/sb_update_protocol_manager.h"
 #include "components/safe_browsing/core/browser/db/v4_get_hash_protocol_manager.h"
 #include "components/safe_browsing/core/browser/db/v4_update_protocol_manager.h"
+#include "components/safe_browsing/core/common/proto/webui.pb.h"
 #include "url/gurl.h"
 
 namespace safe_browsing {

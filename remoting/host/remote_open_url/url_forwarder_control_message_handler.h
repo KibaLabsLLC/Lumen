@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "base/memory/weak_ptr.h"
+#include "remoting/proto/url_forwarder_control.pb.h"
 
 namespace remoting {
 

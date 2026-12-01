@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/client/window_types.h"
 #include "ui/aura/test/aura_test_base.h"
 #include "ui/aura/test/test_window_builder.h"

@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "services/on_device_model/decision/laya_model.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 
 int main(int argc, char** argv) {
   base::AtExitManager at_exit_manager;

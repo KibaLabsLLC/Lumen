@@ -10,11 +10,15 @@
 #include <cmath>
 
 #include "base/compiler_specific.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "base/numerics/safe_conversions.h"
 #include "media/base/video_frame.h"
 #include "media/base/video_types.h"
 #include "skia/ext/rgba_to_yuva.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkTypes.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_conversions.h"

@@ -55,6 +55,7 @@
 #include "gpu/config/gpu_preferences.h"
 #include "media/base/encoder_status.h"
 #include "media/base/media_log.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "media/mojo/services/mojo_video_encode_accelerator_service.h"
 #include "media/video/fake_video_encode_accelerator.h"
 #include "media/video/video_encode_accelerator.h"
@@ -65,7 +66,9 @@
 #include "mojo/public/cpp/test_support/validation_errors_test_util.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
+#include "media/mojo/services/mojo_video_encode_accelerator_service_mojolpm_fuzzer.pb.h"
 
 namespace {
 

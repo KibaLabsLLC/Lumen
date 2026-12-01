@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/bindings/lib/message_fragment.h"
 #include "mojo/public/cpp/bindings/lib/serialization_forward.h"
 #include "mojo/public/cpp/bindings/lib/serialization_util.h"
+#include "mojo/public/interfaces/bindings/native_struct.mojom.h"
 
 namespace mojo {
 namespace internal {

@@ -7,6 +7,9 @@
 #include <algorithm>
 
 #include "base/metrics/histogram_functions.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_device_bound_session.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_device_bound_session_registration_observer_callback.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_device_bound_session_registration_observer_options.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 #include "third_party/blink/renderer/modules/deviceboundsessions/device_bound_session_manager_supplement.h"

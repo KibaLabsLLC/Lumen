@@ -17,6 +17,7 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_process_host.h"
 #include "services/network/public/cpp/devtools_observer_util.h"
+#include "services/network/public/mojom/devtools_observer.mojom.h"
 
 namespace content {
 

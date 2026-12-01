@@ -19,6 +19,7 @@
 #include "extensions/browser/extensions_browser_client.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_id.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace {
 

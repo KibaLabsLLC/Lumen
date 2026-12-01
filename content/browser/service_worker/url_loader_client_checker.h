@@ -6,6 +6,9 @@
 #define CONTENT_BROWSER_SERVICE_WORKER_URL_LOADER_CLIENT_CHECKER_H_
 
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/early_hints.mojom-forward.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace content {
 

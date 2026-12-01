@@ -7,6 +7,7 @@
 
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/base/network_isolation_partition.h"
+#include "services/network/public/mojom/network_isolation_partition.mojom.h"
 
 namespace mojo {
 

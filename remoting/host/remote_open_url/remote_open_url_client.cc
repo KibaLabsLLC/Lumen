@@ -15,6 +15,8 @@
 #include "net/base/filename_util.h"
 #include "remoting/base/logging.h"
 #include "remoting/host/chromoting_host_services_client.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/host/mojom/remote_url_opener.mojom.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "remoting/host/remote_open_url/remote_open_url_client_delegate_linux.h"

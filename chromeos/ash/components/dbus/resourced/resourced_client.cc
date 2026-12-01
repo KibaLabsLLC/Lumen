@@ -15,10 +15,12 @@
 #include "base/task/thread_pool.h"
 #include "base/threading/platform_thread.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/dbus/resource_manager/resource_manager.pb.h"
 #include "chromeos/ash/components/dbus/resourced/fake_resourced_client.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/dbus/resource_manager/dbus-constants.h"
 
 namespace ash {
 namespace {

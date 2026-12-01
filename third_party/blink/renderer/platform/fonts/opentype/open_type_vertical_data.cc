@@ -34,6 +34,7 @@
 #include "third_party/blink/renderer/platform/fonts/opentype/open_type_types.h"
 #include "third_party/blink/renderer/platform/fonts/simple_font_data.h"
 #include "third_party/blink/renderer/platform/fonts/skia/skia_text_metrics.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 namespace open_type {

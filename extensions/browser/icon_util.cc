@@ -8,6 +8,7 @@
 #include "base/memory/ref_counted_memory.h"
 #include "extensions/browser/extension_icon_placeholder.h"
 #include "extensions/common/constants.h"
+#include "skia/public/mojom/bitmap.mojom.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_rep.h"

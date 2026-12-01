@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "components/services/storage/public/cpp/buckets/bucket_info.h"
+#include "components/services/storage/public/mojom/buckets/bucket_info.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

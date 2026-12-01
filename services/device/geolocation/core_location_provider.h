@@ -9,6 +9,8 @@
 #include "base/task/single_thread_task_runner.h"
 #include "services/device/public/cpp/geolocation/location_provider.h"
 #include "services/device/public/cpp/geolocation/system_geolocation_source.h"
+#include "services/device/public/mojom/geolocation_internals.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace device {
 

@@ -32,6 +32,7 @@
 #include "ui/aura/window_observer.h"
 #include "ui/base/hit_test.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/display/display_observer.h"
 #include "ui/display/tablet_state.h"
 #include "ui/gfx/geometry/rect.h"

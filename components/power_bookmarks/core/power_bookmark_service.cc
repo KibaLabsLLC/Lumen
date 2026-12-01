@@ -11,6 +11,7 @@
 #include "components/bookmarks/browser/bookmark_model.h"
 #include "components/power_bookmarks/core/power_bookmark_data_provider.h"
 #include "components/power_bookmarks/core/power_bookmark_utils.h"
+#include "components/power_bookmarks/core/proto/power_bookmark_meta.pb.h"
 
 using bookmarks::BookmarkModel;
 using bookmarks::BookmarkNode;

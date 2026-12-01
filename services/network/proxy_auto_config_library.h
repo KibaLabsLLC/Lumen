@@ -19,6 +19,7 @@
 #include "net/base/ip_address.h"
 #include "net/dns/host_resolver_proc.h"
 #include "net/dns/host_resolver_system_task.h"
+#include "services/proxy_resolver/public/mojom/proxy_resolver.mojom.h"
 
 namespace net {
 class ClientSocketFactory;

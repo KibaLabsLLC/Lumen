@@ -19,6 +19,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "remoting/host/input_monitor/raw_input_handler.h"
 #include "remoting/host/win/input_extra_info.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 #include "ui/events/keycodes/dom/keycode_converter.h"
 
 namespace remoting {

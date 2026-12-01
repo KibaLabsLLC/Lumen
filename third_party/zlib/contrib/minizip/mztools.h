@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 #ifndef _ZLIB_H
+#include "zlib.h"
 #endif
 
 #include "unzip.h"

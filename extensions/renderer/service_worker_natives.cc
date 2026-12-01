@@ -7,6 +7,7 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "extensions/renderer/script_context.h"
+#include "v8/include/v8-function-callback.h"
 
 namespace extensions {
 

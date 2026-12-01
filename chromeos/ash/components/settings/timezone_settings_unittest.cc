@@ -7,6 +7,8 @@
 #include "base/memory/ptr_util.h"
 #include "chromeos/ash/components/settings/timezone_settings_helper.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash {
 namespace system {

@@ -5,6 +5,7 @@
 #ifndef MOJO_CORE_IPCZ_DRIVER_ENVELOPE_H_
 #define MOJO_CORE_IPCZ_DRIVER_ENVELOPE_H_
 
+#include "mojo/buildflags.h"
 #include "mojo/core/ipcz_driver/object.h"
 #include "third_party/ipcz/include/ipcz/ipcz.h"
 

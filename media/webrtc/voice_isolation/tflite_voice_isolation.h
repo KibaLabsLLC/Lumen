@@ -19,6 +19,8 @@
 #include "media/webrtc/voice_isolation/spectral_voice_isolation_component.h"
 #include "media/webrtc/voice_isolation/speech_mask_estimator.h"
 #include "media/webrtc/voice_isolation/voice_isolation_component.h"
+#include "third_party/tflite/src/tensorflow/lite/interpreter.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 
 namespace tflite::resource {
 class ResourceVariable;

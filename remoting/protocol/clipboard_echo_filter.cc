@@ -4,6 +4,7 @@
 
 #include "remoting/protocol/clipboard_echo_filter.h"
 
+#include "remoting/proto/event.pb.h"
 
 namespace remoting::protocol {
 

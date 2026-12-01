@@ -19,6 +19,7 @@
 #include "components/viz/test/begin_frame_args_test.h"
 #include "gpu/command_buffer/client/test_shared_image_interface.h"
 #include "gpu/ipc/client/gpu_channel_host.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/common/mock_gpu_channel.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

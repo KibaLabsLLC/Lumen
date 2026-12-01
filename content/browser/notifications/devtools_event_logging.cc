@@ -13,6 +13,7 @@
 #include "content/public/browser/notification_database_data.h"
 #include "content/public/browser/storage_partition.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_registration.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

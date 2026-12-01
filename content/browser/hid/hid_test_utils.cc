@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "content/browser/hid/hid_test_utils.h"
+#include "third_party/blink/public/mojom/hid/hid.mojom.h"
 
 #include <utility>
 

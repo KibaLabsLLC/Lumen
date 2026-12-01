@@ -20,6 +20,7 @@
 #include "components/device_signals/core/common/signals_features.h"
 #include "components/enterprise/device_attestation/android/android_attestation_client.h"
 #include "components/enterprise/device_attestation/device_attestation_metrics.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

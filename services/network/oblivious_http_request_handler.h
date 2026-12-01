@@ -9,6 +9,8 @@
 #include <string>
 
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/network/public/mojom/oblivious_http_request.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace net {
 class HttpRequestHeaders;

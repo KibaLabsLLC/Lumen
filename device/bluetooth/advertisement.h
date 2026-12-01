@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "device/bluetooth/bluetooth_advertisement.h"
+#include "device/bluetooth/public/mojom/adapter.mojom.h"
 
 namespace bluetooth {
 

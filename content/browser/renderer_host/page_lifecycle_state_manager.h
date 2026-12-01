@@ -12,6 +12,7 @@
 #include "base/timer/timer.h"
 #include "content/common/content_export.h"
 #include "content/public/common/page_visibility_state.h"
+#include "third_party/blink/public/mojom/page/page.mojom.h"
 
 namespace content {
 

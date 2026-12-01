@@ -7,6 +7,7 @@
 
 #include "third_party/blink/public/common/input/web_gesture_event.h"
 #include "third_party/blink/public/common/input/web_touch_event.h"
+#include "ui/base/mojom/menu_source_type.mojom-forward.h"
 
 namespace ui {
 class Cursor;

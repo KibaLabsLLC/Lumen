@@ -5,6 +5,7 @@
 #include "media/gpu/gpu_video_encode_accelerator_factory.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "third_party/microsoft_dxheaders/src/include/directx/d3d12video.h"
 // Windows SDK headers should be included after DirectX headers.
 #endif
 
@@ -26,6 +27,7 @@
 #include "media/base/media_log.h"
 #include "media/base/media_switches.h"
 #include "media/base/media_util.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/gpu_video_accelerator_util.h"
 #include "media/gpu/macros.h"
 #include "media/video/video_encode_accelerator.h"

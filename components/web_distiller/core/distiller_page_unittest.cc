@@ -14,6 +14,7 @@
 #include "base/values.h"
 #include "components/web_distiller/core/distiller_options.h"
 #include "components/web_distiller/core/extraction_utils.h"
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 #include "components/web_distiller/core/web_distiller_constants.h"
 #include "components/web_distiller/core/web_distiller_features.h"
 #include "testing/gtest/include/gtest/gtest.h"

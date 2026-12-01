@@ -12,6 +12,8 @@
 #include "net/nqe/effective_connection_type.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
+#include "third_party/blink/public/mojom/webpreferences/web_preferences.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace mojo {
 

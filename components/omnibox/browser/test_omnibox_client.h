@@ -20,6 +20,7 @@
 #include "components/search_engines/test_ai_mode_button_service.h"
 #include "components/sessions/core/session_id.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/gfx/image/image.h"
 
 class AutocompleteSchemeClassifier;

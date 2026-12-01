@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "components/metrics/metrics_provider.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace component_updater {
 struct ComponentInfo;

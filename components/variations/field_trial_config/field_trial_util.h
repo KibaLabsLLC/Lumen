@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/variations/proto/study.pb.h"
 #include "components/variations/variations_seed_processor.h"
 
 namespace base {

@@ -22,6 +22,7 @@
 #include "components/private_ai/proto_utils/google_rpc_code.h"
 #include "net/base/net_errors.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
+#include "third_party/oak/chromium/proto/session/session.pb.h"
 #include "url/gurl.h"
 
 namespace private_ai {

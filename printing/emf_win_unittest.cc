@@ -20,6 +20,7 @@
 #include "base/files/file_util.h"
 #include "base/path_service.h"
 #include "base/win/scoped_hdc.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/printing_context.h"
 #include "printing/printing_context_win.h"
 #include "testing/gmock/include/gmock/gmock.h"

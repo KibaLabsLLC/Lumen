@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/video_capture/public/mojom/video_source_provider.mojom.h"
 
 namespace media_effects {
 

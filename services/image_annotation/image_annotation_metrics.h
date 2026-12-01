@@ -6,6 +6,7 @@
 #define SERVICES_IMAGE_ANNOTATION_IMAGE_ANNOTATION_METRICS_H_
 
 #include "services/image_annotation/image_annotation_utils.h"
+#include "services/image_annotation/public/mojom/image_annotation.mojom.h"
 
 namespace image_annotation {
 

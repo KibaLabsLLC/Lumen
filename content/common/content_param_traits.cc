@@ -17,6 +17,7 @@
 #include "services/network/public/cpp/net_ipc_param_traits.h"
 #include "third_party/blink/public/common/messaging/message_port_channel.h"
 #include "third_party/blink/public/common/messaging/message_port_descriptor.h"
+#include "third_party/blink/public/mojom/permissions_policy/policy_value.mojom.h"
 #include "ui/accessibility/ax_mode.h"
 #include "ui/gfx/ipc/geometry/gfx_param_traits.h"
 

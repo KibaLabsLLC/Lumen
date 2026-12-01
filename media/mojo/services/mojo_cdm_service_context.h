@@ -15,6 +15,7 @@
 #include "base/thread_annotations.h"
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/services/media_mojo_export.h"
 
 #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)

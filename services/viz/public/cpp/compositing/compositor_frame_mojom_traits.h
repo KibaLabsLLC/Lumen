@@ -14,6 +14,7 @@
 #include "services/viz/public/cpp/compositing/compositor_frame_metadata_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/compositor_render_pass_mojom_traits.h"
 #include "services/viz/public/cpp/compositing/transferable_resource_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/compositor_frame.mojom-shared.h"
 
 namespace mojo {
 

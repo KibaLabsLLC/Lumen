@@ -12,6 +12,7 @@
 #include "extensions/browser/api/clipboard/clipboard_api_types.h"
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/clipboard.h"
 #include "ui/base/clipboard/clipboard_observer.h"
 
 namespace ui {

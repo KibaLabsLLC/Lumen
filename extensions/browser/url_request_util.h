@@ -11,6 +11,7 @@
 
 #include "content/public/common/child_process_id.h"
 #include "extensions/common/extension_id.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/base/template_expressions.h"
 

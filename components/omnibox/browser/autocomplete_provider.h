@@ -19,6 +19,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/in_memory_url_index_types.h"
 #include "components/omnibox/browser/suggestion_group_util.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 class AutocompleteInput;
 class AutocompleteProviderListener;

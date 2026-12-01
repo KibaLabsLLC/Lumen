@@ -9,6 +9,7 @@
 #include "base/test/gtest_util.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "services/network/public/cpp/default_credentials_mojom_traits.h"
+#include "services/network/public/mojom/default_credentials.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

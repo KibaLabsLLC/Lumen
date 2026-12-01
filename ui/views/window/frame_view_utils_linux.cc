@@ -7,6 +7,8 @@
 #include <cmath>
 
 #include "base/notreached.h"
+#include "third_party/skia/include/core/SkRRect.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/base/models/image_model.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/color_utils.h"

@@ -7,10 +7,12 @@
 
 #include "base/time/time.h"
 #include "components/favicon_base/favicon_usage_data.h"
+#include "components/user_data_importer/mojom/bookmark_html_parser.mojom-shared.h"
 #include "components/user_data_importer/utility/bookmark_parser.h"
 #include "mojo/public/cpp/bindings/array_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "url/gurl.h"
+#include "url/mojom/url.mojom-shared.h"
 
 namespace mojo {
 

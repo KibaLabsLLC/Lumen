@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/streams/pipe_options.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_stream_pipe_options.h"
 #include "third_party/blink/renderer/core/dom/abort_signal.h"
 #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
 

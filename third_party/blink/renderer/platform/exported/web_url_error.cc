@@ -6,6 +6,7 @@
 
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
 
 namespace blink {
 namespace {

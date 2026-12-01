@@ -32,7 +32,12 @@
 #include "gpu/command_buffer/service/task_graph.h"
 #include "gpu/config/gpu_preferences.h"
 #include "gpu/vulkan/vulkan_ycbcr_info.h"
+#include "media/gpu/buildflags.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/skia/include/core/SkOverdrawCanvas.h"
+#include "third_party/skia/include/gpu/graphite/GraphiteTypes.h"
+#include "third_party/skia/include/private/chromium/GrDeferredDisplayListRecorder.h"
+#include "third_party/skia/include/private/chromium/GrSurfaceCharacterization.h"
 #include "ui/gfx/presentation_feedback.h"
 
 class SkNoDrawCanvas;

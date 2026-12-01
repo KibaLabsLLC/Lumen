@@ -8,6 +8,7 @@
 
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
+#include "components/paint_preview/common/proto/paint_preview.pb.h"
 
 namespace paint_preview {
 

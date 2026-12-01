@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "third_party/blink/public/mojom/ai/ai_semantic_embedder.mojom.h"
 
 namespace content {
 

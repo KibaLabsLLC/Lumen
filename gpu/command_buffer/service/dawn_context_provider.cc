@@ -47,6 +47,10 @@
 #include "gpu/config/gpu_switches.h"
 #include "gpu/config/gpu_util.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/dawn/include/dawn/webgpu_cpp_print.h"
+#include "third_party/skia/include/gpu/graphite/Context.h"
+#include "third_party/skia/include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "third_party/skia/include/gpu/graphite/dawn/DawnUtils.h"
 #include "ui/gl/gl_features.h"
 #include "ui/gl/gl_implementation.h"
 
@@ -54,11 +58,14 @@
 #include <d3d11_4.h>
 #include <d3d11on12.h>
 
+#include "third_party/dawn/include/dawn/native/D3D11Backend.h"
+#include "third_party/dawn/include/dawn/native/D3D12Backend.h"
 #include "ui/gl/direct_composition_support.h"
 #include "ui/gl/gl_angle_util_win.h"
 #endif
 
 #if BUILDFLAG(DAWN_ENABLE_BACKEND_OPENGLES)
+#include "third_party/dawn/include/dawn/native/OpenGLBackend.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_context.h"
 #include "ui/gl/gl_surface_egl.h"

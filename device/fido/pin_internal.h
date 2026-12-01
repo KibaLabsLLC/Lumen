@@ -21,6 +21,7 @@
 #include "crypto/keypair.h"
 #include "device/fido/pin.h"
 #include "device/fido/public/fido_constants.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace device {
 namespace pin {

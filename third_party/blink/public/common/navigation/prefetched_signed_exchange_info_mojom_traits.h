@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/hash_value.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/mojom/navigation/prefetched_signed_exchange_info.mojom-shared.h"
 
 namespace mojo {
 

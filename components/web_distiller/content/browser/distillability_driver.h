@@ -11,6 +11,7 @@
 #include "base/observer_list.h"
 #include "components/web_distiller/content/browser/distillable_page_utils.h"
 #include "components/web_distiller/content/browser/uma_helper.h"
+#include "components/web_distiller/content/common/mojom/distillability_service.mojom.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

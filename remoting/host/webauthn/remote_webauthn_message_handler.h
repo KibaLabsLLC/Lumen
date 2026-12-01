@@ -15,6 +15,7 @@
 #include "base/thread_annotations.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "remoting/host/mojom/webauthn_proxy.mojom.h"
 #include "remoting/protocol/named_message_pipe_handler.h"
 
 namespace remoting {

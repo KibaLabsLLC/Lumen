@@ -48,6 +48,17 @@
 #include "remoting/test/frame_generator/differ_frame_generator.h"
 #include "remoting/test/frame_generator/file_frame_generator.h"
 #include "remoting/test/frame_generator/headless_frame_generator.h"
+#include "third_party/libyuv/include/libyuv/compare.h"
+#include "third_party/webrtc/api/environment/environment_factory.h"
+#include "third_party/webrtc/api/scoped_refptr.h"
+#include "third_party/webrtc/api/video/encoded_image.h"
+#include "third_party/webrtc/api/video/video_frame.h"
+#include "third_party/webrtc/api/video/video_frame_buffer.h"
+#include "third_party/webrtc/api/video_codecs/builtin_video_decoder_factory.h"
+#include "third_party/webrtc/api/video_codecs/sdp_video_format.h"
+#include "third_party/webrtc/api/video_codecs/video_decoder.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/shared_desktop_frame.h"
 
 namespace remoting {
 

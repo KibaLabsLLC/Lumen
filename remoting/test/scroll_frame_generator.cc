@@ -4,6 +4,7 @@
 
 #include "remoting/test/scroll_frame_generator.h"
 
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 namespace test {

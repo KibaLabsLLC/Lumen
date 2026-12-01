@@ -15,6 +15,7 @@
 #include "ui/display/display_util.h"
 #include "ui/display/headless/headless_screen_manager.h"
 #include "ui/display/headless/headless_screen_util.h"
+#include "ui/display/mojom/screen_orientation.mojom-shared.h"
 #include "ui/display/screen.h"
 #include "ui/display/screen_info.h"
 #include "ui/display/util/display_util.h"

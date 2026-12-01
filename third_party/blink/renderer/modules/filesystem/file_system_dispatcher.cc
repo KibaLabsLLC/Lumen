@@ -8,6 +8,7 @@
 
 #include "base/task/sequenced_task_runner.h"
 #include "build/build_config.h"
+#include "components/services/filesystem/public/mojom/types.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "third_party/blink/public/platform/browser_interface_broker_proxy.h"
 #include "third_party/blink/public/platform/file_path_conversion.h"

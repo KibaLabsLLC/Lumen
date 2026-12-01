@@ -6,6 +6,7 @@
 #define CC_MOJOM_LAYER_TREE_DEBUG_STATE_MOJOM_TRAITS_H_
 
 #include "cc/debug/layer_tree_debug_state.h"
+#include "cc/mojom/layer_tree_debug_state.mojom.h"
 
 namespace mojo {
 

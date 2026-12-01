@@ -6,6 +6,7 @@
 #define DEVICE_GAMEPAD_GAMEPAD_HAPTICS_MANAGER_H_
 
 #include "device/gamepad/gamepad_export.h"
+#include "device/gamepad/public/mojom/gamepad.mojom.h"
 
 namespace content {
 class RenderFrameHost;

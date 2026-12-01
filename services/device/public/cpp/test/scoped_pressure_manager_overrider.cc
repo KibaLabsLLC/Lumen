@@ -6,6 +6,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "services/device/device_service.h"
+#include "services/device/public/mojom/pressure_update.mojom.h"
 
 namespace device {
 

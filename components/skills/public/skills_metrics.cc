@@ -8,6 +8,8 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/skills/features.h"
+#include "components/skills/public/skill_metrics.mojom.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 
 namespace skills {
 

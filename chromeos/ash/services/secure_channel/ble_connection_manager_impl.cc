@@ -18,6 +18,7 @@
 #include "chromeos/ash/services/secure_channel/ble_weave_client_connection.h"
 #include "chromeos/ash/services/secure_channel/connection_metrics_logger.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/shared/ble_constants.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 #include "chromeos/ash/services/secure_channel/secure_channel_disconnector.h"
 #include "device/bluetooth/public/cpp/bluetooth_uuid.h"
 

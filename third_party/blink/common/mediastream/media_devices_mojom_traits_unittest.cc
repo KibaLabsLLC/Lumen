@@ -9,6 +9,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/mediastream/media_devices.h"
+#include "third_party/blink/public/mojom/mediastream/media_devices.mojom-shared.h"
 
 TEST(MediaDevicesMojomTraitsTest, Serialization) {
   const std::string device_id = "device_id";

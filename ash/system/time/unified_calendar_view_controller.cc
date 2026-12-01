@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/time/calendar_utils.h"
 #include "ash/system/time/calendar_view.h"
 #include "base/metrics/histogram_functions.h"

@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 #include "chromeos/ash/components/boca/spotlight/register_screen_request.h"
 #include "chromeos/ash/components/boca/spotlight/update_view_screen_state_request.h"
 #include "chromeos/ash/components/boca/spotlight/view_screen_request.h"

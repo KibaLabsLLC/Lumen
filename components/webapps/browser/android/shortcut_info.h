@@ -14,7 +14,9 @@
 
 #include "components/webapps/browser/android/add_to_homescreen_params.h"
 #include "components/webapps/browser/android/webapp_icon.h"
+#include "components/webapps/common/web_page_metadata.mojom.h"
 #include "third_party/blink/public/common/manifest/manifest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "url/gurl.h"
 
 namespace webapps {

@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/trace_event/trace_event.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace memory_pressure {
 

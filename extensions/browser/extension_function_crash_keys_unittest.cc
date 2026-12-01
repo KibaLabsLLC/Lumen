@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "extensions/browser/extension_function_crash_keys.h"
+#include "components/crash/core/common/crash_buildflags.h"
 #include "components/crash/core/common/crash_key.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

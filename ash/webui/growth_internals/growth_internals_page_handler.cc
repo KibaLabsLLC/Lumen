@@ -4,6 +4,7 @@
 
 #include "ash/webui/growth_internals/growth_internals_page_handler.h"
 
+#include "ash/webui/growth_internals/growth_internals.mojom.h"
 #include "chromeos/ash/components/growth/campaigns_logger.h"
 #include "chromeos/ash/components/growth/campaigns_manager.h"
 

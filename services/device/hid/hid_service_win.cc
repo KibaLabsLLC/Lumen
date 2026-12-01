@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "services/device/public/mojom/hid.mojom.h"
 
 #define INITGUID
 
@@ -45,6 +46,7 @@
 #include "services/device/hid/hid_device_info.h"
 #include "services/device/hid/hid_preparsed_data.h"
 #include "services/device/public/cpp/hid/hid_switches.h"
+#include "services/device/public/proto/hid_gcpw.pb.h"
 #include "services/device/utils/setupdi_utils_win.h"
 
 namespace device {

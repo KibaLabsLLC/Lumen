@@ -20,6 +20,7 @@
 #include "base/values.h"
 #include "content/public/browser/browser_thread.h"
 #include "extensions/browser/preload_check.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/manifest.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));

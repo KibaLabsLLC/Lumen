@@ -4,7 +4,9 @@
 
 #include "ui/gfx/mojom/buffer_types_mojom_traits.h"
 
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
+#include "ui/gfx/mojom/native_handle_types.mojom-shared.h"
 
 namespace mojo {
 

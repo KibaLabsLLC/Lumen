@@ -11,6 +11,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
 #include "remoting/host/host_status_monitor.h"
+#include "services/device/public/mojom/wake_lock.mojom.h"
 
 namespace remoting {
 

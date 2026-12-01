@@ -20,6 +20,8 @@
 #include <cstdlib>
 
 #include "audio/dsp/signal_vector_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #include "absl/random/random.h"
 
 #include "audio/dsp/porting.h"  // auto-added.

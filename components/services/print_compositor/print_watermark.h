@@ -7,7 +7,11 @@
 
 #include <memory>
 
+#include "components/enterprise/buildflags/buildflags.h"
+#include "components/enterprise/watermarking/mojom/watermark.mojom.h"
 #include "components/services/print_compositor/print_compositor_impl.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkSize.h"
 
 static_assert(BUILDFLAG(ENTERPRISE_WATERMARK));
 

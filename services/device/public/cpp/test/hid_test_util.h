@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/containers/span.h"
+#include "services/device/public/mojom/hid.mojom-forward.h"
 
 namespace device {
 

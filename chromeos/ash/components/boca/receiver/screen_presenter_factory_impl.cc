@@ -9,6 +9,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "chromeos/ash/components/boca/boca_app_client.h"
+#include "chromeos/ash/components/boca/proto/roster.pb.h"
 #include "chromeos/ash/components/boca/receiver/student_screen_presenter_impl.h"
 #include "chromeos/ash/components/boca/receiver/teacher_screen_presenter_impl.h"
 #include "chromeos/ash/components/boca/shared_crd_session_wrapper.h"

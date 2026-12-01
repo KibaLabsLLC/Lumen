@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/presentation/presentation_error.h"
 
+#include "third_party/blink/public/mojom/presentation/presentation.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_throw_dom_exception.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 

@@ -6,6 +6,8 @@
 #define COMPONENTS_BLOCKED_CONTENT_POPUP_BLOCKER_H_
 
 #include "components/content_settings/core/browser/host_content_settings_map.h"
+#include "third_party/blink/public/mojom/window_features/window_features.mojom-forward.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/gurl.h"
 
 class HostContentSettingsMap;

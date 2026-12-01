@@ -12,6 +12,7 @@
 #include "base/values.h"
 #include "chromeos/ash/components/network/network_event_log.h"
 #include "net/base/ip_address.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 
 namespace ash {
 

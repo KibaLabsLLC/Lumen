@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_SUPPORTED_AUDIO_DECODER_CONFIG_MOJOM_TRAITS_H_
 
 #include "media/base/supported_audio_decoder_config.h"
+#include "media/mojo/mojom/audio_decoder.mojom.h"
 
 namespace mojo {
 

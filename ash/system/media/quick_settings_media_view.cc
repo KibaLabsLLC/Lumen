@@ -6,6 +6,7 @@
 
 #include "ash/public/cpp/pagination/pagination_controller.h"
 #include "ash/public/cpp/pagination/pagination_model_observer.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/pagination_view.h"
 #include "ash/system/media/quick_settings_media_view_controller.h"
 #include "components/global_media_controls/public/views/media_item_ui_view.h"

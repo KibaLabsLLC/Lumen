@@ -7,6 +7,7 @@
 #include "base/android/jni_android.h"
 #include "base/functional/callback_helpers.h"
 #include "device/vr/android/xr_activity_state_handler.h"
+#include "third_party/cardboard/src/sdk/include/cardboard.h"
 
 using base::android::AttachCurrentThread;
 

@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "net/http/http_status_code.h"
+#include "services/network/public/mojom/network_context.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace network {
 struct ResourceRequest;

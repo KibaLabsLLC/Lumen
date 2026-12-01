@@ -7,6 +7,7 @@
 
 #include "base/compiler_specific.h"
 #include "content/public/renderer/v8_value_converter.h"
+#include "v8/include/v8-forward.h"
 
 namespace extensions {
 

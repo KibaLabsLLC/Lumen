@@ -8,6 +8,7 @@
 #include "base/test/task_environment.h"
 #include "remoting/host/linux/scoped_glib.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/portal/scoped_glib.h"
 
 namespace remoting {
 

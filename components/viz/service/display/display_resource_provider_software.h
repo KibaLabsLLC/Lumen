@@ -15,6 +15,7 @@
 #include "gpu/command_buffer/service/blocking_sequence_runner.h"
 #include "gpu/command_buffer/service/memory_tracking.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace gpu {
 class SharedImageManager;

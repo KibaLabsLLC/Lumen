@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_DEVICE_SERVICE_H_
 
 #include "content/common/content_export.h"
+#include "services/device/public/mojom/device_service.mojom.h"
 
 namespace content {
 

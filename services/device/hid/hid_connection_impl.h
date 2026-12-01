@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/device/hid/hid_connection.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "media/capture/capture_export.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "media/capture/video/video_capture_device.h"
 
 namespace media {

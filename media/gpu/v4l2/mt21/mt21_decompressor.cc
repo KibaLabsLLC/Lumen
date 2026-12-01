@@ -11,6 +11,7 @@
 #include "base/compiler_specific.h"
 #include "base/memory/scoped_refptr.h"
 #include "media/gpu/v4l2/mt21/mt21_util.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace media {
 

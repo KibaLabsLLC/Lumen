@@ -7,6 +7,8 @@
 
 #include <string_view>
 
+#include "third_party/blink/public/mojom/payments/payment_app_events.mojom.h"
+#include "third_party/blink/public/mojom/payments/payment_request.mojom.h"
 
 namespace payments {
 

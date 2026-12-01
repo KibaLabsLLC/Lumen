@@ -9,6 +9,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/uuid.h"
 #include "build/build_config.h"
+#include "extensions/buildflags/buildflags.h"
 #include "components/data_sharing/public/data_sharing_utils.h"
 #include "components/data_sharing/public/features.h"
 #include "components/prefs/pref_service.h"

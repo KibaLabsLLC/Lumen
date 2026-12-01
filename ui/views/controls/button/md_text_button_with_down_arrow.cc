@@ -13,6 +13,7 @@
 #include "ui/views/border.h"
 #include "ui/views/controls/button/md_text_button.h"
 #include "ui/views/layout/layout_provider.h"
+#include "ui/views/vector_icons.h"
 
 namespace views {
 constexpr int kDropdownArrowSize = 20;

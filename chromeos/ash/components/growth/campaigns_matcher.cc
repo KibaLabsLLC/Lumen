@@ -42,6 +42,7 @@
 #include "components/signin/public/identity_manager/tribool.h"
 #include "components/version_info/version_info.h"
 #include "google_apis/gaia/gaia_id.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace growth {
 namespace {

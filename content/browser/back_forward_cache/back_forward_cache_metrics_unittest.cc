@@ -4,6 +4,7 @@
 
 #include "content/browser/back_forward_cache/back_forward_cache_metrics.h"
 
+#include "base/sanitizer_buildflags.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/simple_test_tick_clock.h"

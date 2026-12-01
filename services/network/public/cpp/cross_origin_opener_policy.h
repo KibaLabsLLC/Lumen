@@ -9,6 +9,7 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/cross_origin_opener_policy.mojom-shared.h"
 #include "url/origin.h"
 
 namespace network {

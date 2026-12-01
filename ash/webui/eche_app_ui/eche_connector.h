@@ -7,6 +7,7 @@
 
 #include "ash/webui/eche_app_ui/eche_feature_status_provider.h"
 #include "ash/webui/eche_app_ui/feature_status_provider.h"
+#include "ash/webui/eche_app_ui/proto/exo_messages.pb.h"
 #include "base/containers/queue.h"
 
 namespace ash {

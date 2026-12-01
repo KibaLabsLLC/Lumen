@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_EXPERIENCES_ARC_COMPAT_MODE_METRICS_H_
 #define CHROMEOS_ASH_EXPERIENCES_ARC_COMPAT_MODE_METRICS_H_
 
+#include "chromeos/ash/experiences/arc/mojom/compatibility_mode.mojom.h"
 
 namespace arc {
 

@@ -5,6 +5,7 @@
 #include "chromeos/ui/base/window_state_type.h"
 
 #include "base/notreached.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace chromeos {
 

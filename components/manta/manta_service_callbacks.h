@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/manta.pb.h"
 
 namespace endpoint_fetcher {
 class EndpointFetcher;

@@ -23,9 +23,11 @@
 #include "media/base/decoder.h"
 #include "media/base/media_switches.h"
 #include "media/base/supported_video_decoder_config.h"
+#include "media/mojo/buildflags.h"
 #include "media/mojo/clients/mojo_codec_factory.h"
 #include "media/video/video_encode_accelerator.h"
 #include "services/viz/public/cpp/gpu/context_provider_command_buffer.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace media {
 

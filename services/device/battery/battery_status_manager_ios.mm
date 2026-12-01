@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "services/device/public/mojom/battery_monitor.mojom.h"
 
 namespace device {
 namespace {

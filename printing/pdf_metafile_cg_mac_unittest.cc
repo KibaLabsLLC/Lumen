@@ -14,6 +14,7 @@
 #include "base/files/file_util.h"
 #include "base/hash/sha1.h"
 #include "base/path_service.h"
+#include "printing/mojom/print.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/geometry/rect.h"

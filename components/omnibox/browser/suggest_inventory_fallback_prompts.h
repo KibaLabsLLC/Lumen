@@ -7,6 +7,7 @@
 
 #include <array>
 
+#include "components/strings/grit/components_strings.h"
 
 namespace omnibox {
 

@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/web/web_savable_resources_test_support.h"
 
+#include "third_party/blink/public/mojom/frame/frame.mojom-blink.h"
 #include "third_party/blink/public/platform/web_string.h"
 #include "third_party/blink/public/web/web_element.h"
 #include "third_party/blink/renderer/core/frame/savable_resources.h"

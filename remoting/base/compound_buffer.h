@@ -26,6 +26,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
 #include "base/memory/scoped_refptr.h"
+#include "google/protobuf/io/zero_copy_stream.h"
 
 namespace net {
 class IOBuffer;

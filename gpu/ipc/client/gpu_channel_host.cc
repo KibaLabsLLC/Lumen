@@ -24,6 +24,7 @@
 #include "ipc/ipc_channel.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/sync_call_restrictions.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "url/gurl.h"
 
 using base::AutoLock;

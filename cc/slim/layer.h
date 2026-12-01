@@ -17,6 +17,7 @@
 #include "cc/slim/filter.h"
 #include "cc/slim/frame_data.h"
 #include "components/viz/common/quads/offset_tag.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/linear_gradient.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"

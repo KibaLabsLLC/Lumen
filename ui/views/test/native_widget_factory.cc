@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "ui/views/buildflags.h"
 #include "ui/views/test/test_platform_native_widget.h"
 
 #if defined(USE_AURA)

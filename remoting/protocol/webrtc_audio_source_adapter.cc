@@ -16,6 +16,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/threading/thread_checker.h"
 #include "base/time/time.h"
+#include "remoting/proto/audio.pb.h"
 #include "remoting/protocol/audio_source.h"
 
 namespace remoting::protocol {

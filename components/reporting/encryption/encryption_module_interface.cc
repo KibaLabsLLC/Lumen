@@ -13,6 +13,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/time/time.h"
 #include "base/types/expected.h"
+#include "components/reporting/proto/synced/record.pb.h"
 #include "components/reporting/util/status.h"
 #include "components/reporting/util/statusor.h"
 

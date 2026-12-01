@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_TETHER_TETHER_HOST_H_
 
 #include "chromeos/ash/components/multidevice/remote_device_ref.h"
+#include "third_party/nearby/src/presence/presence_device.h"
 
 namespace ash::tether {
 

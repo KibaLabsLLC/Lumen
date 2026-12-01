@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_ORIGINATING_PROCESS_ID_MOJOM_TRAITS_H_
 
 #include "services/network/public/cpp/originating_process_id.h"
+#include "services/network/public/mojom/originating_process_id.mojom.h"
 
 namespace mojo {
 

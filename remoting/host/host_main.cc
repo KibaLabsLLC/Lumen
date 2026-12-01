@@ -29,11 +29,14 @@
 #include "build/build_config.h"
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/core/embedder/scoped_ipc_support.h"
+#include "remoting/base/buildflags.h"
 #include "remoting/base/crash/crash_reporting_crashpad.h"
 #include "remoting/base/logging.h"
 
 #if !BUILDFLAG(IS_CHROMEOS)
 #include "remoting/host/chromoting_host_services_client.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
+#include "remoting/proto/terminal.pb.h"
 #endif  // !BUILDFLAG(IS_CHROMEOS)
 
 #if BUILDFLAG(IS_POSIX)

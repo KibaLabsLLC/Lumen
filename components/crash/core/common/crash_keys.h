@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "components/crash/core/common/crash_buildflags.h"
 #include "components/crash/core/common/crash_export.h"
 #include "components/crash/core/common/crash_key.h"
 

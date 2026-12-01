@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libgav1/src/src/gav1/decoder.h"
 
 namespace {
 

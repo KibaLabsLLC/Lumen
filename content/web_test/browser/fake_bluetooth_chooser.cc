@@ -9,6 +9,7 @@
 
 #include "content/browser/bluetooth/bluetooth_device_chooser_controller.h"
 #include "content/public/browser/bluetooth_chooser.h"
+#include "content/web_test/common/fake_bluetooth_chooser.mojom.h"
 
 namespace content {
 

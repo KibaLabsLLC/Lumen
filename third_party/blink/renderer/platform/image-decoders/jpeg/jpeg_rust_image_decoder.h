@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_IMAGE_DECODERS_JPEG_JPEG_RUST_IMAGE_DECODER_H_
 
 #include "third_party/blink/renderer/platform/image-decoders/skia/skia_image_decoder_base.h"
+#include "third_party/skia/include/core/SkYUVAPixmaps.h"
 
 namespace blink {
 

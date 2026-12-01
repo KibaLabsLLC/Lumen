@@ -6,6 +6,7 @@
 #define COMPONENTS_PASSAGE_EMBEDDINGS_CORE_PASSAGE_EMBEDDINGS_SERVICE_LAUNCHER_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/passage_embeddings/public/mojom/passage_embeddings.mojom.h"
 
 namespace passage_embeddings {
 

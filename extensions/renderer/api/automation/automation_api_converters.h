@@ -5,6 +5,8 @@
 #ifndef EXTENSIONS_RENDERER_API_AUTOMATION_AUTOMATION_API_CONVERTERS_H_
 #define EXTENSIONS_RENDERER_API_AUTOMATION_AUTOMATION_API_CONVERTERS_H_
 
+#include "extensions/common/api/automation.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/platform/automation/automation_api_util.h"
 
 namespace extensions {

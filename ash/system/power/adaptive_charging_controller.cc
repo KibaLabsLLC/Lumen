@@ -7,6 +7,7 @@
 #include "ash/constants/ash_features.h"
 #include "base/scoped_observation.h"
 #include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace ash {
 

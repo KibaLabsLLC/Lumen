@@ -19,6 +19,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "remoting/host/chromoting_host_services_provider.h"
+#include "remoting/host/mojom/webauthn_proxy.mojom.h"
 #include "remoting/host/native_messaging/log_message_handler.h"
 
 namespace remoting {

@@ -17,6 +17,7 @@
 #include "third_party/brotli/src/c/include/brotli/decode.h"
 #include "third_party/brotli/src/c/include/brotli/encode.h"
 #include "third_party/zlib/google/compression_utils.h"
+#include "third_party/zstd/src/lib/zstd.h"
 
 namespace {
 

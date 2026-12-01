@@ -5,6 +5,8 @@
 #ifndef SERVICES_SCREEN_AI_PROTO_VISUAL_ANNOTATOR_PROTO_CONVERTOR_H_
 #define SERVICES_SCREEN_AI_PROTO_VISUAL_ANNOTATOR_PROTO_CONVERTOR_H_
 
+#include "services/screen_ai/proto/chrome_screen_ai.pb.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "ui/accessibility/ax_tree_update.h"

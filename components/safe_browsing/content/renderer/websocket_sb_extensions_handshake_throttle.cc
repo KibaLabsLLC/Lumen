@@ -4,6 +4,7 @@
 
 #include "components/safe_browsing/content/renderer/websocket_sb_extensions_handshake_throttle.h"
 
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "extensions/common/constants.h"
 #include "third_party/blink/public/platform/web_security_origin.h"
 #include "third_party/blink/public/platform/web_url.h"

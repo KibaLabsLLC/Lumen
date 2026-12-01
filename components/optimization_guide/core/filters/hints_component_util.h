@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "components/optimization_guide/proto/hints.pb.h"
 
 namespace optimization_guide {
 

@@ -4,6 +4,7 @@
 
 #include "ui/views/accessibility/ax_root_obj_wrapper.h"
 
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/accessibility/platform/ax_unique_id.h"
 #include "ui/aura/window.h"

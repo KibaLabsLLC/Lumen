@@ -11,6 +11,7 @@
 #include "base/check.h"
 #include "components/input/render_widget_host_view_input.h"
 #include "ui/base/cursor/cursor.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace input {

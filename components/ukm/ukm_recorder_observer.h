@@ -10,6 +10,7 @@
 #include "base/observer_list_types.h"
 #include "components/ukm/ukm_consent_state.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 #include "url/gurl.h"
 
 namespace ukm {

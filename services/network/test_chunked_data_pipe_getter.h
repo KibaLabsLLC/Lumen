@@ -11,6 +11,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/system/data_pipe.h"
+#include "services/network/public/mojom/chunked_data_pipe_getter.mojom.h"
 
 namespace network {
 

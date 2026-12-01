@@ -14,6 +14,7 @@
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 #include "base/sequence_checker.h"
+#include "components/contextual_tasks/internal/proto/ai_thread_entity.pb.h"
 #include "components/contextual_tasks/public/contextual_task.h"
 #include "components/sync/model/data_batch.h"
 #include "components/sync/model/data_type_local_change_processor.h"

@@ -5,6 +5,7 @@
 #include "components/webapps/browser/features.h"
 
 #include "base/feature_list.h"
+#include "build/android_buildflags.h"
 
 namespace webapps {
 namespace features {

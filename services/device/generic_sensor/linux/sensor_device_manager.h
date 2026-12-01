@@ -11,6 +11,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/sequenced_task_runner.h"
 #include "device/udev_linux/udev_watcher.h"
+#include "services/device/public/mojom/sensor.mojom.h"
 
 namespace device {
 

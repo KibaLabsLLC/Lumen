@@ -7,6 +7,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
 #include "components/autofill/core/browser/data_model/data_model_util.h"
+#include "components/personal_context/proto/features/common_data.pb.h"
 
 namespace autofill::test {
 

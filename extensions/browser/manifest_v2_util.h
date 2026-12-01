@@ -5,7 +5,9 @@
 #ifndef EXTENSIONS_BROWSER_MANIFEST_V2_UTIL_H_
 #define EXTENSIONS_BROWSER_MANIFEST_V2_UTIL_H_
 
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/manifest.h"
+#include "extensions/common/mojom/manifest.mojom.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

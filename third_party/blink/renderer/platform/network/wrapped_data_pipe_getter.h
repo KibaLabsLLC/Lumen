@@ -9,6 +9,7 @@
 
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom-blink.h"
 
 namespace blink {
 

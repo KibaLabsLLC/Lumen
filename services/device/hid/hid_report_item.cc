@@ -4,6 +4,7 @@
 
 #include "services/device/hid/hid_report_item.h"
 
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace device {
 

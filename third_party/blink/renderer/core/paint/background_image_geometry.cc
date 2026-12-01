@@ -9,6 +9,7 @@
 #include "third_party/blink/renderer/core/paint/paint_info.h"
 #include "third_party/blink/renderer/core/paint/svg_background_paint_context.h"
 #include "third_party/blink/renderer/core/style/style_border_shape.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

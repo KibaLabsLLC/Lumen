@@ -23,6 +23,8 @@
 #include "media/base/audio_bus.h"
 #include "media/base/audio_glitch_info.h"
 #include "media/base/audio_parameters.h"
+#include "media/mojo/mojom/audio_data.mojom.h"
+#include "remoting/proto/audio.pb.h"
 
 namespace remoting {
 

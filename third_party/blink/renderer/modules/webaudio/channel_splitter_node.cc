@@ -25,6 +25,7 @@
 
 #include "third_party/blink/renderer/modules/webaudio/channel_splitter_node.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_channel_splitter_options.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_graph_tracer.h"
 #include "third_party/blink/renderer/modules/webaudio/base_audio_context.h"
 #include "third_party/blink/renderer/modules/webaudio/channel_splitter_handler.h"

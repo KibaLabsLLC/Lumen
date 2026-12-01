@@ -10,6 +10,7 @@
 #include "content/browser/devtools/devtools_agent_host_impl.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/render_process_host_observer.h"
+#include "third_party/blink/public/mojom/devtools/devtools_agent.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

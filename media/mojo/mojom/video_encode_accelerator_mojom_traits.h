@@ -12,6 +12,8 @@
 #include "media/base/ipc/media_param_traits.h"
 #include "media/base/video_bitrate_allocation.h"
 #include "media/base/video_encoder.h"
+#include "media/mojo/mojom/media_types.mojom-shared.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom-shared.h"
 #include "media/video/video_encode_accelerator.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"

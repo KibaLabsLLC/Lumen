@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/flat_set.h"
+#include "ui/display/mojom/screen_infos.mojom-shared.h"
 #include "ui/display/screen_infos.h"
 
 namespace mojo {

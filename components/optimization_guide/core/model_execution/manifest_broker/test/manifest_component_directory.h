@@ -10,6 +10,7 @@
 #include "base/files/scoped_temp_dir.h"
 #include "base/values.h"
 #include "components/optimization_guide/core/model_execution/configs/manifest_builder.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
 
 namespace optimization_guide {
 

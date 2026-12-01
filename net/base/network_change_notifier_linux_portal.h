@@ -8,6 +8,8 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "build/config/linux/dbus/buildflags.h"
+#include "net/base/cronet_buildflags.h"
 #include "net/base/network_change_notifier.h"
 #include "net/base/network_change_notifier_linux.h"
 

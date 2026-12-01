@@ -15,6 +15,7 @@
 #include "base/logging.h"
 #include "base/memory/ptr_util.h"
 #include "build/build_config.h"
+#include "chromeos/ash/components/mojo_proxy/mojo_core/buildflags.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/configuration.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/node_controller.h"
 #include "chromeos/ash/components/mojo_proxy/mojo_core/core/options_validation.h"

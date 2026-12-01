@@ -6,6 +6,7 @@
 #define ASH_ACCESSIBILITY_CHROMEVOX_MOCK_TOUCH_EXPLORATION_CONTROLLER_DELEGATE_H_
 
 #include "ash/accessibility/chromevox/touch_exploration_controller.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace ash {
 

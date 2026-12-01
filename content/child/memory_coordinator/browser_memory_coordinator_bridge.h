@@ -12,7 +12,9 @@
 #include "base/memory/weak_ptr.h"
 #include "base/memory_coordinator/traits.h"
 #include "base/sequence_checker.h"
+#include "content/common/buildflags.h"
 #include "content/common/memory_coordinator/memory_coordinator_policy_manager.h"
+#include "content/common/memory_coordinator/mojom/memory_coordinator.mojom.h"
 #include "content/public/common/memory_coordinator/memory_coordinator_policy.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
@@ -20,6 +22,7 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 #if BUILDFLAG(ENABLE_MEMORY_COORDINATOR_INTERNALS)
+#include "content/common/memory_coordinator/mojom/memory_coordinator_diagnostics.mojom.h"
 #endif
 
 namespace content {

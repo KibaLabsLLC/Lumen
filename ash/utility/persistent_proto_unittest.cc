@@ -12,6 +12,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "ash/utility/persistent_proto_test.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash {

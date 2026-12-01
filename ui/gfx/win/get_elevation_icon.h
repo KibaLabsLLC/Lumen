@@ -6,6 +6,7 @@
 #define UI_GFX_WIN_GET_ELEVATION_ICON_H_
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace gfx::win {
 

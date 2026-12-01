@@ -8,7 +8,9 @@
 #include <cstdint>
 #include <memory>
 
+#include "ash/webui/boca_receiver_app_ui/mojom/boca_receiver.mojom.h"
 #include "base/values.h"
+#include "remoting/proto/audio.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash::boca_receiver {

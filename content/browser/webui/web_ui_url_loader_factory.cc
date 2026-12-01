@@ -47,6 +47,7 @@
 #include "net/http/http_byte_range.h"
 #include "services/network/public/cpp/parsed_headers.h"
 #include "services/network/public/cpp/self_deleting_url_loader_factory.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 #include "ui/base/template_expressions.h"
 #include "url/origin.h"
 

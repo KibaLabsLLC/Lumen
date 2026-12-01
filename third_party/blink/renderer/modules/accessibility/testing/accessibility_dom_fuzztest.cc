@@ -5,6 +5,11 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "third_party/blink/renderer/core/css/css_property_name.h"
+#include "third_party/blink/renderer/core/css/css_property_names.h"
+#include "third_party/blink/renderer/core/css_value_keywords.h"
+#include "third_party/blink/renderer/core/html_names.h"
+#include "third_party/blink/renderer/core/mathml_names.h"
+#include "third_party/blink/renderer/core/svg_names.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/aria_domains.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/css_domains.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/dom_scenario_runner.h"
@@ -14,6 +19,7 @@
 #include "third_party/blink/renderer/modules/accessibility/ax_object.h"
 #include "third_party/blink/renderer/modules/accessibility/ax_object_cache_impl.h"
 #include "third_party/blink/renderer/modules/accessibility/testing/accessibility_test.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "ui/accessibility/ax_mode.h"
 
 namespace blink {

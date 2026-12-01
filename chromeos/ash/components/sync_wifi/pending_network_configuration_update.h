@@ -10,6 +10,7 @@
 
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/sync_wifi/network_identifier.h"
+#include "components/sync/protocol/wifi_configuration_specifics.pb.h"
 
 namespace ash::sync_wifi {
 

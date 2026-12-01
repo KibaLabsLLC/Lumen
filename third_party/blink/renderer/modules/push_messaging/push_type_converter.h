@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_PUSH_MESSAGING_PUSH_TYPE_CONVERTER_H_
 
 #include "mojo/public/cpp/bindings/type_converter.h"
+#include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom-blink.h"
 
 namespace blink {
 

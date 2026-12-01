@@ -12,6 +12,8 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/color/color_id.h"
 #include "components/fullscreen_control/fullscreen_features.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/base/metadata/metadata_impl_macros.h"

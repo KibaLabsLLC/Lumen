@@ -40,7 +40,10 @@
 #include "base/tracing/perfetto_platform.h"
 #include "build/build_config.h"
 #include "components/cronet/android/cronet_base_feature.h"
+#include "components/cronet/android/cronet_final_jni.h"
+#include "components/cronet/android/proto/base_feature_overrides.pb.h"
 #include "components/cronet/cronet_global_state.h"
+#include "components/cronet/version.h"
 #include "net/android/network_change_notifier_delegate_android.h"
 #include "net/android/network_change_notifier_factory_android.h"
 #include "net/base/network_change_notifier.h"
@@ -49,6 +52,15 @@
 #include "net/log/trace_net_log_observer.h"
 #include "net/proxy_resolution/configured_proxy_resolution_service.h"
 #include "net/proxy_resolution/proxy_config_service_android.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/ecdsa.h"
+#include "third_party/boringssl/src/include/openssl/mem.h"
+#include "third_party/boringssl/src/include/openssl/mlkem.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 

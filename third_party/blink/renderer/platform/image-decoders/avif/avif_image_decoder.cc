@@ -31,6 +31,11 @@
 #include "third_party/blink/renderer/platform/image-decoders/rw_buffer.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
+#include "third_party/crabbyavif/src/include/avif/avif.h"
+#include "third_party/libyuv/include/libyuv.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkTypes.h"
+#include "third_party/skia/include/private/SkXmp.h"
 #include "ui/gfx/color_space.h"
 
 #if defined(ARCH_CPU_BIG_ENDIAN)

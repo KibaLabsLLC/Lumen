@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/files/file_path.h"
 #include "base/memory/scoped_refptr.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "components/download/public/background_service/download_params.h"
 #include "net/http/http_response_headers.h"

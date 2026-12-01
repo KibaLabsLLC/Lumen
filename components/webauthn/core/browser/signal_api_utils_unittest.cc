@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "base/test/task_environment.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/passkey_change_quota_tracker.h"
 #include "components/webauthn/core/browser/test_passkey_model.h"
 #include "testing/gtest/include/gtest/gtest.h"

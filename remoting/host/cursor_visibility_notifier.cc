@@ -4,6 +4,7 @@
 
 #include "remoting/host/cursor_visibility_notifier.h"
 
+#include "remoting/proto/event.pb.h"
 
 namespace remoting {
 CursorVisibilityNotifier::CursorVisibilityNotifier(InputStub* input_stub,

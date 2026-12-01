@@ -46,6 +46,9 @@
 #include "extensions/common/extension_features.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest_handlers/background_info.h"
+#include "extensions/common/mojom/context_type.mojom-shared.h"
+#include "extensions/common/mojom/message_port.mojom-shared.h"
+#include "ipc/constants.mojom.h"
 
 namespace extensions {
 

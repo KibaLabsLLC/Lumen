@@ -9,6 +9,8 @@
 
 #include "net/base/net_export.h"
 #include "net/quic/web_transport_client.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_interval_set.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 namespace net {

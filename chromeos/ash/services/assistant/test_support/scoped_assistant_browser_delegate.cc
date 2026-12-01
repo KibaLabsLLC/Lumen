@@ -8,6 +8,7 @@
 #include <string>
 
 #include "ash/public/cpp/new_window_delegate.h"
+#include "ash/public/cpp/resources/grit/ash_public_unscaled_resources.h"
 #include "base/types/expected.h"
 #include "chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h"
 

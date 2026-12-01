@@ -10,6 +10,7 @@
 #include "ash/public/cpp/smartlock_state.h"
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/proximity_auth/public/mojom/auth_type.mojom-forward.h"
 #include "chromeos/components/security_token_pin/constants.h"
 #include "components/account_id/account_id.h"
 #include "components/user_manager/multi_user/multi_user_sign_in_policy.h"

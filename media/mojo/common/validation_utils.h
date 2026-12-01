@@ -5,6 +5,7 @@
 #ifndef MEDIA_MOJO_COMMON_VALIDATION_UTILS_H_
 #define MEDIA_MOJO_COMMON_VALIDATION_UTILS_H_
 
+#include "media/mojo/mojom/video_decoder.mojom.h"
 
 // TODO(crbug.com/347331029): add unit tests.
 

@@ -12,6 +12,7 @@
 #include "extensions/browser/extension_registry.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_id.h"
+#include "services/device/public/mojom/wake_lock_provider.mojom.h"
 
 namespace extensions {
 

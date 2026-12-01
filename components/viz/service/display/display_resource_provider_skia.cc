@@ -14,6 +14,7 @@
 #include "components/viz/service/display/resource_fence.h"
 #include "gpu/command_buffer/client/client_shared_image.h"
 #include "gpu/command_buffer/service/scheduler_sequence.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 namespace viz {
 

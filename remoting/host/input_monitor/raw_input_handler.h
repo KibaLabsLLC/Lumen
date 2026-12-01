@@ -14,6 +14,7 @@
 #include "base/message_loop/message_pump_type.h"
 #include "base/observer_list_threadsafe.h"
 #include "base/threading/sequence_bound.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 #include "ui/events/event.h"
 
 namespace base {

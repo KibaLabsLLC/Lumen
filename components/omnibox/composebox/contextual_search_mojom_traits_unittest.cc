@@ -4,8 +4,15 @@
 
 #include "components/omnibox/composebox/contextual_search_mojom_traits.h"
 
+#include "components/omnibox/composebox/composebox_query.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/icon_resource_ids.pb.h"
+#include "third_party/omnibox_proto/input_type.pb.h"
+#include "third_party/omnibox_proto/model_config.pb.h"
+#include "third_party/omnibox_proto/model_mode.pb.h"
+#include "third_party/omnibox_proto/tool_config.pb.h"
+#include "third_party/omnibox_proto/tool_mode.pb.h"
 
 namespace composebox_query {
 

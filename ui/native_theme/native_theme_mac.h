@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/no_destructor.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/native_theme/native_theme_base.h"
 
 namespace cc {

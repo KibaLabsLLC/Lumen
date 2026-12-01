@@ -10,8 +10,11 @@
 #include "base/test/test_proto_loader.h"
 #include "base/trace_event/trace_config.h"
 #include "build/build_config.h"
+#include "build/chromecast_buildflags.h"
 #include "services/tracing/public/cpp/trace_startup_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/protos/perfetto/common/builtin_clock.gen.h"
+#include "third_party/perfetto/protos/perfetto/config/data_source_config.gen.h"
 
 namespace tracing {
 

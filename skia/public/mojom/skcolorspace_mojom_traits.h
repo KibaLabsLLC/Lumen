@@ -9,6 +9,9 @@
 #include <cmath>
 
 #include "base/compiler_specific.h"
+#include "skia/public/mojom/skcolorspace.mojom-shared.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 
 namespace mojo {
 

@@ -4,6 +4,7 @@
 
 #include "components/feed/core/v2/launch_reliability_logger.h"
 #include "base/time/time.h"
+#include "components/feed/core/proto/v2/wire/reliability_logging_enums.pb.h"
 #include "components/feed/core/v2/feed_stream.h"
 #include "components/feed/core/v2/feed_stream_surface.h"
 #include "components/feed/core/v2/public/reliability_logging_bridge.h"

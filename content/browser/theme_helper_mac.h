@@ -13,6 +13,7 @@
 #include "content/public/browser/render_process_host_creation_observer.h"
 #include "third_party/blink/public/common/sandbox_support/sandbox_support_mac.h"
 #include "third_party/blink/public/platform/mac/web_scrollbar_theme.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace content {
 

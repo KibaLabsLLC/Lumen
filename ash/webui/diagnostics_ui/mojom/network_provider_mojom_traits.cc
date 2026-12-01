@@ -4,7 +4,10 @@
 
 #include "ash/webui/diagnostics_ui/mojom/network_provider_mojom_traits.h"
 
+#include "ash/webui/diagnostics_ui/mojom/input_data_provider.mojom.h"
+#include "ash/webui/diagnostics_ui/mojom/network_health_provider.mojom.h"
 #include "base/notreached.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 
 namespace mojo {

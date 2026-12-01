@@ -14,6 +14,8 @@
 #include "components/optimization_guide/core/feature_registry/feature_keys.h"
 #include "components/optimization_guide/core/optimization_guide_logger.h"
 #include "components/optimization_guide/core/optimization_guide_permissions_util.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
 
 #define OPTIMIZATION_GUIDE_LOG(log_source, optimization_guide_logger, message) \
   do {                                                                         \

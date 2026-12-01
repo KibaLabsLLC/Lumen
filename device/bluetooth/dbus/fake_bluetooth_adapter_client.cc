@@ -19,6 +19,7 @@
 #include "device/bluetooth/bluez/bluetooth_service_record_bluez.h"
 #include "device/bluetooth/dbus/bluez_dbus_manager.h"
 #include "device/bluetooth/dbus/fake_bluetooth_device_client.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

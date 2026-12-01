@@ -7,6 +7,7 @@
 
 #include "base/containers/flat_set.h"
 #include "base/containers/span.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "components/autofill/core/common/unique_ids.h"
 
 namespace autofill {

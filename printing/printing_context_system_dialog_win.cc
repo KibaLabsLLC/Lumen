@@ -14,6 +14,8 @@
 #include "base/task/current_thread.h"
 #include "base/win/scoped_hglobal.h"
 #include "printing/backend/win_helper.h"
+#include "printing/buildflags/buildflags.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/page_range.h"
 #include "printing/print_settings_initializer_win.h"
 #include "skia/ext/skia_utils_win.h"

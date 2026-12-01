@@ -26,6 +26,7 @@
 #include "components/segmentation_platform/internal/metadata/metadata_utils.h"
 #include "components/segmentation_platform/internal/stats.h"
 #include "components/segmentation_platform/internal/ukm_data_manager.h"
+#include "components/segmentation_platform/public/proto/types.pb.h"
 
 namespace {
 constexpr uint64_t kFirstCompactionDay = 2;

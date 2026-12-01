@@ -5,6 +5,8 @@
 #include "cc/scheduler/begin_frame_tracker.h"
 
 #include "base/trace_event/trace_event.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 namespace cc {
 

@@ -5,6 +5,7 @@
 #ifndef GPU_IPC_COMMON_MOCK_COMMAND_BUFFER_H_
 #define GPU_IPC_COMMON_MOCK_COMMAND_BUFFER_H_
 
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

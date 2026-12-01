@@ -9,6 +9,7 @@
 
 #include "ash/system/network/tray_network_state_model.h"
 #include "ash/test/ash_test_base.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using chromeos::network_config::mojom::VpnProvider;

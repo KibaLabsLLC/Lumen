@@ -12,6 +12,7 @@
 #include "extensions/browser/api/api_resource_manager.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/hid.mojom.h"
 
 namespace extensions {
 

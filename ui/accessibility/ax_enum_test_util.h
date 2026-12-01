@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace ui {
 

@@ -31,6 +31,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "chromeos/constants/chromeos_features.h"
 #include "components/app_constants/constants.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/window.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/views/widget/widget.h"

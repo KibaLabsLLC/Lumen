@@ -12,6 +12,7 @@
 #include "base/gtest_prod_util.h"
 #include "base/memory/raw_ptr.h"
 #include "base/synchronization/lock.h"
+#include "components/safe_browsing/content/common/file_type_policies/proto/download_file_types.pb.h"
 
 class GURL;
 class PrefService;

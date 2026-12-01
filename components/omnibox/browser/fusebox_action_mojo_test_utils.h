@@ -7,6 +7,7 @@
 
 #include <iosfwd>
 
+#include "components/omnibox/browser/fusebox_action.mojom.h"
 
 namespace fusebox_action::mojom {
 

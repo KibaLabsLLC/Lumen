@@ -7,6 +7,7 @@
 #include <map>
 #include <string>
 
+#include "base/base64.h"
 #include "base/base64url.h"
 #include "base/strings/string_number_conversions.h"
 

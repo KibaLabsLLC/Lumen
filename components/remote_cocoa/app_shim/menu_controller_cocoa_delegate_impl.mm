@@ -15,6 +15,7 @@
 #include "ui/base/models/menu_model.h"
 #include "ui/gfx/mac/coordinate_conversion.h"
 #include "ui/gfx/platform_font_mac.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace {
 

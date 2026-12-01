@@ -9,6 +9,9 @@
 
 #include "base/check_op.h"
 #include "skia/ext/skcolorspace_primaries.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkString.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/skia_span_util.h"
 #include "ui/gfx/switches.h"

@@ -16,6 +16,7 @@
 #include "base/timer/timer.h"
 #include "net/base/network_change_notifier.h"
 #include "services/device/geolocation/position_cache.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 
 namespace base {
 class TickClock;

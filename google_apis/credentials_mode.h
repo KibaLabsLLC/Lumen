@@ -6,6 +6,7 @@
 #define GOOGLE_APIS_CREDENTIALS_MODE_H_
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/fetch_api.mojom-forward.h"
 
 namespace google_apis {
 

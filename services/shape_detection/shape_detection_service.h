@@ -8,6 +8,7 @@
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/shape_detection/public/mojom/shape_detection_service.mojom.h"
 
 namespace shape_detection {
 

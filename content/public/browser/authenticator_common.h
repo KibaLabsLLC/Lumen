@@ -11,6 +11,7 @@
 
 #include "base/containers/span.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace url {
 class Origin;

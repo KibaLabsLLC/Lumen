@@ -18,9 +18,22 @@
 #include "components/cbor/writer.h"
 #include "crypto/evp.h"
 #include "device/fido/enclave/attestation_report.h"
+#include "device/fido/enclave/proto/evidence.pb.h"
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public_key.h"
 #include "net/cert/asn1_util.h"
+#include "third_party/boringssl/src/include/openssl/asn1.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/bytestring.h"
+#include "third_party/boringssl/src/include/openssl/ec_key.h"
+#include "third_party/boringssl/src/include/openssl/ecdsa.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/obj.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
+#include "third_party/boringssl/src/include/openssl/sha.h"
+#include "third_party/boringssl/src/pki/input.h"
+#include "third_party/boringssl/src/pki/parse_values.h"
+#include "third_party/boringssl/src/pki/parser.h"
 
 namespace device::enclave {
 

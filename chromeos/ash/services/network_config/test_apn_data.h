@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "chromeos/components/onc/onc_utils.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 
 namespace ash::network_config {
 

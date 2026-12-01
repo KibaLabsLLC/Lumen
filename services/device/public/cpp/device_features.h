@@ -10,8 +10,10 @@
 
 #include "base/feature_list.h"
 #include "base/metrics/field_trial_params.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "services/device/public/cpp/device_features_export.h"
+#include "services/device/public/mojom/geolocation_internals.mojom-shared.h"
 
 namespace features {
 

@@ -17,10 +17,12 @@
 #include "ui/gl/gl_version_info.h"
 
 #if BUILDFLAG(SKIA_USE_DAWN)
+#include "third_party/skia/include/gpu/graphite/dawn/DawnTypes.h"
 #endif
 
 #if BUILDFLAG(SKIA_USE_GRAPHITE_VULKAN)
 #include "gpu/command_buffer/service/skia_utils.h"
+#include "third_party/skia/include/gpu/graphite/vk/VulkanGraphiteTypes.h"
 #endif
 
 namespace gpu {

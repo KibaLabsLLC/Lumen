@@ -7,6 +7,7 @@
 
 #include <unordered_set>
 
+#include "chromeos/ash/experiences/arc/mojom/webapk.mojom.h"
 
 namespace arc {
 

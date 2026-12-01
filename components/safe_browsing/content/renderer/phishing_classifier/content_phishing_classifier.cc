@@ -11,9 +11,11 @@
 #include "base/trace_event/trace_event.h"
 #include "components/safe_browsing/content/renderer/phishing_classifier/phishing_dom_utils.h"
 #include "components/safe_browsing/content/renderer/phishing_classifier/phishing_visual_feature_extractor.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "content/public/renderer/render_frame.h"
 #include "third_party/blink/public/web/web_document.h"
 #include "third_party/blink/public/web/web_local_frame.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/image/image.h"
 
 namespace safe_browsing {

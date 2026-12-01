@@ -31,6 +31,7 @@
 #include "chromeos/ash/components/kcer/helpers/pkcs12_validator.h"
 #include "chromeos/ash/components/kcer/kcer_token.h"
 #include "chromeos/ash/components/kcer/kcer_utils.h"
+#include "chromeos/ash/components/kcer/key_permissions.pb.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "crypto/chaps_support.h"
@@ -41,6 +42,7 @@
 #include "net/cert/scoped_nss_types.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util_nss.h"
+#include "third_party/cros_system_api/constants/pkcs11_custom_attributes.h"
 
 // General pattern for implementing KcerToken methods:
 // * The received callbacks for the results must already be bound to correct

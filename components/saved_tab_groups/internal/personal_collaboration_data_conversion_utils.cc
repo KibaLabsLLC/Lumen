@@ -9,6 +9,7 @@
 #include "components/saved_tab_groups/public/saved_tab_group.h"
 #include "components/saved_tab_groups/public/saved_tab_group_tab.h"
 #include "components/sync/base/collaboration_id.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace {
 

@@ -9,6 +9,7 @@
 #include "base/version_info/channel.h"
 #include "base/version_info/version_info.h"
 #include "build/build_config.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 
 namespace private_ai {
 

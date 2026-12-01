@@ -16,6 +16,7 @@
 #include "components/file_access/scoped_file_access_delegate.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/self_owned_associated_receiver.h"
+#include "third_party/blink/public/mojom/blob/blob_registry.mojom.h"
 
 namespace base {
 class FilePath;

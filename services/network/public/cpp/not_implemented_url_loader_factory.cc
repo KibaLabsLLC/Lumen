@@ -7,6 +7,7 @@
 #include "base/debug/crash_logging.h"
 #include "base/logging.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 
 namespace network {
 

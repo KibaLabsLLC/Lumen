@@ -7,6 +7,7 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/numerics/checked_math.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
 
 namespace gpu {
 namespace {

@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "ash/webui/diagnostics_ui/mojom/system_data_provider.mojom.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace ash {
 namespace diagnostics {

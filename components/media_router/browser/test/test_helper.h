@@ -11,7 +11,9 @@
 #include "base/test/values_test_util.h"
 #include "components/media_router/browser/media_routes_observer.h"
 #include "components/media_router/browser/media_sinks_observer.h"
+#include "components/media_router/common/mojom/logger.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/blink/public/mojom/presentation/presentation.mojom.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "components/media_router/browser/issue_manager.h"

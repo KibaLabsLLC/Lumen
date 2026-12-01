@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include "services/device/public/mojom/usb_device.mojom.h"
+#include "services/device/public/mojom/usb_manager.mojom.h"
 
 namespace device {
 

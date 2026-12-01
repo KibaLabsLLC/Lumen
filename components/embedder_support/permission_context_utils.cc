@@ -24,6 +24,7 @@
 #include "components/permissions/contexts/sensor_permission_context.h"
 #include "components/permissions/contexts/wake_lock_permission_context.h"
 #include "components/permissions/contexts/webxr_permission_context.h"
+#include "device/vr/buildflags/buildflags.h"
 #include "services/network/public/cpp/features.h"
 
 #if BUILDFLAG(IS_ANDROID)

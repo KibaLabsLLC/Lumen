@@ -8,6 +8,7 @@
 #include "base/test/gmock_callback_support.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/device/device_service_test_base.h"
+#include "services/device/public/mojom/vibration_manager.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace device {

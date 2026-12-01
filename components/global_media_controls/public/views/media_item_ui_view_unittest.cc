@@ -10,6 +10,7 @@
 #include "components/global_media_controls/public/test/mock_media_item_ui_observer.h"
 #include "components/global_media_controls/public/views/media_item_ui_detailed_view.h"
 #include "components/media_message_center/mock_media_notification_item.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "ui/display/test/test_screen.h"
 #include "ui/events/base_event_utils.h"

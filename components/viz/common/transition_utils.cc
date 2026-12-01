@@ -16,6 +16,7 @@
 #include "components/viz/common/quads/render_pass_io.h"
 #include "components/viz/common/quads/shared_element_draw_quad.h"
 #include "components/viz/common/quads/solid_color_draw_quad.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace viz {

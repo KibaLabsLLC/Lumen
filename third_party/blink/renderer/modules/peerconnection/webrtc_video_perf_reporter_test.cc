@@ -8,6 +8,7 @@
 
 #include "base/run_loop.h"
 #include "media/base/video_codecs.h"
+#include "media/mojo/mojom/webrtc_video_perf.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "testing/gmock/include/gmock/gmock.h"

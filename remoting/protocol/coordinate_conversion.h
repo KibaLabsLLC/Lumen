@@ -5,6 +5,9 @@
 #ifndef REMOTING_PROTOCOL_COORDINATE_CONVERSION_H_
 #define REMOTING_PROTOCOL_COORDINATE_CONVERSION_H_
 
+#include "remoting/proto/coordinates.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting::protocol {
 

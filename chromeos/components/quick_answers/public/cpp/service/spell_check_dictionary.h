@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "chromeos/components/quick_answers/public/mojom/spell_check.mojom.h"
 
 class Hunspell;
 

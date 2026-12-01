@@ -12,6 +12,8 @@
 #include "content/public/browser/media_service.h"
 #include "content/public/browser/render_process_host.h"
 #include "media/base/cdm_context.h"
+#include "media/mojo/mojom/media_service.mojom.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 
 #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
 #include "content/public/browser/oop_video_decoder_factory.h"

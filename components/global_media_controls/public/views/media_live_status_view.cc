@@ -4,6 +4,7 @@
 
 #include "components/global_media_controls/public/views/media_live_status_view.h"
 
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/compositor/layer.h"

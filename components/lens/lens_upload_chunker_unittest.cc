@@ -20,6 +20,7 @@
 #include "google_apis/common/api_error_codes.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/lens_server_proto/lens_overlay_server.pb.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 

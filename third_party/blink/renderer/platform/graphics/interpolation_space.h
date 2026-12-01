@@ -27,6 +27,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_INTERPOLATION_SPACE_H_
 
 #include "third_party/blink/renderer/platform/graphics/color.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 namespace cc {
 class ColorFilter;

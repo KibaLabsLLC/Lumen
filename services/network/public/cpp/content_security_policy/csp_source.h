@@ -7,6 +7,7 @@
 
 #include <string>
 #include "base/component_export.h"
+#include "services/network/public/mojom/content_security_policy.mojom-forward.h"
 
 class GURL;
 

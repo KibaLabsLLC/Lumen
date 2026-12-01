@@ -6,6 +6,8 @@
 #define UI_DISPLAY_MOJOM_DISPLAY_COLOR_MANAGEMENT_MOJOM_TRAITS_H_
 
 #include "skia/public/mojom/skcolorspace_mojom_traits.h"
+#include "ui/display/mojom/display_color_management.mojom-shared.h"
+#include "ui/display/mojom/gamma_ramp_rgb_entry.mojom-shared.h"
 #include "ui/display/types/display_color_management.h"
 
 namespace mojo {

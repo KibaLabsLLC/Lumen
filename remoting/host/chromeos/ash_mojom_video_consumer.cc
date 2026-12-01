@@ -11,9 +11,12 @@
 #include "base/notreached.h"
 #include "base/numerics/checked_math.h"
 #include "media/base/video_frame.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "remoting/host/chromeos/ash_proxy.h"
 #include "remoting/host/chromeos/skia_bitmap_desktop_frame.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/skia_span_util.h"
 

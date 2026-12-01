@@ -10,6 +10,7 @@
 
 #include "base/logging.h"
 #include "base/time/time.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 
 namespace content {
 

@@ -14,6 +14,7 @@
 #include "components/services/storage/public/cpp/buckets/bucket_locator.h"
 #include "components/services/storage/public/cpp/buckets/constants.h"
 #include "components/services/storage/public/cpp/quota_error_or.h"
+#include "components/services/storage/public/mojom/storage_usage_info.mojom.h"
 #include "content/browser/cache_storage/cache_storage_context_impl.h"
 #include "content/public/browser/storage_usage_info.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
@@ -24,6 +25,7 @@
 #include "storage/browser/test/quota_manager_proxy_sync.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/cache_storage/cache_storage.mojom.h"
 
 namespace content {
 

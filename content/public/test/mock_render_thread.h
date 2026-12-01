@@ -17,6 +17,8 @@
 #include "content/public/renderer/render_thread.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/browser_interface_broker.mojom.h"
+#include "third_party/blink/public/mojom/page/page.mojom.h"
 
 namespace content {
 

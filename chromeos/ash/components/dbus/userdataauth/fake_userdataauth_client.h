@@ -18,7 +18,9 @@
 #include "base/observer_list.h"
 #include "base/timer/timer.h"
 #include "chromeos/ash/components/cryptohome/error_types.h"
+#include "chromeos/ash/components/dbus/cryptohome/UserDataAuth.pb.h"
 #include "chromeos/ash/components/dbus/cryptohome/account_identifier_operators.h"
+#include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 #include "chromeos/ash/components/dbus/userdataauth/userdataauth_client.h"
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"
 

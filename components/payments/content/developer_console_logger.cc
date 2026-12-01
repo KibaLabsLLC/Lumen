@@ -5,6 +5,7 @@
 #include "components/payments/content/developer_console_logger.h"
 
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/devtools/console_message.mojom.h"
 
 namespace payments {
 

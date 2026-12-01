@@ -13,6 +13,7 @@
 #include "gpu/command_buffer/common/command_buffer_id.h"
 #include "gpu/command_buffer/service/gpu_command_buffer_service_export.h"
 #include "gpu/ipc/common/gpu_peak_memory.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace gpu {
 class MockMemoryTracker;

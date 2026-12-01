@@ -32,6 +32,7 @@
 #include "net/base/load_flags.h"
 #include "net/http/http_request_headers.h"
 #include "services/network/public/cpp/request_destination.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 using security_interstitials::UnsafeResource;
 

@@ -8,6 +8,7 @@
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/files_internals/files_internals_page_handler.h"
 #include "ash/webui/files_internals/files_internals_ui_delegate.h"
+#include "ash/webui/files_internals/mojom/files_internals.mojom.h"
 #include "ash/webui/files_internals/url_constants.h"
 #include "base/memory/weak_ptr.h"
 #include "content/public/browser/web_ui_data_source.h"

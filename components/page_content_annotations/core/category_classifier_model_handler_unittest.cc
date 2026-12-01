@@ -14,6 +14,8 @@
 #include "base/test/test_future.h"
 #include "components/optimization_guide/core/delivery/model_info.h"
 #include "components/optimization_guide/core/delivery/test_optimization_guide_model_provider.h"
+#include "components/optimization_guide/proto/category_classifier_metadata.pb.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
 #include "components/passage_embeddings/core/passage_embeddings_types.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

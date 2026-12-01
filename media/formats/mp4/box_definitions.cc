@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "base/command_line.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "base/containers/span_writer.h"
 #include "base/logging.h"
@@ -28,6 +29,7 @@
 #include "media/formats/mp4/box_constants.h"
 #include "media/formats/mp4/es_descriptor.h"
 #include "media/formats/mp4/rcheck.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/hdr_metadata.h"
 
 #if BUILDFLAG(USE_PROPRIETARY_CODECS)

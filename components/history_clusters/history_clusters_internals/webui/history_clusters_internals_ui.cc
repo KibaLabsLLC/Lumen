@@ -5,6 +5,8 @@
 
 #include "components/history_clusters/history_clusters_internals/webui/history_clusters_internals_ui.h"
 
+#include "components/grit/history_clusters_internals_resources.h"
+#include "components/grit/history_clusters_internals_resources_map.h"
 #include "components/history_clusters/history_clusters_internals/webui/history_clusters_internals_page_handler_impl.h"
 #include "components/history_clusters/history_clusters_internals/webui/url_constants.h"
 #include "content/public/browser/web_contents.h"

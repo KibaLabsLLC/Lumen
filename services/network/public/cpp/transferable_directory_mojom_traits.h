@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "net/http/http_auth_preferences.h"
 #include "services/network/public/cpp/transferable_directory.h"
+#include "services/network/public/mojom/transferable_directory.mojom-shared.h"
 
 namespace mojo {
 

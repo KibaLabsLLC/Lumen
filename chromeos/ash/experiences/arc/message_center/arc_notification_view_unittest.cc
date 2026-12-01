@@ -22,6 +22,7 @@
 #include "chromeos/ash/experiences/arc/message_center/arc_notification_surface.h"
 #include "chromeos/ash/experiences/arc/message_center/mock_arc_notification_item.h"
 #include "chromeos/ash/experiences/arc/message_center/mock_arc_notification_surface.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/ime/dummy_text_input_client.h"
 #include "ui/base/ime/input_method.h"
 #include "ui/base/ime/text_input_client.h"

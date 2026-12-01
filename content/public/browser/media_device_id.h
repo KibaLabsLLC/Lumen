@@ -15,6 +15,7 @@
 
 #include "base/task/sequenced_task_runner.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 #include "url/origin.h"
 
 namespace content {

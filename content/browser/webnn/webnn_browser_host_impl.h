@@ -11,6 +11,7 @@
 #include "build/build_config.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/webnn/public/mojom/webnn_browser_host.mojom.h"
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
 #include <string>
@@ -18,11 +19,13 @@
 #include "base/memory/weak_ptr.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "services/webnn/public/cpp/context_properties.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
 
 #if BUILDFLAG(IS_WIN)
 #include "base/containers/flat_map.h"
 #include "services/webnn/public/cpp/ep_device_info.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 #if BUILDFLAG(IS_APPLE)

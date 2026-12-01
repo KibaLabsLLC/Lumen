@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/memory/read_only_shared_memory_region.h"
+#include "build/blink_buildflags.h"
 #include "content/common/content_export.h"
 
 namespace base {

@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/device/fingerprint/fingerprint_export.h"
+#include "services/device/public/mojom/fingerprint.mojom.h"
 
 namespace dbus {
 class ObjectPath;

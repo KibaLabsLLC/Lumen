@@ -29,6 +29,7 @@
 
 #include "base/containers/span.h"
 #include "base/feature_list.h"
+#include "third_party/blink/public/mojom/frame/lifecycle.mojom-blink.h"
 #include "third_party/blink/renderer/core/animation/animation.h"
 #include "third_party/blink/renderer/core/animation/animation_timeline.h"
 #include "third_party/blink/renderer/core/css/media_query_list_listener.h"

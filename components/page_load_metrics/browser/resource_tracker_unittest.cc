@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/byte_size.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
 #include "content/public/browser/global_request_id.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

@@ -6,6 +6,7 @@
 #define DEVICE_VR_ANDROID_CARDBOARD_SCOPED_CARDBOARD_OBJECTS_H_
 
 #include "base/scoped_generic.h"
+#include "third_party/cardboard/src/sdk/include/cardboard.h"
 
 namespace device::internal {
 template <class T>

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/embedded_policy_test_server.h"
 
 namespace policy {

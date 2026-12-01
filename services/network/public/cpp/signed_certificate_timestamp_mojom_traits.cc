@@ -13,6 +13,7 @@
 #include "base/notreached.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "net/cert/signed_certificate_timestamp.h"
+#include "services/network/public/mojom/signed_certificate_timestamp.mojom-shared.h"
 
 namespace mojo {
 

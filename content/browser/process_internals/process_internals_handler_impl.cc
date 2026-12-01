@@ -13,6 +13,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
 #include "content/browser/back_forward_cache/back_forward_cache_impl.h"
+#include "content/browser/process_internals/process_internals.mojom.h"
 #include "content/browser/process_lock.h"
 #include "content/browser/renderer_host/agent_scheduling_group_host.h"
 #include "content/browser/renderer_host/navigation_controller_impl.h"

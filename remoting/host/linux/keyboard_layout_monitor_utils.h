@@ -10,6 +10,7 @@
 #include <gdk/gdk.h>
 #include <xkbcommon/xkbcommon.h>
 
+#include "remoting/proto/control.pb.h"
 
 namespace remoting {
 

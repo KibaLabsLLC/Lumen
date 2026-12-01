@@ -7,6 +7,7 @@
 
 #include "ui/gfx/mojom/presentation_feedback_mojom_traits.h"
 #include "ui/ozone/platform/wayland/common/wayland_presentation_info.h"
+#include "ui/ozone/platform/wayland/mojom/wayland_presentation_info.mojom-shared.h"
 
 namespace mojo {
 

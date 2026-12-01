@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace media {
 

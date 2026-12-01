@@ -13,6 +13,9 @@
 #include "net/base/net_errors.h"
 #include "net/cert/cert_verify_result.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/cert_verifier_service.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace network {
 

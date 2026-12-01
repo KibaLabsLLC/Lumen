@@ -26,6 +26,7 @@
 #include "base/values.h"
 #include "components/bookmarks/browser/bookmark_uuids.h"
 #include "components/bookmarks/common/bookmark_features.h"
+#include "components/strings/grit/components_strings.h"
 #include "crypto/hash.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"

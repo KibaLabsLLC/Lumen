@@ -22,6 +22,8 @@
 #include "cc/paint/paint_worklet_input.h"
 #include "cc/paint/scroll_offset_map.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 

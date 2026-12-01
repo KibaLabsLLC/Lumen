@@ -7,6 +7,7 @@
 
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/input/pointer_id.h"
+#include "third_party/blink/public/mojom/input/input_event.mojom-shared.h"
 #include "ui/events/event_constants.h"
 #include "ui/gfx/geometry/point_f.h"
 

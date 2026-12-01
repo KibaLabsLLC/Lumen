@@ -6,6 +6,7 @@
 #define MEDIA_MOJO_MOJOM_VIDEO_COLOR_SPACE_MOJOM_TRAITS_H_
 
 #include "media/base/video_color_space.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 
 namespace mojo {
 

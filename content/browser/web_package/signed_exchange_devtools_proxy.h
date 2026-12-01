@@ -13,6 +13,7 @@
 #include "content/browser/web_package/signed_exchange_error.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/frame_tree_node_id.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 class GURL;
 

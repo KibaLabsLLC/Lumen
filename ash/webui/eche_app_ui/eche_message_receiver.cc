@@ -4,6 +4,7 @@
 
 #include "ash/webui/eche_app_ui/eche_message_receiver.h"
 
+#include "ash/webui/eche_app_ui/proto/exo_messages.pb.h"
 
 namespace ash {
 namespace eche_app {

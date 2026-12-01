@@ -11,6 +11,7 @@
 #include "base/sync_socket.h"
 #include "base/test/mock_callback.h"
 #include "content/public/test/browser_task_environment.h"
+#include "media/mojo/mojom/audio_input_stream.mojom.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"

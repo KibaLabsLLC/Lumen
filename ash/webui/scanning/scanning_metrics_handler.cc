@@ -4,6 +4,7 @@
 
 #include "ash/webui/scanning/scanning_metrics_handler.h"
 
+#include "ash/webui/scanning/mojom/scanning.mojom.h"
 #include "ash/webui/scanning/scanning_uma.h"
 #include "base/check.h"
 #include "base/check_op.h"

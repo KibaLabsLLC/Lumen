@@ -8,6 +8,7 @@
 
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/public/browser/render_frame_host.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value.h"
 
 namespace content {
 

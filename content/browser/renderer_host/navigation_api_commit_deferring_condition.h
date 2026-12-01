@@ -14,6 +14,8 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/commit_deferring_condition.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom-forward.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
 
 namespace blink {
 struct ViewTransitionState;

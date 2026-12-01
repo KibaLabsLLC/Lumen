@@ -12,6 +12,7 @@
 
 #include "base/functional/callback.h"
 #include "base/values.h"
+#include "extensions/common/api/virtual_keyboard.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace ash {

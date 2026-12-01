@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/containers/span.h"
+#include "services/network/public/mojom/udp_socket.mojom.h"
 
 namespace net {
 class IPAddress;

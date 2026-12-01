@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/sensor/relative_orientation_sensor.h"
 
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-blink.h"
 
 using device::mojom::blink::SensorType;
 

@@ -27,6 +27,9 @@
 
 #include "base/no_destructor.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
+#include "third_party/skia/include/codec/SkEncodedImageFormat.h"
+#include "third_party/skia/include/codec/SkGifDecoder.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace blink {
 

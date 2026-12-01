@@ -9,6 +9,7 @@
 #include "base/check_op.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/base/proto_wrapper.h"
+#include "mojo/public/mojom/base/proto_wrapper.mojom-shared.h"
 
 namespace mojo {
 

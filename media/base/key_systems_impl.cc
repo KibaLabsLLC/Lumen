@@ -23,6 +23,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/mime_util.h"
 #include "media/cdm/clear_key_cdm_common.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

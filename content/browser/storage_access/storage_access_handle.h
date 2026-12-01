@@ -10,6 +10,13 @@
 #include "base/sequence_checker.h"
 #include "components/services/storage/public/cpp/quota_error_or.h"
 #include "content/public/browser/document_service.h"
+#include "third_party/blink/public/mojom/broadcastchannel/broadcast_channel.mojom-forward.h"
+#include "third_party/blink/public/mojom/cache_storage/cache_storage.mojom-forward.h"
+#include "third_party/blink/public/mojom/indexeddb/indexeddb.mojom-forward.h"
+#include "third_party/blink/public/mojom/locks/lock_manager.mojom-forward.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom-forward.h"
+#include "third_party/blink/public/mojom/storage_access/storage_access_handle.mojom.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_connector.mojom-forward.h"
 
 namespace storage {
 struct BucketInfo;

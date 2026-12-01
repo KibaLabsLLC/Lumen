@@ -12,8 +12,10 @@
 
 #include "base/memory/weak_ptr.h"
 #include "components/live_caption/translation_dispatcher.h"
+#include "components/on_device_translation/public/mojom/translator.mojom.h"
 #include "components/on_device_translation/service_controller.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 #include "url/origin.h"
 
 namespace captions {

@@ -5,6 +5,7 @@
 #ifndef ASH_TEST_TOPLEVEL_WINDOW_H_
 #define ASH_TEST_TOPLEVEL_WINDOW_H_
 
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 #include "ui/views/widget/widget_delegate.h"
 
 namespace ash {

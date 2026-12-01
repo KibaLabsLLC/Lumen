@@ -13,6 +13,7 @@
 #include "components/js_injection/browser/navigation_web_message_sender.h"
 #include "components/js_injection/browser/web_message_host.h"
 #include "components/js_injection/browser/web_message_host_factory.h"
+#include "components/js_injection/common/enum.mojom.h"
 #include "components/origin_matcher/origin_matcher.h"
 #include "content/public/browser/back_forward_cache.h"
 #include "content/public/browser/navigation_controller.h"

@@ -9,6 +9,7 @@
 #include "base/memory/weak_ptr.h"
 #include "remoting/host/input_monitor/local_input_monitor.h"
 #include "remoting/host/linux/pipewire_mouse_cursor_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

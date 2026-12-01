@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "third_party/googletest/src/googletest/include/gtest/gtest.h"
 
 namespace google_apis {
 

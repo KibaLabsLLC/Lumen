@@ -12,7 +12,9 @@
 #include "base/containers/flat_set.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "content/browser/devtools/devtools_background_services.pb.h"
 #include "content/browser/devtools/devtools_background_services_context_impl.h"
+#include "content/browser/devtools/protocol/background_service.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
 
 namespace content {

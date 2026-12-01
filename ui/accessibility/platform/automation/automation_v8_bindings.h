@@ -8,8 +8,11 @@
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
+#include "ui/accessibility/ax_enums.mojom-shared.h"
 #include "ui/accessibility/ax_event_generator.h"
 #include "ui/accessibility/platform/automation/automation_ax_tree_wrapper.h"
+#include "v8/include/v8-function-callback.h"
+#include "v8/include/v8-value.h"
 
 namespace ui {
 

@@ -15,7 +15,11 @@
 #include "content/public/browser/gpu_utils.h"
 #include "content/public/browser/service_process_host.h"
 #include "content/public/browser/service_process_host_passkeys.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
+#include "media/mojo/mojom/video_decoder_factory_process.mojom.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/viz/public/mojom/gpu.mojom.h"
 
 namespace content {
 

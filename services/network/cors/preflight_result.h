@@ -15,6 +15,8 @@
 #include "base/types/strong_alias.h"
 #include "base/values.h"
 #include "services/network/public/cpp/cors/cors_error_status.h"
+#include "services/network/public/mojom/cors.mojom-shared.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 
 namespace base {
 class TickClock;

@@ -5,7 +5,9 @@
 #include "ash/system/palette/tools/create_note_action.h"
 
 #include "ash/public/cpp/note_taking_client.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/palette/palette_ids.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/events/event.h"

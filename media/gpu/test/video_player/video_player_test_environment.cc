@@ -11,6 +11,7 @@
 #include "base/system/sys_info.h"
 #include "media/base/media_switches.h"
 #include "media/base/video_types.h"
+#include "media/gpu/buildflags.h"
 #include "media/gpu/test/video_bitstream.h"
 #include "media/gpu/test/video_player/decoder_wrapper.h"
 

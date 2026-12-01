@@ -15,6 +15,8 @@
 #include "components/viz/service/debugger/viz_debugger_unittests/viz_debugger_internal.h"
 #include "components/viz/service/debugger/viz_debugger_unittests/viz_debugger_unittest_base.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 
 #if VIZ_DEBUGGER_IS_ON()

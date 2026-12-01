@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "extensions/common/mojom/api_permission_id.mojom-shared.h"
+#include "extensions/common/mojom/permission_set.mojom-shared.h"
 #include "extensions/common/mojom/url_pattern_set_mojom_traits.h"
 #include "extensions/common/permissions/api_permission_set.h"
 #include "extensions/common/permissions/manifest_permission_set.h"

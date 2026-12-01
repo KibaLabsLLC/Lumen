@@ -24,6 +24,7 @@
 #include "gpu/config/gpu_finch_features.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/service_manager/public/cpp/connector.h"
+#include "services/viz/public/mojom/gpu.mojom.h"
 
 namespace viz {
 

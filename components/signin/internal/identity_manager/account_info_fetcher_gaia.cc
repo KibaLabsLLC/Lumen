@@ -12,6 +12,7 @@
 #include "components/signin/internal/identity_manager/profile_oauth2_token_service.h"
 #include "google_apis/gaia/gaia_constants.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 AccountInfoFetcherGaia::AccountInfoFetcherGaia(
     ProfileOAuth2TokenService& token_service,

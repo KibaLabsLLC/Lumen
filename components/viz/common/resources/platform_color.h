@@ -7,6 +7,7 @@
 
 #include "components/viz/common/resources/shared_image_format.h"
 #include "gpu/command_buffer/common/capabilities.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace viz {
 

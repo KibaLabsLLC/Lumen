@@ -11,6 +11,7 @@
 #include "base/observer_list.h"
 #include "dbus/bus.h"
 #include "dbus/object_manager.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

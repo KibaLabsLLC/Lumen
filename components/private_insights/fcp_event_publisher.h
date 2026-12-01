@@ -11,6 +11,10 @@
 
 #include "third_party/abseil-cpp/absl/strings/string_view.h"
 #include "third_party/abseil-cpp/absl/time/time.h"
+#include "third_party/federated_compute/chromium/fcp/secagg/shared/secagg_messages.pb.h"
+#include "third_party/federated_compute/src/fcp/client/event_publisher.h"
+#include "third_party/federated_compute/src/fcp/client/secagg_event_publisher.h"
+#include "third_party/federated_compute/src/fcp/client/stats.h"
 
 namespace private_insights {
 

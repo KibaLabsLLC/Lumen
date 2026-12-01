@@ -6,6 +6,7 @@
 #define UI_GFX_MOJOM_CA_LAYER_PARAMS_MOJOM_TRAITS_H_
 
 #include "ui/gfx/ca_layer_params.h"
+#include "ui/gfx/mojom/ca_layer_params.mojom.h"
 
 namespace mojo {
 

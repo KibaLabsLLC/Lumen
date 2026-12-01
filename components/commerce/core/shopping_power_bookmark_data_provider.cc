@@ -12,6 +12,8 @@
 #include "components/commerce/core/shopping_service.h"
 #include "components/power_bookmarks/core/power_bookmark_service.h"
 #include "components/power_bookmarks/core/power_bookmark_utils.h"
+#include "components/power_bookmarks/core/proto/power_bookmark_meta.pb.h"
+#include "components/power_bookmarks/core/proto/shopping_specifics.pb.h"
 
 using power_bookmarks::PowerBookmarkService;
 

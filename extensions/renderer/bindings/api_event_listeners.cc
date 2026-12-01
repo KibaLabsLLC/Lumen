@@ -9,6 +9,7 @@
 
 #include "content/public/renderer/v8_value_converter.h"
 #include "extensions/common/event_matcher.h"
+#include "extensions/common/mojom/event_dispatcher.mojom.h"
 #include "extensions/renderer/bindings/listener_tracker.h"
 #include "gin/converter.h"
 

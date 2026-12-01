@@ -14,6 +14,7 @@
 #include <memory>
 
 #include "base/types/expected.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gl/dc_commit_error.h"
 #include "ui/gl/gl_export.h"
 #include "ui/gl/solid_color_pool_base.h"

@@ -7,6 +7,8 @@
 
 #include "cc/animation/animation_trigger.h"
 #include "cc/animation/animation_trigger_delegate.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_animation_play_state.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_animation_trigger_behavior.h"
 #include "third_party/blink/renderer/core/animation/animation.h"
 #include "third_party/blink/renderer/core/style/computed_style_constants.h"
 #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"

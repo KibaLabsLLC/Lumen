@@ -10,6 +10,7 @@
 
 #include "base/functional/callback.h"
 #include "base/types/expected.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

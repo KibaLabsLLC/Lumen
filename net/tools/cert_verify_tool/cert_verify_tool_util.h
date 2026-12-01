@@ -7,8 +7,10 @@
 
 #include <string>
 #include <vector>
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 #include "base/files/file_path.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
 
 namespace net {
 class X509Certificate;

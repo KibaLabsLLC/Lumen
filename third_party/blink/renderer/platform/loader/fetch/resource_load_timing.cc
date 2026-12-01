@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/loader/fetch/resource_load_timing.h"
 
+#include "services/network/public/mojom/load_timing_info.mojom-blink.h"
 
 namespace blink {
 

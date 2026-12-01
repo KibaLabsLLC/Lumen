@@ -12,6 +12,9 @@
 #include "base/task/sequenced_task_runner.h"
 #include "build/build_config.h"
 #include "media/base/renderer_factory.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/interface_factory.mojom.h"
+#include "media/mojo/mojom/renderer.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 

@@ -15,6 +15,9 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "net/base/network_anonymization_key.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
+#include "third_party/blink/public/mojom/frame/reporting_observer.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

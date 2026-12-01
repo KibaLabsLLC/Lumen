@@ -12,6 +12,7 @@
 #include "base/check.h"
 #include "base/fuchsia/process_context.h"
 #include "base/strings/string_util.h"
+#include "build/branding_buildflags.h"
 #include "components/version_info/version_info.h"
 
 namespace fuchsia_component_support {

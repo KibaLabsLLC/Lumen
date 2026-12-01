@@ -7,6 +7,8 @@
 #include <optional>
 
 #include "components/performance_manager/graph/process_node_impl.h"
+#include "third_party/perfetto/include/perfetto/tracing/string_helpers.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace performance_manager {
 

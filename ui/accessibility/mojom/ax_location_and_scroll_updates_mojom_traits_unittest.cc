@@ -8,6 +8,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/accessibility/ax_location_and_scroll_updates.h"
 #include "ui/accessibility/ax_updates_and_events.h"
+#include "ui/accessibility/mojom/ax_location_and_scroll_updates.mojom.h"
 
 using mojo::test::SerializeAndDeserialize;
 

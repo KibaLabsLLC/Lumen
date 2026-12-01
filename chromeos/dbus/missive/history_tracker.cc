@@ -9,6 +9,7 @@
 #include "base/logging.h"
 #include "base/no_destructor.h"
 #include "base/task/thread_pool.h"
+#include "components/reporting/proto/synced/health.pb.h"
 
 namespace reporting {
 

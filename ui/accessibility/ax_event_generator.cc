@@ -5,6 +5,7 @@
 #include "ui/accessibility/ax_event_generator.h"
 
 #include "base/no_destructor.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_event.h"
 #include "ui/accessibility/ax_node.h"
 #include "ui/accessibility/ax_role_properties.h"

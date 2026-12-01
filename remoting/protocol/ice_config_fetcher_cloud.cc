@@ -13,6 +13,7 @@
 #include "base/numerics/checked_math.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/instance_identity_token_getter.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/network_traversal_service.pb.h"
 #include "remoting/protocol/ice_config.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 

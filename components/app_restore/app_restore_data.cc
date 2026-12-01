@@ -12,6 +12,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/app_restore/app_launch_info.h"
 #include "components/services/app_service/public/cpp/intent_util.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 
 namespace app_restore {
 

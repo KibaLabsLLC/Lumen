@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "net/ssl/client_cert_identity.h"
 #include "net/ssl/client_cert_store.h"
+#include "remoting/host/mojom/remoting_host.mojom.h"
 
 namespace remoting {
 

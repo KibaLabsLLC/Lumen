@@ -22,6 +22,9 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/lookalikes/core/lookalike_url_util.h"
 #include "components/url_formatter/spoof_checks/skeleton_generator.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
+#include "third_party/icu/source/i18n/unicode/uspoof.h"
 
 const char* kTopBucketSeparator = "###END_TOP_BUCKET###";
 

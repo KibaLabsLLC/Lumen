@@ -9,6 +9,9 @@
 #include <string>
 #include <vector>
 
+#include "third_party/blink/public/mojom/cache_storage/cache_storage.mojom-forward.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_request.mojom-forward.h"
+#include "third_party/blink/public/mojom/fetch/fetch_api_response.mojom-forward.h"
 
 namespace base {
 namespace trace_event {

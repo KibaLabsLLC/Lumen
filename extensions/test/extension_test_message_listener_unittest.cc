@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "extensions/browser/api/test/test_api.h"
 #include "extensions/browser/api_unittest.h"
+#include "extensions/buildflags/buildflags.h"
 #include "testing/gtest/include/gtest/gtest-spi.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

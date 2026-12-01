@@ -19,6 +19,7 @@
 #include "services/on_device_model/decision/decision_model.h"
 #include "services/on_device_model/fake/on_device_model_fake.h"
 #include "services/on_device_model/ml/on_device_model_executor.h"
+#include "services/on_device_model/ml_internal_buildflags.h"
 #include "services/on_device_model/on_device_model_mojom_impl.h"
 #include "services/on_device_model/public/cpp/features.h"
 #include "services/on_device_model/public/cpp/service_client.h"

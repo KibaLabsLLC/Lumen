@@ -19,9 +19,13 @@
 #include "extensions/browser/service_worker/worker_id.h"
 #include "extensions/common/api/messaging/signing_certificate.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/message_port.mojom.h"
+#include "extensions/common/mojom/service_worker.mojom.h"
+#include "extensions/common/mojom/service_worker_host.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_database.mojom.h"
 
 class GURL;
 

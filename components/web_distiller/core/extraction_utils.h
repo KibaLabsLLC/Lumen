@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/web_distiller/core/proto/distilled_page.pb.h"
 
 namespace base {
 class Value;

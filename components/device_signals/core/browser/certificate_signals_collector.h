@@ -15,6 +15,7 @@
 #include "components/device_signals/core/browser/base_signals_collector.h"
 #include "components/device_signals/core/browser/signals_types.h"
 #include "components/device_signals/core/common/common_types.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "net/base/net_errors.h"
 
 namespace base {

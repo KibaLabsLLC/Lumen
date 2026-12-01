@@ -13,6 +13,7 @@
 #include "base/trace_event/named_trigger.h"
 #include "components/tracing/common/background_tracing_utils.h"
 #include "content/browser/tracing/background_tracing_agent_client_impl.h"
+#include "content/common/child_process.mojom.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/browser/tracing_delegate.h"

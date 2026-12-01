@@ -8,6 +8,8 @@
 #include "base/memory/raw_ptr.h"
 #include "components/viz/common/gpu/context_provider.h"
 #include "device/vr/openxr/openxr_swapchain_info.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

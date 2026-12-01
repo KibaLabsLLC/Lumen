@@ -9,6 +9,7 @@
 
 #include "base/notreached.h"
 #include "media/base/video_bitrate_allocation.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "media/video/video_encode_accelerator.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"

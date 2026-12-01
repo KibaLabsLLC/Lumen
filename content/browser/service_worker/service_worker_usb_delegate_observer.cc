@@ -14,6 +14,7 @@
 #include "content/browser/service_worker/service_worker_version.h"
 #include "content/browser/usb/web_usb_service_impl.h"
 #include "content/public/common/content_client.h"
+#include "services/device/public/mojom/usb_device.mojom.h"
 #include "third_party/blink/public/common/service_worker/embedded_worker_status.h"
 
 namespace content {

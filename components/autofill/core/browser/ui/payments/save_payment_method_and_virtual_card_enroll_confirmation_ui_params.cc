@@ -11,6 +11,7 @@
 #include "base/functional/callback_forward.h"
 #include "build/build_config.h"
 #include "components/autofill/core/common/autofill_payments_features.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace autofill {

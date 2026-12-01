@@ -7,6 +7,7 @@
 #include <memory>
 #include <string>
 
+#include "ash/webui/os_feedback_ui/mojom/os_feedback_ui.mojom.h"
 #include "base/json/json_reader.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"

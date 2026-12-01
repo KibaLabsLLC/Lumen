@@ -58,6 +58,7 @@
 #include "net/base/network_change_notifier.h"
 #include "net/base/url_util.h"
 #include "net/http/http_status_code.h"
+#include "third_party/metrics_proto/translate_event.pb.h"
 
 namespace translate {
 namespace {

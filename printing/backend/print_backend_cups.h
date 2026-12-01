@@ -14,6 +14,7 @@
 #include "base/files/file_path.h"
 #include "printing/backend/cups_deleters.h"
 #include "printing/backend/print_backend.h"
+#include "printing/mojom/print.mojom.h"
 #include "url/gurl.h"
 
 static_assert(BUILDFLAG(IS_LINUX));

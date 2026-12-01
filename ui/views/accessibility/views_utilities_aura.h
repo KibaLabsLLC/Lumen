@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "ui/views/buildflags.h"
 
 namespace aura {
 class Window;

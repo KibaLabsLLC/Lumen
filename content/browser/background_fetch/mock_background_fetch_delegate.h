@@ -14,6 +14,7 @@
 
 #include "base/files/scoped_temp_dir.h"
 #include "content/public/browser/background_fetch_delegate.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 
 namespace net {

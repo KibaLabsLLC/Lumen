@@ -15,6 +15,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/threading/scoped_blocking_call.h"
 #include "base/time/time.h"
+#include "components/safe_browsing/core/common/proto/v5_store.pb.h"
 
 namespace safe_browsing {
 

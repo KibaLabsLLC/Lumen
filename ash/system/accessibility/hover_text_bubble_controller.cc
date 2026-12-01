@@ -13,6 +13,7 @@
 #include "ash/system/accessibility/hover_text_bubble_view.h"
 #include "base/functional/bind.h"
 #include "ui/accessibility/aura/aura_window_properties.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/aura/window.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"

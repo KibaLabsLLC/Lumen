@@ -25,6 +25,7 @@
 #include "components/prefs/pref_store.h"
 #include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "components/site_token_provider/features.h"
+#include "components/site_token_provider/proto/site_token_data.pb.h"
 #include "components/site_token_provider/site_token_provider_prefs.h"
 #include "components/site_token_provider/site_token_provider_service.h"
 #include "net/http/http_status_code.h"

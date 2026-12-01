@@ -7,6 +7,7 @@
 #include "base/check.h"
 #include "base/time/time.h"
 #include "components/metrics/structured/key_data_provider_file.h"
+#include "components/metrics/structured/structured_metrics_validator.h"
 
 namespace metrics::structured {
 

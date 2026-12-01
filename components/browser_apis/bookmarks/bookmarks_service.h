@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_BOOKMARKS_BOOKMARKS_SERVICE_H_
 #define COMPONENTS_BROWSER_APIS_BOOKMARKS_BOOKMARKS_SERVICE_H_
 
+#include "components/browser_apis/bookmarks/bookmarks_api.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace bookmarks_api {

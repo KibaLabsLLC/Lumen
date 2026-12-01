@@ -20,6 +20,7 @@
 #include "components/ttc/app/public/session_journal.h"
 #include "components/ttc/app/public/tool_types.h"
 #include "components/ttc/app/ttc_backend.h"
+#include "url/gurl.h"
 
 namespace ttc {
 

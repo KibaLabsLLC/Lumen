@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "chromeos/components/payments/mojom/payment_app.mojom.h"
+#include "chromeos/components/payments/mojom/payment_app_types.mojom.h"
 #include "components/payments/core/method_strings.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

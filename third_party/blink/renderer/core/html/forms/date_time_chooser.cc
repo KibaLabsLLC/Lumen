@@ -31,6 +31,7 @@
 #include "third_party/blink/renderer/core/html/forms/date_time_chooser.h"
 
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/choosers/date_time_chooser.mojom-blink.h"
 #include "third_party/blink/renderer/core/frame/local_frame.h"
 #include "third_party/blink/renderer/core/frame/settings.h"
 

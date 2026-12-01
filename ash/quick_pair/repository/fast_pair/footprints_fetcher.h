@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "ash/quick_pair/proto/fastpair.pb.h"
 #include "base/functional/callback.h"
 
 namespace nearby {

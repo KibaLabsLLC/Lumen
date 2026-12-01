@@ -5,6 +5,8 @@
 #ifndef SKIA_PUBLIC_MOJOM_SKCOLOR_MOJOM_TRAITS_H_
 #define SKIA_PUBLIC_MOJOM_SKCOLOR_MOJOM_TRAITS_H_
 
+#include "skia/public/mojom/skcolor.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace mojo {
 

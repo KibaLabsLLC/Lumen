@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "third_party/icu/source/common/unicode/uniset.h"
 
 namespace language_detection {
 

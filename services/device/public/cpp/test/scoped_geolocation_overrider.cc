@@ -15,6 +15,10 @@
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/device/device_service.h"
 #include "services/device/public/cpp/geolocation/geoposition.h"
+#include "services/device/public/mojom/geolocation.mojom.h"
+#include "services/device/public/mojom/geolocation_client_id.mojom.h"
+#include "services/device/public/mojom/geolocation_context.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom-forward.h"
 #include "url/origin.h"
 
 namespace device {

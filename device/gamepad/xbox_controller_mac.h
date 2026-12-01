@@ -21,6 +21,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "device/gamepad/abstract_haptic_gamepad.h"
 #include "device/gamepad/gamepad_id_list.h"
+#include "device/gamepad/public/mojom/gamepad.mojom-forward.h"
 
 struct IOUSBDeviceStruct320;
 struct IOUSBInterfaceStruct300;

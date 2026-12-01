@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/enterprise/common/proto/connectors.pb.h"
 #include "ui/base/clipboard/clipboard_format_type.h"
 #include "url/gurl.h"
 

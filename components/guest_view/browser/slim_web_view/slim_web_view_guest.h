@@ -16,6 +16,7 @@
 #include "components/guest_view/browser/slim_web_view/request_utils.h"
 #include "components/guest_view/browser/slim_web_view/slim_web_view_permission_helper.h"
 #include "net/base/net_errors.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 
 class GURL;
 

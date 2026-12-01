@@ -9,9 +9,11 @@
 
 #include "base/notreached.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/safe_url_pattern.h"
 #include "third_party/blink/public/common/service_worker/service_worker_router_rule.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_router_rule.mojom-shared.h"
 
 namespace mojo {
 

@@ -4,6 +4,7 @@
 
 #include <type_traits>
 
+#include "build/rust/tests/test_rust_api_from_cpp/round_trip/rust_lib_using_cpp_type.h"
 #include "build/rust/tests/test_rust_api_from_cpp/self_contained_target_header2.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -14,6 +14,7 @@
 #include "base/sequence_checker.h"
 #include "components/metrics/structured/lib/key_data.h"
 #include "components/metrics/structured/lib/persistent_proto.h"
+#include "components/metrics/structured/lib/proto/key.pb.h"
 
 namespace base {
 

@@ -14,6 +14,7 @@
 #include "components/proxy_config/proxy_prefs.h"
 #include "extensions/browser/api/proxy/proxy_api_constants.h"
 #include "extensions/browser/api/proxy/proxy_api_helpers.h"
+#include "extensions/buildflags/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 

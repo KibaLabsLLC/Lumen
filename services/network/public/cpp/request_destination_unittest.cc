@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

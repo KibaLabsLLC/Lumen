@@ -24,6 +24,7 @@
 #include "components/optimization_guide/core/delivery/model_info.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/omnibox_focus_type.pb.h"
 
 using testing::_;
 using testing::NiceMock;

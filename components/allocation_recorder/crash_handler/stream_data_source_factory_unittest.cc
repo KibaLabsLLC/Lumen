@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "base/debug/allocation_trace.h"
+#include "components/allocation_recorder/crash_handler/memory_operation_report.pb.h"
 #include "components/allocation_recorder/internal/internal.h"
 #include "components/allocation_recorder/testing/crashpad_fake_objects.h"
 #include "testing/gtest/include/gtest/gtest.h"

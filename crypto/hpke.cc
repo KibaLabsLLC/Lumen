@@ -12,6 +12,9 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/notreached.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
+#include "third_party/boringssl/src/include/openssl/hpke.h"
+#include "third_party/boringssl/src/include/openssl/mlkem.h"
 
 namespace crypto::hpke {
 

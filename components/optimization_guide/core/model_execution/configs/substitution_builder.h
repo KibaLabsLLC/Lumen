@@ -10,6 +10,8 @@
 #include <string>
 #include <type_traits>
 
+#include "components/optimization_guide/proto/descriptors.pb.h"
+#include "components/optimization_guide/proto/substitution.pb.h"
 
 namespace optimization_guide {
 

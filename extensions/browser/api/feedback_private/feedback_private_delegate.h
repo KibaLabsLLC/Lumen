@@ -13,6 +13,7 @@
 #include <memory>
 #include <string>
 
+#include "build/chromeos_buildflags.h"
 
 namespace content {
 class BrowserContext;

@@ -14,6 +14,11 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "third_party/webrtc/api/video/encoded_image.h"
+#include "third_party/webrtc/common_video/h265/h265_common.h"
+#include "third_party/webrtc/common_video/h265/h265_pps_parser.h"
+#include "third_party/webrtc/common_video/h265/h265_sps_parser.h"
+#include "third_party/webrtc/common_video/h265/h265_vps_parser.h"
 
 namespace blink {
 

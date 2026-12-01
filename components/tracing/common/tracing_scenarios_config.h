@@ -10,6 +10,7 @@
 #include "base/containers/span.h"
 #include "base/features.h"
 #include "components/tracing/tracing_export.h"
+#include "third_party/perfetto/protos/perfetto/config/chrome/scenario_config.gen.h"
 
 namespace tracing {
 

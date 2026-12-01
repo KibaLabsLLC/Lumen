@@ -29,6 +29,8 @@
 #include "media/parsers/vp9_parser.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libvpx/source/libvpx/vp9/common/vp9_blockd.h"
+#include "third_party/libvpx/source/libvpx/vp9/ratectrl_rtc.h"
 
 using ::testing::_;
 using ::testing::InSequence;

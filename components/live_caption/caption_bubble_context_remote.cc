@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/notimplemented.h"
 #include "components/live_caption/caption_bubble_session_observer.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace captions {

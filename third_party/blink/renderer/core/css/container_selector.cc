@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/css/container_selector.h"
 
 #include "third_party/blink/renderer/core/css/conditional_exp_node.h"
+#include "third_party/blink/renderer/core/css/media_feature_names.h"
 #include "third_party/blink/renderer/core/css/media_query_exp.h"
 #include "third_party/blink/renderer/core/style/computed_style_constants.h"
 

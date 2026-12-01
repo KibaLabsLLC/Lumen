@@ -8,6 +8,8 @@
 #include <optional>
 
 #include "base/functional/callback.h"
+#include "components/segmentation_platform/internal/proto/model_prediction.pb.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 
 namespace segmentation_platform {
 

@@ -8,6 +8,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/header_util.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 
 namespace ash::quick_pair {
 

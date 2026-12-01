@@ -13,6 +13,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/p2p/network_list_manager.h"
+#include "third_party/webrtc/rtc_base/mdns_responder_interface.h"
 
 namespace blink {
 

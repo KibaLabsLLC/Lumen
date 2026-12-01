@@ -13,6 +13,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/values.h"
+#include "extensions/common/mojom/api_permission_id.mojom-shared.h"
 
 namespace extensions {
 

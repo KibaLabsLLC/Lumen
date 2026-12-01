@@ -8,6 +8,9 @@
 #include <array>
 #include <cmath>
 
+#include "third_party/skia/include/core/SkMatrix.h"
+#include "third_party/skia/include/core/SkPoint.h"
+#include "third_party/skia/include/core/SkRect.h"
 
 namespace skia {
 

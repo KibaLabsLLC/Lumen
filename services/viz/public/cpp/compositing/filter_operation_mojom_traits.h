@@ -11,8 +11,10 @@
 #include "cc/paint/filter_operation.h"
 #include "cc/paint/paint_filter.h"
 #include "services/viz/public/cpp/compositing/paint_filter_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/filter_operation.mojom-shared.h"
 #include "skia/public/mojom/skcolor4f_mojom_traits.h"
 #include "skia/public/mojom/tile_mode_mojom_traits.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
 namespace mojo {

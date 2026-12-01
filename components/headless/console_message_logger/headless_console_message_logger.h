@@ -9,6 +9,7 @@
 
 #include <string>
 
+#include "third_party/blink/public/mojom/devtools/console_message.mojom-shared.h"
 
 namespace headless {
 

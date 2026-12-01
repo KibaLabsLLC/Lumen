@@ -19,6 +19,7 @@
 #include "gpu/command_buffer/client/client_shared_image.h"
 #include "media/base/media_switches.h"
 #include "media/base/video_frame_metadata.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 
 namespace media {
 

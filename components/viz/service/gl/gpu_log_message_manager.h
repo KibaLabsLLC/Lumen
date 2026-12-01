@@ -14,6 +14,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "components/viz/service/viz_service_export.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/privileged/mojom/gl/gpu_logging.mojom.h"
 
 namespace viz {
 // This class is a singleton which manages LOG() message forwarding before and

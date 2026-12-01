@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
 #include "base/task/sequenced_task_runner.h"
+#include "components/mirroring/mojom/session_observer.mojom-forward.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace mirroring {

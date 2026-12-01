@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "skia/public/mojom/image_info.mojom-shared.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
 
 namespace mojo {
 

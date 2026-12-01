@@ -11,6 +11,8 @@
 
 #include "base/memory/weak_ptr.h"
 #include "components/sync/model/model_error.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 
 namespace syncer {
 

@@ -7,6 +7,8 @@
 
 #include "media/base/ipc/media_param_traits.h"
 #include "media/base/supported_video_decoder_config.h"
+#include "media/mojo/mojom/media_types.mojom.h"
+#include "media/mojo/mojom/video_decoder.mojom.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
 namespace mojo {

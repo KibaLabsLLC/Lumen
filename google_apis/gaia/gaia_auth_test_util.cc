@@ -10,6 +10,8 @@
 #include "base/base64url.h"
 #include "build/build_config.h"
 #include "google_apis/gaia/gaia_id.h"
+#include "google_apis/gaia/list_accounts_response.pb.h"
+#include "google_apis/gaia/oauth2_mint_token_consent_result.pb.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"

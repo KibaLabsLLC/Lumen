@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "components/history/core/test/thumbnail-inl.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/jpeg_codec.h"
 #include "ui/gfx/image/image.h"
 

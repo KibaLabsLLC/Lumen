@@ -11,6 +11,7 @@
 #include "cc/base/invalidation_region.h"
 #include "cc/cc_export.h"
 #include "cc/paint/directly_composited_image_info.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 

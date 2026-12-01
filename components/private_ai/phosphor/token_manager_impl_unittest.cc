@@ -24,6 +24,7 @@
 #include "components/private_ai/features.h"
 #include "components/private_ai/phosphor/token_fetcher.h"
 #include "net/base/features.h"
+#include "net/third_party/quiche/src/quiche/blind_sign_auth/blind_sign_auth_interface.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

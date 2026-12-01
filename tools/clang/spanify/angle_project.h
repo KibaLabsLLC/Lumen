@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "RawPtrHelpers.h"
+#include "Util.h"
 #include "project.h"
 
 class AngleProject : public Project {

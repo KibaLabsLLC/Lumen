@@ -7,6 +7,10 @@
 #include <utility>
 
 #include "content/browser/renderer_host/render_frame_host_impl.h"
+#include "content/common/frame.mojom.h"
+#include "services/network/public/mojom/source_location.mojom.h"
+#include "third_party/blink/public/mojom/frame/triggering_event_info.mojom-shared.h"
+#include "third_party/blink/public/mojom/loader/referrer.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

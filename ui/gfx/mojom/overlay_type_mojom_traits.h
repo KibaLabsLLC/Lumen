@@ -6,6 +6,7 @@
 #define UI_GFX_MOJOM_OVERLAY_TYPE_MOJOM_TRAITS_H_
 
 #include "base/notreached.h"
+#include "ui/gfx/mojom/overlay_type.mojom.h"
 #include "ui/gfx/overlay_type.h"
 
 namespace mojo {

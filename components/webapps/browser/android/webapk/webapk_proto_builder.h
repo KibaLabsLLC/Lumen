@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "components/webapk/webapk.pb.h"
 #include "components/webapps/browser/android/shortcut_info.h"
 #include "components/webapps/browser/android/webapk/webapk_icons_hasher.h"
 #include "components/webapps/browser/android/webapk/webapk_types.h"

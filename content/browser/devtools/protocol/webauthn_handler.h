@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_multi_source_observation.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
+#include "content/browser/devtools/protocol/web_authn.h"
 #include "content/browser/webauth/virtual_authenticator.h"
 #include "content/common/content_export.h"
 #include "device/fido/virtual_fido_device.h"

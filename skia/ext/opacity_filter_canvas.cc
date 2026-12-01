@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "skia/ext/opacity_filter_canvas.h"
+#include "third_party/skia/include/core/SkPaint.h"
 
 namespace skia {
 

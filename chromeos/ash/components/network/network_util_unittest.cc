@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 using ::ash::CellularScanResult;
 using ::ash::network_util::NetmaskToPrefixLength;

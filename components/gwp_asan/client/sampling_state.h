@@ -18,6 +18,7 @@
 #include "components/gwp_asan/client/decaying_bloom_filter.h"
 #include "components/gwp_asan/client/thread_local_random_bit_generator.h"
 #include "components/gwp_asan/client/thread_local_state.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 namespace gwp_asan::internal {
 

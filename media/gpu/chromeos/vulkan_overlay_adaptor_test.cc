@@ -42,6 +42,7 @@
 #include "media/gpu/test/video_test_environment.h"
 #include "media/gpu/video_frame_mapper_factory.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/libyuv/include/libyuv.h"
 #include "ui/gfx/overlay_transform.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_context.h"

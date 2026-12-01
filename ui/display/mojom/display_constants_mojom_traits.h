@@ -5,6 +5,7 @@
 #ifndef UI_DISPLAY_MOJOM_DISPLAY_CONSTANTS_MOJOM_TRAITS_H_
 #define UI_DISPLAY_MOJOM_DISPLAY_CONSTANTS_MOJOM_TRAITS_H_
 
+#include "ui/display/mojom/display_constants.mojom.h"
 #include "ui/display/types/display_constants.h"
 
 namespace mojo {

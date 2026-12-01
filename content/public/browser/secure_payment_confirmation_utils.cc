@@ -6,6 +6,8 @@
 
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/common/content_features.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-shared.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace content {
 

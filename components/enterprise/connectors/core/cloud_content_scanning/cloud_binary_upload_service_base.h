@@ -14,6 +14,7 @@
 #include "components/enterprise/connectors/core/cloud_content_scanning/connector_upload_request.h"
 #include "components/enterprise/connectors/core/cloud_content_scanning/resumable_uploader.h"
 #include "components/enterprise/connectors/core/common.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace safe_browsing {
 class CloudBinaryUploadServiceTest;

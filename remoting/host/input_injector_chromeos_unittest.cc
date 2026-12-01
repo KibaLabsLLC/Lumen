@@ -9,6 +9,7 @@
 #include "base/check_deref.h"
 #include "base/test/test_future.h"
 #include "chromeos/ash/components/test/ash_test_suite.h"
+#include "remoting/proto/event.pb.h"
 #include "remoting/protocol/protocol_mock_objects.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/aura/window_tree_host.h"

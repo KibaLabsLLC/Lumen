@@ -7,6 +7,7 @@
 
 #include "device/base/synchronization/one_writer_seqlock.h"
 #include "services/device/public/cpp/generic_sensor/sensor_reading.h"
+#include "services/device/public/mojom/sensor.mojom-shared.h"
 
 namespace device {
 

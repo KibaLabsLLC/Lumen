@@ -7,6 +7,7 @@
 
 #include <variant>
 
+#include "components/browser_apis/tab_strip/tab_strip_api_events.mojom.h"
 
 namespace tabs_api::events {
 

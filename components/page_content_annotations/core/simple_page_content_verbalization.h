@@ -10,6 +10,7 @@
 #include <string_view>
 #include <vector>
 
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 
 namespace page_content_annotations {
 

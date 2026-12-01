@@ -4,6 +4,7 @@
 
 #include "components/webapps/isolated_web_apps/error/unusable_swbn_file_error.h"
 
+#include "components/web_package/mojom/web_bundle_parser.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace web_app {

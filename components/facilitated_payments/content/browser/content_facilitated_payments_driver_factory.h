@@ -15,6 +15,7 @@
 #include "build/build_config.h"
 #include "components/facilitated_payments/content/browser/content_facilitated_payments_driver.h"
 #include "components/facilitated_payments/core/metrics/facilitated_payments_metrics.h"
+#include "components/facilitated_payments/core/mojom/facilitated_payments_agent.mojom.h"
 #include "components/wallet/content/browser/walletable_pass_barcode_detector.h"
 #include "components/wallet/core/browser/data_models/wallet_barcode.h"
 #include "content/public/browser/weak_document_ptr.h"

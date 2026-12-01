@@ -4,6 +4,14 @@
 
 #include "third_party/blink/renderer/core/frame/report_body.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_coop_access_violation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_csp_violation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_deprecation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_document_policy_violation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_integrity_violation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_intervention_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_permissions_policy_violation_report_body.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_test_report_body.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/core/frame/coop_access_violation_report_body.h"
 #include "third_party/blink/renderer/core/frame/csp/csp_violation_report_body.h"
@@ -16,6 +24,7 @@
 #include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
 #include "third_party/blink/renderer/platform/instrumentation/use_counter.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

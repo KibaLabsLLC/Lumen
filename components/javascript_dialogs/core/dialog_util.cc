@@ -5,6 +5,7 @@
 #include "components/javascript_dialogs/core/dialog_util.h"
 
 #include "base/i18n/rtl.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/url_formatter/elide_url.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"

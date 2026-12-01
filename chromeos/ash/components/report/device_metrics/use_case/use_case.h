@@ -13,6 +13,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h"
+#include "chromeos/ash/components/report/proto/fresnel_service.pb.h"
 #include "third_party/private_membership/src/private_membership_rlwe_client.h"
 
 namespace net {

@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "components/segmentation_platform/public/proto/output_config.pb.h"
+#include "components/segmentation_platform/public/proto/prediction_result.pb.h"
 #include "components/segmentation_platform/public/result.h"
 
 namespace segmentation_platform {

@@ -8,6 +8,7 @@
 #include "base/unguessable_token.h"
 #include "content/browser/media/session/media_session_impl.h"
 #include "media/base/media_switches.h"
+#include "services/media_session/public/mojom/audio_focus.mojom.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

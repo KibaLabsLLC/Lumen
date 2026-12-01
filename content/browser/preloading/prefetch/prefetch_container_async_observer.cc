@@ -6,6 +6,7 @@
 
 #include "base/task/sequenced_task_runner.h"
 #include "content/browser/preloading/prefetch/prefetch_container.h"
+#include "services/network/public/mojom/url_loader_completion_status.mojom.h"
 
 namespace content {
 

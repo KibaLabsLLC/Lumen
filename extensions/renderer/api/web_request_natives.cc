@@ -24,6 +24,7 @@
 #include "extensions/renderer/native_extension_bindings_system.h"
 #include "extensions/renderer/script_context.h"
 #include "url/gurl.h"
+#include "v8/include/v8-container.h"
 
 namespace extensions {
 

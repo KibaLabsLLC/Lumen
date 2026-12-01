@@ -8,6 +8,7 @@
 #include "content/public/common/content_switches.h"
 #include "content/public/renderer/render_frame.h"
 #include "content/public/renderer/render_frame_observer.h"
+#include "content/shell/common/render_frame_test_helper.mojom.h"
 #include "content/shell/common/shell_switches.h"
 #include "content/shell/renderer/render_frame_test_helper.h"
 #include "third_party/blink/public/web/web_testing_support.h"

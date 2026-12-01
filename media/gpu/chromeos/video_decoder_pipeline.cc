@@ -34,6 +34,7 @@
 #include "media/gpu/chromeos/registered_frame_converter.h"
 #include "media/gpu/chromeos/video_frame_resource.h"
 #include "media/gpu/macros.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(USE_VAAPI)
 #include <drm_fourcc.h>

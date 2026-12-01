@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_ECHE_APP_UI_ECHE_MESSAGE_RECEIVER_H_
 #define ASH_WEBUI_ECHE_APP_UI_ECHE_MESSAGE_RECEIVER_H_
 
+#include "ash/webui/eche_app_ui/proto/exo_messages.pb.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 

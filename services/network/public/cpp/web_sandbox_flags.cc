@@ -10,6 +10,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"
+#include "services/network/public/mojom/web_sandbox_flags.mojom.h"
 
 namespace network {
 

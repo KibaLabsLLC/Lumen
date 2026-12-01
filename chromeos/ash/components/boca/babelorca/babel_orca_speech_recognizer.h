@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/observer_list_types.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 
 namespace media {
 struct SpeechRecognitionResult;

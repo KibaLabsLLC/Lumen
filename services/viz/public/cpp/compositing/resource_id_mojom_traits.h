@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_RESOURCE_ID_MOJOM_TRAITS_H_
 
 #include "components/viz/common/resources/resource_id.h"
+#include "services/viz/public/mojom/compositing/resource_id.mojom-shared.h"
 
 namespace mojo {
 

@@ -8,6 +8,8 @@
 #include "base/i18n/language_tag.h"
 #include "base/i18n/test/scoped_icu_locale.h"
 #include "base/timer/mock_timer.h"
+#include "components/strings/grit/components_strings.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "ui/accessibility/ax_action_data.h"
 #include "ui/base/l10n/l10n_util.h"

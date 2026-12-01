@@ -8,6 +8,7 @@
 #include <map>
 
 #include "base/time/time.h"
+#include "components/safe_browsing/core/browser/db/safebrowsing.pb.h"
 #include "url/gurl.h"
 
 namespace net {

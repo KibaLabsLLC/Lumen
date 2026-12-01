@@ -24,7 +24,14 @@
 #include "content/public/browser/service_worker_client_info.h"
 #include "content/public/common/child_process_id.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "services/network/public/mojom/cross_origin_embedder_policy.mojom-forward.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom-forward.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_ancestor_frame_type.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_client.mojom-forward.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_container.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_registration.mojom-forward.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_running_status_callback.mojom-forward.h"
 
 namespace network {
 class SharedURLLoaderFactory;

@@ -4,6 +4,7 @@
 
 #include "ash/system/focus_mode/sounds/sound_section_view.h"
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/focus_mode/focus_mode_controller.h"
 #include "ash/system/focus_mode/focus_mode_util.h"
 #include "ash/system/focus_mode/sounds/focus_mode_sounds_controller.h"

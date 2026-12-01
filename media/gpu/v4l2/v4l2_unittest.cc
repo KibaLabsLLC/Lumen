@@ -30,6 +30,7 @@
 #include "media/gpu/v4l2/v4l2_stateful_video_decoder.h"
 #include "media/gpu/v4l2/v4l2_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
 #include "ui/gfx/linux/gbm_defines.h"
 
 namespace media {

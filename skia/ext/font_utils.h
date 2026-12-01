@@ -5,6 +5,10 @@
 #ifndef SKIA_EXT_FONT_UTILS_H_
 #define SKIA_EXT_FONT_UTILS_H_
 
+#include "third_party/skia/include/core/SkFontStyle.h"
+#include "third_party/skia/include/core/SkFourByteTag.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 class SkFont;
 class SkFontMgr;

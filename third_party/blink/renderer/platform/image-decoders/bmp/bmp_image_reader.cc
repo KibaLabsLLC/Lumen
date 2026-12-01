@@ -9,6 +9,7 @@
 #include "base/check.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 
 namespace {
 

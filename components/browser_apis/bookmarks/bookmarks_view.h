@@ -13,6 +13,7 @@
 #include "base/uuid.h"
 #include "components/bookmarks/browser/bookmark_node.h"
 #include "components/bookmarks/common/bookmark_metrics.h"
+#include "components/browser_apis/bookmarks/bookmarks_api.mojom.h"
 #include "url/gurl.h"
 
 namespace bookmarks_api {

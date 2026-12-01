@@ -8,6 +8,11 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "services/network/public/mojom/blocked_by_response_reason.mojom-forward.h"
+#include "services/network/public/mojom/cross_origin_embedder_policy.mojom-forward.h"
+#include "services/network/public/mojom/document_isolation_policy.mojom-forward.h"
+#include "services/network/public/mojom/fetch_api.mojom-forward.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 #include "url/origin.h"
 
 class GURL;

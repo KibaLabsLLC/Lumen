@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "services/network/public/mojom/system_dns_resolution.mojom.h"
 
 namespace content {
 

@@ -10,6 +10,9 @@
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
 #include "net/base/request_priority.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
+#include "third_party/blink/public/mojom/loader/resource_load_info.mojom.h"
 #include "third_party/blink/public/platform/web_common.h"
 
 class GURL;

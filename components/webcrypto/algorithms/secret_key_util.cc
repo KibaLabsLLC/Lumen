@@ -10,6 +10,7 @@
 #include "components/webcrypto/jwk.h"
 #include "components/webcrypto/status.h"
 #include "crypto/openssl_util.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 namespace webcrypto {
 

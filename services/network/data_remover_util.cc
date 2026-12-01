@@ -8,6 +8,7 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "net/base/does_url_match_filter.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 
 namespace network {
 

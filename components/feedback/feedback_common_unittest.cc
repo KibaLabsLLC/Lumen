@@ -12,6 +12,10 @@
 #include "base/functional/bind.h"
 #include "base/strings/string_view_util.h"
 #include "components/feedback/feedback_report.h"
+#include "components/feedback/proto/common.pb.h"
+#include "components/feedback/proto/dom.pb.h"
+#include "components/feedback/proto/extension.pb.h"
+#include "components/feedback/proto/math.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {

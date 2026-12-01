@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/allocator/buildflags.h"
 #include "base/bits.h"
 #include "base/compiler_specific.h"
 #include "base/functional/callback_helpers.h"

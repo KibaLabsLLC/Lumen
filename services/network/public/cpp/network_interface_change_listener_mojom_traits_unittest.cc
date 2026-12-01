@@ -13,6 +13,7 @@
 #include "net/base/address_map_linux.h"
 #include "net/base/address_tracker_linux_test_util.h"
 #include "net/base/ip_address.h"
+#include "services/network/public/mojom/network_interface_change_listener.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojo {

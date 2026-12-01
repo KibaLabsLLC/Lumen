@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/service_worker/embedded_worker_status.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_embedded_worker_status.mojom-shared.h"
 
 namespace mojo {
 

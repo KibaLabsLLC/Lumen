@@ -22,6 +22,7 @@
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/status/status.h"
+#include "third_party/federated_compute/src/fcp/client/http/in_memory_request_response.h"
 
 namespace private_insights {
 

@@ -6,6 +6,8 @@
 #define UI_BASE_CURSOR_MOJOM_CURSOR_MOJOM_TRAITS_H_
 
 #include "ui/base/cursor/cursor.h"
+#include "ui/base/cursor/mojom/cursor.mojom-shared.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 
 class SkBitmap;
 

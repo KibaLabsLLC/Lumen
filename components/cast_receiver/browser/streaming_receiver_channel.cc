@@ -17,6 +17,8 @@
 #include "base/logging.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/values.h"
+#include "components/cast_receiver/proto/input_capabilities.pb.h"
+#include "components/cast_receiver/proto/input_event.pb.h"
 #include "components/cast_streaming/common/message_serialization.h"
 
 namespace cast_receiver {

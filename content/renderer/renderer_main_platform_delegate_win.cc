@@ -25,6 +25,8 @@
 #include "sandbox/win/src/sandbox.h"
 #include "third_party/blink/public/platform/web_runtime_features.h"
 #include "third_party/blink/public/web/win/web_font_rendering.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
+#include "third_party/skia/include/ports/SkTypeface_win.h"
 #include "ui/display/win/dpi.h"
 #include "ui/gfx/win/direct_write.h"
 

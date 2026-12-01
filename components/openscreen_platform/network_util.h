@@ -6,6 +6,7 @@
 #define COMPONENTS_OPENSCREEN_PLATFORM_NETWORK_UTIL_H_
 
 #include "net/base/address_family.h"
+#include "third_party/openscreen/src/platform/base/ip_address.h"
 
 namespace net {
 class IPAddress;

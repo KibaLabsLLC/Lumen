@@ -7,8 +7,10 @@
 #include <string>
 #include <vector>
 
+#include "components/multistep_filter/core/annotation_index/proto/annotation_index.pb.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"
 #include "components/optimization_guide/core/hints/optimization_metadata.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "url/gurl.h"
 
 namespace multistep_filter {

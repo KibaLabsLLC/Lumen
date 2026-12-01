@@ -6,6 +6,7 @@
 
 #include "base/check_op.h"
 #include "base/functional/bind.h"
+#include "components/vector_icons/vector_icons.h"
 #include "extensions/browser/image_loader.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/extension.h"

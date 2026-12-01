@@ -25,6 +25,8 @@
 #include "ui/gfx/x/error.h"
 #include "ui/gfx/x/xproto_internal.h"
 
+#include "ui/gfx/x/shape.h"
+#include "ui/gfx/x/sync.h"
 
 namespace x11 {
 

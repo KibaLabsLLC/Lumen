@@ -4,6 +4,7 @@
 
 #include "extensions/common/utils/extension_types_utils.h"
 
+#include "extensions/common/mojom/execution_world.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace extensions {

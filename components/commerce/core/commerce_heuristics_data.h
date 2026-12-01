@@ -9,6 +9,7 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "base/version.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace commerce_heuristics {
 

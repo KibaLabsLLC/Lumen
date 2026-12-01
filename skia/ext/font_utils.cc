@@ -7,20 +7,31 @@
 #include "base/check.h"
 #include "build/build_config.h"
 #include "skia/ext/codec_utils.h"
+#include "third_party/skia/include/core/SkFont.h"
+#include "third_party/skia/include/core/SkFontMgr.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 #if defined(SK_TYPEFACE_FACTORY_FONTATIONS)
+#include "third_party/skia/include/ports/SkTypeface_fontations.h"
 #endif
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>
 
 #include "base/feature_list.h"
+#include "third_party/skia/include/ports/SkFontMgr_android.h"
+#include "third_party/skia/include/ports/SkFontMgr_android_ndk.h"
+#include "third_party/skia/include/ports/SkFontScanner_Fontations.h"
 #endif
 
 #if BUILDFLAG(IS_APPLE)
+#include "third_party/skia/include/ports/SkFontMgr_mac_ct.h"
 #endif
 
 #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)
+#include "third_party/skia/include/ports/SkFontConfigInterface.h"
+#include "third_party/skia/include/ports/SkFontMgr_FontConfigInterface.h"
 #endif
 
 #if BUILDFLAG(IS_FUCHSIA)
@@ -28,12 +39,15 @@
 #include <lib/sys/cpp/component_context.h>
 
 #include "base/fuchsia/process_context.h"
+#include "third_party/skia/include/ports/SkFontMgr_fuchsia.h"
 #endif
 
 #if BUILDFLAG(IS_WIN)
+#include "third_party/skia/include/ports/SkTypeface_win.h"
 #endif
 
 #if defined(SK_FONTMGR_FREETYPE_EMPTY_AVAILABLE)
+#include "third_party/skia/include/ports/SkFontMgr_empty.h"
 #endif
 
 #include <mutex>

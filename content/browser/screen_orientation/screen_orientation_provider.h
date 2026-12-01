@@ -12,6 +12,9 @@
 #include "content/common/content_export.h"
 #include "content/public/browser/render_frame_host_receiver_set.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "services/device/public/mojom/screen_orientation.mojom.h"
+#include "services/device/public/mojom/screen_orientation_lock_types.mojom.h"
+#include "ui/display/mojom/screen_orientation.mojom.h"
 
 namespace content {
 

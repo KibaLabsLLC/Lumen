@@ -4,6 +4,7 @@
 
 #include "ui/base/menu_source_utils.h"
 
+#include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/events/event.h"
 
 namespace ui {

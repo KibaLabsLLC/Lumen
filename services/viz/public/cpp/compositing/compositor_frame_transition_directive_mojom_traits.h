@@ -12,6 +12,7 @@
 #include "components/viz/common/quads/compositor_frame_transition_directive.h"
 #include "components/viz/common/quads/compositor_render_pass.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/compositor_frame_transition_directive.mojom-shared.h"
 #include "ui/gfx/display_color_spaces.h"
 
 namespace mojo {

@@ -28,6 +28,8 @@
 #include "media/base/audio_parameters.h"
 #include "media/base/audio_timestamp_helper.h"
 #include "media/base/media_switches.h"
+#include "media/mojo/mojom/audio_data.mojom.h"
+#include "media/mojo/mojom/speech_recognizer.mojom.h"
 #include "services/on_device_model/public/cpp/features.h"
 
 namespace content {

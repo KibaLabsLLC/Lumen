@@ -7,7 +7,9 @@
 
 #include "base/task/sequenced_task_runner.h"
 #include "components/optimization_guide/core/inference/model_handler.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "components/segmentation_platform/public/model_provider.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 namespace optimization_guide {
 class OptimizationGuideModelProvider;

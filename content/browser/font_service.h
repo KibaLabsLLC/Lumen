@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_FONT_SERVICE_H_
 #define CONTENT_BROWSER_FONT_SERVICE_H_
 
+#include "components/services/font/public/mojom/font_service.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace content {

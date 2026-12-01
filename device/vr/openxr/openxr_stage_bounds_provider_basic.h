@@ -8,6 +8,7 @@
 #include "device/vr/openxr/openxr_stage_bounds_provider.h"
 
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

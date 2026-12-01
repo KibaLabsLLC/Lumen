@@ -9,6 +9,7 @@
 #include "build/build_config.h"
 #include "cc/paint/paint_image.h"
 #include "cc/paint/paint_op_buffer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace gfx {

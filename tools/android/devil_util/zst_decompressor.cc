@@ -6,6 +6,7 @@
 
 #include <iostream>
 
+#include "third_party/zstd/src/lib/zstd.h"
 
 ZstDecompressor::ZstDecompressor(std::istream& input_stream)
     : input_stream_(input_stream) {

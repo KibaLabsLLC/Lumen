@@ -12,6 +12,7 @@
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "components/variations/net/variations_flags.h"
+#include "components/variations/variations.mojom.h"
 #include "net/base/isolation_info.h"
 #include "net/base/network_handle.h"
 #include "net/cookies/site_for_cookies.h"

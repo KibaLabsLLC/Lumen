@@ -8,6 +8,8 @@
 #include <CoreGraphics/CoreGraphics.h>
 #include <vector>
 
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 #ifdef __OBJC__
 @class UIColor;

@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 
+#include "RawPtrHelpers.h"
+#include "SeparateRepositoryPaths.h"
 #include "SpanifyManualPathsToIgnore.h"
 #include "project.h"
 

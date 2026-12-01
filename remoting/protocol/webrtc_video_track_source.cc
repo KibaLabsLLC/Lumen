@@ -11,6 +11,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "remoting/base/logging.h"
 #include "remoting/protocol/webrtc_video_frame_adapter.h"
+#include "third_party/webrtc/api/video/video_frame.h"
 
 namespace remoting::protocol {
 

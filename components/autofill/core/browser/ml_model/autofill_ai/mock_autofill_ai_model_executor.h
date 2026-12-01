@@ -8,6 +8,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/autofill/core/browser/ml_model/autofill_ai/autofill_ai_model_executor.h"
 #include "components/autofill/core/common/form_data.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace autofill {

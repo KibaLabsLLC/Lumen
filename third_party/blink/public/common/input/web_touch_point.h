@@ -33,6 +33,7 @@
 
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/input/web_pointer_properties.h"
+#include "third_party/blink/public/mojom/input/touch_event.mojom-shared.h"
 
 namespace blink {
 

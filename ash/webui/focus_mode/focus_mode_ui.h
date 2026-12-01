@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/focus_mode/mojom/focus_mode.mojom.h"
 #include "content/public/browser/webui_config.h"
 #include "ui/webui/mojo_web_ui_controller.h"
 

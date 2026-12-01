@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/common/navigation/navigation_params.h"
 
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
 
 namespace blink {
 

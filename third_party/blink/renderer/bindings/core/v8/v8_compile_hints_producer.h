@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_BINDINGS_CORE_V8_V8_COMPILE_HINTS_PRODUCER_H_
 #define THIRD_PARTY_BLINK_RENDERER_BINDINGS_CORE_V8_V8_COMPILE_HINTS_PRODUCER_H_
 
+#include "third_party/blink/renderer/bindings/buildflags.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 
 #if BUILDFLAG(PRODUCE_V8_COMPILE_HINTS)
@@ -13,6 +14,8 @@
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "v8/include/v8-traced-handle.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

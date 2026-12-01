@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/cert/signed_certificate_timestamp.h"
+#include "services/network/public/mojom/signed_certificate_timestamp.mojom-shared.h"
 
 namespace mojo {
 

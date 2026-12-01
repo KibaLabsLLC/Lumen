@@ -30,6 +30,7 @@
 #include "base/thread_annotations.h"
 #include "base/trace_event/memory_dump_provider.h"
 #include "components/discardable_memory/common/discardable_memory_export.h"
+#include "components/discardable_memory/public/mojom/discardable_shared_memory_manager.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace base {

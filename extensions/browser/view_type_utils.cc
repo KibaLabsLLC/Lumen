@@ -5,6 +5,7 @@
 #include "extensions/browser/view_type_utils.h"
 
 #include "base/lazy_instance.h"
+#include "components/guest_view/buildflags/buildflags.h"
 #include "content/public/browser/web_contents.h"
 #include "extensions/browser/extension_web_contents_observer.h"
 #include "extensions/browser/extensions_browser_client.h"

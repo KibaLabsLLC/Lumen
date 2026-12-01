@@ -13,6 +13,7 @@
 #include "dbus/exported_object.h"
 #include "dbus/message.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "ui/ozone/public/mojom/gesture_properties_service.mojom.h"
 
 namespace dbus {
 class MethodCall;

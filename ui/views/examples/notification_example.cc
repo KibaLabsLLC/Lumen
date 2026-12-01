@@ -10,6 +10,9 @@
 #include <vector>
 
 #include "base/memory/scoped_refptr.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkPaint.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/image/image.h"
@@ -20,6 +23,7 @@
 #include "ui/message_center/public/cpp/notifier_id.h"
 #include "ui/message_center/views/notification_view.h"
 #include "ui/views/examples/examples_color_id.h"
+#include "ui/views/examples/grit/views_examples_resources.h"
 #include "ui/views/layout/flex_layout.h"
 #include "ui/views/layout/flex_layout_types.h"
 #include "url/gurl.h"

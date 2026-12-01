@@ -35,6 +35,11 @@
 #include "content/public/common/content_client.h"
 #include "media/base/cdm_context.h"
 #include "media/cdm/cdm_type.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"
+#include "media/mojo/mojom/media_service.mojom.h"
+#include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 
@@ -50,6 +55,7 @@
 #include "base/metrics/histogram_macros.h"
 #include "content/browser/media/cdm_storage_manager.h"
 #include "media/base/key_system_names.h"
+#include "media/mojo/mojom/cdm_service.mojom.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #endif  // BUILDFLAG(ENABLE_LIBRARY_CDMS)
 

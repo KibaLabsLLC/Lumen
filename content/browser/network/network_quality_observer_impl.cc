@@ -5,6 +5,7 @@
 #include "content/browser/network/network_quality_observer_impl.h"
 
 #include "base/metrics/histogram_macros.h"
+#include "content/common/renderer.mojom.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/network_quality_observer_factory.h"
 #include "content/public/browser/render_process_host.h"

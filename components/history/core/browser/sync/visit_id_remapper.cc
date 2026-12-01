@@ -5,6 +5,7 @@
 #include "components/history/core/browser/sync/visit_id_remapper.h"
 
 #include "components/history/core/browser/sync/history_backend_for_sync.h"
+#include "components/sync/protocol/history_specifics.pb.h"
 
 namespace history {
 

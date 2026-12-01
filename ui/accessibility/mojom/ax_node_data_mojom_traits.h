@@ -7,6 +7,7 @@
 
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/accessibility/ax_relative_bounds.h"
+#include "ui/accessibility/mojom/ax_node_data.mojom-shared.h"
 
 namespace mojo {
 

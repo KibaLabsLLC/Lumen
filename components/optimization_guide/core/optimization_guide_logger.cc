@@ -10,6 +10,7 @@
 #include "base/observer_list.h"
 #include "base/strings/strcat.h"
 #include "base/strings/stringprintf.h"
+#include "components/optimization_guide/proto/model_execution.pb.h"
 
 OptimizationGuideLogger::LogMessageBuilder::LogMessageBuilder(
     optimization_guide_common::mojom::LogSource log_source,

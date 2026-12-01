@@ -11,6 +11,7 @@
 
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/vector2d.h"
 
 namespace gfx {

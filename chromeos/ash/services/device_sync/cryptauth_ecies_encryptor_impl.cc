@@ -12,6 +12,7 @@
 #include "chromeos/ash/components/multidevice/secure_message_delegate.h"
 #include "chromeos/ash/components/multidevice/secure_message_delegate_impl.h"
 #include "chromeos/ash/services/device_sync/value_string_encoding.h"
+#include "third_party/securemessage/proto/securemessage.pb.h"
 
 namespace ash {
 

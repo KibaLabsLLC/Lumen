@@ -10,6 +10,7 @@
 
 #include "components/optimization_guide/core/inference/base_model_executor.h"
 #include "components/segmentation_platform/public/model_provider.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 struct TfLiteTensor;
 

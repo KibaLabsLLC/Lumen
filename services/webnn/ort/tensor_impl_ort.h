@@ -9,6 +9,7 @@
 #include "base/sequence_checker.h"
 #include "services/webnn/ort/device_allocator.h"
 #include "services/webnn/ort/scoped_ort_types.h"
+#include "services/webnn/public/mojom/webnn_tensor.mojom-forward.h"
 #include "services/webnn/webnn_context_impl.h"
 #include "services/webnn/webnn_tensor_impl.h"
 #include "third_party/windows_app_sdk_headers/src/inc/abi/winml/winml/onnxruntime_c_api.h"

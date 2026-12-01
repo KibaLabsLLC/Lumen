@@ -9,6 +9,7 @@
 #include "content/public/browser/audio_service.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/video_capture_service.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
 
 namespace {
 media_effects::MediaDeviceInfo* g_instance_override = nullptr;

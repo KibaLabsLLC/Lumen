@@ -9,6 +9,8 @@
 #include "base/observer_list.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/base/big_buffer.h"
+#include "services/webnn/public/cpp/webnn_buildflags.h"
+#include "services/webnn/public/mojom/webnn_service_introspection.mojom-forward.h"
 
 namespace content {
 

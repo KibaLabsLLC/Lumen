@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/base64.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/image/image.h"
 

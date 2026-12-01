@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "components/autofill/core/browser/geo/grit/autofill_alternative_state_name_map_resources.h"
 
 namespace autofill {
 // Must be all of the country codes concatenated in order as they appear in

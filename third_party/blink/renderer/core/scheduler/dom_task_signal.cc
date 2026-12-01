@@ -7,6 +7,9 @@
 #include <utility>
 
 #include "base/functional/callback.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_task_priority_change_event_init.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_task_signal_any_init.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_taskpriority_tasksignal.h"
 #include "third_party/blink/renderer/core/dom/abort_signal_composition_manager.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"

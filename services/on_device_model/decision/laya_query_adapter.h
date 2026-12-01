@@ -14,6 +14,7 @@
 
 #include "base/containers/span.h"
 #include "base/types/expected.h"
+#include "services/on_device_model/public/mojom/on_device_model.mojom-forward.h"
 
 namespace sentencepiece {
 class SentencePieceProcessor;

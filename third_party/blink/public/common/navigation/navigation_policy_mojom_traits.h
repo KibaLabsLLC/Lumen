@@ -7,6 +7,8 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/navigation/navigation_policy.h"
+#include "third_party/blink/public/mojom/navigation/navigation_policy.mojom-shared.h"
+#include "third_party/blink/public/mojom/navigation/navigation_policy.mojom.h"
 
 namespace mojo {
 

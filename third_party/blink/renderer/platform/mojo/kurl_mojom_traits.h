@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/string_traits_wtf.h"
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#include "url/mojom/url.mojom-shared.h"
 #include "url/url_constants.h"
 
 namespace mojo {

@@ -12,6 +12,7 @@
 #include "components/permissions/contexts/geolocation_permission_context.h"
 #include "components/permissions/contexts/nfc_permission_context.h"
 #include "components/permissions/permission_manager.h"
+#include "services/device/public/cpp/geolocation/buildflags.h"
 
 namespace content {
 class BrowserContext;

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_WEBAPPS_RENDERER_WEB_PAGE_METADATA_EXTRACTION_H_
 #define COMPONENTS_WEBAPPS_RENDERER_WEB_PAGE_METADATA_EXTRACTION_H_
 
+#include "components/webapps/common/web_page_metadata.mojom-forward.h"
 
 namespace blink {
 class WebLocalFrame;

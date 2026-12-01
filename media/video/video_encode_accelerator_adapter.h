@@ -23,6 +23,7 @@
 #include "media/base/media_export.h"
 #include "media/base/video_encoder.h"
 #include "media/base/video_frame_converter.h"
+#include "media/media_buildflags.h"
 #include "media/video/video_encode_accelerator.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/size.h"

@@ -15,6 +15,16 @@
 #include "gin/public/gin_embedders.h"
 #include "third_party/blink/public/platform/web_string.h"
 #include "third_party/blink/public/web/web_selector.h"
+#include "v8/include/v8-container.h"
+#include "v8/include/v8-context.h"
+#include "v8/include/v8-exception.h"
+#include "v8/include/v8-external.h"
+#include "v8/include/v8-function-callback.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-object.h"
+#include "v8/include/v8-primitive.h"
+#include "v8/include/v8-template.h"
+#include "v8/include/v8-value.h"
 
 namespace extensions {
 

@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/geometry/dom_rect.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_dom_rect_init.h"
 #include "third_party/blink/renderer/platform/wtf/math_extras.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_conversions.h"

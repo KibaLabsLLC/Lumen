@@ -14,6 +14,7 @@
 #include "base/process/process_handle.h"
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
+#include "content/common/child_process.mojom-forward.h"
 #include "content/common/content_export.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
 

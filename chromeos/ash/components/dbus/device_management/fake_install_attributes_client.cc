@@ -14,6 +14,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/threading/thread_restrictions.h"
 #include "chromeos/dbus/constants/dbus_paths.h"
+#include "components/policy/proto/install_attributes.pb.h"
 
 namespace ash {
 

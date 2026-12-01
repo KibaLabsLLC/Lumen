@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/modules/browsing_topics/browsing_topics_document_supplement.h"
 
 #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_browsing_topic.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_browsing_topics_options.h"
 
 namespace blink {
 

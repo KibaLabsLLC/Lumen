@@ -35,6 +35,7 @@
 
 #include "base/functional/callback.h"
 #include "base/functional/function_ref.h"
+#include "third_party/blink/public/mojom/forms/form_control_type.mojom-shared.h"
 #include "third_party/blink/public/web/web_element.h"
 #include "third_party/blink/public/web/web_form_control_element.h"
 #include "third_party/blink/public/web/web_form_related_change_type.h"

@@ -32,6 +32,7 @@
 #include "chromeos/dbus/power/fake_power_manager_client.h"
 #include "components/prefs/pref_service.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace ash {
 

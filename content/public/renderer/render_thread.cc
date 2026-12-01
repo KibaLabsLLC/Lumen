@@ -6,6 +6,7 @@
 
 #include "base/no_destructor.h"
 #include "base/threading/thread_checker_impl.h"
+#include "third_party/blink/public/mojom/cpu_performance.mojom.h"
 
 namespace content {
 

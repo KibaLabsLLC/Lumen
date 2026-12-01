@@ -8,12 +8,14 @@
 #include <optional>
 
 #include "base/functional/bind.h"
+#include "base/time/time.h"
 #include "base/types/optional_ref.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "net/base/address_list.h"
 #include "net/base/request_priority.h"
 #include "net/dns/public/host_resolver_results.h"
 #include "services/network/public/cpp/resolve_host_client_base.h"
+#include "services/network/public/mojom/host_resolver.mojom-forward.h"
 
 class GURL;
 

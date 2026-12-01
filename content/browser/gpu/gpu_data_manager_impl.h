@@ -30,11 +30,13 @@
 #include "media/base/supported_video_decoder_config.h"
 #include "media/video/video_encode_accelerator.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/gpu/gpu.mojom.h"
 #include "ui/display/display_observer.h"
 #include "ui/gfx/gpu_extra_info.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/windows_types.h"
+#include "ui/gfx/mojom/dxgi_info.mojom.h"
 #endif
 
 class GURL;

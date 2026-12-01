@@ -9,6 +9,7 @@
 #include "base/feature_list.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"

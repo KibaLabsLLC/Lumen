@@ -45,6 +45,7 @@
 #include "components/signin/public/identity_manager/tribool.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/time.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "components/sync/test/test_sync_service.h"
 #include "net/base/net_errors.h"
 #include "net/base/network_anonymization_key.h"

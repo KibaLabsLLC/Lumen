@@ -14,6 +14,7 @@
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "net/base/net_errors.h"
 #include "net/filter/source_stream_type.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 
 namespace base {
 class SequencedTaskRunner;

@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_SERVICES_NETWORK_CONFIG_IN_PROCESS_INSTANCE_H_
 
 #include "base/component_export.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace ash::network_config {

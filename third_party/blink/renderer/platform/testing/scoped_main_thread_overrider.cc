@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/testing/scoped_main_thread_overrider.h"
 
 #include "third_party/blink/renderer/platform/scheduler/public/main_thread_scheduler.h"
+#include "v8/include/v8-isolate.h"
 
 namespace blink {
 

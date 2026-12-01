@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 #include "base/types/pass_key.h"
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom.h"
 #include "url/gurl.h"
 
 namespace google::protobuf {

@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "components/remote_cocoa/app_shim/remote_cocoa_app_shim_export.h"
+#include "components/remote_cocoa/common/select_file_dialog.mojom.h"
 
 @class ExtensionDropdownHandler;
 @class SelectFileDialogDelegate;

@@ -9,6 +9,8 @@
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
+#include "v8/include/cppgc/macros.h"
+#include "v8/include/v8-microtask-queue.h"
 
 namespace blink {
 

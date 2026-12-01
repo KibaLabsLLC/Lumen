@@ -5,6 +5,7 @@
 #include "services/on_device_model/public/cpp/text_safety_assets.h"
 
 #include "base/files/file.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 
 namespace on_device_model {
 

@@ -16,6 +16,7 @@
 #include "net/cert/signed_certificate_timestamp_and_status.h"
 #include "net/cert/x509_certificate.h"
 #include "net/ssl/ssl_info.h"
+#include "services/network/public/mojom/ssl_info.mojom-shared.h"
 
 namespace mojo {
 

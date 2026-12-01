@@ -12,6 +12,8 @@
 #include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/dbus/rgbkbd/rgbkbd_client.h"
+#include "third_party/cros_system_api/dbus/rgbkbd/dbus-constants.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

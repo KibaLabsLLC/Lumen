@@ -15,6 +15,8 @@
 #include "base/memory/raw_ref.h"
 #include "chromeos/ash/components/kcer/cert_cache.h"
 #include "chromeos/ash/components/kcer/helpers/pkcs12_reader.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
+#include "third_party/boringssl/src/include/openssl/stack.h"
 
 namespace kcer::internal {
 

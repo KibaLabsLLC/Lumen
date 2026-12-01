@@ -12,6 +12,8 @@
 #include "base/run_loop.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
+#include "components/record_replay/core/browser/recording.pb.h"
+#include "components/record_replay/core/browser/task_definition.pb.h"
 #include "components/record_replay/core/browser/task_observer.h"
 #include "components/record_replay/core/browser/task_parameters_extractor.h"
 #include "components/record_replay/core/common/test_support/mock_task_store.h"

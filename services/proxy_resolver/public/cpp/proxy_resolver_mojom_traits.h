@@ -8,6 +8,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/proxy_resolution/proxy_info.h"
 #include "net/proxy_resolution/proxy_list.h"
+#include "services/proxy_resolver/public/mojom/proxy_resolver.mojom-shared.h"
 
 namespace mojo {
 

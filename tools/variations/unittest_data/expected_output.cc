@@ -7,6 +7,7 @@
 //   test_config.json
 // using json_to_struct.py. DO NOT EDIT.
 
+#include "test_output.h"
 
 
 const char* const array_kFieldTrialConfig_exclude_hardware_manufacturers[] = {

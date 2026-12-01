@@ -5,8 +5,11 @@
 #include "third_party/blink/public/common/loader/network_utils.h"
 
 #include "base/feature_list.h"
+#include "media/media_buildflags.h"
 #include "net/http/http_request_headers.h"
 #include "services/network/public/cpp/constants.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
+#include "third_party/blink/public/common/buildflags.h"
 #include "third_party/blink/public/common/features.h"
 
 namespace blink {

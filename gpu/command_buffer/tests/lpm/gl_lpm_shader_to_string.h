@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "gpu/command_buffer/tests/lpm/gl_lpm_fuzzer.pb.h"
 
 namespace gl_lpm_fuzzer {
 

@@ -31,6 +31,8 @@
 #include "remoting/host/input_monitor/local_input_monitor.h"
 #include "remoting/host/resizing_host_observer.h"
 #include "remoting/protocol/capability_names.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <sys/types.h>

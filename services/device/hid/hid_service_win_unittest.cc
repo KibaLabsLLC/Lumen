@@ -17,6 +17,7 @@
 #include "base/task/thread_pool.h"
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
+#include "services/device/public/proto/hid_gcpw.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace device {

@@ -14,6 +14,7 @@
 #include "net/cert/cert_verify_proc.h"
 #include "net/test/cert_test_util.h"
 #include "net/test/test_data_directory.h"
+#include "services/network/public/mojom/cert_verifier_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace cert_verifier {

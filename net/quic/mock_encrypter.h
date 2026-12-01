@@ -10,6 +10,8 @@
 
 #include "base/compiler_specific.h"
 #include "net/base/net_export.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/quic_encrypter.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
 
 namespace net {
 

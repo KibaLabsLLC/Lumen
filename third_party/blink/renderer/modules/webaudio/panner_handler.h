@@ -8,6 +8,8 @@
 #include <memory>
 
 #include "base/synchronization/lock.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_distance_model_type.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_panning_model_type.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_node.h"
 #include "third_party/blink/renderer/platform/audio/cone_effect.h"
 #include "third_party/blink/renderer/platform/audio/distance_effect.h"

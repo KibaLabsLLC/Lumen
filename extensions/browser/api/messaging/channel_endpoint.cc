@@ -6,8 +6,10 @@
 
 #include "base/check.h"
 #include "content/public/browser/render_frame_host.h"
+#include "content/public/browser/render_process_host.h"
 #include "content/public/common/child_process_id.h"
 #include "extensions/browser/process_manager.h"
+#include "extensions/common/constants.h"
 
 namespace extensions {
 

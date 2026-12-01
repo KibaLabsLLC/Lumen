@@ -10,6 +10,7 @@
 #include "base/strings/stringprintf.h"
 #include "net/base/io_buffer.h"
 #include "remoting/base/http_status.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
 #include "third_party/protobuf/src/google/protobuf/io/coded_stream.h"
 #include "third_party/protobuf/src/google/protobuf/wire_format_lite.h"
 

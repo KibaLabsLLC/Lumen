@@ -8,6 +8,7 @@
 #include <type_traits>
 
 #include "gin/public/wrappable_pointer_tags.h"
+#include "v8/include/v8-sandbox.h"
 
 namespace blink {
 

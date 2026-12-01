@@ -9,6 +9,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/bind.h"
 #include "base/task/sequenced_task_runner.h"
+#include "chromeos/dbus/dlp/dlp_service.pb.h"
 
 namespace chromeos {
 

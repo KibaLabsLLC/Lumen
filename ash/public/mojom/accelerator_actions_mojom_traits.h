@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_MOJOM_ACCELERATOR_ACTIONS_MOJOM_TRAITS_H_
 
 #include "ash/public/cpp/accelerator_actions.h"
+#include "ash/public/mojom/accelerator_actions.mojom.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 
 namespace mojo {

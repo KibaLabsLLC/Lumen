@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "content/common/content_export.h"
+#include "media/media_buildflags.h"
 
 namespace content {
 

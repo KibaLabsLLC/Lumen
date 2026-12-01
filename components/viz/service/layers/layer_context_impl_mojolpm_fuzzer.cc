@@ -15,9 +15,11 @@
 #include "base/test/test_timeouts.h"
 #include "components/viz/service/layers/layer_context_impl.h"
 #include "components/viz/service/layers/layer_context_impl_base_unittest.h"
+#include "components/viz/service/layers/layer_context_impl_mojolpm_fuzzer.pb.h"
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/public/tools/fuzzers/mojolpm.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 namespace {
 

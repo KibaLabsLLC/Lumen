@@ -17,6 +17,8 @@
 #include "base/threading/sequence_bound.h"
 #include "base/time/time.h"
 #include "remoting/host/input_injector.h"
+#include "remoting/proto/internal.pb.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace base {
 class SingleThreadTaskRunner;

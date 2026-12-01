@@ -9,6 +9,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/synchronization/lock.h"
 #include "base/time/time.h"
+#include "third_party/webrtc/modules/audio_device/include/audio_device.h"
 
 namespace base {
 class RepeatingTimer;

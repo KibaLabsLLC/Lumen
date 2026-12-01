@@ -5,6 +5,7 @@
 #include "components/permissions/ios/content/permission_prompt/permission_dialog.h"
 
 #include "base/strings/sys_string_conversions.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "ui/base/l10n/l10n_util.h"
 

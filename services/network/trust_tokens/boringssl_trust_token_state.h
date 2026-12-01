@@ -8,6 +8,8 @@
 #include <memory>
 #include <string>
 
+#include "services/network/public/mojom/trust_tokens.mojom-shared.h"
+#include "third_party/boringssl/src/include/openssl/base.h"
 
 namespace network {
 

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "quiche_platform_impl/quiche_command_line_flags_impl.h"
 
 #include <initializer_list>
 #include <iostream>
@@ -18,6 +19,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "net/third_party/quiche/src/quiche/quic/platform/api/quic_logging.h"
 
 namespace quiche {
 

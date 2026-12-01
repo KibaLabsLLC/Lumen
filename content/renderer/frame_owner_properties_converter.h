@@ -5,6 +5,7 @@
 #ifndef CONTENT_RENDERER_FRAME_OWNER_PROPERTIES_CONVERTER_H_
 #define CONTENT_RENDERER_FRAME_OWNER_PROPERTIES_CONVERTER_H_
 
+#include "third_party/blink/public/mojom/frame/frame_owner_properties.mojom.h"
 #include "third_party/blink/public/web/web_frame_owner_properties.h"
 
 namespace mojo {

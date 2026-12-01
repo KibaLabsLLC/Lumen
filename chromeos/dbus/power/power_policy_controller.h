@@ -15,6 +15,7 @@
 #include "base/scoped_observation.h"
 #include "base/values.h"
 #include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power_manager/policy.pb.h"
 
 namespace chromeos {
 

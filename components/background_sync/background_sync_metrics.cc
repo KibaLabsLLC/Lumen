@@ -7,6 +7,7 @@
 #include "base/functional/bind.h"
 #include "components/background_sync/background_sync_delegate.h"
 #include "services/metrics/public/cpp/metrics_utils.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "url/origin.h"
 

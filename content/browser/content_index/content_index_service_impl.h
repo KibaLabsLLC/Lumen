@@ -8,6 +8,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "content/browser/content_index/content_index_context_impl.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/content_index/content_index.mojom.h"
 #include "url/origin.h"
 
 class GURL;

@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "ash/constants/quick_settings_catalogs.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/hotspot/hotspot_detailed_view.h"
 #include "ash/system/tray/tray_detailed_view.h"
 #include "ash/system/unified/feature_tile.h"
@@ -19,6 +20,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
 #include "chromeos/ash/services/hotspot_config/public/cpp/cros_hotspot_config_test_helper.h"
+#include "chromeos/ash/services/hotspot_config/public/mojom/cros_hotspot_config.mojom.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/scoped_animation_duration_scale_mode.h"
 #include "ui/views/view_utils.h"

@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "content/common/content_export.h"
+#include "ipc/constants.mojom.h"
+#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

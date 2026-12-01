@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "base/containers/span.h"
+#include "services/data_decoder/public/mojom/data_decoder_service.mojom.h"
+#include "services/data_decoder/public/mojom/image_decoder.mojom.h"
 
 namespace gfx {
 class Size;

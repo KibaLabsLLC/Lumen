@@ -14,6 +14,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/types/expected_macros.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/buildflags.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

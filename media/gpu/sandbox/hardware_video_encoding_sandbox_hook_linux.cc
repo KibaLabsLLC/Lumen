@@ -8,6 +8,7 @@
 #include <sys/stat.h>
 
 #include "base/strings/stringprintf.h"
+#include "media/gpu/buildflags.h"
 
 #if BUILDFLAG(USE_VAAPI)
 #include "media/gpu/vaapi/vaapi_wrapper.h"

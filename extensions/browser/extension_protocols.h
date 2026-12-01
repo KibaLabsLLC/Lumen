@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "content/public/common/child_process_id.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace url {
 class Origin;

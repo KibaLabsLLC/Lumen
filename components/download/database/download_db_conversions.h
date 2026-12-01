@@ -11,6 +11,8 @@
 #include "components/download/database/in_progress/download_entry.h"
 #include "components/download/database/in_progress/in_progress_info.h"
 #include "components/download/database/in_progress/ukm_info.h"
+#include "components/download/database/proto/download_entry.pb.h"
+#include "components/download/database/proto/download_source.pb.h"
 
 namespace download {
 

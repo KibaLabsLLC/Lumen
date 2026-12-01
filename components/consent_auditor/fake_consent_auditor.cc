@@ -9,6 +9,8 @@
 
 #include "base/notimplemented.h"
 #include "components/consent_auditor/consent_auditor.h"
+#include "components/sync/protocol/user_consent_specifics.pb.h"
+#include "components/sync/protocol/user_consent_types.pb.h"
 
 namespace {
 

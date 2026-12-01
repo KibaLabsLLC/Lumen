@@ -13,6 +13,7 @@
 #include "ash/public/cpp/scanner/scanner_feedback_info.h"
 #include "base/memory/weak_ptr.h"
 #include "base/token.h"
+#include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "components/desks_storage/core/desk_model.h"
 #include "mojo/public/cpp/bindings/remote.h"
 

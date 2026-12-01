@@ -10,6 +10,8 @@
 
 #include "base/time/time.h"
 #include "base/types/expected.h"
+#include "chromeos/ash/components/boca/proto/bundle.pb.h"
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 #include "google_apis/common/base_requests.h"
 #include "google_apis/gaia/gaia_id.h"
 

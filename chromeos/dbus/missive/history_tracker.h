@@ -12,6 +12,7 @@
 #include "base/observer_list.h"
 #include "base/sequence_checker.h"
 #include "base/task/sequenced_task_runner.h"
+#include "components/reporting/proto/synced/health.pb.h"
 
 namespace reporting {
 

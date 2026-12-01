@@ -9,6 +9,7 @@
 #include "ash/public/cpp/style/dark_light_mode_controller.h"
 #include "ash/system/video_conference/effects/video_conference_tray_effects_manager_types.h"
 #include "base/strings/utf_string_conversions.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 
 namespace ash::video_conference_utils {
 

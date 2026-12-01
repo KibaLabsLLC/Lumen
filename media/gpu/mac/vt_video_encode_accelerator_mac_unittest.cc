@@ -30,6 +30,7 @@
 #include "media/base/video_frame.h"
 #include "media/base/video_types.h"
 #include "media/gpu/command_buffer_helper.h"
+#include "media/media_buildflags.h"
 #include "media/parsers/h264_parser.h"
 #if BUILDFLAG(ENABLE_HEVC_PARSER_AND_HW_DECODER)
 #include "media/parsers/h265_nalu_parser.h"

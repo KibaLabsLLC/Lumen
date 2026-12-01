@@ -19,6 +19,7 @@
 #include "content/test/test_web_contents.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "content/browser/installedapp/native_win_app_fetcher.h"

@@ -15,6 +15,7 @@
 #include "content/public/browser/bluetooth_chooser.h"
 #include "content/public/browser/bluetooth_scanning_prompt.h"
 #include "content/public/browser/browser_context.h"
+#include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom-forward.h"
 #include "url/origin.h"
 
 // Some OS Bluetooth stacks (macOS and Android) automatically bond to a device

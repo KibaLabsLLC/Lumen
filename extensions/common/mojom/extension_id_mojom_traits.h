@@ -8,6 +8,7 @@
 #include <string>
 
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/extension_id.mojom-shared.h"
 #include "mojo/public/cpp/bindings/string_traits_stl.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

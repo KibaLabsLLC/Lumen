@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/pill_button.h"
 #include "ash/style/typography.h"
@@ -15,6 +16,7 @@
 #include "ash/wm/overview/birch/birch_chip_button.h"
 #include "ash/wm/overview/birch/coral_chip_button.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/layout/box_layout_view.h"
 #include "ui/views/metadata/view_factory.h"

@@ -12,6 +12,7 @@
 #include <string>
 
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 
 namespace sync_pb {
 class SyncEntity;

@@ -9,6 +9,8 @@
 #include "base/system/system_monitor.h"
 #include "media/audio/audio_device_description.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/audio/public/mojom/system_info.mojom.h"
+#include "services/video_capture/public/mojom/video_source_provider.mojom.h"
 
 namespace base {
 template <typename T>

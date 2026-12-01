@@ -12,6 +12,7 @@
 
 #include "base/no_destructor.h"
 #include "build/build_config.h"
+#include "crypto/crypto_buildflags.h"
 #include "net/base/net_export.h"
 #include "net/cert/x509_certificate.h"
 

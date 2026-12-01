@@ -13,6 +13,7 @@
 #include "cc/paint/paint_export.h"
 #include "cc/paint/skottie_resource_metadata.h"
 #include "cc/paint/skottie_wrapper.h"
+#include "third_party/skia/modules/skresources/include/SkResources.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace cc {

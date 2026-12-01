@@ -37,6 +37,7 @@
 #include "content/public/browser/devtools_socket_factory.h"
 #include "content/public/common/content_switches.h"
 #include "net/base/ip_endpoint.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

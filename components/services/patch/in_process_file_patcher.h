@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SERVICES_PATCH_IN_PROCESS_FILE_PATCHER_H_
 #define COMPONENTS_SERVICES_PATCH_IN_PROCESS_FILE_PATCHER_H_
 
+#include "components/services/patch/public/mojom/file_patcher.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace patch {

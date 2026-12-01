@@ -16,6 +16,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "components/supervised_user/core/common/buildflags.h"
 #include "components/sync/base/data_type.h"
 
 class AimEligibilityService;

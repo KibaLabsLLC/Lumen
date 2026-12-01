@@ -7,7 +7,15 @@
 #include "services/network/public/cpp/connection_allowlist.h"
 #include "services/network/public/cpp/integrity_metadata.h"
 #include "services/network/public/cpp/web_sandbox_flags.h"
+#include "services/network/public/mojom/connection_allowlist.mojom-shared.h"
+#include "services/network/public/mojom/content_security_policy.mojom-blink.h"
+#include "services/network/public/mojom/cross_origin_embedder_policy.mojom-blink.h"
+#include "services/network/public/mojom/integrity_algorithm.mojom-blink.h"
+#include "services/network/public/mojom/integrity_policy.mojom.h"
+#include "services/network/public/mojom/ip_address_space.mojom-blink.h"
+#include "services/network/public/mojom/referrer_policy.mojom-blink.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/frame/policy_container.mojom-blink.h"
 
 namespace blink {
 

@@ -4,7 +4,9 @@
 
 #include "ash/webui/diagnostics_ui/backend/system/power_manager_client_conversions.h"
 
+#include "ash/webui/diagnostics_ui/mojom/system_data_provider.mojom.h"
 #include "base/strings/utf_string_conversions.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash {

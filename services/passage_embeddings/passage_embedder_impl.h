@@ -14,6 +14,7 @@
 #include "base/containers/lru_cache.h"
 #include "base/files/file.h"
 #include "services/passage_embeddings/passage_embedder_executor.h"
+#include "services/passage_embeddings/public/mojom/passage_embeddings.mojom.h"
 
 namespace sentencepiece {
 class SentencePieceProcessor;

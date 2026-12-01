@@ -5,12 +5,14 @@
 #ifndef ASH_WEBUI_CAMERA_APP_UI_CAMERA_APP_UI_H_
 #define ASH_WEBUI_CAMERA_APP_UI_CAMERA_APP_UI_H_
 
+#include "ash/webui/camera_app_ui/camera_app_helper.mojom.h"
 #include "ash/webui/camera_app_ui/camera_app_ui_delegate.h"
 #include "ash/webui/camera_app_ui/url_constants.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"
 #include "base/memory/raw_ptr.h"
 #include "content/public/browser/devtools_agent_host_observer.h"
 #include "content/public/browser/web_ui.h"
+#include "media/capture/video/chromeos/mojom/camera_app.mojom.h"
 #include "ui/aura/window.h"
 #include "ui/webui/mojo_web_ui_controller.h"
 

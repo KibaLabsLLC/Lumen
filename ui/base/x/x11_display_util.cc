@@ -35,6 +35,7 @@
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/switches.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace ui {
 

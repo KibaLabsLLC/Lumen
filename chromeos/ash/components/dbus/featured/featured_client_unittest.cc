@@ -20,12 +20,15 @@
 #include "base/threading/platform_thread.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/dbus/featured/fake_featured_client.h"
+#include "chromeos/ash/components/dbus/featured/featured.pb.h"
 #include "dbus/message.h"
 #include "dbus/mock_bus.h"
 #include "dbus/mock_object_proxy.h"
 #include "dbus/object_path.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/cros_system_api/constants/featured.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash::featured {
 

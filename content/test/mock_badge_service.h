@@ -6,6 +6,7 @@
 #define CONTENT_TEST_MOCK_BADGE_SERVICE_H_
 
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "third_party/blink/public/mojom/badging/badging.mojom.h"
 
 namespace content {
 

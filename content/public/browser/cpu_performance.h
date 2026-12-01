@@ -8,6 +8,7 @@
 #include <string>
 
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/cpu_performance.mojom-shared.h"
 
 namespace content::cpu_performance {
 

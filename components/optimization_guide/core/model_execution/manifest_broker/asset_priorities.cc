@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "components/optimization_guide/proto/manifest.pb.h"
 
 namespace optimization_guide {
 

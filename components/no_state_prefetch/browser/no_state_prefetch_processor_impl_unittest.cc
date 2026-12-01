@@ -18,6 +18,7 @@
 #include "mojo/public/cpp/system/functions.h"
 #include "net/http/http_response_headers.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/referrer_policy.mojom.h"
 #include "third_party/blink/public/common/features.h"
 
 namespace prerender {

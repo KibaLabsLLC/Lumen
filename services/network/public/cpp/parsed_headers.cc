@@ -16,9 +16,11 @@
 #include "net/http/http_response_headers.h"
 #include "net/reporting/reporting_header_parser.h"
 #include "net/url_request/clear_site_data.h"
+#include "services/network/public/cpp/avail_language_header_parser.h"
 #include "services/network/public/cpp/client_hints.h"
 #include "services/network/public/cpp/connection_allowlist.h"
 #include "services/network/public/cpp/connection_allowlist_parser.h"
+#include "services/network/public/cpp/content_language_parser.h"
 #include "services/network/public/cpp/content_security_policy/content_security_policy.h"
 #include "services/network/public/cpp/cross_origin_embedder_policy_parser.h"
 #include "services/network/public/cpp/cross_origin_opener_policy_parser.h"
@@ -34,6 +36,7 @@
 #include "services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.h"
 #include "services/network/public/cpp/timing_allow_origin_parser.h"
 #include "services/network/public/cpp/x_frame_options_parser.h"
+#include "services/network/public/mojom/supports_loading_mode.mojom.h"
 
 namespace network {
 

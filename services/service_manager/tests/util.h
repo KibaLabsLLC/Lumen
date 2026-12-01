@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "services/service_manager/public/mojom/connector.mojom.h"
 
 namespace base {
 class Process;

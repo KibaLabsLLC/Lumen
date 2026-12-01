@@ -8,6 +8,7 @@
 
 #include "base/containers/span.h"
 #include "base/strings/string_util.h"
+#include "services/network/public/mojom/content_security_policy.mojom-blink.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
 #include "third_party/blink/renderer/platform/heap/thread_state.h"
 #include "third_party/blink/renderer/platform/network/http_parsers.h"

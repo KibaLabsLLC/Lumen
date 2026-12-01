@@ -24,6 +24,7 @@
 #include "components/omnibox/browser/autocomplete_provider_client.h"
 #include "components/omnibox/browser/omnibox_field_trial.h"
 #include "components/omnibox/common/omnibox_features.h"
+#include "components/omnibox/resources/grit/omnibox_pedal_synonyms.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace {

@@ -20,6 +20,7 @@
 #include "content/public/browser/web_contents_user_data.h"
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
+#include "services/network/public/mojom/network_change_manager.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

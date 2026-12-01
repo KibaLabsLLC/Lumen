@@ -8,6 +8,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "components/viz/service/viz_service_export.h"
 #include "media/base/video_types.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace media {

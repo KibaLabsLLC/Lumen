@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

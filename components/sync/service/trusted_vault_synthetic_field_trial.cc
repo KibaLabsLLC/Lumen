@@ -10,6 +10,7 @@
 #include "base/notreached.h"
 #include "base/strings/strcat.h"
 #include "base/strings/stringprintf.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 namespace {

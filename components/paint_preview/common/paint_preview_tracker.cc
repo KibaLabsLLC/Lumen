@@ -14,6 +14,11 @@
 #include "base/containers/span.h"
 #include "base/logging.h"
 #include "components/paint_preview/common/glyph_usage.h"
+#include "components/paint_preview/common/mojom/paint_preview_recorder.mojom.h"
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkMatrix.h"
+#include "third_party/skia/include/core/SkTextBlob.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #include "ui/gfx/geometry/rect.h"
 #include "url/gurl.h"
 

@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "gtest/gtest.h"
 
 #include "puffin/memory_stream.h"
 #include "puffin/src/bit_reader.h"

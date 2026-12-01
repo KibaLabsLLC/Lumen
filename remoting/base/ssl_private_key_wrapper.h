@@ -13,6 +13,7 @@
 #include "base/memory/weak_ptr.h"
 #include "net/base/net_errors.h"
 #include "net/ssl/ssl_private_key.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
 
 namespace remoting {
 

@@ -11,6 +11,8 @@
 #include "base/memory/weak_ptr.h"
 #include "device/vr/android/cardboard/scoped_cardboard_objects.h"
 #include "device/vr/android/xr_image_transport_base.h"
+#include "device/vr/public/mojom/vr_service.mojom-forward.h"
+#include "third_party/cardboard/src/sdk/include/cardboard.h"
 #include "ui/gfx/geometry/transform.h"
 
 namespace device {

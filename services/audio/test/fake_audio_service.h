@@ -6,6 +6,7 @@
 #define SERVICES_AUDIO_TEST_FAKE_AUDIO_SERVICE_H_
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/audio/public/mojom/audio_service.mojom.h"
 #include "services/audio/test/fake_output_stream.h"
 
 namespace audio {

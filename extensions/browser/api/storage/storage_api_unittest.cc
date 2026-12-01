@@ -37,7 +37,10 @@
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/test_event_router_observer.h"
 #include "extensions/browser/test_extensions_browser_client.h"
+#include "extensions/common/api/storage.h"
 #include "extensions/common/manifest.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
+#include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
 
 namespace extensions {
 

@@ -9,6 +9,10 @@
 #include "deflate_qat.h"
 #include "deflate.h"
 
+#include "session.hpp"
+#include "qat_instance.hpp"
+#include "qat_buffer_list.hpp"
+#include "qat.hpp"
 
 #include <memory>
 

@@ -10,6 +10,7 @@
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
 #include "cc/paint/paint_image_generator.h"
+#include "third_party/skia/include/core/SkYUVAPixmaps.h"
 
 namespace cc {
 

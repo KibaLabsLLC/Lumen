@@ -7,6 +7,7 @@
 #include "build/build_config.h"
 #include "skia/ext/convolver.h"
 #include "skia/ext/convolver_LSX.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 #include <lsxintrin.h>
 #define LSX_LD(psrc) *((__m128i *)(psrc))

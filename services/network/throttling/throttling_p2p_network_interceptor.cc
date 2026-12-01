@@ -13,6 +13,8 @@
 #include "services/network/p2p/socket_udp.h"
 #include "services/network/public/cpp/p2p_socket_type.h"
 #include "services/network/throttling/network_conditions.h"
+#include "third_party/webrtc/api/units/data_rate.h"
+#include "third_party/webrtc/rtc_base/time_utils.h"
 
 namespace {
 constexpr int kBitsPerByte = 8;

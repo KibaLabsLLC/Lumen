@@ -10,6 +10,8 @@
 #include <string>
 
 #include "base/component_export.h"
+#include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace ash {
 

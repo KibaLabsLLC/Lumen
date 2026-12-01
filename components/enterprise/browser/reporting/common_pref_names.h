@@ -6,6 +6,7 @@
 #define COMPONENTS_ENTERPRISE_BROWSER_REPORTING_COMMON_PREF_NAMES_H_
 
 #include "build/build_config.h"
+#include "extensions/buildflags/buildflags.h"
 
 namespace enterprise_reporting {
 

@@ -10,6 +10,7 @@
 
 #include "base/strings/string_number_conversions.h"
 #include "components/metrics/structured/event.h"
+#include "components/metrics/structured/mojom/event.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "mojo/public/cpp/bindings/union_traits.h"
 

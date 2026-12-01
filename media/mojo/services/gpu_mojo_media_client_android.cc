@@ -19,6 +19,7 @@
 #include "media/gpu/android/media_codec_video_decoder.h"
 #include "media/gpu/android/pooled_shared_image_video_provider.h"
 #include "media/gpu/android/video_frame_factory_impl.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/services/android_mojo_util.h"
 
 #if BUILDFLAG(USE_PROPRIETARY_CODECS)

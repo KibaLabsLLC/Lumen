@@ -10,6 +10,7 @@
 #include "base/task/common/task_annotator.h"
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "services/tracing/public/cpp/perfetto/macros.h"
 #include "ui/latency/latency_info.h"
 

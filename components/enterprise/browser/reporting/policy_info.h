@@ -6,6 +6,7 @@
 #define COMPONENTS_ENTERPRISE_BROWSER_REPORTING_POLICY_INFO_H_
 
 #include "base/values.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace base {
 class DictValue;

@@ -16,6 +16,7 @@
 #include "extensions/renderer/bindings/api_binding_util.h"
 #include "extensions/renderer/ipc_message_sender.h"
 #include "extensions/renderer/script_context.h"
+#include "v8/include/v8-local-handle.h"
 
 namespace extensions {
 

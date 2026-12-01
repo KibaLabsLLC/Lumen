@@ -5,6 +5,7 @@
 #include <string_view>
 #include <utility>
 
+#include "components/continuous_search/common/public/mojom/continuous_search.mojom.h"
 #include "components/continuous_search/renderer/config.h"
 #include "components/continuous_search/renderer/search_result_extractor_impl.h"
 #include "content/public/renderer/render_frame.h"

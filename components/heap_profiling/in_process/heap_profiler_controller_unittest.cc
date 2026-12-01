@@ -36,6 +36,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/task/bind_post_task.h"
 #include "base/task/sequenced_task_runner.h"
+#include "base/task/single_thread_task_runner.h"
 #include "base/test/bind.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/multiprocess_test.h"
@@ -50,8 +51,11 @@
 #include "components/heap_profiling/in_process/browser_process_snapshot_controller.h"
 #include "components/heap_profiling/in_process/child_process_snapshot_controller.h"
 #include "components/heap_profiling/in_process/heap_profiler_parameters.h"
+#include "components/heap_profiling/in_process/mojom/snapshot_controller.mojom.h"
+#include "components/heap_profiling/in_process/mojom/test_connector.mojom.h"
 #include "components/heap_profiling/in_process/switches.h"
 #include "components/metrics/call_stacks/call_stack_profile_builder.h"
+#include "components/metrics/public/mojom/call_stack_profile_collector.mojom.h"
 #include "components/sampling_profiler/process_type.h"
 #include "components/version_info/channel.h"
 #include "mojo/core/embedder/scoped_ipc_support.h"
@@ -67,6 +71,9 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/multiprocess_func_list.h"
+#include "third_party/metrics_proto/call_stack_profile.pb.h"
+#include "third_party/metrics_proto/execution_context.pb.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 // Test printers. These need to be in the same namespace as the types to print
 // so GTest can find them.

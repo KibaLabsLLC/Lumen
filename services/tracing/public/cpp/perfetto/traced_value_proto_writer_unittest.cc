@@ -13,6 +13,10 @@
 #include "base/trace_event/perfetto_proto_appender.h"
 #include "base/trace_event/traced_value.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/include/perfetto/protozero/scattered_heap_buffer.h"
+#include "third_party/perfetto/include/perfetto/protozero/scattered_stream_writer.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/debug_annotation.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream.h"
 
 using TracedValue = base::trace_event::TracedValue;

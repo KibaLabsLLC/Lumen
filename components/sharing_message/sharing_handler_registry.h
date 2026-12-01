@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SHARING_MESSAGE_SHARING_HANDLER_REGISTRY_H_
 #define COMPONENTS_SHARING_MESSAGE_SHARING_HANDLER_REGISTRY_H_
 
+#include "components/sharing_message/proto/sharing_message.pb.h"
 
 class SharingMessageHandler;
 

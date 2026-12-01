@@ -8,6 +8,7 @@
 #include "media/base/video_spatial_format.h"
 #include "media/formats/mp4/box_definitions.h"
 #include "media/formats/webm/webm_constants.h"
+#include "media/media_buildflags.h"
 
 namespace media {
 

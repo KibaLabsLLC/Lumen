@@ -26,12 +26,17 @@
 #include "base/time/time.h"
 #include "chromeos/dbus/missive/fake_missive_client.h"
 #include "chromeos/dbus/missive/history_tracker.h"
+#include "components/reporting/proto/synced/interface.pb.h"
+#include "components/reporting/proto/synced/record.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/disconnectable_client.h"
 #include "components/reporting/util/status.h"
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
 #include "google_apis/google_api_keys.h"
+#include "third_party/cros_system_api/dbus/missive/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 using ::reporting::Priority;
 using ::reporting::Record;

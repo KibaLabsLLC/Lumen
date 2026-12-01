@@ -7,6 +7,8 @@
 #include "base/metrics/metrics_hashes.h"
 #include "base/trace_event/trace_event.h"
 #include "base/tracing/trace_time.h"
+#include "third_party/perfetto/protos/perfetto/common/data_source_descriptor.gen.h"
+#include "third_party/perfetto/protos/perfetto/trace/chrome/chrome_trigger.pbzero.h"
 
 namespace tracing {
 

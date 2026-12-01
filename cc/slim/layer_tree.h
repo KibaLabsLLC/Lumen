@@ -16,6 +16,7 @@
 #include "base/time/time.h"
 #include "components/viz/common/frame_timing_details.h"
 #include "components/viz/common/surfaces/local_surface_id.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/overlay_transform.h"
 #include "ui/gfx/presentation_feedback.h"

@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "extensions/common/mojom/stack_frame.mojom-shared.h"
 #include "extensions/common/stack_frame.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

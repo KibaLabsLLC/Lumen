@@ -12,6 +12,8 @@
 #include "base/functional/callback.h"
 #include "base/unguessable_token.h"
 #include "chromeos/ash/services/secure_channel/file_transfer_update_callback.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom-shared.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/secure_channel.mojom.h"
 #include "chromeos/ash/services/secure_channel/register_payload_file_request.h"
 #include "chromeos/ash/services/secure_channel/single_client_proxy.h"
 

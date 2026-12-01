@@ -14,6 +14,7 @@
 #include "extensions/browser/activity.h"
 #include "extensions/browser/extension_api_frame_id_map.h"
 #include "extensions/common/api/messaging/port_id.h"
+#include "extensions/common/mojom/message_port.mojom.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"
 #include "url/origin.h"
 

@@ -27,6 +27,8 @@
 #include "components/sharing_message/sharing_sync_preference.h"
 #include "components/sharing_message/sharing_target_device_info.h"
 #include "components/sharing_message/sharing_utils.h"
+#include "components/strings/grit/components_strings.h"
+#include "components/sync/protocol/unencrypted_sharing_message.pb.h"
 #include "components/sync/service/sync_service.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"

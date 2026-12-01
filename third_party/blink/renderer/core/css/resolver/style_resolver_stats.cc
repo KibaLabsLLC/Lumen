@@ -32,6 +32,7 @@
 
 #include <memory>
 
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

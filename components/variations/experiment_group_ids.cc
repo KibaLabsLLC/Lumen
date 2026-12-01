@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "components/variations/proto/study.pb.h"
 
 namespace variations {
 

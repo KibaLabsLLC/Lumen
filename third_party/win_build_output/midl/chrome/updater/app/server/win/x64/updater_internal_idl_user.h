@@ -30,6 +30,7 @@
 #endif /* __RPCNDR_H_VERSION__ */
 
 #ifndef COM_NO_WINDOWS_H
+#include "windows.h"
 #endif /*COM_NO_WINDOWS_H*/
 
 #ifndef __updater_internal_idl_user_h__

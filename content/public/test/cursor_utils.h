@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_TEST_CURSOR_UTILS_H_
 
 #include "content/public/browser/web_contents.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 
 namespace content {
 class CursorUtils {

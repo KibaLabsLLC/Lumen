@@ -6,6 +6,7 @@
 #include "base/test/gtest_util.h"
 #include "mojo/public/cpp/base/file_path_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "mojo/public/mojom/base/file_path.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #define FPL(literal) FILE_PATH_LITERAL(literal)

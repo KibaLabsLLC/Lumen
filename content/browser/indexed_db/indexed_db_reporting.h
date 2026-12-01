@@ -16,6 +16,7 @@
 #include "base/time/time.h"
 #include "content/browser/indexed_db/status.h"
 #include "net/base/net_errors.h"
+#include "third_party/leveldatabase/src/include/leveldb/status.h"
 
 namespace storage {
 struct BucketLocator;

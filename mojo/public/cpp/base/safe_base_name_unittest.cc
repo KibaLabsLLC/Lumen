@@ -4,6 +4,7 @@
 
 #include "mojo/public/cpp/base/safe_base_name_mojom_traits.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
+#include "mojo/public/mojom/base/safe_base_name.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace mojo_base {

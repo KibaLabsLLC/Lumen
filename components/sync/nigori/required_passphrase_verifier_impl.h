@@ -10,6 +10,7 @@
 
 #include "components/sync/engine/required_passphrase_verifier.h"
 #include "components/sync/model/crypto/key_derivation_params.h"
+#include "components/sync/protocol/encryption.pb.h"
 
 namespace syncer {
 

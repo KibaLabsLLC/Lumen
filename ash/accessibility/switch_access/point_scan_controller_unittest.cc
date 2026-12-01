@@ -11,6 +11,7 @@
 #include "base/functional/bind.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/types/fixed_array.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/aura/window.h"
 #include "ui/compositor/compositor_switches.h"
 #include "ui/gfx/image/image.h"

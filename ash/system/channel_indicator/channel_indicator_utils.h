@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "components/version_info/channel.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/gfx/vector_icon_types.h"
 

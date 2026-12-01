@@ -11,6 +11,7 @@
 #include "base/test/task_environment.h"
 #include "components/browser_apis/tab_strip/events/event.h"
 #include "components/browser_apis/tab_strip/observation/tab_strip_api_batched_observer.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/browser_apis/tab_strip/tab_strip_service.h"
 #include "components/browser_apis/tab_strip/tab_strip_service_impl.h"
 #include "components/browser_apis/tab_strip/testing/injector.h"

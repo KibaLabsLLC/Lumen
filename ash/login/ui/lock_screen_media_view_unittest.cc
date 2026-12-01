@@ -10,6 +10,7 @@
 #include "ash/login/ui/login_test_base.h"
 #include "ash/media/media_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/test_media_client.h"
 #include "base/test/power_monitor_test.h"
 #include "services/media_session/public/cpp/test/test_media_controller.h"

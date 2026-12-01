@@ -6,7 +6,9 @@
 #define CHROMEOS_SERVICES_TTS_GOOGLE_TTS_STREAM_H_
 
 #include "base/memory/raw_ptr.h"
+#include "chromeos/services/tts/public/mojom/tts_service.mojom.h"
 #include "chromeos/services/tts/tts_player.h"
+#include "library_loaders/libchrometts.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace chromeos {

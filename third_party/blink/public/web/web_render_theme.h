@@ -33,6 +33,7 @@
 
 #include "base/time/time.h"
 #include "third_party/blink/public/platform/web_common.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace blink {
 

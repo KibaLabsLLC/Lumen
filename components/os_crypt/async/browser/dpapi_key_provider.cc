@@ -15,6 +15,7 @@
 #include "base/notreached.h"
 #include "base/types/expected.h"
 #include "base/win/scoped_localalloc.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/prefs/pref_service.h"
 
 namespace os_crypt_async {

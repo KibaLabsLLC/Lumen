@@ -45,6 +45,7 @@
 #include "sandbox/policy/linux/sandbox_linux.h"
 #include "sandbox/policy/sandbox.h"
 #include "sandbox/policy/switches.h"
+#include "third_party/icu/source/i18n/unicode/timezone.h"
 
 namespace content {
 

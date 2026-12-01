@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "base/memory/raw_ptr.h"
+#include "chromeos/ash/experiences/arc/mojom/on_device_safety.mojom.h"
 #include "components/keyed_service/core/keyed_service.h"
 
 namespace content {

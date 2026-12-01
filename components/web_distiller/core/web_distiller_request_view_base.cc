@@ -9,6 +9,7 @@
 #include <string>
 #include <utility>
 
+#include "components/strings/grit/components_strings.h"
 #include "components/web_distiller/core/distilled_page_prefs.h"
 #include "components/web_distiller/core/experiments.h"
 #include "components/web_distiller/core/task_tracker.h"

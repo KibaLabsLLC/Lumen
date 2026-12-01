@@ -9,7 +9,9 @@
 
 #include "base/memory_coordinator/memory_pressure_source.h"
 #include "content/browser/devtools/protocol/devtools_domain_handler.h"
+#include "content/browser/devtools/protocol/memory.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "third_party/blink/public/mojom/leak_detector/leak_detector.mojom.h"
 
 namespace content {
 

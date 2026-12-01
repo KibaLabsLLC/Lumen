@@ -7,6 +7,7 @@
 #include "components/feature_engagement/public/feature_list.h"
 #include "components/security_interstitials/core/common_string_util.h"
 #include "components/security_interstitials/core/https_only_mode_metrics.h"
+#include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
 

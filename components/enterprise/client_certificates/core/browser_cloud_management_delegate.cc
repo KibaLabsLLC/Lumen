@@ -13,6 +13,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "components/enterprise/browser/controller/browser_dm_token_storage.h"
 #include "components/enterprise/client_certificates/core/dm_server_client.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace enterprise_attestation {
 

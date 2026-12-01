@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/ai/language_model_tool_call.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_language_model_tool_call_init.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
 

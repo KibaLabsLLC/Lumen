@@ -10,6 +10,7 @@
 
 #include "ash/public/cpp/ash_public_export.h"
 #include "base/functional/callback_forward.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 class Rect;

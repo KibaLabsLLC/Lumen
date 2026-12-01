@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "base/types/optional_ref.h"
+#include "services/network/public/mojom/fetch_api.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace net {

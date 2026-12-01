@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/html/persistent_widgets/html_persistent_widget_element.h"
 
 #include "third_party/blink/renderer/core/dom/document.h"
+#include "third_party/blink/renderer/core/html_names.h"
 
 namespace blink {
 

@@ -20,6 +20,7 @@
 #include "remoting/host/keyboard_layout_monitor.h"
 #include "remoting/host/polling_desktop_display_info_monitor.h"
 #include "remoting/protocol/mouse_cursor_monitor.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_types.h"
 
 namespace remoting {
 

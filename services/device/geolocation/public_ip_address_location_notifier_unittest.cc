@@ -11,6 +11,7 @@
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 #include "services/device/device_service_test_base.h"
 #include "services/device/public/cpp/geolocation/geoposition.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_network_connection_tracker.h"
 #include "services/network/test/test_url_loader_factory.h"

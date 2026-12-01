@@ -16,11 +16,14 @@
 #include "base/token.h"
 #include "base/trace_event/trace_event.h"
 #include "base/tracing/trace_time.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h"
 #include "services/tracing/public/cpp/background_tracing/triggers_data_source.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_config.h"
 #include "services/tracing/public/cpp/tracing_features.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"
 
 #if BUILDFLAG(USE_BLINK)
 #include "services/tracing/public/cpp/perfetto/perfetto_traced_process.h"

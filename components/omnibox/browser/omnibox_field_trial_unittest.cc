@@ -18,6 +18,7 @@
 #include "components/search/search.h"
 #include "components/variations/variations_associated_data.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 using metrics::OmniboxEventProto;
 

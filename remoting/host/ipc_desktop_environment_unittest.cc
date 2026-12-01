@@ -50,6 +50,10 @@
 #include "remoting/host/fake_keyboard_layout_monitor.h"
 #include "remoting/host/fake_mouse_cursor_monitor.h"
 #include "remoting/host/host_mock_objects.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
+#include "remoting/proto/audio.pb.h"
+#include "remoting/proto/event.pb.h"
+#include "remoting/proto/url_forwarder_control.pb.h"
 #include "remoting/protocol/capability_names.h"
 #include "remoting/protocol/clipboard_stub.h"
 #include "remoting/protocol/fake_desktop_capturer.h"
@@ -57,6 +61,8 @@
 #include "remoting/protocol/test_event_matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 using base::test::RunCallback;
 using base::test::RunOnceCallback;

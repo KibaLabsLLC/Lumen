@@ -11,10 +11,15 @@
 
 #include "build/build_config.h"
 #include "content/shell/browser/shell_content_browser_client.h"
+#include "content/web_test/common/fake_bluetooth_chooser.mojom-forward.h"
+#include "content/web_test/common/web_test.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
 #include "services/service_manager/public/cpp/binder_registry.h"
+#include "third_party/blink/public/mojom/badging/badging.mojom.h"
+#include "third_party/blink/public/mojom/clipboard/clipboard.mojom.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 
 namespace blink {
 namespace web_pref {

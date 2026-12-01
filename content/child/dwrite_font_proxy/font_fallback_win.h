@@ -14,6 +14,7 @@
 
 #include "content/child/dwrite_font_proxy/dwrite_font_proxy_win.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/dwrite_font_proxy/dwrite_font_proxy.mojom.h"
 
 namespace content {
 

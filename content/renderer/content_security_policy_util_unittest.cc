@@ -5,6 +5,8 @@
 #include "content/renderer/content_security_policy_util.h"
 
 #include "services/network/public/cpp/web_sandbox_flags.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
+#include "services/network/public/mojom/integrity_algorithm.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

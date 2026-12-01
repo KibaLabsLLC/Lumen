@@ -34,6 +34,7 @@
 #include <memory>
 
 #include "third_party/blink/public/platform/web_common.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
 
 class SkData;
 class SkImageGenerator;

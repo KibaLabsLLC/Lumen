@@ -9,6 +9,7 @@
 #include "base/memory/weak_ptr.h"
 #include "net/base/net_errors.h"
 #include "services/network/public/cpp/orb/orb_api.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace net {
 class IOBufferWithSize;

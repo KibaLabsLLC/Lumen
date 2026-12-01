@@ -5,8 +5,10 @@
 #include "ash/system/dark_mode/dark_mode_feature_pod_controller.h"
 
 #include "ash/constants/quick_settings_catalogs.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/system/unified/feature_tile.h"
 #include "ash/system/unified/quick_settings_metrics_util.h"

@@ -15,6 +15,7 @@
 
 #include "base/files/file_path.h"
 #include "components/optimization_guide/core/delivery/model_enums.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 namespace optimization_guide {
 

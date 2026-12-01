@@ -5,6 +5,7 @@
 #include "ash/system/mahi/mahi_animation_utils.h"
 
 #include "ash/system/mahi/mahi_constants.h"
+#include "ash/system/mahi/resources/grit/mahi_resources.h"
 #include "ash/utility/lottie_util.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"

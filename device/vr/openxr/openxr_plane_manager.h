@@ -6,6 +6,8 @@
 #define DEVICE_VR_OPENXR_OPENXR_PLANE_MANAGER_H_
 
 #include "device/vr/public/mojom/plane_id.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

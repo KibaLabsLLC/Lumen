@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/core/geometry/dom_matrix.h"
 
 #include "base/numerics/angle_conversions.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_dom_matrix_init.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_string_unrestricteddoublesequence.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 
 namespace blink {

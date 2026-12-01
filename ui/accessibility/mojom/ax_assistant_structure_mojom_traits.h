@@ -9,6 +9,8 @@
 #include <optional>
 
 #include "ui/accessibility/ax_assistant_structure.h"
+#include "ui/accessibility/mojom/ax_assistant_structure.mojom-shared.h"
+#include "ui/accessibility/mojom/ax_assistant_structure.mojom.h"
 
 namespace mojo {
 

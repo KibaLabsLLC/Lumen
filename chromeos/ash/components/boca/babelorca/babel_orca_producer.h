@@ -17,6 +17,7 @@
 #include "chromeos/ash/components/boca/babelorca/babel_orca_controller.h"
 #include "chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h"
 #include "chromeos/ash/components/boca/babelorca/tachyon_authed_client_impl.h"
+#include "media/mojo/mojom/speech_recognition.mojom.h"
 
 namespace media {
 struct SpeechRecognitionResult;

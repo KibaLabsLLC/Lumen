@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/css/css_color_channel_keywords.h"
 
 #include "base/notreached.h"
+#include "third_party/blink/renderer/core/css_value_keywords.h"
 #include "third_party/blink/renderer/platform/geometry/color_channel_keyword.h"
 
 namespace blink {

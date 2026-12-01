@@ -13,6 +13,12 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "components/private_insights/fcp_http_client.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/federated_compute/src/fcp/client/attestation/attestation_verifier.h"
+#include "third_party/federated_compute/src/fcp/client/example_query_result.pb.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/crypto_test_util.h"
+#include "third_party/federated_compute/src/fcp/protos/confidentialcompute/signed_endorsements.pb.h"
+#include "third_party/federated_compute/src/fcp/protos/federatedcompute/confidential_encryption_config.pb.h"
+#include "third_party/federated_compute/src/fcp/protos/plan.pb.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace private_insights {

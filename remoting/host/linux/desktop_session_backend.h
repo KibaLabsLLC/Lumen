@@ -13,6 +13,7 @@
 #include "base/types/expected.h"
 #include "remoting/base/loggable.h"
 #include "remoting/host/desktop_session.h"
+#include "remoting/host/mojom/desktop_session.mojom-forward.h"
 
 namespace remoting {
 

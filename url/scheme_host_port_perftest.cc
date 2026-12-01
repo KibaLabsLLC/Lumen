@@ -4,6 +4,7 @@
 
 #include "url/scheme_host_port.h"
 
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 // A benchmark for SchemeHostPort::Serialize().
 namespace url {

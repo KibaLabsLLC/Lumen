@@ -21,6 +21,7 @@
 #include "components/autofill/core/common/autofill_payments_features.h"
 #include "components/autofill/core/common/autofill_regexes.h"
 #include "components/autofill/core/common/credit_card_network_identifiers.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace autofill {
 

@@ -7,6 +7,7 @@
 
 #include "base/win/windows_types.h"
 #include "gpu/ipc/common/gpu_ipc_common_export.h"
+#include "gpu/ipc/common/luid.mojom-shared.h"
 
 namespace mojo {
 

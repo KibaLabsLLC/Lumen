@@ -6,6 +6,7 @@
 #define ASH_WEBUI_ECHE_APP_UI_ECHE_STREAM_ORIENTATION_OBSERVER_H_
 
 #include "ash/system/eche/eche_tray.h"
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

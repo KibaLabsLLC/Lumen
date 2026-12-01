@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "components/segmentation_platform/public/proto/prediction_result.pb.h"
 
 namespace segmentation_platform {
 

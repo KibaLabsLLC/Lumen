@@ -4,6 +4,7 @@
 
 #include "content/public/browser/speech_recognition_session_context.h"
 
+#include "ipc/constants.mojom.h"
 
 namespace content {
 

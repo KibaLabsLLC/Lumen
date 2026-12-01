@@ -10,6 +10,9 @@
 #include "base/task/sequenced_task_runner.h"
 #include "services/tracing/perfetto/test_utils.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_traced_process.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/core/commit_data_request.h"
+#include "third_party/perfetto/include/perfetto/ext/tracing/ipc/service_ipc_host.h"
+#include "third_party/perfetto/protos/perfetto/common/commit_data_request.pb.h"
 
 namespace tracing {
 

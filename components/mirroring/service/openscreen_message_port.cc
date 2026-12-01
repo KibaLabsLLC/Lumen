@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "third_party/openscreen/src/cast/common/public/message_port.h"
 
 namespace mirroring {
 

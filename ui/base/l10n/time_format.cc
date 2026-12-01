@@ -13,8 +13,10 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
 #include "ui/base/l10n/formatter.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/strings/grit/ui_strings.h"
 
 namespace ui {
 

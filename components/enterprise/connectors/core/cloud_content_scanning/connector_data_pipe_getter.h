@@ -21,6 +21,7 @@
 #include "components/enterprise/obfuscation/core/download_obfuscator.h"
 #include "components/enterprise/obfuscation/core/utils.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "services/network/public/mojom/data_pipe_getter.mojom.h"
 
 namespace base {
 class FilePath;

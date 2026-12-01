@@ -31,6 +31,7 @@
 
 #include "components/net_log/chrome_net_log.h"
 #include "net/log/file_net_log_observer.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace net_log {
 

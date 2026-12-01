@@ -18,6 +18,7 @@
 #include "base/time/clock.h"
 #include "base/time/time.h"
 #include "net/cert/ct_policy_enforcer.h"
+#include "services/network/public/mojom/ct_log_info.mojom.h"
 
 namespace certificate_transparency {
 

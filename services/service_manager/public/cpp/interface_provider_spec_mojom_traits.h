@@ -6,6 +6,7 @@
 #define SERVICES_SERVICE_MANAGER_PUBLIC_CPP_INTERFACE_PROVIDER_SPEC_MOJOM_TRAITS_H_
 
 #include "services/service_manager/public/cpp/interface_provider_spec.h"
+#include "services/service_manager/public/mojom/interface_provider_spec.mojom-shared.h"
 
 namespace mojo {
 

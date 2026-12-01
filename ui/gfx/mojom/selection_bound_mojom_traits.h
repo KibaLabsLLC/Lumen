@@ -7,6 +7,7 @@
 
 #include "base/notreached.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
+#include "ui/gfx/mojom/selection_bound.mojom-shared.h"
 #include "ui/gfx/selection_bound.h"
 
 namespace mojo {

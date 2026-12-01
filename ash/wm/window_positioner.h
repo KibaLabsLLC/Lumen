@@ -6,6 +6,7 @@
 #define ASH_WM_WINDOW_POSITIONER_H_
 
 #include "ash/ash_export.h"
+#include "ui/base/mojom/window_show_state.mojom-forward.h"
 
 namespace aura {
 class Window;

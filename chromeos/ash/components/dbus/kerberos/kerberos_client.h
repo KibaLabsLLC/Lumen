@@ -8,6 +8,7 @@
 #include "base/callback_list.h"
 #include "base/component_export.h"
 #include "base/functional/callback.h"
+#include "chromeos/ash/components/dbus/kerberos/kerberos_service.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace dbus {

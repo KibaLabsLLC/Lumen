@@ -15,6 +15,7 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_status_code.h"
+#include "services/network/public/mojom/url_loader.mojom-forward.h"
 
 namespace content {
 class BrowserContext;

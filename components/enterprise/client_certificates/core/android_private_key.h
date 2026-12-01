@@ -12,6 +12,7 @@
 #include "components/enterprise/client_certificates/android/browser_binding/browser_key.h"
 #include "components/enterprise/client_certificates/android/browser_binding/browser_key_android.h"
 #include "components/enterprise/client_certificates/core/private_key.h"
+#include "components/enterprise/client_certificates/proto/client_certificates_database.pb.h"
 
 namespace client_certificates {
 

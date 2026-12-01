@@ -14,6 +14,7 @@
 #include "cc/paint/paint_record.h"
 #include "cc/test/paint_op_matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 
 namespace blink_testing {
 

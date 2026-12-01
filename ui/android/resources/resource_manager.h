@@ -8,6 +8,7 @@
 #include "base/android/jni_android.h"
 #include "base/memory/weak_ptr.h"
 #include "cc/resources/scoped_ui_resource.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/android/resources/resource.h"
 #include "ui/android/ui_android_export.h"
 

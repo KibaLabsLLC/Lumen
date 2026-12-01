@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/webaudio/audio_sink_info.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_audio_sink_type.h"
 
 namespace blink {
 

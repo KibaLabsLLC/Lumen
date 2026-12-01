@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "base/strings/string_util.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 namespace segmentation_platform {
 

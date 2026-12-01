@@ -15,6 +15,7 @@
 #include "dbus/bus.h"
 #include "dbus/message.h"
 #include "dbus/object_proxy.h"
+#include "third_party/cros_system_api/dbus/dissidia/dbus-constants.h"
 
 namespace chromeos {
 

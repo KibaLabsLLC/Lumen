@@ -15,6 +15,7 @@
 #include "net/device_bound_sessions/session_key.h"
 #include "net/device_bound_sessions/session_params.h"
 #include "net/device_bound_sessions/url_rule_display.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom-shared.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 namespace base {

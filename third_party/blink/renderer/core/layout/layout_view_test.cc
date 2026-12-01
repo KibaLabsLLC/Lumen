@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/layout/layout_view.h"
 
 #include "build/build_config.h"
+#include "third_party/blink/public/mojom/webpreferences/web_preferences.mojom-blink.h"
 #include "third_party/blink/renderer/core/dom/text.h"
 #include "third_party/blink/renderer/core/editing/position_with_affinity.h"
 #include "third_party/blink/renderer/core/editing/text_affinity.h"

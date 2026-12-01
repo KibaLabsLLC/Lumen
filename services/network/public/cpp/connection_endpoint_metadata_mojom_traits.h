@@ -10,6 +10,7 @@
 
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "net/base/connection_endpoint_metadata.h"
+#include "services/network/public/mojom/connection_endpoint_metadata.mojom-shared.h"
 
 namespace mojo {
 template <>

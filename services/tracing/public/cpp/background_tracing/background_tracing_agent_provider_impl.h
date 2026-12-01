@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/unique_receiver_set.h"
+#include "services/tracing/public/mojom/background_tracing_agent.mojom.h"
 
 namespace tracing {
 

@@ -6,6 +6,7 @@
 #define ASH_RGB_KEYBOARD_RGB_KEYBOARD_UTIL_H_
 
 #include "ash/ash_export.h"
+#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
 
 namespace ash {
 

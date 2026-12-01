@@ -11,6 +11,7 @@
 #include "base/test/bind.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skills_metrics.h"
 #include "components/skills/public/skills_types.h"
 #include "net/http/http_status_code.h"

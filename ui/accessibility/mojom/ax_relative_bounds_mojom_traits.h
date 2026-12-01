@@ -6,7 +6,9 @@
 #define UI_ACCESSIBILITY_MOJOM_AX_RELATIVE_BOUNDS_MOJOM_TRAITS_H_
 
 #include "ui/accessibility/ax_relative_bounds.h"
+#include "ui/accessibility/mojom/ax_relative_bounds.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
+#include "ui/gfx/mojom/transform.mojom.h"
 #include "ui/gfx/mojom/transform_mojom_traits.h"
 
 namespace mojo {

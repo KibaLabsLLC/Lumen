@@ -15,6 +15,12 @@
 #include "base/logging.h"
 #include "base/strings/string_view_util.h"
 #include "services/tracing/perfetto/privacy_filtered_fields-inl.h"
+#include "third_party/perfetto/include/perfetto/protozero/proto_utils.h"
+#include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace tracing {
 namespace {

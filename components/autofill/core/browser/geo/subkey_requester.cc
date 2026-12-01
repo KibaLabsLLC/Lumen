@@ -19,6 +19,8 @@
 #include "base/time/time.h"
 #include "build/buildflag.h"
 #include "third_party/libaddressinput/chromium/chrome_address_validator.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/source.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/storage.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"

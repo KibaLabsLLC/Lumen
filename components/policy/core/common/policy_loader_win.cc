@@ -50,6 +50,7 @@
 #include "components/policy/core/common/registry_dict.h"
 #include "components/policy/core/common/schema.h"
 #include "components/policy/core/common/scoped_critical_policy_section.h"
+#include "components/policy/policy_constants.h"
 
 namespace policy {
 

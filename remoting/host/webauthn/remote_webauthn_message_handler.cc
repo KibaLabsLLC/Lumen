@@ -12,7 +12,9 @@
 #include "base/functional/callback_helpers.h"
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "remoting/host/mojom/webauthn_proxy.mojom.h"
 #include "remoting/host/webauthn/remote_webauthn_state_change_notifier.h"
+#include "remoting/proto/remote_webauthn.pb.h"
 #include "remoting/protocol/message_serialization.h"
 
 namespace remoting {

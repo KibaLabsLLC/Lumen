@@ -11,6 +11,7 @@
 #include "third_party/blink/renderer/bindings/core/v8/to_v8_traits.h"
 #include "third_party/blink/renderer/platform/bindings/bigint.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

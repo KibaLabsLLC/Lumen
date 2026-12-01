@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_BROWSER_APIS_TAB_STRIP_TYPES_NODE_ID_MOJOM_TRAITS_H_
 #define COMPONENTS_BROWSER_APIS_TAB_STRIP_TYPES_NODE_ID_MOJOM_TRAITS_H_
 
+#include "components/browser_apis/tab_strip/tab_strip_api_types.mojom.h"
 #include "components/browser_apis/tab_strip/types/node_id.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"

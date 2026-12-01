@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/policy/device_policy/device_policy_builder.h"
 
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/chrome_device_policy.pb.h"
 
 namespace em = enterprise_management;
 

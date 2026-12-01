@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/containers/flat_map.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skill.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 

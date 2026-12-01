@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_typedefs.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace blink {
 

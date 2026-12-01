@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/layout/pagination_utils.h"
 
+#include "printing/mojom/print.mojom-blink.h"
 #include "third_party/blink/public/web/web_print_page_description.h"
 #include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/blink/renderer/core/css/resolver/style_resolver.h"

@@ -8,6 +8,7 @@
 #include "base/files/file.h"
 #include "components/download/public/common/download_export.h"
 #include "components/download/public/common/download_interrupt_reasons.h"
+#include "components/download/public/common/download_stream.mojom.h"
 #include "net/base/net_errors.h"
 
 namespace download {

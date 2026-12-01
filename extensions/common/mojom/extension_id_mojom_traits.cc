@@ -6,6 +6,7 @@
 
 #include "components/crx_file/id_util.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/extension_id.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

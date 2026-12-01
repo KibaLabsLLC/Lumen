@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_CONTEXTUAL_SEARCH_CONSENT_KIT_CONSENT_KIT_RESULT_PARSER_H_
 #define COMPONENTS_CONTEXTUAL_SEARCH_CONSENT_KIT_CONSENT_KIT_RESULT_PARSER_H_
 
+#include "components/contextual_search/consent_kit/proto/iframe_interface.pb.h"
 
 namespace drive {
 

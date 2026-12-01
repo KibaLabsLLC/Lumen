@@ -8,6 +8,7 @@
 #include <string>
 
 #include "content/public/browser/media_session_client.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace content {
 

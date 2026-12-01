@@ -5,6 +5,7 @@
 #include "ui/views/bubble/bubble_dialog_utils.h"
 
 #include "ui/base/models/dialog_model.h"
+#include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/views/bubble/bubble_dialog_delegate_view.h"
 #include "ui/views/controls/button/button.h"
 #include "ui/views/view_class_properties.h"

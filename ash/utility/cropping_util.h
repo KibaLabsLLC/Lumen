@@ -6,6 +6,7 @@
 #define ASH_UTILITY_CROPPING_UTIL_H_
 
 #include "ash/ash_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace gfx {
 class Size;

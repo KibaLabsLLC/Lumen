@@ -16,6 +16,7 @@
 #include "media/base/audio_decoder.h"
 #include "media/base/cdm_context.h"
 #include "media/base/status.h"
+#include "media/mojo/mojom/audio_decoder.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"

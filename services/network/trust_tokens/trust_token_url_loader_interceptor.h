@@ -13,6 +13,7 @@
 #include "base/types/expected.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_request_headers.h"
+#include "services/network/public/mojom/trust_tokens.mojom-forward.h"
 #include "services/network/trust_tokens/trust_token_request_helper_factory.h"
 
 class GURL;

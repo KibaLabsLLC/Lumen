@@ -10,6 +10,8 @@
 #include "build/build_config.h"
 #include "cc/paint/paint_op.h"
 #include "cc/paint/paint_op_buffer_iterator.h"
+#include "third_party/skia/include/core/SkTypes.h"
+#include "third_party/skia/include/utils/SkNoDrawCanvas.h"
 
 namespace cc {
 namespace {

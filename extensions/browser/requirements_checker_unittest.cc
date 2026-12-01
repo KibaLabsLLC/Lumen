@@ -17,6 +17,7 @@
 #include "extensions/browser/extensions_test.h"
 #include "extensions/browser/preload_check.h"
 #include "extensions/browser/preload_check_test_util.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest.h"
 #include "testing/gmock/include/gmock/gmock.h"

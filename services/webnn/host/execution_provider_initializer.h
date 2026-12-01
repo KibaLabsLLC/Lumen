@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom.h"
 
 namespace base {
 class CommandLine;

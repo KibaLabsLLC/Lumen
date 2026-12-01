@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "components/grit/notebooks_internals_resources.h"
+#include "components/grit/notebooks_internals_resources_map.h"
 #include "components/notebooks/internals/webui/notebooks_internals_page_handler.h"
 #include "components/notebooks/public/notebooks_constants.h"
 #include "components/notebooks/public/notebooks_eligibility_service.h"

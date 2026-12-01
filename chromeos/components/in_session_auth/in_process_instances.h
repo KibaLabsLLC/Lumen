@@ -6,6 +6,7 @@
 #define CHROMEOS_COMPONENTS_IN_SESSION_AUTH_IN_PROCESS_INSTANCES_H_
 
 #include "chromeos/components/in_session_auth/in_session_auth.h"
+#include "chromeos/components/in_session_auth/mojom/in_session_auth.mojom.h"
 
 namespace chromeos::auth {
 

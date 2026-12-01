@@ -4,6 +4,7 @@
 
 #include "ui/message_center/views/proportional_image_view.h"
 
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/skia_conversions.h"

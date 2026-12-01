@@ -19,6 +19,8 @@
 #include "third_party/blink/renderer/platform/mediastream/aec_dump_agent_impl.h"
 #include "third_party/blink/renderer/platform/mediastream/media_stream_audio_processor_options.h"
 #include "third_party/blink/renderer/platform/webrtc/webrtc_source.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
+#include "third_party/webrtc/modules/audio_processing/include/audio_processing.h"
 
 namespace media {
 class AudioBus;

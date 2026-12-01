@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/common/page/drag_operation.h"
 
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
 
 namespace blink {
 

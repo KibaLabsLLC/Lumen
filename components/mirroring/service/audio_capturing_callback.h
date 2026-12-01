@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "components/mirroring/mojom/session_observer.mojom.h"
 #include "components/mirroring/service/mirroring_logger.h"
 #include "media/base/audio_capturer_source.h"
 #include "mojo/public/cpp/bindings/remote.h"

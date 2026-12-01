@@ -4,6 +4,7 @@
 
 #include "components/optimization_guide/core/model_execution/configs/substitution_builder.h"
 
+#include "components/optimization_guide/proto/substitution.pb.h"
 
 namespace optimization_guide {
 

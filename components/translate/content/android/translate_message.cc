@@ -22,6 +22,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "components/language_detection/core/constants.h"
 #include "components/messages/android/message_enums.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/translate/core/browser/language_state.h"
 #include "components/translate/core/browser/translate_download_manager.h"
 #include "components/translate/core/browser/translate_metrics_logger.h"

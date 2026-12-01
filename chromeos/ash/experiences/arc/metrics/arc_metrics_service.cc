@@ -34,6 +34,7 @@
 #include "chromeos/ash/experiences/arc/metrics/psi_memory_parser.h"
 #include "chromeos/ash/experiences/arc/metrics/stability_metrics_manager.h"
 #include "chromeos/ash/experiences/arc/session/arc_bridge_service.h"
+#include "chromeos/dbus/power_manager/idle.pb.h"
 #include "components/exo/wm_helper.h"
 #include "components/prefs/pref_service.h"
 #include "components/user_prefs/user_prefs.h"

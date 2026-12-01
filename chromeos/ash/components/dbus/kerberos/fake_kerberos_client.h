@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "chromeos/ash/components/dbus/kerberos/kerberos_client.h"
+#include "chromeos/ash/components/dbus/kerberos/kerberos_service.pb.h"
 #include "dbus/object_proxy.h"
 
 namespace ash {

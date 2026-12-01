@@ -18,6 +18,7 @@
 #include "base/location.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/trace_event/typed_macros.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "base/win/win_util.h"
 #include "base/win/windowsx_shim.h"
 #include "base/win/wrapped_window_proc.h"

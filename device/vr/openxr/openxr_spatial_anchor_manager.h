@@ -14,6 +14,7 @@
 #include "device/vr/public/mojom/pose.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

@@ -18,6 +18,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
 #include "components/url_formatter/url_formatter.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "url/third_party/mozilla/url_parse.h"
 
 namespace url_formatter {

@@ -16,6 +16,8 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
+#include "third_party/re2/src/re2/re2.h"
+#include "third_party/skia/include/utils/SkParse.h"
 #include "ui/gfx/color_utils.h"
 
 namespace content {

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "cc/base/rtree.h"
+#include "components/paint_preview/common/proto/paint_preview.pb.h"
 #include "ui/gfx/geometry/rect.h"
 #include "url/gurl.h"
 

@@ -11,6 +11,7 @@
 #include "base/logging.h"
 #include "base/scoped_native_library.h"
 #include "base/types/expected.h"
+#include "chromeos/ash/services/orca/public/mojom/orca_service.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 struct OrcaLogger;

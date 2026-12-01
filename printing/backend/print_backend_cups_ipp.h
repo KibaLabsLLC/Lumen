@@ -10,6 +10,7 @@
 
 #include "printing/backend/cups_connection.h"
 #include "printing/backend/print_backend.h"
+#include "printing/mojom/print.mojom.h"
 
 namespace printing {
 

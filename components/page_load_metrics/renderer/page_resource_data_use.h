@@ -6,6 +6,9 @@
 #define COMPONENTS_PAGE_LOAD_METRICS_RENDERER_PAGE_RESOURCE_DATA_USE_H_
 
 #include "base/byte_size.h"
+#include "components/page_load_metrics/common/page_load_metrics.mojom.h"
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
+#include "third_party/blink/public/mojom/loader/resource_load_info.mojom-shared.h"
 
 class GURL;
 

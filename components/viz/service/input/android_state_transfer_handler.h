@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/metrics/histogram_functions.h"
 #include "components/input/android/android_input_callback.h"
+#include "components/input/render_input_router.mojom.h"
 #include "components/viz/common/surfaces/frame_sink_id.h"
 #include "components/viz/service/input/render_input_router_support_android.h"
 #include "components/viz/service/input/viz_touch_state_handler.h"

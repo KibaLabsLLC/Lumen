@@ -10,6 +10,9 @@
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "third_party/blink/public/common/renderer_preferences/renderer_preferences.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/frame/reporting_observer.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_provider.mojom-forward.h"
+#include "third_party/blink/public/mojom/worker/shared_worker_factory.mojom.h"
 
 namespace blink {
 class PendingURLLoaderFactoryBundle;

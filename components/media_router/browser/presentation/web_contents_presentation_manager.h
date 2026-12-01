@@ -10,6 +10,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "base/observer_list_types.h"
+#include "components/media_router/common/mojom/media_router.mojom.h"
 
 namespace content {
 struct PresentationRequest;

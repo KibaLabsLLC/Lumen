@@ -11,6 +11,9 @@
 #include "base/containers/heap_array.h"
 #include "base/time/time.h"
 #include "media/base/video_frame.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 namespace recording {
 

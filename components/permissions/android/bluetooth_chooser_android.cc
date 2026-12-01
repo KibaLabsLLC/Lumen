@@ -15,6 +15,7 @@
 #include "content/public/browser/render_frame_host.h"
 #include "device/base/public/cpp/string_util.h"
 #include "ui/android/window_android.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

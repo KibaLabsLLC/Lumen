@@ -12,6 +12,7 @@
 #include "components/system_media_controls/mock_system_media_controls.h"
 #include "content/public/test/browser_task_environment.h"
 #include "content/public/test/test_media_session_client.h"
+#include "services/media_session/public/mojom/media_session.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

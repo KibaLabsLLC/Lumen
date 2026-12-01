@@ -10,6 +10,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/base/video_encoder_metrics_provider.h"
 #include "media/base/video_frame.h"
+#include "media/media_buildflags.h"
 #include "media/video/alpha_video_encoder_wrapper.h"
 #include "third_party/blink/renderer/platform/instrumentation/tracing/trace_event.h"
 

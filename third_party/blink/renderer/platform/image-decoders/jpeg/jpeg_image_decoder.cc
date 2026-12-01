@@ -53,6 +53,8 @@
 #include "third_party/blink/renderer/platform/graphics/bitmap_image_metrics.h"
 #include "third_party/blink/renderer/platform/image-decoders/image_decoder.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
+#include "third_party/skia/include/private/SkJpegMetadataDecoder.h"
 
 extern "C" {
 #include <setjmp.h>

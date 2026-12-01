@@ -5,6 +5,7 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_PHONEHUB_RECENT_APP_CLICK_OBSERVER_H_
 #define CHROMEOS_ASH_COMPONENTS_PHONEHUB_RECENT_APP_CLICK_OBSERVER_H_
 
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "base/observer_list_types.h"
 #include "chromeos/ash/components/phonehub/notification.h"
 

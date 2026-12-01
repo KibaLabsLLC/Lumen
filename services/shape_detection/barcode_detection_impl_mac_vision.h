@@ -13,6 +13,8 @@
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "services/shape_detection/barcode_detection_impl_mac_vision_api.h"
 #include "services/shape_detection/detection_utils_mac.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
 
 class SkBitmap;
 class VisionAPIInterface;

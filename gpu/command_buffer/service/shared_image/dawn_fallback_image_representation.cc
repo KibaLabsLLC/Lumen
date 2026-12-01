@@ -14,6 +14,7 @@
 #include "gpu/command_buffer/service/shared_image/dawn_copy_strategy.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
 #include "gpu/config/gpu_finch_features.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace gpu {

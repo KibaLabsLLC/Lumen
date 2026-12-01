@@ -11,6 +11,8 @@
 #include "ash/webui/common/chrome_os_webui_config.h"
 #include "ash/webui/demo_mode_app_ui/demo_mode_untrusted_page_handler.h"
 #include "ash/webui/demo_mode_app_ui/url_constants.h"
+#include "ash/webui/grit/ash_demo_mode_app_resources.h"
+#include "ash/webui/grit/ash_demo_mode_app_resources_map.h"
 #include "base/containers/fixed_flat_set.h"
 #include "base/files/file_util.h"
 #include "base/memory/ref_counted_memory.h"
@@ -21,6 +23,7 @@
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "ui/views/widget/widget.h"
 
 namespace ash {

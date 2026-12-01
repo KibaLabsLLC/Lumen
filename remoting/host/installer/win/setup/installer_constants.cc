@@ -7,6 +7,7 @@
 #include "base/base_paths_win.h"
 #include "base/logging.h"
 #include "base/path_service.h"
+#include "build/branding_buildflags.h"
 
 namespace remoting::installer {
 

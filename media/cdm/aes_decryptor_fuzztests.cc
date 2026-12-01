@@ -18,6 +18,7 @@
 #include "media/base/subsample_entry.h"
 #include "media/cdm/aes_decryptor.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace {
 

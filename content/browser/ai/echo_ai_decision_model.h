@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "third_party/blink/public/mojom/ai/ai_decision_model.mojom.h"
 
 namespace content {
 

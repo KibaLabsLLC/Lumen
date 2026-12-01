@@ -8,6 +8,7 @@
 #include "base/bit_cast.h"
 #include "base/threading/platform_thread.h"
 #include "components/viz/common/performance_hint_utils.h"
+#include "services/viz/public/mojom/compositing/thread.mojom-shared.h"
 
 namespace mojo {
 

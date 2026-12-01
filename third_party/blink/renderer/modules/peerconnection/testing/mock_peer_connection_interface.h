@@ -7,6 +7,8 @@
 
 #include <type_traits>
 
+#include "third_party/webrtc/api/test/mock_peerconnectioninterface.h"
+#include "third_party/webrtc/rtc_base/ref_counted_object.h"
 
 namespace blink {
 

@@ -14,6 +14,7 @@
 #include "base/memory/safe_ref.h"
 #include "base/no_destructor.h"
 #include "base/strings/strcat.h"
+#include "base/strings/string_split.h"
 #include "base/strings/stringprintf.h"
 #include "content/browser/browser_context_impl.h"
 #include "content/browser/isolated_origin_util.h"

@@ -40,6 +40,8 @@
 #include "components/url_formatter/url_fixer.h"
 #include "net/base/url_util.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/omnibox_proto/chrome_aim_entry_point.pb.h"
+#include "third_party/omnibox_proto/model_mode.pb.h"
 #include "url/android/gurl_android.h"
 #include "url/gurl.h"
 

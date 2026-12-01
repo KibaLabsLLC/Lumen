@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "build/build_config.h"
+#include "ui/base/ozone_buildflags.h"
 #include "ui/gfx/buffer_types.h"
 
 namespace gfx {

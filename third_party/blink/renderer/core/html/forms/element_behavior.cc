@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/html/forms/element_behavior.h"
 
 #include "third_party/blink/renderer/core/html/custom/element_internals.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink {
 

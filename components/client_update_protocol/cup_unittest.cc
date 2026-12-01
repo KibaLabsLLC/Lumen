@@ -21,6 +21,7 @@
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace client_update_protocol {
 

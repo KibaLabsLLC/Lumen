@@ -9,6 +9,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/ptr_util.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "services/video_capture/public/mojom/constants.mojom.h"
 
 namespace video_capture {
 

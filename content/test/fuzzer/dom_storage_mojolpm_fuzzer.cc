@@ -13,16 +13,19 @@
 #include "base/notreached.h"
 #include "base/strings/stringprintf.h"
 #include "base/task/bind_post_task.h"
+#include "components/services/storage/public/mojom/session_storage_control.mojom.h"  // nogncheck
 #include "content/browser/dom_storage/dom_storage_context_wrapper.h"  // nogncheck
 #include "content/browser/dom_storage/session_storage_namespace_handle_impl.h"  // nogncheck
 #include "content/browser/security/cpsp/child_process_security_policy_impl.h"  // nogncheck
 #include "content/browser/storage_partition_impl.h"  // nogncheck
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/test/test_browser_context.h"
+#include "content/test/fuzzer/dom_storage_mojolpm_fuzzer.pb.h"
 #include "content/test/fuzzer/mojolpm_fuzzer_support.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/blink/public/common/dom_storage/session_storage_namespace_id.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 #include "url/origin.h"
 
 using url::Origin;

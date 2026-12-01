@@ -13,6 +13,9 @@
 
 #include "base/containers/flat_map.h"
 #include "base/containers/span.h"
+#include "third_party/material_color_utilities/src/cpp/cam/hct.h"
+#include "third_party/material_color_utilities/src/cpp/palettes/core.h"
+#include "third_party/material_color_utilities/src/cpp/palettes/tones.h"
 #include "ui/color/color_provider_manager.h"
 #include "ui/color/dynamic_color/palette.h"
 #include "ui/gfx/color_palette.h"

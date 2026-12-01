@@ -7,8 +7,10 @@
 #include <memory>
 
 #include "base/check.h"
+#include "net/cookies/canonical_cookie.pb.h"
 #include "net/cookies/canonical_cookie_proto_converter.h"
 #include "testing/libfuzzer/proto/lpm_interface.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 namespace net {
 

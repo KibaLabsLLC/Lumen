@@ -7,6 +7,7 @@
 
 #include "components/viz/common/surfaces/local_surface_id.h"
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
+#include "services/viz/public/mojom/compositing/local_surface_id.mojom-shared.h"
 
 namespace mojo {
 

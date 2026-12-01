@@ -18,6 +18,8 @@
 #include "components/cast_receiver/browser/public/message_port_service.h"
 #include "components/cast_receiver/browser/public/streaming_config_manager.h"
 #include "components/cast_receiver/browser/streaming_receiver_channel.h"
+#include "components/cast_receiver/proto/display_info.pb.h"
+#include "components/cast_receiver/proto/exo_bootstrap.pb.h"
 #include "components/cast_streaming/common/message_serialization.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/test_renderer_host.h"

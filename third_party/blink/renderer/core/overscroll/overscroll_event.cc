@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/overscroll/overscroll_event.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_overscroll_event_init.h"
 #include "third_party/blink/renderer/core/dom/element.h"
 
 namespace blink {

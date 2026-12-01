@@ -18,6 +18,7 @@
 #include "extensions/browser/pending_extension_info.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/manifest.h"
+#include "third_party/blink/public/mojom/manifest/manifest.mojom-shared.h"
 
 class GURL;
 

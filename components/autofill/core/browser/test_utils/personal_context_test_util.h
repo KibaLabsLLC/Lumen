@@ -6,6 +6,7 @@
 #define COMPONENTS_AUTOFILL_CORE_BROWSER_TEST_UTILS_PERSONAL_CONTEXT_TEST_UTIL_H_
 
 #include "components/autofill/core/browser/test_utils/entity_data_test_util.h"
+#include "components/personal_context/proto/features/common_data.pb.h"
 
 namespace autofill::test {
 

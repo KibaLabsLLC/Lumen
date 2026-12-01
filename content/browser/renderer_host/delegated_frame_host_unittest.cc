@@ -22,6 +22,8 @@
 #include "content/public/test/test_image_transport_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer.h"
 #include "ui/compositor/layer_surface.h"
 #include "ui/compositor/test/test_context_factories.h"

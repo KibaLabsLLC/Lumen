@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/dbus/gnubby/fake_gnubby_client.h"
 
 #include "base/scoped_observation.h"
+#include "chromeos/ash/components/dbus/attestation/attestation.pb.h"
 #include "chromeos/ash/components/dbus/gnubby/gnubby_client.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

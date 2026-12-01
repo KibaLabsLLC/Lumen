@@ -56,6 +56,7 @@
 #include "components/account_id/account_id.h"
 #include "components/feedback/feedback_constants.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/scanner.pb.h"
 #include "components/manta/scanner_provider.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "net/http/http_status_code.h"

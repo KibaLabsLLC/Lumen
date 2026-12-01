@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "compression_utils_portable.h"
+#include "gtest.h"
 
 #if !defined(CMAKE_STANDALONE_UNITTESTS)
 #include "base/files/file_path.h"

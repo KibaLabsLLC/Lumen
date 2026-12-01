@@ -21,6 +21,8 @@
 #include "third_party/blink/renderer/platform/wtf/hash_map.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "v8/include/v8-inspector.h"
+#include "v8/include/v8.h"
 
 namespace probe {
 class AsyncTaskContext;

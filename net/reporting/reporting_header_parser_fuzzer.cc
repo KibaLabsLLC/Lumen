@@ -16,8 +16,10 @@
 #include "base/values.h"
 #include "net/base/network_anonymization_key.h"
 #include "net/reporting/reporting_cache.h"
+#include "net/reporting/reporting_policy.pb.h"
 #include "net/reporting/reporting_test_util.h"
 #include "testing/libfuzzer/proto/json_proto_converter.h"
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

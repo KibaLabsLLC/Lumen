@@ -6,6 +6,7 @@
 #define UI_EVENTS_DEVICES_INPUT_DEVICE_OBSERVER_IOS_H_
 
 #include "base/observer_list.h"
+#include "build/blink_buildflags.h"
 #include "ui/events/devices/input_device_event_observer.h"
 
 #if !BUILDFLAG(USE_BLINK)

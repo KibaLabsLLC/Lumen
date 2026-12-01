@@ -13,6 +13,7 @@
 #include "base/test/task_environment.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/protobuf_http_test_responder.h"
+#include "remoting/proto/remoting/v1/network_traversal_messages.pb.h"
 #include "remoting/protocol/ice_config.h"
 #include "remoting/protocol/ice_config_fetcher.h"
 #include "testing/gmock/include/gmock/gmock.h"

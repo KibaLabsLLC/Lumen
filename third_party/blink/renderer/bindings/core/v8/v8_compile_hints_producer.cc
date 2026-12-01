@@ -7,6 +7,7 @@
 #if BUILDFLAG(PRODUCE_V8_COMPILE_HINTS)
 
 #include "base/rand_util.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_binding_for_core.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_compile_hints_common.h"

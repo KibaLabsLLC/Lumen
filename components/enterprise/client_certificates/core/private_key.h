@@ -15,6 +15,7 @@
 #include "base/values.h"
 #include "build/build_config.h"
 #include "components/enterprise/client_certificates/core/private_key_types.h"
+#include "components/enterprise/client_certificates/proto/client_certificates_database.pb.h"
 #include "crypto/sign.h"
 
 #if BUILDFLAG(IS_IOS)

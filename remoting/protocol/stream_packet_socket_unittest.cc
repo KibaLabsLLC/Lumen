@@ -32,6 +32,7 @@
 #include "remoting/protocol/stream_packet_processor.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/rtc_base/async_packet_socket.h"
 
 using testing::_;
 using testing::Return;

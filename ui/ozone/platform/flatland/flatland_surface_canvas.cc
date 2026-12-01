@@ -16,6 +16,8 @@
 #include "base/memory/writable_shared_memory_region.h"
 #include "base/unguessable_token.h"
 #include "mojo/public/cpp/platform/platform_handle.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/vsync_provider.h"

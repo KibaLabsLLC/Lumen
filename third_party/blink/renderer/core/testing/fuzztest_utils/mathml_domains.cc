@@ -9,7 +9,9 @@
 
 #include "base/containers/heap_array.h"
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/core/mathml_names.h"
 #include "third_party/blink/renderer/core/testing/fuzztest_utils/common_domains.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace blink {
 

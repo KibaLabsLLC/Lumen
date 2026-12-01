@@ -13,6 +13,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/mojom/origin.mojom.h"
+#include "url/mojom/url_test.mojom.h"
 #include "url/url_util.h"
 
 namespace url {

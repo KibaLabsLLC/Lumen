@@ -6,6 +6,7 @@
 #include <iostream>
 
 #include "base/test/gtest_util.h"
+#include "services/network/public/mojom/web_client_hints_types.mojom-shared.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"

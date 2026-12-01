@@ -9,10 +9,13 @@
 #include <string_view>
 
 #include "base/containers/fixed_flat_map.h"
+#include "extensions/grit/extensions_renderer_generated_resources.h"
 #include "gin/converter.h"
 #include "gin/test/v8_test.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/resource/resource_bundle.h"
+#include "v8/include/v8-local-handle.h"
+#include "v8/include/v8-primitive.h"
 
 namespace extensions {
 

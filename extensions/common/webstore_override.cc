@@ -15,6 +15,7 @@
 #include "extensions/common/context_data.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/features/feature.h"
+#include "extensions/common/mojom/context_type.mojom.h"
 #include "extensions/common/switches.h"
 #include "url/gurl.h"
 #include "url/origin.h"

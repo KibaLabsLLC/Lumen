@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "ash/strings/grit/ash_strings.h"
 #include "base/functional/callback.h"
 #include "base/hash/hash.h"
 #include "base/strings/utf_string_conversions.h"

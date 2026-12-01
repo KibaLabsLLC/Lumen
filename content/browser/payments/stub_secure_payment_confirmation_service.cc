@@ -5,6 +5,7 @@
 #include "content/browser/payments/stub_secure_payment_confirmation_service.h"
 
 #include "content/browser/webauth/authenticator_common_impl.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 
 namespace content {
 

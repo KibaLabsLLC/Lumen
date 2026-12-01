@@ -35,6 +35,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/shared_dictionary/shared_dictionary.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/mojom/shared_dictionary_error.mojom.h"
 #include "services/network/shared_dictionary/shared_dictionary_constants.h"
 #include "services/network/shared_dictionary/shared_dictionary_disk_cache.h"
 #include "services/network/shared_dictionary/shared_dictionary_document_request_metadata_result.h"

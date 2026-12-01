@@ -12,6 +12,7 @@
 #include "chromeos/ash/services/secure_channel/fake_client_connection_parameters.h"
 #include "chromeos/ash/services/secure_channel/fake_connection_delegate.h"
 #include "chromeos/ash/services/secure_channel/public/cpp/client/fake_secure_channel_structured_metrics_logger.h"
+#include "chromeos/ash/services/secure_channel/public/mojom/nearby_connector.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ash::secure_channel {

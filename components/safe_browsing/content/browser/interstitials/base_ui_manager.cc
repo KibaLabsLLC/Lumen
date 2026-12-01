@@ -28,6 +28,7 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "content/public/common/url_constants.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 
 using content::BrowserThread;
 using content::NavigationEntry;

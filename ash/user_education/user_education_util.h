@@ -14,6 +14,7 @@
 #include "components/user_education/common/help_bubble/help_bubble_params.h"
 #include "components/user_manager/user_type.h"
 #include "ui/base/interaction/element_tracker.h"
+#include "ui/base/mojom/ui_base_types.mojom-shared.h"
 #include "ui/base/ui_base_types.h"
 
 class AccountId;

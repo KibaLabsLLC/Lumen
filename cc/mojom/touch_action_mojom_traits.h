@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "cc/input/touch_action.h"
+#include "cc/mojom/touch_action.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

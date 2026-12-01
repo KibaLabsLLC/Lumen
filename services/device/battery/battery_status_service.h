@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/callback_list.h"
+#include "services/device/public/mojom/battery_status.mojom.h"
 
 namespace base {
 class SingleThreadTaskRunner;

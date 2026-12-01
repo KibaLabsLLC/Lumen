@@ -8,6 +8,8 @@
 #include <string>
 
 #include "components/omnibox/browser/autocomplete_match_classification.h"
+#include "third_party/omnibox_proto/formatted_string.pb.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 
 struct AutocompleteMatch;
 

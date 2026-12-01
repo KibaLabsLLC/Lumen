@@ -5,6 +5,7 @@
 #include "components/back_forward_cache/back_forward_cache_disable.h"
 
 #include "content/public/browser/back_forward_cache.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace back_forward_cache {
 

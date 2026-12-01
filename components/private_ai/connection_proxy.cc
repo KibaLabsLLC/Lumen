@@ -20,6 +20,9 @@
 #include "components/private_ai/phosphor/token_manager.h"
 #include "net/http/http_request_headers.h"
 #include "net/proxy_resolution/proxy_config.h"
+#include "services/cert_verifier/public/mojom/cert_verifier_service_factory.mojom.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
+#include "services/network/public/mojom/proxy_config.mojom.h"
 #include "url/origin.h"
 
 namespace private_ai {

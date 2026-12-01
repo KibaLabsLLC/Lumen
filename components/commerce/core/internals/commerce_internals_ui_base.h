@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "components/commerce/core/internals/commerce_internals_handler.h"
+#include "components/commerce/core/internals/mojom/commerce_internals.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "ui/base/webui/resource_path.h"

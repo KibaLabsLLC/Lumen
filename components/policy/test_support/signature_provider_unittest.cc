@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/keypair.h"
 #include "crypto/sign.h"
 #include "testing/gtest/include/gtest/gtest.h"

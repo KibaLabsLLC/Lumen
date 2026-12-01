@@ -15,6 +15,7 @@
 #include "media/base/media_switches.h"
 #include "media/capture/video/chromeos/camera_trace_utils.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

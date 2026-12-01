@@ -17,6 +17,10 @@
 #include "components/contextual_search/input_state_model_routing.h"
 #include "components/omnibox/common/input_state.h"
 #include "components/prefs/pref_change_registrar.h"
+#include "third_party/omnibox_proto/input_type.pb.h"
+#include "third_party/omnibox_proto/model_mode.pb.h"
+#include "third_party/omnibox_proto/searchbox_config.pb.h"
+#include "third_party/omnibox_proto/tool_mode.pb.h"
 
 class GURL;
 class PrefService;

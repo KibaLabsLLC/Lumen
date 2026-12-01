@@ -16,6 +16,7 @@
 #include "base/trace_event/memory_dump_provider.h"
 #include "components/value_store/lazy_leveldb.h"
 #include "components/value_store/value_store.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
 
 namespace value_store {
 

@@ -4,6 +4,7 @@
 
 #include "components/media_router/common/providers/cast/channel/cast_auth_util_fuzzer_shared.h"
 
+#include "third_party/openscreen/src/cast/common/channel/proto/cast_channel.pb.h"
 
 namespace cast_channel {
 namespace fuzz {

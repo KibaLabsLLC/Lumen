@@ -5,7 +5,9 @@
 #ifndef EXTENSIONS_COMMON_TRACE_UTIL_H_
 #define EXTENSIONS_COMMON_TRACE_UTIL_H_
 
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 #include "extensions/common/extension_id.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_proto.h"
 
 namespace extensions {
 

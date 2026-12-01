@@ -11,6 +11,7 @@
 #include "components/segmentation_platform/internal/ukm_data_manager_impl.h"
 #include "components/segmentation_platform/public/local_state_helper.h"
 #include "components/ukm/ukm_recorder_impl.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 
 namespace segmentation_platform {
 

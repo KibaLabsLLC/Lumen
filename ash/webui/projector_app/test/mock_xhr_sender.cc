@@ -4,6 +4,7 @@
 
 #include "ash/webui/projector_app/test/mock_xhr_sender.h"
 
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "url/gurl.h"
 
 namespace ash {

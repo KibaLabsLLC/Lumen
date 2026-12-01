@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/service_manager/public/cpp/export.h"
+#include "services/service_manager/public/mojom/interface_provider.mojom.h"
 
 namespace service_manager {
 

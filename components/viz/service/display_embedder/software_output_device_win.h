@@ -16,6 +16,9 @@
 #include "components/viz/service/display_embedder/software_output_device_win_base.h"
 #include "components/viz/service/viz_service_export.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/viz/privileged/mojom/compositing/display_private.mojom.h"
+#include "services/viz/privileged/mojom/compositing/layered_window_updater.mojom.h"
+#include "third_party/skia/include/core/SkCanvas.h"
 #include "ui/gfx/frame_data.h"
 
 namespace viz {

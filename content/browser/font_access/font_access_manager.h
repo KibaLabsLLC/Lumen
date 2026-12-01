@@ -19,6 +19,7 @@
 #include "content/public/browser/permission_result.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
+#include "third_party/blink/public/mojom/font_access/font_access.mojom.h"
 
 namespace content {
 

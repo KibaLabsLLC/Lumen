@@ -13,6 +13,7 @@
 #include "base/no_destructor.h"
 #include "base/synchronization/lock.h"
 #include "base/time/time.h"
+#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
 
 namespace bssl {
 class TrustStore;

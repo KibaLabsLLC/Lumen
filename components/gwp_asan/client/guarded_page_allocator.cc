@@ -10,6 +10,7 @@
 #include <random>
 #include <utility>
 
+#include "base/allocator/buildflags.h"
 #include "base/bits.h"
 #include "base/compiler_specific.h"
 #include "base/logging.h"
@@ -27,6 +28,7 @@
 #include "components/gwp_asan/common/pack_stack_trace.h"
 #include "partition_alloc/buildflags.h"
 #include "partition_alloc/gwp_asan_support.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
 #include "components/crash/core/app/crashpad.h"  // nogncheck

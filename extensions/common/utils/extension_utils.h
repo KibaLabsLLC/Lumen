@@ -6,6 +6,7 @@
 #define EXTENSIONS_COMMON_UTILS_EXTENSION_UTILS_H_
 
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/host_id.mojom.h"
 
 namespace extensions {
 

@@ -15,6 +15,8 @@
 #include "base/process/memory.h"
 #include "build/build_config.h"
 #include "partition_alloc/buildflags.h"
+#include "third_party/skia/include/core/SkTypes.h"
+#include "third_party/skia/include/private/SkMalloc.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 // nogncheck, because the dependency is conditional on

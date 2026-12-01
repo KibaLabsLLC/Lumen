@@ -8,6 +8,7 @@
 #include "base/strings/sys_string_conversions.h"
 #include "components/input/native_web_keyboard_event.h"
 #include "components/input/web_input_event_builders_ios.h"
+#include "components/strings/grit/components_strings.h"
 #include "content/browser/renderer_host/ios_extended_text_input_traits.h"
 #include "ui/accessibility/platform/browser_accessibility_manager.h"
 #include "ui/base/device_form_factor.h"

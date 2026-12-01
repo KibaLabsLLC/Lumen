@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "ash/webui/media_app_ui/media_app_ui_untrusted.mojom.h"
 #include "base/files/file_path.h"
 #include "base/scoped_observation.h"
 #include "base/task/sequenced_task_runner.h"

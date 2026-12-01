@@ -6,7 +6,11 @@
 #define SERVICES_VIDEO_CAPTURE_DEVICE_FACTORY_H_
 
 #include "base/memory/raw_ptr.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "services/video_capture/device.h"
+#include "services/video_capture/public/mojom/devices_changed_observer.mojom.h"
+#include "services/video_capture/public/mojom/producer.mojom.h"
+#include "services/video_capture/public/mojom/virtual_device.mojom.h"
 
 namespace video_capture {
 

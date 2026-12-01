@@ -27,10 +27,12 @@
 #include "mojo/public/cpp/bindings/binder_map.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/page_state/page_state.h"
+#include "third_party/blink/public/mojom/page/page.mojom.h"
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/public/web/web_frame.h"
 #include "third_party/blink/public/web/web_input_element.h"
 #include "ui/events/keycodes/keyboard_codes.h"
+#include "v8/include/v8-forward.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <optional>

@@ -11,6 +11,7 @@
 #include "extensions/common/manifest_handler_helpers.h"
 #include "extensions/common/manifest_handlers/oauth2_manifest_handler.h"
 #include "extensions/common/manifest_test.h"
+#include "extensions/common/mojom/manifest.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using extensions::api::oauth2::OAuth2Info;

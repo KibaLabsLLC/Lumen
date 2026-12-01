@@ -6,6 +6,7 @@
 
 #include <string_view>
 
+#include "third_party/blink/public/mojom/peerconnection/webrtc_ip_handling_policy.mojom.h"
 
 namespace blink {
 

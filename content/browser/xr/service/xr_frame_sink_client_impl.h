@@ -18,6 +18,7 @@
 #include "components/viz/host/host_frame_sink_client.h"
 #include "content/public/browser/global_routing_id.h"
 #include "device/vr/public/cpp/xr_frame_sink_client.h"
+#include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom-forward.h"
 
 namespace base {
 class SingleThreadTaskRunner;

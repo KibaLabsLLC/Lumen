@@ -6,6 +6,7 @@
 
 #include "ash/constants/tray_background_view_catalog.h"
 #include "ash/shell.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/media/media_notification_provider.h"
 #include "ash/system/media/mock_media_notification_provider.h"
 #include "ash/system/status_area_widget.h"

@@ -23,6 +23,7 @@
 #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
 #include "gpu/config/gpu_driver_bug_workarounds.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace gfx {
 class Size;

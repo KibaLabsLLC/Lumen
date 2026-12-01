@@ -15,6 +15,8 @@
 #include "content/public/common/child_process_id.h"
 #include "headless/public/headless_browser.h"
 #include "services/network/network_service.h"
+#include "third_party/blink/public/mojom/badging/badging.mojom.h"
+#include "third_party/blink/public/mojom/persistent_renderer_prefs.mojom.h"
 
 namespace headless {
 

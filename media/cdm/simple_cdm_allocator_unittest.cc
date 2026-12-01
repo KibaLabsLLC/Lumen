@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "media/base/video_frame.h"
+#include "media/cdm/api/content_decryption_module.h"
 #include "media/cdm/cdm_helpers.h"
 #include "media/cdm/simple_cdm_allocator.h"
 #include "testing/gmock/include/gmock/gmock.h"

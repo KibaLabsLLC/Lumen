@@ -4,6 +4,7 @@
 
 #include "content/browser/browser_process_io_thread.h"
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/compiler_specific.h"
 #include "base/debug/alias.h"
 #include "base/functional/bind.h"
@@ -21,6 +22,7 @@
 #include "content/browser/service_host/utility_process_host.h"
 #include "content/public/browser/browser_child_process_host_iterator.h"
 #include "content/public/common/process_type.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"

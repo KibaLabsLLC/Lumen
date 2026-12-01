@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/platform/loader/fetch/policy_container_utils.h"
 
 #include "base/containers/to_vector.h"
+#include "services/network/public/mojom/content_security_policy.mojom-blink.h"
+#include "third_party/blink/public/mojom/frame/policy_container.mojom-blink.h"
 #include "third_party/blink/public/platform/web_content_security_policy_struct.h"
 #include "third_party/blink/public/platform/web_string.h"
 

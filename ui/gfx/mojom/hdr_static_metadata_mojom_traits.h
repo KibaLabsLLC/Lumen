@@ -7,6 +7,7 @@
 
 #include "base/component_export.h"
 #include "ui/gfx/hdr_static_metadata.h"
+#include "ui/gfx/mojom/hdr_static_metadata.mojom-shared.h"
 
 namespace mojo {
 

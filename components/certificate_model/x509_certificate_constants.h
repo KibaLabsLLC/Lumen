@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+#include "third_party/boringssl/src/include/openssl/nid.h"
+#include "third_party/boringssl/src/pki/parse_name.h"
 
 namespace x509_certificate_model {
 

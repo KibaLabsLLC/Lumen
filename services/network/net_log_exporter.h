@@ -14,6 +14,8 @@
 #include "base/values.h"
 #include "net/log/net_log.h"
 #include "services/network/network_service.h"
+#include "services/network/public/mojom/net_log.mojom.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 
 namespace net {
 class FileNetLogObserver;

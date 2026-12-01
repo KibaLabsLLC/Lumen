@@ -26,6 +26,7 @@
 #include "base/thread_annotations.h"
 #include "build/build_config.h"
 #include "components/crash/core/common/crash_key.h"
+#include "components/gwp_asan/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_GWP_ASAN_MALLOC)
 #include "components/gwp_asan/client/sampling_malloc_shims.h"  // nogncheck

@@ -12,6 +12,7 @@
 #include "content/public/browser/permission_controller.h"
 #include "content/public/browser/permission_result.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 
 namespace blink {
 enum class PermissionType;

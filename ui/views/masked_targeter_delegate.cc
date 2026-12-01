@@ -4,6 +4,8 @@
 
 #include "ui/views/masked_targeter_delegate.h"
 
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkRegion.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/views/view.h"
 

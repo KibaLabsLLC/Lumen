@@ -10,6 +10,7 @@
 #include "components/signin/public/base/oauth_consumer_id.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/skills/features.h"
+#include "components/skills/proto/skill.pb.h"
 #include "components/skills/public/skills_metrics.h"
 #include "net/http/http_status_code.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"

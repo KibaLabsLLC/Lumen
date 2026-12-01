@@ -10,6 +10,8 @@
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/shape_detection/barcode_detection_impl_mac_vision_api.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
 
 class VisionAPIInterface;
 

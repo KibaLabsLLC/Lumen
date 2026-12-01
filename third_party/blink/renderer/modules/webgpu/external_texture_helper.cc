@@ -26,6 +26,8 @@
 #include "third_party/blink/renderer/platform/graphics/gpu/webgpu_shared_image_cache.h"
 #include "third_party/blink/renderer/platform/graphics/skia/skia_utils.h"
 #include "third_party/blink/renderer/platform/instrumentation/tracing/trace_event.h"
+#include "third_party/skia/include/effects/SkColorMatrix.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 
 namespace blink {
 namespace {

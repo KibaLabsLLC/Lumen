@@ -16,6 +16,7 @@
 #include "base/component_export.h"
 #include "base/i18n/string_compare.h"
 #include "base/memory/raw_ptr.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace l10n_util {
 

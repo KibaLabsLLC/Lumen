@@ -12,6 +12,7 @@
 #include "mojo/core/embedder/embedder.h"
 #include "mojo/core/embedder/scoped_ipc_support.h"
 #include "third_party/ipcz/src/test/multinode_test.h"
+#include "third_party/ipcz/src/test_buildflags.h"
 
 #if BUILDFLAG(ENABLE_IPCZ_MULTIPROCESS_TESTS)
 #include "third_party/ipcz/src/test/test_child_launcher.h"

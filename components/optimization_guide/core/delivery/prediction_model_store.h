@@ -14,6 +14,7 @@
 #include "components/optimization_guide/core/delivery/model_enums.h"
 #include "components/optimization_guide/core/delivery/model_info.h"
 #include "components/optimization_guide/core/delivery/model_store_metadata_entry.h"
+#include "components/optimization_guide/proto/models.pb.h"
 
 class PrefService;
 

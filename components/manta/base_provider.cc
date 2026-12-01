@@ -6,6 +6,7 @@
 
 #include "base/containers/fixed_flat_map.h"
 #include "base/version_info/channel.h"
+#include "components/manta/proto/manta.pb.h"
 
 using endpoint_fetcher::EndpointFetcher;
 

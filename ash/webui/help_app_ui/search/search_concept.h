@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include "ash/webui/help_app_ui/search/search.mojom.h"
+#include "ash/webui/help_app_ui/search/search_concept.pb.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/scoped_refptr.h"

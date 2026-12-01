@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/process/process_handle.h"
+#include "chromeos/ash/experiences/arc/mojom/process.mojom-forward.h"
 
 namespace arc {
 

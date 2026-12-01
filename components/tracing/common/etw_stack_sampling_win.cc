@@ -11,6 +11,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/container/flat_hash_map.h"
 #include "base/command_line.h"
 #include "base/files/file_path.h"
 #include "base/no_destructor.h"
@@ -18,6 +19,9 @@
 #include "base/profiler/module_cache.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/win/pe_image.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
+#include "third_party/perfetto/protos/perfetto/config/etw/etw_config.gen.h"
 
 namespace tracing {
 namespace {

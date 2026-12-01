@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include "base/component_export.h"
+#include "printing/mojom/print.mojom-forward.h"
 
 namespace printing {
 

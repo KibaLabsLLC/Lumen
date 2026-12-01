@@ -13,6 +13,8 @@ class SkBitmap;
 #include "build/build_config.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/desktop_media_id.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capture_options.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <sys/types.h>

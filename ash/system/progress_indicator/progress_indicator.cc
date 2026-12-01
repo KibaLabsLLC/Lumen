@@ -5,6 +5,7 @@
 #include "ash/system/progress_indicator/progress_indicator.h"
 
 #include "ash/constants/ash_features.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/system/progress_indicator/progress_icon_animation.h"
 #include "ash/system/progress_indicator/progress_ring_animation.h"
 #include "base/memory/raw_ptr.h"
@@ -12,6 +13,10 @@
 #include "base/task/sequenced_task_runner.h"
 #include "cc/base/math_util.h"
 #include "chromeos/constants/chromeos_features.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
+#include "third_party/skia/include/core/SkPathMeasure.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/layer_textured.h"
 #include "ui/compositor/paint_recorder.h"
 #include "ui/gfx/canvas.h"

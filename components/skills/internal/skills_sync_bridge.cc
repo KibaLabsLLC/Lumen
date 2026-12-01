@@ -9,6 +9,7 @@
 
 #include "base/notimplemented.h"
 #include "base/uuid.h"
+#include "components/skills/proto/skill_local_data.pb.h"
 #include "components/skills/public/skill.h"
 #include "components/skills/public/skills_service.h"
 #include "components/sync/base/deletion_origin.h"
@@ -19,6 +20,9 @@
 #include "components/sync/model/model_error.h"
 #include "components/sync/model/mutable_data_batch.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
+#include "components/sync/protocol/skill_specifics.pb.h"
 
 namespace skills {
 

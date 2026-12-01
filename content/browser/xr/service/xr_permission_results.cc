@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "content/public/browser/permission_result.h"
+#include "device/vr/public/mojom/xr_session.mojom-shared.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
 
 namespace {

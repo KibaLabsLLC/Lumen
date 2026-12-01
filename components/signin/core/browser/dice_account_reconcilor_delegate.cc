@@ -18,6 +18,7 @@
 #include "components/signin/public/identity_manager/accounts_mutator.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/signin/public/identity_manager/identity_utils.h"
+#include "components/supervised_user/core/common/buildflags.h"
 
 namespace signin {
 

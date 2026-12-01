@@ -6,6 +6,7 @@
 
 #include "base/strings/stringprintf.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/notifications/notification.mojom.h"
 
 namespace blink {
 

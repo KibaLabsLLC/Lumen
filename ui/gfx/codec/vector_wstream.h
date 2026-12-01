@@ -11,6 +11,7 @@
 
 #include "base/check_op.h"
 #include "base/memory/raw_ptr.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace gfx {
 

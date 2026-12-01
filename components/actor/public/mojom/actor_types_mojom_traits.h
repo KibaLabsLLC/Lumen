@@ -6,6 +6,7 @@
 #define COMPONENTS_ACTOR_PUBLIC_MOJOM_ACTOR_TYPES_MOJOM_TRAITS_H_
 
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom-shared.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

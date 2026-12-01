@@ -17,6 +17,7 @@
 #include "chromeos/ash/services/device_sync/cryptauth_key.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_bundle.h"
 #include "chromeos/ash/services/device_sync/cryptauth_key_creator.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 #include "crypto/kdf.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

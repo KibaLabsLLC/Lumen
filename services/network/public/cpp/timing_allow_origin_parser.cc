@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "net/http/http_util.h"
+#include "services/network/public/mojom/timing_allow_origin.mojom-forward.h"
 
 namespace network {
 

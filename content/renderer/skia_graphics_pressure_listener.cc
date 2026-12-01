@@ -6,6 +6,7 @@
 
 #include "base/memory_coordinator/traits.h"
 #include "base/memory_coordinator/utils.h"
+#include "third_party/skia/include/core/SkGraphics.h"
 
 namespace content {
 

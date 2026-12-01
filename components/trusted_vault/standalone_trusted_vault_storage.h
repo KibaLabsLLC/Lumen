@@ -12,6 +12,8 @@
 
 #include "base/containers/flat_set.h"
 #include "base/functional/function_ref.h"
+#include "components/trusted_vault/proto/local_domains_data.pb.h"
+#include "components/trusted_vault/proto/local_trusted_vault.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 
 namespace trusted_vault {

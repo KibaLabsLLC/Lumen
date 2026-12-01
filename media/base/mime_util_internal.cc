@@ -20,6 +20,7 @@
 #include "media/base/video_codec_string_parsers.h"
 #include "media/base/video_codecs.h"
 #include "media/base/video_color_space.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(IS_ANDROID)
 

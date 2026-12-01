@@ -15,6 +15,8 @@
 #include <variant>
 #include <vector>
 
+#include "RawPtrHelpers.h"
+#include "SeparateRepositoryPaths.h"
 #include "SpanifyManualPathsToIgnore.h"
 #include "angle_project.h"
 #include "chrome_project.h"

@@ -21,6 +21,7 @@
 #include "base/timer/timer.h"
 #include "base/token.h"
 #include "media/base/video_frame.h"
+#include "media/capture/mojom/video_capture.mojom-blink.h"
 #include "media/capture/video_capture_types.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"

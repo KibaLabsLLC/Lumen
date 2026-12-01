@@ -34,6 +34,7 @@
 #include "content/public/browser/storage_partition.h"
 #include "net/base/hash_value.h"
 #include "net/cert/x509_certificate.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "url/gurl.h"
 
 namespace {

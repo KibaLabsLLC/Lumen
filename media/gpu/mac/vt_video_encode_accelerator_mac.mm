@@ -53,6 +53,7 @@
 #include "media/gpu/command_buffer_helper.h"
 #include "media/gpu/gpu_video_encode_accelerator_helpers.h"
 #include "media/gpu/mac/vt_hdr_metadata.h"
+#include "media/media_buildflags.h"
 #include "media/video/video_encode_accelerator.h"
 #include "ui/gfx/hdr_metadata_mac.h"
 #include "ui/gfx/mac/io_surface.h"

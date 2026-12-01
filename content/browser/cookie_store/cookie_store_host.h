@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/sequence_checker.h"
 #include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "third_party/blink/public/mojom/cookie_store/cookie_store.mojom.h"
 
 namespace content {
 

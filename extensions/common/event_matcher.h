@@ -6,6 +6,7 @@
 #define EXTENSIONS_COMMON_EVENT_MATCHER_H_
 
 #include "base/values.h"
+#include "extensions/common/mojom/event_dispatcher.mojom-forward.h"
 
 namespace extensions {
 extern const char kEventFilterServiceTypeKey[];

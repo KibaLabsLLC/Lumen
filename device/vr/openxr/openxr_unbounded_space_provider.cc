@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "device/vr/openxr/openxr_util.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 OpenXrUnboundedSpaceProvider::OpenXrUnboundedSpaceProvider() = default;

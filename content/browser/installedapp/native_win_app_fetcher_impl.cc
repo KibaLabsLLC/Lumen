@@ -16,6 +16,7 @@
 #include "base/win/core_winrt_util.h"
 #include "base/win/post_async_results.h"
 #include "base/win/vector.h"
+#include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
 
 namespace content {
 

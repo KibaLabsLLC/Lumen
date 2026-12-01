@@ -12,6 +12,7 @@
 #include "base/files/memory_mapped_file.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/ref_counted.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace font_service {
 namespace internal {

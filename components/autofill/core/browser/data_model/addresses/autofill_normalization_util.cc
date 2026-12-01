@@ -16,6 +16,8 @@
 #include "components/autofill/core/browser/data_model/transliterator.h"
 #include "components/autofill/core/browser/geo/address_rewriter.h"
 #include "components/autofill/core/common/autofill_features.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
+#include "third_party/icu/source/common/unicode/urename.h"
 
 namespace autofill::normalization {
 

@@ -14,6 +14,7 @@
 #include "net/base/network_anonymization_key.h"
 #include "net/proxy_resolution/proxy_info.h"
 #include "net/proxy_resolution/proxy_resolution_request.h"
+#include "services/network/public/mojom/host_resolver.mojom.h"
 #include "url/gurl.h"
 
 namespace network {

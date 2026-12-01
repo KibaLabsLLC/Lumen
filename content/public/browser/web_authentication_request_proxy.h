@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_WEB_AUTHENTICATION_REQUEST_PROXY_H_
 
 #include "base/functional/callback_forward.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-forward.h"
 
 namespace url {
 class Origin;

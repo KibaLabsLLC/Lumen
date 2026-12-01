@@ -7,6 +7,7 @@
 
 #include "gpu/command_buffer/common/shared_image_pool_id.h"
 #include "gpu/gpu_gles2_export.h"
+#include "gpu/ipc/common/shared_image_pool_client_interface.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
 namespace gpu {

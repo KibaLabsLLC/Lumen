@@ -15,6 +15,8 @@
 #include "content/public/renderer/render_thread_observer.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/host_id.mojom-forward.h"
+#include "extensions/common/mojom/run_location.mojom-shared.h"
 #include "extensions/common/user_script.h"
 #include "extensions/renderer/user_script_set.h"
 #include "third_party/blink/public/platform/web_string.h"

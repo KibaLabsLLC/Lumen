@@ -30,6 +30,7 @@
 
 #include "third_party/blink/public/web/web_dom_media_stream_track.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_media_stream_track.h"
 #include "third_party/blink/renderer/modules/mediastream/media_stream_track.h"
 
 namespace blink {

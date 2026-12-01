@@ -6,6 +6,8 @@
 
 #include "media/capture/video/apple/pixel_buffer_pool.h"
 #include "media/capture/video/apple/pixel_buffer_transferer.h"
+#include "third_party/libyuv/include/libyuv/convert_argb.h"
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
 
 namespace media {
 

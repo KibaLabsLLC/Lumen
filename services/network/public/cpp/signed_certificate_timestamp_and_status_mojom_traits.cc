@@ -7,6 +7,7 @@
 #include "net/cert/signed_certificate_timestamp_and_status.h"
 #include "services/network/public/cpp/sct_status_flags_mojom_traits.h"
 #include "services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h"
+#include "services/network/public/mojom/signed_certificate_timestamp_and_status.mojom-shared.h"
 
 namespace mojo {
 

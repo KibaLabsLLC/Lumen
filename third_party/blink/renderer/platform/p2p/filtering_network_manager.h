@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "third_party/blink/renderer/platform/p2p/network_manager_uma.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
+#include "third_party/webrtc/rtc_base/network.h"
 
 namespace media {
 class MediaPermission;

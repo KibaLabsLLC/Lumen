@@ -24,6 +24,7 @@
 #include "headless/lib/headless_content_main_delegate.h"
 #include "headless/public/headless_web_contents.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "tools/v8_context_snapshot/buildflags.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/gl_switches.h"
 #include "url/gurl.h"

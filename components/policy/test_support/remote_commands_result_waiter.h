@@ -9,6 +9,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/remote_commands_state.h"
 
 namespace policy {

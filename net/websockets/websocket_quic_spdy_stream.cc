@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "net/base/io_buffer.h"
 #include "net/base/net_errors.h"
+#include "net/third_party/quiche/src/quiche/quic/core/http/quic_spdy_client_session_base.h"
 
 namespace quic {
 class QuicHeaderList;

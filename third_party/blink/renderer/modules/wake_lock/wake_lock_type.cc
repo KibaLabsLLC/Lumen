@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/modules/wake_lock/wake_lock_type.h"
 
 #include "base/notreached.h"
+#include "services/device/public/mojom/wake_lock.mojom-blink.h"
 
 namespace blink {
 

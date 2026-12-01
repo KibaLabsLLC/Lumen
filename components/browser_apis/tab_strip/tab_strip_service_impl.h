@@ -13,12 +13,14 @@
 #include "components/browser_apis/tab_strip/adapters/translation_adapter.h"
 #include "components/browser_apis/tab_strip/events/event.h"
 #include "components/browser_apis/tab_strip/observation/tab_strip_api_batched_observer.h"
+#include "components/browser_apis/tab_strip/tab_strip_api.mojom.h"
 #include "components/browser_apis/tab_strip/tab_strip_service.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
 #include "ui/gfx/geometry/point.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+#include "components/browser_apis/tab_strip/tab_strip_experiment_api.mojom.h"
 #endif
 
 namespace tabs_api {

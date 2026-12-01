@@ -16,6 +16,7 @@
 #include "remoting/host/linux/gnome_interaction_strategy.h"
 #include "remoting/host/linux/gnome_remote_desktop_session.h"
 #include "remoting/host/linux/portal_interaction_strategy.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 #endif  // BUILDFLAG(IS_LINUX)
 
 namespace remoting {

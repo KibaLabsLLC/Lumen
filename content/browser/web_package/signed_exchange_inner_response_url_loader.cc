@@ -18,6 +18,7 @@
 #include "net/http/http_response_headers.h"
 #include "services/network/public/cpp/cors/cors.h"
 #include "services/network/public/cpp/loading_params.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "storage/browser/blob/blob_data_handle.h"
 #include "storage/browser/blob/mojo_blob_reader.h"
 

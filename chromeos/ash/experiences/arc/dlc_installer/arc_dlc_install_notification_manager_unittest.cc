@@ -8,6 +8,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/experiences/arc/session/arc_service_manager.h"
+#include "components/strings/grit/components_strings.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"

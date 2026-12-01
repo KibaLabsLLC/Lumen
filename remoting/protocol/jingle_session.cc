@@ -35,6 +35,7 @@
 #include "remoting/signaling/iq_sender.h"
 #include "remoting/signaling/jingle_data_structures.h"
 #include "remoting/signaling/jingle_message_xml_converter.h"
+#include "third_party/webrtc/api/candidate.h"
 
 namespace remoting::protocol {
 

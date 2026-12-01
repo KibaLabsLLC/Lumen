@@ -9,6 +9,7 @@
 #include <tuple>
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace {
 std::tuple<std::string, std::string, std::string> PrettyDebug(

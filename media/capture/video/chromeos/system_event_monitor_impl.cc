@@ -8,6 +8,7 @@
 #include "base/task/bind_post_task.h"
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
+#include "third_party/cros_system_api/mojo/service_constants.h"
 
 namespace media {
 namespace {

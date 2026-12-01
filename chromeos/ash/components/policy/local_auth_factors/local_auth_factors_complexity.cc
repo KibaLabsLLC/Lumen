@@ -10,6 +10,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/strings/utf_string_conversion_utils.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 namespace policy::local_auth_factors {
 

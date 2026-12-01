@@ -5,6 +5,8 @@
 #ifndef ASH_WEBUI_DIAGNOSTICS_UI_MOJOM_NETWORK_PROVIDER_MOJOM_TRAITS_H_
 #define ASH_WEBUI_DIAGNOSTICS_UI_MOJOM_NETWORK_PROVIDER_MOJOM_TRAITS_H_
 
+#include "ash/webui/diagnostics_ui/mojom/network_health_provider.mojom.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 
 namespace mojo {

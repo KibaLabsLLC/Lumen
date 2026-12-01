@@ -9,6 +9,7 @@
 #include "ash/system/power/adaptive_charging_notification_controller.h"
 #include "base/scoped_observation.h"
 #include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power_manager/power_supply_properties.pb.h"
 
 namespace ash {
 

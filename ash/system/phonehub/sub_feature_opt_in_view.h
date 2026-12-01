@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_PHONEHUB_SUB_FEATURE_OPT_IN_VIEW_H_
 
 #include "ash/ash_export.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/system/phonehub/phone_hub_view_ids.h"
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"

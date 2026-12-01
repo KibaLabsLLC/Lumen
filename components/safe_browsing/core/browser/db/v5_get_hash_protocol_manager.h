@@ -28,6 +28,7 @@
 #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
 #include "components/safe_browsing/core/browser/db/util.h"
 #include "components/safe_browsing/core/browser/db/v5_search_hashes_util.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.pb.h"
 #include "net/base/backoff_entry.h"
 #include "url/gurl.h"
 

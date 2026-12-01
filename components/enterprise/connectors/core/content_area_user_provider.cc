@@ -15,6 +15,7 @@
 #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "net/base/url_util.h"
+#include "third_party/re2/src/re2/re2.h"
 
 
 namespace enterprise_connectors {

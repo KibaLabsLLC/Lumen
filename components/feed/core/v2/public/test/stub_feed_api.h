@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "components/feed/core/proto/v2/store.pb.h"
 #include "components/feed/core/v2/public/feed_api.h"
 #include "components/feed/core/v2/public/persistent_key_value_store.h"
 

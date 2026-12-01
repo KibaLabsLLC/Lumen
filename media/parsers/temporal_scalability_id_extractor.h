@@ -12,8 +12,12 @@
 #include "build/build_config.h"
 #include "media/base/media_export.h"
 #include "media/base/video_codecs.h"
+#include "media/media_buildflags.h"
 #include "media/parsers/h264_parser.h"
 #include "media/parsers/vp9_parser.h"
+#include "third_party/libgav1/src/src/buffer_pool.h"
+#include "third_party/libgav1/src/src/decoder_state.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 #if BUILDFLAG(ENABLE_PLATFORM_HEVC)
 #include "media/parsers/h265_nalu_parser.h"

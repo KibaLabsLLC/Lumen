@@ -16,6 +16,7 @@
 #include "content/public/browser/media_device_id.h"
 #include "content/public/browser/render_frame_host.h"
 #include "media/audio/audio_system.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 using blink::mojom::MediaDeviceType;
 

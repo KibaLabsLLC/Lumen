@@ -38,6 +38,7 @@
 #include "third_party/blink/renderer/platform/wtf/text/string_view.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 #include "third_party/blink/renderer/platform/wtf/wtf_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"
 
 // `AtomicString` is interned, so it's safe to hash; allow conversion to a byte
 // span to facilitate this.

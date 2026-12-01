@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "base/containers/span.h"
+#include "third_party/boringssl/src/include/openssl/curve25519.h"
 
 namespace syncer {
 

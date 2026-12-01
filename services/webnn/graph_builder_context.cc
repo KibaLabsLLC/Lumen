@@ -4,6 +4,7 @@
 
 #include "services/webnn/graph_builder_context.h"
 
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
 #include "services/webnn/webnn_graph_builder_impl.h"
 
 namespace webnn {

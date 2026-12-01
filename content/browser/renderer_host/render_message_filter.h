@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include "base/memory/scoped_refptr.h"
+#include "content/common/render_message_filter.mojom.h"
 
 namespace content {
 class RenderWidgetHelper;

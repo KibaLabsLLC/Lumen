@@ -10,6 +10,7 @@
 
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
 
 namespace shape_detection {
 

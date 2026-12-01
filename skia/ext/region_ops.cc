@@ -5,6 +5,8 @@
 #include "skia/ext/region_ops.h"
 
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "third_party/skia/include/core/SkRegion.h"
 
 namespace skia {
 

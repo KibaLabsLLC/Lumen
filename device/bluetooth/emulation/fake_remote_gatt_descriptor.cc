@@ -12,6 +12,7 @@
 #include "device/bluetooth/emulation/fake_central.h"
 #include "device/bluetooth/emulation/fake_peripheral.h"
 #include "device/bluetooth/emulation/fake_remote_gatt_characteristic.h"
+#include "device/bluetooth/public/mojom/emulation/fake_bluetooth.mojom.h"
 
 namespace bluetooth {
 

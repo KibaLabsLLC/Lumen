@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/media_gallery_util/media_parser_provider.h"
 #include "components/media_gallery_util/metadata_types.h"
+#include "components/media_gallery_util/public/mojom/media_parser.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 // Parses the media metadata safely in a utility process. This class expects the

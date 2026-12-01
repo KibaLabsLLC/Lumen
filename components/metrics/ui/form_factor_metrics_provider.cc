@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "components/metrics/ui/form_factor_metrics_provider.h"
+#include "build/config/chromebox_for_meetings/buildflags.h"  // PLATFORM_CFM
 
 #include "build/build_config.h"
 #include "ui/base/device_form_factor.h"

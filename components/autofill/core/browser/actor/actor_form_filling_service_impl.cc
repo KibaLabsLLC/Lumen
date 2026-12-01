@@ -61,6 +61,7 @@
 #include "components/autofill/core/browser/ui/autofill_resource_util.h"
 #include "components/autofill/core/common/autofill_features.h"
 #include "components/autofill/core/common/autofill_internals/logging_scope.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "url/gurl.h"

@@ -5,6 +5,7 @@
 #include "components/optimization_guide/core/hints/optimization_metadata.h"
 
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "components/optimization_guide/proto/loading_predictor_metadata.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace optimization_guide {

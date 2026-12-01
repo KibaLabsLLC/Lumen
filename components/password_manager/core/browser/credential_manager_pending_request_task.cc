@@ -32,6 +32,7 @@
 #include "components/password_manager/core/browser/password_store/password_form_converters.h"
 #include "components/password_manager/core/common/credential_manager_types.h"
 #include "net/cert/cert_status_flags.h"
+#include "url/gurl.h"
 #include "url/origin.h"
 
 namespace password_manager {

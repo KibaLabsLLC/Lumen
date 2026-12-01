@@ -13,6 +13,8 @@
 
 #include "base/functional/callback.h"
 #include "base/tuple.h"
+#include "components/commerce/core/proto/price_tracking.pb.h"
+#include "components/commerce/core/proto/product_category.pb.h"
 #include "url/gurl.h"
 
 namespace commerce {

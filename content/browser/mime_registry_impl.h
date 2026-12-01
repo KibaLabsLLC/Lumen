@@ -7,6 +7,7 @@
 
 #include "base/sequence_checker.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "third_party/blink/public/mojom/mime/mime_registry.mojom.h"
 
 namespace content {
 

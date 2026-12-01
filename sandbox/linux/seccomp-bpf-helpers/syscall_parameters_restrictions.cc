@@ -27,6 +27,7 @@
 #include "base/feature_list.h"
 #include "base/features.h"
 #include "base/notreached.h"
+#include "base/synchronization/synchronization_buildflags.h"
 #include "build/build_config.h"
 #include "sandbox/linux/bpf_dsl/bpf_dsl.h"
 #include "sandbox/linux/bpf_dsl/seccomp_macros.h"

@@ -11,6 +11,9 @@
 #include "base/types/expected.h"
 #include "components/consent_auditor/consent_auditor.h"
 #include "components/wallet/core/browser/data_models/wallet_pass.h"
+#include "components/wallet/core/browser/proto/common.pb.h"
+#include "components/wallet/core/browser/proto/pass.pb.h"
+#include "components/wallet/core/browser/proto/private_pass.pb.h"
 
 namespace wallet {
 

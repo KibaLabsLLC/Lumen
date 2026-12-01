@@ -4,6 +4,7 @@
 
 #include "ash/public/cpp/login_types.h"
 
+#include "chromeos/ash/components/proximity_auth/public/mojom/auth_type.mojom.h"
 
 namespace ash {
 

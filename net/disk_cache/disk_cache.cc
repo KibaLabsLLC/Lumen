@@ -29,6 +29,7 @@
 #include "net/disk_cache/backend_cleanup_tracker.h"
 #include "net/disk_cache/basic_cache_file.h"
 #include "net/disk_cache/blockfile/backend_impl.h"
+#include "net/disk_cache/buildflags.h"
 #include "net/disk_cache/cache_encryption_delegate.h"
 #include "net/disk_cache/cache_util.h"
 #include "net/disk_cache/disk_cache.h"

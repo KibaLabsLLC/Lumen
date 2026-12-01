@@ -14,6 +14,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/types/expected.h"
+#include "extensions/buildflags/buildflags.h"
 #include "ui/display/display_observer.h"
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));

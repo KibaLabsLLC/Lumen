@@ -7,6 +7,7 @@
 #include "base/memory/ptr_util.h"
 #include "content/browser/handwriting/handwriting_recognizer_impl.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "third_party/blink/public/mojom/handwriting/handwriting.mojom.h"
 
 namespace content {
 

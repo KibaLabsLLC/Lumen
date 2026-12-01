@@ -6,6 +6,7 @@
 #define CONTENT_COMMON_ANDROID_GIN_JAVA_BRIDGE_ERRORS_H_
 
 #include "content/common/content_export.h"
+#include "content/common/gin_java_bridge.mojom-shared.h"
 
 namespace content {
 

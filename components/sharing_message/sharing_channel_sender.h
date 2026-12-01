@@ -15,10 +15,13 @@
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/time/time.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_constants.h"
 #include "components/sharing_message/sharing_send_message_result.h"
 #include "components/sharing_message/sharing_target_device_info.h"
 #include "components/sync/model/syncable_service.h"
+#include "components/sync/protocol/sharing_message_specifics.pb.h"
+#include "components/sync/protocol/unencrypted_sharing_message.pb.h"
 #include "components/sync/service/sync_service_observer.h"
 #include "components/sync_device_info/device_info.h"
 

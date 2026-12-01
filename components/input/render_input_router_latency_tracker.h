@@ -11,6 +11,7 @@
 #include "base/sequence_checker.h"
 #include "components/input/event_with_latency_info.h"
 #include "base/component_export.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
 #include "ui/latency/latency_info.h"
 
 namespace input {

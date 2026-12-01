@@ -10,6 +10,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/optimization_guide/core/model_execution/optimization_guide_model_execution_error.h"
 #include "components/optimization_guide/core/model_quality/model_quality_logs_uploader_service.h"
+#include "components/optimization_guide/proto/model_quality_service.pb.h"
 
 namespace optimization_guide {
 

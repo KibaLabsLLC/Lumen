@@ -12,6 +12,8 @@
 #include "device/vr/openxr/openxr_api_wrapper.h"
 #include "device/vr/openxr/windows/openxr_graphics_binding_d3d11.h"
 #include "device/vr/openxr/windows/openxr_instance_wrapper.h"
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

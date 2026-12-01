@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "third_party/federated_compute/src/fcp/client/files.h"
 
 namespace private_insights {
 

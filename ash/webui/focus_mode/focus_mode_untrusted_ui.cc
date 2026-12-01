@@ -7,6 +7,8 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/constants/webui_url_constants.h"
+#include "ash/webui/grit/ash_focus_mode_player_resources.h"
+#include "ash/webui/grit/ash_focus_mode_player_resources_map.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"

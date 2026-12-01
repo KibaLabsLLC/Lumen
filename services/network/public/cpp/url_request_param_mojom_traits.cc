@@ -8,6 +8,8 @@
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "net/base/request_priority.h"
 #include "net/url_request/referrer_policy.h"
+#include "services/network/public/mojom/referrer_policy.mojom.h"
+#include "services/network/public/mojom/request_priority.mojom.h"
 
 namespace mojo {
 

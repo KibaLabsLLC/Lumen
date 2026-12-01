@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "sandbox/mac/mojom/seatbelt_extension_token.mojom-shared.h"
 #include "sandbox/mac/seatbelt_extension_token.h"
 
 namespace mojo {

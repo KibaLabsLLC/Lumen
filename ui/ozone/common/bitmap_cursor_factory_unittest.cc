@@ -5,6 +5,7 @@
 #include "ui/ozone/common/bitmap_cursor_factory.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
 #include "ui/base/cursor/platform_cursor.h"
 #include "ui/ozone/common/bitmap_cursor.h"
 

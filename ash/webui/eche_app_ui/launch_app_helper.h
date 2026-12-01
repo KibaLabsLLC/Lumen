@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "ash/webui/eche_app_ui/feature_status.h"
+#include "ash/webui/eche_app_ui/mojom/eche_app.mojom.h"
 #include "base/containers/flat_set.h"
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"

@@ -11,6 +11,8 @@
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/services/device_sync/cryptauth_device_syncer.h"
 #include "chromeos/ash/services/device_sync/cryptauth_device_syncer_impl.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_client_app_metadata.pb.h"
+#include "chromeos/ash/services/device_sync/proto/cryptauth_common.pb.h"
 
 class PrefService;
 

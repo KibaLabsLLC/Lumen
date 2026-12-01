@@ -12,6 +12,9 @@
 
 #include "base/hash/hash.h"
 #include "components/sync/model/metadata_batch.h"
+#include "components/sync/protocol/data_type_state.pb.h"
+#include "components/sync/protocol/deletion_origin.pb.h"
+#include "components/sync/protocol/entity_metadata.pb.h"
 #include "components/sync/service/local_data_description.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

@@ -5,6 +5,8 @@
 #include "third_party/blink/renderer/modules/webtransport/web_transport_error.h"
 
 #include "third_party/blink/renderer/bindings/core/v8/v8_throw_dom_exception.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_transport_error_init.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_web_transport_error_options.h"
 #include "third_party/blink/renderer/platform/bindings/exception_code.h"
 #include "third_party/blink/renderer/platform/bindings/script_state.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"

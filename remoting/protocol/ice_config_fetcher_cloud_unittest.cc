@@ -15,6 +15,7 @@
 #include "remoting/base/instance_identity_token_getter.h"
 #include "remoting/base/passthrough_oauth_token_getter.h"
 #include "remoting/base/protobuf_http_test_responder.h"
+#include "remoting/proto/google/internal/remoting/cloud/v1alpha/network_traversal_service.pb.h"
 #include "remoting/protocol/ice_config.h"
 #include "remoting/protocol/ice_config_fetcher.h"
 #include "testing/gmock/include/gmock/gmock.h"

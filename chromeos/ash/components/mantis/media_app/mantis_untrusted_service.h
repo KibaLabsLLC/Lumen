@@ -5,9 +5,11 @@
 #ifndef CHROMEOS_ASH_COMPONENTS_MANTIS_MEDIA_APP_MANTIS_UNTRUSTED_SERVICE_H_
 #define CHROMEOS_ASH_COMPONENTS_MANTIS_MEDIA_APP_MANTIS_UNTRUSTED_SERVICE_H_
 
+#include "ash/webui/media_app_ui/media_app_ui_untrusted.mojom.h"
 #include "base/component_export.h"
 #include "base/functional/callback_forward.h"
 #include "base/sequence_checker.h"
+#include "chromeos/ash/components/mantis/mojom/mantis_processor.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"

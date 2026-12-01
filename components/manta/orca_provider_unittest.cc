@@ -15,6 +15,7 @@
 #include "components/manta/base_provider.h"
 #include "components/manta/base_provider_test_helper.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/rpc_status.pb.h"
 #include "components/manta/provider_params.h"
 #include "components/signin/public/base/consent_level.h"
 #include "components/signin/public/identity_manager/identity_manager.h"

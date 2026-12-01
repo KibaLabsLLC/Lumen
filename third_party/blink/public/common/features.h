@@ -13,7 +13,9 @@
 #include "base/metrics/field_trial_params.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "third_party/blink/public/common/buildflags.h"
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace blink {
 namespace features {

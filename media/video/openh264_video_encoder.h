@@ -19,6 +19,7 @@
 #include "third_party/openh264rs/codec_api.h"  // nogncheck
 #define OpenH264VideoEncoder OpenH264RsVideoEncoder
 #else
+#include "third_party/openh264/src/codec/api/wels/codec_api.h"
 #endif
 
 namespace media {

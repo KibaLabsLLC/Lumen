@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "third_party/blink/public/common/common_export.h"
 #include "third_party/blink/public/common/frame/frame_visual_properties.h"
+#include "third_party/blink/public/mojom/frame/frame_visual_properties.mojom-shared.h"
 
 namespace mojo {
 

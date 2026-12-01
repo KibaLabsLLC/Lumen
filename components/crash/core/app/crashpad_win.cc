@@ -21,6 +21,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/win/windows_version.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "components/app_launch_prefetch/app_launch_prefetch.h"
 #include "components/crash/core/app/crash_export_thunks.h"

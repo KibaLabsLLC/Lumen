@@ -30,6 +30,7 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/touch_selection/touch_selection_magnifier_aura.h"
 #include "ui/touch_selection/touch_selection_metrics.h"
+#include "ui/touch_selection/vector_icons/vector_icons.h"
 #include "ui/views/view_utils.h"
 #include "ui/views/views_delegate.h"
 #include "ui/views/widget/widget.h"

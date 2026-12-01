@@ -9,6 +9,7 @@
 
 #include "base/no_destructor.h"
 #include "chromeos/ash/components/language_packs/language_pack_manager.h"
+#include "chromeos/ash/components/language_packs/public/mojom/language_packs.mojom-shared.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 
 namespace ash::language_packs {

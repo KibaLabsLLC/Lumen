@@ -7,8 +7,11 @@
 
 #include <vector>
 
+#include "base/containers/flat_set.h"
 #include "base/functional/callback_forward.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"
+#include "components/optimization_guide/proto/common_types.pb.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 
 class GURL;
 

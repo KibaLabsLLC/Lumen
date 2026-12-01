@@ -23,6 +23,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/base/ime/mock_input_method.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/base/win/foreground_helper.h"
 #include "ui/base/win/window_event_target.h"
 #include "ui/events/event_constants.h"

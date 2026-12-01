@@ -20,6 +20,7 @@
 #include "components/segmentation_platform/internal/database/config_holder.h"
 #include "components/segmentation_platform/internal/execution/model_manager.h"
 #include "components/segmentation_platform/internal/execution/model_manager_impl.h"
+#include "components/segmentation_platform/public/proto/segmentation_platform.pb.h"
 
 class PrefService;
 

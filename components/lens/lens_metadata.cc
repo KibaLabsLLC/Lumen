@@ -9,6 +9,7 @@
 #include "base/base64.h"
 #include "base/time/time.h"
 #include "components/lens/lens_entrypoints.h"
+#include "components/lens/proto/v1/lens_latencies_metadata.pb.h"
 
 namespace {
 

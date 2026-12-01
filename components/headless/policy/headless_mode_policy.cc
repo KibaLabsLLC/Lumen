@@ -5,6 +5,7 @@
 #include "components/headless/policy/headless_mode_policy.h"
 
 #include "components/headless/policy/headless_mode_prefs.h"
+#include "components/policy/policy_constants.h"
 #include "components/prefs/pref_service.h"
 
 namespace headless {

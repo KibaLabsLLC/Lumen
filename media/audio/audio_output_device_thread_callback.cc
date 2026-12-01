@@ -17,6 +17,8 @@
 #include "media/audio/audio_trace_utils.h"
 #include "media/base/audio_bus.h"
 #include "media/base/audio_glitch_info.h"
+#include "media/media_buildflags.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
 

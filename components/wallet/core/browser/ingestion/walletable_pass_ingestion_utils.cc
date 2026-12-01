@@ -8,6 +8,7 @@
 
 #include "base/notreached.h"
 #include "base/time/time.h"
+#include "components/optimization_guide/proto/features/walletable_pass_extraction.pb.h"
 
 namespace wallet {
 namespace {

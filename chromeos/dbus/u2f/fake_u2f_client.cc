@@ -8,6 +8,7 @@
 #include "base/logging.h"
 #include "base/notreached.h"
 #include "base/task/single_thread_task_runner.h"
+#include "third_party/cros_system_api/dbus/u2f/dbus-constants.h"
 
 namespace chromeos {
 

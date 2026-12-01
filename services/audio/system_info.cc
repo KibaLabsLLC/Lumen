@@ -10,6 +10,7 @@
 #include "base/trace_event/trace_event.h"
 #include "build/buildflag.h"
 #include "media/base/audio_parameters.h"
+#include "media/media_buildflags.h"
 
 #if BUILDFLAG(CHROME_WIDE_ECHO_CANCELLATION)
 #include "media/webrtc/ml_model_handle.h"  // nogncheck crbug.com/40147906

@@ -9,6 +9,7 @@
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "ui/events/android/cached_historical_event_source.h"
 #include "ui/events/android/motion_event_android_java.h"
+#include "ui/events/mojom/motion_event_android.mojom-shared.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
 namespace mojo {

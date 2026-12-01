@@ -15,7 +15,9 @@
 #include "base/logging.h"
 #include "base/numerics/checked_math.h"
 #include "services/shape_detection/features.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom-shared.h"
 #include "services/shape_detection/shape_detection_library_holder.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect_f.h"
 
 namespace shape_detection {

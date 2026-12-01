@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/component_export.h"
+#include "services/audio/public/mojom/debug_recording.mojom.h"
 
 namespace base {
 class FilePath;

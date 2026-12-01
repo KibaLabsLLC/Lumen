@@ -6,6 +6,7 @@
 #define SERVICES_VIZ_PUBLIC_CPP_COMPOSITING_FRAME_TIMING_DETAILS_MOJOM_TRAITS_H_
 
 #include "components/viz/common/frame_timing_details.h"
+#include "services/viz/public/mojom/compositing/frame_timing_details.mojom-shared.h"
 #include "ui/gfx/presentation_feedback.h"
 #include "ui/gfx/swap_result.h"
 

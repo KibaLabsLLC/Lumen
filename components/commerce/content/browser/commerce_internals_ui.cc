@@ -7,6 +7,8 @@
 
 #include "components/commerce/core/commerce_constants.h"
 #include "components/commerce/core/shopping_service.h"
+#include "components/grit/commerce_internals_resources.h"
+#include "components/grit/commerce_internals_resources_map.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"

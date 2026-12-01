@@ -11,10 +11,12 @@
 #include "device/vr/openxr/context_provider_callbacks.h"
 #include "device/vr/openxr/exit_xr_present_reason.h"
 #include "device/vr/openxr/openxr_platform_helper.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
 #include "device/vr/vr_device_base.h"
 #include "device/vr/vr_export.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

@@ -7,6 +7,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/events/prerewritten_event_forwarder.h"
+#include "ash/public/mojom/input_device_settings.mojom-forward.h"
 #include "base/observer_list.h"
 #include "ui/events/event_handler.h"
 

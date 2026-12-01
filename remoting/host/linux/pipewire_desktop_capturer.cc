@@ -13,6 +13,8 @@
 #include "base/notimplemented.h"
 #include "base/sequence_checker.h"
 #include "remoting/host/linux/pipewire_capture_stream.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 namespace remoting {
 

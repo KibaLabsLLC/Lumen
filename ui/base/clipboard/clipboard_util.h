@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace ui::clipboard_util {
 

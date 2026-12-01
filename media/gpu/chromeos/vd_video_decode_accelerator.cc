@@ -29,6 +29,7 @@
 #include "media/gpu/chromeos/native_pixmap_frame_resource.h"
 #include "media/gpu/chromeos/platform_video_frame_utils.h"
 #include "media/gpu/macros.h"
+#include "media/media_buildflags.h"
 #include "ui/gfx/buffer_types.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 #include "ui/gl/gl_bindings.h"
@@ -38,6 +39,8 @@
 // make gn check fail for builds other than ChromeOS. See gn help nogncheck
 // for more information.
 #include "chromeos/components/cdm_factory_daemon/chromeos_cdm_factory.h"  // nogncheck
+#include "media/gpu/chromeos/secure_buffer.pb.h"                  // nogncheck
+#include "third_party/cros_system_api/constants/cdm_oemcrypto.h"  // nogncheck
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 namespace media {

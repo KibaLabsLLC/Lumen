@@ -17,9 +17,11 @@
 #include "mojo/public/cpp/bindings/binder_map.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+#include "content/public/common/resource_usage_reporter.mojom.h"
 #include "services/proxy_resolver/proxy_resolver_v8.h"  // nogncheck (bug 12345)
 #endif
 

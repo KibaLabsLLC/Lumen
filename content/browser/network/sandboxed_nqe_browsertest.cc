@@ -17,6 +17,8 @@
 #include "mojo/public/cpp/bindings/sync_call_restrictions.h"
 #include "sandbox/policy/features.h"
 #include "services/network/public/cpp/network_quality_tracker.h"
+#include "services/network/public/mojom/network_service.mojom.h"
+#include "services/network/public/mojom/network_service_test.mojom.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "net/android/network_change_notifier_delegate_android.h"

@@ -11,6 +11,7 @@
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
 #include "media/gpu/vaapi/test/fake_libva_driver/context_delegate.h"
+#include "third_party/openh264/src/codec/api/wels/codec_api.h"
 
 namespace media::internal {
 

@@ -9,6 +9,7 @@
 #include "base/uuid.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/sync/model/data_type_controller_delegate.h"
+#include "components/sync/protocol/user_consent_types.pb.h"
 #include "google_apis/gaia/gaia_id.h"
 
 namespace consent_auditor {

@@ -24,6 +24,7 @@
 #include "device/bluetooth/bluez/bluetooth_service_attribute_value_bluez.h"
 #include "device/bluetooth/bluez/bluetooth_service_record_bluez.h"
 #include "device/bluetooth/dbus/bluetooth_metrics_helper.h"
+#include "third_party/cros_system_api/dbus/service_constants.h"
 
 namespace bluez {
 

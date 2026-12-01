@@ -16,6 +16,7 @@
 #include "media/base/cdm_config.h"
 #include "media/base/pipeline_status.h"
 #include "media/base/video_codecs.h"
+#include "media/mojo/mojom/video_decode_stats_recorder.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/blink/renderer/platform/platform_export.h"

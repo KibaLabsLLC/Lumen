@@ -29,6 +29,7 @@
 #include "build/build_config.h"
 #include "components/webapps/isolated_web_apps/key_distribution/iwa_key_distribution_histograms.h"
 #include "components/webapps/isolated_web_apps/key_distribution/iwa_runtime_data_provider.h"
+#include "components/webapps/isolated_web_apps/key_distribution/proto/key_distribution.pb.h"
 
 class BrowserProcessImpl;
 class TestingBrowserProcess;

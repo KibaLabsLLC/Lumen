@@ -17,6 +17,7 @@
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/ui_base_paths.h"
 #include "ui/gl/test/gl_surface_test_support.h"
+#include "ui/views/buildflags.h"
 #include "ui/views/test/test_platform_native_widget.h"
 #include "ui/views/test/test_widget_builder.h"
 #include "ui/views/view_test_api.h"

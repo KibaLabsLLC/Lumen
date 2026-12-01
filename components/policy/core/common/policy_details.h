@@ -11,6 +11,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "components/policy/policy_export.h"
+#include "components/policy/risk_tag.h"
 
 namespace policy {
 

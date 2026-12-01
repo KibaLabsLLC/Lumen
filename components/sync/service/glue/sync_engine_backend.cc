@@ -41,6 +41,7 @@
 #include "components/sync/nigori/nigori_data_type_processor.h"
 #include "components/sync/nigori/nigori_storage_impl.h"
 #include "components/sync/nigori/nigori_sync_bridge_impl.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
 #include "components/sync/service/configure_context.h"
 #include "components/sync/service/data_type_controller.h"
 #include "components/sync/service/glue/sync_engine_impl.h"

@@ -9,6 +9,7 @@
 #include "components/viz/common/quads/frame_deadline.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/frame_deadline.mojom.h"
 
 namespace mojo {
 

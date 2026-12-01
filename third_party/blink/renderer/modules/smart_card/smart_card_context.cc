@@ -6,6 +6,13 @@
 
 #include "base/task/single_thread_task_runner.h"
 #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_connect_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_connect_result.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_get_status_change_options.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_reader_state_flags_in.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_reader_state_flags_out.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_reader_state_in.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_smart_card_reader_state_out.h"
 #include "third_party/blink/renderer/modules/smart_card/smart_card_cancel_algorithm.h"
 #include "third_party/blink/renderer/modules/smart_card/smart_card_connection.h"
 #include "third_party/blink/renderer/modules/smart_card/smart_card_error.h"

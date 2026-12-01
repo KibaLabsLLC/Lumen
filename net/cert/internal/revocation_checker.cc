@@ -12,6 +12,13 @@
 #include "base/strings/string_view_util.h"
 #include "crypto/sha2.h"
 #include "net/cert/cert_net_fetcher.h"
+#include "third_party/boringssl/src/include/openssl/pki/ocsp.h"
+#include "third_party/boringssl/src/pki/common_cert_errors.h"
+#include "third_party/boringssl/src/pki/crl.h"
+#include "third_party/boringssl/src/pki/ocsp.h"
+#include "third_party/boringssl/src/pki/parsed_certificate.h"
+#include "third_party/boringssl/src/pki/trust_store.h"
+#include "third_party/boringssl/src/pki/verify_certificate_chain.h"
 #include "url/gurl.h"
 
 namespace net {

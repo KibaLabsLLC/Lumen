@@ -61,6 +61,8 @@
 #include "extensions/common/manifest_handlers/back_forward_cache_info.h"
 #include "extensions/common/manifest_handlers/background_info.h"
 #include "extensions/common/manifest_handlers/incognito_info.h"
+#include "extensions/common/mojom/renderer.mojom.h"
+#include "extensions/common/mojom/view_type.mojom.h"
 
 using content::BrowserContext;
 

@@ -5,6 +5,12 @@
 #include "services/tracing/perfetto/privacy_filtering_check.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/process_descriptor.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/thread_descriptor.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/track_descriptor.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/track_event.pb.h"
 
 namespace tracing {
 

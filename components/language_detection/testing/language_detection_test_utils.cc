@@ -12,6 +12,7 @@
 #include "base/run_loop.h"
 #include "build/build_config.h"
 #include "components/language_detection/core/language_detection_model.h"
+#include "gtest/gtest.h"
 
 namespace language_detection {
 base::FilePath GetValidModelFilePath() {

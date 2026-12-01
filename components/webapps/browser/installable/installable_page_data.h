@@ -11,7 +11,10 @@
 
 #include "base/types/optional_ref.h"
 #include "components/webapps/browser/installable/installable_data.h"
+#include "components/webapps/common/web_page_metadata.mojom.h"
 #include "third_party/blink/public/common/manifest/manifest.h"
+#include "third_party/blink/public/mojom/manifest/manifest.mojom-shared.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "url/gurl.h"
 
 namespace webapps {

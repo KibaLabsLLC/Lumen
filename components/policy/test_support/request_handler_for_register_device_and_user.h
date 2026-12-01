@@ -6,6 +6,7 @@
 #define COMPONENTS_POLICY_TEST_SUPPORT_REQUEST_HANDLER_FOR_REGISTER_DEVICE_AND_USER_H_
 
 #include "components/policy/test_support/embedded_policy_test_server.h"
+#include "device_management_backend.pb.h"
 #include "net/test/embedded_test_server/http_request.h"
 #include "net/test/embedded_test_server/http_response.h"
 

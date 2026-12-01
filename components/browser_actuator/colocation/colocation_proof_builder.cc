@@ -11,6 +11,8 @@
 #include "base/containers/span.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/strings/strcat.h"
+#include "components/browser_actuator/colocation/proto/chrome_colocation_proof.pb.h"
+#include "google/protobuf/any.pb.h"
 
 namespace browser_actuator {
 

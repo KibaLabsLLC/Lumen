@@ -6,6 +6,7 @@
 
 #include "base/cpu.h"
 #include "base/system/sys_info.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

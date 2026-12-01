@@ -8,6 +8,7 @@
 #include <array>
 
 #include "ash/ash_export.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/system/brightness/unified_brightness_slider_controller.h"
 #include "ash/system/night_light/night_light_controller_impl.h"
 #include "ash/system/unified/unified_slider_view.h"

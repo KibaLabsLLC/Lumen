@@ -11,6 +11,9 @@
 
 #include "base/containers/span.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/ec_key.h"
+#include "third_party/boringssl/src/include/openssl/obj.h"
 
 namespace device {
 

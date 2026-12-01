@@ -12,6 +12,7 @@ namespace net {
 namespace {
 
 namespace test_default {
+#include "net/http/transport_security_state_static_pins_unittest_default.h"
 }
 
 const TransportSecurityStatePinsSource* GetCompiledSource(

@@ -22,6 +22,7 @@
 #include "media/base/video_frame_pool.h"
 #include "media/capture/video/video_capture_buffer_pool_util.h"
 #include "media/gfx/paint_canvas_video_renderer.h"
+#include "media/media_buildflags.h"
 #include "media/muxers/webm_muxer.h"
 #include "media/video/video_encode_accelerator.h"
 #include "third_party/blink/public/platform/media/video_capture.h"
@@ -40,6 +41,7 @@
 #include "third_party/blink/renderer/platform/wtf/hash_map.h"
 #include "third_party/blink/renderer/platform/wtf/sequence_bound.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace media {
 struct VideoEncoderInfo;

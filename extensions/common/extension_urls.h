@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/auto_reset.h"
+#include "build/branding_buildflags.h"
 #include "extensions/common/extension_id.h"
 #include "url/gurl.h"
 

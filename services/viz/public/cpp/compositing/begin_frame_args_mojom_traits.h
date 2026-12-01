@@ -10,6 +10,7 @@
 #include "base/types/expected.h"
 #include "components/viz/common/frame_sinks/begin_frame_args.h"
 #include "mojo/public/cpp/bindings/deserialization_error.h"
+#include "services/viz/public/mojom/compositing/begin_frame_args.mojom-shared.h"
 
 namespace mojo {
 

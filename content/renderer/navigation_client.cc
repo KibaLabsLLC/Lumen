@@ -11,8 +11,13 @@
 #include "base/functional/callback_helpers.h"
 #include "base/uuid.h"
 #include "content/common/features.h"
+#include "content/common/frame.mojom.h"
 #include "content/renderer/render_frame_impl.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
 #include "third_party/blink/public/common/loader/resource_type_util.h"
+#include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/controller_service_worker.mojom.h"
+#include "third_party/blink/public/mojom/service_worker/service_worker_container.mojom.h"
 #include "third_party/blink/public/platform/task_type.h"
 
 namespace content {

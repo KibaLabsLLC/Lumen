@@ -21,10 +21,13 @@
 #include "extensions/browser/extension_web_contents_observer.h"
 #include "extensions/browser/message_service_api.h"
 #include "extensions/browser/process_manager.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/api/messaging/port_context.h"
 #include "extensions/common/api/messaging/signing_certificate.h"
 #include "extensions/common/extension_id.h"
+#include "extensions/common/mojom/message_port.mojom.h"
 #include "extensions/common/trace_util.h"
+#include "third_party/blink/public/mojom/page/draggable_region.mojom.h"
 
 #if BUILDFLAG(ENABLE_PLATFORM_APPS)
 #include "extensions/browser/app_window/app_window.h"

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ACTOR_CORE_INTERNALS_BROWSER_ACTOR_INTERNALS_HANDLER_H_
 #define COMPONENTS_ACTOR_CORE_INTERNALS_BROWSER_ACTOR_INTERNALS_HANDLER_H_
 
+#include "components/actor/public/mojom/actor_internals.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"

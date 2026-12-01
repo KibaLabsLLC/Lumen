@@ -6,6 +6,7 @@
 #define COMPONENTS_METRICS_DWA_DWA_RECORDER_FACTORY_IMPL_H_
 
 #include "components/metrics/dwa/dwa_recorder.h"
+#include "components/metrics/dwa/mojom/dwa_interface.mojom.h"
 
 namespace metrics::dwa {
 

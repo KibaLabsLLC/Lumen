@@ -32,6 +32,8 @@
 #include "device/vr/public/mojom/hit_test_subscription_id.h"
 #include "device/vr/public/mojom/plane_id.h"
 #include "device/vr/public/mojom/pose.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 #include "device/vr/util/transform_utils.h"
 #include "gpu/command_buffer/client/client_shared_image.h"
 #include "ui/display/display.h"

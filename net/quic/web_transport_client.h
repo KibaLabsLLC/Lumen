@@ -20,6 +20,9 @@
 #include "net/log/net_log_with_source.h"
 #include "net/quic/web_transport_error.h"
 #include "net/quic/web_transport_send_stream_stats.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/web_transport_fingerprint_proof_verifier.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
+#include "net/third_party/quiche/src/quiche/quic/core/web_transport_interface.h"
 #include "url/origin.h"
 
 class GURL;

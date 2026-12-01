@@ -10,6 +10,7 @@
 
 #include "base/process/memory.h"
 #include "base/process/process.h"
+#include "components/stability_report/stability_report.pb.h"
 #include "components/stability_report/test/stability_report_reader.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/crashpad/crashpad/snapshot/test/test_exception_snapshot.h"

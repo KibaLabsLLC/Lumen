@@ -57,6 +57,7 @@
 #include "net/test/embedded_test_server/default_handlers.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom-test-utils.h"
 #include "ui/android/fake_modal_dialog_manager_bridge.h"
 #include "ui/android/progress_bar_config.h"
 #include "ui/android/ui_android_features.h"

@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/controller/memory_coordinator/v8_heap_memory_signal_generator.h"
 
 #include "third_party/blink/public/platform/platform.h"
+#include "v8/include/v8-isolate.h"
 
 namespace blink {
 

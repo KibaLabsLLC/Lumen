@@ -12,6 +12,7 @@
 #include "components/page_load_metrics/browser/page_load_metrics_observer.h"
 #include "content/public/browser/navigation_handle_timing.h"
 #include "services/metrics/public/cpp/ukm_source.h"
+#include "third_party/perfetto/include/perfetto/tracing/event_context.h"
 
 namespace internal {
 

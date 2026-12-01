@@ -18,6 +18,7 @@
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/hashing.h"
 #include "components/variations/pref_names.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/study_filtering.h"
 #include "components/variations/variations_layers.h"
 #include "components/version_info/version_info.h"

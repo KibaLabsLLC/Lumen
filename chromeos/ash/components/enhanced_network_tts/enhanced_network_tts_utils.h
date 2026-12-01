@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/values.h"
+#include "chromeos/ash/components/enhanced_network_tts/mojom/enhanced_network_tts.mojom.h"
 
 namespace ash::enhanced_network_tts {
 

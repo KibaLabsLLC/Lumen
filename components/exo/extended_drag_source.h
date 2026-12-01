@@ -15,6 +15,7 @@
 #include "base/observer_list.h"
 #include "components/exo/data_source_observer.h"
 #include "ui/aura/scoped_window_event_targeting_blocker.h"
+#include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/point_f.h"
 

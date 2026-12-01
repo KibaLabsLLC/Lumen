@@ -9,8 +9,10 @@
 #include <vector>
 
 #include "base/functional/callback_forward.h"
+#include "components/wallet/content/common/mojom/image_extractor.mojom-forward.h"
 #include "components/wallet/core/browser/data_models/wallet_barcode.h"
 #include "content/public/browser/web_contents.h"
+#include "services/shape_detection/public/mojom/barcodedetection.mojom-forward.h"
 
 namespace wallet {
 

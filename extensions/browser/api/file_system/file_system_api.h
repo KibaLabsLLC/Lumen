@@ -15,7 +15,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/file_system.h"
 #include "extensions/common/extension_id.h"
 #include "ui/shell_dialogs/select_file_dialog.h"
 

@@ -7,6 +7,7 @@
 #include "base/dcheck_is_on.h"
 #include "base/feature_list.h"
 #include "base/test/scoped_feature_list.h"
+#include "build/branding_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace supervised_user {

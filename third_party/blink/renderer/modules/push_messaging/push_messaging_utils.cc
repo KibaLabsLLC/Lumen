@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/push_messaging/push_messaging_utils.h"
 
+#include "third_party/blink/public/mojom/push_messaging/push_messaging_status.mojom-blink.h"
 #include "third_party/blink/renderer/core/typed_arrays/dom_array_buffer.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 

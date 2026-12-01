@@ -12,6 +12,7 @@
 #include "base/i18n/break_iterator.h"
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
+#include "chromeos/components/mahi/public/mojom/content_extraction.mojom.h"
 #include "mojo/public/cpp/bindings/message.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "ui/accessibility/ax_node.h"

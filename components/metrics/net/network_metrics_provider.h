@@ -18,6 +18,7 @@
 #include "net/base/network_interfaces.h"
 #include "net/nqe/effective_connection_type.h"
 #include "services/network/public/cpp/network_connection_tracker.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

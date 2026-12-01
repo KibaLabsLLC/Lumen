@@ -12,6 +12,7 @@
 #include "base/token.h"
 #include "content/browser/renderer_host/media/video_capture_provider.h"
 #include "content/public/browser/video_capture_device_launcher.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace content {

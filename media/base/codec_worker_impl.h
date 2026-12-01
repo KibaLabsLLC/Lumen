@@ -8,6 +8,7 @@
 #ifndef MEDIA_BASE_CODEC_WORKER_IMPL_H_
 #define MEDIA_BASE_CODEC_WORKER_IMPL_H_
 
+#include "base/compiler_specific.h"
 #include "base/functional/bind.h"
 #include "base/synchronization/lock.h"
 #include "base/threading/thread.h"

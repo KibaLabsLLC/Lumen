@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "components/page_info/core/proto/about_this_site_metadata.pb.h"
 
 namespace page_info::about_this_site_validation {
 

@@ -11,6 +11,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/time/clock.h"
 #include "base/trace_event/trace_event.h"
+#include "components/reading_list/core/proto/reading_list.pb.h"
 #include "components/sync/model/metadata_batch.h"
 #include "url/gurl.h"
 

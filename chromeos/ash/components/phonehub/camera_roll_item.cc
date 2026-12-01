@@ -5,6 +5,7 @@
 #include "chromeos/ash/components/phonehub/camera_roll_item.h"
 
 #include "base/strings/utf_string_conversions.h"
+#include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
 #include "ui/gfx/image/image.h"
 
 namespace ash::phonehub {

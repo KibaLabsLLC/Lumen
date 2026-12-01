@@ -4,8 +4,10 @@
 
 #include "components/optimization_guide/core/model_execution/simple_response_parser.h"
 
+#include "base/test/test.pb.h"
 #include "base/test/test_future.h"
 #include "components/optimization_guide/core/optimization_guide_util.h"
+#include "components/optimization_guide/proto/features/compose.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

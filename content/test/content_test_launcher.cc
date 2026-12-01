@@ -10,6 +10,7 @@
 #include "base/test/test_suite.h"
 #include "base/test/test_timeouts.h"
 #include "build/build_config.h"
+#include "build/ios_buildflags.h"
 #include "content/public/common/content_switches.h"
 #include "content/public/test/content_browser_test_shell_main_delegate.h"
 #include "content/public/test/content_test_suite_base.h"
@@ -17,6 +18,7 @@
 #include "content/shell/common/shell_switches.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/libfuzzer/fuzztest_init_helper.h"
+#include "ui/base/buildflags.h"
 #include "ui/base/ui_base_switches.h"
 
 #if BUILDFLAG(IS_WIN)

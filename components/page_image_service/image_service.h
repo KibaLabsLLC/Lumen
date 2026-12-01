@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/page_image_service/mojom/page_image_service.mojom.h"
 #include "url/gurl.h"
 
 namespace page_image_service {

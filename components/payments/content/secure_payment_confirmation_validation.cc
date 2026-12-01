@@ -21,6 +21,7 @@
 #include "components/payments/core/native_error_strings.h"
 #include "components/payments/core/secure_payment_confirmation_metrics.h"
 #include "components/webauthn/core/browser/webauthn_security_utils.h"
+#include "third_party/blink/public/common/features_generated.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

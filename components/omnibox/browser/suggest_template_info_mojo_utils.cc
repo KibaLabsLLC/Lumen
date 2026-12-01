@@ -12,8 +12,11 @@
 
 #include "base/strings/utf_string_conversions.h"
 #include "components/omnibox/browser/autocomplete_match.h"
+#include "components/omnibox/browser/fusebox_action.mojom.h"
 #include "components/omnibox/browser/fusebox_action_mojo_utils.h"
 #include "components/omnibox/browser/suggest_template_info_utils.h"
+#include "third_party/omnibox_proto/formatted_string.pb.h"
+#include "third_party/omnibox_proto/suggest_template_info.pb.h"
 #include "url/gurl.h"
 
 namespace suggest_template_info {

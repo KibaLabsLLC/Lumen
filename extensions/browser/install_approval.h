@@ -13,6 +13,7 @@
 #include "base/supports_user_data.h"
 #include "base/values.h"
 #include "extensions/browser/manifest_check_level.h"
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension_id.h"
 #include "ui/gfx/image/image_skia.h"
 

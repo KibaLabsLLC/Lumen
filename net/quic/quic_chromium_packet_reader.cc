@@ -13,6 +13,8 @@
 #include "net/base/net_errors.h"
 #include "net/quic/address_utils.h"
 #include "net/socket/diff_serv_code_point.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_clock.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_types.h"
 
 namespace net {
 

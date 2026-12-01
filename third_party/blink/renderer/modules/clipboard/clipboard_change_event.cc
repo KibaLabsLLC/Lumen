@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/modules/clipboard/clipboard_change_event.h"
 
+#include "third_party/blink/renderer/bindings/modules/v8/v8_clipboard_change_event_init.h"
 
 namespace blink {
 ClipboardChangeEvent::ClipboardChangeEvent(const Vector<String>& types,

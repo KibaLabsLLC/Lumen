@@ -9,6 +9,7 @@
 #include <utility>
 #include <vector>
 
+#include "chromeos/ash/experiences/arc/mojom/notifications.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace arc {

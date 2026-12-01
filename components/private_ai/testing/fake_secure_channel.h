@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "components/private_ai/proto/private_ai.pb.h"
 #include "components/private_ai/secure_channel.h"
 
 namespace private_ai {

@@ -9,6 +9,8 @@
 
 #include "base/memory/raw_ref.h"
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
+#include "device/vr/public/mojom/vr_service.mojom-forward.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

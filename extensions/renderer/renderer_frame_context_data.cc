@@ -5,6 +5,7 @@
 #include "extensions/renderer/renderer_frame_context_data.h"
 
 #include "extensions/renderer/renderer_context_data.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-forward.h"
 #include "third_party/blink/public/platform/web_security_origin.h"
 #include "third_party/blink/public/platform/web_url.h"
 #include "third_party/blink/public/web/blink.h"

@@ -23,6 +23,10 @@
 #include "components/metrics/unsent_log_store.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/cose.h"
+#include "third_party/federated_compute/src/fcp/protos/confidentialcompute/data_upload_config.pb.h"
+#include "third_party/metrics_proto/dwa/deidentified_web_analytics.pb.h"
+#include "third_party/metrics_proto/private_metrics/private_metrics.pb.h"
 
 namespace metrics::dwa {
 

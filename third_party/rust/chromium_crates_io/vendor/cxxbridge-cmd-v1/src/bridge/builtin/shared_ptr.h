@@ -1,4 +1,5 @@
 #pragma once
+#include "../../../include/cxx.h"
 #include <memory>
 
 namespace rust {

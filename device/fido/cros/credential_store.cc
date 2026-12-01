@@ -5,6 +5,7 @@
 #include "device/fido/cros/credential_store.h"
 
 #include "chromeos/dbus/u2f/u2f_client.h"
+#include "chromeos/dbus/u2f/u2f_interface.pb.h"
 #include "components/device_event_log/device_event_log.h"
 
 namespace device {

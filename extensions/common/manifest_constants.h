@@ -6,6 +6,7 @@
 #define EXTENSIONS_COMMON_MANIFEST_CONSTANTS_H_
 
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 
 namespace extensions {
 

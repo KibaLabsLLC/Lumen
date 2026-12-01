@@ -5,6 +5,8 @@
 #include "components/browser_ui/contacts_picker/android/contacts_picker_image_decoder.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace browser_ui {
 namespace {

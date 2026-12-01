@@ -14,6 +14,8 @@
 #include "base/version.h"
 #include "components/variations/client_filterable_state.h"
 #include "components/variations/processed_study.h"
+#include "components/variations/proto/study.pb.h"
+#include "components/variations/proto/variations_seed.pb.h"
 #include "components/variations/variations_layers.h"
 
 namespace variations {

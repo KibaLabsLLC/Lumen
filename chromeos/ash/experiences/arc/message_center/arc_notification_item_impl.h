@@ -15,6 +15,7 @@
 #include "chromeos/ash/experiences/arc/message_center/arc_notification_item.h"
 #include "chromeos/ash/experiences/arc/message_center/arc_notification_manager.h"
 #include "components/account_id/account_id.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/message_center/message_center.h"
 
 namespace ash {

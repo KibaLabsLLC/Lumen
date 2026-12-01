@@ -13,6 +13,7 @@
 #include "base/json/json_reader.h"
 #include "base/test/bind.h"
 #include "base/values.h"
+#include "chromeos/ash/components/boca/proto/receiver.pb.h"
 #include "google_apis/common/api_error_codes.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -11,6 +11,8 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "components/sync/model/crypto/nigori.h"
+#include "components/sync/protocol/nigori_local_data.pb.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 namespace {

@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "base/containers/flat_map.h"
+#include "third_party/skia/include/core/SkPath.h"
 #include "ui/gfx/geometry/size_f.h"
 
 namespace ash {

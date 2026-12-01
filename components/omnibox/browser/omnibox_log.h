@@ -18,6 +18,9 @@
 #include "components/omnibox/common/input_state.h"
 #include "components/sessions/core/session_id.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
+#include "third_party/metrics_proto/omnibox_input_type.pb.h"
+#include "ui/base/mojom/window_open_disposition.mojom-forward.h"
 #include "url/gurl.h"
 
 class AutocompleteResult;

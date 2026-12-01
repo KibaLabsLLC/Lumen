@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "third_party/blink/public/common/common_export.h"
+#include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"
 
 class GURL;
 

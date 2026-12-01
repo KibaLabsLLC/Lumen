@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/base64.h"
+#include "components/supervised_user/core/browser/proto/parent_access_callback.pb.h"
 
 namespace supervised_user {
 

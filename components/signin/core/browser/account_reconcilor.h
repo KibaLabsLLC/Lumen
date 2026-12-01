@@ -31,6 +31,7 @@
 #include "components/signin/public/identity_manager/tribool.h"
 #include "google_apis/gaia/google_service_auth_error.h"
 #include "net/device_bound_sessions/session_key.h"
+#include "services/network/public/mojom/device_bound_sessions.mojom.h"
 
 namespace signin {
 class AccountReconcilorDelegate;

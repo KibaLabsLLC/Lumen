@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/functional/bind.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_variant.h"

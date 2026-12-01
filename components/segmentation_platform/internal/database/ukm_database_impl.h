@@ -16,6 +16,7 @@
 #include "components/segmentation_platform/internal/database/ukm_database_backend.h"
 #include "components/segmentation_platform/internal/database/ukm_types.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "services/metrics/public/mojom/ukm_interface.mojom.h"
 #include "url/gurl.h"
 
 namespace segmentation_platform {

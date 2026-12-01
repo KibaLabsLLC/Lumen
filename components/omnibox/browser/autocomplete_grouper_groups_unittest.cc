@@ -5,6 +5,7 @@
 #include "components/omnibox/browser/autocomplete_grouper_groups.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/groups.pb.h"
 
 TEST(AutocompleteGrouperGroupsTest, Group) {
   Group group(4, {

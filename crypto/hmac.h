@@ -17,6 +17,7 @@
 #include "crypto/crypto_export.h"
 #include "crypto/hash.h"
 #include "crypto/secure_util.h"
+#include "third_party/boringssl/src/include/openssl/hmac.h"
 
 namespace crypto {
 

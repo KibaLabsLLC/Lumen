@@ -13,6 +13,7 @@
 #include "base/memory/weak_ptr.h"
 #include "media/base/audio_encoder.h"
 #include "media/base/status.h"
+#include "media/mojo/mojom/audio_encoder.mojom.h"
 #include "media/mojo/services/media_mojo_export.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"

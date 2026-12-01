@@ -9,6 +9,7 @@
 #include <memory>
 #include <string>
 
+#include "components/sync/protocol/data_type_state.pb.h"
 
 namespace sync_pb {
 class EntityMetadata;

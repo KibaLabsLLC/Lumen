@@ -9,6 +9,7 @@
 #include "base/atomic_sequence_num.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "printing/buildflags/buildflags.h"
 #include "printing/units.h"
 
 #if BUILDFLAG(USE_CUPS)
@@ -20,6 +21,7 @@
 #endif  // BUILDFLAG(USE_CUPS_IPP)
 
 #if BUILDFLAG(IS_WIN)
+#include "printing/mojom/print.mojom.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace printing {

@@ -16,6 +16,7 @@
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/platform/named_platform_channel.h"
 #include "mojo/public/cpp/system/message_pipe.h"
+#include "remoting/host/mojom/chromoting_host_services.mojom.h"
 
 namespace remoting {
 

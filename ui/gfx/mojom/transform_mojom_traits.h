@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/union_traits.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 #include "ui/gfx/geometry/transform.h"
+#include "ui/gfx/mojom/transform.mojom-shared.h"
 
 namespace mojo {
 

@@ -19,6 +19,7 @@
 #include "gpu/config/gpu_preferences.h"
 #include "media/base/encoder_status.h"
 #include "media/mojo/clients/mojo_media_log_service.h"
+#include "media/mojo/mojom/video_encode_accelerator.mojom.h"
 #include "media/video/fake_video_encode_accelerator.h"
 #include "media/video/video_encode_accelerator.h"
 #include "mojo/public/cpp/bindings/associated_remote.h"

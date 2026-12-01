@@ -5,6 +5,7 @@
 #include "components/search/search.h"
 
 #include "base/feature_list.h"
+#include "build/android_buildflags.h"
 #include "build/build_config.h"
 #include "components/search/ntp_features.h"
 #include "components/search_engines/template_url.h"

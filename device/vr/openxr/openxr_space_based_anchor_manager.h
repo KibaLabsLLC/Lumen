@@ -12,6 +12,7 @@
 #include "device/vr/openxr/openxr_anchor_manager.h"
 #include "device/vr/openxr/openxr_api_wrapper.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

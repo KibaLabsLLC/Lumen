@@ -7,6 +7,8 @@
 #include <memory>
 
 #include "base/check_op.h"
+#include "chromeos/ash/components/dbus/attestation/attestation_ca.pb.h"
+#include "chromeos/ash/components/dbus/attestation/interface.pb.h"
 #include "chromeos/ash/components/dbus/constants/attestation_constants.h"
 
 namespace ash::attestation {

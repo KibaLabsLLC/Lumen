@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "ash/webui/firmware_update_ui/mojom/firmware_update.mojom.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/strcat.h"
 

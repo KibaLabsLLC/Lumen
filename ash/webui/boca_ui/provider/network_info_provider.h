@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/services/network_config/public/cpp/cros_network_config_observer.h"

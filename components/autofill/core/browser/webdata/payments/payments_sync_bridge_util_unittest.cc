@@ -35,7 +35,10 @@
 #include "components/autofill/core/common/credit_card_network_identifiers.h"
 #include "components/facilitated_payments/core/features/features.h"
 #include "components/sync/base/client_tag_hash.h"
+#include "components/sync/protocol/autofill_specifics.pb.h"
+#include "components/sync/protocol/autofill_wallet_usage_specifics.pb.h"
 #include "components/sync/protocol/entity_data.h"
+#include "components/sync/protocol/entity_specifics.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace autofill {

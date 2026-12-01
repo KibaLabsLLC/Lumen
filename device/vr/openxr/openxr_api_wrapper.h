@@ -30,6 +30,7 @@
 #include "device/vr/public/cpp/xr_session_feature_set.h"
 #include "device/vr/vr_export.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <d3d11_4.h>

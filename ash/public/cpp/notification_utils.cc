@@ -5,6 +5,7 @@
 #include "ash/public/cpp/notification_utils.h"
 
 #include "base/strings/strcat.h"
+#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/gfx/vector_icon_types.h"
 #include "ui/message_center/public/cpp/notification.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"

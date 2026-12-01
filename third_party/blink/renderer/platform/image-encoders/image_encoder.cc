@@ -12,6 +12,7 @@
 #endif
 #include <stdio.h>  // Needed by jpeglib.h
 
+#include "third_party/libwebp/src/src/webp/encode.h"  // for WEBP_MAX_DIMENSION
 
 namespace blink {
 

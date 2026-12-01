@@ -5,6 +5,7 @@
 #include "components/sync/base/page_transition_conversion.h"
 
 #include "base/notreached.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "ui/base/page_transition_types.h"
 
 namespace syncer {

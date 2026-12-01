@@ -16,7 +16,10 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "base/types/optional_util.h"
+#include "components/metrics/public/mojom/call_stack_profile_collector.mojom.h"
 #include "mojo/public/cpp/base/proto_wrapper.h"
+#include "third_party/metrics_proto/chrome_user_metrics_extension.pb.h"
+#include "third_party/metrics_proto/sampled_profile.pb.h"
 
 namespace metrics {
 

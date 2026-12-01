@@ -20,6 +20,7 @@
 #include "net/http/http_auth_mechanism.h"
 #include "net/http/http_auth_scheme.h"
 #include "net/http/url_security_manager.h"
+#include "net/net_buildflags.h"
 
 namespace url {
 class SchemeHostPort;

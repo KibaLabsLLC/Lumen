@@ -19,6 +19,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/string_util.h"
 #include "third_party/blink/public/platform/web_font_description.h"
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 
 namespace {
 

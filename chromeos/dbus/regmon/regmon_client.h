@@ -13,6 +13,7 @@
 #include "base/files/scoped_file.h"
 #include "base/functional/callback.h"
 #include "base/functional/callback_forward.h"
+#include "chromeos/dbus/regmon/regmon_service.pb.h"
 
 namespace dbus {
 class Bus;

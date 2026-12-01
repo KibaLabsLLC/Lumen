@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_TRACING_SERVICE_H_
 
 #include "content/common/content_export.h"
+#include "services/tracing/public/mojom/tracing_service.mojom.h"
 
 namespace content {
 

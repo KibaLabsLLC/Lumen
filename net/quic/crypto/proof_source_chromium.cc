@@ -12,6 +12,7 @@
 #include "crypto/openssl_util.h"
 #include "crypto/sign.h"
 #include "net/cert/x509_util.h"
+#include "net/third_party/quiche/src/quiche/quic/core/crypto/crypto_protocol.h"
 
 using std::string;
 

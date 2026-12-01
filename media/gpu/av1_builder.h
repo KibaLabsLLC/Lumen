@@ -10,6 +10,9 @@
 #include <vector>
 
 #include "media/gpu/media_gpu_export.h"
+#include "third_party/libgav1/src/src/gav1/decoder_buffer.h"
+#include "third_party/libgav1/src/src/utils/constants.h"
+#include "third_party/libgav1/src/src/utils/types.h"
 
 namespace media {
 

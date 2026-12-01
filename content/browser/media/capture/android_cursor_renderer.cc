@@ -4,6 +4,10 @@
 
 #include "content/browser/media/capture/android_cursor_renderer.h"
 
+#include "third_party/skia/include/core/SkCanvas.h"
+#include "third_party/skia/include/core/SkPaint.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 
 // Only used by MouseCursorOverlayControllerAndroid, and is drawn and cached for
 // subsequent usages.

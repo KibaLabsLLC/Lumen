@@ -7,6 +7,7 @@
 
 #include "base/containers/enum_set.h"
 #include "services/network/public/cpp/integrity_metadata.h"
+#include "services/network/public/mojom/integrity_algorithm.mojom-blink.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 

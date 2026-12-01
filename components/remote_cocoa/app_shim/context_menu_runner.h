@@ -8,6 +8,7 @@
 #include <memory>
 
 #import "components/remote_cocoa/app_shim/menu_controller_cocoa_delegate_impl.h"
+#include "components/remote_cocoa/common/menu.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "ui/base/interaction/element_tracker_mac.h"

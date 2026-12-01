@@ -17,6 +17,7 @@
 #include "content/public/browser/render_frame_host.h"
 #include "storage/browser/file_system/file_system_url.h"
 #include "storage/common/file_system/file_system_types.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace content {
 

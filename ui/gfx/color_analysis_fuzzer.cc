@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/color_analysis.h"
 #include "ui/gfx/color_utils.h"
 

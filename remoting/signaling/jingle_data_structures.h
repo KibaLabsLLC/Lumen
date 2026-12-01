@@ -15,7 +15,9 @@
 
 #include "remoting/base/authentication_method.h"
 #include "remoting/base/errors.h"
+#include "remoting/proto/ftl/v1/xmpp.pb.h"
 #include "remoting/signaling/signaling_address.h"
+#include "third_party/webrtc/api/candidate.h"
 
 namespace remoting {
 

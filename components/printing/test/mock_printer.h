@@ -12,7 +12,10 @@
 #include <vector>
 
 #include "base/memory/ref_counted.h"
+#include "components/printing/common/print.mojom.h"
+#include "pdf/buildflags.h"
 #include "printing/image.h"
+#include "printing/mojom/print.mojom.h"
 #include "printing/units.h"
 
 #if BUILDFLAG(ENABLE_PDF)

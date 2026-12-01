@@ -6,6 +6,7 @@
 #define CC_TILES_RASTER_DARK_MODE_FILTER_H_
 
 #include "cc/cc_export.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 
 namespace cc {
 

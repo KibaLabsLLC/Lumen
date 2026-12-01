@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "base/memory/raw_ref.h"
 #include "components/android_autofill/browser/android_autofill_provider_bridge.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom.h"
 
 namespace autofill {
 

@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "base/sequence_checker.h"
+#include "components/performance_manager/public/mojom/web_memory.mojom.h"
 #include "content/public/browser/browsing_instance_id.h"
 #include "url/origin.h"
 

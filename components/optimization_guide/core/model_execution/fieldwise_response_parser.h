@@ -8,6 +8,7 @@
 #include <string>
 
 #include "components/optimization_guide/core/model_execution/response_parser.h"
+#include "components/optimization_guide/proto/fieldwise_parser_config.pb.h"
 
 namespace optimization_guide {
 

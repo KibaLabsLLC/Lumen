@@ -15,6 +15,7 @@
 #include "net/cookies/cookie_constants.h"
 #include "net/cookies/cookie_partition_key.h"
 #include "net/device_bound_sessions/cookie_craving_display.h"
+#include "net/device_bound_sessions/proto/storage.pb.h"
 #include "net/test/test_with_task_environment.h"
 #include "net/url_request/url_request_context_builder.h"
 #include "net/url_request/url_request_test_util.h"

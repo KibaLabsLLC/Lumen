@@ -29,6 +29,7 @@
 #include "media/base/video_frame.h"
 #include "skia/ext/skcolorspace_primaries.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 
 namespace media {
 namespace {

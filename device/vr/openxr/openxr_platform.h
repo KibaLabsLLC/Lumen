@@ -27,5 +27,6 @@
 #include <vulkan/vulkan_core.h>
 #endif
 
+#include "third_party/openxr/src/include/openxr/openxr_platform.h"
 
 #endif  // DEVICE_VR_OPENXR_OPENXR_PLATFORM_H_

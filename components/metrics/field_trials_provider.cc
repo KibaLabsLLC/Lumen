@@ -13,6 +13,7 @@
 #include "base/time/time.h"
 #include "components/variations/active_field_trials.h"
 #include "components/variations/synthetic_trial_registry.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace variations {
 namespace {

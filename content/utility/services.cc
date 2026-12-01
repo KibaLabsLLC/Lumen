@@ -11,7 +11,9 @@
 #include "base/no_destructor.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/task/thread_type.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "components/services/storage/public/mojom/storage_service.mojom.h"
 #include "components/services/storage/storage_service_impl.h"
 #include "content/child/child_process.h"
 #include "content/public/common/content_features.h"
@@ -19,9 +21,14 @@
 #include "content/public/utility/content_utility_client.h"
 #include "content/public/utility/utility_thread.h"
 #include "content/services/devtools_media_encoding_service/devtools_media_encoding_service_impl.h"
+#include "content/services/devtools_media_encoding_service/public/mojom/devtools_media_encoding_service.mojom.h"
+#include "content/services/resource_broker/public/mojom/resource_broker.mojom.h"
 #include "content/services/resource_broker/resource_broker_service_impl.h"
 #include "content/utility/on_device_model/on_device_model_sandbox_init.h"
+#include "device/vr/buildflags/buildflags.h"
 #include "media/base/media_switches.h"
+#include "media/gpu/buildflags.h"
+#include "media/media_buildflags.h"
 #include "mojo/public/cpp/bindings/interface_endpoint_client.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "mojo/public/cpp/bindings/service_factory.h"
@@ -29,7 +36,10 @@
 #include "services/data_decoder/data_decoder_service.h"
 #include "services/network/network_service.h"
 #include "services/on_device_model/on_device_model_service.h"
+#include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
+#include "services/tracing/public/mojom/tracing_service.mojom.h"
 #include "services/tracing/tracing_service.h"
+#include "services/video_capture/public/mojom/video_capture_service.mojom.h"
 #include "services/video_capture/video_capture_service_impl.h"
 
 #if BUILDFLAG(IS_MAC)
@@ -46,6 +56,8 @@
 
 #if BUILDFLAG(ENABLE_LIBRARY_CDMS)
 #include "media/cdm/cdm_adapter_factory.h"                   // nogncheck
+#include "media/mojo/mojom/cdm_service.mojom.h"              // nogncheck
+#include "media/mojo/mojom/frame_interface_factory.mojom.h"  // nogncheck
 #include "media/mojo/services/cdm_service.h"                 // nogncheck
 #include "media/mojo/services/cdm_service_broker.h"          // nogncheck
 #include "media/mojo/services/mojo_cdm_helper.h"             // nogncheck
@@ -57,6 +69,7 @@
 
 #if BUILDFLAG(ENABLE_VR) && !BUILDFLAG(IS_ANDROID)
 #include "content/services/isolated_xr_device/xr_device_service.h"  // nogncheck
+#include "device/vr/public/mojom/isolated_xr_service.mojom.h"       // nogncheck
 #endif
 
 #if BUILDFLAG(IS_WIN)
@@ -67,24 +80,29 @@ extern sandbox::TargetServices* g_utility_target_services;
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #include "sandbox/linux/services/libc_interceptor.h"
+#include "sandbox/policy/mojom/sandbox.mojom.h"
 #include "sandbox/policy/sandbox_type.h"
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 
 #if BUILDFLAG(IS_WIN) || (BUILDFLAG(GOOGLE_CHROME_BRANDING) && \
                           (BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)))
+#include "services/shape_detection/public/mojom/shape_detection_service.mojom.h"  // nogncheck
 #include "services/shape_detection/shape_detection_service.h"  // nogncheck
 #endif  // BUILDFLAG(IS_WIN) || (BUILDFLAG(GOOGLE_CHROME_BRANDING) &&
         // (BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)))
 
 #if BUILDFLAG(IS_WIN)
+#include "media/mojo/mojom/media_foundation_service.mojom.h"  // nogncheck
 #include "media/mojo/services/media_foundation_service_broker.h"  // nogncheck
 #endif  // BUILDFLAG(IS_WIN)
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
+#include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"  // nogncheck
 #include "services/webnn/webnn_compiler_service_impl.h"
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
 
 #if BUILDFLAG(IS_ANDROID)
+#include "media/mojo/mojom/mediadrm_support.mojom.h"       // nogncheck
 #include "media/mojo/services/mediadrm_support_service.h"  // nogncheck
 #endif  // BUILDFLAG(IS_ANDROID)
 
@@ -104,6 +122,7 @@ extern sandbox::TargetServices* g_utility_target_services;
 #if BUILDFLAG(ENABLE_GPU_CHANNEL_MEDIA_CAPTURE)
 #include "media/capture/capture_switches.h"
 #include "services/viz/public/cpp/gpu/gpu.h"
+#include "services/viz/public/mojom/gpu.mojom.h"
 #endif  // BUILDFLAG(ENABLE_GPU_CHANNEL_MEDIA_CAPTURE)
 
 namespace content {

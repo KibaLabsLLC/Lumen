@@ -4,6 +4,7 @@
 
 #include "extensions/browser/manifest_v2_util.h"
 
+#include "extensions/buildflags/buildflags.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest.h"
 

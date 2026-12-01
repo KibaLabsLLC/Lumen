@@ -18,6 +18,9 @@
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/permissions/resolvers/permission_prompt_options.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/device/public/mojom/geolocation.mojom.h"
+#include "services/device/public/mojom/geolocation_context.mojom.h"
+#include "services/device/public/mojom/geoposition.mojom.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID)

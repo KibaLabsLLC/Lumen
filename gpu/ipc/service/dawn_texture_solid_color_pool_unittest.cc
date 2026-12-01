@@ -14,6 +14,7 @@
 #include "media/base/win/d3d12_mocks.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/win/d3d_shared_fence.h"
 #include "ui/gl/dc_commit_error.h"
 #include "ui/gl/dcomp_mocks.h"

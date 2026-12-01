@@ -9,6 +9,7 @@
 
 #include "base/files/file_path.h"
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ash {
 

@@ -5,6 +5,7 @@
 #include "device/vr/public/cpp/features.h"
 
 #include "base/feature_list.h"
+#include "device/vr/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_OPENXR) && BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"

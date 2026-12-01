@@ -10,6 +10,12 @@
 
 #include "base/notreached.h"
 #include "skia/rusty_jpeg_feature.h"
+#include "third_party/skia/experimental/rust_jpeg/decoder/SkJpegRustDecoder.h"
+#include "third_party/skia/experimental/rust_jpeg/encoder/SkJpegRustEncoder.h"
+#include "third_party/skia/include/codec/SkJpegDecoder.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/encode/SkJpegEncoder.h"
 #include "ui/gfx/codec/vector_wstream.h"
 
 namespace gfx {

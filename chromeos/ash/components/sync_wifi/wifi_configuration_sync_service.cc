@@ -17,6 +17,7 @@
 #include "chromeos/ash/components/sync_wifi/synced_network_updater_impl.h"
 #include "chromeos/ash/components/sync_wifi/wifi_configuration_bridge.h"
 #include "chromeos/ash/components/timer_factory/timer_factory_impl.h"
+#include "chromeos/services/network_config/public/mojom/cros_network_config.mojom.h"
 #include "components/sync/base/report_unrecoverable_error.h"
 #include "components/sync/model/client_tag_based_data_type_processor.h"
 #include "components/sync/model/data_type_store.h"

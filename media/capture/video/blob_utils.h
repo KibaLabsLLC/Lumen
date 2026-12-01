@@ -6,6 +6,7 @@
 #define MEDIA_CAPTURE_VIDEO_BLOB_UTILS_H_
 
 #include "base/containers/span.h"
+#include "media/capture/mojom/image_capture.mojom.h"
 
 namespace media {
 

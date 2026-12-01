@@ -17,6 +17,7 @@
 #include "components/metrics/dwa/dwa_service.h"
 #include "components/metrics/metrics_service_observer.h"
 #include "components/variations/variations_seed_store.h"
+#include "third_party/federated_compute/src/fcp/confidentialcompute/cose.h"
 
 namespace metrics_services_manager {
 class MetricsServicesManager;

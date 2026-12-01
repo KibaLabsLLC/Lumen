@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_CONTEXTUAL_SEARCH_FAKE_VARIATIONS_CLIENT_H_
 #define COMPONENTS_CONTEXTUAL_SEARCH_FAKE_VARIATIONS_CLIENT_H_
 
+#include "components/variations/variations.mojom.h"
 #include "components/variations/variations_client.h"
 
 namespace contextual_search {

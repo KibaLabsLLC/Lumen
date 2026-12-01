@@ -19,6 +19,7 @@
 #include "media/base/video_encoder.h"
 #include "media/gpu/windows/d3d12_video_helpers.h"
 #include "media/gpu/windows/format_utils.h"
+#include "third_party/libaom/source/libaom/av1/ratectrl_rtc.h"
 
 namespace media {
 

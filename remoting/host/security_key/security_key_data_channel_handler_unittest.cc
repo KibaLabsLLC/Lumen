@@ -16,6 +16,7 @@
 #include "net/base/io_buffer.h"
 #include "remoting/base/compound_buffer.h"
 #include "remoting/host/host_mock_objects.h"
+#include "remoting/proto/security_key.pb.h"
 #include "remoting/protocol/fake_message_pipe.h"
 #include "remoting/protocol/fake_message_pipe_wrapper.h"
 #include "testing/gmock/include/gmock/gmock.h"

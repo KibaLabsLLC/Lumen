@@ -10,6 +10,7 @@
 #include "chromeos/ash/services/auth_factor_config/auth_factor_config.h"
 #include "chromeos/ash/services/auth_factor_config/password_factor_editor.h"
 #include "chromeos/ash/services/auth_factor_config/pin_factor_editor.h"
+#include "chromeos/ash/services/auth_factor_config/public/mojom/auth_factor_config.mojom-test-utils.h"
 #include "chromeos/ash/services/auth_factor_config/recovery_factor_editor.h"
 
 namespace ash::auth {

@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_HANDWRITING_HANDWRITING_RECOGNIZER_IMPL_H_
 #define CONTENT_BROWSER_HANDWRITING_HANDWRITING_RECOGNIZER_IMPL_H_
 
+#include "third_party/blink/public/mojom/handwriting/handwriting.mojom.h"
 
 namespace content {
 

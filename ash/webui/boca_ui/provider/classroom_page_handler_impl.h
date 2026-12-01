@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "ash/webui/boca_ui/mojom/boca.mojom.h"
 #include "base/memory/weak_ptr.h"
 #include "base/types/expected.h"
 #include "google_apis/common/api_error_codes.h"

@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 
 namespace ui {
 class AXPlatformNodeBase;

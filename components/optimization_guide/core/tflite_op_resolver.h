@@ -5,6 +5,8 @@
 #ifndef COMPONENTS_OPTIMIZATION_GUIDE_CORE_TFLITE_OP_RESOLVER_H_
 #define COMPONENTS_OPTIMIZATION_GUIDE_CORE_TFLITE_OP_RESOLVER_H_
 
+#include "third_party/tflite/src/tensorflow/lite/model.h"
+#include "third_party/tflite/src/tensorflow/lite/mutable_op_resolver.h"
 
 namespace optimization_guide {
 

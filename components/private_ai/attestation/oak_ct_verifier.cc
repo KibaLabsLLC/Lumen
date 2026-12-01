@@ -25,6 +25,8 @@
 #include "net/cert/cert_verify_result.h"
 #include "net/cert/ct_policy_status.h"
 #include "net/cert/x509_certificate.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "third_party/boringssl/src/include/openssl/pool.h"
 
 namespace private_ai {
 

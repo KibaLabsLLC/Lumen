@@ -53,6 +53,7 @@
 #include "services/device/usb/usb_descriptors.h"
 #include "services/device/usb/usb_service_win.h"
 #include "services/device/utils/setupdi_utils_win.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace device {
 

@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "components/web_package/signed_web_bundles/rust/signed_web_bundles_rust.h"
 
 namespace web_package {
 
