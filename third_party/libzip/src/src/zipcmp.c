@@ -51,7 +51,9 @@
 #include "getopt.h"
 #endif
 
+#include "zip.h"
 
+#include "compat.h"
 
 #include "diff_output.h"
 

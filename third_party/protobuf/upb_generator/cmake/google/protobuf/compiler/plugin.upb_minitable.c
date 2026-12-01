@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "upb/generated_code_support.h"
 #include "google/protobuf/compiler/plugin.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
 #include "upb/port/def.inc"

@@ -292,6 +292,7 @@ local void fixedtables(struct inflate_state FAR *state) {
         virgin = 0;
     }
 #else /* !BUILDFIXED */
+#   include "inffixed.h"
 #endif /* BUILDFIXED */
     state->lencode = lenfix;
     state->lenbits = 9;

@@ -96,7 +96,12 @@ PA_REFERENCE_RE = re.compile(r'PA_BUILDFLAG\(|PA_DCHECK|PA_CHECK\b|'
                              r'base::allocator::|PartitionAlloc')
 PA_SUBTREE = pathlib.Path('base/allocator/partition_allocator/src')
 
-SOURCE_EXTS = ('.cc', '.h', '.cpp', '.mm', '.hpp', '.inc', '.ipp')
+# Every language the build compiles from this tree.  C and Objective-C files
+# are stripped by the same import, and a `.c` file with a missing include fails
+# the same way as a `.cc` (`third_party/zlib/contrib/optimizations/inflate.c`
+# lost `#include "inffixed.h"` and the fixed-code tables with it).
+SOURCE_EXTS = ('.cc', '.h', '.cpp', '.mm', '.hpp', '.inc', '.ipp', '.c',
+               '.cxx', '.m', '.hh', '.hxx')
 SKIP_DIRS = {'.git', '.agents', '.claude', 'out', 'node_modules'}
 
 # Headers GN writes into the generated directory, so they never exist in the
@@ -479,8 +484,11 @@ def main():
                            'this checkout\'s layout instead of downloading '
                            'them (repeatable; nothing is fetched when given)')
   parser.add_argument('--all-files', action='store_true',
-                      help='consider every C++ file, not only the ones that '
+                      help='consider every source file, not only the ones that '
                            'mention PartitionAlloc')
+  parser.add_argument('--ext', action='append', default=[],
+                      help='only consider files with this extension, e.g. '
+                           '--ext .c (repeatable)')
   parser.add_argument('--subtree', action='append', default=[],
                       help='only consider files under this path (repeatable)')
   parser.add_argument('--jobs', type=int, default=8)
@@ -489,6 +497,9 @@ def main():
   args = parser.parse_args()
 
   files = sorted(set(candidates(args.all_files)))
+  if args.ext:
+    wanted = {e if e.startswith('.') else '.' + e for e in args.ext}
+    files = [f for f in files if os.path.splitext(f)[1] in wanted]
   if args.subtree:
     files = [f for f in files if any(f.startswith(s) for s in args.subtree)]
   print(f'candidates: {len(files)}')

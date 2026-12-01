@@ -27,6 +27,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
+# include "config.h"
 #endif
 
 #ifndef OPUS_BUILD
@@ -53,9 +54,12 @@
 #include "cpu_support.h"
 
 #ifdef ENABLE_DEEP_PLC
+#include "dred_rdovae_dec_data.h"
+#include "dred_rdovae_dec.h"
 #endif
 
 #ifdef ENABLE_OSCE
+#include "osce.h"
 #endif
 
 struct OpusDecoder {

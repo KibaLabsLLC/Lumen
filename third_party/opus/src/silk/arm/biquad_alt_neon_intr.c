@@ -26,11 +26,13 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <arm_neon.h>
 #ifdef OPUS_CHECK_ASM
 # include <string.h>
+# include "stack_alloc.h"
 #endif
 #include "SigProc_FIX.h"
 

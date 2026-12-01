@@ -212,7 +212,7 @@ a revision that still has it (`raw.githubusercontent.com/chromium/chromium/
 ### Restoring the whole class, tree-wide
 
 Fixing the files one build error at a time is the same mistake the import made,
-so the pass runs over every C++ file at once. `--all-files` considers all of
+so the pass runs over every source file at once. `--all-files` considers all of
 them instead of only the ones that mention PartitionAlloc, and `--oracle-tree`
 compares against local archives of upstream at the chosen tag instead of
 downloading each file:
@@ -265,6 +265,28 @@ Guards, so a re-run cannot add anything wrong or twice:
 Only include lines are written; no other line is edited, deleted, reordered or
 reformatted, so the diff is additions only. A clean `--check` afterwards means
 the class is repaired; the compiler is still the end-to-end check.
+
+### Which files a pass covers
+
+The import emptied includes out of the C and Objective-C sources the same way
+it did out of the C++ ones, so the pass covers every language the build
+compiles: `.cc`, `.hh`, `.hpp`, `.hxx`, `.h`, `.inc`, `.ipp`, `.c`, `.cxx` and
+`.m` (`SOURCE_EXTS`). Assembly (`.S`, `.asm`) is deliberately not included: a
+check against the archives found no quoted include missing from any of them.
+`--ext` limits a run to the given extensions, which is how the languages added
+later were replayed without re-planning the 24000 files already done:
+
+```bash
+python3 tools/gn_import_repair/repair_includes.py --check --all-files \
+    --ext .c --ext .cxx --ext .m --ext .hh --ext .hxx --oracle-tree /tmp/era159
+```
+
+That pass restored 82 include lines in 73 files. One of them is
+`third_party/zlib/contrib/optimizations/inflate.c`, whose emptied
+`#else /* !BUILDFIXED */` branch had dropped `#   include "inffixed.h"`, leaving
+the build to fail on undeclared `lenfix` and `distfix`. The file list, not the
+resolver, was the gap: a language covered only once stays exposed, so extend
+`SOURCE_EXTS` rather than fixing the file the build names.
 
 ## Checking the includes by compiling
 

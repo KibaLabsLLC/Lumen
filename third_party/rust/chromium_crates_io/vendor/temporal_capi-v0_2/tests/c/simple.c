@@ -1,3 +1,8 @@
+#include "ArithmeticOverflow.d.h"
+#include "Calendar.h"
+#include "DisplayCalendar.d.h"
+#include "PlainDate.h"
+#include "diplomat_runtime.h"
 #include <stdio.h>
 
 int main() {
