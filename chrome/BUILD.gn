@@ -1,0 +1,20 @@
+# Copyright 2025 The KibaOS Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# KibaOS has no Chromium browser, but the tree still contains third-party build
+# files that name the //chrome target from their data deps, e.g.
+# //third_party/devtools-frontend/src/test/api/BUILD.gn:
+#
+#   if (build_with_chromium) {
+#     if (!is_ios && !is_android && !is_castos && !is_fuchsia &&
+#         !is_chromeos_device) {
+#       data_deps += [ "//chrome" ]
+#     }
+#   }
+#
+# That label is upstream code we do not patch, so keep a target that resolves
+# without pulling anything back in. Nothing in this directory builds a browser:
+# the desktop shell is //lumen:chrome, which lives in //lumen.
+group("chrome") {
+}
