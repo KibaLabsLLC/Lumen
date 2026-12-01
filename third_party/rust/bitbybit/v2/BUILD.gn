@@ -15,6 +15,12 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/bit_size.rs",
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/bitenum.rs",
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/bitfield/codegen.rs",
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/bitfield/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/bitfield/parsing.rs",
+    "//third_party/rust/chromium_crates_io/vendor/bitbybit-v2/src/lib.rs",
   ]
   inputs = []
 

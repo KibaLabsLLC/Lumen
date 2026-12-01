@@ -16,6 +16,37 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/naming_conventions.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/adx.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/aes.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/avx.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/avx2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/avx512.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/avx512ifma.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/bmi1.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/bmi2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/fma.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/lzcnt.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m128_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m128d_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m128i_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m256_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m256d_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m256i_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m512_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m512d_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/m512i_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/pclmulqdq.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/popcnt.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/rdrand.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/rdseed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/sse.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/sse2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/sse3.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/sse4_1.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/sse4_2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/safe_arch-v1/src/x86_x64/ssse3.rs",
   ]
   inputs = []
 

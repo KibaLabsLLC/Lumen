@@ -15,6 +15,15 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/databake.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/map.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/serde.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/serde_helpers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/store/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/store/slice_impl.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/store/vec_impl.rs",
+    "//third_party/rust/chromium_crates_io/vendor/litemap-v0_8/src/testing.rs",
   ]
   inputs = []
 

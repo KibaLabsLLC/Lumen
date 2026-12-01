@@ -14,6 +14,14 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/codecs.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/demuxer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/ebml.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/lacing.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/schema.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/segment.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/src/tags.rs",
   ]
   inputs = []
 

@@ -15,6 +15,15 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/kebab.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/lower_camel.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/shouty_kebab.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/shouty_snake.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/snake.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/title.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/train.rs",
+    "//third_party/rust/chromium_crates_io/vendor/heck-v0_5/src/upper_camel.rs",
   ]
   inputs = []
 

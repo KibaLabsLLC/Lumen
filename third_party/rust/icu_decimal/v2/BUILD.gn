@@ -15,6 +15,17 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/abstract_formatter.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/compact_formatter.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/decimal_formatter.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/grouper.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/options.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/parts.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/preferences.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/provider.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/src/size_test_macro.rs",
   ]
   inputs = []
 

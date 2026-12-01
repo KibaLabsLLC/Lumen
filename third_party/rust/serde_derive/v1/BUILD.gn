@@ -15,6 +15,34 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/bound.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/enum_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/enum_adjacently.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/enum_externally.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/enum_internally.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/enum_untagged.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/identifier.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/struct_.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/tuple.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/de/unit.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/deprecated.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/dummy.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/fragment.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/ast.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/attr.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/case.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/check.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/ctxt.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/name.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/receiver.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/respan.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/internals/symbol.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/pretend.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/ser.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_derive-v1/src/this.rs",
   ]
   inputs = []
 

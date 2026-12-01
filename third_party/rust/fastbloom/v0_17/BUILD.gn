@@ -15,6 +15,11 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/bit_vector.rs",
+    "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/builder.rs",
+    "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/hasher.rs",
+    "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/math.rs",
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/fastbloom-v0_17/src/../README.md" ]
 

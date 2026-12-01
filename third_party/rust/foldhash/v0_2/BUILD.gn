@@ -15,6 +15,11 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/convenience.rs",
+    "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/fast.rs",
+    "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/quality.rs",
+    "//third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/src/seed.rs",
   ]
   inputs = []
 

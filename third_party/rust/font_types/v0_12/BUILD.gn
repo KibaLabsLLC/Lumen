@@ -15,6 +15,23 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/bbox.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/fixed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/fword.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/glyph_id.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/int24.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/longdatetime.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/matrix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/name_id.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/offset.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/point.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/raw.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/serde_test.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/table_data.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/tag.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/uint24.rs",
+    "//third_party/rust/chromium_crates_io/vendor/font-types-v0_12/src/version.rs",
   ]
   inputs = []
 

@@ -14,6 +14,35 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/aat_layout.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/blob.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/buffer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/color.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/draw.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/face.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/font.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/font_funcs.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/map.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/object.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_color.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_layout.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_math.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_name.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_name_languages.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_tag.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/ot_var.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/paint.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/paint/backend.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/plan.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/rendering.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/set.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/shape.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/shape_plan.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/subset/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/subset/user_data.rs",
+    "//third_party/rust/chromium_crates_io/vendor/harfrust_capi-v0_16/src/unicode.rs",
   ]
   inputs = []
 

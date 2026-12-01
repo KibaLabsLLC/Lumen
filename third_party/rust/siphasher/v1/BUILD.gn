@@ -15,6 +15,12 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/sip.rs",
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/sip128.rs",
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/tests128.rs",
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/siphasher-v1/src/../README.md" ]
 

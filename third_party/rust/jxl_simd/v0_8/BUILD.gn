@@ -15,6 +15,17 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/aarch64/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/aarch64/neon.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/float16.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/scalar.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/wasm32/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/wasm32/simd128.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/x86_64/avx.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/x86_64/avx512.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/x86_64/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/src/x86_64/sse42.rs",
   ]
   inputs = []
 

@@ -16,6 +16,14 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/bin/addr2line.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/frame.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/function.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/line.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/loader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/lookup.rs",
+    "//third_party/rust/chromium_crates_io/vendor/addr2line-v0_27/src/unit.rs",
   ]
   inputs = []
 

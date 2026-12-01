@@ -15,6 +15,10 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/memoffset-v0_9/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/memoffset-v0_9/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/memoffset-v0_9/src/offset_of.rs",
+    "//third_party/rust/chromium_crates_io/vendor/memoffset-v0_9/src/raw_field.rs",
+    "//third_party/rust/chromium_crates_io/vendor/memoffset-v0_9/src/span_of.rs",
   ]
   inputs = []
 

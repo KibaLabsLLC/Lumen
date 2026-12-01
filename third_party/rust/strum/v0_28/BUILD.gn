@@ -15,6 +15,8 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/strum-v0_28/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/strum-v0_28/src/additional_attributes.rs",
+    "//third_party/rust/chromium_crates_io/vendor/strum-v0_28/src/lib.rs",
   ]
   inputs = []
 

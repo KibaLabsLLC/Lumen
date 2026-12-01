@@ -15,6 +15,24 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bit_depth.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/reader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/reader/no_std_readers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/reader/std_readers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/reader/zcursor_no_std.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/traits.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/writer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/writer/no_std_writer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/bytestream/writer/std_writer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/colorspace.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/log.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/options.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/options/decoder.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/options/encoder.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/result.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/src/serde.rs",
   ]
   inputs = []
 

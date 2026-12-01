@@ -15,6 +15,9 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/unicode-xid-v0_2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/unicode-xid-v0_2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/unicode-xid-v0_2/src/tables.rs",
+    "//third_party/rust/chromium_crates_io/vendor/unicode-xid-v0_2/src/tests.rs",
   ]
   inputs = []
 

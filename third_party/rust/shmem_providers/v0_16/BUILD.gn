@@ -14,6 +14,9 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/shmem_providers-v0_16/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/shmem_providers-v0_16/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shmem_providers-v0_16/src/pipes.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shmem_providers-v0_16/src/unix_shmem_server.rs",
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/shmem_providers-v0_16/src/../README.md" ]
 

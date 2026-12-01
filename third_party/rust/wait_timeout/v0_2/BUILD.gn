@@ -14,6 +14,12 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/bin/exit.rs",
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/bin/reader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/bin/sleep.rs",
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/unix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/wait-timeout-v0_2/src/windows.rs",
   ]
   inputs = []
 

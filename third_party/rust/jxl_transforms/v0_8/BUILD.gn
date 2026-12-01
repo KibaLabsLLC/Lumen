@@ -14,6 +14,23 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct16.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct2d.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct32.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct4.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct8.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/idct_large.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct16.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct2d.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct32.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct4.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/reinterpreting_dct8.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/transform.rs",
+    "//third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/src/transform_map.rs",
   ]
   inputs = []
 

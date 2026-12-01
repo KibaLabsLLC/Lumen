@@ -14,6 +14,16 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/bin/ift_extend.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/bin/ift_graph.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/font_patch.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/glyph_keyed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/patch_group.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/patchmap.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/short_string.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/table_keyed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_11/src/url_templates.rs",
   ]
   inputs = []
 

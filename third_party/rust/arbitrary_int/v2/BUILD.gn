@@ -15,6 +15,14 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/arbitrary.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/quickcheck.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/signed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/traits.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/unsigned.rs",
+    "//third_party/rust/chromium_crates_io/vendor/arbitrary-int-v2/src/v1_number_compat.rs",
   ]
   inputs = []
 

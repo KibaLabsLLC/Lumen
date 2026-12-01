@@ -14,8 +14,26 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/item.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/macros/features.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/macros/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/macros/perform.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/meta.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/platform/apple.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/platform/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/platform/standard.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/platform/wasm.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/platform/windows.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/section_parse.rs",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/sections.rs",
   ]
   inputs = [
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/../docs/BUILD.md",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/../docs/GENERATED.md",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/../docs/LIFE_BEFORE_MAIN.md",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/../docs/PREAMBLE.md",
+    "//third_party/rust/chromium_crates_io/vendor/link-section-v0_19/src/../docs/REEXPORT.md",
   ]
 
   build_native_rust_unit_tests = false

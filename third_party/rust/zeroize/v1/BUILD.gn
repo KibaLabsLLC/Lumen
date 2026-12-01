@@ -15,8 +15,14 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/aarch64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/barrier.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/stack.rs",
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/x86.rs",
   ]
   inputs = [
+    "//third_party/rust/chromium_crates_io/vendor/zeroize-v1/src/../README.md",
   ]
 
   build_native_rust_unit_tests = false

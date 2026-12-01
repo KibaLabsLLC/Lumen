@@ -15,6 +15,8 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/byteorder-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/byteorder-v1/src/io.rs",
+    "//third_party/rust/chromium_crates_io/vendor/byteorder-v1/src/lib.rs",
   ]
   inputs = []
 

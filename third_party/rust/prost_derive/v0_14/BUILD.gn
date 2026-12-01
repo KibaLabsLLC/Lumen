@@ -14,6 +14,13 @@ cargo_crate("lib") {
   crate_type = "proc-macro"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/group.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/map.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/message.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/oneof.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/field/scalar.rs",
+    "//third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14/src/lib.rs",
   ]
   inputs = []
 

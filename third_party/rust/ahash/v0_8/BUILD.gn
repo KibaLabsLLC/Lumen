@@ -15,6 +15,16 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/aes_hash.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/convert.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/fallback_hash.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/hash_map.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/hash_quality_test.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/hash_set.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/operations.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/random_state.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ahash-v0_8/src/specialize.rs",
   ]
   inputs = []
 

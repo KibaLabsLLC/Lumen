@@ -14,6 +14,33 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/attribute.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/escape.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/macros.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/name.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/namespace.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/config.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/events.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/lexer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_cdata.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_closing_tag_name.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_comment.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_declaration.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_doctype.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_opening_tag.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_processing_instruction.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/inside_reference.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/reader/parser/outside_tag.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/util.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/writer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/writer/config.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/writer/emitter.rs",
+    "//third_party/rust/chromium_crates_io/vendor/xml-v1/src/writer/events.rs",
   ]
   inputs = []
 

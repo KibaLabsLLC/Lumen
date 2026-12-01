@@ -14,6 +14,11 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/c_brotli.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/decode_error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/rust_brotli.rs",
+    "//third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/src/sys.rs",
   ]
   inputs = []
 

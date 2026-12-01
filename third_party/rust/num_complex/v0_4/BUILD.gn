@@ -15,6 +15,11 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/cast.rs",
+    "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/complex_float.rs",
+    "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/crand.rs",
+    "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/src/pow.rs",
   ]
   inputs = []
 

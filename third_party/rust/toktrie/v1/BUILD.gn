@@ -15,6 +15,12 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/bytes.rs",
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/recognizer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/svob.rs",
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/tokenv.rs",
+    "//third_party/rust/chromium_crates_io/vendor/toktrie-v1/src/toktree.rs",
   ]
   inputs = []
 

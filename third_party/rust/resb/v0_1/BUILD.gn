@@ -15,6 +15,16 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/binary.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/binary/deserializer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/binary/header.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/binary/helpers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/binary/serializer.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/bundle.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/text.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/text/reader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/resb-v0_1/src/text/reader/parse_state.rs",
   ]
   inputs = []
 

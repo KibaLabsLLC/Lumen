@@ -14,6 +14,33 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bin/brotli-decompressor.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bin/error_handling_tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bin/ffi_stream_tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bin/integration_tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bin/tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bit_reader/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/bit_reader/regression_tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/brotli_alloc.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/context.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/decode.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/dictionary/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/ffi/alloc_util.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/ffi/interface.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/ffi/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/huffman/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/huffman/tests.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/io_wrappers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/memory.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/prefix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/reader.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/shared_dictionary.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/state.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/test.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/test_metadata.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/transform.rs",
+    "//third_party/rust/chromium_crates_io/vendor/brotli-decompressor-v6/src/writer.rs",
   ]
   inputs = []
 

@@ -14,6 +14,16 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_cfg.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_eq_align.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_eq_size.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_fields.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_impl.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_obj_safe.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_trait.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/assert_type.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/const_assert.rs",
+    "//third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src/lib.rs",
   ]
   inputs = []
 

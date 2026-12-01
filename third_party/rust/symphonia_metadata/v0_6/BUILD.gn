@@ -14,6 +14,24 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/ape.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/embedded.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/embedded/flac.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/embedded/riff.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/embedded/vorbis.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v1.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v2/frames.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v2/frames/readers.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v2/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v2/unsync.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/base64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/id3v1.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/id3v2.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/images.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/itunes.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils/std_tag.rs",
   ]
   inputs = []
 

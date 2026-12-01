@@ -14,6 +14,23 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/parking_lot.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/spinwait.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/generic.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/linux.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/redox.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/sgx.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/unix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/wasm.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/wasm_atomic.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/windows/bindings.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/windows/keyed_event.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/windows/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/thread_parker/windows/waitaddress.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/util.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/src/word_lock.rs",
   ]
   inputs = []
 

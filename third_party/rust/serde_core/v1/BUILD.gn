@@ -15,6 +15,25 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/crate_root.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/de/ignored_any.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/de/impls.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/de/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/de/value.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/format.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/macros.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/content.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/doc.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/seed.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/size_hint.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/private/string.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/ser/fmt.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/ser/impls.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/ser/impossible.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/ser/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/serde_core-v1/src/std_error.rs",
   ]
   inputs = []
 

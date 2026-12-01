@@ -14,8 +14,21 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/macros/features.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/macros/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/macros/perform.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/parse.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/priority.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/priority_aix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/statics.rs",
   ]
   inputs = [
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/../docs/BUILD.md",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/../docs/GENERATED.md",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/../docs/LIFE_BEFORE_MAIN.md",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/../docs/PREAMBLE.md",
+    "//third_party/rust/chromium_crates_io/vendor/ctor-v1/src/../docs/REEXPORT.md",
   ]
 
   build_native_rust_unit_tests = false

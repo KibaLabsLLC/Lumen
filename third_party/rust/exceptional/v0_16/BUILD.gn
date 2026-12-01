@@ -14,6 +14,9 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/exceptional-v0_16/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/exceptional-v0_16/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/exceptional-v0_16/src/unix_signals.rs",
+    "//third_party/rust/chromium_crates_io/vendor/exceptional-v0_16/src/windows_exceptions.rs",
   ]
   inputs = [ "//third_party/rust/chromium_crates_io/vendor/exceptional-v0_16/src/../README.md" ]
 

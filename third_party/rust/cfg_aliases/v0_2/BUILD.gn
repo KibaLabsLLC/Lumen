@@ -15,6 +15,7 @@ cargo_crate("buildrs_support") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/cfg_aliases-v0_2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/cfg_aliases-v0_2/src/lib.rs",
   ]
   inputs = []
 

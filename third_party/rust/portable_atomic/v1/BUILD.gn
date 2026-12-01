@@ -14,6 +14,58 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/cfgs.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/gen/build.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/gen/utils.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/arm_linux.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/aarch64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/intrinsics.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/macros.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/powerpc64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/riscv64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/s390x.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic128/x86_64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic64/arm_linux.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic64/macros.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic64/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/atomic64/riscv32.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/avr.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/core_atomic.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/aarch64_aa64reg.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/aarch64_apple.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/aarch64_fuchsia.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/aarch64_illumos.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/aarch64_windows.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/auxv.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/powerpc64_aix.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/riscv_linux.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/detect/x86_64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/outline_atomics.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/seq_lock.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/seq_lock_common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/seq_lock_wide.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/fallback/utils.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/float/aarch64.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/float/int.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/float/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/armv4t.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/armv6m.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/avr.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/msp430.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/riscv.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/interrupt/xtensa.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/msp430.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/riscv.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/imp/x86.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/tests/helper.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/tests/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/utils.rs",
   ]
   inputs = []
 
@@ -30,8 +82,11 @@ cargo_crate("lib") {
   build_root =
       "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/build.rs"
   build_sources = [
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/build.rs",
   ]
   build_script_inputs = [
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/../version.rs",
+    "//third_party/rust/chromium_crates_io/vendor/portable-atomic-v1/src/gen/build.rs",
   ]
 
   # Only for usage from third-party crates. Add the crate to

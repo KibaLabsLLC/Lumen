@@ -15,6 +15,20 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/builder.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/common.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/double.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/frontend/databake.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/frontend/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/frontend/serde.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/frontend/zerovec.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/multi_named.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/parser/error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/parser/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/parser/token.rs",
+    "//third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/src/single.rs",
   ]
   inputs = []
 

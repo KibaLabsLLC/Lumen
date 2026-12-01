@@ -15,6 +15,17 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/error.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/hir/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/hir/parse.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/int.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/interpolate.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/nfa.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/pikevm.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/pool.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/string.rs",
+    "//third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/src/utf8.rs",
   ]
   inputs = []
 

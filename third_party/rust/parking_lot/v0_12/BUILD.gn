@@ -14,6 +14,19 @@ cargo_crate("lib") {
   crate_type = "rlib"
   crate_root = "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/condvar.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/deadlock.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/elision.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/fair_mutex.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/mutex.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/once.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/raw_fair_mutex.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/raw_mutex.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/raw_rwlock.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/remutex.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/rwlock.rs",
+    "//third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/src/util.rs",
   ]
   inputs = []
 

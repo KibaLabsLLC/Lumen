@@ -15,6 +15,20 @@ cargo_crate("lib") {
   crate_root =
       "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/lib.rs"
   sources = [
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/bits.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/canvas.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/cast.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/decode/bmp_grid.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/decode/decode.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/decode/mod.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/decode/version_db.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/ec.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/fuzz.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/lib.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/optimize.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/render.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/structured.rs",
+    "//third_party/rust/chromium_crates_io/vendor/qr_code-v2/src/types.rs",
   ]
   inputs = []
 
