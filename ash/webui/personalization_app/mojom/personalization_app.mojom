@@ -499,7 +499,7 @@ struct DefaultUserImage {
   // The title of the image to display to the user.
   mojo_base.mojom.String16 title;
 
-  // A url to display the image. Typically |chrome://theme/IDR_LOGIN_DEFAULT_X|.
+  // A url to display the image.
   url.mojom.Url url;
 
   // Additional information about the source of the avatar.

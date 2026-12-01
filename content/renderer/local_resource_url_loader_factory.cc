@@ -177,8 +177,8 @@ bool LocalResourceURLLoaderFactory::CanServe(
   const url::Origin origin = url::Origin::Create(request.url);
 
   // Check if we have a direct response for this URL.
-  // This may include strings.m.js or chrome://theme/colors.css, depending on
-  // how the source is configured in browser.
+  // This may include strings.m.js, depending on how the source is configured
+  // in the browser.
   if (FindResponse(sources_->data, origin, request.url).has_value()) {
     return true;
   }

@@ -31,8 +31,8 @@ a {
 }
 
 .icon-generic {
-  /* Can't access chrome://theme/IDR_ERROR_NETWORK_GENERIC from an untrusted
-   * renderer process, so embed the resource manually. */
+  /* The error page runs in an untrusted renderer process, so the resource is
+   * embedded here rather than fetched. */
   content: image-set(
       url(../../resources/default_100_percent/neterror/error_network_generic.png) 1x,
       url(../../resources/default_200_percent/neterror/error_network_generic.png) 2x);

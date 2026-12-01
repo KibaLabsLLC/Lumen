@@ -35,13 +35,13 @@ function initialize() {
         OS_FEEDBACK_TRUSTED_ORIGIN);
   });
 
-  // TODO(b/276493287): After the Jelly experiment is launched, replace
-  // `cros_styles.css` with `theme/colors.css` directly in `index.html`.
-  // Also add `theme/typography.css` to `index.html`.
+  // TODO(b/276493287): After the Jelly experiment is launched, load
+  // `cros_colors.css` and `cros_styles.css` directly in `index.html` instead of
+  // doing the swap here.
   document.querySelector('link[href*=\'cros_styles.css\']')
-      ?.setAttribute('href', '//theme/colors.css?sets=legacy,sys');
+      ?.setAttribute('href', '//resources/chromeos/colors/cros_colors.css');
   const typographyLink = document.createElement('link');
-  typographyLink.href = '//theme/typography.css';
+  typographyLink.href = '//resources/chromeos/colors/cros_styles.css';
   typographyLink.rel = 'stylesheet';
   document.head.appendChild(typographyLink);
   document.body.classList.add('jelly-enabled');

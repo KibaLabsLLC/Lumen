@@ -178,10 +178,10 @@ INSTANTIATE_TEST_SUITE_P(
 TEST(WebUILoadingUtilTest, GetPipeSyncWriteCompletesImmediately) {
   base::test::ScopedFeatureList feature_list(features::kWebUISyncDataPipeWrite);
 
-  // Payloads larger than the 64 KiB default Mojo data pipe capacity (such as
-  // ~82 KiB chrome://theme/colors.css) should be written synchronously into a
-  // sized pipe and have their producer handle closed before `GetPipe()`
-  // returns, without requiring any `TaskEnvironment` or `ThreadPool` tasks.
+  // Payloads larger than the 64 KiB default Mojo data pipe capacity (such as a
+  // large generated stylesheet) should be written synchronously into a sized
+  // pipe and have their producer handle closed before `GetPipe()` returns,
+  // without requiring any `TaskEnvironment` or `ThreadPool` tasks.
   const std::string expected(90 * 1024, 'a');
   const auto data = base::MakeRefCounted<base::RefCountedString>(expected);
   auto [pipe, output_size] = GetPipe(data, std::nullopt);

@@ -237,9 +237,9 @@ export class FeedbackFlowElement extends PolymerElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    // TODO(b/276493287): After the Jelly experiment is launched, replace
-    // `cros_styles.css` with `theme/colors.css` directly in `index.html`.
-    // Also add `theme/typography.css` to `index.html`.
+    // TODO(b/276493287): After the Jelly experiment is launched, load
+    // `cros_colors.css` and `cros_styles.css` directly in `index.html` instead
+    // of doing the swap here.
     document.querySelector('link[href*=\'cros_styles.css\']')
         ?.setAttribute(
             'href', 'chrome://resources/chromeos/colors/cros_colors.css');

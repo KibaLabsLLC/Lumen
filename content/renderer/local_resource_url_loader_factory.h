@@ -79,7 +79,7 @@ class CONTENT_EXPORT LocalResourceURLLoaderFactory
   // It should return false in the following cases:
   //
   // 1. For dynamic resources that are generated on-the-fly in the browser
-  //    process (e.g. strings.m.js, chrome://theme/colors.css).
+  //    process (e.g. strings.m.js).
   // 2. For static resources that reside in a pak file that is not
   //    memory-mapped in the renderer process (e.g. browser_tests.pak).
   //
