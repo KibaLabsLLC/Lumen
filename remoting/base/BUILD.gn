@@ -288,7 +288,10 @@ static_library("base") {
   ]
 
   if (remoting_internal) {
-    deps += []
+    deps += [
+      "//remoting/internal/base",
+      "//remoting/internal/proto",
+    ]
   } else {
     deps += [
       ":api_key_stubs",

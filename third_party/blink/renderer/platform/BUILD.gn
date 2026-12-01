@@ -2761,6 +2761,8 @@ group("blink_platform_unittests_data") {
 
     # Required by FontFormatCheckTest.EbdtEblc.
     "//third_party/blink/web_tests/resources/EbdtMono/",
+    "//third_party/blink/web_tests/external/wpt/webcodecs/four-colors-limited-range-420-8bpc.jpg",
+    "//third_party/blink/web_tests/fast/replaced/resources/compass.jpg",
   ]
 
   if (enable_jxl_decoder) {

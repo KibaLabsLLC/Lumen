@@ -203,6 +203,8 @@ group("telemetry_chrome_test_without_chrome") {
       # These dependencies are necessary for running Telemetry tests in an
       # Android emulator.
       "//tools/android/avd/proto/",
+      "//third_party/android_toolchain/ndk/simpleperf/",
+      "//third_party/android_sdk/public/",
     ]
     data_deps += [
       "//build/android:devil_chromium_py",

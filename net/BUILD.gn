@@ -2137,6 +2137,9 @@ source_set("net_deps") {
 
   if (is_fuchsia) {
     public_deps += [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.hardware.network:fuchsia.hardware.network_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.net.interfaces:fuchsia.net.interfaces_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
     ]
   }
 
@@ -2957,6 +2960,8 @@ if (is_ios) {
   bundle_data("registry_controlled_domains_bundle_data") {
     testonly = true
     sources = [
+      "//net/base/registry_controlled_domains/effective_tld_names.dat",
+      "//net/base/registry_controlled_domains/effective_tld_names.gperf",
     ]
     outputs = [ "{{bundle_resources_dir}}/" +
                 "{{source_root_relative_dir}}/{{source_file_part}}" ]

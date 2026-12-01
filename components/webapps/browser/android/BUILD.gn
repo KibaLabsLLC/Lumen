@@ -173,6 +173,9 @@ source_set("unit_tests") {
   ]
 
   data = [
+    "//components/test/data/webapps/nostore.html",
+    "//components/test/data/webapps/simple.html",
+    "//components/test/data/webapps/title1.html",
   ]
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

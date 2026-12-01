@@ -124,6 +124,7 @@ if (use_fuzzing_engine) {
     ]
     public_deps = [ ":channel_fuzzer_inputs" ]
     deps = [
+      "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
     ]
   }
 
@@ -137,6 +138,8 @@ if (use_fuzzing_engine) {
     import_dirs = [
     ]
     deps = [
+      "//third_party/openscreen/src/cast/common/certificate/proto:certificate_proto",
+      "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
     ]
     proto_out_dir =
         "components/media_router/common/providers/cast/channel/fuzz_proto"

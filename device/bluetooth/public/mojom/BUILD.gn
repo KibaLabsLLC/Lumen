@@ -40,8 +40,13 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//device/bluetooth/public/mojom/uuid_mojom_traits.h",
+        "//device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.h",
+        "//device/bluetooth/public/mojom/gatt_service_mojom_traits.h",
       ]
       traits_sources = [
+        "//device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc",
+        "//device/bluetooth/public/mojom/gatt_service_mojom_traits.cc",
       ]
       traits_public_deps = [ "//device/bluetooth/public/cpp" ]
     },
@@ -57,6 +62,7 @@ mojom("mojom") {
         },
       ]
       traits_private_headers = [
+        "//third_party/blink/renderer/platform/mojo/bluetooth_mojom_traits.h",
       ]
       traits_public_deps = [ "//device/bluetooth" ]
     },

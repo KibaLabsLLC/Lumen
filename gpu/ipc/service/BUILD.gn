@@ -176,6 +176,8 @@ component("service") {
 
   if (use_dawn || skia_use_dawn) {
     deps += [
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
     ]
   }
   if (skia_use_dawn) {

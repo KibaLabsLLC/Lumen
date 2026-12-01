@@ -232,6 +232,7 @@ if (pdf_enable_v8) {
       ]
       if (is_component_build) {
         deps += [
+          "//third_party/pdfium/testing/fuzzers:pdfium_xfa_lpm_fuzzer_impl",
         ]
       } else {
         deps +=

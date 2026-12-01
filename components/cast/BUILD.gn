@@ -8,5 +8,9 @@ source_set("export") {
 
 source_set("unit_tests") {
   testonly = true
-  deps = [ "//components/cast/message_port:message_port_unittest" ]
+  deps = [
+    "//components/cast/message_port:message_port_unittest",
+    "//components/cast/api_bindings:unit_tests",
+    "//components/cast/named_message_port_connector:unit_tests",
+  ]
 }

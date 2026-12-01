@@ -97,6 +97,16 @@ python_library("process_perf_results_py") {
 
     # These files are read at script run-time.
     "//tools/perf/core/schedule/",
+    "//third_party/catapult/telemetry/third_party/",
+    "//third_party/catapult/third_party/gsutil/",
+    "//third_party/catapult/third_party/polymer/",
+    "//third_party/catapult/third_party/six/",
+    "//third_party/catapult/third_party/vinn/",
+    "//third_party/catapult/tracing/bin/add_reserved_diagnostics",
+    "//third_party/catapult/tracing/third_party/",
+    "//third_party/catapult/tracing/tracing/",
+    "//tools/perf/core/perf_dashboard_machine_group_mapping.json",
+    "//tools/perf/public_builders.json",
   ]
 }
 
@@ -106,5 +116,7 @@ group("gpu_test_trigger_cas") {
 
     # mb
     "//tools/mb/",
+    "//infra/config/generated/builders/gn_args_locations.json",
+    "//build/gn_helpers.py",
   ]
 }

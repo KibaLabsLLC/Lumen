@@ -90,6 +90,10 @@ generate_wrapper("perfetto_diff_tests") {
 
   data = [
     "//base/tracing/",
+    "//third_party/perfetto/test/trace_processor/",
+    "//third_party/perfetto/tools/",
+    "//third_party/perfetto/python/generators/diff_tests/",
+    "//third_party/perfetto/python/generators/sql_processing/",
     _trace_descriptor,
     _test_extensions_descriptor,
     _metrics_descriptor,

@@ -363,6 +363,8 @@ source_set("audio") {
       "fuchsia/audio_output_stream_fuchsia.h",
     ]
     public_deps = [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.media:fuchsia.media_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.settings:fuchsia.settings_hlcpp",
     ]
     deps += [
       "//media/fuchsia/common",

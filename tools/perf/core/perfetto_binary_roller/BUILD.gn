@@ -11,6 +11,7 @@ generate_wrapper("upload_trace_processor") {
   ]
   data = [
     "//tools/perf/core/",
+    "//DEPS",
   ]
 
   if (is_win) {

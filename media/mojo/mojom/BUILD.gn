@@ -598,6 +598,7 @@ mojom("media_types") {
       ]
       traits_headers = [
         "video_spatial_format_mojom_traits.h",
+        "//media/base/video_spatial_format.h",
       ]
       traits_public_deps = [
         "//base",

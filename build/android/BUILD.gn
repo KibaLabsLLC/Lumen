@@ -135,6 +135,9 @@ python_library("test_result_presentations_py") {
   data = [
     "//build/android/pylib/results/presentation/template",
     "//third_party/six",
+    "//build/android/pylib/results/presentation/javascript/main_html.js",
+    "//third_party/catapult/third_party/gsutil/",
+    "//third_party/jinja2/debug.py",
   ]
 }
 
@@ -143,6 +146,9 @@ python_library("devil_chromium_py") {
   data = [
     "devil_chromium.py",
     "devil_chromium.json",
+    "//third_party/catapult/third_party/gsutil/",
+    "//third_party/catapult/devil/devil/devil_dependencies.json",
+    "//build/config/gclient_args.gni",
 
     # Read by gn_helpers.BuildWithChromium()
   ]
@@ -440,6 +446,7 @@ python_library("resource_sizes_py") {
 
   data = [
     build_vars_file,
+    "//third_party/llvm-build/Release+Asserts/bin/llvm-readobj",
   ]
 }
 

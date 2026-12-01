@@ -769,7 +769,10 @@ cc_test_static_library("test_support") {
     data_deps = [ "//third_party/angle:includes" ]
   }
   if (skia_use_dawn) {
-    deps += []
+    deps += [
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
+    ]
   }
 }
 
@@ -1142,7 +1145,10 @@ cc_test("cc_perftests") {
 
 if (is_android) {
   java_cpp_enum("cc_android_java_enums_srcjar") {
-    sources = [ "//cc/input/browser_controls_state.h" ]
+    sources = [
+      "//cc/input/browser_controls_state.h",
+      "//cc/input/browser_controls_snap_hint.h",
+    ]
   }
 
   generate_jni("cc_jni_headers") {

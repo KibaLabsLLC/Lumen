@@ -4808,6 +4808,8 @@ test("ash_unittests") {
 
   if (is_chrome_branded) {
     deps += [
+      "//chromeos/ash/resources/internal/icons:vector_icons",
+      "//chromeos/ash/resources/internal/strings",
     ]
   }
 }

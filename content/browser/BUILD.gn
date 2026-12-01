@@ -3484,6 +3484,8 @@ source_set("browser") {
 
   if (is_chromeos) {
     sources += [
+      "//content/browser/direct_sockets/firewall_hole_delegate.cc",
+      "//content/browser/direct_sockets/firewall_hole_delegate.h",
     ]
   }
 

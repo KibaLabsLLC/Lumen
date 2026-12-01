@@ -514,7 +514,10 @@ static_library("prediction") {
     "delivery/prefs.h",
     "delivery/profile_download_service_tracker.h",
   ]
-  public_deps = [ "//components/download/public/background_service:public" ]
+  public_deps = [
+    "//components/download/public/background_service:public",
+    "//url",
+  ]
   deps = [
     ":core_util",
     ":features",
@@ -953,7 +956,11 @@ source_set("unit_tests") {
 bundle_data("unit_tests_bundle_data") {
   visibility = [ ":unit_tests" ]
   testonly = true
-  sources = []
+  sources = [
+    "//components/test/data/optimization_guide/bert_page_topics_model.tflite",
+    "//components/test/data/optimization_guide/invalid_model.crx3",
+    "//components/test/data/optimization_guide/simple_test.tflite",
+  ]
   outputs = [ "{{bundle_resources_dir}}/" +
               "{{source_root_relative_dir}}/{{source_file_part}}" ]
 }

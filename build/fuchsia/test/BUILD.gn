@@ -14,6 +14,7 @@ python_library("gs_util_wrapper") {
   data = [
     "//third_party/depot_tools/",
     "gs_util_wrapper.py",
+    "//build/find_depot_tools.py",
   ]
 }
 

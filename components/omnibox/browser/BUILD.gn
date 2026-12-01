@@ -762,6 +762,8 @@ if (is_android) {
     resources_package = "org.chromium.components.omnibox"
     testonly = true
     sources = [
+      "//components/omnibox/browser/android/java/src/org/chromium/components/omnibox/AutocompleteMatchBuilder.java",
+      "//components/omnibox/browser/android/java/src/org/chromium/components/omnibox/GroupConfigTestSupport.java",
     ]
     deps = [
       "//components/omnibox/browser:browser_java",
@@ -876,6 +878,19 @@ bundle_data("unit_tests_bundle_data") {
   visibility = [ ":unit_tests" ]
   testonly = true
   sources = [
+    "//components/test/data/omnibox/Shortcuts.no_fill_into_edit.sql",
+    "//components/test/data/omnibox/Shortcuts.v0.sql",
+    "//components/test/data/omnibox/Shortcuts.v1.sql",
+    "//components/test/data/omnibox/adder.tflite",
+    "//components/test/data/omnibox/badword_hashes_test.txt",
+    "//components/test/data/omnibox/denylist_test.txt",
+    "//components/test/data/omnibox/in_memory_url_index_test.sql",
+    "//components/test/data/omnibox/in_memory_url_index_test_limited.sql",
+    "//components/test/data/omnibox/on_device_head_test_deep_model.bin",
+    "//components/test/data/omnibox/on_device_head_test_model_index.bin",
+    "//components/test/data/omnibox/test_tail_model.tflite",
+    "//components/test/data/omnibox/vocab_i18n_test.txt",
+    "//components/test/data/omnibox/vocab_test.txt",
   ]
   outputs = [ "{{bundle_resources_dir}}/" +
               "{{source_root_relative_dir}}/{{source_file_part}}" ]

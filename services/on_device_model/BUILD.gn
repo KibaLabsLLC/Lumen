@@ -75,6 +75,9 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
     }
     if (!is_fuchsia && !(is_linux && enable_cast_receiver)) {
       deps += [
+        "//third_party/dawn/include/dawn:cpp_headers",
+        "//third_party/dawn/src/dawn:proc",
+        "//third_party/dawn/src/dawn/native",
       ]
     }
   }

@@ -624,8 +624,12 @@ if (is_clang_or_gcc) {
     public_configs = []
     if (is_fuchsia) {
       deps += [
+        "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.kernel:fuchsia.kernel_cpp",
+        "//third_party/fuchsia-sdk/sdk/pkg/component_incoming_cpp",
       ]
       public_deps += [
+        "//third_party/fuchsia-sdk/sdk/pkg/sync",
+        "//third_party/fuchsia-sdk/sdk/pkg/zx",
       ]
 
       # Needed for users of spinning_mutex.h, which for performance reasons,
@@ -1328,6 +1332,8 @@ source_set("test_support") {
 
   if (is_fuchsia) {
     public_deps += [
+      "//third_party/fuchsia-sdk/sdk/pkg/sync",
+      "//third_party/fuchsia-sdk/sdk/pkg/zx",
     ]
 
     # Needed for users of spinning_mutex.h, which for performance reasons,

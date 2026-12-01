@@ -1107,6 +1107,7 @@ if (is_android) {
     testonly = true
     data = [
       "//content/test/data/media/",
+      "//content/shell/tools/aaudio_freezer_integration_test.py",
     ]
     data_deps = [
       ":content_shell",
@@ -1134,6 +1135,8 @@ group("content_shell_crash_test") {
     ]
   }
   data = [
+    "//content/shell/tools/breakpad_integration_test.py",
+    "//testing/scripts/content_shell_crash_test.py",
   ]
   if (is_mac && !use_system_xcode) {
     data += [
@@ -1148,6 +1151,8 @@ group("content_shell_crash_test") {
   }
   if (is_posix) {
     data += [
+      "//components/crash/content/tools/generate_breakpad_symbols.py",
+      "//components/crash/content/tools/dmp2minidump.py",
     ]
   }
   if (is_win) {

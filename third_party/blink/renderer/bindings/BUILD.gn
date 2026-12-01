@@ -302,6 +302,13 @@ python_action("check_generated_file_list") {
 
   inputs = [
     web_idl_database,
+    "//third_party/blink/renderer/bindings/union_name_map.conf",
+    "//third_party/blink/renderer/bindings/generated_in_core.gni",
+    "//third_party/blink/renderer/bindings/generated_in_extensions_webview.gni",
+    "//third_party/blink/renderer/bindings/generated_in_modules.gni",
+    "//third_party/blink/renderer/bindings/idl_in_core.gni",
+    "//third_party/blink/renderer/bindings/idl_in_extensions_webview.gni",
+    "//third_party/blink/renderer/bindings/idl_in_modules.gni",
   ]
   outputs = [ result_file ]
 

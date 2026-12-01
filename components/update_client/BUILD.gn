@@ -264,6 +264,30 @@ bundle_data("unit_tests_bundle_data") {
   visibility = [ ":unit_tests" ]
   testonly = true
   sources = [
+    "//components/test/data/update_client/binary_input.bin",
+    "//components/test/data/update_client/binary_output.bin",
+    "//components/test/data/update_client/empty_file",
+    "//components/test/data/update_client/file1",
+    "//components/test/data/update_client/file1.xz",
+    "//components/test/data/update_client/gndmhdcefbhlchkhipcnnbkcmicncehk_22_314.crx3",
+    "//components/test/data/update_client/ihfokbkgjpifnbbojhneepfflplebdkc_1.crx",
+    "//components/test/data/update_client/ihfokbkgjpifnbbojhneepfflplebdkc_1to2.crx",
+    "//components/test/data/update_client/ihfokbkgjpifnbbojhneepfflplebdkc_1to2.puff",
+    "//components/test/data/update_client/ihfokbkgjpifnbbojhneepfflplebdkc_2.crx",
+    "//components/test/data/update_client/jebgalgnebhfojomionfpkfelancnnkf.crx",
+    "//components/test/data/update_client/puffin_patch_test/puffin_app_v1.crx3",
+    "//components/test/data/update_client/puffin_patch_test/puffin_app_v1_to_v2.puff",
+    "//components/test/data/update_client/puffin_patch_test/puffin_app_v2.crx3",
+    "//components/test/data/update_client/puffin_patch_test/puffin_app_v2_to_v1.puff",
+    "//components/test/data/update_client/runaction_test_win.crx3",
+    "//components/test/data/update_client/updatecheck_reply_1.json",
+    "//components/test/data/update_client/updatecheck_reply_4.json",
+    "//components/test/data/update_client/updatecheck_reply_noupdate.json",
+    "//components/test/data/update_client/updatecheck_reply_parse_error.json",
+    "//components/test/data/update_client/updatecheck_reply_unknownapp.json",
+    "//components/test/data/update_client/zucchini_patch_test/app1.zip",
+    "//components/test/data/update_client/zucchini_patch_test/app1_to_app2.zucchini",
+    "//components/test/data/update_client/zucchini_patch_test/app2.zip",
   ]
   outputs = [ "{{bundle_resources_dir}}/" +
               "{{source_root_relative_dir}}/{{source_file_part}}" ]

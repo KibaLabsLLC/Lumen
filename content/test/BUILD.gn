@@ -926,6 +926,26 @@ group("telemetry_gpu_integration_test_support") {
 
     # For Skia Gold pixel test functionality.
     "//build/skia_gold_common/",
+    "//tools/perf/page_sets/maps_perf_test/config.js",
+    "//tools/perf/page_sets/maps_perf_test/dataset/load_dataset",
+    "//tools/perf/page_sets/maps_perf_test/performance.html",
+    "//tools/perf/page_sets/maps_perf_test/tracked.js",
+    "//tools/perf/page_sets/maps_perf_test/worker.js",
+    "//content/test/data/media/bear.ogv",
+    "//media/test/data/four-colors-aspect-4x3.mp4",
+    "//media/test/data/four-colors-av1.mp4",
+    "//media/test/data/four-colors-hevc.mp4",
+    "//media/test/data/four-colors-incompatible-stride.y4m",
+    "//media/test/data/four-colors-rot-180.mp4",
+    "//media/test/data/four-colors-rot-270.mp4",
+    "//media/test/data/four-colors-rot-90.mp4",
+    "//media/test/data/four-colors-vp9-i420a.webm",
+    "//media/test/data/four-colors-vp9.webm",
+    "//media/test/data/four-colors.mp4",
+    "//media/test/data/four-colors.y4m",
+    "//media/test/data/bear-1280x720.mp4",
+    "//testing/scripts/gpu_integration_test_adapter.py",
+    "//testing/scripts/run_gpu_integration_test_as_googletest.py",
 
     # For isolate contract.
   ]
@@ -940,7 +960,13 @@ group("telemetry_gpu_integration_test_support") {
 
 group("webgpu_cts_scripts") {
   testonly = true
-  data = [ "//third_party/node/" ]
+  data = [
+    "//third_party/node/",
+    "//third_party/dawn/webgpu-cts/scripts/",
+    "//third_party/dawn/third_party/webgpu-cts/src/",
+    "//third_party/dawn/third_party/webgpu-cts/node.tsconfig.json",
+    "//third_party/dawn/third_party/webgpu-cts/tsconfig.json",
+  ]
 }
 
 group("telemetry_gpu_common_data") {
@@ -967,6 +993,8 @@ group("telemetry_gpu_integration_test_data") {
   data = [
     "//content/test/gpu/gold_inexact_matching/",
     "//content/test/gpu/power_measurement_results/",
+    "//content/test/gpu/measure_power_intel.py",
+    "//content/test/gpu/run_gpu_integration_test.py",
   ]
   data_deps = [ ":telemetry_gpu_common_data" ]
 }
@@ -1362,7 +1390,10 @@ if (is_android) {
 
   android_resources("content_browsertests_resources") {
     testonly = true
-    sources = []
+    sources = [
+      "//content/shell/android/browsertests_apk/res/layout/test_activity.xml",
+      "//content/shell/android/browsertests_apk/res/xml/file_paths.xml",
+    ]
   }
 }
 
@@ -2048,6 +2079,7 @@ test("content_browsertests") {
     "$root_gen_dir/mojo/public/js/mojo_bindings_lite.js",
     "$root_gen_dir/third_party/perfetto/protos/perfetto/config/chrome/scenario_config.descriptor",
     "$root_gen_dir/url/mojom/scheme_host_port.mojom-lite.js",
+    "//media/webrtc/voice_isolation/test_model_stateful_1_2_160_2.tflite",
   ]
 
   if (!is_ios && !is_android) {
@@ -2132,7 +2164,10 @@ test("content_browsertests") {
 
   if (is_linux || is_chromeos || is_mac || is_win || is_fuchsia) {
     deps += [ "//third_party/libyuv" ]
-    data += [ "//net/tools/testserver/" ]
+    data += [
+      "//net/tools/testserver/",
+      "//third_party/pywebsocket3/src/pywebsocket3/",
+    ]
   }
 
   if (!is_chromeos) {
@@ -2327,7 +2362,10 @@ test("content_browsertests") {
     ]
 
     if (is_component_build) {
-      sources += []
+      sources += [
+        "//content/browser/direct_sockets/firewall_hole_delegate.cc",
+        "//content/browser/direct_sockets/firewall_hole_delegate.h",
+      ]
     }
   }
 
@@ -3421,7 +3459,9 @@ test("content_unittests") {
   ]
 
   if (is_chromeos) {
-    sources += []
+    sources += [
+      "//content/browser/direct_sockets/firewall_hole_delegate_unittest.cc",
+    ]
     deps += [
       "//chromeos/components/firewall_hole",
       "//chromeos/dbus/permission_broker",
@@ -3869,7 +3909,11 @@ group("fuzzers") {
 # waterfall.
 group("test_buildbucket_api_gpu_use_cases") {
   # The test runner and its dependencies.
-  data = []
+  data = [
+    "//testing/scripts/test_buildbucket_api_gpu_use_cases.py",
+    "//content/test/gpu/gather_power_measurement_results.py",
+    "//content/test/gpu/gather_swarming_json_results.py",
+  ]
   data_deps = [ "//testing:test_scripts_shared" ]
 }
 
@@ -3909,6 +3953,11 @@ group("gpu_pytype") {
     "//testing/flake_suppressor_common/",
     "//testing/unexpected_passes_common/",
     "//third_party/blink/tools/blinkpy/",
+    "//content/test/gpu/find_bad_machines.py",
+    "//content/test/gpu/get_machine_times.py",
+    "//content/test/gpu/run_pytype.py",
+    "//content/test/gpu/unexpected_pass_finder.py",
+    "//content/test/gpu/validate_tag_consistency.py",
   ]
 
   data_deps = [

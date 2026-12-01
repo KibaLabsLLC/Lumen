@@ -760,6 +760,7 @@ test("components_unittests") {
       "//ui/android:ui_java",
       "//ui/base",
       "//ui/gfx",
+      "//components/thin_webview/internal:unit_tests",
     ]
 
     if (enable_chrome_android_internal) {
@@ -1123,7 +1124,9 @@ if (is_android) {
 
   android_resources("components_browsertests_resources") {
     testonly = true
-    sources = []
+    sources = [
+      "//components/test/android/browsertests_apk/res/layout/test_activity.xml",
+    ]
   }
 }
 
@@ -1168,6 +1171,8 @@ if (use_blink) {
       "security_state/content/testdata/",
       "web_distiller/core/javascript/",
       "//content/test/data/",
+      "//third_party/node/node_modules/chai",
+      "//third_party/node/node_modules/mocha/mocha.js",
     ]
 
     deps = [
@@ -1429,6 +1434,7 @@ if (use_blink) {
       "//components/subresource_filter/core/common/perftests/data/",
       "test/data/autofill/",
       "test/data/web_package/",
+      "//third_party/subresource-filter-ruleset/data/",
     ]
 
     if (is_android) {

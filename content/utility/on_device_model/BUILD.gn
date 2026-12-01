@@ -27,6 +27,9 @@ source_set("on_device_model_sandbox_init") {
   }
   if (!is_fuchsia) {
     deps += [
+      "//third_party/dawn/include/dawn:cpp_headers",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
     ]
   }
 }

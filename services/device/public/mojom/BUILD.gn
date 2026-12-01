@@ -152,6 +152,7 @@ mojom("generic_sensor") {
         },
       ]
       traits_headers = [
+        "//services/device/public/cpp/generic_sensor/sensor_mojom_traits.h",
       ]
       traits_public_deps =
           [ "//services/device/public/cpp/generic_sensor:sensor_mojom_traits" ]
@@ -167,6 +168,7 @@ mojom("generic_sensor") {
         },
       ]
       traits_headers = [
+        "//services/device/public/cpp/generic_sensor/sensor_mojom_traits.h",
       ]
       traits_public_deps =
           [ "//services/device/public/cpp/generic_sensor:sensor_mojom_traits" ]

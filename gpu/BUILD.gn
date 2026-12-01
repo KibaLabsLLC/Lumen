@@ -134,7 +134,10 @@ static_library("test_support") {
   ]
 
   if (is_fuchsia) {
-    deps += []
+    deps += [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.sysmem2:fuchsia.sysmem2_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
+    ]
   }
   deps += [ "//third_party/angle:translator" ]
 }
@@ -374,7 +377,11 @@ test("gl_tests") {
   }
 
   if (use_dawn || skia_use_dawn) {
-    deps += []
+    deps += [
+      "//third_party/dawn/src/dawn:cpp",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
+    ]
 
     sources += [
       "command_buffer/service/shared_image/dawn_image_backing_factory_unittest.cc",

@@ -130,6 +130,8 @@ viz_static_library("test_support") {
 
   if (use_dawn || skia_use_dawn) {
     deps += [
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
     ]
   }
 }

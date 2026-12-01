@@ -292,6 +292,7 @@ component("wtf") {
       # blink.natvis listed as an input here instead of in
       # //tools/win/DebugVisualizers:blink to prevent unnecessary size increase
       # in generated build files.
+      "//tools/win/DebugVisualizers/blink.natvis",
     ]
   }
 

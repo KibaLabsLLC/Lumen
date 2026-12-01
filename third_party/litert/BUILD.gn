@@ -706,6 +706,12 @@ if (build_with_chromium && build_litert_with_ml_drift) {
     script = "src/ml_drift_delegate/delegate/serialization_weight_cache/generate_build_identifier.py"
     outputs = [ "$target_gen_dir/build_identifier.cc" ]
     sources = [
+      "//third_party/ml_drift/src/ml_drift/common/kernels/fully_connected.cc",
+      "//third_party/ml_drift/src/ml_drift/common/kernels/fully_connected.h",
+      "//third_party/ml_drift/src/ml_drift/common/task/weights_conversion.cc",
+      "//third_party/ml_drift/src/ml_drift/common/task/weights_conversion.h",
+      "//third_party/ml_drift/src/ml_drift/common/task/weights_layout.cc",
+      "//third_party/ml_drift/src/ml_drift/common/task/weights_layout.h",
     ]
     args =
         [

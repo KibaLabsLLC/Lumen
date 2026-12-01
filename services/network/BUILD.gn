@@ -581,6 +581,7 @@ source_set("tests") {
     data = [
       "//net/tools/testserver/",
       "//services/test/data/",
+      "//third_party/pywebsocket3/src/pywebsocket3/",
     ]
   }
 

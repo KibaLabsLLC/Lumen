@@ -138,6 +138,8 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//extensions/common/event_args.h",
+        "//extensions/common/mojom/event_dispatcher_mojom_traits.h",
       ]
       traits_sources =
           [ "//extensions/common/mojom/event_dispatcher_mojom_traits.cc" ]
@@ -820,6 +822,8 @@ source_set("unit_tests") {
   }
 
   data = [
+    "//extensions/common/mojom/api_permission_id.mojom",
+    "//tools/metrics/histograms/metadata/extensions/enums.xml",
   ]
 }
 

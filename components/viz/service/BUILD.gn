@@ -583,6 +583,9 @@ viz_component("service") {
     public_deps += [ "//third_party/dawn/include/dawn:headers" ]
 
     deps += [
+      "//third_party/dawn/include/dawn:cpp_headers",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
     ]
   }
 

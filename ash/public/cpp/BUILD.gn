@@ -476,6 +476,8 @@ component("cpp") {
 
   if (is_chrome_branded) {
     deps += [
+      "//chromeos/ash/resources/internal/icons:vector_icons",
+      "//chromeos/ash/resources/internal/strings",
     ]
   }
 
@@ -537,6 +539,7 @@ source_set("unit_tests") {
 
   data = [
     # Needed to make commit bots run unit_tests on enums.xml changes.
+    "//tools/metrics/histograms/metadata/chromeos/enums.xml",
   ]
 }
 

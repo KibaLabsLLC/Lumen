@@ -63,6 +63,8 @@ group("deployment_resources") {
       ]
     } else {
       data += [
+        "//third_party/fuchsia-sdk/sdk/tools/qemu_uefi_internal/x64",
+        "//third_party/fuchsia-sdk/sdk/tools/qemu_uefi_internal/x64-meta.json",
       ]
     }
   }

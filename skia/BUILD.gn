@@ -381,11 +381,22 @@ component("skia") {
   sources += skia_encode_webp_srcs
 
   sources += [
+    "//third_party/skia/src/sfnt/SkOTTable_name.cpp",
+    "//third_party/skia/src/sfnt/SkOTUtils.cpp",
   ]
   if (use_blink) {
     sources += skia_encode_jpeg_srcs
     public += skia_encode_jpeg_public
     sources += [
+      "//third_party/skia/src/codec/SkJpegCodec.cpp",
+      "//third_party/skia/src/codec/SkJpegDecoderMgr.cpp",
+      "//third_party/skia/src/codec/SkJpegMetadataDecoderImpl.cpp",
+      "//third_party/skia/src/codec/SkJpegMultiPicture.cpp",
+      "//third_party/skia/src/codec/SkJpegSegmentScan.cpp",
+      "//third_party/skia/src/codec/SkJpegSourceMgr.cpp",
+      "//third_party/skia/src/codec/SkJpegUtility.cpp",
+      "//third_party/skia/src/codec/SkWebpCodec.cpp",
+      "//third_party/skia/src/codec/SkWuffsCodec.cpp",
     ]
     deps += [ "//third_party/wuffs" ]
   } else {
@@ -397,6 +408,8 @@ component("skia") {
     sources += skia_codec_xmp
     sources += skia_codec_jpeg_xmp
     sources += [
+      "//third_party/skia/src/svg/SkSVGCanvas.cpp",
+      "//third_party/skia/src/svg/SkSVGDevice.cpp",
     ]
     deps += [ "//third_party/expat" ]
     defines += [ "SK_CODEC_DECODES_JPEG_GAINMAPS" ]
@@ -1243,6 +1256,8 @@ if (skia_support_gpu) {
     if (skia_use_dawn) {
       public += skia_graphite_dawn_public
       public_deps = [
+        "//third_party/dawn/include/dawn:cpp_headers",
+        "//third_party/dawn/src/dawn:proc",
       ]
     }
     if (skia_use_graphite_vulkan) {
@@ -1325,6 +1340,7 @@ source_set("test_fonts") {
       "ext/test_fonts_fuchsia_cfv2.cc",
     ]
     public_deps = [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.fonts:fuchsia.fonts_hlcpp",
     ]
     deps += [
       "//base",
@@ -1399,6 +1415,7 @@ test("skia_unittests") {
   if (is_fuchsia) {
     sources += [ "ext/fontmgr_fuchsia_unittest.cc" ]
     deps += [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.fonts:fuchsia.fonts_hlcpp",
     ]
     additional_manifest_fragments =
         [ "//build/config/fuchsia/test/test_fonts.shard.test-cml" ]

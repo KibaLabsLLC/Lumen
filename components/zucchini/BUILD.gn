@@ -226,6 +226,9 @@ if (is_android && _enable_dex) {
       inputs = [
         android_sdk_jar,
         invoker.java_src,
+        "//third_party/jdk/current/bin/javac",
+        "//third_party/jdk/current/bin/java",
+        "//third_party/r8/cipd/lib/r8.jar",
       ]
       _output = "$root_out_dir/zucchini_testdata/${target_name}.zip"
       outputs = [ _output ]

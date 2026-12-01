@@ -1753,6 +1753,30 @@ group("unit_tests_data") {
     # Used by core/loader/resource/font_resource_test.cc.
 
     # Used by core/css/ift_custom_font_data_test.cc.
+    "//third_party/blink/renderer/platform/testing/data/roboto-ift.woff2",
+    "//third_party/blink/renderer/platform/testing/data/04.1.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/04.2.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/08.1.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/08.2.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/0C.1.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/0C.2.ift_gk",
+    "//third_party/blink/renderer/platform/testing/data/0G.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/0K.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/0O.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/0S.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/10.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/14.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/18.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/1C.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/1G.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/1K.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/1O.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/1S.ift_tk",
+    "//third_party/blink/renderer/platform/testing/data/roboto-ift.ttf",
+    "//third_party/blink/web_tests/svg/animations/path-animation.svg",
+    "//third_party/blink/web_tests/svg/stroke/zero-length-path-linecap-rendering.svg",
+    "//third_party/blink/web_tests/svg/foreignObject/fixed-position.svg",
+    "//third_party/blink/web_tests/svg/clip-path/clip-in-mask.svg",
   ]
 }
 
@@ -1871,6 +1895,10 @@ source_set("unit_test_support") {
   ]
 
   data = [
+    "//third_party/blink/renderer/platform/testing/data/third_party/Roboto/roboto-regular.woff2",
+    "//third_party/blink/renderer/platform/testing/data/third_party/Noto/NotoNaskhArabic-regular.woff2",
+    "//third_party/blink/web_tests/external/wpt/fonts/mplus-1p-regular.woff",
+    "//third_party/blink/web_tests/third_party/DroidSans/DroidSans.ttf.subset-U002E-U0041-42.ttf",
   ]
 }
 
@@ -2043,6 +2071,7 @@ action_foreach("element_locator_test_protobuf") {
 
   inputs = [
     "${proto_python_root}/third_party/blink/renderer/core/lcp_critical_path_predictor/element_locator_pb2.py",
+    "//components/resources/protobufs/binary_proto_generator.py",
   ]
 
   deps = [
