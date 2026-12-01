@@ -8,6 +8,8 @@ import("//third_party/widevine/cdm/widevine.gni")
 static_library("renderer") {
   # See //components/cdm/README.md
   visibility = [
+    "//components/cdm/*",
+    "//content/shell/*",
   ]
 
   sources = [

@@ -7,6 +7,8 @@ import("//third_party/protobuf/proto_library.gni")
 
 proto_library("proto") {
   visibility = [
+    "//components/browser_actuator/*",
+    "//components/stream_transport/*",
   ]
   sources = [ "transport_messages.proto" ]
   deps = [

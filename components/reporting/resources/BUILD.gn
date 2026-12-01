@@ -4,6 +4,7 @@
 
 static_library("resource_manager") {
   visibility = [
+    "//components/reporting/*",
   ]
   sources = [
     "resource_manager.cc",
@@ -15,6 +16,7 @@ static_library("resource_manager") {
 
 static_library("resource_managed_buffer") {
   visibility = [
+    "//components/reporting/*",
   ]
 
   sources = [

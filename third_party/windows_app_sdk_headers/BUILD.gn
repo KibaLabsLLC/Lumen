@@ -19,6 +19,7 @@ source_set("windows_app_sdk_headers") {
   public_deps = [ ":version_info" ]
 
   visibility = [
+    "//services/webnn/*",
   ]
 }
 
@@ -27,5 +28,6 @@ source_set("version_info") {
 
   visibility = [
     ":windows_app_sdk_headers",
+    "//services/webnn/*",
   ]
 }

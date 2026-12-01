@@ -8,6 +8,8 @@ if (enable_media_drm_storage) {
   source_set("browser") {
     # See //components/cdm/README.md
     visibility = [
+      "//components/cdm/*",
+      "//content/shell/*",
     ]
 
     if (is_android) {

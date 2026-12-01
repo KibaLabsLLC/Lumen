@@ -6,6 +6,7 @@ import("//third_party/protobuf/proto_library.gni")
 
 proto_library("task_ingress_proto") {
   visibility = [
+    "//components/browser_actuator/*",
   ]
   sources = [ "task_ingress.proto" ]
   deps = [ "//third_party/protobuf:any_proto" ]

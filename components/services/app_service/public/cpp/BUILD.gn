@@ -205,6 +205,7 @@ source_set("macros") {
   # Not exported through //components/services/app_service, and only exposed to
   # App Service code.
   visibility = [
+    "//components/services/app_service/*",
   ]
 }
 

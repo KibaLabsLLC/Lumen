@@ -16,6 +16,8 @@ static_library("common") {
 
   # See //components/cdm/README.md
   visibility = [
+    "//components/cdm/*",
+    "//content/shell/*",
   ]
 
   deps = [

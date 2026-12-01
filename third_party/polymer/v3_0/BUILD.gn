@@ -122,7 +122,11 @@ ts_library("library") {
   ]
 
   if (is_chromeos) {
-    visibility += []
+    visibility += [
+      "//ash/webui/*",
+      "//chromeos/ash/components/*",
+      "//ui/file_manager/*",
+    ]
   }
 
   tsconfig_base = "tsconfig_base.json"

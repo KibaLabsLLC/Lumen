@@ -361,6 +361,7 @@ mojom("interfaces") {
     ":common_sources",
     "//extensions/common:mojom",
     "//extensions/common:mojom_blink",
+    "//content/common/*",
   ]
 
   sources = [

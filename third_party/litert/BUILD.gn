@@ -1140,6 +1140,10 @@ if (use_litert_tflite) {
     visibility = [
       "//third_party/litert:*",
       "//third_party/tflite:*",
+      "//components/*",
+      "//services/webnn/*",
+      "//third_party/mediapipe/*",
+      "//third_party/webrtc/modules/*",
     ]
 
     conditional_deps = [ ":tflite" ]

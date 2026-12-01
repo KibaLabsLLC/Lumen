@@ -6,6 +6,7 @@ import("//third_party/protobuf/proto_library.gni")
 
 proto_library("proto") {
   visibility = [
+    "//components/browser_actuator/*",
   ]
   sources = [ "chrome_colocation_proof.proto" ]
   proto_in_dir = "//"

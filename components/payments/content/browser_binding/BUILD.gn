@@ -6,6 +6,7 @@ is_desktop = is_mac || is_win || is_linux || is_chromeos || is_fuchsia
 
 source_set("browser_binding") {
   visibility = [
+    "//components/payments/content/*",
   ]
   public_deps = [
     ":interface",

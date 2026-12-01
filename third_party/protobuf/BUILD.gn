@@ -224,6 +224,11 @@ group("protobuf_full") {
 
       # third_party/federated_compute requires it for testing.
       "//third_party/federated_compute:federated_compute_tests",
+      "//third_party/perfetto/gn:protobuf_full",
+      "//third_party/dawn/src/tint/*",
+      "//third_party/dawn/src/dawn/fuzzers:dawn_lpm_proto",
+      "//third_party/dawn/src/dawn/fuzzers:dawn_lpm_proto_gen",
+      "//third_party/cast_core/public/src/build/chromium:cast_core_grpc_generator",
     ]
   }
 

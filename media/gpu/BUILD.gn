@@ -50,6 +50,12 @@ component("gpu") {
     "//third_party/blink/renderer/modules:unit_tests",
     "//third_party/blink/renderer/modules/mediarecorder",
     "//ui/gl:gl_unittests",
+    "//components/chromeos_camera/*",
+    "//media/gpu/fuzzers/av1_builder/*",
+    "//media/gpu/ipc/*",
+    "//media/gpu/test/*",
+    "//media/gpu/vaapi/*",
+    "//media/mojo/*",
   ]
 
   if (is_apple) {

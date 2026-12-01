@@ -44,6 +44,8 @@ if (enable_vr) {
     # we opted to leave the exception.
     visibility = [
       # TODO(crbug.com/41389193): Move arcore_device
+      "//content/services/isolated_xr_device/*",
+      "//device/vr/*",
     ]
 
     output_name = "device_vr_base"

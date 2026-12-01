@@ -12,6 +12,7 @@ source_set("loader") {
     # TODO(crbug.com/40161525): Eliminate
     # pdf_find_request_manager_browsertest.cc's dependence on
     # document_loader_impl.h.
+    "//pdf/*",
   ]
 
   friend = [

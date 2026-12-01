@@ -104,6 +104,13 @@ source_set("preloading_headers") {
 source_set("headers") {
   visibility = [
     ":*",
+    "//components/*",
+    "//content/*",
+    "//pdf/*",
+    "//printing/*",
+    "//services/*",
+    "//storage/*",
+    "//third_party/blink/*",
   ]
 
   sources = [

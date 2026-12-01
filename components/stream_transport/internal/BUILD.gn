@@ -31,6 +31,7 @@ source_set("features") {
   visibility = [
     "//components/stream_transport/internal:*",
     "//components/stream_transport/internal/upstream_message_client:*",
+    "//components/browser_actuator/*",
   ]
 }
 

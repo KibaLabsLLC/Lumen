@@ -32,6 +32,7 @@ source_set("internal") {
 source_set("transport_handler") {
   visibility = [
     ":*",
+    "//components/browser_actuator/*",
   ]
 
   sources = [

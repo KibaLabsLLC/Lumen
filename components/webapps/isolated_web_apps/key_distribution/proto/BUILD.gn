@@ -6,6 +6,7 @@ import("//third_party/protobuf/proto_library.gni")
 
 proto_library("proto") {
   visibility = [
+    "//components/webapps/isolated_web_apps/*",
   ]
   sources = [ "key_distribution.proto" ]
   cc_generator_options = "lite=true:"

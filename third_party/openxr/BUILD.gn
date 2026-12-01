@@ -39,6 +39,8 @@ if (enable_openxr) {
     # If you'd like to expand this visibility, you will need to make similar
     # DEPS rules for it as are present in the below locations.
     visibility = [
+      "//components/webxr/*",
+      "//device/vr/*",
     ]
 
     sources = [ "src/include/openxr/openxr_platform.h" ]
@@ -96,6 +98,8 @@ if (enable_openxr) {
     # If you'd like to expand this visibility, you will need to make similar
     # DEPS rules for it as are present in the below locations.
     visibility = [
+      "//components/webxr/*",
+      "//device/vr/*",
     ]
     sources = [
       "dev/xr_android.h",
