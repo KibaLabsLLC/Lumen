@@ -39,7 +39,10 @@
 #include <android-base/logging.h>
 
 // Includes needed for FdFile::Copy().
+#include "base/globals.h"
 #ifdef __linux__
+#include "base/bit_utils.h"
+#include "base/mem_map.h"
 #include <sys/sendfile.h>
 #else
 #include <algorithm>
@@ -47,6 +50,8 @@
 #endif
 
 namespace unix_file {
+
+
 
 #if defined(_WIN32)
 // RAII wrapper for an event object to allow asynchronous I/O to correctly signal completion.
@@ -472,6 +477,14 @@ bool FdFile::PwriteFully(const void* buffer, size_t byte_count, size_t offset) {
 bool FdFile::WriteFully(const void* buffer, size_t byte_count) {
   return WriteFullyGeneric<false>(buffer, byte_count, 0u);
 }
+
+
+
+
+
+
+
+
 
 bool FdFile::Copy(FdFile* input_file, int64_t offset, int64_t size) {
   DCHECK(!read_only_mode_);

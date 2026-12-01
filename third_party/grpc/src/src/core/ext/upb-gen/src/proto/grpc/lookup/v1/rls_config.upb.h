@@ -10,7 +10,9 @@
 #define SRC_PROTO_GRPC_LOOKUP_V1_RLS_CONFIG_PROTO_UPB_H__UPB_H_
 
 
+#include "src/proto/grpc/lookup/v1/rls_config.upb_minitable.h"
 
+#include "google/protobuf/duration.upb_minitable.h"
 
 // Must be last.
 

@@ -10,7 +10,10 @@
 #define XDS_TYPE_MATCHER_V3_STRING_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/type/matcher/v3/string.upb_minitable.h"
 
+#include "xds/type/matcher/v3/regex.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

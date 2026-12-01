@@ -19,6 +19,9 @@
 
 #include <stdint.h>
 #include <string>
+#include "dex/dex_file.h"
+#include "dex/dex_file_reference.h"
+#include "dex/proto_reference.h"
 
 namespace art {
 
@@ -69,5 +72,6 @@ struct MethodReferenceValueComparator {
 };
 
 }  // namespace art
+
 
 #endif  // ART_LIBDEXFILE_DEX_METHOD_REFERENCE_H_

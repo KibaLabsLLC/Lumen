@@ -31,6 +31,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <smmintrin.h>
+#include "main.h"
 #include "celt/x86/x86cpu.h"
 
 

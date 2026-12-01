@@ -87,7 +87,12 @@
 #include <memory>
 #include <vector>
 
+#include "audio/dsp/types.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/filter_traits.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {
@@ -249,5 +254,6 @@ class BiquadFilterCascade {
 }  // namespace linear_filters
 
 // Hide implementation in another header.
+#include "audio/linear_filters/biquad_filter-inl.h"   // IWYU pragma: export
 
 #endif  // AUDIO_LINEAR_FILTERS_BIQUAD_FILTER_H_

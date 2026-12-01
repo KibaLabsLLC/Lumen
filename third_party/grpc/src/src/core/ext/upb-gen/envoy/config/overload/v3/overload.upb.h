@@ -10,7 +10,14 @@
 #define ENVOY_CONFIG_OVERLOAD_V3_OVERLOAD_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/overload/v3/overload.upb_minitable.h"
 
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

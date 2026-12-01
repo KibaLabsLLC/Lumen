@@ -10,6 +10,7 @@
 #define GOOGLE_PROTOBUF_DESCRIPTOR_PROTO_UPB_H__UPB_H_
 
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 
 // Must be last.

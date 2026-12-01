@@ -10,7 +10,32 @@
 #define ENVOY_CONFIG_CLUSTER_V3_CLUSTER_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/cluster/v3/cluster.upb_minitable.h"
 
+#include "envoy/config/cluster/v3/circuit_breaker.upb_minitable.h"
+#include "envoy/config/cluster/v3/filter.upb_minitable.h"
+#include "envoy/config/cluster/v3/outlier_detection.upb_minitable.h"
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/core/v3/config_source.upb_minitable.h"
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/core/v3/health_check.upb_minitable.h"
+#include "envoy/config/core/v3/protocol.upb_minitable.h"
+#include "envoy/config/core/v3/resolver.upb_minitable.h"
+#include "envoy/config/endpoint/v3/endpoint.upb_minitable.h"
+#include "envoy/type/metadata/v3/metadata.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "xds/core/v3/collection_entry.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/security.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

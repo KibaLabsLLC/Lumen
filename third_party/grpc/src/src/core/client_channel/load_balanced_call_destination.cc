@@ -14,6 +14,7 @@
 
 #include "src/core/client_channel/load_balanced_call_destination.h"
 
+#include "absl/log/absl_log.h"
 #include "src/core/client_channel/client_channel.h"
 #include "src/core/client_channel/client_channel_internal.h"
 #include "src/core/client_channel/lb_metadata.h"

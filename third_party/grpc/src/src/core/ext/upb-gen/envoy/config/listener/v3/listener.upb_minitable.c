@@ -7,6 +7,25 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "envoy/config/listener/v3/listener.upb_minitable.h"
+#include "envoy/config/accesslog/v3/accesslog.upb_minitable.h"
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/core/v3/socket_option.upb_minitable.h"
+#include "envoy/config/listener/v3/api_listener.upb_minitable.h"
+#include "envoy/config/listener/v3/listener_components.upb_minitable.h"
+#include "envoy/config/listener/v3/udp_listener_config.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/core/v3/collection_entry.upb_minitable.h"
+#include "xds/type/matcher/v3/matcher.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/security.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

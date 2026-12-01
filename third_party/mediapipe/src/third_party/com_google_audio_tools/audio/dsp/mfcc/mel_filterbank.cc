@@ -29,10 +29,12 @@
 // channels may end up with no contributing FFT bins.  The resulting mel
 // spectrum output will have some channels that are always zero.
 
+#include "audio/dsp/mfcc/mel_filterbank.h"
 
 #include <math.h>
 
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

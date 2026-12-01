@@ -10,7 +10,17 @@
 #define ENVOY_CONFIG_CORE_V3_PROTOCOL_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/core/v3/protocol.upb_minitable.h"
 
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

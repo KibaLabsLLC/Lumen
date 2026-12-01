@@ -7,6 +7,9 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "src/proto/grpc/lb/v1/load_balancer.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
 

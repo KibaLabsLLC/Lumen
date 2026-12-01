@@ -7,6 +7,10 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "google/api/expr/v1alpha1/checked.upb_minitable.h"
+#include "google/api/expr/v1alpha1/syntax.upb_minitable.h"
+#include "google/protobuf/empty.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
 
 // Must be last.
 

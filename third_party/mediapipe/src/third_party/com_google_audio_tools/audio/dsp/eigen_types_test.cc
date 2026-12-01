@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/eigen_types.h"
 
 #include <vector>
 
+#include "audio/dsp/testing_util.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 namespace audio_dsp {
 namespace {

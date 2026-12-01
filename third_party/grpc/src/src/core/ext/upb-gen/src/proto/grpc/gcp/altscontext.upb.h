@@ -10,7 +10,9 @@
 #define SRC_PROTO_GRPC_GCP_ALTSCONTEXT_PROTO_UPB_H__UPB_H_
 
 
+#include "src/proto/grpc/gcp/altscontext.upb_minitable.h"
 
+#include "src/proto/grpc/gcp/transport_security_common.upb_minitable.h"
 
 // Must be last.
 

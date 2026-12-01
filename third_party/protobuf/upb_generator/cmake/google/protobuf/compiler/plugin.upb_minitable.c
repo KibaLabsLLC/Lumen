@@ -8,6 +8,7 @@
 
 #include <stddef.h>
 #include "upb/generated_code_support.h"
+#include "google/protobuf/compiler/plugin.upb_minitable.h"
 
 // Must be last.
 #include "upb/port/def.inc"
@@ -231,3 +232,4 @@ const upb_MiniTableFile google_protobuf_compiler_plugin_proto_upb_file_layout = 
 };
 
 #include "upb/port/undef.inc"
+

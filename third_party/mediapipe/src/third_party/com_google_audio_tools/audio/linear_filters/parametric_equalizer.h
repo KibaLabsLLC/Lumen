@@ -23,7 +23,13 @@
 #ifndef AUDIO_LINEAR_FILTERS_PARAMETRIC_EQUALIZER_H_
 #define AUDIO_LINEAR_FILTERS_PARAMETRIC_EQUALIZER_H_
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/equalizer_filter_params.h"
+#include "absl/strings/str_format.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 // Example Use:

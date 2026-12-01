@@ -10,7 +10,13 @@
 #define ENVOY_TYPE_MATCHER_V3_REGEX_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/matcher/v3/regex.upb_minitable.h"
 
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

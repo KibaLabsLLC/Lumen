@@ -10,7 +10,13 @@
 #define XDS_TYPE_V3_CEL_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/type/v3/cel.upb_minitable.h"
 
+#include "google/api/expr/v1alpha1/checked.upb_minitable.h"
+#include "google/api/expr/v1alpha1/syntax.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

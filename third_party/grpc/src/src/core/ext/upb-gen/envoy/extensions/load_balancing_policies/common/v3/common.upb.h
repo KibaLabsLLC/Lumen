@@ -10,7 +10,14 @@
 #define ENVOY_EXTENSIONS_LOAD_BALANCING_POLICIES_COMMON_V3_COMMON_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/extensions/load_balancing_policies/common/v3/common.upb_minitable.h"
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

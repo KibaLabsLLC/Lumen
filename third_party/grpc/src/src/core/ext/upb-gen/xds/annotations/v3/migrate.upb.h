@@ -10,7 +10,9 @@
 #define XDS_ANNOTATIONS_V3_MIGRATE_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/annotations/v3/migrate.upb_minitable.h"
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
 

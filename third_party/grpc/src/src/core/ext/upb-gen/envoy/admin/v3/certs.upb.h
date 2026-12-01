@@ -10,7 +10,11 @@
 #define ENVOY_ADMIN_V3_CERTS_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/admin/v3/certs.upb_minitable.h"
 
+#include "google/protobuf/timestamp.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
 

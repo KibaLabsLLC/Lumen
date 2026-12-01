@@ -10,7 +10,13 @@
 #define ENVOY_CONFIG_TRACE_V3_OPENTELEMETRY_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/trace/v3/opentelemetry.upb_minitable.h"
 
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/core/v3/grpc_service.upb_minitable.h"
+#include "envoy/config/core/v3/http_service.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
 

@@ -10,7 +10,17 @@
 #define ENVOY_SERVICE_STATUS_V3_CSDS_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/service/status/v3/csds.upb_minitable.h"
 
+#include "envoy/admin/v3/config_dump_shared.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/type/matcher/v3/node.upb_minitable.h"
+#include "google/api/annotations.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
 

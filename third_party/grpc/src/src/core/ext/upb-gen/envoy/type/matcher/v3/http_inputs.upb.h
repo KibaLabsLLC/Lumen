@@ -10,7 +10,10 @@
 #define ENVOY_TYPE_MATCHER_V3_HTTP_INPUTS_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/matcher/v3/http_inputs.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

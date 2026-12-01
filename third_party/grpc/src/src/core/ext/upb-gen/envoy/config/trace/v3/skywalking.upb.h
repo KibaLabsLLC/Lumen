@@ -10,7 +10,14 @@
 #define ENVOY_CONFIG_TRACE_V3_SKYWALKING_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/trace/v3/skywalking.upb_minitable.h"
 
+#include "envoy/config/core/v3/grpc_service.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/sensitive.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

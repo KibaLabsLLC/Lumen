@@ -10,7 +10,11 @@
 #define XDS_TYPE_MATCHER_V3_RANGE_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/type/matcher/v3/range.upb_minitable.h"
 
+#include "xds/type/v3/range.upb_minitable.h"
+#include "xds/type/matcher/v3/matcher.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

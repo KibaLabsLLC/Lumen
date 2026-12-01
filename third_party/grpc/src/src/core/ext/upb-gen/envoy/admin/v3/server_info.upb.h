@@ -10,7 +10,12 @@
 #define ENVOY_ADMIN_V3_SERVER_INFO_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/admin/v3/server_info.upb_minitable.h"
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
 

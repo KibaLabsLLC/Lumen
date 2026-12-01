@@ -14,8 +14,11 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/perceptual_filter_design.h"
 
+#include "audio/dsp/decibels.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

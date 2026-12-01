@@ -10,7 +10,11 @@
 #define ENVOY_TYPE_METADATA_V3_METADATA_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/metadata/v3/metadata.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

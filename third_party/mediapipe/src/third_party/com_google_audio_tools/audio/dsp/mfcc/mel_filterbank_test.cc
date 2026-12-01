@@ -14,11 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/mfcc/mel_filterbank.h"
 
 #include <cmath>
 #include <cstdlib>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "absl/random/random.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

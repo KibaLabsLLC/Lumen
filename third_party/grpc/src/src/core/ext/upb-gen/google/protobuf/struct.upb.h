@@ -10,6 +10,7 @@
 #define GOOGLE_PROTOBUF_STRUCT_PROTO_UPB_H__UPB_H_
 
 
+#include "google/protobuf/struct.upb_minitable.h"
 
 
 // Must be last.

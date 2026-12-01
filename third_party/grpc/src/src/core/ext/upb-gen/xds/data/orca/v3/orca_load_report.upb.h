@@ -10,7 +10,9 @@
 #define XDS_DATA_ORCA_V3_ORCA_LOAD_REPORT_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/data/orca/v3/orca_load_report.upb_minitable.h"
 
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

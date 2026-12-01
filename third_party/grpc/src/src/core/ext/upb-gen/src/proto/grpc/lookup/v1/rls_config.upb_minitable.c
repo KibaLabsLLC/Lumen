@@ -7,6 +7,8 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "src/proto/grpc/lookup/v1/rls_config.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
 
 // Must be last.
 

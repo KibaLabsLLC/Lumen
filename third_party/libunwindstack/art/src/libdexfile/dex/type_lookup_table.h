@@ -19,6 +19,7 @@
 
 #include <android-base/logging.h>
 
+#include "dex/dex_file_types.h"
 
 namespace art {
 

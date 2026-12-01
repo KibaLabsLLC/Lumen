@@ -21,6 +21,10 @@
 
 #include <vector>
 
+#include "base/bit_utils.h"
+#include "base/dumpable.h"
+#include "base/hiddenapi_stubs.h"
+#include "base/macros.h"
 
 namespace art {
 namespace hiddenapi {

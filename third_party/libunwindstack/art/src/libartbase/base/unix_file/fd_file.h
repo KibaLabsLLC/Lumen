@@ -21,12 +21,14 @@
 
 #include <string>
 
+#include "base/macros.h"
 #include "random_access_file.h"
 
 namespace unix_file {
 
 // If true, check whether Flush and Close are called before destruction.
 static constexpr bool kCheckSafeUsage = true;
+
 
 // A RandomAccessFile implementation backed by a file descriptor.
 //
@@ -104,8 +106,10 @@ class FdFile : public RandomAccessFile {
   const std::string& GetPath() const {
     return file_path_;
   }
+
   bool ReadFully(void* buffer, size_t byte_count) WARN_UNUSED;
   bool PreadFully(void* buffer, size_t byte_count, size_t offset) WARN_UNUSED;
+
   bool WriteFully(const void* buffer, size_t byte_count) WARN_UNUSED;
   bool PwriteFully(const void* buffer, size_t byte_count, size_t offset) WARN_UNUSED;
 
@@ -163,6 +167,9 @@ class FdFile : public RandomAccessFile {
  private:
   template <bool kUseOffset>
   bool WriteFullyGeneric(const void* buffer, size_t byte_count, size_t offset);
+
+
+
 
   void Destroy();  // For ~FdFile and operator=(&&).
 

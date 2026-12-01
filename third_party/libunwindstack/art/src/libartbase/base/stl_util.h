@@ -24,6 +24,7 @@
 
 #include <android-base/logging.h>
 
+#include "base/iteration_range.h"
 
 namespace art {
 

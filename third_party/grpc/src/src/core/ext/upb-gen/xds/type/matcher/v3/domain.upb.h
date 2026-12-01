@@ -10,7 +10,11 @@
 #define XDS_TYPE_MATCHER_V3_DOMAIN_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/type/matcher/v3/domain.upb_minitable.h"
 
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/type/matcher/v3/matcher.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

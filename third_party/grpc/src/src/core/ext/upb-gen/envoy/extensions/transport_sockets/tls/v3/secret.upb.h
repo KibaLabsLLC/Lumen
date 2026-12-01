@@ -10,7 +10,15 @@
 #define ENVOY_EXTENSIONS_TRANSPORT_SOCKETS_TLS_V3_SECRET_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/extensions/transport_sockets/tls/v3/secret.upb_minitable.h"
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/core/v3/config_source.upb_minitable.h"
+#include "envoy/extensions/transport_sockets/tls/v3/common.upb_minitable.h"
+#include "udpa/annotations/sensitive.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

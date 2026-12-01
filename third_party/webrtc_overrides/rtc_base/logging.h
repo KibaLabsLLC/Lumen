@@ -26,6 +26,7 @@
 
 #include <cstddef>
 
+#include "third_party/abseil-cpp/absl/base/attributes.h"
 #include "third_party/webrtc_overrides/rtc_base/diagnostic_logging.h"
 
 //////////////////////////////////////////////////////////////////////
@@ -39,12 +40,14 @@
 
 namespace webrtc {
 
+
 // Note that |N| is the size *with* the null terminator.
 bool CheckVlogIsOnHelper(LoggingSeverity severity, const char* file, size_t N);
 
 template <size_t N>
 bool CheckVlogIsOn(LoggingSeverity severity, const char (&file)[N]) {
   return CheckVlogIsOnHelper(severity, file, N);
+
 }
 
 }  // namespace webrtc

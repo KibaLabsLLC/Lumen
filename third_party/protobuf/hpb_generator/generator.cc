@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "google/protobuf/descriptor.pb.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_replace.h"
 #include "google/protobuf/compiler/code_generator.h"
 #include "google/protobuf/compiler/code_generator_lite.h"
 #include "hpb_generator/context.h"
@@ -159,6 +161,8 @@ void WriteHeader(const google::protobuf::FileDescriptor* file, Context& ctx,
 
 #include "hpb/repeated_field.h"
 
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
            )cc");
 
   // Import headers for proto public dependencies.
@@ -264,6 +268,7 @@ void WriteSource(const google::protobuf::FileDescriptor* file, Context& ctx) {
   ctx.Emit({{"header", CppHeaderFilename(file)}},
            R"cc(
 #include <stddef.h>
+#include "absl/log/absl_check.h"
            )cc");
 
   for (int i = 0; i < file->dependency_count(); i++) {

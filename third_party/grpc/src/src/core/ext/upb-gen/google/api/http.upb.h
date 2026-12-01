@@ -10,6 +10,7 @@
 #define GOOGLE_API_HTTP_PROTO_UPB_H__UPB_H_
 
 
+#include "google/api/http.upb_minitable.h"
 
 
 // Must be last.

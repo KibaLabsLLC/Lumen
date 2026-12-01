@@ -14,12 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/number_util.h"
 
+#include "absl/types/span.h"
 
 #include <cmath>
 #include <iomanip>
 #include <limits>
 
+#include "audio/dsp/portable/number_util.h"
 
 namespace audio_dsp {
 

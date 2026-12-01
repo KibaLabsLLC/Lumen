@@ -19,6 +19,7 @@
 #include <algorithm>
 
 
+#include "dex/utf-inl.h"
 
 namespace art {
 

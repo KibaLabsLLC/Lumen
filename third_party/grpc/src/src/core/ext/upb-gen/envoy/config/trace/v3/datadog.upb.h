@@ -10,7 +10,13 @@
 #define ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/trace/v3/datadog.upb_minitable.h"
 
+#include "google/protobuf/duration.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

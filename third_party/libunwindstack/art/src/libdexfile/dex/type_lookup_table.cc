@@ -19,6 +19,8 @@
 #include <cstring>
 #include <memory>
 
+#include "dex/dex_file-inl.h"
+#include "dex/utf-inl.h"
 
 namespace art {
 

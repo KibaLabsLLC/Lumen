@@ -10,7 +10,15 @@
 #define ENVOY_EXTENSIONS_FILTERS_HTTP_GCP_AUTHN_V3_GCP_AUTHN_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/extensions/filters/http/gcp_authn/v3/gcp_authn.upb_minitable.h"
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/core/v3/http_uri.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

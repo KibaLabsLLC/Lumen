@@ -25,7 +25,13 @@
 #include <cstdlib>
 #include <vector>
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "audio/linear_filters/crossover.h"
+#include "audio/linear_filters/ladder_filter.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 namespace audio_dsp {
 

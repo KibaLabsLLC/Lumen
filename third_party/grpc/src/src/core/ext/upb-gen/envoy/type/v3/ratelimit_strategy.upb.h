@@ -10,7 +10,13 @@
 #define ENVOY_TYPE_V3_RATELIMIT_STRATEGY_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/v3/ratelimit_strategy.upb_minitable.h"
 
+#include "envoy/type/v3/ratelimit_unit.upb_minitable.h"
+#include "envoy/type/v3/token_bucket.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

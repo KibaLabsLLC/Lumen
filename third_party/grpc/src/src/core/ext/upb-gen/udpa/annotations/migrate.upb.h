@@ -10,7 +10,9 @@
 #define UDPA_ANNOTATIONS_MIGRATE_PROTO_UPB_H__UPB_H_
 
 
+#include "udpa/annotations/migrate.upb_minitable.h"
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
 

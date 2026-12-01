@@ -10,7 +10,22 @@
 #define ENVOY_CONFIG_CORE_V3_BASE_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
 
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/backoff.upb_minitable.h"
+#include "envoy/config/core/v3/http_uri.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "envoy/type/v3/semantic_version.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "xds/core/v3/context_params.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

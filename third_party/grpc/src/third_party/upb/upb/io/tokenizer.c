@@ -5,9 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/io/tokenizer.h"
 
+#include "upb/io/string.h"
+#include "upb/lex/strtod.h"
+#include "upb/lex/unicode.h"
 
 // Must be included last.
+#include "upb/port/def.inc"
 
 typedef enum {
   // Started a line comment.

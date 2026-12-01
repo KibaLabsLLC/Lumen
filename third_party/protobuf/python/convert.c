@@ -11,6 +11,7 @@
 #include "python/protobuf.h"
 #include "upb/message/compare.h"
 #include "upb/reflection/def.h"
+#include "utf8_range.h"
 
 // Must be last.
 #include "upb/port/def.inc"

@@ -20,7 +20,11 @@
 
 #import "Service/Sources/EDOClientService.h"
 #include "build/build_config.h"
+#include "client/length_delimited_ring_buffer.h"
 #import "test/ios/host/cptest_shared_object.h"
+#include "util/mac/sysctl.h"
+#include "util/mach/exception_types.h"
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 namespace {

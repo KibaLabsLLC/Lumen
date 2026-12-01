@@ -7,6 +7,11 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "xds/type/matcher/v3/matcher.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/core/v3/extension.upb_minitable.h"
+#include "xds/type/matcher/v3/string.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

@@ -10,7 +10,15 @@
 #define ENVOY_CONFIG_TRACE_V3_XRAY_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/trace/v3/xray.upb_minitable.h"
 
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

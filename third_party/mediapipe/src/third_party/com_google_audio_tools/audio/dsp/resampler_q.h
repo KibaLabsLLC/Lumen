@@ -204,7 +204,15 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/eigen_types.h"
+#include "audio/dsp/resampler.h"
+#include "audio/dsp/types.h"
+#include "absl/base/optimization.h"
+#include "absl/log/absl_check.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

@@ -10,7 +10,10 @@
 #define SRC_PROTO_GRPC_LB_V1_LOAD_BALANCER_PROTO_UPB_H__UPB_H_
 
 
+#include "src/proto/grpc/lb/v1/load_balancer.upb_minitable.h"
 
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
 

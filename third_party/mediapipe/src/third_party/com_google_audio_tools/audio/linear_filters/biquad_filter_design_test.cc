@@ -14,12 +14,19 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/biquad_filter_design.h"
 
 #include <cmath>
 #include <complex>
 #include <vector>
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/testing_util.h"
+#include "audio/linear_filters/biquad_filter_test_tools.h"
+#include "absl/strings/str_format.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

@@ -18,6 +18,7 @@
 #include <string>
 #include <type_traits>
 
+#include "absl/log/absl_check.h"
 
 #include "google/protobuf/arenastring.h"
 #include "google/protobuf/extension_set.h"

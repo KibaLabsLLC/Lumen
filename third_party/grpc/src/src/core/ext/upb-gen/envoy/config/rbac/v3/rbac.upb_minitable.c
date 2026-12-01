@@ -7,6 +7,22 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "envoy/config/rbac/v3/rbac.upb_minitable.h"
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/route/v3/route_components.upb_minitable.h"
+#include "envoy/type/matcher/v3/filter_state.upb_minitable.h"
+#include "envoy/type/matcher/v3/metadata.upb_minitable.h"
+#include "envoy/type/matcher/v3/path.upb_minitable.h"
+#include "envoy/type/matcher/v3/string.upb_minitable.h"
+#include "envoy/type/v3/range.upb_minitable.h"
+#include "google/api/expr/v1alpha1/checked.upb_minitable.h"
+#include "google/api/expr/v1alpha1/syntax.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

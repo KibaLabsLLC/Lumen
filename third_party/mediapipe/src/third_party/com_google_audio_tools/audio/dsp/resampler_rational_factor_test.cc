@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/resampler_rational_factor.h"
 
 #include <algorithm>
 #include <cmath>
@@ -22,7 +23,13 @@
 #include <random>
 #include <type_traits>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "audio/dsp/testing_util.h"
+#include "audio/dsp/types.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

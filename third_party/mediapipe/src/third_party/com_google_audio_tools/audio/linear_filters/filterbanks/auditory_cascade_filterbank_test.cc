@@ -14,7 +14,11 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/filterbanks/auditory_cascade_filterbank.h"
 
+#include "audio/dsp/testing_util.h"
+#include "absl/strings/str_format.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 namespace {

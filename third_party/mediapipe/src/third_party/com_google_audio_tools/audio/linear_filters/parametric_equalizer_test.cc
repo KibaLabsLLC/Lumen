@@ -14,10 +14,19 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/parametric_equalizer.h"
 
 #include <complex>
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/signal_generator.h"
+#include "audio/dsp/testing_util.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "audio/linear_filters/equalizer_filter_params.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

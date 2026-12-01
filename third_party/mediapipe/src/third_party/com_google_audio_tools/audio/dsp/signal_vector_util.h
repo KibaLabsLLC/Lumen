@@ -28,7 +28,9 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/types.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

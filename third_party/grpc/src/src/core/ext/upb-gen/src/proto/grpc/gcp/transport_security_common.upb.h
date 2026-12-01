@@ -10,6 +10,7 @@
 #define SRC_PROTO_GRPC_GCP_TRANSPORT_SECURITY_COMMON_PROTO_UPB_H__UPB_H_
 
 
+#include "src/proto/grpc/gcp/transport_security_common.upb_minitable.h"
 
 
 // Must be last.

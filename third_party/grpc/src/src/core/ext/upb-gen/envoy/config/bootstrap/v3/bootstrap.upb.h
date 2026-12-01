@@ -10,7 +10,32 @@
 #define ENVOY_CONFIG_BOOTSTRAP_V3_BOOTSTRAP_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/bootstrap/v3/bootstrap.upb_minitable.h"
 
+#include "envoy/config/accesslog/v3/accesslog.upb_minitable.h"
+#include "envoy/config/cluster/v3/cluster.upb_minitable.h"
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/core/v3/config_source.upb_minitable.h"
+#include "envoy/config/core/v3/event_service_config.upb_minitable.h"
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/core/v3/resolver.upb_minitable.h"
+#include "envoy/config/core/v3/socket_option.upb_minitable.h"
+#include "envoy/config/listener/v3/listener.upb_minitable.h"
+#include "envoy/config/metrics/v3/stats.upb_minitable.h"
+#include "envoy/config/overload/v3/overload.upb_minitable.h"
+#include "envoy/config/trace/v3/http_tracer.upb_minitable.h"
+#include "envoy/extensions/transport_sockets/tls/v3/secret.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/security.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

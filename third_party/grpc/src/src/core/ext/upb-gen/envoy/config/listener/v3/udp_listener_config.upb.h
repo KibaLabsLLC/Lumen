@@ -10,7 +10,13 @@
 #define ENVOY_CONFIG_LISTENER_V3_UDP_LISTENER_CONFIG_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/listener/v3/udp_listener_config.upb_minitable.h"
 
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "envoy/config/core/v3/udp_socket_config.upb_minitable.h"
+#include "envoy/config/listener/v3/quic_config.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
 

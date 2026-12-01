@@ -10,7 +10,10 @@
 #define ENVOY_TYPE_V3_RANGE_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/v3/range.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
 

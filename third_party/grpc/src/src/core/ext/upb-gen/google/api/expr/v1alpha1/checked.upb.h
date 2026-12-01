@@ -10,7 +10,11 @@
 #define GOOGLE_API_EXPR_V1ALPHA1_CHECKED_PROTO_UPB_H__UPB_H_
 
 
+#include "google/api/expr/v1alpha1/checked.upb_minitable.h"
 
+#include "google/api/expr/v1alpha1/syntax.upb_minitable.h"
+#include "google/protobuf/empty.upb_minitable.h"
+#include "google/protobuf/struct.upb_minitable.h"
 
 // Must be last.
 

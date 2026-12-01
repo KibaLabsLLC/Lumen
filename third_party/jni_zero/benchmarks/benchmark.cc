@@ -8,6 +8,7 @@
 
 #include <atomic>
 
+#include "base/android/jni_android.h"
 #include "base/android/jni_array.h"
 #include "base/android/jni_string.h"
 #include "base/compiler_specific.h"
@@ -527,3 +528,4 @@ static void JNI_Benchmark_SendJniPtr(JNIEnv* env, NativeBenchmarkObject* ptr) {
 }  // namespace jni_zero::benchmark
 
 DEFINE_JNI(Benchmark)
+

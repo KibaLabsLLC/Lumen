@@ -14,7 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/parametric_equalizer.h"
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/nelder_mead_searcher.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "absl/strings/str_format.h"
+#include "third_party/eigen3/Eigen/Cholesky"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 

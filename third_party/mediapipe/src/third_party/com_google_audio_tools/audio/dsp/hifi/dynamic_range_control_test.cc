@@ -14,8 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/hifi/dynamic_range_control.h"
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/hifi/dynamic_range_control_functions.h"
+#include "audio/dsp/testing_util.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

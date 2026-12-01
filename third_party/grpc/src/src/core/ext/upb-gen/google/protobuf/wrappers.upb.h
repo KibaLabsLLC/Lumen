@@ -10,6 +10,7 @@
 #define GOOGLE_PROTOBUF_WRAPPERS_PROTO_UPB_H__UPB_H_
 
 
+#include "google/protobuf/wrappers.upb_minitable.h"
 
 
 // Must be last.

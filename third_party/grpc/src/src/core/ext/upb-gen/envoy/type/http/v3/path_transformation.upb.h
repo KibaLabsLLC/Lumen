@@ -10,7 +10,10 @@
 #define ENVOY_TYPE_HTTP_V3_PATH_TRANSFORMATION_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/http/v3/path_transformation.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

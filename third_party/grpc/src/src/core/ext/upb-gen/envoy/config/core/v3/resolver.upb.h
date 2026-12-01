@@ -10,7 +10,11 @@
 #define ENVOY_CONFIG_CORE_V3_RESOLVER_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/core/v3/resolver.upb_minitable.h"
 
+#include "envoy/config/core/v3/address.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

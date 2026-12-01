@@ -7,12 +7,15 @@
 #include <cstdint>
 #include <ostream>
 
+#include "base/test/mock_log.h"
+#include "base/test/scoped_logging_settings.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/webrtc_overrides/rtc_base/diagnostic_logging.h"
 
 namespace webrtc {
 namespace {
+
 
 std::optional<std::string> g_last_log_message;
 
@@ -75,6 +78,14 @@ TEST_F(LoggingTest, UsesAbslStringifyOnTrivialConvertibleEnums) {
   RTC_LOG(LS_INFO) << TestEnum::kFoo;
   EXPECT_EQ(g_last_log_message, "Foo");
 }
+
+
+
+
+
+
+
+
 
 }  // namespace
 }  // namespace webrtc

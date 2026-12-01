@@ -10,7 +10,12 @@
 #define ENVOY_TYPE_TRACING_V3_CUSTOM_TAG_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/type/tracing/v3/custom_tag.upb_minitable.h"
 
+#include "envoy/type/metadata/v3/metadata.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

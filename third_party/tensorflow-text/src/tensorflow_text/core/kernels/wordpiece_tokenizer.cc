@@ -14,6 +14,9 @@
 
 #include "tensorflow_text/core/kernels/wordpiece_tokenizer.h"
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
 
 namespace tensorflow {
 namespace text {

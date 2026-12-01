@@ -10,7 +10,18 @@
 #define ENVOY_CONFIG_ACCESSLOG_V3_ACCESSLOG_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/config/accesslog/v3/accesslog.upb_minitable.h"
 
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/config/route/v3/route_components.upb_minitable.h"
+#include "envoy/data/accesslog/v3/accesslog.upb_minitable.h"
+#include "envoy/type/matcher/v3/metadata.upb_minitable.h"
+#include "envoy/type/v3/percent.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

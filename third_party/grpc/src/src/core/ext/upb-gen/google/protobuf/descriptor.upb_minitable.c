@@ -7,6 +7,7 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
 

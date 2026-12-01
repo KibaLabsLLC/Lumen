@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/kiss_fft_util.h"
 
 #include <math.h>
 
@@ -21,6 +22,7 @@
 #include <cmath>
 #include <complex>
 
+#include "audio/dsp/signal_vector_util.h"
 
 
 namespace audio_dsp {

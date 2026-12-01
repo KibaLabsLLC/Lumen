@@ -10,7 +10,11 @@
 #define VALIDATE_VALIDATE_PROTO_UPB_H__UPB_H_
 
 
+#include "validate/validate.upb_minitable.h"
 
+#include "google/protobuf/descriptor.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
 

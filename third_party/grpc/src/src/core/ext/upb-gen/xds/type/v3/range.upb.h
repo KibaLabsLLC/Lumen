@@ -10,6 +10,7 @@
 #define XDS_TYPE_V3_RANGE_PROTO_UPB_H__UPB_H_
 
 
+#include "xds/type/v3/range.upb_minitable.h"
 
 
 // Must be last.

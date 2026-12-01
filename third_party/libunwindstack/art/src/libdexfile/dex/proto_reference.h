@@ -22,6 +22,9 @@
 #include <android-base/logging.h>
 #include <string_view>
 
+#include "dex/dex_file-inl.h"
+#include "dex/dex_file_reference.h"
+#include "dex/dex_file_types.h"
 
 namespace art {
 
@@ -84,5 +87,6 @@ struct ProtoReferenceValueComparator {
 };
 
 }  // namespace art
+
 
 #endif  // ART_LIBDEXFILE_DEX_PROTO_REFERENCE_H_

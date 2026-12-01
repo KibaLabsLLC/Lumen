@@ -10,7 +10,11 @@
 #define ENVOY_EXTENSIONS_FILTERS_HTTP_STATEFUL_SESSION_V3_STATEFUL_SESSION_PROTO_UPB_H__UPB_H_
 
 
+#include "envoy/extensions/filters/http/stateful_session/v3/stateful_session.upb_minitable.h"
 
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
 

@@ -14,12 +14,18 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/number_util.h"
 
 #include <algorithm>
 #include <cmath>
 #include <random>
 
+#include "audio/dsp/testing_util.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

@@ -27,9 +27,12 @@
 #if !MEDIAPIPE_DISABLE_GPU
 #include "mediapipe/calculators/image/affine_transformation_runner_gl.h"
 #endif                             // !MEDIAPIPE_DISABLE_GPU
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
 #if !MEDIAPIPE_DISABLE_OPENCV
 #include "mediapipe/calculators/image/affine_transformation_runner_opencv.h"
 #endif                                  // !MEDIAPIPE_DISABLE_OPENCV
+#include "absl/status/status_macros.h"  // from @com_google_absl
 #include "mediapipe/framework/calculator_framework.h"
 #include "mediapipe/framework/formats/image.h"
 #include "mediapipe/framework/formats/image_frame.h"

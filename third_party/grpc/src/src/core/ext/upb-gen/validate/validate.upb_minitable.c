@@ -7,6 +7,10 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "validate/validate.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
 
 // Must be last.
 

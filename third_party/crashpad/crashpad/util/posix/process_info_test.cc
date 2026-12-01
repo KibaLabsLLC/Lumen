@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/process_info.h"
 
 #include <sys/utsname.h>
 #include <time.h>
@@ -24,8 +25,16 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "test/errors.h"
+#include "test/main_arguments.h"
+#include "test/multiprocess.h"
+#include "util/file/file_io.h"
+#include "util/misc/implicit_cast.h"
+#include "util/string/split_string.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#include "util/linux/direct_ptrace_connection.h"
+#include "test/linux/fake_ptrace_connection.h"
 #endif
 
 namespace crashpad {
