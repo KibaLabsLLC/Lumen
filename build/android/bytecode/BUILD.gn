@@ -28,7 +28,6 @@ java_library("bytecode_rewriter_java") {
   ]
   deps = [
     "//third_party/android_deps:org_ow2_asm_asm_java",
-    "//build/android:stored_zip_writer_java",
   ]
 }
 

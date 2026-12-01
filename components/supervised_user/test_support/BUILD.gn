@@ -53,13 +53,8 @@ source_set("account_repository") {
     "account_repository.cc",
     "account_repository.h",
   ]
-  if (is_chrome_branded) {
-    data = [
-      "//chrome/browser/internal/resources/supervised_user/ios_test_accounts.json",
-      "//chrome/browser/internal/resources/supervised_user/linux_test_accounts.json",
-      "//chrome/browser/internal/resources/supervised_user/win_test_accounts.json",
-    ]
-  }
+  # The test account JSON lives in //chrome/browser/internal, which KibaOS does
+  # not carry, so chrome-branded builds have nothing to stage.
   deps = [
     "//base",
     "//components/supervised_user/core/browser/proto",

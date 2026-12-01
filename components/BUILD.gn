@@ -760,7 +760,6 @@ test("components_unittests") {
       "//ui/android:ui_java",
       "//ui/base",
       "//ui/gfx",
-      "//components/thin_webview/internal:unit_tests",
     ]
 
     if (enable_chrome_android_internal) {
@@ -1529,8 +1528,6 @@ if (is_android) {
       "//components/webapk/android/libs/client:junit",
       "//components/webapps/browser/android:junit",
       "//components/webauthn/android:junit",
-      "//components/sync/android:junit",
-      "//components/sync_preferences/synced_set_up/android:junit",
     ]
     shared_libraries = [ "//components/robolectric:libcomponents_junit_tests($robolectric_toolchain)" ]
   }

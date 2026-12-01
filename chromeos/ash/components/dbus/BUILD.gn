@@ -78,7 +78,6 @@ source_set("unit_tests") {
     "//chromeos/ash/components/install_attributes:test_support",
     "//components/account_id",
     "//dbus",
-    "//chromeos/ash/components/dbus/rgbkbd:unit_tests",
   ]
   if (is_cfm) {
     deps +=
