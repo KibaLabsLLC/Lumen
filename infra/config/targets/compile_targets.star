@@ -99,7 +99,7 @@ targets.compile_target(
 
 targets.compile_target(
     name = "chrome",
-    label = "//chrome:chrome",
+    label = "//lumen:chrome",
 )
 
 targets.compile_target(
@@ -315,11 +315,6 @@ targets.compile_target(
     label = "//ios/chrome/test/wpt:ios_chrome_clusterfuzz_asan_build",
     # All references have been moved to starlark
     skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "linux_symbols",
-    label = "//chrome:linux_symbols",
 )
 
 targets.compile_target(

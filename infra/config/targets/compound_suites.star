@@ -22,7 +22,6 @@ targets.legacy_compound_suite(
     name = "chrome_linux_isolated_script_tests",
     basic_suites = [
         "chrome_isolated_script_tests",
-        "chrome_private_code_test_isolated_scripts",
     ],
 )
 

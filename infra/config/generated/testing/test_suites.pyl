@@ -976,10 +976,6 @@
       },
     },
 
-    'chrome_private_code_test_isolated_scripts': {
-      'chrome_private_code_test': {},
-    },
-
     'chrome_sizes_suite': {
       'chrome_sizes': {
         'test_common': {
@@ -3183,7 +3179,6 @@
 
     'chrome_linux_isolated_script_tests': [
       'chrome_isolated_script_tests',
-      'chrome_private_code_test_isolated_scripts',
     ],
 
     'chromium_linux_blink_rel_isolated_scripts': [

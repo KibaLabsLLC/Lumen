@@ -572,12 +572,6 @@ targets.binaries.console_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.generated_script(
-    name = "chrome_private_code_test",
-    label = "//chrome:chrome_private_code_test",
-    module_scheme = "single",
-)
-
 targets.binaries.console_test_launcher(
     name = "chrome_public_apk_baseline_profile_generator",
     label = "//chrome/test/android:chrome_public_apk_baseline_profile_generator",

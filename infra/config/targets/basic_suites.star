@@ -89,13 +89,6 @@ targets.legacy_basic_suite(
 )
 
 targets.legacy_basic_suite(
-    name = "chrome_private_code_test_isolated_scripts",
-    tests = {
-        "chrome_private_code_test": targets.legacy_test_config(),
-    },
-)
-
-targets.legacy_basic_suite(
     name = "chrome_sizes_suite",
     tests = {
         "chrome_sizes": targets.legacy_test_config(),

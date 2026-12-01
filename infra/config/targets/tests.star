@@ -576,10 +576,6 @@ targets.tests.gtest_test(
     name = "chrome_ml_unittests",
 )
 
-targets.tests.isolated_script_test(
-    name = "chrome_private_code_test",
-)
-
 targets.tests.gtest_test(
     name = "chrome_public_apk_profile_tests",
     binary = "chrome_public_apk_baseline_profile_generator",

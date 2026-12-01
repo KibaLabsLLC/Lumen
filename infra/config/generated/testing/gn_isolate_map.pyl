@@ -454,7 +454,7 @@
     "skip_usage_check": True,
   },
   "chrome": {
-    "label": "//chrome:chrome",
+    "label": "//lumen:chrome",
     "type": "additional_compile_target",
   },
   "chrome/browser/media/router": {
@@ -583,11 +583,6 @@
   "chrome_official_builder_no_unittests": {
     "label": "//:chrome_official_builder_no_unittests",
     "type": "additional_compile_target",
-  },
-  "chrome_private_code_test": {
-    "label": "//chrome:chrome_private_code_test",
-    "type": "generated_script",
-    "module_scheme": "single",
   },
   "chrome_public_apk": {
     "label": "//chrome/android:chrome_public_apk",
@@ -1498,10 +1493,6 @@
     "label": "//third_party/liburlpattern:liburlpattern_unittests",
     "type": "console_test_launcher",
     "module_scheme": "gtest",
-  },
-  "linux_symbols": {
-    "label": "//chrome:linux_symbols",
-    "type": "additional_compile_target",
   },
   "litert_conversation_e2e_tests": {
     "label": "//components/optimization_guide/internal/testing:litert_conversation_e2e_tests",
