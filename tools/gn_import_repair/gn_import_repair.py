@@ -77,7 +77,10 @@ CALL_FUNCS = ('rebase_path', 'get_path_info', 'get_label_info', 'read_file',
               'exec_script', 'write_file', 'string_replace', 'path_exists',
               'string_split', 'string_join')
 COND_RE = re.compile(r'^(if|else|foreach|while)\b')
-TARGET_RE = re.compile(r'([A-Za-z_]\w*)\("([^"]*)"\)\s*\{')
+# A declaration is `kind(<arguments>) {`, where the arguments may hold an
+# expression rather than a literal name (`target(link_target_type, "child")`).
+DECL_RE = re.compile(r'([A-Za-z_]\w*)\s*\(')
+BLOCK_KEYWORDS = {'if', 'foreach', 'while', 'else'}
 
 
 # --------------------------------------------------------------------------
@@ -108,11 +111,28 @@ def mask(text):
 
 
 def targets(masked, text):
-    """(kind, name, body_start, body_end) for every `kind("name") { ... }`."""
+    """(kind, name, body_start, body_end) for every declaration body.
+
+    The name is the last quoted string of the argument list, so
+    `target(link_target_type, "child")` and `template("t")` both work.
+    """
     res = []
-    for m in TARGET_RE.finditer(masked):
-        name = text[m.start(2):m.end(2)]
-        start = m.end() - 1
+    for m in DECL_RE.finditer(masked):
+        kind = m.group(1)
+        if kind in BLOCK_KEYWORDS:
+            continue
+        close = match_bracket(masked, m.end() - 1)
+        if close < 0:
+            continue
+        rest = masked[close + 1:close + 40].lstrip(' \t')
+        if rest[:1] == '\n':
+            rest = rest[1:].lstrip(' \t')
+        if not rest.startswith('{'):
+            continue
+        names = re.findall(r'"[^"]*"', text[m.end():close])
+        name = names[-1].strip('"') if names else ' '.join(
+            text[m.end():close].split())
+        start = masked.index('{', close)
         depth = 0
         for j in range(start, len(masked)):
             if masked[j] == '{':
@@ -120,7 +140,7 @@ def targets(masked, text):
             elif masked[j] == '}':
                 depth -= 1
                 if depth == 0:
-                    res.append((m.group(1), name, m.end(), j))
+                    res.append((kind, name, start + 1, j))
                     break
     return res
 
@@ -413,6 +433,18 @@ def pass_lists(report, path, local, upstream_text, resolver, apply_edits):
     filedir = os.path.dirname(path)
     names = {n for _, n, _, _ in targets(masked_local, local)}
     edits = []
+    seen_edits = set()
+
+    def add_edit(start, close, missing, target, key):
+        # Nested declarations (a template body and the target it creates) see
+        # the same list; insert it once.
+        ident = (start, close, tuple(missing))
+        if ident in seen_edits:
+            return False
+        seen_edits.add(ident)
+        edits.append((start, close, missing, target, key))
+        return True
+
     for kind, name, (bs, be), uspan in paired_targets(
             masked_local, local, masked_up, upstream_text):
         if uspan is None:
@@ -461,7 +493,7 @@ def pass_lists(report, path, local, upstream_text, resolver, apply_edits):
                     report.add('lists', path, line_of(local, lb[li][1]),
                                target, 'deps: skipped gn_all by policy')
                     continue
-                edits.append((lb[li][1], lb[li][2], missing, target, key))
+                add_edit(lb[li][1], lb[li][2], missing, target, key)
         local_fvf = call_lists(local, masked_local, bs, be)
         up_fvf = call_lists(upstream_text, masked_up, uspan[0], uspan[1])
         if len(local_fvf) != len(up_fvf):
@@ -485,17 +517,17 @@ def pass_lists(report, path, local, upstream_text, resolver, apply_edits):
                     report.add('lists', path, line_of(local, lo), target,
                                '%s: declined %s' % (lf, ', '.join(missing)))
                     continue
-                if not stripped_only(upstream_text[uspan[0]:uspan[1]],
-                                     local[bs:be], missing):
+                if not stripped_only(upstream_text, local, missing):
                     report.add('lists', path, line_of(local, lo), target,
                                '%s: declined %s (target differs beyond the '
                                'stripped lines)'
                                % (lf, ', '.join(e.strip('"') for e in missing)))
                     continue
+                if not add_edit(lo, lc, missing, target, lf):
+                    continue
                 report.add('lists', path, line_of(local, lo), target,
                            '%s: +%s' % (lf, ', '.join(missing)),
                            accepted=True, applied=apply_edits)
-                edits.append((lo, lc, missing, target, lf))
     if not edits:
         return local
     new = local
@@ -597,6 +629,66 @@ def stripped_only(up_body, local_body, missing):
         return out
 
     return norm(up_body, True) == norm(local_body, False)
+
+
+def outside_targets(text, spans):
+    """text with every target body blanked, same length so offsets hold."""
+    keep = list(text)
+    for start, end in spans:
+        for i in range(start, end):
+            keep[i] = '\n'
+    return ''.join(keep)
+
+
+def pass_file_scope_lists(report, path, local, upstream_text, resolver,
+                          apply_edits):
+    """List variables defined outside any target, e.g. the file-wide
+    `visibility` a template forwards into every target it creates."""
+    masked_local, masked_up = mask(local), mask(upstream_text)
+    body_l = outside_targets(local, [(b, e) for _, _, b, e in
+                                     targets(masked_local, local)])
+    body_u = outside_targets(upstream_text, [(b, e) for _, _, b, e in
+                                             targets(masked_up, upstream_text)])
+    masked_fl, masked_fu = mask(body_l), mask(body_u)
+    filedir = os.path.dirname(path)
+    names = set()
+    edits = []
+    for key in LIST_KEYS:
+        if key in POSITIONAL_KEYS:
+            continue
+        lb = list_blocks(masked_fl, body_l, 0, len(body_l), key)
+        ub = list_blocks(masked_fu, body_u, 0, len(body_u), key)
+        if not lb or not ub:
+            continue
+        le = [quoted(local, b[1], b[2]) for b in lb]
+        ue = [quoted(body_u, b[1], b[2]) for b in ub]
+        for li, ui in align(lb, ub, le, ue):
+            missing = [e for e in ue[ui] if e not in le[li]]
+            if not missing:
+                continue
+            ok = [e for e in missing if resolver.value(e, key, filedir, names)]
+            if not ok:
+                report.add('lists', path, line_of(local, lb[li][1]),
+                           '<file scope>', '%s: nothing resolvable from %s'
+                           % (key, ', '.join(missing)))
+                continue
+            if key in PARTIAL_KEYS:
+                missing = ok
+            elif len(ok) != len(missing):
+                report.add('lists', path, line_of(local, lb[li][1]),
+                           '<file scope>', '%s: declined %s'
+                           % (key, ', '.join(missing)))
+                continue
+            edits.append((lb[li][1], lb[li][2], missing, '<file scope>', key))
+    if not edits:
+        return local
+    new = local
+    for start, close, missing, target, key in sorted(edits, key=lambda e: -e[0]):
+        new = _insert_entries(new, start, close, missing, key)
+        report.add('lists', path, line_of(local, start), target,
+                   '%s: +%s' % (key, ', '.join(missing)),
+                   accepted=True, applied=apply_edits)
+    return new if apply_edits else local
 
 
 SCALAR_RE = re.compile(r'(?m)^[ \t]*([A-Za-z_]\w*)[ \t]*=[ \t]*')
@@ -786,6 +878,8 @@ def main(argv):
         if 'lists' in passes:
             new = pass_lists(report, path, local, upstream_text, resolver,
                              args.apply)
+            new = pass_file_scope_lists(report, path, new, upstream_text,
+                                        resolver, args.apply)
             if new != local:
                 with open(os.path.join(args.root, path), 'w',
                           encoding='utf-8') as handle:

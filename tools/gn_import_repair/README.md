@@ -46,8 +46,19 @@ written as `key = [ ... ] + expr`, `key = expr + [ ... ]` and
 subscripts (`rebase_path(x, y) + [`, `invoker.sources + [`, `outputs[0] + [`)
 inside targets and `template("...")` bodies, and the variable lists passed to
 `forward_variables_from` / `not_needed` (those are only restored when upstream
-minus the stripped lines is exactly this target, because upstream refactors
+minus the stripped lines is exactly this file, because upstream refactors
 them). This is the pass to apply.
+
+It also covers lists defined **outside** any target, at the top level of a
+`BUILD.gn` or `.gni` (`visibility`, `sources`, shared label variables). Those
+are easy to overlook and worse than a missing dependency: a file-wide
+`visibility` list is inherited by every target the file declares and by every
+target a template there creates, so emptying it makes all of them invisible
+and `gn gen` stops with
+`can not depend on ... because it is not in ...'s visibility list: [] (no visibility)`.
+A declaration is found by `kind(<arguments>) {`, so `target(link_target_type,
+"child")` and `template("t")` bodies are scanned like `source_set("x")`; lists
+nested inside a target are not counted as file scope.
 
 `scalars` — reports upstream scalars (`script = "..."`, `input_file = "..."`,
 `_r8_path`-style variables, template defaults) that are absent or empty here
@@ -65,6 +76,8 @@ missing here. Report only, for the same reason.
 is never followed by the real list. GN then treats the target as invisible and
 every dependant fails with
 `can not depend on ... because it is not in ...'s visibility list: []`.
+A file-wide visibility list emptied by the import is restored by the `lists`
+pass instead, because upstream still has the entries to compare with.
 
 ## What "resolves" means
 
@@ -91,6 +104,13 @@ rather than applied: they differ in lines that contain no string.
 ```sh
 git diff --stat
 git diff --check
+```
+
+Restored entries are appended to the end of their list, which is valid GN but
+not always sorted, so run `gn format` on the touched files if that matters:
+
+```sh
+gn format $(git diff --name-only -- '*.gn' '*.gni')
 ```
 
 Then re-run the same command: a clean run reports no list changes, which is
