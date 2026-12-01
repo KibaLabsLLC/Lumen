@@ -3674,6 +3674,8 @@ group("for_content_tests") {
     "//content/browser/indexed_db:idb_factory_mojolpm_fuzzer",
     "//content/browser/indexed_db:unit_tests",
     "//content/web_test:web_test_browser",
+    "//content/public/test/android/*",
+    "//content/test/*",
   ]
   if (!is_component_build) {
     public_deps = [ ":browser" ]

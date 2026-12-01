@@ -9,6 +9,7 @@ proto_library("modelformat_proto") {
   visibility = [
     "//third_party/litert:*",
     "//third_party/tflite:*",
+    "//services/webnn/*",
   ]
   sources = [
     "mlmodel/format/ArrayFeatureExtractor.proto",

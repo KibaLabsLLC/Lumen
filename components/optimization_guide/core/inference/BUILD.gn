@@ -22,6 +22,9 @@ static_library("op_resolver") {
     "//third_party/tflite:tflite_public_headers",
   ]
   visibility += [
+    "//media/webrtc/*",
+    "//services/on_device_model/safety/*",
+    "//services/passage_embeddings/*",
   ]
 }
 

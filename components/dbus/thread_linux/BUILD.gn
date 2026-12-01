@@ -5,6 +5,7 @@
 source_set("thread_linux") {
   visibility = [
     "//services/device/wake_lock/power_save_blocker",
+    "//components/dbus/*",
   ]
   sources = [
     "dbus_thread_linux.cc",

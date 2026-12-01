@@ -36,6 +36,7 @@ action("canonical_language_tags_gen") {
   visibility = [
     ":*",
     "//base:*",
+    "//base/i18n/*",
   ]
 }
 
@@ -45,6 +46,7 @@ source_set("canonical_language_tags") {
   visibility = [
     ":*",
     "//base:*",
+    "//base/i18n/*",
   ]
 }
 

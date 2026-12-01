@@ -56,6 +56,7 @@ template("generate_profile_test") {
       # From performance_test_suite_template_base:
       "//components:components_perftests",
       "//testing:run_perf_test",
+      "//third_party/dawn/src/tint/cmd/bench:bench_cmd",
     ]
 
     if (is_android) {

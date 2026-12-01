@@ -379,6 +379,7 @@ source_set("common") {
 
   visibility = [
     ":gpu",
+    "//media/gpu/*",
   ]
 
   if (use_linux_video_acceleration) {

@@ -427,6 +427,7 @@ group("for_content_tests") {
   visibility = [
     ":*",
     "//content/web_test:web_test_renderer_public_deps",
+    "//content/test/*",
   ]
 
   if (!is_component_build) {

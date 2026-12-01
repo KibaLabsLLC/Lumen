@@ -459,6 +459,8 @@ if (enable_openxr) {
       # UseSwiftShaderVulkan) so they don't depend on the host's driver.
       data_deps = [
         ":openxr_mock",
+        "//third_party/swiftshader/src/Vulkan:icd_file",
+        "//third_party/swiftshader/src/Vulkan:swiftshader_libvulkan",
       ]
     }
   }

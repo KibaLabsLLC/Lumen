@@ -929,6 +929,7 @@ if (is_chromeos) {
       if (enable_swiftshader) {
         data_deps += [
           # libvk_swiftshader.so
+          "//third_party/swiftshader/src/Vulkan:swiftshader_libvulkan",
         ]
       }
     }
@@ -1092,6 +1093,7 @@ if (use_blink && !is_cronet_build) {
       "//third_party/blink/renderer/core:gen_files_for_web_tests",
       "//third_party/hyphenation-patterns:test_data",
       "//tools/imagediff",
+      "//third_party/catapult/third_party/typ",
     ]
 
     if (is_android) {

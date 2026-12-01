@@ -5,6 +5,7 @@
 source_set("utils") {
   visibility = [
     "//services/device/wake_lock/power_save_blocker",
+    "//components/dbus/*",
   ]
   sources = [
     "bind_weak_ptr_for_export_method.h",

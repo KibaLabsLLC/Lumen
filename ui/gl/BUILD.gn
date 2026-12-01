@@ -229,6 +229,8 @@ component("gl") {
 
   if (enable_swiftshader) {
     data_deps += [
+      "//third_party/swiftshader/src/Vulkan:icd_file",
+      "//third_party/swiftshader/src/Vulkan:swiftshader_libvulkan",
     ]
   }
 
@@ -343,6 +345,8 @@ component("gl") {
     ]
 
     data_deps += [
+      "//third_party/swiftshader/src/Vulkan:icd_file",
+      "//third_party/swiftshader/src/Vulkan:swiftshader_libvulkan",
     ]
     if (!use_static_angle) {
       data_deps += [
@@ -390,6 +394,8 @@ component("gl") {
     }
     if (enable_swiftshader) {
       data_deps += [
+        "//third_party/swiftshader/src/Vulkan:icd_file",
+        "//third_party/swiftshader/src/Vulkan:swiftshader_libvulkan",
       ]
     }
     data_deps += [ "//third_party/vulkan-loader/src:libvulkan" ]

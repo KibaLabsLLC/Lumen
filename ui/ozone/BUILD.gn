@@ -162,6 +162,10 @@ component("ozone_base") {
   visibility += [
     # Everyone should depend on //ui/ozone instead except a handful of
     # things that would otherwise create a cycle.
+    "//ui/base/ime/ash/*",
+    "//ui/events/ozone/*",
+    "//ui/ozone/common/*",
+    "//ui/ozone/platform/*",
   ]
 
   # Out of tree platforms can depend on this.
@@ -182,7 +186,12 @@ component("native_pixmap_usage") {
     "//ui/gfx:buffer_types",
   ]
 
-  visibility += []
+  visibility += [
+    "//ui/gfx/linux/*",
+    "//ui/ozone/common/*",
+    "//ui/ozone/platform/*",
+    "//ui/ozone/public/*",
+  ]
 
   # Out of tree platforms can depend on this.
   visibility += ozone_external_platform_visibility
@@ -256,7 +265,10 @@ source_set("platform") {
   deps += ozone_platform_deps
 
   # This is used for platform and clipboard tests.
-  visibility += [ "//ui/base/clipboard:clipboard_test" ]
+  visibility += [
+    "//ui/base/clipboard:clipboard_test",
+    "//ui/ozone/platform/*",
+  ]
 
   # This can be used for out of tree platforms tests.
   visibility += ozone_external_platform_visibility

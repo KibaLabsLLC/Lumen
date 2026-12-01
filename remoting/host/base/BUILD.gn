@@ -6,6 +6,9 @@ import("//remoting/build/config/remoting_build.gni")
 
 static_library("base") {
   visibility = [
+    "//remoting/host/*",
+    "//remoting/test/*",
+    "//remoting/tools/*",
   ]
 
   public = [

@@ -55,6 +55,7 @@ generate_jni("generate_jni") {
   ]
   visibility = [
     ":*",
+    "//components/cronet/android/*",
   ]
 }
 

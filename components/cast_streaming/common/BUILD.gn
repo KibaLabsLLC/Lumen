@@ -40,6 +40,8 @@ mojom("mojom") {
 
 source_set("conversions") {
   visibility += [
+    "//components/cast_receiver/browser/*",
+    "//components/mirroring/service/*",
   ]
   public = [ "message_serialization.h" ]
   sources = [ "message_serialization.cc" ]

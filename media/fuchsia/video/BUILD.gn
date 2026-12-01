@@ -7,6 +7,10 @@ assert(is_fuchsia)
 source_set("video") {
   visibility = [
     ":unittests",
+    "//content/renderer/*",
+    "//media/gpu/*",
+    "//media/mojo/clients/*",
+    "//third_party/blink/renderer/modules/webcodecs/*",
   ]
   public = [
     "fuchsia_decoder_factory.h",

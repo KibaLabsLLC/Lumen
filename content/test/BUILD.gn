@@ -979,6 +979,7 @@ group("telemetry_gpu_common_data") {
   ]
   data_deps = [
     # For WebGPU CTS tests.
+    "//third_party/dawn/webgpu-cts",
   ]
 }
 

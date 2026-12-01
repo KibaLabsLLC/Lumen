@@ -196,6 +196,8 @@ mojom("shared_image_pool_client_interface") {
   generate_blink = true
   generate_java = true
   visibility = [
+    "//gpu/*",
+    "//services/*",
   ]
   sources = [ "shared_image_pool_client_interface.mojom" ]
   deps = [ "//mojo/public/mojom/base" ]

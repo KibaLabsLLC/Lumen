@@ -35,6 +35,7 @@ source_set("renderer") {
 source_set("resource_provider") {
   visibility += [
     "//content/renderer",
+    "//components/cast_streaming/renderer/*",
   ]
   public = [
     "public/resource_provider.h",

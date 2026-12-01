@@ -8,6 +8,7 @@ generate_wrapper("upload_trace_processor") {
   testonly = true
   data_deps = [
     "//third_party/catapult:telemetry_chrome_test_support",
+    "//third_party/perfetto/src/trace_processor:trace_processor_shell",
   ]
   data = [
     "//tools/perf/core/",

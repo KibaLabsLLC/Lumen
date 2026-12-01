@@ -59,6 +59,7 @@ source_set("common") {
 
   visibility = [
     ":*",
+    "//ui/ozone/platform/*",
   ]
 
   # Out of tree platforms can depend on this.

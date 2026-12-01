@@ -206,6 +206,10 @@ component("evdev") {
   }
 
   visibility += [
+    "//ash/webui/diagnostics_ui/*",
+    "//ui/chromeos/*",
+    "//ui/events/*",
+    "//ui/ozone/*",
   ]
 }
 
@@ -222,6 +226,7 @@ source_set("mouse_button_property") {
 
   visibility += [
     "//components/exo",
+    "//ash/*",
   ]
 }
 
