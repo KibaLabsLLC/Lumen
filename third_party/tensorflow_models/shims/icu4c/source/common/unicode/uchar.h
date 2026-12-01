@@ -10,5 +10,6 @@
 // to include Chromium's icu which lives at
 // //third_party/icu/... without needing local patches.
 
+#include "third_party/icu/source/common/unicode/uchar.h"
 
 #endif  // THIRD_PARTY_TENSORFLOW_MODELS_ICU4C_SOURCE_COMMON_UNICODE_UCHAR_H_

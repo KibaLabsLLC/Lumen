@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/ext/transport/cronet/transport/cronet_status.h"
 
 #include <grpc/support/port_platform.h>
 

@@ -20,6 +20,8 @@
 #include <grpc/grpc.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/surface/call.h"
 
 void grpc_census_call_set_context(grpc_call* call, census_context* context) {
   GRPC_TRACE_LOG(api, INFO) << "grpc_census_call_set_context(call=" << call

@@ -9,7 +9,9 @@
 #ifndef GOOGLE_PROTOBUF_JSON_ENUMVALUE_OPTIONS_PROTO_UPB_H__UPB_H_
 #define GOOGLE_PROTOBUF_JSON_ENUMVALUE_OPTIONS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -115,5 +117,6 @@ UPB_INLINE struct pb_enumvalue_JsonEnumValueOptions* pb_enumvalue_mutable_json(
               } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* GOOGLE_PROTOBUF_JSON_ENUMVALUE_OPTIONS_PROTO_UPB_H__UPB_H_ */

@@ -14,6 +14,10 @@
 
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "google/protobuf/compiler/java/full/field_generator.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/io/printer.h"
 
 namespace google {
 namespace protobuf {

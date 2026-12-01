@@ -25,6 +25,7 @@
 #include <ostream>  // NOLINT
 #include <vector>
 
+#include "src/compiler/config.h"
 
 using std::initializer_list;
 using std::map;

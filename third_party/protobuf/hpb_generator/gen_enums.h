@@ -11,6 +11,8 @@
 #include <string>
 #include <vector>
 
+#include "hpb_generator/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

@@ -23,6 +23,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
 
+#include "src/core/ext/transport/chttp2/transport/legacy_frame.h"
+#include "src/core/lib/iomgr/error.h"
 
 typedef enum {
   GRPC_CHTTP2_GOAWAY_LSI0,

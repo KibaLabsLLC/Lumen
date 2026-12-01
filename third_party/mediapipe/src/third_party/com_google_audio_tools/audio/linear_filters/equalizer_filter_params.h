@@ -22,6 +22,7 @@
 #include <sstream>
 #include <string>
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

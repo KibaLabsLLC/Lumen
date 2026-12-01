@@ -27,6 +27,9 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/useful.h"
 
 static long ncpus = 0;
 

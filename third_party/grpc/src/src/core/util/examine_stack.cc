@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/util/examine_stack.h"
 
 #include <grpc/support/port_platform.h>
 

@@ -11,7 +11,13 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "mediapipe/calculators/util/visibility_copy_calculator.h"
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/util/visibility_copy_calculator.pb.h"
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe::api3 {
 

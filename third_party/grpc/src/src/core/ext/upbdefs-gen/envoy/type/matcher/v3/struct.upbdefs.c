@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/type/matcher/v3/struct.upbdefs.h"
+#include "envoy/type/matcher/v3/struct.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_type_matcher_v3_value_proto_upbdefinit;
 extern _upb_DefPool_Init udpa_annotations_status_proto_upbdefinit;

@@ -17,6 +17,11 @@ limitations under the License.
 
 #include <cstdint>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "stb_image.h"  // from @stblib
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/vision/core/frame_buffer.h"
 
 namespace tflite {
 namespace task {

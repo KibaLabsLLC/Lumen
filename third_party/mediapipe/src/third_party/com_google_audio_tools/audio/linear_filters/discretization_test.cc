@@ -14,8 +14,11 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/discretization.h"
 
+#include "gtest/gtest.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

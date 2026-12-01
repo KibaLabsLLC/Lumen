@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "src/proto/grpc/gcp/altscontext.upb_minitable.h"
+#include "src/proto/grpc/gcp/transport_security_common.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal grpc_gcp_AltsContext__submsgs[2] = {
@@ -81,4 +85,5 @@ const upb_MiniTableFile src_proto_grpc_gcp_altscontext_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/util/required_fields.h"
 
 #include <assert.h>
 #include <inttypes.h>
@@ -15,8 +16,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mem/alloc.h"
+#include "upb/message/array.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/port/vsnprintf_compat.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 ////////////////////////////////////////////////////////////////////////////////
 // upb_FieldPath_ToText()

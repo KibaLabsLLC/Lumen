@@ -1,7 +1,13 @@
+#include "mediapipe/gpu/egl_sync_point.h"
 
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_log.h"     // from @com_google_absl
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/gpu/egl_sync.h"
+#include "mediapipe/gpu/gl_context.h"
 
 namespace mediapipe {
 

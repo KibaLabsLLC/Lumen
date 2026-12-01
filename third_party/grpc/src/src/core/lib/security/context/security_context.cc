@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/security/context/security_context.h"
 
 #include <grpc/credentials.h>
 #include <grpc/grpc_security.h>
@@ -26,6 +27,15 @@
 
 #include <algorithm>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/lib/security/credentials/credentials.h"
+#include "src/core/lib/surface/call.h"
+#include "src/core/util/ref_counted_ptr.h"
 
 // --- grpc_call ---
 

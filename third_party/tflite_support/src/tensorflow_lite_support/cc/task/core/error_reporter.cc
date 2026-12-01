@@ -13,11 +13,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/core/error_reporter.h"
 
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
 
+#include "tensorflow/lite/minimal_logging.h"
 
 namespace tflite {
 namespace task {

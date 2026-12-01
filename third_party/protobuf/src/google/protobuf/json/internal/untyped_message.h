@@ -1,6 +1,7 @@
 #ifndef GOOGLE_PROTOBUF_JSON_INTERNAL_UNTYPED_MESSAGE_H__
 #define GOOGLE_PROTOBUF_JSON_INTERNAL_UNTYPED_MESSAGE_H__
 
+#include "absl/log/absl_check.h"
 // Protocol Buffers - Google's data interchange format
 // Copyright 2008 Google Inc.  All rights reserved.
 //
@@ -19,8 +20,24 @@
 #include <variant>
 #include <vector>
 
+#include "google/protobuf/type.pb.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/optional.h"
+#include "absl/types/span.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/dynamic_message.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/util/type_resolver.h"
+#include "google/protobuf/wire_format.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/stubs/status_macros.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -223,6 +240,7 @@ class UntypedMessage final {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 #endif  // GOOGLE_PROTOBUF_UITL_UNTYPED_MESSAGE_H__
 
 #endif  // GOOGLE_PROTOBUF_JSON_INTERNAL_UNTYPED_MESSAGE_H__

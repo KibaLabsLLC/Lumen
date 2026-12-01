@@ -9,6 +9,16 @@
 
 #include <string>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/io/printer.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/common/names.h"
+#include "upb_generator/file_layout.h"
+#include "upb_generator/reflection/context.h"
+#include "upb_generator/reflection/names.h"
 
 namespace upb::generator::reflection {
 namespace {
@@ -50,7 +60,10 @@ void WriteDefHeader(upb::FileDefPtr file, Context& ctx) {
              #ifndef $include_guard$_UPBDEFS_H_
              #define $include_guard$_UPBDEFS_H_
 
+             #include "upb/reflection/def.h"
+             #include "upb/reflection/internal/def_pool.h"
 
+             #include "upb/port/def.inc"
 
              #ifdef __cplusplus
              extern "C" {
@@ -64,6 +77,7 @@ void WriteDefHeader(upb::FileDefPtr file, Context& ctx) {
              }  /* extern "C" */
              #endif
 
+             #include "upb/port/undef.inc"
 
              #endif  /* $include_guard$_UPBDEFS_H_ */
       )");

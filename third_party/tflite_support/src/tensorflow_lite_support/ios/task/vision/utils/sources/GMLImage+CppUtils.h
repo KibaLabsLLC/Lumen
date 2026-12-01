@@ -14,6 +14,7 @@
  ==============================================================================*/
 #import <Foundation/Foundation.h>
 
+#include "tensorflow_lite_support/cc/task/vision/core/frame_buffer.h"
 
 #import "tensorflow_lite_support/odml/ios/image/apis/GMLImage.h"
 

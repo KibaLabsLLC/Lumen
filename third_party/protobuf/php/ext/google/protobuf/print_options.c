@@ -7,6 +7,7 @@
 
 #include "print_options.h"
 
+#include "php.h"
 
 zend_class_entry* options_ce;
 

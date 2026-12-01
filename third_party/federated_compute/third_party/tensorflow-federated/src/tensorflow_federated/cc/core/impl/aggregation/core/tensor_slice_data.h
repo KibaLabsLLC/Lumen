@@ -19,6 +19,10 @@
 #include <cstddef>
 #include <utility>
 
+#include "absl/types/span.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor_data.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

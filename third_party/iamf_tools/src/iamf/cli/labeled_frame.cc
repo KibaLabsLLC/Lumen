@@ -10,7 +10,13 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/labeled_frame.h"
 
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

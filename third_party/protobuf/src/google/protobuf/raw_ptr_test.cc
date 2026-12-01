@@ -5,10 +5,12 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/raw_ptr.h"
 
 #include <cstdint>
 
 #include <gtest/gtest.h>
+#include "absl/base/optimization.h"
 
 namespace google {
 namespace protobuf {

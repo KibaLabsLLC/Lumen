@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/tracked_detection_manager.h"
 
 #include <vector>
 
+#include "mediapipe/framework/formats/rect.pb.h"
+#include "mediapipe/util/tracking/tracked_detection.h"
 
 namespace {
 

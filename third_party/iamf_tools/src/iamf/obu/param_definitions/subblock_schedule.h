@@ -16,6 +16,16 @@
 #include <optional>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/functional/function_ref.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_format.h"
+#include "absl/types/span.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

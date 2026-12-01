@@ -10,9 +10,12 @@
 
 #include <cstddef>
 
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/port.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -145,6 +148,7 @@ struct PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NoOpAccessListener {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #ifndef REPLACE_PROTO_LISTENER_IMPL
 namespace google {

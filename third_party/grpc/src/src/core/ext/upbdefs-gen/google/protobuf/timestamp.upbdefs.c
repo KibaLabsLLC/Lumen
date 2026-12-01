@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "google/protobuf/timestamp.upbdefs.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
 
 static const char descriptor[255] = {'\n', '\037', 'g', 'o', 'o', 'g', 'l', 'e', '/', 'p', 'r', 'o', 't', 'o', 'b', 'u', 'f', '/', 't', 'i', 'm', 'e', 's', 't', 'a', 
 'm', 'p', '.', 'p', 'r', 'o', 't', 'o', '\022', '\017', 'g', 'o', 'o', 'g', 'l', 'e', '.', 'p', 'r', 'o', 't', 'o', 'b', 'u', 'f', 

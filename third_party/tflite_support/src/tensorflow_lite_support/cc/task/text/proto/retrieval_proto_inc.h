@@ -16,5 +16,7 @@ limitations under the License.
 #ifndef THIRD_PARTY_TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_RETRIEVAL_PROTO_INC_H_
 #define THIRD_PARTY_TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_RETRIEVAL_PROTO_INC_H_
 
+#include "tensorflow_lite_support/cc/task/core/proto/base_options_proto_inc.h"
+#include "tensorflow_lite_support/cc/task/text/proto/retrieval.pb.h"
 
 #endif  // THIRD_PARTY_TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_RETRIEVAL_PROTO_INC_H_

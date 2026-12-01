@@ -20,8 +20,17 @@
 #include <io.h>
 #endif
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/code_generator_lite.h"
+#include "google/protobuf/descriptor.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb_generator/file_layout.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {
@@ -46,5 +55,6 @@ void PopulateDefPool(const google::protobuf::FileDescriptor* file, upb::Arena* a
 }  // namespace generator
 }  // namespace upb
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_UPB_GENERATOR_PLUGIN_H_

@@ -18,6 +18,8 @@ limitations under the License.
 #import "tensorflow_lite_support/ios/task/vision/sources/TFLImageClassifier.h"
 #import "tensorflow_lite_support/ios/task/vision/utils/sources/GMLImage+Utils.h"
 
+#include "tensorflow_lite_support/c/task/vision/utils/frame_buffer_cpp_c_utils.h"
+#include "tensorflow_lite_support/cc/task/vision/image_classifier.h"
 
 using ImageClassifier = ::tflite::task::vision::ImageClassifier;
 using ImageClassifierOptions = ::tflite::task::vision::ImageClassifierOptions;

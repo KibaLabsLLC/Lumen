@@ -37,6 +37,13 @@
 #include <cstddef>
 #include <vector>
 
+#include "audio/dsp/decibels.h"
+#include "audio/linear_filters/biquad_filter.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/discretization.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

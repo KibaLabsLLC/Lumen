@@ -21,6 +21,8 @@
 
 #include <map>
 
+#include "src/compiler/config.h"
+#include "src/compiler/generator_helpers.h"
 
 namespace grpc_cpp_generator {
 

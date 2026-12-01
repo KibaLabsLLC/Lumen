@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/map.h"
 
 #include <algorithm>
 #include <array>
@@ -18,6 +19,16 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
+#include "absl/strings/str_cat.h"
+#include "google/protobuf/arena_test_util.h"
+#include "google/protobuf/map_field.h"
+#include "google/protobuf/map_proto2_unittest.pb.h"
+#include "google/protobuf/map_unittest.pb.h"
+#include "google/protobuf/reflection_tester.h"
+#include "google/protobuf/unittest.pb.h"
+#include "google/protobuf/unittest_import.pb.h"
 
 
 #define UNITTEST ::proto2_unittest
@@ -26,9 +37,11 @@
 
 // Must include after defining UNITTEST, etc.
 // clang-format off
+#include "google/protobuf/map_test.inc"
 // clang-format on
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -473,3 +486,4 @@ TEST(MapTest, IteratorNodeFieldIsNullPtrAtEnd) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

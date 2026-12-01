@@ -9,8 +9,10 @@
 #ifndef ENVOY_CONFIG_CLUSTER_V3_CIRCUIT_BREAKER_PROTO_UPB_H__UPB_MINITABLE_H_
 #define ENVOY_CONFIG_CLUSTER_V3_CIRCUIT_BREAKER_PROTO_UPB_H__UPB_MINITABLE_H_
 
+#include "upb/generated_code_support.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,5 +31,6 @@ extern const upb_MiniTableFile envoy_config_cluster_v3_circuit_breaker_proto_upb
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_CLUSTER_V3_CIRCUIT_BREAKER_PROTO_UPB_H__UPB_MINITABLE_H_ */

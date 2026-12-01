@@ -3,6 +3,9 @@
 
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/statusor.h"
+#include "google/protobuf/compiler/rust/context.h"
 
 namespace google {
 namespace protobuf {

@@ -10,6 +10,7 @@
 // Test reflection methods for aggregate access to Repeated[Ptr]Fields.
 // This test proto2 methods on a proto2 layout.
 
+#include "google/protobuf/unittest.pb.h"  // IWYU pragma: keep, used in UNITTEST
 
 #define REFLECTION_TEST RepeatedFieldReflectionTest
 #define UNITTEST_PACKAGE_NAME "proto2_unittest"
@@ -18,4 +19,5 @@
 
 // Must include after the above macros.
 // clang-format off
+#include "google/protobuf/repeated_field_reflection_unittest.inc"
 // clang-format on

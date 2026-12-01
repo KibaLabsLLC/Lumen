@@ -5,7 +5,10 @@
 // edition defaults.  Only helpers that are specific to
 // edition defaults tests should be added here.
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "absl/types/optional.h"
 
 namespace google {
 namespace protobuf {

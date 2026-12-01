@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/filter_poles_and_zeros.h"
 
 using std::complex;
 using std::conj;

@@ -14,12 +14,14 @@
 // limitations under the License.
 //
 
+#include "src/core/ext/filters/gcp_authentication/gcp_authentication_service_config_parser.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <optional>
 #include <vector>
 
+#include "src/core/lib/channel/channel_args.h"
 
 namespace grpc_core {
 

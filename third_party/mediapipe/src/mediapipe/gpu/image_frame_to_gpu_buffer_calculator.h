@@ -14,8 +14,14 @@
 #ifndef MEDIAPIPE_GPU_IMAGE_FRAME_TO_GPU_BUFFER_CALCULATOR_H_
 #define MEDIAPIPE_GPU_IMAGE_FRAME_TO_GPU_BUFFER_CALCULATOR_H_
 
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
 
 #if !MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
+#include "mediapipe/gpu/gl_calculator_helper.h"
 #endif
 
 namespace mediapipe::api3 {

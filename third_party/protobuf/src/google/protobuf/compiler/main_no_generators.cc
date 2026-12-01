@@ -5,9 +5,12 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/command_line_interface.h"
 
+#include "absl/log/initialize.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -32,3 +35,4 @@ int main(int argc, char* argv[]) {
   return google::protobuf::compiler::ProtocMain(argc, argv);
 }
 
+#include "google/protobuf/port_undef.inc"

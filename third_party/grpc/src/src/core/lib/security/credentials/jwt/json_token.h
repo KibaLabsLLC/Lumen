@@ -23,6 +23,7 @@
 #include <grpc/support/time.h>
 #include <openssl/crypto.h>
 
+#include "src/core/util/json/json.h"
 
 // --- Constants. ---
 

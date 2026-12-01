@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/wav_reader.h"
 
 #include <cerrno>
 #include <cmath>
@@ -22,6 +23,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "src/dsp/read_wav_file.h"
+#include "src/dsp/read_wav_info.h"
 
 namespace iamf_tools {
 

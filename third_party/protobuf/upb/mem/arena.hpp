@@ -8,13 +8,16 @@
 #ifndef UPB_MEM_ARENA_HPP_
 #define UPB_MEM_ARENA_HPP_
 
+#include "upb/mem/alloc.h"
 #ifdef __cplusplus
 
 #include <cstddef>
 #include <memory>
 
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 
@@ -50,6 +53,7 @@ class Arena {
 };
 }  // namespace upb
 
+#include "upb/port/undef.inc"
 
 #endif  // __cplusplus
 

@@ -20,6 +20,10 @@
 #include <memory>
 #include <utility>
 
+#include "src/core/lib/promise/detail/promise_factory.h"
+#include "src/core/lib/promise/detail/promise_variant.h"
+#include "src/core/lib/promise/if.h"
+#include "src/core/util/crash.h"
 
 namespace grpc_core {
 

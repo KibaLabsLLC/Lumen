@@ -27,6 +27,9 @@
 #include <string.h>
 #include <tchar.h>
 
+#include "src/core/util/crash.h"
+#include "src/core/util/tchar.h"
+#include "src/core/util/tmpfile.h"
 
 FILE* gpr_tmpfile(const char* prefix, char** tmp_filename_out) {
   FILE* result = NULL;

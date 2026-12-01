@@ -14,11 +14,14 @@
 // limitations under the License.
 //
 
+#include "src/core/lib/security/credentials/tls/grpc_tls_certificate_distributor.h"
 
 #include <grpc/credentials.h>
 #include <grpc/grpc_security.h>
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
 
 void grpc_tls_certificate_distributor::SetKeyMaterials(
     const std::string& cert_name, std::optional<std::string> pem_root_certs,

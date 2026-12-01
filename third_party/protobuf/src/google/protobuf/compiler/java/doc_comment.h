@@ -14,8 +14,12 @@
 
 #include <stdbool.h>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/java/options.h"
+#include "google/protobuf/descriptor.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -79,5 +83,6 @@ PROTOC_EXPORT std::string EscapeJavadoc(absl::string_view input);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_JAVA_DOC_COMMENT_H__

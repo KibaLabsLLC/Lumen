@@ -11,8 +11,10 @@
 #include <cstdint>
 #include <string>
 
+#include "google/protobuf/compiler/code_generator.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -43,4 +45,5 @@ class PROTOC_EXPORT RustGenerator final
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 #endif  // GOOGLE_PROTOBUF_COMPILER_RUST_GENERATOR_H__

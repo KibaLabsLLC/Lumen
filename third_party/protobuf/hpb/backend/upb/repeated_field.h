@@ -8,6 +8,13 @@
 #ifndef GOOGLE_PROTOBUF_HPB_BACKEND_UPB_REPEATED_FIELD_H__
 #define GOOGLE_PROTOBUF_HPB_BACKEND_UPB_REPEATED_FIELD_H__
 
+#include "hpb/backend/upb/interop.h"
+#include "hpb/backend/upb/repeated_field_iterator.h"
+#include "hpb/internal/template_help.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/copy.h"
+#include "upb/message/message.h"
 
 namespace hpb::internal {
 // Shared implementation of repeated fields for absl::string_view and

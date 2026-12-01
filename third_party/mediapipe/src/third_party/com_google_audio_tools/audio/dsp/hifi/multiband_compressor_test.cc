@@ -14,11 +14,18 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/hifi/multiband_compressor.h"
 
 #include <complex>
 #include <cstdlib>
 #include <vector>
 
+#include "audio/dsp/hifi/dynamic_range_control.h"
+#include "audio/dsp/kiss_fft.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 namespace {

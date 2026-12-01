@@ -14,6 +14,8 @@
 
 #include <vector>
 
+#include "mediapipe/calculators/core/concatenate_vector_calculator.h"
+#include "mediapipe/framework/formats/detection.pb.h"
 
 namespace mediapipe {
 

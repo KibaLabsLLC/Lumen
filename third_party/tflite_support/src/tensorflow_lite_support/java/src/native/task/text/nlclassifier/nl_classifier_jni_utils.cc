@@ -15,6 +15,8 @@ limitations under the License.
 
 #include <jni.h>
 
+#include "tensorflow_lite_support/cc/task/text/nlclassifier/nl_classifier.h"
+#include "tensorflow_lite_support/cc/utils/jni_utils.h"
 
 namespace tflite {
 namespace task {

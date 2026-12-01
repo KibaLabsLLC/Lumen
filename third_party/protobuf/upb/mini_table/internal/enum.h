@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_MiniTableEnum {
   uint32_t UPB_PRIVATE(mask_limit);   // Highest that can be tested with mask.
@@ -51,5 +52,6 @@ UPB_API_INLINE bool upb_MiniTableEnum_CheckValue(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_INTERNAL_ENUM_H_ */

@@ -5,10 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/naming_style.h"
 
 #include <cstdint>
 #include <string>
 
+#include "absl/status/status.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/charset.h"
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

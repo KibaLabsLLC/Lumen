@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/loudness_calculator_factory_base.h"
 
 namespace iamf_tools {
 

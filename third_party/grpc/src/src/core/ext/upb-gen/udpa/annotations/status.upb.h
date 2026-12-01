@@ -9,10 +9,14 @@
 #ifndef UDPA_ANNOTATIONS_STATUS_PROTO_UPB_H__UPB_H_
 #define UDPA_ANNOTATIONS_STATUS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -137,5 +141,6 @@ UPB_INLINE struct udpa_annotations_StatusAnnotation* udpa_annotations_mutable_fi
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* UDPA_ANNOTATIONS_STATUS_PROTO_UPB_H__UPB_H_ */

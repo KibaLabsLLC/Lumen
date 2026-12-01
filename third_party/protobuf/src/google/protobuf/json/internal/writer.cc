@@ -5,14 +5,20 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/json/internal/writer.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <utility>
 
+#include "absl/algorithm/container.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/charset.h"
+#include "absl/strings/string_view.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -325,3 +331,4 @@ void JsonWriter::WriteUEscape(uint16_t val) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

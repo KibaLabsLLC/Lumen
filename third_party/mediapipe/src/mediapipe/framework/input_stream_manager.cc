@@ -12,11 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/input_stream_manager.h"
 
 #include <string>
 #include <type_traits>
 #include <utility>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/log/absl_log.h"           // from @com_google_absl
+#include "absl/status/status.h"          // from @com_google_absl
+#include "absl/strings/str_cat.h"        // from @com_google_absl
+#include "absl/strings/str_format.h"     // from @com_google_absl
+#include "absl/strings/str_join.h"       // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
+#include "mediapipe/framework/tool/status_util.h"
 
 namespace mediapipe {
 

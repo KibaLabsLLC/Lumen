@@ -19,6 +19,9 @@
 
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/promise/activity.h"
+#include "src/core/lib/promise/poll.h"
 
 namespace grpc_core {
 

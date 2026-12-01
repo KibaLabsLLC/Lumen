@@ -3,6 +3,8 @@
 
 #include <string>
 
+#include "google/protobuf/compiler/java/generator_common.h"
+#include "google/protobuf/io/printer.h"
 
 namespace google {
 namespace protobuf {

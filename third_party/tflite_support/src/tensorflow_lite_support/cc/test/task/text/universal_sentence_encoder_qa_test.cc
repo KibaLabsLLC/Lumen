@@ -12,11 +12,21 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tensorflow_lite_support/cc/task/text/universal_sentence_encoder_qa.h"
 
 #include <algorithm>
 #include <string>
 #include <utility>
 
+#include "tensorflow/lite/test_util.h"
+#include "tensorflow_lite_support/cc/port/gmock.h"
+#include "tensorflow_lite_support/cc/port/gtest.h"
+#include "tensorflow_lite_support/cc/port/status_matchers.h"
+#include "tensorflow_lite_support/cc/task/core/task_utils.h"
+#include "tensorflow_lite_support/cc/task/text/proto/retrieval.pb.h"
+#include "tensorflow_lite_support/cc/task/text/utils/text_op_resolver.h"
+#include "tensorflow_lite_support/cc/test/message_matchers.h"
+#include "tensorflow_lite_support/cc/test/test_utils.h"
 namespace tflite {
 namespace task {
 namespace text {

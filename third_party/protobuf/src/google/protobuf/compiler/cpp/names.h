@@ -10,8 +10,10 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -83,5 +85,6 @@ PROTOC_EXPORT std::string StripProto(absl::string_view filename);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_CPP_NAMES_H__

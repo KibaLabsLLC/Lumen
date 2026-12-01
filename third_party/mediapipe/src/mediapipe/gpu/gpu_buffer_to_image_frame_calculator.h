@@ -1,6 +1,11 @@
 #ifndef MEDIAPIPE_GPU_GPU_BUFFER_TO_IMAGE_FRAME_CALCULATOR_H_
 #define MEDIAPIPE_GPU_GPU_BUFFER_TO_IMAGE_FRAME_CALCULATOR_H_
 
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/api3/one_of.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer.h"
 
 namespace mediapipe::api3 {
 

@@ -1,5 +1,8 @@
 
+#include "upb/wire/decode_fast/cardinality.h"
 
+#include "upb/wire/internal/decoder.h"
+#include "upb/wire/internal/eps_copy_input_stream.h"
 
 UPB_PRESERVE_MOST
 const char* upb_DecodeFast_IsDoneFallback(upb_Decoder* d, const char* ptr) {

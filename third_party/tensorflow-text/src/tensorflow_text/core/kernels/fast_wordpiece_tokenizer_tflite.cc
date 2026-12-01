@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "tensorflow_text/core/kernels/fast_wordpiece_tokenizer_tflite.h"
 
+#include "tensorflow/lite/kernels/shim/tflite_op_shim.h"
+#include "tensorflow_text/core/kernels/fast_wordpiece_tokenizer_kernel_template.h"
 
 namespace tflite {
 namespace ops {

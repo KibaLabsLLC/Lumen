@@ -14,11 +14,17 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/loudness/loudness_1771_two_way_compressor.h"
 
 #include <algorithm>
 #include <cmath>
 #include <memory>
 
+#include "audio/dsp/attack_release_envelope.h"
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/hifi/dynamic_range_control_functions.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

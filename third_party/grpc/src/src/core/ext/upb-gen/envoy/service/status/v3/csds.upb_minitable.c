@@ -7,8 +7,20 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/service/status/v3/csds.upb_minitable.h"
+#include "envoy/admin/v3/config_dump_shared.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "envoy/type/matcher/v3/node.upb_minitable.h"
+#include "google/api/annotations.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "google/protobuf/timestamp.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_service_status_v3_ClientStatusRequest__submsgs[2] = {
@@ -194,4 +206,5 @@ const upb_MiniTableFile envoy_service_status_v3_csds_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

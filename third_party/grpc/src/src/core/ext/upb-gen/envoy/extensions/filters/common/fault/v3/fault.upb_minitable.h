@@ -9,8 +9,10 @@
 #ifndef ENVOY_EXTENSIONS_FILTERS_COMMON_FAULT_V3_FAULT_PROTO_UPB_H__UPB_MINITABLE_H_
 #define ENVOY_EXTENSIONS_FILTERS_COMMON_FAULT_V3_FAULT_PROTO_UPB_H__UPB_MINITABLE_H_
 
+#include "upb/generated_code_support.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,5 +35,6 @@ extern const upb_MiniTableFile envoy_extensions_filters_common_fault_v3_fault_pr
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_EXTENSIONS_FILTERS_COMMON_FAULT_V3_FAULT_PROTO_UPB_H__UPB_MINITABLE_H_ */

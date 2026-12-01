@@ -31,8 +31,16 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "src/core/util/sync.h"
+#include "src/core/util/time.h"
 
 #if !defined(__Fuchsia__)
+#include "src/core/util/directory_reader.h"
 #endif  // !defined(__Fuchsia__)
 
 

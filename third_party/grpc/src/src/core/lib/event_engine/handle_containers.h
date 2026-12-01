@@ -21,6 +21,8 @@
 #include <cstdint>
 #include <utility>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/hash/hash.h"
 
 namespace grpc_event_engine::experimental {
 

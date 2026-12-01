@@ -18,7 +18,22 @@
 #include <string>
 #include <utility>
 
+#include "absl/container/btree_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "conformance/conformance.pb.h"
 #include "failure_list_trie_node.h"
+#include "google/protobuf/descriptor_legacy.h"
+#include "google/protobuf/endian.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/text_format.h"
+#include "google/protobuf/util/field_comparator.h"
+#include "google/protobuf/util/message_differencer.h"
 
 using conformance::ConformanceRequest;
 using conformance::ConformanceResponse;

@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/telemetry/metrics.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <memory>
 #include <optional>
 
+#include "absl/log/absl_check.h"
+#include "src/core/util/crash.h"
 
 namespace grpc_core {
 

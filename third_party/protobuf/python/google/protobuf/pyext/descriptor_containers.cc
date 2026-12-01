@@ -33,8 +33,16 @@
 
 #include <string>
 
+#include "google/protobuf/pyext/descriptor_containers.h"
 // clang-format on
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/port_def.inc"
+#include "google/protobuf/breaking_changes.h"
+#include "google/protobuf/pyext/descriptor.h"
+#include "google/protobuf/pyext/descriptor_pool.h"
+#include "google/protobuf/pyext/scoped_pyobject_ptr.h"
 
 #define PyString_AsStringAndSize(ob, charpp, sizep)              \
   (PyUnicode_Check(ob)                                           \
@@ -1692,3 +1700,4 @@ bool InitDescriptorMappingTypes() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

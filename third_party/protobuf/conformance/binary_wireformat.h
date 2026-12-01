@@ -9,6 +9,10 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/wire_format_lite.h"
 
 // This file contains helpers for building arbitrary proto payloads in binary
 // wire format. These are used by the conformance tests to construct test

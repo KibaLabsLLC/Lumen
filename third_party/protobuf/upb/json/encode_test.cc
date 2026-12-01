@@ -5,11 +5,24 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/json/encode.h"
 
 #include <cstddef>
 #include <string>
 
+#include "google/protobuf/struct.upb.h"
 #include <gtest/gtest.h>
+#include "google/protobuf/json/json_enumval_custom_string.upb.h"
+#include "google/protobuf/json/json_enumval_custom_string.upbdefs.h"
+#include "upb/base/status.hpp"
+#include "upb/base/upcast.h"
+#include "upb/json/test.upb.h"
+#include "upb/json/test.upbdefs.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/message.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def.hpp"
 
 static std::string JsonEncodeGeneric(
     const upb_Message* msg, const upb_MessageDef* (*getmsgdef)(upb_DefPool*),

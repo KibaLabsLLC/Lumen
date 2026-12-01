@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/compare_unknown.h"
 
 #include <stdint.h>
 
@@ -13,8 +14,12 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "absl/types/variant.h"
+#include "upb/base/internal/endian.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct UnknownField;
 

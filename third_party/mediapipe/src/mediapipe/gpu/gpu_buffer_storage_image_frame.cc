@@ -13,10 +13,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/gpu/gpu_buffer_storage_image_frame.h"
 
 #include <memory>
 #include <vector>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/frame_buffer.h"
+#include "mediapipe/framework/formats/image_frame.h"
 
 namespace mediapipe {
 

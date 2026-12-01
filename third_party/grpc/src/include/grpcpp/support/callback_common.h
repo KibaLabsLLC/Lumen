@@ -30,6 +30,7 @@
 
 #include <functional>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 namespace internal {

@@ -18,8 +18,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/internal/extension.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -92,5 +96,6 @@ bool UPB_PRIVATE(_upb_Message_Realloc)(struct upb_Message* msg, size_t need,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_INTERNAL_MESSAGE_H_ */

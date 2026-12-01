@@ -28,6 +28,8 @@
 #include <memory>
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 namespace internal {

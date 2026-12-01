@@ -51,5 +51,28 @@
 #ifndef MEDIAPIPE_FRAMEWORK_CALCULATOR_FRAMEWORK_H_
 #define MEDIAPIPE_FRAMEWORK_CALCULATOR_FRAMEWORK_H_
 
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_contract.h"
+#include "mediapipe/framework/calculator_graph.h"
+#include "mediapipe/framework/calculator_registry.h"
+#include "mediapipe/framework/counter_factory.h"
+#include "mediapipe/framework/input_stream.h"
+#include "mediapipe/framework/output_side_packet.h"
+#include "mediapipe/framework/output_stream.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_generator.h"
+#include "mediapipe/framework/packet_generator_graph.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/status_handler.h"
+#include "mediapipe/framework/subgraph.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/framework/tool/sink.h"
+#include "mediapipe/framework/tool/status_util.h"
+#include "mediapipe/framework/tool/validate.h"
+#include "mediapipe/framework/tool/validate_name.h"
+#include "mediapipe/framework/validated_graph_config.h"
 
 #endif  // MEDIAPIPE_FRAMEWORK_CALCULATOR_FRAMEWORK_H_

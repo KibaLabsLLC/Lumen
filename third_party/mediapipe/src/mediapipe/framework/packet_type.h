@@ -22,6 +22,20 @@
 #include <typeinfo>
 #include <vector>
 
+#include "absl/base/macros.h"          // from @com_google_absl
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/log/absl_log.h"         // from @com_google_absl
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/strings/str_split.h"    // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "absl/types/span.h"           // from @com_google_absl
+#include "mediapipe/framework/collection.h"
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/tool/type_util.h"
+#include "mediapipe/framework/tool/validate_name.h"
+#include "mediapipe/framework/type_map.h"
 
 namespace mediapipe {
 

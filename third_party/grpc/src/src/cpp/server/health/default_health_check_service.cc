@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/health/default_health_check_service.h"
 
 #include <grpc/slice.h>
 #include <grpcpp/impl/rpc_method.h>
@@ -27,6 +28,11 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/proto/grpc/health/v1/health.upb.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
 
 #define MAX_SERVICE_NAME_LENGTH 200
 

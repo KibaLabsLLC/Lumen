@@ -14,10 +14,27 @@
 
 #include <memory>
 
+#include "absl/log/absl_log.h"           // from @com_google_absl
+#include "absl/status/status.h"          // from @com_google_absl
+#include "absl/status/status_macros.h"   // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/egl_surface_holder.h"
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gl_calculator_helper.h"
+#include "mediapipe/gpu/gl_quad_renderer.h"
+#include "mediapipe/gpu/gl_surface_sink_calculator.pb.h"
+#include "mediapipe/gpu/gpu_buffer.h"
 
 #if HAS_EGL
 
 #ifdef __ANDROID__
+#include "EGL/eglext.h"
 #endif  // __ANDROID__
 
 namespace mediapipe {

@@ -13,11 +13,28 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/text/text_searcher.h"
 
 #include <algorithm>
 #include <memory>
 #include <vector>
 
+#include "absl/memory/memory.h"  // from @com_google_absl
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow/lite/core/api/op_resolver.h"
+#include "tensorflow_lite_support/cc/port/status_macros.h"
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/task_api_factory.h"
+#include "tensorflow_lite_support/cc/task/processor/bert_preprocessor.h"
+#include "tensorflow_lite_support/cc/task/processor/proto/embedding_options.pb.h"
+#include "tensorflow_lite_support/cc/task/processor/proto/search_options.pb.h"
+#include "tensorflow_lite_support/cc/task/processor/proto/search_result.pb.h"
+#include "tensorflow_lite_support/cc/task/processor/regex_preprocessor.h"
+#include "tensorflow_lite_support/cc/task/processor/search_postprocessor.h"
+#include "tensorflow_lite_support/cc/task/processor/universal_sentence_encoder_preprocessor.h"
+#include "tensorflow_lite_support/cc/task/text/proto/text_searcher_options.pb.h"
+#include "tensorflow_lite_support/cc/task/text/utils/bert_utils.h"
+#include "tensorflow_lite_support/cc/task/text/utils/universal_sentence_encoder_utils.h"
 
 namespace tflite {
 namespace task {

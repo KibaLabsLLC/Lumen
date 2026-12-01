@@ -24,6 +24,8 @@
 #include <functional>
 #include <memory>
 
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/cpp/server/thread_pool_interface.h"
 
 namespace grpc {
 

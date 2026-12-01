@@ -1,5 +1,9 @@
 
 #include <gtest/gtest.h>
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/generated_registry.h"
+#include "upb/mini_table/generated_registry_empty_test.upb_minitable.h"
+#include "upb/mini_table/message.h"
 
 namespace {
 

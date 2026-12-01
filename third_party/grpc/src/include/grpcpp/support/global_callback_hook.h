@@ -15,6 +15,7 @@
 #ifndef GRPCPP_SUPPORT_GLOBAL_CALLBACK_HOOK_H
 #define GRPCPP_SUPPORT_GLOBAL_CALLBACK_HOOK_H
 
+#include "absl/functional/function_ref.h"
 
 struct grpc_call;
 

@@ -31,6 +31,7 @@
 #include <features.h>
 #include <stdlib.h>
 
+#include "src/core/util/env.h"
 
 namespace grpc_core {
 

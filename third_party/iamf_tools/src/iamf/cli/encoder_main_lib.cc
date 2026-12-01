@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/encoder_main_lib.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,6 +21,31 @@
 #include <type_traits>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/iamf_components.h"
+#include "iamf/cli/iamf_encoder.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/parameter_block_partitioner.h"
+#include "iamf/cli/proto/encoder_control_metadata.pb.h"
+#include "iamf/cli/proto/temporal_delimiter.pb.h"
+#include "iamf/cli/proto/test_vector_metadata.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/cli/proto_conversion/channel_label_utils.h"
+#include "iamf/cli/proto_conversion/output_audio_format_utils.h"
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/cli/wav_sample_provider.h"
+#include "iamf/cli/wav_writer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/include/iamf_tools/iamf_tools_encoder_api_types.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
+#include "src/google/protobuf/repeated_ptr_field.h"
 
 namespace iamf_tools {
 

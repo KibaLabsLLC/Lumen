@@ -13,9 +13,11 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/serialize.h"
 
 #include <stdlib.h>
 
+#include "audio/dsp/portable/logging.h"
 
 /* Test serialization / deserialization of uint16_t. */
 static void TestU16(void) {

@@ -5,12 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/reader.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_NOINLINE UPB_PRIVATE(_upb_WireReader_LongVarint)
     UPB_PRIVATE(_upb_WireReader_ReadLongVarint)(const char* ptr, uint64_t val) {

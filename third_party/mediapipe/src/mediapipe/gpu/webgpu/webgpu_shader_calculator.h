@@ -4,6 +4,15 @@
 #include <cstdint>
 #include <vector>
 
+#include "mediapipe/framework/api3/any.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/calculator_options.pb.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/gpu/webgpu/webgpu_shader_calculator.pb.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_buffer_3d.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_view.h"
 
 namespace mediapipe::api3 {
 

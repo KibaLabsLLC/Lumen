@@ -10,12 +10,23 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/sample_processing_utils.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

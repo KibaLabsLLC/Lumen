@@ -22,6 +22,9 @@
 
 #include <memory>
 
+#include "src/compiler/config.h"
+#include "src/compiler/objective_c_generator.h"
+#include "src/compiler/objective_c_generator_helpers.h"
 
 using ::google::protobuf::compiler::objectivec::
     IsProtobufLibraryBundledProtoFile;

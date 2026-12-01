@@ -1,9 +1,15 @@
+#include "google/protobuf/compiler/cpp/field_chunk.h"
 
 #include <cstdint>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/cpp/field_layout.h"
+#include "google/protobuf/descriptor.h"
 
 // must be last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -85,3 +91,4 @@ uint32_t GenChunkMask(ChunkIterator it, ChunkIterator end,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

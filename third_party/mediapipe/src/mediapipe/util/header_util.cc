@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/header_util.h"
 
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/tool/status_util.h"
 
 namespace mediapipe {
 

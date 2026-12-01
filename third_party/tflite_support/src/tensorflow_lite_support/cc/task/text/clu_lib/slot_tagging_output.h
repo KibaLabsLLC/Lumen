@@ -18,6 +18,8 @@ limitations under the License.
 
 #include <vector>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/task/text/proto/clu_proto_inc.h"
 
 namespace tflite::task::text::clu {
 

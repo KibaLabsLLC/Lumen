@@ -14,7 +14,10 @@
 
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl  // from @com_google_absl
+#include "absl/strings/cord.h"  // from @com_google_absl   // from @com_google_absl
 
+#include "tensorflow_lite_support/cc/common.h"
 
 #import "tensorflow_lite_support/ios/sources/TFLCommon.h"
 #import "tensorflow_lite_support/ios/sources/TFLCommonCppUtils.h"

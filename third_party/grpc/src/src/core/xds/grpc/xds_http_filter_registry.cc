@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_http_filter_registry.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -22,6 +23,15 @@
 #include <variant>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "envoy/extensions/filters/http/router/v3/router.upb.h"
+#include "envoy/extensions/filters/http/router/v3/router.upbdefs.h"
+#include "src/core/util/json/json.h"
+#include "src/core/xds/grpc/xds_http_fault_filter.h"
+#include "src/core/xds/grpc/xds_http_gcp_authn_filter.h"
+#include "src/core/xds/grpc/xds_http_rbac_filter.h"
+#include "src/core/xds/grpc/xds_http_stateful_session_filter.h"
+#include "src/core/xds/grpc/xds_metadata_parser.h"
 
 namespace grpc_core {
 

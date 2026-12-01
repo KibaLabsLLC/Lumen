@@ -20,7 +20,15 @@
 #ifndef AUDIO_LINEAR_FILTERS_FILTERBANKS_AUDITORY_CASCADE_FILTERBANK_H_
 #define AUDIO_LINEAR_FILTERS_FILTERBANKS_AUDITORY_CASCADE_FILTERBANK_H_
 
+#include "audio/linear_filters/biquad_filter.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/filterbanks/auditory_cascade_filterbank_params.pb.h"
+#include "audio/linear_filters/filterbanks/factor_two_decimator.h"
+#include "audio/linear_filters/two_tap_fir_filter.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

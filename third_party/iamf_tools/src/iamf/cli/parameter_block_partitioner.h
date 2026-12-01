@@ -16,6 +16,11 @@
 #include <list>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "iamf/cli/proto/codec_config.pb.h"
+#include "iamf/cli/proto/ia_sequence_header.pb.h"
+#include "iamf/cli/proto/parameter_block.pb.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

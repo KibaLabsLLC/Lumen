@@ -1,6 +1,7 @@
 #ifndef GOOGLE_PROTOBUF_RUST_CPP_KERNEL_COMPARE_H__
 #define GOOGLE_PROTOBUF_RUST_CPP_KERNEL_COMPARE_H__
 
+#include "google/protobuf/message_lite.h"
 
 extern "C" {
 

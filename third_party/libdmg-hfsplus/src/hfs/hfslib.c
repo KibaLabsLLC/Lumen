@@ -14,6 +14,10 @@
 #include <utime.h>
 #endif
 
+#include "common.h"
+#include "hfs/hfscompress.h"
+#include "hfs/hfslib.h"
+#include "hfs/hfsplus.h"
 
 #define BUFSIZE 1024*1024
 

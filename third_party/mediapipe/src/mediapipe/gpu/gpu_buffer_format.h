@@ -50,7 +50,9 @@
 #define MEDIAPIPE_GPU_BUFFER_POOL_USE_CV_PIXEL_BUFFER 0
 #endif  // defined(__APPLE__)
 
+#include "mediapipe/framework/formats/image_format.pb.h"
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_base.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 // The behavior of multi-char constants is implementation-defined, so out of an

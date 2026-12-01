@@ -9,11 +9,16 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/obu/mix_gain_parameter_data.h"
 
 #include <cstdint>
 #include <string>
 #include <utility>
 
+#include "absl/status/status.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/animated_parameter_data.h"
 
 namespace iamf_tools {
 

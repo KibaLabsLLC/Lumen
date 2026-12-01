@@ -5,13 +5,21 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/oneof_def.h"
 
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/hash/int_table.h"
+#include "upb/hash/str_table.h"
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/internal/def_builder.h"
+#include "upb/reflection/internal/field_def.h"
+#include "upb/reflection/internal/message_def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_OneofDef {
   const UPB_DESC(OneofOptions*) opts;

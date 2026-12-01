@@ -19,6 +19,15 @@
 #include <memory>
 #include <vector>
 
+#include "absl/base/thread_annotations.h"  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "mediapipe/framework/calculator_context_manager.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/collection_item_id.h"
+#include "mediapipe/framework/input_stream_handler.h"
+#include "mediapipe/framework/stream_handler/timestamp_align_input_stream_handler.pb.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 

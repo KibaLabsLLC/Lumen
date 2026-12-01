@@ -17,6 +17,17 @@
 #include <optional>
 #include <vector>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/renderer/audio_element_renderer_base.h"
+#include "iamf/obu/ambisonics_config.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/types.h"
+#include "obr/audio_buffer/audio_buffer.h"
+#include "obr/renderer/obr_impl.h"
 
 namespace iamf_tools {
 /*!\brief Renders channel-based or scene-based audio elements to binaural.

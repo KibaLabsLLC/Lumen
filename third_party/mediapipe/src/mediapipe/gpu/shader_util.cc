@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/shader_util.h"
 
 #include <stdlib.h>
 
@@ -19,6 +20,12 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/log/absl_log.h"        // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "absl/strings/str_join.h"    // from @com_google_absl
+#include "absl/strings/str_split.h"   // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 #if DEBUG
 #define GL_DEBUG_LOG(type, object, action)                        \

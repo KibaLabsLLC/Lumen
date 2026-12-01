@@ -27,6 +27,7 @@ limitations under the License.
  * REPRESENTATION OR WARRANTY OF ANY KIND CONCERNING THE MERCHANTABILITY
  * OF THIS SOFTWARE OR ITS FITNESS FOR ANY PARTICULAR PURPOSE.
  */
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/utf/utf.h"
 
 static
 Rune*
@@ -50,3 +51,4 @@ rbsearch(Rune c, Rune *t, int n, int ne)
 }
 
 #define RUNETYPEBODY
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/utf/runetypebody.h"

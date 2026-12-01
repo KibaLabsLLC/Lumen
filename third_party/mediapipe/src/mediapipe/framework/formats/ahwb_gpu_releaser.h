@@ -1,6 +1,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_FORMATS_HARDWARE_BUFFER_DELAYED_RELEASER_H_
 #define MEDIAPIPE_FRAMEWORK_FORMATS_HARDWARE_BUFFER_DELAYED_RELEASER_H_
 
+#include "mediapipe/framework/port.h"
 
 #if MEDIAPIPE_TENSOR_USE_AHWB
 #include <EGL/egl.h>
@@ -11,6 +12,14 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/thread_annotations.h"  // from @com_google_absl
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "mediapipe/framework/formats/hardware_buffer.h"
+#include "mediapipe/framework/formats/tensor_ahwb_usage.h"
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gl_context.h"
 
 namespace mediapipe {
 

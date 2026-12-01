@@ -8,6 +8,12 @@
 #ifndef GOOGLE_PROTOBUF_HPB_BACKEND_CPP_CPP_H__
 #define GOOGLE_PROTOBUF_HPB_BACKEND_CPP_CPP_H__
 
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "hpb/arena.h"
+#include "hpb/extension.h"
+#include "hpb/internal/template_help.h"
+#include "hpb/ptr.h"
 
 namespace hpb::internal::backend::cpp {
 

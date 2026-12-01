@@ -1,3 +1,5 @@
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
 
 namespace mediapipe {
 

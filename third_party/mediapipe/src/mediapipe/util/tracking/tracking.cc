@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/tracking.h"
 
 #include <algorithm>
 #include <cmath>
@@ -20,6 +21,20 @@
 #include <random>
 #include <unordered_set>
 
+#include "Eigen/Core"                  // from @eigen
+#include "Eigen/Dense"                 // from @eigen
+#include "Eigen/SVD"                   // from @eigen
+#include "absl/algorithm/container.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/log/absl_log.h"         // from @com_google_absl
+#include "absl/memory/memory.h"        // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/opencv_calib3d_inc.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/util/tracking/flow_packager.pb.h"
+#include "mediapipe/util/tracking/measure_time.h"
+#include "mediapipe/util/tracking/motion_models.h"
 
 namespace mediapipe {
 

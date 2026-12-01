@@ -4,6 +4,7 @@
 #include <functional>
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl
 
 namespace mediapipe {
 

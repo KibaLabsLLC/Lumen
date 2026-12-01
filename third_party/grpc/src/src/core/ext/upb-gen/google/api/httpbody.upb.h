@@ -9,10 +9,14 @@
 #ifndef GOOGLE_API_HTTPBODY_PROTO_UPB_H__UPB_H_
 #define GOOGLE_API_HTTPBODY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "google/api/httpbody.upb_minitable.h"
 
+#include "google/protobuf/any.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -164,5 +168,6 @@ UPB_INLINE struct google_protobuf_Any* google_api_HttpBody_add_extensions(google
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* GOOGLE_API_HTTPBODY_PROTO_UPB_H__UPB_H_ */

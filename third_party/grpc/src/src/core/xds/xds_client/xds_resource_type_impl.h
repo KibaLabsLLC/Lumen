@@ -21,6 +21,10 @@
 #include <memory>
 #include <utility>
 
+#include "absl/strings/string_view.h"
+#include "src/core/util/ref_counted_ptr.h"
+#include "src/core/xds/xds_client/xds_client.h"
+#include "src/core/xds/xds_client/xds_resource_type.h"
 
 namespace grpc_core {
 

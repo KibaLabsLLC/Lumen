@@ -19,6 +19,7 @@
 
 #include <cstddef>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

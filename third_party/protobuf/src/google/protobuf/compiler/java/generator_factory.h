@@ -13,6 +13,11 @@
 #include <memory>
 #include <string>
 
+#include "absl/container/btree_map.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/java/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

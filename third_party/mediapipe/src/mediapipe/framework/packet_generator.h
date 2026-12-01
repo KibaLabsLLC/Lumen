@@ -19,6 +19,14 @@
 #include <string>
 #include <type_traits>
 
+#include "absl/base/attributes.h"  // from @com_google_absl
+#include "absl/base/macros.h"      // from @com_google_absl
+#include "absl/status/status.h"    // from @com_google_absl
+#include "mediapipe/framework/deps/registration.h"
+#include "mediapipe/framework/packet_generator.pb.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port.h"
 
 namespace mediapipe {
 

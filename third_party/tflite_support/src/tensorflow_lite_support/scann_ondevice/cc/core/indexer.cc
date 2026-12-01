@@ -12,11 +12,14 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tensorflow_lite_support/scann_ondevice/cc/core/indexer.h"
 
 #include <cstdint>
 #include <limits>
 
 #include <glog/logging.h>
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 
 using absl::Span;
 using std::vector;

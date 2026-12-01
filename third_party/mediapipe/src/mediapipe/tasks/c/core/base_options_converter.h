@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef MEDIAPIPE_TASKS_C_CORE_BASE_OPTIONS_CONVERTER_H_
 #define MEDIAPIPE_TASKS_C_CORE_BASE_OPTIONS_CONVERTER_H_
 
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
 
 namespace mediapipe::tasks::c::core {
 

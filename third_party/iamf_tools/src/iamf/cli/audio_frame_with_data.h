@@ -16,6 +16,12 @@
 #include <optional>
 #include <vector>
 
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/obu/audio_frame.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
+#include "iamf/obu/recon_gain_info_parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

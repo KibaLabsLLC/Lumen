@@ -15,6 +15,10 @@
 #ifndef MEDIAPIPE_CALCULATORS_AUDIO_ADD_AUDIO_HEADER_CALCULATOR_H_
 #define MEDIAPIPE_CALCULATORS_AUDIO_ADD_AUDIO_HEADER_CALCULATOR_H_
 
+#include "mediapipe/calculators/audio/add_audio_header_calculator_options.pb.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/formats/matrix.h"
 
 namespace mediapipe {
 

@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/client_channel/lb_metadata.h"
 
+#include "absl/log/absl_log.h"
 
 namespace grpc_core {
 

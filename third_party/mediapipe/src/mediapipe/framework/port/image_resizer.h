@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_IMAGE_RESIZER_H_
 #define MEDIAPIPE_PORT_IMAGE_RESIZER_H_
 
+#include "mediapipe/framework/deps/image_resizer.h"
 
 #endif  // MEDIAPIPE_PORT_IMAGE_RESIZER_H_

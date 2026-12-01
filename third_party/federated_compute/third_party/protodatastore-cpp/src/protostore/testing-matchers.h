@@ -15,7 +15,13 @@
 #ifndef PROTOSTORE_STATUS_MATCHERS_H_
 #define PROTOSTORE_STATUS_MATCHERS_H_
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "google/protobuf/message.h"
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace protostore {
 namespace testing {

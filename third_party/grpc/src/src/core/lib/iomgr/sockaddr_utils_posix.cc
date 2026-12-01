@@ -18,9 +18,11 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_POSIX_SOCKET_UTILS_COMMON
 
+#include "src/core/lib/iomgr/socket_utils.h"
 // sys/types.h must precede netinet/tcp.h for compatibility.
 #include <sys/types.h>
 #ifdef GRPC_LINUX_TCP_H
@@ -37,6 +39,9 @@
 
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/iomgr/sockaddr.h"
+#include "src/core/util/crash.h"
 
 uint16_t grpc_htons(uint16_t hostshort) { return htons(hostshort); }
 

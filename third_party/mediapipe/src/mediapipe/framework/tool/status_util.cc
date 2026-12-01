@@ -12,9 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/tool/status_util.h"
 
 #include <vector>
 
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/strings/str_cat.h"      // from @com_google_absl
+#include "absl/strings/str_join.h"     // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/deps/no_destructor.h"
 
 namespace mediapipe {
 namespace tool {

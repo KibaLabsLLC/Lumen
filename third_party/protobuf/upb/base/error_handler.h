@@ -11,6 +11,7 @@
 #include <setjmp.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // upb_ErrorHandler is a standard longjmp()-based exception handler for UPB.
 // It is used for efficient error handling in cases where longjmp() is safe to
@@ -74,5 +75,6 @@ UPB_INLINE UPB_NORETURN void upb_ErrorHandler_ThrowError(upb_ErrorHandler* e,
   UPB_LONGJMP(e->buf, 1);
 }
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_UPB_UPB_BASE_ERROR_HANDLER_H__

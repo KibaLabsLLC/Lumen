@@ -8,8 +8,12 @@
 #ifndef UPB_REFLECTION_DEF_POOL_INTERNAL_H_
 #define UPB_REFLECTION_DEF_POOL_INTERNAL_H_
 
+#include "upb/mini_descriptor/decode.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/reflection/def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,5 +56,6 @@ const upb_ExtensionRegistry* _upb_DefPool_GeneratedExtensionRegistry(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_DEF_POOL_INTERNAL_H_ */

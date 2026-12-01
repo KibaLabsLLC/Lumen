@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 //
+#include "google/protobuf/port.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,8 +16,10 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/base/config.h"
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -173,3 +176,4 @@ int CodegenCheckedAddSizeT(int a, size_t b) {
 int odr_use = (google::protobuf::internal::StrongPointer(&CodegenCheckedAddInt),
                google::protobuf::internal::StrongPointer(&CodegenCheckedAddSizeT), 1);
 
+#include "google/protobuf/port_undef.inc"

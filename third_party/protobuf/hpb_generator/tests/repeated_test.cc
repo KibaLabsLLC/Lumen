@@ -9,6 +9,12 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "hpb_generator/tests/child_model.hpb.h"
+#include "hpb_generator/tests/test_extension.hpb.h"
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb/arena.h"
+#include "hpb/ptr.h"
+#include "hpb/requires.h"
 
 namespace {
 

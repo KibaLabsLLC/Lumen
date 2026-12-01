@@ -23,6 +23,7 @@
 
 #include <utility>
 
+#include "absl/strings/str_cat.h"
 
 #if defined(__has_builtin)
 #if __has_builtin(__builtin_FILE)

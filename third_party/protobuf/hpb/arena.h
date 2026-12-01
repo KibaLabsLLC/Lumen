@@ -10,6 +10,8 @@
 
 #include <cstddef>
 
+#include "hpb/backend/types.h"
+#include "hpb/multibackend.h"
 
 namespace hpb {
 namespace internal {

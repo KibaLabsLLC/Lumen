@@ -5,12 +5,24 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/internal/message_lock.h"
 
 #include <atomic>
 #include <string>
 #include <thread>
 
 #include <gtest/gtest.h>
+#include "absl/base/attributes.h"
+#include "absl/base/const_init.h"
+#include "absl/base/thread_annotations.h"
+#include "absl/hash/hash.h"
+#include "absl/log/absl_check.h"
+#include "absl/synchronization/mutex.h"
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb/arena.h"
+#include "hpb/extension.h"
+#include "hpb/hpb.h"
+#include "hpb/options.h"
 
 #ifndef ASSERT_OK
 #define ASSERT_OK(x) ASSERT_TRUE(x.ok())

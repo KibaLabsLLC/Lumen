@@ -12,6 +12,7 @@
 
 #include <memory>
 
+#include "upb/mem/arena.h"
 
 namespace upb {
 

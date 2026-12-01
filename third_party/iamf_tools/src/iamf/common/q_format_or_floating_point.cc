@@ -10,9 +10,13 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/common/q_format_or_floating_point.h"
 
 #include <cstdint>
 
+#include "absl/status/statusor.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
 
 namespace iamf_tools {
 

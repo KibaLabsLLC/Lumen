@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/map.h"
 
 #include <algorithm>
 #include <atomic>
@@ -12,9 +13,18 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/base/no_destructor.h"
+#include "absl/base/optimization.h"
+#include "absl/functional/overload.h"
+#include "absl/log/absl_check.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/field_with_arena.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/port.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -284,3 +294,4 @@ void UntypedMapBase::InsertOrReplaceNodes(Arena* arena, NodeBase* list,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

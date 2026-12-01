@@ -14,6 +14,9 @@
 
 #include <cfloat>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/core/dequantize_byte_array_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
 
 // Dequantizes a byte array to a vector of floats.
 //

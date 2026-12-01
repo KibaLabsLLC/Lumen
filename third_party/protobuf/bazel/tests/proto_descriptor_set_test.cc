@@ -12,6 +12,10 @@
 #include <string>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "gtest/gtest.h"
+#include "tools/cpp/runfiles/runfiles.h"
 
 using bazel::tools::cpp::runfiles::Runfiles;
 using google::protobuf::FileDescriptorProto;

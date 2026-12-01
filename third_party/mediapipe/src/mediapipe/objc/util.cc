@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/objc/util.h"
 
 #include <iterator>
 
@@ -23,6 +24,7 @@
 #import <CoreGraphics/CoreGraphics.h>      // IWYU pragma: keep
 #import <CoreVideo/CoreVideo.h>            // IWYU pragma: keep
 
+#include "mediapipe/objc/CFHolder.h"  // IWYU pragma: keep
 
 #endif  // defined(__APPLE__)
 
@@ -32,6 +34,16 @@
 #include <memory>
 #include <vector>
 
+#include "absl/base/macros.h"           // from @com_google_absl
+#include "absl/log/absl_check.h"        // from @com_google_absl
+#include "absl/log/absl_log.h"          // from @com_google_absl
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/port/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
 
 namespace {
 

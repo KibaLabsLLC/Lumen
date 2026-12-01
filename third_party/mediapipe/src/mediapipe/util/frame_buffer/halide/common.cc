@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/frame_buffer/halide/common.h"
 
 namespace mediapipe {
 namespace frame_buffer {

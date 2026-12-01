@@ -30,6 +30,8 @@
 
 #include <type_traits>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/cord.h"
 
 /// This header provides an object that reads bytes directly from a
 /// grpc::ByteBuffer, via the ZeroCopyInputStream interface

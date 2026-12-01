@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/tensor/inference_interpreter_delegate_runner.h"
 
 #include <cstdint>
 #include <cstring>
@@ -19,6 +20,24 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/status_macros.h"     // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "mediapipe/calculators/tensor/inference_calculator_utils.h"
+#include "mediapipe/calculators/tensor/inference_feedback_manager.h"
+#include "mediapipe/calculators/tensor/inference_io_mapper.h"
+#include "mediapipe/calculators/tensor/tensor_span.h"
+#include "mediapipe/calculators/tensor/tflite_delegate_ptr.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/mediapipe_profiling.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "tensorflow/lite/c/c_api_types.h"        // from @litert
+#include "tensorflow/lite/c/common.h"             // from @litert
+#include "tensorflow/lite/interpreter_builder.h"  // from @litert
+#include "tensorflow/lite/util.h"                 // from @litert
 
 namespace mediapipe {
 

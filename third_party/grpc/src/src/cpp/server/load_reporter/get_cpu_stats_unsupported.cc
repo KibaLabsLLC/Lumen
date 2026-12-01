@@ -20,6 +20,9 @@
 
 #if !defined(GPR_LINUX) && !defined(GPR_WINDOWS) && !defined(GPR_APPLE)
 
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/cpp/server/load_reporter/get_cpu_stats.h"
 
 namespace grpc {
 namespace load_reporter {

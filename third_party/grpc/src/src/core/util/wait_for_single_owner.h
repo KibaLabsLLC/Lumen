@@ -17,6 +17,9 @@
 
 #include <memory>
 
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

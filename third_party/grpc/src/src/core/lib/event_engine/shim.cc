@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/shim.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/experiments/experiments.h"
+#include "src/core/lib/iomgr/port.h"
 
 namespace grpc_event_engine::experimental {
 

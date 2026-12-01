@@ -1,10 +1,32 @@
 #include <string>
 
+#include "tools/cpp/runfiles/runfiles.h"
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/java_features.pb.h"
+#include "google/protobuf/cpp_features.pb.h"
+#include "editions/defaults_test_embedded.h"
+#include "editions/defaults_test_embedded_base64.h"
+#include "editions/defaults_test_embedded_decimal_array.h"
+#include "editions/defaults_test_embedded_hex_array.h"
+#include "google/protobuf/extension_set.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/test_textproto.h"
+#include "google/protobuf/unittest_features.pb.h"
+#include "google/protobuf/stubs/status_macros.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 #define ASSERT_OK(x) ASSERT_TRUE(x.ok()) << x.status().message();
 
@@ -431,3 +453,4 @@ TEST_F(OverridableDefaultsTest, Edition2026) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

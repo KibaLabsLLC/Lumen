@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_TOPOLOGICALSORTER_H_
 #define MEDIAPIPE_PORT_TOPOLOGICALSORTER_H_
 
+#include "mediapipe/framework/deps/topologicalsorter.h"
 
 #endif  // MEDIAPIPE_PORT_TOPOLOGICALSORTER_H_

@@ -19,8 +19,37 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/macros.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/memory/memory.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/compiler/plugin.h"
+#include "google/protobuf/io/printer.h"
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
+#include "upb/mini_table/field.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/c/names.h"
+#include "upb_generator/c/names_internal.h"
+#include "upb_generator/common.h"
+#include "upb_generator/common/names.h"
+#include "upb_generator/file_layout.h"
+#include "upb_generator/minitable/names.h"
+#include "upb_generator/minitable/names_internal.h"
+#include "upb_generator/plugin.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {
@@ -982,6 +1011,7 @@ void WriteHeader(Context& c, upb::FileDefPtr file) {
          R"cc(#ifndef $include_guard$_UPB_H_
 #define $include_guard$_UPB_H_
 
+#include "upb/generated_code_support.h"
          )cc");
 
   for (int i = 0; i < file.public_dependency_count(); i++) {
@@ -1020,6 +1050,7 @@ void WriteHeader(Context& c, upb::FileDefPtr file) {
 
   c.Emit(R"cc(
     // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
     extern "C" {
@@ -1149,6 +1180,7 @@ void WriteHeader(Context& c, upb::FileDefPtr file) {
               } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* $include_guard$_UPB_H_ */
          )cc");

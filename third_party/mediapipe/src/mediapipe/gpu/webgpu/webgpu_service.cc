@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
 
 #include <utility>
 
@@ -19,6 +20,9 @@
 #include <cstring>
 #endif  // __EMSCRIPTEN__
 
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/web/jspi_check.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -26,6 +30,7 @@
 
 EM_JS_DEPS(webgpu_service_deps, "$stringToNewUTF8")
 #else
+#include "mediapipe/gpu/webgpu/webgpu_device_registration.h"
 #endif  // __EMSCRIPTEN__
 
 namespace mediapipe {

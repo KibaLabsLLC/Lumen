@@ -14,10 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/biquad_filter_design.h"
 
 #include <cmath>
 #include <limits>
 
+#include "audio/dsp/elliptic_functions.h"
+#include "audio/dsp/signal_vector_util.h"
+#include "audio/linear_filters/discretization.h"
+#include "glog/logging.h"
 
 using audio_dsp::EllipticF;
 using audio_dsp::EllipticK;

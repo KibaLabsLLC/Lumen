@@ -17,6 +17,8 @@
 
 #ifndef MEDIAPIPE_FRAMEWORK_FORMATS_LOCATION_OPENCV_H_
 #define MEDIAPIPE_FRAMEWORK_FORMATS_LOCATION_OPENCV_H_
+#include "mediapipe/framework/formats/location.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
 
 namespace mediapipe {
 // Creates a location of type BOUNDING_BOX from an OpenCV rectangle.

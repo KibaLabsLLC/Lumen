@@ -5,14 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/rust/generator.h"
 
 #include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/strings/escaping.h"
+#include "google/protobuf/compiler/command_line_interface_tester.h"
 
 
 namespace google {

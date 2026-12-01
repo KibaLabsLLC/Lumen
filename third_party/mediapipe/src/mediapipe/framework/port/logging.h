@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_PORT_LOGGING_H_
 #define MEDIAPIPE_PORT_LOGGING_H_
 
+#include "absl/time/time.h"  // from @com_google_absl
 
 #ifdef _WIN32
 #define GLOG_NO_ABBREVIATED_SEVERITIES
@@ -25,6 +26,8 @@
 #include <type_traits>
 #include <vector>
 
+#include "absl/strings/has_ostream_operator.h"
+#include "glog/logging.h"
 
 namespace std {
 

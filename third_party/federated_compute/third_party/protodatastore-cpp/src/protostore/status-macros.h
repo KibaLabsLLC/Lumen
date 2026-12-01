@@ -15,6 +15,8 @@
 #ifndef PROTOSTORE_STATUS_MACROS_H_
 #define PROTOSTORE_STATUS_MACROS_H_
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
 
 namespace protostore {
 namespace internal {

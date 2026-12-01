@@ -12,8 +12,12 @@
 #ifndef GOOGLE_PROTOBUF_TYPE_ID_H__
 #define GOOGLE_PROTOBUF_TYPE_ID_H__
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/message_traits.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -101,5 +105,6 @@ class PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED TypeId {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_TYPE_ID_H__

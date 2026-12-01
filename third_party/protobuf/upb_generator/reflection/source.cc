@@ -8,6 +8,22 @@
 #include <cstddef>
 #include <string>
 
+#include "google/protobuf/descriptor.upb.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/io/printer.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.hpp"
+#include "upb/util/def_to_proto.h"
+#include "upb_generator/common/names.h"
+#include "upb_generator/minitable/names.h"
+#include "upb_generator/reflection/context.h"
+#include "upb_generator/reflection/header.h"
+#include "upb_generator/reflection/names.h"
 
 namespace upb::generator::reflection {
 namespace {
@@ -25,6 +41,9 @@ void WriteIncludes(upb::FileDefPtr file, Context& ctx) {
           {"mini_table_header_filename", MiniTableHeaderFilename(file.name())},
       },
       R"(
+        #include "upb/reflection/def.h"
+        #include "$def_header_filename$"
+        #include "$mini_table_header_filename$"
       )");
 }
 

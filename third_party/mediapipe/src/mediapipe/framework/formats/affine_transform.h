@@ -26,6 +26,9 @@
 #include <memory>
 #include <vector>
 
+#include "mediapipe/framework/formats/affine_transform_data.pb.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/port/point2.h"
 
 namespace mediapipe {
 

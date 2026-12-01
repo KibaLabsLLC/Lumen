@@ -13,9 +13,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/utils/common_utils.h"
 
 #include <fstream>
 
+#include "absl/strings/str_split.h"  // from @com_google_absl
 
 namespace tflite {
 namespace support {

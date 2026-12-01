@@ -17,6 +17,14 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/obu/param_definitions/param_definition_variant.h"
+#include "iamf/obu/param_definitions/recon_gain_param_definition.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

@@ -15,6 +15,7 @@
  */
 
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 #ifndef AUDIO_DSP_MFCC_MEL_FILTERBANK_H_

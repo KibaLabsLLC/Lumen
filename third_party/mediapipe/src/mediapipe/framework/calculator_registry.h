@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include "mediapipe/framework/calculator_base.h"
 
 // Macro for registering calculators.
 #define REGISTER_CALCULATOR(name)                                       \

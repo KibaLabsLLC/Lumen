@@ -15,10 +15,13 @@
  */
 
 
+#include "audio/dsp/mfcc/dct.h"
 
 #include <math.h>
 
+#include "glog/logging.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

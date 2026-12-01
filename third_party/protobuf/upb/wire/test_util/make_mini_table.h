@@ -10,6 +10,11 @@
 
 #include <utility>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/combinations.h"
 
 namespace upb {
 namespace test {

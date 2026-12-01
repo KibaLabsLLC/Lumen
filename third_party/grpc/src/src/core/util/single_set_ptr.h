@@ -20,6 +20,7 @@
 #include <atomic>
 #include <memory>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 

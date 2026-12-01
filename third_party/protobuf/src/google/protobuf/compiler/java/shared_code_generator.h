@@ -16,6 +16,8 @@
 #include <string>
 #include <vector>
 
+#include "google/protobuf/compiler/java/options.h"
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

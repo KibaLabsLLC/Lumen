@@ -19,6 +19,11 @@
 
 #include <string>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/message.h"
 
 // This file defines platform dependent utilities.
 // TODO: b/73998723 - switch to absl or C++17 utilities once available

@@ -14,9 +14,17 @@
 // limitations under the License.
 //
 
+#include "src/core/resolver/resolver_registry.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
 
 namespace grpc_core {
 

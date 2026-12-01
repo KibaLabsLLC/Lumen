@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_DELEGATING_EXECUTOR_H_
 #define MEDIAPIPE_FRAMEWORK_DELEGATING_EXECUTOR_H_
 
+#include "mediapipe/framework/executor.h"
 
 namespace mediapipe {
 namespace internal {

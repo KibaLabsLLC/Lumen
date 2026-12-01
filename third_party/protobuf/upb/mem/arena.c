@@ -5,9 +5,11 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mem/arena.h"
 
 #include <string.h>
 
+#include "upb/port/sanitizers.h"
 
 #ifdef UPB_TRACING_ENABLED
 #include <stdatomic.h>
@@ -17,8 +19,12 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/mem/alloc.h"
+#include "upb/mem/internal/arena.h"
+#include "upb/port/atomic.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 static UPB_ATOMIC(size_t) g_max_block_size = UPB_DEFAULT_MAX_BLOCK_SIZE;
 

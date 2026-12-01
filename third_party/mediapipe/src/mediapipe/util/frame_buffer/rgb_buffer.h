@@ -17,6 +17,11 @@
 
 #include <memory>
 
+#include "HalideBuffer.h"
+#include "HalideRuntime.h"
+#include "mediapipe/util/frame_buffer/float_buffer.h"
+#include "mediapipe/util/frame_buffer/gray_buffer.h"
+#include "mediapipe/util/frame_buffer/yuv_buffer.h"
 
 namespace mediapipe {
 namespace frame_buffer {

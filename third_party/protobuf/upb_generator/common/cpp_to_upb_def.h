@@ -8,6 +8,12 @@
 #ifndef GOOGLE_UPB_UPB_GENERATOR_COMMON_DESC_HELPERS_H__
 #define GOOGLE_UPB_UPB_GENERATOR_COMMON_DESC_HELPERS_H__
 
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/descriptor.upb.h"
+#include "google/protobuf/descriptor.h"
+#include "upb/mem/arena.hpp"
+#include "upb/mini_table/field.h"
+#include "upb/reflection/def.hpp"
 
 namespace upb::generator {
 

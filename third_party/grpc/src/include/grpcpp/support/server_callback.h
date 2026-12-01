@@ -32,6 +32,7 @@
 #include <functional>
 #include <type_traits>
 
+#include "absl/functional/any_invocable.h"
 
 namespace grpc {
 

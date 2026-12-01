@@ -5,12 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/def.h"
 
 #include <float.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "lauxlib.h"
+#include "lua/upb.h"
+#include "upb/reflection/message.h"
 
 #define LUPB_ENUMDEF "lupb.enumdef"
 #define LUPB_ENUMVALDEF "lupb.enumvaldef"

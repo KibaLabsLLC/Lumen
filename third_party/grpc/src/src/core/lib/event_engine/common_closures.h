@@ -20,6 +20,7 @@
 
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
 
 namespace grpc_event_engine::experimental {
 

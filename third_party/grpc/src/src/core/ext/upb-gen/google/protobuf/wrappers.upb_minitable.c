@@ -7,8 +7,11 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField google_protobuf_DoubleValue__fields[1] = {
@@ -194,4 +197,5 @@ const upb_MiniTableFile google_protobuf_wrappers_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

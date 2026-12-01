@@ -21,6 +21,7 @@ limitations under the License.
 #include <string>
 #include <vector>
 
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe::tasks::components::containers {
 inline constexpr float kLandmarkTolerance = 1e-6;

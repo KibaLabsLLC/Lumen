@@ -18,11 +18,13 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/unix_sockets_posix.h"
 
 #ifndef GRPC_HAVE_UNIX_SOCKET
 
 #include <string>
 
+#include "absl/log/absl_check.h"
 
 void grpc_create_socketpair_if_unix(int /* sv */[2]) {
   // TODO: Either implement this for the non-Unix socket case or make

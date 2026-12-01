@@ -18,6 +18,7 @@
 #include <list>
 #include <vector>
 
+#include "absl/log/absl_check.h"
 
 namespace iamf_tools {
 

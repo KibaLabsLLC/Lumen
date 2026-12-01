@@ -22,6 +22,11 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/stat.h"
+#include "src/core/util/strerror.h"
 
 namespace grpc_core {
 

@@ -17,8 +17,25 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/error_handler.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/internal/arena.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/types.h"
+#include "utf8_range.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define DECODE_NOGROUP (uint32_t)-1
 #define kUpb_Decoder_EncodeVarint32MaxSize 5
@@ -278,5 +295,6 @@ void _upb_Decoder_AddEnumValueToUnknown(upb_Decoder* d, upb_Message* msg,
   }
 }
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_WIRE_INTERNAL_DECODER_H_ */

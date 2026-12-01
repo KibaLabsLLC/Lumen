@@ -19,6 +19,10 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"
+#include "absl/time/clock_interface.h"
+#include "fcp/client/cache/resource_cache.h"
+#include "fcp/client/log_manager.h"
 
 namespace fcp::client::cache {
 

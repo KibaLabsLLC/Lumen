@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mem/arena.h"
 
 #include <stddef.h>
 
@@ -21,8 +22,21 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/base/thread_annotations.h"
+#include "absl/cleanup/cleanup.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/synchronization/notification.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "upb/mem/alloc.h"
+#include "upb/mem/arena.hpp"
+#include "upb/port/sanitizers.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace {
 

@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/config/core/v3/address.upbdefs.h"
+#include "envoy/config/core/v3/address.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_core_v3_extension_proto_upbdefinit;
 extern _upb_DefPool_Init envoy_config_core_v3_socket_option_proto_upbdefinit;

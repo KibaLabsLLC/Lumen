@@ -14,10 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectral_processor.h"
 
 #include <algorithm>
 #include <vector>
 
+#include "audio/dsp/number_util.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

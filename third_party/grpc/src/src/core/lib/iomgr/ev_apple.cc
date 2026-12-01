@@ -25,6 +25,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_APPLE_EV
 
@@ -32,6 +33,10 @@
 
 #include <list>
 
+#include "absl/time/time.h"
+#include "src/core/lib/iomgr/ev_apple.h"
+#include "src/core/util/thd.h"
+#include "src/core/util/time_util.h"
 
 #define GRPC_POLLSET_KICK_BROADCAST ((grpc_pollset_worker*)1)
 

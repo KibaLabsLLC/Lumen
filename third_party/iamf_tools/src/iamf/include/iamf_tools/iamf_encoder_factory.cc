@@ -9,11 +9,24 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/include/iamf_tools/iamf_encoder_factory.h"
 
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/iamf_components.h"
+#include "iamf/cli/iamf_encoder.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/cli/obu_sequencer_iamf.h"
+#include "iamf/cli/proto/temporal_delimiter.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/cli/proto_conversion/proto_utils.h"
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
+#include "iamf/include/iamf_tools/iamf_encoder_interface.h"
 
 namespace iamf_tools {
 namespace api {

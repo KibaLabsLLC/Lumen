@@ -24,6 +24,8 @@
 #include <memory>
 #include <string>
 
+#include "src/core/config/config_vars.h"
+#include "src/cpp/ext/proto_server_reflection.h"
 
 namespace grpc {
 namespace reflection {

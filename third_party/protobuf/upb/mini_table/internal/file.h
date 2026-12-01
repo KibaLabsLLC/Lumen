@@ -9,6 +9,7 @@
 #define UPB_MINI_TABLE_INTERNAL_FILE_H_
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_MiniTableFile {
   const struct upb_MiniTable** UPB_PRIVATE(msgs);
@@ -60,5 +61,6 @@ UPB_API_INLINE const struct upb_MiniTable* upb_MiniTableFile_Message(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_INTERNAL_FILE_H_ */

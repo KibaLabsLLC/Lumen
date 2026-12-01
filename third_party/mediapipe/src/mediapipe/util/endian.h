@@ -17,5 +17,6 @@
 
 #include <cstdint>
 
+#include "mediapipe/framework/deps/endian.h"
 
 #endif  // MEDIAPIPE_UTIL_ENDIAN_H_

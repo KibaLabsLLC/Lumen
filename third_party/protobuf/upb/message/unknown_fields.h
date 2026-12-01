@@ -11,8 +11,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mem/internal/arena.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/internal/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -112,5 +116,6 @@ UPB_NODISCARD upb_Message_DeleteUnknownStatus upb_Message_DeleteUnknown2(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_UNKNOWN_FIELDS_H_ */

@@ -7,6 +7,7 @@
 
 // Author: petar@google.com (Petar Petrov)
 
+#include "google/protobuf/pyext/descriptor.h"
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
@@ -17,6 +18,22 @@
 #include <cstring>
 #include <string>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/base/no_destructor.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/dynamic_message.h"
+#include "google/protobuf/internal_feature_helper.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/breaking_changes.h"
+#include "google/protobuf/pyext/descriptor_containers.h"
+#include "google/protobuf/pyext/descriptor_pool.h"
+#include "google/protobuf/pyext/free_threading_mutex.h"
+#include "google/protobuf/pyext/message.h"
+#include "google/protobuf/pyext/message_factory.h"
+#include "google/protobuf/pyext/scoped_pyobject_ptr.h"
+#include "google/protobuf/pyext/weak_value_map.h"
 
 #define PyString_AsStringAndSize(ob, charpp, sizep)              \
   (PyUnicode_Check(ob)                                           \
@@ -54,6 +71,7 @@ static PyObject* PyFrame_GetGlobals(PyFrameObject* frame) {
 #endif
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -2130,3 +2148,4 @@ bool InitDescriptor() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

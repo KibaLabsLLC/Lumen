@@ -13,9 +13,18 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/custom_ops/sentencepiece/sentencepiece_tokenizer_tflite.h"
 
 #include <cstdint>
 
+#include "flatbuffers/flexbuffers.h"  // from @flatbuffers
+#include "mediapipe/tasks/cc/text/custom_ops/sentencepiece/optimized_encoder.h"
+#include "tensorflow/lite/c/common.h"                 // from @litert
+#include "tensorflow/lite/context.h"                  // from @litert
+#include "tensorflow/lite/kernels/internal/tensor.h"  // from @litert
+#include "tensorflow/lite/kernels/kernel_util.h"      // from @litert
+#include "tensorflow/lite/model.h"                    // from @litert
+#include "tensorflow/lite/string_util.h"              // from @litert
 
 namespace mediapipe::tflite_operations {
 namespace sentencepiece::tokenizer {

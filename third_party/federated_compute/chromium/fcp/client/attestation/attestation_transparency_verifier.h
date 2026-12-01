@@ -19,6 +19,11 @@
 
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/status/statusor.h"
+#include "fcp/client/attestation/attestation_verifier.h"
+#include "fcp/protos/confidentialcompute/access_policy_endorsement_options.pb.h"
+#include "fcp/protos/confidentialcompute/payload_transparency.pb.h"
 
 namespace fcp::client::attestation {
 

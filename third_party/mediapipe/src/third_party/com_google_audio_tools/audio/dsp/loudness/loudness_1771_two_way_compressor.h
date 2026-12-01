@@ -63,6 +63,14 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/attack_release_envelope.h"
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/fixed_delay_line.h"
+#include "audio/dsp/hifi/dynamic_range_control_functions.h"
+#include "audio/dsp/loudness/streaming_loudness_1771.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

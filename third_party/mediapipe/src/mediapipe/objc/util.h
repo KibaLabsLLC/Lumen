@@ -20,6 +20,10 @@
 #import <CoreGraphics/CoreGraphics.h>
 #import <CoreVideo/CoreVideo.h>
 
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/port/status.h"
+#include "mediapipe/objc/CFHolder.h"
 
 // TODO: namespace and/or prefix these. Split up the file.
 

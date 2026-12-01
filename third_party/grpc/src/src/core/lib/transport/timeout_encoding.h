@@ -24,6 +24,8 @@
 
 #include <optional>
 
+#include "src/core/lib/slice/slice.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

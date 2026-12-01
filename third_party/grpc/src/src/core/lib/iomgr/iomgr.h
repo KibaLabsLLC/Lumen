@@ -22,6 +22,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdlib.h>
 
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/iomgr/port.h"
 
 /// Initializes the iomgr.
 void grpc_iomgr_init();

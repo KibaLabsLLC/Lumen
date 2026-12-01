@@ -5,10 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/php/names.h"
 
 #include <algorithm>
 #include <string>
 
+#include "absl/strings/ascii.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
 
 // BEGIN RESERVED NAMES
 // @see php/update_reserved_words.sh - DO NOT MODIFY THIS LIST MANUALLY

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/handshaker/handshaker_registry.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>

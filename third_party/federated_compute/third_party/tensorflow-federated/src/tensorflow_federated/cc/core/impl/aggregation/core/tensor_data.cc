@@ -14,9 +14,11 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor_data.h"
 
 #include <cstddef>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

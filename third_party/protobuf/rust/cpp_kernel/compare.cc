@@ -1,6 +1,9 @@
+#include "rust/cpp_kernel/compare.h"
 
 #include <string>
 
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/message_lite.h"
 
 static std::string SerializeDeterministically(const google::protobuf::MessageLite& m) {
   std::string serialized;

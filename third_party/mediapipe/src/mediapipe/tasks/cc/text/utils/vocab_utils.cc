@@ -13,9 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/utils/vocab_utils.h"
 
 #include <fstream>
 
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "mediapipe/util/resource_util.h"
 
 namespace mediapipe {
 namespace tasks {

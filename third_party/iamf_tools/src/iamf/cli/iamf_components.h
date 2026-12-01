@@ -17,6 +17,11 @@
 #include <string>
 #include <vector>
 
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/cli/proto/mix_presentation.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
 
 namespace iamf_tools {
 

@@ -18,6 +18,12 @@
 #include <unordered_set>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "fuzztest/fuzztest.h"
+#include "gtest/gtest.h"
+#include "iamf/api/decoder/iamf_decoder.h"
+#include "iamf/cli/tests/portable/get_test_path.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 namespace iamf_tools {
 namespace {

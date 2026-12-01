@@ -20,6 +20,19 @@
 #include <utility>
 #include <vector>
 
+#include "absl/flags/flag.h"
+#include "absl/flags/parse.h"
+#include "absl/flags/usage.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/api/internal_utils/internal_utils.h"
+#include "iamf/cli/wav_writer.h"
+#include "iamf/common/utils/map_utils.h"
+#include "iamf/include/iamf_tools/iamf_decoder_factory.h"
+#include "iamf/include/iamf_tools/iamf_decoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 // Control input and output files.
 ABSL_FLAG(std::string, input_filename, "", "Filename of the input IAMF file.");

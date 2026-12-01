@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectral_processor.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,6 +22,12 @@
 #include <random>
 #include <vector>
 
+#include "audio/dsp/signal_generator.h"
+#include "audio/dsp/testing_util.h"
+#include "audio/dsp/window_functions.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

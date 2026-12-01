@@ -15,6 +15,11 @@
 #ifndef MEDIAPIPE_TASKS_C_AUDIO_AUDIO_EMBEDDER_AUDIO_EMBEDDER_H_
 #define MEDIAPIPE_TASKS_C_AUDIO_AUDIO_EMBEDDER_AUDIO_EMBEDDER_H_
 
+#include "mediapipe/tasks/c/audio/core/common.h"
+#include "mediapipe/tasks/c/components/containers/embedding_result.h"
+#include "mediapipe/tasks/c/components/processors/embedder_options.h"
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
 
 #ifndef MP_EXPORT
 #if defined(_MSC_VER)

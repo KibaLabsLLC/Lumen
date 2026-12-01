@@ -21,7 +21,24 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"          // from @com_google_absl
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/str_format.h"    // from @com_google_absl
+#include "mediapipe/calculators/tensor/inference_calculator.h"
+#include "mediapipe/calculators/tensor/inference_io_mapper.h"
+#include "mediapipe/calculators/tensor/tensor_span.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/formats/tensor_mtl_buffer_view.h"
 #import "mediapipe/gpu/MPPMetalHelper.h"
+#include "mediapipe/gpu/MPPMetalUtil.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/util/tflite/config.h"
+#include "tensorflow/lite/delegates/gpu/common/shape.h"             // from @litert
+#include "tensorflow/lite/delegates/gpu/metal/buffer_convert.h"     // from @litert
+#include "tensorflow/lite/delegates/gpu/metal_delegate.h"           // from @litert
+#include "tensorflow/lite/delegates/gpu/metal_delegate_internal.h"  // from @litert
 
 namespace {
 

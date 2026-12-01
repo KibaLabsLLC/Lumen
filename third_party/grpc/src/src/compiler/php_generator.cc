@@ -20,6 +20,9 @@
 
 #include <map>
 
+#include "src/compiler/config.h"
+#include "src/compiler/generator_helpers.h"
+#include "src/compiler/php_generator_helpers.h"
 
 using google::protobuf::compiler::php::GeneratedClassName;
 using grpc::protobuf::Descriptor;

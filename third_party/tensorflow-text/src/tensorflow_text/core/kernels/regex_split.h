@@ -18,6 +18,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "re2/re2.h"
 
 namespace tensorflow {
 namespace text {

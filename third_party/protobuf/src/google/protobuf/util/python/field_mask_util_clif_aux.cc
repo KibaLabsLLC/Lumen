@@ -1,9 +1,13 @@
+#include "google/protobuf/util/python/field_mask_util_clif_aux.h"
 
 #include <Python.h>
 
 #include <memory>
 #include <string>
 
+#include "google/protobuf/field_mask.pb.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/util/field_mask_util.h"
 
 namespace google {
 namespace protobuf {

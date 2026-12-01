@@ -17,7 +17,10 @@
 #ifndef AUDIO_LINEAR_FILTERS_FILTERBANKS_FACTOR_TWO_DECIMATOR_H_
 #define AUDIO_LINEAR_FILTERS_FILTERBANKS_FACTOR_TWO_DECIMATOR_H_
 
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 // A very simple decimator that drops every other sample. Note that no

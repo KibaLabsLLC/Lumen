@@ -16,6 +16,17 @@
 #include <cstdint>
 #include <memory>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
+#include "iamf/obu/param_definitions/demixing_param_definition.h"
+#include "iamf/obu/param_definitions/recon_gain_param_definition.h"
+#include "iamf/obu/recon_gain_info_parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

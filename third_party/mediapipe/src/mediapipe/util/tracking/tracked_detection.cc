@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/tracked_detection.h"
 
+#include "mediapipe/framework/formats/rect.pb.h"
 
 namespace mediapipe {
 

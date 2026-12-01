@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_route_config.h"
 
 #include <optional>
 #include <string>
@@ -21,6 +22,12 @@
 #include <variant>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "re2/re2.h"
+#include "src/core/util/match.h"
+#include "src/core/util/matchers.h"
 
 namespace grpc_core {
 

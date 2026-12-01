@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/core/base_options.h"
 
 #include <cstdint>
 #include <fstream>
@@ -30,6 +31,11 @@ limitations under the License.
 #include <utility>
 #include <variant>
 
+#include "absl/log/absl_log.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/inference_calculator.pb.h"
+#include "mediapipe/tasks/cc/core/proto/acceleration.pb.h"
+#include "mediapipe/tasks/cc/core/proto/base_options.pb.h"
+#include "mediapipe/tasks/cc/core/proto/external_file.pb.h"
 
 namespace mediapipe {
 namespace tasks {

@@ -25,6 +25,7 @@
 
 #include <memory>
 
+#include "src/core/util/ref_counted.h"
 
 // The main purpose of code here is to provide means to cache SSL sessions
 // in a way that they can be shared between connections.

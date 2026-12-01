@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/base_name.h"
 
 #include <cstring>
 #include <string>

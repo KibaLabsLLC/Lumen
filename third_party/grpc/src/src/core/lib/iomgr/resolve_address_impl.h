@@ -20,6 +20,9 @@
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/lib/iomgr/resolve_address.h"
 
 namespace grpc_core {
 

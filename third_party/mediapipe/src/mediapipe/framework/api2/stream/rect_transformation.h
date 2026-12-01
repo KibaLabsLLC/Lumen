@@ -4,6 +4,8 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/rect.pb.h"
 
 namespace mediapipe::api2::builder {
 

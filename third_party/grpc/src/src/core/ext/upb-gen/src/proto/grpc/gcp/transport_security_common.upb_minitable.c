@@ -7,8 +7,11 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "src/proto/grpc/gcp/transport_security_common.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal grpc_gcp_RpcProtocolVersions__submsgs[2] = {
@@ -66,4 +69,5 @@ const upb_MiniTableFile src_proto_grpc_gcp_transport_security_common_proto_upb_f
   0,
 };
 
+#include "upb/port/undef.inc"
 

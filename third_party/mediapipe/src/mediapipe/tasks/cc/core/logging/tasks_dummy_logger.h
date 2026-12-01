@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
 
 namespace mediapipe {
 namespace tasks {

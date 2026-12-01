@@ -16,6 +16,9 @@
 #include <string>
 #include <vector>
 
+#include "google/protobuf/compiler/java/generator_factory.h"
+#include "google/protobuf/compiler/java/full/field_generator.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

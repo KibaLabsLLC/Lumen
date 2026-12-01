@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/tone_estimation.h"
 
 #include <math.h>
 
@@ -20,6 +21,10 @@
 #include <numeric>
 #include <vector>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"    // from @com_google_absl
+#include "mediapipe/util/tracking/motion_models.pb.h"
+#include "mediapipe/util/tracking/tone_models.pb.h"
 
 namespace mediapipe {
 

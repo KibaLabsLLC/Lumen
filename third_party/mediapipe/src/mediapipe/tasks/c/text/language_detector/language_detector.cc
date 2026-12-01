@@ -13,10 +13,19 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/text/language_detector/language_detector.h"
 
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/status/status.h"   // from @com_google_absl
+#include "mediapipe/tasks/c/components/processors/classifier_options_converter.h"
+#include "mediapipe/tasks/c/core/base_options_converter.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/core/mp_status_converter.h"
+#include "mediapipe/tasks/c/text/language_detector/language_detector_result_converter.h"
+#include "mediapipe/tasks/cc/text/language_detector/language_detector.h"
 
 using ::mediapipe::tasks::text::language_detector::LanguageDetector;
 

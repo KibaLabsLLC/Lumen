@@ -16,10 +16,14 @@
 //
 //
 
+#include "src/core/util/host_port.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
 
 namespace grpc_core {
 

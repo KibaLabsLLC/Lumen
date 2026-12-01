@@ -18,6 +18,10 @@ limitations under the License.
 
 #include <memory>
 
+#include "tensorflow_lite_support/cc/task/text/clu_annotator.h"
+#include "tensorflow_lite_support/cc/task/text/clu_lib/tflite_modules.h"
+#include "tensorflow_lite_support/cc/task/text/proto/bert_clu_annotator_options_proto_inc.h"
+#include "tensorflow_lite_support/cc/text/tokenizers/bert_tokenizer.h"
 
 namespace tflite {
 namespace task {

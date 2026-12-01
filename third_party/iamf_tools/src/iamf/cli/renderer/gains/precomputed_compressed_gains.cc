@@ -9,9 +9,11 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains.h"
 
 #include <cstdint>
 
+#include "absl/types/span.h"
 
 namespace iamf_tools {
 

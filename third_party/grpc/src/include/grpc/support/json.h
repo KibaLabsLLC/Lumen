@@ -26,6 +26,7 @@
 #include <variant>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
 
 namespace grpc_core {
 namespace experimental {

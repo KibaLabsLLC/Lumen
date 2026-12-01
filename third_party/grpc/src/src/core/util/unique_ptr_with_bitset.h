@@ -18,6 +18,8 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/numeric/bits.h"
 
 namespace grpc_core {
 

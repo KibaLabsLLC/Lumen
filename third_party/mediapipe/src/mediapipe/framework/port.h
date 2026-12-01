@@ -32,6 +32,7 @@
 #endif
 
 #if defined(__APPLE__)
+#include "TargetConditionals.h"  // for TARGET_OS_*
 #if !defined(MEDIAPIPE_IOS) && !TARGET_OS_OSX
 #define MEDIAPIPE_IOS
 

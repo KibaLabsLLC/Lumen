@@ -24,6 +24,7 @@
 #include <stdbool.h>
 #include <string.h>
 
+#include "src/core/tsi/alts/crypt/gsec.h"
 
 ///
 /// An alts_crypter interface for an ALTS record protocol providing

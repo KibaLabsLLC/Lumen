@@ -15,9 +15,14 @@
 // This template is used by the mediapipe_simple_subgraph macro in
 // //mediapipe/framework/tool/mediapipe_graph.bzl
 
+#include "mediapipe/framework/port/advanced_proto_inc.h"
+#include "mediapipe/framework/tool/options_registry.h"
+#include "{{MESSAGE_NAME_HEADER}}"
+#include "{{MESSAGE_PROTO_HEADER}}"
 
 namespace {
 constexpr char kDescriptorContents[] =
+#include "{{DESCRIPTOR_INC_FILE_PATH}}"
     ;  // NOLINT(whitespace/semicolon)
 
 mediapipe::FieldData ReadFileDescriptorSet(const std::string& pb) {

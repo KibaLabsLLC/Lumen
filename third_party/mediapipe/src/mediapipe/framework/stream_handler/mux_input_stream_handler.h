@@ -18,6 +18,11 @@
 #include <memory>
 #include <utility>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_context_manager.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/collection_item_id.h"
+#include "mediapipe/framework/input_stream_handler.h"
 
 namespace mediapipe {
 

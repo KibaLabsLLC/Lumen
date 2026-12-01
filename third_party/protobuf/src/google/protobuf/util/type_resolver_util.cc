@@ -5,12 +5,28 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/util/type_resolver_util.h"
 
 #include <string>
 #include <vector>
 
+#include "google/protobuf/any.pb.h"
+#include "google/protobuf/source_context.pb.h"
+#include "google/protobuf/type.pb.h"
+#include "google/protobuf/wrappers.pb.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/io/strtod.h"
+#include "google/protobuf/util/type_resolver.h"
 
 // clang-format off
+#include "google/protobuf/port_def.inc"
 // clang-format on
 
 namespace google {
@@ -417,3 +433,4 @@ Enum ConvertDescriptorToType(const EnumDescriptor& descriptor) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

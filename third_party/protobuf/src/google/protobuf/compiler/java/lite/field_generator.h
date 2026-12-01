@@ -3,6 +3,9 @@
 
 #include <string>
 
+#include "absl/log/absl_log.h"
+#include "google/protobuf/compiler/java/generator_common.h"
+#include "google/protobuf/io/printer.h"
 
 namespace google {
 namespace protobuf {

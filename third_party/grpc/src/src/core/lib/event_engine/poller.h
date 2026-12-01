@@ -17,6 +17,7 @@
 #include <grpc/event_engine/event_engine.h>
 #include <grpc/support/port_platform.h>
 
+#include "absl/functional/function_ref.h"
 
 namespace grpc_event_engine::experimental {
 

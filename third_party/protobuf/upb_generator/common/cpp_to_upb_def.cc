@@ -5,9 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb_generator/common/cpp_to_upb_def.h"
 
 #include <string>
 
+#include "google/protobuf/descriptor.upb.h"
+#include "absl/log/absl_check.h"
+#include "google/protobuf/descriptor.h"
+#include "upb/base/status.hpp"
+#include "upb/mem/arena.hpp"
+#include "upb/mini_table/field.h"
+#include "upb/reflection/def.hpp"
 
 namespace upb::generator {
 

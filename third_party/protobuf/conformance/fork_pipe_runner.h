@@ -13,6 +13,9 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "conformance/conformance.pb.h"
 #include "test_runner.h"
 
 namespace google {

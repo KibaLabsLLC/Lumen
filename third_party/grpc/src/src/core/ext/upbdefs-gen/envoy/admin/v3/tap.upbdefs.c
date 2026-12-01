@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/admin/v3/tap.upbdefs.h"
+#include "envoy/admin/v3/tap.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_tap_v3_common_proto_upbdefinit;
 extern _upb_DefPool_Init udpa_annotations_status_proto_upbdefinit;

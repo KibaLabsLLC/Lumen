@@ -7,8 +7,13 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/extensions/transport_sockets/http_11_proxy/v3/upstream_http_11_connect.upb_minitable.h"
+#include "envoy/config/core/v3/base.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_extensions_transport_sockets_http_11_proxy_v3_Http11ProxyUpstreamTransport__submsgs[1] = {
@@ -42,4 +47,5 @@ const upb_MiniTableFile envoy_extensions_transport_sockets_http_11_proxy_v3_upst
   0,
 };
 
+#include "upb/port/undef.inc"
 

@@ -20,6 +20,9 @@
 
 #include <memory>
 
+#include "src/compiler/config.h"
+#include "src/compiler/ruby_generator.h"
+#include "src/compiler/ruby_generator_helpers-inl.h"
 
 class RubyGrpcGenerator : public grpc::protobuf::compiler::CodeGenerator {
  public:

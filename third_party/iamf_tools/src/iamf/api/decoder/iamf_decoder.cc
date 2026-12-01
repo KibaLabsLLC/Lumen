@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/api/decoder/iamf_decoder.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +22,24 @@
 #include <variant>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/api/conversion/channel_reorderer.h"
+#include "iamf/api/conversion/mix_presentation_conversion.h"
+#include "iamf/api/conversion/profile_conversion.h"
+#include "iamf/cli/obu_processor.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 namespace api {

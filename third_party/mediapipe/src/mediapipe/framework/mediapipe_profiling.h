@@ -15,8 +15,11 @@
 #ifndef MEDIAPIPE_FRAMEWORK_MEDIAPIPE_PROFILING_H_
 #define MEDIAPIPE_FRAMEWORK_MEDIAPIPE_PROFILING_H_
 
+#include "mediapipe/framework/platform_specific_profiling.h"
 #ifdef MEDIAPIPE_PROFILER_AVAILABLE
+#include "mediapipe/framework/profiler/graph_profiler.h"
 #else
+#include "mediapipe/framework/profiler/graph_profiler_stub.h"
 #endif
 
 #ifdef MEDIAPIPE_PROFILER_AVAILABLE

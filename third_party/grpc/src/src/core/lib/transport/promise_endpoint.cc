@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/transport/promise_endpoint.h"
 
 #include <grpc/event_engine/event_engine.h>
 #include <grpc/event_engine/slice_buffer.h>
@@ -24,6 +25,10 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "src/core/lib/slice/slice_buffer.h"
+#include "src/core/util/sync.h"
 
 namespace grpc_core {
 

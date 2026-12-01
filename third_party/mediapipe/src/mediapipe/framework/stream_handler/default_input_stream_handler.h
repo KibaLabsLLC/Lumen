@@ -19,6 +19,8 @@
 #include <vector>
 
 // TODO: Move protos in another CL after the C++ code migration.
+#include "mediapipe/framework/input_stream_handler.h"
+#include "mediapipe/framework/stream_handler/default_input_stream_handler.pb.h"
 
 namespace mediapipe {
 

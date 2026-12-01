@@ -28,6 +28,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/slice/slice.h"
 
 namespace grpc_core {
 

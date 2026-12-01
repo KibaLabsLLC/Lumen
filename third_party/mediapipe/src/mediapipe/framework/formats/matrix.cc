@@ -11,9 +11,15 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "mediapipe/framework/formats/matrix.h"
 
 #include <algorithm>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/port/core_proto_inc.h"
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/proto_ns.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

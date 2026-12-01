@@ -14,8 +14,13 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/common.h"
+#include "upb/reflection/descriptor_bootstrap.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,5 +70,6 @@ UPB_API int upb_EnumDef_ValueCount(const upb_EnumDef* e);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_ENUM_DEF_H_ */

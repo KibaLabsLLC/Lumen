@@ -28,6 +28,7 @@
 
 #include <type_traits>
 
+#include "absl/log/absl_check.h"
 
 /// This header provides serialization and deserialization between gRPC
 /// messages serialized using protobuf and the C++ objects they represent.

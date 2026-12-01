@@ -16,6 +16,7 @@
  *
  */
 
+#include "src/compiler/python_generator.h"
 
 #include <algorithm>
 #include <cassert>
@@ -31,6 +32,11 @@
 #include <tuple>
 #include <vector>
 
+#include "src/compiler/config.h"
+#include "src/compiler/generator_helpers.h"
+#include "src/compiler/protobuf_plugin.h"
+#include "src/compiler/python_generator_helpers.h"
+#include "src/compiler/python_private_generator.h"
 
 using grpc::protobuf::FileDescriptor;
 using grpc::protobuf::compiler::GeneratorContext;

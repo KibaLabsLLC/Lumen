@@ -15,6 +15,8 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/types/span.h"
 
 namespace iamf_tools {
 namespace api {

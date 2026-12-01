@@ -5,6 +5,17 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/nullability.h"          // from @com_google_absl
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"            // from @com_google_absl
+#include "absl/status/statusor.h"           // from @com_google_absl
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
+#include "mediapipe/gpu/multi_pool.h"
+#include "mediapipe/gpu/reusable_pool.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_view.h"
 
 namespace mediapipe {
 

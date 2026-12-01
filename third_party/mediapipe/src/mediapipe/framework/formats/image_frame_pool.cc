@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/image_frame_pool.h"
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
 
 namespace mediapipe {
 

@@ -44,6 +44,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/status/status.h"
 
 namespace grpc_event_engine::experimental {
 

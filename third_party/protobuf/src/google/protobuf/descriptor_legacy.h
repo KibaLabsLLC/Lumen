@@ -1,8 +1,11 @@
 #ifndef GOOGLE_PROTOBUF_DESCRIPTOR_LEGACY_H__
 #define GOOGLE_PROTOBUF_DESCRIPTOR_LEGACY_H__
 
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -24,5 +27,6 @@ class PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FileDescriptorLegacy {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_DESCRIPTOR_LEGACY_H__

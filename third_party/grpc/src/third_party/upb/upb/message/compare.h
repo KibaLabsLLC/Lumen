@@ -10,8 +10,15 @@
 
 #include <stddef.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/message/message.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 enum {
   // If set, upb_Message_IsEqual() will attempt to compare unknown fields.
@@ -69,5 +76,6 @@ UPB_API_INLINE bool upb_MessageValue_IsEqual(upb_MessageValue val1,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MESSAGE_COMPARE_H_

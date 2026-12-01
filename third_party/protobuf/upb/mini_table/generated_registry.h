@@ -8,8 +8,11 @@
 #ifndef UPB_MINI_TABLE_GENERATED_REGISTRY_H_
 #define UPB_MINI_TABLE_GENERATED_REGISTRY_H_
 
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/internal/generated_registry.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,5 +61,6 @@ UPB_API const upb_ExtensionRegistry* upb_GeneratedRegistry_Get(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MINI_TABLE_GENERATED_REGISTRY_H_

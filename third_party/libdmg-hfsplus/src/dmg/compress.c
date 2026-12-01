@@ -1,3 +1,7 @@
+#include "common.h"
+#include "dmg/adc.h"
+#include "dmg/dmg.h"
+#include "dmg/compress.h"
 
 #include <bzlib.h>
 #include <pthread.h>

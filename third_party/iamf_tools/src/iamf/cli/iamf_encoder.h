@@ -18,6 +18,36 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/container/btree_map.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/functional/any_invocable.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/audio_frame_decoder.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/global_timing_module.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/cli/obu_sequencer_streaming_iamf.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/parameters_manager.h"
+#include "iamf/cli/proto/test_vector_metadata.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/audio_frame_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/parameter_block_generator.h"
+#include "iamf/cli/renderer_factory.h"
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
+#include "iamf/include/iamf_tools/iamf_encoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_encoder_api_types.h"
+#include "iamf/obu/arbitrary_obu.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/metadata_obu.h"
+#include "iamf/obu/param_definitions/param_definition_variant.h"
+#include "iamf/obu/types.h"
 
 ABSL_POINTERS_DEFAULT_NONNULL
 

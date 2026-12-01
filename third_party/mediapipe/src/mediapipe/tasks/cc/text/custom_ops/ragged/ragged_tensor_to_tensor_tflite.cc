@@ -13,10 +13,21 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/custom_ops/ragged/ragged_tensor_to_tensor_tflite.h"
 
 #include <cstdint>
 #include <memory>
 
+#include "flatbuffers/flexbuffers.h"  // from @flatbuffers
+#include "tensorflow/core/util/ragged_to_dense_util_common.h"  // from @org_tensorflow
+#include "tensorflow/lite/c/common.h"                                   // from @litert
+#include "tensorflow/lite/context.h"                                    // from @litert
+#include "tensorflow/lite/kernels/internal/runtime_shape.h"             // from @litert
+#include "tensorflow/lite/kernels/internal/tensor.h"                    // from @litert
+#include "tensorflow/lite/kernels/internal/tensor_ctypes.h"             // from @litert
+#include "tensorflow/lite/kernels/internal/types.h"                     // from @litert
+#include "tensorflow/lite/kernels/kernel_util.h"                        // from @litert
+#include "tensorflow/lite/model.h"                                      // from @litert
 
 namespace mediapipe::tflite_operations {
 namespace ragged::ragged_tensor_to_tensor {

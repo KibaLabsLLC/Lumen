@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/common/read_bit_buffer.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -24,6 +25,15 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

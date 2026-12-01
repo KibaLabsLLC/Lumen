@@ -12,6 +12,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
  ==============================================================================*/
+#include "tensorflow_lite_support/c/task/processor/classification_options.h"
 #import "tensorflow_lite_support/ios/task/processor/sources/TFLClassificationOptions.h"
 
 NS_ASSUME_NONNULL_BEGIN

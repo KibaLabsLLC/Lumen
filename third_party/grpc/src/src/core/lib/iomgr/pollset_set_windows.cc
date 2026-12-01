@@ -19,9 +19,11 @@
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_WINSOCK_SOCKET
 
+#include "src/core/lib/iomgr/pollset_set_windows.h"
 
 static grpc_pollset_set* pollset_set_create(void) {
   return (grpc_pollset_set*)((intptr_t)0xdeafbeef);

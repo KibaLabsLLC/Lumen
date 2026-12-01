@@ -15,8 +15,11 @@
 #ifndef MEDIAPIPE_GPU_GPU_SERVICE_H_
 #define MEDIAPIPE_GPU_GPU_SERVICE_H_
 
+#include "absl/base/attributes.h"  // from @com_google_absl
+#include "mediapipe/framework/graph_service.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gpu_shared_data_internal.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 namespace mediapipe {

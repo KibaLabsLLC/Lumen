@@ -23,6 +23,7 @@
 #ifndef AUDIO_DSP_PORTABLE_BUTTERWORTH_H_
 #define AUDIO_DSP_PORTABLE_BUTTERWORTH_H_
 
+#include "audio/dsp/portable/biquad_filter.h"
 
 #ifdef __cplusplus
 extern "C" {

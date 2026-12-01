@@ -14,10 +14,25 @@
 
 // Definitions for PacketType and PacketTypeSet.
 
+#include "mediapipe/framework/packet_type.h"
 
 #include <unordered_set>
 #include <utility>
 
+#include "absl/status/status.h"          // from @com_google_absl
+#include "absl/status/status_builder.h"  // from @com_google_absl
+#include "absl/strings/str_cat.h"        // from @com_google_absl
+#include "absl/strings/str_join.h"       // from @com_google_absl
+#include "absl/types/span.h"             // from @com_google_absl
+#include "absl/types/variant.h"          // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/map_util.h"
+#include "mediapipe/framework/port/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
+#include "mediapipe/framework/tool/status_util.h"
+#include "mediapipe/framework/tool/type_util.h"
+#include "mediapipe/framework/tool/validate_name.h"
+#include "mediapipe/framework/type_map.h"
 
 namespace mediapipe {
 

@@ -8,8 +8,13 @@
 #ifndef UPB_MINI_TABLE_FILE_H_
 #define UPB_MINI_TABLE_FILE_H_
 
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/internal/file.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTableFile upb_MiniTableFile;
 
@@ -36,5 +41,6 @@ UPB_API_INLINE int upb_MiniTableFile_MessageCount(const upb_MiniTableFile* f);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_FILE_H_ */

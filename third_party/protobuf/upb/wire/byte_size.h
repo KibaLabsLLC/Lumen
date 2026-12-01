@@ -10,8 +10,11 @@
 
 #include <stddef.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,5 +26,6 @@ UPB_API size_t upb_ByteSize(const upb_Message* msg, const upb_MiniTable* mt);
 }  // extern "C"
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_BYTE_SIZE_H_

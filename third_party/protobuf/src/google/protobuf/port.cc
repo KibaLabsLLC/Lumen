@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 //
+#include "google/protobuf/port.h"
 
 #include <array>
 #include <atomic>
@@ -17,8 +18,17 @@
 #include <variant>
 #include <vector>
 
+#include "absl/base/attributes.h"
+#include "absl/log/absl_log.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 
 namespace google {
@@ -180,3 +190,4 @@ void HandleAddOverflow(absl::int128 a, absl::int128 b) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

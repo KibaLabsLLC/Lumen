@@ -9,10 +9,15 @@
 #ifndef XDS_ANNOTATIONS_V3_SECURITY_PROTO_UPB_H__UPB_H_
 #define XDS_ANNOTATIONS_V3_SECURITY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "xds/annotations/v3/security.upb_minitable.h"
 
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -130,5 +135,6 @@ UPB_INLINE struct xds_annotations_v3_FieldSecurityAnnotation* xds_annotations_v3
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_ANNOTATIONS_V3_SECURITY_PROTO_UPB_H__UPB_H_ */

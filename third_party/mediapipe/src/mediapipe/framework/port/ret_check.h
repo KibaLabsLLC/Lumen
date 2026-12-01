@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_RET_CHECK_H_
 #define MEDIAPIPE_PORT_RET_CHECK_H_
 
+#include "mediapipe/framework/deps/ret_check.h"
 
 #endif  // MEDIAPIPE_PORT_RET_CHECK_H_

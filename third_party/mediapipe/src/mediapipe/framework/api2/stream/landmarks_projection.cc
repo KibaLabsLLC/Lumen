@@ -1,6 +1,9 @@
+#include "mediapipe/framework/api2/stream/landmarks_projection.h"
 
 #include <array>
 
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe::api2::builder {
 

@@ -18,6 +18,11 @@ limitations under the License.
 
 #include <memory>
 
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/status/statusor.h"      // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/tasks/cc/core/task_runner.h"
+#include "mediapipe/tasks/cc/text/text_embedder/text_embedder_executor.h"
 
 namespace mediapipe::tasks::text::text_embedder {
 

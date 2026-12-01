@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_PACKET_SET_H_
 #define MEDIAPIPE_FRAMEWORK_PACKET_SET_H_
 
+#include "mediapipe/framework/collection.h"
+#include "mediapipe/framework/packet.h"
 
 namespace mediapipe {
 

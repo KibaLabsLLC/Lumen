@@ -15,6 +15,9 @@
 
 #include <optional>
 
+#include "absl/status/statusor.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
+#include "iamf/obu/mix_presentation.h"
 
 namespace iamf_tools {
 

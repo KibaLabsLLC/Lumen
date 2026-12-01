@@ -14,12 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/signal_generator.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <vector>
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

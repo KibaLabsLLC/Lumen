@@ -15,6 +15,9 @@
 
 #import <Foundation/Foundation.h>
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/profiler/profiler_resource_util.h"
 
 namespace mediapipe {
 

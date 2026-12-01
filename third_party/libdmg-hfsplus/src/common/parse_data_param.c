@@ -1,9 +1,13 @@
+#include "parse_data_param.h"
 
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "common.h"
+#include "omaha_tag_format.h"
+#include "sizedbuf.h"
 
 const DataParamParseFormat kParseFormats[] = {
     {.name = "literal", .parser = AllocBufCopyString},

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/server/xds_channel_stack_modifier.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -23,6 +24,12 @@
 #include <initializer_list>
 #include <string>
 
+#include "src/core/config/core_configuration.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/channel/channel_stack.h"
+#include "src/core/lib/surface/channel_init.h"
+#include "src/core/lib/surface/channel_stack_type.h"
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 namespace {

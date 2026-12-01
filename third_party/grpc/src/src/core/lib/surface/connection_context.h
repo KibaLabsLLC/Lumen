@@ -25,6 +25,8 @@
 #include <cstdint>
 #include <vector>
 
+#include "src/core/util/no_destruct.h"
+#include "src/core/util/orphanable.h"
 
 namespace grpc_core {
 

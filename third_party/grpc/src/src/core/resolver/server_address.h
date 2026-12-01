@@ -21,6 +21,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/resolver/endpoint_addresses.h"
 
 namespace grpc_core {
 

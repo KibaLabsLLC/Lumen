@@ -18,6 +18,7 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"
 
 namespace grpc_event_engine::experimental {
 

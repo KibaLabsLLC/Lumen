@@ -9,6 +9,7 @@
 #include <stdlib.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_NORETURN void _upb_UnreachableFailure(const char* file, int line,
                                           const char* function_name) {

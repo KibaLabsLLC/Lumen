@@ -28,6 +28,7 @@
 #include <memory>
 #include <string>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 namespace experimental {

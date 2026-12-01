@@ -5,6 +5,8 @@
 #include <memory>
 #include <utility>
 
+#include "mediapipe/gpu/gpu_buffer_storage.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
 
 namespace mediapipe {
 

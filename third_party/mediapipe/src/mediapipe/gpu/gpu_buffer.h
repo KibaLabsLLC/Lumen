@@ -20,8 +20,14 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_texture_view.h"
 // Note: these headers are needed for the legacy storage APIs. Do not add more
 // storage-specific headers here. See WebGpuTextureBuffer/View for an example
 // of adding a new storage and view.
@@ -29,10 +35,13 @@
 #if defined(__APPLE__)
 #include <CoreVideo/CoreVideo.h>
 
+#include "mediapipe/objc/CFHolder.h"
 #endif  // defined(__APPLE__)
 
 #if MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
+#include "mediapipe/gpu/gpu_buffer_storage_cv_pixel_buffer.h"
 #else
+#include "mediapipe/gpu/gl_texture_buffer.h"
 #endif  // MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
 #endif  // MEDIAPIPE_DISABLE_GPU
 

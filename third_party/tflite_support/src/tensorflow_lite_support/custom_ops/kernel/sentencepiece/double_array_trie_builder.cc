@@ -13,10 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/custom_ops/kernel/sentencepiece/double_array_trie_builder.h"
 
 #include <algorithm>
 #include <memory>
 
+#include "include/darts.h"  // from @darts_clone
 
 namespace tflite {
 namespace ops {

@@ -12,11 +12,25 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/message/array.h"
+#include "upb/message/internal/array.h"
+#include "upb/message/internal/types.h"
+#include "upb/message/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_fast/data.h"
+#include "upb/wire/decode_fast/dispatch.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/internal/decoder.h"
+#include "upb/wire/internal/eps_copy_input_stream.h"
+#include "upb/wire/types.h"
 
 #if UPB_TRACE_FASTDECODER
+#include "upb/wire/decode_fast/select.h"
 #endif
 
 // Must be last include.
+#include "upb/port/def.inc"
 
 // We use the new calling convention where we return an integer indicating the
 // next function to call.  This is to work around musttail limitations without

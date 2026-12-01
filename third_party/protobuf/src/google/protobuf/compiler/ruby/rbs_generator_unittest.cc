@@ -5,9 +5,13 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/ruby/rbs_generator.h"
 
 #include <gtest/gtest.h>
 
+#include "google/protobuf/compiler/command_line_interface.h"
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/testing/googletest.h"
 
 namespace google {
 namespace protobuf {

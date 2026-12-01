@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/hifi/multiband_compressor.h"
 
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/load_balancing/grpclb/client_load_reporting_filter.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -25,6 +26,16 @@
 #include <type_traits>
 #include <utility>
 
+#include "src/core/lib/channel/channel_stack.h"
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/promise/map.h"
+#include "src/core/lib/promise/pipe.h"
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/lib/transport/metadata_batch.h"
+#include "src/core/lib/transport/transport.h"
+#include "src/core/load_balancing/grpclb/grpclb_client_stats.h"
+#include "src/core/util/latent_see.h"
+#include "src/core/util/ref_counted_ptr.h"
 
 namespace grpc_core {
 

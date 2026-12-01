@@ -8,8 +8,18 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/string_view.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/decode_fast/cardinality.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_fast/dispatch.h"
+#include "upb/wire/decode_fast/field_parsers.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/internal/decoder.h"
+#include "utf8_range.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_FORCEINLINE
 bool upb_DecodeFast_SingleStringAlias(upb_Decoder* d, const char** ptr,

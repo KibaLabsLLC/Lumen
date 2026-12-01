@@ -8,8 +8,10 @@
 #ifndef UPB_MINI_TABLE_INTERNAL_GENERATED_EXTENSION_REGISTRY_H_
 #define UPB_MINI_TABLE_INTERNAL_GENERATED_EXTENSION_REGISTRY_H_
 
+#include "upb/mini_table/internal/extension.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,5 +32,6 @@ struct upb_GeneratedRegistryRef {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_INTERNAL_GENERATED_EXTENSION_REGISTRY_H_ */

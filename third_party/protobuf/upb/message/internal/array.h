@@ -11,8 +11,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define _UPB_ARRAY_MASK_IMM 0x4  // Frozen/immutable bit.
 #define _UPB_ARRAY_MASK_LG2 0x3  // Encoded elem size.
@@ -171,5 +173,6 @@ UPB_API_INLINE size_t upb_Array_Capacity(const struct upb_Array* arr) {
 #undef _UPB_ARRAY_MASK_LG2
 #undef _UPB_ARRAY_MASK_ALL
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_INTERNAL_ARRAY_H_ */

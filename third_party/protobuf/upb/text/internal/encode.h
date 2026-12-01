@@ -11,8 +11,18 @@
 #include <stdarg.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/map_sorter.h"
+#include "upb/message/message.h"
+#include "upb/port/vsnprintf_compat.h"
+#include "upb/text/options.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "utf8_range.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   char *buf, *ptr, *end;
@@ -230,5 +240,6 @@ void UPB_PRIVATE(_upb_TextEncode_ParseUnknown)(txtenc* e,
 void UPB_PRIVATE(_upb_TextEncode_Scalar)(txtenc* e, upb_MessageValue val,
                                          upb_CType ctype);
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_TEXT_ENCODE_INTERNAL_H_

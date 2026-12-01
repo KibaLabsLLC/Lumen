@@ -26,13 +26,19 @@
 #include <limits>
 #include <unordered_map>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame_pool.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gpu_buffer.h"
 
 #ifdef __APPLE__
+#include "mediapipe/gpu/pixel_buffer_pool_util.h"
 #endif  // __APPLE__
 
 #if !MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
+#include "mediapipe/gpu/gl_texture_buffer_pool.h"
 #endif  // !MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
 #endif  // !MEDIAPIPE_DISABLE_GPU
 

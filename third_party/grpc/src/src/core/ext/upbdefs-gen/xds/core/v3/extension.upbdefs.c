@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "xds/core/v3/extension.upbdefs.h"
+#include "xds/core/v3/extension.upb_minitable.h"
 
 extern _upb_DefPool_Init validate_validate_proto_upbdefinit;
 extern _upb_DefPool_Init google_protobuf_any_proto_upbdefinit;

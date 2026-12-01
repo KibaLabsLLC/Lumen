@@ -9,10 +9,14 @@
 #ifndef GOOGLE_RPC_STATUS_PROTO_UPB_H__UPB_H_
 #define GOOGLE_RPC_STATUS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "google/rpc/status.upb_minitable.h"
 
+#include "google/protobuf/any.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -164,5 +168,6 @@ UPB_INLINE struct google_protobuf_Any* google_rpc_Status_add_details(google_rpc_
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* GOOGLE_RPC_STATUS_PROTO_UPB_H__UPB_H_ */

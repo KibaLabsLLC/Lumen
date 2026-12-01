@@ -14,6 +14,9 @@
 
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "google/protobuf/compiler/java/generator_factory.h"
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

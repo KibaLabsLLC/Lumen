@@ -5,6 +5,10 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/code_generator.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/common.h"
+#include "upb_generator/file_layout.h"
 
 namespace upb {
 namespace generator {

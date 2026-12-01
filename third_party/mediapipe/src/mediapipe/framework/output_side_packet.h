@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_OUTPUT_SIDE_PACKET_H_
 #define MEDIAPIPE_FRAMEWORK_OUTPUT_SIDE_PACKET_H_
 
+#include "mediapipe/framework/packet.h"
 
 namespace mediapipe {
 

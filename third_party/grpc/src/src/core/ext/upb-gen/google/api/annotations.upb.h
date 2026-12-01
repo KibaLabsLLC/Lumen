@@ -9,10 +9,15 @@
 #ifndef GOOGLE_API_ANNOTATIONS_PROTO_UPB_H__UPB_H_
 #define GOOGLE_API_ANNOTATIONS_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "google/api/annotations.upb_minitable.h"
 
+#include "google/api/http.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,5 +63,6 @@ UPB_INLINE struct google_api_HttpRule* google_api_mutable_http(struct google_pro
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* GOOGLE_API_ANNOTATIONS_PROTO_UPB_H__UPB_H_ */

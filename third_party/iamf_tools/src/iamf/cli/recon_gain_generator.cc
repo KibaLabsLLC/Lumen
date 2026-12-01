@@ -9,9 +9,20 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/recon_gain_generator.h"
 
 #include <cmath>
 
+#include "absl/base/no_destructor.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/map_utils.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

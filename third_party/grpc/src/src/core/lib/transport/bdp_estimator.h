@@ -25,6 +25,11 @@
 
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

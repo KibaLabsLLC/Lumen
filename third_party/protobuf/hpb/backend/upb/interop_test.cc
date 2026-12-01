@@ -5,8 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/backend/upb/interop.h"
 
 #include <gtest/gtest.h>
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb_generator/tests/test_model.upb.h"
+#include "hpb_generator/tests/test_model.upb_minitable.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
 
 namespace hpb::testing {
 namespace {

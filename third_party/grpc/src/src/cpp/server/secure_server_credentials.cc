@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/secure_server_credentials.h"
 
 #include <grpc/grpc_security_constants.h>
 #include <grpc/status.h>
@@ -29,6 +30,7 @@
 #include <utility>
 #include <vector>
 
+#include "src/cpp/common/secure_auth_context.h"
 
 namespace grpc {
 

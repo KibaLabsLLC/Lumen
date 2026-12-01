@@ -22,6 +22,7 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/tsi/transport_security_interface.h"
 
 typedef struct alts_frame_protector alts_frame_protector;
 

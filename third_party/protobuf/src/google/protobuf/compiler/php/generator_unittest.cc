@@ -7,7 +7,11 @@
 
 #include <memory>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/command_line_interface_tester.h"
+#include "google/protobuf/compiler/php/php_generator.h"
 
 namespace google {
 namespace protobuf {

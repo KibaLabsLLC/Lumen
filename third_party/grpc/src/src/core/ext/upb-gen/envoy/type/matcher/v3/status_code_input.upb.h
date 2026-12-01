@@ -9,10 +9,14 @@
 #ifndef ENVOY_TYPE_MATCHER_V3_STATUS_CODE_INPUT_PROTO_UPB_H__UPB_H_
 #define ENVOY_TYPE_MATCHER_V3_STATUS_CODE_INPUT_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/type/matcher/v3/status_code_input.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -103,5 +107,6 @@ UPB_INLINE char* envoy_type_matcher_v3_HttpResponseStatusCodeClassMatchInput_ser
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_TYPE_MATCHER_V3_STATUS_CODE_INPUT_PROTO_UPB_H__UPB_H_ */

@@ -10,6 +10,7 @@
 
 #include <type_traits>
 
+#include "hpb/ptr.h"
 
 namespace hpb {
 namespace internal {

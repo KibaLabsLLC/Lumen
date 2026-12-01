@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/json/decode.h"
 
 #include <errno.h>
 #include <float.h>
@@ -18,8 +19,22 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/status.h"
+#include "upb/base/string_view.h"
+#include "upb/lex/atoi.h"
+#include "upb/lex/unicode.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/message.h"
+#include "upb/wire/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   const char *ptr, *end;

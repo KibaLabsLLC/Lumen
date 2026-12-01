@@ -19,6 +19,17 @@
 
 #include <atomic>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
+#include "src/core/handshaker/handshaker_registry.h"
+#include "src/core/handshaker/proxy_mapper_registry.h"
+#include "src/core/lib/channel/channel_args_preconditioning.h"
+#include "src/core/lib/security/certificate_provider/certificate_provider_registry.h"
+#include "src/core/lib/security/credentials/channel_creds_registry.h"
+#include "src/core/lib/surface/channel_init.h"
+#include "src/core/load_balancing/lb_policy_registry.h"
+#include "src/core/resolver/resolver_registry.h"
+#include "src/core/service_config/service_config_parser.h"
 
 namespace grpc_core {
 

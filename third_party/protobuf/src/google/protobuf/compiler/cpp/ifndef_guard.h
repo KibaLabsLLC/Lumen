@@ -28,8 +28,12 @@
 
 #include <string>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/printer.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -52,6 +56,7 @@ class PROTOC_EXPORT IfdefGuardPrinter final {
   const std::string ifdef_identifier_;
 };
 
+#include "google/protobuf/port_undef.inc"
 
 }  // namespace cpp
 }  // namespace compiler

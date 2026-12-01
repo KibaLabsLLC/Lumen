@@ -5,12 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode_fast/function_array.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mini_table/internal/message.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_fast/field_parsers.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define ADDR_OF_FUNC(type, card, size)                                     \
   UPB_DECODEFAST_ISENABLED(kUpb_DecodeFast_##type, kUpb_DecodeFast_##card, \
@@ -35,3 +40,4 @@ _upb_FieldParser* upb_DecodeFast_GetFunctionPointer(uint32_t function_idx) {
   }
 }
 
+#include "upb/port/undef.inc"

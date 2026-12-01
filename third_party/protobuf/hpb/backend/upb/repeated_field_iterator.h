@@ -13,6 +13,13 @@
 #include <iterator>
 #include <type_traits>
 
+#include "absl/strings/string_view.h"
+#include "hpb/backend/upb/interop.h"
+#include "hpb/hpb.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/message.h"
 
 namespace hpb {
 namespace internal {

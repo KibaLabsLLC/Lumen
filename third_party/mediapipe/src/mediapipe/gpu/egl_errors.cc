@@ -1,4 +1,8 @@
+#include "mediapipe/gpu/egl_errors.h"
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "mediapipe/gpu/egl_base.h"
 
 namespace mediapipe {
 

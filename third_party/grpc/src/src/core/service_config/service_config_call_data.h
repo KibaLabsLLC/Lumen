@@ -23,6 +23,13 @@
 #include <memory>
 #include <utility>
 
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/service_config/service_config.h"
+#include "src/core/service_config/service_config_parser.h"
+#include "src/core/util/chunked_vector.h"
+#include "src/core/util/down_cast.h"
+#include "src/core/util/ref_counted_ptr.h"
+#include "src/core/util/unique_type_name.h"
 
 namespace grpc_core {
 

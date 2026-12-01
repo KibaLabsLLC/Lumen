@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/type/v3/ratelimit_unit.upbdefs.h"
+#include "envoy/type/v3/ratelimit_unit.upb_minitable.h"
 
 extern _upb_DefPool_Init udpa_annotations_status_proto_upbdefinit;
 static const char descriptor[306] = {'\n', '\"', 'e', 'n', 'v', 'o', 'y', '/', 't', 'y', 'p', 'e', '/', 'v', '3', '/', 'r', 'a', 't', 'e', 'l', 'i', 'm', 'i', 't', 

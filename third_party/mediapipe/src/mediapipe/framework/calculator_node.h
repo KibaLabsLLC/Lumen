@@ -27,6 +27,31 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "absl/base/macros.h"              // from @com_google_absl
+#include "absl/base/thread_annotations.h"  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "absl/time/time.h"                // from @com_google_absl
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_context_manager.h"
+#include "mediapipe/framework/calculator_state.h"
+#include "mediapipe/framework/graph_runtime_info.pb.h"
+#include "mediapipe/framework/graph_service_manager.h"
+#include "mediapipe/framework/input_side_packet_handler.h"
+#include "mediapipe/framework/input_stream_handler.h"
+#include "mediapipe/framework/legacy_calculator_support.h"
+#include "mediapipe/framework/output_side_packet_impl.h"
+#include "mediapipe/framework/output_stream_handler.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/stream_handler.pb.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/framework/tool/validate_name.h"
+#include "mediapipe/framework/validated_graph_config.h"
 
 namespace mediapipe {
 

@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/resource_quota/thread_quota.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 

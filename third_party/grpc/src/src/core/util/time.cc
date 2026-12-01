@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/util/time.h"
 
 #include <grpc/support/port_platform.h>
 #include <grpc/support/time.h>
@@ -22,6 +23,10 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_format.h"
+#include "src/core/util/no_destruct.h"
 
 // IWYU pragma: no_include <ratio>
 

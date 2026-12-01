@@ -25,6 +25,7 @@
 #include <memory>
 #include <string>
 
+#include "src/cpp/server/channelz/channelz_service.h"
 
 namespace grpc {
 namespace channelz {

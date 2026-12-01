@@ -20,6 +20,10 @@
 #include <cmath>
 #include <vector>
 
+#include "glog/logging.h"
+#include "audio/linear_filters/ladder_filter.h"
+#include "absl/base/optimization.h"
+#include "absl/types/span.h"
 
 namespace linear_filters {
 namespace internal {

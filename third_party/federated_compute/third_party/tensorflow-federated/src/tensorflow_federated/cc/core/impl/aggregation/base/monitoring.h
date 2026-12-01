@@ -18,6 +18,11 @@
 
 #include <sstream>
 
+#include "absl/base/attributes.h"
+#include "absl/base/optimization.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
 
 namespace tensorflow_federated {
 

@@ -5,11 +5,19 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/enum_value_def.h"
 
 #include <stdint.h>
 
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/enum_def.h"
+#include "upb/reflection/enum_value_def.h"
+#include "upb/reflection/file_def.h"
+#include "upb/reflection/internal/def_builder.h"
+#include "upb/reflection/internal/enum_def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_EnumValueDef {
   const UPB_DESC(EnumValueOptions*) opts;

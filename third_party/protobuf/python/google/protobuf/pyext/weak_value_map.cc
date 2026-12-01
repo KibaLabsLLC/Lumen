@@ -1,6 +1,8 @@
+#include "google/protobuf/pyext/weak_value_map.h"
 
 #include <utility>
 
+#include "absl/log/absl_check.h"
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>

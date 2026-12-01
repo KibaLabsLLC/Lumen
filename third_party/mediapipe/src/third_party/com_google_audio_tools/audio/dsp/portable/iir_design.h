@@ -86,6 +86,8 @@
 #ifndef AUDIO_DSP_PORTABLE_IIR_DESIGN_H_
 #define AUDIO_DSP_PORTABLE_IIR_DESIGN_H_
 
+#include "audio/dsp/portable/biquad_filter.h"
+#include "audio/dsp/portable/complex.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -19,6 +19,7 @@
 
 #include <type_traits>
 
+#include "src/core/util/type_list.h"
 
 namespace grpc_core {
 

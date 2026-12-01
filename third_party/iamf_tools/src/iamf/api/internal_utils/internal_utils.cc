@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/api/internal_utils/internal_utils.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,6 +18,12 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/wav_writer.h"
+#include "iamf/include/iamf_tools/iamf_decoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 namespace iamf_tools {
 

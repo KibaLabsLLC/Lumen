@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/obu_sequencer_base.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -18,6 +19,31 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/cli_util.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/profile_filter.h"
+#include "iamf/cli/temporal_unit_view.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/arbitrary_obu.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/audio_frame.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/metadata_obu.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/obu_header.h"
+#include "iamf/obu/parameter_block.h"
+#include "iamf/obu/temporal_delimiter.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

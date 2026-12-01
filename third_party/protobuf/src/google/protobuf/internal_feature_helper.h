@@ -3,8 +3,13 @@
 
 #include <cstdint>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/extension_set.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -120,5 +125,6 @@ class PROTOBUF_EXPORT InternalFeatureHelper {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_INTERNAL_FEATURE_HELPER_H__

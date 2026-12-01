@@ -34,6 +34,8 @@
 #include <strsafe.h>
 #include <wchar.h>
 
+#include "src/core/util/string.h"
+#include "src/core/util/tchar.h"
 
 char* gpr_format_message(int messageid) {
   LPTSTR tmessage;

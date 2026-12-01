@@ -1,6 +1,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_TOOL_CONTAINER_UTIL_H_
 #define MEDIAPIPE_FRAMEWORK_TOOL_CONTAINER_UTIL_H_
 
+#include "mediapipe/framework/calculator_framework.h"
 
 namespace mediapipe {
 namespace tool {

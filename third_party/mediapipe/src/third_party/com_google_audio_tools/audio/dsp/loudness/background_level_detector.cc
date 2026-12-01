@@ -14,9 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/loudness/background_level_detector.h"
 
 #include <algorithm>
 
+#include "audio/dsp/decibels.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "audio/linear_filters/discretization.h"
+#include "audio/linear_filters/perceptual_filter_design.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

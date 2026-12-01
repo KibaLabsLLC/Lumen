@@ -25,6 +25,8 @@
 #include <ostream>
 #include <string>
 
+#include "src/core/util/time_precise.h"
+#include "src/core/util/useful.h"
 
 #define GRPC_LOG_EVERY_N_SEC_DELAYED_DEBUG(n, format, ...)      \
   do {                                                          \

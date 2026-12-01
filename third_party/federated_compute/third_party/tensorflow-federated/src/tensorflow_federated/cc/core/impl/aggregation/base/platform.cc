@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/platform.h"
 
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -26,6 +27,14 @@
 #include <direct.h>
 #endif
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
+#include "google/protobuf/message.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
 
 namespace tensorflow_federated {
 

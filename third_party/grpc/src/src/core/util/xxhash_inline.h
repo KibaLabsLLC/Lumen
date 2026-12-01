@@ -24,5 +24,6 @@
 // that includes xxhash.h.  That definition confuses clang-format's
 // ordering of includes.
 #define XXH_INLINE_ALL
+#include "xxhash.h"
 
 #endif  // GRPC_SRC_CORE_UTIL_XXHASH_INLINE_H

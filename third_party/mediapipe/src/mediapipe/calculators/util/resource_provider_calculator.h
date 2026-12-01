@@ -3,6 +3,11 @@
 
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/resources.h"
 namespace mediapipe::api2 {
 
 // The calculator takes resource id (e.g. file path) as input side packet or

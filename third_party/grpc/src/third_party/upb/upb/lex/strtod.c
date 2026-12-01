@@ -5,11 +5,13 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/lex/strtod.h"
 
 #include <stdlib.h>
 #include <string.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Determine the locale-specific radix character by calling sprintf() to print
 // the number 1.5, then stripping off the digits.  As far as I can tell, this

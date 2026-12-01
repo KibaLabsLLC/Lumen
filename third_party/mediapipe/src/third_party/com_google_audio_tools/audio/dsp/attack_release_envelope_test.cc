@@ -14,9 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/attack_release_envelope.h"
 
+#include "gtest/gtest.h"
 
+#include "audio/linear_filters/discretization.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

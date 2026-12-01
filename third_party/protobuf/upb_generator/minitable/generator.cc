@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb_generator/minitable/generator.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,8 +13,29 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/memory/memory.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
+#include "upb/reflection/def.hpp"
+#include "upb/wire/decode_fast/select.h"
+#include "upb_generator/common.h"
+#include "upb_generator/common/names.h"
+#include "upb_generator/file_layout.h"
+#include "upb_generator/minitable/names.h"
+#include "upb_generator/minitable/names_internal.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {

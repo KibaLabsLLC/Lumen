@@ -17,6 +17,9 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe {
 

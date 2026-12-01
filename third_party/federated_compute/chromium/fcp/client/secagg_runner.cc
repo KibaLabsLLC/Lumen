@@ -14,9 +14,11 @@
  * limitations under the License.
  */
 
+#include "fcp/client/secagg_runner.h"
 
 #include <memory>
 
+#include "absl/status/status.h"
 
 namespace fcp::client {
 

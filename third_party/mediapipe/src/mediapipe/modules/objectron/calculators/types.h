@@ -17,6 +17,7 @@
 
 #include <array>
 
+#include "Eigen/Geometry"  // from @eigen
 
 namespace mediapipe {
 

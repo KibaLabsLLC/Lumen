@@ -5,12 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/eps_copy_input_stream.h"
 
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/error_handler.h"
+#include "upb/wire/internal/eps_copy_input_stream.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_NORETURN UPB_NOINLINE void UPB_PRIVATE(
     upb_EpsCopyInputStream_ThrowMalformed)(upb_EpsCopyInputStream* e) {

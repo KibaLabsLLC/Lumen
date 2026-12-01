@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/util/time_averaged_stats.h"
 
 #include <grpc/support/port_platform.h>
 

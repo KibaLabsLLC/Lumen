@@ -21,6 +21,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/security/credentials/tls/grpc_tls_certificate_provider.h"
 
 namespace grpc {
 namespace experimental {

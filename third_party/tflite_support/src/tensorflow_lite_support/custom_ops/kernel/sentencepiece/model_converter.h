@@ -17,6 +17,7 @@ limitations under the License.
 #define TENSORFLOW_LITE_SUPPORT_CUSTOM_OPS_KERNEL_SENTENCEPIECE_MODEL_CONVERTER_H_
 #include <string>
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
 
 namespace tflite {
 namespace ops {

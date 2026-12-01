@@ -18,6 +18,9 @@
 #include <cstdint>
 #include <optional>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/pyext/lazy_unique_ptr.h"
+#include "google/protobuf/pyext/weak_value_map.h"
 
 namespace google {
 namespace protobuf {

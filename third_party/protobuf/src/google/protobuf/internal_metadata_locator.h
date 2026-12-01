@@ -6,8 +6,12 @@
 #include <limits>
 #include <type_traits>
 
+#include "absl/log/absl_check.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/metadata_lite.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -282,5 +286,6 @@ inline Arena* ResolveTaggedArena(const T* object) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_INTERNAL_METADATA_LOCATOR_H__

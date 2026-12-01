@@ -17,6 +17,9 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/promise/detail/promise_like.h"
+#include "src/core/lib/resource_quota/arena.h"
 
 namespace grpc_core {
 

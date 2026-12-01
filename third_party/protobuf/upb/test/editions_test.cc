@@ -10,6 +10,17 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/message.h"
+#include "upb/port/def.inc"
+#include "upb/reflection/def.hpp"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/test/custom_options.upb.h"
+#include "upb/test/editions_test.upb.h"
+#include "upb/test/editions_test.upbdefs.h"
 
 TEST(EditionsTest, PlainField) {
   upb::DefPool defpool;

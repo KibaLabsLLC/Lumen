@@ -4,6 +4,10 @@
 #include <string.h>
 #include <getopt.h>
 
+#include "dmg/dmg.h"
+#include "dmg/filevault.h"
+#include "parse_data_param.h"
+#include "sizedbuf.h"
 
 char endianness;
 

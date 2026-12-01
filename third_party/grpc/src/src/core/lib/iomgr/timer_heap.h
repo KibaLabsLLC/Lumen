@@ -21,6 +21,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/timer.h"
 
 struct grpc_timer_heap {
   grpc_timer** timers;

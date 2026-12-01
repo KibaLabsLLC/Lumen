@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/audio/benchmarks/eval_benchmark_utils.h"
 
 #include <algorithm>
 #include <cmath>
@@ -29,6 +30,44 @@ limitations under the License.
 #include <variant>
 #include <vector>
 
+#include "absl/flags/flag.h"                 // from @com_google_absl
+#include "absl/status/status.h"              // from @com_google_absl
+#include "absl/status/status_macros.h"       // from @com_google_absl
+#include "absl/status/statusor.h"            // from @com_google_absl
+#include "absl/strings/ascii.h"              // from @com_google_absl
+#include "absl/strings/match.h"              // from @com_google_absl
+#include "absl/strings/numbers.h"            // from @com_google_absl
+#include "absl/strings/str_cat.h"            // from @com_google_absl
+#include "absl/strings/str_split.h"          // from @com_google_absl
+#include "absl/strings/string_view.h"        // from @com_google_absl
+#include "absl/time/clock.h"                 // from @com_google_absl
+#include "absl/time/time.h"                  // from @com_google_absl
+#include "absl/types/span.h"                 // from @com_google_absl
+#include "flatbuffers/buffer.h"              // from @flatbuffers
+#include "flatbuffers/flatbuffer_builder.h"  // from @flatbuffers
+#include "flatbuffers/vector.h"              // from @flatbuffers
+#include "mediapipe/tasks/cc/audio/audio_transcriber/audio_transcriber.h"
+#include "mediapipe/tasks/cc/audio/audio_transcriber/mediapipe_asr_processor.h"
+#include "mediapipe/tasks/cc/audio/text_to_speech/mediapipe_tts_session.h"
+#include "mediapipe/tasks/cc/audio/text_to_speech/phonon/common.h"
+#include "mediapipe/tasks/cc/audio/text_to_speech/pocket_tts/common.h"
+#include "mediapipe/tasks/cc/audio/text_to_speech/text_to_speech.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "odml/audio/transcription/omni/speech_processor_omni.h"  // from @odml
+#include "odml/audio/transcription/proto/omni_options.pb.h"       // from @odml
+#include "odml/audio/transcription/speech_processor.h"            // from @odml
+#include "odml/audio/transcription/transcription_result.h"        // from @odml
+#include "omni/base/io_types.h"                            // from @litert_lm
+#include "omni/base/model_utils.h"                         // from @litert_lm
+#include "omni/multi_staged_session.h"                     // from @litert_lm
+#include "omni/omni_engine.h"                              // from @litert_lm
+#include "omni/omni_session.h"                             // from @litert_lm
+#include "omni/text2speech/stream_text_source.h"           // from @litert_lm
+#include "runtime/proto/text2speech_metadata.pb.h"         // from @litert_lm
+#include "runtime/proto/text2speech_model_type.pb.h"       // from @litert_lm
+#include "runtime/proto/text2speech_session_config.pb.h"   // from @litert_lm
+#include "schema/core/litertlm_header_schema_generated.h"  // from @litert_lm
+#include "tensorflow/lite/schema/schema_generated.h"                // from @litert
 
 ABSL_FLAG(std::string, cache_dir,
           std::string(mediapipe::tasks::audio::benchmarks::kDefaultCacheDir),

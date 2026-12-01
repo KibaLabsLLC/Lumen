@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/cpp/tools/analyze_profile_proto.h"
 
 #include <sys/types.h>
 
@@ -19,6 +20,38 @@
 #include <string_view>
 #include <vector>
 
+#include "google/protobuf/testing/fileenums.h"
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/testing/path.h"
+#include "file/util/fileyielder.h"
+#include "google/protobuf/compiler/access_info_map.h"
+#include "google/protobuf/compiler/split_map.h"
+#include "google/protobuf/compiler/profile_bootstrap.pb.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/log/absl_log.h"
+#include "absl/log/log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "absl/types/optional.h"
+#include "third_party/gloop/thread/threadpool.h"
+#include "third_party/gloop/util/status/status_macros.h"
+#include "google/protobuf/compiler/cpp/cpp_access_info_parse_helper.h"
+#include "google/protobuf/compiler/cpp/helpers.h"
+#include "google/protobuf/compiler/cpp/options.h"
+#include "google/protobuf/descriptor.h"
+#include "third_party/re2/re2.h"
 
 namespace google {
 namespace protobuf {

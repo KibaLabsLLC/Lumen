@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/subgraph.h"
 
 #include <fstream>
 #include <iostream>
 #include <sstream>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/tool/template_expander.h"
 
 namespace mediapipe {
 

@@ -5,11 +5,22 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/rust/accessors/default_value.h"
 
 #include <cmath>
 #include <limits>
 #include <string>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "google/protobuf/compiler/rust/context.h"
+#include "google/protobuf/compiler/rust/naming.h"
+#include "google/protobuf/compiler/rust/rust_field_type.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/io/strtod.h"
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

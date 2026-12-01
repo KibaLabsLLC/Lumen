@@ -6,6 +6,9 @@
 // https://developers.google.com/open-source/licenses/bsd
 
 #include <gtest/gtest.h>
+#include "hpb_generator/tests/set_alias.hpb.h"
+#include "hpb/arena.h"
+#include "hpb/hpb.h"
 
 namespace {
 using hpb_unittest::protos::Child;

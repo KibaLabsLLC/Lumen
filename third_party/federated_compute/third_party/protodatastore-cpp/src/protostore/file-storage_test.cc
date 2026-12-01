@@ -12,9 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "protostore/file-storage.h"
 
 #include <cstdint>
 
+#include "absl/strings/str_cat.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "protostore/testing-matchers.h"
+#include "protostore/testfile-fixture.h"
 
 namespace protostore {
 namespace {

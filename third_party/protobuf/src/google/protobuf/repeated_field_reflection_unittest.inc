@@ -11,6 +11,11 @@
 // This test proto2 methods on a proto2 layout.
 
 #include <gtest/gtest.h>
+#include "absl/base/casts.h"
+#include "absl/strings/cord.h"
+#include "google/protobuf/dynamic_message.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/reflection.h"
 
 namespace google {
 namespace protobuf {

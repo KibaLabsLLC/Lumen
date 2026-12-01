@@ -14,9 +14,22 @@
 // limitations under the License.
 //
 
+#include "src/core/resolver/xds/xds_dependency_manager.h"
 
 #include <set>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_join.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/load_balancing/xds/xds_channel_args.h"
+#include "src/core/resolver/fake/fake_resolver.h"
+#include "src/core/util/match.h"
+#include "src/core/xds/grpc/xds_cluster_parser.h"
+#include "src/core/xds/grpc/xds_endpoint_parser.h"
+#include "src/core/xds/grpc/xds_listener_parser.h"
+#include "src/core/xds/grpc/xds_route_config_parser.h"
+#include "src/core/xds/grpc/xds_routing.h"
 
 namespace grpc_core {
 

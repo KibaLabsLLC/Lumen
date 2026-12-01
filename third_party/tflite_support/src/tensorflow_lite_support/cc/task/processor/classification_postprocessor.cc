@@ -13,9 +13,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/processor/classification_postprocessor.h"
 
 #include <memory>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "tensorflow/lite/c/c_api_types.h"
+#include "tensorflow_lite_support/cc/port/status_macros.h"
+#include "tensorflow_lite_support/cc/task/core/label_map_item.h"
+#include "tensorflow_lite_support/cc/task/core/task_utils.h"
 
 namespace tflite {
 namespace task {

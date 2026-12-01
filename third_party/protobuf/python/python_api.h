@@ -18,6 +18,7 @@
 
 // #define Py_LIMITED_API <val>  // Defined by build system when appropriate.
 
+#include "Python.h"
 
 // Ideally we could restrict ourselves to the limited API of 3.7, but this is
 // a very important function that was not officially added to the limited API

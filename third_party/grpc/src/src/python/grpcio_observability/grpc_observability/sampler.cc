@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdint>
 
+#include "absl/strings/escaping.h"
 
 namespace grpc_observability {
 

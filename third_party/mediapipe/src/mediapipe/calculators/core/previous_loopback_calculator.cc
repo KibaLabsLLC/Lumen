@@ -14,6 +14,11 @@
 
 #include <deque>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 namespace api2 {

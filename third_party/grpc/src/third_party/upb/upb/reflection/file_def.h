@@ -10,8 +10,10 @@
 #ifndef UPB_REFLECTION_FILE_DEF_H_
 #define UPB_REFLECTION_FILE_DEF_H_
 
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -56,5 +58,6 @@ bool upb_FileDef_Resolves(const upb_FileDef* f, const char* symbol);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_FILE_DEF_H_ */

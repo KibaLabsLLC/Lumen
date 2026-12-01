@@ -15,6 +15,13 @@ limitations under the License.
 
 #include <jni.h>
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/proto/class.pb.h"
+#include "tensorflow_lite_support/cc/task/text/bert_clu_annotator.h"
+#include "tensorflow_lite_support/cc/task/text/clu_annotator.h"
+#include "tensorflow_lite_support/cc/task/text/proto/bert_clu_annotator_options.pb.h"
+#include "tensorflow_lite_support/cc/task/text/proto/clu.pb.h"
+#include "tensorflow_lite_support/cc/utils/jni_utils.h"
 
 namespace {
 

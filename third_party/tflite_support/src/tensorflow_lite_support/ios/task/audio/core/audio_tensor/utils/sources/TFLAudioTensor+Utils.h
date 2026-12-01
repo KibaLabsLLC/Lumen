@@ -14,6 +14,7 @@
  ==============================================================================*/
 #import "tensorflow_lite_support/ios/task/audio/core/audio_tensor/sources/TFLAudioTensor.h"
 
+#include "tensorflow_lite_support/c/task/audio/core/audio_buffer.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

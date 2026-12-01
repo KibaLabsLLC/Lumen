@@ -10,10 +10,17 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/api/conversion/mix_presentation_conversion.h"
 
 #include <optional>
 #include <variant>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
+#include "iamf/obu/mix_presentation.h"
 
 namespace iamf_tools {
 namespace {

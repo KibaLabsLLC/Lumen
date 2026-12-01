@@ -13,12 +13,32 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/core/model_resources.h"
 
 #include <cstddef>
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "absl/strings/match.h"         // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/tasks/cc/common.h"
+#include "mediapipe/tasks/cc/core/external_file_handler.h"
+#include "mediapipe/tasks/cc/core/proto/external_file.pb.h"
+#include "mediapipe/tasks/cc/metadata/metadata_extractor.h"
+#include "mediapipe/util/resource_util.h"
+#include "mediapipe/util/resource_util_custom.h"
+#include "mediapipe/util/tflite/error_reporter.h"
+#include "tensorflow/lite/core/api/error_reporter.h"  // from @litert
+#include "tensorflow/lite/core/api/op_resolver.h"     // from @litert
+#include "tensorflow/lite/model_builder.h"            // from @litert
+#include "tensorflow/lite/tools/verifier.h"           // from @litert
 
 namespace mediapipe {
 namespace tasks {

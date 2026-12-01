@@ -8,8 +8,11 @@
 #ifndef UPB_REFLECTION_SERVICE_DEF_INTERNAL_H_
 #define UPB_REFLECTION_SERVICE_DEF_INTERNAL_H_
 
+#include "upb/reflection/def.h"
+#include "upb/reflection/descriptor_bootstrap.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,5 +33,6 @@ void _upb_ServiceDef_InsertMethod(upb_DefBuilder* ctx, upb_ServiceDef* s,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_SERVICE_DEF_INTERNAL_H_ */

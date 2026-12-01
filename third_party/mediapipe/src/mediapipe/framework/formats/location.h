@@ -25,6 +25,10 @@
 
 #include <memory>
 
+#include "mediapipe/framework/formats/location_data.pb.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/port/point2.h"
+#include "mediapipe/framework/port/rectangle.h"
 
 namespace mediapipe {
 class BoundingBox;

@@ -1,9 +1,16 @@
+#include "mediapipe/gpu/gpu_buffer.h"
 
 #include <memory>
 #include <utility>
 
+#include "absl/functional/bind_front.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/strings/str_cat.h"        // from @com_google_absl
+#include "absl/strings/str_join.h"       // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 #if MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
+#include "mediapipe/objc/util.h"
 #endif  // MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
 
 namespace mediapipe {

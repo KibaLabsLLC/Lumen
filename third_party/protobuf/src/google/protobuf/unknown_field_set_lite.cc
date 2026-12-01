@@ -8,8 +8,13 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/unknown_field_set.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -120,3 +125,4 @@ const char* UnknownFieldParse(uint64_t tag, UnknownFieldSet* unknown,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

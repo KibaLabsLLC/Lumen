@@ -12,9 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/util/align_hand_to_pose_in_world_calculator.h"
 
 #include <utility>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/util/align_hand_to_pose_in_world_calculator.pb.h"
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe::api2 {
 

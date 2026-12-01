@@ -14,7 +14,11 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/loudness/streaming_loudness_1771.h"
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/perceptual_filter_design.h"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

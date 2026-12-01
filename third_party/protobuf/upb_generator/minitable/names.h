@@ -10,8 +10,10 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {

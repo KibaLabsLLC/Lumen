@@ -13,7 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/metadata/cc/metadata_version.h"
 
+#include "pybind11/pybind11.h"
+#include "tensorflow/lite/c/common.h"
 
 namespace tflite {
 namespace metadata {

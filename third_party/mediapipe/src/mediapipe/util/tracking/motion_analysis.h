@@ -58,6 +58,17 @@
 #include <string>
 #include <vector>
 
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/util/tracking/camera_motion.pb.h"
+#include "mediapipe/util/tracking/motion_analysis.pb.h"
+#include "mediapipe/util/tracking/motion_estimation.h"
+#include "mediapipe/util/tracking/motion_estimation.pb.h"
+#include "mediapipe/util/tracking/motion_saliency.h"
+#include "mediapipe/util/tracking/push_pull_filtering.h"
+#include "mediapipe/util/tracking/region_flow.h"
+#include "mediapipe/util/tracking/region_flow.pb.h"
+#include "mediapipe/util/tracking/region_flow_computation.h"
+#include "mediapipe/util/tracking/streaming_buffer.h"
 
 namespace mediapipe {
 

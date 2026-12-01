@@ -22,6 +22,7 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/tsi/alts/crypt/gsec.h"
 
 constexpr size_t kZeroCopyFrameMessageType = 0x06;
 constexpr size_t kZeroCopyFrameLengthFieldSize = 4;

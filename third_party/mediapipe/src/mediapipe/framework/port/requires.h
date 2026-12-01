@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_FRAMEWORK_PORT_REQUIRES_H_
 #define MEDIAPIPE_FRAMEWORK_PORT_REQUIRES_H_
 
+#include "mediapipe/framework/deps/requires.h"
 
 #endif  // MEDIAPIPE_FRAMEWORK_PORT_REQUIRES_H_

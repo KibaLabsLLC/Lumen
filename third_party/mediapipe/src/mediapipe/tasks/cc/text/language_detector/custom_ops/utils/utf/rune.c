@@ -29,6 +29,7 @@ limitations under the License.
  */
 #include <stdarg.h>
 #include <string.h>
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/utf/utf.h"
 
 enum
 {

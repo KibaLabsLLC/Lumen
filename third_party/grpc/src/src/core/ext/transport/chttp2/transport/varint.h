@@ -23,6 +23,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "absl/log/absl_check.h"
 
 // Helpers for hpack varint encoding
 

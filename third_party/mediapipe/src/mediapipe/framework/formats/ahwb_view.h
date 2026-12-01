@@ -1,12 +1,18 @@
 #ifndef MEDIAPIPE_FRAMEWORK_FORMATS_AHWB_VIEW_H_
 #define MEDIAPIPE_FRAMEWORK_FORMATS_AHWB_VIEW_H_
 
+#include "mediapipe/framework/port.h"
 
 #ifdef MEDIAPIPE_GPU_BUFFER_USE_AHWB
 
 #include <memory>
 #include <utility>
 
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/status/status.h"             // from @com_google_absl
+#include "mediapipe/framework/formats/hardware_buffer.h"
+#include "mediapipe/framework/formats/shared_fd.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 namespace mediapipe {
 

@@ -14,6 +14,8 @@
 #include <string>
 #include <vector>
 
+#include "google/protobuf/compiler/java/options.h"
+#include "google/protobuf/compiler/kotlin/message.h"
 
 namespace google {
 namespace protobuf {

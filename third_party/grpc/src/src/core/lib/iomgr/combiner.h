@@ -23,6 +23,8 @@
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
 
 namespace grpc_core {
 // TODO(yashkt) : Remove this class and replace it with a class that does not

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/load_reporter/load_reporter.h"
 
 #include <grpc/support/port_platform.h>
 #include <inttypes.h>
@@ -27,6 +28,11 @@
 #include <set>
 #include <tuple>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "opencensus/tags/tag_key.h"
+#include "src/cpp/server/load_reporter/constants.h"
+#include "src/cpp/server/load_reporter/get_cpu_stats.h"
 
 // IWYU pragma: no_include "google/protobuf/duration.pb.h"
 

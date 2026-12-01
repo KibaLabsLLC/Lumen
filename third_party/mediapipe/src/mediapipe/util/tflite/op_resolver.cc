@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tflite/op_resolver.h"
 
 #include <cstddef>
 
+#include "tensorflow/lite/builtin_ops.h"        // from @litert
+#include "tensorflow/lite/c/builtin_op_data.h"  // from @litert
+#include "tensorflow/lite/c/c_api.h"            // from @litert
+#include "tensorflow/lite/c/c_api_opaque.h"     // from @litert
 
 namespace mediapipe {
 namespace {

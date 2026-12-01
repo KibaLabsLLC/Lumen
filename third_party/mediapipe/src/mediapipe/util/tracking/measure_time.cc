@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/measure_time.h"
 
 #ifdef SET_FLAG_MEASURE_TIME
 // If set to true, outputs time measurements to ABSL_LOG(INFO).

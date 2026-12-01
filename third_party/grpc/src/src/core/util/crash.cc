@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/util/crash.h"
 
 #include <grpc/support/port_platform.h>
 #include <stdio.h>
@@ -19,6 +20,8 @@
 
 #include <string>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
 
 namespace grpc_core {
 

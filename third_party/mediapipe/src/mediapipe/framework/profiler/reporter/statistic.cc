@@ -1,6 +1,9 @@
+#include "mediapipe/framework/profiler/reporter/statistic.h"
 
 #include <cmath>
 
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_profile.pb.h"
 
 namespace mediapipe {
 namespace reporter {

@@ -16,6 +16,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains.h"
 
 namespace iamf_tools {
 

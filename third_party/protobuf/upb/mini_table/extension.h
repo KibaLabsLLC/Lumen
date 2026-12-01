@@ -10,8 +10,14 @@
 
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/extension.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTableExtension upb_MiniTableExtension;
 
@@ -47,5 +53,6 @@ UPB_API_INLINE const upb_MiniTableField* upb_MiniTableExtension_ToField(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_EXTENSION_H_ */

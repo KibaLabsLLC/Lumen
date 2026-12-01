@@ -16,7 +16,9 @@
 #define MEDIAPIPE_FRAMEWORK_PLATFORM_SPECIFIC_PROFILING_H_
 
 #ifdef MEDIAPIPE_PROFILER_AVAILABLE
+#include "mediapipe/framework/profiler/graph_profiler.h"
 #else
+#include "mediapipe/framework/profiler/graph_profiler_stub.h"
 #endif
 
 // Enabling this flag, will require specific platform implementation for the

@@ -21,6 +21,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "absl/log/absl_check.h"
+#include "src/core/util/crash.h"
 
 void* gpr_malloc(size_t size) {
   void* p;

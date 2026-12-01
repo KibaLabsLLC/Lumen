@@ -10,6 +10,19 @@
 
 #include <cstdint>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "hpb/backend/upb/interop.h"
+#include "hpb/internal/message_lock.h"
+#include "hpb/internal/template_help.h"
+#include "hpb/status.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/extension_registry.h"
 
 namespace hpb {
 class ExtensionRegistry;

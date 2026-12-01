@@ -5,6 +5,9 @@
 #ifndef THIRD_PARTY_IAMF_TOOLS_STRIP_ERRORS_H_
 #define THIRD_PARTY_IAMF_TOOLS_STRIP_ERRORS_H_
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
 
 namespace absl {
 

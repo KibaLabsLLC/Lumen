@@ -14,9 +14,19 @@
 #include <set>
 #include <sstream>
 
+#include "google/protobuf/timestamp.upb.h"
+#include "google/protobuf/timestamp.upbdefs.h"
 #include <gtest/gtest.h>
+#include "upb/base/upcast.h"
+#include "upb/json/decode.h"
+#include "upb/json/encode.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def.hpp"
+#include "upb/test/test_cpp.upb.h"
+#include "upb/test/test_cpp.upbdefs.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 TEST(Cpp, Iteration) {
   upb::DefPool defpool;

@@ -24,6 +24,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
 
 namespace mediapipe {
 

@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "google/api/annotations.upbdefs.h"
+#include "google/api/annotations.upb_minitable.h"
 
 extern _upb_DefPool_Init google_api_http_proto_upbdefinit;
 extern _upb_DefPool_Init google_protobuf_descriptor_proto_upbdefinit;

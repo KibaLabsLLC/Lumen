@@ -7,14 +7,20 @@
 
 // We encode backwards, to avoid pre-computing lengths (one-pass encode).
 
+#include "upb/wire/encode.h"
 
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/internal/encoder.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 upb_EncodeStatus upb_Encode(const upb_Message* msg, const upb_MiniTable* l,
                             int options, upb_Arena* arena, char** buf,

@@ -23,6 +23,9 @@
 #include <grpc/grpc_security.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/security/security_connector/security_connector.h"
+#include "src/core/util/ref_counted_ptr.h"
 
 ///
 /// This method creates a local channel security connector.

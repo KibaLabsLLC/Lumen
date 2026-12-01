@@ -5,11 +5,19 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb_generator/gen_utils.h"
 
 #include <algorithm>
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/descriptor.h"
 
 namespace {
 std::string EscapeTrigraphs(absl::string_view to_escape) {

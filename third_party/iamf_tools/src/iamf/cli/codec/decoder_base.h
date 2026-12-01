@@ -16,6 +16,10 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

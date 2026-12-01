@@ -23,6 +23,14 @@
 
 #include <memory>
 
+#include "absl/container/flat_hash_map.h"
+#include "src/core/lib/event_engine/posix.h"
+#include "src/core/lib/iomgr/ev_posix.h"
+#include "src/core/lib/iomgr/resolve_address.h"
+#include "src/core/lib/iomgr/socket_utils_posix.h"
+#include "src/core/lib/iomgr/tcp_server.h"
+#include "src/core/lib/iomgr/timer.h"
+#include "src/core/lib/resource_quota/memory_quota.h"
 
 // one listening port
 typedef struct grpc_tcp_listener {

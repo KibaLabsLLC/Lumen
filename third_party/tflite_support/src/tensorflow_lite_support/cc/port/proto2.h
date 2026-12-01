@@ -15,6 +15,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_PORT_PROTO_NS_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_PORT_PROTO_NS_H_
 
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/text_format.h"
 
 namespace tflite {
 namespace support {

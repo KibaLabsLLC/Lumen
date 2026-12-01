@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/semantic_retriever.h"
 
 #include <cstddef>
 #include <memory>
@@ -22,6 +23,23 @@ limitations under the License.
 #include <variant>
 #include <vector>
 
+#include "absl/cleanup/cleanup.h"          // from @com_google_absl
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/container/flat_hash_set.h"  // from @com_google_absl
+#include "absl/memory/memory.h"            // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/status_macros.h"     // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "absl/strings/str_cat.h"          // from @com_google_absl
+#include "absl/strings/string_view.h"      // from @com_google_absl
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/tasks/cc/core/embedding_provider.h"
+#include "mediapipe/tasks/cc/core/logging/factory/logging_factory.h"
+#include "mediapipe/tasks/cc/core/running_mode.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/audio_decoder.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/image_decoder.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/memory_store.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/text_chunker.h"
 
 namespace mediapipe::tasks::retrieval {
 namespace {

@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/generated_enum_util.h"
 
 #include <algorithm>
 #include <array>
@@ -18,9 +19,17 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/container/btree_set.h"
+#include "absl/flags/marshalling.h"
+#include "absl/strings/str_format.h"
+#include "absl/types/span.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/unittest.pb.h"
+#include "google/protobuf/unittest_lite.pb.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 using testing::_;
 using testing::ElementsAre;
@@ -445,3 +454,4 @@ TEST(ValidateEnumTest, GenerateEnumDataWithOverflowOnBoth) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

@@ -17,6 +17,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_FORMATS_VIDEO_STREAM_HEADER_H_
 #define MEDIAPIPE_FRAMEWORK_FORMATS_VIDEO_STREAM_HEADER_H_
 
+#include "mediapipe/framework/formats/image_format.pb.h"
 
 namespace mediapipe {
 

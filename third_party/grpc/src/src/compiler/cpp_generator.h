@@ -27,6 +27,8 @@
 #include <string>
 #include <vector>
 
+#include "src/compiler/config.h"
+#include "src/compiler/schema_interface.h"
 
 #ifdef GRPC_CUSTOM_STRING
 #warning GRPC_CUSTOM_STRING is no longer supported. Please use std::string.

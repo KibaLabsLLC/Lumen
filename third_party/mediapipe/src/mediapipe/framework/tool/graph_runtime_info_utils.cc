@@ -1,9 +1,16 @@
+#include "mediapipe/framework/tool/graph_runtime_info_utils.h"
 
 #include <algorithm>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "absl/status/statusor.h"     // from @com_google_absl
+#include "absl/strings/str_cat.h"     // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "absl/strings/str_join.h"    // from @com_google_absl
+#include "absl/time/time.h"           // from @com_google_absl
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe::tool {
 

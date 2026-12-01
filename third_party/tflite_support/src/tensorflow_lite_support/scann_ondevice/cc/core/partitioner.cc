@@ -12,8 +12,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tensorflow_lite_support/scann_ondevice/cc/core/partitioner.h"
 
 #include <glog/logging.h>
+#include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 
 using Eigen::MatrixXf;
 using Eigen::VectorXf;

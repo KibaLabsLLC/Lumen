@@ -16,6 +16,9 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_CLU_CLU_ANNOTATOR_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_CLU_CLU_ANNOTATOR_H_
 
+#include "tensorflow_lite_support/cc/task/core/base_task_api.h"
+#include "tensorflow_lite_support/cc/task/core/tflite_engine.h"
+#include "tensorflow_lite_support/cc/task/text/proto/clu_proto_inc.h"
 
 namespace tflite {
 namespace task {

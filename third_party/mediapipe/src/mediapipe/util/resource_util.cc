@@ -12,9 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/resource_util.h"
 
 #include <iostream>
 
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "mediapipe/framework/deps/file_path.h"
+#include "mediapipe/framework/port/file_helpers.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/util/resource_util_custom.h"
+#include "mediapipe/util/resource_util_internal.h"
 
 namespace mediapipe {
 

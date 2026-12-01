@@ -9,6 +9,7 @@
 //  Based on original Protocol Buffers design by
 //  Sanjay Ghemawat, Jeff Dean, and others.
 
+#include "google/protobuf/compiler/cpp/file.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -18,8 +19,36 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/btree_map.h"
+#include "absl/container/btree_set.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/compiler/cpp/enum.h"
+#include "google/protobuf/compiler/cpp/extension.h"
+#include "google/protobuf/compiler/cpp/helpers.h"
+#include "google/protobuf/compiler/cpp/message.h"
+#include "google/protobuf/compiler/cpp/names.h"
+#include "google/protobuf/compiler/cpp/options.h"
+#include "google/protobuf/compiler/cpp/service.h"
+#include "google/protobuf/compiler/retention.h"
+#include "google/protobuf/compiler/versions.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/descriptor_visitor.h"
+#include "google/protobuf/dynamic_message.h"
+#include "google/protobuf/io/printer.h"
 
 // Must be last.
+#include "google/protobuf/port.h"
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -292,6 +321,7 @@ void FileGenerator::GenerateProtoHeader(io::Printer* p,
                for (int i = 0; i < file_->public_dependency_count(); ++i) {
                  const FileDescriptor* dep = file_->public_dependency(i);
                  p->Emit({{"name", StripProto(dep->name())}}, R"(
+                    #include "$name$.proto.h"
                  )");
                }
              }},
@@ -323,6 +353,7 @@ void FileGenerator::GeneratePBHeader(io::Printer* p,
                                         &target_basename);
                  }
                  p->Emit({{"name", target_basename}}, R"(
+              #include "$name$.proto.h"  // IWYU pragma: export
               )");
                } else {
                  GenerateLibraryIncludes(p);
@@ -389,10 +420,12 @@ void FileGenerator::DoIncludeFile(absl::string_view google3_name,
 
     if (options_.runtime_include_base.empty()) {
       p->Emit({{"path", path}}, R"(
+        #include "google/protobuf/$path$"$  export_suffix$
       )");
     } else {
       p->Emit({{"base", options_.runtime_include_base}, {"path", path}},
               R"(
+        #include "$base$google/protobuf/$path$"$  export_suffix$
       )");
     }
   } else {
@@ -407,6 +440,7 @@ void FileGenerator::DoIncludeFile(absl::string_view google3_name,
     }
 
     p->Emit({{"path", path}}, R"(
+      #include "$path$"$  export_suffix$
     )");
   }
 }
@@ -482,12 +516,14 @@ void FileGenerator::GenerateSourceIncludes(io::Printer* p) {
         GetBootstrapBasename(options_, basename, &basename);
       }
       p->Emit({{"name", basename}}, R"(
+        #include "$name$.proto.h"
       )");
     }
   }
 
   if (HasCordFields(file_, options_)) {
     p->Emit(R"(
+      #include "absl/strings/internal/string_constant.h"
     )");
   }
 
@@ -1583,6 +1619,7 @@ void FileGenerator::GenerateLibraryIncludes(io::Printer* p) {
   }
   if (HasCordFields(file_, options_)) {
     p->Emit(R"(
+      #include "absl/strings/cord.h"
       )");
   }
   if (HasMapFields(file_)) {
@@ -1787,3 +1824,4 @@ std::vector<const Descriptor*> FileGenerator::MessagesInTopologicalOrder()
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

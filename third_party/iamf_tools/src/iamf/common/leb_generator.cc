@@ -10,12 +10,18 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/common/leb_generator.h"
 
 #include <cstdint>
 #include <memory>
 #include <variant>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

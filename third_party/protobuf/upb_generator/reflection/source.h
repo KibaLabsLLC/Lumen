@@ -8,6 +8,9 @@
 #ifndef GOOGLE_UPB_UPB_GENERATOR_REFLECTION_SOURCE_H__
 #define GOOGLE_UPB_UPB_GENERATOR_REFLECTION_SOURCE_H__
 
+#include "google/protobuf/compiler/code_generator.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/reflection/context.h"
 
 namespace upb {
 namespace generator {

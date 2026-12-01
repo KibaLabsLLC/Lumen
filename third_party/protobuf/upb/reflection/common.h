@@ -12,6 +12,7 @@
 #ifndef UPB_REFLECTION_COMMON_H_
 #define UPB_REFLECTION_COMMON_H_
 
+#include "upb/reflection/descriptor_bootstrap.h"  // IWYU pragma: export
 
 // Forward declarations for circular references.
 typedef struct upb_DefPool upb_DefPool;

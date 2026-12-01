@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_UTIL_FRAME_BUFFER_FLOAT_BUFFER_H_
 #define MEDIAPIPE_UTIL_FRAME_BUFFER_FLOAT_BUFFER_H_
 
+#include "HalideBuffer.h"
+#include "HalideRuntime.h"
 
 namespace mediapipe {
 namespace frame_buffer {

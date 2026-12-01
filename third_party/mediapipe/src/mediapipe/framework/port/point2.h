@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_POINT2_H_
 #define MEDIAPIPE_PORT_POINT2_H_
 
+#include "mediapipe/framework/deps/point2.h"
 
 #endif  // MEDIAPIPE_PORT_POINT2_H_

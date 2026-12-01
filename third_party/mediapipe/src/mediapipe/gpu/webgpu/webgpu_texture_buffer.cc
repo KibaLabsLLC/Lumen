@@ -1,3 +1,4 @@
+#include "mediapipe/gpu/webgpu/webgpu_texture_buffer.h"
 
 #include <cstdint>
 #include <cstring>
@@ -5,6 +6,17 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/log/absl_log.h"        // from @com_google_absl
+#include "absl/status/statusor.h"     // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "mediapipe/framework/legacy_calculator_support.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_view.h"
 
 namespace mediapipe {
 

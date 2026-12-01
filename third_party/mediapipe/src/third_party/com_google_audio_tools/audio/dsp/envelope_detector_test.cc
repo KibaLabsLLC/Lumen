@@ -14,11 +14,17 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/envelope_detector.h"
 
 #include <cmath>
 #include <random>
 
+#include "audio/dsp/testing_util.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

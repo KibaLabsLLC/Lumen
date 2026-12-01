@@ -21,7 +21,13 @@
 // correctly and produces the interfaces we expect, which is why this test
 // is written this way.
 
+#include "google/protobuf/compiler/cpp/unittest.h"
 
+#include "google/protobuf/test_util.h"
+#include "google/protobuf/unittest.pb.h"
+#include "google/protobuf/unittest_embed_optimize_for.pb.h"
+#include "google/protobuf/unittest_import.pb.h"
+#include "google/protobuf/unittest_optimize_for.pb.h"
 
 
 #define MESSAGE_TEST_NAME MessageTest
@@ -37,6 +43,7 @@
 #define UNITTEST_IMPORT ::proto2_unittest_import
 
 // Must include after the above macros.
+#include "google/protobuf/compiler/cpp/unittest.inc"
 
 namespace google {
 namespace protobuf {

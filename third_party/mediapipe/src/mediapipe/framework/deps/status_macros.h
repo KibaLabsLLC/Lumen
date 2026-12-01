@@ -17,6 +17,11 @@
 
 #include <utility>
 
+#include "absl/base/optimization.h"
+#include "absl/status/status.h"
+#include "absl/status/status_macros.h"
+#include "mediapipe/framework/deps/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
 
 // Evaluates an expression that produces a `absl::Status`. If the status
 // is not ok, returns it from the current function.

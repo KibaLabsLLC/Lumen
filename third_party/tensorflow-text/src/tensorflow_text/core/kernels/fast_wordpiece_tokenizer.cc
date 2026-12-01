@@ -12,9 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "tensorflow_text/core/kernels/fast_wordpiece_tokenizer.h"
 
 #include <memory>
 
+#include "absl/base/attributes.h"
+#include "absl/base/optimization.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
+#include "icu4c/source/common/unicode/uchar.h"
+#include "icu4c/source/common/unicode/utf8.h"
+#include "tensorflow/lite/kernels/shim/status_macros.h"
+#include "tensorflow_text/core/kernels/fast_wordpiece_tokenizer_utils.h"
 
 namespace tensorflow {
 namespace text {

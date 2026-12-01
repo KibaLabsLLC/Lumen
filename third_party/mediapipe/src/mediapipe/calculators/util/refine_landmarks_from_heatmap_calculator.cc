@@ -12,7 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/util/refine_landmarks_from_heatmap_calculator.h"
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/calculators/util/refine_landmarks_from_heatmap_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
 
 namespace mediapipe {
 

@@ -1,8 +1,17 @@
+#include "google/protobuf/compiler/rust/crate_mapping.h"
 
 #include <string>
 
+#include "google/protobuf/testing/file.h"
+#include "google/protobuf/testing/googletest.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/rust/context.h"
 
 using google::protobuf::compiler::rust::Options;
 using testing::Eq;

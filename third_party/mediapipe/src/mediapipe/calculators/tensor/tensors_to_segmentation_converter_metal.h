@@ -17,6 +17,10 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_calculator.pb.h"
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_converter.h"
+#include "mediapipe/framework/calculator_context.h"
 
 namespace mediapipe {
 // Creates Metal tensors-to-segmentation converter.

@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef MEDIAPIPE_TASKS_C_COMPONENTS_CONTAINERS_LANDMARK_CONVERTER_H_
 #define MEDIAPIPE_TASKS_C_COMPONENTS_CONTAINERS_LANDMARK_CONVERTER_H_
 
+#include "mediapipe/tasks/c/components/containers/landmark.h"
+#include "mediapipe/tasks/cc/components/containers/landmark.h"
 
 namespace mediapipe::tasks::c::components::containers {
 

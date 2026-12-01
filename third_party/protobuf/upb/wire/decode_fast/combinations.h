@@ -10,8 +10,11 @@
 
 #include <stdint.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Each fast function is specialized for a cardinality, type, and tag size.
 // These macros enumerate all possibilities for each of these three dimensions.
@@ -225,5 +228,6 @@ UPB_INLINE upb_DecodeFast_Type upb_DecodeFast_GetType(uint32_t function_idx) {
 // or an unknown.
 #define kUpb_DecodeFast_ExtensionOrUnknown (UINT32_MAX - 2)
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_INTERNAL_DECODE_FAST_COMBINATIONS_H_

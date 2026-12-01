@@ -11,10 +11,16 @@
 #include <string>
 #include <utility>
 
+#include "google/protobuf/any.pb.h"
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "google/protobuf/any_test.pb.h"
+#include "google/protobuf/unittest.pb.h"
+#include "google/protobuf/unittest_import.pb.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -181,3 +187,4 @@ TEST(AnyTest, PackSelfDeath) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

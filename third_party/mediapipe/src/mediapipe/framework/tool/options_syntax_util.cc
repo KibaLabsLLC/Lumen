@@ -1,9 +1,20 @@
+#include "mediapipe/framework/tool/options_syntax_util.h"
 
 #include <memory>
 #include <string>
 #include <tuple>
 #include <vector>
 
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/strings/match.h"        // from @com_google_absl
+#include "absl/strings/str_cat.h"      // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port/advanced_proto_inc.h"
+#include "mediapipe/framework/port/any_proto.h"
+#include "mediapipe/framework/tool/name_util.h"
+#include "mediapipe/framework/tool/options_registry.h"
 
 namespace mediapipe {
 namespace tool {

@@ -14,12 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/types.h"
 
 #include <complex>
 #include <deque>
 #include <type_traits>
 #include <vector>
 
+#include "absl/memory/memory.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace audio_dsp {
 namespace {

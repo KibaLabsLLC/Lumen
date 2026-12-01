@@ -1,6 +1,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_PROFILER_REPORTER_STATISTIC_H_
 #define MEDIAPIPE_FRAMEWORK_PROFILER_REPORTER_STATISTIC_H_
 
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_profile.pb.h"
 
 namespace mediapipe {
 namespace reporter {

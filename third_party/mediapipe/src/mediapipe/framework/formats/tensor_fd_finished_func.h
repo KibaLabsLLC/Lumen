@@ -4,6 +4,7 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/formats/shared_fd.h"
 
 namespace mediapipe {
 // Funcs below to be used by Tensor::SetWritingFinishedFD and

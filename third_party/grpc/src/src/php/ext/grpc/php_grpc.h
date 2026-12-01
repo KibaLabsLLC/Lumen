@@ -21,6 +21,7 @@
 #define PHP_GRPC_H
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdbool.h>
@@ -54,6 +55,7 @@ extern zend_module_entry grpc_module_entry;
 #endif
 
 #ifdef ZTS
+#include "TSRM.h"
 #endif
 
 /* These are all function declarations */

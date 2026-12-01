@@ -16,6 +16,20 @@
 #include <sstream>
 #include <string>
 
+#include "absl/flags/flag.h"
+#include "absl/flags/parse.h"
+#include "absl/flags/usage.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/adm_to_user_metadata/app/adm_to_user_metadata_main_lib.h"
+#include "iamf/cli/encoder_main_lib.h"
+#include "iamf/cli/proto/test_vector_metadata.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "src/google/protobuf/text_format.h"
 
 // Flags to parse input user metadata.
 ABSL_FLAG(

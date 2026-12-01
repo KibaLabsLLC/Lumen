@@ -18,6 +18,7 @@
 
 #include <memory>
 
+#include "src/core/lib/iomgr/endpoint.h"
 
 namespace grpc_event_engine {
 namespace experimental {

@@ -14,8 +14,22 @@
 #include <memory>
 #include <string>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/status.hpp"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/value.h"
+#include "upb/mini_descriptor/decode.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/internal/def_pool.h"
+#include "upb/reflection/internal/enum_def.h"
+#include "upb/reflection/message.h"
 
 // Must be last
+#include "upb/port/def.inc"
 
 namespace upb {
 
@@ -625,5 +639,6 @@ inline EnumDefPtr FieldDefPtr::enum_subdef() const {
 
 }  // namespace upb
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_REFLECTION_DEF_HPP_

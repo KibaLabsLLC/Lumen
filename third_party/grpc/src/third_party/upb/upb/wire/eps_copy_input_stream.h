@@ -10,8 +10,10 @@
 
 #include <string.h>
 
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -398,5 +400,6 @@ UPB_FORCEINLINE bool upb_EpsCopyInputStream_TryParseDelimitedFast(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_EPS_COPY_INPUT_STREAM_H_

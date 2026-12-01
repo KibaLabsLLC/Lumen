@@ -21,6 +21,9 @@
 
 #include <memory>
 
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/load_balancing/subchannel_interface.h"
+#include "src/core/util/work_serializer.h"
 
 namespace grpc_core {
 

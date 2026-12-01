@@ -8,6 +8,7 @@
 #ifndef GOOGLE_PROTOBUF_HPB_BACKEND_CPP_INTEROP_H__
 #define GOOGLE_PROTOBUF_HPB_BACKEND_CPP_INTEROP_H__
 
+#include "hpb/internal/internal.h"
 
 // The sole public header in hpb/backend/cpp
 

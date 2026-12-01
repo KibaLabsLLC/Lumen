@@ -48,6 +48,7 @@
 #ifndef AUDIO_DSP_PORTABLE_ELLIPTIC_FUN_H_
 #define AUDIO_DSP_PORTABLE_ELLIPTIC_FUN_H_
 
+#include "audio/dsp/portable/complex.h"
 
 #ifdef __cplusplus
 extern "C" {

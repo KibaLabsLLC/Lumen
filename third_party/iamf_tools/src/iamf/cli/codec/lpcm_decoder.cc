@@ -10,12 +10,24 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/codec/lpcm_decoder.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <vector>
 
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/codec/decoder_base.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/obu/decoder_config/lpcm_decoder_config.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

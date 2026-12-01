@@ -15,6 +15,7 @@ limitations under the License.
 #ifndef MEDIAPIPE_TASKS_C_CORE_MP_LOGGING_H_
 #define MEDIAPIPE_TASKS_C_CORE_MP_LOGGING_H_
 
+#include "mediapipe/tasks/c/core/common.h"
 
 #ifdef __cplusplus
 extern "C" {

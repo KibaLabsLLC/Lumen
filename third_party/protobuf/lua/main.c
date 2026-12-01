@@ -10,6 +10,7 @@
 #include <lualib.h>
 #include <signal.h>
 
+#include "lua/upb.h"
 
 lua_State* L;
 

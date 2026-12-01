@@ -22,6 +22,9 @@
 
 #include <vector>
 
+#include "audio/dsp/resampler_q.h"
+#include "audio/linear_filters/biquad_filter.h"
+#include "third_party/eigen3/Eigen/Core"
 
 
 

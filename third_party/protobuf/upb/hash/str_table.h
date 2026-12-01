@@ -12,8 +12,12 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/string_view.h"
+#include "upb/hash/common.h"
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   upb_table t;
@@ -141,5 +145,6 @@ bool upb_strtable_iter_isequal(const upb_strtable_iter* i1,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_HASH_STR_TABLE_H_ */

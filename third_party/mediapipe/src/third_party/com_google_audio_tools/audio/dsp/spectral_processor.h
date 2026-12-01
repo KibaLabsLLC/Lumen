@@ -21,6 +21,12 @@
 #include <memory>
 #include <vector>
 
+#include "audio/dsp/circular_buffer.h"
+#include "audio/dsp/kiss_fft.h"
+#include "audio/dsp/window_functions.h"
+#include "absl/base/attributes.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 // This module performs a streaming short-time-Fourier-transform (STFT) on the

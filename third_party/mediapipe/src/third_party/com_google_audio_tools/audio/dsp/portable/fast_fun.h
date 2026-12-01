@@ -69,6 +69,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "audio/dsp/portable/math_constants.h"
 
 #ifdef __cplusplus
 extern "C" {

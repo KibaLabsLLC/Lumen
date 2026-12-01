@@ -12,9 +12,14 @@
 
 #include <type_traits>
 
+#include "absl/strings/string_view.h"
+#include "hpb/multibackend.h"
+#include "hpb/ptr.h"
 
 #if HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
+#include "hpb/backend/upb/repeated_field.h"
 #elif HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_CPP
+#include "hpb/backend/cpp/repeated_field.h"
 #else
 #error "Unsupported backend"
 #endif

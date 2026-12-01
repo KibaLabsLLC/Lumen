@@ -9,6 +9,7 @@
 
 #include <cstddef>
 
+#include "absl/strings/string_view.h"
 
 namespace utf8_range {
 

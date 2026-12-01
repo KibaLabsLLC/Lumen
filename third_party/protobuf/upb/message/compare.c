@@ -5,12 +5,27 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/compare.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/message/accessors.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/accessors.h"
+#include "upb/message/internal/compare_unknown.h"
+#include "upb/message/internal/extension.h"
+#include "upb/message/internal/iterator.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 
 #ifdef __cplusplus

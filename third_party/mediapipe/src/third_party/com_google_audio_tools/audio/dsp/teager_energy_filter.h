@@ -78,6 +78,8 @@
 #include <cmath>
 #include <vector>
 
+#include "glog/logging.h"
+#include "absl/types/span.h"
 
 namespace audio_dsp {
 

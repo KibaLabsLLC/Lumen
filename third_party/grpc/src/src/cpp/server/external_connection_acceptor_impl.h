@@ -26,6 +26,8 @@
 #include <memory>
 #include <string>
 
+#include "src/core/lib/iomgr/tcp_server.h"
+#include "src/core/util/sync.h"
 
 namespace grpc {
 namespace internal {

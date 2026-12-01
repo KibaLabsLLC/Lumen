@@ -17,6 +17,10 @@
 
 #include <memory>
 
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe {
 namespace api2 {

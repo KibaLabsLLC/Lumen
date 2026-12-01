@@ -20,6 +20,7 @@
 
 #include <cstddef>
 
+#include "absl/strings/string_view.h"
 #include "utf8_range.h"
 
 namespace utf8_range {

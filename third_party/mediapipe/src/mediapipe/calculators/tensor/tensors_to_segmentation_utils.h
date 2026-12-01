@@ -18,6 +18,7 @@
 #include <tuple>
 #include <vector>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
 
 namespace mediapipe {
 namespace tensors_to_segmentation_utils {

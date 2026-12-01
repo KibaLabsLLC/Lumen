@@ -13,9 +13,11 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/write_wav_file_generic.h"
 
 #include <string.h>
 
+#include "audio/dsp/portable/serialize.h"
 
 #define kWavFmtExtensionCode 0xFFFE
 #define kWavPcmCode 1

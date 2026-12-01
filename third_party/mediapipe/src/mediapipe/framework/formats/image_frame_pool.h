@@ -21,6 +21,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image_frame.h"
 
 namespace mediapipe {
 

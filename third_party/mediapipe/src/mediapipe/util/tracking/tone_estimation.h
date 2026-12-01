@@ -26,6 +26,15 @@
 #include <memory>
 #include <vector>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/framework/port/vector.h"
+#include "mediapipe/util/tracking/region_flow.h"
+#include "mediapipe/util/tracking/region_flow.pb.h"
+#include "mediapipe/util/tracking/tone_estimation.pb.h"
+#include "mediapipe/util/tracking/tone_models.h"
 
 namespace mediapipe {
 

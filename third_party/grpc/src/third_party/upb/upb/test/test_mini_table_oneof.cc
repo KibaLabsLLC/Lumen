@@ -6,6 +6,10 @@
 // https://developers.google.com/open-source/licenses/bsd
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb_minitable.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/test/proto3_test.upb.h"
 
 TEST(MiniTableOneofTest, OneOfIteratorProto2) {
   constexpr int oneof_first_field_number = 111;

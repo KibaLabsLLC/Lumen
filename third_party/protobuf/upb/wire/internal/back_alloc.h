@@ -10,8 +10,11 @@
 
 #include <stddef.h>
 
+#include "upb/mem/arena.h"
+#include "upb/mem/internal/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -78,5 +81,6 @@ UPB_INLINE size_t upb_BackAlloc_Size(const upb_BackAlloc* a, const char* ptr) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_UPB_UPB_WIRE_INTERNAL_BACK_ALLOC_H__

@@ -13,8 +13,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/status.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -117,5 +122,6 @@ bool upb_DefPool_ImplicitFieldPresenceDisabled(const upb_DefPool* s);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_DEF_POOL_H_ */

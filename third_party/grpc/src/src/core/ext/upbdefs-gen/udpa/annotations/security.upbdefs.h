@@ -9,7 +9,10 @@
 #ifndef UDPA_ANNOTATIONS_SECURITY_PROTO_UPB_H__UPBDEFS_H_
 #define UDPA_ANNOTATIONS_SECURITY_PROTO_UPB_H__UPBDEFS_H_
 
+#include "upb/reflection/def.h"
+#include "upb/reflection/internal/def_pool.h"
 
+#include "upb/port/def.inc" // Must be last.
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,5 +28,6 @@ UPB_INLINE const upb_MessageDef *udpa_annotations_FieldSecurityAnnotation_getmsg
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* UDPA_ANNOTATIONS_SECURITY_PROTO_UPB_H__UPBDEFS_H_ */

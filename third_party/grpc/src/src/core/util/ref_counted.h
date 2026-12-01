@@ -25,6 +25,12 @@
 #include <cassert>
 #include <cinttypes>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/util/atomic_utils.h"
+#include "src/core/util/debug_location.h"
+#include "src/core/util/down_cast.h"
+#include "src/core/util/ref_counted_ptr.h"
 
 namespace grpc_core {
 

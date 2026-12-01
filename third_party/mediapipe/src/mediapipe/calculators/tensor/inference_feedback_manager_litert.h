@@ -6,6 +6,18 @@
 #include <string_view>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"     // from @com_google_absl
+#include "absl/container/flat_hash_set.h"     // from @com_google_absl
+#include "absl/status/status.h"               // from @com_google_absl
+#include "absl/status/statusor.h"             // from @com_google_absl
+#include "absl/strings/string_view.h"         // from @com_google_absl
+#include "litert/cc/litert_common.h"          // from @litert
+#include "litert/cc/litert_compiled_model.h"  // from @litert
+#include "litert/cc/litert_expected.h"        // from @litert
+#include "litert/cc/litert_model_types.h"     // from @litert
+#include "litert/cc/litert_tensor_buffer.h"   // from @litert
+#include "mediapipe/calculators/tensor/inference_calculator.pb.h"
+#include "mediapipe/calculators/tensor/inference_io_mapper.h"
 
 namespace mediapipe {
 

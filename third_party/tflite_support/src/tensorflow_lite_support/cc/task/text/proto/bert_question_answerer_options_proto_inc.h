@@ -16,5 +16,7 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_BERT_QUESTION_ANSWERER_OPTIONS_PROTO_INC_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_BERT_QUESTION_ANSWERER_OPTIONS_PROTO_INC_H_
 
+#include "tensorflow_lite_support/cc/task/core/proto/base_options_proto_inc.h"
+#include "tensorflow_lite_support/cc/task/text/proto/bert_question_answerer_options.pb.h"
 
 #endif  // TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_BERT_QUESTION_ANSWERER_OPTIONS_PROTO_INC_H_

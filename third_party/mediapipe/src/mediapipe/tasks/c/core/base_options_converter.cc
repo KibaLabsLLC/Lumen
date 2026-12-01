@@ -13,10 +13,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/core/base_options_converter.h"
 
 #include <memory>
 #include <string>
 
+#include "absl/log/absl_log.h"  // from @com_google_absl
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/core/host_environment.h"
 
 namespace mediapipe::tasks::c::core {
 namespace {

@@ -15,6 +15,11 @@
 #include <cmath>
 #include <cstdint>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

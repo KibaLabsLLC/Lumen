@@ -17,8 +17,13 @@
 
 #include <string>
 
+#include "absl/base/macros.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/java/options.h"
+#include "google/protobuf/descriptor.h"
 
 // Must be last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -233,4 +238,5 @@ PROTOC_EXPORT bool NestedInFileClass(const ServiceDescriptor& service);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 #endif  // GOOGLE_PROTOBUF_COMPILER_JAVA_NAMES_H__

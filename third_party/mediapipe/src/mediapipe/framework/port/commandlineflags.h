@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_PORT_COMMANDLINEFLAGS_H_
 #define MEDIAPIPE_PORT_COMMANDLINEFLAGS_H_
 
+#include "gflags/gflags.h"
 namespace absl {
 template <typename T>
 T GetFlag(const T& f) {

@@ -1,3 +1,4 @@
+#include "google/protobuf/compiler/rust/crate_mapping.h"
 
 #include <fcntl.h>
 
@@ -6,6 +7,14 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/rust/context.h"
 
 namespace google {
 namespace protobuf {

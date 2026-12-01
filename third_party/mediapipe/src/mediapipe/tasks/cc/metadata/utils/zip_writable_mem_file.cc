@@ -13,10 +13,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/metadata/utils/zip_writable_mem_file.h"
 
 #include <cstdio>
 #include <cstring>
 
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "contrib/minizip/ioapi.h"
 
 namespace mediapipe {
 namespace tasks {

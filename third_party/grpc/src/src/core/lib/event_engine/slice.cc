@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/slice/slice.h"
 
 #include <grpc/event_engine/slice.h>
 #include <grpc/slice.h>
@@ -21,6 +22,9 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/slice/slice_internal.h"
+#include "src/core/lib/slice/slice_refcount.h"
 
 namespace grpc_event_engine::experimental {
 

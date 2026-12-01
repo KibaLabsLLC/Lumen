@@ -5,8 +5,10 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/lex/unicode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 int upb_Unicode_ToUTF8(uint32_t cp, char* out) {
   if (cp <= 0x7f) {

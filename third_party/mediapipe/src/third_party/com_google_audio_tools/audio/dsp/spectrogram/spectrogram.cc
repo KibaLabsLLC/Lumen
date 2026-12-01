@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectrogram/spectrogram.h"
 
 #include <algorithm>
 #include <cmath>
@@ -23,6 +24,11 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/number_util.h"
+#include "audio/dsp/window_functions.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
+#include "third_party/fft2d/fft.h"
 #include "third_party/pffft/src/pffft.h"
 
 

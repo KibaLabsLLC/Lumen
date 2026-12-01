@@ -17,6 +17,9 @@
 
 #include <string>
 
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/util/android/file/base/file.h"
 
 namespace mediapipe {
 namespace file {

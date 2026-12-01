@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/security/authorization/cel_authorization_engine.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
@@ -20,6 +21,11 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "upb/base/string_view.h"
+#include "upb/message/map.h"
 
 namespace grpc_core {
 

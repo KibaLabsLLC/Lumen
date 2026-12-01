@@ -12,12 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/image_multi_pool.h"
 
 #include <tuple>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/memory/memory.h"          // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
 #ifdef __APPLE__
+#include "mediapipe/objc/CFHolder.h"
+#include "mediapipe/objc/util.h"
 #endif  // __APPLE__
 #endif  // !MEDIAPIPE_DISABLE_GPU
 

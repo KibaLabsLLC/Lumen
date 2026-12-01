@@ -17,6 +17,14 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "src/core/lib/promise/detail/promise_factory.h"
+#include "src/core/lib/promise/for_each.h"
+#include "src/core/lib/promise/map.h"
+#include "src/core/lib/promise/pipe.h"
+#include "src/core/lib/promise/poll.h"
+#include "src/core/lib/promise/try_seq.h"
 
 namespace grpc_core {
 

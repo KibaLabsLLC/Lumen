@@ -3,8 +3,22 @@
 #include <string>
 #include <string_view>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/descriptor.upb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "google/protobuf/unittest.upbdefs.h"
+#include "upb/base/status.hpp"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def.hpp"
+#include "upb/reflection/internal/def_pool.h"
+#include "upb/test/parse_text_proto.h"
 
 namespace upb_test {
 namespace {

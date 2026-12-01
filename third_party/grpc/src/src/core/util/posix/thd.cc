@@ -34,6 +34,13 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/fork.h"
+#include "src/core/util/strerror.h"
+#include "src/core/util/thd.h"
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 namespace {

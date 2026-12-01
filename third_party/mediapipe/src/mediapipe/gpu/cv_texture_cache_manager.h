@@ -17,6 +17,9 @@
 
 #include <vector>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/gpu/pixel_buffer_pool_util.h"
+#include "mediapipe/objc/CFHolder.h"
 
 namespace mediapipe {
 

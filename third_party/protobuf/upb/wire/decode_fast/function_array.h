@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 
+#include "upb/mini_table/internal/message.h"
 
 _upb_FieldParser* upb_DecodeFast_GetFunctionPointer(uint32_t function_idx);
 

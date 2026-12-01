@@ -24,6 +24,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/strings/string_view.h"
 
 // This public slice definition largely based of the internal grpc_core::Slice
 // implementation. Changes to this implementation might warrant changes to the

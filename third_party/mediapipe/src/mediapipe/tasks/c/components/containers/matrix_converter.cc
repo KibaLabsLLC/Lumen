@@ -13,9 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/components/containers/matrix_converter.h"
 
 #include <cstring>
 
+#include "Eigen/Core"  // from @eigen
+#include "mediapipe/tasks/c/components/containers/matrix.h"
 
 namespace mediapipe::tasks::c::components::containers {
 

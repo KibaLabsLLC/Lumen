@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/porting.h"
 
 #include <cfloat>
 #include <cstdarg>

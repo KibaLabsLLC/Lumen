@@ -3,6 +3,10 @@
 
 #include <utility>
 
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer.h"
 
 namespace mediapipe::api2::builder {
 

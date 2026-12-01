@@ -13,10 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor_slice_data.h"
 
 #include <cstddef>
 #include <utility>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

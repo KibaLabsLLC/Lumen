@@ -1,6 +1,8 @@
+#include "audio/dsp/portable/math_constants.h"
 
 #include <math.h>
 
+#include "audio/dsp/portable/logging.h"
 
 /* Test that M_E, etc. are compile-time constants. We check this in C by
  * attempting to use them in enum definitions. The M_SQRT2 check for instance

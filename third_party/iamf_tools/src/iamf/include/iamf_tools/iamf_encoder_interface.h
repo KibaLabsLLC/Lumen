@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/status/status.h"
 #include "iamf_tools_encoder_api_types.h"
 
 namespace iamf_tools {

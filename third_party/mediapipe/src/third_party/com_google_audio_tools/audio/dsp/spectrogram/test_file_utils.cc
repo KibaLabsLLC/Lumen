@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectrogram/test_file_utils.h"
 
 #include <math.h>
 #include <stddef.h>
@@ -26,6 +27,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/check.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

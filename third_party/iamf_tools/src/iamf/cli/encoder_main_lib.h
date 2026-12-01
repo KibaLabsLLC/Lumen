@@ -14,6 +14,8 @@
 
 #include <string>
 
+#include "absl/status/status.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
 
 /*!\brief Writes an IAMF bitstream and wav files to the output files.
  *

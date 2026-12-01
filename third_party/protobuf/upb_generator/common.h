@@ -11,8 +11,12 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/str_replace.h"
+#include "absl/strings/substitute.h"
+#include "upb/reflection/def.hpp"
 
 // Must be last.
+#include "google/protobuf/port_def.inc"
 
 namespace upb {
 namespace generator {
@@ -66,5 +70,6 @@ std::string GetFieldRep(const upb_MiniTableField* field32,
 }  // namespace generator
 }  // namespace upb
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // UPB_GENERATOR_COMMON_H

@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/pixel_buffer_pool_util.h"
 
 #import <Foundation/Foundation.h>
 
+#include "mediapipe/objc/util.h"
 
 #if !defined(ENABLE_MEDIAPIPE_GPU_BUFFER_THRESHOLD_CHECK) && !defined(NDEBUG)
 #define ENABLE_MEDIAPIPE_GPU_BUFFER_THRESHOLD_CHECK 1

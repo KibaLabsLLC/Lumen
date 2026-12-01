@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/iomgr/tcp_client.h"
 
 #include <grpc/support/port_platform.h>
 

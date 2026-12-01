@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/inlined_string_field.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,9 +13,19 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/optimization.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/arena_align.h"
+#include "google/protobuf/arenastring.h"
+#include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/parse_context.h"
 
 
 // clang-format off
+#include "google/protobuf/port_def.inc"
 // clang-format on
 
 namespace google {
@@ -129,3 +140,4 @@ void InlinedStringField::ClearToDefault(const LazyString& default_value,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

@@ -13,9 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/tokenizers/regex_tokenizer.h"
 
 #include <iostream>
 
+#include "absl/strings/substitute.h"  // from @com_google_absl
+#include "mediapipe/tasks/cc/text/utils/vocab_utils.h"
 
 namespace mediapipe {
 namespace tasks {

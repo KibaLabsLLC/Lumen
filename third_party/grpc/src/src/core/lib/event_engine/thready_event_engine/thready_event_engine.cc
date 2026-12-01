@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/thready_event_engine/thready_event_engine.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -20,6 +21,9 @@
 #include <type_traits>
 #include <vector>
 
+#include "src/core/util/crash.h"
+#include "src/core/util/sync.h"
+#include "src/core/util/thd.h"
 
 namespace grpc_event_engine::experimental {
 

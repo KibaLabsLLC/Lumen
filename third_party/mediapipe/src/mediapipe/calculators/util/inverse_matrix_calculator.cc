@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/util/inverse_matrix_calculator.h"
 
 #include <array>
 #include <utility>
 
+#include "Eigen/Core"  // from @eigen
+#include "Eigen/Geometry"  // from @eigen  // IWYU pragma: keep(for computeInverseWithCheck)
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 namespace api3 {

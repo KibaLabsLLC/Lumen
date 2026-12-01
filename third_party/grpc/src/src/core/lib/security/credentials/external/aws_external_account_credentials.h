@@ -24,6 +24,14 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/security/credentials/external/aws_request_signer.h"
+#include "src/core/lib/security/credentials/external/external_account_credentials.h"
+#include "src/core/util/http_client/httpcli.h"
+#include "src/core/util/http_client/parser.h"
+#include "src/core/util/orphanable.h"
+#include "src/core/util/ref_counted_ptr.h"
 
 namespace grpc_core {
 

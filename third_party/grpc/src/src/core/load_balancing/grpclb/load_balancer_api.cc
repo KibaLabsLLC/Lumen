@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/load_balancing/grpclb/load_balancer_api.h"
 
 #include <grpc/support/port_platform.h>
 #include <grpc/support/time.h>
@@ -23,6 +24,12 @@
 
 #include <algorithm>
 
+#include "absl/log/absl_log.h"
+#include "google/protobuf/duration.upb.h"
+#include "google/protobuf/timestamp.upb.h"
+#include "src/core/util/memory.h"
+#include "src/proto/grpc/lb/v1/load_balancer.upb.h"
+#include "upb/base/string_view.h"
 
 namespace grpc_core {
 

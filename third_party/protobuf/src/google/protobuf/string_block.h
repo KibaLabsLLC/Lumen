@@ -15,8 +15,13 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/base/attributes.h"
+#include "absl/log/absl_check.h"
+#include "google/protobuf/arena_align.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -171,5 +176,6 @@ ABSL_ATTRIBUTE_RETURNS_NONNULL inline std::string* StringBlock::end() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_STRING_BLOCK_H__

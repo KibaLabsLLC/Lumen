@@ -10,6 +10,7 @@
 
 #ifdef __cplusplus
 
+#include "upb/base/status.h"
 
 namespace upb {
 

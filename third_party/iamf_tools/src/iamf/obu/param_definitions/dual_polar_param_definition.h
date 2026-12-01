@@ -17,6 +17,12 @@
 #include <memory>
 #include <string>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/param_definitions/param_definition_base.h"
+#include "iamf/obu/parameter_data.h"
 
 namespace iamf_tools {
 

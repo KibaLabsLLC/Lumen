@@ -21,6 +21,7 @@
 #import "tensorflow_lite_support/ios/task/processor/sources/TFLSearchResult+Helpers.h"
 #import "tensorflow_lite_support/ios/task/vision/utils/sources/GMLImage+CppUtils.h"
 
+#include "tensorflow_lite_support/cc/task/vision/image_searcher.h"
 
 namespace {
 using ImageSearcherCpp = ::tflite::task::vision::ImageSearcher;

@@ -1,4 +1,6 @@
+#include "google/protobuf/compiler/rust/accessors/accessor_case.h"
 
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

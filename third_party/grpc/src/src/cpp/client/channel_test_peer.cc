@@ -19,6 +19,7 @@
 #include <grpcpp/channel.h>
 #include <grpcpp/test/channel_test_peer.h>
 
+#include "src/core/lib/surface/channel.h"
 
 namespace grpc {
 namespace testing {

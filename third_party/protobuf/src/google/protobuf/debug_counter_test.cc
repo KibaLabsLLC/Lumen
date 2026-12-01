@@ -10,8 +10,10 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace {
 
@@ -172,3 +174,4 @@ Log.Counter:
 
 }  // namespace
 
+#include "google/protobuf/port_undef.inc"

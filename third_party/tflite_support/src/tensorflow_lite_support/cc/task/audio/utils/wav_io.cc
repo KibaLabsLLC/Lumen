@@ -16,6 +16,7 @@ limitations under the License.
 // Functions to write audio in WAV format.
 // This file is forked from `tensorflow/core/lib/wav/wav_io.cc`.
 
+#include "tensorflow_lite_support/cc/task/audio/utils/wav_io.h"
 
 #include <math.h>
 #include <string.h>
@@ -26,6 +27,10 @@ limitations under the License.
 #include <fstream>
 #include <limits>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/port/status_macros.h"
 
 namespace tflite {
 namespace task {

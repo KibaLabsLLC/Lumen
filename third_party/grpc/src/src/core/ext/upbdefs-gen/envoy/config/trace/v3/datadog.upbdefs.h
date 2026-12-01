@@ -9,7 +9,10 @@
 #ifndef ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPBDEFS_H_
 #define ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPBDEFS_H_
 
+#include "upb/reflection/def.h"
+#include "upb/reflection/internal/def_pool.h"
 
+#include "upb/port/def.inc" // Must be last.
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -30,5 +33,6 @@ UPB_INLINE const upb_MessageDef *envoy_config_trace_v3_DatadogConfig_getmsgdef(u
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_CONFIG_TRACE_V3_DATADOG_PROTO_UPB_H__UPBDEFS_H_ */

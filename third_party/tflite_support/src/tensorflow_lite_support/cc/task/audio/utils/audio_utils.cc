@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/audio/utils/audio_utils.h"
 
 namespace tflite {
 namespace task {

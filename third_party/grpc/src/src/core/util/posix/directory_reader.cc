@@ -20,6 +20,9 @@
 
 #include <memory>
 
+#include "absl/functional/function_ref.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
 
 #if defined(GPR_LINUX) || defined(GPR_ANDROID) || defined(GPR_FREEBSD) || \
     defined(GPR_APPLE) || defined(GPR_NETBSD)
@@ -28,6 +31,7 @@
 
 #include <string>
 
+#include "src/core/util/directory_reader.h"
 
 namespace grpc_core {
 

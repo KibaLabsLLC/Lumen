@@ -16,6 +16,7 @@ limitations under the License.
 
 #import "tensorflow_lite_support/ios/sources/TFLCommonUtils.h"
 
+#include "absl/status/status.h"  // from @com_google_absl
 
 NS_ASSUME_NONNULL_BEGIN
 

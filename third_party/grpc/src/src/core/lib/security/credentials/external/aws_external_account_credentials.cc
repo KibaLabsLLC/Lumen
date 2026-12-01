@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#include "src/core/lib/security/credentials/external/aws_external_account_credentials.h"
 
 #include <grpc/credentials.h>
 #include <grpc/grpc.h>
@@ -27,6 +28,21 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/security/credentials/credentials.h"
+#include "src/core/util/env.h"
+#include "src/core/util/http_client/httpcli_ssl_credentials.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/json/json_writer.h"
+#include "src/core/util/uri.h"
 
 namespace grpc_core {
 

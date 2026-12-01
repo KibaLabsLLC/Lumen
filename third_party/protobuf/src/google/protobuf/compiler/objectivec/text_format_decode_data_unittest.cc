@@ -10,8 +10,10 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/compiler/objectivec/tf_decode_data.h"
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -228,3 +230,4 @@ TEST(ObjCHelperDeathTest, TextFormatDecodeData_Failures) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

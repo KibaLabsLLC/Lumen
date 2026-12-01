@@ -5,11 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/enum_reserved_range.h"
 
 #include <stdint.h>
 
+#include "upb/reflection/def.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/enum_def.h"
+#include "upb/reflection/field_def.h"
+#include "upb/reflection/internal/def_builder.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_EnumReservedRange {
   int32_t start;

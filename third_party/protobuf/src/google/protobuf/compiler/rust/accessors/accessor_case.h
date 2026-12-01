@@ -8,6 +8,7 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_RUST_ACCESSORS_ACCESSOR_CASE_H__
 #define GOOGLE_PROTOBUF_COMPILER_RUST_ACCESSORS_ACCESSOR_CASE_H__
 
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

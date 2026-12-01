@@ -5,13 +5,24 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/text/internal/encode.h"
 
 #include <inttypes.h>
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/lex/round_trip.h"
+#include "upb/message/array.h"
+#include "upb/message/message.h"
+#include "upb/text/options.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/reader.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define CHK(x)     \
   do {             \

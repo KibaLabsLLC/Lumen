@@ -13,6 +13,7 @@
 #include <string.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // This is QUITE an ugly hack, which specifies the number of pointers needed
 // to equal (or exceed) the storage required for one upb_Arena.
@@ -109,5 +110,6 @@ UPB_API_INLINE void upb_Arena_ShrinkLast(struct upb_Arena* a, void* ptr,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MEM_INTERNAL_ARENA_H_ */

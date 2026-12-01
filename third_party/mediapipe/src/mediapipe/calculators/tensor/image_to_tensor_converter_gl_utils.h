@@ -1,6 +1,7 @@
 #ifndef MEDIAPIPE_CALCULATORS_TENSOR_IMAGE_TO_TENSOR_CONVERTER_GL_UTILS_H_
 #define MEDIAPIPE_CALCULATORS_TENSOR_IMAGE_TO_TENSOR_CONVERTER_GL_UTILS_H_
 
+#include "mediapipe/framework/port.h"
 
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
 
@@ -8,6 +9,9 @@
 #include <memory>
 #include <vector>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gl_context.h"
 
 namespace mediapipe {
 

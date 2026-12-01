@@ -10,6 +10,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <dirent.h>
+#include "hfs/hfslib.h"
 #include <inttypes.h>
 
 char endianness;

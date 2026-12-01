@@ -14,12 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/biquad_filter_test_tools.h"
 
+#include "gtest/gtest.h"
 
+#include "audio/linear_filters/biquad_filter.h"
 
 using testing::DoubleEq;
 using testing::Not;
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

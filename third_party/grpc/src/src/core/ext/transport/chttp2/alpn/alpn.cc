@@ -16,9 +16,12 @@
 //
 //
 
+#include "src/core/ext/transport/chttp2/alpn/alpn.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
+#include "src/core/util/useful.h"
 
 // in order of preference
 static const char* const supported_versions[] = {"h2"};

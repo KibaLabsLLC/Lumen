@@ -18,6 +18,9 @@
 #include <string>
 #include <vector>
 
+#include "iamf/cli/wav_writer.h"
+#include "iamf/include/iamf_tools/iamf_decoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 namespace iamf_tools {
 
 /*!\ This file contains utility functions that use the public iamf_decoder

@@ -9,10 +9,16 @@
 #ifndef ENVOY_EXTENSIONS_HTTP_STATEFUL_SESSION_COOKIE_V3_COOKIE_PROTO_UPB_H__UPB_H_
 #define ENVOY_EXTENSIONS_HTTP_STATEFUL_SESSION_COOKIE_V3_COOKIE_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/extensions/http/stateful_session/cookie/v3/cookie.upb_minitable.h"
 
+#include "envoy/type/http/v3/cookie.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -95,5 +101,6 @@ UPB_INLINE struct envoy_type_http_v3_Cookie* envoy_extensions_http_stateful_sess
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_EXTENSIONS_HTTP_STATEFUL_SESSION_COOKIE_V3_COOKIE_PROTO_UPB_H__UPB_H_ */

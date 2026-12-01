@@ -11,8 +11,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/combinations.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -71,5 +75,6 @@ struct upb_FastDecoder_Return _upb_FastDecoder_DecodeLongTag(PARSE_PARAMS);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_WIRE_INTERNAL_DECODE_FAST_H_ */

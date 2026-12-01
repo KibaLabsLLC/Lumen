@@ -27,6 +27,7 @@
 #include <grpc/support/time.h>
 #include <time.h>
 
+#include "absl/log/absl_check.h"
 
 void gpr_mu_init(gpr_mu* mu) {
 #ifdef GRPC_ASAN_ENABLED

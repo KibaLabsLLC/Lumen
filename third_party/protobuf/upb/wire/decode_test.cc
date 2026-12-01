@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode.h"
 
 #include <array>
 #include <cstdint>
@@ -16,8 +17,30 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "absl/strings/ascii.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/accessors.h"
+#include "upb/message/accessors.hpp"
+#include "upb/message/array.h"
+#include "upb/message/message.h"
+#include "upb/mini_descriptor/decode.h"
+#include "upb/mini_descriptor/link.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_test.upb_minitable.h"
+#include "upb/wire/test_util/field_types.h"
+#include "upb/wire/test_util/make_mini_table.h"
+#include "upb/wire/test_util/wire_message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace test {

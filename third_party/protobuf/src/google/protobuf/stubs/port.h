@@ -16,8 +16,10 @@
 #include <cstdint>
 #include <string>
 
+#include "google/protobuf/stubs/platform_macros.h"
 
 // Must be last.
+#include "google/protobuf/port_def.inc"  // NOLINT
 
 // These #includes are for the byte swap functions declared later on.
 #ifdef _MSC_VER
@@ -221,5 +223,6 @@ class BigEndian {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_STUBS_PORT_H_

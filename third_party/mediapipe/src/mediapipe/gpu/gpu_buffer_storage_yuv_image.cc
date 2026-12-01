@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/gpu/gpu_buffer_storage_yuv_image.h"
 
 #include <cmath>
 #include <cstddef>
@@ -21,6 +22,15 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"    // from @com_google_absl
+#include "absl/types/span.h"      // from @com_google_absl
+#include "libyuv/video_common.h"  // from @libyuv
+#include "mediapipe/framework/formats/frame_buffer.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/yuv_image.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/util/frame_buffer/frame_buffer_util.h"
 
 namespace mediapipe {
 

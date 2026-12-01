@@ -19,6 +19,8 @@
 
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 

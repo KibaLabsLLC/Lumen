@@ -24,6 +24,7 @@
 #include <memory>
 #include <string>
 
+#include "src/core/lib/slice/slice.h"
 
 // Copy the first n bytes of src into memory pointed to by dst.
 void grpc_slice_buffer_copy_first_into_buffer(const grpc_slice_buffer* src,

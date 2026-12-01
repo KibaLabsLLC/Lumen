@@ -18,6 +18,19 @@
 #include <memory>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/renderer/audio_element_renderer_base.h"
+#include "iamf/cli/renderer/layout_renderer_base.h"
+#include "iamf/cli/renderer_factory.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/param_definitions/mix_gain_param_definition.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

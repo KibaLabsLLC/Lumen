@@ -1,8 +1,12 @@
+#include "audio/dsp/portable/phasor_rotator.h"
 
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/complex.h"
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUniform() { return (double) rand() / RAND_MAX; }
 

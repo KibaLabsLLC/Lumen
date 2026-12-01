@@ -13,11 +13,13 @@
 // limitations under the License.
 //
 // Defines DeletingFile.
+#include "mediapipe/framework/formats/deleting_file.h"
 
 #include <stdio.h>
 
 #include <utility>
 
+#include "absl/log/absl_log.h"  // from @com_google_absl
 
 namespace mediapipe {
 

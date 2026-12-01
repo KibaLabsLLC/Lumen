@@ -1,6 +1,9 @@
+#include "audio/dsp/portable/butterworth.h"
 
 #include <math.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUniform() { return (double) rand() / RAND_MAX; }
 

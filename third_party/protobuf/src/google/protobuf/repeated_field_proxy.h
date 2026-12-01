@@ -8,9 +8,18 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/raw_ptr.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/repeated_field_proxy_iterator.h"
+#include "google/protobuf/repeated_field_proxy_traits.h"
+#include "google/protobuf/repeated_ptr_field.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1039,5 +1048,6 @@ void c_stable_sort(internal::RepeatedFieldOrProxy<T> cont) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_REPEATED_FIELD_PROXY_H__

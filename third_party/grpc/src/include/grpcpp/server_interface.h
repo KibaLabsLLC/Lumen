@@ -31,6 +31,7 @@
 #include <grpcpp/server_context.h>
 #include <grpcpp/support/byte_buffer.h>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 

@@ -19,6 +19,12 @@ limitations under the License.
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/retrieval/universal_embedder/universal_embedder.h"
+#include "mediapipe/tasks/c/text/text_embedder/text_embedder.h"
+#include "mediapipe/tasks/c/vision/core/image.h"
+#include "mediapipe/tasks/c/vision/image_embedder/image_embedder.h"
 
 #ifndef MP_EXPORT
 #if defined(_MSC_VER)

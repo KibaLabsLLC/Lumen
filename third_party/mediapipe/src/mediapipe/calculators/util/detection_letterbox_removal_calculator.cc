@@ -29,6 +29,10 @@
 #include <cmath>
 #include <vector>
 
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/detection.pb.h"
+#include "mediapipe/framework/formats/location.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

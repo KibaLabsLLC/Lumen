@@ -1,8 +1,14 @@
+#include "mediapipe/framework/api2/stream/landmarks_to_tensor.h"
 
 #include <optional>
 #include <utility>
 #include <vector>
 
+#include "mediapipe/calculators/tensor/landmarks_to_tensor_calculator.h"
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe::api2::builder {
 

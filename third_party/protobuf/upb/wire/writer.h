@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_FORCEINLINE uint32_t
 UPB_PRIVATE(upb_WireWriter_VarintUnusedSizeFromLeadingZeros64)(uint64_t clz) {
@@ -14,5 +15,6 @@ UPB_PRIVATE(upb_WireWriter_VarintUnusedSizeFromLeadingZeros64)(uint64_t clz) {
   return (((uint32_t)clz + 7) * 9) >> 6;
 }
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_UPB_UPB_WIRE_WRITER_H__

@@ -12,10 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/modules/objectron/calculators/decoder.h"
 
 #include <limits>
 #include <vector>
 
+#include "Eigen/Core"             // from @eigen
+#include "Eigen/Dense"            // from @eigen
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"    // from @com_google_absl
+#include "absl/status/status.h"   // from @com_google_absl
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/modules/objectron/calculators/annotation_data.pb.h"
+#include "mediapipe/modules/objectron/calculators/box.h"
+#include "mediapipe/modules/objectron/calculators/epnp.h"
+#include "mediapipe/modules/objectron/calculators/types.h"
 
 namespace mediapipe {
 

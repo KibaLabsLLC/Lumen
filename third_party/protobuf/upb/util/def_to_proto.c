@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/util/def_to_proto.h"
 
 #include <inttypes.h>
 #include <math.h>
@@ -14,8 +15,22 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "google/protobuf/descriptor.upb.h"
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/port/vsnprintf_compat.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/enum_reserved_range.h"
+#include "upb/reflection/extension_range.h"
+#include "upb/reflection/internal/def_pool.h"
+#include "upb/reflection/internal/field_def.h"
+#include "upb/reflection/internal/file_def.h"
+#include "upb/reflection/message_reserved_range.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   upb_Arena* arena;

@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/load_balancing/weighted_round_robin/static_stride_scheduler.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -23,6 +24,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 

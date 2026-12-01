@@ -49,6 +49,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "conformance/conformance.pb.h"
+#include "google/protobuf/endian.h"
 
 #define STRINGIFY(x) #x
 #define TOSTRING(x) STRINGIFY(x)

@@ -6,6 +6,11 @@
 // https://developers.google.com/open-source/licenses/bsd
 
 #include <gtest/gtest.h>
+#include "upb/base/descriptor_constants.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.hpp"
+#include "upb/test/editions_test.upb.h"
+#include "upb/test/editions_test.upbdefs.h"
 
 TEST(EditionsTest, PlainField) {
   upb::DefPool defpool;

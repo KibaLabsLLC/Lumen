@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/surface/channel_stack_type.h"
 
 #include <grpc/support/port_platform.h>
 

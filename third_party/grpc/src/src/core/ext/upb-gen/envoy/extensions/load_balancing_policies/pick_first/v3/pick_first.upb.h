@@ -9,10 +9,14 @@
 #ifndef ENVOY_EXTENSIONS_LOAD_BALANCING_POLICIES_PICK_FIRST_V3_PICK_FIRST_PROTO_UPB_H__UPB_H_
 #define ENVOY_EXTENSIONS_LOAD_BALANCING_POLICIES_PICK_FIRST_V3_PICK_FIRST_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/extensions/load_balancing_policies/pick_first/v3/pick_first.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -80,5 +84,6 @@ UPB_INLINE void envoy_extensions_load_balancing_policies_pick_first_v3_PickFirst
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_EXTENSIONS_LOAD_BALANCING_POLICIES_PICK_FIRST_V3_PICK_FIRST_PROTO_UPB_H__UPB_H_ */

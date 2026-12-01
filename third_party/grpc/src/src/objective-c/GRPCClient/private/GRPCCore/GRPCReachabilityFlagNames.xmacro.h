@@ -26,6 +26,7 @@ API, along with a nice
   NSDictionary *flagNames = @{
 #define GRPC_XMACRO_ITEM(methodName, FlagName) \
     @(kSCNetworkReachabilityFlags ## FlagName): @#methodName,
+#include "GRXReachabilityFlagNames.xmacro.h"
 #undef GRPC_XMACRO_ITEM
   };
 

@@ -12,8 +12,11 @@
 
 #include <stdint.h>
 
+#include "upb/reflection/common.h"
+#include "upb/reflection/descriptor_bootstrap.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -32,5 +35,6 @@ const google_protobuf_FeatureSet* upb_ExtensionRange_ResolvedFeatures(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_EXTENSION_RANGE_H_ */

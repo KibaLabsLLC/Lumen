@@ -19,6 +19,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 namespace grpc_event_engine {
 namespace experimental {

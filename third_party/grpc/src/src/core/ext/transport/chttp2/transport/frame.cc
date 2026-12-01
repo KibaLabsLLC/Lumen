@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/ext/transport/chttp2/transport/frame.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
@@ -19,6 +20,10 @@
 #include <cstdint>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "src/core/util/crash.h"
 
 namespace grpc_core {
 

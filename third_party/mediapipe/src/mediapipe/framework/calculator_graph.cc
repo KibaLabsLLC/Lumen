@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/calculator_graph.h"
 
 #include <stdio.h>
 
@@ -23,8 +24,58 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/status_builder.h"    // from @com_google_absl
+#include "absl/status/status_macros.h"     // from @com_google_absl
+#include "absl/strings/str_cat.h"          // from @com_google_absl
+#include "absl/strings/str_join.h"         // from @com_google_absl
+#include "absl/strings/string_view.h"      // from @com_google_absl
+#include "absl/strings/substitute.h"       // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "absl/time/time.h"                // from @com_google_absl
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/counter_factory.h"
+#include "mediapipe/framework/delegating_executor.h"
+#include "mediapipe/framework/deps/clock.h"
+#include "mediapipe/framework/executor.h"
+#include "mediapipe/framework/graph_output_stream.h"
+#include "mediapipe/framework/graph_service_manager.h"
+#include "mediapipe/framework/input_stream_manager.h"
+#include "mediapipe/framework/mediapipe_profiling.h"
+#include "mediapipe/framework/output_side_packet_impl.h"
+#include "mediapipe/framework/output_stream_manager.h"
+#include "mediapipe/framework/output_stream_poller.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/map_util.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/port/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
+#include "mediapipe/framework/scheduler.h"
+#include "mediapipe/framework/status_handler.h"
+#include "mediapipe/framework/status_handler.pb.h"
+#include "mediapipe/framework/thread_pool_executor.h"
+#include "mediapipe/framework/thread_pool_executor.pb.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/framework/tool/fill_packet_set.h"
+#include "mediapipe/framework/tool/graph_runtime_info_logger.h"  // IWYU pragma: keep
+#include "mediapipe/framework/tool/graph_runtime_info_utils.h"  // IWYU pragma: keep
+#include "mediapipe/framework/tool/status_util.h"
+#include "mediapipe/framework/tool/tag_map.h"
+#include "mediapipe/framework/validated_graph_config.h"
+#include "mediapipe/framework/vlog_overrides.h"
+#include "mediapipe/gpu/gpu_service.h"
+#include "mediapipe/gpu/graph_support.h"
+#include "mediapipe/util/cpu_util.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gpu_shared_data_internal.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 namespace mediapipe {

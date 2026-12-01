@@ -20,6 +20,8 @@
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/security/credentials/alts/grpc_alts_credentials_options.h"
+#include "src/core/tsi/alts/handshaker/transport_security_common_api.h"
 
 static grpc_alts_credentials_options* alts_server_options_copy(
     const grpc_alts_credentials_options* options);

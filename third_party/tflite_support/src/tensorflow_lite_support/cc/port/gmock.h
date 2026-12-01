@@ -16,5 +16,6 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_PORT_GMOCK_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_PORT_GMOCK_H_
 
+#include "gmock/gmock.h"
 
 #endif  // TENSORFLOW_LITE_SUPPORT_CC_PORT_GMOCK_H_

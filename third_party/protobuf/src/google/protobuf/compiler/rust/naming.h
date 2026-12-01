@@ -11,6 +11,10 @@
 #include <array>
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/rust/context.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
 
 namespace google {
 namespace protobuf {

@@ -21,6 +21,10 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/endpoint.h"
+#include "src/core/lib/iomgr/ev_posix.h"
+#include "src/core/lib/iomgr/socket_utils_posix.h"
+#include "src/core/lib/iomgr/tcp_client.h"
 
 // Create an endpoint from a connected grpc_fd.
 

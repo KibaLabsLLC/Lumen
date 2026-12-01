@@ -9,9 +9,13 @@
 #define PYUPB_MAP_H__
 
 // clang-format off
+#include "Python.h"
 // clang-format on
 #include <stdbool.h>
 
+#include "python/protobuf.h"
+#include "python/python_api.h"
+#include "upb/reflection/def.h"
 
 // Creates a new repeated field stub for field `f` of message object `parent`.
 // Precondition: `parent` must be a stub.

@@ -33,6 +33,7 @@
 #include <memory>
 #include <vector>
 
+#include "third_party/eigen3/Eigen/Core"
 #include "third_party/pffft/src/pffft.h"
 
 namespace audio_dsp {

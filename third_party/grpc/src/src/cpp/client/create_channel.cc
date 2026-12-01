@@ -31,6 +31,7 @@
 #include <utility>
 #include <vector>
 
+#include "src/cpp/client/create_channel_internal.h"
 
 namespace grpc {
 std::shared_ptr<grpc::Channel> CreateChannel(

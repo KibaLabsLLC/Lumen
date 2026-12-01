@@ -18,6 +18,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/util/time_precise.h"
 
 #ifdef GPR_POSIX_TIME
 
@@ -30,6 +31,7 @@
 #include <grpc/support/atm.h>
 #include <grpc/support/time.h>
 
+#include "absl/log/absl_check.h"
 
 static struct timespec timespec_from_gpr(gpr_timespec gts) {
   struct timespec rv;

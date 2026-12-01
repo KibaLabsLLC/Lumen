@@ -1,7 +1,9 @@
+#include "audio/dsp/portable/auto_gain_control.h"
 
 #include <math.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/fast_fun.h"
 
 int AutoGainControlInit(AutoGainControlState* state,
                         float sample_rate_hz,

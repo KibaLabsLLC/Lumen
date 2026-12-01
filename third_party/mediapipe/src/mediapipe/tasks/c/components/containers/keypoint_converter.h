@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef MEDIAPIPE_TASKS_C_COMPONENTS_CONTAINERS_KEYPOINT_CONVERTER_H_
 #define MEDIAPIPE_TASKS_C_COMPONENTS_CONTAINERS_KEYPOINT_CONVERTER_H_
 
+#include "mediapipe/tasks/c/components/containers/keypoint.h"
+#include "mediapipe/tasks/cc/components/containers/keypoint.h"
 
 namespace mediapipe::tasks::c::components::containers {
 

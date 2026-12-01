@@ -11,12 +11,20 @@
  * Implementation is heavily inspired by Lua's ltable.c.
  */
 
+#include "upb/hash/common.h"
 
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/base/string_view.h"
+#include "upb/hash/ext_table.h"
+#include "upb/hash/int_table.h"
+#include "upb/hash/str_table.h"
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #if defined(__has_builtin)
 #if __has_builtin(__builtin_popcount)

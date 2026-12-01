@@ -3,12 +3,24 @@
 // source: google/protobuf/compiler/csharp/c_sharp_features.proto
 // Protobuf C++ Version: 7.36.2
 
+#include "google/protobuf/compiler/csharp/c_sharp_features.pb.h"
 
 #include <algorithm>
 #include <type_traits>
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/generated_message_tctable_impl.h"
+#include "google/protobuf/internal_visibility.h"
+#include "google/protobuf/extension_set.h"
+#include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/wire_format.h"
 // @@protoc_insertion_point(includes)
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 PROTOBUF_PRAGMA_INIT_SEG
 namespace _pb = ::google::protobuf;
 namespace _pbi = ::google::protobuf::internal;
@@ -412,3 +424,4 @@ PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::std::false_type
             false, false, &::pb::CSharpFeatures::default_instance(),
             nullptr, ::_pbi::LazyAnnotation::kUndefined),
          ::std::false_type{});
+#include "google/protobuf/port_undef.inc"

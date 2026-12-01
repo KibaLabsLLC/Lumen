@@ -16,8 +16,15 @@
 #ifndef UPB_MINI_DESCRIPTOR_LINK_H_
 #define UPB_MINI_DESCRIPTOR_LINK_H_
 
+#include "upb/base/status.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/mini_table/sub.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -72,5 +79,6 @@ UPB_API bool upb_MiniTable_Link(upb_MiniTable* mt,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MINI_DESCRIPTOR_LINK_H_

@@ -8,6 +8,7 @@
 /* Test of unknown fields APIs.
  */
 
+#include "upb/message/unknown_fields.h"
 
 #include <string.h>
 
@@ -16,8 +17,18 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/message/internal/accessors.h"
+#include "upb/message/internal/message.h"
+#include "upb/mini_table/extension.h"
+#include "upb/test/test.upb.h"
+#include "upb/test/test.upb_minitable.h"
+#include "upb/wire/decode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace {
 

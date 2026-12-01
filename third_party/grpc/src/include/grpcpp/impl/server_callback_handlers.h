@@ -26,6 +26,7 @@
 #include <grpcpp/support/server_callback.h>
 #include <grpcpp/support/status.h>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 namespace internal {

@@ -13,10 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/components/containers/landmark.h"
 
 #include <optional>
 #include <utility>
 
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe::tasks::components::containers {
 

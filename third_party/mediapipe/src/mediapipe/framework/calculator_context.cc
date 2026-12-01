@@ -12,10 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/calculator_context.h"
 
 #include <memory>
 #include <string>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/collection_item_id.h"
+#include "mediapipe/framework/counter.h"
+#include "mediapipe/framework/counter_factory.h"
+#include "mediapipe/framework/output_stream_shard.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 

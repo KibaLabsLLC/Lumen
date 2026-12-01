@@ -24,6 +24,14 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/functional/function_ref.h"
+#include "absl/meta/type_traits.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/slice/slice.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

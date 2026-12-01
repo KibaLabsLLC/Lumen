@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_SOURCE_LOCATION_H_
 #define MEDIAPIPE_PORT_SOURCE_LOCATION_H_
 
+#include "mediapipe/framework/deps/source_location.h"
 
 #endif  // MEDIAPIPE_PORT_SOURCE_LOCATION_H_

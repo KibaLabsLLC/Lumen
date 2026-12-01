@@ -5,8 +5,24 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "testing/fuzzing/fuzztest.h"
+#include "absl/log/absl_log.h"
+#include "upb/mem/arena.h"
+#include "upb/message/compare.h"
+#include "upb/message/convert.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
+#include "upb/test/fuzz_util.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace {

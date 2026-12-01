@@ -12,6 +12,12 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/optimization.h"
+#include "google/protobuf/extension_set.h"
+#include "google/protobuf/metadata_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "utf8_validity.h"
 
 namespace google {
 namespace protobuf {

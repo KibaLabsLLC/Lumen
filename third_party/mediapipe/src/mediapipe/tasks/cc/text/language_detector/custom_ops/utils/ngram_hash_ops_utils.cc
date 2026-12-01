@@ -13,11 +13,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/ngram_hash_ops_utils.h"
 
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/utf/utf.h"
 
 namespace mediapipe::tasks::text::language_detector::custom_ops {
 

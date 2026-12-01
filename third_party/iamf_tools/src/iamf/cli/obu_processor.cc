@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/obu_processor.h"
 
 #include <cstdint>
 #include <list>
@@ -19,6 +20,46 @@
 #include <utility>
 #include <variant>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/audio_frame_decoder.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/cli_util.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/descriptor_obu_parser.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/global_timing_module.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/obu_processor_utils.h"
+#include "iamf/cli/obu_with_data_generator.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/parameters_manager.h"
+#include "iamf/cli/profile_filter.h"
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/audio_frame.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/obu_header.h"
+#include "iamf/obu/param_definitions/param_definition_base.h"
+#include "iamf/obu/param_definitions/param_definition_variant.h"
+#include "iamf/obu/parameter_block.h"
+#include "iamf/obu/temporal_delimiter.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/codec/aac_decoder.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -17,12 +18,32 @@
 #include <memory>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "iamf/obu/substream_channel_count.h"
 
 // This symbol conflicts with `aacenc_lib.h` and `aacdecoder_lib.h`.
 #ifdef IS_LITTLE_ENDIAN
 #undef IS_LITTLE_ENDIAN
 #endif
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/cli/codec/aac_utils.h"
+#include "iamf/cli/codec/decoder_base.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/decoder_config/aac_decoder_config.h"
+#include "iamf/obu/types.h"
+#include "libAACdec/include/aacdecoder_lib.h"
+#include "libSYS/include/machine_type.h"
 
 namespace iamf_tools {
 

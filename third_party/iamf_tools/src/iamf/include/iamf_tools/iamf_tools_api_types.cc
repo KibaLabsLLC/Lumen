@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 #include <ostream>
 #include <string>

@@ -14,6 +14,13 @@
 
 #include <memory>
 
+#include "mediapipe/calculators/tflite/tflite_custom_op_resolver_calculator.pb.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/util/tflite/cpu_op_resolver.h"
+#include "mediapipe/util/tflite/op_resolver.h"
+#include "tensorflow/lite/core/api/op_resolver.h"  // from @litert
 
 namespace mediapipe {
 

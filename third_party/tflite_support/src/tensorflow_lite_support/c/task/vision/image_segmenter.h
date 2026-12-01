@@ -17,6 +17,10 @@ limitations under the License.
 
 #include <stdint.h>
 
+#include "tensorflow_lite_support/c/common.h"
+#include "tensorflow_lite_support/c/task/core/base_options.h"
+#include "tensorflow_lite_support/c/task/processor/segmentation_result.h"
+#include "tensorflow_lite_support/c/task/vision/core/frame_buffer.h"
 
 // --------------------------------------------------------------------------
 /// C API for ImageSegmenter.

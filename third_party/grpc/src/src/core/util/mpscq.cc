@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/util/mpscq.h"
 
 #include <grpc/support/port_platform.h>
 

@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/tensor/tensor_span.h"
 
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe {
 

@@ -23,6 +23,8 @@
 #include <grpc/support/sync.h>
 #include <grpc/support/time.h>
 
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/iomgr/iomgr_fwd.h"
 
 // A grpc_pollset is a set of file descriptors that a higher level item is
 // interested in. For example:

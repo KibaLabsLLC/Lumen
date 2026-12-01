@@ -13,6 +13,9 @@
 #ifndef CLI_DESCRIPTOR_OBU_PARSER_H_
 #define CLI_DESCRIPTOR_OBU_PARSER_H_
 
+#include "absl/status/statusor.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/common/read_bit_buffer.h"
 
 namespace iamf_tools {
 

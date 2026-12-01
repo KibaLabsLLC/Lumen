@@ -1,6 +1,11 @@
+#include "mediapipe/framework/formats/unique_fd.h"
 
 #include <unistd.h>
 
+#include "absl/base/attributes.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"     // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/port/ret_check.h"
 
 #if (__ANDROID_API__ >= 29) && defined(__BIONIC__) && !defined(NDEBUG)
 #define MEDIAPIPE_UNIQUE_FD_USE_FDSAN 1

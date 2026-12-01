@@ -16,12 +16,19 @@
 //
 //
 
+#include "src/core/lib/security/credentials/tls/grpc_tls_credentials_options.h"
 
 #include <grpc/grpc_crl_provider.h>
 #include <grpc/support/port_platform.h>
 
 #include <memory>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/tsi/ssl_transport_security.h"
+#include "src/core/util/debug_location.h"
 
 /// -- Wrapper APIs declared in grpc_security.h -- *
 

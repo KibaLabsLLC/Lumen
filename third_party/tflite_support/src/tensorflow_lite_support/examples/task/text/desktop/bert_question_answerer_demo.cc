@@ -15,6 +15,12 @@ limitations under the License.
 #include <iostream>
 #include <limits>
 
+#include "absl/flags/flag.h"  // from @com_google_absl
+#include "absl/flags/parse.h"  // from @com_google_absl
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/text/bert_question_answerer.h"
 
 ABSL_FLAG(std::string, model_path, "",
           "Absolute path to the '.tflite' bert question answerer model.");

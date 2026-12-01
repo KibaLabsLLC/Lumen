@@ -16,6 +16,7 @@ limitations under the License.
 #ifndef MEDIAPIPE_TASKS_CC_COMPONENTS_PROCESSORS_CLASSIFIER_OPTIONS_H_
 #define MEDIAPIPE_TASKS_CC_COMPONENTS_PROCESSORS_CLASSIFIER_OPTIONS_H_
 
+#include "mediapipe/tasks/cc/components/processors/proto/classifier_options.pb.h"
 
 namespace mediapipe {
 namespace tasks {

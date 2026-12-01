@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_http_stateful_session_filter.h"
 
 #include <grpc/support/json.h>
 #include <grpc/support/port_platform.h>
@@ -22,6 +23,25 @@
 #include <utility>
 #include <variant>
 
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "envoy/config/core/v3/extension.upb.h"
+#include "envoy/extensions/filters/http/stateful_session/v3/stateful_session.upb.h"
+#include "envoy/extensions/filters/http/stateful_session/v3/stateful_session.upbdefs.h"
+#include "envoy/extensions/http/stateful_session/cookie/v3/cookie.upb.h"
+#include "envoy/extensions/http/stateful_session/cookie/v3/cookie.upbdefs.h"
+#include "envoy/type/http/v3/cookie.upb.h"
+#include "src/core/ext/filters/stateful_session/stateful_session_filter.h"
+#include "src/core/ext/filters/stateful_session/stateful_session_service_config_parser.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_writer.h"
+#include "src/core/util/time.h"
+#include "src/core/util/upb_utils.h"
+#include "src/core/util/validation_errors.h"
+#include "src/core/xds/grpc/xds_common_types.h"
+#include "src/core/xds/grpc/xds_common_types_parser.h"
+#include "src/core/xds/grpc/xds_http_filter.h"
 
 namespace grpc_core {
 

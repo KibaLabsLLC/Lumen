@@ -5,8 +5,10 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/unittest_proto3.pb.h"
 
 #define LITE_TEST_NAME Proto3LiteTest
 #define UNITTEST ::proto3_unittest
 
 // Must include after the above macros.
+#include "google/protobuf/proto3_lite_unittest.inc"

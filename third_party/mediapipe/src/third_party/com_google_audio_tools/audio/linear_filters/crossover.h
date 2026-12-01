@@ -19,7 +19,9 @@
 #ifndef AUDIO_LINEAR_FILTERS_CROSSOVER_H_
 #define AUDIO_LINEAR_FILTERS_CROSSOVER_H_
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

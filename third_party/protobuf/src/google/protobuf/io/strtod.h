@@ -15,6 +15,7 @@
 #include <string>
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -51,5 +52,6 @@ PROTOBUF_EXPORT float SafeDoubleToFloat(double value);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_IO_STRTOD_H__

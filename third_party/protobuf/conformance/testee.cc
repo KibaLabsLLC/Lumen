@@ -3,8 +3,14 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 #include "binary_wireformat.h"
+#include "conformance/conformance.pb.h"
 #include "naming.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

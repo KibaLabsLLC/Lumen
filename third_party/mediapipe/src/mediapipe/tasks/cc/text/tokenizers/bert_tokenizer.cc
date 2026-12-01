@@ -13,9 +13,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/tokenizers/bert_tokenizer.h"
 
 #include <cstdint>
 
+#include "tensorflow_text/core/kernels/regex_split.h"  // from @org_tensorflow_text
 
 namespace mediapipe {
 namespace tasks {

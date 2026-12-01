@@ -18,6 +18,9 @@ limitations under the License.
 
 #include <stdexcept>
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/proto/base_options_proto_inc.h"
+#include "tensorflow_lite_support/python/task/core/proto/base_options.pb.h"
 
 namespace tflite {
 namespace task {

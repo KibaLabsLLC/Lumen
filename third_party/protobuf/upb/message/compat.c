@@ -5,12 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/compat.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/extension.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 bool upb_Message_NextExtensionReverse(const upb_Message* msg,
                                       const upb_MiniTableExtension** result,

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/deps/platform_strings.h"
 
 #ifdef _WIN32
 #include <Windows.h>

@@ -14,6 +14,7 @@
 #define PHP_PROTOBUF_H
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 extern zend_module_entry protobuf_module_entry;

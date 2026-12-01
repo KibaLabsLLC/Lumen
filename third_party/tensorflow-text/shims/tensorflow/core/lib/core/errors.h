@@ -5,6 +5,8 @@
 #ifndef THIRD_PARTY_TENSORFLOW_TEXT_SHIMS_TENSORFLOW_CORE_LIB_CORE_ERRORS_H_
 #define THIRD_PARTY_TENSORFLOW_TEXT_SHIMS_TENSORFLOW_CORE_LIB_CORE_ERRORS_H_
 
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
 
 #define TF_PREDICT_FALSE(x) (x)
 #define TF_PREDICT_TRUE(x) (x)

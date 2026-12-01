@@ -18,9 +18,11 @@
 
 #include <jni.h>
 
+#include "absl/strings/str_format.h"
 
 #include <grpcpp/grpcpp.h>
 
+#include "test/cpp/interop/interop_client.h"
 
 std::shared_ptr<grpc::testing::InteropClient> GetClient(const char* host,
                                                         int port,

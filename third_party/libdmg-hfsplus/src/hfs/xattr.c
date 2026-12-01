@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "common.h"
+#include "hfs/hfsplus.h"
 
 static inline void flipAttrData(HFSPlusAttrData* data) {
 	FLIPENDIAN(data->recordType);

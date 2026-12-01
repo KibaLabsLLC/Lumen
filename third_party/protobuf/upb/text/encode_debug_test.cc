@@ -10,6 +10,14 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/test/test.upb.h"
+#include "upb/test/test.upb_minitable.h"
+#include "upb/text/debug_string.h"
 
 std::string GetDebugString(const upb_Message* input,
                            const upb_MiniTable* mt_main) {

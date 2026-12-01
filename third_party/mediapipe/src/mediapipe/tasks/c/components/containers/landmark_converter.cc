@@ -13,11 +13,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/components/containers/landmark_converter.h"
 
 #include <cstdint>
 #include <cstdlib>
 #include <vector>
 
+#include "mediapipe/tasks/c/components/containers/landmark.h"
+#include "mediapipe/tasks/cc/components/containers/landmark.h"
 
 namespace mediapipe::tasks::c::components::containers {
 

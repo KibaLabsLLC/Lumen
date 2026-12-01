@@ -7,6 +7,12 @@
 #include <dirent.h>
 #include <getopt.h>
 
+#include "common.h"
+#include "hfs/hfslib.h"
+#include "hfs/hfsplus.h"
+#include "abstractfile.h"
+#include "parse_data_param.h"
+#include "sizedbuf.h"
 #include <inttypes.h>
 
 char endianness;

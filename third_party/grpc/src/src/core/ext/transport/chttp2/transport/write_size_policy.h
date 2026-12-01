@@ -19,6 +19,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

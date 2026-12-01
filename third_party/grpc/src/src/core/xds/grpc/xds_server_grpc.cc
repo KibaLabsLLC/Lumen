@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_server_grpc.h"
 
 #include <stdlib.h>
 
@@ -22,6 +23,11 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/json/json_writer.h"
 
 namespace grpc_core {
 

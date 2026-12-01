@@ -20,6 +20,7 @@
 
 #include <cstdint>
 
+#include "absl/random/bit_gen_ref.h"
 
 namespace grpc_core {
 

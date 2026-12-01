@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/core/vector_indices_calculator.h"
 
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe {
 namespace api2 {

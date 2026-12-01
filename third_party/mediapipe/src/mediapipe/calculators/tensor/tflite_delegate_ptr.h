@@ -18,6 +18,7 @@
 #include <functional>
 #include <memory>
 
+#include "tensorflow/lite/c/c_api_types.h"  // from @litert
 
 namespace mediapipe {
 

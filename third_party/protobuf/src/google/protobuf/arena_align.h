@@ -55,8 +55,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/base/macros.h"
+#include "absl/log/absl_check.h"
+#include "absl/numeric/bits.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -190,5 +194,6 @@ inline constexpr auto ArenaAlignOf() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_ARENA_ALIGN_H__

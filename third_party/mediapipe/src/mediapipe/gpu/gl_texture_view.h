@@ -19,6 +19,8 @@
 #include <memory>
 #include <utility>
 
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 namespace mediapipe {
 

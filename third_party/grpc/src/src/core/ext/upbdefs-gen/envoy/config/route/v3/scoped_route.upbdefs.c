@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/config/route/v3/scoped_route.upbdefs.h"
+#include "envoy/config/route/v3/scoped_route.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_route_v3_route_proto_upbdefinit;
 extern _upb_DefPool_Init udpa_annotations_migrate_proto_upbdefinit;

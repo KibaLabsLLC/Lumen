@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gpu_shared_data_internal.h"
 
 #include <cstdint>
 #include <functional>
@@ -20,11 +21,31 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/attributes.h"        // from @com_google_absl
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/log/absl_log.h"           // from @com_google_absl
+#include "absl/status/status.h"          // from @com_google_absl
+#include "absl/status/status_macros.h"   // from @com_google_absl
+#include "absl/status/statusor.h"        // from @com_google_absl
+#include "absl/strings/str_cat.h"        // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "absl/types/span.h"             // from @com_google_absl
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "mediapipe/framework/executor.h"
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/framework/port/map_util.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gl_context.h"
+#include "mediapipe/gpu/gl_context_options.pb.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/multi_pool.h"
 
 #if MEDIAPIPE_METAL_ENABLED
+#include "mediapipe/gpu/metal_shared_resources.h"
 #endif  // MEDIAPIPE_METAL_ENABLED
 
 #if MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
+#include "mediapipe/gpu/gpu_buffer_storage_cv_pixel_buffer.h"
 #endif  // MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
 
 namespace mediapipe {

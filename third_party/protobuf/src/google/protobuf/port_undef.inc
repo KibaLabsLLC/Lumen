@@ -84,6 +84,7 @@
 #undef PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED
 #endif
 
+#include "google/protobuf/os_macros_restore.inc"
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop

@@ -1,6 +1,8 @@
+#include "mediapipe/tasks/cc/metadata/metadata_version_utils.h"
 
 #include <string>
 
+#include "absl/strings/str_split.h"  // from @com_google_absl
 
 namespace mediapipe {
 namespace tasks {

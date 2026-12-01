@@ -14,11 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/elliptic_functions.h"
 
 #include <cmath>
 #include <random>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/strings/str_format.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 using std::complex;

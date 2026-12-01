@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/ext/proto_server_reflection.h"
 
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/support/interceptor.h>

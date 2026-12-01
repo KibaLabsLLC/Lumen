@@ -9,12 +9,17 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/include/iamf_tools/iamf_decoder_factory.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_log.h"
+#include "iamf/api/decoder/iamf_decoder.h"
+#include "iamf/include/iamf_tools/iamf_decoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 namespace iamf_tools {
 namespace api {

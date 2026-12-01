@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/forkable.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
 
 #ifdef GRPC_POSIX_FORK_ALLOW_PTHREAD_ATFORK
 #include <pthread.h>
@@ -24,6 +26,8 @@
 #include <utility>
 #include <vector>
 
+#include "src/core/config/config_vars.h"
+#include "src/core/lib/debug/trace.h"
 
 namespace grpc_event_engine::experimental {
 

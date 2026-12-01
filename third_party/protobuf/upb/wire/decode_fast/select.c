@@ -5,13 +5,24 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode_fast/select.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/internal/log2.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_fast/data.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 uint32_t GetWireTypeForField(const upb_MiniTableField* field) {
   if (upb_MiniTableField_IsPacked(field)) return kUpb_WireType_Delimited;
@@ -310,3 +321,4 @@ const char* upb_DecodeFast_GetFunctionName(uint32_t function_idx) {
   return names[function_idx];
 }
 
+#include "upb/port/undef.inc"

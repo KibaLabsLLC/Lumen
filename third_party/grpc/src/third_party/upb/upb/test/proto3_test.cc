@@ -6,6 +6,9 @@
 // https://developers.google.com/open-source/licenses/bsd
 
 #include <gtest/gtest.h>
+#include "upb/reflection/def.hpp"
+#include "upb/test/proto3_test.upb.h"
+#include "upb/test/proto3_test.upbdefs.h"
 
 TEST(Proto3Test, SyntheticOneofExtension) {
   upb::DefPool defpool;

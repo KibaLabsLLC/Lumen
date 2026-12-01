@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/profiler/trace_builder.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -24,6 +25,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/node_hash_map.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_profile.pb.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 // Each calculator task is identified by node_id, input_ts, and event_type.

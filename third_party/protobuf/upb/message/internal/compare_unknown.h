@@ -11,6 +11,8 @@
 #include <stddef.h>
 
 // Must be last.
+#include "upb/message/message.h"
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -42,5 +44,6 @@ upb_UnknownCompareResult UPB_PRIVATE(_upb_Message_UnknownFieldsAreEqual)(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_INTERNAL_COMPARE_UNKNOWN_H_ */

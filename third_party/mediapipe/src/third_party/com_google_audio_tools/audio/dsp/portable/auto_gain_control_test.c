@@ -1,7 +1,9 @@
+#include "audio/dsp/portable/auto_gain_control.h"
 
 #include <math.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/logging.h"
 
 float ComputeRmsValue(const float* signal, int num_samples) {
   double accum = 0.0;

@@ -1,8 +1,10 @@
+#include "audio/dsp/portable/elliptic_fun.h"
 
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
 
+#include "audio/dsp/portable/math_constants.h"
 
 /* Maximum Landen sequence length. The Landen recursion converges rapidly,
  * needing five or fewer iterations when parameter m [square of the elliptic

@@ -10,6 +10,8 @@
 
 #include <string>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "hpb_generator/context.h"
 
 namespace google {
 namespace protobuf {

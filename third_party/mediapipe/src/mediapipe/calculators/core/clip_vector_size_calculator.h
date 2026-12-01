@@ -18,6 +18,10 @@
 #include <type_traits>
 #include <vector>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/core/clip_vector_size_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

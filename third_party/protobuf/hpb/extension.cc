@@ -5,9 +5,12 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/extension.h"
 
+#include "hpb/multibackend.h"
 
 #if HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
+#include "upb/mini_table/extension_registry.h"
 
 namespace hpb {
 namespace internal {

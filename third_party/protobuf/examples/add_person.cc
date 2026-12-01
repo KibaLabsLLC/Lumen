@@ -6,6 +6,7 @@
 #include <iostream>
 #include <string>
 
+#include "addressbook.pb.h"
 
 using namespace std;
 

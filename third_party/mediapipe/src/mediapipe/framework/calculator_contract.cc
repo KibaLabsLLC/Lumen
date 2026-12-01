@@ -12,11 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/calculator_contract.h"
 
 #include <memory>
 #include <utility>
 #include <vector>
 
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/framework/port/status_builder.h"
+#include "mediapipe/framework/tool/packet_generator_wrapper_calculator.pb.h"
+#include "mediapipe/framework/tool/tag_map.h"
 
 namespace mediapipe {
 

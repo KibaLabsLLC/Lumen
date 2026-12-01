@@ -8,6 +8,9 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_HPB_GEN_REPEATED_FIELDS_H__
 #define GOOGLE_PROTOBUF_COMPILER_HPB_GEN_REPEATED_FIELDS_H__
 
+#include "absl/strings/string_view.h"
+#include "hpb_generator/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

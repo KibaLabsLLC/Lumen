@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/posix_engine/ev_poll_posix.h"
 
 #include <grpc/event_engine/event_engine.h>
 #include <grpc/status.h>
@@ -25,6 +26,17 @@
 #include <memory>
 #include <utility>
 
+#include "absl/container/inlined_vector.h"
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_format.h"
+#include "src/core/lib/event_engine/poller.h"
+#include "src/core/lib/event_engine/posix_engine/event_poller.h"
+#include "src/core/lib/event_engine/posix_engine/posix_engine_closure.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/util/crash.h"
 
 #ifdef GRPC_POSIX_SOCKET_EV_POLL
 
@@ -35,6 +47,15 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include "src/core/lib/event_engine/common_closures.h"
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_posix.h"
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_posix_default.h"
+#include "src/core/lib/event_engine/time_util.h"
+#include "src/core/util/fork.h"
+#include "src/core/util/status_helper.h"
+#include "src/core/util/strerror.h"
+#include "src/core/util/sync.h"
+#include "src/core/util/time.h"
 
 static const intptr_t kClosureNotReady = 0;
 static const intptr_t kClosureReady = 1;
@@ -783,6 +804,7 @@ std::shared_ptr<PollPoller> MakePollPoller(Scheduler* scheduler,
 
 #else  // GRPC_POSIX_SOCKET_EV_POLL
 
+#include "src/core/util/crash.h"
 
 namespace grpc_event_engine::experimental {
 

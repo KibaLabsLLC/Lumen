@@ -17,8 +17,11 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/log/absl_check.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -392,5 +395,6 @@ inline const ClassDataFull& ClassData::full() const {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_CLASS_DATA_H__

@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/bessel_functions.h"
 
 #include <cfloat>
 #include <cmath>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

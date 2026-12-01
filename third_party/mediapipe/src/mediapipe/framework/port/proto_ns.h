@@ -19,6 +19,10 @@
 
 // Temporary forward declarations for proto2 support on portable targets.
 // Use proto_ns inside namespace mediapipe instead of proto2 namespace.
+#include "google/protobuf/message.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/repeated_field.h"
+#include "mediapipe/framework/port.h"
 
 namespace mediapipe {
 namespace proto_ns = ::google::protobuf;

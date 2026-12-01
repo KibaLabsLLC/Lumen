@@ -13,10 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/custom_ops/sentencepiece/double_array_trie_builder.h"
 
 #include <algorithm>
 #include <memory>
 
+#include "include/darts.h"  // from @darts_clone
 
 namespace mediapipe::tflite_operations::sentencepiece {
 

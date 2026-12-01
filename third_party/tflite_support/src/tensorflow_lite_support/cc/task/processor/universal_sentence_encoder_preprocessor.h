@@ -19,6 +19,10 @@ limitations under the License.
 #include <initializer_list>
 #include <memory>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/tflite_engine.h"
+#include "tensorflow_lite_support/cc/task/processor/text_preprocessor.h"
 
 namespace tflite {
 namespace task {

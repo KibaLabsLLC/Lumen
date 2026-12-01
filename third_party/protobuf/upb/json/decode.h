@@ -10,8 +10,13 @@
 
 #include <stddef.h>
 
+#include "upb/base/status.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/reflection/def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -44,5 +49,6 @@ UPB_NODISCARD UPB_API_INLINE bool upb_JsonDecode(const char* buf, size_t size,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_JSONDECODE_H_ */

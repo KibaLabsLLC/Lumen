@@ -12,6 +12,7 @@
 #ifndef COMMON_UTILS_MACROS_H_
 #define COMMON_UTILS_MACROS_H_
 
+#include "absl/status/status_macros.h"
 
 namespace iamf_tools {
 

@@ -13,8 +13,13 @@
 #define GOOGLE_PROTOBUF_TEST_UTIL_H__
 
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "google/protobuf/unittest.pb.h"
+#include "google/protobuf/unittest_import.pb.h"
+#include "google/protobuf/unittest_mset.pb.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -3887,5 +3892,6 @@ void ExpectLastRepeatedExtensionsReleased(const TestAllExtensions& message) {
 // Declare the default trait so that most users don't need to do it.
 PROTOBUF_TEST_UTIL_DECLARE_INPUT();
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_TEST_UTIL_H__

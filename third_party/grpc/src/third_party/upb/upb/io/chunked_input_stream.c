@@ -5,8 +5,10 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/io/chunked_input_stream.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   upb_ZeroCopyInputStream base;

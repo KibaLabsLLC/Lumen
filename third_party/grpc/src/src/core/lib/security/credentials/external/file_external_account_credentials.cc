@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#include "src/core/lib/security/credentials/external/file_external_account_credentials.h"
 
 #include <grpc/slice.h>
 #include <grpc/support/json.h>
@@ -21,6 +22,14 @@
 #include <map>
 #include <utility>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/slice/slice.h"
+#include "src/core/lib/slice/slice_internal.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/load_file.h"
 
 namespace grpc_core {
 

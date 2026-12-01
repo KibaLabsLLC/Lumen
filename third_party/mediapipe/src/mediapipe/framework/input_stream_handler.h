@@ -25,6 +25,19 @@
 #include <vector>
 
 // TODO: Move protos in another CL after the C++ code migration.
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_context_manager.h"
+#include "mediapipe/framework/collection.h"
+#include "mediapipe/framework/collection_item_id.h"
+#include "mediapipe/framework/deps/registration.h"
+#include "mediapipe/framework/input_stream_manager.h"
+#include "mediapipe/framework/input_stream_shard.h"
+#include "mediapipe/framework/mediapipe_options.pb.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/tool/tag_map.h"
 
 namespace mediapipe {
 

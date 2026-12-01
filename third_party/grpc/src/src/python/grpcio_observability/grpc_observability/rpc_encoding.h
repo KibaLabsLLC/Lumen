@@ -19,6 +19,8 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "absl/base/internal/endian.h"
+#include "absl/strings/string_view.h"
 
 namespace grpc_observability {
 

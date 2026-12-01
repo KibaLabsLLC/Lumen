@@ -15,6 +15,7 @@
 // will not cross the end of the buffer, since we can avoid a lot
 // of branching in this case.
 
+#include "google/protobuf/io/coded_stream.h"
 
 #include <limits.h>
 
@@ -28,9 +29,18 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/optimization.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1034,3 +1044,4 @@ uint8_t* CodedOutputStream::WriteStringWithSizeToArray(absl::string_view str,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

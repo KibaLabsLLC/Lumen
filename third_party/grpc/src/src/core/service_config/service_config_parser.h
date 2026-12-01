@@ -25,6 +25,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/validation_errors.h"
 
 namespace grpc_core {
 

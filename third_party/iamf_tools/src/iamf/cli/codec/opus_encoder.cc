@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/codec/opus_encoder.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -16,6 +17,24 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/codec/opus_utils.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/decoder_config/opus_decoder_config.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "include/opus.h"
+#include "include/opus_defines.h"
+#include "include/opus_types.h"
 
 namespace iamf_tools {
 

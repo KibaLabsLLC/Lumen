@@ -23,6 +23,8 @@
 
 #include <atomic>
 
+#include "absl/log/absl_check.h"
+#include "src/core/util/sync.h"
 
 namespace grpc_core {
 

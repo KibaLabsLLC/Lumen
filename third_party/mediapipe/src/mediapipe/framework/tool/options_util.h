@@ -15,6 +15,12 @@
 #ifndef MEDIAPIPE_FRAMEWORK_TOOL_OPTIONS_UTIL_H_
 #define MEDIAPIPE_FRAMEWORK_TOOL_OPTIONS_UTIL_H_
 
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/input_stream_shard.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/port/any_proto.h"
+#include "mediapipe/framework/tool/options_map.h"
 
 namespace mediapipe {
 

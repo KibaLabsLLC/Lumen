@@ -18,6 +18,9 @@ limitations under the License.
 
 #include <jni.h>
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/vision/core/frame_buffer.h"
+#include "tensorflow_lite_support/cc/task/vision/proto/class_proto_inc.h"
 
 namespace tflite {
 namespace task {

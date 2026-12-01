@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_TENSORFLOW_TEXT_SHIMS_TENSORFLOW_CORE_LIB_CORE_STATUS_H_
 #define THIRD_PARTY_TENSORFLOW_TEXT_SHIMS_TENSORFLOW_CORE_LIB_CORE_STATUS_H_
 
+#include "absl/status/status.h"
 
 namespace tensorflow {
 using Status = ::absl::Status;

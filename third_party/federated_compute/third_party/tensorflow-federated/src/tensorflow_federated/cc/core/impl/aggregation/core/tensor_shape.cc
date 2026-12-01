@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor_shape.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor.pb.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

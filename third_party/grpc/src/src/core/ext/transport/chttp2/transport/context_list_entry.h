@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "src/core/telemetry/tcp_tracer.h"
 
 namespace grpc_core {
 

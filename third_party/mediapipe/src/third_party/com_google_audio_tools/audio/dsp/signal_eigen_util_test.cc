@@ -14,10 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/signal_eigen_util.h"
 
 #include <cmath>
 #include <complex>
 
+#include "audio/dsp/testing_util.h"
+#include "glog/logging.h"
+#include "gtest/gtest.h"
+#include "benchmark/benchmark.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 namespace {

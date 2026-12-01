@@ -14,6 +14,8 @@
 
 #include <cstddef>
 
+#include "libSYS/include/FDK_audio.h"
+#include "libSYS/include/machine_type.h"
 
 namespace iamf_tools {
 

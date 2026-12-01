@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/call/request_buffer.h"
 
 #include <cstdint>
 #include <optional>
 
+#include "absl/strings/str_cat.h"
+#include "src/core/util/match.h"
 
 namespace grpc_core {
 

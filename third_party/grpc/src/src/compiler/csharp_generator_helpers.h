@@ -19,6 +19,8 @@
 #ifndef GRPC_INTERNAL_COMPILER_CSHARP_GENERATOR_HELPERS_H
 #define GRPC_INTERNAL_COMPILER_CSHARP_GENERATOR_HELPERS_H
 
+#include "src/compiler/config.h"
+#include "src/compiler/generator_helpers.h"
 
 namespace grpc_csharp_generator {
 

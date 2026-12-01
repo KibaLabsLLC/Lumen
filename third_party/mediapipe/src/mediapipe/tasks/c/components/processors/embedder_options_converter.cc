@@ -13,6 +13,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/components/processors/embedder_options.h"
+#include "mediapipe/tasks/cc/components/processors/embedder_options.h"
 
 namespace mediapipe::tasks::c::components::processors {
 

@@ -18,6 +18,7 @@
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
+#include "src/core/lib/slice/slice.h"
 
 namespace grpc_event_engine::experimental {
 

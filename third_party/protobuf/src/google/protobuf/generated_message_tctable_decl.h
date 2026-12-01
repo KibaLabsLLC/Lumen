@@ -17,8 +17,16 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "absl/log/absl_check.h"
+#include "absl/types/span.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/wire_format_lite.h"
 
 // Must come last:
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -625,5 +633,6 @@ constexpr TcParseTable<0> CreateStubTcParseTable(
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_GENERATED_MESSAGE_TCTABLE_DECL_H__

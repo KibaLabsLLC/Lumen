@@ -8,8 +8,12 @@
 #ifndef UPB_MINI_TABLE_SUB_H_
 #define UPB_MINI_TABLE_SUB_H_
 
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef union upb_MiniTableSub upb_MiniTableSub;
 
@@ -37,5 +41,6 @@ UPB_API_INLINE const upb_MiniTable* upb_MiniTableSub_Message(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_SUB_H_ */

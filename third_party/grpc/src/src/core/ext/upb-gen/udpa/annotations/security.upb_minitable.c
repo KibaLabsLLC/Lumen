@@ -7,8 +7,13 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "udpa/annotations/security.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField udpa_annotations_FieldSecurityAnnotation__fields[2] = {
@@ -57,4 +62,5 @@ const upb_MiniTableFile udpa_annotations_security_proto_upb_file_layout = {
   1,
 };
 
+#include "upb/port/undef.inc"
 

@@ -18,11 +18,13 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifndef GRPC_POSIX_FORK
 
 #include <grpc/fork.h>
 
+#include "absl/log/absl_log.h"
 
 //
 // NOTE: FORKING IS NOT GENERALLY SUPPORTED, THIS IS ONLY INTENDED TO WORK

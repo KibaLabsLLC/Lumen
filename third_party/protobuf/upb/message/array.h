@@ -10,8 +10,15 @@
 
 #include <stddef.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mem/arena.h"
+#include "upb/message/internal/array.h"
+#include "upb/message/internal/types.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_Array upb_Array;
 
@@ -99,5 +106,6 @@ UPB_API_INLINE bool upb_Array_IsFrozen(const upb_Array* arr);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_ARRAY_H_ */

@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "HalideBuffer.h"
+#include "HalideRuntime.h"
 
 namespace mediapipe {
 namespace frame_buffer {

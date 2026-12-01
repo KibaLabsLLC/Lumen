@@ -18,6 +18,9 @@
 
 #include <map>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/packet_set.h"
 
 namespace mediapipe {
 

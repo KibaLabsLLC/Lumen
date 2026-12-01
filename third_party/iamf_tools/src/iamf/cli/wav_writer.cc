@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/wav_writer.h"
 
 #include <algorithm>
 #include <cerrno>
@@ -21,6 +22,19 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/obu/types.h"
+#include "src/dsp/write_wav_file.h"
 
 namespace iamf_tools {
 

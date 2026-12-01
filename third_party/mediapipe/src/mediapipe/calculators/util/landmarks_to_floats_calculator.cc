@@ -29,6 +29,12 @@
 #include <cmath>
 #include <vector>
 
+#include "Eigen/Core"  // from @eigen
+#include "mediapipe/calculators/util/landmarks_to_floats_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

@@ -11,6 +11,7 @@
  * accessed through reflective APIs exposed through mini table accessors.
  */
 
+#include "upb/message/copy.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,8 +21,23 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb.h"
+#include "google/protobuf/test_messages_proto2.upb_minitable.h"
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/message/accessors.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/test/test.upb.h"
+#include "upb/test/test.upb_minitable.h"
+#include "upb/wire/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace {
 

@@ -1,6 +1,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_RESOURCES_SERVICE_H_
 #define MEDIAPIPE_FRAMEWORK_RESOURCES_SERVICE_H_
 
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/framework/resources.h"
 
 namespace mediapipe {
 

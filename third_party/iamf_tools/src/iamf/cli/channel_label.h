@@ -17,6 +17,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/status/statusor.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/recon_gain_info_parameter_data.h"
 
 namespace iamf_tools {
 

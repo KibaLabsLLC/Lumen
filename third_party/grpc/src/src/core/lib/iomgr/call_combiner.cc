@@ -16,10 +16,16 @@
 //
 //
 
+#include "src/core/lib/iomgr/call_combiner.h"
 
 #include <grpc/support/port_platform.h>
 #include <inttypes.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/telemetry/stats.h"
+#include "src/core/telemetry/stats_data.h"
+#include "src/core/util/crash.h"
 
 namespace grpc_core {
 

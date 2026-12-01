@@ -2,8 +2,11 @@
 #include <stdint.h>
 #include <string.h>
 #include <zlib.h> // For crc32_combine.
+#include "abstractfile.h"
+#include "common.h"
 #include <dmg/attribution.h>
 #include <dmg/dmg.h>
+#include "sizedbuf.h"
 
 typedef struct AttributionPreservingSentinelData {
   SizedBuf* sentinelBuf;

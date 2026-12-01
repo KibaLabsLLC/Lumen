@@ -1,3 +1,4 @@
+#include "mediapipe/gpu/gl_texture_util.h"
 
 namespace mediapipe {
 

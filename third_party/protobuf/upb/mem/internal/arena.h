@@ -12,8 +12,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/port/sanitizers.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // This is QUITE an ugly hack, which specifies the number of pointers needed
 // to equal (or exceed) the storage required for one upb_Arena.
@@ -214,5 +216,6 @@ void* UPB_PRIVATE(_upb_Arena_Steal)(struct upb_Arena* a, size_t* size);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MEM_INTERNAL_ARENA_H_ */

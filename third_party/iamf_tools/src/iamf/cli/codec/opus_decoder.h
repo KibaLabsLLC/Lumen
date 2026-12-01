@@ -16,6 +16,14 @@
 #include <memory>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/codec/decoder_base.h"
+#include "iamf/obu/decoder_config/opus_decoder_config.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "include/opus.h"
 
 namespace iamf_tools {
 

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/resolver/endpoint_addresses.h"
 
 #include <grpc/support/port_platform.h>
 #include <string.h>
@@ -24,6 +25,14 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "src/core/lib/address_utils/sockaddr_utils.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/util/useful.h"
 
 // IWYU pragma: no_include <sys/socket.h>
 

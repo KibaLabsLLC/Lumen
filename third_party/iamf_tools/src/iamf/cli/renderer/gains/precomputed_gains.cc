@@ -9,7 +9,9 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/renderer/gains/precomputed_gains.h"
 
+#include "absl/container/flat_hash_map.h"
 
 namespace iamf_tools {
 

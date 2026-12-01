@@ -24,6 +24,12 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/strings/string_view.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_args.h"
+#include "src/core/util/ref_counted.h"
+#include "src/core/util/ref_counted_ptr.h"
+#include "src/core/util/validation_errors.h"
 
 struct grpc_channel_credentials;
 

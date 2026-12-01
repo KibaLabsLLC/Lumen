@@ -11,6 +11,8 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "google/protobuf/arena.h"
 
 using UNITTEST::TestAllTypes;
 

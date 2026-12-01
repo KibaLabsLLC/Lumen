@@ -12,8 +12,14 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/arena.h"
 
 // must be last:
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -661,5 +667,6 @@ using MicroStringExtra =
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_MICRO_STRING_H__

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/security/credentials/tls/grpc_tls_crl_provider.h"
 
 #include <grpc/support/port_platform.h>
 #include <limits.h>
@@ -32,8 +33,20 @@
 #include <openssl/pem.h>
 #include <openssl/x509.h>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/types/span.h"
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/slice/slice.h"
+#include "src/core/util/load_file.h"
 
 #if !defined(__Fuchsia__)
+#include "src/core/util/directory_reader.h"
 #endif  // !defined(__Fuchsia__)
 
 namespace grpc_core {

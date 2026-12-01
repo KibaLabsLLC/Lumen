@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_DEPS_RE2_H_
 #define MEDIAPIPE_FRAMEWORK_DEPS_RE2_H_
 
+#include "re2/re2.h"
 
 using re2::LazyRE2;
 using re2::RE2;

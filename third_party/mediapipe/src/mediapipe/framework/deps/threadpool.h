@@ -20,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/deps/thread_options.h"
 
 namespace mediapipe {
 

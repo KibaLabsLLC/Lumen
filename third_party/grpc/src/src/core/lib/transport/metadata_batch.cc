@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/transport/metadata_batch.h"
 
 #include <grpc/support/port_platform.h>
 #include <string.h>
@@ -19,6 +20,13 @@
 #include <algorithm>
 #include <string>
 
+#include "absl/base/no_destructor.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "src/core/lib/transport/timeout_encoding.h"
 
 namespace grpc_core {
 namespace metadata_detail {

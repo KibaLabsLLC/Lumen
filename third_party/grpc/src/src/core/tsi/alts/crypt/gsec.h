@@ -29,6 +29,7 @@
 #include <memory>
 #include <vector>
 
+#include "absl/types/span.h"
 
 namespace grpc_core {
 

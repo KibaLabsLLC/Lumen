@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/channel/channel_args.h"
 
 #include <grpc/impl/channel_arg_names.h>
 #include <grpc/support/alloc.h>
@@ -31,6 +32,13 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 

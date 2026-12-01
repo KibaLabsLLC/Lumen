@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/rational_factor_resampler.h"
 
 #include <assert.h>
 #include <math.h>
@@ -21,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "audio/dsp/portable/rational_factor_resampler_kernel.h"
 
 const RationalFactorResamplerOptions kRationalFactorResamplerDefaultOptions = {
   /*max_denominator=*/1000,

@@ -9,11 +9,20 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/renderer/loudspeakers_renderer.h"
 
 #include <cstddef>
 #include <optional>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/cli/renderer/gains/get_gains.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

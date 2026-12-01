@@ -19,6 +19,8 @@
 
 #include <string>
 
+#include "src/core/lib/security/authorization/evaluate_args.h"
+#include "src/core/util/ref_counted.h"
 
 namespace grpc_core {
 

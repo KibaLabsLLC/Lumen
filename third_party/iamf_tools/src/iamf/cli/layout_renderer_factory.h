@@ -17,6 +17,11 @@
 #include <memory>
 #include <vector>
 
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/renderer/layout_renderer_base.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/param_definitions/mix_gain_param_definition.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

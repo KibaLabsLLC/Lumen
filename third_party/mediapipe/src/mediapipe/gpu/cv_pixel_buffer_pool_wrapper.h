@@ -25,6 +25,13 @@
 #include <memory>
 #include <string>
 
+#include "CoreFoundation/CFBase.h"
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/gpu/cv_texture_cache_manager.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/multi_pool.h"
+#include "mediapipe/gpu/pixel_buffer_pool_util.h"
+#include "mediapipe/objc/CFHolder.h"
 
 namespace mediapipe {
 

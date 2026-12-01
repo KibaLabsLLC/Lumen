@@ -20,6 +20,7 @@ limitations under the License.
 #include <string>
 #include <vector>
 
+#include "mediapipe/tasks/cc/components/containers/proto/embeddings.pb.h"
 
 namespace mediapipe::tasks::components::containers {
 

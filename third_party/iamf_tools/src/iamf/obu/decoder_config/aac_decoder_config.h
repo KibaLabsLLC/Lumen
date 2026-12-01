@@ -17,6 +17,9 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/write_bit_buffer.h"
 
 namespace iamf_tools {
 

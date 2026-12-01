@@ -22,8 +22,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/types/span.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -85,5 +88,6 @@ class PROTOC_EXPORT Subprocess {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_SUBPROCESS_H__

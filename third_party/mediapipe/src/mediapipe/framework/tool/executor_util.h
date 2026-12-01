@@ -17,6 +17,7 @@
 
 #include <cstdint>
 
+#include "mediapipe/framework/calculator.pb.h"
 
 namespace mediapipe {
 

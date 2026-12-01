@@ -5,11 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode_fast/dispatch.h"
 
 #include <stdint.h>
 
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/data.h"
+#include "upb/wire/internal/decoder.h"
+#include "upb/wire/internal/eps_copy_input_stream.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_NOINLINE UPB_PRESERVE_NONE upb_FastDecoder_Return
 upb_DecodeFast_MessageIsDoneFallback(UPB_PARSE_PARAMS) {

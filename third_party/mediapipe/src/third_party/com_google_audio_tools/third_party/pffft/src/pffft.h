@@ -17,5 +17,6 @@
 #ifndef THIRD_PARTY_PFFFT_SRC_PFFFT_H_
 #define THIRD_PARTY_PFFFT_SRC_PFFFT_H_
 
+#include "pffft/pffft.h"
 
 #endif  // THIRD_PARTY_PFFFT_SRC_PFFFT_H_

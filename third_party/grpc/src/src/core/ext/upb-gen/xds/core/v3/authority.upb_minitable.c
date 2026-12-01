@@ -7,8 +7,13 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "xds/core/v3/authority.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField xds_core_v3_Authority__fields[1] = {
@@ -42,4 +47,5 @@ const upb_MiniTableFile xds_core_v3_authority_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

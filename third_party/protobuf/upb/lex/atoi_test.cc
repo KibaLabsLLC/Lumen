@@ -5,10 +5,12 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/lex/atoi.h"
 
 #include <string.h>
 
 #include <gtest/gtest.h>
+#include "absl/strings/str_cat.h"
 
 TEST(AtoiTest, Uint64) {
   uint64_t val;

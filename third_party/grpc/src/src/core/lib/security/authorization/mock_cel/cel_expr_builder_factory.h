@@ -19,6 +19,8 @@
 
 #include <memory>
 
+#include "src/core/lib/security/authorization/mock_cel/cel_expression.h"
+#include "src/core/lib/security/authorization/mock_cel/flat_expr_builder.h"
 
 namespace grpc_core {
 namespace mock_cel {

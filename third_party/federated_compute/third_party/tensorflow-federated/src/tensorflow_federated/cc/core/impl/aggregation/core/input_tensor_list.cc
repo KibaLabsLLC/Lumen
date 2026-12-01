@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/input_tensor_list.h"
 
 #include <cstddef>
 #include <initializer_list>
 #include <utility>
 #include <vector>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

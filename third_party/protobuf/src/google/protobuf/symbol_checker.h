@@ -18,8 +18,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -135,5 +137,6 @@ class PROTOBUF_EXPORT SymbolChecker {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_SYMBOL_CHECKER_H__

@@ -18,6 +18,11 @@
 #include <atomic>
 #include <cstdint>
 
+#include "src/core/ext/transport/chaotic_good/pending_connection.h"
+#include "src/core/lib/promise/party.h"
+#include "src/core/lib/promise/promise.h"
+#include "src/core/lib/slice/slice_buffer.h"
+#include "src/core/lib/transport/promise_endpoint.h"
 
 namespace grpc_core {
 namespace chaotic_good {

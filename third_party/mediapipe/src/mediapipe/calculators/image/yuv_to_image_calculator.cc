@@ -16,6 +16,16 @@
 #include <string>
 #include <utility>
 
+#include "absl/status/status.h"       // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "libyuv/convert_argb.h"      // from @libyuv
+#include "libyuv/video_common.h"      // from @libyuv
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/yuv_image.h"
 
 namespace mediapipe {
 namespace api2 {

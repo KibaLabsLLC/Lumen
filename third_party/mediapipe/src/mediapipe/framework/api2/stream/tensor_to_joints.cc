@@ -1,4 +1,11 @@
+#include "mediapipe/framework/api2/stream/tensor_to_joints.h"
 
+#include "mediapipe/calculators/tensor/tensor_to_joints_calculator.h"
+#include "mediapipe/calculators/tensor/tensor_to_joints_calculator.pb.h"
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/formats/body_rig.pb.h"
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe::api2::builder {
 

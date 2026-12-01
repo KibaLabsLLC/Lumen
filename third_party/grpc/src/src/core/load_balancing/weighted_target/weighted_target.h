@@ -19,6 +19,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/resolver/endpoint_addresses.h"
 
 // Channel arg key indicating the weighted_target child name.
 #define GRPC_ARG_LB_WEIGHTED_TARGET_CHILD \

@@ -35,7 +35,11 @@
 #ifndef AUDIO_LINEAR_FILTERS_PERCEPTUAL_FILTER_DESIGN_H_
 #define AUDIO_LINEAR_FILTERS_PERCEPTUAL_FILTER_DESIGN_H_
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/discretization.h"
+#include "audio/linear_filters/filter_poles_and_zeros.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

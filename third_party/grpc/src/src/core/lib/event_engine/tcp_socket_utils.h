@@ -20,6 +20,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/status/statusor.h"
 
 namespace grpc_event_engine::experimental {
 

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/tsi/ssl_transport_security_utils.h"
 
 #include <grpc/support/port_platform.h>
 #include <openssl/bio.h>
@@ -29,6 +30,11 @@
 #include <openssl/x509.h>
 #include <openssl/x509v3.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "src/core/tsi/transport_security_interface.h"
 
 namespace grpc_core {
 

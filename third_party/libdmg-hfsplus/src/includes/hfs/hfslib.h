@@ -1,4 +1,6 @@
+#include "common.h"
 #include "hfsplus.h"
+#include "abstractfile.h"
 
 /* Strategies for handling input files that are symlinks. */
 typedef enum {

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/logging.h"
 
 #ifndef __cplusplus
 #error This test must compile in C++ mode.

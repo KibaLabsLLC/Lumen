@@ -10,8 +10,11 @@
 
 #include <cstddef>
 
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -52,4 +55,5 @@ class PROTOBUF_EXPORT ZeroCopyStreamByteSink {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 #endif  // GOOGLE_PROTOBUF_IO_ZERO_COPY_SINK_H__

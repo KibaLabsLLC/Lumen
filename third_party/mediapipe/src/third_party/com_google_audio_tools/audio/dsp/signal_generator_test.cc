@@ -14,10 +14,17 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/signal_generator.h"
 
 #include <cmath>
 #include <vector>
 
+#include "audio/dsp/testing_util.h"
+#include "audio/dsp/types.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/strings/str_format.h"
+#include "third_party/eigen3/Eigen/Core"
 
 
 

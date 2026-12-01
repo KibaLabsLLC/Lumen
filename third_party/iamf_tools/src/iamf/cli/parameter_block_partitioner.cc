@@ -9,12 +9,28 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/parameter_block_partitioner.h"
 
 #include <algorithm>
 #include <cstdint>
 #include <list>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/cli/cli_util.h"
+#include "iamf/cli/proto/ia_sequence_header.pb.h"
+#include "iamf/cli/proto/obu_header.pb.h"
+#include "iamf/cli/proto/parameter_block.pb.h"
+#include "iamf/cli/proto/parameter_data.pb.h"
+#include "iamf/cli/proto_conversion/proto_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/common/utils/obu_util.h"
+#include "iamf/obu/param_definitions/subblock_schedule.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

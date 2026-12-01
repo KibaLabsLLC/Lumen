@@ -12,6 +12,8 @@
 
 #include <string>
 
+#include "absl/container/flat_hash_set.h"
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode_fast/select.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,8 +13,15 @@
 #include <cstring>
 
 #include <gtest/gtest.h>
+#include "absl/base/macros.h"
+#include "upb/mem/arena.hpp"
+#include "upb/mini_table/internal/message.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/test_util/field_types.h"
+#include "upb/wire/test_util/make_mini_table.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace test {

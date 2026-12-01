@@ -20,6 +20,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
 
 namespace iamf_tools {
 

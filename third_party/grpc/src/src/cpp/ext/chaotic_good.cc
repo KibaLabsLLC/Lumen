@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/cpp/ext/chaotic_good.h"
 
 #include <grpc/grpc.h>
 
 #include <memory>
 
+#include "src/core/ext/transport/chaotic_good/client/chaotic_good_connector.h"
+#include "src/core/ext/transport/chaotic_good/server/chaotic_good_server.h"
 
 namespace grpc {
 

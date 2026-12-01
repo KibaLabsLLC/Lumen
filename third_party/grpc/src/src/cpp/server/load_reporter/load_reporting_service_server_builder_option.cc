@@ -26,6 +26,7 @@
 #include <memory>
 #include <vector>
 
+#include "src/cpp/server/load_reporter/load_reporting_service_server_builder_plugin.h"
 
 namespace grpc {
 namespace load_reporter {

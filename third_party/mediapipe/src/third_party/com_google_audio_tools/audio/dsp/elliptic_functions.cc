@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/elliptic_functions.h"
 
 #include <cmath>
 #include <limits>
 #include <vector>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "glog/logging.h"
 
 using std::complex;
 

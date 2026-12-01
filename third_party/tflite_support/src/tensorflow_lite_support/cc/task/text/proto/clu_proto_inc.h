@@ -16,5 +16,6 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_CLU_PROTO_INC_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_CLU_PROTO_INC_H_
 
+#include "tensorflow_lite_support/cc/task/text/proto/clu.pb.h"
 
 #endif  // TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_PROTO_CLU_PROTO_INC_H_

@@ -13,11 +13,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/write_wav_file.h"
 
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/write_wav_file_generic.h"
 
 static size_t WriteBytes(const void* bytes, size_t num_bytes, void* io_ptr) {
   return fwrite(bytes, 1, num_bytes, (FILE*)io_ptr);

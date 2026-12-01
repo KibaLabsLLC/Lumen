@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb_generator/common.h"
 
 #include <assert.h>
 #include <stdint.h>
@@ -12,8 +13,15 @@
 
 #include <string>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/reflection/def.hpp"
 
 // Must be last
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {

@@ -7,6 +7,20 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "google/protobuf/message_lite.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/api3/graph.h"
+#include "mediapipe/framework/api3/internal/graph_builder.h"
+#include "mediapipe/framework/api3/side_packet.h"
+#include "mediapipe/framework/api3/stream.h"
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/calculator_contract.h"
+#include "mediapipe/framework/deps/registration.h"
+#include "mediapipe/framework/mediapipe_options.pb.h"
+#include "mediapipe/framework/stream_handler.pb.h"
 
 namespace mediapipe {
 namespace api2 {

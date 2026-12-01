@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/channel/channel_stack.h"
 
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
@@ -23,6 +24,12 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/channel/channel_fwd.h"
+#include "src/core/lib/surface/channel_init.h"
+#include "src/core/util/alloc.h"
 
 using grpc_event_engine::experimental::EventEngine;
 

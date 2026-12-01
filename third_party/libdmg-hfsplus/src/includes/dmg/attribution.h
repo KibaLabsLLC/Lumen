@@ -1,6 +1,9 @@
 #ifndef ATTRIBUTION_H
 #define ATTRIBUTION_H
 
+#include "abstractfile.h"
+#include "common.h"
+#include "sizedbuf.h"
 #include <stdint.h>
 
 #define ATTR_SIGNATURE 0x61747472 // 'attr'

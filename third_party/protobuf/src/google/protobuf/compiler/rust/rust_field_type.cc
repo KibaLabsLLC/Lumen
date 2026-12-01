@@ -1,4 +1,8 @@
+#include "google/protobuf/compiler/rust/rust_field_type.h"
 
+#include "absl/log/absl_log.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

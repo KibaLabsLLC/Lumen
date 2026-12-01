@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/calculator_context_manager.h"
 
 #include <utility>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/memory/memory.h"          // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 namespace mediapipe {
 

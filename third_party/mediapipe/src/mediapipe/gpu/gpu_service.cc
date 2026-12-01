@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gpu_service.h"
 
+#include "absl/base/attributes.h"  // from @com_google_absl
 
 namespace mediapipe {
 

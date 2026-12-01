@@ -17,6 +17,8 @@
 #include <memory>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

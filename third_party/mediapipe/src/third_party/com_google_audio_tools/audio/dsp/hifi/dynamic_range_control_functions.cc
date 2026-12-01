@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/hifi/dynamic_range_control_functions.h"
 
 namespace audio_dsp {
 namespace internal {

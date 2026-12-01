@@ -21,6 +21,11 @@ limitations under the License.
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/tasks/cc/text/tokenizers/tokenizer.h"
+#include "src/sentencepiece_processor.h"  // from @com_google_sentencepiece
 
 namespace mediapipe {
 namespace tasks {

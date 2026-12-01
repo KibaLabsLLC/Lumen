@@ -15,6 +15,9 @@
 #ifndef GRPC_SRC_CORE_FILTER_FILTER_ARGS_H
 #define GRPC_SRC_CORE_FILTER_FILTER_ARGS_H
 
+#include "src/core/filter/blackboard.h"
+#include "src/core/lib/channel/channel_fwd.h"
+#include "src/core/util/match.h"
 
 namespace grpc_core {
 

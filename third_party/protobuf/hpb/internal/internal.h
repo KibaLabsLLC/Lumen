@@ -11,8 +11,11 @@
 #include <cstdint>
 #include <utility>
 
+#include "hpb/multibackend.h"
 
 #if HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
 #endif  // HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
 
 namespace hpb::internal {

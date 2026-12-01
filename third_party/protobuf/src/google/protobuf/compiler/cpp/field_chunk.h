@@ -4,8 +4,14 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/cpp/field_layout.h"
+#include "google/protobuf/compiler/cpp/helpers.h"
+#include "google/protobuf/compiler/cpp/options.h"
+#include "google/protobuf/descriptor.h"
 
 // must be last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -105,5 +111,6 @@ std::vector<const FieldDescriptor*> ExtractFields(ChunkIterator it,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_CPP_FIELD_CHUNK_H__

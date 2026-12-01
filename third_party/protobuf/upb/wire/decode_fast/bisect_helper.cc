@@ -1,6 +1,9 @@
 
 #include <iostream>
 
+#include "absl/flags/flag.h"
+#include "absl/flags/parse.h"
+#include "upb/wire/decode_fast/select.h"
 
 ABSL_FLAG(int, function_idx, -1, "The function index to test.");
 

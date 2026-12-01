@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,6 +21,33 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/status_macros.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/cli_util.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_base.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/renderer/layout_renderer_base.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

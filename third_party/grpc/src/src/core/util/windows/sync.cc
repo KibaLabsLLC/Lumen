@@ -26,6 +26,7 @@
 #include <grpc/support/sync.h>
 #include <grpc/support/time.h>
 
+#include "absl/log/absl_check.h"
 
 void gpr_mu_init(gpr_mu* mu) {
   InitializeCriticalSection(&mu->cs);

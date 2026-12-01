@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/transport/bdp_estimator.h"
 
 #include <grpc/support/port_platform.h>
 #include <inttypes.h>
@@ -23,6 +24,8 @@
 
 #include <algorithm>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
 
 namespace grpc_core {
 

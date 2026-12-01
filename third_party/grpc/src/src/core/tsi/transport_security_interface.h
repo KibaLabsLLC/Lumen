@@ -25,6 +25,7 @@
 
 #include <string>
 
+#include "src/core/lib/debug/trace.h"
 
 // --- tsi result ---
 

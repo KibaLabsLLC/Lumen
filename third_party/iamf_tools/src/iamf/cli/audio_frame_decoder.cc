@@ -9,22 +9,41 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/audio_frame_decoder.h"
 
 #include <memory>
 #include <utility>
 #include <variant>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/codec/decoder_base.h"
+#include "iamf/cli/codec/lpcm_decoder.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/decoder_config/aac_decoder_config.h"
+#include "iamf/obu/decoder_config/lpcm_decoder_config.h"
+#include "iamf/obu/decoder_config/opus_decoder_config.h"
+#include "iamf/obu/substream_channel_count.h"
 
 // These defines are not part of an official API and are likely to change or be
 // removed.  Please do not depend on them.
 // TODO(b/401063570): Remove these statements when no longer disabling FLAC/AAC.
 #ifndef IAMF_TOOLS_DISABLE_AAC_DECODER
+#include "iamf/cli/codec/aac_decoder.h"
 #endif
 
 #ifndef IAMF_TOOLS_DISABLE_FLAC_DECODER
+#include "iamf/cli/codec/flac_decoder.h"
 #endif
 
 #ifndef IAMF_TOOLS_DISABLE_OPUS_DECODER
+#include "iamf/cli/codec/opus_decoder.h"
 #endif
 
 namespace iamf_tools {

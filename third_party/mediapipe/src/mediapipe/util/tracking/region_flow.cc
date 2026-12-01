@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/region_flow.h"
 
 #include <stddef.h>
 
@@ -19,6 +20,13 @@
 #include <memory>
 #include <numeric>
 
+#include "absl/container/node_hash_map.h"  // from @com_google_absl
+#include "absl/container/node_hash_set.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "absl/strings/str_cat.h"          // from @com_google_absl
+#include "mediapipe/util/tracking/measure_time.h"
+#include "mediapipe/util/tracking/parallel_invoker.h"
 
 namespace mediapipe {
 

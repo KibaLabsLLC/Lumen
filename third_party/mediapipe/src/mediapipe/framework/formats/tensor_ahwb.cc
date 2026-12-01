@@ -1,3 +1,6 @@
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/tensor.h"
 
 #ifdef MEDIAPIPE_TENSOR_USE_AHWB
 #include <EGL/egl.h>
@@ -8,6 +11,16 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/const_init.h"           // from @com_google_absl
+#include "absl/base/log_severity.h"         // from @com_google_absl
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"            // from @com_google_absl
+#include "absl/log/absl_log.h"              // from @com_google_absl
+#include "absl/synchronization/mutex.h"     // from @com_google_absl
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "mediapipe/framework/formats/ahwb_gpu_releaser.h"
+#include "mediapipe/framework/formats/hardware_buffer.h"
+#include "mediapipe/gpu/gl_base.h"
 #endif  // MEDIAPIPE_TENSOR_USE_AHWB
 
 namespace mediapipe {

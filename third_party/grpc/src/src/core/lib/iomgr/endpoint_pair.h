@@ -21,6 +21,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/endpoint.h"
 
 struct grpc_endpoint_pair {
   grpc_endpoint* client;

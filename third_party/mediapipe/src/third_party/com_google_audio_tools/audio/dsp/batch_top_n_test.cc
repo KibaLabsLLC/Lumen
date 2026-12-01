@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/batch_top_n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -24,6 +25,10 @@
 #include <string>
 #include <vector>
 
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 namespace {

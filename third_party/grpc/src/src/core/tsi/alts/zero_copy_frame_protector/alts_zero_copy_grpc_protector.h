@@ -22,6 +22,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/tsi/alts/crypt/gsec.h"
+#include "src/core/tsi/transport_security_interface.h"
 
 //
 // This method creates an ALTS zero-copy grpc protector.

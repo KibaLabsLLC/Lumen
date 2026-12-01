@@ -10,8 +10,16 @@
 #include <type_traits>
 
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/generated_message_bases.h"
+#include "google/protobuf/internal_metadata_locator.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/repeated_ptr_field.h"
+#include "google/protobuf/unittest.pb.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -425,3 +433,4 @@ TEST(GeneratedMessageTest, PackedTypesSize) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

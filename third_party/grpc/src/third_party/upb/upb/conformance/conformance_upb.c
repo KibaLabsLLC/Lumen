@@ -14,8 +14,22 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include "conformance/conformance.upb.h"
+#include "conformance/conformance.upbdefs.h"
+#include "editions/golden/test_messages_proto2_editions.upbdefs.h"
+#include "editions/golden/test_messages_proto3_editions.upbdefs.h"
+#include "google/protobuf/test_messages_proto2.upbdefs.h"
+#include "google/protobuf/test_messages_proto3.upbdefs.h"
+#include "upb/base/upcast.h"
+#include "upb/json/decode.h"
+#include "upb/json/encode.h"
+#include "upb/reflection/message.h"
+#include "upb/text/encode.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 int test_count = 0;
 bool verbose = false; /* Set to true to get req/resp printed on stderr. */

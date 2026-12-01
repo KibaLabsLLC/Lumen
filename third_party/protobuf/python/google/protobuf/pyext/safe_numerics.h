@@ -11,6 +11,7 @@
 
 #include <limits>
 
+#include "absl/log/absl_check.h"
 
 namespace google {
 namespace protobuf {

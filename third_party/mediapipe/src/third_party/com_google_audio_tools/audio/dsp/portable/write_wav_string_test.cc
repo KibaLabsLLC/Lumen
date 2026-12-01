@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/write_wav_string.h"
 
 #include <cstdint>
 #include <string>
 
+#include "audio/util/wavfile.h"
+#include "gtest/gtest.h"
 
 namespace audio_dsp {
 namespace {

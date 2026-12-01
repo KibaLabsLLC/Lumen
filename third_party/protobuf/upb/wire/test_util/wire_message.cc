@@ -5,12 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/test_util/wire_message.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <variant>
 
+#include "absl/log/absl_check.h"
+#include "upb/base/internal/endian.h"
+#include "upb/wire/reader.h"
+#include "upb/wire/types.h"
 
 namespace upb {
 namespace test {

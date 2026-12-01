@@ -11,12 +11,19 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "src/core/lib/event_engine/thread_pool/thread_count.h"
 
 #include <grpc/support/port_platform.h>
 #include <inttypes.h>
 
 #include <cstddef>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_format.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "src/core/util/time.h"
 
 namespace grpc_event_engine::experimental {
 

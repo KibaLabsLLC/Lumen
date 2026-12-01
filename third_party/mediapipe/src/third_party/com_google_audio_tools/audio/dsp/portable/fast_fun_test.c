@@ -13,10 +13,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/fast_fun.h"
 
 #include <math.h>
 #include <string.h>
 
+#include "audio/dsp/portable/fast_fun_compute_tables.h"
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUniform(void) { return (double)rand() / RAND_MAX; }
 

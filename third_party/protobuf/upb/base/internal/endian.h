@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -40,5 +41,6 @@ UPB_INLINE uint64_t upb_BigEndian64(uint64_t val) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_BASE_INTERNAL_ENDIAN_H_ */

@@ -10,8 +10,10 @@
 
 #include <stdint.h>
 
+#include "upb/mini_table/internal/enum.h"
 
 // Must be last
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTableEnum upb_MiniTableEnum;
 
@@ -27,5 +29,6 @@ UPB_API_INLINE bool upb_MiniTableEnum_CheckValue(const upb_MiniTableEnum* e,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_ENUM_H_ */

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/datatype.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

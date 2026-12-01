@@ -5,11 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_table/internal/message.h"
 
 #include <stddef.h>
 
+#include "upb/message/internal/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // A MiniTable for a statically tree shaken message.  Messages that use this
 // MiniTable are guaranteed to remain unlinked; unlike the empty message, this

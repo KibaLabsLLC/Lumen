@@ -20,6 +20,18 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"        // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/calculator_options.pb.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/tool/container_util.h"
+#include "mediapipe/framework/tool/name_util.h"
+#include "mediapipe/framework/tool/subgraph_expansion.h"
+#include "mediapipe/framework/tool/switch_container.pb.h"
 
 namespace mediapipe {
 namespace tool {

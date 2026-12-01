@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/crossover.h"
 
+#include "audio/linear_filters/biquad_filter_design.h"
 
 namespace linear_filters {
 namespace {

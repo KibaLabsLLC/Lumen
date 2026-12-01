@@ -13,12 +13,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
 
 #include <iterator>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "mediapipe/tasks/cc/components/containers/proto/embeddings.pb.h"
 
 namespace mediapipe::tasks::components::containers {
 

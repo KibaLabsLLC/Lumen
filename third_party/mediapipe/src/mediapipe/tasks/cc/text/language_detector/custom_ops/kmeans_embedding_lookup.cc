@@ -13,12 +13,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/kmeans_embedding_lookup.h"
 
 #include <algorithm>
 #include <cstdint>
 #include <iostream>
 #include <vector>
 
+#include "tensorflow/lite/kernels/internal/tensor_ctypes.h"  // from @litert
+#include "tensorflow/lite/kernels/kernel_util.h"             // from @litert
 
 namespace mediapipe::tflite_operations {
 namespace kmeans_embedding_lookup_op {

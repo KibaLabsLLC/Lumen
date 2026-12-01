@@ -11,6 +11,9 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/log/absl_log.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 namespace hpb {
 namespace internal {

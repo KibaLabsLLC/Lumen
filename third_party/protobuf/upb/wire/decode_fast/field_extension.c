@@ -7,8 +7,21 @@
 
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/decode_fast/cardinality.h"
+#include "upb/wire/decode_fast/data.h"
+#include "upb/wire/decode_fast/dispatch.h"
+#include "upb/wire/decode_fast/field_helpers.h"
+#include "upb/wire/decode_fast/field_parsers.h"
+#include "upb/wire/internal/decoder.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_FORCEINLINE void _upb_FastDecoder_PickHandlerForExtensionOrUnknown(
     struct upb_Decoder* d, const char* ptr, const upb_MiniTable* table,

@@ -10,7 +10,14 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/api/conversion/profile_conversion.h"
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
+#include "iamf/obu/ia_sequence_header.h"
 
 namespace iamf_tools {
 

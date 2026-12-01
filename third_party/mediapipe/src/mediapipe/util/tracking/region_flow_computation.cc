@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/region_flow_computation.h"
 
 #include <algorithm>
 #include <cmath>
@@ -24,6 +25,30 @@
 #include <unordered_map>
 #include <utility>
 
+#include "Eigen/Core"                      // from @eigen
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/container/node_hash_set.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "absl/memory/memory.h"            // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/framework/port/opencv_features2d_inc.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/framework/port/opencv_video_inc.h"
+#include "mediapipe/framework/port/vector.h"
+#include "mediapipe/util/tracking/camera_motion.pb.h"
+#include "mediapipe/util/tracking/image_util.h"
+#include "mediapipe/util/tracking/measure_time.h"
+#include "mediapipe/util/tracking/motion_estimation.h"
+#include "mediapipe/util/tracking/motion_estimation.pb.h"
+#include "mediapipe/util/tracking/motion_models.h"
+#include "mediapipe/util/tracking/parallel_invoker.h"
+#include "mediapipe/util/tracking/region_flow.h"
+#include "mediapipe/util/tracking/tone_estimation.h"
+#include "mediapipe/util/tracking/tone_estimation.pb.h"
+#include "mediapipe/util/tracking/tone_models.h"
+#include "mediapipe/util/tracking/tone_models.pb.h"
 
 using std::max;
 using std::min;

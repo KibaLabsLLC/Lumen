@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/ext/filters/fault_injection/fault_injection_filter.h"
 
 #include <grpc/status.h>
 #include <grpc/support/port_platform.h>
@@ -27,6 +28,25 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/log/absl_log.h"
+#include "absl/meta/type_traits.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/ext/filters/fault_injection/fault_injection_service_config_parser.h"
+#include "src/core/lib/channel/channel_stack.h"
+#include "src/core/lib/channel/status_util.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/promise/sleep.h"
+#include "src/core/lib/promise/try_seq.h"
+#include "src/core/lib/transport/metadata_batch.h"
+#include "src/core/lib/transport/transport.h"
+#include "src/core/service_config/service_config_call_data.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

@@ -1,7 +1,12 @@
+#include "audio/dsp/portable/rational_factor_resampler.h"
 
 #include <math.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
+#include "audio/dsp/portable/phasor_rotator.h"
+#include "audio/dsp/portable/rational_factor_resampler_kernel.h"
 
 /* Tested sample rates in Hz. */
 static const float kRates[] = {

@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/tool/executor_util.h"
 
 #include <string>
 
+#include "mediapipe/framework/mediapipe_options.pb.h"
+#include "mediapipe/framework/thread_pool_executor.pb.h"
 
 namespace mediapipe {
 namespace tool {

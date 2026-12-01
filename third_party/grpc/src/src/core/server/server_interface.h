@@ -20,6 +20,8 @@
 #include <grpc/impl/compression_types.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/channelz/channelz.h"
+#include "src/core/lib/channel/channel_args.h"
 
 namespace grpc_core {
 

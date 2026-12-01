@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_SINGLETON_H_
 #define MEDIAPIPE_PORT_SINGLETON_H_
 
+#include "mediapipe/framework/deps/singleton.h"
 
 #endif  // MEDIAPIPE_PORT_SINGLETON_H_

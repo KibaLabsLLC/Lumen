@@ -10,8 +10,12 @@
 
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/field.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Extract a field number from a 2-byte tag.
 UPB_INLINE uint32_t _upb_DecodeFast_Tag2FieldNumber(uint64_t data) {
@@ -96,5 +100,6 @@ _upb_MiniTableField_GetWireType(const upb_MiniTableField* field) {
   }
 }
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_DECODE_FAST_FIELD_HELPERS_H_

@@ -1,4 +1,7 @@
+#include "mediapipe/framework/api2/stream/threshold.h"
 
+#include "mediapipe/calculators/util/thresholding_calculator.pb.h"
+#include "mediapipe/framework/api2/builder.h"
 
 namespace mediapipe::api2::builder {
 

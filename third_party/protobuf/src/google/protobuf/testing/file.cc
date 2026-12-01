@@ -8,6 +8,7 @@
 // Author: kenton@google.com (Kenton Varda)
 // emulates google3/file/base/file.cc
 
+#include "google/protobuf/testing/file.h"
 
 #include <stdio.h>
 #include <sys/stat.h>
@@ -22,8 +23,15 @@
 #endif
 #include <errno.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/io_win32.h"
+#include "google/protobuf/stubs/status_macros.h"
 
 // Needs to be last.
+#include "google/protobuf/port_def.inc"  // NOLINT
 
 namespace google {
 namespace protobuf {
@@ -195,3 +203,4 @@ bool File::ChangeWorkingDirectory(absl::string_view new_working_directory) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"  // NOLINT

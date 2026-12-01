@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/proto_api.h"
 
 #include <Python.h>
 
@@ -12,6 +13,9 @@
 #include <memory>
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/message.h"
 namespace google {
 namespace protobuf {
 namespace python {

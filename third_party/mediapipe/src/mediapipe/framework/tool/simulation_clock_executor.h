@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_TOOL_SIMULATION_CLOCK_EXECUTOR_H_
 #define MEDIAPIPE_FRAMEWORK_TOOL_SIMULATION_CLOCK_EXECUTOR_H_
 
+#include "mediapipe/framework/thread_pool_executor.h"
+#include "mediapipe/framework/tool/simulation_clock.h"
 
 namespace mediapipe {
 

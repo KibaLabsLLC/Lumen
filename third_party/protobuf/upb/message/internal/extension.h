@@ -10,8 +10,16 @@
 
 #include <stddef.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/internal/array.h"
+#include "upb/message/internal/map.h"
+#include "upb/message/internal/types.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/internal/field.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // The internal representation of an extension is self-describing: it contains
 // enough information that we can serialize it to binary format without needing
@@ -67,5 +75,6 @@ UPB_INLINE bool UPB_PRIVATE(_upb_Extension_IsEmpty)(const upb_Extension* ext) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_INTERNAL_EXTENSION_H_ */

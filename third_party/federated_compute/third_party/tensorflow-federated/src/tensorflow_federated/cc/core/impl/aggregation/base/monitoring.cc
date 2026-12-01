@@ -14,10 +14,12 @@
  * limitations under the License.
  */
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/monitoring.h"
 
 #include <sstream>
 #include <string>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/base/base_name.h"
 
 namespace tensorflow_federated {
 

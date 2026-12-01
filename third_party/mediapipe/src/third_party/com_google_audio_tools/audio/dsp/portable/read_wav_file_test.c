@@ -13,12 +13,15 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/read_wav_file.h"
 
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/write_wav_file.h"
 
 /* Instructions for generating arrays below:
  * Wav data can be generated using python.

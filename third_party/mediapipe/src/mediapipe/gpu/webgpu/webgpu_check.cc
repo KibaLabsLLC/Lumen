@@ -1,8 +1,10 @@
+#include "mediapipe/gpu/webgpu/webgpu_check.h"
 
 #if __EMSCRIPTEN__
 #include <emscripten/emscripten.h>
 #else
 #if MEDIAPIPE_USE_WEBGPU
+#include "mediapipe/gpu/webgpu/webgpu_device_registration.h"
 #endif  // MEDIAPIPE_USE_WEBGPU
 #endif  // __EMSCRIPTEN__
 

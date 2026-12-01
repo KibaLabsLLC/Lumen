@@ -14,6 +14,7 @@
 
 #include <cstdint>
 
+#include "Halide.h"
 
 namespace {
 

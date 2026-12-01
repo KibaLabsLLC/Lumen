@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_descriptor/decode.h"
 
 #include <inttypes.h>
 #include <stddef.h>
@@ -12,18 +13,41 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/status.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/alloc.h"
+#include "upb/mem/arena.h"
+#include "upb/message/internal/map_entry.h"
+#include "upb/message/internal/types.h"
+#include "upb/mini_descriptor/internal/base92.h"
+#include "upb/mini_descriptor/internal/decoder.h"
+#include "upb/mini_descriptor/internal/modifiers.h"
+#include "upb/mini_descriptor/internal/wire_constants.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
+#include "upb/mini_table/sub.h"
 
 // Our awkward dance for including fasttable only when it is enabled.
+#include "upb/port/def.inc"
 #if UPB_FASTTABLE
 #define UPB_INCLUDE_FAST_DECODE
 #endif
+#include "upb/port/undef.inc"
 
 #ifdef UPB_INCLUDE_FAST_DECODE
+#include "upb/wire/decode_fast/function_array.h"
+#include "upb/wire/decode_fast/select.h"
 #endif
 
 #undef UPB_INCLUDE_FAST_DECODE
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // We reserve unused hasbits to make room for upb_Message fields.
 #define kUpb_Reserved_Hasbytes sizeof(struct upb_Message)

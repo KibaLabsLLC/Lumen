@@ -16,6 +16,9 @@
 
 #include <utility>
 
+#include "absl/strings/str_cat.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/util/crash.h"  // IWYU pragma: keep
 
 #ifdef GRPC_LINUX_EVENTFD
 
@@ -23,8 +26,11 @@
 #include <sys/eventfd.h>
 #include <unistd.h>
 
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_posix.h"
 #endif
 
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_eventfd.h"
+#include "src/core/util/strerror.h"
 
 namespace grpc_event_engine::experimental {
 
@@ -95,6 +101,7 @@ EventFdWakeupFd::CreateEventFdWakeupFd() {
 
 #else  //  GRPC_LINUX_EVENTFD
 
+#include "src/core/util/crash.h"
 
 absl::Status EventFdWakeupFd::Init() { grpc_core::Crash("unimplemented"); }
 

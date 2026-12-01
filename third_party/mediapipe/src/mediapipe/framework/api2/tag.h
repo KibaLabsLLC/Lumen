@@ -3,6 +3,7 @@
 
 #include <utility>
 
+#include "mediapipe/framework/api2/const_str.h"
 
 namespace mediapipe {
 namespace api2 {

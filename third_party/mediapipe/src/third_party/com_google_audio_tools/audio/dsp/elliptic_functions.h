@@ -44,6 +44,7 @@
 
 #include <complex>
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

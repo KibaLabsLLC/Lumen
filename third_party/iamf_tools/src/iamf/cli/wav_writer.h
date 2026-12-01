@@ -20,6 +20,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

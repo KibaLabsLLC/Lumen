@@ -25,6 +25,14 @@
 
 #include <memory>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/iomgr/iomgr_fwd.h"
+#include "src/core/resolver/endpoint_addresses.h"
+#include "src/core/util/sync.h"
 
 #define GRPC_DNS_ARES_DEFAULT_QUERY_TIMEOUT_MS 120000
 

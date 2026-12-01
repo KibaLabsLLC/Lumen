@@ -18,6 +18,11 @@ limitations under the License.
 
 #include <stdbool.h>
 
+#include "mediapipe/tasks/c/audio/core/common.h"
+#include "mediapipe/tasks/c/components/containers/embedding_result.h"
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/vision/core/image.h"
 
 #ifndef MP_EXPORT
 #if defined(_MSC_VER)

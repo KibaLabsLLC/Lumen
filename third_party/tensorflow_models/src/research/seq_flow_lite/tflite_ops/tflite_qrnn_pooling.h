@@ -15,6 +15,8 @@ limitations under the License.
 #ifndef TENSORFLOW_MODELS_SEQ_FLOW_LITE_TFLITE_OPS_TFLITE_QRNN_POOLING_H_
 #define TENSORFLOW_MODELS_SEQ_FLOW_LITE_TFLITE_OPS_TFLITE_QRNN_POOLING_H_
 
+#include "absl/base/macros.h"
+#include "tensorflow/lite/kernels/register.h"
 
 namespace seq_flow_lite {
 namespace ops {

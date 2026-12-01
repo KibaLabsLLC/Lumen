@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_UTIL_TFLITE_CONFIG_H_
 #define MEDIAPIPE_UTIL_TFLITE_CONFIG_H_
 
+#include "mediapipe/framework/calculator_framework.h"
 
 // MediaPipe code should use the following defines to determine whether TFLite
 // GPU support is available, and whether GL or Metal inference is available.
@@ -39,6 +40,7 @@
   ((MEDIAPIPE_TFLITE_GL_INFERENCE) || (MEDIAPIPE_TFLITE_METAL_INFERENCE))
 
 #if MEDIAPIPE_TFLITE_GL_INFERENCE
+#include "tensorflow/lite/delegates/gpu/gl/gl_buffer.h"  // from @litert
 #endif                                          // MEDIAPIPE_TFLITE_GL_INFERENCE
 
 #if MEDIAPIPE_TFLITE_METAL_INFERENCE

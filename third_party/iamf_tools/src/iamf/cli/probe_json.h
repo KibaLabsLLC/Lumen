@@ -14,6 +14,7 @@
 
 #include <string>
 
+#include "iamf/cli/probe.h"
 
 namespace iamf_tools {
 

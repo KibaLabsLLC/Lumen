@@ -14,11 +14,25 @@
 // limitations under the License.
 //
 
+#include "src/core/lib/surface/channel_create.h"
 
 #include <grpc/grpc.h>
 #include <grpc/impl/channel_arg_names.h>
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_check.h"
+#include "src/core/channelz/channelz.h"
+#include "src/core/client_channel/client_channel.h"
+#include "src/core/client_channel/direct_channel.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/experiments/experiments.h"
+#include "src/core/lib/surface/channel.h"
+#include "src/core/lib/surface/channel_stack_type.h"
+#include "src/core/lib/surface/lame_client.h"
+#include "src/core/lib/surface/legacy_channel.h"
+#include "src/core/telemetry/stats.h"
+#include "src/core/telemetry/stats_data.h"
 
 namespace grpc_core {
 

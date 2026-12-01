@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "google/protobuf/json_enumvalue_options.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const UPB_PRIVATE(upb_GeneratedExtensionListEntry)* UPB_PRIVATE(upb_generated_extension_list);
 typedef struct {
@@ -71,4 +75,5 @@ const upb_MiniTableFile google_protobuf_json_enumvalue_options_proto_upb_file_la
   1,
 };
 
+#include "upb/port/undef.inc"
 

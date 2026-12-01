@@ -5,10 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/io/tokenizer.h"
 
 #include <gtest/gtest.h>
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_format.h"
+#include "upb/io/chunked_input_stream.h"
+#include "upb/io/string.h"
+#include "upb/lex/unicode.h"
+#include "upb/mem/arena.hpp"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace google {
 namespace protobuf {

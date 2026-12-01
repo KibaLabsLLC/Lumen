@@ -18,9 +18,12 @@ limitations under the License.
 // Author: aappleby@google.com (Austin Appleby)
 //         jyrki@google.com (Jyrki Alakuijala)
 
+#include "mediapipe/tasks/cc/text/language_detector/custom_ops/utils/hash/murmur.h"
 
 #include <cstdint>
 
+#include "absl/base/optimization.h"  // from @com_google_absl
+#include "mediapipe/util/endian.h"
 
 namespace mediapipe::tasks::text::language_detector::custom_ops::hash {
 

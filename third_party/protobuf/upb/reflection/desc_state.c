@@ -5,8 +5,10 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/desc_state.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 bool _upb_DescState_Grow(upb_DescState* d, upb_Arena* a) {
   const size_t oldbufsize = d->bufsize;

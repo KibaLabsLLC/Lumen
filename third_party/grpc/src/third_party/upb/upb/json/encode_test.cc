@@ -5,11 +5,20 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/json/encode.h"
 
 #include <cstddef>
 #include <string>
 
+#include "google/protobuf/struct.upb.h"
 #include <gtest/gtest.h>
+#include "upb/base/status.hpp"
+#include "upb/base/upcast.h"
+#include "upb/json/test.upb.h"
+#include "upb/json/test.upbdefs.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.hpp"
 
 static std::string JsonEncode(const upb_test_Box* msg, int options) {
   upb::Arena a;

@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "src/core/lib/event_engine/posix_engine/lockfree_event.h"
 
 #include <grpc/support/atm.h>
 #include <grpc/support/port_platform.h>
@@ -18,6 +19,12 @@
 #include <atomic>
 #include <cstdint>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "src/core/lib/event_engine/posix_engine/event_poller.h"
+#include "src/core/lib/event_engine/posix_engine/posix_engine_closure.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/status_helper.h"
 
 //  'state' holds the to call when the fd is readable or writable respectively.
 //    It can contain one of the following values:

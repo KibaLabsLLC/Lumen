@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/webgpu/webgpu_device_registration.h"
 
 #include <memory>
 #include <utility>
 
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "third_party/dawn/include/webgpu/webgpu_cpp.h"
 
 namespace mediapipe {
 

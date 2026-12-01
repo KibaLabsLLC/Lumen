@@ -12,9 +12,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tflite_ops/denylist.h"  // seq_flow_lite
 
 #include <cstdint>
 
+#include "absl/container/flat_hash_set.h"
+#include "tensorflow/lite/context.h"
+#include "tflite_ops/quantization_util.h"  // seq_flow_lite
 
 namespace seq_flow_lite {
 namespace ops {

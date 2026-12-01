@@ -28,6 +28,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "src/core/tsi/alts/handshaker/alts_tsi_handshaker.h"
+#include "src/proto/grpc/gcp/altscontext.upb.h"
+#include "upb/mem/arena.hpp"
 
 namespace grpc {
 namespace experimental {

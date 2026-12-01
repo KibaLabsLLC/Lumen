@@ -12,6 +12,15 @@
 
 #include <cstring>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/string_view.h"
+#include "hpb/internal/internal.h"
+#include "hpb/ptr.h"
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
 
 namespace hpb::interop::upb {
 

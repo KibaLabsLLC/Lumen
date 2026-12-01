@@ -13,6 +13,7 @@
 #include <stdio.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Must be inside def.inc/undef.inc
 #if UPB_HWASAN
@@ -188,5 +189,6 @@ UPB_INLINE void UPB_PRIVATE(upb_Xsan_AccessReadWrite)(upb_Xsan *xsan) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_PORT_SANITIZERS_H_

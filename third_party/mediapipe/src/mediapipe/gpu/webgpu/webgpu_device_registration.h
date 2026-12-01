@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_GPU_WEBGPU_WEBGPU_DEVICE_REGISTRATION_H_
 #define MEDIAPIPE_GPU_WEBGPU_WEBGPU_DEVICE_REGISTRATION_H_
 
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "third_party/dawn/include/webgpu/webgpu_cpp.h"
 
 namespace mediapipe {
 

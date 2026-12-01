@@ -10,8 +10,11 @@
 #ifndef UPB_REFLECTION_MESSAGE_DEF_H_
 #define UPB_REFLECTION_MESSAGE_DEF_H_
 
+#include "upb/base/string_view.h"
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Well-known field tag numbers for map-entry messages.
 #define kUpb_MapEntry_KeyFieldNumber 1
@@ -150,5 +153,6 @@ UPB_API upb_WellKnown upb_MessageDef_WellKnownType(const upb_MessageDef* m);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_MESSAGE_DEF_H_ */

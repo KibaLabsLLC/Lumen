@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "protostore/crc32.h"
 
 #include <cstdint>
 #include <zlib.h>
 
+#include "absl/strings/string_view.h"
 
 namespace protostore {
 

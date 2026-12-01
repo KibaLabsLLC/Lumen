@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace {
 

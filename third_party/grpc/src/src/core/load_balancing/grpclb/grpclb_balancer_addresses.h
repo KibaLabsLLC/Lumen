@@ -20,6 +20,8 @@
 #include <grpc/grpc.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/resolver/endpoint_addresses.h"
 
 namespace grpc_core {
 

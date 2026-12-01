@@ -10,6 +10,22 @@
 #include <memory>
 
 #include <gtest/gtest.h>
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "hpb_generator/tests/child_model.hpb.h"
+#include "hpb_generator/tests/no_package.hpb.h"
+#include "hpb_generator/tests/null_enum.hpb.h"
+#include "hpb_generator/tests/set_alias.hpb.h"
+#include "hpb_generator/tests/test_enum.hpb.h"
+#include "hpb_generator/tests/test_extension.hpb.h"
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb/arena.h"
+#include "hpb/backend/upb/interop.h"
+#include "hpb/hpb.h"
+#include "hpb/options.h"
+#include "hpb/ptr.h"
+#include "hpb/requires.h"
+#include "hpb/status.h"
 
 namespace {
 

@@ -1,3 +1,4 @@
+#include "mediapipe/gpu/webgpu/webgpu_utils.h"
 
 #include <cstdint>
 #include <memory>
@@ -5,10 +6,16 @@
 #include <string>
 #include <utility>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "absl/time/time.h"             // from @com_google_absl
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten/em_js.h>
 
+#include "mediapipe/web/jspi_check.h"
 #endif  // __EMSCRIPTEN__
 
 namespace mediapipe {

@@ -1,3 +1,4 @@
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 namespace mediapipe {
 namespace internal {

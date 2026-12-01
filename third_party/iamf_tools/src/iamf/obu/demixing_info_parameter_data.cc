@@ -9,12 +9,20 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/obu/demixing_info_parameter_data.h"
 
 #include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <string>
 
+#include "absl/base/no_destructor.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/write_bit_buffer.h"
 
 namespace iamf_tools {
 

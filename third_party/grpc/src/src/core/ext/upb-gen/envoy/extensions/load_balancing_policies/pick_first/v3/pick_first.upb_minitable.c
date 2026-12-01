@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/extensions/load_balancing_policies/pick_first/v3/pick_first.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField envoy_extensions_load_balancing_policies_pick_first_v3_PickFirst__fields[1] = {
@@ -42,4 +46,5 @@ const upb_MiniTableFile envoy_extensions_load_balancing_policies_pick_first_v3_p
   0,
 };
 
+#include "upb/port/undef.inc"
 

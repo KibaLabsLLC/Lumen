@@ -12,11 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/profiler/graph_profiler.h"
 
 #include <fstream>
 #include <list>
 #include <memory>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/log/absl_log.h"           // from @com_google_absl
+#include "absl/status/status.h"          // from @com_google_absl
+#include "absl/status/status_macros.h"   // from @com_google_absl
+#include "absl/strings/substitute.h"     // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "absl/time/time.h"              // from @com_google_absl
+#include "mediapipe/framework/port/advanced_proto_lite_inc.h"
+#include "mediapipe/framework/port/file_helpers.h"
+#include "mediapipe/framework/port/proto_ns.h"
+#include "mediapipe/framework/port/re2.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/profiler/profiler_resource_util.h"
+#include "mediapipe/framework/tool/name_util.h"
+#include "mediapipe/framework/tool/tag_map.h"
+#include "mediapipe/framework/tool/validate_name.h"
 
 namespace mediapipe {
 

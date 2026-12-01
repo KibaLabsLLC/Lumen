@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/codec/flac_encoder.h"
 
 #include <array>
 #include <cstddef>
@@ -19,6 +20,21 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/proto/codec_config.pb.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/map_utils.h"
+#include "iamf/obu/decoder_config/flac_decoder_config.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "include/FLAC/format.h"
+#include "include/FLAC/ordinals.h"
+#include "include/FLAC/stream_encoder.h"
 
 namespace iamf_tools {
 

@@ -22,11 +22,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "audio/dsp/kiss_fft.h"
 
 #include <algorithm>
 #include <complex>
 #include <memory>
 
+#include "absl/log/die_if_null.h"
+#include "glog/logging.h"
+#include "third_party/kissfft/kiss_fft_float.h"
 
 namespace audio_dsp {
 

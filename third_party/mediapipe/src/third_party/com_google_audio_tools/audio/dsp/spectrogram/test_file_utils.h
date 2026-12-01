@@ -24,6 +24,10 @@
 #include <string>
 #include <vector>
 
+#include "audio/dsp/portable/read_wav_file.h"
+#include "absl/log/check.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 
 namespace audio_dsp {
 

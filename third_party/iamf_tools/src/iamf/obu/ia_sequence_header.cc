@@ -9,9 +9,19 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/obu/ia_sequence_header.h"
 
 #include <cstdint>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/obu_header.h"
 
 namespace iamf_tools {
 

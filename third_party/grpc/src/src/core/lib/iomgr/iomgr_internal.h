@@ -22,6 +22,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/iomgr/error.h"
 
 typedef struct grpc_iomgr_object {
   char* name;

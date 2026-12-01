@@ -13,9 +13,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/c/common_utils.h"
 
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/cord.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/common.h"
 
 namespace tflite {
 namespace support {

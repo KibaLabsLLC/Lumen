@@ -16,6 +16,10 @@
 #include <functional>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

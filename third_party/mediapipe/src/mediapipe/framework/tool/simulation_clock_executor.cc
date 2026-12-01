@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/tool/simulation_clock_executor.h"
 
+#include "mediapipe/framework/tool/simulation_clock.h"
 
 namespace mediapipe {
 

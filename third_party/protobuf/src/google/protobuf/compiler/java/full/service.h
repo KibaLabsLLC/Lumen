@@ -12,6 +12,8 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_JAVA_IMMUTABLE_SERVICE_H__
 #define GOOGLE_PROTOBUF_COMPILER_JAVA_IMMUTABLE_SERVICE_H__
 
+#include "google/protobuf/compiler/java/generator_factory.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

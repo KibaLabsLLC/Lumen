@@ -16,6 +16,14 @@
 #include <list>
 #include <memory>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/downmixer.h"
+#include "iamf/cli/sample_processor_base.h"
 
 namespace iamf_tools {
 

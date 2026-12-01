@@ -21,7 +21,11 @@
 
 #include <vector>
 
+#include "audio/dsp/mfcc/dct.h"
+#include "audio/dsp/mfcc/mel_filterbank.h"
+#include "glog/logging.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

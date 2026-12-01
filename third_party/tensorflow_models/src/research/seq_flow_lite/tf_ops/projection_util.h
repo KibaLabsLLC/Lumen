@@ -20,6 +20,7 @@ limitations under the License.
 #include <unordered_map>
 #include <vector>
 
+#include "icu4c/source/common/unicode/utf8.h"
 
 inline constexpr int kFirstCapOffset = 3;
 inline constexpr int kAllCapsOffset = 4;

@@ -17,6 +17,8 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/lib/slice/slice_buffer.h"
 
 /// Internal bit flag for grpc_begin_message's \a flags signaling the use of
 /// compression for the message. (Does not apply for stream compression.)

@@ -14,11 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/resampler_rational_factor.h"
 
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
 
+#include "audio/dsp/bessel_functions.h"
 
 namespace audio_dsp {
 

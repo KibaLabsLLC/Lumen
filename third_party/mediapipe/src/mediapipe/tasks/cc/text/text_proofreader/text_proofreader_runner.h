@@ -18,6 +18,14 @@ limitations under the License.
 
 #include <memory>
 
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/status/status.h"             // from @com_google_absl
+#include "absl/status/statusor.h"           // from @com_google_absl
+#include "absl/strings/string_view.h"       // from @com_google_absl
+#include "absl/synchronization/mutex.h"     // from @com_google_absl
+#include "c/conversation.h"                 // from @litert_lm
+#include "c/engine.h"                       // from @litert_lm
+#include "mediapipe/tasks/cc/text/text_proofreader/text_proofreader.h"
 
 namespace mediapipe::tasks::text::text_proofreader {
 

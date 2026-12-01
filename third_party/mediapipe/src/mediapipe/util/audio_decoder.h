@@ -20,8 +20,20 @@
 #include <string>
 #include <vector>
 
+#include "absl/flags/flag.h"     // from @com_google_absl
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/time/time.h"      // from @com_google_absl
+#include "mediapipe/framework/formats/time_series_header.pb.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/util/audio_decoder.pb.h"
 
 extern "C" {
+#include "libavcodec/avcodec.h"
+#include "libavformat/avformat.h"
+#include "libavutil/avutil.h"
+#include "libavutil/dict.h"
+#include "mediapipe/util/audio_decoder.pb.h"
 }
 
 namespace mediapipe {

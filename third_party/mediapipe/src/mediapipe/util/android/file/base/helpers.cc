@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/android/file/base/helpers.h"
 
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -20,6 +21,8 @@
 
 #include <cstdint>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/port/file_helpers.h"
 
 namespace mediapipe {
 namespace file {

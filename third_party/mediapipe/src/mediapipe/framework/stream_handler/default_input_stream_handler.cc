@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/stream_handler/default_input_stream_handler.h"
 
 #include <algorithm>
 
+#include "absl/strings/substitute.h"  // from @com_google_absl
+#include "mediapipe/framework/input_stream_handler.h"
 
 namespace mediapipe {
 

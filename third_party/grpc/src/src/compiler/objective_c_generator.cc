@@ -16,6 +16,7 @@
  *
  */
 
+#include "src/compiler/objective_c_generator.h"
 
 #include <google/protobuf/compiler/objectivec/names.h>
 
@@ -23,6 +24,8 @@
 #include <set>
 #include <sstream>
 
+#include "src/compiler/config.h"
+#include "src/compiler/objective_c_generator_helpers.h"
 
 using ::google::protobuf::compiler::objectivec::ClassName;
 using ::grpc::protobuf::FileDescriptor;

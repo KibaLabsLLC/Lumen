@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/generated_message_tctable_gen.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -13,8 +14,22 @@
 #include <limits>
 #include <vector>
 
+#include "absl/container/fixed_array.h"
+#include "absl/log/absl_check.h"
+#include "absl/numeric/bits.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/optional.h"
+#include "absl/types/span.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/generated_message_tctable_decl.h"
+#include "google/protobuf/generated_message_tctable_impl.h"
+#include "google/protobuf/port.h"  // IWYU pragma: keep
+#include "google/protobuf/wire_format.h"
+#include "google/protobuf/wire_format_lite.h"
 
 // Must come last:
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -964,3 +979,4 @@ TailCallTableInfo::TailCallTableInfo(
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

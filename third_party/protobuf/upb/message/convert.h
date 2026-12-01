@@ -8,8 +8,13 @@
 #ifndef UPB_MESSAGE_CONVERT_H_
 #define UPB_MESSAGE_CONVERT_H_
 
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -55,5 +60,6 @@ const upb_Message* upb_Message_Convert(const upb_Message* src,
 }  // extern "C"
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MESSAGE_CONVERT_H_

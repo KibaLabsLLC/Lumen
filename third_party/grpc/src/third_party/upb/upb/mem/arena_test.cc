@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mem/arena.h"
 
 #include <stddef.h>
 
@@ -14,8 +15,15 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
+#include "absl/synchronization/notification.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "upb/mem/alloc.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace {
 

@@ -12,6 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tf_ops/projection_util.h"  // seq_flow_lite
 
 #include <cassert>
 #include <cstddef>
@@ -21,6 +22,8 @@ limitations under the License.
 #include <sstream>
 #include <unordered_set>
 
+#include "icu4c/source/common/unicode/uchar.h"
+#include "icu4c/source/common/unicode/utf8.h"
 
 namespace {
 

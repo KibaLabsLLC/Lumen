@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_PORT_DEFAULT_STATUS_MATCHERS_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_PORT_DEFAULT_STATUS_MATCHERS_H_
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #define SUPPORT_STATUS_MACROS_IMPL_CONCAT_INNER_(x, y) x##y
 #define SUPPORT_STATUS_MACROS_IMPL_CONCAT_(x, y) \

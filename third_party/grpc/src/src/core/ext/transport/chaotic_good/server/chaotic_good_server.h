@@ -24,6 +24,27 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/random/random.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "src/core/channelz/channelz.h"
+#include "src/core/ext/transport/chaotic_good/config.h"
+#include "src/core/ext/transport/chaotic_good/pending_connection.h"
+#include "src/core/handshaker/handshaker.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/iomgr/iomgr_fwd.h"
+#include "src/core/lib/promise/activity.h"
+#include "src/core/lib/promise/inter_activity_latch.h"
+#include "src/core/lib/resource_quota/memory_quota.h"
+#include "src/core/lib/resource_quota/resource_quota.h"
+#include "src/core/lib/slice/slice.h"
+#include "src/core/lib/transport/promise_endpoint.h"
+#include "src/core/server/server.h"
+#include "src/core/util/sync.h"
+#include "src/core/util/time.h"
 
 // Channel arg: integer number of data connections to specify
 // Defaults to 1 if not set

@@ -12,10 +12,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tensorflow_lite_support/scann_ondevice/cc/core/processor.h"
 
 #include <cstdint>
 
 #include <glog/logging.h>
+#include "tensorflow_lite_support/scann_ondevice/cc/core/index_table_sum.h"
+#include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 
 namespace tflite {
 namespace scann_ondevice {

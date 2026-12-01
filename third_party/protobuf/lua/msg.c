@@ -15,6 +15,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "lauxlib.h"
+#include "lua/upb.h"
+#include "upb/json/decode.h"
+#include "upb/json/encode.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/port/def.inc"
+#include "upb/reflection/message.h"
+#include "upb/text/encode.h"
 
 /*
  * Message/Map/Array objects.  These objects form a directed graph: a message

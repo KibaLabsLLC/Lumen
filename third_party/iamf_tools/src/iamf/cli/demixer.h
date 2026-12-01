@@ -15,6 +15,9 @@
 
 #include <functional>
 
+#include "absl/status/status.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
 
 namespace iamf_tools {
 

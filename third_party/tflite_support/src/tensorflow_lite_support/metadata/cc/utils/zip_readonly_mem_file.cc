@@ -13,10 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/metadata/cc/utils/zip_readonly_mem_file.h"
 
 #include <algorithm>
 #include <cstdio>
 
+#include "absl/strings/string_view.h"  // from @com_google_absl
 #include "third_party/zlib/contrib/minizip/ioapi.h"
 
 namespace tflite {

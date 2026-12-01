@@ -5,10 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/descriptor_containers.h"
 
 #include "google/protobuf/breaking_changes.h"
+#include "python/descriptor.h"
+#include "python/protobuf.h"
+#include "upb/reflection/def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Implements __repr__ as str(dict(self)).
 static PyObject* PyUpb_DescriptorMap_Repr(PyObject* _self) {
@@ -894,3 +899,4 @@ bool PyUpb_InitDescriptorContainers(PyObject* m) {
          s->generic_sequence_type;
 }
 
+#include "upb/port/undef.inc"

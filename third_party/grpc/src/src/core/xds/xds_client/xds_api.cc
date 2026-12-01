@@ -14,7 +14,13 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/xds_client/xds_api.h"
 
+#include "google/protobuf/struct.upb.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/upb_utils.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
 
 namespace grpc_core {
 

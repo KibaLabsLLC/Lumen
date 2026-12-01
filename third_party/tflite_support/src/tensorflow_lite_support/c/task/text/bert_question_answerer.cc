@@ -13,9 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/c/task/text/bert_question_answerer.h"
 
 #include <memory>
 
+#include "tensorflow_lite_support/cc/task/text/bert_question_answerer.h"
+#include "tensorflow_lite_support/cc/task/text/question_answerer.h"
 
 namespace {
 using BertQuestionAnswererCpp = ::tflite::task::text::BertQuestionAnswerer;

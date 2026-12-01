@@ -9,8 +9,10 @@
 #ifndef XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_MINITABLE_H_
 #define XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_MINITABLE_H_
 
+#include "upb/generated_code_support.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,5 +29,6 @@ extern const upb_MiniTableFile xds_core_v3_collection_entry_proto_upb_file_layou
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_CORE_V3_COLLECTION_ENTRY_PROTO_UPB_H__UPB_MINITABLE_H_ */

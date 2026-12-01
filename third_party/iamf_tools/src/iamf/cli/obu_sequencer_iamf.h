@@ -17,6 +17,12 @@
 #include <optional>
 #include <string>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

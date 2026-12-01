@@ -18,6 +18,8 @@
 #include <queue>
 #include <string>
 
+#include "mediapipe/framework/input_stream.h"
+#include "mediapipe/framework/packet.h"
 
 namespace mediapipe {
 

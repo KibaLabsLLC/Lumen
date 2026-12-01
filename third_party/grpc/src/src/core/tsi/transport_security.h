@@ -22,6 +22,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/tsi/transport_security_interface.h"
 
 // Base for tsi_frame_protector implementations.
 // See transport_security_interface.h for documentation.

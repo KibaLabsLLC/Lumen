@@ -18,6 +18,10 @@
 #include <ostream>
 #include <string>
 
+#include "mediapipe/framework/api3/packet.h"
+#include "mediapipe/framework/demangle.h"
+#include "mediapipe/framework/port/gmock.h"
+#include "mediapipe/framework/port/gtest.h"
 
 namespace mediapipe::api3 {
 

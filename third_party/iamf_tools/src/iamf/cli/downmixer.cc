@@ -10,9 +10,17 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/downmixer.h"
 
 #include <cstddef>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
 
 namespace iamf_tools {
 

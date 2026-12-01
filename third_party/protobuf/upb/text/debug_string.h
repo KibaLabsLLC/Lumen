@@ -10,8 +10,12 @@
 
 #include <stddef.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/text/options.h"  // IWYU pragma: export
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,5 +37,6 @@ UPB_API size_t upb_DebugString(const upb_Message* msg, const upb_MiniTable* mt,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_TEXT_ENCODE_DEBUG_H_ */

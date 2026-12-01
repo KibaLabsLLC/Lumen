@@ -13,6 +13,14 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "absl/container/flat_hash_set.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "flatbuffers/flexbuffers.h"  // flatbuffer
+#include "tensorflow/lite/context.h"
+#include "tensorflow/lite/string_util.h"
+#include "tf_ops/skipgram_finder.h"  // seq_flow_lite
+#include "tflite_ops/denylist.h"  // seq_flow_lite
 
 namespace seq_flow_lite {
 namespace ops {

@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/obu_processor_utils.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,6 +18,15 @@
 #include <variant>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/rendering_config.h"
 
 namespace iamf_tools {
 

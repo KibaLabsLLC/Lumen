@@ -52,6 +52,13 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/linear_filters/biquad_filter.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "audio/linear_filters/filter_traits.h"
+#include "glog/logging.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 
@@ -258,5 +265,6 @@ class LadderFilter {
 }  // namespace linear_filters
 
 // Hide implementation in another header.
+#include "audio/linear_filters/ladder_filter-inl.h"   // IWYU pragma: export
 
 #endif  // AUDIO_LINEAR_FILTERS_LADDER_FILTER_H_

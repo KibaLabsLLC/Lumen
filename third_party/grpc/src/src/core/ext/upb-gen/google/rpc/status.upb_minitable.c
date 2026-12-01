@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "google/rpc/status.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal google_rpc_Status__submsgs[1] = {
@@ -50,4 +54,5 @@ const upb_MiniTableFile google_rpc_status_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

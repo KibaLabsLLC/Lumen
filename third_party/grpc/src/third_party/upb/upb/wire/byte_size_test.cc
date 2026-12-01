@@ -5,8 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/byte_size.h"
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb.h"
+#include "google/protobuf/test_messages_proto2.upb_minitable.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_table/message.h"
 
 namespace {
 static const upb_MiniTable* kTestMiniTable =

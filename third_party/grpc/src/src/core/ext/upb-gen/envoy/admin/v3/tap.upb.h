@@ -9,10 +9,17 @@
 #ifndef ENVOY_ADMIN_V3_TAP_PROTO_UPB_H__UPB_H_
 #define ENVOY_ADMIN_V3_TAP_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/admin/v3/tap.upb_minitable.h"
 
+#include "envoy/config/tap/v3/common.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -111,5 +118,6 @@ UPB_INLINE struct envoy_config_tap_v3_TapConfig* envoy_admin_v3_TapRequest_mutab
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ADMIN_V3_TAP_PROTO_UPB_H__UPB_H_ */

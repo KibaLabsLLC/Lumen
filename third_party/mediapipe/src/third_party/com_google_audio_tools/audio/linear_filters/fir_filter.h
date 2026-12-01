@@ -19,6 +19,8 @@
 
 #include <algorithm>
 
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 // FirFilter implements a one dimensional, linear finite impulse response filter

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/box_tracker.h"
 
 #include <sys/stat.h>
 
@@ -19,6 +20,15 @@
 #include <fstream>
 #include <limits>
 
+#include "absl/log/absl_check.h"         // from @com_google_absl
+#include "absl/log/absl_log.h"           // from @com_google_absl
+#include "absl/strings/str_cat.h"        // from @com_google_absl
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "absl/time/clock.h"             // from @com_google_absl
+#include "absl/time/time.h"              // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/util/tracking/measure_time.h"
+#include "mediapipe/util/tracking/tracking.pb.h"
 
 namespace mediapipe {
 

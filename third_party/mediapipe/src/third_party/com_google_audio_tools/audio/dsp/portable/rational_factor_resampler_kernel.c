@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/rational_factor_resampler_kernel.h"
 
 #include <assert.h>
 #include <float.h>
 #include <math.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/math_constants.h"
 
 /* Evaluate I0(x), the zeroth-order modified Bessel function of the first kind,
  * which has expansion

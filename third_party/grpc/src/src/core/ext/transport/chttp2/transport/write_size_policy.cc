@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/ext/transport/chttp2/transport/write_size_policy.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <algorithm>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc_core {
 

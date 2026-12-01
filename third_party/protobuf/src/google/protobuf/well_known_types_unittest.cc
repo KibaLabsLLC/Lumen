@@ -6,6 +6,9 @@
 // https://developers.google.com/open-source/licenses/bsd
 #include <gtest/gtest.h>
 
+#include "google/protobuf/stubs/common.h"
+#include "google/protobuf/testing/googletest.h"
+#include "google/protobuf/unittest_well_known_types.pb.h"
 
 namespace google {
 namespace protobuf {

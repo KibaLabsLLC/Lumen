@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/json/encode.h"
 
 #include <ctype.h>
 #include <float.h>
@@ -13,8 +14,14 @@
 #include <stdarg.h>
 #include <string.h>
 
+#include "upb/lex/round_trip.h"
+#include "upb/message/map.h"
+#include "upb/port/vsnprintf_compat.h"
+#include "upb/reflection/message.h"
+#include "upb/wire/decode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   char *buf, *ptr, *end;

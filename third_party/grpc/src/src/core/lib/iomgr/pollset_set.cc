@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/iomgr/pollset_set.h"
 
 #include <grpc/support/port_platform.h>
 

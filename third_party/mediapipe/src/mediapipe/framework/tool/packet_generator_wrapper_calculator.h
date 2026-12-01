@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_TOOL_PACKET_GENERATOR_WRAPPER_CALCULATOR_H_
 #define MEDIAPIPE_FRAMEWORK_TOOL_PACKET_GENERATOR_WRAPPER_CALCULATOR_H_
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_base.h"
 
 namespace mediapipe {
 

@@ -20,6 +20,7 @@ limitations under the License.
 
 #include <string>
 
+#include "tensorflow/lite/c/common.h"
 
 namespace tflite {
 namespace metadata {

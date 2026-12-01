@@ -21,6 +21,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/tsi/alts/handshaker/alts_handshaker_client.h"
 
 namespace grpc_core {
 namespace internal {

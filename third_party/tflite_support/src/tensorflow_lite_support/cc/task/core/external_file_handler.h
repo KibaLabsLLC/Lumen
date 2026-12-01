@@ -19,6 +19,10 @@ limitations under the License.
 #include <cstdint>
 #include <memory>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/proto/external_file_proto_inc.h"
 
 #ifdef _WIN32
 typedef void* HANDLE;

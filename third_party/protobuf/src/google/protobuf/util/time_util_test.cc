@@ -5,11 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/util/time_util.h"
 
 #include <cstdint>
 #include <ctime>
 
+#include "google/protobuf/duration.pb.h"
+#include "google/protobuf/timestamp.pb.h"
+#include "google/protobuf/testing/googletest.h"
 #include <gtest/gtest.h>
+#include "google/protobuf/util/internal_timeval.h"  // IWYU pragma: keep for timeval
 
 namespace google {
 namespace protobuf {

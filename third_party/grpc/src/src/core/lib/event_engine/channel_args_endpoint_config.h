@@ -19,6 +19,8 @@
 
 #include <optional>
 
+#include "absl/strings/string_view.h"
+#include "src/core/lib/channel/channel_args.h"
 
 namespace grpc_event_engine::experimental {
 

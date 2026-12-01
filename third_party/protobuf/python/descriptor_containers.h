@@ -21,10 +21,12 @@
 // "adaptor" code we need to write.
 
 // clang-format on
+#include "Python.h"
 // clang-format off
 #include <stdbool.h>
 
 #include "protobuf.h"
+#include "upb/reflection/def.h"
 
 // -----------------------------------------------------------------------------
 // PyUpb_GenericSequence

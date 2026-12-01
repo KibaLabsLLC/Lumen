@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/filter/blackboard.h"
 
 namespace grpc_core {
 

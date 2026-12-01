@@ -18,6 +18,9 @@
 #include <cstdint>
 #include <string>
 
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/tasks/cc/core/host_environment.h"
+#include "mediapipe/tasks/cc/core/running_mode.h"
 
 namespace mediapipe {
 namespace tasks {

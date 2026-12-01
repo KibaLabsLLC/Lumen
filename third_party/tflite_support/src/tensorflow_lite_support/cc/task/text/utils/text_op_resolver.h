@@ -18,6 +18,7 @@ limitations under the License.
 
 #include <memory>
 
+#include "tensorflow/lite/core/api/op_resolver.h"
 
 namespace tflite {
 namespace task {

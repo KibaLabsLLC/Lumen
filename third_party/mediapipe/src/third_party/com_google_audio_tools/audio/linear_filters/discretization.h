@@ -42,7 +42,10 @@
 #include <cmath>
 #include <vector>
 
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "audio/linear_filters/filter_poles_and_zeros.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

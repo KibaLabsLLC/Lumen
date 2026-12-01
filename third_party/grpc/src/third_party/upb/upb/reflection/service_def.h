@@ -10,8 +10,10 @@
 #ifndef UPB_REFLECTION_SERVICE_DEF_H_
 #define UPB_REFLECTION_SERVICE_DEF_H_
 
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,5 +38,6 @@ const UPB_DESC(FeatureSet) *
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_SERVICE_DEF_H_ */

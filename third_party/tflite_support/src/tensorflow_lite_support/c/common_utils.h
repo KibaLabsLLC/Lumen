@@ -15,6 +15,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_C_COMMON_UTILS_H_
 #define TENSORFLOW_LITE_SUPPORT_C_COMMON_UTILS_H_
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/c/common.h"
 
 // Utils for Conversion of absl::Status to TfLiteError
 // -----------------------------------------------------------------

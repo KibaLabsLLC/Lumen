@@ -18,6 +18,7 @@ limitations under the License.
 
 #include <string>
 
+#include "absl/strings/str_format.h"  // from @com_google_absl
 
 namespace tflite {
 namespace scann_ondevice {

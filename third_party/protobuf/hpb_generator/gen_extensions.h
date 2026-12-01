@@ -8,6 +8,8 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_HPB_GEN_EXTENSIONS_H__
 #define GOOGLE_PROTOBUF_COMPILER_HPB_GEN_EXTENSIONS_H__
 
+#include "hpb_generator/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

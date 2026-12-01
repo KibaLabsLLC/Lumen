@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/testing_util.h"
 
 #include <complex>
 #include <deque>
@@ -22,6 +23,10 @@
 #include <list>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 namespace {

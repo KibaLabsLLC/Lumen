@@ -18,6 +18,10 @@ limitations under the License.
 
 #include <array>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "absl/types/optional.h"   // from @com_google_absl
+#include "mediapipe/tasks/cc/metadata/metadata_extractor.h"
+#include "mediapipe/tasks/metadata/metadata_schema_generated.h"
 
 namespace mediapipe {
 namespace tasks {

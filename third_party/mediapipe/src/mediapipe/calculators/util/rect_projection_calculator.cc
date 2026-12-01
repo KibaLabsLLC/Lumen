@@ -13,6 +13,8 @@
 // limitations under the License.
 #include <cmath>
 
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/rect.pb.h"
 
 namespace mediapipe {
 

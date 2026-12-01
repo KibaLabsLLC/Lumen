@@ -10,6 +10,9 @@
 
 #include <atomic>
 
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "upb/message/message.h"
 
 namespace hpb::internal {
 

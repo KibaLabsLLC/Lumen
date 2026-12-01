@@ -9,10 +9,15 @@
 #ifndef XDS_SERVICE_ORCA_V3_ORCA_PROTO_UPB_H__UPB_H_
 #define XDS_SERVICE_ORCA_V3_ORCA_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "xds/service/orca/v3/orca.upb_minitable.h"
 
+#include "xds/data/orca/v3/orca_load_report.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -155,5 +160,6 @@ UPB_INLINE bool xds_service_orca_v3_OrcaLoadReportRequest_add_request_cost_names
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_SERVICE_ORCA_V3_ORCA_PROTO_UPB_H__UPB_H_ */

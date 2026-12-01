@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/eps_copy_input_stream.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -14,6 +15,8 @@
 #include <variant>
 
 #include <gtest/gtest.h>
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
 
 namespace {
 

@@ -18,6 +18,11 @@
 #include <string>
 #include <vector>
 
+#include "mediapipe/calculators/tensor/sentencepiece_preprocessor_calculator.pb.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/tasks/cc/metadata/metadata_extractor.h"
 
 namespace mediapipe {
 

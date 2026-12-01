@@ -7,8 +7,14 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/service/discovery/v3/ads.upb_minitable.h"
+#include "envoy/service/discovery/v3/discovery.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 const upb_MiniTable envoy__service__discovery__v3__AdsDummy_msg_init = {
@@ -34,4 +40,5 @@ const upb_MiniTableFile envoy_service_discovery_v3_ads_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

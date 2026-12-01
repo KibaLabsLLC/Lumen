@@ -20,6 +20,14 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
+#include "mediapipe/tasks/cc/components/processors/embedder_options.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
+#include "runtime/engine/embedding_engine.h"          // from @litert_lm
+#include "runtime/executor/executor_settings_base.h"  // from @litert_lm
 
 namespace mediapipe::tasks::audio::audio_embedder {
 

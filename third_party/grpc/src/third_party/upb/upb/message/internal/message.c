@@ -5,12 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/message.h"
 
 #include <math.h>
 #include <string.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/mem/arena.h"
+#include "upb/message/internal/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // The latest win32 SDKs have an invalid definition of NAN.
 // https://developercommunity.visualstudio.com/t/NAN-is-no-longer-compile-time-constant-i/10688907

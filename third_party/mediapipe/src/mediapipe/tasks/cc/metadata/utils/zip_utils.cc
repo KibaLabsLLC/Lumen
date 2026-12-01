@@ -13,9 +13,20 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/metadata/utils/zip_utils.h"
 
 #include <string>
 
+#include "absl/cleanup/cleanup.h"          // from @com_google_absl
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/status_macros.h"     // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "contrib/minizip/ioapi.h"
+#include "contrib/minizip/unzip.h"
+#include "mediapipe/tasks/cc/common.h"
+#include "mediapipe/tasks/cc/metadata/utils/zip_readonly_mem_file.h"
 
 namespace mediapipe {
 namespace tasks {

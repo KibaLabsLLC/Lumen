@@ -10,8 +10,12 @@
 
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/internal/extension.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTableExtension upb_MiniTableExtension;
 
@@ -35,5 +39,6 @@ UPB_API_INLINE void upb_MiniTableExtension_SetSubMessage(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_EXTENSION_H_ */

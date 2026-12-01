@@ -5,12 +5,21 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_descriptor/build_enum.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/status.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_descriptor/internal/base92.h"
+#include "upb/mini_descriptor/internal/decoder.h"
+#include "upb/mini_descriptor/internal/wire_constants.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/internal/enum.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   upb_MdDecoder base;

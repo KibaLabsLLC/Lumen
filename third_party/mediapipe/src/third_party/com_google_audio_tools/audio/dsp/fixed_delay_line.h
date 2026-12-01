@@ -17,7 +17,10 @@
 #ifndef AUDIO_DSP_FIXED_DELAY_LINE_H_
 #define AUDIO_DSP_FIXED_DELAY_LINE_H_
 
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 // A fast delay line of fixed length to be used with multichannel signals.

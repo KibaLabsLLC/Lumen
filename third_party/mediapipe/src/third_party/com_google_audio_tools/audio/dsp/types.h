@@ -23,6 +23,7 @@
 #include <memory>
 #include <type_traits>
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

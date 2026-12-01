@@ -15,6 +15,11 @@
 #ifndef MEDIAPIPE_FACE_GEOMETRY_LIBS_VALIDATION_UTILS_H_
 #define MEDIAPIPE_FACE_GEOMETRY_LIBS_VALIDATION_UTILS_H_
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/modules/face_geometry/protos/environment.pb.h"
+#include "mediapipe/modules/face_geometry/protos/face_geometry.pb.h"
+#include "mediapipe/modules/face_geometry/protos/geometry_pipeline_metadata.pb.h"
+#include "mediapipe/modules/face_geometry/protos/mesh_3d.pb.h"
 
 namespace mediapipe::face_geometry {
 

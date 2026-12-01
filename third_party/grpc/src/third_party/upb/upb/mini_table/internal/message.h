@@ -11,8 +11,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/sub.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_Decoder;
 struct upb_Message;
@@ -194,5 +198,6 @@ UPB_INLINE void upb_MiniTable_SetFullName(struct upb_MiniTable* mini_table,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_INTERNAL_MESSAGE_H_ */

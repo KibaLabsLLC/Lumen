@@ -20,6 +20,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "tensorflow/core/platform/logging.h"
 
 namespace tensorflow {
 namespace text {

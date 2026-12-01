@@ -10,8 +10,11 @@
 
 #include <stdint.h>
 
+#include "upb/message/internal/tagged_ptr.h"
+#include "upb/message/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // When a upb_Message* is stored in a message, array, or map, it is stored in a
 // tagged form. If the tag bit is set, the referenced upb_Message is of type
@@ -40,5 +43,6 @@ UPB_API_INLINE upb_Message* upb_TaggedMessagePtr_GetNonEmptyMessage(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_TAGGED_PTR_H_ */

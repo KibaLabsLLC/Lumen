@@ -28,6 +28,7 @@
 #include <memory>
 #include <string>
 
+#include "src/cpp/server/load_reporter/load_reporter_async_service_impl.h"
 
 namespace grpc {
 namespace load_reporter {

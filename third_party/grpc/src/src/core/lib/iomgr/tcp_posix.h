@@ -31,6 +31,12 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/buffer_list.h"
+#include "src/core/lib/iomgr/endpoint.h"
+#include "src/core/lib/iomgr/ev_posix.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/lib/iomgr/socket_utils_posix.h"
 
 /// Create a tcp endpoint given a file descriptor and a read slice size.
 /// Takes ownership of \a fd. Takes ownership of the \a slice_allocator.

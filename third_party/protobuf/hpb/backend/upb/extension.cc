@@ -5,7 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_table/extension.h"
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "hpb/backend/upb/extension.h"
+#include "hpb/internal/message_lock.h"
+#include "hpb/status.h"
+#include "upb/mem/arena.h"
+#include "upb/message/accessors.h"
+#include "upb/message/message.h"
 
 namespace hpb::internal {
 

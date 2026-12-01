@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/audio_decoder.h"
 
 #include <algorithm>
 #include <cstdint>  // required by avutil.h
@@ -19,8 +20,30 @@
 #include <memory>
 #include <string>
 
+#include "Eigen/Core"                   // from @eigen
+#include "absl/log/absl_check.h"        // from @com_google_absl
+#include "absl/log/absl_log.h"          // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/numbers.h"       // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "absl/strings/substitute.h"    // from @com_google_absl
+#include "absl/time/time.h"             // from @com_google_absl
+#include "mediapipe/framework/deps/cleanup.h"
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/framework/port/map_util.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/tool/status_util.h"
+#include "mediapipe/util/endian.h"
 
 extern "C" {
+#include "libavcodec/avcodec.h"
+#include "libavformat/avformat.h"
+#include "libavformat/version.h"
+#include "libavutil/avutil.h"
+#include "libavutil/mem.h"
+#include "libavutil/samplefmt.h"
+#include "libavutil/version.h"
 }
 
 ABSL_FLAG(int64_t, media_decoder_allowed_audio_gap_merge, 5,

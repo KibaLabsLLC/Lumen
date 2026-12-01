@@ -13,9 +13,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/text/tokenizers/regex_tokenizer.h"
 
 #include <iostream>
 
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "absl/strings/substitute.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/utils/common_utils.h"
 namespace tflite {
 namespace support {
 namespace text {

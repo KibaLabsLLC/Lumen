@@ -23,6 +23,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
 
+#include "src/core/ext/transport/chttp2/transport/legacy_frame.h"
+#include "src/core/lib/iomgr/error.h"
 
 struct grpc_chttp2_ping_parser {
   uint8_t byte;

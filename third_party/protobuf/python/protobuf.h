@@ -9,12 +9,18 @@
 #define PYUPB_PROTOBUF_H__
 
 // clang-format off
+#include "Python.h"
 // clang-format on
 #include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
+#include "python/descriptor.h"
+#include "python/python_api.h"
+#include "upb/hash/int_table.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/def.h"
 
 #define PYUPB_PROTOBUF_PUBLIC_PACKAGE "google.protobuf"
 #define PYUPB_PROTOBUF_INTERNAL_PACKAGE "google.protobuf.internal"

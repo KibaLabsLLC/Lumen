@@ -14,6 +14,9 @@
 
 #include <string>
 
+#include "absl/container/btree_map.h"
+#include "google/protobuf/compiler/java/generator_common.h"
+#include "google/protobuf/compiler/java/lite/field_generator.h"
 
 namespace google {
 namespace protobuf {

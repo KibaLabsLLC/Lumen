@@ -5,13 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/internal/back_alloc.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/mem/internal/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 char upb_BackAlloc_sentinel;
 
@@ -104,3 +108,4 @@ char* upb_BackAlloc_Grow(upb_BackAlloc* a, char* ptr, size_t n) {
   return upb_BackAlloc_Realloc(a, ptr, n);
 }
 
+#include "upb/port/undef.inc"

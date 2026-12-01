@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_LEGACY_CALCULATOR_SUPPORT_H_
 #define MEDIAPIPE_FRAMEWORK_LEGACY_CALCULATOR_SUPPORT_H_
 
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_contract.h"
 
 namespace mediapipe {
 

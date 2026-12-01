@@ -10,8 +10,13 @@
 
 #include <stddef.h>
 
+#include "upb/hash/common.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/descriptor_bootstrap.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -39,5 +44,6 @@ upb_MessageDef* _upb_MessageDefs_New(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_MESSAGE_DEF_INTERNAL_H_ */

@@ -32,6 +32,8 @@
 #endif
 
 namespace kissfft_float {
+#include "kiss_fft.h"
+#include "tools/kiss_fftr.h"
 }  // namespace kissfft_float
 #undef KISS_FFT_H
 #endif  // THIRD_PARTY_KISSFFT_KISS_FFT_FLOAT_H_

@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/ext/transport/chttp2/transport/ping_callbacks.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/meta/type_traits.h"
+#include "absl/random/distributions.h"
 
 namespace grpc_core {
 

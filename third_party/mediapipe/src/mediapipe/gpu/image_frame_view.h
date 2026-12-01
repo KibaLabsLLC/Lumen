@@ -1,6 +1,8 @@
 #ifndef MEDIAPIPE_GPU_IMAGE_FRAME_VIEW_H_
 #define MEDIAPIPE_GPU_IMAGE_FRAME_VIEW_H_
 
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 namespace mediapipe {
 namespace internal {

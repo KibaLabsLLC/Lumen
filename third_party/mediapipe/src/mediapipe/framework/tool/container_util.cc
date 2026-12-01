@@ -1,4 +1,6 @@
+#include "mediapipe/framework/tool/container_util.h"
 
+#include "mediapipe/framework/tool/switch_container.pb.h"
 
 namespace mediapipe {
 namespace tool {

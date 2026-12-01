@@ -3,8 +3,11 @@
 
 #include <float.h>
 
+#include "mediapipe/calculators/image/image_cropping_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_calculator_helper.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 // Crops the input texture to the given rectangle region. The rectangle can

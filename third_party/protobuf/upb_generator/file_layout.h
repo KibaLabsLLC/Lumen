@@ -11,8 +11,15 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "upb/base/status.hpp"
+#include "upb/mini_descriptor/decode.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def.hpp"
+#include "upb/reflection/descriptor_bootstrap.h"
 
 // Must be last
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace generator {
@@ -96,5 +103,6 @@ class DefPoolPair {
 }  // namespace generator
 }  // namespace upb
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_GENERATOR_FILE_LAYOUT_H

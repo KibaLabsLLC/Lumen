@@ -53,6 +53,11 @@
 #include <unordered_map>
 #include <vector>
 
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/util/tracking/motion_models.pb.h"
+#include "mediapipe/util/tracking/region_flow.h"
+#include "mediapipe/util/tracking/region_flow.pb.h"
+#include "mediapipe/util/tracking/region_flow_computation.pb.h"
 
 namespace mediapipe {
 class RegionFlowFeatureList;

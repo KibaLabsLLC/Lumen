@@ -13,10 +13,22 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/text/clu_lib/tflite_modules.h"
 
 #include <memory>
 #include <string>
 
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "tensorflow/lite/interpreter.h"
+#include "tensorflow/lite/string_util.h"
+#include "tensorflow_lite_support/cc/port/default/status_matchers.h"
+#include "tensorflow_lite_support/cc/port/gmock.h"
+#include "tensorflow_lite_support/cc/port/gtest.h"
+#include "tensorflow_lite_support/cc/task/text/clu_lib/tflite_test_utils.h"
+#include "tensorflow_lite_support/cc/task/text/proto/bert_clu_annotator_options_proto_inc.h"
+#include "tensorflow_lite_support/cc/test/message_matchers.h"
+#include "tensorflow_lite_support/cc/test/test_utils.h"
+#include "tensorflow_lite_support/cc/text/tokenizers/bert_tokenizer.h"
 
 namespace tflite::task::text::clu {
 namespace {

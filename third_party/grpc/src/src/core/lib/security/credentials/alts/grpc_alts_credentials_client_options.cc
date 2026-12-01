@@ -21,6 +21,9 @@
 #include <grpc/support/port_platform.h>
 #include <grpc/support/string_util.h>
 
+#include "absl/log/absl_log.h"
+#include "src/core/lib/security/credentials/alts/grpc_alts_credentials_options.h"
+#include "src/core/tsi/alts/handshaker/transport_security_common_api.h"
 
 static grpc_alts_credentials_options* alts_client_options_copy(
     const grpc_alts_credentials_options* options);

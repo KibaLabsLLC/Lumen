@@ -21,6 +21,18 @@
 #include <typeinfo>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/strings/str_cat.h"          // from @com_google_absl
+#include "absl/strings/string_view.h"      // from @com_google_absl
+#include "mediapipe/framework/api3/calculator_contract.h"
+#include "mediapipe/framework/api3/internal/contract_fields.h"
+#include "mediapipe/framework/api3/internal/contract_to_tuple.h"
+#include "mediapipe/framework/api3/internal/dependent_false.h"
+#include "mediapipe/framework/api3/internal/specializers.h"
+#include "mediapipe/framework/deps/registration.h"
+#include "mediapipe/framework/tool/status_util.h"
 
 namespace mediapipe::api3 {
 

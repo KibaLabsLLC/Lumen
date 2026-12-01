@@ -15,6 +15,7 @@
 // limitations under the License.
 //
 //
+#include "src/core/lib/iomgr/error.h"
 
 #include <grpc/status.h>
 #include <grpc/support/alloc.h>
@@ -23,11 +24,20 @@
 #include <inttypes.h>
 #include <string.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "src/core/util/crash.h"
 
 #ifdef GPR_WINDOWS
 #include <grpc/support/log_windows.h>
 #endif
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/slice/slice_internal.h"
+#include "src/core/util/strerror.h"
+#include "src/core/util/useful.h"
 
 absl::Status grpc_status_create(absl::StatusCode code, absl::string_view msg,
                                 const grpc_core::DebugLocation& location,

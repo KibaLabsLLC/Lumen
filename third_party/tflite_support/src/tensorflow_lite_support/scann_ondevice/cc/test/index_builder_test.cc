@@ -13,11 +13,29 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/scann_ondevice/cc/index_builder.h"
 
 #include <cstdint>
 #include <string>
 
 #include <gtest/gtest.h>
+#include "absl/memory/memory.h"  // from @com_google_absl
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "absl/types/span.h"  // from @com_google_absl
+#include "leveldb/env.h"  // from @com_google_leveldb
+#include "leveldb/iterator.h"  // from @com_google_leveldb
+#include "leveldb/options.h"  // from @com_google_leveldb
+#include "leveldb/slice.h"  // from @com_google_leveldb
+#include "leveldb/status.h"  // from @com_google_leveldb
+#include "leveldb/table.h"  // from @com_google_leveldb
+#include "tensorflow_lite_support/cc/port/gmock.h"
+#include "tensorflow_lite_support/cc/port/gtest.h"
+#include "tensorflow_lite_support/cc/port/status_matchers.h"
+#include "tensorflow_lite_support/cc/test/message_matchers.h"
+#include "tensorflow_lite_support/cc/test/test_utils.h"
+#include "tensorflow_lite_support/scann_ondevice/proto/index_config.pb.h"
 
 namespace tflite {
 namespace scann_ondevice {

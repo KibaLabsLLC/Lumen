@@ -5,12 +5,25 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/extension.h"
 
 #include <cstdint>
 #include <type_traits>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/status/status_matchers.h"
+#include "absl/strings/string_view.h"
+#include "hpb_generator/tests/child_model.hpb.h"
+#include "hpb_generator/tests/test_extension.hpb.h"
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb/arena.h"
+#include "hpb/backend/upb/interop.h"
+#include "hpb/hpb.h"
+#include "hpb/options.h"
+#include "hpb/requires.h"
+#include "hpb/status.h"
+#include "upb/mem/arena.h"
 
 namespace {
 using ::hpb::internal::Requires;

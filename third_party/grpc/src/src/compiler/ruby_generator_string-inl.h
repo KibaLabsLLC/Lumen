@@ -23,6 +23,7 @@
 #include <sstream>
 #include <vector>
 
+#include "src/compiler/config.h"
 
 using std::getline;
 using std::transform;

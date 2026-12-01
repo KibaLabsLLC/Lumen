@@ -10,8 +10,10 @@
 #ifndef UPB_MESSAGE_MAP_GENCODE_UTIL_H_
 #define UPB_MESSAGE_MAP_GENCODE_UTIL_H_
 
+#include "upb/message/internal/map.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -51,5 +53,6 @@ UPB_INLINE void _upb_msg_map_set_value(void* msg, const void* val,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_MAP_GENCODE_UTIL_H_ */

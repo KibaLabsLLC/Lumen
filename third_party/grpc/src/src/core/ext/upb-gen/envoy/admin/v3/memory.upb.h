@@ -9,10 +9,15 @@
 #ifndef ENVOY_ADMIN_V3_MEMORY_PROTO_UPB_H__UPB_H_
 #define ENVOY_ADMIN_V3_MEMORY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/admin/v3/memory.upb_minitable.h"
 
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -160,5 +165,6 @@ UPB_INLINE void envoy_admin_v3_Memory_set_total_physical_bytes(envoy_admin_v3_Me
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ADMIN_V3_MEMORY_PROTO_UPB_H__UPB_H_ */

@@ -14,11 +14,19 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/hifi/multi_crossover_filter.h"
 
 #include <cmath>
 #include <complex>
 #include <vector>
 
+#include "audio/dsp/kiss_fft.h"
+#include "audio/dsp/max_filter.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

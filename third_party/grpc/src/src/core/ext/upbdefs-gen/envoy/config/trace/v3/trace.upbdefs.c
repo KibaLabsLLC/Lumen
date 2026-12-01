@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/config/trace/v3/trace.upbdefs.h"
+#include "envoy/config/trace/v3/trace.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_trace_v3_datadog_proto_upbdefinit;
 extern _upb_DefPool_Init envoy_config_trace_v3_dynamic_ot_proto_upbdefinit;

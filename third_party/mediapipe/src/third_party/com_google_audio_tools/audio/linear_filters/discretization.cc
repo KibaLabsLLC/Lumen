@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/discretization.h"
 
 namespace linear_filters {
 

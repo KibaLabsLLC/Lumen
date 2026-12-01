@@ -14,12 +14,17 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_metadata.h"
 
 #include <algorithm>
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
 
 namespace grpc_core {
 

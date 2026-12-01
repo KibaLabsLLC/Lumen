@@ -12,6 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "tf_ops/projection_normalizer_util.h"  // seq_flow_lite
 
 #include <algorithm>
 #include <cstddef>
@@ -19,6 +20,8 @@ limitations under the License.
 #include <sstream>
 #include <utility>
 
+#include "icu4c/source/common/unicode/utf8.h"
+#include "tf_ops/projection_util.h"  // seq_flow_lite
 
 // Returns true if the given text contains a number.
 bool IsDigit(const std::string& text) {

@@ -19,6 +19,16 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/downmixer.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/substream_frames.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
+#include "iamf/obu/types.h"
 
 ABSL_POINTERS_DEFAULT_NONNULL
 

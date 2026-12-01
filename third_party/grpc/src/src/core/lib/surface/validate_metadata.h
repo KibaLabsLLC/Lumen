@@ -25,6 +25,9 @@
 
 #include <cstring>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/iomgr/error.h"
 
 namespace grpc_core {
 

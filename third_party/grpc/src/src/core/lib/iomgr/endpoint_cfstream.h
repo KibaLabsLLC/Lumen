@@ -35,6 +35,9 @@
 
 #import <CoreFoundation/CoreFoundation.h>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/cfstream_handle.h"
+#include "src/core/lib/iomgr/endpoint.h"
 
 grpc_endpoint* grpc_cfstream_endpoint_create(CFReadStreamRef read_stream,
                                              CFWriteStreamRef write_stream,

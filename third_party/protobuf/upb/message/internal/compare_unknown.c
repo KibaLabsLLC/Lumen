@@ -5,12 +5,20 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/compare_unknown.h"
 
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "upb/base/string_view.h"
+#include "upb/mem/alloc.h"
+#include "upb/message/message.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/reader.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_UnknownFields upb_UnknownFields;
 

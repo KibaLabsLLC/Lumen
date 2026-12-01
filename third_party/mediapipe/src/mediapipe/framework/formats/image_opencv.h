@@ -16,6 +16,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_FORMATS_IMAGE_OPENCV_H_
 #define MEDIAPIPE_FRAMEWORK_FORMATS_IMAGE_OPENCV_H_
 
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
 
 namespace mediapipe {
 namespace formats {

@@ -14,9 +14,12 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_endpoint.h"
 
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
 
 namespace grpc_core {
 

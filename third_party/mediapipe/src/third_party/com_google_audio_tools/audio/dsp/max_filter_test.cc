@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/max_filter.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,6 +22,9 @@
 #include <type_traits>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/strings/str_format.h"
 
 namespace audio_dsp {
 namespace {

@@ -9,6 +9,7 @@
 #define UPB_BASE_UPCAST_H_
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // This macro provides a way to upcast message pointers in a way that is
 // somewhat more bulletproof than blindly casting a pointer. Example:
@@ -23,5 +24,6 @@
 
 #define UPB_UPCAST(x) (&(x)->base##_dont_copy_me__upb_internal_use_only)
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_BASE_UPCAST_H_ */

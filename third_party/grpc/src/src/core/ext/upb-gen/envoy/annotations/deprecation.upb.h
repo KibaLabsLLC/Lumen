@@ -9,10 +9,14 @@
 #ifndef ENVOY_ANNOTATIONS_DEPRECATION_PROTO_UPB_H__UPB_H_
 #define ENVOY_ANNOTATIONS_DEPRECATION_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "envoy/annotations/deprecation.upb_minitable.h"
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -122,5 +126,6 @@ UPB_INLINE void envoy_annotations_set_deprecated_at_minor_version_enum(struct go
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* ENVOY_ANNOTATIONS_DEPRECATION_PROTO_UPB_H__UPB_H_ */

@@ -17,6 +17,10 @@
 
 #include <variant>
 
+#include "src/core/lib/promise/detail/promise_factory.h"
+#include "src/core/lib/promise/detail/promise_like.h"
+#include "src/core/lib/promise/detail/promise_variant.h"
+#include "src/core/util/overload.h"
 
 namespace grpc_core {
 

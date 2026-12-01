@@ -7,7 +7,10 @@
 
 #include <string>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gtest/gtest.h>
+#include "testing/fuzzing/fuzztest.h"
+#include "upb/util/def_to_proto_test.h"
 
 namespace upb_test {
 

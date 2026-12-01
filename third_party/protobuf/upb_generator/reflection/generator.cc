@@ -9,6 +9,19 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/compiler/plugin.h"
+#include "google/protobuf/descriptor.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/file_layout.h"
+#include "upb_generator/plugin.h"
+#include "upb_generator/reflection/context.h"
+#include "upb_generator/reflection/header.h"
+#include "upb_generator/reflection/source.h"
 
 namespace upb {
 namespace generator {

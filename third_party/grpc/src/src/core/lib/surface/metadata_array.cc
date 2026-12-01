@@ -21,6 +21,7 @@
 #include <grpc/support/port_platform.h>
 #include <string.h>
 
+#include "src/core/lib/debug/trace.h"
 
 void grpc_metadata_array_init(grpc_metadata_array* array) {
   GRPC_TRACE_LOG(api, INFO)

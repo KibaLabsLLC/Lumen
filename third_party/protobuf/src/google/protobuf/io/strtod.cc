@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/io/strtod.h"
 
 #include <float.h>  // FLT_DIG and DBL_DIG
 
@@ -16,6 +17,10 @@
 #include <string>
 #include <system_error>  // NOLINT(build/c++11)
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/charconv.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_format.h"
 
 namespace google {
 namespace protobuf {

@@ -12,14 +12,30 @@
 #include <utility>
 
 // clang-format off
+#include "google/protobuf/runtime_version.h"
 #if PROTOBUF_VERSION != 7036002
 #error "Protobuf C++ gencode is built with an incompatible version of"
 #error "Protobuf C++ headers/runtime. See"
 #error "https://protobuf.dev/support/cross-version-runtime-guarantee/#cpp"
 #endif
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/arenastring.h"
+#include "google/protobuf/generated_message_tctable_decl.h"
+#include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/metadata_lite.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/repeated_field.h"  // IWYU pragma: export
+#include "google/protobuf/extension_set.h"  // IWYU pragma: export
+#include "google/protobuf/generated_enum_reflection.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/descriptor.pb.h"
 // @@protoc_insertion_point(includes)
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 #define PROTOBUF_INTERNAL_EXPORT_google_2fprotobuf_2fcompiler_2fplugin_2eproto PROTOC_EXPORT
 #ifdef major
@@ -2271,6 +2287,7 @@ inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::google::protob
 
 // @@protoc_insertion_point(global_scope)
 
+#include "google/protobuf/port_undef.inc"
 // clang-format on
 
 #endif  // google_2fprotobuf_2fcompiler_2fplugin_2eproto_2epb_2eh

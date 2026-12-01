@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/cpu_util.h"
 
 #include <cmath>
 #include <cstdint>
 
 #ifdef __ANDROID__
+#include "ndk/sources/android/cpufeatures/cpu-features.h"
 #elif _WIN32
 #include <windows.h>
 #else
@@ -24,6 +26,13 @@
 #endif
 #include <fstream>
 
+#include "absl/algorithm/container.h"  // from @com_google_absl
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/status/statusor.h"      // from @com_google_absl
+#include "absl/strings/match.h"        // from @com_google_absl
+#include "absl/strings/numbers.h"      // from @com_google_absl
+#include "absl/strings/str_cat.h"      // from @com_google_absl
+#include "absl/strings/substitute.h"   // from @com_google_absl
 
 namespace mediapipe {
 namespace {

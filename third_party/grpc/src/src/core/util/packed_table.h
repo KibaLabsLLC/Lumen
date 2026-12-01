@@ -17,6 +17,8 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/util/sorted_pack.h"
+#include "src/core/util/table.h"
 
 namespace grpc_core {
 

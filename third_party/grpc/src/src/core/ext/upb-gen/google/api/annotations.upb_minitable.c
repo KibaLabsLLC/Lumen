@@ -7,8 +7,13 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "google/api/annotations.upb_minitable.h"
+#include "google/api/http.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 UPB_LINKARR_APPEND(upb_AllExts)
@@ -32,4 +37,5 @@ const upb_MiniTableFile google_api_annotations_proto_upb_file_layout = {
   1,
 };
 
+#include "upb/port/undef.inc"
 

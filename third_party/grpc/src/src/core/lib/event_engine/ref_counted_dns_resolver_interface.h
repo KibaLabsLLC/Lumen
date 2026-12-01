@@ -19,6 +19,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
 
+#include "absl/strings/string_view.h"
+#include "src/core/util/orphanable.h"
 
 namespace grpc_event_engine::experimental {
 

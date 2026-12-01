@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_THREADPOOL_H_
 #define MEDIAPIPE_PORT_THREADPOOL_H_
 
+#include "mediapipe/framework/deps/threadpool.h"
 
 #endif  // MEDIAPIPE_PORT_THREADPOOL_H_

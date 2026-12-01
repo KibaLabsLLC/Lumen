@@ -18,6 +18,8 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/util/memory.h"
 
 #ifdef GRPC_CFSTREAM
 #import <CoreFoundation/CoreFoundation.h>
@@ -25,7 +27,13 @@
 #include <grpc/support/atm.h>
 #include <grpc/support/sync.h>
 
+#include "absl/log/absl_log.h"
+#include "src/core/lib/debug/trace.h"
 #import "src/core/lib/iomgr/cfstream_handle.h"
+#include "src/core/lib/iomgr/closure.h"
+#include "src/core/lib/iomgr/error_cfstream.h"
+#include "src/core/lib/iomgr/ev_apple.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
 
 GrpcLibraryInitHolder::GrpcLibraryInitHolder() { grpc_init(); }
 

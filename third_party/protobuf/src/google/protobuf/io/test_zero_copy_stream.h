@@ -17,8 +17,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/types/span.h"
+#include "google/protobuf/io/zero_copy_stream.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -176,5 +180,6 @@ class TestZeroCopyOutputStream final : public ZeroCopyOutputStream {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_IO_TEST_ZERO_COPY_STREAM_H__

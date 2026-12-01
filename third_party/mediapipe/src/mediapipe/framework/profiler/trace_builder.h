@@ -17,6 +17,8 @@
 
 #include <string>
 
+#include "mediapipe/framework/calculator_profile.pb.h"
+#include "mediapipe/framework/profiler/trace_buffer.h"
 
 namespace mediapipe {
 

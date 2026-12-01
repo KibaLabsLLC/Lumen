@@ -4,8 +4,14 @@
 #include <cstddef>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/types/optional.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/cpp/options.h"
+#include "google/protobuf/descriptor.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -71,5 +77,6 @@ class FieldLayout {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_CPP_FIELD_LAYOUT_H__

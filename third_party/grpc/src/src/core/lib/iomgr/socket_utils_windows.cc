@@ -18,9 +18,13 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_WINDOWS_SOCKETUTILS
 
+#include "src/core/lib/iomgr/sockaddr.h"
+#include "src/core/lib/iomgr/socket_utils.h"
+#include "src/core/util/crash.h"
 
 uint16_t grpc_htons(uint16_t hostshort) { return htons(hostshort); }
 

@@ -17,8 +17,11 @@
 #include <memory>
 
 // Defines MEDIAPIPE_TENSOR_USE_AHWB
+#include "mediapipe/framework/port.h"
+#include "mediapipe/gpu/multi_pool.h"
 
 #ifdef MEDIAPIPE_TENSOR_USE_AHWB
+#include "mediapipe/framework/formats/hardware_buffer_pool.h"
 #endif
 
 namespace mediapipe {

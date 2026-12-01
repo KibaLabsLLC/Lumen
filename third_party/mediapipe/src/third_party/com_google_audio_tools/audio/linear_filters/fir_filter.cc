@@ -14,12 +14,17 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/fir_filter.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <vector>
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/window_functions.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 

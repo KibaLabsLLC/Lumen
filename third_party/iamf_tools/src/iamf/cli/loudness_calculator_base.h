@@ -12,6 +12,11 @@
 #ifndef CLI_LOUDNESS_CALCULATOR_BASE_H_
 #define CLI_LOUDNESS_CALCULATOR_BASE_H_
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

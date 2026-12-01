@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/filterbanks/auditory_cascade_filterbank.h"
 
 #include <cmath>
 #include <functional>
 
+#include "audio/linear_filters/biquad_filter_design.h"
+#include "audio/linear_filters/discretization.h"
 
 namespace linear_filters {
 

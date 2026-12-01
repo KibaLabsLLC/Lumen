@@ -13,6 +13,11 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "absl/base/casts.h"
+#include "absl/strings/string_view.h"
+#include "upb/base/descriptor_constants.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/test_util/wire_message.h"
 
 namespace upb {
 namespace test {

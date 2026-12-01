@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/type/v3/ratelimit_strategy.upbdefs.h"
+#include "envoy/type/v3/ratelimit_strategy.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_type_v3_ratelimit_unit_proto_upbdefinit;
 extern _upb_DefPool_Init envoy_type_v3_token_bucket_proto_upbdefinit;

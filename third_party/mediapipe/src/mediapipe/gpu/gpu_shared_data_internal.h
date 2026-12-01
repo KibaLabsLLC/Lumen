@@ -27,8 +27,21 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/thread_annotations.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "absl/types/span.h"               // from @com_google_absl
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_node.h"
+#include "mediapipe/framework/executor.h"
+#include "mediapipe/gpu/gl_context.h"
+#include "mediapipe/gpu/gpu_buffer_multi_pool.h"
+#include "mediapipe/gpu/multi_pool.h"
 
 #ifdef __APPLE__
+#include "mediapipe/gpu/cv_texture_cache_manager.h"
 #endif  // defined(__APPLE__)
 
 namespace mediapipe {

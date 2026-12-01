@@ -31,6 +31,12 @@
 #include <cstdint>
 #include <vector>
 
+#include "audio/dsp/eigen_types.h"
+#include "audio/dsp/envelope_detector.h"
+#include "audio/linear_filters/biquad_filter.h"
+#include "audio/linear_filters/ladder_filter.h"
+#include "audio/linear_filters/perceptual_filter_design.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

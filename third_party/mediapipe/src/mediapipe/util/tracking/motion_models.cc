@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tracking/motion_models.h"
 
 #include <stdlib.h>
 
@@ -19,6 +20,11 @@
 #include <string>
 #include <utility>
 
+#include "Eigen/Core"                 // from @eigen
+#include "Eigen/Dense"                // from @eigen
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/log/absl_log.h"        // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
 
 // Set to true to use catmull rom mixture weights instead of Gaussian weights
 // for homography mixture estimation.

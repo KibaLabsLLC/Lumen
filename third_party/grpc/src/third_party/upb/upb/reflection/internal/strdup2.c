@@ -5,11 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/strdup2.h"
 
 #include <string.h>
 
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 char* upb_strdup2(const char* s, size_t len, upb_Arena* a) {
   size_t n;

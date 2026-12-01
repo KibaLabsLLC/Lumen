@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/window_functions.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,6 +22,12 @@
 #include <memory>
 #include <vector>
 
+#include "audio/dsp/kiss_fft.h"
+#include "audio/dsp/signal_vector_util.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/strings/str_cat.h"
 
 namespace audio_dsp {
 namespace {

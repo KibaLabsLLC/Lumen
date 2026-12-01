@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/common/write_bit_buffer.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -19,6 +20,13 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

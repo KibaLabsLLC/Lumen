@@ -9,6 +9,7 @@
 #define UPB_WIRE_INTERNAL_READER_H_
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define kUpb_WireReader_WireTypeBits 3
 #define kUpb_WireReader_WireTypeMask 7
@@ -55,5 +56,6 @@ UPB_API_INLINE uint8_t upb_WireReader_GetWireType(uint32_t tag) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_INTERNAL_READER_H_

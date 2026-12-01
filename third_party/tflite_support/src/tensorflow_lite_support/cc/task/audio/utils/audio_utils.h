@@ -16,6 +16,9 @@ limitations under the License.
 #ifndef THIRD_PARTY_TENSORFLOW_LITE_SUPPORT_CC_TASK_AUDIO_UTILS_AUDIO_UTILS_H_
 #define THIRD_PARTY_TENSORFLOW_LITE_SUPPORT_CC_TASK_AUDIO_UTILS_AUDIO_UTILS_H_
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/audio/core/audio_buffer.h"
+#include "tensorflow_lite_support/cc/task/audio/utils/wav_io.h"
 
 namespace tflite {
 namespace task {

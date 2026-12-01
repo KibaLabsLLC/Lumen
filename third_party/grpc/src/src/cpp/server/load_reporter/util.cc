@@ -25,6 +25,7 @@
 #include <cmath>
 #include <string>
 
+#include "absl/log/absl_log.h"
 
 namespace grpc {
 namespace load_reporter {

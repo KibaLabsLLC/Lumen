@@ -10,10 +10,20 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/codec/flac_decoder.h"
 
 #include <cstdint>
 #include <memory>
 
+#include "absl/log/absl_check.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/codec/decoder_base.h"
+#include "iamf/cli/codec/flac_decoder_stream_callbacks.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "include/FLAC/stream_decoder.h"
 
 namespace iamf_tools {
 

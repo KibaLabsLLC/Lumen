@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "protostore/file-storage.h"
 
 #include <cstdint>
 #include <sys/stat.h>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 namespace protostore {
 namespace {

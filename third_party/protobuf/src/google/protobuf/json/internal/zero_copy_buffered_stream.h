@@ -14,8 +14,15 @@
 #include <variant>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/stubs/status_macros.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 // Utilities for parsing contiguous buffers out of ZeroCopyInputStreams.
 
@@ -336,4 +343,5 @@ inline absl::string_view ZeroCopyBufferedStream::RawBuffer(size_t start,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 #endif  // GOOGLE_PROTOBUF_JSON_INTERNAL_ZERO_COPY_BUFFERED_STREAM_H__

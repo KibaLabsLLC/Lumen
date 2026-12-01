@@ -14,9 +14,14 @@
 
 // This inclusion is unused, but we cannot remove it without first fixing IWYU
 // issues in upstream dependencies.
+#include "google/protobuf/any.pb.h"  // IWYU pragma: keep
+#include "google/protobuf/type.pb.h"
+#include "absl/status/status.h"
+#include "google/protobuf/port.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -46,5 +51,6 @@ class PROTOBUF_EXPORT TypeResolver {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_UTIL_TYPE_RESOLVER_H__

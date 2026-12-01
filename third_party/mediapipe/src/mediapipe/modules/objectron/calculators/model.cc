@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/modules/objectron/calculators/model.h"
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 namespace mediapipe {
 

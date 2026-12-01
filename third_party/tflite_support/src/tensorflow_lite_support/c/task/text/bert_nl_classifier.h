@@ -15,6 +15,7 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_C_TASK_TEXT_BERT_NL_CLASSIFIER_H_
 #define TENSORFLOW_LITE_SUPPORT_C_TASK_TEXT_BERT_NL_CLASSIFIER_H_
 
+#include "tensorflow_lite_support/c/task/text/nl_classifier_common.h"
 // --------------------------------------------------------------------------
 // C API for BertNLClassifier.
 //

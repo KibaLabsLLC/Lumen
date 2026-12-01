@@ -18,6 +18,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_POSIX_SOCKET_TCP_SERVER_UTILS_COMMON
 
@@ -25,6 +26,10 @@
 #include <systemd/sd-daemon.h>
 #endif
 
+#include "src/core/lib/address_utils/sockaddr_utils.h"
+#include "src/core/lib/iomgr/resolve_address.h"
+#include "src/core/lib/iomgr/sockaddr.h"
+#include "src/core/lib/iomgr/systemd_utils.h"
 
 #ifdef HAVE_LIBSYSTEMD
 bool set_matching_sd_unix_fd(grpc_tcp_server* s,

@@ -15,6 +15,7 @@
 
 #include <cstdint>
 
+#include "absl/status/statusor.h"
 
 namespace iamf_tools {
 

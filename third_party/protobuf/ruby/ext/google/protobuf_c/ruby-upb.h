@@ -18691,6 +18691,7 @@ int32_t upb_EnumReservedRange_End(const upb_EnumReservedRange* r);
 #include <stdint.h>
 #include <string.h>
 
+#include "utf8_range.h"
 
 // Must be last.
 

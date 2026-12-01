@@ -5,12 +5,19 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/extension.h"
 
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/internal/extension.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/internal/types.h"
+#include "upb/mini_table/extension.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 const upb_Extension* UPB_PRIVATE(_upb_Message_Getext)(
     const struct upb_Message* msg, const upb_MiniTableExtension* e) {

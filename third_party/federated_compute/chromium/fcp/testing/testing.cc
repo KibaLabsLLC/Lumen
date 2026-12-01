@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
+#include "fcp/testing/testing.h"
 
+#include "absl/status/status.h"
 
 namespace fcp {
 

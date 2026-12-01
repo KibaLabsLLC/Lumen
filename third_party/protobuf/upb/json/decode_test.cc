@@ -5,12 +5,24 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/json/decode.h"
 
 #include <cstring>
 #include <string>
 #include <vector>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/json/json_enumval_custom_string.upb.h"
+#include "google/protobuf/json/json_enumval_custom_string.upbdefs.h"
+#include "upb/base/status.hpp"
+#include "upb/base/upcast.h"
+#include "upb/json/test.upb.h"
+#include "upb/json/test.upbdefs.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/message.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def.hpp"
 
 static bool JsonDecodeGeneric(const char* json, upb_Message* msg,
                               const upb_MessageDef* (*getmsgdef)(upb_DefPool*),
@@ -297,6 +309,7 @@ TEST(JsonTest, DecodeEnumInvalidBooleanPayloadFails) {
   EXPECT_EQ(JsonDecodeKnight(json.c_str(), a.ptr()), nullptr);
 }
 
+#include "upb/mem/alloc.h"
 
 struct FailAfterAlloc {
   upb_alloc alloc;

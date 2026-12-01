@@ -7,8 +7,19 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/extensions/filters/http/router/v3/router.upb_minitable.h"
+#include "envoy/config/accesslog/v3/accesslog.upb_minitable.h"
+#include "envoy/extensions/filters/network/http_connection_manager/v3/http_connection_manager.upb_minitable.h"
+#include "google/protobuf/duration.upb_minitable.h"
+#include "google/protobuf/wrappers.upb_minitable.h"
+#include "envoy/annotations/deprecation.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_extensions_filters_http_router_v3_Router__submsgs[4] = {
@@ -95,4 +106,5 @@ const upb_MiniTableFile envoy_extensions_filters_http_router_v3_router_proto_upb
   0,
 };
 
+#include "upb/port/undef.inc"
 

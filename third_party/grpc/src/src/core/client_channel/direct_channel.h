@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "src/core/lib/surface/channel.h"
+#include "src/core/lib/transport/transport.h"
 
 namespace grpc_core {
 

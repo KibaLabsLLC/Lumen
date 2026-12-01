@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/tasks/cc/audio/audio_embedder/audio_embedder.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,6 +22,24 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
+#include "mediapipe/tasks/cc/components/processors/embedder_options.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/core/logging/factory/logging_factory.h"
+#include "mediapipe/tasks/cc/core/running_mode.h"
+#include "runtime/core/embedding_engine_impl.h"        // from @litert_lm
+#include "runtime/engine/embedding_engine.h"           // from @litert_lm
+#include "runtime/engine/embedding_engine_settings.h"  // from @litert_lm
+#include "runtime/engine/io_types.h"                   // from @litert_lm
+#include "runtime/executor/embedding/embedding_executor_base.h"  // from @litert_lm
+#include "runtime/executor/executor_settings_base.h"  // from @litert_lm
+#include "support/util/io_types.h"                    // from @litert_lm
+#include "support/util/memory_mapped_file.h"          // from @litert_lm
 
 #ifdef _WIN32
 #include <io.h>

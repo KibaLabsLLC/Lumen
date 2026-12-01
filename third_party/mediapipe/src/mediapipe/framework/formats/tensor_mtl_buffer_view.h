@@ -26,6 +26,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/port.h"
 
 namespace mediapipe {
 class MtlBufferView : public Tensor::View {

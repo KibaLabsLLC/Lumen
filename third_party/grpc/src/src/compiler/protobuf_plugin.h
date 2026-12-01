@@ -21,6 +21,11 @@
 
 #include <vector>
 
+#include "src/compiler/config.h"
+#include "src/compiler/cpp_generator_helpers.h"
+#include "src/compiler/python_generator_helpers.h"
+#include "src/compiler/python_private_generator.h"
+#include "src/compiler/schema_interface.h"
 
 // Get leading or trailing comments in a string.
 template <typename DescriptorType>

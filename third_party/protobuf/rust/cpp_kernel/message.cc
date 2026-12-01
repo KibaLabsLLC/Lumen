@@ -1,7 +1,11 @@
+#include "google/protobuf/message.h"
 
 #include <cstddef>
 #include <limits>
 
+#include "google/protobuf/message_lite.h"
+#include "rust/cpp_kernel/serialized_data.h"
+#include "rust/cpp_kernel/strings.h"
 
 constexpr bool kHasFullRuntime = true;
 

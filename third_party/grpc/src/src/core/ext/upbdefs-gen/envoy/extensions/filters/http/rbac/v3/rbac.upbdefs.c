@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/extensions/filters/http/rbac/v3/rbac.upbdefs.h"
+#include "envoy/extensions/filters/http/rbac/v3/rbac.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_rbac_v3_rbac_proto_upbdefinit;
 extern _upb_DefPool_Init xds_annotations_v3_status_proto_upbdefinit;

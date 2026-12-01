@@ -36,6 +36,7 @@ limitations under the License.
 // intermediate datastructures between Metadata (represented in Flatbuffers) and
 // generated code.
 
+#include "tensorflow_lite_support/codegen/android_java_generator.h"
 
 #include <ctype.h>
 
@@ -44,6 +45,10 @@ limitations under the License.
 #include <string>
 #include <vector>
 
+#include "tensorflow_lite_support/codegen/code_generator.h"
+#include "tensorflow_lite_support/codegen/metadata_helper.h"
+#include "tensorflow_lite_support/codegen/utils.h"
+#include "tensorflow_lite_support/metadata/metadata_schema_generated.h"
 
 namespace tflite {
 namespace support {

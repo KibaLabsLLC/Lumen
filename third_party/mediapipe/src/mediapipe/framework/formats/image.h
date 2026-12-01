@@ -18,15 +18,26 @@
 #include <cstdint>
 #include <utility>
 
+#include "absl/synchronization/mutex.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image_format.pb.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_buffer_storage_image_frame.h"
+#include "mediapipe/gpu/image_frame_view.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
 
 #if defined(__APPLE__)
 #include <CoreVideo/CoreVideo.h>
 
+#include "mediapipe/objc/CFHolder.h"
+#include "mediapipe/objc/util.h"
 #endif  // defined(__APPLE__)
 
 #if !MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER  // OSX, use GL textures.
+#include "mediapipe/gpu/gl_texture_buffer.h"
 #endif  // MEDIAPIPE_GPU_BUFFER_USE_CV_PIXEL_BUFFER
 
 #endif  // !MEDIAPIPE_DISABLE_GPU

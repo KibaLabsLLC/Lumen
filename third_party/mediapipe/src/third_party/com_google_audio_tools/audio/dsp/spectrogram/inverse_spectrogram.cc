@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectrogram/inverse_spectrogram.h"
 
 #include <cmath>
 #include <complex>
@@ -21,6 +22,10 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/number_util.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
+#include "third_party/fft2d/fft.h"
 #include "third_party/pffft/src/pffft.h"
 
 

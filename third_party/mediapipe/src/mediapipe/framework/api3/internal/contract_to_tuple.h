@@ -20,6 +20,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "mediapipe/framework/api3/internal/dependent_false.h"
 
 namespace mediapipe::api3 {
 

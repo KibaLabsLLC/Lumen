@@ -10,6 +10,7 @@
 
 #include <string>
 
+#include "google/protobuf/port.h"
 
 namespace google {
 namespace protobuf {

@@ -21,6 +21,7 @@
 #include <functional>
 #include <vector>
 
+#include "src/core/lib/channel/channel_args.h"
 
 namespace grpc_core {
 

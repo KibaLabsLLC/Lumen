@@ -15,6 +15,7 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_C_TASK_PROCESSOR_UTILS_CLASSIFICATION_OPTIONS_UTILS_H_
 #define TENSORFLOW_LITE_SUPPORT_C_TASK_PROCESSOR_UTILS_CLASSIFICATION_OPTIONS_UTILS_H_
 
+#include "tensorflow_lite_support/c/task/processor/classification_options.h"
 
 // Utils for Creating TfLiteClassificationOptions
 

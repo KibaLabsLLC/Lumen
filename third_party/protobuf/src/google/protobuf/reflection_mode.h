@@ -24,6 +24,7 @@
 #include <cstddef>
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -138,5 +139,6 @@ inline ReflectionMode GetReflectionMode() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_REFLECTION_MODE_H__

@@ -12,14 +12,25 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gpu_buffer_to_image_frame_calculator.h"
 
 #include <memory>
 #include <utility>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl  // IWYU pragma: keep
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/api3/calculator_contract.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
 
 #ifdef __APPLE__
+#include "mediapipe/objc/util.h"
 #endif
 
+#include "mediapipe/gpu/gl_calculator_helper.h"
 
 namespace mediapipe::api3 {
 

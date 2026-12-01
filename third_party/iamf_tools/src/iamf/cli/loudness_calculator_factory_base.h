@@ -15,6 +15,8 @@
 #include <cstdint>
 #include <memory>
 
+#include "iamf/cli/loudness_calculator_base.h"
+#include "iamf/obu/mix_presentation.h"
 
 namespace iamf_tools {
 

@@ -7,8 +7,17 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/extensions/filters/http/rbac/v3/rbac.upb_minitable.h"
+#include "envoy/config/rbac/v3/rbac.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/type/matcher/v3/matcher.upb_minitable.h"
+#include "udpa/annotations/migrate.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_extensions_filters_http_rbac_v3_RBAC__submsgs[4] = {
@@ -80,4 +89,5 @@ const upb_MiniTableFile envoy_extensions_filters_http_rbac_v3_rbac_proto_upb_fil
   0,
 };
 
+#include "upb/port/undef.inc"
 

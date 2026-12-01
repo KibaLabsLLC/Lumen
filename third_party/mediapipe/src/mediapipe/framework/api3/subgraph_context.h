@@ -17,6 +17,18 @@
 
 #include <type_traits>
 
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/graph.h"
+#include "mediapipe/framework/api3/internal/contract_fields.h"
+#include "mediapipe/framework/api3/internal/graph_builder.h"
+#include "mediapipe/framework/api3/internal/port_base.h"
+#include "mediapipe/framework/api3/internal/specializers.h"
+#include "mediapipe/framework/api3/side_packet.h"
+#include "mediapipe/framework/api3/stream.h"
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/framework/resources.h"
 
 namespace mediapipe::api3 {
 

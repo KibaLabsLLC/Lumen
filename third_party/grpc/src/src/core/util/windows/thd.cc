@@ -27,6 +27,11 @@
 #include <grpc/support/time.h>
 #include <string.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/memory.h"
+#include "src/core/util/thd.h"
 
 namespace {
 class ThreadInternalsWindows;

@@ -12,6 +12,11 @@
 #include <string>
 #include <variant>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "hpb/backend/types.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 namespace hpb {
 

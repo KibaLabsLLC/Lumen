@@ -1,8 +1,12 @@
+#include "google/protobuf/compiler/cpp/namespace_printer.h"
 
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "absl/log/die_if_null.h"
+#include "absl/strings/substitute.h"
+#include "google/protobuf/io/printer.h"
 
 namespace google {
 namespace protobuf {

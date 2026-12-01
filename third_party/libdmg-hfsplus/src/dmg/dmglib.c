@@ -1,7 +1,10 @@
 #include <string.h>
+#include "common.h"
+#include "abstractfile.h"
 #include <dmg/attribution.h>
 #include <dmg/dmg.h>
 #include <dmg/dmgfile.h>
+#include "sizedbuf.h"
 
 uint32_t calculateMasterChecksum(ResourceKey* resources);
 

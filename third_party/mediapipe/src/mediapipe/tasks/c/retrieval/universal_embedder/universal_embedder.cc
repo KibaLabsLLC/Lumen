@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/retrieval/universal_embedder/universal_embedder.h"
 
 #include <cstring>
 #include <memory>
@@ -21,6 +22,23 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/tasks/c/audio/core/common.h"
+#include "mediapipe/tasks/c/components/containers/embedding_result_converter.h"
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/c/core/base_options_converter.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/core/mp_status_converter.h"
+#include "mediapipe/tasks/c/retrieval/universal_embedder/universal_embedder_internal.h"
+#include "mediapipe/tasks/c/vision/core/image.h"
+#include "mediapipe/tasks/c/vision/core/image_frame_util.h"
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/retrieval/universal_embedder/universal_embedder.h"
 
 namespace mediapipe::tasks::c::retrieval::universal_embedder {
 

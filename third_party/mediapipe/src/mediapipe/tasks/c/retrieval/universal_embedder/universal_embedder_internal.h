@@ -18,6 +18,7 @@ limitations under the License.
 
 #include <memory>
 
+#include "mediapipe/tasks/cc/retrieval/universal_embedder/universal_embedder.h"
 
 struct MpUniversalEmbedderInternal {
   std::unique_ptr<

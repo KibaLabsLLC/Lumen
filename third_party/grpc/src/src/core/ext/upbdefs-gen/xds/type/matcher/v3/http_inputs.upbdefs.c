@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "xds/type/matcher/v3/http_inputs.upbdefs.h"
+#include "xds/type/matcher/v3/http_inputs.upb_minitable.h"
 
 extern _upb_DefPool_Init xds_annotations_v3_status_proto_upbdefinit;
 static const char descriptor[237] = {'\n', '%', 'x', 'd', 's', '/', 't', 'y', 'p', 'e', '/', 'm', 'a', 't', 'c', 'h', 'e', 'r', '/', 'v', '3', '/', 'h', 't', 't', 

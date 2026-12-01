@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_CLU_LIB_BERT_UTILS_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_CLU_LIB_BERT_UTILS_H_
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/text/tokenizers/bert_tokenizer.h"
 
 namespace tflite::task::text::clu {
 // Processes input for BERT modeling.

@@ -14,11 +14,14 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/xds_client/xds_bootstrap.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <optional>
 
+#include "src/core/util/env.h"
+#include "src/core/util/string.h"
 
 namespace grpc_core {
 

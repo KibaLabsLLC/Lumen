@@ -18,8 +18,22 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/attributes.h"          // from @com_google_absl
+#include "absl/base/thread_annotations.h"  // from @com_google_absl
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/log/log.h"                  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "absl/synchronization/mutex.h"    // from @com_google_absl
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/gpu/attachments.h"
+#include "mediapipe/gpu/webgpu/webgpu_check.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/web/jspi_check.h"
 
 #ifndef __EMSCRIPTEN__
+#include "mediapipe/gpu/webgpu/webgpu_device_registration.h"
 #endif  // __EMSCRIPTEN__
 
 namespace mediapipe {

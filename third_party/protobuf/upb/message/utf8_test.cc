@@ -8,6 +8,15 @@
 #include <stdlib.h>
 
 #include <gtest/gtest.h>
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/utf8_test.upb.h"
+#include "upb/message/utf8_test.upb_minitable.h"
+#include "upb/message/utf8_test_proto2.upb.h"
+#include "upb/message/utf8_test_proto2.upb_minitable.h"
+#include "upb/wire/decode.h"
 
 namespace {
 

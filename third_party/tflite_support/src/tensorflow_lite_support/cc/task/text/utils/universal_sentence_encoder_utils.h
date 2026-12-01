@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_UTILS_UNIVERSAL_SENTENCE_ENCODER_UTILS_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_TEXT_UTILS_UNIVERSAL_SENTENCE_ENCODER_UTILS_H_
 
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/core/tflite_engine.h"
 
 namespace tflite {
 namespace task {

@@ -11,6 +11,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/algorithm/container.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/match.h"
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

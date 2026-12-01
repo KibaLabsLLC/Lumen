@@ -8,12 +8,14 @@
 #ifndef GOOGLE_PROTOBUF_PYTHON_CPP_DESCRIPTOR_DATABASE_H__
 #define GOOGLE_PROTOBUF_PYTHON_CPP_DESCRIPTOR_DATABASE_H__
 
+#include "google/protobuf/descriptor.h"
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 
 #include <string>
 #include <vector>
 
+#include "google/protobuf/descriptor_database.h"
 
 namespace google {
 namespace protobuf {

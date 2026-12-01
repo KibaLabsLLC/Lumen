@@ -16,6 +16,17 @@
 #include <list>
 #include <utility>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/demixer.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

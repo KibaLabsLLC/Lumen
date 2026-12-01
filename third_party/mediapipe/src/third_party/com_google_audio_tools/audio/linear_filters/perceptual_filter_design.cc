@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/perceptual_filter_design.h"
 
 namespace linear_filters {
 

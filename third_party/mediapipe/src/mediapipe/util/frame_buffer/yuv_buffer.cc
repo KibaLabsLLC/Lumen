@@ -12,9 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/frame_buffer/yuv_buffer.h"
 
 #include <utility>
 
+#include "mediapipe/util/frame_buffer/buffer_common.h"
+#include "mediapipe/util/frame_buffer/halide/yuv_flip_halide.h"
+#include "mediapipe/util/frame_buffer/halide/yuv_resize_halide.h"
+#include "mediapipe/util/frame_buffer/halide/yuv_rgb_halide.h"
+#include "mediapipe/util/frame_buffer/halide/yuv_rotate_halide.h"
+#include "mediapipe/util/frame_buffer/rgb_buffer.h"
 
 namespace mediapipe {
 namespace frame_buffer {

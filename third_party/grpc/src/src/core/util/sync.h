@@ -22,8 +22,12 @@
 #include <grpc/support/port_platform.h>
 #include <grpc/support/sync.h>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/log/absl_check.h"
+#include "absl/synchronization/mutex.h"
 
 #ifndef GPR_ABSEIL_SYNC
+#include "src/core/util/time_util.h"
 #endif
 
 // The core library is not accessible in C++ codegen headers, and vice versa.

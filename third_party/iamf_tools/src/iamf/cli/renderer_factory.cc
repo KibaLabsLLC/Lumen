@@ -9,16 +9,29 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/renderer_factory.h"
 
 #include <cstddef>
 #include <memory>
 #include <variant>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/renderer/audio_element_renderer_ambisonics_to_channel.h"
+#include "iamf/cli/renderer/audio_element_renderer_base.h"
+#include "iamf/cli/renderer/audio_element_renderer_channel_to_channel.h"
+#include "iamf/cli/renderer/audio_element_renderer_passthrough.h"
+#include "iamf/obu/ambisonics_config.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/rendering_config.h"
+#include "iamf/obu/types.h"
 
 // These directives are not part of an official API and are likely to change or
 // be removed. Please do not depend on them.
 #ifndef IAMF_TOOLS_DISABLE_BINAURAL_RENDERING
+#include "iamf/cli/renderer/audio_element_renderer_binaural.h"
 #endif
 
 namespace iamf_tools {

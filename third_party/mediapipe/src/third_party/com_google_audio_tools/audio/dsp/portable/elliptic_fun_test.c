@@ -1,8 +1,11 @@
+#include "audio/dsp/portable/elliptic_fun.h"
 
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUnif() { return (double)rand() / RAND_MAX; }
 

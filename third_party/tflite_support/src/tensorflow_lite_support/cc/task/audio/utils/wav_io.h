@@ -24,6 +24,8 @@ limitations under the License.
 #include <vector>
 #include <cstdint>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/port/status_macros.h"
 
 namespace tflite {
 namespace task {

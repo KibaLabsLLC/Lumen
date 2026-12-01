@@ -1,3 +1,4 @@
+#include "upb/lex/round_trip.h"
 
 #include <math.h>
 

@@ -15,6 +15,8 @@
 #include <utility>
 
 // Must be included last.
+#include "absl/base/optimization.h"
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -158,5 +160,6 @@ limit0:
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_VARINT_SHUFFLE_H__

@@ -5,13 +5,26 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/enum_value_def.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/enum_def.h"
+#include "upb/reflection/enum_value_def.h"
+#include "upb/reflection/internal/def_builder.h"
+#include "upb/reflection/internal/enum_def.h"
+#include "upb/reflection/internal/strdup2.h"
+#include "upb/reflection/json_enumvalue_options_bootstrap.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_EnumValueDef {
   UPB_ALIGN_AS(8) const google_protobuf_EnumValueOptions* opts;

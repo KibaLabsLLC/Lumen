@@ -20,12 +20,17 @@
 
 // IWYU pragma: no_include <bits/struct_stat.h>
 
+#include "absl/status/status.h"
 
 #ifdef GPR_POSIX_STAT
 
 #include <errno.h>
 #include <sys/stat.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/util/stat.h"
+#include "src/core/util/strerror.h"
 
 namespace grpc_core {
 

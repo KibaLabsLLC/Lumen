@@ -1,6 +1,13 @@
+#include "mediapipe/gpu/gpu_buffer_storage_cv_pixel_buffer.h"
 
 #include <memory>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"    // from @com_google_absl
+#include "mediapipe/gpu/gl_context.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"  // IWYU pragma: keep (MEDIAPIPE_GPU_BUFFER_POOL_USE_CV_PIXEL_BUFFER)
+#include "mediapipe/gpu/gpu_buffer_storage_image_frame.h"
+#include "mediapipe/objc/util.h"
 
 namespace mediapipe {
 

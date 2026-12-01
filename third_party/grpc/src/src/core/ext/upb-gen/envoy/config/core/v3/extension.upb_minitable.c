@@ -7,8 +7,14 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/config/core/v3/extension.upb_minitable.h"
+#include "google/protobuf/any.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_config_core_v3_TypedExtensionConfig__submsgs[1] = {
@@ -47,4 +53,5 @@ const upb_MiniTableFile envoy_config_core_v3_extension_proto_upb_file_layout = {
   0,
 };
 
+#include "upb/port/undef.inc"
 

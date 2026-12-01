@@ -28,6 +28,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/read_wav_info.h"
 
 #ifdef __cplusplus
 extern "C" {

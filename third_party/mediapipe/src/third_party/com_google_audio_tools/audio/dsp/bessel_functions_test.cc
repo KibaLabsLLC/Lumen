@@ -14,10 +14,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/bessel_functions.h"
 
 #include <random>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/strings/substitute.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

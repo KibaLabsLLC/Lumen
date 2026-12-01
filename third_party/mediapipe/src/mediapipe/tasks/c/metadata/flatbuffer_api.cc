@@ -13,11 +13,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/metadata/flatbuffer_api.h"
 
 #include <cstdint>
 #include <cstdlib>
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "flatbuffers/idl.h"     // from @flatbuffers
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/core/mp_status_converter.h"
 
 extern "C" {
 

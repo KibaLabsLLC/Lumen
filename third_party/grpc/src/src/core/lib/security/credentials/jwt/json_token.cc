@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/security/credentials/jwt/json_token.h"
 
 #include <grpc/credentials.h>
 #include <grpc/grpc_security.h>
@@ -34,6 +35,15 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/escaping.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/security/util/json_util.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/json/json_writer.h"
 
 using grpc_core::Json;
 

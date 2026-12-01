@@ -5,10 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/repeated.h"
 
 #include "google/protobuf/breaking_changes.h"
+#include "python/convert.h"
+#include "python/message.h"
+#include "python/protobuf.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define PyUpb_SUPPORT_BUFFER_VIEW 0
 
@@ -1493,3 +1498,4 @@ bool PyUpb_Repeated_Init(PyObject* m) {
          PyUpb_Repeated_RegisterAsSequence(state);
 }
 
+#include "upb/port/undef.inc"

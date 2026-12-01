@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "gmock/gmock.h"
+#include "mediapipe/framework/port/core_proto_inc.h"
 
 namespace mediapipe {
 

@@ -52,6 +52,7 @@
 #include <memory>
 #include <string>
 
+#include "absl/log/absl_check.h"
 
 struct census_context;
 struct grpc_call;

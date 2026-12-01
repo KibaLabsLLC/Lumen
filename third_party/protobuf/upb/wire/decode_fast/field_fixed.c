@@ -8,8 +8,18 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/decode_fast/cardinality.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/decode_fast/dispatch.h"
+#include "upb/wire/decode_fast/field_parsers.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/internal/decoder.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 static bool upb_DecodeFast_SingleFixed(upb_Decoder* d, const char** ptr,
                                        void* dst, upb_DecodeFast_Type type,
@@ -107,3 +117,4 @@ UPB_DECODEFAST_CARDINALITIES(UPB_DECODEFAST_TAGSIZES, F, Fixed64)
 #undef FASTDECODE_PACKEDFIXED
 #undef FASTDECODE_UNPACKEDFIXED
 
+#include "upb/port/undef.inc"

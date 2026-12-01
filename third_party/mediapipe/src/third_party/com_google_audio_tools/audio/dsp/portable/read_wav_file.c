@@ -13,12 +13,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/read_wav_file.h"
 
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
 
 static size_t ReadBytes(void* bytes, size_t num_bytes, void* io_ptr) {
   return fread(bytes, 1, num_bytes, (FILE*)io_ptr);

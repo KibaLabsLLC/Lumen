@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_table/debug_string.h"
 
 #include <inttypes.h>
 #include <stdarg.h>
@@ -12,8 +13,19 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/hash/common.h"
+#include "upb/hash/int_table.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/port/vsnprintf_compat.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   char* buf;

@@ -8,6 +8,12 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_KOTLIN_MESSAGE_H__
 #define GOOGLE_PROTOBUF_COMPILER_KOTLIN_MESSAGE_H__
 
+#include "absl/container/btree_map.h"
+#include "google/protobuf/compiler/java/context.h"
+#include "google/protobuf/compiler/java/generator_common.h"
+#include "google/protobuf/compiler/java/name_resolver.h"
+#include "google/protobuf/compiler/kotlin/field.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

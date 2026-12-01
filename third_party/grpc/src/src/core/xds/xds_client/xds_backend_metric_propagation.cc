@@ -14,9 +14,13 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/xds_client/xds_backend_metric_propagation.h"
 
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 

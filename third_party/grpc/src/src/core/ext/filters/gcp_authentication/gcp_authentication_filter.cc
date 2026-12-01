@@ -14,11 +14,25 @@
 // limitations under the License.
 //
 
+#include "src/core/ext/filters/gcp_authentication/gcp_authentication_filter.h"
 
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/str_cat.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/ext/filters/gcp_authentication/gcp_authentication_service_config_parser.h"
+#include "src/core/lib/channel/channel_stack.h"
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/lib/security/context/security_context.h"
+#include "src/core/lib/security/credentials/gcp_service_account_identity/gcp_service_account_identity_credentials.h"
+#include "src/core/lib/transport/transport.h"
+#include "src/core/resolver/xds/xds_resolver_attributes.h"
+#include "src/core/service_config/service_config.h"
+#include "src/core/service_config/service_config_call_data.h"
 
 namespace grpc_core {
 

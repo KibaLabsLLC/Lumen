@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_GPU_GL_SIMPLE_SHADERS_H_
 #define MEDIAPIPE_GPU_GL_SIMPLE_SHADERS_H_
 
+#include "mediapipe/gpu/gl_base.h"
 
 namespace mediapipe {
 

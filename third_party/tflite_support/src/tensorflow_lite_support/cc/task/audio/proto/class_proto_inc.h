@@ -15,6 +15,7 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_TASK_AUDIO_PROTO_CLASS_PROTO_INC_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_TASK_AUDIO_PROTO_CLASS_PROTO_INC_H_
 
+#include "tensorflow_lite_support/cc/task/core/proto/class.pb.h"
 
 namespace tflite {
 namespace task {

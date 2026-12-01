@@ -24,6 +24,11 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "tensorflow/core/lib/core/errors.h"
+#include "tensorflow/core/lib/core/status.h"
+#include "tensorflow_text/core/kernels/disjoint_set_forest.h"
 
 namespace tensorflow {
 namespace text {

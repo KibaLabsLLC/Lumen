@@ -9,11 +9,14 @@
 //  Based on original Protocol Buffers design by
 //  Sanjay Ghemawat, Jeff Dean, and others.
 
+#include "google/protobuf/test_util_lite.h"
 
 #include <cstdint>
 #include <string>
 
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "google/protobuf/unittest_import_lite.pb.h"
 
 namespace google {
 namespace protobuf {

@@ -21,6 +21,7 @@
 
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/iomgr_fwd.h"
 
 // Initializes backup polling.
 void grpc_client_channel_global_init_backup_polling();

@@ -5,10 +5,20 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/descriptor.h"
 
 #include "google/protobuf/breaking_changes.h"
+#include "python/convert.h"
+#include "python/descriptor_containers.h"
+#include "python/descriptor_pool.h"
+#include "python/message.h"
+#include "python/protobuf.h"
+#include "upb/base/upcast.h"
+#include "upb/reflection/def.h"
+#include "upb/util/def_to_proto.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // -----------------------------------------------------------------------------
 // DescriptorBase
@@ -1921,3 +1931,4 @@ bool PyUpb_InitDescriptor(PyObject* m) {
          PyUpb_SetIntAttr(fd, "CPPTYPE_MESSAGE", CPPTYPE_MESSAGE);
 }
 
+#include "upb/port/undef.inc"

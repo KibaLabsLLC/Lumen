@@ -5,8 +5,11 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/map.h"
 
 #include <gtest/gtest.h>
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
 
 TEST(MapTest, DeleteRegression) {
   upb::Arena arena;

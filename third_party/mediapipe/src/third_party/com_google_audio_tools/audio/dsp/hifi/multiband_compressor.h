@@ -20,6 +20,11 @@
 
 #include <vector>
 
+#include "audio/dsp/hifi/dynamic_range_control.h"
+#include "audio/dsp/hifi/multi_crossover_filter.h"
+#include "audio/linear_filters/crossover.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 

@@ -7,9 +7,16 @@
 
 // Author: liujisi@google.com (Pherl Liu)
 
+#include "google/protobuf/compiler/java/generator_factory.h"
 
 #include <memory>
 
+#include "google/protobuf/compiler/java/context.h"
+#include "google/protobuf/compiler/java/full/service.h"
+#include "google/protobuf/compiler/java/lite/enum.h"
+#include "google/protobuf/compiler/java/lite/extension.h"
+#include "google/protobuf/compiler/java/lite/message.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

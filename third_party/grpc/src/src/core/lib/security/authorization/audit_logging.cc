@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/security/authorization/audit_logging.h"
 
 #include <grpc/grpc_audit_logging.h>
 #include <grpc/support/json.h>
@@ -25,6 +26,13 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "src/core/lib/security/authorization/stdout_logger.h"
+#include "src/core/util/sync.h"
 
 namespace grpc_core {
 namespace experimental {

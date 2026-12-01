@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 
+#include "mediapipe/framework/type_map.h"
 
 #define MEDIAPIPE_REGISTER_GENERIC_TYPE(type)                              \
   MEDIAPIPE_REGISTER_TYPE(                                                 \

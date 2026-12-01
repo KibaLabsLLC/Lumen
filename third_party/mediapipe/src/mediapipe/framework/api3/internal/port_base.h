@@ -20,6 +20,20 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/attributes.h"       // from @com_google_absl
+#include "absl/log/absl_check.h"        // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/api3/any.h"
+#include "mediapipe/framework/api3/internal/contract_fields.h"
+#include "mediapipe/framework/api3/internal/dependent_false.h"
+#include "mediapipe/framework/api3/internal/graph_builder.h"
+#include "mediapipe/framework/api3/internal/specializers.h"
+#include "mediapipe/framework/api3/one_of.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_contract.h"
+#include "mediapipe/framework/calculator_framework.h"
 
 namespace mediapipe::api3 {
 

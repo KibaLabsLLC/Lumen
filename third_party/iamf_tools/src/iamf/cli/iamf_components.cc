@@ -9,12 +9,25 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/iamf_components.h"
 
 #include <filesystem>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/itu_1770_4/loudness_calculator_factory_itu_1770_4.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/cli/obu_sequencer_iamf.h"
+#include "iamf/cli/proto/test_vector_metadata.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/cli/proto_conversion/proto_utils.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

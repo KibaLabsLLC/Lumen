@@ -13,12 +13,16 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/read_wav_file_generic.h"
 
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/read_wav_info.h"
+#include "audio/dsp/portable/serialize.h"
 
 #define kBitsPerSample 16
 #define kWavFmtChunkMinSize 16

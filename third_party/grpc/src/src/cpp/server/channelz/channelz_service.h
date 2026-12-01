@@ -23,6 +23,7 @@
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/support/status.h>
 
+#include "src/proto/grpc/channelz/channelz.grpc.pb.h"
 
 namespace grpc {
 

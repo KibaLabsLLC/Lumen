@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "fcp/confidentialcompute/cose.h"
 
 #include <cstdint>
 #include <memory>
@@ -21,6 +22,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/status/status_macros.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/time/time.h"
 #include "base/containers/span.h"
 #include "components/cbor/reader.h"
 #include "components/cbor/values.h"

@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_RECTANGLE_H_
 #define MEDIAPIPE_PORT_RECTANGLE_H_
 
+#include "mediapipe/framework/deps/rectangle.h"
 
 #endif  // MEDIAPIPE_PORT_RECTANGLE_H_

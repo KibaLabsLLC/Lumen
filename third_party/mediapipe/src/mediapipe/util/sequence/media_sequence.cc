@@ -12,10 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/sequence/media_sequence.h"
 
 #include <cmath>
 #include <limits>
 
+#include "absl/log/absl_check.h"     // from @com_google_absl
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "mediapipe/framework/port/opencv_imgcodecs_inc.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/util/sequence/media_sequence_util.h"
 
 namespace mediapipe {
 namespace mediasequence {

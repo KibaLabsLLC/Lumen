@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/c/task/processor/segmentation_result.h"
 
 #include <cstdlib>
 #include <memory>

@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/profiler/profiler_resource_util.h"
 
+#include "absl/status/statusor.h"  // from @com_google_absl
 
 namespace mediapipe {
 

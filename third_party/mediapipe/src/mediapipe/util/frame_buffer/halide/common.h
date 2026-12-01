@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_UTIL_FRAME_BUFFER_HALIDE_COMMON_H_
 #define MEDIAPIPE_UTIL_FRAME_BUFFER_HALIDE_COMMON_H_
 
+#include "Halide.h"
 
 namespace mediapipe {
 namespace frame_buffer {

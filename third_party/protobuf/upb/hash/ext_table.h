@@ -11,8 +11,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/hash/common.h"
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   upb_table t;
@@ -58,5 +61,6 @@ size_t upb_exttable_size(const upb_exttable* t);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_HASH_EXT_TABLE_H_ */

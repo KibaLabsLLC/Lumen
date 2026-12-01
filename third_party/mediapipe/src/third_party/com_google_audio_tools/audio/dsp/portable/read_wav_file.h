@@ -37,6 +37,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "audio/dsp/portable/read_wav_file_generic.h"
+#include "audio/dsp/portable/read_wav_info.h"
 
 #ifdef __cplusplus
 extern "C" {

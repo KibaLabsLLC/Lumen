@@ -21,6 +21,9 @@
 #include <iterator>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/util/manual_constructor.h"
 
 namespace grpc_core {
 

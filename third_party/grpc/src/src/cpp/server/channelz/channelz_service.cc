@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/channelz/channelz_service.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>

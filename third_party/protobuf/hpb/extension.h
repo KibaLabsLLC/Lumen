@@ -11,7 +11,18 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "absl/base/attributes.h"
+#include "hpb/arena.h"
+#include "hpb/internal/message_lock.h"
+#include "hpb/internal/template_help.h"
+#include "hpb/multibackend.h"
+#include "hpb/ptr.h"
+#include "upb/message/accessors.h"
+#include "upb/mini_table/extension_registry.h"
 #if HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
+#include "hpb/backend/upb/extension.h"
+#include "hpb/backend/upb/interop.h"
+#include "upb/mini_table/generated_registry.h"
 #endif  // HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
 
 namespace hpb {

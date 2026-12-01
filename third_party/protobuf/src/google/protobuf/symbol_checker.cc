@@ -1,9 +1,15 @@
+#include "google/protobuf/symbol_checker.h"
 
 #include <string>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/descriptor_visitor.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -210,3 +216,4 @@ std::vector<SymbolCheckerError> SymbolChecker::CheckSymbolVisibilityRules() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

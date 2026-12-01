@@ -18,6 +18,14 @@ limitations under the License.
 
 #include <memory>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "leveldb/cache.h"  // from @com_google_leveldb
+#include "leveldb/iterator.h"  // from @com_google_leveldb
+#include "leveldb/table.h"  // from @com_google_leveldb
+#include "tensorflow_lite_support/scann_ondevice/cc/mem_random_access_file.h"
+#include "tensorflow_lite_support/scann_ondevice/proto/index_config.pb.h"
 
 namespace tflite {
 namespace scann_ondevice {

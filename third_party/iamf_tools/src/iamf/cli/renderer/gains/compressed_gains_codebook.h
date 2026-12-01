@@ -15,6 +15,7 @@
 #include <cmath>
 #include <vector>
 
+#include "absl/base/no_destructor.h"
 
 namespace iamf_tools {
 

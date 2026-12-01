@@ -10,8 +10,10 @@
 
 #include <stddef.h>
 
+#include "upb/mem/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,5 +27,6 @@ char* upb_strdup2(const char* s, size_t len, upb_Arena* a);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_INTERNAL_STRDUP2_H_ */

@@ -17,6 +17,9 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_calculator.pb.h"
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_converter.h"
 
 namespace mediapipe {
 // Creates OpenCV tensors-to-segmentation converter.

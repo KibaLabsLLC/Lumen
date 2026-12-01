@@ -19,6 +19,11 @@
 #include <utility>
 
 // TODO: Move protos in another CL after the C++ code migration.
+#include "mediapipe/framework/mediapipe_options.pb.h"
+#include "mediapipe/framework/output_stream_handler.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/framework/tool/tag_map.h"
 
 namespace mediapipe {
 

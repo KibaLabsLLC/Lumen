@@ -9,10 +9,16 @@
 #ifndef XDS_CORE_V3_RESOURCE_PROTO_UPB_H__UPB_H_
 #define XDS_CORE_V3_RESOURCE_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "xds/core/v3/resource.upb_minitable.h"
 
+#include "google/protobuf/any.upb_minitable.h"
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/core/v3/resource_name.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -142,5 +148,6 @@ UPB_INLINE struct google_protobuf_Any* xds_core_v3_Resource_mutable_resource(xds
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_CORE_V3_RESOURCE_PROTO_UPB_H__UPB_H_ */

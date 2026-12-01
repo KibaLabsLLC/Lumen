@@ -1,10 +1,26 @@
+#include "google/protobuf/internal_feature_helper.h"
 
 #include <cstdint>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/parser.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/extension_set.h"
+#include "google/protobuf/feature_resolver.h"
+#include "google/protobuf/io/tokenizer.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/test_textproto.h"
+#include "google/protobuf/unittest_features.pb.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -189,6 +205,7 @@ TEST_F(InternalFeatureHelperTest,
   EXPECT_EQ(ext2.source_feature(), pb::EnumFeature::VALUE5);
 }
 
+#include "google/protobuf/port_undef.inc"
 }  // namespace
 }  // namespace internal
 }  // namespace protobuf

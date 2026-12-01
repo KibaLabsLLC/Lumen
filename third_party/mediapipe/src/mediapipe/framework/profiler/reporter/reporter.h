@@ -5,6 +5,11 @@
 #include <ostream>
 #include <set>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "map"
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_profile.pb.h"
+#include "mediapipe/framework/profiler/reporter/statistic.h"
 
 namespace mediapipe {
 namespace reporter {

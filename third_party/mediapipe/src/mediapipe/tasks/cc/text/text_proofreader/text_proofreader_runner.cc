@@ -13,11 +13,30 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/text/text_proofreader/text_proofreader_runner.h"
 
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/log/globals.h"               // from @com_google_absl
+#include "absl/memory/memory.h"             // from @com_google_absl
+#include "absl/status/status.h"             // from @com_google_absl
+#include "absl/status/status_macros.h"      // from @com_google_absl
+#include "absl/status/statusor.h"           // from @com_google_absl
+#include "absl/strings/ascii.h"             // from @com_google_absl
+#include "absl/strings/str_cat.h"           // from @com_google_absl
+#include "absl/strings/string_view.h"       // from @com_google_absl
+#include "absl/strings/substitute.h"        // from @com_google_absl
+#include "absl/synchronization/mutex.h"     // from @com_google_absl
+#include "c/conversation.h"                 // from @litert_lm
+#include "c/engine.h"                       // from @litert_lm
+#include "c/error_reporter.h"               // from @litert_lm
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/text/text_proofreader/text_proofreader.h"
+#include "mediapipe/tasks/cc/text/utils/genai_utils.h"
 
 namespace mediapipe::tasks::text::text_proofreader {
 

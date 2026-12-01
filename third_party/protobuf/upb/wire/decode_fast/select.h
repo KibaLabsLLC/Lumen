@@ -11,8 +11,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,5 +61,6 @@ _upb_FieldParser* upb_DecodeFast_GetFunctionPointer(uint32_t function_idx);
 }  // extern "C"
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_INTERNAL_DECODE_FAST_SELECT_H_

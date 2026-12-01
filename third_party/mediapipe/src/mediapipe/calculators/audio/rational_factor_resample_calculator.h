@@ -20,6 +20,14 @@
 #include <memory>
 #include <vector>
 
+#include "Eigen/Core"              // from @eigen
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "audio/dsp/resampler.h"
+#include "mediapipe/calculators/audio/rational_factor_resample_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/framework/formats/time_series_header.pb.h"
+#include "mediapipe/util/time_series_util.h"
 
 namespace mediapipe {
 // MediaPipe Calculator for resampling a (vector-valued)

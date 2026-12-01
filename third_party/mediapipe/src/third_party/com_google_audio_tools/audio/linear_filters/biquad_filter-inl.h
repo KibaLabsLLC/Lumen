@@ -17,6 +17,7 @@
 #ifndef AUDIO_LINEAR_FILTERS_BIQUAD_FILTER_INL_H_
 #define AUDIO_LINEAR_FILTERS_BIQUAD_FILTER_INL_H_
 
+#include "audio/linear_filters/biquad_filter.h"
 
 namespace linear_filters {
 

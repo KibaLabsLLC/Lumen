@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/ext/otel/otel_plugin.h"
 
 #include <grpc/support/port_platform.h>
 #include <grpcpp/ext/otel_plugin.h>
@@ -25,6 +26,22 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "opentelemetry/metrics/meter.h"
+#include "opentelemetry/metrics/meter_provider.h"
+#include "opentelemetry/metrics/sync_instruments.h"
+#include "opentelemetry/nostd/shared_ptr.h"
+#include "opentelemetry/nostd/unique_ptr.h"
+#include "opentelemetry/nostd/variant.h"
+#include "src/core/client_channel/client_channel_filter.h"
+#include "src/core/config/core_configuration.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/surface/channel_stack_type.h"
+#include "src/core/telemetry/call_tracer.h"
+#include "src/core/util/match.h"
+#include "src/cpp/ext/otel/key_value_iterable.h"
+#include "src/cpp/ext/otel/otel_client_call_tracer.h"
+#include "src/cpp/ext/otel/otel_server_call_tracer.h"
 
 namespace grpc {
 namespace internal {

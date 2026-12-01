@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_PORT_ANY_PROTO_H_
 #define MEDIAPIPE_PORT_ANY_PROTO_H_
 
+#include "mediapipe/framework/port/core_proto_inc.h"
 
 namespace mediapipe {
 namespace protobuf {

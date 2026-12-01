@@ -1,7 +1,9 @@
 
+#include "mediapipe/framework/formats/tensor_ahwb_usage.h"
 
 #include <list>
 
+#include "absl/log/absl_log.h"  // from @com_google_absl
 
 namespace mediapipe {
 

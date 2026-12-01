@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/handshaker/proxy_mapper_registry.h"
 
 #include <grpc/support/port_platform.h>
 

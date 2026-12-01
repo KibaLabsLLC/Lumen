@@ -14,6 +14,7 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 /*!\brief Provides an interface for constructing test data paths.
  *

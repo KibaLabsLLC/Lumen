@@ -24,6 +24,7 @@
 #include <grpcpp/support/byte_buffer.h>
 #include <grpcpp/support/sync_stream.h>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 

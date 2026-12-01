@@ -12,6 +12,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/random/random.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/map.h"
 
 namespace google::protobuf::internal {
 struct MapBenchmarkPeer {

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/external_connection_acceptor_impl.h"
 
 #include <grpcpp/server_builder.h>
 #include <grpcpp/support/byte_buffer.h>
@@ -24,6 +25,8 @@
 #include <memory>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
 
 namespace grpc {
 namespace internal {

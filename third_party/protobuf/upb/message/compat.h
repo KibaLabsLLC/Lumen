@@ -10,8 +10,11 @@
 
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/extension.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // upb does not support mixing minitables from different sources but these
 // functions are still used by some existing users so for now we make them
@@ -34,5 +37,6 @@ const upb_MiniTableExtension* upb_Message_FindExtensionByNumber(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_COMPAT_H_ */

@@ -15,6 +15,8 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_C_TASK_AUDIO_AUDIO_BUFFER_CPP_C_UTILS_H_
 #define TENSORFLOW_LITE_SUPPORT_C_TASK_AUDIO_AUDIO_BUFFER_CPP_C_UTILS_H_
 
+#include "tensorflow_lite_support/c/task/audio/core/audio_buffer.h"
+#include "tensorflow_lite_support/cc/task/audio/core/audio_buffer.h"
 
 // Utils for Conversions between C and C++ AudioBuffer
 // -----------------------------------------------------------------

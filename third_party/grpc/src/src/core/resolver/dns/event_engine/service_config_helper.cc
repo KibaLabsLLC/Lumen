@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "src/core/resolver/dns/event_engine/service_config_helper.h"
 
 #include <grpc/support/port_platform.h>
 #include <stdlib.h>
@@ -18,6 +19,15 @@
 #include <algorithm>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "src/core/util/gethostname.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_args.h"
+#include "src/core/util/json/json_object_loader.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/json/json_writer.h"
+#include "src/core/util/status_helper.h"
 
 namespace grpc_core {
 

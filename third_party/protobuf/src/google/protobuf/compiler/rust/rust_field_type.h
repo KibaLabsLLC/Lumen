@@ -1,6 +1,7 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_RUST_RUST_FIELD_TYPE_H__
 #define GOOGLE_PROTOBUF_COMPILER_RUST_RUST_FIELD_TYPE_H__
 
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

@@ -8,8 +8,12 @@
 #ifndef GOOGLE_PROTOBUF_PYTHON_CPP_FREE_THREADING_MUTEX_H__
 #define GOOGLE_PROTOBUF_PYTHON_CPP_FREE_THREADING_MUTEX_H__
 
+#include "absl/base/attributes.h"
+#include "absl/base/const_init.h"
+#include "absl/base/thread_annotations.h"
 #ifdef Py_GIL_DISABLED
 // Only include mutex for free-threaded builds
+#include "absl/synchronization/mutex.h"
 #endif
 
 namespace google {

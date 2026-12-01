@@ -10,8 +10,10 @@
 
 #include <algorithm>
 
+#include "absl/base/optimization.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -57,5 +59,6 @@ constexpr void* DefaultRawPtr() {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_RAW_PTR_H__

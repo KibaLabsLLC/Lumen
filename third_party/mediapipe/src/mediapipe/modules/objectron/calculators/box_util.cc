@@ -12,9 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/modules/objectron/calculators/box_util.h"
 
 #include <math.h>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/util/tracking/box_tracker.pb.h"
 
 namespace mediapipe {
 void ComputeBoundingRect(const std::vector<cv::Point2f>& points,

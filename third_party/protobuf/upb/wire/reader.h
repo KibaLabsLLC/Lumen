@@ -12,8 +12,13 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/internal/endian.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/internal/reader.h"
+#include "upb/wire/types.h"  // IWYU pragma: export
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // The upb_WireReader interface is suitable for general-purpose parsing of
 // protobuf binary wire format. It is designed to be used along with
@@ -179,5 +184,6 @@ UPB_INLINE const char* upb_WireReader_SkipValue(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_READER_H_

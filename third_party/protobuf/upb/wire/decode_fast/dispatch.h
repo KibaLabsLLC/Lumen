@@ -13,8 +13,15 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/data.h"
+#include "upb/wire/internal/decoder.h"
+#include "upb/wire/internal/eps_copy_input_stream.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_FastDecoder_Return {
   const char* ptr;
@@ -84,5 +91,6 @@ void upb_DecodeFast_SetHasbits(upb_Message* msg, uint64_t hasbits) {
   *(uint32_t*)&msg[1] |= hasbits;
 }
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_WIRE_DECODE_FAST_FIELD_DISPATCH_H_

@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_STATUS_MATCHERS_H_
 #define MEDIAPIPE_PORT_STATUS_MATCHERS_H_
 
+#include "mediapipe/framework/deps/status_matchers.h"
 
 #endif  // MEDIAPIPE_PORT_STATUS_MATCHERS_H_

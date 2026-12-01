@@ -21,9 +21,25 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/generated_enum_util.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/map_lite_unittest.pb.h"
+#include "google/protobuf/map_test_util.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/only_one_enum_test.pb.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/test_util_lite.h"
+#include "google/protobuf/unittest_lite.pb.h"
+#include "google/protobuf/wire_format_lite.h"
 
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1545,3 +1561,4 @@ TEST(LiteTest, FileWithOnlyAnEnumGeneratesProperValidationHooks) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

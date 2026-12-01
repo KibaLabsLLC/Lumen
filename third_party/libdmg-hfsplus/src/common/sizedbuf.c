@@ -1,9 +1,11 @@
+#include "sizedbuf.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "common.h"
 
 SizedBuf* ZAllocBuf(size_t len) {
     SizedBuf* ret = calloc(sizeof(SizedBuf) + len, 1);

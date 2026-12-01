@@ -7,6 +7,7 @@
 #ifndef GOOGLE_PROTOBUF_INTERNAL_VISIBILITY_FOR_TESTING_H__
 #define GOOGLE_PROTOBUF_INTERNAL_VISIBILITY_FOR_TESTING_H__
 
+#include "google/protobuf/internal_visibility.h"
 
 namespace google {
 namespace protobuf {

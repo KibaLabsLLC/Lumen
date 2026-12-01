@@ -5,15 +5,29 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/code_generator.h"
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/compiler/parser.h"
+#include "editions/edition_defaults_test_utils.h"
+#include "google/protobuf/io/tokenizer.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/test_textproto.h"
+#include "google/protobuf/unittest_custom_features.pb.h"
+#include "google/protobuf/unittest_features.pb.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -553,6 +567,7 @@ TEST_F(CodeGeneratorTest, SupportedEditionRangeIsDense) {
   }
 }
 
+#include "google/protobuf/port_undef.inc"
 
 }  // namespace
 }  // namespace compiler

@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/text/debug_string.h"
 
 #include <inttypes.h>
 #include <stdarg.h>
@@ -13,8 +14,23 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/iterator.h"
+#include "upb/message/internal/map_entry.h"
+#include "upb/message/internal/map_sorter.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/text/internal/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 static void _upb_MessageDebugString(txtenc* e, const upb_Message* msg,
                                     const upb_MiniTable* mt);

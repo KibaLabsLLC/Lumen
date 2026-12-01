@@ -10,8 +10,10 @@
 
 #include <stdint.h>
 
+#include "upb/message/internal/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -49,5 +51,6 @@ UPB_INLINE struct upb_Message* UPB_PRIVATE(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_INTERNAL_TAGGED_PTR_H_ */

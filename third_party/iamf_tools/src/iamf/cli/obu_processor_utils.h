@@ -16,6 +16,10 @@
 #include <list>
 #include <optional>
 
+#include "absl/base/nullability.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/obu/mix_presentation.h"
 
 namespace iamf_tools {
 

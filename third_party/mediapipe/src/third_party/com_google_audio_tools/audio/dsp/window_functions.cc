@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/window_functions.h"
 
 #include <algorithm>
 #include <cmath>
 #include <complex>
 
+#include "audio/dsp/bessel_functions.h"
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

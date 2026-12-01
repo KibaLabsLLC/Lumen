@@ -15,6 +15,7 @@
 #ifndef GRPC_SRC_CORE_UTIL_GLOB_H
 #define GRPC_SRC_CORE_UTIL_GLOB_H
 
+#include "absl/strings/string_view.h"
 
 namespace grpc_core {
 

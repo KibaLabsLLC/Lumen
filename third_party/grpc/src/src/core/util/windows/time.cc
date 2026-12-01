@@ -27,6 +27,8 @@
 #include <process.h>
 #include <sys/timeb.h>
 
+#include "absl/log/absl_check.h"
+#include "src/core/util/time_precise.h"
 
 static LARGE_INTEGER g_start_time = []() {
   LARGE_INTEGER x;

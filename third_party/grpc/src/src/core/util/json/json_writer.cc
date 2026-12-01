@@ -25,6 +25,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "src/core/util/json/json.h"
 
 namespace grpc_core {
 

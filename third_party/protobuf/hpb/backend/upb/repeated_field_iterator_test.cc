@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/backend/upb/repeated_field_iterator.h"
 
 #include <algorithm>
 #include <array>
@@ -16,6 +17,12 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "hpb/arena.h"
+#include "hpb/backend/upb/interop.h"
+#include "upb/base/descriptor_constants.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
 
 using ::testing::ElementsAre;
 

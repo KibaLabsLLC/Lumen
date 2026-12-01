@@ -5,13 +5,19 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_descriptor/internal/encode.h"
 
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/mini_descriptor/internal/base92.h"
+#include "upb/mini_descriptor/internal/modifiers.h"
+#include "upb/mini_descriptor/internal/wire_constants.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct {
   uint64_t present_values_mask;

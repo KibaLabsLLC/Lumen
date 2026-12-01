@@ -9,10 +9,20 @@
 //  Based on original Protocol Buffers design by
 //  Sanjay Ghemawat, Jeff Dean, and others.
 
+#include "google/protobuf/compiler/java/lite/make_field_gens.h"
 
 #include <memory>
 #include <utility>
 
+#include "google/protobuf/compiler/java/context.h"
+#include "google/protobuf/compiler/java/generator_common.h"
+#include "google/protobuf/compiler/java/helpers.h"
+#include "google/protobuf/compiler/java/lite/enum_field.h"
+#include "google/protobuf/compiler/java/lite/field_generator.h"
+#include "google/protobuf/compiler/java/lite/map_field.h"
+#include "google/protobuf/compiler/java/lite/message_field.h"
+#include "google/protobuf/compiler/java/lite/primitive_field.h"
+#include "google/protobuf/compiler/java/lite/string_field.h"
 
 namespace google {
 namespace protobuf {

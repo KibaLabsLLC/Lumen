@@ -14,13 +14,18 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/filter_poles_and_zeros.h"
 
 #include <cmath>
 
+#include "audio/dsp/testing_util.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "gtest/gtest.h"
 
 using audio_dsp::FloatArrayEq;
 using std::complex;
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace linear_filters {

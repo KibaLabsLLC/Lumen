@@ -13,7 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/components/processors/classifier_options.h"
 
+#include "mediapipe/tasks/cc/components/processors/proto/classifier_options.pb.h"
 
 namespace mediapipe {
 namespace tasks {

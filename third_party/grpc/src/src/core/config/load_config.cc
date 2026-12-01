@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/config/load_config.h"
 
 #include <grpc/support/port_platform.h>
 #include <stdio.h>
 
 #include <optional>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_join.h"
+#include "src/core/util/env.h"
 
 namespace grpc_core {
 

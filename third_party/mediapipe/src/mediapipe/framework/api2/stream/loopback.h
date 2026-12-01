@@ -4,6 +4,8 @@
 #include <functional>
 #include <utility>
 
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/api2/port.h"
 
 namespace mediapipe::api2::builder {
 

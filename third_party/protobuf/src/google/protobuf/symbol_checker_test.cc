@@ -5,13 +5,19 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/symbol_checker.h"
 
 #include <utility>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor_test_utils.h"
+#include "google/protobuf/feature_resolver.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 using ::testing::NotNull;
 
@@ -357,3 +363,4 @@ TEST_F(SymbolCheckerTest, IsNotEnumNamespaceMessage) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

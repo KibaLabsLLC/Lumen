@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/load_reporter/load_data_store.h"
 
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
@@ -26,6 +27,10 @@
 #include <set>
 #include <unordered_map>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/iomgr/socket_utils.h"
+#include "src/cpp/server/load_reporter/constants.h"
 
 namespace grpc {
 namespace load_reporter {

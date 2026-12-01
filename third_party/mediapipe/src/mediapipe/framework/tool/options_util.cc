@@ -1,9 +1,27 @@
 
+#include "mediapipe/framework/tool/options_util.h"
 
 #include <memory>
 #include <string>
 #include <variant>
 
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/ascii.h"         // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/input_stream_shard.h"
+#include "mediapipe/framework/output_side_packet.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_set.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port/advanced_proto_inc.h"
+#include "mediapipe/framework/tool/name_util.h"
+#include "mediapipe/framework/tool/options_field_util.h"
+#include "mediapipe/framework/tool/options_registry.h"
+#include "mediapipe/framework/tool/options_syntax_util.h"
+#include "mediapipe/framework/tool/proto_util_lite.h"
 
 namespace mediapipe {
 namespace tool {

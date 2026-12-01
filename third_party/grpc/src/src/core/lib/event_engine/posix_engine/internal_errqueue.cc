@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/posix_engine/internal_errqueue.h"
 
 #include <grpc/support/port_platform.h>
 
+#include "absl/log/absl_log.h"
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_POSIX_SOCKET_TCP
 
@@ -26,6 +29,7 @@
 
 #include <cstddef>
 
+#include "src/core/util/strerror.h"
 
 namespace grpc_event_engine::experimental {
 

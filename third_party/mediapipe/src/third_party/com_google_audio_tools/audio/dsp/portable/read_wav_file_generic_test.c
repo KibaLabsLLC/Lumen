@@ -1,9 +1,11 @@
+#include "audio/dsp/portable/read_wav_file_generic.h"
 
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
 
 /* A 48kHz mono WAV file with int16_t samples {7, -2, INT16_MAX, INT16_MIN}.
  * See read_wav_file_test for more details about how this was generated.  */

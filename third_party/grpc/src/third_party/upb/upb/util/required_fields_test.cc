@@ -5,10 +5,23 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/util/required_fields.h"
 
 #include <stdlib.h>
 
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "upb/base/status.hpp"
+#include "upb/base/upcast.h"
+#include "upb/json/decode.h"
+#include "upb/mem/arena.h"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/common.h"
+#include "upb/reflection/def.hpp"
+#include "upb/util/required_fields_editions_test.upb.h"
+#include "upb/util/required_fields_editions_test.upbdefs.h"
+#include "upb/util/required_fields_test.upb.h"
+#include "upb/util/required_fields_test.upbdefs.h"
 
 std::vector<std::string> PathsToText(upb_FieldPathEntry* entry) {
   std::vector<std::string> ret;

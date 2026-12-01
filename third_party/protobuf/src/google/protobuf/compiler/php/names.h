@@ -8,9 +8,12 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_PHP_NAMES_H__
 #define GOOGLE_PROTOBUF_COMPILER_PHP_NAMES_H__
 
+#include "google/protobuf/descriptor.h"
 
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -42,5 +45,6 @@ PROTOC_EXPORT std::string GeneratedClassName(const ServiceDescriptor* desc);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_PHP_NAMES_H__

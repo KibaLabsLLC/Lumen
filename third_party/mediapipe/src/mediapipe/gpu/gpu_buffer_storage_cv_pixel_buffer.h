@@ -3,6 +3,10 @@
 
 #include <CoreVideo/CoreVideo.h>
 
+#include "mediapipe/gpu/gl_texture_view.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
+#include "mediapipe/gpu/image_frame_view.h"
+#include "mediapipe/objc/CFHolder.h"
 
 namespace mediapipe {
 

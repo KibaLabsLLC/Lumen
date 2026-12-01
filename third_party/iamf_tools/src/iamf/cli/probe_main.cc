@@ -22,6 +22,19 @@
 #include <string>
 #include <vector>
 
+#include "absl/base/log_severity.h"
+#include "absl/flags/flag.h"
+#include "absl/flags/parse.h"
+#include "absl/flags/usage.h"
+#include "absl/log/globals.h"
+#include "absl/log/initialize.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/types/span.h"
+#include "iamf/cli/probe.h"
+#include "iamf/cli/probe_json.h"
 
 ABSL_FLAG(std::string, input_filename, "", "Filename of the input IAMF file.");
 ABSL_FLAG(std::string, format, "text", "Output format: json | text.");

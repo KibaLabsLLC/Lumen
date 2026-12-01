@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/common/secure_auth_context.h"
 
 #include <grpc/grpc_security.h>
 

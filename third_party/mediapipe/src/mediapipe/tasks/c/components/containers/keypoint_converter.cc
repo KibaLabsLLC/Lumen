@@ -13,11 +13,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/components/containers/keypoint_converter.h"
 
 #include <string.h>  // IWYU pragma: for open source compule
 
 #include <cstdlib>
 
+#include "mediapipe/tasks/c/components/containers/keypoint.h"
+#include "mediapipe/tasks/cc/components/containers/keypoint.h"
 
 namespace mediapipe::tasks::c::components::containers {
 

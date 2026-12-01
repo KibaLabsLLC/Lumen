@@ -14,10 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/teager_energy_filter.h"
 
 #include <cmath>
 #include <random>
 
+#include "audio/dsp/signal_vector_util.h"
+#include "gtest/gtest.h"
+#include "gmock/gmock.h"
 
 namespace audio_dsp {
 namespace {

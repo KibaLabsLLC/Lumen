@@ -10,8 +10,10 @@
 #ifndef UPB_REFLECTION_ENUM_RESERVED_RANGE_H_
 #define UPB_REFLECTION_ENUM_RESERVED_RANGE_H_
 
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,5 +26,6 @@ int32_t upb_EnumReservedRange_End(const upb_EnumReservedRange* r);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_ENUM_RESERVED_RANGE_H_ */

@@ -1,6 +1,11 @@
+#include "editions/edition_defaults_test_utils.h"
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/strings/string_view.h"
+#include "absl/types/optional.h"
+#include "google/protobuf/test_textproto.h"
 
 namespace google {
 namespace protobuf {

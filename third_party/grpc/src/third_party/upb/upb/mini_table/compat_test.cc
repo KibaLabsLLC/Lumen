@@ -11,8 +11,11 @@
  * accessed through reflective APIs exposed through mini table accessors.
  */
 
+#include "upb/mini_table/compat.h"
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb_minitable.h"
+#include "google/protobuf/test_messages_proto3.upb_minitable.h"
 
 namespace {
 

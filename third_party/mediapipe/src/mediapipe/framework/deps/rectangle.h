@@ -29,6 +29,7 @@
 #include <limits>
 #include <ostream>
 
+#include "mediapipe/framework/deps/point2.h"
 
 template <typename T>
 class Rectangle;

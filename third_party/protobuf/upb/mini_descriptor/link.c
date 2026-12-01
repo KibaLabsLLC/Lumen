@@ -5,23 +5,36 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_descriptor/link.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
+#include "upb/mini_table/sub.h"
 
 // Our awkward dance for including fasttable only when it is enabled.
+#include "upb/port/def.inc"
 #if UPB_FASTTABLE
 #define UPB_INCLUDE_FAST_DECODE
 #endif
+#include "upb/port/undef.inc"
 
 #ifdef UPB_INCLUDE_FAST_DECODE
+#include "upb/wire/decode_fast/field_parsers.h"
 #endif
 
 #undef UPB_INCLUDE_FAST_DECODE
 
 // Must be last.
+#include "upb/port/def.inc"
 
 bool upb_MiniTable_SetSubMessage(upb_MiniTable* table,
                                  upb_MiniTableField* field,

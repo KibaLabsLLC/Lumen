@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/client_channel/client_channel_factory.h"
 
 #include <grpc/support/port_platform.h>
 

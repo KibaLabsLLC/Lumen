@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/server/load_reporter/load_reporter_async_service_impl.h"
 
 #include <google/protobuf/repeated_ptr_field.h>
 #include <grpc/support/port_platform.h>
@@ -23,6 +24,9 @@
 #include <grpcpp/support/status.h>
 #include <inttypes.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/cpp/server/load_reporter/constants.h"
 
 // IWYU pragma: no_include "google/protobuf/duration.pb.h"
 

@@ -9,10 +9,14 @@
 #ifndef XDS_TYPE_V3_TYPED_STRUCT_PROTO_UPB_H__UPB_H_
 #define XDS_TYPE_V3_TYPED_STRUCT_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "xds/type/v3/typed_struct.upb_minitable.h"
 
+#include "google/protobuf/struct.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -111,5 +115,6 @@ UPB_INLINE struct google_protobuf_Struct* xds_type_v3_TypedStruct_mutable_value(
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_TYPE_V3_TYPED_STRUCT_PROTO_UPB_H__UPB_H_ */

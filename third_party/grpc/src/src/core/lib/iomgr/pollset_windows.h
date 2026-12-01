@@ -22,8 +22,10 @@
 #include <grpc/support/port_platform.h>
 #include <grpc/support/sync.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_WINSOCK_SOCKET
+#include "src/core/lib/iomgr/socket_windows.h"
 
 // There isn't really any such thing as a pollset under Windows, due to the
 // nature of the IO completion ports. A Windows "pollset" is merely a mutex

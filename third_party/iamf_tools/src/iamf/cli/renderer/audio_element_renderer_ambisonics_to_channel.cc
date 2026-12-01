@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/renderer/audio_element_renderer_ambisonics_to_channel.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,6 +19,22 @@
 #include <variant>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/renderer/loudspeakers_renderer.h"
+#include "iamf/cli/renderer/renderer_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/ambisonics_config.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 namespace iamf_tools {
 
 namespace {

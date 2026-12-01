@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/client_channel/retry_throttle.h"
 
 #include <grpc/support/port_platform.h>
 
@@ -26,6 +27,7 @@
 #include <string>
 #include <utility>
 
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 namespace internal {

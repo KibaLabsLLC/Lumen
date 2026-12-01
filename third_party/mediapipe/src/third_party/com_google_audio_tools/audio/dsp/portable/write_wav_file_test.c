@@ -1,6 +1,8 @@
+#include "audio/dsp/portable/write_wav_file.h"
 
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
 
 /* A 48kHz mono WAV file with int16_t samples {7, -2, INT16_MAX, INT16_MIN}. */
 static const uint8_t kTestMonoWavFile[52] = {

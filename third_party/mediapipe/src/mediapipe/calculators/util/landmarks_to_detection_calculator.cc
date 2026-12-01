@@ -14,6 +14,12 @@
 
 #include <memory>
 
+#include "mediapipe/calculators/util/landmarks_to_detection_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/detection.pb.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/location_data.pb.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

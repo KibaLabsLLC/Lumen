@@ -44,6 +44,13 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/ext/transport/chttp2/server/chttp2_server.h"
+#include "src/core/server/server.h"
+#include "src/core/util/string.h"
+#include "src/core/util/useful.h"
+#include "src/cpp/server/external_connection_acceptor_impl.h"
 
 namespace grpc {
 namespace {

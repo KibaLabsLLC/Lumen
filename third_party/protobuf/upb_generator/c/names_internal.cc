@@ -5,9 +5,12 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb_generator/c/names_internal.h"
 
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "upb_generator/common/names.h"
 
 namespace upb {
 namespace generator {

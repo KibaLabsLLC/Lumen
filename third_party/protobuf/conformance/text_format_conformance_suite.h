@@ -11,6 +11,7 @@
 #include <string>
 
 #include "conformance_test.h"
+#include "google/protobuf/message.h"
 
 namespace google {
 namespace protobuf {

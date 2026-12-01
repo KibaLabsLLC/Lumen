@@ -30,6 +30,9 @@
 #error "port_def.inc included multiple times"
 #endif
 #define PROTOBUF_PORT_
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
 
 // The definitions in this file are intended to be portable across Clang,
 // GCC, and MSVC. Function-like macros are usable without an #ifdef guard.
@@ -597,6 +600,7 @@
 
 // ThreadSafeArenaz is turned off completely in opensource builds.
 
+#include "google/protobuf/os_macros_undef.inc"
 
 // Protobuf does not support building with a number of warnings that are noisy
 // (and of variable quality across compiler versions) or impossible to implement

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/resolver/resolver.h"
 
 #include <grpc/support/port_platform.h>
 

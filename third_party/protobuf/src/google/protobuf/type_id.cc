@@ -1,4 +1,7 @@
+#include "google/protobuf/type_id.h"
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/class_data.h"
 
 namespace google {
 namespace protobuf {

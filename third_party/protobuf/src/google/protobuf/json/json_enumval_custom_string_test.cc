@@ -11,6 +11,12 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/json/json.h"
+#include "google/protobuf/json/json_enumval_custom_string.pb.h"
 
 
 #ifndef EXPECT_OK

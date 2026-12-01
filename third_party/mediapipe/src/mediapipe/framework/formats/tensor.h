@@ -28,7 +28,15 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/thread_annotations.h"   // from @com_google_absl
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/status/status.h"             // from @com_google_absl
+#include "absl/strings/string_view.h"       // from @com_google_absl
+#include "absl/synchronization/mutex.h"     // from @com_google_absl
+#include "mediapipe/framework/formats/tensor/internal.h"
+#include "mediapipe/framework/memory_manager.h"
 // Exports MEDIAPIPE_TENSOR_USE_AHWB macro.
+#include "mediapipe/framework/port.h"
 
 #ifdef MEDIAPIPE_TENSOR_USE_AHWB
 #include <EGL/egl.h>
@@ -36,9 +44,16 @@
 
 #include <list>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/hardware_buffer.h"
+#include "mediapipe/framework/formats/hardware_buffer_pool.h"
+#include "mediapipe/framework/formats/tensor_ahwb_usage.h"
+#include "mediapipe/framework/formats/unique_fd.h"
 #endif  // MEDIAPIPE_TENSOR_USE_AHWB
 
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gl_context.h"
 #endif  // MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
 
 #if defined __has_builtin
@@ -57,9 +72,11 @@
 #define builtin_FILE() ""
 #endif
 
+#include "mediapipe/gpu/webgpu/webgpu_check.h"
 #if MEDIAPIPE_USE_WEBGPU
 #include <webgpu/webgpu_cpp.h>
 
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
 #endif  // MEDIAPIPE_USE_WEBGPU
 
 namespace mediapipe {

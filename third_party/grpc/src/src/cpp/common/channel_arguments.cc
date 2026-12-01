@@ -26,6 +26,9 @@
 #include <string>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/iomgr/socket_mutator.h"
 
 namespace grpc {
 

@@ -10,12 +10,17 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/api/conversion/channel_reorderer.h"
 
 #include <algorithm>
 #include <functional>
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

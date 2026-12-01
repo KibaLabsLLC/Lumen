@@ -22,6 +22,7 @@
 
 #include <memory>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 

@@ -23,8 +23,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mem/alloc.h"
+#include "upb/mem/internal/arena.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_Arena upb_Arena;
 
@@ -83,5 +86,6 @@ void upb_Arena_SetTraceHandler(void (*initArenaTraceHandler)(const upb_Arena*,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MEM_ARENA_H_ */

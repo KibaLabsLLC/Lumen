@@ -5,10 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb_generator/gen_extensions.h"
 
 #include <string>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "hpb_generator/context.h"
+#include "hpb_generator/gen_utils.h"
+#include "hpb_generator/keywords.h"
+#include "hpb_generator/names.h"
+#include "google/protobuf/descriptor.h"
+#include "upb_generator/c/names.h"
 
 namespace google {
 namespace protobuf {

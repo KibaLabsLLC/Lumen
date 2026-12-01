@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/text/encode.h"
 
 #include <inttypes.h>
 #include <stdarg.h>
@@ -12,8 +13,22 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/lex/round_trip.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/map_entry.h"
+#include "upb/message/internal/map_sorter.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/message/value.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/message.h"
+#include "upb/text/internal/encode.h"
+#include "upb/wire/eps_copy_input_stream.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 static void _upb_TextEncode_Msg(txtenc* e, const upb_Message* msg,
                                 const upb_MessageDef* m);

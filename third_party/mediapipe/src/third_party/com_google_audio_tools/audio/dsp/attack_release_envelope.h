@@ -17,7 +17,9 @@
 #ifndef AUDIO_DSP_ATTACK_RELEASE_ENVELOPE_H_
 #define AUDIO_DSP_ATTACK_RELEASE_ENVELOPE_H_
 
+#include "audio/linear_filters/biquad_filter.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

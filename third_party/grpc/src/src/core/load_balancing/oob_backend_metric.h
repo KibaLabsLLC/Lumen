@@ -21,6 +21,9 @@
 
 #include <memory>
 
+#include "src/core/load_balancing/backend_metric_data.h"
+#include "src/core/load_balancing/subchannel_interface.h"
+#include "src/core/util/time.h"
 
 namespace grpc_core {
 

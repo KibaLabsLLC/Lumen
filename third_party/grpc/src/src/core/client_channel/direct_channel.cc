@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/client_channel/direct_channel.h"
 
+#include "src/core/config/core_configuration.h"
+#include "src/core/lib/event_engine/event_engine_context.h"
+#include "src/core/lib/surface/channel_stack_type.h"
+#include "src/core/lib/surface/client_call.h"
+#include "src/core/lib/transport/interception_chain.h"
+#include "src/core/util/orphanable.h"
 
 namespace grpc_core {
 

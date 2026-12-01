@@ -7,6 +7,7 @@
 
 // Author: kenton@google.com (Kenton Varda)
 
+#include "google/protobuf/compiler/subprocess.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -14,6 +15,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/types/span.h"
 
 #ifndef _WIN32
 #include <errno.h>
@@ -22,6 +24,13 @@
 #include <sys/wait.h>
 #endif
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/substitute.h"
+#include "google/protobuf/io/io_win32.h"
+#include "google/protobuf/message.h"
 
 namespace google {
 namespace protobuf {

@@ -45,6 +45,7 @@
 
 #include <list>
 
+#include "absl/log/absl_check.h"
 
 struct grpc_completion_queue;
 

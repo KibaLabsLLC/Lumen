@@ -8,12 +8,20 @@
 // This file defines a C++ DescriptorDatabase, which wraps a Python Database
 // and delegate all its operations to Python methods.
 
+#include "google/protobuf/pyext/descriptor_database.h"
 
 #include <Python.h>
 
 #include <cstdint>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/pyext/message.h"
+#include "google/protobuf/pyext/scoped_pyobject_ptr.h"
 
 namespace google {
 namespace protobuf {

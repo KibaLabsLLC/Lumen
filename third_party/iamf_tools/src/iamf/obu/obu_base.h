@@ -16,6 +16,10 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/obu_header.h"
 
 namespace iamf_tools {
 

@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/client_channel/dynamic_filters.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
@@ -21,6 +22,17 @@
 #include <new>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/statusor.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/channel/channel_stack.h"
+#include "src/core/lib/channel/channel_stack_builder_impl.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/surface/channel_stack_type.h"
+#include "src/core/lib/surface/lame_client.h"
+#include "src/core/util/alloc.h"
+#include "src/core/util/status_helper.h"
 
 // Conversion between call and call stack.
 #define CALL_TO_CALL_STACK(call)                                     \

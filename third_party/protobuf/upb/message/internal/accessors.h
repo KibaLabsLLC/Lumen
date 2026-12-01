@@ -12,8 +12,24 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/internal/endian.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/message/internal/array.h"
+#include "upb/message/internal/extension.h"
+#include "upb/message/internal/map.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/internal/types.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #if defined(__GNUC__) && !defined(__clang__)
 // GCC raises incorrect warnings in these functions.  It thinks that we are
@@ -1053,5 +1069,6 @@ UPB_API_INLINE upb_Array* upb_Message_GetExtensionMutableArray(
 #pragma GCC diagnostic pop
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MESSAGE_INTERNAL_ACCESSORS_H_

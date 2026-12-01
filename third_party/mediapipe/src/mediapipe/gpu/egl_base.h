@@ -1,6 +1,7 @@
 #ifndef MEDIAPIPE_GPU_EGL_BASE_H_
 #define MEDIAPIPE_GPU_EGL_BASE_H_
 
+#include "mediapipe/gpu/gl_base.h"
 
 #if defined(HAS_EGL)
 

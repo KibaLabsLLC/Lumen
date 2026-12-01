@@ -1,7 +1,12 @@
+#include "mediapipe/framework/api2/stream/detections_to_rects.h"
 
 #include <utility>
 #include <vector>
 
+#include "mediapipe/calculators/util/detections_to_rects_calculator.pb.h"
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/detection.pb.h"
+#include "mediapipe/framework/formats/rect.pb.h"
 
 namespace mediapipe::api2::builder {
 

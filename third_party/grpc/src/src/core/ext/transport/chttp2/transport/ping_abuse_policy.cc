@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/ext/transport/chttp2/transport/ping_abuse_policy.h"
 
 #include <grpc/impl/channel_arg_names.h>
 #include <grpc/support/port_platform.h>
@@ -19,6 +20,7 @@
 #include <algorithm>
 #include <optional>
 
+#include "absl/strings/str_cat.h"
 
 namespace grpc_core {
 

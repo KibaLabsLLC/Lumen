@@ -17,6 +17,8 @@ limitations under the License.
 #define MEDIAPIPE_TASKS_C_TEXT_TEXT_PROOFREADER_TEXT_PROOFREADER_H_
 #include <stdbool.h>
 
+#include "mediapipe/tasks/c/core/base_options.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
 
 #ifndef MP_EXPORT
 #if defined(_MSC_VER)

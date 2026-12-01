@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/write_wav_string.h"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <vector>
 
+#include "audio/dsp/portable/write_wav_file_generic.h"
 
 namespace audio_dsp {
 

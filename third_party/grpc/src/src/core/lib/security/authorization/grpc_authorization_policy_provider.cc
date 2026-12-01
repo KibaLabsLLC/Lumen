@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/security/authorization/grpc_authorization_policy_provider.h"
 
 #include <grpc/grpc_security.h>
 #include <grpc/slice.h>
@@ -24,6 +25,17 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/security/authorization/grpc_authorization_engine.h"
+#include "src/core/lib/security/authorization/rbac_policy.h"
+#include "src/core/lib/security/authorization/rbac_translator.h"
+#include "src/core/lib/slice/slice.h"
+#include "src/core/lib/slice/slice_internal.h"
+#include "src/core/util/load_file.h"
+#include "src/core/util/status_helper.h"
 
 namespace grpc_core {
 

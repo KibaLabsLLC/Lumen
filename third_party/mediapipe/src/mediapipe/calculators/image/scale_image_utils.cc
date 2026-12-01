@@ -12,11 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/image/scale_image_utils.h"
 
 #include <math.h>
 
 #include <string>
 
+#include "absl/log/absl_check.h"     // from @com_google_absl
+#include "absl/status/status.h"      // from @com_google_absl
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 namespace scale_image {

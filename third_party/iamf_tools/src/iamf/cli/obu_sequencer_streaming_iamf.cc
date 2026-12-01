@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/obu_sequencer_streaming_iamf.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -16,6 +17,12 @@
 #include <optional>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

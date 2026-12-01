@@ -19,5 +19,6 @@
 #ifndef MEDIAPIPE_PORT_MAP_UTIL_H_
 #define MEDIAPIPE_PORT_MAP_UTIL_H_
 
+#include "mediapipe/framework/deps/map_util.h"
 
 #endif  // MEDIAPIPE_PORT_MAP_UTIL_H_

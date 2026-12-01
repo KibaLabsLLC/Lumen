@@ -16,6 +16,12 @@
 #include <list>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/param_definitions/recon_gain_param_definition.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

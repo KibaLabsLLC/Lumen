@@ -12,6 +12,13 @@
 #ifndef CLI_PROFILE_FILTER_H_
 #define CLI_PROFILE_FILTER_H_
 
+#include "absl/container/flat_hash_set.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/mix_presentation.h"
 
 namespace iamf_tools {
 

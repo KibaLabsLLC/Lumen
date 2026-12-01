@@ -1,6 +1,8 @@
+#include "audio/dsp/portable/phasor_rotator.h"
 
 #include <math.h>
 
+#include "audio/dsp/portable/math_constants.h"
 
 void PhasorRotatorInit(
     PhasorRotator* oscillator, float frequency_hz, float sample_rate_hz) {

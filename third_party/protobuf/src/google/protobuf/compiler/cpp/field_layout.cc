@@ -1,3 +1,4 @@
+#include "google/protobuf/compiler/cpp/field_layout.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -6,6 +7,17 @@
 #include <utility>
 #include <vector>
 
+#include "absl/algorithm/container.h"
+#include "absl/base/nullability.h"
+#include "absl/log/absl_check.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/optional.h"
+#include "google/protobuf/compiler/cpp/helpers.h"
+#include "google/protobuf/compiler/cpp/message_layout_helper.h"
+#include "google/protobuf/compiler/cpp/options.h"
+#include "google/protobuf/compiler/cpp/padding_optimizer.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/has_bits.h"
 
 
 namespace google {

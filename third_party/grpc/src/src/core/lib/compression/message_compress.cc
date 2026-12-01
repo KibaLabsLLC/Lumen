@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/compression/message_compress.h"
 
 #include <grpc/slice_buffer.h>
 #include <grpc/support/alloc.h>
@@ -24,6 +25,9 @@
 #include <zconf.h>
 #include <zlib.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/slice/slice.h"
 
 #define OUTPUT_BLOCK_SIZE 1024
 

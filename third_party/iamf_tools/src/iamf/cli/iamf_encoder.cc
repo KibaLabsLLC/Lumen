@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/iamf_encoder.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -18,6 +19,57 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/container/btree_map.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_frame_decoder.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/cli_util.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/downmixer_manager.h"
+#include "iamf/cli/global_timing_module.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/obu_sequencer_base.h"
+#include "iamf/cli/obu_sequencer_streaming_iamf.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/parameters_manager.h"
+#include "iamf/cli/proto/encoder_control_metadata.pb.h"
+#include "iamf/cli/proto/temporal_delimiter.pb.h"
+#include "iamf/cli/proto/test_vector_metadata.pb.h"
+#include "iamf/cli/proto/user_metadata.pb.h"
+#include "iamf/cli/proto_conversion/channel_label_utils.h"
+#include "iamf/cli/proto_conversion/downmixing_reconstruction_util.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/arbitrary_obu_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/audio_element_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/audio_frame_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/codec_config_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/ia_sequence_header_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/metadata_obu_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/mix_presentation_generator.h"
+#include "iamf/cli/proto_conversion/proto_to_obu/parameter_block_generator.h"
+#include "iamf/cli/proto_conversion/proto_utils.h"
+#include "iamf/cli/renderer_factory.h"
+#include "iamf/cli/rendering_mix_presentation_finalizer.h"
+#include "iamf/cli/temporal_unit_view.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/include/iamf_tools/iamf_tools_encoder_api_types.h"
+#include "iamf/obu/arbitrary_obu.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/metadata_obu.h"
+#include "iamf/obu/param_definitions/param_definition_variant.h"
+#include "iamf/obu/types.h"
 
 ABSL_POINTERS_DEFAULT_NONNULL
 

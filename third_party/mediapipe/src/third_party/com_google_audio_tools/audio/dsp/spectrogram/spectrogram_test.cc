@@ -14,12 +14,20 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/spectrogram/spectrogram.h"
 
 #include <stdlib.h>
 
 #include <complex>
 #include <vector>
 
+#include "audio/dsp/spectrogram/test_file_utils.h"
+#include "audio/dsp/window_functions.h"
+#include "absl/flags/flag.h"
+#include "absl/log/check.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 ABSL_FLAG(std::string, spectrogram_dump_file, "",
           "File to dump the computed spectrogram to. "

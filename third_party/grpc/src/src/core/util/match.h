@@ -20,6 +20,7 @@
 #include <utility>
 #include <variant>
 
+#include "src/core/util/overload.h"
 
 namespace grpc_core {
 

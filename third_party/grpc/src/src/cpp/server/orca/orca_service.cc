@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/cpp/server/orca/orca_service.h"
 
 #include <grpc/event_engine/event_engine.h>
 #include <grpcpp/ext/orca_service.h>
@@ -34,6 +35,21 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/string_view.h"
+#include "absl/time/time.h"
+#include "google/protobuf/duration.upb.h"
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/load_balancing/backend_metric_data.h"
+#include "src/core/util/debug_location.h"
+#include "src/core/util/time.h"
+#include "src/cpp/server/backend_metric_recorder.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
+#include "xds/data/orca/v3/orca_load_report.upb.h"
+#include "xds/service/orca/v3/orca.upb.h"
 
 namespace grpc {
 namespace experimental {

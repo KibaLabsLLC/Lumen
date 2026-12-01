@@ -54,6 +54,7 @@
 #include <deque>
 #include <vector>
 
+#include "glog/logging.h"
 
 namespace audio_dsp {
 

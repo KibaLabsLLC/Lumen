@@ -10,6 +10,9 @@
 
 #include <string>
 
+#include "google/protobuf/json/internal/lexer.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/util/type_resolver.h"
 
 namespace google {
 namespace protobuf {

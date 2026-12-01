@@ -15,6 +15,12 @@
 #ifndef MEDIAPIPE_FRAMEWORK_DEBUG_LOGGING_H_
 #define MEDIAPIPE_FRAMEWORK_DEBUG_LOGGING_H_
 
+#include "HalideBuffer.h"
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
 
 namespace mediapipe::debug {
 

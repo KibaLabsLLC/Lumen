@@ -12,8 +12,15 @@
 
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/string_view.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // Maximum field number allowed for FieldDefs.
 // This is an inherent limit of the protobuf wire format.
@@ -75,5 +82,6 @@ UPB_API upb_FieldType upb_FieldDef_Type(const upb_FieldDef* f);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_FIELD_DEF_H_ */

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/ext/filters/census/rpc_encoding.h"
 
 #include <grpc/support/port_platform.h>
 

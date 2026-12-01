@@ -4,6 +4,13 @@
 #include <type_traits>
 #include <vector>
 
+#include "mediapipe/calculators/core/get_vector_item_calculator.h"
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/formats/classification.pb.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/formats/rect.pb.h"
+#include "tensorflow/lite/c/common.h"  // from @litert
 
 namespace mediapipe::api2::builder {
 

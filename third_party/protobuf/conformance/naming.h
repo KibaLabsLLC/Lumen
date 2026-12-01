@@ -3,6 +3,13 @@
 
 #include <string>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "conformance/conformance.pb.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/descriptor_legacy.h"
 
 // This file contains functions for generating test names and other identifiers
 // for conformance tests.

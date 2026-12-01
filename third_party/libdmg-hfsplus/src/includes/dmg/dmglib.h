@@ -2,6 +2,7 @@
 #define DMGLIB_H
 
 #include <dmg/dmg.h>
+#include "abstractfile.h"
 #include "compress.h"
 
 #ifdef __cplusplus

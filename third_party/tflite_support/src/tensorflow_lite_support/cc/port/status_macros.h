@@ -16,5 +16,6 @@ limitations under the License.
 #ifndef TENSORFLOW_LITE_SUPPORT_CC_PORT_STATUS_MACROS_H_
 #define TENSORFLOW_LITE_SUPPORT_CC_PORT_STATUS_MACROS_H_
 
+#include "tensorflow_lite_support/cc/port/default/status_macros.h"
 
 #endif  // TENSORFLOW_LITE_SUPPORT_CC_PORT_STATUS_MACROS_H_

@@ -13,11 +13,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/scann_ondevice/cc/mem_random_access_file.h"
 
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
 
+#include "leveldb/env.h"  // from @com_google_leveldb
+#include "leveldb/slice.h"  // from @com_google_leveldb
+#include "leveldb/status.h"  // from @com_google_leveldb
 
 namespace tflite {
 namespace scann_ondevice {

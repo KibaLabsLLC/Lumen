@@ -12,11 +12,23 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/image_frame_util.h"
 
 #include <cmath>
 #include <cstdint>
 #include <functional>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "absl/log/absl_log.h"    // from @com_google_absl
+#include "absl/types/span.h"      // from @com_google_absl
+#include "libyuv/video_common.h"  // from @libyuv
+#include "mediapipe/framework/deps/mathutil.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/image_frame_opencv.h"
+#include "mediapipe/framework/formats/yuv_image.h"
+#include "mediapipe/framework/port/aligned_malloc_and_free.h"
+#include "mediapipe/framework/port/libyuv_port.h"
+#include "mediapipe/framework/port/port.h"
 
 namespace mediapipe {
 

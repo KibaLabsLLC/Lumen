@@ -5,13 +5,16 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_table/message.h"
 
 #include <inttypes.h>
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mini_table/field.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 const upb_MiniTableField* upb_MiniTable_FindFieldByNumber(
     const upb_MiniTable* m, uint32_t number) {

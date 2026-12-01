@@ -16,12 +16,15 @@
 //
 //
 
+#include "src/core/lib/security/certificate_provider/certificate_provider_registry.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
 
 namespace grpc_core {
 

@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/image_frame_opencv.h"
 
 #include <cstddef>
 
+#include "mediapipe/framework/formats/image_format.pb.h"
+#include "mediapipe/framework/formats/image_frame.h"
 
 namespace {
 // Maps ImageFrame format to OpenCV Mat depth (element type).

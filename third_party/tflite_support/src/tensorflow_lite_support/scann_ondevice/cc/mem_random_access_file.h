@@ -19,6 +19,9 @@ limitations under the License.
 #include <cstddef>
 #include <cstdint>
 
+#include "leveldb/env.h"  // from @com_google_leveldb
+#include "leveldb/slice.h"  // from @com_google_leveldb
+#include "leveldb/status.h"  // from @com_google_leveldb
 
 namespace tflite {
 namespace scann_ondevice {

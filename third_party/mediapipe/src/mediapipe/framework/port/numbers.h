@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_NUMBERS_H_
 #define MEDIAPIPE_PORT_NUMBERS_H_
 
+#include "mediapipe/framework/deps/numbers.h"
 
 #endif  // MEDIAPIPE_PORT_NUMBERS_H_

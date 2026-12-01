@@ -14,8 +14,17 @@
 #include <cstdint>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb.h"
+#include "google/protobuf/test_messages_proto3.upb.h"
+#include "upb/base/status.h"
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/array.h"
+#include "upb/message/map.h"
+#include "upb/test/test.upb.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #if !defined(MIN)
 #define MIN(x, y) ((x) < (y) ? (x) : (y))

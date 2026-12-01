@@ -22,6 +22,7 @@
 #include <grpc/grpc.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/transport/transport_fwd.h"
 
 grpc_core::Transport* grpc_create_cronet_transport(
     void* engine, const char* target, const grpc_channel_args* args,

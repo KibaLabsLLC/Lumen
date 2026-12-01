@@ -65,12 +65,23 @@
 // I'd love to hear about other alternatives, though, as this code isn't
 // exactly pretty.
 
+#include "google/protobuf/io/tokenizer.h"
 
 #include <limits>
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/charset.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/strtod.h"
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/stubs/common.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1248,3 +1259,4 @@ bool Tokenizer::IsIdentifier(absl::string_view text) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

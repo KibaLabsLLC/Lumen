@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "xds/annotations/v3/versioning.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField xds_annotations_v3_VersioningAnnotation__fields[1] = {
@@ -54,4 +58,5 @@ const upb_MiniTableFile xds_annotations_v3_versioning_proto_upb_file_layout = {
   1,
 };
 
+#include "upb/port/undef.inc"
 

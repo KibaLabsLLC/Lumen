@@ -5,14 +5,33 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/def_builder.h"
 
 #include <assert.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/internal/log2.h"
+#include "upb/base/status.h"
+#include "upb/base/string_view.h"
+#include "upb/base/upcast.h"
+#include "upb/hash/common.h"
+#include "upb/hash/str_table.h"
+#include "upb/mem/alloc.h"
+#include "upb/mem/arena.h"
+#include "upb/message/copy.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/field_def.h"
+#include "upb/reflection/file_def.h"
+#include "upb/reflection/internal/def_pool.h"
+#include "upb/reflection/internal/strdup2.h"
+#include "upb/wire/decode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 /* The upb core does not generally have a concept of default instances. However
  * for descriptor options we make an exception since the max size is known and

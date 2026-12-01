@@ -15,6 +15,8 @@
 #ifndef MEDIAPIPE_UTIL_POSE_UTIL_H_
 #define MEDIAPIPE_UTIL_POSE_UTIL_H_
 
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/port/opencv_core_inc.h"
 
 namespace mediapipe {
 

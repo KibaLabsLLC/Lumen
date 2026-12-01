@@ -18,6 +18,11 @@
 #include <memory>
 #include <utility>
 
+#include "mediapipe/framework/calculator_context_manager.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/input_stream_handler.h"
+#include "mediapipe/framework/mediapipe_options.pb.h"
+#include "mediapipe/framework/tool/tag_map.h"
 
 namespace mediapipe {
 

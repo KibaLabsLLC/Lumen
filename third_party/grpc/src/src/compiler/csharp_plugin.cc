@@ -20,6 +20,9 @@
 
 #include <memory>
 
+#include "src/compiler/config.h"
+#include "src/compiler/csharp_generator.h"
+#include "src/compiler/csharp_generator_helpers.h"
 
 class CSharpGrpcGenerator : public grpc::protobuf::compiler::CodeGenerator {
  public:

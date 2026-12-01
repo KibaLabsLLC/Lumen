@@ -10,9 +10,21 @@
 
 #include <type_traits>
 
+#include "absl/base/attributes.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "hpb/arena.h"
+#include "hpb/extension.h"
+#include "hpb/internal/template_help.h"
+#include "hpb/multibackend.h"
+#include "hpb/options.h"
+#include "hpb/ptr.h"
+#include "hpb/status.h"
 
 #if HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_UPB
+#include "hpb/backend/upb/upb.h"
 #elif HPB_INTERNAL_BACKEND == HPB_INTERNAL_BACKEND_CPP
+#include "hpb/backend/cpp/cpp.h"
 #else
 #error hpb backend unknown
 #endif

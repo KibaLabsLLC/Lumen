@@ -7,6 +7,8 @@
 
 #include <cstdio>
 
+#include "upb/mini_table/debug_string.h"
+#include "upb/mini_table/debug_string_test.upb_minitable.h"
 
 int main(int argc, char** argv) {
   char buf[65536];

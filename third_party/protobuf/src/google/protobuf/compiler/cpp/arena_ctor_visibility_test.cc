@@ -7,6 +7,8 @@
 #include <type_traits>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/arena.h"
+#include "google/protobuf/unittest.pb.h"
 
 namespace google {
 namespace protobuf {

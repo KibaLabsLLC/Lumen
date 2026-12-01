@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/wire/decode.h"
 
 #include <assert.h>
 #include <stdbool.h>
@@ -12,18 +13,50 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/error_handler.h"
+#include "upb/base/internal/endian.h"
+#include "upb/base/string_view.h"
+#include "upb/hash/common.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/accessors.h"
+#include "upb/message/internal/array.h"
+#include "upb/message/internal/extension.h"
+#include "upb/message/internal/map.h"
+#include "upb/message/internal/map_entry.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/field.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/internal/sub.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/eps_copy_input_stream.h"
+#include "upb/wire/internal/constants.h"
+#include "upb/wire/internal/decoder.h"
+#include "upb/wire/internal/encoder.h"
+#include "upb/wire/reader.h"
 
 // Our awkward dance for including fasttable only when it is enabled.
+#include "upb/port/def.inc"
 #if UPB_FASTTABLE
 #define UPB_INCLUDE_FAST_DECODE
 #endif
+#include "upb/port/undef.inc"
 
 #ifdef UPB_INCLUDE_FAST_DECODE
+#include "upb/wire/decode_fast/dispatch.h"
 #endif
 
 #undef UPB_INCLUDE_FAST_DECODE
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // A few fake field types for our tables.
 enum {

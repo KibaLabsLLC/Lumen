@@ -8,8 +8,12 @@
 #ifndef UPB_REFLECTION_MESSAGE_RESERVED_RANGE_INTERNAL_H_
 #define UPB_REFLECTION_MESSAGE_RESERVED_RANGE_INTERNAL_H_
 
+#include "upb/reflection/def.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/message_reserved_range.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,5 +32,6 @@ upb_MessageReservedRange* _upb_MessageReservedRanges_New(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_MESSAGE_RESERVED_RANGE_INTERNAL_H_ */

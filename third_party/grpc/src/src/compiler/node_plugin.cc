@@ -21,6 +21,9 @@
 #include <memory>
 #include <string>
 
+#include "src/compiler/config.h"
+#include "src/compiler/node_generator.h"
+#include "src/compiler/node_generator_helpers.h"
 
 using grpc_node_generator::GenerateFile;
 using grpc_node_generator::GetJSServiceFilename;

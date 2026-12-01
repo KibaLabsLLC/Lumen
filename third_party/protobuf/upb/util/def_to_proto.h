@@ -8,12 +8,16 @@
 #ifndef UPB_UTIL_DEF_TO_PROTO_H_
 #define UPB_UTIL_DEF_TO_PROTO_H_
 
+#include "google/protobuf/descriptor.upb.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/def.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 // Must be last
+#include "upb/port/def.inc"
 
 // Functions for converting defs back to the equivalent descriptor proto.
 // Ultimately the goal is that a round-trip proto->def->proto is lossless.  Each
@@ -36,6 +40,7 @@ UPB_NODISCARD google_protobuf_MethodDescriptorProto* upb_MethodDef_ToProto(
 UPB_NODISCARD google_protobuf_ServiceDescriptorProto* upb_ServiceDef_ToProto(
     const upb_ServiceDef* s, upb_Arena* a);
 
+#include "upb/port/undef.inc"
 
 #ifdef __cplusplus
 } /* extern "C" */

@@ -17,6 +17,16 @@
 #include <optional>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/temporal_unit_view.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/arbitrary_obu.h"
+#include "iamf/obu/ia_sequence_header.h"
+#include "iamf/obu/metadata_obu.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

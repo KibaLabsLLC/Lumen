@@ -5,9 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/reflection/internal/method_def.h"
 
+#include "upb/base/string_view.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/internal/def_builder.h"
+#include "upb/reflection/internal/service_def.h"
+#include "upb/reflection/service_def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 struct upb_MethodDef {
   const google_protobuf_MethodOptions* opts;

@@ -22,6 +22,8 @@
 
 #include <type_traits>
 
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 
 

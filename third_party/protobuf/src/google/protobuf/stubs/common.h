@@ -17,6 +17,9 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/stubs/platform_macros.h"
+#include "google/protobuf/stubs/port.h"
 
 #if defined(__APPLE__)
 #include <TargetConditionals.h>  // for TARGET_OS_IPHONE
@@ -28,6 +31,7 @@
 #include <pthread.h>
 #endif
 
+#include "google/protobuf/port_def.inc"
 
 namespace std {}
 
@@ -85,5 +89,6 @@ void StrongReference(const T& var) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMMON_H__

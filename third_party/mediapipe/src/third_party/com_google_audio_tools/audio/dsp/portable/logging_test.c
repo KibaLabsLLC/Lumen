@@ -1,3 +1,4 @@
+#include "audio/dsp/portable/logging.h"
 
 #ifdef __cplusplus
 #error This test must compile in C mode.

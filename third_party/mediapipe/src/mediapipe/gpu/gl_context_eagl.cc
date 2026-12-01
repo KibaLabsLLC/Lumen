@@ -15,6 +15,13 @@
 #include <cstdint>
 #include <utility>
 
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/types/span.h"            // from @com_google_absl
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gl_context.h"
+#include "mediapipe/gpu/gl_context_internal.h"
 
 #if HAS_EAGL
 

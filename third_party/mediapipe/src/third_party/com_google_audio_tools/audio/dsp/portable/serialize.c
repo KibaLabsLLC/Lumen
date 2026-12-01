@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/portable/serialize.h"
 
 uint8_t Fletcher8(const uint8_t* data, size_t size, uint8_t init) {
   uint_fast32_t sum1 = init & 0xf;

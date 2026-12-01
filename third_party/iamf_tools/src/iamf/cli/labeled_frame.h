@@ -16,6 +16,14 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/container/node_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
+#include "iamf/obu/recon_gain_info_parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

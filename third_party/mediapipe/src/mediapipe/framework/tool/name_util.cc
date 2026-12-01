@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/tool/name_util.h"
 
 #include <set>
 #include <unordered_map>
 
+#include "absl/container/flat_hash_set.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/strings/str_cat.h"          // from @com_google_absl
+#include "absl/strings/str_format.h"       // from @com_google_absl
+#include "mediapipe/framework/port/map_util.h"
+#include "mediapipe/framework/tool/validate_name.h"
 
 namespace mediapipe {
 namespace tool {

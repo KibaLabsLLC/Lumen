@@ -16,6 +16,13 @@ limitations under the License.
 #include <unordered_map>
 
 #include <glog/logging.h>
+#include "absl/container/node_hash_map.h"  // from @com_google_absl
+#include "absl/memory/memory.h"  // from @com_google_absl
+#include "absl/strings/match.h"  // from @com_google_absl
+#include "absl/strings/numbers.h"  // from @com_google_absl
+#include "tflite/public/edgetpu_c.h"
+#include "tensorflow/lite/acceleration/configuration/configuration_generated.h"
+#include "tensorflow/lite/acceleration/configuration/delegate_registry.h"
 
 namespace tflite {
 namespace delegates {

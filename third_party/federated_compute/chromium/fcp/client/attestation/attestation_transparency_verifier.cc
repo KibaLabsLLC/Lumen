@@ -14,11 +14,26 @@
  * limitations under the License.
  */
 
+#include "fcp/client/attestation/attestation_transparency_verifier.h"
 
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "absl/algorithm/container.h"
+#include "absl/status/status.h"
+#include "absl/status/status_macros.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "fcp/confidentialcompute/payload_transparency/payload_transparency.h"
+#include "fcp/protos/confidentialcompute/key.pb.h"
+#include "fcp/protos/confidentialcompute/payload_transparency.pb.h"
+#include "fcp/protos/confidentialcompute/signed_endorsements.pb.h"
+#include "google/protobuf/repeated_ptr_field.h"
 
 namespace fcp::client::attestation {
 namespace {

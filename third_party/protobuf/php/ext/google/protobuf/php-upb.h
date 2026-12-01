@@ -18867,6 +18867,7 @@ upb_MethodDef* _upb_MethodDefs_New(
 #include <stdint.h>
 #include <string.h>
 
+#include "utf8_range.h"
 
 // Must be last.
 

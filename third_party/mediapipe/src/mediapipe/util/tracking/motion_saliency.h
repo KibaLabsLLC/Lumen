@@ -21,6 +21,9 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/port/vector.h"
+#include "mediapipe/util/tracking/motion_saliency.pb.h"
+#include "mediapipe/util/tracking/region_flow.h"
 
 namespace mediapipe {
 class RegionFlowFeatureList;

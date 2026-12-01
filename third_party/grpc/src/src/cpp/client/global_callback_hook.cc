@@ -16,6 +16,8 @@
 
 #include <memory>
 
+#include "absl/base/no_destructor.h"
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 

@@ -20,6 +20,12 @@
 #include <grpc/support/port_platform.h>
 #include <stdint.h>
 
+#include "src/core/service_config/service_config_call_data.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_args.h"
+#include "src/core/util/json/json_object_loader.h"
+#include "src/core/util/unique_type_name.h"
+#include "src/core/util/validation_errors.h"
 
 // Optional endpoint attribute specifying the hash key.
 #define GRPC_ARG_RING_HASH_ENDPOINT_HASH_KEY \

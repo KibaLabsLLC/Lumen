@@ -22,6 +22,8 @@
 #include <iostream>
 #include <vector>
 
+#include "src/compiler/python_generator.h"
+#include "src/compiler/schema_interface.h"
 
 namespace grpc_python_generator {
 

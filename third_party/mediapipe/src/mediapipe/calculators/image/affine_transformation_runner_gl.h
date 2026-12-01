@@ -17,6 +17,11 @@
 
 #include <memory>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/calculators/image/affine_transformation.h"
+#include "mediapipe/gpu/gl_calculator_helper.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_origin.pb.h"
 
 namespace mediapipe {
 

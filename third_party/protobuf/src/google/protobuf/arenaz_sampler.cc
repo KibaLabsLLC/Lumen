@@ -5,15 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/arenaz_sampler.h"
 
 #include <atomic>
 #include <cstdint>
 #include <limits>
 #include <utility>
 
+#include "absl/base/optimization.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -221,3 +224,4 @@ void SetThreadSafeArenazGlobalNextSample(int64_t next_sample) {}
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

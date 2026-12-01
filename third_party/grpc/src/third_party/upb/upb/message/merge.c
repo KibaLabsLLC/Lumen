@@ -1,6 +1,15 @@
+#include "upb/message/merge.h"
 
+#include "stddef.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 bool upb_Message_MergeFrom(upb_Message* dst, const upb_Message* src,
                            const upb_MiniTable* mt,

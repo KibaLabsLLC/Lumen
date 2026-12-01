@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/util/latent_see.h"
 
 #ifdef GRPC_ENABLE_LATENT_SEE
 #include <atomic>
@@ -21,6 +22,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "src/core/util/ring_buffer.h"
+#include "src/core/util/sync.h"
 
 namespace grpc_core {
 namespace latent_see {

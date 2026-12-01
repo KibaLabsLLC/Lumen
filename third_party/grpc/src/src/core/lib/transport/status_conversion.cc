@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/transport/status_conversion.h"
 
 #include <grpc/support/port_platform.h>
 

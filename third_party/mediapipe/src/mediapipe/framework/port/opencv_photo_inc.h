@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_OPENCV_PHOTO_INC_H_
 #define MEDIAPIPE_PORT_OPENCV_PHOTO_INC_H_
 
+#include "third_party/OpenCV/photo.hpp"
 
 #endif  // MEDIAPIPE_PORT_OPENCV_PHOTO_INC_H_

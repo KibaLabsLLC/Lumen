@@ -1,3 +1,4 @@
+#include "mediapipe/framework/vlog_overrides.h"
 
 // Template to temporary enable VLOG overrides in code:
 // #define MEDIAPIPE_VLOG_VMODULE "calculator_graph*=5,southbound*=5"
@@ -9,6 +10,13 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/log/absl_log.h"         // from @com_google_absl
+#include "absl/log/globals.h"          // from @com_google_absl
+#include "absl/strings/str_format.h"   // from @com_google_absl
+#include "absl/strings/str_split.h"    // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/deps/no_destructor.h"
 
 #endif  // defined(MEDIAPIPE_VLOG_V) || defined(MEDIAPIPE_VLOG_VMODULE)
 

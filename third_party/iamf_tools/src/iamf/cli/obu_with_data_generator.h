@@ -16,6 +16,19 @@
 #include <memory>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/audio_element_with_data.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/global_timing_module.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/parameters_manager.h"
+#include "iamf/obu/audio_element.h"
+#include "iamf/obu/audio_frame.h"
+#include "iamf/obu/param_definitions/recon_gain_param_definition.h"
+#include "iamf/obu/parameter_block.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

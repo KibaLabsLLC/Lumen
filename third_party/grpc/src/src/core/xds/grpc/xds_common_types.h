@@ -21,6 +21,10 @@
 #include <variant>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/matchers.h"
+#include "src/core/util/validation_errors.h"
 
 namespace grpc_core {
 

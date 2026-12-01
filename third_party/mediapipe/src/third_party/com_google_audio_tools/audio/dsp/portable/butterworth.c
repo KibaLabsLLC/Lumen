@@ -1,7 +1,10 @@
+#include "audio/dsp/portable/butterworth.h"
 
 #include <math.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/complex.h"
+#include "audio/dsp/portable/math_constants.h"
 
 /* Prewarping for the bilinear transform. */
 static double BilinearPrewarp(double frequency_hz, double sample_rate_hz) {

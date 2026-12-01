@@ -12,6 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
+#include "mediapipe/tasks/cc/metadata/metadata_version.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -21,6 +22,13 @@ limitations under the License.
 #include <string>
 #include <vector>
 
+#include "absl/strings/str_join.h"    // from @com_google_absl
+#include "absl/strings/str_split.h"   // from @com_google_absl
+#include "flatbuffers/flatbuffers.h"  // from @flatbuffers
+#include "mediapipe/tasks/metadata/metadata_schema_generated.h"
+#include "tensorflow/lite/c/common.h"                        // from @litert
+#include "tensorflow/lite/kernels/internal/compatibility.h"  // from @litert
+#include "tensorflow/lite/tools/logging.h"                   // from @litert
 
 namespace mediapipe {
 namespace tasks {

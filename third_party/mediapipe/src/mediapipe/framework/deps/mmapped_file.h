@@ -16,6 +16,9 @@
 #include <string>
 #include <utility>
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
 
 #ifndef MEDIAPIPE_FRAMEWORK_DEPS_MMAPPED_FILE_H_
 #define MEDIAPIPE_FRAMEWORK_DEPS_MMAPPED_FILE_H_

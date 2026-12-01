@@ -1,6 +1,11 @@
+#include "mediapipe/framework/api3/function_runner_internal.h"
 
 #include <utility>
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/output_stream_poller.h"
 
 namespace mediapipe::api3 {
 

@@ -10,6 +10,7 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/ambisonics_mixer.h"
 
 #include <array>
 #include <cstddef>
@@ -17,6 +18,16 @@
 #include <optional>
 #include <vector>
 
+#include "absl/algorithm/container.h"
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/obu/ambisonics_config.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

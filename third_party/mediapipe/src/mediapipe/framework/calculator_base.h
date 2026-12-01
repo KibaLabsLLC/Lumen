@@ -21,6 +21,13 @@
 #include <string>
 #include <type_traits>
 
+#include "absl/memory/memory.h"  // from @com_google_absl
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_contract.h"
+#include "mediapipe/framework/deps/registration.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 

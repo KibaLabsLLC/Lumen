@@ -11,8 +11,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/message/value.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define kUpb_BaseField_Begin ((size_t)-1)
 bool UPB_PRIVATE(_upb_Message_NextBaseField)(const upb_Message* msg,

@@ -14,9 +14,13 @@
 // limitations under the License.
 //
 
+#include "src/core/xds/grpc/xds_health_status.h"
 
 #include <string>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "envoy/config/core/v3/health_check.upb.h"
 
 namespace grpc_core {
 

@@ -35,6 +35,10 @@
 #include <memory>
 #include <utility>
 
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/resource_quota/memory_quota.h"
+#include "src/core/util/alloc.h"
+#include "src/core/util/construct_destruct.h"
 
 namespace grpc_core {
 

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/resampler_q.h"
 
 #include <array>
 #include <cmath>
@@ -21,6 +22,15 @@
 #include <random>
 #include <type_traits>
 
+#include "audio/dsp/number_util.h"
+#include "audio/dsp/portable/rational_factor_resampler_kernel.h"
+#include "audio/dsp/signal_vector_util.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/meta/type_traits.h"
+#include "absl/strings/str_format.h"
+#include "absl/types/span.h"
 
 namespace audio_dsp {
 namespace {

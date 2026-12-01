@@ -21,6 +21,9 @@
 #include <map>
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/string_view.h"
 
 #ifdef _WIN32
 #undef ERROR

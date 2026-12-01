@@ -10,6 +10,7 @@
 
 #include <stddef.h>
 
+#include "upb/mini_table/message.h"
 
 #ifdef __cplusplus
 extern "C" {

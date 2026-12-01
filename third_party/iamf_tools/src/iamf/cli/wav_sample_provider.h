@@ -16,6 +16,17 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/cli/proto/audio_frame.pb.h"
+#include "iamf/cli/wav_reader.h"
+#include "iamf/obu/types.h"
+#include "src/google/protobuf/repeated_ptr_field.h"
 
 namespace iamf_tools {
 

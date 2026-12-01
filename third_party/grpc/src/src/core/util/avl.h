@@ -22,6 +22,9 @@
 #include <iterator>
 #include <utility>
 
+#include "src/core/util/ref_counted.h"
+#include "src/core/util/ref_counted_ptr.h"
+#include "src/core/util/useful.h"
 
 namespace grpc_core {
 

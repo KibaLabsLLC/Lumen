@@ -5,10 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/array.h"
 
 #include <cstdint>
 
 #include <gtest/gtest.h>
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/status.hpp"
+#include "upb/mem/arena.hpp"
 
 TEST(ArrayTest, ResizeSizeMaxReturnsFalse) {
   upb::Arena arena;

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/ext/transport/chttp2/transport/huffsyms.h"
 
 #include <grpc/support/port_platform.h>
 

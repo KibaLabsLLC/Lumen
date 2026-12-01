@@ -1,7 +1,12 @@
+#include "google/protobuf/compiler/java/field_common.h"
 
 #include <cstddef>
 #include <string>
 
+#include "absl/strings/str_cat.h"
+#include "google/protobuf/compiler/java/helpers.h"
+#include "google/protobuf/compiler/java/names.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

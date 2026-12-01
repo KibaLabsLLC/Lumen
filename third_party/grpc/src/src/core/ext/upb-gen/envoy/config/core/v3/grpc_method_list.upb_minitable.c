@@ -7,8 +7,14 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/config/core/v3/grpc_method_list.upb_minitable.h"
+#include "udpa/annotations/status.upb_minitable.h"
+#include "udpa/annotations/versioning.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableSubInternal envoy_config_core_v3_GrpcMethodList__submsgs[1] = {
@@ -68,4 +74,5 @@ const upb_MiniTableFile envoy_config_core_v3_grpc_method_list_proto_upb_file_lay
   0,
 };
 
+#include "upb/port/undef.inc"
 

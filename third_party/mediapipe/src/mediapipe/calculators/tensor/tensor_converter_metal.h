@@ -15,12 +15,16 @@
 #ifndef MEDIAPIPE_CALCULATORS_TENSOR_TENSOR_CONVERTER_METAL_H_
 #define MEDIAPIPE_CALCULATORS_TENSOR_TENSOR_CONVERTER_METAL_H_
 
+#include "mediapipe/framework/port.h"
 
 #if MEDIAPIPE_METAL_ENABLED
 
 #include <memory>
 #include <optional>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/tensor_converter_gpu.h"
+#include "mediapipe/framework/memory_manager.h"
 #import "mediapipe/gpu/MPPMetalHelper.h"
 
 namespace mediapipe {

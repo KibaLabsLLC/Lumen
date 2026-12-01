@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/config/trace/v3/skywalking.upbdefs.h"
+#include "envoy/config/trace/v3/skywalking.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_config_core_v3_grpc_service_proto_upbdefinit;
 extern _upb_DefPool_Init google_protobuf_wrappers_proto_upbdefinit;

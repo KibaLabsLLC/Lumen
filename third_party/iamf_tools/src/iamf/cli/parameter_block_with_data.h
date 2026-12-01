@@ -15,6 +15,8 @@
 
 #include <memory>
 
+#include "iamf/obu/parameter_block.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

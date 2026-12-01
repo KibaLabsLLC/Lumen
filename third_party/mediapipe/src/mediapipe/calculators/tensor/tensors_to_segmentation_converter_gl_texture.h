@@ -15,11 +15,16 @@
 #ifndef MEDIAPIPE_CALCULATORS_TENSOR_TENSORS_TO_SEGMENTATION_CONVERTER_GL_TEXTURE_H_
 #define MEDIAPIPE_CALCULATORS_TENSOR_TENSORS_TO_SEGMENTATION_CONVERTER_GL_TEXTURE_H_
 
+#include "mediapipe/framework/port.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
 
 #include <memory>
 
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_calculator.pb.h"
+#include "mediapipe/calculators/tensor/tensors_to_segmentation_converter.h"
+#include "mediapipe/framework/calculator_context.h"
 
 namespace mediapipe {
 // Creates OpenGL texture tensors-to-segmentation converter.

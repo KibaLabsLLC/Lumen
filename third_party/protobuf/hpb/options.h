@@ -8,6 +8,8 @@
 #ifndef GOOGLE_PROTOBUF_HPB_OPTIONS_H__
 #define GOOGLE_PROTOBUF_HPB_OPTIONS_H__
 
+#include "hpb/extension.h"
+#include "hpb/multibackend.h"
 
 namespace hpb {
 

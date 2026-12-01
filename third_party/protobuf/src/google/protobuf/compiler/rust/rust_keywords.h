@@ -8,6 +8,7 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_RUST_RUST_KEYWORDS_H__
 #define GOOGLE_PROTOBUF_COMPILER_RUST_RUST_KEYWORDS_H__
 
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

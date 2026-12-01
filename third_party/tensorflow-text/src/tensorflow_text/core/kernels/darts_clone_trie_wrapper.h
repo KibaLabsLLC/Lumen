@@ -30,6 +30,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "absl/status/statusor.h"
 
 namespace tensorflow {
 namespace text {

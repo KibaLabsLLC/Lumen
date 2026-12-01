@@ -21,6 +21,8 @@ limitations under the License.
 #include <sstream>
 #include <string>
 
+#include "tensorflow_lite_support/codegen/utils.h"
+#include "tensorflow_lite_support/metadata/metadata_schema_generated.h"
 
 namespace tflite {
 namespace support {

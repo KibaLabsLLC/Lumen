@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/transport/call_final_info.h"
 
 #include <grpc/support/port_platform.h>
 

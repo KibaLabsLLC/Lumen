@@ -19,6 +19,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "src/dsp/read_wav_info.h"
 
 namespace iamf_tools {
 

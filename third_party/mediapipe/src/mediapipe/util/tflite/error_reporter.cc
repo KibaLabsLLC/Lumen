@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tflite/error_reporter.h"
 
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
 #include <string>
 
+#include "tensorflow/lite/minimal_logging.h"  // from @litert
 
 namespace mediapipe {
 namespace util {

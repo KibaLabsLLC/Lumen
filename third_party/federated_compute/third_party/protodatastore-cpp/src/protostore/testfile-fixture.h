@@ -15,10 +15,14 @@
 #ifndef PROTOSTORE_TESTFILE_FIXTURE_H_
 #define PROTOSTORE_TESTFILE_FIXTURE_H_
 
+#include "protostore/file-storage.h"
 
 #include <cstdint>
 #include <dirent.h>
 
+#include "absl/strings/str_cat.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace protostore {
 namespace testing {

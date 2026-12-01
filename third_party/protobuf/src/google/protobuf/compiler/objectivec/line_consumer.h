@@ -10,8 +10,11 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/zero_copy_stream.h"
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -43,5 +46,6 @@ bool PROTOC_EXPORT ParseSimpleStream(io::ZeroCopyInputStream& input_stream,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_OBJECTIVEC_LINE_CONSUMER_H__

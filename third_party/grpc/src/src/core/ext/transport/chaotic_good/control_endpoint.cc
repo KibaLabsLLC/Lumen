@@ -12,7 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/ext/transport/chaotic_good/control_endpoint.h"
 
+#include "src/core/lib/event_engine/event_engine_context.h"
+#include "src/core/lib/event_engine/tcp_socket_utils.h"
+#include "src/core/lib/promise/loop.h"
+#include "src/core/lib/promise/try_seq.h"
 
 namespace grpc_core {
 namespace chaotic_good {

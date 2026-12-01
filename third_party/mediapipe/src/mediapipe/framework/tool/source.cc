@@ -15,6 +15,11 @@
 #include <memory>
 #include <vector>
 
+#include "absl/base/macros.h"          // from @com_google_absl
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/tool/source.pb.h"
 
 namespace mediapipe {
 

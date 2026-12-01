@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/slice/slice_buffer.h"
 
 #include <grpc/slice.h>
 #include <grpc/slice_buffer.h>
@@ -25,6 +26,8 @@
 
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/slice/slice_internal.h"
 
 namespace grpc_core {
 

@@ -15,6 +15,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_COLLECTION_ITEM_ID_H_
 #define MEDIAPIPE_FRAMEWORK_COLLECTION_ITEM_ID_H_
 
+#include "mediapipe/framework/deps/strong_int.h"
 
 namespace mediapipe {
 

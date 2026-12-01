@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // The layout of the data field of _upb_FastTable_Entry.field_data is as
 // follows:
@@ -117,5 +118,6 @@ UPB_INLINE uint32_t upb_DecodeFast_GetGapHi(uint64_t data) {
   return data & 0xffffffff;
 }
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_UPB_UPB_WIRE_INTERNAL_DECODE_FAST_DATALAYOUT_H__

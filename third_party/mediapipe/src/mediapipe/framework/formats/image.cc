@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/image.h"
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/type_map.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_texture_view.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 namespace mediapipe {

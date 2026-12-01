@@ -23,6 +23,9 @@
 #include <grpc/support/time.h>
 #include <stddef.h>
 
+#include "src/core/lib/iomgr/iomgr_fwd.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/time.h"
 
 // --- Constants. ---
 

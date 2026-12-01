@@ -10,8 +10,10 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb::generator {
 
@@ -24,5 +26,6 @@ UPBC_API std::string ReflectionFileSymbol(absl::string_view filename);
 
 }  // namespace upb::generator
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_UPB_UPB_GENERATOR_REFLECTION_NAMES_H__

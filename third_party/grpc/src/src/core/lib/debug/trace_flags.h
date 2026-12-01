@@ -19,6 +19,7 @@
 #ifndef GRPC_SRC_CORE_LIB_DEBUG_TRACE_FLAGS_H
 #define GRPC_SRC_CORE_LIB_DEBUG_TRACE_FLAGS_H
 
+#include "src/core/lib/debug/trace_impl.h"
 
 namespace grpc_core {
 

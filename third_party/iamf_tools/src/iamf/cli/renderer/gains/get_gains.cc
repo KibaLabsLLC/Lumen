@@ -10,10 +10,17 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/renderer/gains/get_gains.h"
 
 #include <string>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains.h"
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains_decoder.h"
 
 namespace iamf_tools {
 

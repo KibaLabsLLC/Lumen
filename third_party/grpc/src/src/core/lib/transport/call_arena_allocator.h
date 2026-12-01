@@ -21,6 +21,9 @@
 #include <atomic>
 #include <cstddef>
 
+#include "src/core/lib/resource_quota/arena.h"
+#include "src/core/lib/resource_quota/memory_quota.h"
+#include "src/core/util/ref_counted.h"
 
 namespace grpc_core {
 

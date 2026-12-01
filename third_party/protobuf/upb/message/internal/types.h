@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define UPB_OPAQUE(x) x##_opaque
 
@@ -52,5 +53,6 @@ UPB_INLINE void UPB_PRIVATE(_upb_Message_SetInternal)(
 
 #undef UPB_OPAQUE
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_INTERNAL_TYPES_H_ */

@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_BENCHMARK_H_
 #define MEDIAPIPE_PORT_BENCHMARK_H_
 
+#include "benchmark/benchmark.h"
 
 #endif  // MEDIAPIPE_PORT_BENCHMARK_H_

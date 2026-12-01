@@ -16,6 +16,8 @@
 #include <grpc/event_engine/event_engine.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/endpoint.h"
+#include "src/core/lib/iomgr/resolved_address.h"
 
 namespace grpc_event_engine {
 namespace experimental {

@@ -12,9 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/audio/add_audio_header_calculator.h"
 
 #include <memory>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/audio/add_audio_header_calculator_options.pb.h"
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/time_series_header.pb.h"
 
 namespace mediapipe {
 

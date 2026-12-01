@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/protocol/checkpoint_builder.h"
 
 namespace tensorflow_federated::aggregation {
 

@@ -26,6 +26,7 @@
 #ifndef AUDIO_DSP_BESSEL_FUNCTIONS_H_
 #define AUDIO_DSP_BESSEL_FUNCTIONS_H_
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

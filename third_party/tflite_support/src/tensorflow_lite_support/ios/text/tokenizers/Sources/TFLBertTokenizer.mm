@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 #import "tensorflow_lite_support/ios/text/tokenizers/Sources/TFLBertTokenizer.h"
+#include "tensorflow_lite_support/cc/text/tokenizers/bert_tokenizer.h"
 #import "tensorflow_lite_support/ios/text/tokenizers/Sources/TFLTokenizerUtil.h"
 #import "tensorflow_lite_support/ios/utils/Sources/TFLStringUtil.h"
 

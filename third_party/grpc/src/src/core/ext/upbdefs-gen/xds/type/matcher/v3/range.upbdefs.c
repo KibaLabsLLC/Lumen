@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "xds/type/matcher/v3/range.upbdefs.h"
+#include "xds/type/matcher/v3/range.upb_minitable.h"
 
 extern _upb_DefPool_Init xds_type_v3_range_proto_upbdefinit;
 extern _upb_DefPool_Init xds_type_matcher_v3_matcher_proto_upbdefinit;

@@ -16,6 +16,8 @@ limitations under the License.
 #ifndef MEDIAPIPE_GPU_FRAME_BUFFER_VIEW_H_
 #define MEDIAPIPE_GPU_FRAME_BUFFER_VIEW_H_
 
+#include "mediapipe/framework/formats/frame_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
 
 namespace mediapipe {
 namespace internal {

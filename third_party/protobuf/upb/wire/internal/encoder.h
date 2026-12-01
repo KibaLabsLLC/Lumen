@@ -12,8 +12,20 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/map_sorter.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/encode.h"
+#include "upb/wire/internal/back_alloc.h"
+#include "upb/wire/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -121,5 +133,6 @@ upb_EncodeStatus _upb_Encode(const upb_Message* msg, const upb_MiniTable* l,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_WIRE_INTERNAL_ENCODE_H_ */

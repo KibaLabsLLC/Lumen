@@ -24,6 +24,8 @@
 #include <optional>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/types/span.h"
 
 namespace grpc_core {
 

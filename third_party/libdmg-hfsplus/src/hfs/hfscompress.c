@@ -1,4 +1,5 @@
 #include <zlib.h>
+#include "common.h"
 #include <hfs/hfsplus.h>
 #include <hfs/hfscompress.h>
 

@@ -8,6 +8,8 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_CSHARP_CSHARP_REPEATED_PRIMITIVE_FIELD_H__
 #define GOOGLE_PROTOBUF_COMPILER_CSHARP_CSHARP_REPEATED_PRIMITIVE_FIELD_H__
 
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/compiler/csharp/csharp_field_base.h"
 
 namespace google {
 namespace protobuf {

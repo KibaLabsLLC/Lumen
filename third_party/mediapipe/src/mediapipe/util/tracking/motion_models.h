@@ -20,6 +20,15 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/node_hash_map.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/log/absl_log.h"             // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/singleton.h"
+#include "mediapipe/framework/port/vector.h"
+#include "mediapipe/util/tracking/camera_motion.pb.h"
+#include "mediapipe/util/tracking/motion_models.pb.h"
+#include "mediapipe/util/tracking/region_flow.pb.h"  // NOLINT
 
 namespace mediapipe {
 

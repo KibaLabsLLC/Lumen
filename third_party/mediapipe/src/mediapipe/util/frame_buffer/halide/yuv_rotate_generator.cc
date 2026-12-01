@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "Halide.h"
+#include "mediapipe/util/frame_buffer/halide/common.h"
 
 namespace {
 

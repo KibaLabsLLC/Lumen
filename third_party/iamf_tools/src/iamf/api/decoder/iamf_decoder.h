@@ -18,6 +18,8 @@
 #include <memory>
 #include <unordered_set>
 
+#include "iamf/include/iamf_tools/iamf_decoder_interface.h"
+#include "iamf/include/iamf_tools/iamf_tools_api_types.h"
 
 namespace iamf_tools {
 namespace api {

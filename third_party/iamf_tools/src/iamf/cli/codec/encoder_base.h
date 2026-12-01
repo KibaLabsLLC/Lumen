@@ -18,6 +18,12 @@
 #include <memory>
 #include <vector>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/status/status.h"
+#include "absl/synchronization/mutex.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/substream_channel_count.h"
 
 namespace iamf_tools {
 

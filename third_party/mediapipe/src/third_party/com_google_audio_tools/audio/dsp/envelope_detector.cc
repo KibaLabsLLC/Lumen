@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/envelope_detector.h"
 
+#include "audio/linear_filters/biquad_filter_design.h"
 
 namespace audio_dsp {
 

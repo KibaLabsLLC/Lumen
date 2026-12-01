@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/ext/gcp/observability_logging_sink.h"
 
 #include <grpc/impl/channel_arg_names.h>
 #include <grpc/support/port_platform.h>
@@ -30,6 +31,22 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_log.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_format.h"
+#include "google/api/monitored_resource.pb.h"
+#include "google/logging/v2/log_entry.pb.h"
+#include "google/logging/v2/logging.grpc.pb.h"
+#include "google/logging/v2/logging.pb.h"
+#include "google/protobuf/text_format.h"
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/core/util/env.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/time.h"
+#include "src/core/util/uuid_v4.h"
+#include "src/cpp/ext/filters/census/open_census_call_tracer.h"
 
 // IWYU pragma: no_include "google/protobuf/struct.pb.h"
 // IWYU pragma: no_include "google/protobuf/timestamp.pb.h"

@@ -19,6 +19,7 @@
 #include <grpcpp/support/client_callback.h>
 #include <grpcpp/support/status.h>
 
+#include "src/core/lib/surface/call.h"
 
 namespace grpc {
 namespace internal {

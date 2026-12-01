@@ -11,10 +11,16 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "mediapipe/calculators/internal/callback_packet_calculator.h"
 
 #include <functional>
 #include <string>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/calculators/internal/callback_packet_calculator.pb.h"  // NOLINT
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/calculator_registry.h"
+#include "mediapipe/framework/output_side_packet.h"
 
 namespace mediapipe {
 

@@ -58,6 +58,7 @@
 #ifndef AUDIO_DSP_PORTABLE_RATIONAL_FACTOR_RESAMPLER_H_
 #define AUDIO_DSP_PORTABLE_RATIONAL_FACTOR_RESAMPLER_H_
 
+#include "audio/dsp/portable/number_util.h"
 
 #ifdef __cplusplus
 extern "C" {

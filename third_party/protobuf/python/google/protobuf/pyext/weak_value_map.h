@@ -15,6 +15,10 @@
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/log/absl_check.h"
+#include "absl/synchronization/mutex.h"
 
 // A map of void* to PyObject*.
 //

@@ -1,8 +1,11 @@
+#include "google/protobuf/field_with_arena.h"
 
 #include <string>
 #include <utility>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/arena.h"
+#include "google/protobuf/internal_metadata_locator.h"
 
 namespace google {
 namespace protobuf {

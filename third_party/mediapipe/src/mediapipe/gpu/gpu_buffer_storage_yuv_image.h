@@ -15,6 +15,13 @@ limitations under the License.
 
 #include <memory>
 
+#include "mediapipe/framework/formats/frame_buffer.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/yuv_image.h"
+#include "mediapipe/gpu/frame_buffer_view.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_buffer_storage.h"
+#include "mediapipe/gpu/image_frame_view.h"
 
 #ifndef MEDIAPIPE_GPU_GPU_BUFFER_STORAGE_YUV_IMAGE_H_
 #define MEDIAPIPE_GPU_GPU_BUFFER_STORAGE_YUV_IMAGE_H_

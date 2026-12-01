@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/tasks/cc/core/logging/factory/logging_factory.h"
 
 #include <memory>
 
+#include "mediapipe/tasks/cc/core/logging/tasks_dummy_logger.h"
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
 
 namespace mediapipe::tasks::core::logging {
 

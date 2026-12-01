@@ -1,6 +1,9 @@
+#include "audio/dsp/portable/number_util.h"
 
 #include <limits.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 #define kGoldenRatio 1.618033988749894903  /* = (1 + sqrt(5)) / 2. */
 

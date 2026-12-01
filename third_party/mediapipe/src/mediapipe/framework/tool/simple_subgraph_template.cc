@@ -15,11 +15,14 @@
 // This template is used by the mediapipe_simple_subgraph macro in
 // //mediapipe/framework/tool/mediapipe_graph.bzl
 
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/subgraph.h"
 
 namespace mediapipe {
 
 // clang-format off
 static const char binary_graph[] =
+#include "{{SUBGRAPH_INC_FILE_PATH}}"
     ;  // NOLINT(whitespace/semicolon)
 
 class {{SUBGRAPH_CLASS_NAME}} : public Subgraph {

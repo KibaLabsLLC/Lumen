@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/status/status.h"      // from @com_google_absl
+#include "absl/strings/str_split.h"  // from @com_google_absl
+#include "mediapipe/util/android/file/base/file.h"
 
 #ifdef __APPLE__
 static_assert(sizeof(off_t) == 8, "Large file support is required");

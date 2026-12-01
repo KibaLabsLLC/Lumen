@@ -19,6 +19,7 @@ limitations under the License.
 #include <optional>
 #include <string>
 
+#include "mediapipe/framework/formats/classification.pb.h"
 
 namespace mediapipe::tasks::components::containers {
 

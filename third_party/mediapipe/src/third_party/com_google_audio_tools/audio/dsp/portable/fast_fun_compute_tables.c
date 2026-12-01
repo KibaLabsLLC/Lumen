@@ -1,3 +1,4 @@
+#include "audio/dsp/portable/fast_fun_compute_tables.h"
 
 #include <math.h>
 

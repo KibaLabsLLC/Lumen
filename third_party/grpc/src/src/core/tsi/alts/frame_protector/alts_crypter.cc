@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/tsi/alts/frame_protector/alts_crypter.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>

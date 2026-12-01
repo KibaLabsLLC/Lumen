@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/json/internal/zero_copy_buffered_stream.h"
 
 #include <string>
 #include <utility>
@@ -12,6 +13,10 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/io/test_zero_copy_stream.h"
+#include "google/protobuf/stubs/status_macros.h"
 
 namespace google {
 namespace protobuf {

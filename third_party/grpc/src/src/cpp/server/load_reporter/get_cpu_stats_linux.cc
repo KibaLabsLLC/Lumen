@@ -26,6 +26,7 @@
 
 #include <cstdio>
 
+#include "src/cpp/server/load_reporter/get_cpu_stats.h"
 
 namespace grpc {
 namespace load_reporter {

@@ -12,12 +12,25 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/location.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <memory>
 
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/log/absl_log.h"        // from @com_google_absl
+#include "absl/memory/memory.h"       // from @com_google_absl
+#include "absl/status/status.h"       // from @com_google_absl
+#include "absl/status/statusor.h"     // from @com_google_absl
+#include "absl/strings/substitute.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/annotation/locus.pb.h"
+#include "mediapipe/framework/formats/annotation/rasterization.pb.h"
+#include "mediapipe/framework/port/point2.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/tool/status_util.h"
+#include "mediapipe/framework/type_map.h"
 
 namespace mediapipe {
 

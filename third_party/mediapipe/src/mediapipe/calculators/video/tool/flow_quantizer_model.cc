@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/video/tool/flow_quantizer_model.h"
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/type_map.h"
 
 namespace mediapipe {
 

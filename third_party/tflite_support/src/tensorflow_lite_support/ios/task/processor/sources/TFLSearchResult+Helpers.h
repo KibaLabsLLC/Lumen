@@ -12,6 +12,8 @@
  See the License for the specific language governing permissions and
  limitations under the License.
  ==============================================================================*/
+#include "tensorflow_lite_support/cc/port/statusor.h"
+#include "tensorflow_lite_support/cc/task/processor/proto/search_result_proto_inc.h"
 
 #import "tensorflow_lite_support/ios/task/processor/sources/TFLSearchResult.h"
 

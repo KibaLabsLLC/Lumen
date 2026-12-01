@@ -17,6 +17,7 @@
 
 #include <memory>
 
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
 
 namespace mediapipe::tasks::core::logging {
 

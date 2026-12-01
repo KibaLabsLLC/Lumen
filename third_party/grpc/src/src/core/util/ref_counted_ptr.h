@@ -26,6 +26,9 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/hash/hash.h"
+#include "src/core/util/debug_location.h"
+#include "src/core/util/down_cast.h"
 
 namespace grpc_core {
 

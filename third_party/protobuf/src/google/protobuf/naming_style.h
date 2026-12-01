@@ -10,8 +10,11 @@
 
 #include <string>
 
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -30,5 +33,6 @@ PROTOBUF_EXPORT absl::Status IsValidUpperSnakeCaseName(absl::string_view name);
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_NAMING_STYLE_H__

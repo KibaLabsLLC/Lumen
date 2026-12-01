@@ -1,6 +1,8 @@
 #ifndef MEDIAPIPE_GPU_GL_TEXTURE_UTIL_H_
 #define MEDIAPIPE_GPU_GL_TEXTURE_UTIL_H_
 
+#include "mediapipe/gpu/gl_base.h"
+#include "mediapipe/gpu/gl_texture_view.h"
 
 namespace mediapipe {
 

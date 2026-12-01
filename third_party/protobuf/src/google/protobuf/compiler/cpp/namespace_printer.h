@@ -26,8 +26,10 @@
 #include <string>
 #include <vector>
 
+#include "google/protobuf/io/printer.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -46,6 +48,7 @@ class PROTOC_EXPORT NamespacePrinter final {
   const std::vector<std::string> namespace_components_;
 };
 
+#include "google/protobuf/port_undef.inc"
 
 }  // namespace cpp
 }  // namespace compiler

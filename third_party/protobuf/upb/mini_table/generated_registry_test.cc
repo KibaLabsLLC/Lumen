@@ -5,12 +5,21 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/mini_table/generated_registry.h"
 
 #include <array>
 #include <thread>  // NOLINT
 #include <vector>
 
+#include "google/protobuf/descriptor.upb_minitable.h"
 #include <gtest/gtest.h>
+#include "absl/synchronization/barrier.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/test/custom_options.upb_minitable.h"
+#include "upb/test/editions_test.upb_minitable.h"
+#include "upb/test/test_multiple_files.upb_minitable.h"
+#include "upb/test/test_multiple_files2.upb_minitable.h"
 
 namespace {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/event_engine/posix_engine/traced_buffer_list.h"
 
 #include <grpc/support/port_platform.h>
 #include <grpc/support/time.h>
@@ -22,6 +23,10 @@
 
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/util/sync.h"
 
 #ifdef GRPC_LINUX_ERRQUEUE
 #include <linux/errqueue.h>  // IWYU pragma: keep
@@ -308,6 +313,7 @@ void TcpSetWriteTimestampsCallback(
 
 #else  // GRPC_LINUX_ERRQUEUE
 
+#include "src/core/util/crash.h"
 
 namespace grpc_event_engine::experimental {
 

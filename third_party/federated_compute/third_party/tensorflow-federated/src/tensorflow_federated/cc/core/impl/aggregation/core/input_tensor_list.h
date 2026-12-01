@@ -22,6 +22,7 @@
 #include <initializer_list>
 #include <vector>
 
+#include "tensorflow_federated/cc/core/impl/aggregation/core/tensor.h"
 
 namespace tensorflow_federated {
 namespace aggregation {

@@ -11,12 +11,14 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "src/core/lib/event_engine/ares_resolver.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <string>
 #include <vector>
 
+#include "src/core/lib/iomgr/port.h"
 
 // IWYU pragma: no_include <ares_version.h>
 // IWYU pragma: no_include <arpa/inet.h>
@@ -37,6 +39,7 @@
 // c-ares 1.18.0 or later starts to provide ares_nameser.h as a public header.
 #include <ares_nameser.h>
 #else
+#include "src/core/lib/event_engine/nameser.h"  // IWYU pragma: keep
 #endif
 
 #include <grpc/event_engine/event_engine.h>
@@ -49,7 +52,28 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
+#include "absl/hash/hash.h"
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/match.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "src/core/config/config_vars.h"
+#include "src/core/lib/address_utils/parse_address.h"
+#include "src/core/lib/address_utils/sockaddr_utils.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/event_engine/grpc_polled_fd.h"
+#include "src/core/lib/event_engine/time_util.h"
+#include "src/core/lib/iomgr/resolved_address.h"
+#include "src/core/lib/iomgr/sockaddr.h"
+#include "src/core/util/debug_location.h"
+#include "src/core/util/host_port.h"
+#include "src/core/util/orphanable.h"
+#include "src/core/util/ref_counted_ptr.h"
 #ifdef GRPC_POSIX_SOCKET_ARES_EV_DRIVER
+#include "src/core/lib/event_engine/posix_engine/tcp_socket_utils.h"
 #endif
 
 namespace grpc_event_engine::experimental {

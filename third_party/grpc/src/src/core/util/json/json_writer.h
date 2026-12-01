@@ -21,6 +21,7 @@
 
 #include <string>
 
+#include "src/core/util/json/json.h"
 
 namespace grpc_core {
 

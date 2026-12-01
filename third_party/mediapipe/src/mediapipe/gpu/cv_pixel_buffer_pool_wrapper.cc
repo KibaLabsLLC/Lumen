@@ -12,10 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/cv_pixel_buffer_pool_wrapper.h"
 
 #include <cstdint>
 #include <string>
 
+#include "CoreFoundation/CFBase.h"
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/status/statusor.h"     // from @com_google_absl
+#include "absl/strings/str_format.h"  // from @com_google_absl
+#include "mediapipe/framework/port/logging.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/cv_texture_cache_manager.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/objc/CFHolder.h"
+#include "mediapipe/objc/util.h"
 
 namespace mediapipe {
 

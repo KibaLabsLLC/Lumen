@@ -15,8 +15,16 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "upb/base/string_view.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/internal/types.h"
+#include "upb/mini_table/extension.h"
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_Message upb_Message;
 
@@ -126,5 +134,6 @@ UPB_API void upb_Message_SetNewMessageTraceHandler(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_MESSAGE_H_ */

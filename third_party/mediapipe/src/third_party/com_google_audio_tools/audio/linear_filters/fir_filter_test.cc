@@ -14,12 +14,19 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/fir_filter.h"
 
 #include <algorithm>
 #include <cmath>
 #include <random>
 #include <vector>
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/kiss_fft.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace linear_filters {
 namespace {

@@ -5,13 +5,25 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/map_sorter.h"
 
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/base/internal/log2.h"
+#include "upb/base/string_view.h"
+#include "upb/hash/common.h"
+#include "upb/mem/alloc.h"
+#include "upb/message/internal/extension.h"
+#include "upb/message/internal/map.h"
+#include "upb/message/internal/message.h"
+#include "upb/message/map.h"
+#include "upb/mini_table/extension.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 static int _upb_mapsorter_intkeys(const void* _a, const void* _b) {
   const upb_tabent* const* a = _a;

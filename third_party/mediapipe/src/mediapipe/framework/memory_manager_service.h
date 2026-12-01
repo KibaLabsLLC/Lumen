@@ -14,6 +14,8 @@
 #ifndef MEDIAPIPE_FRAMEWORK_MEMORY_MANAGER_SERVICE_H_
 #define MEDIAPIPE_FRAMEWORK_MEMORY_MANAGER_SERVICE_H_
 
+#include "mediapipe/framework/graph_service.h"
+#include "mediapipe/framework/memory_manager.h"
 
 namespace mediapipe {
 

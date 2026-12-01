@@ -8,8 +8,12 @@
 #ifndef UPB_MINI_TABLE_MESSAGE_H_
 #define UPB_MINI_TABLE_MESSAGE_H_
 
+#include "upb/mini_table/enum.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/internal/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTable upb_MiniTable;
 
@@ -86,5 +90,6 @@ bool upb_MiniTable_NextOneofField(const upb_MiniTable* m,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_MESSAGE_H_ */

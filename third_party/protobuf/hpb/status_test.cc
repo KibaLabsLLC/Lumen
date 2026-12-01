@@ -5,12 +5,18 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/status.h"
 
 #include <memory>
 #include <type_traits>
 #include <utility>
 
 #include <gtest/gtest.h>
+#include "absl/status/statusor.h"
+#include "hpb_generator/tests/test_model.hpb.h"
+#include "hpb/ptr.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 namespace hpb::testing {
 

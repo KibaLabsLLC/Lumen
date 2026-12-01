@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/cpp/client/secure_credentials.h"
 
 #include <grpc/event_engine/event_engine.h>
 #include <grpc/grpc.h>
@@ -38,6 +39,19 @@
 #include <optional>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_join.h"
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/core/lib/security/util/json_util.h"
+#include "src/core/util/env.h"
+#include "src/core/util/json/json.h"
+#include "src/core/util/json/json_reader.h"
+#include "src/core/util/load_file.h"
+#include "src/cpp/common/secure_auth_context.h"
+#include "src/cpp/server/thread_pool_interface.h"
 
 namespace grpc {
 

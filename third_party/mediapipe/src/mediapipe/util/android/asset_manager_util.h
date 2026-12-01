@@ -22,6 +22,9 @@
 
 #include <string>
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/framework/port/singleton.h"
 
 namespace mediapipe {
 

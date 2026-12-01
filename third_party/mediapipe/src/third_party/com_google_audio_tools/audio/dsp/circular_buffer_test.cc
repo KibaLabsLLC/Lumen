@@ -14,9 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/circular_buffer.h"
 
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/types/span.h"
 
 namespace audio_dsp {
 

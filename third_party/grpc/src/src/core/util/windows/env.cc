@@ -24,6 +24,8 @@
 
 #include <memory>
 
+#include "src/core/util/env.h"
+#include "src/core/util/tchar.h"
 
 namespace grpc_core {
 

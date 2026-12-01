@@ -1,5 +1,6 @@
 #include <memory>
 
+#include "mediapipe/framework/api2/packet.h"
 
 namespace mediapipe {
 namespace api2 {

@@ -5,9 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/implicit_weak_message.h"
 
+#include "google/protobuf/generated_message_tctable_decl.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/port.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 // Since we could be merging Translation units, we must check if this was done
 // before.
@@ -130,3 +136,4 @@ const ClassData* ImplicitWeakMessage::GetClassData() const {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

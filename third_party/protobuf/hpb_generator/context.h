@@ -10,8 +10,20 @@
 
 #include <string>
 
+#include "absl/strings/ascii.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "absl/types/span.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/io/printer.h"
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/common/cpp_to_upb_def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace google {
 namespace protobuf {
@@ -144,5 +156,6 @@ void WrapNamespace(const google::protobuf::FileDescriptor* file, Context& ctx, T
 }  // namespace protobuf
 }  // namespace google
 
+#include "upb/port/undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_HPB_CONTEXT_H__

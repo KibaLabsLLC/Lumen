@@ -9,6 +9,11 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "google/protobuf/extension_set.h"
+#include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/message_lite.h"
+#include "rust/cpp_kernel/strings.h"
 
 static const google::protobuf::internal::ExtensionSet* GetExtensionSet(
     const google::protobuf::MessageLite* m) {

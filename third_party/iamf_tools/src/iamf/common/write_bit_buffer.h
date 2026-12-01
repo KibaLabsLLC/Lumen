@@ -18,6 +18,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/common/leb_generator.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

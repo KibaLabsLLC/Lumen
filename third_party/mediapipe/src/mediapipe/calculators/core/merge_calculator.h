@@ -15,6 +15,9 @@
 #ifndef MEDIAPIPE_CALCULATORS_CORE_MERGE_CALCULATOR_H_
 #define MEDIAPIPE_CALCULATORS_CORE_MERGE_CALCULATOR_H_
 
+#include "mediapipe/framework/api3/any.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
 
 namespace mediapipe::api3 {
 

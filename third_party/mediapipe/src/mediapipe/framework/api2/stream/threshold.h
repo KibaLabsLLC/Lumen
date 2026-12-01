@@ -1,6 +1,7 @@
 #ifndef MEDIAPIPE_FRAMEWORK_API2_STREAM_THRESHOLD_H_
 #define MEDIAPIPE_FRAMEWORK_API2_STREAM_THRESHOLD_H_
 
+#include "mediapipe/framework/api2/builder.h"
 
 namespace mediapipe::api2::builder {
 

@@ -12,6 +12,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
  ==============================================================================*/
+#include "tensorflow_lite_support/cc/task/core/proto/base_options_proto_inc.h"
 #import "tensorflow_lite_support/ios/task/core/sources/TFLBaseOptions.h"
 
 NS_ASSUME_NONNULL_BEGIN

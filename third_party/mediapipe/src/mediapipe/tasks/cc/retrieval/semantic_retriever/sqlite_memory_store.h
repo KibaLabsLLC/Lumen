@@ -19,6 +19,13 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "absl/strings/string_view.h"      // from @com_google_absl
+#include "absl/types/span.h"               // from @com_google_absl
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/memory_store.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/sqlite_vector_store.h"
 
 namespace mediapipe {
 namespace tasks {

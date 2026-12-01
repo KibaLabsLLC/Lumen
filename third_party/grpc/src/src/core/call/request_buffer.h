@@ -17,6 +17,9 @@
 
 #include <utility>
 
+#include "src/core/lib/transport/call_spine.h"
+#include "src/core/lib/transport/message.h"
+#include "src/core/lib/transport/metadata.h"
 
 namespace grpc_core {
 

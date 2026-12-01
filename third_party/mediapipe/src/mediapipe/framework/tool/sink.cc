@@ -16,6 +16,7 @@
 // The forked proto must remain identical to the original proto and should be
 // ONLY used by mediapipe open source project.
 
+#include "mediapipe/framework/tool/sink.h"
 
 #include <stdio.h>
 
@@ -26,6 +27,23 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"    // from @com_google_absl
+#include "absl/log/absl_log.h"      // from @com_google_absl
+#include "absl/status/status.h"     // from @com_google_absl
+#include "absl/strings/str_cat.h"   // from @com_google_absl
+#include "absl/strings/str_join.h"  // from @com_google_absl
+#include "mediapipe/calculators/internal/callback_packet_calculator.pb.h"
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_base.h"
+#include "mediapipe/framework/calculator_graph.h"
+#include "mediapipe/framework/calculator_registry.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port/source_location.h"
+#include "mediapipe/framework/port/status_builder.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/framework/tool/name_util.h"
+#include "mediapipe/framework/tool/status_util.h"
 
 namespace mediapipe {
 

@@ -24,7 +24,11 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/dsp/eigen_types.h"
+#include "audio/dsp/kiss_fft.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

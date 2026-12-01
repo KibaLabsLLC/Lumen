@@ -1,4 +1,8 @@
+#include "mediapipe/framework/api2/stream/segmentation_smoothing.h"
 
+#include "mediapipe/calculators/image/segmentation_smoothing_calculator.pb.h"
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/image.h"
 
 namespace mediapipe::api2::builder {
 

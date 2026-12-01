@@ -18,6 +18,8 @@ limitations under the License.
 
 #include <utility>
 
+#include "mediapipe/calculators/core/gate_calculator.pb.h"
+#include "mediapipe/framework/api2/builder.h"
 
 namespace mediapipe {
 namespace tasks {

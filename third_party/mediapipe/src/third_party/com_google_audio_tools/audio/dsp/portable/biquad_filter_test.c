@@ -1,7 +1,10 @@
+#include "audio/dsp/portable/biquad_filter.h"
 
 #include <math.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUniform() { return (double) rand() / RAND_MAX; }
 

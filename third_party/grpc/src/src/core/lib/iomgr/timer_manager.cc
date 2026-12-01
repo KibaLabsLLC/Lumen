@@ -16,11 +16,18 @@
 //
 //
 
+#include "src/core/lib/iomgr/timer_manager.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>
 #include <inttypes.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/timer.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/thd.h"
 
 struct completed_thread {
   grpc_core::Thread thd;

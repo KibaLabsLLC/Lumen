@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/arena_align.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>

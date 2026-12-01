@@ -13,6 +13,8 @@
 #include <cstdint>
 #include <string>
 
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -47,5 +49,6 @@ class PROTOC_EXPORT Generator : public CodeGenerator {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_RUBY_RUBY_GENERATOR_H__

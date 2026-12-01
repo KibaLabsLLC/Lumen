@@ -13,8 +13,20 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/status.h"
+#include "upb/base/string_view.h"
+#include "upb/hash/common.h"
+#include "upb/hash/str_table.h"
+#include "upb/mem/arena.h"
+#include "upb/mini_descriptor/decode.h"
+#include "upb/mini_table/file.h"
+#include "upb/reflection/common.h"
+#include "upb/reflection/def_type.h"
+#include "upb/reflection/descriptor_bootstrap.h"
+#include "upb/reflection/internal/def_pool.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // We want to copy the options verbatim into the destination options proto.
 // We use serialize+parse as our deep copy.
@@ -178,5 +190,6 @@ UPB_INLINE const google_protobuf_FeatureSet* _upb_DefBuilder_ResolveFeatures(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_DEF_BUILDER_INTERNAL_H_ */

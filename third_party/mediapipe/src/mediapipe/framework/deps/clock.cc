@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/deps/clock.h"
 
+#include "absl/log/absl_log.h"  // from @com_google_absl
+#include "absl/time/clock.h"    // from @com_google_absl
 
 namespace mediapipe {
 

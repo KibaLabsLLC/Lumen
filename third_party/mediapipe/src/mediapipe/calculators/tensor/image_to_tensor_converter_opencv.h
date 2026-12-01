@@ -17,6 +17,11 @@
 
 #include <memory>
 
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "mediapipe/calculators/tensor/image_to_tensor_converter.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
 
 namespace mediapipe {
 

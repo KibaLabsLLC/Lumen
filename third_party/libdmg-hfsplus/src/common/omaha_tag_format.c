@@ -1,7 +1,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "omaha_tag_format.h"
 
+#include "common.h"
+#include "sizedbuf.h"
 
 // See Chromium's /src/chrome/updater/tag.h for documentation on the Omaha 4
 // tag data format.

@@ -26,6 +26,7 @@
 
 #include <memory>
 
+#include "src/cpp/server/thread_pool_interface.h"
 
 namespace grpc {
 class AuthMetadataProcessorAsyncWrapper final {

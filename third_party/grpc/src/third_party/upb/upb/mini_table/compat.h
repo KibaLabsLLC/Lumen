@@ -8,8 +8,10 @@
 #ifndef UPB_MINI_TABLE_COMPAT_H_
 #define UPB_MINI_TABLE_COMPAT_H_
 
+#include "upb/mini_table/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 // upb does not support mixing minitables from different sources but these
 // functions are still used by some existing users so for now we make them
@@ -38,5 +40,6 @@ upb_MiniTableEquals_Status upb_MiniTable_Equals(const upb_MiniTable* src,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_COMPAT_H_ */

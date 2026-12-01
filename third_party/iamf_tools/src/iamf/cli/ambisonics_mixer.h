@@ -18,6 +18,13 @@
 #include <optional>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/types/span.h"
+#include "iamf/cli/channel_label.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/obu/ambisonics_config.h"
+#include "iamf/obu/codec_config.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

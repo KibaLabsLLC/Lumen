@@ -17,6 +17,9 @@
 
 #include <string>
 
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
+#include "mediapipe/util/render_data.pb.h"
 
 namespace mediapipe {
 

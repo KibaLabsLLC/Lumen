@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/cc/retrieval/universal_embedder/universal_embedder.h"
 
 #include <filesystem>  // NOLINT(build/c++17)
 #include <fstream>
@@ -26,8 +27,32 @@ limitations under the License.
 #include <variant>
 #include <vector>
 
+#include "absl/cleanup/cleanup.h"       // from @com_google_absl
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/timestamp.h"
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
+#include "mediapipe/tasks/cc/components/utils/cosine_similarity.h"
+#include "mediapipe/tasks/cc/components/utils/tga_utils.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/core/embedding_provider.h"
+#include "mediapipe/tasks/cc/core/logging/factory/logging_factory.h"
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
+#include "mediapipe/tasks/cc/core/running_mode.h"
+#include "runtime/core/embedding_engine_impl.h"        // from @litert_lm
+#include "runtime/engine/embedding_engine.h"           // from @litert_lm
+#include "runtime/engine/embedding_engine_settings.h"  // from @litert_lm
+#include "runtime/engine/io_types.h"                   // from @litert_lm
+#include "runtime/executor/executor_settings_base.h"   // from @litert_lm
 #ifdef __EMSCRIPTEN__
+#include "runtime/util/file_data_stream.h"  // from @litert_lm
 #endif
+#include "runtime/util/memory_mapped_file.h"  // from @litert_lm
 
 namespace mediapipe::tasks::retrieval::universal_embedder {
 namespace {

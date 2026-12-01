@@ -30,6 +30,8 @@
 
 #include <mutex>
 
+#include "absl/log/absl_check.h"
+#include "absl/synchronization/mutex.h"
 
 // The core library is not accessible in C++ codegen headers, and vice versa.
 // Thus, we need to have duplicate headers with similar functionality.

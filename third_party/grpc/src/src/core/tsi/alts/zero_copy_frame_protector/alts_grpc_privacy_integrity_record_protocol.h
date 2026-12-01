@@ -22,6 +22,8 @@
 #include <grpc/support/port_platform.h>
 #include <stdbool.h>
 
+#include "src/core/tsi/alts/crypt/gsec.h"
+#include "src/core/tsi/alts/zero_copy_frame_protector/alts_grpc_record_protocol.h"
 
 ///
 /// This method creates a privacy-integrity alts_grpc_record_protocol instance,

@@ -20,6 +20,12 @@ limitations under the License.
 #include <memory>
 #include <vector>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "absl/types/optional.h"  // from @com_google_absl
+#include "absl/types/variant.h"  // from @com_google_absl
+#include "tensorflow_lite_support/cc/task/vision/core/frame_buffer.h"
+#include "tensorflow_lite_support/cc/task/vision/proto/bounding_box_proto_inc.h"
+#include "tensorflow_lite_support/cc/task/vision/utils/frame_buffer_utils_interface.h"
 
 namespace tflite {
 namespace task {

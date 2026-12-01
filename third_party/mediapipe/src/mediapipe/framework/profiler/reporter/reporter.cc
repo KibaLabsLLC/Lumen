@@ -1,3 +1,4 @@
+#include "mediapipe/framework/profiler/reporter/reporter.h"
 
 #include <algorithm>
 #include <iterator>
@@ -7,6 +8,16 @@
 #include <string_view>
 #include <vector>
 
+#include "absl/container/btree_map.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"       // from @com_google_absl
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/strings/str_format.h"   // from @com_google_absl
+#include "absl/strings/str_join.h"     // from @com_google_absl
+#include "fstream"
+#include "map"
+#include "mediapipe/framework/calculator_profile.pb.h"
+#include "mediapipe/framework/port/advanced_proto_inc.h"
+#include "mediapipe/framework/port/re2.h"
 
 namespace mediapipe {
 namespace reporter {

@@ -10,8 +10,13 @@
 
 #include <stdint.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/accessors.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/field.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -59,5 +64,6 @@ UPB_NODISCARD UPB_API_INLINE bool upb_Message_SetUInt64Split(
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  // UPB_MESSAGE_ACCESSORS_SPLIT64_H_

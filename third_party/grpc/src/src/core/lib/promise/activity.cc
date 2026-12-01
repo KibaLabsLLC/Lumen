@@ -12,12 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/promise/activity.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "src/core/util/atomic_utils.h"
 
 namespace grpc_core {
 

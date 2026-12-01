@@ -7,6 +7,7 @@
 //
 // This file defines tests for the internal StringBlock class
 
+#include "google/protobuf/string_block.h"
 
 #include <cstddef>
 #include <memory>
@@ -17,6 +18,7 @@
 #include <gtest/gtest.h>
 
 // Must be included last
+#include "google/protobuf/port_def.inc"
 
 using ::testing::Eq;
 using ::testing::Ne;
@@ -149,3 +151,4 @@ TEST(StringBlockTest, EmplaceMultipleBlocks) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

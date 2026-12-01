@@ -13,8 +13,17 @@
 #include <string>
 #include <type_traits>
 
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/has_bits.h"
+#include "google/protobuf/map_type_handler.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/wire_format_lite.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 #ifdef SWIG
 #error "You cannot SWIG proto headers"
@@ -125,5 +134,6 @@ struct MapEntry<Key, Value, kKeyFieldType, kValueFieldType>::_Internal {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_MAP_ENTRY_H__

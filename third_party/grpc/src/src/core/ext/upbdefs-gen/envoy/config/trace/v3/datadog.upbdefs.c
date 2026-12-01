@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/config/trace/v3/datadog.upbdefs.h"
+#include "envoy/config/trace/v3/datadog.upb_minitable.h"
 
 extern _upb_DefPool_Init google_protobuf_duration_proto_upbdefinit;
 extern _upb_DefPool_Init udpa_annotations_migrate_proto_upbdefinit;

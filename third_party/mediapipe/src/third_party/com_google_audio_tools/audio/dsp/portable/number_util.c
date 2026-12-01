@@ -1,3 +1,4 @@
+#include "audio/dsp/portable/number_util.h"
 
 #include <limits.h>
 #include <math.h>

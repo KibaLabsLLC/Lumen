@@ -42,8 +42,10 @@
 #ifndef UPB_WIRE_INTERNAL_DECODE_FAST_H_
 #define UPB_WIRE_INTERNAL_DECODE_FAST_H_
 
+#include "upb/message/message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -141,5 +143,6 @@ TAGBYTES(r)
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_WIRE_INTERNAL_DECODE_FAST_H_ */

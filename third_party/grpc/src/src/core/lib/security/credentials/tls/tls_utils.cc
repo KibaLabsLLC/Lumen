@@ -16,12 +16,17 @@
 //
 //
 
+#include "src/core/lib/security/credentials/tls/tls_utils.h"
 
 #include <grpc/support/port_platform.h>
 #include <stddef.h>
 
 #include <algorithm>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 
 namespace grpc_core {
 

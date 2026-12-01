@@ -23,6 +23,7 @@
 #include <grpc/status.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/error.h"
 
 // These are only used by the gRPC Python extensions.
 // They are easier to define here (rather than in Cython)

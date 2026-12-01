@@ -14,9 +14,17 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/loudness/loudness_1771_two_way_compressor.h"
 
 #include <cstdlib>
 
+#include "audio/dsp/decibels.h"
+#include "audio/dsp/hifi/dynamic_range_control_functions.h"
+#include "audio/dsp/loudness/streaming_loudness_1771.h"
+#include "audio/dsp/testing_util.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
 namespace audio_dsp {
 namespace {

@@ -1,8 +1,16 @@
 
 #include <stdint.h>
 
+#include "upb/message/message.h"
+#include "upb/mini_table/internal/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode_fast/cardinality.h"
+#include "upb/wire/decode_fast/dispatch.h"
+#include "upb/wire/decode_fast/field_parsers.h"
+#include "upb/wire/internal/decoder.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 UPB_PRESERVE_NONE upb_FastDecoder_Return _upb_FastDecoder_FallbackToMiniTable(
     struct upb_Decoder* d, const char* ptr, upb_Message* msg,

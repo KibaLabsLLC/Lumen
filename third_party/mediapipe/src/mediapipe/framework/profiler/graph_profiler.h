@@ -23,6 +23,16 @@
 #include <string>
 #include <vector>
 
+#include "absl/time/time.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator.pb.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_profile.pb.h"
+#include "mediapipe/framework/deps/clock.h"
+#include "mediapipe/framework/deps/monotonic_clock.h"
+#include "mediapipe/framework/executor.h"
+#include "mediapipe/framework/profiler/graph_tracer.h"
+#include "mediapipe/framework/profiler/sharded_map.h"
+#include "mediapipe/framework/validated_graph_config.h"
 
 namespace mediapipe {
 

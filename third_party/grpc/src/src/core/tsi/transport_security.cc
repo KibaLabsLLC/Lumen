@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/tsi/transport_security.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>

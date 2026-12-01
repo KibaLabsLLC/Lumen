@@ -1,6 +1,9 @@
+#include "mediapipe/util/str_util.h"
 
 #include <cstdint>
 
+#include "absl/functional/any_invocable.h"  // from @com_google_absl
+#include "absl/strings/string_view.h"       // from @com_google_absl
 
 namespace mediapipe {
 

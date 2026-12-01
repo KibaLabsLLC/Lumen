@@ -7,8 +7,12 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
+#include "envoy/annotations/resource.upb_minitable.h"
+#include "google/protobuf/descriptor.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const struct upb_MiniTable UPB_PRIVATE(_kUpb_MiniTable_StaticallyTreeShaken);
 static const upb_MiniTableField envoy_annotations_ResourceAnnotation__fields[1] = {
@@ -54,4 +58,5 @@ const upb_MiniTableFile envoy_annotations_resource_proto_upb_file_layout = {
   1,
 };
 
+#include "upb/port/undef.inc"
 

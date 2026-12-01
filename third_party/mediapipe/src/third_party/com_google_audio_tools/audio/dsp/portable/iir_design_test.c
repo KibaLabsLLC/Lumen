@@ -1,3 +1,4 @@
+#include "audio/dsp/portable/iir_design.h"
 
 #include <float.h>
 #include <math.h>
@@ -5,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "audio/dsp/portable/logging.h"
+#include "audio/dsp/portable/math_constants.h"
 
 static double RandUnif() {
   return (double) rand() / RAND_MAX;

@@ -5,14 +5,26 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/util/time_util.h"
 
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
 #include <string>
 
+#include "google/protobuf/duration.pb.h"
+#include "google/protobuf/timestamp.pb.h"
+#include "absl/log/absl_check.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "google/protobuf/util/internal_timeval.h"  // IWYU pragma: keep for timeval
 
 // Must go after other includes.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -560,3 +572,4 @@ Duration operator-(const Timestamp& t1, const Timestamp& t2) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

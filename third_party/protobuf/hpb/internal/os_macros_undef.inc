@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/os_macros_undef.inc"
 
 // For legacy reasons, the major/minor macros are not handled in the include
 // above.

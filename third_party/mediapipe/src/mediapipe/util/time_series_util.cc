@@ -12,12 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/time_series_util.h"
 
 #include <math.h>
 
 #include <iostream>
 #include <string>
 
+#include "absl/log/absl_check.h"   // from @com_google_absl
+#include "absl/log/absl_log.h"     // from @com_google_absl
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/time_series_header.pb.h"
 
 namespace mediapipe {
 namespace time_series_util {

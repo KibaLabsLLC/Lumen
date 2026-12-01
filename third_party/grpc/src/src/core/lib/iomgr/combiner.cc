@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/iomgr/combiner.h"
 
 #include <assert.h>
 #include <grpc/support/alloc.h>
@@ -23,6 +24,13 @@
 #include <inttypes.h>
 #include <string.h>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "src/core/lib/experiments/experiments.h"
+#include "src/core/lib/iomgr/executor.h"
+#include "src/core/lib/iomgr/iomgr_internal.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/mpscq.h"
 
 #define STATE_UNORPHANED 1
 #define STATE_ELEM_COUNT_LOW_BIT 2

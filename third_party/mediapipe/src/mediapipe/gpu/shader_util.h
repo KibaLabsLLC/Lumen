@@ -18,6 +18,7 @@
 #include <string>
 #include <unordered_map>
 
+#include "mediapipe/gpu/gl_base.h"
 
 namespace mediapipe {
 

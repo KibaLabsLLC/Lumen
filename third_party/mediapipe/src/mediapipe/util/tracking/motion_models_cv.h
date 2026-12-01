@@ -15,6 +15,9 @@
 #ifndef MEDIAPIPE_UTIL_TRACKING_MOTION_MODELS_CV_H_
 #define MEDIAPIPE_UTIL_TRACKING_MOTION_MODELS_CV_H_
 
+#include "mediapipe/framework/port/opencv_core_inc.h"
+#include "mediapipe/util/tracking/motion_models.h"
+#include "mediapipe/util/tracking/motion_models.pb.h"  // NOLINT
 
 namespace mediapipe {
 

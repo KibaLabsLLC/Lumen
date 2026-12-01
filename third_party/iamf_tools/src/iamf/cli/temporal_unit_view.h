@@ -17,6 +17,12 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/obu/arbitrary_obu.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/util/uri.h"
 
 #include <ctype.h>
 #include <grpc/support/port_platform.h>
@@ -25,6 +26,16 @@
 #include <string>
 #include <utility>
 
+#include "absl/log/absl_check.h"
+#include "absl/status/status.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/strip.h"
 
 namespace grpc_core {
 

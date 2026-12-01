@@ -21,6 +21,10 @@
 
 #include <type_traits>
 
+#include "absl/base/nullability.h"
+#include "absl/base/optimization.h"
+#include "absl/types/span.h"
+#include "third_party/eigen3/Eigen/Core"
 
 
 

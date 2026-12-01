@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/resampler_q.h"
 
+#include "audio/dsp/number_util.h"
+#include "audio/dsp/portable/rational_factor_resampler_kernel.h"
 
 // #include "third_party/audio_to_tactile/src/dsp/number_util.h"
 // #include "third_party/audio_to_tactile/src/dsp/q_resampler_kernel.h"

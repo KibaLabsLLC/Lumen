@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/util/ref_counted_string.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>

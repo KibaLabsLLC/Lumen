@@ -16,12 +16,18 @@
 //
 //
 
+#include "src/core/xds/grpc/xds_certificate_provider.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <optional>
 #include <utility>
 
+#include "absl/functional/bind_front.h"
+#include "absl/log/absl_check.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/iomgr/error.h"
+#include "src/core/lib/security/security_connector/ssl_utils.h"
 
 namespace grpc_core {
 

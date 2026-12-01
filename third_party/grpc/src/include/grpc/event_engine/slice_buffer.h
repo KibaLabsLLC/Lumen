@@ -26,6 +26,8 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "absl/utility/utility.h"
 
 namespace grpc_event_engine {
 namespace experimental {

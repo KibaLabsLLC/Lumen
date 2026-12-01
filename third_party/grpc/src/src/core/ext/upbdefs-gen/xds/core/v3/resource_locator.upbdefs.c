@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "xds/core/v3/resource_locator.upbdefs.h"
+#include "xds/core/v3/resource_locator.upb_minitable.h"
 
 extern _upb_DefPool_Init xds_annotations_v3_status_proto_upbdefinit;
 extern _upb_DefPool_Init xds_core_v3_context_params_proto_upbdefinit;

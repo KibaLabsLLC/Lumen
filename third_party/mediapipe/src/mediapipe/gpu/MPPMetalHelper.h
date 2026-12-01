@@ -19,6 +19,10 @@
 #import <CoreVideo/CoreVideo.h>
 #import <Metal/Metal.h>
 
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/gpu/gpu_shared_data_internal.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

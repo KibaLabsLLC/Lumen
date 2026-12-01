@@ -1,8 +1,11 @@
+#include "audio/dsp/portable/iir_design.h"
 
 #include <float.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "audio/dsp/portable/elliptic_fun.h"
+#include "audio/dsp/portable/math_constants.h"
 
 /* Evaluate the bilinear transformation, z = (K + s) / (K - s), discretizing a
  * Laplace domain point s to the Z domain by trapezoidal numerical integration.

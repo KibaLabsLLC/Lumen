@@ -15,6 +15,11 @@
 #include <string>
 #include <vector>
 
+#include "upb/base/string_view.h"
+#include "upb/message/accessors.h"
+#include "upb/message/array.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/field.h"
 
 namespace upb {
 

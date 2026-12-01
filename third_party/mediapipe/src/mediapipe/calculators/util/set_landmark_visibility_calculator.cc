@@ -14,6 +14,9 @@
 
 #include <memory>
 
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 

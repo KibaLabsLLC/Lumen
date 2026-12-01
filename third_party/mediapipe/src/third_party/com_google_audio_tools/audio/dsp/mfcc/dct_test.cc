@@ -14,8 +14,11 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/mfcc/dct.h"
 
+#include "gtest/gtest.h"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

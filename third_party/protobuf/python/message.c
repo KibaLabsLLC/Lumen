@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/message.h"
 
 #include <assert.h>
 #include <stddef.h>
@@ -13,6 +14,26 @@
 #include <string.h>
 
 #include "google/protobuf/breaking_changes.h"
+#include "python/convert.h"
+#include "python/descriptor.h"
+#include "python/extension_dict.h"
+#include "python/map.h"
+#include "python/protobuf.h"
+#include "python/repeated.h"
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/compare.h"
+#include "upb/message/copy.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/extension_registry.h"
+#include "upb/mini_table/message.h"
+#include "upb/reflection/def.h"
+#include "upb/reflection/message.h"
+#include "upb/text/encode.h"
+#include "upb/util/required_fields.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 static const upb_MessageDef* PyUpb_MessageMeta_GetMsgdef(PyObject* cls);
 static PyObject* PyUpb_MessageMeta_GetAttr(PyObject* self, PyObject* name);

@@ -10,6 +10,9 @@
 
 #include <string>
 
+#include "google/protobuf/compiler/code_generator.h"
+#include "upb/reflection/def.hpp"
+#include "upb_generator/reflection/context.h"
 
 namespace upb::generator::reflection {
 

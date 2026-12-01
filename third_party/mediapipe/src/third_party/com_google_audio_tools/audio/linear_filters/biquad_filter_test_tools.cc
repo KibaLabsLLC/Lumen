@@ -14,9 +14,15 @@
  * limitations under the License.
  */
 
+#include "audio/linear_filters/biquad_filter_test_tools.h"
 
 #include <cmath>
 
+#include "glog/logging.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/substitute.h"
 
 namespace linear_filters {
 

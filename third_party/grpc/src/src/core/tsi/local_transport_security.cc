@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/tsi/local_transport_security.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>
@@ -24,6 +25,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "absl/log/absl_log.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/tsi/transport_security_grpc.h"
+#include "src/core/util/crash.h"
 
 namespace {
 

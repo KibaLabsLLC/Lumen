@@ -18,6 +18,12 @@
 #include <list>
 #include <string>
 
+#include "absl/log/absl_check.h"  // from @com_google_absl
+#include "mediapipe/framework/output_stream.h"
+#include "mediapipe/framework/packet.h"
+#include "mediapipe/framework/packet_type.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/timestamp.h"
 
 namespace mediapipe {
 

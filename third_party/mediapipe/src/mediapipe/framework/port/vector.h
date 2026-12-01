@@ -15,5 +15,6 @@
 #ifndef MEDIAPIPE_PORT_VECTOR_H_
 #define MEDIAPIPE_PORT_VECTOR_H_
 
+#include "mediapipe/framework/deps/vector.h"
 
 #endif  // MEDIAPIPE_PORT_VECTOR_H_

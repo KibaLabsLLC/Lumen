@@ -8,6 +8,9 @@
 #ifndef GOOGLE_PROTOBUF_COMPILER_RUST_ONEOF_H__
 #define GOOGLE_PROTOBUF_COMPILER_RUST_ONEOF_H__
 
+#include "google/protobuf/compiler/rust/accessors/accessor_case.h"
+#include "google/protobuf/compiler/rust/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

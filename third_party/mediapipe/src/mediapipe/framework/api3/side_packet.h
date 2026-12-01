@@ -18,6 +18,8 @@
 #include <string>
 #include <utility>
 
+#include "mediapipe/framework/api3/any.h"
+#include "mediapipe/framework/api3/internal/graph_builder.h"
 
 namespace mediapipe::api3 {
 

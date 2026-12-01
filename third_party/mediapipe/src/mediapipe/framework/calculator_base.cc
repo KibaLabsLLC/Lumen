@@ -14,6 +14,7 @@
 
 // Definitions for CalculatorBase.
 
+#include "mediapipe/framework/calculator_base.h"
 
 #include <algorithm>
 

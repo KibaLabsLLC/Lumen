@@ -15,6 +15,12 @@
 #include <unordered_map>
 #include <vector>
 
+#include "absl/status/status.h"  // from @com_google_absl
+#include "mediapipe/framework/api2/node.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/tasks/cc/components/containers/proto/embeddings.pb.h"
 
 namespace mediapipe {
 namespace api2 {

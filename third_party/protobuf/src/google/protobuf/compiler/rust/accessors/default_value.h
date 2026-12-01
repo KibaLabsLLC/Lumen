@@ -10,6 +10,8 @@
 
 #include <string>
 
+#include "google/protobuf/compiler/rust/context.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

@@ -9,10 +9,16 @@
 #ifndef XDS_TYPE_MATCHER_V3_CEL_PROTO_UPB_H__UPB_H_
 #define XDS_TYPE_MATCHER_V3_CEL_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "xds/type/matcher/v3/cel.upb_minitable.h"
 
+#include "xds/annotations/v3/status.upb_minitable.h"
+#include "xds/type/v3/cel.upb_minitable.h"
+#include "validate/validate.upb_minitable.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -111,5 +117,6 @@ UPB_INLINE void xds_type_matcher_v3_CelMatcher_set_description(xds_type_matcher_
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* XDS_TYPE_MATCHER_V3_CEL_PROTO_UPB_H__UPB_H_ */

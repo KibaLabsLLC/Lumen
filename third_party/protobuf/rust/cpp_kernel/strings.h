@@ -12,6 +12,7 @@
 #include <cstring>
 #include <string>
 
+#include "absl/strings/string_view.h"
 
 namespace google {
 namespace protobuf {

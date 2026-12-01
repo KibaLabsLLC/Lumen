@@ -19,6 +19,22 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/functional/any_invocable.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/types/span.h"
+#include "iamf/cli/demixing_manager.h"
+#include "iamf/cli/descriptor_obus.h"
+#include "iamf/cli/layout_renderer_factory.h"
+#include "iamf/cli/loudness_calculator_base.h"
+#include "iamf/cli/loudness_calculator_factory_base.h"
+#include "iamf/cli/parameter_block_with_data.h"
+#include "iamf/cli/renderer/layout_renderer_base.h"
+#include "iamf/cli/sample_processor_base.h"
+#include "iamf/obu/mix_presentation.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

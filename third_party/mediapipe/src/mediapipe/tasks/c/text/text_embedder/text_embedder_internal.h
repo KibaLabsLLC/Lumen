@@ -18,6 +18,7 @@ limitations under the License.
 
 #include <memory>
 
+#include "mediapipe/tasks/cc/text/text_embedder/text_embedder.h"
 
 struct MpTextEmbedderInternal {
   std::unique_ptr<::mediapipe::tasks::text::text_embedder::TextEmbedder>

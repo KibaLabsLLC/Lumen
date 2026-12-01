@@ -5,6 +5,7 @@
 #include <iterator>
 #include <type_traits>
 
+#include "google/protobuf/repeated_field_proxy_traits.h"
 
 namespace google {
 namespace protobuf {

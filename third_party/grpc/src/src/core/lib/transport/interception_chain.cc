@@ -12,11 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/lib/transport/interception_chain.h"
 
 #include <grpc/support/port_platform.h>
 
 #include <cstddef>
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/transport/call_destination.h"
+#include "src/core/lib/transport/call_filters.h"
+#include "src/core/lib/transport/call_spine.h"
+#include "src/core/lib/transport/metadata.h"
+#include "src/core/util/match.h"
 
 namespace grpc_core {
 

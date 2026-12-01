@@ -10,8 +10,11 @@
 
 #include <stdint.h>
 
+#include "upb/base/descriptor_constants.h"
+#include "upb/mini_table/internal/field.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 typedef struct upb_MiniTableField upb_MiniTableField;
 
@@ -50,5 +53,6 @@ upb_MiniTableField_Type(const upb_MiniTableField* f);
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MINI_TABLE_FIELD_H_ */

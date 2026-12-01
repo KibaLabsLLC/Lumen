@@ -13,6 +13,10 @@
 #ifndef CLI_DOWNMIXER_H_
 #define CLI_DOWNMIXER_H_
 
+#include "absl/functional/any_invocable.h"
+#include "absl/status/status.h"
+#include "iamf/cli/labeled_frame.h"
+#include "iamf/obu/demixing_info_parameter_data.h"
 
 namespace iamf_tools {
 

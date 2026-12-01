@@ -12,6 +12,8 @@
 #ifndef CLI_CODEC_OPUS_UTILS_H_
 #define CLI_CODEC_OPUS_UTILS_H_
 
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
 
 namespace iamf_tools {
 

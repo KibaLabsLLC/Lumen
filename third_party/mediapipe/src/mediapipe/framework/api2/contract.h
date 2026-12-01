@@ -6,6 +6,15 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/api2/const_str.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/api2/port.h"
+#include "mediapipe/framework/api2/tag.h"
+#include "mediapipe/framework/api2/tuple.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_contract.h"
+#include "mediapipe/framework/output_side_packet.h"
+#include "mediapipe/framework/port/logging.h"
 
 namespace mediapipe {
 namespace api2 {

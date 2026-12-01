@@ -14,8 +14,13 @@
  * limitations under the License.
  */
 
+#include "audio/dsp/decibels.h"
 
+#include "audio/dsp/testing_util.h"
+#include "gtest/gtest.h"
+#include "third_party/eigen3/Eigen/Core"
 
+#include "audio/dsp/porting.h"  // auto-added.
 
 
 namespace audio_dsp {

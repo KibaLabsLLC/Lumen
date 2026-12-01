@@ -11,6 +11,7 @@
 //
 // This file makes extensive use of RFC 3092.  :)
 
+#include "google/protobuf/descriptor_database.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -19,8 +20,13 @@
 #include <utility>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/test_textproto.h"
+#include "google/protobuf/text_format.h"
 
 
 namespace google {

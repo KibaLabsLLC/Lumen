@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/util/thresholding_calculator.pb.h"
+#include "mediapipe/framework/calculator_framework.h"
 
 namespace mediapipe {
 

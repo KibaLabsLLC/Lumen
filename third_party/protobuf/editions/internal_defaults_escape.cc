@@ -10,8 +10,16 @@
 #include <unistd.h>
 #endif
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/flags/flag.h"
+#include "absl/flags/parse.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 #if defined(_WIN32)
+#include "google/protobuf/io/io_win32.h"
 
 // DO NOT include <io.h>, instead create functions in io_win32.{h,cc} and
 // import them like we do below.

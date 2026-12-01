@@ -14,6 +14,7 @@
 #include <stdint.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,5 +59,6 @@ UPB_INLINE bool upb_ShlOverflow(size_t* a, unsigned int b) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_BASE_INTERNAL_LOG2_H_ */

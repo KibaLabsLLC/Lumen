@@ -5,10 +5,25 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb_generator/gen_repeated_fields.h"
 
 #include <string>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "hpb_generator/context.h"
+#include "hpb_generator/gen_accessors.h"
+#include "hpb_generator/gen_enums.h"
+#include "hpb_generator/gen_extensions.h"
+#include "hpb_generator/gen_utils.h"
+#include "hpb_generator/names.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/io/printer.h"
+#include "upb_generator/c/names.h"
+#include "upb_generator/common.h"
+#include "upb_generator/file_layout.h"
 
 namespace google {
 namespace protobuf {

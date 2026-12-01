@@ -13,9 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/task/text/clu_lib/tflite_test_utils.h"
 
 #include <initializer_list>
 
+#include "tensorflow/lite/c/common.h"
+#include "tensorflow/lite/string_util.h"
 
 namespace tflite::task::text::clu {
 

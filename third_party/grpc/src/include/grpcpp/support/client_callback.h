@@ -31,6 +31,7 @@
 #include <atomic>
 #include <functional>
 
+#include "absl/log/absl_check.h"
 
 namespace grpc {
 class Channel;

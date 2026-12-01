@@ -14,12 +14,16 @@
 #include <memory>
 #include <type_traits>
 
+#include "absl/types/span.h"
+#include "google/protobuf/generated_enum_util.h"
+#include "google/protobuf/descriptor.h"
 
 #ifdef SWIG
 #error "You cannot SWIG proto headers"
 #endif
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -616,5 +620,6 @@ struct RefTypeTraits<T, std::enable_if_t<std::is_base_of_v<Message, T>>> {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_REFLECTION_H__

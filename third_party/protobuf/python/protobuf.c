@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/protobuf.h"
 
 #include <assert.h>
 #include <stddef.h>
@@ -12,6 +13,19 @@
 #include <string.h>
 
 #include "google/protobuf/breaking_changes.h"
+#include "python/descriptor.h"
+#include "python/descriptor_containers.h"
+#include "python/descriptor_pool.h"
+#include "python/extension_dict.h"
+#include "python/map.h"
+#include "python/message.h"
+#include "python/repeated.h"
+#include "python/unknown_fields.h"
+#include "upb/hash/common.h"
+#include "upb/hash/int_table.h"
+#include "upb/mem/alloc.h"
+#include "upb/mem/arena.h"
+#include "upb/reflection/def.h"
 
 // Mutex wrapper when GIL-disabled. Zero-cost when GIL-enabled.
 // NOTE: Protobuf Free-threading support is still experimental.

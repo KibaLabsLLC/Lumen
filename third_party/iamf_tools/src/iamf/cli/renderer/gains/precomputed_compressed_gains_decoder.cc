@@ -10,12 +10,18 @@
  * www.aomedia.org/license/patent.
  */
 
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains_decoder.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "iamf/cli/renderer/gains/compressed_gains_codebook.h"
+#include "iamf/cli/renderer/gains/precomputed_compressed_gains.h"
 
 namespace iamf_tools {
 namespace {

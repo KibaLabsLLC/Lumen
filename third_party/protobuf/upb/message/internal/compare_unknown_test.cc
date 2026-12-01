@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "upb/message/internal/compare_unknown.h"
 
 #include <stdint.h>
 
@@ -12,8 +13,14 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/test_messages_proto2.upb.h"
+#include "upb/base/upcast.h"
+#include "upb/mem/arena.hpp"
+#include "upb/message/internal/message.h"
+#include "upb/wire/test_util/wire_message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace test {

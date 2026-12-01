@@ -15,9 +15,15 @@
 #ifndef MEDIAPIPE_CALCULATORS_UTIL_FROM_IMAGE_CALCULATOR_H_
 #define MEDIAPIPE_CALCULATORS_UTIL_FROM_IMAGE_CALCULATOR_H_
 
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gpu_buffer.h"
 #else
+#include "mediapipe/framework/api3/any.h"
 #endif
 
 namespace mediapipe::api3 {

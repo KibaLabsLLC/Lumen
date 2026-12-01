@@ -12,6 +12,7 @@
 // TODO:  Improve this unittest to bring it up to the standards of
 //   other proto2 unittests.
 
+#include "google/protobuf/repeated_field.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -31,10 +32,26 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/numeric/bits.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/types/span.h"
+#include "google/protobuf/arena_test_util.h"
+#include "google/protobuf/internal_visibility.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/port.h"
 // TODO: Remove.
+#include "google/protobuf/repeated_ptr_field.h"
+#include "google/protobuf/unittest.pb.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1673,3 +1690,4 @@ static const int& CodegenRepeatedFieldGet(const google::protobuf::RepeatedField<
 static int odr_use =
     (google::protobuf::internal::StrongPointer(&CodegenRepeatedFieldGet), 0);
 
+#include "google/protobuf/port_undef.inc"

@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/modules/face_geometry/libs/procrustes_solver.h"
 
 #include <cmath>
 #include <memory>
 
+#include "Eigen/Dense"                  // from @eigen
+#include "absl/memory/memory.h"         // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/status/statusor.h"       // from @com_google_absl
+#include "mediapipe/framework/port/ret_check.h"
 
 namespace mediapipe {
 namespace face_geometry {

@@ -29,6 +29,8 @@
 #include <cstdint>
 #include <optional>
 
+#include "absl/base/thread_annotations.h"
+#include "absl/time/time.h"
 
 namespace grpc {
 

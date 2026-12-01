@@ -1,9 +1,16 @@
+#include "google/protobuf/compiler/cpp/field_chunk.h"
 
 #include <cstdint>
 #include <vector>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/log/absl_check.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
+#include "google/protobuf/compiler/cpp/field_layout.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/unittest.pb.h"
 
 namespace google {
 namespace protobuf {

@@ -21,6 +21,7 @@
 
 #include <string>
 
+#include "src/compiler/config_protobuf.h"
 
 #ifdef GRPC_CUSTOM_STRING
 #warning GRPC_CUSTOM_STRING is no longer supported. Please use std::string.

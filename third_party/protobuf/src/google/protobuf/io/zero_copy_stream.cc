@@ -9,12 +9,19 @@
 //  Based on original Protocol Buffers design by
 //  Sanjay Ghemawat, Jeff Dean, and others.
 
+#include "google/protobuf/io/zero_copy_stream.h"
 
 #include <cstring>
 #include <utility>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/cord_buffer.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -118,3 +125,4 @@ bool ZeroCopyOutputStream::WriteAliasedRaw(const void* /* data */,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

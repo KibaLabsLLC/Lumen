@@ -17,6 +17,11 @@
 
 #include <cstdint>
 
+#include "src/core/ext/transport/chaotic_good/frame.h"
+#include "src/core/lib/promise/if.h"
+#include "src/core/lib/promise/loop.h"
+#include "src/core/lib/promise/map.h"
+#include "src/core/lib/promise/seq.h"
 
 namespace grpc_core {
 namespace chaotic_good {

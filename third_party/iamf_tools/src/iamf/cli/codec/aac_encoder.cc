@@ -9,6 +9,7 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/cli/codec/aac_encoder.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -16,6 +17,22 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/synchronization/mutex.h"
+#include "iamf/cli/audio_frame_with_data.h"
+#include "iamf/cli/codec/aac_utils.h"
+#include "iamf/cli/proto/codec_config.pb.h"
+#include "iamf/cli/sample_processing_utils.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/utils/numeric_utils.h"
+#include "iamf/common/utils/validation_utils.h"
+#include "iamf/obu/substream_channel_count.h"
+#include "libAACenc/include/aacenc_lib.h"
+#include "libSYS/include/FDK_audio.h"
+#include "libSYS/include/machine_type.h"
 
 namespace iamf_tools {
 

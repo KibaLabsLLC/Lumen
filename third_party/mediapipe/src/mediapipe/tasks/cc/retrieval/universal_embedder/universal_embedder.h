@@ -22,6 +22,16 @@ limitations under the License.
 #include <variant>
 #include <vector>
 
+#include "absl/status/status.h"        // from @com_google_absl
+#include "absl/status/statusor.h"      // from @com_google_absl
+#include "absl/strings/string_view.h"  // from @com_google_absl
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/tasks/cc/components/containers/embedding_result.h"
+#include "mediapipe/tasks/cc/core/base_options.h"
+#include "mediapipe/tasks/cc/core/embedding_provider.h"
+#include "mediapipe/tasks/cc/core/logging/tasks_logger.h"
+#include "runtime/engine/embedding_engine.h"  // from @litert_lm
+#include "runtime/util/memory_mapped_file.h"  // from @litert_lm
 
 namespace mediapipe::tasks::retrieval::universal_embedder {
 

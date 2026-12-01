@@ -14,8 +14,11 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "upb/base/string_view.h"
+#include "upb/message/internal/types.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,5 +68,6 @@ UPB_API_INLINE upb_MutableMessageValue upb_MutableMessageValue_Zero(void) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_MESSAGE_VALUE_H_ */

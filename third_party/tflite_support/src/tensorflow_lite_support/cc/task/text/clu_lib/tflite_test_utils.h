@@ -19,6 +19,8 @@ limitations under the License.
 #include <initializer_list>
 #include <string>
 
+#include "tensorflow/lite/c/common.h"
+#include "tensorflow/lite/type_to_tflitetype.h"
 
 namespace tflite::task::text::clu {
 

@@ -22,6 +22,7 @@
 #include <grpc/slice_buffer.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/tsi/transport_security_interface.h"
 
 ///
 /// This alts_grpc_record_protocol object protects and unprotects a single frame

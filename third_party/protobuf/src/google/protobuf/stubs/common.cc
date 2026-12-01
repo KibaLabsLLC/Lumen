@@ -7,6 +7,7 @@
 
 // Author: kenton@google.com (Kenton Varda)
 
+#include "google/protobuf/stubs/common.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -26,8 +27,14 @@
 #include <android/log.h>
 #endif
 
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/stubs/callback.h"
 
 // Must be last.
+#include "google/protobuf/port_def.inc"  // NOLINT
 
 namespace google {
 namespace protobuf {
@@ -111,3 +118,4 @@ uint32_t ghtonl(uint32_t x) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"  // NOLINT

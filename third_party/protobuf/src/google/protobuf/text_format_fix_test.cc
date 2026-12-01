@@ -1,5 +1,8 @@
 #include <gtest/gtest.h>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/text_format.h"
 
 namespace google {
 namespace protobuf {

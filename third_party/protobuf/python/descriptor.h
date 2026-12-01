@@ -9,9 +9,12 @@
 #define PYUPB_DESCRIPTOR_H__
 
 // clang-format off
+#include "Python.h"
 // clang-format on
 #include <stdbool.h>
 
+#include "python/python_api.h"
+#include "upb/reflection/def.h"
 
 typedef enum {
   kPyUpb_Descriptor = 0,

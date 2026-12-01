@@ -10,8 +10,14 @@
 
 #include <stddef.h>
 
+#include "upb/mem/arena.h"
+#include "upb/message/array.h"
+#include "upb/message/map.h"
+#include "upb/message/message.h"
+#include "upb/reflection/common.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -82,5 +88,6 @@ UPB_API bool upb_Message_DiscardUnknown(upb_Message* msg,
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_REFLECTION_MESSAGE_H_ */

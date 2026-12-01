@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/map_field.h"
 
 #include <atomic>
 #include <cstddef>
@@ -12,8 +13,19 @@
 #include <string>
 #include <type_traits>
 
+#include "absl/functional/overload.h"
+#include "absl/log/absl_check.h"
+#include "absl/synchronization/mutex.h"
+#include "google/protobuf/arena.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/map.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/raw_ptr.h"
+#include "google/protobuf/repeated_ptr_field.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -582,3 +594,4 @@ template class PROTOBUF_EXPORT_TEMPLATE_DEFINE MapIteratorBase</*kIsMutable=*/tr
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

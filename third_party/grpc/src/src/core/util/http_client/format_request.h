@@ -22,6 +22,7 @@
 #include <grpc/slice.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/util/http_client/parser.h"
 
 grpc_slice grpc_httpcli_format_get_request(const grpc_http_request* request,
                                            const char* host, const char* path);

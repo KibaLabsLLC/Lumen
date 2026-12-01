@@ -24,6 +24,7 @@
 #include <grpc/slice.h>
 #include <grpc/slice_buffer.h>
 
+#include "src/core/lib/security/security_connector/load_system_roots.h"
 
 namespace grpc_core {
 

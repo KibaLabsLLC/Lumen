@@ -1,3 +1,4 @@
+#include "mediapipe/gpu/webgpu/webgpu_shader_calculator.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -11,6 +12,32 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_log.h"          // from @com_google_absl
+#include "absl/log/check.h"             // from @com_google_absl
+#include "absl/status/status.h"         // from @com_google_absl
+#include "absl/status/status_macros.h"  // from @com_google_absl
+#include "absl/strings/numbers.h"       // from @com_google_absl
+#include "absl/strings/str_cat.h"       // from @com_google_absl
+#include "absl/strings/str_format.h"    // from @com_google_absl
+#include "absl/strings/str_split.h"     // from @com_google_absl
+#include "absl/strings/string_view.h"   // from @com_google_absl
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/api3/calculator_contract.h"
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/calculator_options.pb.h"
+#include "mediapipe/framework/deps/re2.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/framework/resources.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/webgpu/webgpu_headers.h"
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
+#include "mediapipe/gpu/webgpu/webgpu_shader_calculator.pb.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_buffer_3d.h"
+#include "mediapipe/gpu/webgpu/webgpu_texture_view.h"
+#include "mediapipe/gpu/webgpu/webgpu_utils.h"
 
 namespace mediapipe::api3 {
 

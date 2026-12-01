@@ -9,12 +9,22 @@
  * source code in the PATENTS file, you can obtain it at
  * www.aomedia.org/license/patent.
  */
+#include "iamf/obu/param_definitions/extended_param_definition.h"
 
 #include <memory>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/types/span.h"
+#include "iamf/common/read_bit_buffer.h"
+#include "iamf/common/utils/macros.h"
+#include "iamf/common/write_bit_buffer.h"
+#include "iamf/obu/extension_parameter_data.h"
+#include "iamf/obu/parameter_data.h"
+#include "iamf/obu/types.h"
 
 namespace iamf_tools {
 

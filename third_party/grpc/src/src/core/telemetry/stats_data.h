@@ -23,6 +23,9 @@
 #include <atomic>
 #include <memory>
 
+#include "absl/strings/string_view.h"
+#include "src/core/telemetry/histogram_view.h"
+#include "src/core/util/per_cpu.h"
 
 namespace grpc_core {
 class HistogramCollector_100000_20;

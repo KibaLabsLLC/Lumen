@@ -11,6 +11,11 @@
 #include <memory>
 #include <string>
 
+#include "absl/container/btree_set.h"
+#include "absl/container/flat_hash_set.h"
+#include "google/protobuf/compiler/objectivec/field.h"
+#include "google/protobuf/compiler/objectivec/options.h"
+#include "google/protobuf/descriptor.h"
 
 namespace google {
 namespace protobuf {

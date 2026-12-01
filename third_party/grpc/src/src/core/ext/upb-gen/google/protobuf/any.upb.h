@@ -9,10 +9,13 @@
 #ifndef GOOGLE_PROTOBUF_ANY_PROTO_UPB_H__UPB_H_
 #define GOOGLE_PROTOBUF_ANY_PROTO_UPB_H__UPB_H_
 
+#include "upb/generated_code_support.h"
 
+#include "google/protobuf/any.upb_minitable.h"
 
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #ifdef __cplusplus
 extern "C" {
@@ -96,5 +99,6 @@ UPB_INLINE void google_protobuf_Any_set_value(google_protobuf_Any *msg, upb_Stri
 }  /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif  /* GOOGLE_PROTOBUF_ANY_PROTO_UPB_H__UPB_H_ */

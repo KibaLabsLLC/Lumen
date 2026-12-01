@@ -25,6 +25,8 @@
 #include <string>
 #include <vector>
 
+#include "src/compiler/config.h"
+#include "src/compiler/proto_parser_helper.h"
 
 namespace grpc_generator {
 

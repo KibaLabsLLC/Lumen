@@ -1,4 +1,6 @@
+#include "mediapipe/framework/formats/ahwb_gpu_releaser.h"
 
+#include "mediapipe/framework/port.h"  // IWYU pragma: keep
 
 #if MEDIAPIPE_TENSOR_USE_AHWB
 
@@ -6,6 +8,8 @@
 #include <EGL/eglext.h>
 #include <android/hardware_buffer.h>
 
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gl_base.h"
 
 namespace mediapipe {
 

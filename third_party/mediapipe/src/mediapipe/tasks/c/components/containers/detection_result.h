@@ -18,6 +18,7 @@ limitations under the License.
 
 #include <stdint.h>
 
+#include "mediapipe/tasks/c/components/containers/rect.h"
 
 #ifdef __cplusplus
 extern "C" {

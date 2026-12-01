@@ -24,6 +24,9 @@
 #include <memory>
 #include <vector>
 
+#include "src/core/handshaker/handshaker_factory.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/iomgr/iomgr_fwd.h"
 
 namespace grpc_core {
 

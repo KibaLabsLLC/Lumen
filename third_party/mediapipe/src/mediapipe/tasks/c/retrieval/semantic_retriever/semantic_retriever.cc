@@ -13,6 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "mediapipe/tasks/c/retrieval/semantic_retriever/semantic_retriever.h"
 
 #include <cstdint>
 #include <cstdlib>
@@ -22,6 +23,26 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"  // from @com_google_absl
+#include "absl/log/absl_check.h"           // from @com_google_absl
+#include "absl/status/status.h"            // from @com_google_absl
+#include "absl/status/status_macros.h"     // from @com_google_absl
+#include "absl/status/statusor.h"          // from @com_google_absl
+#include "absl/strings/string_view.h"      // from @com_google_absl
+#include "mediapipe/tasks/c/core/base_options_converter.h"
+#include "mediapipe/tasks/c/core/mp_status.h"
+#include "mediapipe/tasks/c/core/mp_status_converter.h"
+#include "mediapipe/tasks/c/retrieval/universal_embedder/universal_embedder_internal.h"
+#include "mediapipe/tasks/c/text/text_embedder/text_embedder_internal.h"
+#include "mediapipe/tasks/c/vision/core/image.h"
+#include "mediapipe/tasks/c/vision/image_embedder/image_embedder_internal.h"
+#include "mediapipe/tasks/cc/core/embedding_provider.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/semantic_retriever.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/sqlite_memory_store.h"
+#include "mediapipe/tasks/cc/retrieval/semantic_retriever/text_chunker.h"
+#include "mediapipe/tasks/cc/retrieval/universal_embedder/universal_embedder.h"
+#include "mediapipe/tasks/cc/text/text_embedder/text_embedder.h"
+#include "mediapipe/tasks/cc/vision/image_embedder/image_embedder.h"
 
 struct MpSemanticRetrieverInternal {
   std::unique_ptr<::mediapipe::tasks::retrieval::SemanticRetriever> instance;

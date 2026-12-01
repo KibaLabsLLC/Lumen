@@ -20,6 +20,7 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "mediapipe/tasks/cc/core/task_runner.h"
 
 namespace mediapipe {
 namespace tasks {

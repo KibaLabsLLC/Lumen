@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tflite/operations/max_unpooling.h"
 
+#include "tensorflow/lite/kernels/internal/common.h"  // from @litert
+#include "tensorflow/lite/kernels/internal/tensor.h"  // from @litert
+#include "tensorflow/lite/kernels/padding.h"          // from @litert
 
 namespace mediapipe {
 namespace tflite_operations {

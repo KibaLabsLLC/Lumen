@@ -2,6 +2,11 @@
 #include <random>
 
 #include <benchmark/benchmark.h>
+#include "absl/random/random.h"
+#include "upb/mini_table/field.h"
+#include "upb/mini_table/message.h"
+#include "upb/mini_table/message_benchmark.upb_minitable.h"
+#include "upb/port/def.inc"
 
 namespace {
 static void BM_FindFieldByNumber(benchmark::State& state) {

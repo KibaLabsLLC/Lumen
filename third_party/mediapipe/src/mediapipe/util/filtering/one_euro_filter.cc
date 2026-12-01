@@ -12,11 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/filtering/one_euro_filter.h"
 
 #include <cmath>
 #include <cstdint>
 #include <memory>
 
+#include "absl/log/absl_log.h"     // from @com_google_absl
+#include "absl/status/status.h"    // from @com_google_absl
+#include "absl/status/statusor.h"  // from @com_google_absl
+#include "absl/strings/str_cat.h"  // from @com_google_absl
+#include "absl/time/time.h"        // from @com_google_absl
+#include "mediapipe/util/filtering/low_pass_filter.h"
 
 namespace mediapipe {
 

@@ -10,8 +10,12 @@
 
 #include <string>
 
+#include "absl/container/flat_hash_map.h"
+#include "google/protobuf/compiler/java/options.h"
+#include "google/protobuf/port.h"
 
 // Must be last.
+#include "google/protobuf/port_def.inc"
 
 
 namespace google {
@@ -129,5 +133,6 @@ class PROTOC_EXPORT ClassNameResolver {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_COMPILER_JAVA_NAME_RESOLVER_H__

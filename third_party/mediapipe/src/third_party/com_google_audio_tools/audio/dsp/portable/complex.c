@@ -1,3 +1,4 @@
+#include "audio/dsp/portable/complex.h"
 
 /* Copies the sign of y to x. Used below in several inverse functions. */
 static double CopySign(double x, double y) {

@@ -18,6 +18,7 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/framework/formats/tensor.h"
 
 namespace mediapipe {
 

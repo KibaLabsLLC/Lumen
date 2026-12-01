@@ -17,14 +17,20 @@
 #include <memory>
 #include <utility>
 
+#include "absl/strings/str_cat.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/util/crash.h"  // IWYU pragma: keep
 
 #ifdef GRPC_POSIX_WAKEUP_FD
 #include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
 
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_posix.h"
 #endif
 
+#include "src/core/lib/event_engine/posix_engine/wakeup_fd_pipe.h"
+#include "src/core/util/strerror.h"
 
 namespace grpc_event_engine::experimental {
 

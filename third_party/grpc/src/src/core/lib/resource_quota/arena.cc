@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/resource_quota/arena.h"
 
 #include <grpc/support/alloc.h>
 #include <grpc/support/port_platform.h>
@@ -23,6 +24,9 @@
 #include <atomic>
 #include <new>
 
+#include "absl/log/absl_log.h"
+#include "src/core/lib/resource_quota/resource_quota.h"
+#include "src/core/util/alloc.h"
 namespace grpc_core {
 
 namespace {

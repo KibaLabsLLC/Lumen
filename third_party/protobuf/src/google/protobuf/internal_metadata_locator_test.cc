@@ -1,11 +1,18 @@
+#include "google/protobuf/internal_metadata_locator.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 
 #include <gtest/gtest.h>
+#include "google/protobuf/arena.h"
+#include "google/protobuf/internal_metadata_locator_test.pb.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/metadata_lite.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -197,3 +204,4 @@ TEST(TaggedInternalMetadataLocatorTest, Swap) {
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

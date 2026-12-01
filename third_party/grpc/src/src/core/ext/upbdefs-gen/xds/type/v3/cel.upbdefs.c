@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "xds/type/v3/cel.upbdefs.h"
+#include "xds/type/v3/cel.upb_minitable.h"
 
 extern _upb_DefPool_Init google_api_expr_v1alpha1_checked_proto_upbdefinit;
 extern _upb_DefPool_Init google_api_expr_v1alpha1_syntax_proto_upbdefinit;

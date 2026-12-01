@@ -25,6 +25,10 @@
 #include <type_traits>
 #include <vector>
 
+#include "audio/linear_filters/biquad_filter.h"
+#include "audio/linear_filters/biquad_filter_coefficients.h"
+#include "glog/logging.h"
+#include "third_party/eigen3/Eigen/Core"
 
 
 

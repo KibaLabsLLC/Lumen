@@ -17,6 +17,7 @@
 
 #include <vector>
 
+#include "mediapipe/modules/objectron/calculators/model.h"
 
 namespace mediapipe {
 

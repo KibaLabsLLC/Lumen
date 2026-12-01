@@ -6,7 +6,9 @@
 #include <stdio.h>
 
 #include <hfs/hfsplus.h>
+#include "abstractfile.h"
 #include "attribution.h"
+#include "common.h"
 #include "compress.h"
 
 // Okay, this value sucks. You shouldn't touch it because it affects how many ignore sections get added to the blkx list

@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/lib/security/credentials/xds/xds_credentials.h"
 
 #include <grpc/grpc_security_constants.h>
 #include <grpc/impl/channel_arg_names.h>
@@ -23,6 +24,15 @@
 
 #include <optional>
 
+#include "absl/log/absl_check.h"
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/security/credentials/tls/grpc_tls_certificate_provider.h"
+#include "src/core/lib/security/credentials/tls/grpc_tls_credentials_options.h"
+#include "src/core/lib/security/credentials/tls/tls_credentials.h"
+#include "src/core/lib/security/credentials/tls/tls_utils.h"
+#include "src/core/load_balancing/xds/xds_channel_args.h"
+#include "src/core/util/useful.h"
+#include "src/core/xds/grpc/xds_certificate_provider.h"
 
 namespace grpc_core {
 

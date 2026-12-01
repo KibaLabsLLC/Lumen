@@ -1,4 +1,8 @@
+#include "mediapipe/framework/api2/stream/landmarks_to_detection.h"
 
+#include "mediapipe/framework/api2/builder.h"
+#include "mediapipe/framework/formats/detection.pb.h"
+#include "mediapipe/framework/formats/landmark.pb.h"
 
 namespace mediapipe::api2::builder {
 

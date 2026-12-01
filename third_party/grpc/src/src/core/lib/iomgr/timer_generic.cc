@@ -24,6 +24,21 @@
 
 #include <string>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/iomgr/port.h"
+#include "src/core/lib/iomgr/timer.h"
+#include "src/core/lib/iomgr/timer_heap.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/manual_constructor.h"
+#include "src/core/util/spinlock.h"
+#include "src/core/util/time.h"
+#include "src/core/util/time_averaged_stats.h"
+#include "src/core/util/useful.h"
 
 #define INVALID_HEAP_INDEX 0xffffffffu
 

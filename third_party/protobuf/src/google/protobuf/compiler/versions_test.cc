@@ -5,9 +5,11 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "google/protobuf/compiler/versions.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "google/protobuf/test_textproto.h"
 
 namespace google {
 namespace protobuf {

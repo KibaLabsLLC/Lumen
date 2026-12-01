@@ -16,6 +16,7 @@
 //
 //
 
+#include "src/core/util/fork.h"
 
 #include <grpc/support/atm.h>
 #include <grpc/support/port_platform.h>
@@ -24,6 +25,9 @@
 
 #include <utility>
 
+#include "src/core/config/config_vars.h"
+#include "src/core/lib/event_engine/thread_local.h"
+#include "src/core/util/no_destruct.h"
 
 //
 // NOTE: FORKING IS NOT GENERALLY SUPPORTED, THIS IS ONLY INTENDED TO WORK

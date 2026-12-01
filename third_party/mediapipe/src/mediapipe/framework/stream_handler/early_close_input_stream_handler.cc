@@ -11,10 +11,16 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#include "mediapipe/framework/stream_handler/early_close_input_stream_handler.h"
 
 #include <algorithm>
 #include <utility>
 
+#include "absl/log/absl_check.h"      // from @com_google_absl
+#include "absl/strings/substitute.h"  // from @com_google_absl
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/collection_item_id.h"
+#include "mediapipe/framework/input_stream_handler.h"
 
 namespace mediapipe {
 

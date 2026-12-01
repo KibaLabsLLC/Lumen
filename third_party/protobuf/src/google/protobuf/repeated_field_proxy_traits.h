@@ -4,6 +4,10 @@
 #include <string>
 #include <type_traits>
 
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/repeated_ptr_field.h"
 
 
 namespace google {

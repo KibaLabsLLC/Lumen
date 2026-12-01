@@ -19,6 +19,7 @@
 #include <grpc/grpc.h>
 #include <grpc/support/port_platform.h>
 
+#include "src/core/lib/iomgr/port.h"
 
 #ifdef GRPC_POSIX_SOCKET_EV
 
@@ -26,6 +27,17 @@
 #include <grpc/support/string_util.h>
 #include <string.h>
 
+#include "absl/log/absl_log.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_split.h"
+#include "src/core/config/config_vars.h"
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/iomgr/ev_epoll1_linux.h"
+#include "src/core/lib/iomgr/ev_poll_posix.h"
+#include "src/core/lib/iomgr/ev_posix.h"
+#include "src/core/lib/iomgr/internal_errqueue.h"
+#include "src/core/util/crash.h"
+#include "src/core/util/useful.h"
 
 /// Default poll() function - a pointer so that it can be overridden by some
 /// tests

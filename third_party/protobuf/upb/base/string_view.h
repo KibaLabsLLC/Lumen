@@ -11,6 +11,7 @@
 #include <string.h>
 
 // Must be last.
+#include "upb/port/def.inc"
 
 #define UPB_STRINGVIEW_INIT(ptr, len) \
   { ptr, len }
@@ -68,5 +69,6 @@ UPB_INLINE int upb_StringView_Compare(upb_StringView a, upb_StringView b) {
 } /* extern "C" */
 #endif
 
+#include "upb/port/undef.inc"
 
 #endif /* UPB_BASE_STRING_VIEW_H_ */

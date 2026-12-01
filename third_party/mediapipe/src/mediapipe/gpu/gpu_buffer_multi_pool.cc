@@ -12,5 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gpu_buffer_multi_pool.h"
 
 namespace mediapipe {}  // namespace mediapipe

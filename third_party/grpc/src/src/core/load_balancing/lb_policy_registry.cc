@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "src/core/load_balancing/lb_policy_registry.h"
 
 #include <grpc/support/json.h>
 #include <grpc/support/port_platform.h>
@@ -24,6 +25,14 @@
 #include <utility>
 #include <vector>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
+#include "src/core/load_balancing/lb_policy.h"
 
 namespace grpc_core {
 

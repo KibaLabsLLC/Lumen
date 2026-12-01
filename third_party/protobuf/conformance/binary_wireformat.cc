@@ -5,6 +5,9 @@
 #include <cstring>
 #include <string>
 
+#include "absl/strings/string_view.h"
+#include "google/protobuf/endian.h"
+#include "google/protobuf/wire_format_lite.h"
 
 namespace google {
 namespace protobuf {

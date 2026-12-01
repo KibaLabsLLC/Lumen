@@ -5,9 +5,14 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb/status.h"
 
 #include <cstdint>
 
+#include "absl/status/status.h"
+#include "absl/strings/str_format.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/encode.h"
 
 namespace hpb {
 absl::Status MessageAllocationError(SourceLocation loc) {

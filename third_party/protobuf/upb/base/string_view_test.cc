@@ -1,3 +1,4 @@
+#include "upb/base/string_view.h"
 
 #include <string>
 

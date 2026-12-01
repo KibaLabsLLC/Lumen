@@ -12,8 +12,19 @@
 
 #include <benchmark/benchmark.h>
 #include <gtest/gtest.h>
+#include "absl/container/flat_hash_set.h"
+#include "upb/mem/alloc.h"
+#include "upb/mem/arena.h"
+#include "upb/message/message.h"
+#include "upb/mini_table/message.h"
+#include "upb/wire/decode.h"
+#include "upb/wire/decode_fast/combinations.h"
+#include "upb/wire/test_util/field_types.h"
+#include "upb/wire/test_util/make_mini_table.h"
+#include "upb/wire/test_util/wire_message.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 namespace upb {
 namespace test {

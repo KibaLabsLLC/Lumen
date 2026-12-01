@@ -6,6 +6,9 @@
  * regenerated.
  * NO CHECKED-IN PROTOBUF GENCODE */
 
+#include "upb/reflection/def.h"
+#include "envoy/admin/v3/clusters.upbdefs.h"
+#include "envoy/admin/v3/clusters.upb_minitable.h"
 
 extern _upb_DefPool_Init envoy_admin_v3_metrics_proto_upbdefinit;
 extern _upb_DefPool_Init envoy_config_cluster_v3_circuit_breaker_proto_upbdefinit;

@@ -17,6 +17,8 @@
 
 #include <array>
 
+#include "mediapipe/framework/api3/contract.h"
+#include "mediapipe/framework/api3/node.h"
 
 namespace mediapipe::api3 {
 

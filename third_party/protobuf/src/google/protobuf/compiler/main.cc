@@ -5,13 +5,22 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "absl/log/initialize.h"
+#include "google/protobuf/compiler/command_line_interface.h"
+#include "google/protobuf/compiler/cpp/generator.h"
+#include "google/protobuf/compiler/java/generator.h"
+#include "google/protobuf/compiler/python/generator.h"
+#include "google/protobuf/compiler/python/pyi_generator.h"
 #ifdef GOOGLE_PROTOBUF_RUNTIME_INCLUDE_BASE
+#include "google/protobuf/compiler/code_generator_lite.h"
 #endif
 
 #ifdef DISABLE_PROTOC_CONFIG
+#include "google/protobuf/compiler/allowlists/allowlist.h"
 #endif  // DISABLE_PROTOC_CONFIG
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 #ifdef _MSC_VER
 #include <windows.h>
@@ -100,3 +109,4 @@ int main(int argc, char* argv[]) {
 }
 #endif
 
+#include "google/protobuf/port_undef.inc"
