@@ -154,6 +154,8 @@ group("telemetry_chrome_test_without_chrome") {
     "//third_party/webpagereplay/",
     "//tools/perf/chrome_telemetry_build/",
     "//tools/perf/core/",  # chrome_telemetry_build/ depends on core/
+    "//build/android/java_home.py",
+    "//components/crash/content/tools/generate_breakpad_symbols.py",
   ]
   data_deps = [
     "//testing:test_scripts_shared",

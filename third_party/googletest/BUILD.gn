@@ -10,6 +10,7 @@ config("gtest_config") {
   visibility = [
     ":*",  # gmock also shares this config.
     "//test:*",  # webrts standalone setup
+    "//third_party/webrtc/test:*",
   ]
 
   defines = [
