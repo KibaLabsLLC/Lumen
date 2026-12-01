@@ -11,6 +11,8 @@ import("//third_party/protobuf/proto_library.gni")
 protoc_convert("contextual_cues_endorsement_options_binpb") {
   sources = [ "contextual_cues_endorsement_options.txtpb" ]
   inputs = [
+    "//third_party/federated_compute/chromium/fcp/protos/confidentialcompute/access_policy_endorsement_options.proto",
+    "//third_party/federated_compute/src/fcp/protos/confidentialcompute/key.proto",
   ]
   output_pattern = "$target_gen_dir/{{source_name_part}}.binpb"
 

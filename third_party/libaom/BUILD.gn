@@ -374,6 +374,8 @@ static_library("libaomrc") {
   }
 
   sources = [
+    "//third_party/libaom/source/libaom/av1/ratectrl_rtc.cc",
+    "//third_party/libaom/source/libaom/av1/ratectrl_rtc.h",
   ]
   configs -= [ "//build/config/compiler:chromium_code" ]
   configs += [ "//build/config/compiler:no_chromium_code" ]

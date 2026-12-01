@@ -47,6 +47,8 @@ if (is_win && use_fuzzing_engine) {
 
   config("skia_test_fonts_includes_config") {
     include_dirs = [
+      "//third_party/skia/tools/fonts",
+      "//third_party/skia/tools/",
     ]
   }
 

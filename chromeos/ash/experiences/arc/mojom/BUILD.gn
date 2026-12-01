@@ -121,10 +121,16 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//device/bluetooth/bluetooth_advertisement.h",
+        "//device/bluetooth/bluetooth_common.h",
+        "//device/bluetooth/public/cpp/bluetooth_uuid.h",
+        "//device/bluetooth/bluez/bluetooth_service_attribute_value_bluez.h",
       ]
       traits_private_headers = [
+        "//chromeos/ash/experiences/arc/bluetooth/bluetooth_mojom_traits.h",
       ]
       traits_sources = [
+        "//chromeos/ash/experiences/arc/bluetooth/bluetooth_mojom_traits.cc",
       ]
       traits_public_deps = [
         "//device/bluetooth",
@@ -139,6 +145,7 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//chromeos/ash/experiences/arc/file_system/file_system_mojom_traits.h",
       ]
       traits_sources = [ "//chromeos/ash/experiences/arc/file_system/file_system_mojom_traits.cc" ]
       traits_public_deps = [ "//storage/browser" ]
@@ -204,6 +211,9 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//printing/backend/print_backend.h",
+        "//printing/page_range.h",
+        "//ui/gfx/geometry/size.h",
       ]
 
       traits_private_headers = [ "print_mojom_traits.h" ]
@@ -403,6 +413,7 @@ mojom("protected_buffer_manager") {
 source_set("unit_tests") {
   testonly = true
   sources = [
+    "//chromeos/ash/experiences/arc/intent_helper/intent_filter_mojom_traits_unittest.cc",
     "ime_mojom_traits_unittest.cc",
     "video_accelerator_mojom_traits_unittest.cc",
     "video_encode_accelerator_mojom_traits_unittest.cc",

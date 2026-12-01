@@ -16,6 +16,7 @@ proto_library("proto") {
   proto_out_dir = "third_party/ukey2/proto"
   import_dirs = [
     "//third_party/securemessage/proto",
+    "//third_party/securemessage/src/proto",
   ]
   deps = [ "//third_party/securemessage/proto" ]
 }

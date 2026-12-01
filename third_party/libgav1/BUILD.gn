@@ -54,6 +54,8 @@ if (use_libgav1_parser) {
     public_configs = [ ":libgav1_public_config" ]
 
     sources = [
+      "//third_party/libgav1/src/src/utils/constants.cc",
+      "//third_party/libgav1/src/src/utils/constants.h",
     ]
   }
 
@@ -65,6 +67,9 @@ if (use_libgav1_parser) {
     public_configs = [ ":libgav1_public_config" ]
 
     sources = [
+      "//third_party/libgav1/src/src/dsp/common.h",
+      "//third_party/libgav1/src/src/dsp/constants.cc",
+      "//third_party/libgav1/src/src/dsp/constants.h",
     ]
     deps = [ ":libgav1_utils_constants" ]
   }
@@ -77,6 +82,35 @@ if (use_libgav1_parser) {
     public_configs = [ ":libgav1_public_config" ]
 
     sources = [
+      "//third_party/libgav1/src/src/buffer_pool.cc",
+      "//third_party/libgav1/src/src/buffer_pool.h",
+      "//third_party/libgav1/src/src/decoder_state.h",
+      "//third_party/libgav1/src/src/frame_buffer.cc",
+      "//third_party/libgav1/src/src/internal_frame_buffer_list.cc",
+      "//third_party/libgav1/src/src/internal_frame_buffer_list.h",
+      "//third_party/libgav1/src/src/obu_parser.cc",
+      "//third_party/libgav1/src/src/obu_parser.h",
+      "//third_party/libgav1/src/src/quantizer.cc",
+      "//third_party/libgav1/src/src/quantizer.h",
+      "//third_party/libgav1/src/src/status_code.cc",
+      "//third_party/libgav1/src/src/symbol_decoder_context.cc",
+      "//third_party/libgav1/src/src/symbol_decoder_context.h",
+      "//third_party/libgav1/src/src/utils/bit_reader.cc",
+      "//third_party/libgav1/src/src/utils/bit_reader.h",
+      "//third_party/libgav1/src/src/utils/cpu.cc",
+      "//third_party/libgav1/src/src/utils/cpu.h",
+      "//third_party/libgav1/src/src/utils/logging.cc",
+      "//third_party/libgav1/src/src/utils/logging.h",
+      "//third_party/libgav1/src/src/utils/raw_bit_reader.cc",
+      "//third_party/libgav1/src/src/utils/raw_bit_reader.h",
+      "//third_party/libgav1/src/src/utils/segmentation.cc",
+      "//third_party/libgav1/src/src/utils/segmentation.h",
+      "//third_party/libgav1/src/src/utils/segmentation_map.cc",
+      "//third_party/libgav1/src/src/utils/segmentation_map.h",
+      "//third_party/libgav1/src/src/warp_prediction.cc",
+      "//third_party/libgav1/src/src/warp_prediction.h",
+      "//third_party/libgav1/src/src/yuv_buffer.cc",
+      "//third_party/libgav1/src/src/yuv_buffer.h",
     ]
     deps = [
       ":libgav1_dsp_common",
@@ -86,6 +120,17 @@ if (use_libgav1_parser) {
 
   fuzzer_test("libgav1_obu_parser_fuzzer") {
     sources = [
+      "//third_party/libgav1/src/examples/file_reader.cc",
+      "//third_party/libgav1/src/examples/file_reader.h",
+      "//third_party/libgav1/src/examples/file_reader_constants.cc",
+      "//third_party/libgav1/src/examples/file_reader_constants.h",
+      "//third_party/libgav1/src/examples/file_reader_factory.cc",
+      "//third_party/libgav1/src/examples/file_reader_factory.h",
+      "//third_party/libgav1/src/examples/file_reader_interface.h",
+      "//third_party/libgav1/src/examples/ivf_parser.cc",
+      "//third_party/libgav1/src/examples/ivf_parser.h",
+      "//third_party/libgav1/src/examples/logging.h",
+      "//third_party/libgav1/src/tests/fuzzer/obu_parser_fuzzer.cc",
     ]
     deps = [
       ":libgav1_decoder",

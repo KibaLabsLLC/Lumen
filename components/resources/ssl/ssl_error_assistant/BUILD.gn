@@ -20,6 +20,7 @@ action("make_ssl_error_assistant_protobuf") {
 
   inputs = [
     input_filename,
+    "//components/resources/protobufs/binary_proto_generator.py",
   ]
 
   deps = [

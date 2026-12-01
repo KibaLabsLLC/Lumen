@@ -9,6 +9,7 @@ config("library_impl_config") {
 config("private_join_and_compute_config") {
   include_dirs = [
     "src",
+    "//third_party/boringssl/src/include",
   ]
   defines = []
   if (is_win) {
@@ -27,6 +28,7 @@ config("private_join_and_compute_config") {
 
 component("ec_commutative_cipher") {
   public = [
+    "//third_party/private-join-and-compute/base/private_join_and_compute_export.h",
     "src/private_join_and_compute/crypto/big_num.h",
     "src/private_join_and_compute/crypto/context.h",
     "src/private_join_and_compute/crypto/ec_commutative_cipher.h",

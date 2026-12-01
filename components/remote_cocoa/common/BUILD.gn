@@ -53,6 +53,8 @@ mojom("mojo") {
       ]
       traits_headers = [
         "font_mojom_traits.h",
+        "//ui/gfx/font.h",
+        "//ui/gfx/platform_font_mac.h",
       ]
       traits_sources = [ "font_mojom_traits.cc" ]
       traits_public_deps = [

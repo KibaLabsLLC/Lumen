@@ -55,6 +55,9 @@ source_set("account_repository") {
   ]
   if (is_chrome_branded) {
     data = [
+      "//chrome/browser/internal/resources/supervised_user/ios_test_accounts.json",
+      "//chrome/browser/internal/resources/supervised_user/linux_test_accounts.json",
+      "//chrome/browser/internal/resources/supervised_user/win_test_accounts.json",
     ]
   }
   deps = [

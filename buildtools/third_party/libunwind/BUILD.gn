@@ -38,10 +38,17 @@ source_set("libunwind") {
 
   sources = [
     # C++ sources
+    "//third_party/libunwind/src/src/Unwind-EHABI.cpp",
+    "//third_party/libunwind/src/src/libunwind.cpp",
 
     # C sources
+    "//third_party/libunwind/src/src/Unwind-sjlj.c",
+    "//third_party/libunwind/src/src/UnwindLevel1-gcc-ext.c",
+    "//third_party/libunwind/src/src/UnwindLevel1.c",
 
     # ASM sources
+    "//third_party/libunwind/src/src/UnwindRegistersRestore.S",
+    "//third_party/libunwind/src/src/UnwindRegistersSave.S",
   ]
   configs -= [
     "//build/config/compiler:chromium_code",

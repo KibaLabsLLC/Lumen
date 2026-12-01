@@ -15,6 +15,23 @@ python_binary("grit") {
     # Imported dynamically when gathering policy_template_metafile nodes
     # (//components/policy/resources/policy_templates.py).
     inputs = [
+      "//third_party/pyyaml/__init__.py",
+      "//third_party/pyyaml/composer.py",
+      "//third_party/pyyaml/constructor.py",
+      "//third_party/pyyaml/cyaml.py",
+      "//third_party/pyyaml/dumper.py",
+      "//third_party/pyyaml/emitter.py",
+      "//third_party/pyyaml/error.py",
+      "//third_party/pyyaml/events.py",
+      "//third_party/pyyaml/loader.py",
+      "//third_party/pyyaml/nodes.py",
+      "//third_party/pyyaml/parser.py",
+      "//third_party/pyyaml/reader.py",
+      "//third_party/pyyaml/representer.py",
+      "//third_party/pyyaml/resolver.py",
+      "//third_party/pyyaml/scanner.py",
+      "//third_party/pyyaml/serializer.py",
+      "//third_party/pyyaml/tokens.py",
     ]
   }
 }
@@ -57,7 +74,9 @@ group("grit_python_unittests") {
   data_deps = [ "//testing:test_scripts_shared" ]
 
   data = [
+    "//testing/scripts/run_isolated_script_test.py",
     "//tools/grit/",
+    "//third_party/catapult/third_party/typ/",
     "//third_party/node/",
   ]
 }

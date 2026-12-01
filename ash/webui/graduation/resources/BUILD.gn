@@ -38,6 +38,12 @@ build_webui("build") {
   ]
 
   ts_definitions = [
+    "//tools/typescript/definitions/chrome_event.d.ts",
+    "//tools/typescript/definitions/context_menus.d.ts",
+    "//tools/typescript/definitions/extension_types.d.ts",
+    "//tools/typescript/definitions/tabs.d.ts",
+    "//tools/typescript/definitions/web_request.d.ts",
+    "//tools/typescript/definitions/webview_tag.d.ts",
   ]
 
   mojo_files_deps = [ "//ash/webui/graduation/mojom:mojom_ts__generator" ]

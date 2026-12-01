@@ -31,6 +31,7 @@ ts_library("build_ts") {
   path_mappings = [
     "/third_party/node/node_modules/typescript/lib/typescript.js|" +
         rebase_path(
+            "//third_party/node/node_modules/typescript/lib/typescript.d.ts",
             target_gen_dir),
     "/third_party/node/node_modules/@typescript-eslint/*|" +
         rebase_path("//third_party/node/node_modules/@typescript-eslint/*",
@@ -40,6 +41,7 @@ ts_library("build_ts") {
                     target_gen_dir),
     "/third_party/node/node_modules/eslint-plugin-lit/lib/index.js|" +
         rebase_path(
+            "//third_party/node/node_modules/eslint-plugin-lit/lib/index.d.ts",
             target_gen_dir),
   ]
 }

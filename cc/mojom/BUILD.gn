@@ -144,6 +144,7 @@ mojom("mojom_browser_controls") {
         },
       ]
       traits_headers = [
+        "//cc/mojom/browser_controls_offset_tag_modifications_mojom_traits.h",
       ]
       traits_public_deps = [ "//components/viz/common" ]
     },

@@ -30,6 +30,9 @@ mojom("mojo_bindings") {
         },
       ]
       traits_headers = [
+        "//content/browser/tracing/traces_internals/traces_internals_mojom_traits.h",
+        "//services/tracing/public/cpp/background_tracing/trace_report_database.h",
+        "//services/tracing/public/cpp/background_tracing/tracing_scenario.h",
       ]
       traits_sources = [ "//content/browser/tracing/traces_internals/traces_internals_mojom_traits.cc" ]
       traits_deps = [ "//sql:sql_name_variants" ]

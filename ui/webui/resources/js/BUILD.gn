@@ -69,6 +69,8 @@ build_webui("build") {
   ts_tsconfig_base = "tsconfig_base.json"
   ts_deps = [ "../mojo:build_ts" ]
   ts_definitions = [
+    "//tools/typescript/definitions/chrome_send.d.ts",
+    "//tools/typescript/definitions/chrome_timeticks.d.ts",
   ]
   webui_context_type = "relative"
   generate_grdp = true

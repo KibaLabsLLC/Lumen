@@ -32,8 +32,10 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//services/audio/public/cpp/audio_device_description_mojom_traits.h",
       ]
       traits_sources = [
+        "//services/audio/public/cpp/audio_device_description_mojom_traits.cc",
       ]
       traits_public_deps = [ "//media" ]
     },

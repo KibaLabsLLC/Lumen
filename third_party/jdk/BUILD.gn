@@ -20,5 +20,6 @@ group("java_data") {
     "$android_jdk_home/bin/jcmd",
     "$android_jdk_home/conf/",
     "$android_jdk_home/lib/",
+    "//build/android/java_home.py",
   ]
 }

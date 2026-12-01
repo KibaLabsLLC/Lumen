@@ -15,9 +15,11 @@ script_test("cronet_python_unittests") {
   testonly = true
   script = "//testing/scripts/run_isolated_script_test.py"
   args = [ "@WrappedPath(" + rebase_path(
+               "//components/cronet/testing/run_all_python_unittests.py",
                root_build_dir) + ")" ]
   data = [
     "run_all_python_unittests.py",
+    "//third_party/catapult/third_party/typ/",
 
     # A change to any file under cronet will invoke the unittests.
     "//components/cronet/",

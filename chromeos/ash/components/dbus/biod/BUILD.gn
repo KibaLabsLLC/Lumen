@@ -43,6 +43,8 @@ source_set("test_support") {
 
 proto_library("biod_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/biod/constants.proto",
+    "//third_party/cros_system_api/dbus/biod/messages.proto",
   ]
 
   proto_out_dir = "chromeos/ash/components/dbus/biod"

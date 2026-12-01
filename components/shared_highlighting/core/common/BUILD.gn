@@ -59,6 +59,7 @@ source_set("data_driven_testing") {
   ]
   data = [
     "//components/test/data/shared_highlighting/",
+    "//third_party/text-fragments-polyfill/src/test/data-driven/input/",
   ]
   deps = [
     "//base",

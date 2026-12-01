@@ -52,6 +52,8 @@ source_set("unit_tests") {
   }
 
   data = [
+    "//components/test/data/enterprise/watermark_dark.png",
+    "//components/test/data/enterprise/watermark_light.png",
   ]
 
   deps = [

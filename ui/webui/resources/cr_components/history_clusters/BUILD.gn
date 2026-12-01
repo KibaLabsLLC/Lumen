@@ -68,6 +68,8 @@ build_webui("build") {
   ts_out_dir =
       "$root_gen_dir/ui/webui/resources/tsc/cr_components/history_clusters"
   ts_definitions = [
+    "//tools/typescript/definitions/metrics_private.d.ts",
+    "//tools/typescript/definitions/pending.d.ts",
   ]
   ts_composite = true
   ts_deps = [

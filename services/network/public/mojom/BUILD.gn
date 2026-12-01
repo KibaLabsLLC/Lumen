@@ -57,6 +57,8 @@ mojom("mojom_ip_address") {
         },
       ]
       traits_headers = [
+        "//net/http/alternate_protocol_usage.h",
+        "//services/network/public/cpp/alternate_protocol_usage_mojom_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -71,6 +73,8 @@ mojom("mojom_ip_address") {
         },
       ]
       traits_headers = [
+        "//net/base/address_family.h",
+        "//services/network/public/cpp/address_family_mojom_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -137,8 +141,10 @@ mojom("mojom_ip_address") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/ip_address_mojom_traits.h",
 
         # The blink variants need HashTraits for net::IPAddress.
+        "//third_party/blink/renderer/platform/network/ip_address.h",
       ]
       traits_public_deps = [
         "//net",
@@ -205,6 +211,7 @@ mojom("mojom_network_isolation_key") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/network_isolation_key_mojom_traits.h",
       ]
       traits_public_deps = [ "//net" ]
     },
@@ -435,6 +442,7 @@ mojom("mojom_connection_allowlist") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/connection_allowlist_mojom_traits.h",
       ]
       traits_public_deps =
           [ "//services/network/public/cpp:connection_allowlist" ]
@@ -577,6 +585,7 @@ mojom("mojom_http_request_headers") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/http_request_headers_mojom_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -592,6 +601,7 @@ mojom("mojom_http_request_headers") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/http_request_headers_mojom_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -742,6 +752,8 @@ mojom("url_loader_base") {
         },
       ]
       traits_headers = [
+        "//net/http/http_response_info.h",
+        "//services/network/public/cpp/network_ipc_param_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -841,8 +853,14 @@ mojom("url_loader_base") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/network_ipc_param_traits.h",
+        "//services/network/public/cpp/url_request_mojom_traits.h",
       ]
       traits_private_headers = [
+        "//services/network/public/mojom/devtools_observer.mojom.h",
+        "//services/network/public/mojom/cookie_access_observer.mojom.h",
+        "//services/network/public/mojom/trust_token_access_observer.mojom.h",
+        "//services/network/public/mojom/device_bound_sessions.mojom.h",
       ]
       traits_public_deps = [
         "//base",
@@ -907,6 +925,7 @@ mojom("url_loader_base") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/parsed_request_cookie_mojom_traits.h",
       ]
       traits_public_deps = [ "//net" ]
     },
@@ -1057,8 +1076,10 @@ mojom("url_loader_base") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/device_bound_sessions_mojom_traits.h",
       ]
       traits_sources = [
+        "//services/network/public/cpp/device_bound_sessions_mojom_traits.cc",
       ]
       traits_public_deps = [
         "//components/unexportable_keys",
@@ -1283,6 +1304,7 @@ mojom("mojom_network_param") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/http_response_headers_mojom_traits.h",
       ]
       traits_public_deps =
           [ "//services/network/public/cpp:network_param_mojom_support" ]
@@ -1429,6 +1451,8 @@ mojom("mojom_network_param") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/net_ipc_param_traits.h",
+        "//services/network/public/cpp/network_param_mojom_traits.h",
       ]
       traits_public_deps =
           [ "//services/network/public/cpp:network_param_mojom_support" ]
@@ -1554,6 +1578,7 @@ mojom("cookies_mojom") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/cookie_manager_shared_mojom_traits.h",
       ]
       traits_public_deps = [
         "//net",
@@ -1663,6 +1688,7 @@ mojom("cookies_mojom") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/cookie_setting_overrides_mojom_traits.h",
       ]
       traits_public_deps = [ "//net" ]
     },
@@ -2046,6 +2072,7 @@ mojom("mojom") {
       traits_headers =
           [ "//services/network/public/cpp/default_credentials_mojom_traits.h" ]
       traits_sources = [
+        "//services/network/public/cpp/default_credentials_mojom_traits.cc",
       ]
       traits_public_deps = [ "//net" ]
     },
@@ -2079,8 +2106,10 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/transferable_directory_mojom_traits.h",
       ]
       traits_sources = [
+        "//services/network/public/cpp/transferable_directory_mojom_traits.cc",
       ]
     },
     {
@@ -2091,8 +2120,10 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/file_enumeration_entry_mojom_traits.h",
       ]
       traits_sources = [
+        "//services/network/public/cpp/file_enumeration_entry_mojom_traits.cc",
       ]
       traits_public_deps = [
         "//net",
@@ -2110,6 +2141,7 @@ mojom("mojom") {
       traits_headers =
           [ "//services/network/public/cpp/transferable_socket_mojom_traits.h" ]
       traits_sources = [
+        "//services/network/public/cpp/transferable_socket_mojom_traits.cc",
       ]
     },
     {
@@ -2153,6 +2185,7 @@ mojom("mojom") {
       traits_headers =
           [ "//services/network/public/cpp/renderer_process_id_mojom_traits.h" ]
       traits_sources = [
+        "//services/network/public/cpp/renderer_process_id_mojom_traits.cc",
       ]
       traits_public_deps = [ "//base" ]
     },
@@ -2164,8 +2197,10 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//services/network/public/cpp/originating_process_id_mojom_traits.h",
       ]
       traits_sources = [
+        "//services/network/public/cpp/originating_process_id_mojom_traits.cc",
       ]
       traits_public_deps = [
         "//base",
@@ -2188,8 +2223,10 @@ mojom("mojom") {
           },
         ]
         traits_headers = [
+          "//services/network/public/cpp/reporting_api_report_mojom_traits.h",
         ]
         traits_sources = [
+          "//services/network/public/cpp/reporting_api_report_mojom_traits.cc",
         ]
         traits_public_deps = [ "//net" ]
       },
@@ -2201,6 +2238,7 @@ mojom("mojom") {
           },
         ]
         traits_headers = [
+          "//services/network/public/cpp/reporting_api_endpoint_mojom_traits.h",
         ]
         traits_sources = [ "//services/network/public/cpp/reporting_api_endpoint_mojom_traits.cc" ]
         traits_public_deps = [ "//net" ]

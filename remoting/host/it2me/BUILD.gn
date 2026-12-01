@@ -261,6 +261,8 @@ if (!is_chromeos && enable_remoting_host) {
 
       bundle_data("remote_assistance_host_icons") {
         sources = [
+          "//remoting/host/mac/remoting_host.icns",
+          "//remoting/resources/chromoting128.png",
         ]
 
         outputs = [ "{{bundle_resources_dir}}/{{source_file_part}}" ]

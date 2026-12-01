@@ -46,6 +46,12 @@ mojom("mojom") {
         },
       ]
       traits_headers = [
+        "//components/unexportable_keys/mojom/unexportable_keys_mojom_traits.h",
+        "//components/unexportable_keys/background_task_priority.h",
+        "//components/unexportable_keys/unexportable_key_id.h",
+        "//crypto/sign.h",
+        "//crypto/unexportable_key.h",
+        "//components/unexportable_keys/service_error.h",
       ]
       traits_sources = [ "//components/unexportable_keys/mojom/unexportable_keys_mojom_traits.cc" ]
       traits_deps = [

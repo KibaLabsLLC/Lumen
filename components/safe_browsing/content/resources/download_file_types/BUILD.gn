@@ -37,6 +37,7 @@ action("make_file_types_protobuf") {
 
   inputs = [
     input_filename,
+    "//components/resources/protobufs/binary_proto_generator.py",
   ]
 
   deps = [
@@ -84,6 +85,7 @@ action("make_all_file_types_protobuf") {
 
   inputs = [
     input_filename,
+    "//components/resources/protobufs/binary_proto_generator.py",
   ]
 
   deps = [

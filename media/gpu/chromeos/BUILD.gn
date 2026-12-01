@@ -236,6 +236,7 @@ source_set("video_frame_mapper") {
 if (is_chromeos) {
   proto_library("cdm-oemcrypto-proto") {
     sources = [
+      "//third_party/cros_system_api/dbus/cdm_oemcrypto/secure_buffer.proto",
     ]
     proto_out_dir = "media/gpu/chromeos"
   }

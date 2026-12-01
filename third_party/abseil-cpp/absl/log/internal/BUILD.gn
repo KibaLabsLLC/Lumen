@@ -257,6 +257,7 @@ absl_source_set("structured") {
   visibility = [
     ":*",
     "//third_party/abseil-cpp/absl/log:*",
+    "//third_party/abseil-cpp/absl/log/*",
   ]
   deps = [
     ":log_message",
@@ -274,6 +275,7 @@ absl_source_set("structured_proto") {
   public = [ "structured_proto.h" ]
   visibility = [
     ":*",
+    "//third_party/abseil-cpp/absl/log/*",
   ]
   deps = [
     ":proto",
@@ -319,6 +321,7 @@ absl_source_set("test_helpers") {
   visibility = [
     ":*",
     "//third_party/abseil-cpp/absl/log:*",
+    "//third_party/abseil-cpp/absl/log/*",
   ]
   deps = [
     ":globals",
@@ -338,6 +341,7 @@ absl_source_set("test_matchers") {
   visibility = [
     ":*",
     "//third_party/abseil-cpp/absl/log:*",
+    "//third_party/abseil-cpp/absl/log/*",
   ]
   deps = [
     ":test_helpers",
@@ -398,6 +402,7 @@ absl_source_set("vlog_config") {
   public = [ "vlog_config.h" ]
   visibility = [
     ":*",
+    "//third_party/abseil-cpp/absl/log/*",
     "//third_party/abseil-cpp/absl/status:*",
   ]
   deps = [

@@ -31,6 +31,7 @@ mojom("native_pixmap_handle") {
         ]
         traits_headers = [
           "native_pixmap_handle_mojom_traits.h",
+          "//ui/gfx/native_pixmap_handle.h",
         ]
         traits_sources = [ "native_pixmap_handle_mojom_traits.cc" ]
         traits_public_deps = [ "//ui/gfx:memory_buffer" ]

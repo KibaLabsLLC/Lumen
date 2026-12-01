@@ -35,6 +35,8 @@ proto_library("attestation_proto") {
 
 proto_library("cryptohome_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/cryptohome/key.proto",
+    "//third_party/cros_system_api/dbus/cryptohome/rpc.proto",
   ]
 
   proto_out_dir = "chromeos/ash/components/dbus/cryptohome"

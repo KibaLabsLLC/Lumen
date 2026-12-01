@@ -45,6 +45,9 @@ bundle_data("unit_tests_bundle_data") {
   visibility = [ ":unit_tests" ]
   testonly = true
   sources = [
+    "//components/test/data/patch_service/new_file",
+    "//components/test/data/patch_service/old_file",
+    "//components/test/data/patch_service/patch_file",
   ]
   outputs = [ "{{bundle_resources_dir}}/" +
               "{{source_root_relative_dir}}/{{source_file_part}}" ]

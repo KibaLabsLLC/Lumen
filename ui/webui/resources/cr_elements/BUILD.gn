@@ -252,6 +252,9 @@ build_webui("build") {
   }
 
   ts_definitions = [
+    "//tools/typescript/definitions/chrome_event.d.ts",
+    "//tools/typescript/definitions/pending.d.ts",
+    "//tools/typescript/definitions/settings_private.d.ts",
   ]
   webui_context_type = "relative"
   generate_grdp = true

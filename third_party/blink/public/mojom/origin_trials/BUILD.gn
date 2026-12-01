@@ -51,6 +51,7 @@ blink_python_runner("generate_origin_trial_feature") {
 
   args = [
     rebase_path(
+        "//third_party/blink/renderer/platform/runtime_enabled_features.json5",
         root_build_dir),
     "--output_dir",
     rebase_path("$root_gen_dir/third_party/blink/public/mojom/origin_trials/",

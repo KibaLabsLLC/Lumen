@@ -142,6 +142,9 @@ mojom_component("mojom") {
       ]
       traits_headers = [ "//ipc/message_mojom_traits.h" ]
       traits_sources = [
+        "//ipc/message_mojom_traits.cc",
+        "//ipc/message_view.cc",
+        "//ipc/message_view.h",
       ]
       traits_public_deps = [ "//ipc:message_support" ]
     },

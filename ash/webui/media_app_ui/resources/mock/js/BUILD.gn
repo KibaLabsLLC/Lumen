@@ -14,6 +14,7 @@ mock_ts_root_dir = "$target_gen_dir/stage_ts"
 copy("stage_for_mock_tsc") {
   visibility = [ ":build_ts" ]
   sources = [
+    "//ash/webui/media_app_ui/resources/js/media_app.d.ts",
     "app_main.ts",
   ]
   foreach(file, media_app_mojom_files) {

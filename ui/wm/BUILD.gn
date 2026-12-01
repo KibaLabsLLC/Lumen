@@ -200,6 +200,8 @@ test("wm_unittests") {
 
   if (is_fuchsia) {
     additional_manifest_fragments = [
+      "//build/config/fuchsia/test/present_view.shard.test-cml",
+      "//third_party/fuchsia-sdk/sdk/pkg/vulkan/client.shard.cml",
     ]
   }
 }

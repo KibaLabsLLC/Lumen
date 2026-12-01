@@ -46,10 +46,15 @@ action_foreach("emoji_data") {
   script = "tools/emoji_data.py"
 
   metadata_json = [
+    "//third_party/emoji-metadata/src/emoji_15_0_ordering.json",
     "./emoji_test_ordering.json",
   ]
   keyword_xmls = [
     # later keywords will override earlier keywords for a particular emoji.
+    "//third_party/cldr/src/common/annotations/en.xml",
+    "//third_party/cldr/src/common/annotations/en_001.xml",
+    "//third_party/cldr/src/common/annotationsDerived/en.xml",
+    "//third_party/cldr/src/common/annotationsDerived/en_001.xml",
   ]
   merged_json = "$target_gen_dir/{{source_name_part}}_start.json"
 
@@ -71,10 +76,15 @@ action_foreach("emoji_data_remaining") {
   script = "tools/emoji_data.py"
 
   metadata_json = [
+    "//third_party/emoji-metadata/src/emoji_15_0_ordering.json",
     "./emoji_test_ordering.json",
   ]
   keyword_xmls = [
     # later keywords will override earlier keywords for a particular emoji.
+    "//third_party/cldr/src/common/annotations/en.xml",
+    "//third_party/cldr/src/common/annotations/en_001.xml",
+    "//third_party/cldr/src/common/annotationsDerived/en.xml",
+    "//third_party/cldr/src/common/annotationsDerived/en_001.xml",
   ]
   merged_json = "$target_gen_dir/{{source_name_part}}_remaining.json"
 
@@ -98,6 +108,7 @@ action_foreach("emoticon_data") {
 
   sources = [
     "./emoticon_test_ordering.json",
+    "//third_party/emoji-metadata/src/emoticon_ordering.json",
   ]
 
   outputs = [ merged_json ]
@@ -142,6 +153,8 @@ emoji_script = "tools/emoji_data.py"
 
 # German emoji keywords
 de_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/de.xml",
+  "//third_party/cldr/src/common/annotationsDerived/de.xml",
 ]
 
 action("emoji_data_de") {
@@ -201,6 +214,8 @@ action("symbol_data_de") {
 
 # Japanese keywords.
 ja_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/ja.xml",
+  "//third_party/cldr/src/common/annotationsDerived/ja.xml",
 ]
 
 action("emoji_data_ja") {
@@ -260,6 +275,8 @@ action("symbol_data_ja") {
 
 # Spanish keywords.
 es_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/es.xml",
+  "//third_party/cldr/src/common/annotationsDerived/es.xml",
 ]
 
 action("emoji_data_es") {
@@ -319,6 +336,8 @@ action("symbol_data_es") {
 
 # Swedish keywords.
 sv_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/sv.xml",
+  "//third_party/cldr/src/common/annotationsDerived/sv.xml",
 ]
 
 action("emoji_data_sv") {
@@ -378,6 +397,8 @@ action("symbol_data_sv") {
 
 # Norwegian keywords.
 no_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/no.xml",
+  "//third_party/cldr/src/common/annotationsDerived/no.xml",
 ]
 
 action("emoji_data_no") {
@@ -437,6 +458,8 @@ action("symbol_data_no") {
 
 # Finnish keywords.
 fi_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/fi.xml",
+  "//third_party/cldr/src/common/annotationsDerived/fi.xml",
 ]
 
 action("emoji_data_fi") {
@@ -496,6 +519,8 @@ action("symbol_data_fi") {
 
 # Danish keywords.
 da_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/da.xml",
+  "//third_party/cldr/src/common/annotationsDerived/da.xml",
 ]
 
 action("emoji_data_da") {
@@ -555,6 +580,8 @@ action("symbol_data_da") {
 
 # French keywords.
 fr_keyword_xmls = [
+  "//third_party/cldr/src/common/annotations/fr.xml",
+  "//third_party/cldr/src/common/annotationsDerived/fr.xml",
 ]
 
 action("emoji_data_fr") {
@@ -685,6 +712,15 @@ grit("resources") {
 
   if (is_chrome_branded) {
     inputs += [
+      "//chromeos/ash/resources/internal/emoji-search-da-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-de-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-en-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-es-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-fi-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-fr-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-ja-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-no-keywords.json",
+      "//chromeos/ash/resources/internal/emoji-search-sv-keywords.json",
     ]
   }
 

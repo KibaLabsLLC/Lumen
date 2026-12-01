@@ -28,6 +28,9 @@ component("attestation") {
 
 proto_library("attestation_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/attestation/attestation_ca.proto",
+    "//third_party/cros_system_api/dbus/attestation/interface.proto",
+    "//third_party/cros_system_api/dbus/attestation/keystore.proto",
   ]
 
   proto_out_dir = "chromeos/ash/components/dbus/attestation"

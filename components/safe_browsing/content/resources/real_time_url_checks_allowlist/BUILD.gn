@@ -22,6 +22,7 @@ if (is_android && safe_browsing_mode == 2) {
     inputs = [
       input_filename,
       "validation_utils.py",
+      "//components/resources/protobufs/binary_proto_generator.py",
     ]
 
     deps = [
@@ -61,6 +62,7 @@ action("make_real_time_url_allowlist_protobuf_for_gcs") {
   inputs = [
     input_filename,
     "validation_utils.py",
+    "//components/resources/protobufs/binary_proto_generator.py",
   ]
 
   deps = [

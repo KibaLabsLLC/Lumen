@@ -92,6 +92,19 @@ generate_jni("jni_headers") {
 
 android_resources("minimal_java_resources") {
   sources = [
+    "//components/payments/content/android/minimal_java_res/drawable/credit_card.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/google_pay.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/googlewallet_icon_with_gradient.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/payments_icon.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/payments_item_background.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/payments_item_background_rounded.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/payments_item_background_rounded_down.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/payments_item_background_rounded_up.xml",
+    "//components/payments/content/android/minimal_java_res/drawable/storefront_icon.xml",
+    "//components/payments/content/android/minimal_java_res/layout/payments_instrument.xml",
+    "//components/payments/content/android/minimal_java_res/values-night/colors.xml",
+    "//components/payments/content/android/minimal_java_res/values/colors.xml",
+    "//components/payments/content/android/minimal_java_res/values/drawables.xml",
   ]
 }
 
@@ -341,6 +354,7 @@ java_cpp_enum("spc_transaction_mode_generated_enum") {
 
 java_cpp_enum("spc_validation_error_generated_enum") {
   sources = [
+    "//components/payments/content/secure_payment_confirmation_validation.h",
   ]
 }
 

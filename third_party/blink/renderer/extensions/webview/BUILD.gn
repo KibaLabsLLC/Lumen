@@ -11,6 +11,8 @@ import("//third_party/blink/renderer/extensions/extensions.gni")
 assert(use_blink_extensions_webview)
 
 visibility = [
+  "//third_party/blink/renderer/bindings/extensions/*",
+  "//third_party/blink/renderer/extensions/*",
 ]
 
 config("extensions_webview_implementation") {

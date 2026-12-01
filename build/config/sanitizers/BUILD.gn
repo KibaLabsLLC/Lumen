@@ -146,6 +146,8 @@ config("sanitizer_impl") {
 if (is_asan && is_linux) {
   shared_library("sanitizer_shared_hooks") {
     sources = [
+      "//build/sanitizers/sanitizer_shared_hooks.cc",
+      "//build/sanitizers/sanitizer_shared_hooks.h",
     ]
 
     # To avoid dependency cycle:

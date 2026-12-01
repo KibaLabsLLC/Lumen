@@ -12,6 +12,8 @@ component("private_metrics_features") {
 
 component("dwa_recorder") {
   sources = [
+    "//components/metrics/dwa/dwa_recorder.cc",
+    "//components/metrics/dwa/dwa_recorder.h",
   ]
   defines = [ "IS_DWA_RECORDER_IMPL" ]
   public_deps = [
@@ -28,6 +30,20 @@ component("dwa_recorder") {
 # static library.
 static_library("private_metrics") {
   sources = [
+    "//components/metrics/dwa/dwa_entry_builder.cc",
+    "//components/metrics/dwa/dwa_entry_builder.h",
+    "//components/metrics/dwa/dwa_entry_builder_base.cc",
+    "//components/metrics/dwa/dwa_entry_builder_base.h",
+    "//components/metrics/dwa/dwa_pref_names.cc",
+    "//components/metrics/dwa/dwa_pref_names.h",
+    "//components/metrics/dwa/dwa_recorder_factory_impl.cc",
+    "//components/metrics/dwa/dwa_recorder_factory_impl.h",
+    "//components/metrics/dwa/dwa_recorder_interface.cc",
+    "//components/metrics/dwa/dwa_recorder_interface.h",
+    "//components/metrics/dwa/dwa_rotation_scheduler.cc",
+    "//components/metrics/dwa/dwa_rotation_scheduler.h",
+    "//components/metrics/dwa/dwa_service.cc",
+    "//components/metrics/dwa/dwa_service.h",
     "data_upload_config_downloader.cc",
     "data_upload_config_downloader.h",
     "private_metrics_pref_names.h",
@@ -66,6 +82,9 @@ static_library("private_metrics") {
 source_set("unit_tests") {
   testonly = true
   sources = [
+    "//components/metrics/dwa/dwa_entry_builder_unittest.cc",
+    "//components/metrics/dwa/dwa_recorder_unittest.cc",
+    "//components/metrics/dwa/dwa_service_unittest.cc",
     "data_upload_config_downloader_unittest.cc",
   ]
   deps = [

@@ -10,6 +10,7 @@ assert(is_chromeos, "Non-ChromeOS builds cannot depend on //ash")
 
 proto_library("privacy_screen_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/privacy_screen/privacy_screen.proto",
   ]
 
   proto_out_dir = "ash/dbus/privacy_screen"

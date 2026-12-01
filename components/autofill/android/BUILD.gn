@@ -235,6 +235,8 @@ java_cpp_enum("payments_autofill_core_browser_java_enums") {
 java_cpp_features("java_features_srcjar") {
   visibility = [ ":*" ]
   sources = [
+    "//components/autofill/core/common/autofill_features.cc",
+    "//components/autofill/core/common/autofill_payments_features.cc",
   ]
   class_name = "org.chromium.components.autofill.AutofillFeatures"
 }

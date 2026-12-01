@@ -985,6 +985,7 @@ source_set("clutter") {
 
   include_dirs = [
     "$_gen_dir/include/clutter",
+    "//third_party/gsettings-desktop-schemas/src/headers",
   ]
 
   sources = [
@@ -1246,6 +1247,7 @@ config("libmutter_config") {
     "src/src",
     "$_gen_dir/data",
     "src/clutter/clutter",
+    "//third_party/gsettings-desktop-schemas/src/headers",
   ]
 
   configs = [

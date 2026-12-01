@@ -10,6 +10,21 @@ assert(enable_guest_view)
 static_library("browser") {
   output_name = "guest_view_browser"
   sources = [
+    "//components/guest_view/browser/bad_message.cc",
+    "//components/guest_view/browser/bad_message.h",
+    "//components/guest_view/browser/guest_view.h",
+    "//components/guest_view/browser/guest_view_base.cc",
+    "//components/guest_view/browser/guest_view_base.h",
+    "//components/guest_view/browser/guest_view_event.cc",
+    "//components/guest_view/browser/guest_view_event.h",
+    "//components/guest_view/browser/guest_view_histogram_value.h",
+    "//components/guest_view/browser/guest_view_manager.cc",
+    "//components/guest_view/browser/guest_view_manager.h",
+    "//components/guest_view/browser/guest_view_manager_delegate.cc",
+    "//components/guest_view/browser/guest_view_manager_delegate.h",
+    "//components/guest_view/browser/guest_view_manager_factory.h",
+    "//components/guest_view/browser/guest_view_message_handler.cc",
+    "//components/guest_view/browser/guest_view_message_handler.h",
   ]
 
   public_deps = [
@@ -32,6 +47,8 @@ static_library("browser") {
 static_library("test_support") {
   testonly = true
   sources = [
+    "//components/guest_view/browser/test_guest_view_manager.cc",
+    "//components/guest_view/browser/test_guest_view_manager.h",
   ]
 
   public_deps = [

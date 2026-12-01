@@ -244,6 +244,7 @@ if (is_mac) {
 
     inputs = [
       "test/data/channel_mac/channel_mac.proto",
+      "//testing/libfuzzer/fuzzers/mach/mach_message.proto",
     ]
 
     output_pattern = "$target_gen_dir/mojo_core_channel_mac_corpus/{{source_name_part}}.binarypb"

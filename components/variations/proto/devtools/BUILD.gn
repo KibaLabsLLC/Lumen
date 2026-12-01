@@ -13,6 +13,9 @@ node("client_variations_js") {
       "$root_gen_dir/tsproto/components/variations/proto/client_variations.ts"
 
   inputs = [
+    "//third_party/node/node_modules/@rollup/wasm-node/dist/bin/rollup",
+    "//third_party/node/node_modules/@rollup/wasm-node/dist/wasm-node/bindings_wasm_bg.wasm",
+    "//third_party/node/node_modules/terser/bin/terser",
     "client_variations_uncompiled.ts",
     "rollup_plugin.mjs",
     proto_ts_file,

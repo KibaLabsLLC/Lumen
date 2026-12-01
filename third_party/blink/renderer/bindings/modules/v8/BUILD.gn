@@ -62,6 +62,8 @@ source_set("testing") {
 group("generated") {
   visibility = []
   visibility = [
+    "//third_party/blink/renderer/bindings/modules/v8/*",
+    "//third_party/blink/renderer/modules/*",
   ]
 
   public_deps =

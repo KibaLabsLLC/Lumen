@@ -9,6 +9,7 @@ group("wpt_tests_isolate") {
   testonly = true
   data = [
            # Include the test runner.
+           "//third_party/blink/tools/run_wpt_tests.py",
 
            # WPT tooling
            "//third_party/wpt_tools/",
@@ -24,6 +25,8 @@ group("wpt_tests_isolate") {
            "//third_party/blink/web_tests/wpt_internal/",
 
            # Configuration files
+           "//third_party/blink/web_tests/FlagSpecificConfig",
+           "//third_party/blink/web_tests/VirtualTestSuites",
            "//third_party/blink/web_tests/TestLists/",
 
            # exception reporting protos
@@ -31,6 +34,7 @@ group("wpt_tests_isolate") {
          ] + vpython_spec_files
   data_deps = [
     "//testing:test_scripts_shared",
+    "//third_party/catapult/third_party/typ",
     "//tools/imagediff",
   ]
   if (!is_ios) {
@@ -47,13 +51,20 @@ if (is_android) {
     data = [
       # Emulator
       "//build/android/pylib/",
+      "//build/android/java_home.py",
 
       # Common expectation
+      "//third_party/blink/web_tests/LeakExpectations",
+      "//third_party/blink/web_tests/NeverFixTests",
+      "//third_party/blink/web_tests/SlowTests",
+      "//third_party/blink/web_tests/StaleTestExpectations",
+      "//third_party/blink/web_tests/TestExpectations",
     ]
     data_deps = [
       ":wpt_tests_isolate",
       "//build/android:devil_chromium_py",
       "//build/android:test_runner_py",
+      "//third_party/catapult/devil",
     ]
   }
 }
@@ -96,6 +107,7 @@ group("blink_pytype") {
   testonly = true
 
   data = [
+    "//third_party/blink/tools/run_pytype.py",
 
     "//testing/unexpected_passes_common/",
     "//third_party/blink/tools/blinkpy/web_tests/stale_expectation_removal/",

@@ -17,6 +17,7 @@ action("remoting_me2me_host_archive") {
 
   sources = [
     # Used by build-installer-archive.py.
+    "//build/zip_helpers.py",
   ]
 
   deps = remoting_win_host_payload_deps

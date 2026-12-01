@@ -100,6 +100,13 @@ ts_library("build_ts") {
   composite = true
 
   definitions = [
+    "//tools/typescript/definitions/chrome_event.d.ts",
+    "//tools/typescript/definitions/chrome_test.d.ts",
+    "//tools/typescript/definitions/runtime.d.ts",
+    "//tools/typescript/definitions/file_system.d.ts",
+    "//tools/typescript/definitions/windows.d.ts",
+    "//ui/file_manager/file_manager/definitions/file_manager_private.d.ts",
+    "//ui/file_manager/file_manager/definitions/navigator_connection.d.ts",
     "definitions.d.ts",
   ]
 

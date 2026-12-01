@@ -71,6 +71,7 @@ cc_component("base") {
       # cc.natvis listed as an input here instead of in
       # //tools/win/DebugVisualizers:cc to prevent unnecessary size increase
       # in generated build files.
+      "//tools/win/DebugVisualizers/cc.natvis",
     ]
 
     # The cc::ListContainer visualizer differs between component and

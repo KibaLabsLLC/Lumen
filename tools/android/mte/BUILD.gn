@@ -19,6 +19,7 @@ generate_wrapper("mte_device_setup") {
 
   data_deps = [
     "//build/android:devil_chromium_py",
+    "//third_party/catapult/devil",
   ]
 
   _rebased_adb_path = rebase_path(_adb_path, root_build_dir)

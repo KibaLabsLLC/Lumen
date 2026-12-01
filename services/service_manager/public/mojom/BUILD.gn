@@ -34,6 +34,7 @@ mojom_component("mojom") {
         },
       ]
       traits_headers = [
+        "//services/service_manager/public/cpp/bind_source_info_mojom_traits.h",
       ]
       traits_public_deps = [
         "//services/service_manager/public/cpp:cpp_types",
@@ -81,6 +82,7 @@ mojom_component("mojom") {
       ]
 
       traits_headers = [
+        "//services/service_manager/public/cpp/service_filter_mojom_traits.h",
       ]
       traits_public_deps = [
         "//services/service_manager/public/cpp:cpp_types",

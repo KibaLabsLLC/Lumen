@@ -78,6 +78,12 @@ mojom_component("mojom") {
           },
         ]
         traits_headers = [
+          "//third_party/perfetto/include/perfetto/ext/tracing/core/commit_data_request.h",
+          "//third_party/perfetto/include/perfetto/tracing/core/data_source_config.h",
+          "//third_party/perfetto/include/perfetto/tracing/core/data_source_descriptor.h",
+          "//third_party/perfetto/include/perfetto/tracing/core/chrome_config.h",
+          "//third_party/perfetto/protos/perfetto/config/interceptor_config.gen.h",
+          "//third_party/perfetto/include/perfetto/tracing/core/trace_config.h",
         ]
         traits_private_headers = [
           "chrome_config_mojom_traits.h",

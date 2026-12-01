@@ -37,12 +37,14 @@ action("chromium_git_revision") {
 
 group("test_results") {
   data = [
+           "//build/util/lib/__init__.py",
            "//build/util/lib/results/",
          ] + vpython_spec_files
 }
 
 group("proto") {
   data = [
+           "//build/util/lib/__init__.py",
            "//build/util/lib/proto/",
          ] + vpython_spec_files
 }

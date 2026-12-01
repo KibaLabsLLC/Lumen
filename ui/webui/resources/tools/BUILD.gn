@@ -7,6 +7,7 @@ script_test("webui_resources_tools_python_unittests") {
   script = "//testing/scripts/run_isolated_script_test.py"
   args = [
     "@WrappedPath(" + rebase_path(
+            "//ui/webui/resources/tools/run_webui_resources_tools_tests.py",
             root_build_dir) + ")",
     "--starting-directory",
     "@WrappedPath(../../ui/webui/resources/tools)",
@@ -18,9 +19,11 @@ script_test("webui_resources_tools_python_unittests") {
     "//ui/webui/resources/tools/",
 
     # typ is the testing harness used for python unit tests.
+    "//third_party/catapult/third_party/typ/",
     "//third_party/node/",
 
     # Needed for eslint_ts_test.EslintTsTest.testSuccess
+    "//tools/typescript/tsconfig_base.json",
 
     # Needed for Lit template formatter tests.
     "//buildtools/",

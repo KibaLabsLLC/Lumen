@@ -143,6 +143,8 @@ mojom_component("tokens") {
     {
       types = shared_token_types
       traits_headers = [
+        "//third_party/blink/public/common/tokens/token_mojom_traits_helper.h",
+        "//third_party/blink/public/common/tokens/tokens_mojom_traits.h",
       ]
       traits_public_deps = [ ":tokens_traits" ]
     },
@@ -155,6 +157,9 @@ mojom_component("tokens") {
     {
       types = shared_token_types
       traits_headers = [
+        "//third_party/blink/public/common/tokens/token_mojom_traits_helper.h",
+        "//third_party/blink/public/common/tokens/tokens_mojom_traits.h",
+        "//third_party/blink/renderer/platform/mojo/multi_token_hash_traits.h",
       ]
       traits_public_deps = [
         ":tokens_traits",
@@ -185,6 +190,8 @@ source_set("tokens_traits_headers") {
   configs += [ "//third_party/blink/common:blink_common_implementation" ]
 
   sources = [
+    "//third_party/blink/public/common/tokens/token_mojom_traits_helper.h",
+    "//third_party/blink/public/common/tokens/tokens_mojom_traits.h",
   ]
 
   public_deps = [

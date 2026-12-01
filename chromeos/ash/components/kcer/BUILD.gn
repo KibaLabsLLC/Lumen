@@ -65,6 +65,8 @@ component("kcer") {
 
 proto_library("chaps_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/chaps/attributes.proto",
+    "//third_party/cros_system_api/dbus/chaps/key_permissions.proto",
   ]
   generate_python = false
 

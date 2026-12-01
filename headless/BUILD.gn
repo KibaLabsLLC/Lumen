@@ -681,9 +681,13 @@ test("headless_browsertests") {
 
   if (is_fuchsia) {
     additional_manifest_fragments = [
+      "//build/config/fuchsia/test/fonts.shard.test-cml",
 
       # TODO(crbug.com/40055105): Investigate removing the requirement
       # for VmexResource.
+      "//build/config/fuchsia/test/mark_vmo_executable.shard.test-cml",
+      "//build/config/fuchsia/test/network.shard.test-cml",
+      "//third_party/fuchsia-sdk/sdk/pkg/vulkan/client.shard.cml",
     ]
   }
 

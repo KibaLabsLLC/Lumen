@@ -38,6 +38,11 @@ mojom("test_mojom") {
         },
       ]
       traits_headers = [
+        "//device/vr/public/mojom/test/controller_frame_data.h",
+        "//device/vr/public/mojom/test/device_config.h",
+        "//device/vr/public/mojom/test/layer_data.h",
+        "//device/vr/public/mojom/test/view_data.h",
+        "//device/vr/public/mojom/test/xr_test_hook_mojom_traits.h",
       ]
       traits_public_deps = [
         ":vr_public_test_typemaps",

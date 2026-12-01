@@ -38,6 +38,11 @@ grit("resources") {
 
   if (is_chrome_branded) {
     inputs += [
+      "//chromeos/ash/components/growth/resources/logo_one_color_2x_web_96dp.png",
+      "//chromeos/ash/components/growth/resources/mall_nudge_2x_96dp.png",
+      "//chromeos/assistant/internal/resources/scalable_iph/google_docs_icon_120.png",
+      "//chromeos/assistant/internal/resources/scalable_iph/google_play_icon_120.png",
+      "//chromeos/assistant/internal/resources/scalable_iph/youtube_icon_120.png",
       "internal/g1_notification_1x.png",
       "internal/gemini_app.png",
       "internal/r_notification_1x.png",

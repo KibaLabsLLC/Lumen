@@ -672,6 +672,8 @@ mojom_component("base") {
           },
         ]
         traits_headers = [
+          "//base/win/windows_full.h",
+          "//mojo/public/cpp/base/logfont_win_mojom_traits.h",
         ]
         traits_public_deps = [
           "//base",
@@ -706,6 +708,8 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
+        "//third_party/blink/renderer/platform/mojo/big_string_mojom_traits.h",
+        "//third_party/blink/renderer/platform/wtf/text/wtf_string.h",
       ]
       traits_public_deps = [ "//mojo/public/cpp/base" ]
     },
@@ -723,6 +727,7 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
+        "//third_party/blink/renderer/platform/mojo/string16_mojom_traits.h",
       ]
     },
 
@@ -736,6 +741,8 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
+        "//mojo/public/cpp/base/token_mojom_traits.h",
+        "//third_party/blink/renderer/platform/wtf/base_hash_traits.h",
       ]
       traits_public_deps = [
         "//base",
@@ -754,6 +761,8 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
+        "//mojo/public/cpp/base/language_tag_mojom_traits.h",
+        "//third_party/blink/renderer/platform/wtf/base_hash_traits.h",
       ]
       traits_public_deps = [
         "//base",

@@ -552,6 +552,7 @@ if (build_with_chromium) {
     configs += [ "//build/config/compiler:no_chromium_code" ]
 
     include_dirs = [
+      "//third_party/googletest/src/googletest/include/gtest",
       ".",
       "google",
     ]

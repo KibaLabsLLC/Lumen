@@ -109,6 +109,7 @@ mojom("accelerator_keys") {
       ]
 
       traits_headers = [
+        "//ui/events/keycodes/keyboard_codes_posix.h",
         "accelerator_keys_mojom_traits.h",
       ]
       traits_sources = [ "accelerator_keys_mojom_traits.cc" ]
