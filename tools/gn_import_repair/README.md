@@ -84,7 +84,13 @@ pass instead, because upstream still has the entries to compare with.
 An entry is restorable when it is a path that exists (`//foo/bar` relative to
 the checkout root, or a path relative to the file), lives under a directory
 `DEPS` guarantees after `gclient sync`, is a generated `*.mojom`/`*.pb.*`, or
-is a label naming a target declared in the referenced `BUILD.gn`. Anything
+is a label naming a target declared in the referenced `BUILD.gn`. Entries of
+`sources`, `public` and `inputs` are stricter: the build opens those files, so
+the file itself must exist here (or be a generated `gen/`, `*.mojom` or
+`*.pb.*` whose directory exists). A DEPS-managed directory, a neighbouring file
+or a matching label is not enough there — restoring a source this checkout does
+not have only turns into `source file not found` in `gn gen`, so such an entry
+is reported and never added. Anything
 naming `//chrome` is refused: this fork deletes that tree. Anything with a `$`
 variable or a `{{template}}` placeholder cannot be checked statically and is
 refused. Nothing is ever deleted, reordered or reformatted beyond the list an

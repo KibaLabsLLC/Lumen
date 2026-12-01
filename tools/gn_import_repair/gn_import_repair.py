@@ -16,6 +16,9 @@ Every pass compares this checkout with an upstream Chromium checkout and only
 proposes things upstream has and this checkout lacks, resolving here (the file
 or directory exists, it is a DEPS-managed checkout, it is a generated
 mojom/proto, or the label names a target declared in the referenced BUILD.gn).
+An entry of `sources`, `public` or `inputs` resolves only when the file itself
+is here or generated: those lists name files the build opens, and adding one
+this checkout lacks only turns into `source file not found` in `gn gen`.
 Anything that cannot be resolved is reported and left alone, because "did the
 import strip it" and "is it simply newer upstream" cannot be told apart
 statically.
@@ -48,8 +51,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
 
 # Keys whose value is a list assigned to a target or template.
 LIST_KEYS = (
-    'sources', 'deps', 'public_deps', 'traits_sources', 'traits_headers',
-    'traits_private_headers', 'inputs', 'data', 'defines', 'cflags',
+    'sources', 'deps', 'public', 'public_deps', 'traits_sources',
+    'traits_headers', 'traits_private_headers', 'inputs', 'data', 'defines',
+    'cflags',
     'configs', 'public_configs', 'data_deps', 'outputs', 'visibility', 'libs',
     'include_dirs', 'frameworks', 'weak_frameworks', 'framework_dirs',
     'ldflags', 'lib_dirs', 'args', 'steps', 'cflags_c', 'cflags_cc',
@@ -67,6 +71,10 @@ POSITIONAL_KEYS = {'args', 'steps'}
 
 FILE_KEYS = {'sources', 'inputs', 'traits_sources', 'traits_headers',
              'traits_private_headers'}
+# Keys whose entries name files the build opens: compiled, copied or read. A
+# label or a directory can resolve while the file does not exist here, so these
+# entries are only restorable when the file itself is present.
+SOURCE_KEYS = {'sources', 'public', 'inputs'}
 LABEL_KEYS = {'deps', 'public_deps', 'data_deps', 'configs', 'public_configs',
               'visibility'}
 GENERATED_RE = re.compile(r'\.(mojom|pb\.(cc|h))$')
@@ -288,6 +296,31 @@ class Resolver:
         rel = os.path.relpath(full, self.root)
         return any(rel.startswith(p) for p in self.prefixes)
 
+    def source_path(self, value, filedir):
+        """True only when value names a source file this checkout has.
+
+        `sources`, `public` and `inputs` are opened by the build, so a
+        DEPS-managed directory or a matching label is not evidence enough: the
+        file has to be here, or be generated from a `*.mojom`/`*.pb.*` (or a
+        `gen/` path) whose directory exists. Restoring an entry whose file is
+        absent only trades a stripped BUILD.gn for `source file not found`.
+        """
+        if not value or '$' in value or '{{' in value:
+            return False
+        if value.startswith('//'):
+            rel = value[2:]
+        else:
+            rel = os.path.normpath(os.path.join(filedir, value))
+        rel = rel.replace(os.sep, '/')
+        if rel == 'chrome' or rel.startswith('chrome/'):
+            return False
+        full = os.path.join(self.root, rel)
+        if os.path.isfile(full):
+            return True
+        if rel.startswith('gen/') or GENERATED_RE.search(rel):
+            return os.path.isdir(os.path.dirname(full))
+        return False
+
     def label(self, value, local_names, filedir):
         if not value or '$' in value:
             return False
@@ -317,6 +350,8 @@ class Resolver:
 
     def value(self, entry, key, filedir, local_names):
         v = entry.strip('"')
+        if key in SOURCE_KEYS:
+            return self.source_path(v, filedir)
         if key in FILE_KEYS:
             return self.path(v, filedir)
         if key in LABEL_KEYS:
