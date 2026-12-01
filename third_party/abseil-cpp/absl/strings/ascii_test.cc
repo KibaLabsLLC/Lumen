@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/ascii.h"
 
 #include <algorithm>
 #include <cctype>
@@ -20,6 +21,9 @@
 #include <iterator>
 #include <string>
 
+#include "gtest/gtest.h"
+#include "absl/base/macros.h"
+#include "absl/strings/string_view.h"
 
 namespace {
 

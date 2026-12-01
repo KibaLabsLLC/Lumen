@@ -15,6 +15,9 @@
 #include <cstddef>
 #include <iterator>
 
+#include "absl/base/config.h"
+#include "absl/strings/internal/cordz_handle.h"
+#include "absl/strings/internal/cordz_info.h"
 
 #ifndef ABSL_STRINGS_INTERNAL_CORDZ_SAMPLE_TOKEN_H_
 #define ABSL_STRINGS_INTERNAL_CORDZ_SAMPLE_TOKEN_H_

@@ -12,7 +12,9 @@
 //   See the License for the specific language governing permissions and
 //   limitations under the License.
 
+#include "absl/time/internal/cctz/src/time_zone_name_win.h"
 
+#include "absl/base/config.h"
 
 #if !defined(NOMINMAX)
 #define NOMINMAX

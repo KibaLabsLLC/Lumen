@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/casts.h"
 
 #include <type_traits>
 #include <utility>
 
+#include "gtest/gtest.h"
+#include "absl/base/options.h"
 
 namespace {
 

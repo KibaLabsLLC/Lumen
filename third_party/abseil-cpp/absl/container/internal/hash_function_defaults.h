@@ -52,6 +52,12 @@
 #include <string_view>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/container/internal/common.h"
+#include "absl/hash/hash.h"
+#include "absl/meta/type_traits.h"
+#include "absl/strings/cord.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

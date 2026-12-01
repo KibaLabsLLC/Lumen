@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/throw_delegate.h"
 
 #include <functional>
 #include <new>
 #include <stdexcept>
 #include <string>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
 
 namespace {
 

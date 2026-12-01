@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/fast_type_id.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -19,6 +20,8 @@
 #include <map>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/macros.h"
 
 namespace {
 

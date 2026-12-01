@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/charconv_bigint.h"
 
 #include <algorithm>
 #include <cassert>
@@ -19,6 +20,8 @@
 #include <iterator>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/strings/internal/charconv_parse.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

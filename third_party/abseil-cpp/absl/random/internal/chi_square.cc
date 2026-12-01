@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/chi_square.h"
 
 #include <algorithm>
 #include <cmath>
 
+#include "absl/base/config.h"
+#include "absl/random/internal/distribution_test_util.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

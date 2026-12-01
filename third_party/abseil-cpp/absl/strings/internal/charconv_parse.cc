@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/charconv_parse.h"
 
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 
+#include "absl/base/config.h"
+#include "absl/strings/charconv.h"
+#include "absl/strings/internal/memutil.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

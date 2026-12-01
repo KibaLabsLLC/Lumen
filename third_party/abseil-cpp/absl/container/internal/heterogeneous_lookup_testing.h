@@ -18,6 +18,9 @@
 #include <cstddef>
 #include <ostream>
 
+#include "gmock/gmock.h"
+#include "absl/base/config.h"
+#include "absl/container/internal/test_instance_tracker.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

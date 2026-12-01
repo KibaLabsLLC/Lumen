@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/time/clock.h"
 
 #include <algorithm>
 #include <atomic>
@@ -20,6 +21,16 @@
 #include <ctime>
 #include <limits>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/spinlock.h"
+#include "absl/base/internal/unscaledcycleclock.h"
+#include "absl/base/internal/unscaledcycleclock_config.h"
+#include "absl/base/macros.h"
+#include "absl/base/optimization.h"
+#include "absl/base/port.h"
+#include "absl/base/thread_annotations.h"
+#include "absl/time/time.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -51,7 +62,9 @@ ABSL_NAMESPACE_END
 #endif
 
 #if defined(__APPLE__) || defined(_WIN32)
+#include "absl/time/internal/get_current_time_chrono.inc"
 #else
+#include "absl/time/internal/get_current_time_posix.inc"
 #endif
 
 // Allows override by test.

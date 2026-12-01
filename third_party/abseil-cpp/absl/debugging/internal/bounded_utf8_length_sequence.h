@@ -17,6 +17,8 @@
 
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/numeric/bits.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

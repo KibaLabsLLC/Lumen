@@ -14,6 +14,7 @@
 
 // This file tests string processing functions related to numeric values.
 
+#include "absl/strings/numbers.h"
 
 #include <sys/types.h>
 
@@ -37,6 +38,17 @@
 #include <type_traits>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/cleanup/cleanup.h"
+#include "absl/log/log.h"
+#include "absl/numeric/int128.h"
+#include "absl/random/random.h"
+#include "absl/strings/internal/numbers_test_common.h"
+#include "absl/strings/internal/ostringstream.h"
+#include "absl/strings/internal/pow10_helper.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 namespace {
 

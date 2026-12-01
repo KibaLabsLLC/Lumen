@@ -13,7 +13,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/log/log.h"
 
 #define ABSL_TEST_LOG LOG
 #define ABSL_TEST_DLOG DLOG
 
+#include "gtest/gtest.h"
+#include "absl/log/log_basic_test_impl.inc"

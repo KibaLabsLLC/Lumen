@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/iostream_state_saver.h"
 
 #include <stdio.h>
 
@@ -24,6 +25,7 @@
 #include <string>
 #include <type_traits>
 
+#include "gtest/gtest.h"
 
 namespace {
 

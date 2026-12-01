@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/fastmath.h"
 
 #include <cmath>
 #include <cstdint>
 
+#include "gtest/gtest.h"
 
 #if defined(__EMSCRIPTEN__)
 // Emscripten has a less accurate implementation of std::log2 than most of

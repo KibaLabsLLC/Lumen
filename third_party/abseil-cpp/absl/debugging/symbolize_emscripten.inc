@@ -18,6 +18,11 @@
 #include <algorithm>
 #include <cstring>
 
+#include "absl/base/internal/raw_logging.h"
+#include "absl/debugging/internal/demangle.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 extern "C" {
 const char* emscripten_pc_get_function(const void* pc);

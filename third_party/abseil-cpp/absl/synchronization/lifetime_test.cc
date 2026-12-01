@@ -15,6 +15,12 @@
 #include <cstdlib>
 #include <thread>  // NOLINT(build/c++11), Abseil test
 
+#include "absl/base/attributes.h"
+#include "absl/base/const_init.h"
+#include "absl/base/thread_annotations.h"
+#include "absl/log/check.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/synchronization/notification.h"
 
 namespace {
 

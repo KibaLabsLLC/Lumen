@@ -60,6 +60,7 @@
 #ifndef ABSL_LOG_VLOG_IS_ON_H_
 #define ABSL_LOG_VLOG_IS_ON_H_
 
+#include "absl/log/absl_vlog_is_on.h"  // IWYU pragma: export
 
 // Each source file's VLOG_IS_ON call sites share a single VLogSite that
 // registers with the global linked list of sites to asynchronously update its

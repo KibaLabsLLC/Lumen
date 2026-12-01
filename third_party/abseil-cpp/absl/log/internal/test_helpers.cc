@@ -12,9 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#include "absl/log/internal/test_helpers.h"
 
 #include <csignal>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/log_severity.h"
+#include "absl/log/globals.h"
+#include "absl/log/initialize.h"
+#include "absl/log/internal/globals.h"
 
 #ifdef __Fuchsia__
 #include <zircon/syscalls.h>

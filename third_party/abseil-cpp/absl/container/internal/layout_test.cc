@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/internal/layout.h"
 
 // We need ::max_align_t because some libstdc++ versions don't provide
 // std::max_align_t
@@ -27,6 +28,12 @@
 #include <type_traits>
 #include <utility>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/log/check.h"
+#include "absl/types/span.h"
+#include "absl/utility/utility.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

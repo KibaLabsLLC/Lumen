@@ -22,6 +22,9 @@
 #include <cstdint>
 #include <limits>
 
+#include "absl/base/config.h"
+#include "absl/base/optimization.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
 
 #ifndef _WIN32
 #include <sys/time.h>

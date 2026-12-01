@@ -14,6 +14,9 @@
 
 #include <cstdint>
 
+#include "absl/log/check.h"
+#include "absl/strings/charset.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

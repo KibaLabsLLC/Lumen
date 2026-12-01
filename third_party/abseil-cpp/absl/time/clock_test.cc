@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/time/clock.h"
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/time/time.h"
 
 #if defined(ABSL_HAVE_ALARM)
 #include <signal.h>

@@ -34,6 +34,8 @@
 #ifndef ABSL_BASE_THREAD_ANNOTATIONS_H_
 #define ABSL_BASE_THREAD_ANNOTATIONS_H_
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
 
 // ABSL_GUARDED_BY()
 //

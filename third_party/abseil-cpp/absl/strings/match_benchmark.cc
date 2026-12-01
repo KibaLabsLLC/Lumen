@@ -16,6 +16,9 @@
 #include <cstdint>
 #include <string>
 
+#include "absl/base/internal/raw_logging.h"
+#include "absl/strings/match.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

@@ -60,6 +60,7 @@
 #ifndef ABSL_LOG_ABSL_VLOG_IS_ON_H_
 #define ABSL_LOG_ABSL_VLOG_IS_ON_H_
 
+#include "absl/log/internal/vlog_config.h"  // IWYU pragma: export
 
 // This is expanded at the callsite to allow the compiler to optimize
 // always-false cases out of the build.

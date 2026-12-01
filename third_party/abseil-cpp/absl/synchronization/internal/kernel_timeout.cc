@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/internal/kernel_timeout.h"
 
 #include <algorithm>
 #include <chrono>  // NOLINT(build/c++11)
@@ -19,6 +20,10 @@
 #include <ctime>
 #include <limits>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 
 #ifndef _WIN32
 #include <sys/types.h>

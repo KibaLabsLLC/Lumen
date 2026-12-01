@@ -16,15 +16,21 @@
 // AbslInternalSpinLockDelay() and AbslInternalSpinLockWake().
 // See spinlock_wait.h for the specs.
 
+#include "absl/base/internal/spinlock_wait.h"
 
 #include <atomic>
 #include <cstdint>
 
+#include "absl/base/config.h"
 
 #if defined(_WIN32)
+#include "absl/base/internal/spinlock_win32.inc"
 #elif defined(__linux__)
+#include "absl/base/internal/spinlock_linux.inc"
 #elif defined(__akaros__)
+#include "absl/base/internal/spinlock_akaros.inc"
 #else
+#include "absl/base/internal/spinlock_posix.inc"
 #endif
 
 namespace absl {

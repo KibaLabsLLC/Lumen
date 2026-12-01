@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/entropy_pool.h"
 
 #include <bitset>
 #include <cmath>
@@ -21,6 +22,9 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/synchronization/mutex.h"
 
 namespace {
 

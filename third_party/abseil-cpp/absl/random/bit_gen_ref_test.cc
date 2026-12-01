@@ -13,12 +13,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#include "absl/random/bit_gen_ref.h"
 
 #include <cstdint>
 #include <random>
 #include <type_traits>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/fast_type_id.h"
+#include "absl/random/internal/sequence_urbg.h"
+#include "absl/random/random.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

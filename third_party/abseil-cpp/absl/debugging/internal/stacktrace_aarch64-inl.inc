@@ -10,6 +10,11 @@
 #include <iostream>
 #include <limits>
 
+#include "absl/base/attributes.h"
+#include "absl/debugging/internal/address_is_readable.h"
+#include "absl/debugging/internal/addresses.h"
+#include "absl/debugging/internal/vdso_support.h"  // a no-op on non-elf or non-glibc systems
+#include "absl/debugging/stacktrace.h"
 
 #if defined(__linux__)
 #include <signal.h>

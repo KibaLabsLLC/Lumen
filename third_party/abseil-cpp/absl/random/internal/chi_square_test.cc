@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/chi_square.h"
 
 #include <algorithm>
 #include <cmath>
@@ -22,6 +23,10 @@
 #include <numeric>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/algorithm/container.h"
+#include "absl/base/macros.h"
 
 using absl::random_internal::ChiSquare;
 using absl::random_internal::ChiSquarePValue;

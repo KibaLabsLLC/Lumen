@@ -12,11 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/numeric/bits.h"
 
 #include <cstdint>
 #include <limits>
 #include <type_traits>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/numeric/internal/bits.h"
+#include "absl/random/random.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

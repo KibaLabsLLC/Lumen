@@ -18,6 +18,9 @@
 #include <cstddef>
 #include <ostream>
 
+#include "absl/base/config.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 
 // NOTE: The functions in this file are test only, and should not be used in
 // non-test code.

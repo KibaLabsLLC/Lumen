@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/sysinfo.h"
 
 #include <thread>  // NOLINT(build/c++11)
 #include <unordered_set>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/synchronization/barrier.h"
+#include "absl/synchronization/mutex.h"
 
 #ifndef _WIN32
 #include <sys/types.h>

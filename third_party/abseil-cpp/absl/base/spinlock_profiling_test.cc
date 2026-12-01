@@ -20,6 +20,12 @@
 #include <cstdint>
 #include <thread>  // NOLINT(build/c++11)
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/cycleclock.h"
+#include "absl/base/internal/scheduling_mode.h"
+#include "absl/base/internal/spinlock.h"
+#include "absl/synchronization/notification.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

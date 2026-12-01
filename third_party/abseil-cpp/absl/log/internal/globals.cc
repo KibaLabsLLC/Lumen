@@ -12,10 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/log/internal/globals.h"
 
 #include <atomic>
 #include <cstdio>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/log_severity.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"  // IWYU pragma: keep
+#include "absl/time/time.h"
 
 #if defined(__EMSCRIPTEN__)
 #include <emscripten/console.h>

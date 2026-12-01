@@ -19,6 +19,11 @@
 #include <cstddef>
 #include <functional>
 
+#include "absl/base/config.h"
+#include "absl/base/fast_type_id.h"
+#include "absl/flags/commandlineflag.h"
+#include "absl/flags/internal/commandlineflag.h"
+#include "absl/strings/string_view.h"
 
 // --------------------------------------------------------------------
 // Global flags registry API.

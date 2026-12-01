@@ -14,6 +14,7 @@
 
 #include <cstdint>
 
+#include "absl/debugging/internal/symbolize.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

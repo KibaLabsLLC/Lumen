@@ -21,6 +21,9 @@
 
 #include <cstdint>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
 
 // unaligned APIs
 

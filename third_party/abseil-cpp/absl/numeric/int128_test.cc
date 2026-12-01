@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/numeric/int128.h"
 
 #include <algorithm>
 #include <cmath>
@@ -23,6 +24,12 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/casts.h"
+#include "absl/base/internal/cycleclock.h"
+#include "absl/hash/hash_testing.h"
+#include "absl/meta/type_traits.h"
+#include "absl/types/compare.h"
 
 #define MAKE_INT128(HI, LO) absl::MakeInt128(static_cast<int64_t>(HI), LO)
 

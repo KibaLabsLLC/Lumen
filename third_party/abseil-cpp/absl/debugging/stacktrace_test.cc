@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/debugging/stacktrace.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -21,6 +22,13 @@
 #include <cstring>
 #include <memory>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/errno_saver.h"
+#include "absl/base/optimization.h"
+#include "absl/types/span.h"
 
 static int g_should_fixup_calls = 0;
 static int g_fixup_calls = 0;

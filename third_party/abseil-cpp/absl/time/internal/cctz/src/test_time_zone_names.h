@@ -15,6 +15,7 @@
 #ifndef ABSL_TIME_INTERNAL_CCTZ_TEST_TIME_ZONE_NAMES_H_
 #define ABSL_TIME_INTERNAL_CCTZ_TEST_TIME_ZONE_NAMES_H_
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

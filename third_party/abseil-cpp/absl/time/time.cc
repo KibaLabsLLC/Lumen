@@ -31,6 +31,7 @@
 // cl: A cctz::time_zone::civil_lookup
 // al: A cctz::time_zone::absolute_lookup
 
+#include "absl/time/time.h"
 
 #include <chrono>  // NOLINT(build/c++11)
 #include <cstdint>
@@ -38,6 +39,11 @@
 #include <ctime>
 #include <limits>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/time/civil_time.h"
+#include "absl/time/internal/cctz/include/cctz/civil_time.h"
+#include "absl/time/internal/cctz/include/cctz/time_zone.h"
 
 #if defined(_MSC_VER)
 #include <winsock2.h>  // for timeval

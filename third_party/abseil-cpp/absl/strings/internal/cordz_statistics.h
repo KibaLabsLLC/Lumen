@@ -18,6 +18,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/strings/internal/cordz_update_tracker.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

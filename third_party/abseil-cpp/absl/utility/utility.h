@@ -21,8 +21,12 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
 
 // TODO(b/290784225): Include what you use cleanup required.
+#include "absl/meta/type_traits.h"
 
 // TODO(b/509512528): Deprecate the C++14/C++17 symbols publicly, in all files.
 

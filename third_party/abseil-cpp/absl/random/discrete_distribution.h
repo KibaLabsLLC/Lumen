@@ -25,6 +25,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/random/bernoulli_distribution.h"
+#include "absl/random/internal/iostream_state_saver.h"
+#include "absl/random/uniform_int_distribution.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

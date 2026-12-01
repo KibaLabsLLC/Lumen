@@ -20,6 +20,9 @@
 #include <cstdint>
 #include <cstring>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/optimization.h"
 
 #ifdef _MSC_VER
 #include <intrin.h>
@@ -31,6 +34,7 @@
 #endif
 
 #ifdef __aarch64__
+#include "absl/crc/internal/non_temporal_arm_intrinsics.h"
 #endif
 
 namespace absl {

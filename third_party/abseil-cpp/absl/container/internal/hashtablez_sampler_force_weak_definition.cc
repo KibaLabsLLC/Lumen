@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/container/internal/hashtablez_sampler.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -14,6 +14,7 @@
 
 // Unit tests for all join.h functions
 
+#include "absl/strings/str_join.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -29,6 +30,12 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/macros.h"
+#include "absl/memory/memory.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
 
 namespace {
 

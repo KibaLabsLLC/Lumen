@@ -15,6 +15,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/optimization.h"
+#include "absl/cleanup/cleanup.h"
+#include "absl/debugging/stacktrace.h"
+#include "benchmark/benchmark.h"
 
 static bool g_enable_fixup = false;
 

@@ -43,11 +43,15 @@
 #include <type_traits>
 #include <version>
 
+#include "absl/base/config.h"
 
 #if ABSL_INTERNAL_CPLUSPLUS_LANG >= 202002L
 #include <bit>
 #endif
 
+#include "absl/base/attributes.h"
+#include "absl/base/internal/endian.h"
+#include "absl/numeric/internal/bits.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/utf8.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +22,10 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/port.h"
+#include "absl/strings/string_view.h"
 
 namespace {
 

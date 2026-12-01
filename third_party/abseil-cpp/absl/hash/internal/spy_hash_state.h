@@ -26,6 +26,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/hash/hash.h"
+#include "absl/hash/internal/weakly_mixed_integer.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/str_join.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

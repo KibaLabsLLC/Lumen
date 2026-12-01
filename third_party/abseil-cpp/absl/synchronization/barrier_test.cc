@@ -12,10 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/barrier.h"
 
 #include <thread>  // NOLINT(build/c++11)
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 
 TEST(Barrier, SanityTest) {
   constexpr int kNumThreads = 10;

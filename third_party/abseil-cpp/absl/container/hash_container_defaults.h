@@ -15,6 +15,8 @@
 #ifndef ABSL_CONTAINER_HASH_CONTAINER_DEFAULTS_H_
 #define ABSL_CONTAINER_HASH_CONTAINER_DEFAULTS_H_
 
+#include "absl/base/config.h"
+#include "absl/container/internal/hash_function_defaults.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

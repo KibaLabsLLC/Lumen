@@ -17,6 +17,11 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/linked_hash_set.h"
+#include "absl/functional/function_ref.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

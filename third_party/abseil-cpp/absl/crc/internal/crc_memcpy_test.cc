@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/crc/internal/crc_memcpy.h"
 
 #include <array>
 #include <cstddef>
@@ -23,6 +24,17 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/crc/crc32c.h"
+#include "absl/crc/internal/crc.h"
+#include "absl/crc/internal/crc32_x86_arm_combined_simd.h"
+#include "absl/memory/memory.h"
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 static int64_t g_num_fences = 0;
 static int64_t g_num_unfenced_stores = 0;

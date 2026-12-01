@@ -27,6 +27,9 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/hash/hash.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

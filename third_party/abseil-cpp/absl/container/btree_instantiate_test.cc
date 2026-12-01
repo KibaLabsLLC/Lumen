@@ -30,6 +30,15 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/container/btree_map.h"
+#include "absl/container/btree_set.h"
+#include "absl/container/btree_test.h"
+#include "absl/flags/flag.h"
+#include "absl/strings/cord.h"
 
 ABSL_FLAG(int, test_values, 10000, "The number of values to use for tests");
 

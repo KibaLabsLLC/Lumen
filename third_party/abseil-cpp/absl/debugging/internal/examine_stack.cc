@@ -14,12 +14,19 @@
 // limitations under the License.
 //
 
+#include "absl/debugging/internal/examine_stack.h"
 
 #include <csignal>
 #include <cstdint>
 #include <cstdio>
 #include <iterator>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/macros.h"
+#include "absl/debugging/stacktrace.h"
+#include "absl/debugging/symbolize.h"
 
 #ifndef _WIN32
 #include <unistd.h>

@@ -26,6 +26,10 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/container/internal/layout.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

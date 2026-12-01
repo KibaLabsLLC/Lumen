@@ -16,9 +16,13 @@
 //
 // VDSOSupport -- a class representing kernel VDSO (if present).
 
+#include "absl/debugging/internal/vdso_support.h"
 
 #include <atomic>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/debugging/internal/elf_mem_image.h"
 
 #ifdef ABSL_HAVE_VDSO_SUPPORT     // defined in vdso_support.h
 
@@ -40,6 +44,9 @@
 #include <sys/auxv.h>
 #endif
 
+#include "absl/base/dynamic_annotations.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/port.h"
 
 #ifndef AT_SYSINFO_EHDR
 #define AT_SYSINFO_EHDR 33  // for crosstoolv10

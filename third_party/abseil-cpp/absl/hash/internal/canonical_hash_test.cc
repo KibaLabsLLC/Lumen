@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/hash/internal/canonical_hash.h"
 
 #include <array>
 #include <cstddef>
@@ -21,6 +22,10 @@
 #include <type_traits>
 #include <utility>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/hash/hash.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

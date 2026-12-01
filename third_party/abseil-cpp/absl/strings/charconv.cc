@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/charconv.h"
 
 #include <algorithm>
 #include <cassert>
@@ -20,6 +21,13 @@
 #include <limits>
 #include <system_error>  // NOLINT(build/c++11)
 
+#include "absl/base/casts.h"
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
+#include "absl/numeric/bits.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/internal/charconv_bigint.h"
+#include "absl/strings/internal/charconv_parse.h"
 
 // The macro ABSL_BIT_PACK_FLOATS is defined on x86-64, where IEEE floating
 // point numbers have the same endianness in memory as a bitfield struct

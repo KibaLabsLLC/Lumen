@@ -28,6 +28,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/time/internal/cctz/include/cctz/civil_time.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

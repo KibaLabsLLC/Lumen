@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "absl/debugging/failure_signal_handler.h"
 
 #include <algorithm>
 #include <atomic>
@@ -23,6 +24,12 @@
 #include <cstring>
 #include <ctime>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/internal/sysinfo.h"
+#include "absl/debugging/internal/examine_stack.h"
+#include "absl/debugging/stacktrace.h"
 
 #ifdef _WIN32
 #include <windows.h>

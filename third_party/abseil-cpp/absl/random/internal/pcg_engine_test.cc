@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/pcg_engine.h"
 
 #include <algorithm>
 #include <bitset>
@@ -22,6 +23,8 @@
 #include <sstream>
 #include <type_traits>
 
+#include "gtest/gtest.h"
+#include "absl/random/internal/explicit_seed_seq.h"
 
 #define UPDATE_GOLDEN 0
 

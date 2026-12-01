@@ -23,6 +23,9 @@
 #include <ostream>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/meta/type_traits.h"
+#include "absl/numeric/int128.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

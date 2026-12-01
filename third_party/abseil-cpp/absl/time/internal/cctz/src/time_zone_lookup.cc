@@ -12,6 +12,8 @@
 //   See the License for the specific language governing permissions and
 //   limitations under the License.
 
+#include "absl/base/config.h"
+#include "absl/time/internal/cctz/include/cctz/time_zone.h"
 
 #if defined(__ANDROID__)
 #include <sys/system_properties.h>
@@ -36,8 +38,11 @@
 #include <cstring>
 #include <string>
 
+#include "absl/time/internal/cctz/src/time_zone_fixed.h"
+#include "absl/time/internal/cctz/src/time_zone_impl.h"
 
 #if defined(_WIN32)
+#include "absl/time/internal/cctz/src/time_zone_name_win.h"
 #endif  // _WIN32
 
 namespace absl {

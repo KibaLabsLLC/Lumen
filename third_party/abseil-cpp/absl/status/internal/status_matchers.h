@@ -19,6 +19,12 @@
 #include <type_traits>
 #include <utility>
 
+#include "gmock/gmock.h"  // gmock_for_status_matchers.h
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
 
 namespace absl_testing {
 ABSL_NAMESPACE_BEGIN

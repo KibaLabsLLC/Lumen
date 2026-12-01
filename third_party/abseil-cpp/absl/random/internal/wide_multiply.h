@@ -20,6 +20,10 @@
 #include <limits>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/numeric/bits.h"
+#include "absl/numeric/int128.h"
+#include "absl/random/internal/traits.h"
 
 #if (defined(_WIN32) || defined(_WIN64)) && defined(_M_IA64)
 #include <intrin.h>  // NOLINT(build/include_order)

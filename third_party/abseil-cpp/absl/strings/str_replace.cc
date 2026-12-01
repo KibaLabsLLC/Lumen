@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/str_replace.h"
 
 #include <cstddef>
 #include <initializer_list>
@@ -19,6 +20,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

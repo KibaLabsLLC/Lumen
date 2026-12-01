@@ -15,6 +15,7 @@
 #ifndef ABSL_BASE_INTERNAL_TRACING_H_
 #define ABSL_BASE_INTERNAL_TRACING_H_
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/nullability.h"
 
 #include <memory>
 #include <type_traits>
 #include <utility>
 
+#include "gtest/gtest.h"
 
 namespace {
 void funcWithNonnullArg(int* absl_nonnull /*arg*/) {}

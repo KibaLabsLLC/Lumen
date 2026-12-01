@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/internal/kernel_timeout.h"
 
 #include <algorithm>
 #include <chrono>  // NOLINT(build/c++11)
@@ -19,6 +20,10 @@
 #include <ctime>
 #include <limits>
 
+#include "gtest/gtest.h"
+#include "absl/time/civil_time.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 
 #if 0  // All supported platforms currently have steady clocks.
 #define ABSL_INTERNAL_KERNEL_TIMEOUT_SUPPORTS_STEADY_CLOCK 0

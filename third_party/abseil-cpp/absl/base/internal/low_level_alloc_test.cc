@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/low_level_alloc.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -19,6 +20,8 @@
 
 #include <thread>  // NOLINT(build/c++11)
 
+#include "absl/base/config.h"
+#include "absl/container/node_hash_map.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>

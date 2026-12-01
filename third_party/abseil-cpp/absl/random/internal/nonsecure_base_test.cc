@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/nonsecure_base.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -23,6 +24,12 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/algorithm/container.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
+#include "absl/synchronization/mutex.h"
 
 namespace {
 

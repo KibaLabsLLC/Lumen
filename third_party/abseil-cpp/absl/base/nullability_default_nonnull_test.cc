@@ -14,6 +14,8 @@
 
 #include <cassert>
 
+#include "gtest/gtest.h"
+#include "absl/base/nullability.h"
 
 ABSL_POINTERS_DEFAULT_NONNULL
 

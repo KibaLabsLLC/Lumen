@@ -19,6 +19,10 @@
 #include <atomic>
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
+#include "absl/synchronization/internal/futex.h"
+#include "absl/synchronization/internal/waiter_base.h"
 
 #ifdef ABSL_INTERNAL_HAVE_FUTEX
 

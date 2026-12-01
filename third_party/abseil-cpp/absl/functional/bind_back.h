@@ -40,6 +40,9 @@
 
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/functional/internal/back_binder.h"
+#include "absl/utility/utility.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

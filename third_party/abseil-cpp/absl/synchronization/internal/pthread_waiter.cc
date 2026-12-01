@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/internal/pthread_waiter.h"
 
 #ifdef ABSL_INTERNAL_HAVE_PTHREAD_WAITER
 
@@ -22,6 +23,10 @@
 #include <cassert>
 #include <cerrno>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/optimization.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

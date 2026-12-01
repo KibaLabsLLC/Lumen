@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/randen_slow.h"
 
 #include <cstdint>
 #include <cstring>
 
+#include "gtest/gtest.h"
+#include "absl/random/internal/randen_traits.h"
 
 namespace {
 

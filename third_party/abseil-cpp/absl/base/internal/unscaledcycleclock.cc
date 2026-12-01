@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/unscaledcycleclock.h"
 
+#include "absl/base/config.h"
+#include "absl/base/internal/unscaledcycleclock_config.h"
 
 #if ABSL_USE_UNSCALED_CYCLECLOCK
 
@@ -30,9 +33,11 @@
 #include <sys/sysctl.h>
 // clang-format on
 
+#include "absl/base/call_once.h"
 #endif
 #endif
 
+#include "absl/base/internal/sysinfo.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

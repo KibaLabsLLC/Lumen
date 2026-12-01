@@ -26,6 +26,8 @@
 
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/base/port.h"
 
 #ifndef _WIN32
 #include <sys/types.h>

@@ -21,6 +21,9 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/container/internal/compressed_tuple.h"
+#include "absl/utility/utility.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

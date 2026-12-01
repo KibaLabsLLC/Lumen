@@ -14,6 +14,9 @@
 
 #include <cstdint>
 
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/no_destructor.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

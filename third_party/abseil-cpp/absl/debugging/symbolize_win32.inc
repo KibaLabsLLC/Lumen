@@ -29,6 +29,7 @@
 #include <algorithm>
 #include <cstring>
 
+#include "absl/base/internal/raw_logging.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

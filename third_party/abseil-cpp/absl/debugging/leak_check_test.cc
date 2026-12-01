@@ -14,6 +14,10 @@
 
 #include <string>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/debugging/leak_check.h"
+#include "absl/log/log.h"
 
 namespace {
 

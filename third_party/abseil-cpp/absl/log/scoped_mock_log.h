@@ -24,6 +24,11 @@
 #include <atomic>
 #include <string>
 
+#include "gmock/gmock.h"
+#include "absl/base/config.h"
+#include "absl/base/log_severity.h"
+#include "absl/log/log_entry.h"
+#include "absl/log/log_sink.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

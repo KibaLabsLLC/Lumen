@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/str_format/output.h"
 
 #include <errno.h>
 
@@ -19,6 +20,8 @@
 #include <cstdio>
 #include <cstring>
 
+#include "absl/base/config.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

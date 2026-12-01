@@ -16,6 +16,9 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/base/internal/raw_logging.h"
+#include "absl/synchronization/internal/graphcycles.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

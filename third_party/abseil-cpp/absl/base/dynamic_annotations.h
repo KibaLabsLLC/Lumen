@@ -48,7 +48,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
 #ifdef __cplusplus
+#include "absl/base/macros.h"
 #endif
 
 #ifdef ABSL_HAVE_HWADDRESS_SANITIZER

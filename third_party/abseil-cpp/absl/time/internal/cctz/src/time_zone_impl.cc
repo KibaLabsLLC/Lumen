@@ -12,6 +12,7 @@
 //   See the License for the specific language governing permissions and
 //   limitations under the License.
 
+#include "absl/time/internal/cctz/src/time_zone_impl.h"
 
 #include <deque>
 #include <memory>
@@ -20,6 +21,8 @@
 #include <unordered_map>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/time/internal/cctz/src/time_zone_fixed.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -30,12 +30,14 @@
 #ifndef ABSL_TYPES_COMPARE_H_
 #define ABSL_TYPES_COMPARE_H_
 
+#include "absl/base/config.h"
 
 #ifdef ABSL_USES_STD_ORDERING
 
 #include <compare>  // IWYU pragma: export
 #include <type_traits>
 
+#include "absl/meta/type_traits.h"
 
 #else
 
@@ -44,6 +46,9 @@
 #include <cstdlib>
 #include <type_traits>
 
+#include "absl/base/attributes.h"
+#include "absl/base/macros.h"
+#include "absl/meta/type_traits.h"
 
 #endif
 

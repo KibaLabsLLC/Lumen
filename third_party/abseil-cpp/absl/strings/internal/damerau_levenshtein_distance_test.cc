@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/damerau_levenshtein_distance.h"
 
 #include <cstdint>
 #include <string>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace {
 

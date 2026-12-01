@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/mock_distributions.h"
 
 #include <cmath>
 #include <limits>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/numeric/int128.h"
+#include "absl/random/distributions.h"
+#include "absl/random/mocking_bit_gen.h"
+#include "absl/random/random.h"
 
 namespace {
 using ::testing::Return;

@@ -39,6 +39,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

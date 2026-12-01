@@ -16,6 +16,7 @@
 // POSIX spec:
 //   http://pubs.opengroup.org/onlinepubs/009695399/functions/fprintf.html
 //
+#include "absl/strings/internal/str_format/arg.h"
 
 #include <algorithm>
 #include <cassert>
@@ -29,6 +30,15 @@
 #include <string_view>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/base/optimization.h"
+#include "absl/container/fixed_array.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/internal/str_format/extension.h"
+#include "absl/strings/internal/str_format/float_conversion.h"
+#include "absl/strings/internal/utf8.h"
+#include "absl/strings/numbers.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

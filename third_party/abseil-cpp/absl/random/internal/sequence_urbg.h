@@ -22,6 +22,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -14,9 +14,11 @@
 
 // Unit test for memutil.cc
 
+#include "absl/strings/internal/memutil.h"
 
 #include <cstdlib>
 
+#include "gtest/gtest.h"
 
 namespace {
 

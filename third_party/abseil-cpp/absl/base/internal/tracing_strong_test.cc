@@ -14,6 +14,11 @@
 #include <tuple>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/tracing.h"
 
 #if ABSL_HAVE_ATTRIBUTE_WEAK
 

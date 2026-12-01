@@ -16,12 +16,16 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 #endif
 
+#include "absl/time/internal/cctz/src/time_zone_libc.h"
 
 #include <chrono>
 #include <ctime>
 #include <limits>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/time/internal/cctz/include/cctz/civil_time.h"
+#include "absl/time/internal/cctz/include/cctz/time_zone.h"
 
 #if defined(_AIX)
 extern "C" {

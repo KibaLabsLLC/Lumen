@@ -20,6 +20,11 @@
 #include <cstring>
 #include <memory>
 
+#include "absl/base/config.h"
+#include "absl/crc/crc32c.h"
+#include "absl/crc/internal/crc.h"
+#include "absl/crc/internal/crc32_x86_arm_combined_simd.h"
+#include "absl/crc/internal/crc32c_inline.h"
 
 // Defined if the class AcceleratedCrcMemcpyEngine exists.
 // TODO(b/299127771): Consider relaxing the pclmul requirement once the other

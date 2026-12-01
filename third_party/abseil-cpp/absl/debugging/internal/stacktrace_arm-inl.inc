@@ -19,6 +19,8 @@
 
 #include <cstdint>
 
+#include "absl/debugging/internal/addresses.h"
+#include "absl/debugging/stacktrace.h"
 
 // WARNING:
 // This only works if all your code is in either ARM or THUMB mode.  With

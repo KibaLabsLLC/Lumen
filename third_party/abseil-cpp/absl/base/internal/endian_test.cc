@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/endian.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -21,6 +22,9 @@
 #include <random>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/unaligned_access.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

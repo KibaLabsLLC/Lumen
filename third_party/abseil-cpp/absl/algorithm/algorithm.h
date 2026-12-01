@@ -26,6 +26,8 @@
 #include <iterator>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

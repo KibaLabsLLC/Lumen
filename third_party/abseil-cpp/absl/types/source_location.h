@@ -45,6 +45,8 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
 
 // This needs to come after absl/base/config.h, which is responsible for
 // defining ABSL_HAVE_STD_SOURCE_LOCATION

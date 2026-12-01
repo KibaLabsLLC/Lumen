@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/fixed_array.h"
 
 #include <stdio.h>
 
@@ -30,6 +31,15 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/exception_testing.h"
+#include "absl/base/internal/iterator_traits_test_helper.h"
+#include "absl/base/options.h"
+#include "absl/container/internal/test_allocator.h"
+#include "absl/hash/hash_testing.h"
+#include "absl/memory/memory.h"
 
 using ::testing::ElementsAreArray;
 

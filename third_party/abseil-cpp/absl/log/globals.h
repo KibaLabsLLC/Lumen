@@ -21,6 +21,11 @@
 #ifndef ABSL_LOG_GLOBALS_H_
 #define ABSL_LOG_GLOBALS_H_
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/log_severity.h"
+#include "absl/log/internal/vlog_config.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/internal/futex_waiter.h"
 
 #ifdef ABSL_INTERNAL_HAVE_FUTEX_WAITER
 
@@ -19,6 +20,11 @@
 #include <cerrno>
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/optimization.h"
+#include "absl/synchronization/internal/futex.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

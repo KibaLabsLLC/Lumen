@@ -20,6 +20,10 @@
 #include <istream>
 #include <ostream>
 
+#include "absl/base/config.h"
+#include "absl/base/optimization.h"
+#include "absl/random/internal/fast_uniform_bits.h"
+#include "absl/random/internal/iostream_state_saver.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

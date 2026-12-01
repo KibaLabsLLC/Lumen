@@ -27,6 +27,11 @@
 
 #include <atomic>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/thread_identity.h"
+#include "absl/synchronization/internal/create_thread_identity.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
+#include "absl/time/time.h"
 
 namespace gloop_do_not_use {
 struct SynchronizationBenchmarkPeer;

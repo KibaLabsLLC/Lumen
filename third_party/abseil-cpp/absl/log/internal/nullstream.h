@@ -26,6 +26,10 @@
 #include <ios>
 #include <ostream>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/log_severity.h"
+#include "absl/strings/string_view.h"
 
 #ifdef _WIN32
 #include <cstdlib>

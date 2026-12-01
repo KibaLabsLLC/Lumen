@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/has_absl_stringify.h"
 
 #include <optional>
 #include <string>
 
+#include "gtest/gtest.h"
 
 namespace {
 

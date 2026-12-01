@@ -15,6 +15,9 @@
 #include <cstring>
 #include <string>
 
+#include "absl/base/internal/raw_logging.h"
+#include "absl/strings/str_replace.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

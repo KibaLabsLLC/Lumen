@@ -27,6 +27,12 @@
 #include <variant>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/log/internal/container.h"
+#include "absl/meta/internal/requires.h"
+#include "absl/strings/has_absl_stringify.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 // NOTE: we do not want to expand the dependencies of this library. All
 // compatibility detection must be done in a generic way, without having to

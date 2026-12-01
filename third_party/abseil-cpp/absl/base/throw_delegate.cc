@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/throw_delegate.h"
 
 #include <cstdlib>
 #include <functional>
@@ -19,6 +20,8 @@
 #include <stdexcept>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

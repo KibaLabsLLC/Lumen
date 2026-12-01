@@ -14,6 +14,7 @@
 
 // Tests for pointer utilities.
 
+#include "absl/memory/memory.h"
 
 #include <sys/types.h>
 
@@ -25,6 +26,8 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace {
 

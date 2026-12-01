@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/seed_material.h"
 
 #include <fcntl.h>
 
@@ -25,6 +26,12 @@
 #include <string>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/base/dynamic_annotations.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/strings/escaping.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 
 #ifndef _WIN32
 #include <unistd.h>

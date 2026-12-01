@@ -23,6 +23,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/container/inlined_vector.h"
+#include "absl/meta/type_traits.h"
+#include "absl/random/internal/entropy_pool.h"
+#include "absl/random/internal/salted_seed_seq.h"
+#include "absl/random/internal/seed_material.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

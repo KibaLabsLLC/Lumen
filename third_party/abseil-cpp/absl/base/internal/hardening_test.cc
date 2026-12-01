@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/hardening.h"
 
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/macros.h"
+#include "absl/base/options.h"
 
 namespace {
 

@@ -19,6 +19,11 @@
 #include <list>
 #include <random>
 
+#include "absl/container/chunked_queue.h"
+#include "absl/random/random.h"
+#include "absl/status/status.h"
+#include "absl/strings/cord.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

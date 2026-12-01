@@ -27,8 +27,12 @@
 #include <any>  // IWYU pragma: export
 #include <initializer_list>
 
+#include "absl/base/config.h"
 
 // Include-what-you-use cleanup required for these headers.
+#include "absl/base/attributes.h"
+#include "absl/base/macros.h"
+#include "absl/utility/utility.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

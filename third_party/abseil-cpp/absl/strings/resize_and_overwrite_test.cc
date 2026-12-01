@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/resize_and_overwrite.h"
 
 #include <algorithm>
 #include <cstddef>
 #include <string>
 
+#include "gtest/gtest.h"
+#include "absl/base/dynamic_annotations.h"
+#include "absl/log/absl_check.h"
 
 namespace {
 

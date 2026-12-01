@@ -16,6 +16,7 @@
 // Raw logging testing is covered by logging_unittest.cc, which is not as
 // portable as this test.
 
+#include "absl/base/internal/raw_logging.h"
 
 #include <cstddef>
 #include <string>
@@ -26,6 +27,9 @@
 
 #endif
 
+#include "gtest/gtest.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 
 namespace {
 

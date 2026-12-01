@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/cpu_detect.h"
 
 #include <cstdint>
 #include <optional>  // IWYU pragma: keep
 #include <string>
 
+#include "absl/base/config.h"
 
 #if defined(__aarch64__) && defined(__linux__)
 #include <asm/hwcap.h>

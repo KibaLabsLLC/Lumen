@@ -110,6 +110,14 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/hardening.h"
+#include "absl/base/internal/iterator_traits.h"
+#include "absl/base/macros.h"
+#include "absl/cleanup/cleanup.h"
+#include "absl/container/internal/chunked_queue.h"
+#include "absl/container/internal/layout.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

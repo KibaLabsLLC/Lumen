@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/damerau_levenshtein_distance.h"
 
 #include <algorithm>
 #include <array>
@@ -20,6 +21,9 @@
 #include <numeric>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/strings/match.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

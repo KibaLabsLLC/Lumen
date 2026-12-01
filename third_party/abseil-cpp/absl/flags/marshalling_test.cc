@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/flags/marshalling.h"
 
 #include <stdint.h>
 
@@ -22,6 +23,8 @@
 #include <string>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/numeric/int128.h"
 
 namespace {
 

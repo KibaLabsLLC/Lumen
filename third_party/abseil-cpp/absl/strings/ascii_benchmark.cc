@@ -18,6 +18,9 @@
 #include <cstddef>
 #include <string>
 
+#include "absl/random/random.h"
+#include "absl/strings/ascii.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

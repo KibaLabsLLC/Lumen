@@ -15,6 +15,7 @@
 #ifndef ABSL_STRINGS_INTERNAL_GENERIC_PRINTER_H_
 #define ABSL_STRINGS_INTERNAL_GENERIC_PRINTER_H_
 
+#include "absl/strings/internal/generic_printer_internal.h"  // IWYU pragma: export
 
 // Helpers for printing objects in generic code.
 //
@@ -75,6 +76,7 @@
 #include <ostream>
 #include <utility>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

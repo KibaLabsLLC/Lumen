@@ -18,6 +18,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
 
 // This class implements CRCs (aka Rabin Fingerprints).
 // Treats the input as a polynomial with coefficients in Z(2),

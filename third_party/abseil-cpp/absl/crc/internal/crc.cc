@@ -39,12 +39,19 @@
 // CRCs by appending zeroes until the data lengths agree then XORing
 // the CRCs.
 
+#include "absl/crc/internal/crc.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <iterator>
 
+#include "absl/base/attributes.h"
+#include "absl/base/internal/endian.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/prefetch.h"
+#include "absl/crc/internal/crc_internal.h"
+#include "absl/numeric/bits.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

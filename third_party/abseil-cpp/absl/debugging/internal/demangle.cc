@@ -15,6 +15,7 @@
 // For reference check out:
 // https://itanium-cxx-abi.github.io/cxx-abi/abi.html#mangling
 
+#include "absl/debugging/internal/demangle.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -25,6 +26,8 @@
 #include <limits>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/debugging/internal/demangle_rust.h"
 
 #ifdef ABSL_INTERNAL_HAS_CXA_DEMANGLE
 #include <cxxabi.h>

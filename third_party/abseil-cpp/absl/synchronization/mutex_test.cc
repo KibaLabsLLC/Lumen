@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/synchronization/mutex.h"
 
 #include <algorithm>
 #include <atomic>
@@ -27,6 +28,17 @@
 #include <type_traits>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/thread_annotations.h"
+#include "absl/log/check.h"
+#include "absl/log/log.h"
+#include "absl/random/random.h"
+#include "absl/synchronization/internal/create_thread_identity.h"
+#include "absl/synchronization/internal/thread_pool.h"
+#include "absl/synchronization/notification.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 
 #ifdef _WIN32
 #include <windows.h>

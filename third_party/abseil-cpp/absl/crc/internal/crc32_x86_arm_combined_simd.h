@@ -20,6 +20,9 @@
 #include <cstdint>
 #include <cstring>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/crc/internal/crc.h"
 
 #ifdef __SSE4_2__
 #include <immintrin.h>

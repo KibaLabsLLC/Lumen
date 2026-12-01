@@ -19,6 +19,12 @@
 #ifndef ABSL_TIME_MOCK_CLOCK_H_
 #define ABSL_TIME_MOCK_CLOCK_H_
 
+#include "gmock/gmock.h"
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/synchronization/mutex.h"
+#include "absl/time/clock_interface.h"
+#include "absl/time/time.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

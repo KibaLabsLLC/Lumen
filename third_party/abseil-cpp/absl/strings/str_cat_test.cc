@@ -14,6 +14,7 @@
 
 // Unit tests for all str_cat.h functions
 
+#include "absl/strings/str_cat.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -23,6 +24,10 @@
 #include <string_view>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
 
 #ifdef __ANDROID__
 // Android assert messages only go to system log, so death tests cannot inspect

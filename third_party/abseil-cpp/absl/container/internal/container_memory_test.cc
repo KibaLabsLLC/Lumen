@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/internal/container_memory.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -25,6 +26,15 @@
 #include <typeindex>
 #include <utility>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/no_destructor.h"
+#include "absl/container/internal/test_instance_tracker.h"
+#include "absl/functional/overload.h"
+#include "absl/hash/hash.h"
+#include "absl/meta/type_traits.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

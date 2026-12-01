@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/seed_sequences.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,6 +21,10 @@
 #include <random>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/random/internal/nonsecure_base.h"
+#include "absl/random/random.h"
 namespace {
 
 TEST(SeedSequences, Examples) {

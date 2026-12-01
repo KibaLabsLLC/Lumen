@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/internal/raw_hash_set_resize_impl.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

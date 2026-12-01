@@ -14,11 +14,17 @@
 // limitations under the License.
 //
 
+#include "absl/strings/internal/str_format/extension.h"
 
 #include <cstddef>
 #include <random>
 #include <string>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/random/random.h"
+#include "absl/strings/str_format.h"
+#include "absl/strings/string_view.h"
 
 namespace my_namespace {
 class UserDefinedType {

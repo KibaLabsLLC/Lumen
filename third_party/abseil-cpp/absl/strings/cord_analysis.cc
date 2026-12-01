@@ -12,12 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/cord_analysis.h"
 
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <unordered_set>
 
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
+#include "absl/strings/internal/cord_data_edge.h"
+#include "absl/strings/internal/cord_internal.h"
+#include "absl/strings/internal/cord_rep_btree.h"
+#include "absl/strings/internal/cord_rep_crc.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

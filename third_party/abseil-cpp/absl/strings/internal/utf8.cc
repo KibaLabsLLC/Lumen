@@ -14,11 +14,13 @@
 
 // UTF8 utilities, implemented to reduce dependencies.
 
+#include "absl/strings/internal/utf8.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

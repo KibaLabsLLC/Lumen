@@ -26,6 +26,9 @@
 #include <initializer_list>
 #include <optional>
 
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/utility/utility.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

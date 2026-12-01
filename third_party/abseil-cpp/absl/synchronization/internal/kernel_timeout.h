@@ -21,6 +21,10 @@
 #include <ctime>
 #include <limits>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 
 #ifndef _WIN32
 #include <sys/types.h>

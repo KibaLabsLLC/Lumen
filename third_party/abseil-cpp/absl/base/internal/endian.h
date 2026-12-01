@@ -21,6 +21,11 @@
 #include <cstdint>
 #include <cstdlib>
 
+#include "absl/base/casts.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/unaligned_access.h"
+#include "absl/base/nullability.h"
+#include "absl/base/port.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

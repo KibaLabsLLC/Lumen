@@ -23,6 +23,9 @@
 #include <ostream>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/strings/internal/str_format/output.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

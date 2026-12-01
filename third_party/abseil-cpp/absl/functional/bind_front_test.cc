@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/functional/bind_front.h"
 
 #include <stddef.h>
 
@@ -21,6 +22,10 @@
 #include <type_traits>
 #include <utility>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/memory/memory.h"
 
 namespace {
 

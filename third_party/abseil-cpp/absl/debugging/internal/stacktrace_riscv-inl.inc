@@ -26,6 +26,10 @@
 #include <limits>
 #include <utility>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/debugging/internal/addresses.h"
+#include "absl/debugging/stacktrace.h"
 
 #if defined(__linux__)
 #include <sys/mman.h>

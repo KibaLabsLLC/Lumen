@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/internal/traits.h"
 
 #include <cstdint>
 #include <random>
 #include <type_traits>
 
+#include "gtest/gtest.h"
 
 namespace {
 

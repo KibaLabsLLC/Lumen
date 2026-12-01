@@ -15,6 +15,8 @@
 #ifndef ABSL_LOG_INTERNAL_FNMATCH_H_
 #define ABSL_LOG_INTERNAL_FNMATCH_H_
 
+#include "absl/base/config.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

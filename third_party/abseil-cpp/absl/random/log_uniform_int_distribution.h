@@ -22,6 +22,11 @@
 #include <limits>
 #include <ostream>
 
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/random/internal/iostream_state_saver.h"
+#include "absl/random/internal/traits.h"
+#include "absl/random/uniform_int_distribution.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

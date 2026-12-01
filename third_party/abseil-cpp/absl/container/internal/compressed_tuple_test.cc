@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/internal/compressed_tuple.h"
 
 #include <any>
 #include <memory>
@@ -22,6 +23,12 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/container/internal/test_instance_tracker.h"
+#include "absl/memory/memory.h"
+#include "absl/utility/utility.h"
 
 // These are declared at global scope purely so that error messages
 // are smaller and easier to understand.

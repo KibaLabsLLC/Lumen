@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/chunked_queue.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -28,6 +29,12 @@
 #include <utility>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/macros.h"
+#include "absl/base/throw_delegate.h"
+#include "absl/container/internal/test_allocator.h"
+#include "absl/strings/str_cat.h"
 
 using ::testing::ElementsAre;
 using ::testing::Pair;

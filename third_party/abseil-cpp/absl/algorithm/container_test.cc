@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/algorithm/container.h"
 
 #include <algorithm>
 #include <array>
@@ -31,6 +32,15 @@
 #include <valarray>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/casts.h"
+#include "absl/base/config.h"
+#include "absl/base/macros.h"
+#include "absl/memory/memory.h"
+#include "absl/meta/type_traits.h"
+#include "absl/random/random.h"
+#include "absl/types/span.h"
 
 #ifdef __cpp_lib_span
 #include <span>  // NOLINT(build/c++20)

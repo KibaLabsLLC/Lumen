@@ -17,12 +17,19 @@
 // This allocator is slow and wasteful of memory;
 // it should not be used when performance is key.
 
+#include "absl/base/internal/low_level_alloc.h"
 
 #include <stdint.h>
 
 #include <optional>
 #include <type_traits>
 
+#include "absl/base/call_once.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/direct_mmap.h"
+#include "absl/base/internal/scheduling_mode.h"
+#include "absl/base/macros.h"
+#include "absl/base/thread_annotations.h"
 
 // LowLevelAlloc requires that the platform support low-level
 // allocation of virtual memory. Platforms lacking this cannot use
@@ -56,6 +63,9 @@
 #include <cstddef>
 #include <new>  // for placement-new
 
+#include "absl/base/dynamic_annotations.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/base/internal/spinlock.h"
 
 #if defined(MAP_ANON) && !defined(MAP_ANONYMOUS)
 #define MAP_ANONYMOUS MAP_ANON

@@ -30,6 +30,12 @@
 #include <optional>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/base/fast_type_id.h"
+#include "absl/base/nullability.h"
+#include "absl/flags/internal/commandlineflag.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/optional.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

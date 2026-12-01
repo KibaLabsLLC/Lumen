@@ -26,6 +26,11 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/nullability_traits.h"
+#include "absl/base/nullability.h"
+#include "absl/base/optimization.h"
 
 // ABSL_DIE_IF_NULL()
 //

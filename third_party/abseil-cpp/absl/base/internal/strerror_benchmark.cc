@@ -16,6 +16,8 @@
 #include <cstdio>
 #include <string>
 
+#include "absl/base/internal/strerror.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 void BM_AbslStrError(benchmark::State& state) {

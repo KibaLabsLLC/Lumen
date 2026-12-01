@@ -14,6 +14,7 @@
 // limitations under the License.
 //
 
+#include "absl/debugging/failure_signal_handler.h"
 
 #include <csignal>
 #include <cstdio>
@@ -22,6 +23,15 @@
 #include <fstream>
 #include <string>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "absl/base/attributes.h"
+#include "absl/base/internal/raw_logging.h"
+#include "absl/debugging/stacktrace.h"
+#include "absl/debugging/symbolize.h"
+#include "absl/log/check.h"
+#include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 
 namespace {
 

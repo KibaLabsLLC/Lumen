@@ -21,6 +21,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/config.h"
+#include "absl/numeric/int128.h"
+#include "absl/random/random.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

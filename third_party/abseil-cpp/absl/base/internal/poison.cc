@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/poison.h"
 
 #include <cstdlib>
 
+#include "absl/base/config.h"
+#include "absl/base/internal/direct_mmap.h"
 
 #ifndef _WIN32
 #include <unistd.h>

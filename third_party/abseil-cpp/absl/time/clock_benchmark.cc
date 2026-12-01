@@ -13,6 +13,10 @@
 
 #include <ctime>
 
+#include "absl/base/internal/cycleclock.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
+#include "benchmark/benchmark.h"
 
 #if !defined(_WIN32)
 #include <sys/time.h>

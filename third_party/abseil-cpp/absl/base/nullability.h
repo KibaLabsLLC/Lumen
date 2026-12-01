@@ -184,6 +184,7 @@
 #ifndef ABSL_BASE_NULLABILITY_H_
 #define ABSL_BASE_NULLABILITY_H_
 
+#include "absl/base/config.h"
 
 // ABSL_POINTERS_DEFAULT_NONNULL
 //

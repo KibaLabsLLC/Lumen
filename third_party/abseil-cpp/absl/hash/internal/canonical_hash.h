@@ -20,6 +20,10 @@
 #include <cstring>
 #include <type_traits>
 
+#include "absl/base/casts.h"
+#include "absl/base/config.h"
+#include "absl/hash/hash.h"
+#include "absl/meta/type_traits.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

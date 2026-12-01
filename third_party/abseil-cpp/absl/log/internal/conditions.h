@@ -28,6 +28,9 @@
 #include <atomic>
 #include <cstdint>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/log/internal/voidify.h"
 
 #if defined(_WIN32) || defined(__hexagon__)
 #include <cstdlib>

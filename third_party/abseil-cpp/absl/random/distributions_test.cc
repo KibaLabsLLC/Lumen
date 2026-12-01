@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/random/distributions.h"
 
 #include <cfloat>
 #include <cmath>
@@ -21,6 +22,11 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/meta/type_traits.h"
+#include "absl/numeric/int128.h"
+#include "absl/random/internal/distribution_test_util.h"
+#include "absl/random/random.h"
 
 namespace {
 

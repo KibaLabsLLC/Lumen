@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/time/civil_time.h"
 
 #include <cstddef>
 #include <iomanip>
@@ -21,6 +22,11 @@
 #include <sstream>
 #include <type_traits>
 
+#include "gtest/gtest.h"
+#include "absl/hash/hash_testing.h"
+#include "absl/strings/has_absl_stringify.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
 
 namespace {
 

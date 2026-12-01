@@ -22,6 +22,9 @@
 #include <tuple>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/meta/type_traits.h"
+#include "absl/types/optional.h"
 
 // TODO(b/402804213): Clean up these macros when no longer needed.
 #define ABSL_INTERNAL_SINGLE_ARG(...) __VA_ARGS__

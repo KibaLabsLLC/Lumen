@@ -25,6 +25,7 @@
 // that same internal buffer to generate the human-readable string for
 // text-based log sinks.
 
+#include "absl/log/internal/proto.h"
 
 #include <algorithm>
 #include <cassert>
@@ -32,6 +33,8 @@
 #include <cstdint>
 #include <cstring>
 
+#include "absl/base/config.h"
+#include "absl/types/span.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

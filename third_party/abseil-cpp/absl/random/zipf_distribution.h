@@ -22,6 +22,10 @@
 #include <ostream>
 #include <type_traits>
 
+#include "absl/base/config.h"
+#include "absl/random/internal/iostream_state_saver.h"
+#include "absl/random/internal/traits.h"
+#include "absl/random/uniform_real_distribution.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

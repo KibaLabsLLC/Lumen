@@ -17,6 +17,8 @@
 
 #include <cstddef>
 
+#include "absl/base/config.h"
+#include "absl/crc/crc32c.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

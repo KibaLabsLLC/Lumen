@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/meta/internal/constexpr_testing.h"
 
 #include <cstdlib>
 #include <map>
 #include <string_view>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace {
 

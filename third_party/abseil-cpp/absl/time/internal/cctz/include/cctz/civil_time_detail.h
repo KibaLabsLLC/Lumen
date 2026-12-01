@@ -20,6 +20,7 @@
 #include <ostream>
 #include <type_traits>
 
+#include "absl/base/config.h"
 
 #if __cpp_constexpr >= 201304L || (defined(_MSC_VER) && _MSC_VER >= 1910)
 #if __cpp_inline_variables >= 201606L

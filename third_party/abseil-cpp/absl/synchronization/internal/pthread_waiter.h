@@ -19,6 +19,9 @@
 #if !defined(_WIN32) && !defined(__MINGW32__)
 #include <pthread.h>
 
+#include "absl/base/config.h"
+#include "absl/synchronization/internal/kernel_timeout.h"
+#include "absl/synchronization/internal/waiter_base.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

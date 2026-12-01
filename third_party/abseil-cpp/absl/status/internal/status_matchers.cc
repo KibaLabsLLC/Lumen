@@ -16,10 +16,14 @@
 // File: status_matchers.cc
 // -----------------------------------------------------------------------------
 
+#include "absl/status/internal/status_matchers.h"
 
 #include <ostream>
 #include <string>
 
+#include "gmock/gmock.h"  // gmock_for_status_matchers.h
+#include "absl/base/config.h"
+#include "absl/status/status.h"
 
 namespace absl_testing {
 ABSL_NAMESPACE_BEGIN

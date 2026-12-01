@@ -15,6 +15,12 @@
 #ifndef ABSL_STRINGS_INTERNAL_APPEND_AND_OVERWRITE_H_
 #define ABSL_STRINGS_INTERNAL_APPEND_AND_OVERWRITE_H_
 
+#include "absl/base/config.h"
+#include "absl/base/internal/hardening.h"
+#include "absl/base/macros.h"
+#include "absl/base/optimization.h"
+#include "absl/base/throw_delegate.h"
+#include "absl/strings/resize_and_overwrite.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

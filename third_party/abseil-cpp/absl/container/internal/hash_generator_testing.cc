@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/internal/hash_generator_testing.h"
 
 #include <algorithm>
 #include <deque>
 #include <random>
 #include <string>
 
+#include "absl/base/config.h"
+#include "absl/base/no_destructor.h"
+#include "absl/random/random.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

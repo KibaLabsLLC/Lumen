@@ -20,6 +20,9 @@
 #include <string>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/numeric/int128.h"
+#include "absl/strings/str_cat.h"
 
 namespace {
 

@@ -14,6 +14,8 @@
 
 #include <cstddef>
 
+#include "absl/base/config.h"
+#include "absl/random/internal/randen_traits.h"
 
 // This file contains only the round keys for randen.
 //

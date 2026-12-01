@@ -27,6 +27,8 @@
 #include <cstddef>
 #include <cstring>
 
+#include "absl/base/attributes.h"
+#include "absl/debugging/stacktrace.h"
 
 extern "C" {
 uintptr_t emscripten_stack_snapshot();

@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/base/internal/iterator_traits.h"
 
 #include <forward_list>
 #include <iterator>
 #include <list>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/config.h"
+#include "absl/base/internal/iterator_traits_test_helper.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

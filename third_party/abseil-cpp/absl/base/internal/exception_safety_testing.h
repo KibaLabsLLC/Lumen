@@ -19,6 +19,7 @@
 #ifndef ABSL_BASE_INTERNAL_EXCEPTION_SAFETY_TESTING_H_
 #define ABSL_BASE_INTERNAL_EXCEPTION_SAFETY_TESTING_H_
 
+#include "absl/base/config.h"
 
 #ifdef ABSL_HAVE_EXCEPTIONS
 
@@ -38,6 +39,15 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "absl/base/attributes.h"
+#include "absl/base/internal/pretty_function.h"
+#include "absl/memory/memory.h"
+#include "absl/meta/type_traits.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/substitute.h"
+#include "absl/utility/utility.h"
 
 // TODO(b/500018833): Update the namespace as appropriate.
 namespace testing {

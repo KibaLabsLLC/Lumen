@@ -18,6 +18,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
+#include "absl/strings/internal/cord_internal.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

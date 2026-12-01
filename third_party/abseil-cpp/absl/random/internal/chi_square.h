@@ -26,6 +26,7 @@
 
 #include <cassert>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

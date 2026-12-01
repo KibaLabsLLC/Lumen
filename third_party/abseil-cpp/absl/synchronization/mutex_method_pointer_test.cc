@@ -14,8 +14,10 @@
 
 #include <string>
 
+#include "gtest/gtest.h"
 
 #ifdef _MSC_VER
+#include "absl/synchronization/mutex.h"
 #endif
 
 namespace {

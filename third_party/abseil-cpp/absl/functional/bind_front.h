@@ -31,6 +31,7 @@
 #ifndef ABSL_FUNCTIONAL_BIND_FRONT_H_
 #define ABSL_FUNCTIONAL_BIND_FRONT_H_
 
+#include "absl/base/config.h"
 #if __has_include(<version>)
 #include <version>
 #endif
@@ -42,6 +43,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "absl/functional/internal/front_binder.h"
+#include "absl/utility/utility.h"
 
 // ABSL_INTERNAL_HAVE_STD_NTTP_BIND_FRONT
 //

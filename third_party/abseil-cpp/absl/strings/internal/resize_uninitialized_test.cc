@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/resize_uninitialized.h"
 
 #include <cstddef>
 #include <limits>
 #include <string>
 
+#include "gtest/gtest.h"
 
 namespace {
 

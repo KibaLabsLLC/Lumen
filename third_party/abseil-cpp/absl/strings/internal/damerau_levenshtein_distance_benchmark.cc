@@ -15,6 +15,8 @@
 #include <cstddef>
 #include <string>
 
+#include "absl/strings/internal/damerau_levenshtein_distance.h"
+#include "benchmark/benchmark.h"
 
 namespace {
 

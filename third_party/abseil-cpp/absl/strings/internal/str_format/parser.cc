@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/str_format/parser.h"
 
 #include <assert.h>
 #include <string.h>
@@ -26,6 +27,11 @@
 #include <string>
 #include <unordered_set>
 
+#include "absl/base/attributes.h"
+#include "absl/base/config.h"
+#include "absl/strings/internal/str_format/constexpr_parser.h"
+#include "absl/strings/internal/str_format/extension.h"
+#include "absl/strings/string_view.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

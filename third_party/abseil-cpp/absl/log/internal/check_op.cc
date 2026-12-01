@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/log/internal/check_op.h"
 
 #include <cstdint>
 #include <cstring>
@@ -19,6 +20,11 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/config.h"
+#include "absl/base/nullability.h"
+#include "absl/debugging/leak_check.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 #ifdef _MSC_VER
 #define strcasecmp _stricmp

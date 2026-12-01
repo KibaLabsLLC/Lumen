@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/strings/internal/ostringstream.h"
 
 #include <cassert>
 #include <cstddef>
@@ -21,6 +22,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/base/config.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

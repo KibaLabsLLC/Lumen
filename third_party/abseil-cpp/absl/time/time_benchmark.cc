@@ -15,6 +15,11 @@
 #include <ctime>
 #include <string>
 
+#include "absl/time/civil_time.h"
+#include "absl/time/clock.h"
+#include "absl/time/internal/test_util.h"
+#include "absl/time/time.h"
+#include "benchmark/benchmark.h"
 
 #if !defined(_WIN32)
 #include <sys/time.h>
