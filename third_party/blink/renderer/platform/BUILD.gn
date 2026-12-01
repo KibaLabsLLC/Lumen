@@ -1879,6 +1879,7 @@ component("platform") {
     "//ui/base/mojom:ui_base_types_blink",
     "//ui/gfx",
     "//ui/native_theme/features",
+    "//third_party/dawn/include/dawn:cpp_headers",
   ]
   deps = [
     ":character_property_data",
@@ -1940,6 +1941,7 @@ component("platform") {
     "//ui/gfx/mojom",
     "//ui/gl:buildflags",
     "//ui/native_theme",
+    "//v8/src/inspector:inspector_headers",
   ]
 
   if (has_zstd_compression) {
@@ -2609,6 +2611,9 @@ source_set("blink_platform_unittests_sources") {
     "//url",
     "//url:url_test_support",
     "//url/mojom:test_url_mojom_gurl_blink",
+    "//third_party/dawn/src/dawn/native",
+    "//third_party/dawn/src/dawn/wire",
+    "//third_party/webrtc/api/task_queue:task_queue_test",
   ]
 
   deps += [

@@ -57,6 +57,7 @@ source_set("browser") {
     "//media/mojo/common",
     "//media/mojo/mojom",
     "//mojo/public/cpp/system",
+    "//third_party/openscreen/src/cast/streaming:receiver",
   ]
 
   # MessagePort cannot be used on Windows due to intersection of its
@@ -75,6 +76,8 @@ source_set("browser") {
       "//components/cast/message_port",
       "//components/openscreen_platform",
       "//mojo/public/cpp/bindings",
+      "//third_party/openscreen/src/cast/common:public",
+      "//third_party/openscreen/src/platform:base",
     ]
   } else {
     sources += [ "cast_message_port_converter_trivial.cc" ]
@@ -106,6 +109,8 @@ source_set("unit_tests") {
       "//components/cast_streaming/common:conversions",
       "//components/openscreen_platform",
       "//testing/gtest",
+      "//third_party/openscreen/src/cast/common:public",
+      "//third_party/openscreen/src/platform:base",
     ]
   }
 }

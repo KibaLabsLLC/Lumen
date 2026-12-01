@@ -655,6 +655,7 @@ if (build_with_model_execution) {
       "//services/on_device_model/public/cpp/test_support",
       "//testing/gmock",
       "//testing/gtest",
+      "//third_party/dawn/src/dawn:proc",
     ]
     if (is_android) {
       sources += [
@@ -781,6 +782,7 @@ source_set("delivery_unit_tests") {
     "//services/network:test_support",
     "//testing/gtest",
     "//third_party/zlib/google:zip",
+    "//url",
   ]
 }
 
@@ -893,6 +895,7 @@ if (build_with_model_execution && !is_chrome_for_testing) {
       "//testing/gmock",
       "//testing/gtest",
       "//third_party/tflite:buildflags",
+      "//mojo/public/cpp/base:protobuf_support",
     ]
     if (is_android) {
       sources += [
@@ -903,6 +906,7 @@ if (build_with_model_execution && !is_chrome_for_testing) {
         ":manifest_provider",
         "//services/on_device_model/android",
         "//services/on_device_model/android:test_support",
+        "//services/on_device_model:on_device_model_service",
       ]
     }
   }

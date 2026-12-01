@@ -80,6 +80,7 @@ source_set("impl") {
     "//components/update_client",
     "//ui/base",
     "//url",
+    "//build:branding_buildflags",
   ]
 
   if (use_activity_reporter_internal_constants) {

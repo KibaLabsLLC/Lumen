@@ -240,5 +240,6 @@ source_set("unit_tests") {
     "//third_party/fuzztest",
     "//third_party/libaddressinput:test_support",
     "//ui/base",
+    "//url",
   ]
 }

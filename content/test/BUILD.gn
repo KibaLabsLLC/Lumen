@@ -2175,6 +2175,7 @@ test("content_browsertests") {
       "//third_party/iaccessible2",
       "//third_party/isimpledom",
       "//ui/strings:auto_image_annotation_strings",
+      "//components/app_launch_prefetch",
     ]
     if (is_basic_api_shim) {
       deps += [

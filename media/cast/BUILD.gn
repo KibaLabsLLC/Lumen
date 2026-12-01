@@ -50,6 +50,7 @@ source_set("common") {
   deps = [
     "//media",
     "//media/mojo/mojom:remoting_common",
+    "//third_party/openscreen/src/platform:base",
   ]
 
   public_deps = [
@@ -57,6 +58,9 @@ source_set("common") {
     "//base",
     "//net",
     "//ui/gfx/geometry",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:sender",
+    "//third_party/openscreen/src/platform:api",
   ]
 }
 
@@ -106,6 +110,7 @@ source_set("encoding") {
   deps = [
     ":common",
     "//third_party/opus",
+    "//third_party/openscreen/src/cast/streaming:common",
   ]
 
   # Necessary for AAC audio encoding.
@@ -143,6 +148,8 @@ source_set("sender") {
     "//media/capture:capture_base",
     "//third_party/libyuv",
     "//ui/gfx/geometry",
+    "//third_party/openscreen/src/cast/streaming:sender",
+    "//third_party/openscreen/src/platform:api",
   ]
 }
 
@@ -184,6 +191,8 @@ static_library("test_support") {
     "//third_party/libvpx",
     "//third_party/libyuv",
     "//ui/gfx:test_support",
+    "//third_party/openscreen/src/cast/streaming:receiver",
+    "//third_party/openscreen/src/platform:api",
   ]
 }
 
@@ -217,6 +226,8 @@ test("cast_unittests") {
     "//media/test:run_all_unittests",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:sender",
   ]
 
   if (is_android) {

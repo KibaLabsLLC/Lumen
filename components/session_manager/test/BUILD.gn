@@ -42,5 +42,6 @@ source_set("unit_tests") {
     "//components/user_manager",
     "//google_apis",
     "//testing/gtest",
+    "//components/session_manager:base",
   ]
 }

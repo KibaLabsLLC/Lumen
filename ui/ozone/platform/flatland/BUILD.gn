@@ -66,12 +66,24 @@ source_set("flatland") {
     "//ui/ozone:ozone_base",
     "//ui/ozone/common",
     "//ui/ozone/platform/flatland/mojom",
+    "//third_party/angle/src/common/fuchsia_egl",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.mem:fuchsia.mem_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.sysmem2:fuchsia.sysmem2_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.views:fuchsia.ui.views_cpp_hlcpp_conversion",
+    "//third_party/fuchsia-sdk/sdk/pkg/component_incoming_cpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 
   public_deps = [
     "//ui/gfx/geometry",
     "//ui/ozone:platform_headers",
     "//ui/platform_window",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.element:fuchsia.element_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.composition:fuchsia.ui.composition_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.input3:fuchsia.ui.input3_cpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.pointer:fuchsia.ui.pointer_cpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.pointer:fuchsia.ui.pointer_cpp_hlcpp_conversion",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.views:fuchsia.ui.views_hlcpp",
   ]
 
   data_deps = []
@@ -102,5 +114,6 @@ source_set("flatland_unittests") {
     "//ui/events:test_support",
     "//ui/ozone:platform",
     "//ui/ozone:test_support",
+    "//third_party/fuchsia-sdk/sdk/pkg/scenic_cpp_testing",
   ]
 }

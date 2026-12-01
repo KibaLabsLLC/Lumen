@@ -764,6 +764,7 @@ if (enable_remoting && ((is_linux && ozone_platform_x11) ||
     deps = [
       "//remoting/host",
       "//tools/traffic_annotation:annotations_xml",
+      "//chrome",
     ]
   }
 }

@@ -67,6 +67,7 @@ source_set("core") {
     "//components/enterprise/common/proto:browser_events_proto",
     "//components/enterprise/common/proto:connectors_proto",
     "//components/safe_browsing/core/common/proto:csd_proto",
+    "//ui/base/clipboard:clipboard_types",
   ]
 
   deps = [

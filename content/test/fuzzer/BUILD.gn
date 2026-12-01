@@ -81,6 +81,7 @@ fuzzer_test("signed_exchange_envelope_fuzzer") {
     "//base:i18n",
     "//content/test:test_support",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
+    "//content/browser:for_content_tests",
   ]
   seed_corpus = "//content/test/data/sxg/"
 }
@@ -109,6 +110,7 @@ fuzzer_test("signed_exchange_certificate_chain_fuzzer") {
   deps = [
     "//content/test:test_support",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
+    "//content/browser:for_content_tests",
   ]
   seed_corpus = "//content/test/data/fuzzer_corpus/signed_exchange_certificate_chain_data/"
 }
@@ -235,6 +237,11 @@ content_mojolpm_fuzzer_test("audio_context_manager_mojolpm_fuzzer") {
 fuzzer_test("speech_audio_encoder_fuzzer") {
   sources = [
     "../../browser/speech/audio_encoder_fuzzer.cc",
+    "//components/speech/audio_buffer.cc",
+    "//components/speech/audio_buffer.h",
+    "//components/speech/audio_encoder.cc",
+    "//components/speech/audio_encoder.h",
+    "//content/common/content_export.h",
   ]
 
   deps = [

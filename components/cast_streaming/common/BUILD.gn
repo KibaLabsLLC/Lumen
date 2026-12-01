@@ -22,6 +22,7 @@ source_set("common") {
   deps = [
     "//base",
     "//components/cast_streaming:buildflags",
+    "//third_party/openscreen/src/cast/common:public",
   ]
 }
 

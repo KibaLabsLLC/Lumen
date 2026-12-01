@@ -7,6 +7,9 @@ source_set("test_support") {
   deps = [ "//testing/gtest" ]
   public_deps = [
     "//base",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.media:fuchsia.media_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.media.audio:fuchsia.media.audio_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/fidl_cpp",
   ]
   sources = [
     "fake_audio_capturer.cc",

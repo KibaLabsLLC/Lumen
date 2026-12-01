@@ -757,6 +757,9 @@ android_library("ui_java_test_support") {
     "//third_party/mockito:mockito_java",
     "//ui/android:ui_no_recycler_view_java",
     "//ui/base/cursor/mojom:cursor_type_java",
+    "//base:ui_java",
+    "//build/android:build_java",
+    "//third_party/androidx:androidx_fragment_fragment_java",
   ]
 }
 
@@ -939,6 +942,7 @@ test("ui_android_unittests") {
     "resources/resource_manager_impl_unittest.cc",
     "run_all_unittests.cc",
     "view_android_unittest.cc",
+    "//ui/base/clipboard/clipboard_unittest.cc",
   ]
   deps = [
     ":android",
@@ -1055,6 +1059,7 @@ android_library("ui_unit_device_javatests") {
     "//third_party/junit",
     "//third_party/mockito:mockito_java",
     "//ui/base:clipboard_jni_headers_java",
+    "//build/android:build_java",
   ]
 }
 

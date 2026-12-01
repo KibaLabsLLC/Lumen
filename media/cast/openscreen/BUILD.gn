@@ -46,6 +46,8 @@ source_set("remoting_utils") {
   public_deps = [
     "//base",
     "//media",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:remoting_proto",
   ]
   deps = [ "//components/openscreen_platform" ]
 }
@@ -72,5 +74,7 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
     "//ui/gfx/geometry",
+    "//third_party/openscreen/src/cast/streaming:remoting_proto",
+    "//third_party/openscreen/src/cast/streaming:streaming_configs",
   ]
 }

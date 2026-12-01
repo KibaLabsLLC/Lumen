@@ -366,6 +366,7 @@ source_set("audio") {
     ]
     deps += [
       "//media/fuchsia/common",
+      "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
     ]
   }
 }
@@ -557,6 +558,7 @@ source_set("unit_tests") {
     sources += [ "fuchsia/audio_input_stream_fuchsia_test.cc" ]
     deps += [
       "//media/fuchsia/audio:test_support",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.settings:fuchsia.settings_hlcpp",
     ]
   }
 

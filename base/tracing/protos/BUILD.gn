@@ -28,6 +28,7 @@ proto_library("chrome_track_event") {
     # listing  `chrome_track_event_descriptor_source`'s imports as sources.
     # Conveniently `chrome_track_event_zero` is just such a library.
     ":chrome_track_event_zero",
+    "//third_party/perfetto/protos/perfetto/trace/track_event:source_set",
   ]
 }
 

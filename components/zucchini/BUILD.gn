@@ -314,6 +314,7 @@ test("zucchini_unittests") {
     "//base/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
+    ":buildflags",
   ]
 
   if (is_win) {

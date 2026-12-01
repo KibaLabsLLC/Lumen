@@ -30,6 +30,8 @@ source_set("journal") {
     "//third_party/perfetto:libperfetto",
     "//third_party/protobuf:protobuf_lite",
     "//url",
+    "//third_party/perfetto/protos/perfetto/config:zero_gen",
+    "//third_party/perfetto/protos/perfetto/trace/perfetto:zero_gen",
   ]
   public_deps = [
     ":core",

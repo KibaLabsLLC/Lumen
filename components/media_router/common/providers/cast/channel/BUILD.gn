@@ -56,6 +56,7 @@ static_library("channel") {
     "//content/public/browser",
     "//crypto",
     "//net",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
   ]
   public_deps = [
     "//services/network/public/cpp",
@@ -77,6 +78,7 @@ static_library("test_support") {
     "//services/service_manager/public/cpp",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
   ]
 }
 
@@ -107,6 +109,8 @@ source_set("unit_tests") {
     "//net:test_support",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/openscreen/src/cast/common/certificate/proto:certificate_unittest_proto",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
   ]
 }
 
@@ -175,6 +179,8 @@ fuzzer_test("cast_auth_util_fuzzer") {
     "//net:test_support",
     "//net/data/ssl/certificates:generate_fuzzer_cert_includes",
     "//third_party/libprotobuf-mutator",
+    "//third_party/openscreen/src/cast/common/certificate/proto:certificate_proto",
+    "//third_party/openscreen/src/cast/common/certificate/proto:certificate_proto_fuzzable",
   ]
   seed_corpus = "$target_gen_dir/cast_auth_util_fuzzer_corpus"
   seed_corpus_deps = [ ":cast_auth_util_fuzzer_convert_corpus" ]
@@ -188,6 +194,7 @@ fuzzer_test("cast_framer_ingest_fuzzer") {
     "//components/media_router/common/providers/cast/channel",
     "//net",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
   ]
   seed_corpus = "fuzz_corpus"
 
@@ -202,6 +209,8 @@ fuzzer_test("cast_framer_serialize_fuzzer") {
     ":channel_fuzzer_inputs",
     ":channel_fuzzer_inputs_fuzzable",
     "//third_party/libprotobuf-mutator",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto_fuzzable",
   ]
 
   # TODO(crbug.com/505034799): Migrate to FUZZ_TEST.
@@ -216,6 +225,8 @@ fuzzer_test("cast_message_util_fuzzer") {
     ":channel_fuzzer_inputs",
     ":channel_fuzzer_inputs_fuzzable",
     "//third_party/libprotobuf-mutator",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto_fuzzable",
   ]
 }
 
@@ -232,6 +243,10 @@ fuzzer_test("openscreen_cast_auth_util_fuzzer") {
     "//net/data/ssl/certificates:generate_fuzzer_cert_includes",
     "//third_party/boringssl",
     "//third_party/libprotobuf-mutator",
+    "//third_party/openscreen/src/cast/common:certificate_boringssl",
+    "//third_party/openscreen/src/cast/common/certificate/proto:certificate_proto",
+    "//third_party/openscreen/src/cast/common/certificate/proto:certificate_proto_fuzzable",
+    "//third_party/openscreen/src/cast/sender:channel",
   ]
   seed_corpus = "$target_gen_dir/cast_auth_util_fuzzer_corpus"
   seed_corpus_deps = [ ":cast_auth_util_fuzzer_convert_corpus" ]
@@ -241,6 +256,7 @@ fuzzer_test("openscreen_message_framer_deserialize_fuzzer") {
   sources = [ "openscreen_message_framer_deserialize_fuzzer.cc" ]
   deps = [
     "//components/openscreen_platform",
+    "//third_party/openscreen/src/cast/common:channel",
   ]
   seed_corpus = "fuzz_corpus"
 
@@ -255,6 +271,8 @@ fuzzer_test("openscreen_message_framer_serialize_fuzzer") {
     ":channel_fuzzer_inputs_fuzzable",
     "//components/openscreen_platform",
     "//third_party/libprotobuf-mutator",
+    "//third_party/openscreen/src/cast/common:channel",
+    "//third_party/openscreen/src/cast/common/channel/proto:channel_proto_fuzzable",
   ]
 
   # TODO(crbug.com/505034799): Migrate to FUZZ_TEST.

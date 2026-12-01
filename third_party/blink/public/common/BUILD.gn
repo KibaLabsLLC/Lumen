@@ -385,6 +385,7 @@ if (is_android) {
     visibility = [ ":*" ]
     sources = [
       "$root_gen_dir/third_party/blink/common/features_generated.cc",
+      "//third_party/blink/common/features.cc",
     ]
     template = "//third_party/blink/public/common/android/java_templates/BlinkFeatures.java.tmpl"
     deps = [ "//third_party/blink/common:make_generated_features" ]

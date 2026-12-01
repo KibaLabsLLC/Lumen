@@ -161,5 +161,6 @@ source_set("unit_tests") {
     "//net:test_support",
     "//services/network:test_support",
     "//testing/gtest",
+    "//testing/gmock",
   ]
 }

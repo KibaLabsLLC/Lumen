@@ -182,6 +182,8 @@ component("webnn_service") {
       deps += [
         "//third_party/litert",
         "//third_party/litert:buildflags",
+        "//third_party/dawn/src/dawn:proc",
+        "//third_party/dawn/src/dawn/native",
       ]
       if (build_litert_with_ml_drift) {
         deps += [ "//third_party/litert:ml_drift_webgpu_accelerator" ]

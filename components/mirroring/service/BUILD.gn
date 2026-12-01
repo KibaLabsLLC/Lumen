@@ -65,6 +65,8 @@ component("mirroring_service") {
     "//services/viz/public/cpp/gpu",
     "//ui/base",
     "//ui/gfx",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:sender",
   ]
 
   # Make sure to use the Chromium protobuf headers, and not the ones in
@@ -132,6 +134,9 @@ source_set("unittests") {
     "//third_party/libyuv",
     "//ui/gfx/codec",
     "//ui/gl",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:receiver",
+    "//third_party/openscreen/src/cast/streaming:sender",
   ]
 
   # Make sure to use the Chromium protobuf headers, and not the ones in

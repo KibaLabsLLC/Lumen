@@ -35,6 +35,10 @@ if (use_blink) {
       "//services/tracing/public/cpp",
       "//services/tracing/public/mojom",
       "//third_party/perfetto:libperfetto",
+      "//third_party/perfetto/include/perfetto/ext/trace_processor:export_json",
+      "//third_party/perfetto/include/perfetto/trace_processor:basic_types",
+      "//third_party/perfetto/include/perfetto/trace_processor:storage",
+      "//third_party/perfetto/protos/perfetto/config:lite",
     ]
 
     if (is_win) {
@@ -72,6 +76,9 @@ if (use_blink) {
       "//base",
       "//base/test:test_support",
       "//testing/gtest",
+      "//third_party/perfetto/protos/perfetto/common:lite",
+      "//third_party/perfetto/protos/perfetto/trace:lite",
+      "//third_party/perfetto/protos/perfetto/trace/chrome:lite",
     ]
 
     if (is_posix) {
@@ -117,6 +124,14 @@ source_set("tests") {
     "//services/tracing/public/mojom",
     "//testing/gmock",
     "//testing/gtest",
+    "//mojo/public/cpp/test_support:test_utils",
+    "//third_party/perfetto/include/perfetto/protozero",
+    "//third_party/perfetto/protos/perfetto/common:lite",
+    "//third_party/perfetto/protos/perfetto/trace:lite",
+    "//third_party/perfetto/protos/perfetto/trace/chrome:lite",
+    "//third_party/perfetto/protos/perfetto/trace/interned_data:lite",
+    "//third_party/perfetto/protos/perfetto/trace/profiling:lite",
+    "//third_party/perfetto/protos/perfetto/trace/track_event:lite",
   ]
 
   if (use_blink) {
@@ -140,6 +155,7 @@ source_set("tests") {
     ]
     deps += [
       "//net",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.tracing.perfetto:fuchsia.tracing.perfetto_cpp",
     ]
   }
 

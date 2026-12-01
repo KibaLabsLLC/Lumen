@@ -33,6 +33,10 @@ source_set("fuchsia_component_support") {
   deps = [
     "//build:branding_buildflags",
     "//components/version_info",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.feedback:fuchsia.feedback_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/fidl_cpp_base",
+    "//third_party/fuchsia-sdk/sdk/pkg/inspect_component_cpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 }
 
@@ -42,6 +46,8 @@ source_set("annotations_manager") {
   sources = [ "annotations_manager.cc" ]
   public_deps = [
     "//base",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.element:fuchsia.element_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/fidl_cpp",
   ]
 }
 
@@ -56,6 +62,9 @@ source_set("dynamic_component_host") {
 
   deps = [
     "//base",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.io:fuchsia.io_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/vfs_cpp",
   ]
 
   public_deps = [ "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.component:fuchsia.component_hlcpp" ]
@@ -73,6 +82,7 @@ source_set("test_support") {
   public_deps = [
     "//base",
     "//testing/gmock",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.component",
   ]
   deps = [ "//testing/gtest" ]
 }
@@ -95,5 +105,9 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//components/version_info",
     "//testing/gtest",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.component:fuchsia.component_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/fdio",
+    "//third_party/fuchsia-sdk/sdk/pkg/inspect_component_cpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 }

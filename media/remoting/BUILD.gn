@@ -70,6 +70,7 @@ source_set("remoting_renderer") {
   deps = [
     "//media/mojo/common",
     "//media/mojo/mojom:remoting",
+    "//third_party/openscreen/src/cast/streaming:common",
   ]
 
   # Consumers of the ReceiverController implicitly take a dependency on the

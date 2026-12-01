@@ -503,6 +503,7 @@ blink_core_sources("font_resource") {
     ":font_resource_header",
     "//third_party/blink/public/common",
     "//third_party/blink/renderer/platform:font_rust_headers",
+    "//services/network/public/cpp",
   ]
 }
 

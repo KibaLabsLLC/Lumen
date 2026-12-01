@@ -228,6 +228,7 @@ if (pdf_enable_v8) {
         "//base",
         "//third_party/libprotobuf-mutator",
         "//third_party/pdfium",
+        "//third_party/pdfium/testing/fuzzers:fuzzer_init_public",
       ]
       if (is_component_build) {
         deps += [

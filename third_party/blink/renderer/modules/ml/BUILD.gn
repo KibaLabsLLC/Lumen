@@ -56,6 +56,8 @@ blink_modules_sources("ml") {
     "//services/webnn/public/mojom:mojom_blink",
     "//third_party/blink/public/mojom/webnn:webnn_blink",
     "//third_party/blink/renderer/modules/webgpu",
+    "//third_party/dawn/include/dawn:headers",
+    "//third_party/dawn/src/dawn/wire:headers",
   ]
 
   if (webnn_enable_graph_dump) {
@@ -104,6 +106,9 @@ source_set("unit_tests") {
     sources += [ "ml_test.cc" ]
     deps += [
       "//gpu/command_buffer/client:webgpu_interface",
+      "//third_party/dawn/include/dawn:headers",
+      "//third_party/dawn/src/dawn/native",
+      "//third_party/dawn/src/dawn/wire",
     ]
   }
 }

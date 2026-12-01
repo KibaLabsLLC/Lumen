@@ -113,6 +113,8 @@ static_library("test_support") {
     "//gpu/command_buffer/client:webgpu_interface",
     "//gpu/command_buffer/service",
     "//gpu/ipc:gpu_thread_holder",
+    "//third_party/dawn/include/dawn:cpp_headers",
+    "//third_party/dawn/src/dawn:proc",
   ]
   deps = [
     "//base/test:test_support",
@@ -677,6 +679,10 @@ test("gpu_unittests") {
     deps += [
       "//gpu/config",
       "//net:test_support",
+      "//third_party/dawn/src/dawn:cpp",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
+      "//third_party/dawn/src/dawn/wire",
     ]
   }
 

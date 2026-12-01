@@ -157,6 +157,7 @@ static_library("test_support") {
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/protobuf:protobuf_lite",
+    "//components/gcm_driver/instance_id:test_support",
   ]
 
   deps = [

@@ -297,6 +297,7 @@ source_set("change_password_filling_helper") {
     "//components/password_manager/core/browser/actor_login:frame_util",
     "//mojo/public/cpp/bindings",
     "//third_party/abseil-cpp:absl",
+    ":password_switches",
   ]
 }
 
@@ -672,6 +673,7 @@ source_set("unit_tests") {
     "//third_party/abseil-cpp:test_support",
     "//ui/base",
     "//ui/gfx:test_support",
+    ":password_switches",
   ]
 
   if (!is_android) {

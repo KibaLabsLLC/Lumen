@@ -709,6 +709,8 @@ if (!is_cronet_build) {
       deps += [
         ":content",
         "//content/test:test_support",
+        "//components/metrics/mapping",
+        "//components/metrics/mapping:metrics_name_mapping_proto",
       ]
     }
 

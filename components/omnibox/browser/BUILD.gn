@@ -1136,6 +1136,7 @@ mojom("mojo_bindings") {
     "//ui/gfx/mojom",
     "//ui/gfx/range/mojom",
     "//url/mojom:url_mojom_gurl",
+    "//ui/gfx/geometry/mojom",
   ]
 
   cpp_typemaps = []

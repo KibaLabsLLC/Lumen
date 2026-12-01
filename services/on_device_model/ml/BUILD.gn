@@ -70,6 +70,8 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
       "//services/on_device_model/safety:safety_util",
       "//third_party/abseil-cpp:absl",
       "//third_party/angle:includes",
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
     ]
 
     if (enable_constraints) {

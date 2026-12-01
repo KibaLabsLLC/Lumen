@@ -18,6 +18,7 @@ android_library("benchmark_java") {
     ":benchmark_jni_java",
     "//base:base_java",
     "//third_party/jni_zero:jni_zero_java",
+    "//third_party/android_deps:protobuf_lite_runtime_java",
   ]
   if (_enable_generated_benchmark) {
     deps += [ "//third_party/jni_zero/benchmarks/generated:generated_java" ]

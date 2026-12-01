@@ -18,6 +18,7 @@ source_set("frame") {
     "//base",
     "//components/cast_streaming/common:mojom",
     "//mojo/public/cpp/bindings",
+    "//third_party/openscreen/src/cast/streaming:receiver",
   ]
   deps = [
     "//base",

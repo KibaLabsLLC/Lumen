@@ -754,6 +754,10 @@ if (build_with_chromium && build_litert_with_ml_drift) {
         "//third_party/pthreadpool",
         "//third_party/ruy",
         "//third_party/xnnpack",
+        "//third_party/dawn/include/dawn:cpp_headers",
+        "//third_party/dawn/src/dawn:cpp",
+        "//third_party/dawn/src/dawn:proc",
+        "//third_party/dawn/src/dawn/native:headers",
       ]
       if (use_litert_tflite) {
         deps += [ ":tflite_public_headers" ]
@@ -875,6 +879,7 @@ if (build_with_chromium && build_litert_with_ml_drift) {
       "src/ml_drift_delegate/tflite/support/support_transpose_conv.cc",
       "src/ml_drift_delegate/tflite/support/support_unpack.cc",
       "src/ml_drift_delegate/tflite/support/support_unpooling2d.cc",
+      "//third_party/ml_drift/src/ml_drift/common/default/custom_parsers.cc",
     ]
     visibility = [ ":*" ]
   }
@@ -998,6 +1003,7 @@ if (build_with_chromium && build_litert_with_ml_drift) {
       ":ml_drift_delegate_composite",
       ":ml_drift_delegate_composite_ir",
       ":ml_drift_delegate_tflite",
+      "//third_party/dawn/src/dawn/native",
     ]
     visibility = [
       ":*",
@@ -1904,6 +1910,10 @@ if (use_litert_tflite) {
       "src/tflite/tools/versioning/op_signature.h",
       "src/tflite/util.cc",
       "src/tflite/version.h",
+      "//third_party/tflite/src/tensorflow/lite/experimental/acceleration/mini_benchmark/mini_benchmark.cc",
+      "//third_party/tflite/src/tensorflow/lite/experimental/acceleration/mini_benchmark/mini_benchmark.h",
+      "//third_party/tflite/src/third_party/xla/xla/tsl/util/stats_calculator.cc",
+      "//third_party/tflite/src/third_party/xla/xla/tsl/util/stats_calculator.h",
     ]
 
     if (is_win) {

@@ -29,6 +29,8 @@ source_set("remoting") {
     "//media/mojo/common",
     "//media/mojo/mojom",
     "//mojo/public/cpp/system",
+    "//third_party/openscreen/src/cast/streaming:common",
+    "//third_party/openscreen/src/cast/streaming:receiver",
   ]
 }
 
@@ -47,5 +49,6 @@ source_set("unit_tests") {
     "//components/cast_streaming/browser/common",
     "//media",
     "//media/cast/openscreen:remoting_utils",
+    "//third_party/openscreen/src/cast/streaming:common",
   ]
 }

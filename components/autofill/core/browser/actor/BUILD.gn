@@ -24,6 +24,7 @@ source_set("actor") {
     "//components/actor/core:journal",
     "//components/autofill/core/browser/integrators/actor:actor_form_filling_types",
     "//components/keyed_service/core",
+    "//components/critical_actions/core/browser",
   ]
 
   deps = [
@@ -77,5 +78,6 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
     "//ui/gfx:test_support",
+    "//base/i18n:language_tag",
   ]
 }

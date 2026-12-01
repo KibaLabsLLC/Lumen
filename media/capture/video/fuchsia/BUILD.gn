@@ -22,11 +22,13 @@ source_set("fuchsia") {
     "//base",
     "//media/capture:capture_device_specific",
     "//media/fuchsia/common",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.camera3:fuchsia.camera3_hlcpp",
   ]
 
   deps = [
     "//media",
     "//third_party/libyuv",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 }
 

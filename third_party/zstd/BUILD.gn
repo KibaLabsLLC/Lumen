@@ -95,6 +95,7 @@ source_set("common") {
     "src/lib/common/zstd_deps.h",
     "src/lib/common/zstd_internal.h",
     "src/lib/common/zstd_trace.h",
+    "src/lib/common/bmi2.h",
   ]
   configs -= [
     "//build/config/compiler:chromium_code",

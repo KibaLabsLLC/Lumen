@@ -82,6 +82,7 @@ robolectric_library("junit") {
     "//ui/android:ui_java_test_support",
     "//ui/android:ui_no_recycler_view_java",
     "//ui/android:ui_utils_java",
+    "//components/browser_ui/bottomsheet/android:factory_java",
   ]
   resources_package = "org.chromium.components.browser_ui.adaptive_ui"
 }

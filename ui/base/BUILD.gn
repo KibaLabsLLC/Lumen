@@ -1292,6 +1292,7 @@ test("ui_base_unittests") {
   if (is_android) {
     deps += [
       "//ui/android:ui_java",
+      "//chrome:resources",
     ]
   }
 

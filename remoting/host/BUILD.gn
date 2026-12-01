@@ -794,6 +794,7 @@ static_library("common") {
       "//remoting/host/base",
       "//remoting/host/mac:permission_checking",
       "//ui/events",
+      "//remoting/host/mac:constants",
     ]
   }
 

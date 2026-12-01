@@ -52,6 +52,8 @@ if (build_litert_with_ml_drift) {
         "//third_party/fp16",
         "//third_party/pthreadpool",
         "//third_party/xnnpack",
+        "//third_party/dawn/include/dawn:cpp_headers",
+        "//third_party/dawn/src/dawn/native:headers",
       ]
       if (use_litert_tflite) {
         public_deps += [ "//third_party/litert:tflite_public_headers" ]

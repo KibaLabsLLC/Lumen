@@ -53,11 +53,16 @@ if (!is_win) {
       # Partial implementation of the platform API used by
       # //third_party/openscreen/src/cast/*.
       "//components/openscreen_platform:openscreen_platform_without_sockets",
+      "//third_party/openscreen/src/cast/streaming:common",
+      "//third_party/openscreen/src/cast/streaming:streaming_configs",
+      "//third_party/openscreen/src/platform:base",
     ]
     public_deps = [
       "//base",
       "//components/cast/message_port",
       "//net",
+      "//third_party/openscreen/src/cast/common:public",
+      "//third_party/openscreen/src/cast/streaming:sender",
     ]
   }
 }

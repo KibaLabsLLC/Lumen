@@ -39,5 +39,6 @@ source_set("unit_tests") {
     "//third_party/blink/renderer/platform",
     "//third_party/blink/renderer/platform:test_support",
     "//third_party/blink/renderer/platform/wtf",
+    "//third_party/blink/renderer/core:testing",
   ]
 }

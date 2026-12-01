@@ -146,6 +146,7 @@ component("config") {
     ":gpu_preferences_headers",
     ":process_json",
     "//components/crash/core/common:crash_key",
+    "//third_party/dawn/include/dawn:cpp_headers",
   ]
 
   if (enable_vulkan) {

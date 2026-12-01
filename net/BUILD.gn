@@ -2991,6 +2991,8 @@ if (!is_cronet_build) {
       ":net",
       "//testing/gtest",
       "//third_party/fuzztest:fuzztest_gtest_main",
+      "//base",
+      "//url",
     ]
   }
 }
@@ -4301,6 +4303,7 @@ fuzzer_test("canonicalize_host_fuzzer") {
   sources = [ "base/canonicalize_host_fuzzer.cc" ]
   deps = [
     "//net",
+    "//third_party/icu/fuzzers:fuzzer_support",
   ]
   dict = "base/canonicalize_host_fuzzer.dict"
 }

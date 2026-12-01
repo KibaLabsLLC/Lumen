@@ -473,6 +473,10 @@ component("skia") {
     sources += skia_ports_fontmgr_fuchsia_sources
     deps += [
       "//third_party/icu:icuuc",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.fonts:fuchsia.fonts_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.io:fuchsia.io_hlcpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/zx",
     ]
   }
 
@@ -1325,6 +1329,7 @@ source_set("test_fonts") {
     deps += [
       "//base",
       "//skia",
+      "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
     ]
   }
   if (is_apple) {

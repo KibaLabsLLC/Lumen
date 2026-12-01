@@ -35,6 +35,7 @@ source_set("openscreen_platform") {
     "//mojo/public/cpp/system",
     "//net",
     "//services/network:network_service",
+    "//third_party/openscreen/src/platform:api",
   ]
 
   friend = [ ":unittests" ]
@@ -79,6 +80,7 @@ source_set("openscreen_platform_using_net_sockets") {
   deps = [
     "//base",
     "//net",
+    "//third_party/openscreen/src/platform:api",
   ]
 }
 
@@ -107,6 +109,7 @@ source_set("openscreen_platform_without_sockets") {
   public_deps = [
     "//base",
     "//net",
+    "//third_party/openscreen/src/platform:api",
   ]
 }
 
@@ -124,6 +127,7 @@ if (!is_win && !is_ios) {
     deps = [
       "//base",
       "//components/cast/message_port",
+      "//third_party/openscreen/src/platform:api",
     ]
 
     friend = [ ":unittests" ]
@@ -155,6 +159,7 @@ source_set("unittests") {
     "//services/network/public/mojom",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/openscreen/src/platform:api",
   ]
 
   if (!is_win && !is_ios) {

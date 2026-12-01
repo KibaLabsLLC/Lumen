@@ -231,6 +231,7 @@ if (enable_pdf) {
       "//ui/events/blink",
       "//ui/gfx/codec",
       "//ui/gfx/range",
+      "//ui/gfx/geometry",
     ]
 
     if (is_linux || is_chromeos) {

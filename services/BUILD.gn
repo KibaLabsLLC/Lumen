@@ -236,6 +236,8 @@ if (is_android) {
       "//third_party/androidx:androidx_annotation_annotation_java",
       "//third_party/google-truth:google_truth_java",
       "//third_party/jni_zero:jni_zero_java",
+      "//services/shape_detection/public/mojom:mojom_java",
+      "//ui/gfx/geometry/mojom:mojom_java",
     ]
 
     # Enable tests for MLKit-based implementations for AICore.

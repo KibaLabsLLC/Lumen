@@ -389,6 +389,7 @@ source_set("common") {
     "src/common/sha1.h",
     "src/common/temp_dir.cc",
     "src/common/temp_dir.h",
+    "src/common/logging.cc",
   ]
 
   deps = [ "//third_party/abseil-cpp:absl_full" ]

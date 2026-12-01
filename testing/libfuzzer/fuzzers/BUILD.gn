@@ -520,6 +520,8 @@ if (use_centipede) {
     deps = [
       "//base",
       "//third_party/fuzztest:fuzztest_gtest_main",
+      "//third_party/dawn/src/tint/cmd/fuzz/wgsl:fuzz",
+      "//third_party/dawn/src/tint/lang/wgsl/reader",
     ]
   }
 }

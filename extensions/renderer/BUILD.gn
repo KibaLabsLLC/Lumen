@@ -271,6 +271,8 @@ source_set("renderer") {
     "//third_party/blink/public:blink",
     "//third_party/blink/public/common",
     "//ui/strings:auto_image_annotation_strings_grit",
+    "//chrome:resources",
+    "//third_party/cld_3/src/src:cld_3",
   ]
 
   # TODO(https://crbug.com/356905053): The following files don't compile

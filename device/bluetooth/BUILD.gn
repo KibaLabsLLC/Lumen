@@ -52,6 +52,8 @@ source_set("deprecated_experimental_mojo") {
     "server_socket.h",
     "socket.cc",
     "socket.h",
+    "//device/bluetooth/public/mojom/connect_result_type_converter.h",
+    "//device/bluetooth/public/mojom/gatt_result_type_converter.h",
   ]
 
   if (is_chromeos || is_linux) {

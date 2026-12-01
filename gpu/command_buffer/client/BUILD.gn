@@ -97,6 +97,8 @@ source_set("client_sources") {
     "//skia:buildflags",
     "//ui/gfx:memory_buffer",
     "//ui/gfx/geometry",
+    "//third_party/dawn/include/dawn:cpp_headers_gen",
+    "//third_party/dawn/src/dawn/wire",
   ]
   if (use_ozone) {
     deps += [ "//ui/ozone" ]

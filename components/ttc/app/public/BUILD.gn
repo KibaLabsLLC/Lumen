@@ -27,6 +27,7 @@ source_set("public") {
     "//components/actor/public/mojom:mojo_bindings_shared",
     "//components/optimization_guide/proto:optimization_guide_proto",
     "//url",
+    "//components/actor/core:journal",
   ]
 }
 

@@ -23,6 +23,10 @@ component("fuchsia") {
     "//third_party/abseil-cpp:absl",
     "//ui/base/ime",
     "//ui/events",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.input.virtualkeyboard:fuchsia.input.virtualkeyboard_cpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.input.virtualkeyboard:fuchsia.input.virtualkeyboard_cpp_natural_ostream",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.ui.input3:fuchsia.ui.input3_cpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/component_incoming_cpp",
   ]
 
   deps = [ "//ui/events:dom_keycode_converter" ]

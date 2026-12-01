@@ -2581,6 +2581,7 @@ fuzzer_test("form_structure_fuzzer") {
     "//components/autofill/core/common:fuzzer_support",
     "//ui/base",
     "//ui/resources:ui_test_pak",
+    "//third_party/icu/fuzzers:fuzzer_support",
   ]
   if (is_android) {
     # Provides org.chromium.ui.base.ResourceBundle.

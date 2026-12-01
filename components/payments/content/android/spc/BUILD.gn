@@ -32,6 +32,7 @@ android_library("java") {
     "//ui/android:ui_no_recycler_view_java",
     "//ui/android:ui_recycler_view_java",
     "//url:url_java",
+    "//components/browser_ui/adaptive_ui/android:java",
   ]
 
   resources_package =
@@ -76,6 +77,9 @@ robolectric_library("junit") {
     "//ui/android:ui_recycler_view_java",
     "//url:gurl_java",
     "//url/mojom:url_mojom_origin_java",
+    "//components/browser_ui/adaptive_ui/android:java",
+    "//components/browser_ui/adaptive_ui/android:java_resources",
+    "//third_party/androidx:androidx_activity_activity_java",
   ]
 
   resources_package =

@@ -50,6 +50,7 @@ static_library("sync_sessions") {
     # TODO(crbug.com/525218330): Remove this dependency by moving DeviceType and
     # FormFactor enums from DeviceInfo to components/sync/base.
     "//components/sync_device_info",
+    "//components/signin/public/identity_manager",
   ]
 
   deps = [

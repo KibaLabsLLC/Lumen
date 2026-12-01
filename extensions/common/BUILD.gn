@@ -865,6 +865,7 @@ fuzzer_test("extension_csp_validator_fuzzer") {
   deps = [
     ":common",
     "//base",
+    "//third_party/icu/fuzzers:fuzzer_support",
   ]
 }
 
@@ -876,5 +877,6 @@ fuzzer_test("extension_api_scripts_internal_serialization_fuzzer") {
     "//extensions:test_support",
     "//extensions/common/api",
     "//third_party/abseil-cpp:absl",
+    "//third_party/icu/fuzzers:fuzzer_support",
   ]
 }

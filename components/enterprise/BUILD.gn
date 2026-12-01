@@ -251,6 +251,7 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/content_analysis_sdk:liblcasdk",
+    "//components/device_signals/core/browser",
   ]
 
   if (!is_chromeos) {

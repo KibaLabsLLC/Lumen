@@ -81,5 +81,14 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//chromeos/ash/services/recording/public/mojom",
+    ":test_support",
+    "//components/viz/common",
+    "//media",
+    "//media/capture/mojom:video_capture_buffer",
+    "//mojo/public/cpp/bindings",
+    "//services/viz/privileged/mojom/compositing",
+    "//testing/gtest",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
   ]
 }

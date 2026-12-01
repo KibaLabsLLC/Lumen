@@ -64,6 +64,8 @@ if (is_ios) {
         "web_distiller/core/javascript/extract_features.js",
         "web_distiller/core/javascript/web_distiller.js",
         "web_distiller/core/javascript/web_distiller_triggering.js",
+        "//third_party/node/node_modules/chai/index.js",
+        "//third_party/node/node_modules/mocha/mocha.js",
       ]
       outputs = [ "{{bundle_resources_dir}}/" +
                   "{{source_root_relative_dir}}/{{source_file_part}}" ]
@@ -1521,6 +1523,8 @@ if (is_android) {
       "//components/webapk/android/libs/client:junit",
       "//components/webapps/browser/android:junit",
       "//components/webauthn/android:junit",
+      "//components/sync/android:junit",
+      "//components/sync_preferences/synced_set_up/android:junit",
     ]
     shared_libraries = [ "//components/robolectric:libcomponents_junit_tests($robolectric_toolchain)" ]
   }

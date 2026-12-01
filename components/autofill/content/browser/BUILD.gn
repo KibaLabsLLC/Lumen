@@ -73,6 +73,7 @@ static_library("browser") {
     "//ui/gfx",
     "//ui/gfx/geometry",
     "//url",
+    "//base/i18n:language_tag",
   ]
 
   if (!is_android) {
@@ -163,6 +164,7 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
     "//ui/gfx:test_support",
+    "//base/i18n:language_tag",
   ]
 }
 
@@ -189,5 +191,6 @@ source_set("browser_tests") {
     "//testing/gtest",
     "//ui/display",
     "//ui/gfx/geometry",
+    "//base/i18n:language_tag",
   ]
 }

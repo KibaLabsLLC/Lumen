@@ -27,6 +27,9 @@ source_set("video") {
     "//media/mojo/mojom",
     "//mojo/public/cpp/bindings",
     "//ui/gfx",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.media:fuchsia.media_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.mediacodec:fuchsia.mediacodec_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.sysmem2:fuchsia.sysmem2_hlcpp",
   ]
   deps = [
     "//components/viz/common",
@@ -36,6 +39,8 @@ source_set("video") {
     "//third_party/blink/public:blink_headers",
     "//third_party/libyuv",
     "//ui/ozone",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 }
 
@@ -58,6 +63,9 @@ source_set("unittests") {
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/blink/public/common",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.mediacodec:fuchsia.mediacodec_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.sysmem2:fuchsia.sysmem2_hlcpp",
+    "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
   ]
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

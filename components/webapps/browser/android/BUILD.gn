@@ -84,6 +84,10 @@ java_cpp_enum("webapps_java_enums_srcjar") {
     "add_to_homescreen_installer.h",
     "add_to_homescreen_params.h",
     "shortcut_info.h",
+    "//components/webapps/browser/android/ambient_badge_manager.h",
+    "//components/webapps/browser/banners/app_banner_manager.h",
+    "//components/webapps/browser/banners/app_banner_settings_helper.h",
+    "//components/webapps/browser/installable/installable_metrics.h",
   ]
 }
 

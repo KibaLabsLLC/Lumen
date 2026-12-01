@@ -460,6 +460,7 @@ source_set("unit_tests") {
     "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
+    "//mojo/public/cpp/test_support:test_utils",
   ]
 
   if (is_ios) {
