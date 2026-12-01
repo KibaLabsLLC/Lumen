@@ -1198,8 +1198,9 @@ if (use_blink && !is_cronet_build) {
       "1",
     ]
   } else {
-    _common_web_test_args =
-        [ "@WrappedPath(" + rebase_path(root_build_dir) + ")" ]
+    _common_web_test_args = [ "@WrappedPath(" + rebase_path(
+                                  "//third_party/blink/tools/run_web_tests.py",
+                                  root_build_dir) + ")" ]
   }
   _common_web_test_args += _common_web_test_options
 
