@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <limits>
 
+#include "partition_alloc/build_config.h"
 #include "partition_alloc/partition_alloc_base/bits.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -8,6 +8,7 @@
 
 #include "base/logging.h"
 #include "components/crash/core/common/crash_key.h"
+#include "partition_alloc/oom.h"
 
 namespace blink {
 

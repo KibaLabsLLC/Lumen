@@ -10,6 +10,7 @@
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
 #include "cc/input/browser_controls_offset_tag_modifications.h"
+#include "partition_alloc/oom.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
 #include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"

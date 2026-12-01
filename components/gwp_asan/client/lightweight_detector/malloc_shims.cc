@@ -13,6 +13,7 @@
 #include "base/numerics/checked_math.h"
 #include "components/gwp_asan/client/lightweight_detector/random_eviction_quarantine.h"
 #include "components/gwp_asan/client/sampling_state.h"
+#include "partition_alloc/shim/allocator_shim.h"
 
 namespace gwp_asan::internal::lud {
 

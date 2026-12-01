@@ -60,6 +60,7 @@
 #include "partition_alloc/partition_alloc_forward.h"
 #include "partition_alloc/partition_lock.h"
 #include "partition_alloc/partition_stats.h"
+#include "partition_alloc/slot_start.h"
 
 namespace partition_alloc {
 

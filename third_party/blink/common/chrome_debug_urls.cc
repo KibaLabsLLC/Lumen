@@ -17,6 +17,7 @@
 #include "base/strings/string_split.h"
 #include "base/threading/platform_thread.h"
 #include "build/build_config.h"
+#include "partition_alloc/oom.h"
 #include "third_party/blink/common/crash_helpers.h"
 #include "url/gurl.h"
 

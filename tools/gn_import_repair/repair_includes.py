@@ -13,13 +13,18 @@ other trees alone.  That is invisible until something compiles the file:
 `partition_alloc_base/check.cc` fails with undeclared `CheckError`,
 `PA_BUILDFLAG`, and so on.
 
-This script rebuilds those lines from upstream `main`:
+This script rebuilds those lines from an upstream copy of the same file.  The
+copy comes from upstream `main` and, with `--tag`, from an older upstream tag;
+for each file the copy whose non-include lines match this checkout best is the
+one used, because `main` has moved on since the import and no longer lists
+includes that this tree still needs (`partition_address_space.h` needs
+`tagging.h`, which `main` replaced with `untagged_addr.h`):
 
   * candidates are the C++ files that mention PartitionAlloc (PA_* macros,
     `partition_alloc::`, ...) or live under the partition_alloc tree, plus the
     handful of files that still have such an include;
-  * the local file is aligned against its upstream copy, and inside a region
-    the import emptied, each `#include "partition_alloc/..."` line that this
+  * the local file is aligned against that copy, and inside a region the
+    import emptied, each `#include "partition_alloc/..."` line that this
     checkout lacks is restored at its upstream position.  The stripped lines
     are interleaved with the kept blank lines and `#if`/`#endif` lines, and
     many end in a trailing comment, so they are handled one line at a time
@@ -34,10 +39,12 @@ lines are added; nothing else in the file is touched.
 Typical use:
 
   python3 tools/gn_import_repair/repair_includes.py --check
-  python3 tools/gn_import_repair/repair_includes.py --apply
+  python3 tools/gn_import_repair/repair_includes.py --check --tag 159.0.8154.56
+  python3 tools/gn_import_repair/repair_includes.py --apply --tag 159.0.8154.56
 """
 
 import argparse
+import base64
 import concurrent.futures
 import difflib
 import os
@@ -49,6 +56,12 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UPSTREAM_URL = 'https://raw.githubusercontent.com/chromium/chromium/main/'
+# Same content at a released tag, for a checkout whose sources predate `main`.
+UPSTREAM_TAG_URL = ('https://chromium.googlesource.com/chromium/src/+/'
+                    'refs/tags/{tag}/')
+# How close a copy's non-include lines must be to this checkout's before it is
+# trusted as the oracle for a file.
+MIN_BODY_MATCH = 0.90
 
 # The import only stripped quoted includes of this tree.
 RESTORE_PREFIXES = ('partition_alloc/',)
@@ -146,17 +159,24 @@ def upstream_path(cache, rel):
   return None
 
 
-def fetch_one(cache, rel):
+def fetch_one(cache, rel, tag=None):
   target = pathlib.Path(cache, rel)
   if target.is_file():
     return rel, target.stat().st_size > 0
   try:
     target.parent.mkdir(parents=True, exist_ok=True)
-    url = UPSTREAM_URL + urllib.request.quote(rel)
+    if tag:
+      url = (UPSTREAM_TAG_URL.format(tag=tag)
+             + urllib.request.quote(rel) + '?format=TEXT')
+    else:
+      url = UPSTREAM_URL + urllib.request.quote(rel)
     for attempt in range(3):
       try:
         with urllib.request.urlopen(url, timeout=30) as response:
           data = response.read()
+        if tag:
+          # gitiles serves file contents base64 encoded.
+          data = base64.b64decode(data)
         target.write_bytes(data)
         return rel, True
       except urllib.error.HTTPError as err:
@@ -170,15 +190,35 @@ def fetch_one(cache, rel):
   return rel, False
 
 
-def plan_file(rel, cache, tree):
-  """Returns (file, [(local_index, lines)]) for one source file."""
-  source = pathlib.Path(cache, rel)
-  if not source.is_file() or not source.stat().st_size:
-    return rel, []
+def body(lines):
+  """The file without its include lines, i.e. what the import did not touch."""
+  return [line for line in lines if not INCLUDE_RE.match(line)]
 
+
+def best_oracle(local, oracles):
+  """The upstream copy whose non-include lines match this checkout best."""
+  local_body = body(local)
+  best, best_ratio = None, 0.0
+  for label, lines in oracles:
+    if not lines:
+      continue
+    ratio = difflib.SequenceMatcher(None, body(lines), local_body,
+                                    autojunk=False).ratio()
+    if ratio > best_ratio:
+      best, best_ratio = (label, lines), ratio
+  return best, best_ratio
+
+
+def plan_file(rel, oracles, tree):
+  """Returns (file, [(local_index, lines)], oracle) for one source file."""
   local_path = ROOT / rel
-  upstream = source.read_text(errors='replace').split('\n')
+  if not local_path.is_file():
+    return rel, [], ''
   local = local_path.read_text(errors='replace').split('\n')
+  best, ratio = best_oracle(local, oracles)
+  if best is None or ratio < MIN_BODY_MATCH:
+    return rel, [], ''
+  upstream = best[1]
   present = {line.strip() for line in local}
   present_includes = {
       match.group(1)
@@ -217,7 +257,7 @@ def plan_file(rel, cache, tree):
         continue
       present_includes.add(include)
       items.append((j1 + slot, [line]))
-  return rel, items
+  return rel, items, best[0]
 
 
 def main():
@@ -228,33 +268,49 @@ def main():
                       help='report what would be restored (the default)')
   parser.add_argument('--cache', default=default_cache(),
                       help='directory holding upstream copies of the files')
+  parser.add_argument('--tag', action='append', default=[],
+                      help='also compare against an upstream release tag, e.g. '
+                           'the one this checkout was cut from; per file the '
+                           'closest copy wins. Each tag caches in '
+                           '<cache>_<tag>.')
   parser.add_argument('--jobs', type=int, default=8)
   args = parser.parse_args()
 
   files = sorted(set(candidates()))
-  cache = ROOT / args.cache
   print(f'candidates: {len(files)}')
 
-  with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-    fetched = list(pool.map(lambda rel: fetch_one(cache, rel), files))
-  missing = [rel for rel, ok in fetched if not ok]
-  print(f'upstream copies: {len(files) - len(missing)}'
-        f' (missing {len(missing)})')
+  # One oracle per upstream source; `main` is the first, so a file keeps using
+  # it unless an older tag is a better match for this checkout's text.
+  oracles = {rel: [] for rel in files}
+  for tag in [None] + list(args.tag):
+    label = tag or 'main'
+    cache = ROOT / (args.cache if tag is None else f'{args.cache}_{tag}')
+    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
+      fetched = list(pool.map(lambda rel: fetch_one(cache, rel, tag), files))
+    missing = [rel for rel, ok in fetched if not ok]
+    print(f'upstream copies ({label}): {len(files) - len(missing)}'
+          f' (missing {len(missing)})')
+    for rel, ok in fetched:
+      if ok:
+        copy = pathlib.Path(cache, rel)
+        oracles[rel].append(
+            (label, copy.read_text(errors='replace').split('\n')))
 
   tree = Tree()
   plans = {}
+  chosen = {}
   for rel in files:
-    if rel in missing:
-      continue
-    rel, items = plan_file(rel, cache, tree)
+    rel, items, oracle = plan_file(rel, oracles[rel], tree)
     if items:
       plans[rel] = items
+      chosen[rel] = oracle
 
   total = sum(len(b) for items in plans.values() for _, b in items)
   print(f'files needing restore: {len(plans)}  includes: {total}')
   for rel in list(plans)[:5]:
     for index, block in plans[rel][:3]:
-      print(f'  {rel}:{index + 1}: {len(block)} line(s), e.g. {block[0]}')
+      print(f'  {rel}:{index + 1}: {len(block)} line(s), e.g. {block[0]}'
+            f'  [oracle: {chosen[rel]}]')
 
   if not args.apply:
     if missing:

@@ -149,10 +149,10 @@ python3 tools/gn_import_repair/repair_includes.py --apply
 Candidates are the files that mention PartitionAlloc (`PA_BUILDFLAG(`,
 `PA_DCHECK`, `partition_alloc::`, ...), the files under
 `base/allocator/partition_allocator/src`, and the files that still have such an
-include. Each one is downloaded from upstream `main` (cached next to this
-checkout's git data, `--cache` to move it) and aligned line by line. Inside a
-region the import emptied, every `#include "partition_alloc/..."` line this
-checkout lacks is restored at its upstream position. The lines are restored
+include. Each one is downloaded from upstream (cached next to this checkout's
+git data, `--cache` to move it) and aligned line by line. Inside a region the
+import emptied, every `#include "partition_alloc/..."` line this checkout lacks
+is restored at its upstream position. The lines are restored
 one at a time rather than as a run of bare includes, because the stripped
 includes sit between the blank and `#if` lines the import kept and many of them
 end in a trailing `//` comment (for example
@@ -160,12 +160,36 @@ end in a trailing `//` comment (for example
 what makes `PA_BUILDFLAG` undefined everywhere). Restored lines land back
 inside their `#if` blocks and between the same neighbours as upstream.
 
-`--cache` can also point at a directory filled from upstream archives, which is
-much faster than the per-file downloads when the whole tree needs the pass:
+### Compare against the tag this checkout was cut from, not just `main`
+
+`main` keeps moving, so an include this checkout needs can be gone from it: the
+import stripped `#include "partition_alloc/tagging.h"` from
+`partition_address_space.h`, and `main` now includes `untagged_addr.h` and
+`zero_segment.h` in a version of that file that also replaced the code using
+`kPtrTagMask`; the same happens to `scheduler_loop_quarantine.h`, whose
+`slot_start.h` include `main` no longer needs after its `Traits` refactor.
+Against `main` alone both files look complete, and the build fails anyway. Pass
+the release the sources came from, and each file is read from every oracle:
+`main` and each `--tag`, with the copy whose non-include lines match this
+checkout best (at least `MIN_BODY_MATCH`) deciding.
+
+```sh
+python3 tools/gn_import_repair/repair_includes.py --check --tag 159.0.8154.56
+```
+
+Pick the tag by comparing a pinned revision in `DEPS` (`v8_revision`,
+`skia_revision`, ...) against the same file at upstream tags; per-file the
+closest copy wins, so a roughly right tag is enough and neighbouring tags can
+be given too. A tag caches under `<cache>_<tag>`, so the next run is offline.
+The report names the oracle behind each restored line.
+
+The same pass is easy to run over a whole tree from upstream archives, which is
+much faster than the per-file downloads. Archives are fetched at the chosen
+tag, because `+archive/main/<dir>.tar.gz` has the same drift:
 
 ```bash
 mkdir -p /tmp/pa-up/base && curl -fsSL \
-  "https://chromium.googlesource.com/chromium/src/+archive/main/base.tar.gz" |
+  "https://chromium.googlesource.com/chromium/src/+archive/159.0.8154.56/base.tar.gz" |
   tar xz -C /tmp/pa-up/base
 python3 tools/gn_import_repair/repair_includes.py --check --cache /tmp/pa-up
 ```
@@ -190,3 +214,18 @@ Guards, so a re-run cannot add anything wrong or twice:
 Only include lines are written; no other line is edited, deleted, reordered or
 reformatted, so the diff is additions only. A clean `--check` afterwards means
 the class is repaired; the compiler is still the end-to-end check.
+
+## Checking the includes by compiling
+
+The include pass can only compare text, so the check that it is finished is a
+compile. PartitionAlloc is self-contained enough to check without a Chromium
+build: synthesize the one generated header it needs
+(`gen/partition_alloc/buildflags.h`, one `PA_BUILDFLAG_INTERNAL_<name>()`
+macro per flag listed in `partition_alloc/BUILD.gn`) and syntax-check every
+`.cc` under `base/allocator/partition_allocator/src` with
+`g++ -fsyntax-only -std=gnu++23 -DIS_PARTITION_ALLOC_IMPL -I<src> -Igen`.
+Undeclared PA types and macros are then reported per file, which is how the
+last eleven lines were found; platform-only files (`*_win.cc`, Fuchsia, Apple,
+test-only) still fail on their missing SDK headers and should be read past.
+Any flag value will do for this: the errors looked for are undeclared names,
+which do not depend on which branches are switched on.

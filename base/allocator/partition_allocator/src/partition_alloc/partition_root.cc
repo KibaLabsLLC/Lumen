@@ -52,6 +52,7 @@
 #if PA_BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "wow64apiset.h"
 #endif
 
 #if PA_BUILDFLAG(IS_LINUX) || PA_BUILDFLAG(IS_CHROMEOS)

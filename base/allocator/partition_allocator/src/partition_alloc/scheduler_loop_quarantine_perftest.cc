@@ -26,6 +26,8 @@
 // that weren't read, and is cheaper on lines that were.
 
 
+#include "partition_alloc/scheduler_loop_quarantine.h"
+
 #include <algorithm>
 #include <array>
 #include <cstddef>

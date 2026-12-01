@@ -7,6 +7,7 @@
 #include <ostream>
 
 #include "base/notreached.h"
+#include "partition_alloc/oom.h"
 
 namespace blink {
 

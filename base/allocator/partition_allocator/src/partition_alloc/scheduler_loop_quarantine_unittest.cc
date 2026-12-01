@@ -15,6 +15,7 @@
 #include "partition_alloc/partition_alloc_for_testing.h"
 #include "partition_alloc/partition_page.h"
 #include "partition_alloc/partition_stats.h"
+#include "partition_alloc/scheduler_loop_quarantine.h"
 #include "partition_alloc/scheduler_loop_quarantine_support.h"
 #include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
 #include "partition_alloc/slot_start.h"

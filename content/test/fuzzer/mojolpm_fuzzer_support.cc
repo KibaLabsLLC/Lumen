@@ -15,6 +15,7 @@
 #include "content/browser/network_service_instance_impl.h"  // [nogncheck]
 #include "content/browser/storage_partition_impl.h"         // [nogncheck]
 #include "content/browser/storage_partition_impl_map.h"     // [nogncheck]
+#include "partition_alloc/buildflags.h"
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC)
 #include "base/allocator/partition_alloc_support.h"

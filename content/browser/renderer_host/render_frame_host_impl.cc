@@ -254,6 +254,7 @@
 #include "net/cookies/cookie_setting_override.h"
 #include "net/http/http_util.h"
 #include "net/storage_access_api/status.h"
+#include "partition_alloc/page_allocator.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "services/network/public/cpp/connection_allowlist.h"
 #include "services/network/public/cpp/constants.h"
