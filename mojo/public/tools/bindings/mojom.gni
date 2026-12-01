@@ -54,10 +54,13 @@ declare_args() {
 }
 
 # Closure libraries are needed for mojom_closure_compile, and when
-# js_type_check is enabled on Ash.
+# js_type_check is enabled on Ash. Ash's own WebUI js_library targets depend on
+# the generated *_js_library_for_compile targets unconditionally, so ChromeOS
+# builds always generate the libraries. The Closure type check itself stays
+# behind enable_js_type_check: it needs //chrome/test/data/webui, which KibaOS
+# does not ship.
 if (is_chromeos) {
-  generate_mojom_closure_libraries =
-      enable_mojom_closure_compile || enable_js_type_check
+  generate_mojom_closure_libraries = true
 } else {
   generate_mojom_closure_libraries = false
 }
