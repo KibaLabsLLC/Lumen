@@ -14,6 +14,7 @@ template("symlink") {
                              "deps",
                              "testonly",
                              "visibility",
+                             "metadata",
                            ])
     outputs = [ invoker.output ]
     script = "//build/symlink.py"
@@ -55,6 +56,7 @@ template("binary_symlink") {
                              "output",
                              "testonly",
                              "visibility",
+                             "metadata",
                            ])
     deps = [ invoker.binary_label ]
     data_deps = [ invoker.binary_label ]
