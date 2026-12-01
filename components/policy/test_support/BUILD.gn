@@ -2,8 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//third_party/cast_core/public/src/proto/proto.gni")
-
 static_library("test_support") {
   testonly = true
 
@@ -105,7 +103,6 @@ static_library("test_support") {
   ]
 
   if (is_chromeos || (is_linux && !is_cfi && target_cpu != "arm64")) {
-    public_deps += [ ":remote_commands_service_castcore" ]
     deps += [
       "//components/policy:generated_testonly",
       "//components/policy/proto:proto_internal",
@@ -147,23 +144,11 @@ static_library("test_support") {
 }
 
 if (is_chromeos || (is_linux && !is_cfi && target_cpu != "arm64")) {
-  cast_core_grpc_library("remote_commands_service") {
-    testonly = true
-    sources = [ "remote_commands_service.proto" ]
-    deps = [
-      "//components/policy/proto:proto_internal",
-      "//third_party/private_membership:private_membership_proto",
-    ]
-
-    extra_configs =
-        [ "//third_party/private_membership:private_membership_config" ]
-    import_dirs = [
-      "//components/policy/proto",
-      "//third_party/private_membership/src",
-      "//third_party/shell-encryption/src",
-    ]
-    generate_castcore_stubs = true
-  }
+  # cast_core_grpc_library("remote_commands_service") is not instantiated
+  # here: the cast_core GN template always adds "//chromecast/cast_core/grpc"
+  # to the stub target's public deps, and this fork carries no //chromecast
+  # tree, so gn gen fails on the missing BUILD.gn. Nothing in this tree
+  # includes the generated castcore stubs.
 
   executable("fake_dmserver") {
     testonly = true
