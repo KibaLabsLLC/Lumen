@@ -28,6 +28,8 @@
 
 #include <dev/usb/usb.h>
 
+#include "libusb.h"
+#include "libusbi.h"
 
 struct device_priv {
 	char *devname;				/* name of the ugen(4) node */

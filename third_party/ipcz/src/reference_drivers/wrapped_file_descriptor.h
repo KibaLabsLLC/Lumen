@@ -5,6 +5,8 @@
 #ifndef IPCZ_SRC_REFERENCE_DRIVERS_WRAPPED_FILE_DESCRIPTOR_H_
 #define IPCZ_SRC_REFERENCE_DRIVERS_WRAPPED_FILE_DESCRIPTOR_H_
 
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/object.h"
 
 namespace ipcz::reference_drivers {
 

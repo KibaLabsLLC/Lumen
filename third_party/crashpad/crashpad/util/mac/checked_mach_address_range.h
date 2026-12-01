@@ -17,6 +17,7 @@
 
 #include <mach/mach.h>
 
+#include "util/numeric/checked_address_range.h"
 
 namespace crashpad {
 

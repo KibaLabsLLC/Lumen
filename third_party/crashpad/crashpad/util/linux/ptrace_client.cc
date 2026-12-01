@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/ptrace_client.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -23,6 +24,9 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
+#include "util/file/file_io.h"
+#include "util/linux/ptrace_broker.h"
+#include "util/process/process_memory_linux.h"
 
 namespace crashpad {
 

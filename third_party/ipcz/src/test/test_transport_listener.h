@@ -8,6 +8,8 @@
 #include <functional>
 #include <string_view>
 
+#include "ipcz/driver_transport.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::test {
 

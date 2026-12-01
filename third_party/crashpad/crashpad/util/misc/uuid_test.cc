@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/uuid.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -24,6 +25,7 @@
 #include "base/scoped_generic.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

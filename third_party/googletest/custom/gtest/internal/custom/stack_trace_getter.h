@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/debug/stack_trace.h"
+#include "third_party/googletest/src/googletest/src/gtest-internal-inl.h"
 
 // An implementation of Google Test's OsStackTraceGetterInterface that uses
 // Chromium's base::debug::StackTrace to obtain stringified stack traces.

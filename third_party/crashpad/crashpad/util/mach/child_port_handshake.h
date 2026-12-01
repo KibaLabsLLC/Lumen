@@ -21,6 +21,7 @@
 #include <tuple>
 
 #include "base/files/scoped_file.h"
+#include "util/mach/child_port_types.h"
 
 namespace crashpad {
 

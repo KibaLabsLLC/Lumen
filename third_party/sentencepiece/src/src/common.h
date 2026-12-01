@@ -18,6 +18,12 @@
 #include <cstdint>
 #include <iostream>
 
+#include "absl/log/absl_check.h"
+#include "absl/log/globals.h"
+#include "absl/log/absl_log.h"
+#include "absl/status/status.h"
+#include "absl/status/status_macros.h"
+#include "absl/strings/string_view.h"
 
 #if defined(_WIN32) && !defined(__CYGWIN__)
 #define OS_WIN

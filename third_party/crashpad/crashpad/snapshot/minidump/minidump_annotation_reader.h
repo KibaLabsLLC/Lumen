@@ -20,6 +20,8 @@
 
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
+#include "util/file/file_reader.h"
 
 namespace crashpad {
 namespace internal {

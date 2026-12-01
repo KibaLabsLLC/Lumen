@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/process/process_memory_mac.h"
 
 #include <mach/mach_vm.h>
 #include <string.h>
@@ -22,6 +23,7 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "util/stdlib/strnlen.h"
 
 namespace crashpad {
 

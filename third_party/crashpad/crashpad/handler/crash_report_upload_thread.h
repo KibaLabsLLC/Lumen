@@ -21,6 +21,11 @@
 #include <unordered_map>
 
 #include "build/build_config.h"
+#include "client/crash_report_database.h"
+#include "util/misc/uuid.h"
+#include "util/stdlib/thread_safe_vector.h"
+#include "util/thread/stoppable.h"
+#include "util/thread/worker_thread.h"
 
 namespace crashpad {
 

@@ -15,6 +15,8 @@
 #include "base/memory_coordinator/memory_consumer.h"
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
+#include "leveldb/cache.h"
+#include "leveldb/export.h"
 
 namespace base {
 class SequencedTaskRunner;

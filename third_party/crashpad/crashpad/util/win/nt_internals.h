@@ -18,6 +18,7 @@
 #include <windows.h>
 #include <winternl.h>
 
+#include "util/win/process_structs.h"
 
 // Copied from ntstatus.h because um/winnt.h conflicts with general inclusion of
 // ntstatus.h.

@@ -5,6 +5,8 @@
 #include <string>
 
 #include "base/compiler_specific.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sequenced_queue.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"

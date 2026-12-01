@@ -16,6 +16,7 @@
 // This version has been modified by MediaPipe authors to support bias. Details
 // of the modification is marked below in the code.
 
+#include "mediapipe/util/tflite/operations/transpose_conv_bias.h"
 
 
 namespace mediapipe {

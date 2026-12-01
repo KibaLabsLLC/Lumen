@@ -10,10 +10,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "zlib.h"
 
 /* get definition of internal structure so we can mess with it (see pull()),
    and so we can call inflate_trees() (see cover5()) */
 #define ZLIB_INTERNAL
+#include "inftrees.h"
+#include "inflate.h"
 
 /* XXX: use C++ streams instead of printf/fputs/etc due to portability
  * as type sizes can vary between platforms.
@@ -22,6 +25,7 @@
 #define local static
 
 /* XXX: hacking C assert and plugging into GTest. */
+#include "gtest.h"
 #if defined(assert)
 #undef assert
 #define assert EXPECT_TRUE

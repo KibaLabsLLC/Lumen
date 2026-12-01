@@ -22,6 +22,13 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "snapshot/elf/elf_image_reader.h"
+#include "snapshot/fuchsia/memory_map_fuchsia.h"
+#include "snapshot/module_snapshot.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/numeric/checked_range.h"
+#include "util/process/process_memory_fuchsia.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

@@ -15,6 +15,7 @@
 
 // Author: ericv@google.com (Eric Veach)
 
+#include "s2/s2cellid.h"
 
 #include <algorithm>
 #include <cfloat>
@@ -26,6 +27,8 @@
 #include "base/check_op.h"
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "s2/r1interval.h"
+#include "s2/s2latlng.h"
 
 #ifdef _MSC_VER
 #pragma warning(disable : 4018) /* '<' : signed/unsigned mismatch */

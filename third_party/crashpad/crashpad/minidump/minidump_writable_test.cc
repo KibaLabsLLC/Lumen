@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_writable.h"
 
 #include <string>
 #include <vector>
 
+#include "gtest/gtest.h"
+#include "util/file/string_file.h"
 
 namespace crashpad {
 namespace test {

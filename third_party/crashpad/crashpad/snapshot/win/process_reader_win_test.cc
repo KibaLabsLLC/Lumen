@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/process_reader_win.h"
 
 #include <windows.h>
 #include <string.h>
@@ -24,6 +25,15 @@
 
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "test/scoped_set_thread_name.h"
+#include "test/win/win_multiprocess.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/synchronization/semaphore.h"
+#include "util/thread/thread.h"
+#include "util/win/context_wrappers.h"
+#include "util/win/scoped_process_suspend.h"
 
 namespace crashpad {
 namespace test {

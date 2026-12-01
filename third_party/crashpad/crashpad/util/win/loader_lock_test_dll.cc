@@ -14,6 +14,7 @@
 
 #include <windows.h>
 
+#include "util/win/loader_lock.h"
 
 namespace {
 

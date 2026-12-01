@@ -17,6 +17,9 @@
 
 #include <string>
 
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/win/address_types.h"
+#include "util/win/checked_win_address_range.h"
 
 namespace crashpad {
 

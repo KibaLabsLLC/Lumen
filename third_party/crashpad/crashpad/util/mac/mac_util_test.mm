@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/mac_util.h"
 
 #import <Foundation/Foundation.h>
 #include <stdlib.h>
@@ -19,6 +20,7 @@
 #include <string>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

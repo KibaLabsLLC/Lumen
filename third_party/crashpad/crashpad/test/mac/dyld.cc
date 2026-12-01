@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/mac/dyld.h"
 
 #include <Availability.h>
 #include <dlfcn.h>
@@ -20,6 +21,9 @@
 #include <stdint.h>
 
 #include "base/logging.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "test/scoped_module_handle.h"
+#include "util/numeric/safe_assignment.h"
 
 #if __MAC_OS_X_VERSION_MAX_ALLOWED < __MAC_10_13
 extern "C" {

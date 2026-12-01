@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/string_file.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -19,6 +20,8 @@
 #include <algorithm>
 #include <limits>
 
+#include "gtest/gtest.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/close_stdio.h"
 
 #include <fcntl.h>
 #include <paths.h>

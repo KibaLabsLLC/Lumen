@@ -23,6 +23,16 @@
  * AV1
  */
 
+#include "aom/aom_integer.h"
+#include "aom_dsp/odintrin.h"
+#include "aom_dsp/txfm_common.h"
+#include "av1/common/av1_txfm.h"
+#include "av1/common/common.h"
+#include "av1/common/convolve.h"
+#include "av1/common/enums.h"
+#include "av1/common/filter.h"
+#include "av1/common/quant_common.h"
+#include "av1/common/restoration.h"
 
 struct macroblockd;
 
@@ -415,6 +425,7 @@ void cdef_find_dir_dual_c(const uint16_t *img1, const uint16_t *img2, int stride
 
 void av1_rtcd(void);
 
+#include "config/aom_config.h"
 
 #ifdef RTCD_C
 static void setup_rtcd_internal(void)

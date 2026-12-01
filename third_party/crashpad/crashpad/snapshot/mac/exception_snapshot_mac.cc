@@ -12,9 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/exception_snapshot_mac.h"
 
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "snapshot/mac/cpu_context_mac.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "util/mach/exception_behaviors.h"
+#include "util/mach/exception_types.h"
+#include "util/mach/symbolic_constants_mach.h"
+#include "util/numeric/safe_assignment.h"
 
 namespace crashpad {
 namespace internal {

@@ -22,6 +22,9 @@
  * DSP
  */
 
+#include "vpx/vpx_integer.h"
+#include "vpx_dsp/vpx_dsp_common.h"
+#include "vpx_dsp/vpx_filter.h"
 #if CONFIG_VP9_ENCODER
  struct macroblock_plane;
  struct ScanOrder;
@@ -840,6 +843,7 @@ void vpx_dsp_rtcd(void);
 #include "vpx_config.h"
 
 #ifdef RTCD_C
+#include "vpx_ports/ppc.h"
 static void setup_rtcd_internal(void)
 {
     int flags = ppc_simd_caps();

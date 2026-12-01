@@ -19,6 +19,7 @@
 #include <sys/types.h>
 
 #include "build/build_config.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

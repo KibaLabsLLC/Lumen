@@ -9,6 +9,8 @@
 #include <set>
 
 #include "base/containers/unique_ptr_adapters.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/parcel.h"
 
 namespace ipcz {
 

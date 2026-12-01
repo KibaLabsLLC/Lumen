@@ -15,17 +15,24 @@
 #include "base/logging.h"
 #include "base/logging/logging_settings.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/main_arguments.h"
+#include "test/multiprocess_exec.h"
 
 #if defined(CRASHPAD_TEST_LAUNCHER_GOOGLEMOCK)
+#include "gmock/gmock.h"
 #endif  // CRASHPAD_TEST_LAUNCHER_GOOGLEMOCK
 
 #if BUILDFLAG(IS_ANDROID)
+#include "util/linux/initial_signal_dispositions.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 #if BUILDFLAG(IS_IOS)
+#include "test/ios/google_test_setup.h"
 #endif
 
 #if BUILDFLAG(IS_WIN)
+#include "test/win/win_child_process.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 #if defined(CRASHPAD_IS_IN_CHROMIUM)

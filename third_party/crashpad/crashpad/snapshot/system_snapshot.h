@@ -20,6 +20,7 @@
 
 #include <string>
 
+#include "snapshot/cpu_architecture.h"
 
 namespace crashpad {
 

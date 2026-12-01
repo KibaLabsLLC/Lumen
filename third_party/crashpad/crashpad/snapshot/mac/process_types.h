@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#include "snapshot/mac/process_reader_mac.h"
 
 namespace crashpad {
 namespace process_types {
@@ -49,6 +50,7 @@ using Reserved64_64Only64 = uint64_t;
 }  // namespace process_types
 }  // namespace crashpad
 
+#include "snapshot/mac/process_types/traits.h"
 
 // Creates the traits type crashpad::process_types::internal::TraitsGeneric.
 DECLARE_PROCESS_TYPE_TRAITS_CLASS(Generic, 64)
@@ -143,6 +145,7 @@ DECLARE_PROCESS_TYPE_TRAITS_CLASS(Generic, 64)
   } /* namespace process_types */                                     \
   } /* namespace crashpad */
 
+#include "snapshot/mac/process_types/all.proctype"
 
 #undef PROCESS_TYPE_STRUCT_BEGIN
 #undef PROCESS_TYPE_STRUCT_MEMBER

@@ -15,9 +15,12 @@
 
 // Author: ericv@google.com (Eric Veach)
 
+#include "s2/r2rect.h"
 
 #include <iosfwd>
 
+#include "s2/r1interval.h"
+#include "s2/r2.h"
 
 R2Rect R2Rect::FromCenterSize(R2Point const& center, R2Point const& size) {
   return R2Rect(

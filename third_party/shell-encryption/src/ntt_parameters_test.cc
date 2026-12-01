@@ -20,6 +20,7 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/numeric/int128.h"
 #include "constants.h"
 #include "montgomery.h"
 #include "status_macros.h"

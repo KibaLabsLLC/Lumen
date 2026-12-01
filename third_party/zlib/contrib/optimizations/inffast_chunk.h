@@ -10,6 +10,7 @@
    subject to change. Applications should only use zlib.h.
  */
 
+#include "inffast.h"
 
 /* INFLATE_FAST_MIN_INPUT:
    The minimum number of input bytes needed so that we can safely call

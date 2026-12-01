@@ -4,6 +4,8 @@
 
 #include <cstddef>
 
+#include "fuzzer/fuzzer.h"
+#include "fuzzer/ipcz_fuzzer_testcase.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 extern "C" int LLVMFuzzerTestOneInput(const unsigned char* data, size_t size) {

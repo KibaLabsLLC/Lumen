@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/process_reader_mac.h"
 
 #include <Availability.h>
 #include <mach-o/loader.h>
@@ -26,6 +27,9 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "snapshot/mac/mach_o_image_reader.h"
+#include "snapshot/mac/process_types.h"
+#include "util/misc/scoped_forbid_return.h"
 
 namespace {
 

@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/sanitization_information.h"
 
 #include <limits>
 
 #include "base/logging.h"
+#include "client/annotation.h"
 
 namespace crashpad {
 

@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/elf/module_snapshot_elf.h"
 
 #include <endian.h>
 
 #include <algorithm>
 
 #include "base/files/file_path.h"
+#include "snapshot/crashpad_types/image_annotation_reader.h"
+#include "snapshot/memory_snapshot_generic.h"
+#include "util/misc/elf_note_types.h"
 
 namespace crashpad {
 namespace internal {

@@ -20,6 +20,8 @@
 
 #include <string>
 
+#include "util/win/address_types.h"
+#include "util/win/registration_protocol_win_structs.h"
 
 namespace crashpad {
 

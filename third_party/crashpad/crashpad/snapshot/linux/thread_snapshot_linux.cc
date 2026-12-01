@@ -12,10 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/thread_snapshot_linux.h"
 
 #include <sched.h>
 
 #include "base/logging.h"
+#include "snapshot/linux/capture_memory_delegate_linux.h"
+#include "snapshot/linux/cpu_context_linux.h"
+#include "util/misc/reinterpret_bytes.h"
 
 namespace crashpad {
 namespace internal {

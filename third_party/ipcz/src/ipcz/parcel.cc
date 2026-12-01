@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/parcel.h"
 
 #include <cctype>
 #include <cstddef>
@@ -11,6 +12,8 @@
 #include <utility>
 #include <variant>
 
+#include "ipcz/node_link.h"
+#include "ipcz/node_link_memory.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 

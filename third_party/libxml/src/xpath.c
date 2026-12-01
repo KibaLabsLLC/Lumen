@@ -43,6 +43,11 @@
 #include <libxml/pattern.h>
 #endif
 
+#include "private/buf.h"
+#include "private/error.h"
+#include "private/memory.h"
+#include "private/parser.h"
+#include "private/xpath.h"
 
 /* Disabled for now */
 #if 0

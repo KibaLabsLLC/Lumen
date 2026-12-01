@@ -509,6 +509,7 @@ using socket_t = int;
 #endif
 
 #ifdef CPPHTTPLIB_ZLIB_SUPPORT
+#include "third_party/zlib/zlib_crashpad.h"
 #endif
 
 #ifdef CPPHTTPLIB_BROTLI_SUPPORT

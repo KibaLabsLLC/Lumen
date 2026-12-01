@@ -9,6 +9,8 @@
 // other SQLite libraries loaded by the system libraries. This only matters when
 // using the component build, where our SQLite's symbols are visible to the
 // dynamic library loader.
+#include "third_party/sqlite/src/amalgamation_dev/rename_exports.h"
 
 #include "third_party/sqlite/sqlite3_shim_fixups.h"
 
+#include "third_party/sqlite/src/amalgamation_dev/sqlite3.c"

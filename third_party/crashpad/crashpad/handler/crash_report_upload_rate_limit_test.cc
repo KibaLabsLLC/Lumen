@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/crash_report_upload_rate_limit.h"
 
 #include <time.h>
 
 #include <optional>
 
+#include "gtest/gtest.h"
+#include "util/misc/metrics.h"
 
 namespace crashpad::test {
 namespace {

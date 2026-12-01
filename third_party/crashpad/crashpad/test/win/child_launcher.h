@@ -20,6 +20,7 @@
 #include <string>
 
 #include "base/files/file_path.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 namespace test {

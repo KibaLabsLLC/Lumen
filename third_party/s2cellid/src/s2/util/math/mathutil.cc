@@ -13,6 +13,7 @@
 // limitations under the License.
 //
 
+#include "s2/util/math/mathutil.h"
 
 #include <cmath>
 #include <cstdlib>

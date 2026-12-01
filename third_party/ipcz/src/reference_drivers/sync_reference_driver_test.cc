@@ -9,6 +9,8 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "ipcz/api_object.h"
+#include "reference_drivers/sync_reference_driver.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ipcz::reference_drivers {

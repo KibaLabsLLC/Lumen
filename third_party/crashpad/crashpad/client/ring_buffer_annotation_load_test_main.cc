@@ -32,6 +32,13 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/length_delimited_ring_buffer.h"
+#include "client/ring_buffer_annotation.h"
+#include "tools/tool_support.h"
+#include "util/stdlib/string_number_conversion.h"
+#include "util/synchronization/scoped_spin_guard.h"
+#include "util/thread/thread.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

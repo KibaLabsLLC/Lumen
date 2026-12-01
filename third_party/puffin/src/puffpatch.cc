@@ -22,7 +22,20 @@
 #include "base/strings/string_view_util.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
+#include "puffin/memory_stream.h"
+#include "puffin/src/include/puffin/brotli_util.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/file_stream.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/include/puffin/puffpatch.h"
+#include "puffin/src/include/puffin/stream.h"
+#include "puffin/src/logging.h"
+#include "puffin/src/puffin.pb.h"
+#include "puffin/src/puffin_stream.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "zucchini/patch_reader.h"
+#include "zucchini/zucchini.h"
 
 using std::string;
 using std::unique_ptr;

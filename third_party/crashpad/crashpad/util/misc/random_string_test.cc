@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/random_string.h"
 
 #include <sys/types.h>
 
 #include <iterator>
 #include <set>
 
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

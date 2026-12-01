@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/capture_context.h"
 
 #include <stdint.h>
 
 #include <algorithm>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/misc/capture_context_test_util.h"
+#include "util/misc/memory_sanitizer.h"
 
 namespace crashpad {
 namespace test {

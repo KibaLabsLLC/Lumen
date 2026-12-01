@@ -25,6 +25,12 @@
 #include <vector>
 
 #include "base/check_op.h"
+#include "s2/_fpcontractoff.h"
+#include "s2/r2.h"
+#include "s2/r2rect.h"
+#include "s2/s1angle.h"
+#include "s2/s2coords.h"
+#include "s2/util/bits/bits.h"
 
 #ifdef _MSC_VER
 #pragma warning(disable : 4146) /* unary minus operator applied to unsigned \

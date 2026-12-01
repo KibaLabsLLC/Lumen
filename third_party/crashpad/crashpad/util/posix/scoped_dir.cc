@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/scoped_dir.h"
 
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"

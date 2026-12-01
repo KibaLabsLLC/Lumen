@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/process_reader_fuchsia.h"
 
 #include <pthread.h>
 #include <zircon/process.h>
@@ -22,6 +23,11 @@
 #include <iterator>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "test/multiprocess_exec.h"
+#include "test/scoped_set_thread_name.h"
+#include "test/test_paths.h"
+#include "util/fuchsia/scoped_task_suspend.h"
 
 namespace crashpad {
 namespace test {

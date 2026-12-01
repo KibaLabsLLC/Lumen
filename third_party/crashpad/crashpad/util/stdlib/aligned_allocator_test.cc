@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stdlib/aligned_allocator.h"
 
 #include <stdint.h>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <crtdbg.h>

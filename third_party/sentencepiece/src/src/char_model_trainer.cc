@@ -17,6 +17,7 @@
 #include <cmath>
 
 #include "char_model.h"
+#include "absl/status/status.h"
 #include "util.h"
 
 namespace sentencepiece {

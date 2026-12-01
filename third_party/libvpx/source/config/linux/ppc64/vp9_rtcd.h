@@ -22,7 +22,12 @@
  * VP9
  */
 
+#include "vpx/vpx_integer.h"
+#include "vp9/common/vp9_common.h"
+#include "vp9/common/vp9_enums.h"
+#include "vp9/common/vp9_filter.h"
 #if !CONFIG_REALTIME_ONLY && CONFIG_VP9_ENCODER
+#include "vp9/encoder/vp9_temporal_filter.h"
 #endif
 
 struct macroblockd;
@@ -93,6 +98,7 @@ void vp9_rtcd(void);
 #include "vpx_config.h"
 
 #ifdef RTCD_C
+#include "vpx_ports/ppc.h"
 static void setup_rtcd_internal(void)
 {
     int flags = ppc_simd_caps();

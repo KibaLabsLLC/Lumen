@@ -17,6 +17,10 @@
 
 #include <windows.h>
 
+#include "util/misc/address_types.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/process/process_memory.h"
+#include "util/win/process_info.h"
 
 namespace crashpad {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/exception_handler_server.h"
 
 #include <windows.h>
 #include <sys/types.h>
@@ -20,6 +21,13 @@
 #include <vector>
 
 #include "base/strings/utf_string_conversions.h"
+#include "client/crashpad_client.h"
+#include "gtest/gtest.h"
+#include "test/win/win_child_process.h"
+#include "util/thread/thread.h"
+#include "util/win/address_types.h"
+#include "util/win/registration_protocol_win.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 namespace test {

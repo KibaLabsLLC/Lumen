@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/scoped_pr_set_ptracer.h"
 
 #include <errno.h>
 #include <sys/prctl.h>

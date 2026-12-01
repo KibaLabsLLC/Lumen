@@ -23,6 +23,10 @@
  * DSP
  */
 
+#include "aom/aom_integer.h"
+#include "aom_dsp/aom_dsp_common.h"
+#include "av1/common/blockd.h"
+#include "av1/common/enums.h"
 
 
 #ifdef __cplusplus
@@ -1627,8 +1631,10 @@ int aom_vector_var_neon(const int16_t *ref, const int16_t *src, int bwl);
 
 void aom_dsp_rtcd(void);
 
+#include "config/aom_config.h"
 
 #ifdef RTCD_C
+#include "aom_ports/arm.h"
 static void setup_rtcd_internal(void)
 {
     int flags = aom_arm_cpu_caps();

@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/filesystem.h"
 
 #include <sys/time.h>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/filesystem.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_writer.h"
+#include "util/misc/time.h"
 
 namespace crashpad {
 namespace test {

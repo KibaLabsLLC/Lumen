@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/multiprocess_exec.h"
 
 #include <sys/types.h>
 
 #include "base/check.h"
 #include "base/strings/utf_string_conversions.h"
+#include "gtest/gtest.h"
+#include "util/win/command_line.h"
 
 namespace crashpad {
 namespace test {

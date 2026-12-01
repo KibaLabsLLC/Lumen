@@ -19,9 +19,11 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_POSIX)
+#include "util/posix/scoped_dir.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "util/win/scoped_handle.h"
 #endif  // BUILDFLAG(IS_POSIX)
 
 namespace crashpad {

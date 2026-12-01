@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/mach_o_image_segment_reader.h"
 
 #include <mach-o/loader.h>
 
 #include <iterator>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

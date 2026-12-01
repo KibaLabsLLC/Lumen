@@ -20,6 +20,8 @@
 #include <map>
 
 #include "base/logging.h"
+#include "util/linux/ptrace_connection.h"
+#include "util/misc/reinterpret_bytes.h"
 
 namespace crashpad {
 

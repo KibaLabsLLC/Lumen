@@ -18,6 +18,9 @@
 #include <string>
 #include <vector>
 
+#include "util/linux/address_types.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

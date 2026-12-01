@@ -12,12 +12,29 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/linux/crash_report_exception_handler.h"
 
 #include <memory>
 #include <utility>
 
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "client/settings.h"
+#include "handler/linux/capture_snapshot.h"
+#include "minidump/minidump_file_writer.h"
+#include "snapshot/linux/process_snapshot_linux.h"
+#include "snapshot/sanitized/process_snapshot_sanitized.h"
+#include "util/file/file_helper.h"
+#include "util/file/file_reader.h"
+#include "util/file/output_stream_file_writer.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/linux/ptrace_client.h"
+#include "util/misc/implicit_cast.h"
+#include "util/misc/metrics.h"
+#include "util/misc/uuid.h"
+#include "util/stream/base94_output_stream.h"
+#include "util/stream/log_output_stream.h"
+#include "util/stream/zlib_output_stream.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/log.h>

@@ -15,6 +15,10 @@
 #include <getopt.h>
 
 #include "base/files/file_path.h"
+#include "client/annotation.h"
+#include "util/file/file_reader.h"
+#include "snapshot/minidump/process_snapshot_minidump.h"
+#include "tools/tool_support.h"
 
 namespace crashpad {
 namespace {

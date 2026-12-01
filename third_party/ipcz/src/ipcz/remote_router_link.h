@@ -9,7 +9,14 @@
 #include <functional>
 #include <vector>
 
+#include "ipcz/fragment_ref.h"
+#include "ipcz/link_side.h"
+#include "ipcz/link_type.h"
+#include "ipcz/router_link.h"
+#include "ipcz/router_link_state.h"
+#include "ipcz/sublink_id.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include "utf.h"
 
 size_t
 utfnlen(const char *s, size_t len)

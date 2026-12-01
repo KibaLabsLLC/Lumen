@@ -16,6 +16,7 @@
 
 #include "common.h"
 #include "testharness.h"
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 namespace sentencepiece {

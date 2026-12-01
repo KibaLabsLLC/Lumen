@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/memory_map_region_snapshot_win.h"
 
 namespace crashpad {
 namespace internal {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/ios_handler/in_process_intermediate_dump_handler.h"
 
 #include <sys/utsname.h>
 
@@ -21,6 +22,19 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/annotation_list.h"
+#include "client/crashpad_info.h"
+#include "client/simple_string_dictionary.h"
+#include "gtest/gtest.h"
+#include "minidump/minidump_file_writer.h"
+#include "snapshot/ios/process_snapshot_ios_intermediate_dump.h"
+#include "snapshot/minidump/process_snapshot_minidump.h"
+#include "test/scoped_set_thread_name.h"
+#include "test/scoped_temp_dir.h"
+#include "test/test_paths.h"
+#include "util/file/filesystem.h"
+#include "util/misc/capture_context.h"
 
 namespace crashpad {
 namespace test {

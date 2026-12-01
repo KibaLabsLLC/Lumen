@@ -7,6 +7,8 @@
 
 #include <map>
 
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/address_field.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/address_problem.h"
 
 namespace i18n {
 namespace addressinput {

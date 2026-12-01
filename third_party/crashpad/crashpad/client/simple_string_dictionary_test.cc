@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/simple_string_dictionary.h"
 
 #include <string_view>
 
 #include "base/check_op.h"
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
 
 namespace crashpad {
 namespace test {

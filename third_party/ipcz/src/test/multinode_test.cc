@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 
+#include "test/multinode_test.h"
 
 #include <cstring>
 #include <map>
@@ -11,6 +12,10 @@
 #include <thread>
 
 #include "base/compiler_specific.h"
+#include "ipcz/ipcz.h"
+#include "reference_drivers/async_reference_driver.h"
+#include "reference_drivers/sync_reference_driver.h"
+#include "test_buildflags.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/multiprocess_func_list.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
@@ -19,6 +24,10 @@
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 #if BUILDFLAG(ENABLE_IPCZ_MULTIPROCESS_TESTS)
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/multiprocess_reference_driver.h"
+#include "reference_drivers/socket_transport.h"
+#include "test/test_child_launcher.h"
 #endif
 
 namespace ipcz::test {

@@ -20,6 +20,7 @@
 
 #include <memory>
 
+#include "client/crash_report_database.h"
 
 namespace crashpad {
 

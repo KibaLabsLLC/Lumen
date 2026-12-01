@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/debug_rendezvous.h"
 
 #include <stdint.h>
 

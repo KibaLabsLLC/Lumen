@@ -71,6 +71,7 @@
 #ifdef ZLIB_DLL
 #  undef ZLIB_DLL
 #endif
+#include "zlib.h"
 #include "unzip.h"
 
 #ifdef STDC
@@ -929,6 +930,9 @@ local int unz64local_GetCurrentFileInfoInternal(unzFile file,
     if (unz64local_getLong(&s->z_filefunc, s->filestream,&uL) != UNZ_OK)
         err=UNZ_ERRNO;
     file_info_internal.offset_curfile = uL;
+
+
+
 
     lSeek+=file_info.size_filename;
     if (err==UNZ_OK)

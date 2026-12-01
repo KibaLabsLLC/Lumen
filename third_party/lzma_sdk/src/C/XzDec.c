@@ -41,6 +41,8 @@
 // #define USE_SUBBLOCK
 
 #ifdef USE_SUBBLOCK
+#include "Bcj3Dec.c"
+#include "SbDec.h"
 #endif
 
 #include "Xz.h"

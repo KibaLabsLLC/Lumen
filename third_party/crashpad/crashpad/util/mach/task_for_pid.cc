@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/task_for_pid.h"
 
 #include <sys/sysctl.h>
 #include <unistd.h>
@@ -22,6 +23,7 @@
 
 #include "base/apple/mach_logging.h"
 #include "base/apple/scoped_mach_port.h"
+#include "util/posix/process_info.h"
 
 namespace crashpad {
 

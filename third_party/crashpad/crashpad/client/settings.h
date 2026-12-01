@@ -20,8 +20,12 @@
 #include "base/files/file_path.h"
 #include "base/scoped_generic.h"
 #include "build/build_config.h"
+#include "util/file/file_io.h"
+#include "util/misc/initialization_state.h"
+#include "util/misc/uuid.h"
 
 #if BUILDFLAG(IS_IOS)
+#include "util/ios/scoped_background_task.h"
 #endif  // BUILDFLAG(IS_IOS)
 
 namespace crashpad {

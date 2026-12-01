@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crash_report_database.h"
 
 #include <stdint.h>
 #include <sys/stat.h>
@@ -24,6 +25,11 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "client/settings.h"
+#include "util/file/directory_reader.h"
+#include "util/file/filesystem.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/memory_sanitizer.h"
 
 namespace crashpad {
 

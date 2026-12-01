@@ -10,6 +10,14 @@
 #include "base/compiler_specific.h"
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
+#include "ipcz/application_object.h"
+#include "ipcz/box.h"
+#include "ipcz/node_link.h"
+#include "ipcz/node_link_memory.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/parcel.h"
+#include "ipcz/remote_router_link.h"
+#include "ipcz/router.h"
 
 namespace ipcz {
 

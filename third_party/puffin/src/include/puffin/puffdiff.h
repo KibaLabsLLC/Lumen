@@ -8,6 +8,9 @@
 #include <string>
 #include <vector>
 
+#include "puffin/common.h"
+#include "puffin/src/include/puffin/puffpatch.h"
+#include "puffin/stream.h"
 
 namespace puffin {
 

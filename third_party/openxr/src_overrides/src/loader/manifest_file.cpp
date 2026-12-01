@@ -11,10 +11,19 @@
 #define _CRT_SECURE_NO_WARNINGS
 #endif  // defined(_MSC_VER) && !defined(_CRT_SECURE_NO_WARNINGS)
 
+#include "manifest_file.hpp"
 
 #ifdef OPENXR_HAVE_COMMON_CONFIG
+#include "common_config.h"
 #endif  // OPENXR_HAVE_COMMON_CONFIG
 
+#include "filesystem_utils.hpp"
+#include "loader_init_data.hpp"
+#include "loader_platform.hpp"
+#include "loader_properties.hpp"
+#include "platform_utils.hpp"
+#include "loader_logger.hpp"
+#include "unique_asset.h"
 
 #include <json/json.h>
 #include <openxr/openxr.h>
@@ -55,6 +64,7 @@
 #endif  // JSON_USE_EXCEPTIONS
 #endif  // !XRLOADER_DISABLE_EXCEPTION_HANDLING
 
+#include "runtime_interface.hpp"
 
 // Utility functions for finding files in the appropriate paths
 

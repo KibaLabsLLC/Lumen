@@ -12,11 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/scoped_ptrace_attach.h"
 
 #include <errno.h>
 #include <sys/ptrace.h>
 #include <unistd.h>
 
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/multiprocess.h"
+#include "util/file/file_io.h"
+#include "util/linux/scoped_pr_set_ptracer.h"
 
 namespace crashpad {
 namespace test {

@@ -26,11 +26,16 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <smmintrin.h>
+#include "celt_lpc.h"
+#include "stack_alloc.h"
+#include "mathops.h"
+#include "pitch.h"
 #include "x86cpu.h"
 
 #if defined(FIXED_POINT)

@@ -28,6 +28,7 @@
 #define ART_ENABLE_ADDRESS_SANITIZER
 #endif
 #endif
+#include "base/memory_tool.h"
 
 #include "class_accessor-inl.h"
 #include "code_item_accessors-inl.h"

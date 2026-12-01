@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exception_types.h"
 
 #include <kern/exc_resource.h>
 #include <signal.h>
@@ -23,6 +24,9 @@
 
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "util/mac/mac_util.h"
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 namespace test {

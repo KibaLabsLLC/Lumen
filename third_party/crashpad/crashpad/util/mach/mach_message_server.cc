@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/mach_message_server.h"
 
 #include <string.h>
 
@@ -21,6 +22,7 @@
 #include "base/apple/scoped_mach_vm.h"
 #include "base/check_op.h"
 #include "base/logging.h"
+#include "util/mach/mach_message.h"
 
 namespace crashpad {
 

@@ -20,6 +20,7 @@
 
 #include <vector>
 
+#include "util/stream/output_stream_interface.h"
 
 namespace crashpad {
 namespace test {

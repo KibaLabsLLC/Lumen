@@ -12,8 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/thread/worker_thread.h"
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "util/misc/clock.h"
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 namespace test {

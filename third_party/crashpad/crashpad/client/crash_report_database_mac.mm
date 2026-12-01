@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crash_report_database.h"
 
 #import <Foundation/Foundation.h>
 #include <errno.h>
@@ -36,8 +37,16 @@
 #include "base/scoped_generic.h"
 #include "base/strings/strcat.h"
 #include "base/strings/sys_string_conversions.h"
+#include "client/settings.h"
+#include "util/file/directory_reader.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
+#include "util/mac/xattr.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/metrics.h"
 
 #if BUILDFLAG(IS_IOS)
+#include "util/ios/scoped_background_task.h"
 #endif  // BUILDFLAG(IS_IOS)
 
 namespace crashpad {

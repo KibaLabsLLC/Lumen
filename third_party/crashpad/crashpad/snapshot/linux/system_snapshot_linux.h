@@ -21,8 +21,12 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "snapshot/linux/process_reader_linux.h"
+#include "snapshot/system_snapshot.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 #if defined(ARCH_CPU_X86_FAMILY)
+#include "snapshot/x86/cpuid_reader.h"
 #endif  // ARCH_CPU_X86_FAMILY
 
 namespace crashpad {

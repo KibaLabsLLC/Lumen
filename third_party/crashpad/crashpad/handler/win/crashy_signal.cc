@@ -18,6 +18,7 @@
 #include <windows.h>
 
 #include "base/logging.h"
+#include "client/crashpad_client.h"
 
 namespace crashpad {
 namespace {

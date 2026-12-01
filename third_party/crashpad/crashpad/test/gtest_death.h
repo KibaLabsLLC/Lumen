@@ -17,8 +17,10 @@
 
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 
 #if BUILDFLAG(IS_APPLE)
+#include "test/mac/exception_swallower.h"
 #endif
 
 //! \file

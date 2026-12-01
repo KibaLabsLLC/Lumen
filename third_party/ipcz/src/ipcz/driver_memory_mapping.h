@@ -5,6 +5,7 @@
 #ifndef IPCZ_SRC_IPCZ_DRIVER_MEMORY_MAPPING_H_
 #define IPCZ_SRC_IPCZ_DRIVER_MEMORY_MAPPING_H_
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 namespace ipcz {

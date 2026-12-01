@@ -31,6 +31,7 @@
   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+#include "zip.h"
 
 void fuzzer_read(zip_t *za, zip_error_t *error, const char *password) {
     zip_int64_t i, n, ret;

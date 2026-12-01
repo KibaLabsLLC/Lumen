@@ -18,6 +18,8 @@
 #include <map>
 #include <memory>
 
+#include "util/ios/ios_intermediate_dump_format.h"
+#include "util/ios/ios_intermediate_dump_object.h"
 
 namespace crashpad {
 namespace internal {

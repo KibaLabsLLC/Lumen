@@ -17,6 +17,7 @@
 #ifndef RLWE_STATUS_MACROS_H_
 #define RLWE_STATUS_MACROS_H_
 
+#include "absl/status/status.h"
 #include "statusor.h"
 
 // Helper macro that checks if the right hand side (rexpression) evaluates to a

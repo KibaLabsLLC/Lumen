@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/file_stream.h"
 
 #include <fcntl.h>
 
@@ -13,6 +14,8 @@
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/numerics/safe_conversions.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/logging.h"
 
 using std::string;
 

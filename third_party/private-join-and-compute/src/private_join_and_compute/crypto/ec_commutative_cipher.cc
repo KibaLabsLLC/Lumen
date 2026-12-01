@@ -13,11 +13,18 @@
  * limitations under the License.
  */
 
+#include "private_join_and_compute/crypto/ec_commutative_cipher.h"
 
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
+#include "private_join_and_compute/crypto/big_num.h"
+#include "private_join_and_compute/crypto/ec_group.h"
+#include "private_join_and_compute/crypto/elgamal.h"
 
 namespace private_join_and_compute {
 

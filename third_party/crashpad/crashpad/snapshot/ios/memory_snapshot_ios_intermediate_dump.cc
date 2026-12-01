@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/memory_snapshot_ios_intermediate_dump.h"
 
 #include "base/check_op.h"
 

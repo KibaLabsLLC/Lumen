@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/system_snapshot_fuchsia.h"
 
 #include <zircon/syscalls.h>
 
@@ -20,6 +21,7 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/stringprintf.h"
+#include "snapshot/posix/timezone.h"
 
 namespace crashpad {
 namespace internal {

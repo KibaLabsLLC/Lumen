@@ -9,6 +9,11 @@
 #include <functional>
 #include <vector>
 
+#include "ipcz/driver_transport.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/node.h"
+#include "ipcz/node_messages.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

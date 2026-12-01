@@ -21,6 +21,8 @@
 
 #include <string>
 
+#include "util/linux/ptrace_connection.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "test/mock_driver.h"
 
 #include "base/containers/span.h"
 #include "base/no_destructor.h"

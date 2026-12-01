@@ -20,6 +20,9 @@
 
 #include <vector>
 
+#include "snapshot/memory_snapshot.h"
+#include "util/file/file_reader.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

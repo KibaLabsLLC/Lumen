@@ -16,7 +16,14 @@
 //
 //
 
+#include "src/core/lib/security/credentials/token_fetcher/token_fetcher_credentials.h"
 
+#include "src/core/lib/debug/trace.h"
+#include "src/core/lib/event_engine/default_event_engine.h"
+#include "src/core/lib/iomgr/pollset_set.h"
+#include "src/core/lib/promise/context.h"
+#include "src/core/lib/promise/poll.h"
+#include "src/core/lib/promise/promise.h"
 
 namespace grpc_core {
 

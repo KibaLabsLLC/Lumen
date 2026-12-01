@@ -13,6 +13,7 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/functional/any_invocable.h"
+#include "third_party/webrtc/api/units/time_delta.h"
 
 namespace blink {
 

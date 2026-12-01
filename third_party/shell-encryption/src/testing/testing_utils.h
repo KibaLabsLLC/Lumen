@@ -23,6 +23,13 @@
 #include <random>
 #include <vector>
 
+#include "constants.h"
+#include "montgomery.h"
+#include "polynomial.h"
+#include "prng/single_thread_chacha_prng.h"
+#include "status_macros.h"
+#include "symmetric_encryption.h"
+#include "testing/testing_prng.h"
 
 namespace rlwe {
 namespace testing {

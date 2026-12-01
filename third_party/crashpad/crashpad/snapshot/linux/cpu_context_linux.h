@@ -16,6 +16,9 @@
 #define CRASHPAD_SNAPSHOT_LINUX_CPU_CONTEXT_LINUX_H_
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/linux/signal_context.h"
+#include "util/linux/thread_info.h"
 
 namespace crashpad {
 namespace internal {

@@ -25,6 +25,8 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "minidump/minidump_stream_writer.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

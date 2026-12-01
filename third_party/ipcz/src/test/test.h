@@ -5,6 +5,7 @@
 #ifndef IPCZ_SRC_TEST_TEST_H_
 #define IPCZ_SRC_TEST_TEST_H_
 
+#include "test/test_base.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ipcz::test {

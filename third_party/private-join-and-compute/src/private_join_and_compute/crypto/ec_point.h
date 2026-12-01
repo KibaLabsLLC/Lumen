@@ -20,7 +20,10 @@
 #include <string>
 #include <utility>
 
+#include "absl/status/statusor.h"
 #include "third_party/private-join-and-compute/base/private_join_and_compute_export.h"
+#include "private_join_and_compute/crypto/big_num.h"
+#include "private_join_and_compute/crypto/openssl.inc"
 
 namespace private_join_and_compute {
 

@@ -17,8 +17,10 @@
 #ifndef ART_LIBDEXFILE_DEX_DEX_INSTRUCTION_H_
 #define ART_LIBDEXFILE_DEX_DEX_INSTRUCTION_H_
 
+
 #include <android-base/logging.h>
 
+#include "dex_instruction_list.h"
 
 using uint4_t = uint8_t;
 using int4_t = int8_t;

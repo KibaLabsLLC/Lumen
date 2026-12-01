@@ -18,6 +18,8 @@
 
 #include <vector>
 
+#include "absl/status/status.h"
+#include "statusor.h"
 
 namespace rlwe {
 

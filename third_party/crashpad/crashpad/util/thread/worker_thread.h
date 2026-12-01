@@ -18,6 +18,7 @@
 #include <atomic>
 #include <memory>
 
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 

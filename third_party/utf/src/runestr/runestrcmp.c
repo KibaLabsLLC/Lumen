@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <stdint.h>
+#include "utf.h"
 
 int
 runestrncmp(const Rune *s1, const Rune *s2, size_t n)

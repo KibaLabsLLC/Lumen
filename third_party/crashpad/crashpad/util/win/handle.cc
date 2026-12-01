@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/handle.h"
 
 #include <stdint.h>
 
 #include "base/numerics/safe_conversions.h"
+#include "util/misc/from_pointer_cast.h"
 
 namespace crashpad {
 

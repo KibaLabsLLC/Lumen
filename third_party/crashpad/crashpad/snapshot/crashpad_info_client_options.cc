@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/crashpad_info_client_options.h"
 
 #include "base/logging.h"
 

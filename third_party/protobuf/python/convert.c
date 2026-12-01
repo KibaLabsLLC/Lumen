@@ -5,9 +5,15 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/convert.h"
 
+#include "python/message.h"
+#include "python/protobuf.h"
+#include "upb/message/compare.h"
+#include "upb/reflection/def.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 PyObject* PyUpb_UpbToPy(upb_MessageValue val, const upb_FieldDef* f,
                         PyObject* arena) {
@@ -330,3 +336,4 @@ bool upb_Message_IsEqualByDef(const upb_Message* msg1, const upb_Message* msg2,
   return upb_Message_IsEqual(msg1, msg2, m, options);
 }
 
+#include "upb/port/undef.inc"

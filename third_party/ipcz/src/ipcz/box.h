@@ -7,6 +7,10 @@
 
 #include <variant>
 
+#include "ipcz/api_object.h"
+#include "ipcz/application_object.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/parcel_wrapper.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 namespace ipcz {

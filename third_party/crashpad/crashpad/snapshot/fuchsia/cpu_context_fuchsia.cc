@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/cpu_context_fuchsia.h"
 
 #include <string.h>
 

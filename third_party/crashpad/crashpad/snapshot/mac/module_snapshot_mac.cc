@@ -12,11 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/module_snapshot_mac.h"
 
 #include <mach-o/loader.h>
 #include <mach/mach.h>
 
 #include "base/files/file_path.h"
+#include "snapshot/mac/mach_o_image_annotations_reader.h"
+#include "snapshot/mac/mach_o_image_reader.h"
+#include "util/misc/tri_state.h"
+#include "util/misc/uuid.h"
+#include "util/stdlib/strnlen.h"
 
 namespace crashpad {
 namespace internal {

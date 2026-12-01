@@ -9,6 +9,7 @@
 #ifndef DEFLATE_QAT_H
 #define DEFLATE_QAT_H
 
+#include "deflate.h"
 
 #ifdef __cplusplus
 extern "C" {

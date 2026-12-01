@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/mac/crash_report_exception_handler.h"
 
 #include <utility>
 #include <vector>
@@ -21,6 +22,28 @@
 #include "base/files/scoped_file.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "client/settings.h"
+#include "handler/mac/file_limit_annotation.h"
+#include "minidump/minidump_file_writer.h"
+#include "minidump/minidump_user_extension_stream_data_source.h"
+#include "snapshot/crashpad_info_client_options.h"
+#include "snapshot/mac/process_snapshot_mac.h"
+#include "util/file/file_helper.h"
+#include "util/file/file_io.h"
+#include "util/file/file_reader.h"
+#include "util/file/file_writer.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/exc_client_variants.h"
+#include "util/mach/exception_behaviors.h"
+#include "util/mach/exception_ports.h"
+#include "util/mach/exception_types.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/scoped_task_suspend.h"
+#include "util/mach/symbolic_constants_mach.h"
+#include "util/misc/metrics.h"
+#include "util/misc/tri_state.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 

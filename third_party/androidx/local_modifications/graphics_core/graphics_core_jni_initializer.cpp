@@ -4,6 +4,7 @@
 
 #include <jni.h>
 
+#include "third_party/androidx/local_modifications/graphics_core/graphics_core_jni_headers/GraphicsCoreJniLoader_jni.h"
 
 extern "C" jint GraphicsCore_JNI_OnLoad(JNIEnv* env);
 

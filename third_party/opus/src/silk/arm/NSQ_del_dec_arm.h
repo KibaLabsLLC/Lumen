@@ -28,6 +28,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #ifndef SILK_NSQ_DEL_DEC_ARM_H
 #define SILK_NSQ_DEL_DEC_ARM_H
 
+#include "celt/arm/armcpu.h"
 
 #if defined(OPUS_ARM_MAY_HAVE_NEON_INTR)
 void silk_NSQ_del_dec_neon(

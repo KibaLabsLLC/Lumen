@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/synchronization/semaphore.h"
 
 #include <sys/types.h>
 
 #include <iterator>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <pthread.h>

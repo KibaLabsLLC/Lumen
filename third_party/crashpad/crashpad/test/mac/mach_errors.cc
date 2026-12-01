@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/mac/mach_errors.h"
 
 #include "base/strings/stringprintf.h"
 

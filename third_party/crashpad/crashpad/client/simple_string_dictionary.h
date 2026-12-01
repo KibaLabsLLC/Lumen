@@ -23,6 +23,7 @@
 #include <type_traits>
 
 #include "base/check_op.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 

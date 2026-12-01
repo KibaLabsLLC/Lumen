@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <dlfcn.h>
 #include <setjmp.h>
@@ -24,6 +25,32 @@
 
 #include "base/check_op.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/annotation_list.h"
+#include "client/crash_report_database.h"
+#include "client/crashpad_info.h"
+#include "client/simulate_crash.h"
+#include "gtest/gtest.h"
+#include "snapshot/annotation_snapshot.h"
+#include "snapshot/minidump/process_snapshot_minidump.h"
+#include "snapshot/sanitized/sanitization_information.h"
+#include "test/errors.h"
+#include "test/multiprocess.h"
+#include "test/multiprocess_exec.h"
+#include "test/scoped_temp_dir.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
+#include "util/linux/exception_handler_client.h"
+#include "util/linux/exception_information.h"
+#include "util/linux/socket.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/misc/address_types.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/memory_sanitizer.h"
+#include "util/posix/scoped_mmap.h"
+#include "util/posix/signals.h"
+#include "util/thread/thread.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>

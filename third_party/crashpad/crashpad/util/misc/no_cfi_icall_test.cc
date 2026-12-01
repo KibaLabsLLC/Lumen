@@ -12,14 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/no_cfi_icall.h"
 
 #include <stdio.h>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "util/win/get_function.h"
 #else
 #include <dlfcn.h>
 #include <sys/types.h>

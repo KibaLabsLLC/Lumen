@@ -21,6 +21,7 @@
 #include <libxml/parser.h>
 #include <libxml/tree.h>
 
+#include "private/buf.h"
 
 #ifndef SIZE_MAX
 #define SIZE_MAX ((size_t) -1)

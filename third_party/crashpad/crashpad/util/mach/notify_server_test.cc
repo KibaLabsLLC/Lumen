@@ -12,11 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/notify_server.h"
 
 #include <stddef.h>
 
 #include "base/apple/scoped_mach_port.h"
 #include "base/compiler_specific.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/mach_message_server.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

@@ -16,6 +16,10 @@
 #define CRASHPAD_UTIL_IOS_IOS_INTERMEDIATE_DUMP_INTERFACE_H_
 
 #include "base/files/file_path.h"
+#include "util/file/file_reader.h"
+#include "util/file/filesystem.h"
+#include "util/file/string_file.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

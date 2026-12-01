@@ -2,12 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "test/test_base.h"
 
 #include <chrono>
 #include <thread>
 
+#include "api.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/node.h"
+#include "ipcz/router.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/synchronization/notification.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::test::internal {
 

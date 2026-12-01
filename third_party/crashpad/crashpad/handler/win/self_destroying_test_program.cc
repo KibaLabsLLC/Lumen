@@ -18,6 +18,8 @@
 #include <winternl.h>
 
 #include "base/logging.h"
+#include "client/crashpad_client.h"
+#include "snapshot/win/process_reader_win.h"
 
 namespace crashpad {
 namespace {

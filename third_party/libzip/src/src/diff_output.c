@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "compat.h"
 
 static void ensure_header(diff_output_t *output) {
     if (output->archive_names[0] != NULL) {

@@ -16,6 +16,7 @@
 
 #include <string>
 
+#include "sentencepiece_model.pb.h"
 #include "testharness.h"
 #include "util.h"
 

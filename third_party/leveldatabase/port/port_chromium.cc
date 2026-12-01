@@ -2,11 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
+#include "port/port_chromium.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
 
+#include "third_party/crc32c/src/include/crc32c/crc32c.h"
+#include "third_party/snappy/src/snappy.h"
 
 namespace leveldb {
 namespace port {

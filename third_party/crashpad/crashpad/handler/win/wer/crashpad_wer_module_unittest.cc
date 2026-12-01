@@ -12,8 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include "base/files/file_path.h"
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "util/win/registration_protocol_win.h"
 
 #include <Windows.h>
 #include <werapi.h>

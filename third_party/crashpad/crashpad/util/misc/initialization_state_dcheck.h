@@ -21,6 +21,7 @@
 
 #include "base/check_op.h"
 #include "build/build_config.h"
+#include "util/misc/initialization_state.h"
 
 namespace crashpad {
 

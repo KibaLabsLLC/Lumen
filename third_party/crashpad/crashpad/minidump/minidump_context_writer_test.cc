@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_context_writer.h"
 
 #include <stdint.h>
 
@@ -19,6 +20,13 @@
 #include <type_traits>
 
 #include "base/notreached.h"
+#include "gtest/gtest.h"
+#include "minidump/minidump_context.h"
+#include "minidump/test/minidump_context_test_util.h"
+#include "minidump/test/minidump_writable_test_util.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/test/test_cpu_context.h"
+#include "util/file/string_file.h"
 
 namespace crashpad {
 namespace test {

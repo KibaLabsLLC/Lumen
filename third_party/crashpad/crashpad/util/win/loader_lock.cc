@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/loader_lock.h"
 
 #include <windows.h>
 
 #include "build/build_config.h"
+#include "util/win/process_structs.h"
 
 namespace crashpad {
 

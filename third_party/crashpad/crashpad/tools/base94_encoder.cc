@@ -18,6 +18,8 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "tools/tool_support.h"
+#include "util/stream/file_encoder.h"
 
 namespace crashpad {
 namespace {

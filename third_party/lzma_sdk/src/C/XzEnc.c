@@ -11,6 +11,9 @@
 #include "CpuArch.h"
 
 #ifdef USE_SUBBLOCK
+#include "Bcj3Enc.c"
+#include "SbFind.c"
+#include "SbEnc.c"
 #endif
 
 #include "XzEnc.h"

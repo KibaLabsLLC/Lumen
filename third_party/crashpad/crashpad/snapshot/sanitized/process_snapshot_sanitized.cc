@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/process_snapshot_sanitized.h"
 
 #include <stdint.h>
 
 #include <algorithm>
 
+#include "snapshot/cpu_context.h"
+#include "util/linux/pac_helper.h"
+#include "util/numeric/safe_assignment.h"
 
 namespace crashpad {
 

@@ -20,6 +20,9 @@
 #include <memory>
 #include <set>
 
+#include "util/linux/ptrace_connection.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/process/process_memory_linux.h"
 
 namespace crashpad {
 namespace test {

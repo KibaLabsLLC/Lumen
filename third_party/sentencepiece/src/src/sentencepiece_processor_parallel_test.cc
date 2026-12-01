@@ -16,8 +16,12 @@
 #include <vector>
 
 #include "filesystem.h"
+#include "sentencepiece.pb.h"
+#include "sentencepiece_model.pb.h"
 #include "sentencepiece_processor.h"
 #include "testharness.h"
+#include "absl/log/check.h"
+#include "absl/log/log.h"
 #include "util.h"
 
 namespace sentencepiece {

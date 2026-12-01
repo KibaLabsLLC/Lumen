@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/thread/worker_thread.h"
 
 #include "base/check.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 

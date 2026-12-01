@@ -20,6 +20,12 @@
 #ifndef RLWE_CHACHA_PRNG_H_
 #define RLWE_CHACHA_PRNG_H_
 
+#include "absl/base/thread_annotations.h"
+#include "absl/strings/string_view.h"
+#include "absl/synchronization/mutex.h"
+#include "prng/chacha_prng_util.h"
+#include "prng/prng.h"
+#include "statusor.h"
 #include "third_party/shell-encryption/base/shell_encryption_export.h"
 
 namespace rlwe {

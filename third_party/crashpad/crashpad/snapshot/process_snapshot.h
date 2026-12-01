@@ -22,6 +22,9 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/handle_snapshot.h"
+#include "util/misc/uuid.h"
+#include "util/process/process_id.h"
 
 namespace crashpad {
 

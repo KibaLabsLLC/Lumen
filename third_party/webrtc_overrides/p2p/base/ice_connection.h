@@ -11,6 +11,10 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "third_party/webrtc/api/candidate.h"
+#include "third_party/webrtc/api/units/timestamp.h"
+#include "third_party/webrtc/p2p/base/connection.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 
 namespace blink {
 

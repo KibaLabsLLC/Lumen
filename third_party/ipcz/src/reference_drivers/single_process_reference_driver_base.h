@@ -8,6 +8,7 @@
 #include <functional>
 
 #include "base/containers/span.h"
+#include "ipcz/ipcz.h"
 
 namespace ipcz::reference_drivers {
 

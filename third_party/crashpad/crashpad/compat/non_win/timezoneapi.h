@@ -17,6 +17,7 @@
 
 #include <stdint.h>
 
+#include "compat/non_win/minwinbase.h"
 
 //! \brief Information about a time zone and its daylight saving rules.
 struct TIME_ZONE_INFORMATION {

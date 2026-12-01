@@ -17,6 +17,9 @@
 #include <libxml/parser.h>
 #include <libxml/threads.h>
 
+#include "private/error.h"
+#include "private/memory.h"
+#include "private/threads.h"
 
 static unsigned long  debugMemSize = 0;
 static unsigned long  debugMemBlocks = 0;

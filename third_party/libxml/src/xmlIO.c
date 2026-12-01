@@ -38,6 +38,10 @@
 #include <libxml/catalog.h>
 #endif
 
+#include "private/buf.h"
+#include "private/enc.h"
+#include "private/error.h"
+#include "private/io.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

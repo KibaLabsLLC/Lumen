@@ -12,6 +12,7 @@ struct NativeObject;
 
 #include <cstdint>
 
+#include "third_party/jni_zero/sample/sample_jni/Sample_jni.h"
 
 using jni_zero::JavaRef;
 using jni_zero::ScopedJavaLocalRef;

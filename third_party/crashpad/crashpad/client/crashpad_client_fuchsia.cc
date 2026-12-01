@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <lib/fdio/spawn.h>
 #include <lib/zx/channel.h>
@@ -26,6 +27,7 @@
 #include "base/check_op.h"
 #include "base/fuchsia/fuchsia_logging.h"
 #include "base/logging.h"
+#include "client/client_argv_handling.h"
 
 namespace crashpad {
 

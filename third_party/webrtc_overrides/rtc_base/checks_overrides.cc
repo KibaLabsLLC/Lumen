@@ -6,6 +6,7 @@
 
 #include "base/logging.h"
 #include "base/logging/log_severity.h"
+#include "third_party/webrtc/rtc_base/checks.h"
 
 namespace webrtc::webrtc_checks_impl {
 

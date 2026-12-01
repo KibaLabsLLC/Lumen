@@ -26,14 +26,20 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #ifdef OPUS_CHECK_ASM
 #include <string.h>
 #endif
 
+#include "opus_defines.h"
 #include <immintrin.h>
 
+#include "main.h"
+#include "stack_alloc.h"
+#include "NSQ.h"
+#include "celt/x86/x86cpu.h"
 
 /* Returns TRUE if all assumptions met */
 static OPUS_INLINE int verify_assumptions(const silk_encoder_state *psEncC)

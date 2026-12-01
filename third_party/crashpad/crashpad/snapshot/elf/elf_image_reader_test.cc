@@ -12,12 +12,23 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/elf/elf_image_reader.h"
 
 #include <dlfcn.h>
 #include <link.h>
 #include <unistd.h>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/multiprocess_exec.h"
+#include "test/process_type.h"
+#include "test/scoped_module_handle.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
+#include "util/misc/address_types.h"
+#include "util/misc/elf_note_types.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/process/process_memory_native.h"
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include <lib/zx/process.h>
@@ -26,6 +37,9 @@
 
 #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 
+#include "test/linux/fake_ptrace_connection.h"
+#include "util/linux/auxiliary_vector.h"
+#include "util/linux/memory_map.h"
 
 #else
 

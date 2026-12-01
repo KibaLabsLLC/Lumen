@@ -31,14 +31,22 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "typedef.h"
 #include "SigProc_FIX.h"
 #include "define.h"
+#include "entenc.h"
+#include "entdec.h"
 
 #ifdef ENABLE_DEEP_PLC
+#include "lpcnet.h"
+#include "lpcnet_private.h"
 #endif
 
 #ifdef ENABLE_DRED
+#include "dred_encoder.h"
+#include "dred_decoder.h"
 #endif
 
 #ifdef ENABLE_OSCE
+#include "osce_config.h"
+#include "osce_structs.h"
 #endif
 
 

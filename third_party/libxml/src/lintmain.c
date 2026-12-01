@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 
+#include "private/lint.h"
 
 int
 main(int argc, char **argv) {

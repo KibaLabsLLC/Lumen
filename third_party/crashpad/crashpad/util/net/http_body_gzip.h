@@ -20,6 +20,8 @@
 
 #include <memory>
 
+#include "util/file/file_io.h"
+#include "util/net/http_body.h"
 
 extern "C" {
 typedef struct z_stream_s z_stream;

@@ -15,11 +15,13 @@
 
 // Author: ericv@google.com (Eric Veach)
 
+#include "s2/s1angle.h"
 
 #include <cmath>
 #include <cstdio>
 #include <ostream>
 
+#include "s2/s2latlng.h"
 
 S1Angle::S1Angle(S2Point const& x, S2Point const& y) : radians_(x.Angle(y)) {}
 

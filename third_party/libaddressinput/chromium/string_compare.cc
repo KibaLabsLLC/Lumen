@@ -2,11 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "third_party/libaddressinput/src/cpp/src/util/string_compare.h"
 
 #include <memory>
 
 #include "base/check.h"
 #include "base/lazy_instance.h"
+#include "third_party/icu/source/i18n/unicode/coll.h"
 
 namespace i18n {
 namespace addressinput {

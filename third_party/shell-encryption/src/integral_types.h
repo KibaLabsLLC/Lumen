@@ -17,6 +17,7 @@
 #ifndef RLWE_INTEGRAL_TYPES_H_
 #define RLWE_INTEGRAL_TYPES_H_
 
+#include "absl/numeric/int128.h"
 
 namespace rlwe {
 

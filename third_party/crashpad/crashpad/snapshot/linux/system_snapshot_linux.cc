@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/system_snapshot_linux.h"
 
 #include <stddef.h>
 #include <sys/types.h>
@@ -27,6 +28,11 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/posix/timezone.h"
+#include "util/file/file_io.h"
+#include "util/numeric/in_range_cast.h"
+#include "util/string/split_string.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <sys/system_properties.h>

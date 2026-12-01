@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/mach_o_image_segment_reader.h"
 
 #include <Availability.h>
 #include <mach-o/loader.h>
@@ -23,6 +24,10 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "util/mac/checked_mach_address_range.h"
+#include "util/mac/mac_util.h"
+#include "util/stdlib/strnlen.h"
 
 namespace crashpad {
 

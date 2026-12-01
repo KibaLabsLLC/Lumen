@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/exception_snapshot.h"
+#include "snapshot/system_snapshot.h"
+#include "snapshot/test/test_process_snapshot.h"
 
 namespace crashpad {
 namespace test {

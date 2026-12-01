@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/ptracer.h"
 
 #include <errno.h>
 #include <linux/elf.h>
@@ -24,6 +25,7 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "util/misc/from_pointer_cast.h"
 
 #if defined(ARCH_CPU_X86_FAMILY)
 #include <asm/ldt.h>

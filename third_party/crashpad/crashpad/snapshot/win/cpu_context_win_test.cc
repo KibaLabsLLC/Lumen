@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/cpu_context_win.h"
 
 #include <windows.h>
 
 #include <iterator>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/cpu_context.h"
+#include "test/hex_string.h"
 
 namespace crashpad {
 namespace test {

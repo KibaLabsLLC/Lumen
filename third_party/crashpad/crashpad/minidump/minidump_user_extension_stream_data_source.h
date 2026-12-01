@@ -19,6 +19,7 @@
 #include <sys/types.h>
 
 
+#include "minidump/minidump_extensions.h"
 
 namespace crashpad {
 

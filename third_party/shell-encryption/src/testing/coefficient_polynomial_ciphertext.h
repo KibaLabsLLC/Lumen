@@ -21,6 +21,11 @@
 #include <cstdint>
 #include <vector>
 
+#include "error_params.h"
+#include "polynomial.h"
+#include "statusor.h"
+#include "symmetric_encryption.h"
+#include "testing/coefficient_polynomial.h"
 
 namespace rlwe {
 namespace testing {

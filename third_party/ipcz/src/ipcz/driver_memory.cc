@@ -2,12 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/driver_memory.h"
 
 #include <algorithm>
 #include <cstdint>
 #include <limits>
 #include <utility>
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace ipcz {

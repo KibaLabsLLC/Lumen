@@ -1,3 +1,5 @@
+#include "Python.h"
+#include "structmember.h"
 #if PY_VERSION_HEX < 0x02070000 && !defined(PyOS_string_to_double)
 #define PyOS_string_to_double json_PyOS_string_to_double
 static double

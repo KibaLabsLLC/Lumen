@@ -22,6 +22,8 @@
 #include <string>
 
 #include "base/files/file_path.h"
+#include "test/scoped_temp_dir.h"
+#include "test/win/win_multiprocess.h"
 
 namespace crashpad {
 namespace test {

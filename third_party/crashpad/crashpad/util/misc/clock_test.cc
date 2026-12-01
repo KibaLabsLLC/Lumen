@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/clock.h"
 
 #include <sys/types.h>
 
@@ -21,6 +22,7 @@
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

@@ -26,6 +26,7 @@
 #include "montgomery.h"
 #include "ntt_parameters.h"
 #include "prng/integral_prng_testing_types.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 #include "statusor.h"
 #include "testing/coefficient_polynomial.h"

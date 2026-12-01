@@ -17,6 +17,7 @@
 
 #include <memory>
 
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 

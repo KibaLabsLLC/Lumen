@@ -36,6 +36,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "zip.h"
 
 const char *teststr = "This is a test.\n";
 const char *file = "teststring.txt";

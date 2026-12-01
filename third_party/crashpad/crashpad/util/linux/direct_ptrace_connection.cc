@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/direct_ptrace_connection.h"
 
 #include <utility>
 
+#include "util/file/file_io.h"
+#include "util/linux/proc_task_reader.h"
 
 namespace crashpad {
 

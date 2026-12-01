@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/socket.h"
 
 #include <unistd.h>
 
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
+#include "third_party/lss/lss.h"
 
 namespace crashpad {
 

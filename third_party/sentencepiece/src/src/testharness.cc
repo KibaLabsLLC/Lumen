@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "common.h"
+#include "absl/strings/str_cat.h"
 #include "util.h"
 
 namespace sentencepiece {

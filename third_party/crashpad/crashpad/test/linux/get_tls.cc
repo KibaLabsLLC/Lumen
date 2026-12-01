@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/linux/get_tls.h"
 
 #include "build/build_config.h"
+#include "util/misc/from_pointer_cast.h"
 
 namespace crashpad {
 namespace test {

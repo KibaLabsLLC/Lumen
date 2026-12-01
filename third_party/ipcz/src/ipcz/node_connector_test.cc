@@ -2,11 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/node_connector.h"
 
 #include <functional>
 #include <utility>
 
+#include "ipcz/driver_transport.h"
+#include "ipcz/node.h"
+#include "ipcz/node_link.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/router.h"
+#include "reference_drivers/sync_reference_driver.h"
+#include "test/test.h"
+#include "test/test_transport_listener.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

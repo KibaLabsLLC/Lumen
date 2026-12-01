@@ -15,6 +15,8 @@
 #ifndef CRASHPAD_UTIL_LINUX_CHECKED_LINUX_ADDRESS_RANGE_H_
 #define CRASHPAD_UTIL_LINUX_CHECKED_LINUX_ADDRESS_RANGE_H_
 
+#include "util/linux/address_types.h"
+#include "util/numeric/checked_address_range.h"
 
 namespace crashpad {
 

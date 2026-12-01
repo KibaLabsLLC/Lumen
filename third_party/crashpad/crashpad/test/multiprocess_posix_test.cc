@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/multiprocess.h"
 
 #include <signal.h>
 #include <stdlib.h>
 #include <unistd.h>
 
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

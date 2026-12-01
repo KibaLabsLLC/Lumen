@@ -22,7 +22,11 @@
 #include <ostream>
 #include <string>
 
+#include "absl/base/attributes.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/string_view.h"
 #include "third_party/private-join-and-compute/base/private_join_and_compute_export.h"
+#include "private_join_and_compute/crypto/openssl.inc"
 
 namespace private_join_and_compute {
 

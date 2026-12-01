@@ -27,6 +27,7 @@
 #include <unwindstack/Maps.h>
 
 #include "Check.h"
+#include "GlobalDebugInterface.h"
 #include "MemoryCache.h"
 #include "MemoryRange.h"
 

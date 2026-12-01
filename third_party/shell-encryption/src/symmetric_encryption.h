@@ -23,11 +23,13 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/status/status.h"
 #include "error_params.h"
 #include "opt/lazy_polynomial.h"
 #include "polynomial.h"
 #include "prng/prng.h"
 #include "sample_error.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 
 namespace rlwe {

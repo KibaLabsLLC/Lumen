@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/crashpad_types/image_annotation_reader.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -21,8 +22,14 @@
 
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/annotation_list.h"
+#include "client/simple_string_dictionary.h"
+#include "snapshot/snapshot_constants.h"
 #if BUILDFLAG(IS_FUCHSIA)
+#include "util/fuchsia/traits.h"
 #else
+#include "util/linux/traits.h"
 #endif
 
 namespace crashpad {

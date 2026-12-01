@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/handler_main.h"
 
 #include <errno.h>
 #include <getopt.h>
@@ -38,21 +39,53 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "client/crash_report_database.h"
+#include "client/crashpad_client.h"
+#include "client/crashpad_info.h"
+#include "client/prune_crash_reports.h"
+#include "client/simple_string_dictionary.h"
+#include "handler/crash_report_upload_thread.h"
+#include "handler/prune_crash_reports_thread.h"
+#include "tools/tool_support.h"
+#include "util/file/file_io.h"
+#include "util/misc/address_types.h"
+#include "util/misc/metrics.h"
+#include "util/misc/paths.h"
+#include "util/numeric/in_range_cast.h"
+#include "util/stdlib/map_insert.h"
+#include "util/stdlib/string_number_conversion.h"
+#include "util/string/split_string.h"
+#include "util/synchronization/semaphore.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
+#include "handler/linux/cros_crash_report_exception_handler.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 #include <unistd.h>
 
+#include "handler/linux/crash_report_exception_handler.h"
+#include "handler/linux/exception_handler_server.h"
+#include "util/posix/signals.h"
 #elif BUILDFLAG(IS_APPLE)
 #include <libgen.h>
 #include <signal.h>
 
 #include "base/apple/scoped_mach_port.h"
+#include "handler/mac/crash_report_exception_handler.h"
+#include "handler/mac/exception_handler_server.h"
+#include "handler/mac/file_limit_annotation.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/child_port_handshake.h"
+#include "util/posix/close_stdio.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "handler/win/crash_report_exception_handler.h"
+#include "util/win/exception_handler_server.h"
+#include "util/win/handle.h"
+#include "util/win/initial_client_data.h"
+#include "util/win/session_end_watcher.h"
 #endif  // BUILDFLAG(IS_APPLE)
 
 namespace crashpad {

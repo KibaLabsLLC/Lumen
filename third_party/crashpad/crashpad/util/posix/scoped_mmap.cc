@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/scoped_mmap.h"
 
 #include <unistd.h>
 
@@ -25,6 +26,7 @@
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_LINUX)
+#include "third_party/lss/lss.h"
 #endif
 
 namespace {

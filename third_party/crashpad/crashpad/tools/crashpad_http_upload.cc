@@ -23,6 +23,13 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "tools/tool_support.h"
+#include "util/file/file_reader.h"
+#include "util/file/file_writer.h"
+#include "util/net/http_body.h"
+#include "util/net/http_multipart_builder.h"
+#include "util/net/http_transport.h"
+#include "util/string/split_string.h"
 
 namespace crashpad {
 namespace {

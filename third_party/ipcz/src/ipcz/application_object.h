@@ -9,7 +9,10 @@
 #include <cstdint>
 #include <optional>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/parcel_wrapper.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

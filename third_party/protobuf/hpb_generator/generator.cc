@@ -5,12 +5,25 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "hpb_generator/generator.h"
 
 #include <memory>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/compiler/code_generator.h"
+#include "google/protobuf/compiler/code_generator_lite.h"
+#include "hpb_generator/context.h"
+#include "hpb_generator/gen_enums.h"
+#include "hpb_generator/gen_extensions.h"
+#include "hpb_generator/gen_messages.h"
+#include "hpb_generator/gen_utils.h"
+#include "hpb_generator/names.h"
+#include "google/protobuf/descriptor.h"
+#include "upb_generator/c/names.h"
+#include "upb_generator/minitable/names.h"
 
 namespace google {
 namespace protobuf {
@@ -106,6 +119,7 @@ void WriteHeader(const google::protobuf::FileDescriptor* file, Context& ctx,
                                                                {{".", "::"}}),
                                            "::protos")}},
                R"cc(
+#include "hpb/internal/internal.h"
 
                  // message stubs
                  namespace $namespace$ {
@@ -143,6 +157,7 @@ void WriteHeader(const google::protobuf::FileDescriptor* file, Context& ctx,
 #ifndef $filename$_HPB_PROTO_H_
 #define $filename$_HPB_PROTO_H_
 
+#include "hpb/repeated_field.h"
 
            )cc");
 

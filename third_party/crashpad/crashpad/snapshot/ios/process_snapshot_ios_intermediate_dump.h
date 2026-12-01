@@ -20,6 +20,15 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "snapshot/ios/exception_snapshot_ios_intermediate_dump.h"
+#include "snapshot/ios/module_snapshot_ios_intermediate_dump.h"
+#include "snapshot/ios/process_snapshot_ios_intermediate_dump.h"
+#include "snapshot/ios/system_snapshot_ios_intermediate_dump.h"
+#include "snapshot/ios/thread_snapshot_ios_intermediate_dump.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/thread_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/ios/ios_intermediate_dump_reader.h"
 
 namespace crashpad {
 namespace internal {

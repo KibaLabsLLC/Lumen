@@ -24,6 +24,7 @@
     defined(CRASHPAD_ZLIB_SOURCE_EXTERNAL_WITH_EMBEDDED_BUILD)
 #include <zlib.h>
 #elif defined(CRASHPAD_ZLIB_SOURCE_EMBEDDED)
+#include "third_party/zlib/zlib/zlib.h"
 #else
 #error Unknown zlib source
 #endif

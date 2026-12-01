@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/process_reader_mac.h"
 
 #include <Availability.h>
 #include <OpenCL/opencl.h>
@@ -38,6 +39,19 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/mac/mach_o_image_reader.h"
+#include "snapshot/mac/mach_o_image_segment_reader.h"
+#include "test/errors.h"
+#include "test/mac/dyld.h"
+#include "test/mac/mach_errors.h"
+#include "test/mac/mach_multiprocess.h"
+#include "test/scoped_set_thread_name.h"
+#include "util/file/file_io.h"
+#include "util/mac/mac_util.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 namespace test {

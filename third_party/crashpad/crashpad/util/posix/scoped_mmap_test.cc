@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/scoped_mmap.h"
 
 #include <stdint.h>
 #include <sys/types.h>
@@ -22,6 +23,8 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/rand_util.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
 
 namespace crashpad {
 namespace test {

@@ -20,6 +20,9 @@
 #include <utility>
 #include <vector>
 
+#include "sentencepiece_model.pb.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
 #include "trainer_interface.h"
 #include "unigram_model.h"
 #include "util.h"

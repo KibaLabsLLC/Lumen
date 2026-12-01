@@ -69,6 +69,7 @@ int aom_yv12_realloc_with_new_border_c(struct yv12_buffer_config *ybf, int new_b
 void aom_scale_rtcd(void);
 
 #ifdef RTCD_C
+#include "aom_ports/x86.h"
 static void setup_rtcd_internal(void)
 {
     int flags = x86_simd_caps();

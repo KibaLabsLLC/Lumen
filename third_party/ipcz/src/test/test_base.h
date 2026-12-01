@@ -9,6 +9,7 @@
 #include <string_view>
 #include <utility>
 
+#include "ipcz/ipcz.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 

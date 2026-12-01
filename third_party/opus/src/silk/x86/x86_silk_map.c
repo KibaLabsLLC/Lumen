@@ -26,15 +26,23 @@
 */
 
 #if defined(HAVE_CONFIG_H)
+#include "config.h"
 #endif
 
+#include "celt/x86/x86cpu.h"
+#include "structs.h"
+#include "SigProc_FIX.h"
 #ifndef FIXED_POINT
+#include "SigProc_FLP.h"
 #endif
+#include "pitch.h"
+#include "main.h"
 
 #if defined(OPUS_HAVE_RTCD) && !defined(OPUS_X86_PRESUME_AVX2)
 
 #if defined(FIXED_POINT)
 
+#include "fixed/main_FIX.h"
 
 opus_int64 (*const SILK_INNER_PROD16_IMPL[ OPUS_ARCHMASK + 1 ] )(
     const opus_int16 *inVec1,

@@ -12,10 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crash_report_database.h"
 
 #include "build/build_config.h"
+#include "client/settings.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/file.h"
+#include "test/filesystem.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
 
 #if BUILDFLAG(IS_IOS)
+#include "util/mac/xattr.h"
 #endif
 
 namespace crashpad {

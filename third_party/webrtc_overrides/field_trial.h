@@ -5,6 +5,8 @@
 #include <string>
 #include <string_view>
 
+#include "third_party/webrtc/api/field_trials_view.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 
 class RTC_EXPORT WebRtcFieldTrials : public webrtc::FieldTrialsView {
  public:

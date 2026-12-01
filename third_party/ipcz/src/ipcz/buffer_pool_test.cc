@@ -2,13 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/buffer_pool.h"
 
 #include <vector>
 
 #include "base/rand_util.h"
 #include "base/test/metrics/histogram_tester.h"
+#include "ipcz/block_allocator.h"
+#include "ipcz/driver_memory.h"
+#include "ipcz/driver_memory_mapping.h"
+#include "ipcz/node.h"
+#include "reference_drivers/sync_reference_driver.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

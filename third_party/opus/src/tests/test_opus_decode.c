@@ -26,6 +26,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
@@ -41,6 +42,7 @@
 #include <process.h>
 #define getpid _getpid
 #endif
+#include "opus.h"
 #include "test_opus_common.h"
 
 #define MAX_PACKET (1500)

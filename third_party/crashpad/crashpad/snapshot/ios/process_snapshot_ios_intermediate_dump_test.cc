@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/process_snapshot_ios_intermediate_dump.h"
 
 #include <mach-o/loader.h>
 
@@ -20,6 +21,16 @@
 #include "base/files/scoped_file.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "gtest/gtest.h"
+#include "minidump/minidump_file_writer.h"
+#include "test/errors.h"
+#include "test/scoped_temp_dir.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
+#include "util/file/string_file.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 namespace test {

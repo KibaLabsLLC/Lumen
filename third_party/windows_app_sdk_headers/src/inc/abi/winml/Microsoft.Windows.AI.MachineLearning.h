@@ -65,6 +65,12 @@
 
 
 // Header files for imported files
+#include "inspectable.h"
+#include "AsyncInfo.h"
+#include "EventToken.h"
+#include "windowscontracts.h"
+#include "Windows.Foundation.h"
+#include "Windows.ApplicationModel.h"
 // Importing Collections header
 #include <windows.foundation.collections.h>
 

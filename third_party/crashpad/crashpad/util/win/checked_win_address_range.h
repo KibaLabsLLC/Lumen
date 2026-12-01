@@ -15,6 +15,8 @@
 #ifndef CRASHPAD_UTIL_WIN_CHECKED_WIN_ADDRESS_RANGE_H_
 #define CRASHPAD_UTIL_WIN_CHECKED_WIN_ADDRESS_RANGE_H_
 
+#include "util/numeric/checked_address_range.h"
+#include "util/win/address_types.h"
 
 namespace crashpad {
 

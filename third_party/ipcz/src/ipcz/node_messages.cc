@@ -7,6 +7,7 @@
 //
 // node_messages.py --dir={path to *_messages_generator.h}
 
+#include "ipcz/node_messages.h"
 
 #include "third_party/abseil-cpp/absl/types/span.h"
 

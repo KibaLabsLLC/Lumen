@@ -12,8 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/user_stream_data_source.h"
 
 #include "base/logging.h"
+#include "minidump/minidump_file_writer.h"
+#include "minidump/minidump_user_extension_stream_data_source.h"
+#include "snapshot/process_snapshot.h"
 
 namespace crashpad {
 

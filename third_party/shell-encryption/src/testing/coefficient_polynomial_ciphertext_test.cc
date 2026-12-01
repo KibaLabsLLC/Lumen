@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "testing/coefficient_polynomial_ciphertext.h"
 
 #include <memory>
 #include <random>
@@ -20,6 +21,16 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "constants.h"
+#include "montgomery.h"
+#include "ntt_parameters.h"
+#include "polynomial.h"
+#include "symmetric_encryption.h"
+#include "testing/coefficient_polynomial.h"
+#include "testing/status_matchers.h"
+#include "testing/status_testing.h"
+#include "testing/testing_prng.h"
+#include "testing/testing_utils.h"
 
 namespace {
 

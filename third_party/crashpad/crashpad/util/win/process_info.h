@@ -21,6 +21,11 @@
 #include <string>
 #include <vector>
 
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/numeric/checked_range.h"
+#include "util/process/process_id.h"
+#include "util/stdlib/aligned_allocator.h"
+#include "util/win/address_types.h"
 
 namespace crashpad {
 

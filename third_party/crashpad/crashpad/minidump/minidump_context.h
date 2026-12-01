@@ -18,6 +18,8 @@
 #include <stdint.h>
 
 #include "base/compiler_specific.h"
+#include "snapshot/cpu_context.h"
+#include "util/numeric/int128.h"
 
 namespace crashpad {
 

@@ -14,6 +14,7 @@
 
 #include "word_model.h"
 
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 namespace sentencepiece {

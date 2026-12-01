@@ -10,9 +10,18 @@
 
 #include "base/compiler_specific.h"
 #include "base/logging.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/local_router_link.h"
+#include "ipcz/node_link.h"
+#include "ipcz/parcel_wrapper.h"
+#include "ipcz/remote_router_link.h"
+#include "ipcz/router.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/trap_event_dispatcher.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
+#include "util/multi_mutex_lock.h"
 
 namespace ipcz {
 

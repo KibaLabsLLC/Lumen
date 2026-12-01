@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/registration_protocol_win.h"
 
 #include <aclapi.h>
 #include <sddl.h>
@@ -23,6 +24,10 @@
 
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/scoped_local_alloc.h"
 
 namespace crashpad {
 namespace test {

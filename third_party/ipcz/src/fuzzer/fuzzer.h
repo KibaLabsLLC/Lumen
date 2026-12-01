@@ -11,7 +11,9 @@
 #include <vector>
 
 #include "base/containers/span.h"
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::fuzzer {
 

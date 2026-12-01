@@ -33,6 +33,7 @@
 
 #include <stdlib.h>
 
+#include "config.h"
 
 #ifdef HAVE_CLONEFILE
 #include <errno.h>

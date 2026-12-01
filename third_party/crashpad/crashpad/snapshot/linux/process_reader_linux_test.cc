@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/process_reader_linux.h"
 
 #include <dlfcn.h>
 #include <elf.h>
@@ -35,6 +36,24 @@
 #include "base/memory/free_deleter.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/linux/test_modules.h"
+#include "test/errors.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "test/linux/get_tls.h"
+#include "test/multiprocess.h"
+#include "test/scoped_module_handle.h"
+#include "test/scoped_set_thread_name.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
+#include "util/file/file_writer.h"
+#include "util/file/filesystem.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/memory_sanitizer.h"
+#include "util/posix/scoped_mmap.h"
+#include "util/synchronization/semaphore.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>

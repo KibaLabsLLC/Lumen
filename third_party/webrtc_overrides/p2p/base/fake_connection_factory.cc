@@ -10,6 +10,15 @@
 #include <utility>
 
 #include "base/synchronization/waitable_event.h"
+#include "third_party/webrtc/api/candidate.h"
+#include "third_party/webrtc/api/task_queue/task_queue_base.h"
+#include "third_party/webrtc/p2p/base/connection.h"
+#include "third_party/webrtc/p2p/base/p2p_constants.h"
+#include "third_party/webrtc/p2p/base/port_allocator.h"
+#include "third_party/webrtc/p2p/base/port_interface.h"
+#include "third_party/webrtc/p2p/test/fake_port_allocator.h"
+#include "third_party/webrtc/rtc_base/net_helper.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
 #include "third_party/webrtc_overrides/environment.h"
 #include "third_party/webrtc_overrides/rtc_base/fake_socket_factory.h"
 

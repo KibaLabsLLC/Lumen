@@ -35,6 +35,9 @@
 #ifndef CELT_H
 #define CELT_H
 
+#include "opus_types.h"
+#include "opus_defines.h"
+#include "opus_custom.h"
 #include "entenc.h"
 #include "entdec.h"
 #include "arch.h"
@@ -48,6 +51,7 @@
 
 
 #ifdef ENABLE_DEEP_PLC
+#include "lpcnet.h"
 #endif
 
 #define CELTEncoder OpusCustomEncoder

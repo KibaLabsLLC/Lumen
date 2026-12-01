@@ -15,6 +15,7 @@
 // See:
 // https://docs.microsoft.com/en-us/windows/win32/api/werapi/nf-werapi-werregisterruntimeexceptionmodule
 
+#include "handler/win/wer/crashpad_wer.h"
 
 #include <Windows.h>
 #include <werapi.h>

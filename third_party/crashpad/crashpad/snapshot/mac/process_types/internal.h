@@ -15,16 +15,19 @@
 #ifndef CRASHPAD_SNAPSHOT_MAC_PROCESS_TYPES_INTERNAL_H_
 #define CRASHPAD_SNAPSHOT_MAC_PROCESS_TYPES_INTERNAL_H_
 
+#include "snapshot/mac/process_types.h"
 
 // Declare Traits32 and Traits64, flavor-specific traits classes. These are
 // private traits classes not for use outside of process type internals.
 // TraitsGeneric is declared in snapshot/mac/process_types.h.
 
+#include "snapshot/mac/process_types/traits.h"
 
 #define PROCESS_TYPE_FLAVOR_TRAITS(lp_bits) \
   DECLARE_PROCESS_TYPE_TRAITS_CLASS(        \
       lp_bits, lp_bits, __attribute__((aligned(lp_bits / 8))))
 
+#include "snapshot/mac/process_types/flavors.h"
 
 #undef PROCESS_TYPE_FLAVOR_TRAITS
 

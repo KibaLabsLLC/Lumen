@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exception_types.h"
 
 #include <Availability.h>
 #include <dlfcn.h>
@@ -23,6 +24,10 @@
 #include "base/apple/mach_logging.h"
 #include "base/check_op.h"
 #include "base/logging.h"
+#include "util/mac/mac_util.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/no_cfi_icall.h"
+#include "util/numeric/in_range_cast.h"
 
 #if __MAC_OS_X_VERSION_MAX_ALLOWED >= __MAC_10_9
 

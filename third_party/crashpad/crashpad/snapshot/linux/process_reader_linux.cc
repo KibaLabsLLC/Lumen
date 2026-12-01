@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/process_reader_linux.h"
 
 #include <elf.h>
 #include <errno.h>
@@ -25,6 +26,9 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "snapshot/linux/debug_rendezvous.h"
+#include "util/linux/auxiliary_vector.h"
+#include "util/linux/proc_stat_reader.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>

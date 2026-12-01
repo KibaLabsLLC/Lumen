@@ -18,6 +18,8 @@
 #include <zircon/syscalls/debug.h>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/fuchsia/process_reader_fuchsia.h"
 
 namespace crashpad {
 namespace internal {

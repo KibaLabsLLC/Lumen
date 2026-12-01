@@ -9,6 +9,10 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/link_side.h"
+#include "ipcz/node_name.h"
+#include "ipcz/ref_counted_fragment.h"
 
 namespace ipcz {
 

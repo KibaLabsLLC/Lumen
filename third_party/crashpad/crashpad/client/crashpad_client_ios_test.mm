@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #import <Foundation/Foundation.h>
 
@@ -19,7 +20,13 @@
 #include <vector>
 
 #include "base/strings/sys_string_conversions.h"
+#include "client/crash_report_database.h"
+#include "client/ios_handler/exception_processor.h"
+#include "client/simulate_crash.h"
+#include "gtest/gtest.h"
+#include "test/scoped_temp_dir.h"
 #include "testing/platform_test.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

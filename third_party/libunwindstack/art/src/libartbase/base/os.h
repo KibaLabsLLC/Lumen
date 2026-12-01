@@ -18,6 +18,7 @@
 #define ART_LIBARTBASE_BASE_OS_H_
 
 #include <stdint.h>
+#include "unix_file/fd_file.h"
 
 namespace unix_file {
 class FdFile;

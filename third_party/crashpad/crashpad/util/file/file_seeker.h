@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_UTIL_FILE_FILE_SEEKER_H_
 #define CRASHPAD_UTIL_FILE_FILE_SEEKER_H_
 
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

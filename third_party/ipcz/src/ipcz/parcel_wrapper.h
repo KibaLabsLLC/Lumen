@@ -7,7 +7,11 @@
 
 #include <cstddef>
 
+#include "ipcz/api_object.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/parcel.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

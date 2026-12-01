@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_LIBADDRESSINPUT_CHROMIUM_STORAGE_TEST_RUNNER_H_
 #define THIRD_PARTY_LIBADDRESSINPUT_CHROMIUM_STORAGE_TEST_RUNNER_H_
 
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/storage.h"
 
 #include <memory>
 #include <optional>

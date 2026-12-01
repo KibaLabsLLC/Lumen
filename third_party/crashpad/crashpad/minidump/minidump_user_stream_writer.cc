@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_user_stream_writer.h"
 
 #include "base/check_op.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 

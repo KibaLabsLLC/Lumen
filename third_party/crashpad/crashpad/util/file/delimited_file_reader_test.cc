@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/delimited_file_reader.h"
 
 #include <iterator>
 #include <vector>
 
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "util/file/string_file.h"
 
 namespace crashpad {
 namespace test {

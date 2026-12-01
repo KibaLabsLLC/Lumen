@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/scoped_handle.h"
 
 #include <ostream>
 
 #include "base/check.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace internal {

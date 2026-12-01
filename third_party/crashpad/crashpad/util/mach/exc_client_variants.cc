@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exc_client_variants.h"
 
 #include <sys/types.h>
 
 #include <vector>
 
 #include "base/notreached.h"
+#include "util/mach/exc.h"
+#include "util/mach/mach_exc.h"
 
 namespace crashpad {
 

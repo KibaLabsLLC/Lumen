@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_body.h"
 
 #include <string.h>
 
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "util/misc/implicit_cast.h"
+#include "util/net/http_body_test_util.h"
 
 namespace crashpad {
 namespace test {

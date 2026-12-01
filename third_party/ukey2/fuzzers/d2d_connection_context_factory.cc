@@ -7,6 +7,7 @@
 #include <string>
 
 #include "base/check.h"
+#include "third_party/ukey2/src/src/main/cpp/include/securegcm/ukey2_handshake.h"
 
 namespace securegcm {
 

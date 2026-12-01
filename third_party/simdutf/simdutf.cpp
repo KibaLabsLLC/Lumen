@@ -47085,6 +47085,7 @@ simdutf::result convert_with_errors_impl(VectorizedConvert vectorized_convert,
 
 #ifdef SIMDUTF_INTERNAL_TESTS
   #if SIMDUTF_FEATURE_BASE64
+    #include "ppc64_base64_internal_tests.cpp"
   #endif // SIMDUTF_FEATURE_BASE64
 #endif   // SIMDUTF_INTERNAL_TESTS
 //

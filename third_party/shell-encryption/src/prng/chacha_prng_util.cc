@@ -12,13 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "prng/chacha_prng_util.h"
 
 #include <cstdint>
 #include <vector>
 
+#include "absl/memory/memory.h"
+#include "absl/strings/str_cat.h"
 #include <openssl/chacha.h>
 #include <openssl/crypto.h>
 #include <openssl/rand.h>
+#include "status_macros.h"
 
 namespace rlwe {
 namespace internal {

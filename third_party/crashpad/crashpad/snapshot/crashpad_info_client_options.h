@@ -17,6 +17,7 @@
 
 #include <stdint.h>
 
+#include "util/misc/tri_state.h"
 
 namespace crashpad {
 

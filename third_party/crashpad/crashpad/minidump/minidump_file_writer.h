@@ -23,6 +23,10 @@
 #include <set>
 #include <vector>
 
+#include "minidump/minidump_extensions.h"
+#include "minidump/minidump_stream_writer.h"
+#include "minidump/minidump_writable.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

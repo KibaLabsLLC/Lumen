@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/file.h"
 
 #include <errno.h>
 #include <sys/stat.h>
@@ -19,6 +20,8 @@
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

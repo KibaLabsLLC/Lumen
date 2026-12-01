@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/multiprocess_exec.h"
 
 #include <lib/fdio/io.h>
 #include <lib/fdio/spawn.h>
@@ -21,6 +22,7 @@
 
 #include "base/files/scoped_file.h"
 #include "base/fuchsia/fuchsia_logging.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

@@ -39,6 +39,13 @@
 #include <libxml/HTMLtree.h>
 #endif
 
+#include "private/buf.h"
+#include "private/entities.h"
+#include "private/error.h"
+#include "private/memory.h"
+#include "private/io.h"
+#include "private/parser.h"
+#include "private/tree.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

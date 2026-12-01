@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #define IN_LIBXML
+#include "libxml/xmlexports.h"
 
 XMLPUBFUN int hello_world(void);
 

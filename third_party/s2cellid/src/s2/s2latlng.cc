@@ -15,6 +15,7 @@
 
 // Author: ericv@google.com (Eric Veach)
 
+#include "s2/s2latlng.h"
 
 #include <algorithm>
 #include <ostream>

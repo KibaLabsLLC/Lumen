@@ -17,6 +17,7 @@
 #ifndef RLWE_TESTING_STATUS_TESTING_H_
 #define RLWE_TESTING_STATUS_TESTING_H_
 
+#include "status_macros.h"
 
 #undef ASSERT_OK
 #define ASSERT_OK(expr) \

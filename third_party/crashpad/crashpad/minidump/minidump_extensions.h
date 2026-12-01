@@ -22,6 +22,8 @@
 
 #include "base/compiler_specific.h"
 #include "build/build_config.h"
+#include "util/misc/pdb_structures.h"
+#include "util/misc/uuid.h"
 
 #if defined(COMPILER_MSVC)
 // C4200 is "nonstandard extension used : zero-sized array in struct/union".

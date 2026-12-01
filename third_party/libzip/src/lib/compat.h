@@ -40,6 +40,7 @@
 /* to have ISO C secure library functions */
 #define __STDC_WANT_LIB_EXT1__ 1
 
+#include "config.h"
 
 #include <sys/stat.h>
 

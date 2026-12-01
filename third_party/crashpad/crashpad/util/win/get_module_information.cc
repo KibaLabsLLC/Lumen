@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/get_module_information.h"
 
+#include "util/win/get_function.h"
 
 namespace crashpad {
 

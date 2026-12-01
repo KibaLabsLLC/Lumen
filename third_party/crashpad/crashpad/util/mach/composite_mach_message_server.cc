@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/composite_mach_message_server.h"
 
 #include <algorithm>
 #include <ostream>
 #include <utility>
 
 #include "base/check_op.h"
+#include "util/mach/mach_message.h"
 
 namespace crashpad {
 

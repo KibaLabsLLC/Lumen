@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/exception_handler_server.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -26,6 +27,14 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/rand_util.h"
 #include "base/strings/utf_string_conversions.h"
+#include "util/file/file_writer.h"
+#include "util/misc/tri_state.h"
+#include "util/misc/uuid.h"
+#include "util/win/get_function.h"
+#include "util/win/handle.h"
+#include "util/win/registration_protocol_win.h"
+#include "util/win/safe_terminate_process.h"
+#include "util/win/xp_compat.h"
 
 namespace crashpad {
 

@@ -13,7 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
+#include "tensorflow_lite_support/cc/port/default/tflite_wrapper.h"
 
+#include "tensorflow_lite_support/cc/port/status_macros.h"
 
 namespace tflite {
 namespace support {

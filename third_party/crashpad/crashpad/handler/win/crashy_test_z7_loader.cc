@@ -18,6 +18,8 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "client/crashpad_client.h"
+#include "test/test_paths.h"
 
 #if !defined(ARCH_CPU_X86)
 #error This test is only supported on x86.

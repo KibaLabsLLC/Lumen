@@ -5,6 +5,8 @@
 #ifndef IPCZ_SRC_IPCZ_PARCEL_QUEUE_H_
 #define IPCZ_SRC_IPCZ_PARCEL_QUEUE_H_
 
+#include "ipcz/parcel.h"
+#include "ipcz/sequenced_queue.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace ipcz {

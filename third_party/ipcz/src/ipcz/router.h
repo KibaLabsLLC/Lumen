@@ -8,8 +8,19 @@
 #include <cstdint>
 #include <utility>
 
+#include "ipcz/fragment_ref.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/parcel_queue.h"
+#include "ipcz/pending_transaction_set.h"
+#include "ipcz/route_edge.h"
+#include "ipcz/router_descriptor.h"
+#include "ipcz/router_link.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
+#include "ipcz/trap_set.h"
 #include "third_party/abseil-cpp/absl/base/thread_annotations.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

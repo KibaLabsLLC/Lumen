@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/src/puffin_stream.h"
 
 #include <algorithm>
 #include <cstring>
@@ -10,6 +11,15 @@
 #include <utility>
 #include <vector>
 
+#include "puffin/src/bit_reader.h"
+#include "puffin/src/bit_writer.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/include/puffin/stream.h"
+#include "puffin/src/logging.h"
+#include "puffin/src/puff_reader.h"
+#include "puffin/src/puff_writer.h"
 
 using std::shared_ptr;
 using std::unique_ptr;

@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/util/tensor_to_detection.h"
 
+#include "mediapipe/framework/formats/location.h"
+#include "mediapipe/framework/formats/location_opencv.h"
+#include "mediapipe/framework/port/map_util.h"
 
 namespace mediapipe {
 

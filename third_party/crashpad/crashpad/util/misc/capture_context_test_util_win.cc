@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/capture_context_test_util.h"
 
 #include <iterator>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "util/win/context_wrappers.h"
 
 namespace crashpad {
 namespace test {

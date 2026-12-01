@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crash_report_database.h"
 
 #include <sys/stat.h>
 
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "util/file/directory_reader.h"
+#include "util/file/filesystem.h"
 
 namespace crashpad {
 

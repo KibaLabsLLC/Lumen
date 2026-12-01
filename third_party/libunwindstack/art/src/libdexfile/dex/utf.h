@@ -24,6 +24,7 @@
 #include <string_view>
 #include <type_traits>
 
+#include "base/macros.h"
 
 /*
  * All UTF-8 in art is actually modified UTF-8. Mostly, this distinction

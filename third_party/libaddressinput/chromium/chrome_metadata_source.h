@@ -11,6 +11,7 @@
 #include <string>
 
 #include "base/memory/scoped_refptr.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/source.h"
 
 namespace network {
 class SharedURLLoaderFactory;

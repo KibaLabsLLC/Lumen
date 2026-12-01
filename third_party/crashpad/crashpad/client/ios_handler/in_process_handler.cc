@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/ios_handler/in_process_handler.h"
 
 #include <stdio.h>
 #include <sys/stat.h>
@@ -19,6 +20,13 @@
 #include <algorithm>
 
 #include "base/logging.h"
+#include "client/ios_handler/in_process_intermediate_dump_handler.h"
+#include "client/prune_crash_reports.h"
+#include "client/settings.h"
+#include "minidump/minidump_file_writer.h"
+#include "util/file/directory_reader.h"
+#include "util/file/filesystem.h"
+#include "util/ios/raw_logging.h"
 
 namespace {
 

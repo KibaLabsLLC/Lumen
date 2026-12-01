@@ -18,6 +18,10 @@
 #include "base/gtest_prod_util.h"
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
+#include "leveldb/cache.h"
+#include "leveldb/db.h"
+#include "leveldb/env.h"
+#include "leveldb/export.h"
 #include "port/port_chromium.h"
 
 namespace base {

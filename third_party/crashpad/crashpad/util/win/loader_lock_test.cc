@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/loader_lock.h"
 
+#include "gtest/gtest.h"
+#include "util/win/get_function.h"
 
 extern "C" bool LoaderLockDetected();
 

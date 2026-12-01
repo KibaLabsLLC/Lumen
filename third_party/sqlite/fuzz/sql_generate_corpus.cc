@@ -19,6 +19,8 @@
 // TODO(mpdenton) okay to include this? Otherwise I'm copying it into this file
 // Tehcnically the std random number engines are banned in Chrome but if this
 // used base::Rand* this turns milliseconds into hours.
+#include "third_party/libFuzzer/src/FuzzerRandom.h"
+#include "third_party/sqlite/fuzz/sql_query_grammar.pb.h"
 #include "third_party/sqlite/fuzz/sql_query_proto_to_string.h"
 #include "third_party/sqlite/fuzz/sql_run_queries.h"
 

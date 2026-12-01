@@ -19,6 +19,11 @@
 #include <dbghelp.h>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/exception_snapshot.h"
+#include "snapshot/minidump/minidump_context_converter.h"
+#include "util/file/file_reader.h"
+#include "util/misc/initialization_state.h"
 
 namespace crashpad {
 namespace internal {

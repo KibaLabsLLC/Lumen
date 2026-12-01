@@ -9,6 +9,8 @@
 #include <ostream>
 #include <string>
 
+#include "third_party/webrtc/p2p/base/ice_controller_interface.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_connection.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_proposal.h"
 

@@ -9,6 +9,11 @@
 #include <string>
 
 #include "base/files/file_path.h"
+#include "leveldb/cache.h"
+#include "leveldb/env.h"
+#include "leveldb/export.h"
+#include "leveldb/options.h"
+#include "third_party/leveldatabase/src/db/filename.h"
 
 namespace base {
 namespace trace_event {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/win/win_child_process.h"
 
 #include <windows.h>
 #include <shellapi.h>
@@ -23,6 +24,12 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "util/stdlib/string_number_conversion.h"
+#include "util/string/split_string.h"
+#include "util/win/handle.h"
+#include "util/win/scoped_local_alloc.h"
 
 namespace crashpad {
 namespace test {

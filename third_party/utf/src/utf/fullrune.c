@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include "utf.h"
 
 int
 fullrune(const char *s, size_t len)

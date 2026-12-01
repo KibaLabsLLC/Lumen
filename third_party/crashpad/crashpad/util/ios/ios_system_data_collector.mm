@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/ios_system_data_collector.h"
 
 #include <sys/sysctl.h>
 #include <sys/utsname.h>
@@ -26,6 +27,8 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/sys_string_conversions.h"
 #include "build/build_config.h"
+#include "util/mac/sysctl.h"
+#include "util/misc/clock.h"
 
 namespace {
 

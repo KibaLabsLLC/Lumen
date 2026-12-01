@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/symbolic_constants_mach.h"
 
 #include <mach/mach.h>
 #include <string.h>
@@ -21,6 +22,9 @@
 #include <string_view>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/implicit_cast.h"
 
 #define NUL_TEST_DATA(string) \
   { string, std::size(string) - 1 }

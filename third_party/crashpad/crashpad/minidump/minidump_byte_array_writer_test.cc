@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_byte_array_writer.h"
 
 #include <iterator>
 #include <memory>
 
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "minidump/test/minidump_writable_test_util.h"
+#include "util/file/string_file.h"
 
 namespace crashpad {
 namespace test {

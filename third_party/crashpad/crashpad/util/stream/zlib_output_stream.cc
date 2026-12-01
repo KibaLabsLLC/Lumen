@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stream/zlib_output_stream.h"
 
 #include <iterator>
 
 #include "base/check.h"
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
+#include "util/misc/zlib.h"
 
 namespace crashpad {
 

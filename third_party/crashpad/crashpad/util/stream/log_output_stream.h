@@ -21,6 +21,7 @@
 #include <memory>
 #include <string>
 
+#include "util/stream/output_stream_interface.h"
 
 namespace crashpad {
 

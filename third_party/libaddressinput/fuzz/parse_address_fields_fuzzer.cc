@@ -4,6 +4,7 @@
 
 #include <stdint.h>
 
+#include "third_party/libaddressinput/src/cpp/src/address_field_util.h"
 
 // Entry point for LibFuzzer.
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {

@@ -19,6 +19,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/numeric/int128.h"
+#include "absl/status/status.h"
 #include "dft_transformations.h"
 #include "montgomery.h"
 #include "ntt_parameters.h"
@@ -26,6 +28,9 @@
 
 #undef HWY_TARGET_INCLUDE
 #define HWY_TARGET_INCLUDE "dft_transformations_hwy.cc"
+#include "hwy/foreach_target.h"  // IWYU pragma: keep
+#include "hwy/highway.h"
+#include "hwy/print-inl.h"
 
 HWY_BEFORE_NAMESPACE();
 namespace rlwe::internal {

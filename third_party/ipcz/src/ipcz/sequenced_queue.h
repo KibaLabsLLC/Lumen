@@ -11,6 +11,7 @@
 #include <optional>
 #include <vector>
 
+#include "ipcz/sequence_number.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace ipcz {

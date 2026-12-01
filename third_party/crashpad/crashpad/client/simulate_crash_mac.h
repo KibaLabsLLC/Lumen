@@ -17,6 +17,7 @@
 
 #include <mach/mach.h>
 
+#include "util/misc/capture_context.h"
 
 //! \file
 

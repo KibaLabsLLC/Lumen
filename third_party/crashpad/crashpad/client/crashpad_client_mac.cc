@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <Availability.h>
 #include <errno.h>
@@ -30,6 +31,16 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "util/mac/mac_util.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/child_port_handshake.h"
+#include "util/mach/exception_ports.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/notify_server.h"
+#include "util/misc/clock.h"
+#include "util/misc/implicit_cast.h"
+#include "util/posix/spawn_subprocess.h"
 
 namespace crashpad {
 

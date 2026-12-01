@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 
+#include "absl/numeric/int128.h"
 #include "integral_types.h"
 
 namespace rlwe {

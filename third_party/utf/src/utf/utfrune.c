@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <string.h>
+#include "utf.h"
 
 const char *
 utfrune(const char *s, Rune r)

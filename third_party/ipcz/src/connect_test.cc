@@ -6,7 +6,9 @@
 #include <string>
 
 #include "base/containers/span.h"
+#include "base/sanitizer_buildflags.h"
 #include "build/build_config.h"
+#include "ipcz/ipcz.h"
 #include "ipcz/node_messages.h"
 #include "reference_drivers/async_reference_driver.h"
 #include "reference_drivers/sync_reference_driver.h"

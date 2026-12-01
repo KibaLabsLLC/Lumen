@@ -26,9 +26,12 @@
  * wrapped function.
  */
 
+#include "config.h"
 
 #include <gio/gio.h>
 
+#include "compositor/compositor-private.h"
+#include "core/window-private.h"
 
 void __wrap_meta_compositor_size_change_window (MetaCompositor *compositor,
                                                 MetaWindow     *window,

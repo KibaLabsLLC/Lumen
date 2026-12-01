@@ -5,6 +5,7 @@
 #ifndef IPCZ_FUZZER_DRIVER_H_
 #define IPCZ_FUZZER_DRIVER_H_
 
+#include "ipcz/ipcz.h"
 
 namespace ipcz::fuzzer {
 

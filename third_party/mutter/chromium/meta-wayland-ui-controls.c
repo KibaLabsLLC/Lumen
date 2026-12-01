@@ -28,6 +28,7 @@
  * link time (see -Wl,--wrap in //third_party/mutter/BUILD.gn).
  */
 
+#include "config.h"
 
 #include <glib.h>
 #include <linux/input-event-codes.h>
@@ -35,6 +36,20 @@
 #include <stdint.h>
 #include <wayland-server-core.h>
 
+#include "clutter/clutter.h"
+#include "compositor/compositor-private.h"
+#include "compositor/meta-window-actor-private.h"
+#include "compositor/meta-window-drag.h"
+#include "glib-object.h"
+#include "meta/compositor.h"
+#include "meta/display.h"
+#include "meta/meta-context.h"
+#include "meta/meta-debug.h"
+#include "meta/meta-window-actor.h"
+#include "ui-controls-unstable-v2-server-protocol.h"
+#include "wayland/meta-wayland-private.h"
+#include "wayland/meta-wayland-types.h"
+#include "wayland/meta-wayland-xdg-shell.h"
 
 #define META_UI_CONTROLS_V2_VERSION 1
 

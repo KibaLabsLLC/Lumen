@@ -1,4 +1,5 @@
 #define IN_LIBEXSLT
+#include "libexslt/libexslt.h"
 
 #include <libxslt/extensions.h>
 

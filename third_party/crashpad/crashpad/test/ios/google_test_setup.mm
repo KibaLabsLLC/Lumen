@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/ios/google_test_setup.h"
 
 #import <UIKit/UIKit.h>
 
 #include "base/check.h"
+#include "gtest/gtest.h"
+#include "test/ios/cptest_google_test_runner_delegate.h"
 
 @interface UIApplication (Testing)
 - (void)_terminateWithStatus:(int)status;

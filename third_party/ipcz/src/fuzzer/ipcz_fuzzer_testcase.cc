@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "fuzzer/ipcz_fuzzer_testcase.h"
 
 #include <array>
 #include <cstddef>
@@ -9,6 +10,10 @@
 #include <tuple>
 #include <utility>
 
+#include "api.h"
+#include "fuzzer/driver.h"
+#include "fuzzer/fuzzer.h"
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 namespace ipcz::fuzzer {

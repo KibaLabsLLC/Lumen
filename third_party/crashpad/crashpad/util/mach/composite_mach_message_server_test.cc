@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/composite_mach_message_server.h"
 
 #include <sys/types.h>
 
 #include <iterator>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
+#include "util/mach/mach_message.h"
 
 namespace crashpad {
 namespace test {

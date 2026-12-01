@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/range_set.h"
 
 #include <sys/types.h>
 
@@ -19,6 +20,9 @@
 
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "util/misc/address_types.h"
+#include "util/misc/from_pointer_cast.h"
 
 namespace crashpad {
 namespace test {

@@ -19,6 +19,7 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/memory/memory.h"
 #include <openssl/rand.h>
 #include "third_party/shell-encryption/src/testing/status_matchers.h"
 #include "third_party/shell-encryption/src/testing/status_testing.h"

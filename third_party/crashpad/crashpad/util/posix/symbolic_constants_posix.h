@@ -18,6 +18,7 @@
 #include <string>
 #include <string_view>
 
+#include "util/misc/symbolic_constants_common.h"
 
 namespace crashpad {
 

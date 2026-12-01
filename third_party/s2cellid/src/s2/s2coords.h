@@ -101,6 +101,10 @@
 #include <cmath>
 
 #include "base/check_op.h"
+#include "s2/r2.h"
+#include "s2/s2coords-internal.h"
+#include "s2/s2point.h"
+#include "s2/util/math/mathutil.h"
 
 // S2 is a namespace for constants and simple utility functions that are used
 // throughout the S2 library.  The name "S2" is derived from the mathematical

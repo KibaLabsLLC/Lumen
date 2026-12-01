@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
+#include "android-base/strings.h"
 
+#include "android-base/stringprintf.h"
 
 #include <stdlib.h>
 #include <string.h>

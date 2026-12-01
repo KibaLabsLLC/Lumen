@@ -26,6 +26,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #define ANALYSIS_C
@@ -34,8 +35,16 @@
 #include <stdio.h>
 #endif
 
+#include "mathops.h"
+#include "kiss_fft.h"
+#include "celt.h"
+#include "modes.h"
+#include "arch.h"
+#include "quant_bands.h"
 #include "analysis.h"
 #include "mlp.h"
+#include "stack_alloc.h"
+#include "float_cast.h"
 
 #ifndef M_PI
 #define M_PI 3.141592653

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/scoped_set_event.h"
 
 #include "base/check.h"
 #include "base/logging.h"

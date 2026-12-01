@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/file_io.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -24,6 +25,13 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/file.h"
+#include "test/scoped_temp_dir.h"
+#include "util/misc/implicit_cast.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

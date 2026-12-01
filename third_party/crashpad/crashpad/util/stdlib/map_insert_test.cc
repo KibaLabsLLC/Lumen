@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stdlib/map_insert.h"
 
 #include <string>
 
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

@@ -23,6 +23,12 @@
 #include <libxml/list.h>
 #include <libxml/xmlsave.h>
 
+#include "private/error.h"
+#include "private/memory.h"
+#include "private/parser.h"
+#include "private/regexp.h"
+#include "private/save.h"
+#include "private/tree.h"
 
 static xmlElementPtr
 xmlGetDtdElementDesc2(xmlValidCtxtPtr ctxt, xmlDtdPtr dtd, const xmlChar *name);

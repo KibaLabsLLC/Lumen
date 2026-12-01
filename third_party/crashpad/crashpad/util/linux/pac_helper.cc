@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/pac_helper.h"
 
 #if defined(__has_feature)
 #define CRASHPAD_HAS_FEATURE(x) __has_feature(x)
@@ -24,6 +25,7 @@
 #endif
 
 #include "build/build_config.h"
+#include "util/misc/address_types.h"
 
 namespace crashpad {
 

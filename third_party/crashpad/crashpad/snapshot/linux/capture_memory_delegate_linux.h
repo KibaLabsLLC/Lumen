@@ -15,12 +15,15 @@
 #ifndef CRASHPAD_SNAPSHOT_LINUX_CAPTURE_MEMORY_DELEGATE_LINUX_H_
 #define CRASHPAD_SNAPSHOT_LINUX_CAPTURE_MEMORY_DELEGATE_LINUX_H_
 
+#include "snapshot/capture_memory.h"
 
 #include <stdint.h>
 
 #include <memory>
 #include <vector>
 
+#include "snapshot/linux/process_reader_linux.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 namespace internal {

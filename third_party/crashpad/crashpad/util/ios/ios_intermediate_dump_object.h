@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_UTIL_IOS_IOS_INTERMEDIATE_DUMP_OBJECT_H_
 #define CRASHPAD_UTIL_IOS_IOS_INTERMEDIATE_DUMP_OBJECT_H_
 
+#include "util/ios/ios_intermediate_dump_writer.h"
 
 namespace crashpad {
 namespace internal {

@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/module_snapshot.h"
 
 namespace crashpad {
 namespace test {

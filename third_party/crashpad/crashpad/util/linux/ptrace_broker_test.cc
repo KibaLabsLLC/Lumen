@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/ptrace_broker.h"
 
 #include <sys/socket.h>
 #include <sys/syscall.h>
@@ -21,6 +22,16 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/filesystem.h"
+#include "test/linux/get_tls.h"
+#include "test/multiprocess.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_io.h"
+#include "util/linux/ptrace_client.h"
+#include "util/posix/scoped_mmap.h"
+#include "util/synchronization/semaphore.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "third_party/webrtc/api/environment/environment.h"
+#include "third_party/webrtc/api/environment/environment_factory.h"
 #include "third_party/webrtc_overrides/field_trial.h"
 #include "third_party/webrtc_overrides/task_queue_factory.h"
 

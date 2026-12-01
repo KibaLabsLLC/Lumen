@@ -16,6 +16,7 @@
 #include <dlfcn.h>
 #include <stdlib.h>
 
+#include "util/misc/no_cfi_icall.h"
 
 // The first argument passed to the trampoline is the name of the native library
 // exporting the symbol `CrashpadHandlerMain`. The remaining arguments are the

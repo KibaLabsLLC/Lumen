@@ -7,6 +7,8 @@
 
 #include "base/synchronization/waitable_event.h"
 #include "base/threading/thread_restrictions.h"
+#include "third_party/webrtc/api/units/time_delta.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 

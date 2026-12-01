@@ -31,6 +31,7 @@
 #ifndef FIXED_C5X_H
 #define FIXED_C5X_H
 
+#include "dsplib.h"
 
 #undef IMUL32
 static OPUS_INLINE long IMUL32(long i, long j)

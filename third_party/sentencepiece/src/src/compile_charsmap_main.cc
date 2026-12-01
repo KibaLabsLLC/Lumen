@@ -22,6 +22,10 @@
 #include "filesystem.h"
 #include "init.h"
 #include "sentencepiece_processor.h"
+#include "absl/flags/flag.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 
 using sentencepiece::normalizer::Builder;
 

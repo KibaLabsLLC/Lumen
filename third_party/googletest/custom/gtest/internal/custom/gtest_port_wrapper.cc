@@ -22,6 +22,7 @@
 // checking.
 
 #define GTEST_HAS_STREAM_REDIRECTION 0
+#include "third_party/googletest/src/googletest/src/gtest-port.cc"
 
 namespace testing {
 namespace internal {

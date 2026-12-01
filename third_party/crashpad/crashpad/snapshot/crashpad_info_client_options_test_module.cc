@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "build/build_config.h"
+#include "client/crashpad_info.h"
 
 #if BUILDFLAG(IS_POSIX)
 #define EXPORT __attribute__((visibility("default")))

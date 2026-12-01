@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/prune_crash_reports.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -23,6 +24,10 @@
 #include <vector>
 
 #include "base/numerics/safe_conversions.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

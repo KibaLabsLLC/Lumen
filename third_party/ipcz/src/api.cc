@@ -13,6 +13,7 @@
 #include "ipcz/application_object.h"
 #include "ipcz/box.h"
 #include "ipcz/driver_object.h"
+#include "ipcz/ipcz.h"
 #include "ipcz/node.h"
 #include "ipcz/node_link_memory.h"
 #include "ipcz/parcel.h"

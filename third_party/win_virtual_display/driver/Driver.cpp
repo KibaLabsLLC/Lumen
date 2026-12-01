@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation
 
 #include "Driver.h"
+#include "Driver.tmh"
 
 #include "Direct3DDevice.h"
 #include "Edid.h"

@@ -21,6 +21,11 @@
 
 #include <string>
 
+#include "snapshot/win/process_subrange_reader.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/uuid.h"
+#include "util/win/address_types.h"
+#include "util/win/process_structs.h"
 
 namespace crashpad {
 

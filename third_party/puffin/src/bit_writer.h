@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "puffin/src/include/puffin/common.h"
 
 namespace puffin {
 // An abstract class for writing bits into a deflate stream. For more

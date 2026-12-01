@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_UTIL_LINUX_PAC_HELPER_H_
 #define CRASHPAD_UTIL_LINUX_PAC_HELPER_H_
 
+#include "util/misc/address_types.h"
 
 namespace crashpad {
 

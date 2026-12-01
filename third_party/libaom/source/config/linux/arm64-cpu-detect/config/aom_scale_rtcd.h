@@ -68,8 +68,10 @@ int aom_yv12_realloc_with_new_border_c(struct yv12_buffer_config *ybf, int new_b
 
 void aom_scale_rtcd(void);
 
+#include "config/aom_config.h"
 
 #ifdef RTCD_C
+#include "aom_ports/arm.h"
 static void setup_rtcd_internal(void)
 {
     int flags = aom_arm_cpu_caps();

@@ -41,6 +41,10 @@
 #endif
 #include <libxml/xmlerror.h>
 
+#include "private/buf.h"
+#include "private/enc.h"
+#include "private/error.h"
+#include "private/memory.h"
 
 #ifdef LIBXML_ICU_ENABLED
 #include <unicode/ucnv.h>

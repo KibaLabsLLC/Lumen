@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_transport.h"
 
 #include <stdint.h>
 #include <stdlib.h>
@@ -27,6 +28,14 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/multiprocess_exec.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
+#include "util/misc/random_string.h"
+#include "util/net/http_body.h"
+#include "util/net/http_headers.h"
+#include "util/net/http_multipart_builder.h"
 
 namespace crashpad {
 namespace test {

@@ -13,11 +13,15 @@
  * limitations under the License.
  */
 
+#include "private_join_and_compute/crypto/context.h"
 
 #include <cmath>
 #include <memory>
 #include <string>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "private_join_and_compute/crypto/openssl.inc"
 
 namespace private_join_and_compute {
 

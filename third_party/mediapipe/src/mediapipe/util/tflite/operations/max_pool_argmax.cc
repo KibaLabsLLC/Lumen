@@ -15,6 +15,7 @@
 //
 // This version has been modified by MediaPipe authors to support argmax
 // indices. Details of the modification is marked below in the code.
+#include "mediapipe/util/tflite/operations/max_pool_argmax.h"
 
 
 namespace mediapipe {

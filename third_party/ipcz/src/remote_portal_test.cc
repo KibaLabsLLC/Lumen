@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "ipcz/ipcz.h"
 #include "test/multinode_test.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/strings/str_cat.h"

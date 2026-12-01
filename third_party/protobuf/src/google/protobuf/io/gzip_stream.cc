@@ -12,7 +12,9 @@
 
 
 #if HAVE_ZLIB
+#include "google/protobuf/io/gzip_stream.h"
 
+#include "google/protobuf/port.h"
 
 #include <zlib.h>
 

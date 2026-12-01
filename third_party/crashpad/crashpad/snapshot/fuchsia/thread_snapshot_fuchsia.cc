@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/thread_snapshot_fuchsia.h"
 
 #include "base/check_op.h"
+#include "snapshot/fuchsia/cpu_context_fuchsia.h"
 
 namespace crashpad {
 namespace internal {

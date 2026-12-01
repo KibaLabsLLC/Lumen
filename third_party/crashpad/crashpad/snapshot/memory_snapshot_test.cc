@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/memory_snapshot.h"
 
+#include "gtest/gtest.h"
+#include "snapshot/test/test_memory_snapshot.h"
 
 namespace crashpad {
 namespace test {

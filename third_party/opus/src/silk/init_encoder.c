@@ -26,13 +26,18 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 #ifdef FIXED_POINT
+#include "main_FIX.h"
 #else
+#include "main_FLP.h"
 #endif
 #include "tuning_parameters.h"
+#include "cpu_support.h"
 
 #ifdef ENABLE_DRED
+#include "dred_encoder.h"
 #endif
 
 /*********************************/

@@ -17,6 +17,9 @@
 
 #include <stdint.h>
 
+#include "compat/non_win/timezoneapi.h"
+#include "compat/non_win/verrsrc.h"
+#include "compat/non_win/winnt.h"
 
 //! \file
 

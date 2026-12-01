@@ -29,6 +29,15 @@
 #include <note.h>
 #endif
 
+#include "private/cata.h"
+#include "private/dict.h"
+#include "private/enc.h"
+#include "private/error.h"
+#include "private/globals.h"
+#include "private/io.h"
+#include "private/memory.h"
+#include "private/threads.h"
+#include "private/xpath.h"
 
 /*
  * TODO: this module still uses malloc/free and not xmlMalloc/xmlFree

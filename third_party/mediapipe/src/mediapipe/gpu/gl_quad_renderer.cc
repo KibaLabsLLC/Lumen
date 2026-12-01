@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gl_quad_renderer.h"
 
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gl_simple_shaders.h"
+#include "mediapipe/gpu/shader_util.h"
 
 namespace mediapipe {
 

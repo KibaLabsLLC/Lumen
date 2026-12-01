@@ -6,6 +6,7 @@
 
 #include "base/synchronization/waitable_event.h"
 #include "base/time/time.h"
+#include "third_party/webrtc/api/units/time_delta.h"
 
 namespace webrtc {
 

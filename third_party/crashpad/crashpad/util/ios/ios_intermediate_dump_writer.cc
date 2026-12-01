@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/ios_intermediate_dump_writer.h"
 
 #include <fcntl.h>
 #include <mach/mach.h>
@@ -25,6 +26,8 @@
 #include "base/check_op.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "util/ios/raw_logging.h"
+#include "util/ios/scoped_vm_read.h"
 
 namespace crashpad {
 namespace internal {

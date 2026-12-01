@@ -13,8 +13,10 @@
 #include <utility>
 #include <vector>
 
+#include "reference_drivers/file_descriptor.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::reference_drivers {
 

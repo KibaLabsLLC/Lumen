@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/filesystem.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -21,6 +22,7 @@
 
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "util/file/directory_reader.h"
 
 namespace crashpad {
 

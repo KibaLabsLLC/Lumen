@@ -17,6 +17,7 @@
 
 #include <mach/mach.h>
 
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 

@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/minidump_context_converter.h"
 
 #include <string.h>
 
 #include <iterator>
 
 #include "base/logging.h"
+#include "minidump/minidump_context.h"
 
 namespace crashpad {
 namespace internal {

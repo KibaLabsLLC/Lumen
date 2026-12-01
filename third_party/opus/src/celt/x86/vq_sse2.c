@@ -27,10 +27,15 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "celt_lpc.h"
+#include "stack_alloc.h"
+#include "mathops.h"
+#include "vq.h"
 #include "x86cpu.h"
 
 

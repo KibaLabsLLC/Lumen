@@ -2,10 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/route_edge.h"
 
 #include <utility>
 
 #include "base/logging.h"
+#include "ipcz/router.h"
+#include "ipcz/router_link.h"
 
 namespace ipcz {
 

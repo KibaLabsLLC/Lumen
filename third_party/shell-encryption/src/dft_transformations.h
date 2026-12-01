@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
 #include "ntt_parameters.h"
 #include "status_macros.h"
 

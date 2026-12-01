@@ -20,6 +20,9 @@
 
 #include <vector>
 
+#include "snapshot/win/process_subrange_reader.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/win/address_types.h"
 
 namespace crashpad {
 

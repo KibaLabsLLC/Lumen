@@ -106,8 +106,10 @@
 #endif
 
 
+#include "google/protobuf/endian.h"
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1875,5 +1877,6 @@ inline uint8_t* CodedOutputStream::WriteStringToArray(absl::string_view str,
 #pragma runtime_checks("c", restore)
 #endif  // _MSC_VER && !defined(__INTEL_COMPILER)
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_IO_CODED_STREAM_H__

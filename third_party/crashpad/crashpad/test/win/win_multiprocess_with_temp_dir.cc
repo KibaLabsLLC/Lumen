@@ -12,10 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/win/win_multiprocess_with_temp_dir.h"
 
 #include <tlhelp32.h>
 
 #include "base/logging.h"
+#include "test/errors.h"
+#include "util/process/process_id.h"
+#include "util/win/process_info.h"
 
 namespace crashpad {
 namespace test {

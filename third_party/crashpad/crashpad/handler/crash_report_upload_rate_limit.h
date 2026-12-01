@@ -19,6 +19,7 @@
 
 #include <optional>
 
+#include "util/misc/metrics.h"
 
 namespace crashpad {
 

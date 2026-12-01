@@ -21,6 +21,7 @@
 
 #include "base/check.h"
 #include "base/notreached.h"
+#include "util/misc/clock.h"
 
 namespace crashpad {
 

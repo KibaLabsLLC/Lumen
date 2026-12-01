@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/debug_rendezvous.h"
 
 #include <linux/auxvec.h>
 #include <string.h>
@@ -23,6 +24,21 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/elf/elf_image_reader.h"
+#include "snapshot/linux/test_modules.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "test/main_arguments.h"
+#include "test/multiprocess.h"
+#include "util/linux/address_types.h"
+#include "util/linux/auxiliary_vector.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/linux/memory_map.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/misc/memory_sanitizer.h"
+#include "util/numeric/safe_assignment.h"
+#include "util/process/process_memory_linux.h"
+#include "util/process/process_memory_range.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>

@@ -7,6 +7,10 @@
 
 #include <cstddef>
 
+#include "ipcz/driver_memory_mapping.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/ipcz.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

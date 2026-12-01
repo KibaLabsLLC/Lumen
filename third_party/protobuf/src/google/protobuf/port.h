@@ -34,6 +34,7 @@
 #endif
 
 // must be last
+#include "google/protobuf/port_def.inc"
 
 
 namespace google {
@@ -1002,5 +1003,6 @@ static_assert(PROTOBUF_ABSL_MIN(20230125, 3),
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_PORT_H__

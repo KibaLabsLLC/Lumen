@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/system_snapshot_linux.h"
 
 #include <sys/time.h>
 #include <unistd.h>
@@ -19,6 +20,10 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/linux/process_reader_linux.h"
+#include "test/errors.h"
+#include "test/linux/fake_ptrace_connection.h"
 
 namespace crashpad {
 namespace test {

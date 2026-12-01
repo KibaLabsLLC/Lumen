@@ -22,6 +22,9 @@
 
 #include <string>
 
+#include "gtest/gtest.h"
+#include "minidump/minidump_extensions.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

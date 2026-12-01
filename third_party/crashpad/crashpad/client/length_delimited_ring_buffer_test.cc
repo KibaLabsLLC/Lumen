@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/length_delimited_ring_buffer.h"
 
 #include <stdint.h>
 
@@ -19,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

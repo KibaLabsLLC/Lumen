@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "absl/container/inlined_vector.h"
 
+#include "absl/base/config.h"
 
 #if defined(ABSL_HAVE_EXCEPTIONS)
 
@@ -22,6 +24,7 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/internal/exception_safety_testing.h"
 
 namespace {
 

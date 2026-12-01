@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/time/time.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 #include "third_party/webrtc_overrides/metronome_source.h"
 
 namespace blink {

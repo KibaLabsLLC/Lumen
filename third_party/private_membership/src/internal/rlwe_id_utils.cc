@@ -18,7 +18,11 @@
 #include <utility>
 
 #include "third_party/private_membership/src/internal/crypto_utils.h"
+#include "third_party/private_membership/src/private_membership.pb.h"
 #include "third_party/private_membership/src/internal/constants.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 #include "third_party/shell-encryption/src/status_macros.h"
 
 namespace private_membership {

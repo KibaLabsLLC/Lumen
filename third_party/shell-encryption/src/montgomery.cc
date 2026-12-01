@@ -16,6 +16,7 @@
 
 #include <vector>
 
+#include "absl/status/statusor.h"
 #include "transcription.h"
 
 namespace rlwe {

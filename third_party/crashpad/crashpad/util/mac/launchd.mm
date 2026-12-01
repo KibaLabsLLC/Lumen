@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/launchd.h"
 
 #import <Foundation/Foundation.h>
 
@@ -20,6 +21,7 @@
 #include "base/apple/scoped_cftyperef.h"
 #include "base/mac/scoped_launch_data.h"
 #include "base/strings/sys_string_conversions.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 

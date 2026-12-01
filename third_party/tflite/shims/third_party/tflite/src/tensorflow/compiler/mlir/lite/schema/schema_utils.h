@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_COMPILER_MLIR_LITE_SCHEMA_SCHEMA_UTILS_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/schema/schema_utils.h"
 #else
 #include_next "tensorflow/compiler/mlir/lite/schema/schema_utils.h"
 #endif

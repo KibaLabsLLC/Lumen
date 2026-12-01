@@ -22,6 +22,9 @@
 #include <utility>
 #include <vector>
 
+#include "snapshot/cpu_context.h"
+#include "snapshot/memory_snapshot.h"
+#include "snapshot/thread_snapshot.h"
 
 namespace crashpad {
 namespace test {

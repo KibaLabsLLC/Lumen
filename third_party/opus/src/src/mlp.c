@@ -26,9 +26,13 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <math.h>
+#include "opus_types.h"
+#include "opus_defines.h"
+#include "arch.h"
 #include "mlp.h"
 
 #define fmadd(a, b, c) ((a)*(b)+(c))

@@ -30,7 +30,9 @@
 // Note that we assume the proleptic Gregorian calendar and 60-second
 // minutes throughout.
 
+#include "absl/time/internal/cctz/src/time_zone_info.h"
 
+#include "absl/base/config.h"
 
 #if !defined(_MSC_VER)
 #include <fcntl.h>
@@ -56,6 +58,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/time/internal/cctz/include/cctz/civil_time.h"
+#include "absl/time/internal/cctz/src/time_zone_fixed.h"
+#include "absl/time/internal/cctz/src/time_zone_posix.h"
+#include "absl/time/internal/cctz/src/tzfile.h"
 
 namespace absl {
 ABSL_NAMESPACE_BEGIN

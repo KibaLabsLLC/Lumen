@@ -23,6 +23,7 @@
 
 #include <android-base/logging.h>
 
+#include "base/value_object.h"
 
 namespace art {
 

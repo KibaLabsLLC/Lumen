@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/driver_transport.h"
 
 #include <cstdint>
 #include <functional>
@@ -10,8 +11,15 @@
 #include <utility>
 
 #include "base/containers/span.h"
+#include "ipcz/driver_memory.h"
+#include "ipcz/driver_memory_mapping.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/test_messages.h"
+#include "test/mock_driver.h"
+#include "test/test_transport_listener.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

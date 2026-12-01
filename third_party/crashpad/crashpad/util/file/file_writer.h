@@ -21,6 +21,8 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "util/file/file_io.h"
+#include "util/file/file_seeker.h"
 
 namespace crashpad {
 

@@ -4,6 +4,8 @@
 
 #include <jni.h>
 
+#include "third_party/androidx/local_modifications/ink/ink_jni_headers/InkJniLoader_jni.h"
+#include "third_party/androidx/third_party/ink/ink_jni_registration.h"
 
 // Ink cannot rely on implicit JNI registration because libchrome.so is
 // loaded by the base split, but Ink's java code lives in the on_demand

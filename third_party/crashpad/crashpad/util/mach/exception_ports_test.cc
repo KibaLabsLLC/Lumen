@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exception_ports.h"
 
 #include <mach/mach.h>
 #include <pthread.h>
@@ -23,6 +24,17 @@
 #include "base/check.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "test/mac/mach_multiprocess.h"
+#include "util/file/file_io.h"
+#include "util/mach/exc_server_variants.h"
+#include "util/mach/exception_types.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/mach_message_server.h"
+#include "util/misc/scoped_forbid_return.h"
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 namespace test {

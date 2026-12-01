@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/from_pointer_cast.h"
 
 #include <stdlib.h>
 #include <sys/types.h>
@@ -19,6 +20,8 @@
 #include <limits>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/gtest_death.h"
 
 namespace crashpad {
 namespace test {

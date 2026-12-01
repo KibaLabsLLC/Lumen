@@ -22,6 +22,7 @@
 #include <memory>
 #include <string>
 
+#include "art_api/dex_file_external.h"
 
 namespace art_api {
 namespace dex {

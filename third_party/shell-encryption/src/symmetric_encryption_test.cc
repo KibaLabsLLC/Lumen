@@ -24,11 +24,13 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/status/status.h"
 #include "constants.h"
 #include "context.h"
 #include "montgomery.h"
 #include "ntt_parameters.h"
 #include "polynomial.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 #include "testing/parameters.h"
 #include "testing/status_matchers.h"

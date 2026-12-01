@@ -15,6 +15,7 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "third_party/abseil-cpp/absl/functional/any_invocable.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 
 namespace blink {
 

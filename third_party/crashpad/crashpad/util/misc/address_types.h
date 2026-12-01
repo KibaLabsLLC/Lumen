@@ -24,7 +24,9 @@
 #if BUILDFLAG(IS_APPLE)
 #include <mach/mach_types.h>
 #elif BUILDFLAG(IS_WIN)
+#include "util/win/address_types.h"
 #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#include "util/linux/address_types.h"
 #elif BUILDFLAG(IS_FUCHSIA)
 #include <zircon/types.h>
 #else

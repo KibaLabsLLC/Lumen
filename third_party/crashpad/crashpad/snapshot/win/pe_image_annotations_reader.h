@@ -19,6 +19,7 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
 
 namespace crashpad {
 

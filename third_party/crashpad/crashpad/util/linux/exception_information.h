@@ -17,6 +17,7 @@
 
 #include <sys/types.h>
 
+#include "util/linux/address_types.h"
 
 namespace crashpad {
 

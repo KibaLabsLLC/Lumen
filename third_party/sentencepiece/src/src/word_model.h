@@ -16,6 +16,8 @@
 #define WORD_MODEL_H_
 
 #include "model_interface.h"
+#include "sentencepiece_model.pb.h"
+#include "absl/strings/string_view.h"
 
 namespace sentencepiece {
 namespace word {

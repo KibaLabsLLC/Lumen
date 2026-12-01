@@ -6,3 +6,4 @@
 // tflite. The "shims" folder should be before "src" in the include path so
 // that this file will override tflite's copy.
 
+#include "third_party/fp16/src/include/fp16.h"

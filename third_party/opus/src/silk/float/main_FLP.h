@@ -29,7 +29,12 @@ POSSIBILITY OF SUCH DAMAGE.
 #define SILK_MAIN_FLP_H
 
 #include "SigProc_FLP.h"
+#include "SigProc_FIX.h"
 #include "structs_FLP.h"
+#include "main.h"
+#include "define.h"
+#include "debug.h"
+#include "entenc.h"
 
 
 #define silk_encoder_state_Fxx      silk_encoder_state_FLP

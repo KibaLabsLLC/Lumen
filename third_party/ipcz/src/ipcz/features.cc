@@ -2,10 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/features.h"
 
 #include <algorithm>
 #include <cstddef>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/message.h"
 
 #include "third_party/abseil-cpp/absl/types/span.h"
 

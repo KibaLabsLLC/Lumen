@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/test/minidump_writable_test_util.h"
 
 #include <stddef.h>
 
 #include <string>
 
+#include "gtest/gtest.h"
+#include "util/file/file_writer.h"
+#include "util/misc/implicit_cast.h"
+#include "util/numeric/in_range_cast.h"
 
 namespace crashpad {
 namespace test {

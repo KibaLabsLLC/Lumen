@@ -15,7 +15,9 @@
 
 // Author: ericv@google.com (Eric Veach)
 
+#include "s2/s2coords.h"
 
+#include "s2/util/bits/bits.h"
 
 namespace S2 {
 

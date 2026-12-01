@@ -20,8 +20,12 @@
 #include <string>
 #include <vector>
 
+#include "sentencepiece_model.pb.h"
 #include "sentencepiece_processor.h"
 #include "testharness.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 namespace sentencepiece {

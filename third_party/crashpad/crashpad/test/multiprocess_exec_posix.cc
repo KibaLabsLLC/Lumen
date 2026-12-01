@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/multiprocess_exec.h"
 
 #include <fcntl.h>
 #include <stdio.h>
@@ -23,12 +24,17 @@
 
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "util/misc/scoped_forbid_return.h"
+#include "util/posix/close_multiple.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #include <stdio_ext.h>
 #endif
 
 #if BUILDFLAG(IS_APPLE)
+#include "util/mach/task_for_pid.h"
 #endif
 
 namespace crashpad {

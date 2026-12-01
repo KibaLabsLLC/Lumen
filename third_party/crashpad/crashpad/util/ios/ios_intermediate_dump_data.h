@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "util/ios/ios_intermediate_dump_object.h"
 
 namespace crashpad {
 namespace internal {

@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/cpu_context_win.h"
 
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 
 #include "base/logging.h"
+#include "snapshot/cpu_context.h"
 
 namespace crashpad {
 

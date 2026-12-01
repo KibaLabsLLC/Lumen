@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "util/file/file_io.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 namespace test {

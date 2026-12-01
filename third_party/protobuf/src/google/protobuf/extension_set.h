@@ -29,6 +29,17 @@
 #include <vector>
 
 
+#include "google/protobuf/stubs/common.h"
+#include "google/protobuf/generated_enum_util.h"
+#include "google/protobuf/internal_visibility.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/parse_context.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/repeated_ptr_field.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/port_def.inc"  // Must be last
 
 // clang-format off
 // clang-format on
@@ -1838,5 +1849,6 @@ GetExtensionReflection(
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"
 
 #endif  // GOOGLE_PROTOBUF_EXTENSION_SET_H__

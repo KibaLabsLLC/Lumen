@@ -17,6 +17,7 @@
 
 #include <map>
 
+#include "util/misc/address_types.h"
 
 namespace crashpad {
 

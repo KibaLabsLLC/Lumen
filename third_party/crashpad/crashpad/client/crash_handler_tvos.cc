@@ -2,9 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "client/crash_handler_tvos.h"
 
 #include <sys/signal.h>
 
+#include "util/posix/signals.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 

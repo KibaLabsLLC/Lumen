@@ -17,6 +17,8 @@
 
 #include <stdint.h>
 
+#include "snapshot/memory_snapshot.h"
+#include "util/misc/range_set.h"
 
 namespace crashpad {
 namespace internal {

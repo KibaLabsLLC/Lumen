@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/module_snapshot_sanitized.h"
 
 #include "base/strings/pattern.h"
 

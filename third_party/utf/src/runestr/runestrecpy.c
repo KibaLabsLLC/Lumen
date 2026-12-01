@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include "utf.h"
 
 Rune *
 runestrecpy(Rune *to, Rune *end, Rune *from)

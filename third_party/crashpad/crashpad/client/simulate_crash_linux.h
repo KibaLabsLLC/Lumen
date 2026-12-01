@@ -15,6 +15,8 @@
 #ifndef CRASHPAD_CLIENT_SIMULATE_CRASH_LINUX_H_
 #define CRASHPAD_CLIENT_SIMULATE_CRASH_LINUX_H_
 
+#include "client/crashpad_client.h"
+#include "util/misc/capture_context.h"
 
 //! \file
 

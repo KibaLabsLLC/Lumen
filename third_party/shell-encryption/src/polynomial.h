@@ -19,12 +19,16 @@
 #include <cmath>
 #include <vector>
 
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_format.h"
 #include "constants.h"
 #include "dft_transformations.h"
 #include "dft_transformations_hwy.h"
 #include "ntt_parameters.h"
 #include "opt/constant_polynomial.h"
 #include "prng/prng.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 #include "statusor.h"
 

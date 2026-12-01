@@ -15,6 +15,8 @@
 #ifndef CRASHPAD_UTIL_NUMERIC_CHECKED_VM_ADDRESS_RANGE_H_
 #define CRASHPAD_UTIL_NUMERIC_CHECKED_VM_ADDRESS_RANGE_H_
 
+#include "util/misc/address_types.h"
+#include "util/numeric/checked_address_range.h"
 
 namespace crashpad {
 

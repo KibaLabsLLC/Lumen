@@ -21,6 +21,8 @@
 #include <string>
 #include <vector>
 
+#include "util/file/file_io.h"
+#include "util/file/file_reader.h"
 
 namespace crashpad {
 

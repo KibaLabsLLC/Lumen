@@ -26,6 +26,10 @@
 #include <libxml/dict.h>
 #include <libxml/xmlsave.h>
 
+#include "private/entities.h"
+#include "private/error.h"
+#include "private/io.h"
+#include "private/tree.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

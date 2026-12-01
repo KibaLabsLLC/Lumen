@@ -28,6 +28,12 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "util/file/file_io.h"
+#include "util/net/http_body.h"
+#include "util/net/http_transport.h"
+#include "util/net/url.h"
+#include "util/stdlib/string_number_conversion.h"
+#include "util/string/split_string.h"
 
 #if defined(CRASHPAD_USE_BORINGSSL)
 #include <openssl/ssl.h>

@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include "build/buildflag.h"
+#include "client/ios_handler/in_process_handler.h"
 
 #if !BUILDFLAG(IS_IOS_TVOS)
+#include "client/crash_handler_ios.h"
 #else
+#include "client/crash_handler_tvos.h"
 #endif
 
 namespace crashpad {

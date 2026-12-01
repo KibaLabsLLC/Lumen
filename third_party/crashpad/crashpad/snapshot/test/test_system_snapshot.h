@@ -19,6 +19,7 @@
 
 #include <string>
 
+#include "snapshot/system_snapshot.h"
 
 namespace crashpad {
 namespace test {

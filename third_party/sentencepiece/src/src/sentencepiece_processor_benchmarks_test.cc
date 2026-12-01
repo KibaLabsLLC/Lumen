@@ -20,8 +20,15 @@
 #include "model_factory.h"
 #include "model_interface.h"
 #include "normalizer.h"
+#include "sentencepiece.pb.h"
 #include "sentencepiece_processor.h"
 #include "testharness.h"
+#include "absl/log/check.h"
+#include "absl/log/flags.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "third_party/benchmark/include/benchmark/benchmark.h"
 #include "util.h"
 
 ABSL_FLAG(std::string, test_srcdir, sentencepiece::util::JoinPath("..", "data"),

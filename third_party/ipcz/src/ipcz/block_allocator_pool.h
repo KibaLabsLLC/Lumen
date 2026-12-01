@@ -9,6 +9,9 @@
 #include <cstdint>
 #include <list>
 
+#include "ipcz/block_allocator.h"
+#include "ipcz/buffer_id.h"
+#include "ipcz/fragment.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"

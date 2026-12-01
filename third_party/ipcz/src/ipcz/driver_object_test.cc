@@ -2,8 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/driver_object.h"
 
+#include "ipcz/driver_transport.h"
+#include "test/mock_driver.h"
+#include "test/test.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

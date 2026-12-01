@@ -20,6 +20,7 @@
  */
 
 #define IN_LIBEXSLT
+#include "libexslt/libexslt.h"
 
 #if defined(HAVE_LOCALTIME_R) && defined(__GLIBC__)	/* _POSIX_SOURCE required by gnu libc */
 #ifndef _AIX51		/* but on AIX we're not using gnu libc */

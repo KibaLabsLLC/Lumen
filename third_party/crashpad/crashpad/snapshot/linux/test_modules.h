@@ -17,6 +17,7 @@
 
 #include <string>
 
+#include "test/scoped_module_handle.h"
 
 namespace crashpad {
 namespace test {

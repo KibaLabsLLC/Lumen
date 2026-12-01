@@ -7,6 +7,7 @@
 #include <new>
 
 #if DARTS_DISABLE_EXCEPTIONS
+#include "absl/log/absl_check.h"
 #endif
 
 #define DARTS_VERSION "0.32"

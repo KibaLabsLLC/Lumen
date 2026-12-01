@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/child_port_handshake.h"
 
 #include <errno.h>
 #include <pthread.h>
@@ -34,6 +35,15 @@
 #include "base/posix/eintr_wrapper.h"
 #include "base/rand_util.h"
 #include "base/strings/stringprintf.h"
+#include "util/file/file_io.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/child_port.h"
+#include "util/mach/child_port_server.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/mach_message_server.h"
+#include "util/misc/implicit_cast.h"
+#include "util/misc/random_string.h"
 
 namespace crashpad {
 namespace {

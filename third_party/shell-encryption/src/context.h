@@ -18,6 +18,8 @@
 
 #include <memory>
 
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
 #include "error_params.h"
 #include "ntt_parameters.h"
 #include "status_macros.h"

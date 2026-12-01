@@ -25,20 +25,25 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "util/file/file_io.h"
 
 #if !BUILDFLAG(IS_FUCHSIA)
+#include "util/misc/capture_context.h"
 #endif  // !BUILDFLAG(IS_FUCHSIA)
 
 #if BUILDFLAG(IS_APPLE)
 #include "base/apple/scoped_mach_port.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
+#include "util/win/scoped_handle.h"
 #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 #include <signal.h>
 #include <ucontext.h>
 #endif
 
 #if BUILDFLAG(IS_IOS)
+#include "client/upload_behavior_ios.h"
+#include "handler/user_stream_data_source.h"  // nogncheck
 #endif
 
 namespace crashpad {

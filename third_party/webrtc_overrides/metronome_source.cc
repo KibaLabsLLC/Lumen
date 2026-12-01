@@ -17,6 +17,7 @@
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
 #include "base/trace_event/typed_macros.h"
+#include "third_party/webrtc/api/metronome/metronome.h"
 #include "third_party/webrtc_overrides/timer_based_tick_provider.h"
 
 namespace blink {

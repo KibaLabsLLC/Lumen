@@ -7,6 +7,11 @@
 
 #include <type_traits>
 
+#include "ipcz/fragment_descriptor.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/node_name.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
 
 namespace ipcz {
 

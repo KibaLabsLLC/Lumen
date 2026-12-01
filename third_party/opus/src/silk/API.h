@@ -31,8 +31,11 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "control.h"
 #include "typedef.h"
 #include "errors.h"
+#include "entenc.h"
+#include "entdec.h"
 
 #ifdef ENABLE_DEEP_PLC
+#include "lpcnet_private.h"
 #endif
 
 #define SILK_MAX_FRAMES_PER_PACKET  3

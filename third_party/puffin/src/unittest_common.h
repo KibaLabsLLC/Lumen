@@ -10,6 +10,8 @@
 
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/logging.h"
 
 namespace puffin {
 

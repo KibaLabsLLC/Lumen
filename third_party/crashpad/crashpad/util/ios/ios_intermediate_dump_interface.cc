@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/ios_intermediate_dump_interface.h"
 
+#include "util/file/scoped_remove_file.h"
 
 namespace crashpad {
 namespace internal {

@@ -28,6 +28,9 @@ POSSIBILITY OF SUCH DAMAGE.
 #ifndef SILK_STRUCTS_FIX_H
 #define SILK_STRUCTS_FIX_H
 
+#include "typedef.h"
+#include "main.h"
+#include "structs.h"
 
 
 /********************************/

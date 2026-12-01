@@ -23,6 +23,19 @@
 #include <memory>
 #include <vector>
 
+#include "snapshot/crashpad_info_client_options.h"
+#include "snapshot/elf/elf_image_reader.h"
+#include "snapshot/elf/module_snapshot_elf.h"
+#include "snapshot/fuchsia/exception_snapshot_fuchsia.h"
+#include "snapshot/fuchsia/memory_map_region_snapshot_fuchsia.h"
+#include "snapshot/fuchsia/process_reader_fuchsia.h"
+#include "snapshot/fuchsia/system_snapshot_fuchsia.h"
+#include "snapshot/fuchsia/thread_snapshot_fuchsia.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/process/process_id.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

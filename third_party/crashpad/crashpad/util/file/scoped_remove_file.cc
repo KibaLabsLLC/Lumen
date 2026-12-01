@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/scoped_remove_file.h"
 
+#include "util/file/filesystem.h"
 
 namespace crashpad {
 

@@ -12,10 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "test/scoped_temp_dir.h"
+#include "test/win/win_multiprocess.h"
+#include "test/win/win_multiprocess_with_temp_dir.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/termination_codes.h"
 
 namespace crashpad {
 namespace test {

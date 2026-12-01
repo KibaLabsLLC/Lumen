@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/settings.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -22,6 +23,8 @@
 #include "base/notreached.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "util/file/filesystem.h"
+#include "util/numeric/in_range_cast.h"
 
 namespace crashpad {
 

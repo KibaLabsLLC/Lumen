@@ -11,9 +11,14 @@
 #include <cassert>
 #include <type_traits>
 
+#include "third_party/jni_zero/generate_jni/JniPtrImpl_jni.h"
+#include "third_party/jni_zero/generate_jni/JniRawPtrImpl_jni.h"
+#include "third_party/jni_zero/generate_jni/JniUniquePtrImpl_jni.h"
+#include "third_party/jni_zero/generate_jni/JniZero_jni.h"
 #include "third_party/jni_zero/jni_methods.h"
 #include "third_party/jni_zero/jni_zero_internal.h"
 #include "third_party/jni_zero/logging.h"
+#include "third_party/jni_zero/system_jni_unchecked_exceptions/ClassLoader_jni.h"
 
 #if defined(JNI_ZERO_MULTIPLEXING_ENABLED)
 extern const int64_t kJniZeroHashWhole;

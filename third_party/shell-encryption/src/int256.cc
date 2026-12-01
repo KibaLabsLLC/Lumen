@@ -23,6 +23,7 @@
 #include <type_traits>
 
 #include <glog/logging.h>
+#include "absl/numeric/int128.h"
 
 namespace rlwe {
 

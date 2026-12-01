@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "third_party/ukey2/src/src/main/cpp/include/securegcm/d2d_connection_context_v1.h"
 
 namespace securegcm {
 

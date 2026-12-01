@@ -24,10 +24,13 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 namespace absl {
 using std::string_view;
 }  // namespace absl
 
+#include "absl/status/status.h"
 
 namespace sentencepiece {
 

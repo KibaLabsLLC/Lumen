@@ -19,6 +19,8 @@
 
 #include <set>
 
+#include "util/mach/child_port_types.h"
+#include "util/mach/mach_message_server.h"
 
 namespace crashpad {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/initialization_state.h"
 
 #include <stdlib.h>
 
@@ -19,6 +20,7 @@
 
 #include "base/compiler_specific.h"
 #include "base/memory/free_deleter.h"
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

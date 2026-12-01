@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/synchronization/scoped_spin_guard.h"
 
 #include <optional>
 #include <thread>
 
+#include "gtest/gtest.h"
+#include "util/misc/clock.h"
 
 namespace crashpad {
 namespace test {

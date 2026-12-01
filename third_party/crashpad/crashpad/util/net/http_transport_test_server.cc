@@ -26,6 +26,8 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "tools/tool_support.h"
+#include "util/file/file_io.h"
 
 #if COMPILER_MSVC
 #pragma warning(push)
@@ -37,6 +39,7 @@
 #endif
 
 #define CPPHTTPLIB_ZLIB_SUPPORT
+#include "third_party/cpp-httplib/cpp-httplib/httplib.h"
 
 #if COMPILER_MSVC
 #pragma warning(pop)

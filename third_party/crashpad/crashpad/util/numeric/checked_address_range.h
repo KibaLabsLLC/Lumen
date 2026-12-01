@@ -20,6 +20,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 namespace internal {

@@ -17,6 +17,9 @@
 
 #include <sys/types.h>
 
+#include "util/linux/address_types.h"
+#include "util/linux/thread_info.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

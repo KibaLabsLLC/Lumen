@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stream/file_encoder.h"
 
 #include <algorithm>
 #include <memory>
 #include <string>
 
 #include "base/files/file_path.h"
+#include "gtest/gtest.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_io.h"
+#include "util/stream/file_output_stream.h"
 
 namespace crashpad {
 namespace test {

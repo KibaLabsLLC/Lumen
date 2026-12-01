@@ -27,8 +27,10 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "SigProc_FLP.h"
 #include <immintrin.h>
 
 

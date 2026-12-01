@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/system_snapshot_ios_intermediate_dump.h"
 
 #include <mach/mach.h>
 #include <sys/sysctl.h>
@@ -20,6 +21,7 @@
 
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "snapshot/ios/intermediate_dump_reader_util.h"
 
 namespace crashpad {
 

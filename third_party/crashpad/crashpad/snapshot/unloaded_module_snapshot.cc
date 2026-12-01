@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/unloaded_module_snapshot.h"
 
 namespace crashpad {
 

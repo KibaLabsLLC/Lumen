@@ -12,10 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_body_test_util.h"
 
 #include <stdint.h>
 
 #include "base/containers/heap_array.h"
+#include "gtest/gtest.h"
+#include "util/file/file_io.h"
+#include "util/net/http_body.h"
 
 namespace crashpad {
 namespace test {

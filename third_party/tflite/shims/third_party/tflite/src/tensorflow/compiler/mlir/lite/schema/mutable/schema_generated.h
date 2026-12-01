@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_COMPILER_MLIR_LITE_SCHEMA_MUTABLE_SCHEMA_GENERATED_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/schema/mutable/schema_generated.h"
 #else
 #include_next "tensorflow/compiler/mlir/lite/schema/mutable/schema_generated.h"
 #endif

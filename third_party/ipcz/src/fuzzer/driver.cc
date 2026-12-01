@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "fuzzer/driver.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "base/containers/span.h"
 #include "base/no_destructor.h"
+#include "fuzzer/fuzzer.h"
+#include "ipcz/ipcz.h"
 
 using ipcz::fuzzer::Fuzzer;
 

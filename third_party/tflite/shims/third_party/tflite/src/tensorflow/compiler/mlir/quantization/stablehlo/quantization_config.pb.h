@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_COMPILER_MLIR_QUANTIZATION_STABLEHLO_QUANTIZATION_CONFIG_PB_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/tflite/src/tensorflow/compiler/mlir/quantization/stablehlo/quantization_config.pb.h"
 #else
 #include_next "tensorflow/compiler/mlir/quantization/stablehlo/quantization_config.pb.h"
 #endif

@@ -7,6 +7,8 @@
 
 #include <atomic>
 
+#include "ipcz/ipcz.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

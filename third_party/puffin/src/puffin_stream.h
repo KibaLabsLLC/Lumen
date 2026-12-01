@@ -11,6 +11,10 @@
 #include <utility>
 #include <vector>
 
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/include/puffin/stream.h"
 
 namespace puffin {
 

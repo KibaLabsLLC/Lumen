@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/child_port_server.h"
 
 #include <string.h>
 
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

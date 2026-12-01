@@ -12,10 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/process_snapshot_ios_intermediate_dump.h"
 
 #include <sys/stat.h>
 
 #include "base/logging.h"
+#include "snapshot/ios/intermediate_dump_reader_util.h"
+#include "util/ios/ios_intermediate_dump_data.h"
+#include "util/ios/ios_intermediate_dump_list.h"
+#include "util/ios/ios_intermediate_dump_map.h"
 
 namespace {
 

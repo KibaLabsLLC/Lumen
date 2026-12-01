@@ -19,6 +19,8 @@
 #include <memory>
 #include <string>
 
+#include "util/file/file_reader.h"
+#include "util/net/http_headers.h"
 
 namespace crashpad {
 

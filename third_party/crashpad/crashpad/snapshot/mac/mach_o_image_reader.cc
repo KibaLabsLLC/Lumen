@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/mach_o_image_reader.h"
 
 #include <mach-o/loader.h>
 #include <mach-o/nlist.h>
@@ -24,6 +25,12 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "client/crashpad_info.h"
+#include "snapshot/mac/mach_o_image_segment_reader.h"
+#include "snapshot/mac/mach_o_image_symbol_table_reader.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "util/mac/checked_mach_address_range.h"
+#include "util/misc/implicit_cast.h"
 
 namespace {
 

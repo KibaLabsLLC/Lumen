@@ -18,6 +18,7 @@
 #include <sys/types.h>
 
 #include "base/files/file_path.h"
+#include "util/ios/ios_intermediate_dump_format.h"
 
 namespace crashpad {
 namespace internal {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/test/minidump_context_test_util.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -20,6 +21,10 @@
 
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/test/test_cpu_context.h"
+#include "test/hex_string.h"
 
 namespace crashpad {
 namespace test {

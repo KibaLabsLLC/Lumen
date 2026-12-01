@@ -12,8 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/gpu/gpu_buffer_format.h"
 
+#include "mediapipe/framework/deps/no_destructor.h"
+#include "mediapipe/framework/port/logging.h"
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_base.h"
 #endif
 
 namespace mediapipe {

@@ -2,11 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/ref_counted_fragment.h"
 
 #include <atomic>
 #include <tuple>
 
+#include "ipcz/driver_memory.h"
+#include "ipcz/fragment.h"
+#include "ipcz/fragment_ref.h"
+#include "ipcz/node.h"
+#include "ipcz/node_link_memory.h"
+#include "reference_drivers/sync_reference_driver.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

@@ -12,10 +12,23 @@
 #include <optional>
 #include <vector>
 
+#include "ipcz/buffer_id.h"
+#include "ipcz/buffer_pool.h"
+#include "ipcz/driver_memory.h"
+#include "ipcz/driver_memory_mapping.h"
+#include "ipcz/features.h"
+#include "ipcz/fragment_descriptor.h"
+#include "ipcz/fragment_ref.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/link_side.h"
+#include "ipcz/ref_counted_fragment.h"
+#include "ipcz/router_link_state.h"
+#include "ipcz/sublink_id.h"
 #include "third_party/abseil-cpp/absl/base/thread_annotations.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

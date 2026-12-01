@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/thread_snapshot_win.h"
 
 #include <iterator>
 #include <vector>
@@ -19,6 +20,10 @@
 #include "base/check_op.h"
 #include "base/memory/page_size.h"
 #include "base/numerics/safe_conversions.h"
+#include "snapshot/capture_memory.h"
+#include "snapshot/win/capture_memory_delegate_win.h"
+#include "snapshot/win/cpu_context_win.h"
+#include "snapshot/win/process_reader_win.h"
 
 namespace crashpad {
 namespace internal {

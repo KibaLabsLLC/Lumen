@@ -27,6 +27,9 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/posix/process_info.h"
+#include "util/process/process_memory_mac.h"
 
 #if defined(ARCH_CPU_32_BIT) ||  \
     (!defined(ARCH_CPU_ARM64) && \

@@ -2,11 +2,25 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/node_link.h"
 
 #include <utility>
 
+#include "ipcz/driver_memory.h"
+#include "ipcz/features.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/link_side.h"
+#include "ipcz/link_type.h"
+#include "ipcz/node_link_memory.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/parcel.h"
+#include "ipcz/remote_router_link.h"
+#include "ipcz/router.h"
+#include "ipcz/sublink_id.h"
+#include "reference_drivers/sync_reference_driver.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

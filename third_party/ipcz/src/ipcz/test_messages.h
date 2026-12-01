@@ -13,8 +13,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ipcz/driver_transport.h"
+#include "ipcz/message.h"
 
 // Headers for included types.
+#include "ipcz/driver_object.h"
+#include "ipcz/message_test_types.h"
 
 // clang-format off
 

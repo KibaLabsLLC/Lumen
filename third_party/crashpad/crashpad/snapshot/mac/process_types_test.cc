@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/process_types.h"
 
 #include <Availability.h>
 #include <mach/mach.h>
@@ -23,6 +24,12 @@
 
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/mac/process_types/internal.h"
+#include "test/mac/dyld.h"
+#include "util/mac/mac_util.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

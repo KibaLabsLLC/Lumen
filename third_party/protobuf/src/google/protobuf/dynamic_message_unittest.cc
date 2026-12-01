@@ -17,6 +17,7 @@
 // reflection_ops_unittest, cover the rest of the functionality used by
 // DynamicMessage.
 
+#include "google/protobuf/dynamic_message.h"
 
 #include <cstddef>
 #include <memory>
@@ -24,9 +25,17 @@
 #include <tuple>
 #include <vector>
 
+#include "google/protobuf/descriptor.pb.h"
 #include <gtest/gtest.h>
+#include "google/protobuf/cpp_features.pb.h"
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/generated_message_tctable_gen.h"
+#include "google/protobuf/generated_message_tctable_impl.h"
+#include "google/protobuf/port.h"
+#include "google/protobuf/test_util.h"
 
 
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -538,3 +547,4 @@ INSTANTIATE_TEST_SUITE_P(UseArena, DynamicMessageTest,
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

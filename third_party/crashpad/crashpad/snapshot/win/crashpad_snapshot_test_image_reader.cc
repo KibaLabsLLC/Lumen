@@ -17,6 +17,10 @@
 #include <iterator>
 
 #include "base/logging.h"
+#include "client/crashpad_info.h"
+#include "util/file/file_io.h"
+#include "util/synchronization/semaphore.h"
+#include "util/win/scoped_handle.h"
 
 namespace {
 

@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include "utf.h"
 
 size_t
 runestrlen(const Rune *s)

@@ -9,6 +9,11 @@
 #include <utility>
 
 #include "base/compiler_specific.h"
+#include "ipcz/buffer_id.h"
+#include "ipcz/driver_memory.h"
+#include "ipcz/driver_memory_mapping.h"
+#include "ipcz/fragment.h"
+#include "reference_drivers/sync_reference_driver.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ipcz {

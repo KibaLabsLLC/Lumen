@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/delimited_file_reader.h"
 
 #include <sys/types.h>
 

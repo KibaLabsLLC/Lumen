@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/symbolic_constants_mach.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -20,6 +21,10 @@
 #include <string_view>
 
 #include "base/strings/stringprintf.h"
+#include "util/mach/exception_behaviors.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/implicit_cast.h"
+#include "util/stdlib/string_number_conversion.h"
 
 namespace {
 

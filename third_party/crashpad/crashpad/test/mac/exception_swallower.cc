@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/mac/exception_swallower.h"
 
 #include <errno.h>
 #include <stdlib.h>
@@ -23,6 +24,13 @@
 #include "base/apple/scoped_mach_port.h"
 #include "base/check_op.h"
 #include "base/strings/stringprintf.h"
+#include "handler/mac/exception_handler_server.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/exc_server_variants.h"
+#include "util/mach/exception_ports.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/random_string.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

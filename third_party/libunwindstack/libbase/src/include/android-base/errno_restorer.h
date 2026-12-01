@@ -16,7 +16,9 @@
 
 #pragma once
 
+#include "errno.h"
 
+#include "android-base/macros.h"
 
 namespace android {
 namespace base {

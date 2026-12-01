@@ -21,6 +21,14 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "client/crash_report_database.h"
+#include "client/crashpad_client.h"
+#include "gtest/gtest.h"
+#include "minidump/test/minidump_file_writer_test_util.h"
+#include "test/test_paths.h"
+#include "test/win/win_multiprocess_with_temp_dir.h"
+#include "util/file/file_reader.h"
+#include "util/misc/capture_context.h"
 
 namespace crashpad {
 namespace test {

@@ -19,6 +19,7 @@
 
 #include <string>
 
+#include "util/file/file_reader.h"
 
 namespace crashpad {
 

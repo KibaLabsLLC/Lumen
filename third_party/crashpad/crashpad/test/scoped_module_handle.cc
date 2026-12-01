@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/scoped_module_handle.h"
 
 #include "base/logging.h"
 #include "build/build_config.h"

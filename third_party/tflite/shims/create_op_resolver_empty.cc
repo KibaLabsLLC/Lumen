@@ -4,6 +4,8 @@
 
 #include <memory>
 
+#include "tensorflow/lite/core/create_op_resolver.h"
+#include "tensorflow/lite/mutable_op_resolver.h"
 
 namespace tflite {
 

@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 
+#include "puffin/common.h"
+#include "puffin/stream.h"
 
 namespace puffin {
 

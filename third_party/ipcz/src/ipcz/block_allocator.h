@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 

@@ -22,6 +22,7 @@
 #include <limits>
 #include <vector>
 
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

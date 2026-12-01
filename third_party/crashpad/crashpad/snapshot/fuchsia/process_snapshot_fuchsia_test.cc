@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/process_snapshot_fuchsia.h"
 
 #include <dbghelp.h>
 #include <zircon/syscalls.h>
@@ -22,6 +23,11 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/fuchsia/memory_map_region_snapshot_fuchsia.h"
+#include "test/multiprocess_exec.h"
+#include "util/fuchsia/koid_utilities.h"
+#include "util/fuchsia/scoped_task_suspend.h"
 
 namespace crashpad {
 namespace test {

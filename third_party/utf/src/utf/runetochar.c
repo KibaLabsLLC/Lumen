@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include "utf.h"
 
 int
 runetochar(char *s, const Rune *p)

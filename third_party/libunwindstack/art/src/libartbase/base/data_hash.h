@@ -19,6 +19,8 @@
 
 #include <type_traits>
 
+#include "base/globals.h"
+#include "base/macros.h"
 
 namespace art {
 

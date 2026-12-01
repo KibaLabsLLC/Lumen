@@ -21,6 +21,8 @@
 #include <string>
 
 #include "base/strings/utf_string_conversions.h"
+#include "minidump/minidump_extensions.h"
+#include "util/file/file_reader.h"
 
 namespace crashpad {
 namespace internal {

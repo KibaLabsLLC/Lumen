@@ -18,6 +18,8 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "client/crashpad_client.h"
+#include "util/misc/paths.h"
 
 #include <Windows.h>
 

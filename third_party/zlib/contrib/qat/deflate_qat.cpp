@@ -7,6 +7,7 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  */
 #include "deflate_qat.h"
+#include "deflate.h"
 
 
 #include <memory>
@@ -304,4 +305,3 @@ struct qat_deflate *qat_deflate_copy(deflate_state *ss)
 
     return dqat;
 }
-

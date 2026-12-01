@@ -16,6 +16,7 @@
 #define CRASHPAD_UTIL_IOS_EXCEPTION_PROCESSOR_H_
 
 #include "base/files/file_path.h"
+#include "util/misc/capture_context.h"
 
 namespace crashpad {
 

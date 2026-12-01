@@ -18,6 +18,7 @@
 #include <iterator>
 
 #include "build/build_config.h"
+#include "client/annotation.h"
 
 namespace crashpad {
 #if BUILDFLAG(IS_IOS)

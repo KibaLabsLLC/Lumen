@@ -15,12 +15,15 @@
 #ifndef CRASHPAD_SNAPSHOT_WIN_CAPTURE_MEMORY_DELEGATE_WIN_H_
 #define CRASHPAD_SNAPSHOT_WIN_CAPTURE_MEMORY_DELEGATE_WIN_H_
 
+#include "snapshot/capture_memory.h"
 
 #include <stdint.h>
 
 #include <memory>
 #include <vector>
 
+#include "snapshot/win/process_reader_win.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 namespace internal {

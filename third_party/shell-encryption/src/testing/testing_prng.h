@@ -18,6 +18,8 @@
 
 #include <random>
 
+#include "integral_types.h"
+#include "prng/prng.h"
 
 namespace rlwe {
 namespace testing {

@@ -23,6 +23,8 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/mac/process_types.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

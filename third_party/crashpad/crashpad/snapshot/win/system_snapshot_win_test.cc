@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/system_snapshot_win.h"
 
 #include <sys/time.h>
 #include <time.h>
@@ -19,6 +20,8 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/win/process_reader_win.h"
 
 namespace crashpad {
 namespace test {

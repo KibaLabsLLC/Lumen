@@ -19,6 +19,15 @@
 #include <utility>
 
 #include "filesystem.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
 
 #ifdef ENABLE_NFKC_COMPILE
 #include <unicode/errorcode.h>
@@ -32,6 +41,7 @@
 #include <set>
 
 #include "normalizer.h"
+#include "third_party/darts_clone/darts.h"
 #include "util.h"
 
 #ifndef DISABLE_EMBEDDED_DATA

@@ -8,6 +8,8 @@
 #include "base/containers/span.h"
 #include "base/memory/ref_counted.h"
 
+#include "third_party/webrtc/api/rtc_error.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_connection.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_ping_proposal.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_prune_proposal.h"

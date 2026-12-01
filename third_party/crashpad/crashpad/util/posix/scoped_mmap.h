@@ -19,6 +19,7 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 
+#include "util/misc/from_pointer_cast.h"
 
 namespace crashpad {
 

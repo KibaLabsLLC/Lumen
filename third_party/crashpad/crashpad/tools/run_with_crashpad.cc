@@ -26,6 +26,10 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "client/crashpad_client.h"
+#include "tools/tool_support.h"
+#include "util/stdlib/map_insert.h"
+#include "util/string/split_string.h"
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include <lib/fdio/spawn.h>

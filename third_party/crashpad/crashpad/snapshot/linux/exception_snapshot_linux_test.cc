@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/exception_snapshot_linux.h"
 
 #include <linux/posix_types.h>
 #include <signal.h>
@@ -25,6 +26,18 @@
 #include "base/bit_cast.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/cpu_architecture.h"
+#include "snapshot/linux/process_reader_linux.h"
+#include "snapshot/linux/signal_context.h"
+#include "sys/syscall.h"
+#include "test/errors.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "util/linux/address_types.h"
+#include "util/misc/clock.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/posix/signals.h"
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 namespace test {

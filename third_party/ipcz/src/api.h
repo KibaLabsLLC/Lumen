@@ -5,6 +5,7 @@
 #ifndef IPCZ_SRC_API_H_
 #define IPCZ_SRC_API_H_
 
+#include "ipcz/ipcz.h"
 
 const IpczAPI& GetIpczAPI();
 

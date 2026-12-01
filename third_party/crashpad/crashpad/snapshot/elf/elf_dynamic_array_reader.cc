@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/elf/elf_dynamic_array_reader.h"
 
 #include <elf.h>
 
 #include <type_traits>
 
+#include "util/stdlib/map_insert.h"
 
 namespace crashpad {
 

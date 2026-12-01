@@ -10,6 +10,9 @@
 #include <map>
 
 #include "base/notimplemented.h"
+#include "third_party/webrtc/rtc_base/socket.h"
+#include "third_party/webrtc/rtc_base/socket_address.h"
+#include "third_party/webrtc/rtc_base/socket_factory.h"
 
 namespace blink {
 

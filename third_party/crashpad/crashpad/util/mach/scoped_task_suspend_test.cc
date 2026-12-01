@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/scoped_task_suspend.h"
 
 #include <mach/mach.h>
 
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "test/mac/mach_multiprocess.h"
 
 namespace crashpad {
 namespace test {

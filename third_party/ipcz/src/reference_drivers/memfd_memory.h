@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "reference_drivers/file_descriptor.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 namespace ipcz::reference_drivers {

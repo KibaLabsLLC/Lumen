@@ -13,12 +13,19 @@
  * limitations under the License.
  */
 
+#include "testing/coefficient_polynomial.h"
 
 #include <random>
 #include <vector>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "constants.h"
+#include "montgomery.h"
+#include "testing/protobuf_matchers.h"
+#include "testing/status_matchers.h"
+#include "testing/status_testing.h"
+#include "testing/testing_prng.h"
 
 namespace {
 

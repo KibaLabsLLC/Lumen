@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/win/win_multiprocess.h"
 
 #include <shellapi.h>
 
 #include "base/check.h"
 #include "base/scoped_generic.h"
 #include "base/strings/utf_string_conversions.h"
+#include "util/stdlib/string_number_conversion.h"
+#include "util/string/split_string.h"
 
 namespace crashpad {
 namespace test {

@@ -11,6 +11,7 @@
 //
 // This file contains tests and benchmarks.
 
+#include "google/protobuf/io/coded_stream.h"
 
 #include <limits.h>
 
@@ -29,10 +30,14 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
 
+#include "google/protobuf/stubs/common.h"
+#include "google/protobuf/testing/googletest.h"
 
 
 // Must be included last.
+#include "google/protobuf/port_def.inc"
 
 namespace google {
 namespace protobuf {
@@ -1744,3 +1749,4 @@ INSTANTIATE_TEST_SUITE_P(
 }  // namespace protobuf
 }  // namespace google
 
+#include "google/protobuf/port_undef.inc"

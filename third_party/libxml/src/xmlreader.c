@@ -41,7 +41,14 @@
 #include <libxml/pattern.h>
 #endif
 
+#include "private/buf.h"
+#include "private/error.h"
+#include "private/io.h"
+#include "private/memory.h"
+#include "private/parser.h"
+#include "private/tree.h"
 #ifdef LIBXML_XINCLUDE_ENABLED
+#include "private/xinclude.h"
 #endif
 
 #ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION

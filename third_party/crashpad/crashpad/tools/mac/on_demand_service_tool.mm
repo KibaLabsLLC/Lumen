@@ -26,6 +26,9 @@
 
 #include "base/apple/bridging.h"
 #include "base/strings/sys_string_conversions.h"
+#include "tools/tool_support.h"
+#include "util/mac/service_management.h"
+#include "util/stdlib/objc.h"
 
 namespace crashpad {
 namespace {

@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exception_behaviors.h"
 
 #include <sys/types.h>
 
 #include <iterator>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 namespace test {

@@ -28,6 +28,9 @@
 #include <ostream>
 #include <type_traits>
 
+#include "s2/_fpcontractoff.h"
+#include "s2/util/math/mathutil.h"
+#include "s2/util/math/vector.h"
 
 class S2LatLng;
 // Avoid circular include of s2.h.

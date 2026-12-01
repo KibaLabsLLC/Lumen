@@ -12,9 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/process_snapshot_win.h"
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/win/pe_image_reader.h"
+#include "snapshot/win/process_reader_win.h"
+#include "test/errors.h"
+#include "test/test_paths.h"
+#include "test/win/child_launcher.h"
+#include "util/file/file_io.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/scoped_process_suspend.h"
+#include "util/win/scoped_set_event.h"
 
 namespace crashpad {
 namespace test {

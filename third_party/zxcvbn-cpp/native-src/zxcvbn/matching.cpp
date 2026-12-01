@@ -21,6 +21,8 @@
 
 #include "base/no_destructor.h"
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/regex.h"
 
 namespace zxcvbn {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/fuchsia/koid_utilities.h"
 
 #include <lib/fdio/fdio.h>
 #include <lib/zx/channel.h>
@@ -22,6 +23,7 @@
 
 #include "base/files/file_path.h"
 #include "base/fuchsia/fuchsia_logging.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

@@ -12,8 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/minidump_to_upload_parameters.h"
 
 #include "base/logging.h"
+#include "client/annotation.h"
+#include "snapshot/module_snapshot.h"
+#include "snapshot/process_snapshot.h"
+#include "util/stdlib/map_insert.h"
 
 namespace crashpad {
 

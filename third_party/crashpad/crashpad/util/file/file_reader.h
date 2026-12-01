@@ -18,6 +18,8 @@
 #include <sys/types.h>
 
 #include "base/files/file_path.h"
+#include "util/file/file_io.h"
+#include "util/file/file_seeker.h"
 
 namespace crashpad {
 

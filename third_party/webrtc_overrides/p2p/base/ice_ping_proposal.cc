@@ -2,6 +2,8 @@
 
 #include <string>
 
+#include "third_party/webrtc/p2p/base/ice_controller_interface.h"
+#include "third_party/webrtc/rtc_base/strings/string_builder.h"
 #include "third_party/webrtc_overrides/p2p/base/ice_proposal.h"
 
 namespace blink {

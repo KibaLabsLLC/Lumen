@@ -165,6 +165,7 @@ Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER
 
 // #define Z7_CRC_HW_USE // for debug : we can test HW-branch of code
 #ifdef Z7_CRC_HW_USE
+#include "7zCrcEmu.h"
 #endif
 
 #endif // non-ARM*

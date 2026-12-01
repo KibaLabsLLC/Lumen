@@ -21,6 +21,10 @@
 #include <mach/mach.h>
 #include <stdint.h>
 
+#include "snapshot/mac/mach_o_image_segment_reader.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "snapshot/mac/process_types.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

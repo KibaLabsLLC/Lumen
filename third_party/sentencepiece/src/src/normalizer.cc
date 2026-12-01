@@ -19,6 +19,11 @@
 #include <vector>
 
 #include "common.h"
+#include "absl/status/status.h"
+#include "absl/strings/match.h"
+#include "absl/strings/string_view.h"
+#include "absl/strings/strip.h"
+#include "third_party/darts_clone/darts.h"
 #include "util.h"
 
 namespace sentencepiece {

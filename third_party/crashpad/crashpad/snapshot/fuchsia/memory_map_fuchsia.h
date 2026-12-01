@@ -20,6 +20,7 @@
 
 #include <vector>
 
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

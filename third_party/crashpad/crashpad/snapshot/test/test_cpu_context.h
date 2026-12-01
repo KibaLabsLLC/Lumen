@@ -17,6 +17,7 @@
 
 #include <stdint.h>
 
+#include "snapshot/cpu_context.h"
 
 namespace crashpad {
 namespace test {

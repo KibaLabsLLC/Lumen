@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/exception_handler_protocol.h"
 
 #include "build/build_config.h"
 

@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/minidump_string_reader.h"
 
 #include <stdint.h>
 
 #include "base/strings/utf_string_conversions.h"
+#include "minidump/minidump_extensions.h"
 
 namespace crashpad {
 namespace internal {

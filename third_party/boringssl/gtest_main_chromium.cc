@@ -6,6 +6,7 @@
 #include "base/test/launcher/unit_test_launcher.h"
 #include "base/test/test_suite.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/crypto/test/gtest_main.h"
 
 namespace {
 

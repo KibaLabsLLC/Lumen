@@ -22,6 +22,8 @@
 #include <libxml/parserInternals.h>
 #include <libxml/xmlstring.h>
 
+#include "private/parser.h"
+#include "private/string.h"
 
 #ifndef va_copy
   #ifdef __va_copy

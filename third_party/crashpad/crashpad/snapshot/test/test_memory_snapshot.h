@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#include "snapshot/memory_snapshot.h"
 
 namespace crashpad {
 namespace test {

@@ -18,6 +18,8 @@
 
 #include <algorithm>
 
+#include "base/casts.h"
+#include "base/leb128.h"
 #include "code_item_accessors-inl.h"
 #include "dex_file-inl.h"
 

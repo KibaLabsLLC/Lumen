@@ -19,7 +19,10 @@
 #include "common.h"
 #include "filesystem.h"
 #include "init.h"
+#include "sentencepiece.pb.h"
 #include "sentencepiece_processor.h"
+#include "absl/flags/flag.h"
+#include "absl/strings/str_split.h"
 #include "util.h"
 
 ABSL_FLAG(std::string, model, "", "model file name");

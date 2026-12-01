@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/ios_intermediate_dump_writer.h"
 
 #include <fcntl.h>
 #include <mach/mach.h>
@@ -19,6 +20,11 @@
 #include "base/apple/scoped_mach_vm.h"
 #include "base/files/scoped_file.h"
 #include "base/posix/eintr_wrapper.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/scoped_temp_dir.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

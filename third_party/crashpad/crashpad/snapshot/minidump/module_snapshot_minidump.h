@@ -24,6 +24,10 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
+#include "snapshot/module_snapshot.h"
+#include "util/file/file_reader.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

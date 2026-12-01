@@ -21,6 +21,9 @@
 #include <vector>
 
 #include "sentencepiece_processor.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
+#include "absl/types/span.h"
 
 namespace sentencepiece {
 

@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_COMPILER_MLIR_LITE_EXPERIMENTAL_GOOGLE_TOOLING_TOOLS_NAMESPACE_HEURISTICS_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/litert/vendors/cc/namespace_heuristics.h"
 #else
 #include_next "tensorflow/compiler/mlir/lite/experimental/google/tooling/tools/namespace_heuristics.h"
 #endif

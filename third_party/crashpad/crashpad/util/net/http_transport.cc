@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_transport.h"
 
 #include <utility>
 
+#include "util/net/http_body.h"
 
 namespace crashpad {
 

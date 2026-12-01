@@ -18,7 +18,9 @@
 #include "util.h"
 
 #ifdef _USE_EXTERNAL_PROTOBUF
+#include "google/protobuf/message_lite.h"
 #else
+#include "third_party/protobuf-lite/google/protobuf/message_lite.h"
 #endif
 
 namespace sentencepiece {

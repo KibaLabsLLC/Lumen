@@ -40,6 +40,7 @@ limitations under the License.
 #include <bit>
 #endif
 
+#include "Eigen/Core"
 
 namespace ml_dtypes {
 namespace float8_internal {

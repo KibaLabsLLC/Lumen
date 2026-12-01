@@ -9,7 +9,11 @@
 #include <type_traits>
 #include <utility>
 
+#include "ipcz/fragment.h"
+#include "ipcz/fragment_descriptor.h"
+#include "ipcz/ref_counted_fragment.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

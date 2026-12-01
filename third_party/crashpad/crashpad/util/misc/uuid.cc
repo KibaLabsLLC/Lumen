@@ -16,6 +16,7 @@
 #define __STDC_FORMAT_MACROS
 #endif
 
+#include "util/misc/uuid.h"
 
 #include <inttypes.h>
 #include <stddef.h>

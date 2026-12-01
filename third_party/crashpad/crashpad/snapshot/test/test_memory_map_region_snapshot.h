@@ -17,6 +17,7 @@
 
 #include <vector>
 
+#include "snapshot/memory_map_region_snapshot.h"
 
 namespace crashpad {
 namespace test {

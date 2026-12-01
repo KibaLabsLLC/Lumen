@@ -5,6 +5,7 @@
 #ifndef IPCZ_SRC_REFERENCE_DRIVERS_SYNC_REFERENCE_DRIVER_H_
 #define IPCZ_SRC_REFERENCE_DRIVERS_SYNC_REFERENCE_DRIVER_H_
 
+#include "ipcz/ipcz.h"
 
 namespace ipcz::reference_drivers {
 

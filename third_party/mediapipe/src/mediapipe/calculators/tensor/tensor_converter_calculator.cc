@@ -17,15 +17,32 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/calculators/tensor/tensor_converter_cpu.h"
+#include "mediapipe/calculators/tensor/tensor_converter_gpu.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/image_frame.h"
+#include "mediapipe/framework/formats/matrix.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/memory_manager.h"
+#include "mediapipe/framework/memory_manager_service.h"
+#include "mediapipe/framework/port.h"
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/gpu/gpu_origin_utils.h"
 
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_buffer_format.h"
 
 #if MEDIAPIPE_METAL_ENABLED
+#include "mediapipe/calculators/tensor/tensor_converter_metal.h"
 #import "mediapipe/gpu/MPPMetalHelper.h"
 #elif MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
+#include "mediapipe/gpu/gl_calculator_helper.h"
 
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_31
+#include "mediapipe/calculators/tensor/tensor_converter_gl31.h"
 #else
+#include "mediapipe/calculators/tensor/tensor_converter_gl30.h"
 #endif  // MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_31
 
 #endif  // MEDIAPIPE_METAL_ENABLED

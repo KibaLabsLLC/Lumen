@@ -27,6 +27,17 @@
 #include "base/apple/mach_logging.h"
 #include "base/files/scoped_file.h"
 #include "base/logging.h"
+#include "tools/tool_support.h"
+#include "util/mach/bootstrap.h"
+#include "util/mach/exc_server_variants.h"
+#include "util/mach/exception_behaviors.h"
+#include "util/mach/exception_types.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/mach_message_server.h"
+#include "util/mach/symbolic_constants_mach.h"
+#include "util/posix/symbolic_constants_posix.h"
+#include "util/stdlib/string_number_conversion.h"
 
 namespace crashpad {
 namespace {

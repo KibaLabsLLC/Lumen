@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/system_snapshot_minidump.h"
 
 #include "base/notreached.h"
+#include "snapshot/minidump/minidump_string_reader.h"
 
 namespace crashpad {
 namespace internal {

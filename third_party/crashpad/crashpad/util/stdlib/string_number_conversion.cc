@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stdlib/string_number_conversion.h"
 
 #include <errno.h>
 #include <inttypes.h>

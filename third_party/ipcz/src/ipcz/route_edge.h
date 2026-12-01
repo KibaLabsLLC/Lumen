@@ -7,7 +7,11 @@
 
 #include <optional>
 
+#include "ipcz/router_link.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

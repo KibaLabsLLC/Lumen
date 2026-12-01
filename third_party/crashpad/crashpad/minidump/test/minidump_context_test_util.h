@@ -17,6 +17,7 @@
 
 #include <stdint.h>
 
+#include "minidump/minidump_context.h"
 
 namespace crashpad {
 namespace test {

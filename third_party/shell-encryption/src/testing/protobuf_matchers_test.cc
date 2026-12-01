@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "testing/protobuf_matchers.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "testing/coefficient_polynomial.pb.h"
+#include "testing/status_testing.h"
 
 namespace {
 

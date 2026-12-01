@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/symbolic_constants_posix.h"
 
 #include <signal.h>
 #include <string.h>
@@ -22,6 +23,8 @@
 
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "util/misc/implicit_cast.h"
+#include "util/stdlib/string_number_conversion.h"
 
 namespace {
 

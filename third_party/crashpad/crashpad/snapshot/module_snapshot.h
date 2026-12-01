@@ -24,6 +24,10 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
+#include "snapshot/memory_snapshot.h"
+#include "util/misc/uuid.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 

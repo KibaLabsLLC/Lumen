@@ -22,6 +22,10 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/process/process_memory_win.h"
+#include "util/win/address_types.h"
+#include "util/win/process_info.h"
 
 namespace crashpad {
 

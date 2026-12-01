@@ -23,6 +23,10 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/ios/memory_snapshot_ios_intermediate_dump.h"
+#include "snapshot/module_snapshot.h"
+#include "util/ios/ios_intermediate_dump_map.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

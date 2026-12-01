@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_UTIL_IOS_EXCEPTION_LOGGING_H_
 #define CRASHPAD_UTIL_IOS_EXCEPTION_LOGGING_H_
 
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace internal {

@@ -5,6 +5,8 @@
 #ifndef SRC_MEMORY_STREAM_H_
 #define SRC_MEMORY_STREAM_H_
 
+#include "puffin/common.h"
+#include "puffin/stream.h"
 
 namespace puffin {
 

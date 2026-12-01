@@ -25,6 +25,17 @@
 #include <utility>
 #include <vector>
 
+#include "snapshot/exception_snapshot.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "snapshot/memory_snapshot.h"
+#include "snapshot/module_snapshot.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/system_snapshot.h"
+#include "snapshot/thread_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/misc/uuid.h"
+#include "util/process/process_id.h"
+#include "util/process/process_memory.h"
 
 namespace crashpad {
 namespace test {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/memory_map.h"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -22,6 +23,20 @@
 #include "base/files/file_path.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "partition_alloc/buildflags.h"
+#include "test/errors.h"
+#include "test/file.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "test/multiprocess.h"
+#include "test/scoped_temp_dir.h"
+#include "third_party/lss/lss.h"
+#include "util/file/file_io.h"
+#include "util/file/scoped_remove_file.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/misc/clock.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/posix/scoped_mmap.h"
 
 namespace crashpad {
 namespace test {

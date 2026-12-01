@@ -39,6 +39,13 @@
 #define CUR(ctxt) ctxt->input->cur
 #define END(ctxt) ctxt->input->end
 
+#include "private/buf.h"
+#include "private/enc.h"
+#include "private/error.h"
+#include "private/globals.h"
+#include "private/io.h"
+#include "private/memory.h"
+#include "private/parser.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

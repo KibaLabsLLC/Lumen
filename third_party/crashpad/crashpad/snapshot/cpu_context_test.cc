@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/cpu_context.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -19,6 +20,8 @@
 
 #include <iterator>
 
+#include "gtest/gtest.h"
+#include "test/hex_string.h"
 
 namespace crashpad {
 namespace test {

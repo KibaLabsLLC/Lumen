@@ -26,12 +26,15 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include "main.h"
+#include "stack_alloc.h"
 #include "PLC.h"
 
 #ifdef ENABLE_DEEP_PLC
+#include "lpcnet.h"
 #endif
 
 #define NB_ATT 2

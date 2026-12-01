@@ -12,18 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/crashpad_info_client_options.h"
 
 #include "base/auto_reset.h"
 #include "base/files/file_path.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "client/crashpad_info.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/scoped_module_handle.h"
+#include "test/test_paths.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include <dlfcn.h>
+#include "snapshot/mac/process_snapshot_mac.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
+#include "snapshot/win/process_snapshot_win.h"
 #elif BUILDFLAG(IS_FUCHSIA)
 #include <lib/zx/process.h>
+#include "snapshot/fuchsia/process_snapshot_fuchsia.h"
 #endif
 
 namespace crashpad {

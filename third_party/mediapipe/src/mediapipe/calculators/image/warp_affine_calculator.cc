@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/calculators/image/warp_affine_calculator.h"
 
 #include <array>
 #include <cstdint>
@@ -19,11 +20,23 @@
 #include <type_traits>
 #include <utility>
 
+#include "mediapipe/calculators/image/affine_transformation.h"
+#include "mediapipe/framework/api3/calculator.h"
+#include "mediapipe/framework/api3/calculator_context.h"
+#include "mediapipe/framework/api3/calculator_contract.h"
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/calculators/image/affine_transformation_runner_gl.h"
 #endif                             // !MEDIAPIPE_DISABLE_GPU
 #if !MEDIAPIPE_DISABLE_OPENCV
+#include "mediapipe/calculators/image/affine_transformation_runner_opencv.h"
 #endif                                  // !MEDIAPIPE_DISABLE_OPENCV
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/image.h"
+#include "mediapipe/framework/formats/image_frame.h"
 #if !MEDIAPIPE_DISABLE_GPU
+#include "mediapipe/gpu/gl_calculator_helper.h"
+#include "mediapipe/gpu/gpu_buffer.h"
+#include "mediapipe/gpu/gpu_service.h"
 #endif  // !MEDIAPIPE_DISABLE_GPU
 
 namespace mediapipe::api3 {

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/memory_map.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -23,6 +24,10 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "util/file/delimited_file_reader.h"
+#include "util/file/file_io.h"
+#include "util/file/string_file.h"
+#include "util/stdlib/string_number_conversion.h"
 
 namespace crashpad {
 

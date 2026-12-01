@@ -10,6 +10,10 @@
 #include <string>
 #include <vector>
 
+#include "puffin/src/bit_reader.h"
+#include "puffin/src/bit_writer.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/logging.h"
 
 namespace puffin {
 

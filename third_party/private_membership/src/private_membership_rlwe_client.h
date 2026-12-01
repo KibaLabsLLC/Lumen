@@ -21,8 +21,11 @@
 #include <vector>
 
 #include "third_party/private-join-and-compute/src/private_join_and_compute/crypto/ec_commutative_cipher.h"
+#include "third_party/private_membership/src/private_membership.pb.h"
 #include "third_party/private_membership/base/private_membership_export.h"
+#include "third_party/private_membership/src/private_membership_rlwe.pb.h"
 #include "third_party/private_membership/src/internal/constants.h"
+#include "absl/container/flat_hash_map.h"
 #include "third_party/shell-encryption/src/montgomery.h"
 #include "third_party/shell-encryption/src/prng/prng.h"
 #include "third_party/shell-encryption/src/statusor.h"

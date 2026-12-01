@@ -15,9 +15,12 @@
 #ifndef CRASHPAD_SNAPSHOT_SANITIZED_THREAD_SNAPSHOT_SANITIZED_H_
 #define CRASHPAD_SNAPSHOT_SANITIZED_THREAD_SNAPSHOT_SANITIZED_H_
 
+#include "snapshot/thread_snapshot.h"
 
 #include <string>
 
+#include "snapshot/sanitized/memory_snapshot_sanitized.h"
+#include "util/misc/range_set.h"
 
 namespace crashpad {
 namespace internal {

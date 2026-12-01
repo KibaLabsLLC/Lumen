@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_handle_writer.h"
 
 #include <string>
 
 #include "base/check_op.h"
 #include "base/logging.h"
+#include "minidump/minidump_extensions.h"
+#include "util/file/file_writer.h"
+#include "util/numeric/safe_assignment.h"
 
 namespace crashpad {
 

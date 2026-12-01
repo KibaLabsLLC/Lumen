@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/session_end_watcher.h"
 
 #include "base/check.h"
 #include "base/logging.h"
 #include "base/scoped_generic.h"
+#include "util/win/scoped_set_event.h"
 
 extern "C" {
 extern IMAGE_DOS_HEADER __ImageBase;

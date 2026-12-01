@@ -22,16 +22,33 @@
 #include <optional>
 #include <vector>
 
+#include "mediapipe/calculators/tensor/inference_feedback_manager_litert.h"
+#include "mediapipe/calculators/tensor/inference_io_mapper.h"
+#include "mediapipe/calculators/tensor/inference_runner.h"
+#include "mediapipe/calculators/tensor/litert/litert_service.h"
+#include "mediapipe/calculators/tensor/tensor_span.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/tensor.h"
 #if MEDIAPIPE_TENSOR_USE_AHWB
+#include "mediapipe/framework/formats/shared_fd.h"
+#include "mediapipe/framework/formats/unique_fd.h"
 #endif                                             // MEDIAPIPE_TENSOR_USE_AHWB
+#include "mediapipe/framework/memory_manager.h"
+#include "mediapipe/framework/port/port.h"
+#include "mediapipe/util/tflite/tflite_model_loader.h"
 
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
+#include "mediapipe/gpu/gl_context.h"
 #endif  // MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_30
 
 #if MEDIAPIPE_METAL_ENABLED
+#include "mediapipe/framework/formats/tensor_mtl_buffer_view.h"
 #endif  // MEDIAPIPE_METAL_ENABLED
 
 #if defined(__EMSCRIPTEN__)
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
 #endif  // __EMSCRIPTEN__
 
 // Forward declaration of MPPMetalHelper for when the full header is not

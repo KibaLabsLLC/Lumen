@@ -11,6 +11,14 @@
 #include <utility>
 #include <vector>
 
+#include "ipcz/api_object.h"
+#include "ipcz/driver_memory.h"
+#include "ipcz/features.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/link_side.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/node_name.h"
+#include "ipcz/node_type.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"

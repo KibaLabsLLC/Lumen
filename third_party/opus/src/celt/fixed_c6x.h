@@ -44,6 +44,7 @@
 #define MULT16_32_Q15(a,b) (_mpylill(a, b) >> 15)
 
 #if 0
+#include "dsplib.h"
 
 #undef MAX16
 #define MAX16(a,b) _max(a,b)

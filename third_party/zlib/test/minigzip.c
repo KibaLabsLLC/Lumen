@@ -26,6 +26,7 @@
 #  define _CRT_NONSTDC_NO_DEPRECATE
 #endif
 
+#include "zlib.h"
 #include <stdio.h>
 
 #ifdef STDC

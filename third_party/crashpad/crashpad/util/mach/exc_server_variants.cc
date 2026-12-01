@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/exc_server_variants.h"
 
 #include <Availability.h>
 #include <string.h>
@@ -22,8 +23,17 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "util/mac/mac_util.h"
+#include "util/mach/composite_mach_message_server.h"
+#include "util/mach/exc.h"
+#include "util/mach/excServer.h"
+#include "util/mach/exception_behaviors.h"
+#include "util/mach/mach_exc.h"
+#include "util/mach/mach_excServer.h"
+#include "util/mach/mach_message.h"
 
 #if BUILDFLAG(IS_IOS)
+#include "util/ios/raw_logging.h"
 #else
 #include "base/apple/mach_logging.h"
 #endif

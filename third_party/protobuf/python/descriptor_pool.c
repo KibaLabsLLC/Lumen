@@ -5,7 +5,17 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
+#include "python/descriptor_pool.h"
 
+#include "python/convert.h"
+#include "python/descriptor.h"
+#include "python/message.h"
+#include "python/protobuf.h"
+#include "python/python_api.h"
+#include "upb/base/upcast.h"
+#include "upb/message/compare.h"
+#include "upb/reflection/def.h"
+#include "upb/util/def_to_proto.h"
 
 // -----------------------------------------------------------------------------
 // DescriptorPool

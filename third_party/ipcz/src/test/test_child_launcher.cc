@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "test/test_child_launcher.h"
 
 #include <sys/resource.h>
 #include <sys/types.h>
@@ -16,6 +17,8 @@
 #include "base/base_switches.h"
 #include "base/compiler_specific.h"
 #include "base/numerics/safe_conversions.h"
+#include "reference_drivers/handle_eintr.h"
+#include "test/multinode_test.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/strings/numbers.h"
 #include "third_party/abseil-cpp/absl/strings/str_cat.h"

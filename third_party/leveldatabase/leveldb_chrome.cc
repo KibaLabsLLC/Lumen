@@ -30,6 +30,8 @@
 #include "build/build_config.h"
 #include "third_party/leveldatabase/env_chromium.h"
 #include "third_party/leveldatabase/shared_block_caches.h"
+#include "third_party/leveldatabase/src/helpers/memenv/memenv.h"
+#include "util/mutexlock.h"
 
 using base::trace_event::MemoryAllocatorDump;
 using base::trace_event::MemoryDumpArgs;

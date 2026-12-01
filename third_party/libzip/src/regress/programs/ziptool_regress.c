@@ -1,3 +1,4 @@
+#include "zipint.h"
 
 #include <sys/stat.h>
 
@@ -94,6 +95,7 @@ int get_stdin_commands(void);
 zip_t *ziptool_open(const char *archive, int flags, zip_error_t *error, zip_uint64_t offset, zip_uint64_t len);
 
 
+#include "ziptool.c"
 
 int get_stdin_commands(void) {
     int argc = 0;

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_multipart_builder.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -22,6 +23,8 @@
 #include "base/check.h"
 #include "base/rand_util.h"
 #include "base/strings/stringprintf.h"
+#include "util/net/http_body.h"
+#include "util/net/http_body_gzip.h"
 
 namespace crashpad {
 

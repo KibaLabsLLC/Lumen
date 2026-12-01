@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/critical_section_with_debug_info.h"
 
 #include <versionhelpers.h>
 
 #include "base/logging.h"
+#include "util/win/get_function.h"
 
 namespace crashpad {
 

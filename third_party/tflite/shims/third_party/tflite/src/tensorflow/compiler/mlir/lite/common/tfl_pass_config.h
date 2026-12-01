@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_COMPILER_MLIR_LITE_COMMON_TFL_PASS_CONFIG_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/converter/common/tfl_pass_config.h"
 #else
 #include_next "tensorflow/compiler/mlir/lite/common/tfl_pass_config.h"
 #endif

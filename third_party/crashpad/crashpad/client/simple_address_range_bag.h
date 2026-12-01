@@ -23,6 +23,8 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 

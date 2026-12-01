@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/annotation.h"
 
 #include <type_traits>
 
 #include "base/check_op.h"
+#include "client/annotation_list.h"
 
 namespace crashpad {
 

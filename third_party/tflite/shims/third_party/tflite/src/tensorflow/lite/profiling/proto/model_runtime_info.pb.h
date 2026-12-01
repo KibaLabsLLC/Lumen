@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_LITE_PROFILING_PROTO_MODEL_RUNTIME_INFO_PB_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/profiling/proto/model_runtime_info.pb.h"
 #else
 #include_next "tensorflow/lite/profiling/proto/model_runtime_info.pb.h"
 #endif

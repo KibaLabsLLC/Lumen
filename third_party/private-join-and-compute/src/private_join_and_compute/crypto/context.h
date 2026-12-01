@@ -22,6 +22,9 @@
 #include <string>
 
 #include "base/check_op.h"
+#include "absl/strings/string_view.h"
+#include "private_join_and_compute/crypto/big_num.h"
+#include "private_join_and_compute/crypto/openssl.inc"
 #include "third_party/private-join-and-compute/base/private_join_and_compute_export.h"
 
 #define CRYPTO_CHECK(expr) CHECK(expr) << OpenSSLErrorString();

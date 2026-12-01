@@ -12,11 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/win/crash_report_exception_handler.h"
 
 #include <type_traits>
 #include <utility>
 
 #include "base/strings/utf_string_conversions.h"
+#include "client/crash_report_database.h"
+#include "client/settings.h"
+#include "handler/crash_report_upload_thread.h"
+#include "minidump/minidump_file_writer.h"
+#include "minidump/minidump_user_extension_stream_data_source.h"
+#include "snapshot/win/process_snapshot_win.h"
+#include "util/file/file_helper.h"
+#include "util/file/file_writer.h"
+#include "util/misc/metrics.h"
+#include "util/win/registration_protocol_win.h"
+#include "util/win/scoped_process_suspend.h"
+#include "util/win/termination_codes.h"
 
 namespace crashpad {
 

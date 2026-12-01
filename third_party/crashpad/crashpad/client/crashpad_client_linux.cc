@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -36,6 +37,21 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "client/client_argv_handling.h"
+#include "third_party/lss/lss.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
+#include "util/linux/exception_handler_client.h"
+#include "util/linux/exception_information.h"
+#include "util/linux/scoped_pr_set_dumpable.h"
+#include "util/linux/scoped_pr_set_ptracer.h"
+#include "util/linux/socket.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/posix/close_multiple.h"
+#include "util/posix/scoped_mmap.h"
+#include "util/posix/signals.h"
+#include "util/posix/spawn_subprocess.h"
 
 namespace crashpad {
 

@@ -12,8 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/ptracer.h"
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/linux/get_tls.h"
+#include "test/multiprocess.h"
+#include "util/file/file_io.h"
+#include "util/linux/scoped_ptrace_attach.h"
 
 namespace crashpad {
 namespace test {

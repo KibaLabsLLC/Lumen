@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/synchronization/semaphore.h"
 
 #include <errno.h>
 #include <time.h>
@@ -23,6 +24,7 @@
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "util/misc/time.h"
 
 namespace crashpad {
 

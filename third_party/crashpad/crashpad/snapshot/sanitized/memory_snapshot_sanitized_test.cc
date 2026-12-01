@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/memory_snapshot_sanitized.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -19,6 +20,8 @@
 #include <vector>
 
 #include "base/containers/heap_array.h"
+#include "gtest/gtest.h"
+#include "util/misc/range_set.h"
 
 namespace crashpad {
 namespace test {

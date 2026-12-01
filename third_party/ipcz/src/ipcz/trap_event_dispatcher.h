@@ -7,7 +7,9 @@
 
 #include <cstdint>
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_context_writer.h"
 
 #include <windows.h>
 #include <dbghelp.h>
@@ -22,6 +23,9 @@
 #include "base/compiler_specific.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "util/file/file_writer.h"
+#include "util/stdlib/aligned_allocator.h"
 
 namespace crashpad {
 

@@ -2,10 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/route_edge.h"
 
 #include <tuple>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/link_type.h"
+#include "ipcz/local_router_link.h"
+#include "ipcz/router.h"
+#include "ipcz/sequence_number.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

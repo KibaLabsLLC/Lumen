@@ -5,6 +5,9 @@
 #ifndef IPCZ_SRC_REFERENCE_DRIVERS_MULTIPROCESS_REFERENCE_DRIVER_H_
 #define IPCZ_SRC_REFERENCE_DRIVERS_MULTIPROCESS_REFERENCE_DRIVER_H_
 
+#include "ipcz/ipcz.h"
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/socket_transport.h"
 
 namespace ipcz::reference_drivers {
 

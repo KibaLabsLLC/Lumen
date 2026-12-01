@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/linux/cros_crash_report_exception_handler.h"
 
 #include <vector>
 
@@ -20,6 +21,19 @@
 #if defined(CRASHPAD_IS_IN_CHROMIUM)
 #include "base/system/sys_info.h"
 #endif // CRASHPAD_IS_IN_CHROMIUM
+#include "client/settings.h"
+#include "handler/linux/capture_snapshot.h"
+#include "handler/minidump_to_upload_parameters.h"
+#include "minidump/minidump_file_writer.h"
+#include "snapshot/linux/process_snapshot_linux.h"
+#include "snapshot/minidump/process_snapshot_minidump.h"
+#include "snapshot/sanitized/process_snapshot_sanitized.h"
+#include "util/file/file_writer.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/linux/ptrace_client.h"
+#include "util/misc/metrics.h"
+#include "util/misc/uuid.h"
+#include "util/posix/spawn_subprocess.h"
 
 namespace crashpad {
 

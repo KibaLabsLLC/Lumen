@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/service_management.h"
 
 #import <Foundation/Foundation.h>
 #include <launch.h>
@@ -23,6 +24,11 @@
 #include "base/apple/scoped_cftyperef.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/sys_string_conversions.h"
+#include "gtest/gtest.h"
+#include "util/misc/clock.h"
+#include "util/misc/random_string.h"
+#include "util/posix/process_info.h"
+#include "util/stdlib/objc.h"
 
 namespace crashpad {
 namespace test {

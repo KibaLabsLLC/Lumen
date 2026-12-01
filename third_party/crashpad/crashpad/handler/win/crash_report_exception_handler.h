@@ -20,6 +20,8 @@
 #include <map>
 #include <string>
 
+#include "handler/user_stream_data_source.h"
+#include "util/win/exception_handler_server.h"
 
 namespace crashpad {
 

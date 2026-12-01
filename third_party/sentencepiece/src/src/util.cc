@@ -18,6 +18,11 @@
 #include <cstddef>
 #include <memory>
 
+#include "absl/random/random.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
+#include "absl/synchronization/blocking_counter.h"
+#include "absl/synchronization/mutex.h"
 
 namespace sentencepiece {
 

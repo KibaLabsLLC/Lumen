@@ -19,6 +19,14 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "client/crashpad_client.h"
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "test/win/child_launcher.h"
+#include "util/file/file_io.h"
+#include "util/win/exception_codes.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/xp_compat.h"
 
 namespace crashpad {
 namespace test {

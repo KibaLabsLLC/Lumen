@@ -22,6 +22,8 @@
 #include <type_traits>
 
 #include "build/build_config.h"
+#include "util/linux/address_types.h"
+#include "util/numeric/int128.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include <android/api-level.h>

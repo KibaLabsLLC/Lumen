@@ -21,8 +21,12 @@
 #include "base/logging.h"
 #include "base/numerics/checked_math.h"
 #include "base/numerics/safe_conversions.h"
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/handle_eintr.h"
+#include "reference_drivers/socket_transport.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::reference_drivers {
 

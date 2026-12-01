@@ -19,6 +19,7 @@
 #include <libxml/xmlmemory.h>
 #include <libxml/xmlstring.h>
 
+#include "private/dict.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

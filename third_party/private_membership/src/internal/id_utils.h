@@ -18,6 +18,7 @@
 #include <string>
 
 #include "third_party/private_membership/base/private_membership_export.h"
+#include "absl/strings/string_view.h"
 
 namespace private_membership {
 

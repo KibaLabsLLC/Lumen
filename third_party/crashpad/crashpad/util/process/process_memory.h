@@ -20,6 +20,7 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "util/misc/address_types.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <basetsd.h>

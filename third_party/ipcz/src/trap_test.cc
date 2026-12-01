@@ -5,6 +5,7 @@
 #include <tuple>
 #include <utility>
 
+#include "ipcz/ipcz.h"
 #include "reference_drivers/sync_reference_driver.h"
 #include "test/test.h"
 #include "testing/gtest/include/gtest/gtest.h"

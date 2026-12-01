@@ -30,11 +30,13 @@
  */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "opus.h"
 #include "test_opus_common.h"
 
 #define PACKETSIZE 16909318

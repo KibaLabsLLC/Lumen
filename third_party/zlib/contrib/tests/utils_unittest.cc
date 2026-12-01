@@ -17,6 +17,8 @@
 #include "third_party/zlib/contrib/minizip/zip.h"
 #endif
 
+#include "compare256.h"
+#include "zlib.h"
 
 // Some tests are for little endian optimizations and should be skipped if
 // running on big endian.
@@ -1293,6 +1295,27 @@ TEST(ZlibTest, InflateChunkRefillLiteralBitBudget) {
   EXPECT_EQ('b', output[5]);
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // TODO(gustavoa): make these tests run standalone.
 #ifndef CMAKE_STANDALONE_UNITTESTS
 
@@ -1594,4 +1617,3 @@ TEST(ZlibTest, Compare256ReachesMaxMatch) {
 }
 
 #endif
-

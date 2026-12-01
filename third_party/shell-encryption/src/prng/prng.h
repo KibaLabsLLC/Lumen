@@ -18,6 +18,9 @@
 
 #include <cstdint>
 
+#include "absl/strings/string_view.h"
+#include "integral_types.h"
+#include "statusor.h"
 
 namespace rlwe {
 

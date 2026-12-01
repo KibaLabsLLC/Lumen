@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "puffin/common.h"
 
 namespace puffin {
 

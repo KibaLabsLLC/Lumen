@@ -22,6 +22,15 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/elf/elf_image_reader.h"
+#include "snapshot/module_snapshot.h"
+#include "util/linux/address_types.h"
+#include "util/linux/memory_map.h"
+#include "util/linux/ptrace_connection.h"
+#include "util/linux/thread_info.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/posix/process_info.h"
+#include "util/process/process_memory.h"
 
 namespace crashpad {
 

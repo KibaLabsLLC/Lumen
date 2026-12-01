@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/module_snapshot_minidump.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -22,6 +23,12 @@
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "base/notreached.h"
+#include "minidump/minidump_extensions.h"
+#include "snapshot/minidump/minidump_annotation_reader.h"
+#include "snapshot/minidump/minidump_simple_string_dictionary_reader.h"
+#include "snapshot/minidump/minidump_string_list_reader.h"
+#include "snapshot/minidump/minidump_string_reader.h"
+#include "util/misc/pdb_structures.h"
 
 namespace crashpad {
 namespace internal {

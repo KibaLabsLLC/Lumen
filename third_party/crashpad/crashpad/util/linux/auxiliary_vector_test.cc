@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/auxiliary_vector.h"
 
 #include <linux/auxvec.h>
 #include <sys/utsname.h>
@@ -21,6 +22,16 @@
 
 #include "base/bit_cast.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "test/main_arguments.h"
+#include "test/multiprocess.h"
+#include "util/linux/address_types.h"
+#include "util/linux/memory_map.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/numeric/int128.h"
+#include "util/process/process_memory_linux.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 // TODO(jperaza): This symbol isn't defined when building in chromium for

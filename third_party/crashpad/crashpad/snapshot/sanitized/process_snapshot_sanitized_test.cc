@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/process_snapshot_sanitized.h"
 
 #include <string.h>
 
@@ -19,10 +20,23 @@
 
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/crashpad_info.h"
+#include "gtest/gtest.h"
+#include "test/multiprocess_exec.h"
+#include "util/file/file_io.h"
+#include "util/misc/address_sanitizer.h"
+#include "util/numeric/safe_assignment.h"
+#include "util/synchronization/semaphore.h"
+#include "util/thread/thread.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 #include <sys/syscall.h>
 
+#include "snapshot/linux/process_snapshot_linux.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/linux/exception_information.h"
+#include "util/posix/signals.h"
 #endif
 
 namespace crashpad {

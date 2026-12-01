@@ -21,6 +21,8 @@
 #include <utility>
 #include <vector>
 
+#include "util/misc/address_types.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

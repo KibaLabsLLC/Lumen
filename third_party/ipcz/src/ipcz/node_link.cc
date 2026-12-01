@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/node_link.h"
 
 #include <algorithm>
 #include <atomic>
@@ -14,7 +15,24 @@
 
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
+#include "ipcz/box.h"
+#include "ipcz/fragment_ref.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/link_side.h"
+#include "ipcz/link_type.h"
+#include "ipcz/message.h"
+#include "ipcz/node.h"
+#include "ipcz/node_connector.h"
+#include "ipcz/node_link_memory.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/parcel.h"
+#include "ipcz/remote_router_link.h"
+#include "ipcz/router.h"
+#include "ipcz/router_link.h"
+#include "ipcz/router_link_state.h"
+#include "ipcz/sublink_id.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

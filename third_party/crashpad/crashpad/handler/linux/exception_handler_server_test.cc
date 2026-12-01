@@ -12,11 +12,23 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/linux/exception_handler_server.h"
 
 #include <sys/types.h>
 #include <unistd.h>
 
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "snapshot/linux/process_snapshot_linux.h"
+#include "test/errors.h"
+#include "test/multiprocess.h"
+#include "util/linux/direct_ptrace_connection.h"
+#include "util/linux/exception_handler_client.h"
+#include "util/linux/ptrace_client.h"
+#include "util/linux/scoped_pr_set_ptracer.h"
+#include "util/misc/uuid.h"
+#include "util/synchronization/semaphore.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

@@ -12,8 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/thread_snapshot_ios_intermediate_dump.h"
 
 #include "base/apple/mach_logging.h"
+#include "snapshot/ios/intermediate_dump_reader_util.h"
+#include "snapshot/mac/cpu_context_mac.h"
+#include "util/ios/ios_intermediate_dump_data.h"
+#include "util/ios/ios_intermediate_dump_list.h"
+#include "util/ios/ios_intermediate_dump_map.h"
 
 #include <vector>
 

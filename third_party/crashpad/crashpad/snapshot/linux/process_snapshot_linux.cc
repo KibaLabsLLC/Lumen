@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/process_snapshot_linux.h"
 
 #include <utility>
 
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "util/linux/exception_information.h"
 
 namespace crashpad {
 

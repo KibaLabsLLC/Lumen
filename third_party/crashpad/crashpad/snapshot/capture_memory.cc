@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/capture_memory.h"
 
 #include <stdint.h>
 #include <windows.h>
@@ -25,6 +26,7 @@
 #include "base/containers/heap_array.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "snapshot/memory_snapshot.h"
 
 namespace crashpad {
 namespace internal {

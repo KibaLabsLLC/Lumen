@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/auxiliary_vector.h"
 
 #include <linux/auxvec.h>
 #include <stdio.h>
 
 #include "base/files/file_path.h"
 #include "base/logging.h"
+#include "util/file/file_reader.h"
+#include "util/file/string_file.h"
+#include "util/stdlib/map_insert.h"
 
 namespace crashpad {
 

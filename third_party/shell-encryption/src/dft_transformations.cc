@@ -20,6 +20,7 @@
 #include <cstddef>
 #include <vector>
 
+#include "absl/status/status.h"
 
 namespace rlwe {
 

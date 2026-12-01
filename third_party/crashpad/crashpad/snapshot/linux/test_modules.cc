@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/test_modules.h"
 
 #include <elf.h>
 
@@ -20,6 +21,10 @@
 #include "base/check_op.h"
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/test_paths.h"
+#include "util/file/filesystem.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 namespace test {

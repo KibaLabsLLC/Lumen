@@ -6,6 +6,9 @@
 
 #include "base/logging.h"
 
+#include "puffin/memory_stream.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/puffpatch.h"
 
 using puffin::BitExtent;
 using puffin::Buffer;

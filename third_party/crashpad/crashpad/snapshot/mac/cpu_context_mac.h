@@ -18,6 +18,8 @@
 #include <mach/mach.h>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 namespace internal {

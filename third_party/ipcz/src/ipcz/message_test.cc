@@ -10,8 +10,17 @@
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/numerics/byte_conversions.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/driver_transport.h"
+#include "ipcz/ipcz.h"
+#include "ipcz/message.h"
+#include "ipcz/message_test_types.h"
+#include "ipcz/node.h"
+#include "ipcz/test_messages.h"
+#include "test/mock_driver.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 namespace {

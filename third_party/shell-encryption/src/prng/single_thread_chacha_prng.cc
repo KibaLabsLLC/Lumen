@@ -13,9 +13,13 @@
  * limitations under the License.
  */
 
+#include "prng/single_thread_chacha_prng.h"
 
 #include <vector>
 
+#include "absl/memory/memory.h"
+#include "absl/strings/str_cat.h"
+#include "status_macros.h"
 
 namespace rlwe {
 

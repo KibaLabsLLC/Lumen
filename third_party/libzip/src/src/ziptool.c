@@ -31,6 +31,7 @@
   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+#include "compat.h"
 
 #include <errno.h>
 #include <stdlib.h>
@@ -52,6 +53,7 @@
 #endif
 extern int optopt;
 
+#include "zip.h"
 
 typedef struct dispatch_table_s {
     const char *cmdline_name;

@@ -21,6 +21,8 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "util/linux/thread_info.h"
+#include "util/process/process_memory_linux.h"
 
 namespace crashpad {
 

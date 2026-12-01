@@ -19,6 +19,17 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/exception_snapshot.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/sanitized/module_snapshot_sanitized.h"
+#include "snapshot/sanitized/thread_snapshot_sanitized.h"
+#include "snapshot/thread_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/misc/address_types.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/range_set.h"
+#include "util/process/process_id.h"
+#include "util/process/process_memory_sanitized.h"
 
 namespace crashpad {
 

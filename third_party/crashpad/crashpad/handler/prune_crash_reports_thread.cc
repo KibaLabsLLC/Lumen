@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/prune_crash_reports_thread.h"
 
 #include <utility>
 
+#include "client/prune_crash_reports.h"
 
 namespace crashpad {
 

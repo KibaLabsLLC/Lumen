@@ -24,6 +24,8 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "util/misc/initialization_state.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include <mach/mach.h>
@@ -31,6 +33,7 @@
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#include "util/linux/ptrace_connection.h"
 #endif
 
 namespace crashpad {

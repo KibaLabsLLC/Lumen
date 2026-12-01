@@ -1,4 +1,6 @@
+#include "mediapipe/util/pose_util.h"
 
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
 
 namespace {
 // BlazePose 33 landmark names.

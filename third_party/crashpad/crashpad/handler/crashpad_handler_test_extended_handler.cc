@@ -15,6 +15,9 @@
 #include <memory>
 
 #include "build/build_config.h"
+#include "handler/handler_main.h"
+#include "minidump/test/minidump_user_extension_stream_util.h"
+#include "tools/tool_support.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

@@ -5,7 +5,9 @@
 #ifndef IPCZ_SRC_IPCZ_API_OBJECT_H_
 #define IPCZ_SRC_IPCZ_API_OBJECT_H_
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

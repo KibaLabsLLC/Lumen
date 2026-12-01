@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
 #include "bits_util.h"
 #include "constants.h"
 #include "error_params.h"

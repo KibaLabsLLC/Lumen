@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_TSL_PLATFORM_FINGERPRINT_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "tsl/platform/fingerprint.h"
 #else
 #include_next "tensorflow/tsl/platform/fingerprint.h"
 #endif

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/scoped_temp_dir.h"
 
 #include <dirent.h>
 #include <stdlib.h>
@@ -22,6 +23,8 @@
 
 #include "base/check.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
 
 namespace crashpad {
 namespace test {

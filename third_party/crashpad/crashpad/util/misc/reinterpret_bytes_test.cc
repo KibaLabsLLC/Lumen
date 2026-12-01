@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/reinterpret_bytes.h"
 
 #include <stdint.h>
 
 #include <limits>
 
 #include "base/bit_cast.h"
+#include "gtest/gtest.h"
+#include "util/numeric/int128.h"
 
 namespace crashpad {
 namespace test {

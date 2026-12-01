@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_SNAPSHOT_WIN_MEMORY_MAP_REGION_SNAPSHOT_WIN_H_
 #define CRASHPAD_SNAPSHOT_WIN_MEMORY_MAP_REGION_SNAPSHOT_WIN_H_
 
+#include "snapshot/memory_map_region_snapshot.h"
 
 namespace crashpad {
 namespace internal {

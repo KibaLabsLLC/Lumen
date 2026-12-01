@@ -5,6 +5,8 @@
 #ifndef CRASHPAD_CLIENT_CRASH_HANDLER_TVOS_H_
 #define CRASHPAD_CLIENT_CRASH_HANDLER_TVOS_H_
 
+#include "client/crash_handler_base_ios.h"
+#include "util/posix/signals.h"
 
 namespace crashpad {
 

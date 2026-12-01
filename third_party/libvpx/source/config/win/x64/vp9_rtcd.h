@@ -22,7 +22,12 @@
  * VP9
  */
 
+#include "vpx/vpx_integer.h"
+#include "vp9/common/vp9_common.h"
+#include "vp9/common/vp9_enums.h"
+#include "vp9/common/vp9_filter.h"
 #if !CONFIG_REALTIME_ONLY && CONFIG_VP9_ENCODER
+#include "vp9/encoder/vp9_temporal_filter.h"
 #endif
 
 struct macroblockd;
@@ -144,6 +149,7 @@ RTCD_EXTERN void (*vp9_scale_and_extend_frame)(const struct yv12_buffer_config *
 void vp9_rtcd(void);
 
 #ifdef RTCD_C
+#include "vpx_ports/x86.h"
 static void setup_rtcd_internal(void)
 {
     int flags = x86_simd_caps();

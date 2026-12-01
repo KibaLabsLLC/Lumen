@@ -16,9 +16,13 @@
 // This file includes specific unit tests files to test populating the buffer
 // every internal::kChaChaOutputBytes bytes.
 
+#include "prng/single_thread_chacha_prng.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/strings/str_cat.h"
+#include "testing/status_matchers.h"
+#include "testing/status_testing.h"
 
 namespace rlwe {
 

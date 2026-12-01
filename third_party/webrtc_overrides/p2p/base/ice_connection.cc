@@ -2,6 +2,8 @@
 
 #include <string>
 
+#include "third_party/webrtc/p2p/base/connection.h"
+#include "third_party/webrtc/rtc_base/strings/string_builder.h"
 
 namespace blink {
 

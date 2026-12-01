@@ -21,6 +21,10 @@
 
 #include <map>
 
+#include "client/crashpad_info.h"
+#include "util/ios/ios_intermediate_dump_writer.h"
+#include "util/ios/ios_system_data_collector.h"
+#include "util/mach/mach_extensions.h"
 
 namespace crashpad {
 namespace internal {

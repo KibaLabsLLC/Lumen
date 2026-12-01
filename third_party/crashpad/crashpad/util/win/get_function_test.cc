@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/get_function.h"
 
 #include <windows.h>
 #include <winternl.h>
@@ -19,6 +20,7 @@
 // Must be after windows.h.
 #include <versionhelpers.h>
 
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

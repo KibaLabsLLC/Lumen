@@ -20,6 +20,7 @@
 
 #include <memory>
 
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 

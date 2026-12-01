@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/mac/file_limit_annotation.h"
 
 #include <dirent.h>
 #include <errno.h>
@@ -25,6 +26,9 @@
 
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
+#include "client/crashpad_info.h"
+#include "client/simple_string_dictionary.h"
+#include "util/posix/scoped_dir.h"
 
 namespace crashpad {
 

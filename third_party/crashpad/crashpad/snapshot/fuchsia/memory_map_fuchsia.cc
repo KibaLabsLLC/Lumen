@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/fuchsia/memory_map_fuchsia.h"
 
 #include "base/fuchsia/fuchsia_logging.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 

@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/scoped_process_suspend.h"
 
 #include <stddef.h>
 #include <winternl.h>
 
+#include "util/win/nt_internals.h"
+#include "util/win/ntstatus_logging.h"
 
 namespace crashpad {
 

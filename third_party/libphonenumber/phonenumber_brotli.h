@@ -7,6 +7,7 @@
 
 #include <cstddef>
 
+#include "phonenumbers/metadata_bytes.h"
 
 namespace i18n::phonenumbers {
 

@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/parcel_queue.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
 
 namespace ipcz {

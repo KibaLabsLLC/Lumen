@@ -12,7 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/scoped_temp_dir.h"
 
+#include "gtest/gtest.h"
+#include "util/file/directory_reader.h"
+#include "util/file/file_io.h"
+#include "util/file/filesystem.h"
 
 namespace crashpad {
 namespace test {

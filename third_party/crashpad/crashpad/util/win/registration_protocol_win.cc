@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/registration_protocol_win.h"
 
 #include <windows.h>
 
@@ -26,6 +27,10 @@
 
 #include "base/check.h"
 #include "base/logging.h"
+#include "util/win/exception_handler_server.h"
+#include "util/win/loader_lock.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/scoped_local_alloc.h"
 
 namespace crashpad {
 

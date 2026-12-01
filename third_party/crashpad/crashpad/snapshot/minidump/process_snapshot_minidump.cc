@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/process_snapshot_minidump.h"
 
 #include <utility>
 
@@ -19,6 +20,11 @@
 #include "base/notreached.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "minidump/minidump_extensions.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "snapshot/minidump/minidump_simple_string_dictionary_reader.h"
+#include "snapshot/minidump/minidump_string_reader.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

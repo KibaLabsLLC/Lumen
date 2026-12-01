@@ -2,13 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/driver_transport.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/message.h"
+#include "ipcz/node.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

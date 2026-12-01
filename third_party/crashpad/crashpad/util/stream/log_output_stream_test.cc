@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stream/log_output_stream.h"
 
 #include <algorithm>
 #include <memory>
 #include <string>
 
+#include "gtest/gtest.h"
 
 namespace crashpad {
 namespace test {

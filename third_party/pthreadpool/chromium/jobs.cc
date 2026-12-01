@@ -30,6 +30,7 @@ using namespace std;
 #endif
 
 // Configuration header.
+#include "threadpool-common.h"
 
 // Public library header.
 #include <pthreadpool.h>
@@ -55,6 +56,8 @@ void __stlr64(unsigned __int64 volatile* _Target, unsigned __int64 _Value);
 #endif  // defined(_MSC_VER) && defined(_M_ARM64)
 
 // Internal library headers.
+#include "threadpool-atomics.h"
+#include "threadpool-utils.h"
 
 // Redeclare the following three pthreadpool internal functions with extern "C"
 // linkage that are used by this C++ implementation.
@@ -62,6 +65,7 @@ void __stlr64(unsigned __int64 volatile* _Target, unsigned __int64 _Value);
 #define pthreadpool_deallocate _pthreadpool_deallocate
 #define pthreadpool_parallelize _pthreadpool_parallelize
 
+#include "threadpool-object.h"
 
 #undef pthreadpool_allocate
 #undef pthreadpool_deallocate

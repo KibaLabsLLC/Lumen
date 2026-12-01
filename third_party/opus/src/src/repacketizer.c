@@ -26,9 +26,13 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "opus.h"
 #include "opus_private.h"
+#include "os_support.h"
+#include "stack_alloc.h"
 
 
 int opus_repacketizer_get_size(void)

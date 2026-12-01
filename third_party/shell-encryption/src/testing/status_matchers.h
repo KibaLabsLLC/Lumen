@@ -23,6 +23,8 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/status/status.h"
+#include "statusor.h"
 
 namespace rlwe {
 namespace testing {

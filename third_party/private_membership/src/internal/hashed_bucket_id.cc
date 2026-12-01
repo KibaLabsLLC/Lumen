@@ -17,8 +17,10 @@
 #include <string>
 #include <utility>
 
+#include "third_party/private_membership/src/private_membership.pb.h"
 #include "third_party/private_membership/src/internal/rlwe_id_utils.h"
 #include "third_party/private_membership/src/internal/utils.h"
+#include "absl/strings/string_view.h"
 #include "third_party/shell-encryption/src/status_macros.h"
 
 namespace private_membership {

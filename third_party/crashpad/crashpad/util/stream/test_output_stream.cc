@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stream/test_output_stream.h"
 #include "base/check.h"
 
 namespace crashpad {

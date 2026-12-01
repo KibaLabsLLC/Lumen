@@ -33,6 +33,7 @@
 
 #include <stdlib.h>
 
+#include "zip.h"
 
 const char *progname;
 #define USAGE "usage: %s archive index offset\n"

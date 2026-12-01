@@ -21,6 +21,10 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/exception_snapshot.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/crashpad_client.h"
 
 #include <windows.h>
 
@@ -37,6 +38,27 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/synchronization/lock.h"
 #include "build/build_config.h"
+#include "util/file/file_io.h"
+#include "util/misc/capture_context.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/random_string.h"
+#include "util/win/address_types.h"
+#include "util/win/command_line.h"
+#include "util/win/context_wrappers.h"
+#include "util/win/critical_section_with_debug_info.h"
+#include "util/win/exception_codes.h"
+#include "util/win/get_function.h"
+#include "util/win/handle.h"
+#include "util/win/initial_client_data.h"
+#include "util/win/loader_lock.h"
+#include "util/win/nt_internals.h"
+#include "util/win/ntstatus_logging.h"
+#include "util/win/process_info.h"
+#include "util/win/registration_protocol_win.h"
+#include "util/win/safe_terminate_process.h"
+#include "util/win/scoped_process_suspend.h"
+#include "util/win/termination_codes.h"
+#include "util/win/xp_compat.h"
 
 namespace crashpad {
 

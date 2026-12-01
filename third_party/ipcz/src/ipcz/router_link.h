@@ -11,6 +11,13 @@
 #include <string>
 #include <utility>
 
+#include "ipcz/fragment_ref.h"
+#include "ipcz/link_type.h"
+#include "ipcz/node_name.h"
+#include "ipcz/router_link_state.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

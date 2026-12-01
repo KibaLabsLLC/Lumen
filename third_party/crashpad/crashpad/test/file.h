@@ -16,6 +16,7 @@
 #define CRASHPAD_TEST_FILE_H_
 
 #include "base/files/file_path.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

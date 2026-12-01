@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "gtest/gtest.h"
 
+#include "puffin/memory_stream.h"
+#include "puffin/src/include/puffin/brotli_util.h"
+#include "puffin/src/puffin_stream.h"
 
 namespace puffin {
 

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/file_writer.h"
 
 #include <limits.h>
 #include <stddef.h>
@@ -23,6 +24,7 @@
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
 #include "build/build_config.h"
+#include "util/misc/implicit_cast.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <sys/uio.h>

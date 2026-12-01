@@ -24,6 +24,23 @@
 #include <string>
 #include <vector>
 
+#include "client/crashpad_info.h"
+#include "snapshot/crashpad_info_client_options.h"
+#include "snapshot/exception_snapshot.h"
+#include "snapshot/mac/exception_snapshot_mac.h"
+#include "snapshot/mac/module_snapshot_mac.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "snapshot/mac/system_snapshot_mac.h"
+#include "snapshot/mac/thread_snapshot_mac.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "snapshot/module_snapshot.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/system_snapshot.h"
+#include "snapshot/thread_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 

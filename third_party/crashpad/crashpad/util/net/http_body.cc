@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_body.h"
 
 #include <string.h>
 
@@ -19,6 +20,7 @@
 #include <limits>
 
 #include "base/check.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 

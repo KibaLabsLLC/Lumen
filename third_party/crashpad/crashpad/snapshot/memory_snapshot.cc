@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/memory_snapshot.h"
 
 #include <algorithm>
 
 #include "base/format_macros.h"
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
+#include "util/numeric/checked_range.h"
 
 namespace crashpad {
 namespace {

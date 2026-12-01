@@ -19,6 +19,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/status/status.h"
 #include "ntt_parameters.h"
 #include "status_macros.h"
 #include "third_party/shell-encryption/base/shell_encryption_export.h"

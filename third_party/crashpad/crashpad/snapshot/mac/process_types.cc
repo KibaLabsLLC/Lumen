@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/process_types.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -20,6 +21,8 @@
 #include <iterator>
 
 #include "base/containers/heap_array.h"
+#include "snapshot/mac/process_types/internal.h"
+#include "util/process/process_memory_mac.h"
 
 namespace crashpad {
 namespace {
@@ -146,6 +149,7 @@ inline void Assign<UInt64Array4, UInt32Array4>(UInt64Array4* destination,
   }  /* namespace process_types */           \
   }  /* namespace crashpad */
 
+#include "snapshot/mac/process_types/all.proctype"
 
 #undef PROCESS_TYPE_STRUCT_BEGIN
 #undef PROCESS_TYPE_STRUCT_MEMBER

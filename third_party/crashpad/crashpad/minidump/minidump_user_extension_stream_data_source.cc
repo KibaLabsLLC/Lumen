@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_user_extension_stream_data_source.h"
 
 namespace crashpad {
 

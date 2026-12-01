@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/misc/zlib.h"
 
 #include <ostream>
 
 #include "base/check.h"
 #include "base/strings/stringprintf.h"
+#include "third_party/zlib/zlib_crashpad.h"
 
 namespace crashpad {
 

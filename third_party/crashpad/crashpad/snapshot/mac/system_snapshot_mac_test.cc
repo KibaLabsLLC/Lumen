@@ -12,12 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/system_snapshot_mac.h"
 
 #include <sys/time.h>
 
 #include <string>
 
 #include "build/build_config.h"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "test/errors.h"
+#include "util/mac/mac_util.h"
 
 namespace crashpad {
 namespace test {

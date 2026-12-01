@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/string_file.h"
 
 #include <string.h>
 
@@ -22,6 +23,8 @@
 #include "base/logging.h"
 #include "base/numerics/ostream_operators.h"
 #include "base/numerics/safe_math.h"
+#include "util/misc/implicit_cast.h"
+#include "util/numeric/safe_assignment.h"
 
 namespace crashpad {
 

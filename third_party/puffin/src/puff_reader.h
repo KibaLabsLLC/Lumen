@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/puff_data.h"
 
 namespace puffin {
 

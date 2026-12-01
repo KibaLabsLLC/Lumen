@@ -31,13 +31,16 @@
   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+#include "config.h"
 
 #include <errno.h>
 #include <stdio.h>
 
 #ifndef HAVE_GETOPT
+#include "getopt.h"
 #endif
 
+#include "zip.h"
 #define TRYOPEN_USAGE                  \
     "usage: %s [-cent] file\n\n"       \
     "\t-c\tcheck consistency\n"        \

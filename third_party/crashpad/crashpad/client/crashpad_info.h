@@ -18,6 +18,10 @@
 #include <stdint.h>
 
 #include "build/build_config.h"
+#include "client/annotation_list.h"
+#include "client/simple_address_range_bag.h"
+#include "client/simple_string_dictionary.h"
+#include "util/misc/tri_state.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>

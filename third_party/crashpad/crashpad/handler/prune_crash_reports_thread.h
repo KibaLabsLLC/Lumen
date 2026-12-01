@@ -17,6 +17,8 @@
 
 #include <memory>
 
+#include "util/thread/stoppable.h"
+#include "util/thread/worker_thread.h"
 
 namespace crashpad {
 

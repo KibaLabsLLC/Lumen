@@ -68,6 +68,7 @@ void vpx_scale_rtcd(void);
 #include "vpx_config.h"
 
 #ifdef RTCD_C
+#include "vpx_ports/ppc.h"
 static void setup_rtcd_internal(void)
 {
     int flags = ppc_simd_caps();

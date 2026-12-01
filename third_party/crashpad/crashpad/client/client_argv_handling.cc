@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/client_argv_handling.h"
 
 #include "base/strings/stringprintf.h"
 

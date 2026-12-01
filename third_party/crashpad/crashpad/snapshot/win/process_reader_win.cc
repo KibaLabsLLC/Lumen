@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/process_reader_win.h"
 
 #include <string.h>
 #include <winternl.h>
@@ -22,6 +23,15 @@
 #include "base/notreached.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/utf_string_conversions.h"
+#include "snapshot/win/cpu_context_win.h"
+#include "util/misc/capture_context.h"
+#include "util/misc/time.h"
+#include "util/win/get_function.h"
+#include "util/win/nt_internals.h"
+#include "util/win/ntstatus_logging.h"
+#include "util/win/process_structs.h"
+#include "util/win/scoped_handle.h"
+#include "util/win/scoped_local_alloc.h"
 
 namespace crashpad {
 

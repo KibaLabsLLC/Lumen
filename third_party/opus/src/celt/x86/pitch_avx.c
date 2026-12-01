@@ -25,11 +25,13 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 
 #include <immintrin.h>
 #include "x86cpu.h"
+#include "pitch.h"
 
 #if defined(OPUS_X86_MAY_HAVE_AVX2) && !defined(FIXED_POINT)
 

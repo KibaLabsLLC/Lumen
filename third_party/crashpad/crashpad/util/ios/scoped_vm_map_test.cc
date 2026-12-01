@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/scoped_vm_map.h"
 
 #include <sys/time.h>
 
 #include "base/apple/scoped_mach_vm.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
 
 namespace crashpad {
 namespace test {

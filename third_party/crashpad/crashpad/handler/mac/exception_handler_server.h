@@ -18,6 +18,7 @@
 #include <mach/mach.h>
 
 #include "base/apple/scoped_mach_port.h"
+#include "util/mach/exc_server_variants.h"
 
 namespace crashpad {
 

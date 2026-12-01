@@ -6,6 +6,10 @@
 
 #include "base/logging.h"
 
+#include "puffin/src/bit_reader.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/puffer.h"
+#include "puffin/src/puff_writer.h"
 
 using puffin::BitExtent;
 using puffin::Buffer;

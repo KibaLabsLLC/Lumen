@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/posix/timezone.h"
 
 #include <stdlib.h>
 #include <sys/time.h>
@@ -21,6 +22,8 @@
 #include <string>
 
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
 
 namespace crashpad {
 namespace test {

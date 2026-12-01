@@ -21,6 +21,10 @@
 #include <string>
 #include <vector>
 
+#include "util/linux/address_types.h"
+#include "util/linux/checked_linux_address_range.h"
+#include "util/linux/ptrace_connection.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

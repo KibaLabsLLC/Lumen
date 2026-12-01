@@ -26,6 +26,16 @@
 
 #include "base/files/file_path.h"
 #include "base/synchronization/lock.h"
+#include "client/ios_handler/prune_intermediate_dumps_and_crash_reports_thread.h"
+#include "client/upload_behavior_ios.h"
+#include "handler/crash_report_upload_thread.h"
+#include "handler/user_stream_data_source.h"
+#include "snapshot/ios/process_snapshot_ios_intermediate_dump.h"
+#include "util/ios/ios_intermediate_dump_writer.h"
+#include "util/ios/ios_system_data_collector.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/capture_context.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

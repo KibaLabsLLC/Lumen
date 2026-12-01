@@ -16,7 +16,13 @@
 
 #include "filesystem.h"
 #include "init.h"
+#include "sentencepiece_model.pb.h"
 #include "sentencepiece_trainer.h"
+#include "absl/flags/flag.h"
+#include "absl/strings/ascii.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 using sentencepiece::NormalizerSpec;

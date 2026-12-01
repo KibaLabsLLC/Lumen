@@ -23,6 +23,13 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/crashpad_info_client_options.h"
+#include "snapshot/crashpad_types/crashpad_info_reader.h"
+#include "snapshot/module_snapshot.h"
+#include "snapshot/win/process_reader_win.h"
+#include "util/misc/initialization_state.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/win/process_info.h"
 
 namespace crashpad {
 

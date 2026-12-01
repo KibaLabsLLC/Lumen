@@ -12,8 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_memory_info_writer.h"
 
 #include "base/check_op.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 

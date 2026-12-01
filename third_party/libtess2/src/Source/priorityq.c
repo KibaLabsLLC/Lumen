@@ -31,6 +31,7 @@
 
 //#include "tesos.h"
 #include <stddef.h>
+#include "libtess2/tess_assert.h"
 #include "../Include/tesselator.h"
 #include "priorityq.h"
 

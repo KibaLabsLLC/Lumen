@@ -26,6 +26,9 @@
 #include <libxml/valid.h>
 #include <libxml/HTMLtree.h>
 
+#include "private/error.h"
+#include "private/parser.h"
+#include "private/tree.h"
 
 #ifndef SIZE_MAX
   #define SIZE_MAX ((size_t) -1)

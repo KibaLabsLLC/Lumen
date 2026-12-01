@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/memory_stream.h"
 
 #include <fcntl.h>
 #include <algorithm>
@@ -11,6 +12,8 @@
 #include "base/files/file.h"
 #include "base/numerics/safe_conversions.h"
 
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/logging.h"
 
 namespace puffin {
 

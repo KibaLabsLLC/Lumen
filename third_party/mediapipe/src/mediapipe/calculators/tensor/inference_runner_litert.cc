@@ -1,3 +1,4 @@
+#include "mediapipe/calculators/tensor/inference_runner_litert.h"
 
 #include <optional>
 
@@ -5,6 +6,7 @@
 #if MEDIAPIPE_METAL_ENABLED
 #import <Metal/Metal.h>
 
+#include "mediapipe/gpu/MPPMetalHelper.h"
 #endif  // MEDIAPIPE_METAL_ENABLED
 
 #include <algorithm>
@@ -17,16 +19,37 @@
 #include <utility>
 #include <vector>
 
+#include "mediapipe/calculators/tensor/inference_calculator_utils.h"
+#include "mediapipe/calculators/tensor/inference_feedback_manager_litert.h"
+#include "mediapipe/calculators/tensor/inference_io_mapper.h"
+#include "mediapipe/calculators/tensor/litert/litert_service.h"
+#include "mediapipe/calculators/tensor/litert/litert_utils.h"
+#include "mediapipe/calculators/tensor/tensor_span.h"
+#include "mediapipe/framework/api2/packet.h"
+#include "mediapipe/framework/calculator_context.h"
+#include "mediapipe/framework/calculator_framework.h"
+#include "mediapipe/framework/formats/tensor.h"
+#include "mediapipe/framework/memory_manager.h"
+#include "mediapipe/framework/port.h"  // IWYU pragma: keep
+#include "mediapipe/framework/port/ret_check.h"
+#include "mediapipe/util/tflite/tflite_model_loader.h"
+#include "mediapipe/util/tflite/tflite_signature_reader.h"
 
 #if MEDIAPIPE_METAL_ENABLED
+#include "mediapipe/framework/formats/tensor_mtl_buffer_view.h"
 #endif                                                // MEDIAPIPE_METAL_ENABLED
 #if MEDIAPIPE_OPENGL_ES_VERSION >= MEDIAPIPE_OPENGL_ES_31
+#include "mediapipe/gpu/gl_context.h"
 #endif
 
 #if MEDIAPIPE_TENSOR_USE_AHWB
+#include "mediapipe/framework/formats/shared_fd.h"
+#include "mediapipe/framework/formats/tensor_fd_finished_func.h"  // IWYU pragma: keep
+#include "mediapipe/util/sync_wait.h"
 #endif
 
 #if defined(__EMSCRIPTEN__)
+#include "mediapipe/gpu/webgpu/webgpu_service.h"
 #endif  // __EMSCRIPTEN__
 
 namespace mediapipe {

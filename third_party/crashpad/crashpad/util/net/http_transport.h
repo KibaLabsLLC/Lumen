@@ -22,6 +22,7 @@
 
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
+#include "util/net/http_headers.h"
 
 namespace crashpad {
 

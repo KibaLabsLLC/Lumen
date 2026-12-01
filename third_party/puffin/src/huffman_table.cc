@@ -2,11 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/src/huffman_table.h"
 
 #include <algorithm>
 #include <cstring>
 #include <vector>
 
+#include "puffin/src/logging.h"
 
 using std::string;
 using std::vector;

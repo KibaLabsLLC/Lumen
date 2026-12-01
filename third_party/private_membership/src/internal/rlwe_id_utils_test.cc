@@ -21,6 +21,7 @@
 #include "third_party/private_membership/src/internal/testing/constants.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/status/status.h"
 #include "third_party/shell-encryption/src/testing/protobuf_matchers.h"
 #include "third_party/shell-encryption/src/testing/status_matchers.h"
 #include "third_party/shell-encryption/src/testing/status_testing.h"

@@ -26,9 +26,13 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "arch.h"
+#include "float_cast.h"
 #include "opus_private.h"
+#include "opus_defines.h"
 #include "mapping_matrix.h"
 
 #define MATRIX_INDEX(nb_rows, row, col) (nb_rows * col + row)

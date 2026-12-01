@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stream/zlib_output_stream.h"
 
 #include <string.h>
 
@@ -21,6 +22,8 @@
 #include "base/containers/heap_array.h"
 #include "base/rand_util.h"
 #include "base/strings/stringprintf.h"
+#include "gtest/gtest.h"
+#include "util/stream/test_output_stream.h"
 
 namespace crashpad {
 namespace test {

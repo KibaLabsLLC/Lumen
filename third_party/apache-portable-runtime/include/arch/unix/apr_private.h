@@ -1145,5 +1145,6 @@
 /*
  * Include common private declarations.
  */
+#include "arch/apr_private_common.h"
 #endif /* APR_PRIVATE_H */
 

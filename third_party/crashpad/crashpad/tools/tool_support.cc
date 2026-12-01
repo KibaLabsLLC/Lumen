@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "tools/tool_support.h"
 
 #include <stdio.h>
 
@@ -21,6 +22,7 @@
 #include "base/containers/heap_array.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "package.h"
 
 namespace crashpad {
 

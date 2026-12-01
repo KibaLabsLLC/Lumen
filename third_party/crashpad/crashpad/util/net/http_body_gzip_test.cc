@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_body_gzip.h"
 
 #include <string.h>
 
@@ -23,6 +24,10 @@
 #include "base/containers/heap_array.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/rand_util.h"
+#include "gtest/gtest.h"
+#include "third_party/zlib/zlib_crashpad.h"
+#include "util/misc/zlib.h"
+#include "util/net/http_body.h"
 
 namespace crashpad {
 namespace test {

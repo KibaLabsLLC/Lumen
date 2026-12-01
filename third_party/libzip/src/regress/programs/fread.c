@@ -31,13 +31,16 @@
   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+#include "config.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 
 #ifndef HAVE_GETOPT
+#include "getopt.h"
 #endif
 
+#include "zip.h"
 
 enum when {
     WHEN_NEVER,

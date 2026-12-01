@@ -17,6 +17,7 @@
 #include <string>
 
 #include "third_party/private_membership/src/internal/aes_ctr_256_with_fixed_iv.h"
+#include "third_party/private_membership/src/private_membership.pb.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include "third_party/shell-encryption/src/testing/status_matchers.h"

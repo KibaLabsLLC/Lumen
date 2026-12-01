@@ -38,11 +38,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "config.h"
 
 #ifndef HAVE_GETOPT
 #include "getopt.h"
 #endif
 
+#include "zip.h"
 
 char *progname;
 

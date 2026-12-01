@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/notify_server.h"
 
 #include <iterator>
 
+#include "util/mach/mach_message.h"
+#include "util/mach/notifyServer.h"
 
 namespace {
 

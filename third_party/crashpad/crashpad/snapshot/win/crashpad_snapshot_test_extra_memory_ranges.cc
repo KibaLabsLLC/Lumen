@@ -15,6 +15,8 @@
 #include <windows.h>
 
 #include "base/check.h"
+#include "client/crashpad_info.h"
+#include "util/file/file_io.h"
 
 
 int wmain(int argc, wchar_t* argv[]) {

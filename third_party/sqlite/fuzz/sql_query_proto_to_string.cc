@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "base/no_destructor.h"
+#include "third_party/sqlite/fuzz/sql_queries.pb.h"
+#include "third_party/sqlite/fuzz/sql_query_grammar.pb.h"
 #include "third_party/sqlite/fuzz/sql_query_proto_to_string.h"
 
 using namespace sql_query_grammar;

@@ -21,6 +21,9 @@
 #include <iosfwd>
 
 #include "base/check.h"
+#include "s2/_fpcontractoff.h"
+#include "s2/r1interval.h"
+#include "s2/r2.h"
 
 // An R2Rect represents a closed axis-aligned rectangle in the (x,y) plane.
 //

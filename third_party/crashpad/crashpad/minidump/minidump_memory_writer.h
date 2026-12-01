@@ -23,6 +23,10 @@
 #include <memory>
 #include <vector>
 
+#include "minidump/minidump_stream_writer.h"
+#include "minidump/minidump_writable.h"
+#include "snapshot/memory_snapshot.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

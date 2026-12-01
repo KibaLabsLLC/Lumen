@@ -16,6 +16,10 @@
 #include <libxml/xmlerror.h>
 #include <libxml/xmlmemory.h>
 
+#include "private/error.h"
+#include "private/globals.h"
+#include "private/parser.h"
+#include "private/string.h"
 
 /**
  * This currently comprises

@@ -17,6 +17,8 @@
 
 #include <windows.h>
 
+#include "util/thread/thread.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 

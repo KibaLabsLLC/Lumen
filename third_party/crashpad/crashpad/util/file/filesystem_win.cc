@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/filesystem.h"
 
 #include <sys/time.h>
 #include <windows.h>
 
 #include "base/logging.h"
+#include "util/file/directory_reader.h"
+#include "util/misc/time.h"
 
 namespace crashpad {
 

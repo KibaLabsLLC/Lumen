@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/process_snapshot_minidump.h"
 
 #include <windows.h>
 #include <dbghelp.h>
@@ -23,6 +24,13 @@
 
 #include "base/numerics/safe_math.h"
 #include "base/strings/utf_string_conversions.h"
+#include "gtest/gtest.h"
+#include "minidump/minidump_context.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "snapshot/minidump/minidump_annotation_reader.h"
+#include "snapshot/module_snapshot.h"
+#include "util/file/string_file.h"
+#include "util/misc/pdb_structures.h"
 
 namespace crashpad {
 namespace test {

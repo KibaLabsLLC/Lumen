@@ -20,6 +20,7 @@
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 
+#include "base/casts.h"
 #include "utf-inl.h"
 
 namespace art {

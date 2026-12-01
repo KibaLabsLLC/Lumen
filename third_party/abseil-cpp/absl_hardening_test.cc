@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/base/options.h"
 #include "third_party/abseil-cpp/absl/container/fixed_array.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"

@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_LITE_EXPERIMENTAL_GENAI_GENAI_OPS_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/experimental/genai/genai_ops.h"
 #else
 #include_next "tensorflow/lite/experimental/genai/genai_ops.h"
 #endif

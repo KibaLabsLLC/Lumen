@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/proc_stat_reader.h"
 
 #include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
 
+#include "gtest/gtest.h"
+#include "test/linux/fake_ptrace_connection.h"
+#include "util/misc/time.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 namespace test {

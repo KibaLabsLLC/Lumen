@@ -21,6 +21,8 @@
 #include <string>
 
 #include "base/files/scoped_file.h"
+#include "util/misc/address_types.h"
+#include "util/process/process_memory.h"
 
 namespace crashpad {
 

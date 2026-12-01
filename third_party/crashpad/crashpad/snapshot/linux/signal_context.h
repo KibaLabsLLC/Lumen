@@ -24,6 +24,8 @@
 #include <type_traits>
 
 #include "build/build_config.h"
+#include "util/linux/thread_info.h"
+#include "util/linux/traits.h"
 
 namespace crashpad {
 namespace internal {

@@ -13,8 +13,21 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ipcz/driver_transport.h"
+#include "ipcz/message.h"
 
 // Headers for included types.
+#include "ipcz/buffer_id.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/features.h"
+#include "ipcz/fragment_descriptor.h"
+#include "ipcz/handle_type.h"
+#include "ipcz/link_side.h"
+#include "ipcz/node_name.h"
+#include "ipcz/node_type.h"
+#include "ipcz/router_descriptor.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
 
 // clang-format off
 

@@ -20,6 +20,9 @@
 #include <memory>
 #include <vector>
 
+#include "minidump/minidump_extensions.h"
+#include "minidump/minidump_stream_writer.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 

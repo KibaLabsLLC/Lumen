@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/win/child_launcher.h"
 
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "util/win/command_line.h"
 
 namespace crashpad {
 namespace test {

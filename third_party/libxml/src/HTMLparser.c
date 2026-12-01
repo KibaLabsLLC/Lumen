@@ -35,6 +35,15 @@
 #include <libxml/xmlIO.h>
 #include <libxml/uri.h>
 
+#include "private/buf.h"
+#include "private/dict.h"
+#include "private/enc.h"
+#include "private/error.h"
+#include "private/html.h"
+#include "private/io.h"
+#include "private/memory.h"
+#include "private/parser.h"
+#include "private/tree.h"
 
 #define HTML_MAX_NAMELEN 1000
 #define HTML_MAX_ATTRS 100000000 /* 100 million */

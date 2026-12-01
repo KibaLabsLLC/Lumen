@@ -20,7 +20,10 @@
 #include <vector>
 
 #include "common.h"
+#include "sentencepiece_model.pb.h"
 #include "sentencepiece_processor.h"
+#include "absl/status/status.h"
+#include "absl/strings/string_view.h"
 
 namespace sentencepiece::normalizer {
 

@@ -12,12 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/mac/exception_handler_server.h"
 
 #include <utility>
 
 #include "base/apple/mach_logging.h"
 #include "base/check.h"
 #include "base/logging.h"
+#include "util/mach/composite_mach_message_server.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/mach_message_server.h"
+#include "util/mach/notify_server.h"
 
 namespace crashpad {
 

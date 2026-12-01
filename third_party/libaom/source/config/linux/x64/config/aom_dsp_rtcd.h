@@ -23,6 +23,10 @@
  * DSP
  */
 
+#include "aom/aom_integer.h"
+#include "aom_dsp/aom_dsp_common.h"
+#include "av1/common/blockd.h"
+#include "av1/common/enums.h"
 
 
 #ifdef __cplusplus
@@ -1693,6 +1697,7 @@ RTCD_EXTERN int (*aom_vector_var)(const int16_t *ref, const int16_t *src, int bw
 void aom_dsp_rtcd(void);
 
 #ifdef RTCD_C
+#include "aom_ports/x86.h"
 static void setup_rtcd_internal(void)
 {
     int flags = x86_simd_caps();

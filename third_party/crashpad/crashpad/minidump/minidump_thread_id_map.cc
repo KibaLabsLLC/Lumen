@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_thread_id_map.h"
 
 #include <limits>
 #include <set>
@@ -19,6 +20,7 @@
 
 #include "base/check_op.h"
 #include "base/numerics/safe_conversions.h"
+#include "snapshot/thread_snapshot.h"
 
 namespace crashpad {
 

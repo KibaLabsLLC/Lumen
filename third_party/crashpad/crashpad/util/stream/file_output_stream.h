@@ -15,6 +15,9 @@
 #ifndef CRASHPAD_UTIL_STREAM_FILE_OUTPUT_STREAM_H_
 #define CRASHPAD_UTIL_STREAM_FILE_OUTPUT_STREAM_H_
 
+#include "util/file/file_io.h"
+#include "util/file/file_writer.h"
+#include "util/stream/output_stream_interface.h"
 
 namespace crashpad {
 

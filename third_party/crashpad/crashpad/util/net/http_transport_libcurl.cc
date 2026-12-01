@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_transport.h"
 
 #include <curl/curl.h>
 #include <dlfcn.h>
@@ -28,6 +29,10 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "package.h"
+#include "util/misc/no_cfi_icall.h"
+#include "util/net/http_body.h"
+#include "util/numeric/safe_assignment.h"
 
 namespace crashpad {
 

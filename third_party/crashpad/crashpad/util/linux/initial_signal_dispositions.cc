@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/initial_signal_dispositions.h"
 
 #include <android/api-level.h>
 #include <signal.h>

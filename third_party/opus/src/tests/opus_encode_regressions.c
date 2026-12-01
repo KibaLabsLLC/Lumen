@@ -26,6 +26,7 @@
 
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
@@ -34,6 +35,9 @@
 #include <stdint.h>
 #include <math.h>
 #include <string.h>
+#include "opus_multistream.h"
+#include "opus_projection.h"
+#include "opus.h"
 #include "test_opus_common.h"
 
 

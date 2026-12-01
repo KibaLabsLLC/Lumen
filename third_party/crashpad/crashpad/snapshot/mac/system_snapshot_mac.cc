@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/system_snapshot_mac.h"
 
 #include <Availability.h>
 #include <stddef.h>
@@ -26,6 +27,12 @@
 #include "base/scoped_clear_last_error.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "snapshot/posix/timezone.h"
+#include "util/mac/mac_util.h"
+#include "util/mac/sysctl.h"
+#include "util/numeric/in_range_cast.h"
 
 namespace crashpad {
 

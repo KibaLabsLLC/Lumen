@@ -31,6 +31,7 @@
 #include <string>
 #include <vector>
 
+#include "zlib.h"
 
 void error_exit(const char* error, int code) {
   fprintf(stderr, "%s (%d)\n", error, code);

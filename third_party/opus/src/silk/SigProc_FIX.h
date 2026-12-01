@@ -37,6 +37,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "typedef.h"
 #include "resampler_structs.h"
 #include "macros.h"
+#include "cpu_support.h"
 
 #if defined(OPUS_X86_MAY_HAVE_SSE4_1)
 #include "x86/SigProc_FIX_sse.h"
@@ -633,6 +634,7 @@ static OPUS_INLINE opus_int64 silk_max_64(opus_int64 a, opus_int64 b)
 #endif
 
 #ifdef OPUS_XTENSA_LX7
+#include "xtensa/SigProc_FIX_lx7.h"
 #endif
 
 

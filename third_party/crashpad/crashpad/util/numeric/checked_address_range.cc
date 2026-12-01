@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/numeric/checked_address_range.h"
 
 #include "base/check_op.h"
 #include "base/format_macros.h"
@@ -21,7 +22,9 @@
 #if BUILDFLAG(IS_APPLE)
 #include <mach/mach.h>
 #elif BUILDFLAG(IS_WIN)
+#include "util/win/address_types.h"
 #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#include "util/linux/address_types.h"
 #elif BUILDFLAG(IS_FUCHSIA)
 #include <zircon/types.h>
 #endif  // BUILDFLAG(IS_APPLE)

@@ -19,6 +19,9 @@
 
 #include <string>
 
+#include "snapshot/system_snapshot.h"
+#include "util/ios/ios_intermediate_dump_map.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

@@ -41,9 +41,12 @@
 #include "base/trace_event/trace_event.h"
 #include "base/types/expected_macros.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "components/services/storage/public/cpp/filesystem/filesystem_proxy.h"
 #include "third_party/leveldatabase/chromium_logger.h"
 #include "third_party/leveldatabase/leveldb_chrome.h"
+#include "third_party/leveldatabase/src/include/leveldb/options.h"
+#include "third_party/re2/src/re2/re2.h"
 
 using base::FilePath;
 using base::trace_event::MemoryAllocatorDump;

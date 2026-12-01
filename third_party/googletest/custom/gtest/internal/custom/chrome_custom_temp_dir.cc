@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "third_party/googletest/custom/gtest/internal/custom/chrome_custom_temp_dir.h"
+#include "third_party/googletest/src/googletest/include/gtest/internal/gtest-port.h"
 #if GTEST_OS_WINDOWS
 #include <windows.h>
 #endif  // GTEST_OS_WINDOWS

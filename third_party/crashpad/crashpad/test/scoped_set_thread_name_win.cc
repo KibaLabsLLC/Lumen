@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/scoped_set_thread_name.h"
 
 #include <windows.h>
 
 #include "base/check.h"
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
+#include "util/win/get_function.h"
+#include "util/win/scoped_local_alloc.h"
 
 namespace crashpad {
 namespace test {

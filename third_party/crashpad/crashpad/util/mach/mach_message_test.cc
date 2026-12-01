@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/mach_message.h"
 
 #include <unistd.h>
 
@@ -19,6 +20,10 @@
 
 #include "base/apple/scoped_mach_port.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "util/mach/mach_extensions.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

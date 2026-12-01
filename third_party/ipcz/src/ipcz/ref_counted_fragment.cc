@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/ref_counted_fragment.h"
 
 #include "third_party/abseil-cpp/absl/base/macros.h"
 

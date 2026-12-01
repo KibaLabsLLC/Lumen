@@ -20,6 +20,9 @@
 
 #include <memory>
 
+#include "third_party/zlib/zlib_crashpad.h"
+#include "util/misc/initialization_state.h"
+#include "util/stream/output_stream_interface.h"
 
 namespace crashpad {
 

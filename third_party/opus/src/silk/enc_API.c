@@ -26,18 +26,23 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 #include "define.h"
 #include "API.h"
 #include "control.h"
 #include "typedef.h"
+#include "stack_alloc.h"
 #include "structs.h"
 #include "tuning_parameters.h"
 #ifdef FIXED_POINT
+#include "main_FIX.h"
 #else
+#include "main_FLP.h"
 #endif
 
 #ifdef ENABLE_DRED
+#include "dred_encoder.h"
 #endif
 
 /***************************************/

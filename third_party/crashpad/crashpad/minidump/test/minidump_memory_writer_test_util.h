@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_MINIDUMP_TEST_MINIDUMP_MEMORY_WRITER_TEST_UTIL_H_
 #define CRASHPAD_MINIDUMP_TEST_MINIDUMP_MEMORY_WRITER_TEST_UTIL_H_
 
+#include "minidump/minidump_memory_writer.h"
 
 #include <windows.h>
 #include <dbghelp.h>
@@ -23,6 +24,8 @@
 
 #include <string>
 
+#include "snapshot/test/test_memory_snapshot.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 namespace test {

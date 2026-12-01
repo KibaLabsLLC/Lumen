@@ -5,6 +5,13 @@
 // Implementation of a PGO test for the decoder and encoder
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libvpx/source/libvpx/test/codec_factory.h"
+#include "third_party/libvpx/source/libvpx/test/i420_video_source.h"
+#include "third_party/libvpx/source/libvpx/test/util.h"
+#include "third_party/libvpx/source/libvpx/test/webm_video_source.h"
+#include "third_party/libvpx/source/libvpx/vpx/vpx_codec.h"
+#include "third_party/libvpx/source/libvpx/vpx_ports/vpx_timer.h"
+#include "third_party/libvpx/source/libvpx/vpx_util/vpx_pthread.h"
 
 namespace {
 

@@ -9,6 +9,7 @@
 
 #include <vector>
 
+#include "puffin/stream.h"
 
 namespace puffin {
 

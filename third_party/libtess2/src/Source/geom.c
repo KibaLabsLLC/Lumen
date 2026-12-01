@@ -30,6 +30,7 @@
 */
 
 //#include "tesos.h"
+#include "libtess2/tess_assert.h"
 #include "mesh.h"
 #include "geom.h"
 #include <math.h>

@@ -17,6 +17,8 @@
 
 #include <stdint.h>
 
+#include "snapshot/cpu_architecture.h"
+#include "util/numeric/int128.h"
 
 namespace crashpad {
 

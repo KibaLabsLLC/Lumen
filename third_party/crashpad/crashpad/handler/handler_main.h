@@ -16,6 +16,7 @@
 #define CRASHPAD_HANDLER_HANDLER_MAIN_H_
 
 #include "build/build_config.h"
+#include "handler/user_stream_data_source.h"
 
 #if BUILDFLAG(IS_APPLE)
 #include <functional>

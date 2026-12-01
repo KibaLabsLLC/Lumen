@@ -19,6 +19,7 @@
 
 #include <vector>
 
+#include "snapshot/memory_snapshot.h"
 
 namespace crashpad {
 

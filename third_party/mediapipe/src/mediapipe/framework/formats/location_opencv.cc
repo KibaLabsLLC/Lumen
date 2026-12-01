@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/framework/formats/location_opencv.h"
 
+#include "mediapipe/framework/formats/location.h"
+#include "mediapipe/framework/port/opencv_imgproc_inc.h"
 
 namespace mediapipe {
 

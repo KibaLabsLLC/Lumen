@@ -15,6 +15,8 @@
 #ifndef CRASHPAD_UTIL_FILE_FILE_HELPER_H_
 #define CRASHPAD_UTIL_FILE_FILE_HELPER_H_
 
+#include "util/file/file_reader.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 

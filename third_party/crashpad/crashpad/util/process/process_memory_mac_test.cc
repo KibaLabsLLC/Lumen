@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/process/process_memory_mac.h"
 
 #include <mach/mach.h>
 #include <string.h>
@@ -23,6 +24,9 @@
 #include "base/apple/scoped_mach_port.h"
 #include "base/apple/scoped_mach_vm.h"
 #include "base/containers/heap_array.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "util/misc/from_pointer_cast.h"
 
 namespace crashpad {
 namespace test {

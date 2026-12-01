@@ -9,6 +9,7 @@
 #include <ostream>
 
 #include "base/types/strong_alias.h"
+#include "ipcz/link_side.h"
 
 namespace ipcz {
 

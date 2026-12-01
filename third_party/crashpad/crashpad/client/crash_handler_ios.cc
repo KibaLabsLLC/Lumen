@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "client/crash_handler_ios.h"
 
 #include <sys/sysctl.h>
 #include <unistd.h>
@@ -9,6 +10,12 @@
 #include <iterator>
 
 #include "base/apple/mach_logging.h"
+#include "util/ios/raw_logging.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/mach/exc_client_variants.h"
+#include "util/mach/mach_message_server.h"
+#include "util/posix/signals.h"
 
 namespace {
 

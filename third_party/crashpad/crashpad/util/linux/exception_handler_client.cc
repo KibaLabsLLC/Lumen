@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/exception_handler_client.h"
 
 #include <errno.h>
 #include <signal.h>
@@ -23,6 +24,12 @@
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "third_party/lss/lss.h"
+#include "util/file/file_io.h"
+#include "util/linux/ptrace_broker.h"
+#include "util/linux/socket.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/posix/signals.h"
 
 namespace crashpad {
 

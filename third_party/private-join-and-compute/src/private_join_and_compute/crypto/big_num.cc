@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "private_join_and_compute/crypto/big_num.h"
 
 #include <cmath>
 #include <cstdint>
@@ -20,6 +21,12 @@
 #include <utility>
 
 #include "base/check_op.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
+#include "private_join_and_compute/crypto/context.h"
+#include "private_join_and_compute/crypto/openssl.inc"
 
 namespace private_join_and_compute {
 

@@ -26,6 +26,7 @@
 #include "base/files/scoped_file.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
+#include "util/win/scoped_handle.h"
 #endif
 
 namespace base {

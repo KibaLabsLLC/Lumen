@@ -23,6 +23,23 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/crashpad_info_client_options.h"
+#include "snapshot/elf/module_snapshot_elf.h"
+#include "snapshot/linux/exception_snapshot_linux.h"
+#include "snapshot/linux/process_reader_linux.h"
+#include "snapshot/linux/system_snapshot_linux.h"
+#include "snapshot/linux/thread_snapshot_linux.h"
+#include "snapshot/memory_map_region_snapshot.h"
+#include "snapshot/module_snapshot.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/system_snapshot.h"
+#include "snapshot/thread_snapshot.h"
+#include "snapshot/unloaded_module_snapshot.h"
+#include "util/linux/ptrace_connection.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/misc/uuid.h"
+#include "util/process/process_id.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

@@ -26,6 +26,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
@@ -41,6 +42,8 @@
 #include <process.h>
 #define getpid _getpid
 #endif
+#include "opus_multistream.h"
+#include "opus.h"
 #include "../src/opus_private.h"
 #include "test_opus_common.h"
 

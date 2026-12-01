@@ -19,6 +19,8 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
+#include "snapshot/mac/process_types.h"
 
 namespace crashpad {
 

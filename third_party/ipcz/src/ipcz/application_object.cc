@@ -2,9 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/application_object.h"
 
 #include <cstdint>
 
+#include "ipcz/ipcz.h"
+#include "ipcz/node_link.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace ipcz {

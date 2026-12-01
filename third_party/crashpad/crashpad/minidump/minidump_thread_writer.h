@@ -23,6 +23,9 @@
 #include <memory>
 #include <vector>
 
+#include "minidump/minidump_stream_writer.h"
+#include "minidump/minidump_thread_id_map.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

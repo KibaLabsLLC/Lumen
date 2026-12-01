@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <string.h>
+#include "utf.h"
 
 const char *
 utfutf(const char *s1, const char *s2)

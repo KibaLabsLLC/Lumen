@@ -5,6 +5,10 @@
 #ifndef IPCZ_SRC_IPCZ_LOCAL_ROUTER_LINK_H_
 #define IPCZ_SRC_IPCZ_LOCAL_ROUTER_LINK_H_
 
+#include "ipcz/link_side.h"
+#include "ipcz/router.h"
+#include "ipcz/router_link.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

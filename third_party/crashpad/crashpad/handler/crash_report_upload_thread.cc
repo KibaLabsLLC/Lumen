@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "handler/crash_report_upload_thread.h"
 
 #include <errno.h>
 #include <time.h>
@@ -26,11 +27,26 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "client/settings.h"
+#include "handler/crash_report_upload_rate_limit.h"
+#include "handler/minidump_to_upload_parameters.h"
+#include "snapshot/minidump/process_snapshot_minidump.h"
+#include "snapshot/module_snapshot.h"
+#include "util/file/file_reader.h"
+#include "util/misc/metrics.h"
+#include "util/misc/uuid.h"
+#include "util/net/http_body.h"
+#include "util/net/http_multipart_builder.h"
+#include "util/net/http_transport.h"
+#include "util/net/url.h"
+#include "util/stdlib/map_insert.h"
 
 #if BUILDFLAG(IS_APPLE)
+#include "handler/mac/file_limit_annotation.h"
 #endif  // BUILDFLAG(IS_APPLE)
 
 #if BUILDFLAG(IS_IOS)
+#include "util/ios/scoped_background_task.h"
 #endif  // BUILDFLAG(IS_IOS)
 
 namespace crashpad {

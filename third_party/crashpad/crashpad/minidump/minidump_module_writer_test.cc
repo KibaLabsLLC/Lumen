@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_module_writer.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -22,6 +23,16 @@
 #include "base/format_macros.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "gtest/gtest.h"
+#include "minidump/minidump_file_writer.h"
+#include "minidump/test/minidump_file_writer_test_util.h"
+#include "minidump/test/minidump_string_writer_test_util.h"
+#include "minidump/test/minidump_writable_test_util.h"
+#include "snapshot/test/test_module_snapshot.h"
+#include "test/gtest_death.h"
+#include "util/file/string_file.h"
+#include "util/misc/implicit_cast.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 namespace test {

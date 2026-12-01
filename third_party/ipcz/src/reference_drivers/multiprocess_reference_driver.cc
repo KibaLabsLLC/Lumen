@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "reference_drivers/multiprocess_reference_driver.h"
 
 #include <cstdint>
 #include <cstring>
@@ -13,7 +14,15 @@
 #include "base/containers/span.h"
 #include "base/no_destructor.h"
 #include "base/numerics/safe_conversions.h"
+#include "ipcz/ipcz.h"
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/memfd_memory.h"
+#include "reference_drivers/object.h"
+#include "reference_drivers/random.h"
+#include "reference_drivers/socket_transport.h"
+#include "reference_drivers/wrapped_file_descriptor.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::reference_drivers {
 

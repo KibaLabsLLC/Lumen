@@ -23,7 +23,9 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/numeric/int128.h"
 #include "constants.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 #include "testing/parameters.h"
 #include "testing/status_matchers.h"

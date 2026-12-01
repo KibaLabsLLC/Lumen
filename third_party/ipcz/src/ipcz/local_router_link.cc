@@ -2,11 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/local_router_link.h"
 
 #include <sstream>
 #include <utility>
 
+#include "ipcz/link_side.h"
+#include "ipcz/link_type.h"
+#include "ipcz/router.h"
+#include "ipcz/router_link_state.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

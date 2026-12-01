@@ -10,7 +10,12 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "ipcz/ipcz.h"
+#include "reference_drivers/object.h"
+#include "reference_drivers/random.h"
+#include "reference_drivers/single_process_reference_driver_base.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
+#include "util/ref_counted.h"
 
 namespace ipcz::reference_drivers {
 

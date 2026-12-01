@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "mediapipe/modules/objectron/calculators/box.h"
 
+#include "mediapipe/framework/port/logging.h"
 
 namespace mediapipe {
 

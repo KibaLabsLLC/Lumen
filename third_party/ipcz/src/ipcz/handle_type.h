@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "ipcz/ipcz.h"
 
 namespace ipcz {
 

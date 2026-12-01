@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+#include "ipcz/buffer_id.h"
+#include "ipcz/fragment_descriptor.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 

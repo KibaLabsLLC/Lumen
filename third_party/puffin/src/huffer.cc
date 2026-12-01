@@ -2,12 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/src/include/puffin/huffer.h"
 
 #include <algorithm>
 #include <memory>
 #include <string>
 #include <utility>
 
+#include "puffin/src/bit_writer.h"
+#include "puffin/src/huffman_table.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/stream.h"
+#include "puffin/src/logging.h"
+#include "puffin/src/puff_data.h"
+#include "puffin/src/puff_reader.h"
 
 using std::string;
 

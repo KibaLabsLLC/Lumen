@@ -18,6 +18,7 @@
 #include <windows.h>
 #include <stdint.h>
 
+#include "util/win/address_types.h"
 
 namespace crashpad {
 

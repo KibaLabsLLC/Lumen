@@ -31,6 +31,7 @@
 #define CELT_MIPSR1_H__
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #define CELT_C
@@ -45,8 +46,22 @@
 #define OVERRIDE_comb_filter
 #endif
 
+#include "os_support.h"
+#include "mdct.h"
 #include <math.h>
+#include "celt.h"
+#include "pitch.h"
+#include "bands.h"
+#include "modes.h"
+#include "entcode.h"
+#include "quant_bands.h"
+#include "rate.h"
+#include "stack_alloc.h"
+#include "mathops.h"
+#include "float_cast.h"
 #include <stdarg.h>
+#include "celt_lpc.h"
+#include "vq.h"
 
 #if defined (__mips_dsp) && __mips == 32
 

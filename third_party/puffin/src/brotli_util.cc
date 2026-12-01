@@ -2,7 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "puffin/src/include/puffin/brotli_util.h"
 
+#include "brotli/decode.h"
+#include "brotli/encode.h"
+#include "puffin/memory_stream.h"
+#include "puffin/src/logging.h"
 
 namespace puffin {
 

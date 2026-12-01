@@ -17,6 +17,8 @@
 
 #include <stdio.h>
 
+#include "client/annotation.h"
+#include "client/length_delimited_ring_buffer.h"
 
 namespace crashpad {
 

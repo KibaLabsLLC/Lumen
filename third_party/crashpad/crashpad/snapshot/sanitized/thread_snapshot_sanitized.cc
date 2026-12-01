@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/sanitized/thread_snapshot_sanitized.h"
 
+#include "snapshot/cpu_context.h"
 
 namespace crashpad {
 namespace internal {

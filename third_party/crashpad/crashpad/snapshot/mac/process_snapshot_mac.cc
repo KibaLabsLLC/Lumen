@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/process_snapshot_mac.h"
 
 #include <utility>
 
 #include "base/logging.h"
+#include "util/misc/tri_state.h"
 
 namespace crashpad {
 

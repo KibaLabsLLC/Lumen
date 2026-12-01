@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/scoped_task_suspend.h"
 
 #include "base/apple/mach_logging.h"
 #include "base/check_op.h"

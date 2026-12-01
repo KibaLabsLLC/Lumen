@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/file/file_reader.h"
 
 #include "base/check_op.h"
 #include "base/logging.h"

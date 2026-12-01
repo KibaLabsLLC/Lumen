@@ -12,7 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/core/client_channel/retry_interceptor.h"
 
+#include "src/core/lib/promise/cancel_callback.h"
+#include "src/core/lib/promise/for_each.h"
+#include "src/core/lib/promise/map.h"
+#include "src/core/lib/promise/sleep.h"
+#include "src/core/service_config/service_config_call_data.h"
 
 namespace grpc_core {
 

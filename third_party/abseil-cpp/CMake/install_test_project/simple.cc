@@ -14,6 +14,8 @@
 // limitations under the License.
 
 #include <iostream>
+#include "absl/base/config.h"
+#include "absl/strings/substitute.h"
 
 #if !defined(ABSL_LTS_RELEASE_VERSION) || ABSL_LTS_RELEASE_VERSION != 99998877
 #error ABSL_LTS_RELEASE_VERSION is not set correctly.

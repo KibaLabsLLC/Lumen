@@ -15,7 +15,11 @@
 #include "sentencepiece_trainer.h"
 
 #include "filesystem.h"
+#include "sentencepiece_model.pb.h"
 #include "testharness.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_cat.h"
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 namespace sentencepiece {

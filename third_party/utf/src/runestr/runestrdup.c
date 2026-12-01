@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <stdlib.h>
+#include "utf.h"
 
 Rune *
 runestrdup(const Rune *s)

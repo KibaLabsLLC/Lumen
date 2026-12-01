@@ -4,9 +4,22 @@
 
 #include "third_party/jni_zero/common_apis.h"
 
+#include "third_party/jni_zero/generate_jni/CommonApis_jni.h"
 #include "third_party/jni_zero/jni_unique_ptr.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "third_party/jni_zero/jni_zero_internal.h"
+#include "third_party/jni_zero/system_jni/Arrays_jni.h"
+#include "third_party/jni_zero/system_jni/Boolean_jni.h"
+#include "third_party/jni_zero/system_jni/Collection_jni.h"
+#include "third_party/jni_zero/system_jni/Double_jni.h"
+#include "third_party/jni_zero/system_jni/Float_jni.h"
+#include "third_party/jni_zero/system_jni/Integer_jni.h"
+#include "third_party/jni_zero/system_jni/List_jni.h"
+#include "third_party/jni_zero/system_jni/Long_jni.h"
+#include "third_party/jni_zero/system_jni/Map_jni.h"
+#include "third_party/jni_zero/system_jni/Process_jni.h"
+#include "third_party/jni_zero/system_jni/Runnable_jni.h"
+#include "third_party/jni_zero/system_jni_unchecked_exceptions/ByteBuffer_jni.h"
 
 namespace jni_zero {
 

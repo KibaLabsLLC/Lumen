@@ -22,6 +22,11 @@
 #include <libxml/xmlsave.h>
 #include <libxml/SAX2.h>
 
+#include "private/dict.h"
+#include "private/error.h"
+#include "private/globals.h"
+#include "private/threads.h"
+#include "private/tree.h"
 
 /*
  * Mutex to protect "ForNewThreads" variables

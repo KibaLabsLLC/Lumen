@@ -4,6 +4,10 @@
 
 #include "base/logging.h"
 
+#include "puffin/src/bit_writer.h"
+#include "puffin/src/include/puffin/common.h"
+#include "puffin/src/include/puffin/huffer.h"
+#include "puffin/src/puff_reader.h"
 
 using puffin::Buffer;
 using puffin::BufferBitWriter;

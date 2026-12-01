@@ -20,6 +20,11 @@
 #include <tuple>
 
 #include <gmock/gmock.h>
+#include "absl/numeric/int128.h"
+#include "constants.h"
+#include "context.h"
+#include "integral_types.h"
+#include "montgomery.h"
 
 namespace rlwe {
 namespace testing {

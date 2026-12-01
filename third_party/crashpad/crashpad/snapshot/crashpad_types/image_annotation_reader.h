@@ -19,6 +19,9 @@
 #include <string>
 #include <vector>
 
+#include "snapshot/annotation_snapshot.h"
+#include "util/misc/address_types.h"
+#include "util/process/process_memory_range.h"
 
 namespace crashpad {
 

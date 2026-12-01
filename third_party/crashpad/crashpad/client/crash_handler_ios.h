@@ -7,6 +7,10 @@
 
 #include <atomic>
 
+#include "client/crash_handler_base_ios.h"
+#include "util/mach/exc_server_variants.h"
+#include "util/mach/exception_ports.h"
+#include "util/thread/thread.h"
 
 namespace crashpad {
 

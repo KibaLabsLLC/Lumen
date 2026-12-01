@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "art_api/dex_file_support.h"
 
 #include <dlfcn.h>
 #include <inttypes.h>

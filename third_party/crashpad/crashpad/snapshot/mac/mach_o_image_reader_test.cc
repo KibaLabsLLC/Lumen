@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/mach_o_image_reader.h"
 
 #include <Availability.h>
 #include <dlfcn.h>
@@ -25,6 +26,15 @@
 
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "client/crashpad_info.h"
+#include "gtest/gtest.h"
+#include "snapshot/mac/mach_o_image_segment_reader.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "snapshot/mac/process_types.h"
+#include "test/mac/dyld.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/implicit_cast.h"
+#include "util/misc/uuid.h"
 
 // This file is responsible for testing MachOImageReader,
 // MachOImageSegmentReader, and MachOImageSymbolTableReader.

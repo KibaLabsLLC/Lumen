@@ -16,6 +16,7 @@
 #ifndef RLWE_INT256_H_
 #define RLWE_INT256_H_
 
+#include "absl/numeric/int128.h"
 #include "integral_types.h"
 #include "third_party/shell-encryption/base/shell_encryption_export.h"
 

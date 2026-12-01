@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_OPENH264RS_CODEC_API_H_
 #define THIRD_PARTY_OPENH264RS_CODEC_API_H_
 
+#include "third_party/openh264rs/src/src/api/cxx_api.rs.h"
 
 using openh264rs::c_void;
 using openh264rs::DECODER_OPTION;

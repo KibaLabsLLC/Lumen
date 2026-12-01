@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/process_snapshot_win.h"
 
 #include <stddef.h>
 #include <wchar.h>
@@ -25,6 +26,10 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/time.h"
+#include "util/win/nt_internals.h"
+#include "util/win/registration_protocol_win.h"
 
 namespace crashpad {
 

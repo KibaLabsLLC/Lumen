@@ -19,6 +19,8 @@
 
 #include <memory>
 
+#include "minidump/minidump_context.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

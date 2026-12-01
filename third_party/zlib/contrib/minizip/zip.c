@@ -31,6 +31,7 @@
 #ifdef ZLIB_DLL
 #  undef ZLIB_DLL
 #endif
+#include "zlib.h"
 #include "zip.h"
 
 #ifdef STDC
@@ -1053,6 +1054,7 @@ local int LoadCentralDirectoryRecord(zip64_internal* pziinit) {
 
   if (ZSEEK64(pziinit->z_filefunc, pziinit->filestream, offset_central_dir+byte_before_the_zipfile,ZLIB_FILEFUNC_SEEK_SET) != 0)
     err=ZIP_ERRNO;
+
 
   return err;
 }
@@ -2207,6 +2209,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHea
     return ZIP_PARAMERROR;
 
   pNewHeader = (char*)ALLOC((unsigned)*dataLen);
+
   pTmp = pNewHeader;
 
   while(p < (pData + *dataLen))
@@ -2225,6 +2228,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHea
       p += dataSize + 4;
       size += dataSize + 4;
     }
+
 
   }
 

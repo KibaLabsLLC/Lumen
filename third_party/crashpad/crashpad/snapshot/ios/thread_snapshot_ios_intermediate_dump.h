@@ -18,6 +18,11 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/ios/memory_snapshot_ios_intermediate_dump.h"
+#include "snapshot/thread_snapshot.h"
+#include "util/ios/ios_intermediate_dump_map.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 namespace internal {

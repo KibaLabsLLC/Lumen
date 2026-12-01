@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/xattr.h"
 
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -21,6 +22,9 @@
 
 #include "base/files/scoped_file.h"
 #include "base/posix/eintr_wrapper.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/scoped_temp_dir.h"
 
 namespace crashpad {
 namespace test {

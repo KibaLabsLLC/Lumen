@@ -7,6 +7,7 @@
 #include <string_view>
 #include <thread>
 
+#include "ipcz/ipcz.h"
 #include "test/multinode_test.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

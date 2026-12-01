@@ -27,14 +27,20 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#include "opus.h"
+#include "debug.h"
+#include "opus_types.h"
 #include "opus_private.h"
+#include "opus_multistream.h"
 #ifdef ENABLE_LOSSGEN
+#include "lossgen.h"
 #endif
 
 #define MAX_PACKET 15000

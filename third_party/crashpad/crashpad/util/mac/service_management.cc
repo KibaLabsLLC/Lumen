@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/service_management.h"
 
 #include <errno.h>
 #include <launch.h>
 
 #include "base/mac/scoped_launch_data.h"
+#include "util/mac/launchd.h"
+#include "util/misc/clock.h"
 
 namespace crashpad {
 

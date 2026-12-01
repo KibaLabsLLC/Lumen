@@ -20,6 +20,7 @@
 #include <map>
 #include <set>
 
+#include "util/mach/mach_message_server.h"
 
 namespace crashpad {
 

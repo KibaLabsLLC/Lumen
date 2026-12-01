@@ -17,6 +17,8 @@
 
 #include <windows.h>
 
+#include "client/crashpad_client.h"
+#include "util/misc/capture_context.h"
 
 //! \file
 

@@ -29,8 +29,11 @@ POSSIBILITY OF SUCH DAMAGE.
 #define NSQ_MIPS_H__
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "main.h"
+#include "macros.h"
 
 #if defined (__mips_dsp) && __mips == 32
 

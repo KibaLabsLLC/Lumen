@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_simple_string_dictionary_writer.h"
 
 #include <stdint.h>
 
 #include <utility>
 
+#include "gtest/gtest.h"
+#include "minidump/test/minidump_string_writer_test_util.h"
+#include "minidump/test/minidump_writable_test_util.h"
+#include "util/file/string_file.h"
 
 namespace crashpad {
 namespace test {

@@ -10,8 +10,12 @@
 #include <utility>
 #include <vector>
 
+#include "ipcz/api_object.h"
+#include "ipcz/driver_object.h"
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

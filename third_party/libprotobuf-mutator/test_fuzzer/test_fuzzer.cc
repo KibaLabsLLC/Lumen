@@ -9,7 +9,10 @@
 #include <cstdlib>
 #include <iostream>
 
+#include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
+#include "third_party/libprotobuf-mutator/test_fuzzer/test_fuzzer_input.pb.h"
+#include "third_party/libprotobuf-mutator/test_fuzzer/test_fuzzer_input_fuzzable.pb.h"
 
 DEFINE_PROTO_FUZZER(
     const fuzzable::lpm_test_fuzzer::TestFuzzerInput& fuzzable_input) {

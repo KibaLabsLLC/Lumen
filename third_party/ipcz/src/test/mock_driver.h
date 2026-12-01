@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "base/containers/span.h"
+#include "ipcz/ipcz.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace ipcz::test {

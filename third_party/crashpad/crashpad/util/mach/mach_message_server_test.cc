@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/mach_message_server.h"
 
 #include <mach/mach.h>
 #include <stdint.h>
@@ -22,6 +23,13 @@
 #include <set>
 
 #include "base/apple/scoped_mach_port.h"
+#include "gtest/gtest.h"
+#include "test/mac/mach_errors.h"
+#include "test/mac/mach_multiprocess.h"
+#include "util/file/file_io.h"
+#include "util/mach/mach_extensions.h"
+#include "util/mach/mach_message.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 namespace test {

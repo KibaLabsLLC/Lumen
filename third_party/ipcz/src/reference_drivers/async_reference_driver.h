@@ -7,6 +7,7 @@
 
 #include <utility>
 
+#include "ipcz/ipcz.h"
 
 namespace ipcz::reference_drivers {
 

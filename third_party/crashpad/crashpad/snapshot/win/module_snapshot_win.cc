@@ -12,10 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/module_snapshot_win.h"
 
 #include <utility>
 
 #include "base/strings/utf_string_conversions.h"
+#include "client/crashpad_info.h"
+#include "client/simple_address_range_bag.h"
+#include "snapshot/memory_snapshot_generic.h"
+#include "snapshot/win/pe_image_annotations_reader.h"
+#include "snapshot/win/pe_image_reader.h"
+#include "util/misc/tri_state.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 namespace internal {

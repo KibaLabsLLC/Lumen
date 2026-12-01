@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/minidump/thread_snapshot_minidump.h"
 
 #include <stddef.h>
 #include <string.h>
 
 #include <algorithm>
 
+#include "minidump/minidump_context.h"
 
 namespace crashpad {
 namespace internal {

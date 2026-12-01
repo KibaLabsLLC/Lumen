@@ -12,10 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/multiprocess_exec.h"
 
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "partition_alloc/buildflags.h"
+#include "test/test_paths.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 namespace test {

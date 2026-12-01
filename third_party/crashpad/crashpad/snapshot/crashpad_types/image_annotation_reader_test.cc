@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/crashpad_types/image_annotation_reader.h"
 
 #include <string.h>
 #include <sys/types.h>
@@ -21,8 +22,18 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "client/annotation.h"
+#include "client/annotation_list.h"
+#include "client/simple_string_dictionary.h"
+#include "gtest/gtest.h"
+#include "test/multiprocess_exec.h"
+#include "test/process_type.h"
+#include "util/file/file_io.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/process/process_memory_native.h"
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#include "test/linux/fake_ptrace_connection.h"
 #endif
 
 namespace crashpad {

@@ -16,6 +16,7 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/numeric/int128.h"
 
 using ::testing::Eq;
 

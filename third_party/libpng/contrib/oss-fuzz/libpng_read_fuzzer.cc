@@ -20,6 +20,7 @@
 #include <vector>
 
 #define PNG_INTERNAL
+#include "png.h"
 #include "nalloc.h"
 
 #define PNG_CLEANUP \

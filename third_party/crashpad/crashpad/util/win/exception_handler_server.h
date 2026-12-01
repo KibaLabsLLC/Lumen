@@ -19,6 +19,10 @@
 #include <string>
 
 #include "base/synchronization/lock.h"
+#include "util/file/file_io.h"
+#include "util/win/address_types.h"
+#include "util/win/initial_client_data.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 

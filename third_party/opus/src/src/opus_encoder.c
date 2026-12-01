@@ -26,17 +26,34 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdarg.h>
+#include "celt.h"
+#include "entenc.h"
+#include "modes.h"
+#include "API.h"
+#include "stack_alloc.h"
+#include "float_cast.h"
+#include "opus.h"
+#include "arch.h"
+#include "pitch.h"
 #include "opus_private.h"
+#include "os_support.h"
+#include "cpu_support.h"
 #include "analysis.h"
+#include "mathops.h"
+#include "tuning_parameters.h"
 
 #ifdef ENABLE_DRED
+#include "dred_coding.h"
 #endif
 
 #ifdef FIXED_POINT
+#include "fixed/structs_FIX.h"
 #else
+#include "float/structs_FLP.h"
 #endif
 #ifdef ENABLE_OSCE_TRAINING_DATA
 #include <stdio.h>

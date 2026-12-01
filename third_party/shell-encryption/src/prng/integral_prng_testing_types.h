@@ -19,6 +19,8 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "prng/chacha_prng.h"
+#include "prng/single_thread_chacha_prng.h"
 
 namespace rlwe {
 

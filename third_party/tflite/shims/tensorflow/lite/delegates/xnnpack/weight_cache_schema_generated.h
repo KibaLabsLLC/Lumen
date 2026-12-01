@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_TENSORFLOW_LITE_DELEGATES_XNNPACK_WEIGHT_CACHE_SCHEMA_GENERATED_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "tflite/delegates/xnnpack/weight_cache_schema_generated.h"
 #else
 #include_next "tensorflow/lite/delegates/xnnpack/weight_cache_schema_generated.h"
 #endif

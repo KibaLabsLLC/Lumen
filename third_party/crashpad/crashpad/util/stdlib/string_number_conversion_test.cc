@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/stdlib/string_number_conversion.h"
 
 #include <sys/types.h>
 
@@ -20,6 +21,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "gtest/gtest.h"
 
 #define STRINGIFY(a) STR(a)
 #define STR(a) #a

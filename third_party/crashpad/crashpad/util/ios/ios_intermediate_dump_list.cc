@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/ios/ios_intermediate_dump_list.h"
 
 namespace crashpad {
 namespace internal {

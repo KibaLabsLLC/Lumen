@@ -19,6 +19,8 @@
 #include <cstdlib>
 #include <vector>
 
+#include "absl/memory/memory.h"
+#include "absl/strings/str_cat.h"
 #include "constants.h"
 #include "status_macros.h"
 #include "statusor.h"

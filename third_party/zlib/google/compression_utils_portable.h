@@ -16,6 +16,7 @@
 #include <zlib.h>
 /* AOSP build requires relative paths. */
 #else
+#include "zlib.h"
 #endif
 
 namespace zlib_internal {

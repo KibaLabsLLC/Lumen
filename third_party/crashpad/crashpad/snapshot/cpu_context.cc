@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/cpu_context.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -20,6 +21,8 @@
 
 #include "base/notreached.h"
 #include "cpu_architecture.h"
+#include "util/misc/arraysize.h"
+#include "util/misc/implicit_cast.h"
 
 namespace crashpad {
 

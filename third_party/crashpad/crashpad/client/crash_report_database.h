@@ -24,6 +24,12 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "util/file/file_io.h"
+#include "util/file/file_reader.h"
+#include "util/file/file_writer.h"
+#include "util/file/scoped_remove_file.h"
+#include "util/misc/metrics.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 

@@ -2,11 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "reference_drivers/multiprocess_reference_driver.h"
 
 #include <sys/socket.h>
 #include <sys/types.h>
 
 #include "base/containers/span.h"
+#include "ipcz/ipcz.h"
+#include "reference_drivers/file_descriptor.h"
+#include "reference_drivers/wrapped_file_descriptor.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace ipcz::reference_drivers {

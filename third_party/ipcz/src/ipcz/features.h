@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <utility>
 
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
 
 namespace ipcz {

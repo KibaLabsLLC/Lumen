@@ -16,6 +16,7 @@
 #include <objc/message.h>
 #include <objc/runtime.h>
 
+#include "gtest/gtest.h"
 #include "testing/platform_test.h"
 
 namespace crashpad {

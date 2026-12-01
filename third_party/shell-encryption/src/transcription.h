@@ -25,6 +25,7 @@
 
 #include <vector>
 
+#include "absl/strings/str_cat.h"
 #include "statusor.h"
 
 namespace rlwe {

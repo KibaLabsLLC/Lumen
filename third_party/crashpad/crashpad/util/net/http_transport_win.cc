@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/net/http_transport.h"
 
 #include <windows.h>
 #include <stddef.h>
@@ -31,6 +32,11 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "package.h"
+#include "util/file/file_io.h"
+#include "util/net/http_body.h"
+#include "util/numeric/safe_assignment.h"
+#include "util/win/module_version.h"
 
 namespace crashpad {
 

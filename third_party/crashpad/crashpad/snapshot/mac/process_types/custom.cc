@@ -25,6 +25,10 @@
 #include "base/logging.h"
 #include "base/numerics/safe_math.h"
 #include "base/strings/stringprintf.h"
+#include "snapshot/mac/process_types.h"
+#include "snapshot/mac/process_types/internal.h"
+#include "util/mac/mac_util.h"
+#include "util/process/process_memory_mac.h"
 
 #if !DOXYGEN
 
@@ -235,6 +239,7 @@ bool CrashpadInfo<Traits>::ReadInto(ProcessReaderMac* process_reader,
   template bool CrashpadInfo<Traits##lp_bits>::ReadInto(                \
       ProcessReaderMac*, mach_vm_address_t, CrashpadInfo<Traits##lp_bits>*);
 
+#include "snapshot/mac/process_types/flavors.h"
 
 #undef PROCESS_TYPE_FLAVOR_TRAITS
 

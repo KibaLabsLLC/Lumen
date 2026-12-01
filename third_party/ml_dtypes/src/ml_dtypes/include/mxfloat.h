@@ -25,6 +25,8 @@ limitations under the License.
 #include <cstdint>
 #include <limits>
 
+#include "ml_dtypes/include/float8.h"
+#include "Eigen/Core"
 
 namespace ml_dtypes {
 namespace mxfloat_internal {

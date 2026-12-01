@@ -20,6 +20,8 @@
 
 #include "base/files/file_path.h"
 #include "build/build_config.h"
+#include "test/multiprocess.h"
+#include "test/process_type.h"
 
 //! \file
 

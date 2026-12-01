@@ -5,6 +5,8 @@
 #ifndef THIRD_PARTY_WEBRTC_OVERRIDES_ENVIRONMENT_H_
 #define THIRD_PARTY_WEBRTC_OVERRIDES_ENVIRONMENT_H_
 
+#include "third_party/webrtc/api/environment/environment.h"
+#include "third_party/webrtc/rtc_base/system/rtc_export.h"
 
 // Certain WebRTC classes require Environment provided at construction.
 // When such class is created within a PeerConnectionFactory, it is

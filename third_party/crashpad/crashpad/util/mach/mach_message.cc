@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/mach_message.h"
 
 #include <Availability.h>
 
@@ -20,6 +21,8 @@
 #include "base/apple/mach_logging.h"
 #include "base/logging.h"
 #include "build/build_config.h"
+#include "util/misc/clock.h"
+#include "util/misc/implicit_cast.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <bsm/libbsm.h>

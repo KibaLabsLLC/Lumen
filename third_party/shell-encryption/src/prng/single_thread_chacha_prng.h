@@ -20,6 +20,10 @@
 #ifndef RLWE_SINGLE_THREAD_CHACHA_PRNG_H_
 #define RLWE_SINGLE_THREAD_CHACHA_PRNG_H_
 
+#include "absl/strings/string_view.h"
+#include "prng/chacha_prng_util.h"
+#include "prng/prng.h"
+#include "statusor.h"
 #include "third_party/shell-encryption/base/shell_encryption_export.h"
 
 namespace rlwe {

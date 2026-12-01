@@ -20,6 +20,7 @@
 // <exception>). This define must before all includes.
 #define _LIBCPP_ENABLE_CXX17_REMOVED_UNEXPECTED_FUNCTIONS
 
+#include "client/ios_handler/exception_processor.h"
 
 #include <Availability.h>
 #import <Foundation/Foundation.h>
@@ -51,6 +52,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/sys_string_conversions.h"
 #include "build/build_config.h"
+#include "client/annotation.h"
 
 namespace crashpad {
 

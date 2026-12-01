@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 #include "third_party/rapidhash/rapidhash.h"
 
 void HashesDataWithoutCrashing(std::string input) {

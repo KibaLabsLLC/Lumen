@@ -75,6 +75,7 @@ namespace helper {
  */
 class ApiList {
  private:
+
   // Number of bits reserved for Value in dex flags, and the corresponding bit mask.
   static constexpr uint32_t kValueBitSize = 4;
   static constexpr uint32_t kValueBitMask = helper::BitMask(kValueBitSize);
@@ -193,6 +194,7 @@ class ApiList {
   explicit ApiList(uint32_t dex_flags) : dex_flags_(dex_flags) {
     DCHECK_EQ(dex_flags_, (dex_flags_ & kValueBitMask) | (dex_flags_ & kDomainApiBitMask));
   }
+
 
   // Helpers for conveniently constructing ApiList instances.
   static ApiList Sdk() { return ApiList(Value::kSdk); }

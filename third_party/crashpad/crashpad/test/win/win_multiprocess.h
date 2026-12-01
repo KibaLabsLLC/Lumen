@@ -17,6 +17,10 @@
 
 #include <windows.h>
 
+#include "gtest/gtest.h"
+#include "test/win/win_child_process.h"
+#include "util/file/file_io.h"
+#include "util/win/scoped_handle.h"
 
 namespace crashpad {
 namespace test {

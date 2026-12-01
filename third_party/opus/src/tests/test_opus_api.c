@@ -42,12 +42,16 @@
    run inside valgrind. Malloc failure testing requires glibc. */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include "arch.h"
+#include "opus_multistream.h"
+#include "opus.h"
 #include "test_opus_common.h"
 
 #ifdef VALGRIND
@@ -61,6 +65,7 @@
 
 #if defined(HAVE___MALLOC_HOOK)
 #define MALLOC_FAIL
+#include "os_support.h"
 #include <malloc.h>
 
 static const opus_int32 opus_apps[3] = {OPUS_APPLICATION_VOIP,

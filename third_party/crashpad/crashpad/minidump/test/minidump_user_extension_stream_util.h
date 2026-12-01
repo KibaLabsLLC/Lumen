@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_MINIDUMP_TEST_MINIDUMP_USER_EXTENSION_STREAM_UTIL_H_
 #define CRASHPAD_MINIDUMP_TEST_MINIDUMP_USER_EXTENSION_STREAM_UTIL_H_
 
+#include "minidump/minidump_user_extension_stream_data_source.h"
 
 #include <stdint.h>
 #include <sys/types.h>

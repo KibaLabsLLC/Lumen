@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/mac/cpu_context_mac.h"
 
 #include <stddef.h>
 #include <string.h>

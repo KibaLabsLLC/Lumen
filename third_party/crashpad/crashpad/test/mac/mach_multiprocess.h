@@ -18,6 +18,7 @@
 #include <mach/mach.h>
 #include <unistd.h>
 
+#include "test/multiprocess.h"
 
 namespace crashpad {
 namespace test {

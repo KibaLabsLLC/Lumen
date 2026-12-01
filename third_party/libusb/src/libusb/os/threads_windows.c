@@ -23,6 +23,7 @@
 #include <errno.h>
 #include <stdarg.h>
 
+#include "libusbi.h"
 
 extern const uint64_t epoch_time;
 

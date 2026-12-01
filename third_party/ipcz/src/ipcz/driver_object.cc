@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "ipcz/driver_object.h"
 
 #include <cstdint>
 #include <tuple>
 #include <utility>
 #include <vector>
 
+#include "ipcz/driver_transport.h"
+#include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
 

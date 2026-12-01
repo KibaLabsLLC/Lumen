@@ -9,6 +9,7 @@
 
 #include <string_view>
 
+#include "reference_drivers/file_descriptor.h"
 
 namespace ipcz::test {
 

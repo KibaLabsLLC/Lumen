@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/ios_handler/in_process_intermediate_dump_handler.h"
 
 #include <mach-o/dyld_images.h>
 #include <mach-o/nlist.h>
@@ -26,6 +27,12 @@
 
 #include "base/check_op.h"
 #include "build/build_config.h"
+#include "snapshot/snapshot_constants.h"
+#include "util/ios/ios_intermediate_dump_writer.h"
+#include "util/ios/raw_logging.h"
+#include "util/ios/scoped_vm_map.h"
+#include "util/ios/scoped_vm_read.h"
+#include "util/synchronization/scoped_spin_guard.h"
 
 namespace crashpad {
 namespace internal {

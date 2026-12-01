@@ -12,12 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/ios/module_snapshot_ios_intermediate_dump.h"
 
 #include <mach-o/loader.h>
 #include <mach/mach.h>
 
 #include "base/apple/mach_logging.h"
 #include "base/files/file_path.h"
+#include "client/annotation.h"
+#include "snapshot/ios/intermediate_dump_reader_util.h"
+#include "util/ios/ios_intermediate_dump_data.h"
+#include "util/ios/ios_intermediate_dump_list.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/misc/uuid.h"
 
 namespace crashpad {
 namespace internal {

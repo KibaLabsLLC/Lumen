@@ -23,19 +23,33 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "build/build_config.h"
+#include "minidump/minidump_file_writer.h"
+#include "tools/tool_support.h"
+#include "util/file/file_writer.h"
+#include "util/process/process_id.h"
+#include "util/stdlib/string_number_conversion.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <unistd.h>
 
+#include "util/posix/drop_privileges.h"
 #endif
 
 #if BUILDFLAG(IS_APPLE)
 #include <mach/mach.h>
 
 #include "base/apple/scoped_mach_port.h"
+#include "snapshot/mac/process_snapshot_mac.h"
+#include "util/mach/scoped_task_suspend.h"
+#include "util/mach/task_for_pid.h"
 #elif BUILDFLAG(IS_WIN)
 #include "base/strings/utf_string_conversions.h"
+#include "snapshot/win/process_snapshot_win.h"
+#include "util/win/scoped_process_suspend.h"
+#include "util/win/xp_compat.h"
 #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#include "snapshot/linux/process_snapshot_linux.h"
+#include "util/linux/direct_ptrace_connection.h"
 #endif  // BUILDFLAG(IS_APPLE)
 
 namespace crashpad {

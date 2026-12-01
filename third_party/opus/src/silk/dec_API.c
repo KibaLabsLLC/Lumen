@@ -26,12 +26,18 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 #include "API.h"
 #include "main.h"
+#include "stack_alloc.h"
+#include "os_support.h"
 
 #ifdef ENABLE_OSCE
+#include "osce.h"
+#include "osce_structs.h"
 #ifdef ENABLE_OSCE_BWE
+#include "osce_features.h"
 #endif
 #endif
 

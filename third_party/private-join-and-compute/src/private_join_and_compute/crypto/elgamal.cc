@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "private_join_and_compute/crypto/elgamal.h"
 
 #include <cstddef>
 #include <memory>
@@ -20,6 +21,12 @@
 #include <vector>
 
 #include "base/check_op.h"
+#include "absl/memory/memory.h"
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "private_join_and_compute/crypto/big_num.h"
+#include "private_join_and_compute/crypto/ec_group.h"
+#include "private_join_and_compute/crypto/ec_point.h"
 
 namespace private_join_and_compute {
 

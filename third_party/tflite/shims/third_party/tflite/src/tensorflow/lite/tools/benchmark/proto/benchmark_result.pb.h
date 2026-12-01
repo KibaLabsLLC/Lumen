@@ -6,8 +6,10 @@
 #define THIRD_PARTY_TFLITE_SHIMS_THIRD_PARTY_TFLITE_SRC_TENSORFLOW_LITE_TOOLS_BENCHMARK_PROTO_BENCHMARK_RESULT_PB_H_
 
 #include "build/buildflag.h"
+#include "third_party/tflite/buildflags.h"
 
 #if BUILDFLAG(USE_LITERT_TFLITE)
+#include "third_party/litert/src/tflite/tools/benchmark/proto/benchmark_result.pb.h"
 #else
 #include_next "tensorflow/lite/tools/benchmark/proto/benchmark_result.pb.h"
 #endif

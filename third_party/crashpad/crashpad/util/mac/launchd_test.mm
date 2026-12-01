@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mac/launchd.h"
 
 #import <Foundation/Foundation.h>
 #include <launch.h>
@@ -24,6 +25,8 @@
 
 #include "base/apple/bridging.h"
 #include "base/mac/scoped_launch_data.h"
+#include "gtest/gtest.h"
+#include "util/stdlib/objc.h"
 
 namespace crashpad {
 namespace test {

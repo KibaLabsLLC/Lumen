@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/test/minidump_rva_list_test_util.h"
 
 #include <windows.h>
 #include <dbghelp.h>
 #include <stdint.h>
 
+#include "minidump/minidump_extensions.h"
+#include "minidump/test/minidump_writable_test_util.h"
 
 namespace crashpad {
 namespace test {

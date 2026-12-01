@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "test/scoped_temp_dir.h"
 
 #include <fcntl.h>
 #include <string.h>
 
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
+#include "gtest/gtest.h"
+#include "test/errors.h"
+#include "test/file.h"
 
 #if BUILDFLAG(IS_POSIX)
 #include <unistd.h>

@@ -18,6 +18,7 @@
 #include <time.h>
 
 #include "base/files/file_path.h"
+#include "util/file/file_io.h"
 
 namespace crashpad {
 

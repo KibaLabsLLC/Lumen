@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/win/module_version.h"
 
 #include <windows.h>
 #include <stdint.h>

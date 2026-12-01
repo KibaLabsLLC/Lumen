@@ -14,6 +14,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/threading/platform_thread.h"
 #include "base/time/time.h"
+#include "third_party/leveldatabase/src/include/leveldb/env.h"
 
 namespace leveldb {
 

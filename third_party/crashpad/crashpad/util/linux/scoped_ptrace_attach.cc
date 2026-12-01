@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/scoped_ptrace_attach.h"
 
 #include <sys/ptrace.h>
 #include <sys/wait.h>

@@ -21,6 +21,12 @@
 #include <string>
 
 #include "build/build_config.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/mac/process_reader_mac.h"
+#include "snapshot/memory_snapshot.h"
+#include "snapshot/memory_snapshot_generic.h"
+#include "snapshot/thread_snapshot.h"
+#include "util/misc/initialization_state_dcheck.h"
 
 namespace crashpad {
 

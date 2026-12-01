@@ -18,6 +18,8 @@
 #include <memory>
 #include <vector>
 
+#include "minidump/minidump_extensions.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

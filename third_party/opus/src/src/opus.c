@@ -27,8 +27,11 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "opus.h"
+#include "mathops.h"
 #include "opus_private.h"
 
 #ifndef DISABLE_FLOAT_API

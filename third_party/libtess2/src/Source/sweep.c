@@ -29,6 +29,7 @@
 ** Author: Eric Veach, July 1994.
 */
 
+#include "libtess2/tess_assert.h"
 #include <float.h>
 #include <stddef.h>
 #include <setjmp.h>		/* longjmp */

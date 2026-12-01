@@ -5,6 +5,7 @@
 //
 // Initial Author: Rylie Pavlik <rylie.pavlik@collabora.com>
 
+#include "android_utilities.h"
 
 #ifdef __ANDROID__
 #include <wrap/android.net.h>
@@ -20,6 +21,7 @@
 #include <android/log.h>
 
 #define LOG_TAG "OpenXR-Loader"
+#include "android_logging.h"
 
 namespace openxr_android {
 #ifndef XRLOADER_DISABLE_CONTENT_PROVIDERS

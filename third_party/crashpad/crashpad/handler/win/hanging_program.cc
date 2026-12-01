@@ -23,6 +23,8 @@
 #include "base/notreached.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "client/crashpad_client.h"
+#include "client/crashpad_info.h"
 
 namespace {
 

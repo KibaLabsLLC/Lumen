@@ -7,8 +7,10 @@
  * NO CHECKED-IN PROTOBUF GENCODE */
 
 #include <stddef.h>
+#include "upb/generated_code_support.h"
 
 // Must be last.
+#include "upb/port/def.inc"
 
 extern const UPB_PRIVATE(upb_GeneratedExtensionListEntry)* UPB_PRIVATE(upb_generated_extension_list);
 typedef struct {
@@ -228,4 +230,4 @@ const upb_MiniTableFile google_protobuf_compiler_plugin_proto_upb_file_layout = 
   0,
 };
 
-
+#include "upb/port/undef.inc"

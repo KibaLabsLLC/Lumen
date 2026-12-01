@@ -18,6 +18,8 @@
 #ifndef S2_S2POINT_H_
 #define S2_S2POINT_H_
 
+#include "s2/_fpcontractoff.h"
+#include "s2/util/math/vector.h"  // IWYU pragma: export
 
 // An S2Point represents a point on the unit sphere as a 3D vector.  Usually
 // points are normalized to be unit length, but some methods do not require

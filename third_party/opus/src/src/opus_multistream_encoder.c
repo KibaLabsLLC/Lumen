@@ -26,10 +26,22 @@
 */
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "opus_multistream.h"
+#include "opus.h"
 #include "opus_private.h"
+#include "stack_alloc.h"
 #include <stdarg.h>
+#include "float_cast.h"
+#include "os_support.h"
+#include "mathops.h"
+#include "mdct.h"
+#include "modes.h"
+#include "bands.h"
+#include "quant_bands.h"
+#include "pitch.h"
 
 typedef struct {
    int nb_streams;

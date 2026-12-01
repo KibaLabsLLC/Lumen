@@ -24,6 +24,10 @@
 #include <vector>
 
 #include <glog/logging.h>
+#include "absl/strings/str_cat.h"
+#include "status_macros.h"
+#include "statusor.h"
+#include "testing/coefficient_polynomial.pb.h"
 
 namespace rlwe {
 namespace testing {

@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "client/ios_handler/prune_intermediate_dumps_and_crash_reports_thread.h"
 
 #include <utility>
 
+#include "client/prune_crash_reports.h"
+#include "util/file/directory_reader.h"
+#include "util/file/filesystem.h"
+#include "util/ios/scoped_background_task.h"
 
 namespace crashpad {
 

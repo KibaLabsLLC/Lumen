@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/elf/elf_image_reader.h"
 
 #include <stddef.h>
 
@@ -24,6 +25,7 @@
 #include "base/logging.h"
 #include "base/numerics/safe_math.h"
 #include "build/build_config.h"
+#include "util/numeric/checked_vm_address_range.h"
 
 namespace crashpad {
 

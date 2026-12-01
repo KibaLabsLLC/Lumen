@@ -13,10 +13,23 @@
 #include <type_traits>
 #include <vector>
 
+#include "ipcz/driver_memory.h"
+#include "ipcz/driver_transport.h"
+#include "ipcz/features.h"
+#include "ipcz/fragment_ref.h"
+#include "ipcz/link_side.h"
+#include "ipcz/link_type.h"
+#include "ipcz/node.h"
+#include "ipcz/node_link_memory.h"
+#include "ipcz/node_messages.h"
+#include "ipcz/node_name.h"
+#include "ipcz/sequence_number.h"
+#include "ipcz/sublink_id.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "third_party/abseil-cpp/absl/types/span.h"
+#include "util/ref_counted.h"
 
 namespace ipcz {
 

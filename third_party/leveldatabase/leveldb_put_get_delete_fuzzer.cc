@@ -8,6 +8,11 @@
 
 #include <fuzzer/FuzzedDataProvider.h>
 
+#include "third_party/leveldatabase/src/helpers/memenv/memenv.h"
+#include "third_party/leveldatabase/src/include/leveldb/db.h"
+#include "third_party/leveldatabase/src/include/leveldb/env.h"
+#include "third_party/leveldatabase/src/include/leveldb/options.h"
+#include "third_party/leveldatabase/src/include/leveldb/slice.h"
 
 #define FUZZING_ASSERT(condition)                                      \
   if (!(condition)) {                                                  \

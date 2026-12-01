@@ -29,8 +29,12 @@ POSSIBILITY OF SUCH DAMAGE.
 #define SILK_MACROS_H
 
 #ifdef HAVE_CONFIG_H
+#include "config.h"
 #endif
 
+#include "opus_types.h"
+#include "opus_defines.h"
+#include "arch.h"
 
 /* This is an OPUS_INLINE header file for general platform. */
 
@@ -104,6 +108,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "mips/macros_mipsr1.h"
 #endif
 
+#include "ecintrin.h"
 #ifndef OVERRIDE_silk_CLZ16
 static OPUS_INLINE opus_int32 silk_CLZ16(opus_int16 in16)
 {
@@ -143,6 +148,7 @@ static OPUS_INLINE opus_int32 silk_CLZ32(opus_int32 in32)
 #endif
 
 #ifdef OPUS_XTENSA_LX7
+#include "xtensa/macros_lx7.h"
 #endif
 
 #endif /* SILK_MACROS_H */

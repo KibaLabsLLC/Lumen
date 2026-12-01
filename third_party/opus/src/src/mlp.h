@@ -27,6 +27,7 @@
 #ifndef MLP_H_
 #define MLP_H_
 
+#include "opus_types.h"
 
 #define WEIGHTS_SCALE (1.f/128)
 

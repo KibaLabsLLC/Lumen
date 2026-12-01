@@ -12,10 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/linux/exception_snapshot_linux.h"
 
 #include <signal.h>
 
 #include "base/logging.h"
+#include "snapshot/linux/capture_memory_delegate_linux.h"
+#include "snapshot/linux/cpu_context_linux.h"
+#include "snapshot/linux/process_reader_linux.h"
+#include "snapshot/linux/signal_context.h"
+#include "util/linux/traits.h"
+#include "util/misc/reinterpret_bytes.h"
+#include "util/numeric/safe_assignment.h"
+#include "util/posix/signals.h"
 
 namespace crashpad {
 namespace internal {

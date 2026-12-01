@@ -25,6 +25,9 @@
 #include <string>
 #include <vector>
 
+#include "minidump/minidump_extensions.h"
+#include "minidump/minidump_stream_writer.h"
+#include "minidump/minidump_writable.h"
 
 namespace crashpad {
 

@@ -15,6 +15,7 @@
 #ifndef CRASHPAD_TEST_LINUX_GET_TLS_H_
 #define CRASHPAD_TEST_LINUX_GET_TLS_H_
 
+#include "util/linux/address_types.h"
 
 namespace crashpad {
 namespace test {

@@ -20,6 +20,7 @@
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include "absl/numeric/int128.h"
 #include "integral_types.h"
 #include "status_macros.h"
 #include "testing/status_matchers.h"

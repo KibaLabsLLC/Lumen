@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/linux/proc_task_reader.h"
 
 #include <stdio.h>
 
@@ -22,6 +23,7 @@
 #include "base/files/file_path.h"
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
+#include "util/file/directory_reader.h"
 
 namespace crashpad {
 

@@ -20,6 +20,9 @@
 #include <string>
 
 #include "base/numerics/safe_math.h"
+#include "util/file/file_io.h"
+#include "util/file/file_reader.h"
+#include "util/file/file_writer.h"
 
 namespace crashpad {
 

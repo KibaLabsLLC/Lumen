@@ -20,9 +20,17 @@
 #include <vector>
 
 #include "pretokenizer_for_training.h"
+#include "absl/container/flat_hash_set.h"
+#include "absl/flags/flag.h"
+#include "absl/hash/hash.h"
+#include "absl/status/status.h"
+#include "absl/strings/str_join.h"
+#include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
 #include "util.h"
 
 #ifdef SPM_NLCODEC_BPE
+#include "contrib/nlcodec/bpe_model_trainer_nlcodec.h"
 ABSL_DECLARE_FLAG(bool, nlcodec_bpe);
 #endif  // SPM_NLCODEC_BPE
 

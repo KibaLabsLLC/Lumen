@@ -19,6 +19,10 @@
 
 #include <string>
 
+#include "util/misc/address_types.h"
+#include "util/misc/initialization_state_dcheck.h"
+#include "util/numeric/checked_vm_address_range.h"
+#include "util/process/process_memory.h"
 
 namespace crashpad {
 

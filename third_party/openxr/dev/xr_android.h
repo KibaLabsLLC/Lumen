@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include "third_party/openxr/src/include/openxr/openxr.h"
+#include "third_party/openxr/src/include/openxr/openxr_platform_defines.h"
 
 #ifndef XR_ANDROID_unbounded_reference_space
 #define XR_ANDROID_unbounded_reference_space 1

@@ -12,12 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/posix/process_info.h"
 
 #include <stdio.h>
 
 #include "base/check.h"
 #include "base/files/file_path.h"
 #include "base/logging.h"
+#include "util/file/delimited_file_reader.h"
+#include "util/file/file_reader.h"
+#include "util/file/string_file.h"
+#include "util/linux/proc_stat_reader.h"
+#include "util/misc/lexing.h"
+#include "util/misc/time.h"
 
 namespace crashpad {
 

@@ -25,10 +25,13 @@
 #include <vector>
 
 #include <glog/logging.h>
+#include "absl/numeric/int128.h"
+#include "absl/strings/str_cat.h"
 #include "bits_util.h"
 #include "constants.h"
 #include "int256.h"
 #include "prng/prng.h"
+#include "serialization.pb.h"
 #include "status_macros.h"
 #include "statusor.h"
 #include "third_party/shell-encryption/base/shell_encryption_export.h"

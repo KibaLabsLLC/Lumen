@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/mach/mach_extensions.h"
 
 #include <Availability.h>
 #include <pthread.h>
 
 #include "base/apple/mach_logging.h"
 #include "build/build_config.h"
+#include "util/mac/mac_util.h"
 
 namespace crashpad {
 

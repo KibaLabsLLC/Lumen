@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "snapshot/win/pe_image_reader.h"
 
 #include <versionhelpers.h>
 
@@ -23,6 +24,15 @@
 #include "base/files/file_path.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "gtest/gtest.h"
+#include "snapshot/win/process_reader_win.h"
+#include "test/errors.h"
+#include "test/scoped_module_handle.h"
+#include "test/test_paths.h"
+#include "util/misc/from_pointer_cast.h"
+#include "util/win/get_module_information.h"
+#include "util/win/module_version.h"
+#include "util/win/process_info.h"
 
 namespace crashpad {
 namespace test {

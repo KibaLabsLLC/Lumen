@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "minidump/minidump_misc_info_writer.h"
 
 #include <iterator>
 #include <limits>
@@ -22,6 +23,16 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "minidump/minidump_context_writer.h"
+#include "minidump/minidump_writer_util.h"
+#include "package.h"
+#include "snapshot/cpu_context.h"
+#include "snapshot/process_snapshot.h"
+#include "snapshot/system_snapshot.h"
+#include "snapshot/thread_snapshot.h"
+#include "util/file/file_writer.h"
+#include "util/numeric/in_range_cast.h"
+#include "util/numeric/safe_assignment.h"
 
 #if BUILDFLAG(IS_MAC)
 #include <Availability.h>

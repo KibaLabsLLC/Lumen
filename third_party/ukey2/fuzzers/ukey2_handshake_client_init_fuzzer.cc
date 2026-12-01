@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "third_party/ukey2/src/src/main/cpp/include/securegcm/ukey2_handshake.h"
 
 #include <stddef.h>
 #include <stdint.h>

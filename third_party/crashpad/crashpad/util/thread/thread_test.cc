@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/thread/thread.h"
 
+#include "gtest/gtest.h"
+#include "util/synchronization/semaphore.h"
 
 namespace crashpad {
 namespace test {
