@@ -69,6 +69,8 @@ process_version("remoting_version") {
 # Split out in its own target to prevent GN from pulling in chromeos deps.
 source_set("enterprise_params") {
   sources = [
+    "//remoting/host/chromeos/chromeos_enterprise_params.cc",
+    "//remoting/host/chromeos/chromeos_enterprise_params.h",
   ]
   deps = [ "//base" ]
 }

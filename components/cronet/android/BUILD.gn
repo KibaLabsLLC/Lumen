@@ -191,7 +191,32 @@ source_set("cronet_static") {
     "//third_party/zlib",
     "//url",
   ]
-  sources = []
+  sources = [
+    "//components/cronet/android/completion_once_callback_adapter.cc",
+    "//components/cronet/android/completion_once_callback_adapter.h",
+    "//components/cronet/android/cronet_bidirectional_stream_adapter.cc",
+    "//components/cronet/android/cronet_bidirectional_stream_adapter.h",
+    "//components/cronet/android/cronet_context_adapter.cc",
+    "//components/cronet/android/cronet_context_adapter.h",
+    "//components/cronet/android/cronet_library_loader.cc",
+    "//components/cronet/android/cronet_library_loader.h",
+    "//components/cronet/android/cronet_uma_recorder.cc",
+    "//components/cronet/android/cronet_uma_recorder.h",
+    "//components/cronet/android/cronet_upload_data_stream_adapter.cc",
+    "//components/cronet/android/cronet_upload_data_stream_adapter.h",
+    "//components/cronet/android/cronet_url_request_adapter.cc",
+    "//components/cronet/android/cronet_url_request_adapter.h",
+    "//components/cronet/android/io_buffer_with_byte_buffer.cc",
+    "//components/cronet/android/io_buffer_with_byte_buffer.h",
+    "//components/cronet/android/proxy_callback_request_adapter.cc",
+    "//components/cronet/android/proxy_callback_request_adapter.h",
+    "//components/cronet/android/shared_dictionary_with_byte_buffer.cc",
+    "//components/cronet/android/shared_dictionary_with_byte_buffer.h",
+    "//components/cronet/android/url_request_close_source.cc",
+    "//components/cronet/android/url_request_close_source.h",
+    "//components/cronet/android/url_request_error.cc",
+    "//components/cronet/android/url_request_error.h",
+  ]
 
   include_dirs = [ _cronet_version_header_include_dir ]
 

@@ -118,6 +118,7 @@ proto_library("vm_launch_proto") {
 
 proto_library("vm_sk_forwarding_proto") {
   sources = [
+    "//third_party/cros_system_api/dbus/vm_sk_forwarding/sk_forwarding.proto",
   ]
 
   proto_out_dir = "chromeos/ash/components/dbus/vm_sk_forwarding"

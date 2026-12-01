@@ -1627,6 +1627,9 @@ if (use_litert_tflite) {
   if (!is_fuchsia) {
     tflite_static_library("tflite_op_shim") {
       sources = [
+        "//third_party/tflite/src/tensorflow/lite/kernels/shim/shape.cc",
+        "//third_party/tflite/src/tensorflow/lite/kernels/shim/tflite_op_shim.cc",
+        "//third_party/tflite/src/tensorflow/lite/kernels/shim/tflite_tensor_view.cc",
       ]
 
       if (is_win) {
