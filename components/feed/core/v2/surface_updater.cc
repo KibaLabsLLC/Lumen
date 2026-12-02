@@ -18,7 +18,6 @@
 #include "components/feed/core/v2/feed_stream.h"
 #include "components/feed/core/v2/feed_stream_surface.h"
 #include "components/feed/core/v2/launch_reliability_logger.h"
-#include "components/feed/core/v2/metrics_reporter.h"
 #include "components/feed/core/v2/stream_surface_set.h"
 #include "components/feed/core/v2/types.h"
 

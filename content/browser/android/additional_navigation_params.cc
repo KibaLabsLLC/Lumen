@@ -10,7 +10,6 @@
 #include "base/android/jni_string.h"
 #include "base/android/unguessable_token_android.h"
 #include "base/memory/scoped_refptr.h"
-#include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/common/android/child_process_id.h"
 #include "content/public/browser/initiator_navigation_state.h"
 #include "third_party/jni_zero/jni_zero.h"

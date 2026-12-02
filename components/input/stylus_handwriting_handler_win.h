@@ -15,7 +15,6 @@
 #include "components/input/stylus_handwriting_handler.h"
 #include "ui/events/win/stylus_handwriting_properties_win.h"
 #include "ui/gfx/geometry/point_f.h"
-#include "ui/gfx/geometry/vector2d_f.h"
 
 namespace input {
 

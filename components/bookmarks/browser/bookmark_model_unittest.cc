@@ -59,7 +59,6 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "third_party/skia/include/core/SkBitmap.h"
-#include "ui/base/models/tree_node_iterator.h"
 #include "ui/gfx/image/image.h"
 #include "url/gurl.h"
 

@@ -25,7 +25,6 @@
 #include "base/i18n/icubridge/icu_bridge.h"
 #include "base/i18n/icubridge/list_formatter.h"
 #include "base/location.h"
-#include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "third_party/skia/include/core/SkColor.h"

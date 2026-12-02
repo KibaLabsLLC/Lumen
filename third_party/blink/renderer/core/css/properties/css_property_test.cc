@@ -4,7 +4,6 @@
 
 #include "third_party/blink/renderer/core/css/properties/css_property.h"
 
-#include "base/compiler_specific.h"
 #include "base/memory/values_equivalent.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/mojom/origin_trials/origin_trial_feature.mojom-shared.h"

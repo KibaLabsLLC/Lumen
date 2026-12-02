@@ -11,7 +11,6 @@
 #include "base/dcheck_is_on.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
-#include "base/stl_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/device_event_log/device_event_log.h"
 #include "device/fido/authenticator_supported_options.h"

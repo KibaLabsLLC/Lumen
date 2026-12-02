@@ -10,7 +10,6 @@
 #include <utility>
 
 #include "base/check.h"
-#include "base/functional/callback.h"
 #include "base/location.h"
 #include "base/macros/uniquify.h"
 #include "base/memory/scoped_refptr.h"

@@ -13,7 +13,6 @@
 #include "base/scoped_observation.h"
 #include "extensions/browser/extension_host_registry.h"
 #include "extensions/common/extension_id.h"
-#include "extensions/common/mojom/view_type.mojom.h"
 
 namespace content {
 class BrowserContext;

@@ -6,7 +6,6 @@
 
 #include <map>
 
-#include "base/base64.h"
 #include "base/base64url.h"
 #include "base/containers/span.h"
 #include "base/functional/bind.h"

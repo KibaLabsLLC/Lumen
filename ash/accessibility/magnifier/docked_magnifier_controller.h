@@ -12,7 +12,6 @@
 #include "ash/public/cpp/session/session_observer.h"
 #include "base/memory/raw_ptr.h"
 #include "base/timer/timer.h"
-#include "ui/base/cursor/cursor_size.h"
 #include "ui/display/manager/display_manager_observer.h"
 #include "ui/events/event_handler.h"
 #include "ui/views/widget/widget_observer.h"

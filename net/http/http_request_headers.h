@@ -16,7 +16,6 @@
 #include <string_view>
 #include <vector>
 
-#include "base/containers/flat_set.h"
 #include "base/values.h"
 #include "net/base/net_export.h"
 #include "net/filter/source_stream_type.h"

@@ -23,7 +23,6 @@
 #include "reference_drivers/wrapped_file_descriptor.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 #include "util/ref_counted.h"
-#include "util/safe_math.h"
 
 namespace ipcz::reference_drivers {
 

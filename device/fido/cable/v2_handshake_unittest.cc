@@ -9,7 +9,6 @@
 #include <string_view>
 
 #include "base/compiler_specific.h"
-#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "base/numerics/checked_math.h"
 #include "base/rand_util.h"

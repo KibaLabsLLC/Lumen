@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 #include "base/bits.h"
-#include "base/containers/auto_spanification_helper.h"
 #include "base/containers/span.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

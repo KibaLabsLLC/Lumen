@@ -5,7 +5,6 @@
 #include "components/optimization_guide/core/model_execution/repetition_checker.h"
 
 #include <ranges>
-#include "components/optimization_guide/core/optimization_guide_features.h"
 
 namespace optimization_guide {
 

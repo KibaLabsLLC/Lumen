@@ -14,7 +14,6 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/shape_detection/public/mojom/barcodedetection.mojom.h"
 #include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
-#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace wallet {
 

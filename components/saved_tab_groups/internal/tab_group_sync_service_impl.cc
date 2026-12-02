@@ -45,7 +45,6 @@
 #include "components/signin/public/identity_manager/primary_account_change_event.h"
 #include "components/sync/base/account_pref_utils.h"
 #include "components/sync/base/collaboration_id.h"
-#include "components/sync/base/features.h"
 #include "components/sync/model/data_type_controller_delegate.h"
 #include "google_apis/gaia/gaia_id.h"
 

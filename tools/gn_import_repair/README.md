@@ -526,6 +526,41 @@ block blindness out everywhere: `services`, `content`, `ui`, `ash`,
 `third_party`. Every one landed inside an include block, and each affected
 directory now plans zero.
 
+### When the newer copy has no line at all
+
+Every pass above adds lines. The same oracle names lines that must not be
+there, and only that direction catches a line a *previous* pass put back:
+both eras are asked whether a missing include belongs, never whether a present
+one does.
+
+`third_party/ipcz` is the case. Era 159 has `src/util/safe_math.h`, main does
+not, and eleven files included it. The import took main's text, so the header
+was never in the checkout; the era-159 compares restored the eleven includes,
+and the build stopped at `ipcz/message.h:21: fatal error: 'util/safe_math.h'
+file not found` even though every oracle-based check said the tree was clean.
+
+`--prune-extra` reads the other way: for each file, take the oracle copies
+whose non-include text is identical to this checkout's, and drop any include
+none of them names. Identical text is what makes it safe - the file is that
+revision, so an include its copy lacks was added here. A file with fork edits
+keeps every line, because nothing then proves which revision its includes
+belong to; for several identical copies they must all lack the line.
+
+```bash
+python3 tools/gn_import_repair/repair_includes.py --all-files \
+    --oracle-tree /tmp/mainoracle --prune-extra --apply
+```
+
+The newer tree alone is the oracle for this run. Passing era 159 as well is
+harmless (an identical copy there vetoes) but pointless: the lines being
+looked for are exactly the ones it has and main does not. The whole-tree run
+dropped 860 includes in 737 files, `ipcz` now matches main byte for byte, and
+a second run finds nothing. Re-running the restore passes over the same
+subtrees still plans zero, so the two directions agree.
+
+An include that lands in a file with fork edits cannot be judged this way.
+Those stay, and `--report-divergent` is what names them.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way

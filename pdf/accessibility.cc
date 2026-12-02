@@ -9,7 +9,6 @@
 #include "base/check.h"
 #include "pdf/accessibility_structs.h"
 #include "pdf/pdfium/pdfium_engine.h"
-#include "ui/gfx/geometry/rect_f.h"
 
 namespace chrome_pdf {
 

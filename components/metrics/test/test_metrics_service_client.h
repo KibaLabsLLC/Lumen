@@ -17,7 +17,6 @@
 #include "components/metrics/metrics_log_uploader.h"
 #include "components/metrics/metrics_service_client.h"
 #include "components/metrics/test/test_metrics_log_uploader.h"
-#include "components/regional_capabilities/regional_capabilities_country_id.h"
 
 namespace variations {
 class SyntheticTrialRegistry;

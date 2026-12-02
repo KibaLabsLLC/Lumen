@@ -10,7 +10,6 @@
 #include "base/android/jni_android.h"
 #include "cc/slim/layer.h"
 #include "cc/slim/solid_color_layer.h"
-#include "components/thin_webview/features.h"
 #include "content/public/browser/android/compositor.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "third_party/skia/include/core/SkColor.h"

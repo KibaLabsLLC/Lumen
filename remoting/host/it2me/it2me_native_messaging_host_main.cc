@@ -53,7 +53,6 @@
 #include <windows.h>
 
 #include <commctrl.h>
-#include "remoting/base/crash/crash_reporting_breakpad.h"
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace remoting {

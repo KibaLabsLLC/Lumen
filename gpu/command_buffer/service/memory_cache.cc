@@ -4,7 +4,6 @@
 
 #include "gpu/command_buffer/service/memory_cache.h"
 
-#include "base/feature_list.h"
 #include "base/memory_coordinator/memory_coordinator_features.h"
 #include "base/trace_event/memory_dump_manager.h"
 #include "base/trace_event/memory_dump_request_args.h"

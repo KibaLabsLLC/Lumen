@@ -10,9 +10,7 @@
 #include <vector>
 
 #include "base/strings/strcat.h"
-#include "base/test/scoped_feature_list.h"
 #include "base/time/time.h"
-#include "cc/base/features.h"
 #include "cc/metrics/scroll_jank_v4_frame.h"
 #include "cc/metrics/scroll_jank_v4_result.h"
 #include "testing/gmock/include/gmock/gmock.h"

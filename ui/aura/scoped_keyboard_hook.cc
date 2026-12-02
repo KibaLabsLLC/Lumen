@@ -5,7 +5,6 @@
 #include "ui/aura/scoped_keyboard_hook.h"
 
 #include "ui/aura/window_tree_host.h"
-#include "ui/events/keycodes/dom/dom_code.h"
 
 namespace aura {
 

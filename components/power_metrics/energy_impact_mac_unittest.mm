@@ -7,7 +7,6 @@
 #include <array>
 
 #include "base/base_paths.h"
-#include "base/compiler_specific.h"
 #include "base/path_service.h"
 #include "components/power_metrics/resource_coalition_mac.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -22,7 +22,6 @@
 
 #include "third_party/blink/renderer/core/html/html_meta_element.h"
 
-#include "base/metrics/histogram_macros.h"
 #include "base/trace_event/typed_macros.h"
 #include "third_party/blink/public/mojom/frame/color_scheme.mojom-blink.h"
 #include "third_party/blink/renderer/core/css/style_engine.h"

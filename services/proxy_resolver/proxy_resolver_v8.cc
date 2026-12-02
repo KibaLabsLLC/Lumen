@@ -28,7 +28,6 @@
 #include "base/threading/platform_thread.h"
 #include "gin/array_buffer.h"
 #include "gin/converter.h"
-#include "gin/public/gin_embedders.h"
 #include "gin/public/isolate_holder.h"
 #include "gin/v8_initializer.h"
 #include "net/base/ip_address.h"

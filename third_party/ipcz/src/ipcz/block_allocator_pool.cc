@@ -7,7 +7,6 @@
 #include "base/logging.h"
 #include "base/numerics/safe_conversions.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
-#include "util/safe_math.h"
 
 namespace ipcz {
 

@@ -99,6 +99,8 @@ INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"[ \t]*(?://.*)?$')
 # judged unlike its oracle is never compared at all
 # (`ash/app_list/model/search/search_box_model.h`).
 ANGLE_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+<[^>]+>[ \t]*(?://.*)?$')
+# The same, keeping the angled path, for reading a header name back out.
+ANGLE_NAME_RE = re.compile(r'^\s*#\s*include\s+<([^>]+)>')
 # Files whose presence in the tree is a signal that PartitionAlloc is in use.
 PA_REFERENCE_RE = re.compile(r'PA_BUILDFLAG\(|PA_DCHECK|PA_CHECK\b|'
                              r'PA_COMPONENT_EXPORT|PA_NOMERGE|PA_UNLIKELY|'
@@ -577,6 +579,16 @@ def includes_of(lines):
           if match}
 
 
+def all_includes_of(lines):
+  """Every header a file names, angled ones too (`<memory>`, `<hb.h>`)."""
+  found = set()
+  for line in lines:
+    match = INCLUDE_RE.match(line) or ANGLE_NAME_RE.match(line)
+    if match:
+      found.add(match.group(1))
+  return found
+
+
 # Built once and shared with the pool's workers by fork, so the tree is walked
 # and the GN files read once instead of once per process.
 _TREE = None
@@ -684,6 +696,50 @@ def plan_file(rel, oracles, tree):
       present_includes.add(include)
       items.append((j1 + slot, [line]))
   return rel, items, best[0], skipped, 'ok'
+
+
+def prune_plan(rel, oracle_roots):
+  """Include lines this checkout has that a same-text oracle copy does not.
+
+  The import only deleted lines, so an include the checkout holds and an
+  oracle copy of the very same file lacks can only have come from an earlier
+  repair: the older tag described a file this checkout did not take.  That is
+  how `util/safe_math.h` came back into `third_party/ipcz`: era 159 has the
+  header, main dropped it, the import took main's text, and restoring against
+  era 159 alone made the build look for a file that is not in the tree.
+
+  Only a copy whose non-include text is identical counts as evidence - a file
+  with fork changes keeps every line, because nothing proves which revision
+  its includes belong to.  Several identical copies must all lack the line.
+  """
+  local_path = ROOT / rel
+  try:
+    local = local_path.read_text(errors='replace').split('\n')
+  except OSError:
+    return rel, [], 'missing'
+  local_body = body(local)
+  copies = []
+  for root in oracle_roots:
+    lines = oracle_lines(root, rel)
+    if lines is None or body(lines) != local_body:
+      continue
+    copies.append(all_includes_of(lines))
+  if not copies:
+    return rel, [], 'stale'
+  extra = all_includes_of(local) - set.intersection(*copies)
+  if not extra:
+    return rel, [], 'ok'
+  drop = []
+  for index, line in enumerate(local):
+    match = INCLUDE_RE.match(line) or ANGLE_NAME_RE.match(line)
+    if match and match.group(1) in extra:
+      drop.append((index, line))
+  return rel, drop, 'ok'
+
+
+def _prune_task(item):
+  rel, oracle_roots = item
+  return prune_plan(rel, oracle_roots)
 
 
 def oracle_lines(tree_root, rel):
@@ -877,6 +933,11 @@ def main():
                       help='restore only includes that two or more oracles '
                            'fitting the file all list, so a line one era has '
                            'and the other does not is left alone')
+  parser.add_argument('--prune-extra', action='store_true',
+                      help='the other direction: drop includes this checkout '
+                           'has but a copy of the same file, with identical '
+                           'non-include text, does not - lines an earlier '
+                           'restore took from a file this tree did not use')
   args = parser.parse_args()
   global COMMON_ONLY
   COMMON_ONLY = args.common_only
@@ -923,6 +984,36 @@ def main():
       print('divergence: needs two --oracle-tree values')
       return 1
     return report_divergence(files, oracle_sources)
+
+  if args.prune_extra:
+    if oracle_sources is None:
+      print('prune: needs --oracle-tree for the newer source to compare to')
+      return 1
+    roots = [root for _, root in oracle_sources]
+    todo = [(rel, roots) for rel in files]
+    with concurrent.futures.ProcessPoolExecutor(args.jobs) as pool:
+      results = list(pool.map(_prune_task, todo, chunksize=16))
+    plans = {rel: drop for rel, drop, status in results if drop}
+    unproven = [rel for rel, _, status in results if status == 'stale']
+    total = sum(len(drop) for drop in plans.values())
+    print(f'files with an include the copy lacks: {len(plans)}  '
+          f'includes: {total}')
+    for rel in list(plans)[:10]:
+      for index, line in plans[rel][:3]:
+        print(f'  {rel}:{index + 1}: {line}')
+    if unproven:
+      print(f'files no copy proves either way (fork edits, or no copy): '
+            f'{len(unproven)}')
+    if not args.apply:
+      return 0
+    for rel, drop in plans.items():
+      path = ROOT / rel
+      lines = path.read_text(errors='replace').split('\n')
+      for index in sorted((i for i, _ in drop), reverse=True):
+        del lines[index]
+      path.write_text('\n'.join(lines))
+    print(f'pruned {total} includes in {len(plans)} files')
+    return 0
 
   plans = {}
   chosen = {}

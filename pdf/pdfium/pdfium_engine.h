@@ -65,7 +65,6 @@
 #include <windows.h>
 #endif
 
-#include "pdf/flatten_pdf_result.h"
 #if BUILDFLAG(ENABLE_PDF_INK2)
 #include "pdf/pdf_ink_ids.h"
 #include "pdf/pdf_ink_metrics_handler.h"

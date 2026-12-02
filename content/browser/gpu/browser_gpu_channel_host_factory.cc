@@ -36,7 +36,6 @@
 #include "gpu/ipc/common/gpu_client_ids.h"
 #include "gpu/ipc/common/gpu_watchdog_timeout.h"
 #include "services/resource_coordinator/public/mojom/memory_instrumentation/constants.mojom.h"
-#include "ui/accelerated_widget_mac/window_resize_helper_mac.h"
 
 namespace content {
 

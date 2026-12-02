@@ -46,7 +46,6 @@
 #include "base/android/device_info.h"
 #include "components/metrics/version_utils.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
-#include "base/win/current_module.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX)

@@ -8,7 +8,6 @@
 
 #include "base/barrier_callback.h"
 #include "base/feature_list.h"
-#include "base/logging.h"
 #include "components/payments/core/features.h"
 #include "components/payments/core/secure_payment_confirmation_credential.h"
 #include "components/payments/core/secure_payment_confirmation_metrics.h"

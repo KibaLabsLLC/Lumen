@@ -10,7 +10,6 @@
 #include <string_view>
 #include <vector>
 
-#include "base/feature.h"
 #include "net/base/net_export.h"
 #include "net/third_party/quiche/src/quiche/common/structured_headers.h"
 

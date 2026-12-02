@@ -7,8 +7,6 @@
 #include <memory>
 #include <optional>
 
-#include "ash/constants/ash_features.h"
-#include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "chromeos/ash/components/cryptohome/auth_factor.h"

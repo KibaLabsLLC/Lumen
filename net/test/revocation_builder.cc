@@ -8,7 +8,6 @@
 
 #include "base/containers/span.h"
 #include "base/functional/callback.h"
-#include "base/hash/sha1.h"
 #include "base/strings/string_util.h"
 #include "base/strings/string_view_util.h"
 #include "base/test/bind.h"

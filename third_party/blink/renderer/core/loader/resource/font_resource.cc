@@ -63,7 +63,6 @@
 
 #if BUILDFLAG(IS_WIN)
 #include "third_party/blink/renderer/platform/scheduler/public/non_main_thread.h"
-#include "third_party/blink/renderer/platform/wtf/std_lib_extras.h"
 #endif  // IS_WIN
 
 

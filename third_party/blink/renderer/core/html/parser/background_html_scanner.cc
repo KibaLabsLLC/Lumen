@@ -4,7 +4,6 @@
 
 #include "third_party/blink/renderer/core/html/parser/background_html_scanner.h"
 
-#include "base/metrics/histogram_macros.h"
 #include "base/task/sequenced_task_runner.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/renderer/core/dom/document.h"

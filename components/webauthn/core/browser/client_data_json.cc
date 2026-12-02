@@ -12,7 +12,6 @@
 #include "base/rand_util.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversion_utils.h"
-#include "components/webauthn/core/browser/common_utils.h"
 
 namespace webauthn {
 

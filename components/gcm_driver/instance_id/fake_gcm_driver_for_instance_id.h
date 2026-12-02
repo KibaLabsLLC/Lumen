@@ -11,7 +11,6 @@
 
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
-#include "base/memory/weak_ptr.h"
 #include "components/gcm_driver/fake_gcm_driver.h"
 
 namespace base {

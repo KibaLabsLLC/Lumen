@@ -12,7 +12,6 @@
 #include "device/bluetooth/bluetooth_adapter_factory.h"
 #include "device/fido/cable/pairing.h"
 #include "device/fido/cable/v2_discovery.h"
-#include "device/fido/enclave/enclave_discovery.h"
 #include "device/fido/fido_discovery_base.h"
 #include "device/fido/hid/fido_hid_discovery.h"
 #include "device/fido/public/features.h"

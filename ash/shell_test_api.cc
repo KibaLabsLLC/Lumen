@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "ash/public/cpp/test/shell_test_api.h"
-#include "base/memory/raw_ptr.h"
 
 #include <memory>
 

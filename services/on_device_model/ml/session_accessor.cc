@@ -17,7 +17,6 @@
 #include "base/metrics/field_trial_params.h"
 #include "base/trace_event/trace_event.h"
 #include "base/values.h"
-#include "components/optimization_guide/core/optimization_guide_features.h"
 #include "services/on_device_model/ml/chrome_ml.h"
 #include "services/on_device_model/ml/chrome_ml_types.h"
 #include "services/on_device_model/ml/constraint_factory.h"

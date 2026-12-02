@@ -9,7 +9,6 @@
 
 #include "base/functional/callback.h"
 #include "content/common/content_export.h"
-#include "content/common/frame.mojom.h"
 
 namespace content {
 

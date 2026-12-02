@@ -53,7 +53,6 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 #include "base/android/apk_info.h"
-#include "base/win/current_module.h"
 #endif
 
 #if BUILDFLAG(IS_LINUX)

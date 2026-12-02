@@ -60,7 +60,6 @@
 #include "content/shell/browser/shell.h"
 #include "content/shell/browser/shell_download_manager_delegate.h"
 #include "content/test/content_browser_test_utils_internal.h"
-#include "content/test/mock_reduce_accept_language_controller_delegate.h"
 #include "media/media_buildflags.h"
 #include "net/base/features.h"
 #include "net/cert/cert_verify_result.h"

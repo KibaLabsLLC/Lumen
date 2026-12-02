@@ -11,7 +11,6 @@
 #include <string>
 #include <string_view>
 
-#include "components/policy/proto/device_management_backend.pb.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "net/test/embedded_test_server/http_response.h"
 #include "url/gurl.h"

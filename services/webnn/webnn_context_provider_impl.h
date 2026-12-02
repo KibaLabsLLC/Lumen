@@ -15,7 +15,6 @@
 #include "base/sequence_checker.h"
 #include "base/threading/thread.h"
 #include "base/types/optional_ref.h"
-#include "gpu/command_buffer/service/sequence_id.h"
 #include "gpu/config/gpu_feature_info.h"
 #include "gpu/config/gpu_info.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

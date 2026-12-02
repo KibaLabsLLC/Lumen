@@ -10,7 +10,6 @@
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/strcat.h"
 #include "base/system/sys_info.h"
-#include "components/optimization_guide/core/optimization_guide_features.h"
 #include "services/on_device_model/ml/gpu_blocklist.h"
 #include "services/on_device_model/public/cpp/features.h"
 

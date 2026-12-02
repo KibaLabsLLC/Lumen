@@ -38,7 +38,6 @@
 #include "chromeos/assistant/internal/ambient/utils.h"
 #include "chromeos/assistant/internal/proto/backdrop/backdrop.pb.h"
 #include "components/prefs/pref_service.h"
-#include "components/user_manager/user_manager.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "net/base/load_flags.h"
 #include "net/base/net_errors.h"

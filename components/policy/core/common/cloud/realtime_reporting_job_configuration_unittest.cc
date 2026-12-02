@@ -42,7 +42,6 @@
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "chromeos/ash/components/system/fake_statistics_provider.h"
-#include "base/win/windows_version.h"
 #endif
 
 namespace em = enterprise_management;

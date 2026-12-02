@@ -12,7 +12,6 @@
 
 #include "base/auto_reset.h"
 #include "base/check_op.h"
-#include "base/feature_list.h"
 #include "base/json/json_reader.h"
 #include "base/json/json_string_value_serializer.h"
 #include "base/location.h"
@@ -22,9 +21,7 @@
 #include "base/strings/strcat.h"
 #include "base/types/expected_macros.h"
 #include "base/values.h"
-#include "components/signin/public/base/signin_switches.h"
 #include "components/sync/base/data_type.h"
-#include "components/sync/base/features.h"
 #include "components/sync/model/sync_change.h"
 #include "components/sync/model/sync_change_processor.h"
 #include "components/sync/protocol/entity_data.h"

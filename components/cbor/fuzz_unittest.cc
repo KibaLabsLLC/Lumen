@@ -9,7 +9,6 @@
 #include "base/files/file_path.h"
 #include "base/no_destructor.h"
 #include "base/path_service.h"
-#include "components/cbor/cbor_buildflags.h"
 #include "components/cbor/reader.h"
 #include "components/cbor/writer.h"
 #include "testing/gtest/include/gtest/gtest.h"

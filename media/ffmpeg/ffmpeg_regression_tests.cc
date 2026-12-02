@@ -22,9 +22,7 @@
 #include <string>
 
 #include "base/functional/bind.h"
-#include "base/test/scoped_feature_list.h"
 #include "base/time/time.h"
-#include "media/base/media_switches.h"
 #include "media/test/pipeline_integration_test_base.h"
 
 namespace media {

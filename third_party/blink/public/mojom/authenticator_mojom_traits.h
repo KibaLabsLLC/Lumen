@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "base/component_export.h"
-#include "base/containers/flat_tree.h"
 #include "base/notreached.h"
 #include "device/fido/public/authenticator_selection_criteria.h"
 #include "device/fido/public/fido_constants.h"

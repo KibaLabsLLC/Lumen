@@ -5,7 +5,6 @@
 #include "components/saved_tab_groups/internal/tab_group_sync_metrics_logger_impl.h"
 
 #include "base/metrics/histogram_functions.h"
-#include "base/strings/strcat.h"
 #include "base/time/time.h"
 #include "components/data_sharing/public/features.h"
 #include "components/saved_tab_groups/public/saved_tab_group.h"

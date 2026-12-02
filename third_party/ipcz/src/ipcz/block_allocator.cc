@@ -15,7 +15,6 @@
 #include "ipcz/block_allocator.h"
 #include "ipcz/ipcz.h"
 #include "third_party/abseil-cpp/absl/base/macros.h"
-#include "util/safe_math.h"
 
 namespace ipcz {
 

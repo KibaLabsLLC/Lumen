@@ -5,7 +5,6 @@
 #include "components/history_clusters/core/cluster_similarity_heuristics_processor.h"
 
 #include "base/run_loop.h"
-#include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
 #include "components/history_clusters/core/clustering_test_utils.h"
 #include "components/history_clusters/core/config.h"

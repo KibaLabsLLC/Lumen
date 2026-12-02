@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "base/files/file_path.h"
-#include "base/task/current_thread.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"

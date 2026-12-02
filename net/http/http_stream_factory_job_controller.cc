@@ -26,7 +26,6 @@
 #include "net/base/proxy_string_util.h"
 #include "net/base/scheduler/task_runner.h"
 #include "net/base/session_usage.h"
-#include "net/base/task/task_runner.h"
 #include "net/base/url_util.h"
 #include "net/http/alternate_protocol_usage.h"
 #include "net/http/alternative_service.h"

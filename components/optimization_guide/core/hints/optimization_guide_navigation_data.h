@@ -10,7 +10,6 @@
 #include <optional>
 #include <utility>
 
-#include "base/containers/flat_set.h"
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"

@@ -15,7 +15,6 @@
 #include "base/time/default_clock.h"
 #include "components/saved_tab_groups/public/tab_group_sync_metrics_logger.h"
 #include "components/saved_tab_groups/public/types.h"
-#include "components/signin/public/base/consent_level.h"
 #include "components/sync_device_info/device_info.h"
 #include "components/sync_device_info/device_info_tracker.h"
 

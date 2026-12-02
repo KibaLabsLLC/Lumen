@@ -14,7 +14,6 @@
 #include "content/public/browser/platform_notification_service.h"
 #include "content/public/test/test_utils.h"
 #include "content/test/mock_background_sync_controller.h"
-#include "content/test/mock_reduce_accept_language_controller_delegate.h"
 #include "content/test/mock_ssl_host_state_delegate.h"
 #include "storage/browser/quota/special_storage_policy.h"
 #include "testing/gtest/include/gtest/gtest.h"

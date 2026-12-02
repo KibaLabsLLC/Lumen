@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "components/saved_tab_groups/public/types.h"
-#include "components/signin/public/base/consent_level.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "url/gurl.h"
 

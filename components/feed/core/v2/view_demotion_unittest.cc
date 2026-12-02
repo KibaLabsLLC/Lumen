@@ -4,7 +4,6 @@
 
 #include "components/feed/core/v2/view_demotion.h"
 
-#include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
 #include "components/feed/core/proto/v2/store.pb.h"
 #include "components/feed/core/v2/config.h"

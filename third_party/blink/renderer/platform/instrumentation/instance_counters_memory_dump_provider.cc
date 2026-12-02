@@ -7,7 +7,6 @@
 #include "base/no_destructor.h"
 #include "base/trace_event/process_memory_dump.h"
 #include "third_party/blink/renderer/platform/instrumentation/instance_counters.h"
-#include "third_party/blink/renderer/platform/wtf/std_lib_extras.h"
 
 namespace blink {
 

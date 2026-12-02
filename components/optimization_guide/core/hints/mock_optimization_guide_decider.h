@@ -5,7 +5,6 @@
 #ifndef COMPONENTS_OPTIMIZATION_GUIDE_CORE_HINTS_MOCK_OPTIMIZATION_GUIDE_DECIDER_H_
 #define COMPONENTS_OPTIMIZATION_GUIDE_CORE_HINTS_MOCK_OPTIMIZATION_GUIDE_DECIDER_H_
 
-#include "base/containers/flat_set.h"
 #include "base/functional/callback.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"

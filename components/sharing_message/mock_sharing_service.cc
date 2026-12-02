@@ -4,7 +4,6 @@
 
 #include "components/sharing_message/mock_sharing_service.h"
 
-#include "components/sharing_message/sharing_channel_sender.h"
 #include "components/sharing_message/sharing_device_source.h"
 #include "components/sharing_message/sharing_fcm_handler.h"
 #include "components/sharing_message/sharing_handler_registry.h"

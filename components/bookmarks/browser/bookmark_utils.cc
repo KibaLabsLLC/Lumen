@@ -35,7 +35,6 @@
 #include "components/prefs/pref_service.h"
 #include "components/query_parser/query_parser.h"
 #include "components/url_formatter/url_formatter.h"
-#include "ui/base/models/tree_node_iterator.h"
 #include "url/gurl.h"
 
 using base::Time;

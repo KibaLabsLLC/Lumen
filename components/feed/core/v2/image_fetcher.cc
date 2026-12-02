@@ -10,7 +10,6 @@
 
 #include "base/trace_event/trace_event.h"
 #include "base/trace_event/typed_macros.h"
-#include "components/feed/core/v2/metrics_reporter.h"
 #include "components/feed/core/v2/public/types.h"
 #include "net/base/net_errors.h"
 #include "net/http/http_request_headers.h"

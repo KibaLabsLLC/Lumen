@@ -10,7 +10,6 @@
 #include "components/autofill/core/browser/data_model/payments/credit_card.h"
 #include "components/autofill/core/browser/payments/legal_message_line.h"
 #include "components/autofill/core/browser/ui/payments/payments_ui_closed_reasons.h"
-#include "ui/gfx/image/image.h"
 #include "url/gurl.h"
 
 namespace autofill {
