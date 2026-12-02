@@ -21,6 +21,9 @@
 #if BUILDFLAG(ENABLE_PDF)
 #include "skia/ext/font_utils.h"
 #include "third_party/pdfium/public/fpdf_sysfontinfo.h"
+#include "third_party/skia/include/core/SkData.h"
+#include "third_party/skia/include/core/SkString.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 #endif  // BUILDFLAG(ENABLE_PDF)
 
 namespace font_service {

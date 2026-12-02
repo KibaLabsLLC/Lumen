@@ -12,6 +12,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
+#include "components/page_image_service/mojom/page_image_service.mojom.h"
 
 class AutocompleteSchemeClassifier;
 class GURL;

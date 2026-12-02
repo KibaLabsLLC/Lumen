@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "chromeos/ash/components/metrics_reporting/collector_base.h"
 #include "chromeos/ash/components/metrics_reporting/metric_event_observer.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace base {
 

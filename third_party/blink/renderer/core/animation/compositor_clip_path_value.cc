@@ -11,6 +11,7 @@
 #include "third_party/blink/renderer/platform/geometry/contoured_rect.h"
 #include "third_party/blink/renderer/platform/geometry/path.h"
 #include "third_party/blink/renderer/platform/geometry/path_builder.h"
+#include "third_party/skia/include/core/SkScalar.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 
 namespace blink {

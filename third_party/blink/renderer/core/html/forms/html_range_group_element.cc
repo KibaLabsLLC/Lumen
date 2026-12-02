@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "third_party/blink/renderer/core/dom/document.h"
+#include "third_party/blink/renderer/core/html_names.h"
 
 namespace blink {
 

@@ -11,6 +11,7 @@
 
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_send_message_result.h"
 #include "components/sharing_message/sharing_target_device_info.h"
 

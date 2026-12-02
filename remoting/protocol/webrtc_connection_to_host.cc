@@ -23,6 +23,7 @@
 #include "remoting/protocol/webrtc_audio_sink_adapter.h"
 #include "remoting/protocol/webrtc_transport.h"
 #include "remoting/protocol/webrtc_video_renderer_adapter.h"
+#include "third_party/webrtc/api/video_codecs/video_decoder_factory.h"
 
 namespace remoting::protocol {
 

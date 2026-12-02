@@ -16,6 +16,7 @@
 #include "third_party/perfetto/protos/perfetto/trace/profiling/profile_common.pb.h"
 #include "third_party/perfetto/protos/perfetto/trace/profiling/stack_sample.pb.h"
 #include "third_party/perfetto/protos/perfetto/trace/trace_packet.pb.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet_defaults.pb.h"
 
 namespace tracing {
 namespace {

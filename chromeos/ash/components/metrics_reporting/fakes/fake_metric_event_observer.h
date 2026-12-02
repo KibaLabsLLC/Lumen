@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_COMPONENTS_METRICS_REPORTING_FAKES_FAKE_METRIC_EVENT_OBSERVER_H_
 
 #include "chromeos/ash/components/metrics_reporting/metric_event_observer.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting::test {
 

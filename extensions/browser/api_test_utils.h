@@ -15,6 +15,7 @@
 #include "base/types/expected.h"
 #include "base/values.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/mojom/response_wrapper.mojom-forward.h"
 
 namespace content {
 class BrowserContext;

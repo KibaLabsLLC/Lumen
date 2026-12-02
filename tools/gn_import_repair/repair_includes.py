@@ -744,6 +744,33 @@ def fitting_oracles(local, oracles):
   return fitting
 
 
+SYMBOL_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
+
+
+def body_names_include(lines, include):
+  """Whether the file's own non-include text names the header's basename.
+
+  `skia/ext/rgba_to_yuva.h` declares `ConvertYUVAToRGBA(const SkYUVAPixmaps&,
+  ...)` in text the import did not touch, so `SkYUVAPixmaps.h` is not an era
+  difference no matter what an older copy of the file says: era 159 spells the
+  same declaration with the older `const SkYUVAInfo&, ..., const
+  std::vector<SkPixmap>&` parameters and so cannot corroborate a header only
+  the newer body needs.  The identifier is in the file itself, which is
+  evidence no oracle has to supply.
+
+  Only a name shaped like a type or function counts, so a header called
+  `types.h` or `params.h` is not "named" by prose that happens to spell the
+  word, and a name too short to be distinctive is ignored.
+  """
+  stem = include.rsplit('/', 1)[-1].split('.')[0]
+  if len(stem) < 4 or not SYMBOL_RE.match(stem):
+    return False
+  if not (any(char.isupper() for char in stem) or '_' in stem):
+    return False
+  return re.search(r'\b' + re.escape(stem) + r'\b',
+                   '\n'.join(body(lines))) is not None
+
+
 def includes_of(lines):
   return {match.group(1)
           for match in (INCLUDE_RE.match(line) for line in lines)
@@ -1043,9 +1070,12 @@ def plan_file(rel, oracles, tree):
       if target_refused(include):
         continue
       # --common-only: an include one era has and the other does not cannot
-      # be restored on evidence, so leave it out of the plan.  A file with a
-      # single copy has an empty `corroborated`, so it plans nothing here.
-      if COMMON_ONLY and include not in corroborated:
+      # be restored on evidence, so leave it out of the plan - unless the
+      # file's own text names the header, which no copy can overrule.  A file
+      # with a single copy has an empty `corroborated`, so it plans nothing
+      # here on the copies' word alone.
+      if COMMON_ONLY and include not in corroborated and not (
+          body_names_include(local, include)):
         continue
       spare = (copies_upstream.get(include, 0) - copies_local.get(include, 0)
                - copies_planned.get(include, 0))

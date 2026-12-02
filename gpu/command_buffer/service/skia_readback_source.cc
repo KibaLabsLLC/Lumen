@@ -5,6 +5,8 @@
 #include "gpu/command_buffer/service/skia_readback_source.h"
 
 #include "base/check.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkSurface.h"
 
 namespace gpu {
 

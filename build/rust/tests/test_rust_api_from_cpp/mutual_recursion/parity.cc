@@ -4,6 +4,7 @@
 
 #include "build/rust/tests/test_rust_api_from_cpp/mutual_recursion/parity.h"
 
+#include "build/rust/tests/test_rust_api_from_cpp/mutual_recursion/is_odd.h"
 
 namespace parity {
 

@@ -17,6 +17,7 @@
 #include "remoting/protocol/input_filter.h"
 #include "remoting/protocol/session.h"
 #include "remoting/protocol/webrtc_transport.h"
+#include "third_party/webrtc/api/video_codecs/video_decoder_factory.h"
 
 namespace remoting::protocol {
 

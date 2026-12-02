@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/sequence_checker.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting {
 

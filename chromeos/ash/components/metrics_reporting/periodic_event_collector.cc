@@ -14,6 +14,7 @@
 #include "chromeos/ash/components/metrics_reporting/metric_event_observer.h"
 #include "chromeos/ash/components/metrics_reporting/metric_rate_controller.h"
 #include "chromeos/ash/components/metrics_reporting/sampler.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting {
 

@@ -11,6 +11,7 @@
 #include "ash/ash_export.h"
 #include "ash/public/cpp/resize_shadow_type.h"
 #include "base/export_template.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/hit_test.h"
 #include "ui/decoration/decoration_details.h"
 #include "ui/decoration/decoration_source.h"

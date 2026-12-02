@@ -26,6 +26,7 @@
 #include "third_party/blink/public/platform/platform.h"
 #include "third_party/blink/renderer/platform/image-decoders/image_decoder_test_helpers.h"
 #include "third_party/blink/renderer/platform/wtf/shared_buffer.h"
+#include "third_party/skia/include/effects/SkColorMatrix.h"
 #include "ui/gfx/color_space.h"
 
 #define FIXME_SUPPORT_ICC_PROFILE_NO_TRANSFORM 0

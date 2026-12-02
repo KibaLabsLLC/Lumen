@@ -11,6 +11,7 @@
 #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
 #include "gpu/command_buffer/service/shared_image/shared_memory_image_backing.h"
 #include "gpu/command_buffer/service/shared_memory_region_wrapper.h"
+#include "third_party/skia/include/core/SkColorType.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 
 namespace gpu {

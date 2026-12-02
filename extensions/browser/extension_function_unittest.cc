@@ -16,6 +16,7 @@
 #include "base/values.h"
 #include "content/public/test/browser_task_environment.h"
 #include "extensions/common/extension_features.h"
+#include "extensions/common/mojom/response_wrapper.mojom.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

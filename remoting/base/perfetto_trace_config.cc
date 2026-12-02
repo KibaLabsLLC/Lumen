@@ -8,6 +8,8 @@
 #include <string_view>
 
 #include "base/strings/string_util.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/data_source_config.h"
+#include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"
 
 namespace remoting {
 

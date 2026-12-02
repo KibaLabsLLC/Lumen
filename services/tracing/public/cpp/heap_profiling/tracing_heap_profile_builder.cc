@@ -16,6 +16,7 @@
 #include "base/threading/platform_thread.h"
 #include "services/tracing/public/cpp/heap_profiling/heap_profiling_data_source.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
+#include "third_party/perfetto/include/perfetto/protozero/proto_utils.h"
 #include "third_party/perfetto/include/perfetto/tracing/platform.h"
 #include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "third_party/perfetto/protos/perfetto/trace/profiling/profile_common.pbzero.h"

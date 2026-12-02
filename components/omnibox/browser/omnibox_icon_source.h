@@ -9,6 +9,8 @@
 
 #include "base/auto_reset.h"
 #include "base/observer_list_types.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace omnibox {
 

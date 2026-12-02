@@ -13,6 +13,7 @@
 #include "components/omnibox/common/omnibox_features.h"
 #include "components/search_engines/search_engines_switches.h"
 #include "components/search_engines/template_url.h"
+#include "third_party/search_engines_data/resources/definitions/prepopulated_engines.h"
 
 namespace internal {
 

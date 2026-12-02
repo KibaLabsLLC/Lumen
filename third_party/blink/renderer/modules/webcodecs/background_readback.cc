@@ -34,6 +34,7 @@
 #include "third_party/blink/renderer/platform/wtf/thread_safe_ref_counted.h"
 #include "third_party/libyuv/include/libyuv/planar_functions.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 
 namespace {
 bool PrefersExternalSampler(const media::VideoFrame& frame) {

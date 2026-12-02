@@ -7,6 +7,7 @@
 
 #include "base/values.h"
 #include "pdf/pdf_ink_text.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect_f.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");

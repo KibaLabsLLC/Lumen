@@ -37,6 +37,7 @@
 #include "base/timer/timer.h"
 #include "base/types/optional_util.h"
 #include "build/build_config.h"
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
 #include "components/enterprise/connectors/core/reporting_event_mappings.h"
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
 #include "components/policy/policy_constants_mutable.h"

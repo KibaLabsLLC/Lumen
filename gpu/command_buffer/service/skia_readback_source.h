@@ -9,6 +9,7 @@
 
 #include "base/memory/stack_allocated.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
 
 class SkImage;
 class SkSurface;

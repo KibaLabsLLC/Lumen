@@ -11,6 +11,7 @@
 #include "components/prefs/testing_pref_service.h"
 #include "gpu/config/gpu_info.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 namespace {

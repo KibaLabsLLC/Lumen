@@ -11,6 +11,8 @@
 #include "base/check_op.h"
 #include "base/export_template.h"
 #include "cc/paint/paint_flags.h"
+#include "third_party/skia/include/core/SkClipOp.h"
+#include "third_party/skia/include/core/SkRRect.h"
 #include "ui/decoration/decoration_util.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"

@@ -820,6 +820,35 @@ Everything else about the pass is unchanged:
 `--apply --common-only` restores 1,370 includes in 597 files, and a re-run
 plans zero.
 
+### A copy's silence is not a veto when the body names the header
+
+Requiring every copy to list the line turned an older copy's silence into a
+veto, and the next build showed what that costs:
+
+```
+../../skia/ext/rgba_to_yuva.h:40:1: error: unknown type name 'SK_API'
+```
+
+`skia/ext/rgba_to_yuva.h` declares `ConvertYUVAToRGBA(const SkYUVAPixmaps&,
+...)` here, and so does main; era 159 spells the same declaration with the
+older `const SkYUVAInfo&, ..., const std::vector<SkPixmap>&` parameters and
+never had `SkYUVAPixmaps.h` to list. Two eras that describe different code
+cannot corroborate each other's include list, and the line main has is the
+one the file's own text needs.
+
+So a line is also restored when the file's non-include text names the
+header's basename: `SkYUVAPixmaps` is written in the declarations the import
+did not touch, which is evidence no oracle has to supply. Only names shaped
+like a type or a function count, so a header called `types.h` is not "named"
+by an English sentence that spells the word, and a name under four characters
+is ignored.
+
+That pass restores 275 includes in 194 files. Of the 2,293 the survey above
+found, 104 are lines whose other copy exists and lacks them and 85 are in
+files only one copy describes; the rest are lines two fitting copies disagree
+about where this checkout's text names the header. Each one is an include the
+file cannot say the name without.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way

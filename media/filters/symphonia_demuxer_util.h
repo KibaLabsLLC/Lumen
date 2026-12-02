@@ -13,6 +13,7 @@
 #include "media/base/container_names.h"
 #include "media/base/media_export.h"
 #include "media/base/sample_format.h"
+#include "media/filters/symphonia_demuxer_bridge.rs.h"
 
 // Maps values reported by the `symphonia_demuxer_bridge` CXX bridge to their
 // Chromium media equivalents.

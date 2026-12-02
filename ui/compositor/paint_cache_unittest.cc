@@ -7,6 +7,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "cc/paint/display_item_list.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/canvas_painter.h"
 #include "ui/compositor/paint_context.h"
 #include "ui/compositor/paint_recorder.h"

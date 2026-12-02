@@ -25,6 +25,7 @@
 #include "third_party/blink/public/web/web_console_message.h"
 #include "third_party/blink/public/web/web_frame_widget.h"
 #include "third_party/blink/public/web/web_local_frame.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace extensions {
 

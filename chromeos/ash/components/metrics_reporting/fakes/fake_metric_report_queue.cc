@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/metrics_reporting/reporting_settings.h"
 #include "components/reporting/client/report_queue.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting::test {
 

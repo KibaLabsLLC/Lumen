@@ -10,6 +10,7 @@
 #include "base/run_loop.h"
 #include "base/task/sequenced_task_runner.h"
 #include "chromeos/ash/components/metrics_reporting/metric_event_observer.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace reporting::test {

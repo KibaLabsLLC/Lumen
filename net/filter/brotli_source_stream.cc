@@ -21,6 +21,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "net/base/features.h"
 #include "net/base/io_buffer.h"
+#include "net/filter/rust_brotli_decoder.h"
 #include "net/filter/source_stream_type.h"
 #include "third_party/brotli/src/c/include/brotli/decode.h"
 #include "third_party/brotli/src/c/include/brotli/shared_dictionary.h"

@@ -5,6 +5,7 @@
 #include "components/metrics/cached_metrics_provider.h"
 
 #include "components/metrics/early_metrics_guard.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 
