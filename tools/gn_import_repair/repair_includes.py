@@ -158,6 +158,33 @@ CRATE_ROOT_RE = re.compile(r'crate_root\s*=\s*"([^"]+)"')
 CRATE_NAME_RE = re.compile(r'crate_name\s*=\s*"([^"]+)"')
 CPP_API_RE = re.compile(r'cpp_api_from_rust\s*=\s*\{([^}]*)\}')
 H_OUT_RE = re.compile(r'h_out\s*=\s*"([^"]+)"')
+# `generate_jni("target") { sources = [ ".../Foo.java" ] }`: the java sources a
+# directory's jni target turns into `<dir>/<target>/Foo_jni.h`.
+GENERATE_JNI_RE = re.compile(r'generate_jni\(\s*"([^"]+)"\s*\)\s*\{([^}]*)\}',
+                             re.MULTILINE)
+
+
+def _collect_jni_headers(tree, rel_dir, text):
+  """Index the `_jni.h` headers one directory's `generate_jni` targets make.
+
+  The jni generator writes one header per `sources` entry, under
+  `<dir>/<target>/<Java class>_jni.h`.  An include of a header whose class is
+  not in that list names something this tree never generates; see
+  `Tree.jni_header_generated`.
+  """
+  for match in GENERATE_JNI_RE.finditer(text):
+    sources = re.search(r'sources\s*\+?=\s*\[([^\]]*)\]', match.group(2))
+    if not sources:
+      continue
+    names = re.findall(r'"([^"]+)"', sources.group(1))
+    # A source outside this directory (`//chrome/browser/ui/android/...`) is
+    # a class this checkout does not carry, so the target cannot be judged
+    # from the files here: `OmniboxActionFactory_jni.h` is real upstream and
+    # comes from `//chrome`, which this fork stubs out.
+    external = any(name.startswith('//') for name in names)
+    stems = {os.path.basename(name)[:-len('.java')]
+             for name in names if name.endswith('.java')}
+    tree.jni_sources[(rel_dir, match.group(1))] = None if external else stems
 
 
 def _collect_rust_bindings(tree, rel_dir, text):
@@ -258,6 +285,9 @@ class Tree:
     # header is generated for a listed binding and for nothing else.
     self.cxx_bindings = {}
     self.crubit_headers = set()
+    # Java classes per `generate_jni` target, keyed by (directory, target):
+    # the jni generator writes `<dir>/<target>/<class>_jni.h` for those.
+    self.jni_sources = {}
     for dirpath, dirnames, filenames in os.walk(ROOT):
       dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
       rel_dir = os.path.relpath(dirpath, ROOT)
@@ -290,6 +320,7 @@ class Tree:
               if suffix)
           if name == 'BUILD.gn':
             _collect_rust_bindings(self, rel_dir, text)
+            _collect_jni_headers(self, rel_dir, text)
         elif name.endswith(('.json5', '.pidl', '.in', '.tpl', '.tmpl')):
           # `text` still names the previous GN file here if this is not read
           # again, which picks up another directory's `include_dirs`.
@@ -344,6 +375,10 @@ class Tree:
       return False
     if include in self.crubit_headers:
       return True
+    if include.endswith('_jni.h'):
+      jni = self.jni_header_generated(include)
+      if jni is not None:
+        return jni
     if any(p.search(include) for p in GENERATED_PATTERNS):
       return True
     if self.covered_by_deps(include):
@@ -421,6 +456,34 @@ class Tree:
         # custom templates outside this tool's view, so assume it builds.
         return True
       directory = os.path.dirname(directory)
+
+  def jni_header_generated(self, include):
+    """Whether a `generate_jni` target in this tree writes `include`.
+
+    The jni generator writes one header per java class it is handed, so a
+    class with no java source in this checkout has no header either.  `None`
+    when the target is not declared here (a DEPS tree, or `//chrome`, which
+    is not here) **and** the class is unknown too: the caller then keeps its
+    default answer rather than refusing something it cannot judge.
+    """
+    parts = include.split('/')
+    if len(parts) < 3:
+      return None
+    name = parts[-1]
+    for suffix in ('_shared_jni.h', '_jni.h'):
+      if name.endswith(suffix):
+        name = name[:-len(suffix)]
+        break
+    # A header for an inner class is written for its outer class.
+    class_name = name.split('$', 1)[0]
+    # Kotlin sources are handed to the same generator.
+    if (class_name + '.java' in self.by_basename or
+        class_name + '.kt' in self.by_basename):
+      return True
+    stems = self.jni_sources.get(('/'.join(parts[:-2]), parts[-2]))
+    if stems is None:
+      return None
+    return class_name in stems
 
 
 def candidates(all_files):
@@ -624,19 +687,20 @@ def report_oracle_coverage(oracle_root):
             f'archive looks truncated - fetch it again', flush=True)
 
 
-def verify_rust_includes():
-  """Report `.rs.h` includes this tree's build rules cannot generate.
+def verify_generated_includes():
+  """Report generated includes this tree's build rules cannot write.
 
   Every such include is a `fatal error: ... file not found` waiting for the
   build to reach that file, and a tree-wide run of the tool never sees one
   that is already in place: it only plans lines that are missing.  This pass
-  reads the includes that are there.
+  reads the includes that are there and asks the build files: `cxx_bindings`
+  for `.rs.h`, `generate_jni` sources for `_jni.h`.
   """
   tree = Tree()
   print(f'Crubit headers this tree generates: {len(tree.crubit_headers)}')
   for include in sorted(tree.crubit_headers):
     print(f'  {include}')
-  checked = 0
+  rust_checked = jni_checked = 0
   bad = []
   for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
@@ -653,14 +717,21 @@ def verify_rust_includes():
         continue
       for line in text.split('\n'):
         match = INCLUDE_RE.match(line)
-        if not match or not match.group(1).endswith('.rs.h'):
+        if not match:
           continue
-        checked += 1
-        if not tree.cxx_header_generated(match.group(1)):
-          bad.append((rel, match.group(1)))
-  print(f'.rs.h includes: {checked}  not generated here: {len(bad)}')
-  for rel, include in bad:
-    print(f'  {rel}: {include}')
+        include = match.group(1)
+        if include.endswith('.rs.h'):
+          rust_checked += 1
+          if not tree.cxx_header_generated(include):
+            bad.append((rel, include, 'no cxx_bindings entry'))
+        elif include.endswith('_jni.h'):
+          jni_checked += 1
+          if tree.jni_header_generated(include) is False:
+            bad.append((rel, include, 'no java source'))
+  print(f'generated includes checked: {rust_checked} .rs.h, {jni_checked} '
+        f'_jni.h; not generated here: {len(bad)}')
+  for rel, include, why in bad:
+    print(f'  {rel}: {include}  ({why})')
   return 1 if bad else 0
 
 
@@ -673,6 +744,11 @@ def report_divergence(files, oracle_sources):
   `rust_logger/lib.rs.h` while main - whose `rust_logger/BUILD.gn` this
   checkout has byte for byte - includes `rust_logger/rust_logger.h`, and the
   restored line failed the build.
+
+  Both directions matter: an include only the newer oracle has is one the
+  import stripped and no restore could see, and an include only the older
+  oracle has *and the checkout already carries* is a restore that picked the
+  wrong era.  Each line is therefore marked `absent` or `present` here.
   """
   if len(oracle_sources) < 2:
     print('divergence: needs two --oracle-tree values')
@@ -705,23 +781,22 @@ def report_divergence(files, oracle_sources):
     labels = list(include_sets)
     for index, first in enumerate(labels):
       for second in labels[index + 1:]:
-        # Only what this checkout is actually missing: an include it already
-        # has is not a difference worth reporting.
-        only_first = (include_sets[first] - include_sets[second]
-                      - local_includes)
-        only_second = (include_sets[second] - include_sets[first]
-                       - local_includes)
+        only_first = include_sets[first] - include_sets[second]
+        only_second = include_sets[second] - include_sets[first]
         for side, only in ((first, only_first), (second, only_second)):
           for include in sorted(only):
             generated = any(p.search(include) for p in GENERATED_PATTERNS)
-            differing.append((rel, side, include, generated))
-  generated_count = sum(1 for _, _, _, generated in differing if generated)
-  print(f'divergent includes the checkout lacks: {len(differing)} in '
-        f'{len({rel for rel, _, _, _ in differing})} files '
-        f'({generated_count} of them generated headers)')
-  for rel, side, include, generated in differing:
+            here = 'present' if include in local_includes else 'absent'
+            differing.append((rel, side, include, generated, here))
+  generated_count = sum(1 for row in differing if row[3])
+  present = sum(1 for row in differing if row[4] == 'present')
+  print(f'divergent includes: {len(differing)} in '
+        f'{len({row[0] for row in differing})} files '
+        f'({generated_count} generated headers; {present} already in the '
+        f'checkout, i.e. a restore that picked one era)')
+  for rel, side, include, generated, here in differing:
     note = '  (generated header)' if generated else ''
-    print(f'  {rel}: only {side} has {include}{note}')
+    print(f'  {rel}: only {side} has {include}  ({here}){note}')
   return 0
 
 
@@ -757,16 +832,16 @@ def main():
   parser.add_argument('--report-missing-oracle', type=int, default=5,
                       help='how many files with no oracle copy to name per run')
   parser.add_argument('--verify-generated', action='store_true',
-                      help='check every `.rs.h` include against the '
-                           '`cxx_bindings` its directory lists (no oracle '
-                           'needed)')
+                      help='check every generated include (`.rs.h`, '
+                           '`_jni.h`) against the build files that write '
+                           'it (no oracle needed)')
   parser.add_argument('--report-divergent', action='store_true',
                       help='name includes two oracles that both fit a file '
                            'disagree about; needs two --oracle-tree values')
   args = parser.parse_args()
 
   if args.verify_generated:
-    return verify_rust_includes()
+    return verify_generated_includes()
 
   files = sorted(set(candidates(args.all_files)))
   if args.ext:

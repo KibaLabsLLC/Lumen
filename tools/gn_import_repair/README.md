@@ -390,7 +390,13 @@ never see it again. It now reads the Rust build files:
 - a `<dir>/<target>.h` written by a `cpp_api_from_rust` target resolves, so
   `main`'s correct `#include "base/logging/rust_logger/rust_logger.h"` is still
   restorable (`h_out` defaults to `${target_gen_dir}/${crate_name or
-  target_name}.h`).
+  target_name}.h`), and
+- a `_jni.h` include resolves only when a `generate_jni` target whose
+  directory it sits in lists the Java (or Kotlin) class it names in
+  `sources`, since the generator writes one header per class and nothing
+  else. A target that names a source outside this checkout
+  (`//chrome/browser/ui/android/omnibox/...`) is left undecided: this fork
+  stubs `//chrome` out, so its absence proves nothing.
 
 `--verify-generated` checks the includes that are already in place, which a
 restore run never inspects:
@@ -398,7 +404,8 @@ restore run never inspects:
 ```
 python3 tools/gn_import_repair/repair_includes.py --verify-generated
 Crubit headers this tree generates: 15
-.rs.h includes: 55  not generated here: 0
+generated includes checked: 55 .rs.h, 681 _jni.h; not generated here: 1
+  components/omnibox/browser/actions/omnibox_action_factory_android.cc: components/omnibox/browser/jni_headers/OmniboxActionFactory_jni.h  (no java source)
 ```
 
 `--report-divergent` names includes that two oracles fitting the same file
@@ -420,6 +427,61 @@ the list is ordinary headers from the neighbouring era (`base/bits.h`,
 `base/types/expected_macros.h`, Android-only libunwindstack paths); they are
 redundant where the code still compiles, and a restore must not guess between
 two eras when neither build file can decide.
+
+### Widening the newer oracle
+
+`--report-divergent` compares a file's include set against *every* oracle that
+fits its body, so an include one era has and the other lacks is named even
+though the checkout sits between them. Pointing it at `main` for whole
+directories is what turns the per-file "closest copy wins" choice into a
+check:
+
+```bash
+for d in media components third_party/blink; do
+  curl -fsSL --retry 4 -o /tmp/dl/$d.tar.gz \
+    "https://chromium.googlesource.com/chromium/src/+archive/refs/heads/main/$d.tar.gz" \
+    && gzip -t /tmp/dl/$d.tar.gz \
+    && mkdir -p /tmp/mainoracle/$d \
+    && tar xzf /tmp/dl/$d.tar.gz -C /tmp/mainoracle/$d
+done
+```
+
+`third_party/blink` also carries `web_tests`, which alone does not fit on a
+small disk and which no include is compared against, so extract sources
+only:
+
+```bash
+tar xzf blink.tar.gz -C /tmp/mainoracle/third_party/blink --wildcards \
+    '*.cc' '*.h' '*.c' '*.mm' '*.inc' '*.hh' '*.hxx'
+```
+
+Every line is marked `present` (the checkout has it, so a restore picked one
+of the two eras) or `absent` (the import stripped it and no restore could see
+it), and generated headers are marked because those are the only ones the
+build files can judge:
+
+```
+divergent includes: 1859 in 945 files (34 generated headers; 1413 already in
+the checkout, i.e. a restore that picked one era)
+  .../suggestions/suggestion.cc: only era159 has .../AtMemoryPayload_jni.h  (present)  (generated header)
+```
+
+The three directories give 169 (media), 1859 (blink) and 1721 (components)
+divergent includes, 104 of them generated: 79 `absent` and 25 `present`.
+Twenty-three of the present ones are headers this tree does write; the
+outliers were `AtMemoryPayload_jni.h`, gone from `components/autofill` (its
+`generate_jni` target lists no such class and the file never calls its jni
+symbols), and `OmniboxActionFactory_jni.h`, left alone: it is upstream's line
+in both eras, its java lives in `//chrome/browser/ui/android/omnibox`, and
+this fork stubs `//chrome` out, so that target is short a source rather than
+wrong, and nothing here decides it.
+
+The same widened oracle makes the *missing* half visible to `--check`: those
+three directories go from nothing to restore to 863 files and 1826 includes —
+lines `main` has, the checkout lacks and whose body still matches. They are
+not applied here: a 0.90 body match cannot separate such a line from one
+`main` added together with code this checkout does not have, so they need the
+same evidence as any other restore before they are written.
 
 ### Which files a pass covers
 
