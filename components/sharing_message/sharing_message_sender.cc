@@ -22,6 +22,7 @@
 #include "components/sync_device_info/device_name_util.h"
 #include "components/sync_device_info/local_device_info_provider.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace {
 

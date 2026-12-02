@@ -18,6 +18,7 @@
 #include "components/autofill/core/browser/country_type.h"
 #include "components/autofill/core/browser/geo/autofill_country.h"
 #include "components/autofill/core/browser/geo/country_data.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/address_ui.h"
 #include "ui/base/l10n/l10n_util_collator.h"
 
 namespace autofill {

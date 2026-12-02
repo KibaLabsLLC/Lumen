@@ -27,6 +27,7 @@ static_assert(BUILDFLAG(IS_MAC));
 #include "content/public/browser/screenlock_observer.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
 
 @class PickerObserver;
 #endif  // defined(__OBJC__)

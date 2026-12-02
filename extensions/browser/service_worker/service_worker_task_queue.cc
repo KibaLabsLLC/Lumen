@@ -42,6 +42,7 @@
 #include "extensions/browser/service_worker/service_worker_task_queue_factory.h"
 #include "extensions/browser/service_worker/worker_id.h"
 #include "extensions/common/constants.h"
+#include "extensions/common/extension.h"
 #include "extensions/common/extension_features.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/file_util.h"

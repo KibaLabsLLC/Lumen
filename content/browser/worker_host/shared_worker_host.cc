@@ -70,6 +70,7 @@
 #include "third_party/blink/public/mojom/worker/shared_worker_exception_details.mojom.h"
 #include "third_party/blink/public/mojom/worker/shared_worker_info.mojom.h"
 #include "third_party/blink/public/mojom/worker/worker_content_settings_proxy.mojom.h"
+#include "content/browser/site_instance_impl.h"
 
 namespace {
 

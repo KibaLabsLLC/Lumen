@@ -11,6 +11,7 @@
 #include "content/browser/web_contents/web_contents_impl.h"
 #include "content/browser/webui/web_ui_data_source_impl.h"
 #include "content/common/features.h"
+#include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/webui_config.h"
 #include "content/public/browser/webui_config_map.h"
 #include "content/public/common/content_client.h"

@@ -65,6 +65,8 @@
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 #include "ui/gfx/geometry/size.h"
+#include "v8/include/v8-isolate.h"
+#include "v8/include/v8-promise.h"
 
 using ::testing::_;
 using ::testing::AnyNumber;

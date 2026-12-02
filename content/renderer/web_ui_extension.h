@@ -18,6 +18,7 @@
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "v8/include/v8-forward.h"
 
 namespace gin {
 class Arguments;

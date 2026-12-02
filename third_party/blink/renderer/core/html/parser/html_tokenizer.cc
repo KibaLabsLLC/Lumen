@@ -40,6 +40,7 @@
 #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/text/ascii_ctype.h"
 #include "third_party/blink/renderer/platform/wtf/text/unicode.h"
+#include "third_party/highway/src/hwy/highway.h"
 
 #if defined(BLINK_ENABLE_VECTORIZED_HTML_SCANNING)
 #endif

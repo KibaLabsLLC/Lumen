@@ -124,6 +124,7 @@
 #include "third_party/blink/renderer/core/html/html_menu_item_element_base.h"
 #include "third_party/blink/renderer/core/html/html_menu_item_radio_element.h"
 #include "third_party/blink/renderer/core/html/html_menu_list_element.h"
+#include "third_party/blink/renderer/core/html/html_menu_owner_element.h"
 #include "third_party/blink/renderer/core/html/html_meter_element.h"
 #include "third_party/blink/renderer/core/html/html_olist_element.h"
 #include "third_party/blink/renderer/core/html/html_paragraph_element.h"

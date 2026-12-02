@@ -6,6 +6,7 @@
 #define CHROMEOS_UI_BASE_CHROMEOS_UI_CONSTANTS_H_
 
 #include "base/time/time.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace chromeos {
 

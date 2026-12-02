@@ -7,6 +7,7 @@
 #include "base/test/gtest_util.h"
 #include "crypto/test_support.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/boringssl/src/include/openssl/err.h"
 
 namespace {
 

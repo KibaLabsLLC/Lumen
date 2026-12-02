@@ -116,6 +116,7 @@
 #include "media/base/media.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
 #include "third_party/skia/include/core/SkMallocPixelRef.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/events/types/scroll_input_type.h"

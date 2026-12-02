@@ -9,6 +9,7 @@
 #include "base/apple/scoped_cftyperef.h"
 #include "base/bit_cast.h"
 #include "build/build_config.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 #if BUILDFLAG(IS_MAC)
 #import <AppKit/AppKit.h>

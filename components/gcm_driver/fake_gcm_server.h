@@ -7,6 +7,7 @@
 
 #include <string_view>
 
+#include "base/files/file_path.h"
 #include "base/memory/scoped_refptr.h"
 #include "google_apis/gcm/engine/fake_mcs_server.h"
 #include "url/gurl.h"

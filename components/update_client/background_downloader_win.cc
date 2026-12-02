@@ -37,6 +37,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "base/threading/scoped_thread_priority.h"
+#include "base/time/time.h"
 #include "base/win/com_init_util.h"
 #include "base/win/scoped_co_mem.h"
 #include "components/update_client/task_traits.h"

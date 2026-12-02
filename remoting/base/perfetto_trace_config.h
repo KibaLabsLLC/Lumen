@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/time/time.h"
+#include "third_party/perfetto/include/perfetto/tracing/core/trace_config.h"
 
 namespace remoting {
 

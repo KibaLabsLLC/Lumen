@@ -7,6 +7,7 @@
 #include <cstddef>
 
 #include "base/strings/utf_string_conversions.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/window_tree_host.h"
 #include "ui/base/ime/composition_text.h"
 #include "ui/base/ime/linux/composition_text_util_pango.h"

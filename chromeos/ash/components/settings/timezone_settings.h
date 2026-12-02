@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/observer_list_types.h"
+#include "third_party/icu/source/common/unicode/uversion.h"
 #include "chromeos/ash/components/settings/cros_settings_provider.h"
 #include "third_party/icu/source/i18n/unicode/timezone.h"
 

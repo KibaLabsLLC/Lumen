@@ -27,6 +27,10 @@
 #endif
 
 #if BUILDFLAG(IS_APPLE)
+#include "third_party/dawn/include/dawn/native/DawnNative.h"
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"
+#include "third_party/dawn/include/dawn/wire/WireClient.h"
+#include "third_party/dawn/include/dawn/wire/WireServer.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #endif

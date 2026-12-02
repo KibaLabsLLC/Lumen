@@ -24,6 +24,7 @@
 #include "third_party/perfetto/include/perfetto/tracing/core/data_source_descriptor.h"
 #include "third_party/perfetto/include/perfetto/tracing/internal/tracing_muxer.h"
 #include "third_party/perfetto/include/perfetto/tracing/trace_writer_base.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "third_party/perfetto/protos/perfetto/config/chrome/sampling_heap_profiler.gen.h"
 #include "third_party/perfetto/protos/perfetto/trace/trace_packet.pbzero.h"
 

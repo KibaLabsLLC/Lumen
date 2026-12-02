@@ -12,6 +12,7 @@
 #include "cc/paint/decoded_draw_image.h"
 #include "cc/paint/draw_image.h"
 #include "cc/paint/paint_export.h"
+#include "cc/paint/paint_record.h"
 #include "cc/paint/paint_op_buffer.h"
 
 namespace cc {

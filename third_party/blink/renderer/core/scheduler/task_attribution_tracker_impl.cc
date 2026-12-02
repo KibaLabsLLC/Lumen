@@ -24,6 +24,7 @@
 #include "third_party/blink/renderer/platform/instrumentation/tracing/trace_event.h"
 #include "third_party/blink/renderer/platform/scheduler/public/task_attribution_info.h"
 #include "third_party/blink/renderer/platform/wtf/casting.h"
+#include "v8/include/v8-isolate.h"
 #include "v8/include/v8-promise.h"
 
 namespace blink::scheduler {

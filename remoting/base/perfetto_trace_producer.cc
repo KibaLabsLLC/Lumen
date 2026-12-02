@@ -17,6 +17,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/trace_event/trace_event.h"
 #include "base/tracing/perfetto_platform.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 namespace remoting {
 

@@ -36,6 +36,7 @@
 #include "components/unexportable_keys/unexportable_key_task_manager.h"
 #include "crypto/scoped_fake_unexportable_key_provider.h"
 #include "crypto/sign.h"
+#include "crypto/unexportable_key.h"
 #include "net/base/schemeful_site.h"
 #include "net/device_bound_sessions/cookie_access_check_params.h"
 #include "net/device_bound_sessions/generate_key_param.h"

@@ -13,6 +13,7 @@
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/focus/native_view_focus_manager.h"
 #include "ui/views/test/views_test_base.h"
+#include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 #include "ui/views/widget/widget_delegate.h"
 
