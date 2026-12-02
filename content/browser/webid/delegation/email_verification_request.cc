@@ -34,6 +34,7 @@
 #include "crypto/keypair.h"
 #include "net/http/http_request_headers.h"
 #include "net/http/structured_headers.h"
+#include "third_party/blink/public/mojom/devtools/inspector_issue.mojom.h"
 #include "ui/gfx/image/image.h"
 #include "url/origin.h"
 

@@ -11,6 +11,7 @@
 #include "base/supports_user_data.h"
 #include "build/android_buildflags.h"
 #include "build/build_config.h"
+#include "build/chromeos_buildflags.h"
 #include "extensions/renderer/bindings/api_signature.h"
 #include "extensions/renderer/bindings/get_per_context_data.h"
 #include "extensions/renderer/bindings/js_runner.h"

@@ -55,6 +55,7 @@
 #include "chromeos/dbus/power_manager/idle.pb.h"
 #include "components/prefs/testing_pref_service.h"
 #include "mojo/public/cpp/bindings/receiver.h"
+#include "services/data_decoder/public/mojom/image_decoder.mojom-shared.h"
 #include "services/device/public/cpp/test/test_wake_lock_provider.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/test/test_url_loader_factory.h"

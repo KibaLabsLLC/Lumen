@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "ui/accessibility/ax_constants.mojom.h"
 #include "ui/accessibility/ax_export.h"
 #include "ui/accessibility/ax_node_id_forward.h"
 #include "ui/accessibility/ax_tree_id.h"

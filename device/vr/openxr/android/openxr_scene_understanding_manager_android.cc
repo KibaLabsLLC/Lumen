@@ -17,6 +17,8 @@
 #include "device/vr/openxr/openxr_extension_helper.h"
 #include "device/vr/openxr/openxr_util.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
+#include "device/vr/public/mojom/xr_session.mojom-shared.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

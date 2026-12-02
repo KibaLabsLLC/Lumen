@@ -24,6 +24,8 @@
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/components/mantis/media_app/mantis_untrusted_service_manager.h"
 #include "chromeos/ash/components/specialized_features/feature_access_checker.h"
+#include "chromeos/grit/chromeos_media_app_bundle_resources.h"
+#include "chromeos/grit/chromeos_media_app_bundle_resources_map.h"
 #include "components/variations/service/variations_service.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/web_contents.h"

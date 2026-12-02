@@ -10,6 +10,9 @@
 #include "base/no_destructor.h"
 #include "cc/paint/paint_op_buffer_iterator.h"
 #include "cc/paint/raster_inducing_values.h"
+#include "third_party/skia/include/core/SkMatrix.h"
+#include "third_party/skia/include/core/SkPictureRecorder.h"
+#include "third_party/skia/include/core/SkRect.h"
 
 namespace cc {
 

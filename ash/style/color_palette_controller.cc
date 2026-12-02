@@ -19,6 +19,7 @@
 #include "ash/style/color_util.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/style/mojom/color_scheme.mojom-shared.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "base/barrier_callback.h"
 #include "base/check_is_test.h"

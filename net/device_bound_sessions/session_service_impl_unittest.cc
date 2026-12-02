@@ -67,6 +67,7 @@
 #include "net/device_bound_sessions/dbsc_request.h"
 #include "net/device_bound_sessions/jwk_utils.h"
 #include "net/device_bound_sessions/mock_session_store.h"
+#include "net/device_bound_sessions/proto/storage.pb.h"
 #include "net/device_bound_sessions/refresh_result.h"
 #include "net/device_bound_sessions/registration_fetcher.h"
 #include "net/device_bound_sessions/registration_fetcher_param.h"

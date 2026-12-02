@@ -11,6 +11,7 @@
 #include "device/vr/openxr/openxr_extension_handler_factory.h"
 #include "device/vr/openxr/openxr_scene_understanding_manager.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
+#include "third_party/openxr/src/include/openxr/openxr.h"
 
 namespace device {
 

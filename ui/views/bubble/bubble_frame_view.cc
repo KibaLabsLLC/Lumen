@@ -58,6 +58,7 @@
 #include "ui/views/widget/widget_delegate.h"
 #include "ui/views/window/client_view.h"
 #include "ui/views/window/dialog_delegate.h"
+#include "ui/views/window/vector_icons/vector_icons.h"
 
 #if BUILDFLAG(ENABLE_DESKTOP_AURA)
 #include "ui/aura/window.h"

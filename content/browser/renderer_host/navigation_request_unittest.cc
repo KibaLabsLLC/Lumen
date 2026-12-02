@@ -45,6 +45,7 @@
 #include "net/base/features.h"
 #include "net/base/load_flags.h"
 #include "net/cookies/cookie_util.h"
+#include "net/disk_cache/buildflags.h"
 #include "net/ssl/ssl_connection_status_flags.h"
 #include "services/network/public/cpp/content_security_policy/content_security_policy.h"
 #include "services/network/public/cpp/features.h"

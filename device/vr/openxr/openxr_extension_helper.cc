@@ -17,6 +17,7 @@
 #include "device/vr/openxr/openxr_mesh_manager.h"
 #include "device/vr/openxr/openxr_platform_helper.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 
 namespace device {
 

@@ -9,6 +9,7 @@
 #include "ash/public/cpp/ash_view_ids.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "ash/style/typography.h"
 #include "base/functional/bind.h"
 #include "chromeos/constants/chromeos_features.h"

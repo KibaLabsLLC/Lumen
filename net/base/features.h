@@ -19,6 +19,8 @@
 #include "crypto/crypto_buildflags.h"
 #include "net/base/net_export.h"
 #include "net/base/request_priority.h"
+#include "net/disk_cache/buildflags.h"
+#include "net/net_buildflags.h"
 
 namespace net::features {
 

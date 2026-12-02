@@ -6,6 +6,8 @@
 #define CHROMEOS_ASH_COMPONENTS_BOCA_BOCA_APP_CLIENT_H_
 
 #include "chromeos/ash/components/boca/boca_session_manager.h"
+#include "chromeos/ash/components/boca/proto/bundle.pb.h"
+#include "chromeos/ash/components/boca/proto/session.pb.h"
 
 namespace aura {
 class Window;

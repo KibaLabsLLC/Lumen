@@ -12,6 +12,7 @@
 #include "base/component_export.h"
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_environment_variable_override.h"
+#include "printing/buildflags/buildflags.h"
 #include "ui/color/color_provider.h"
 #include "ui/color/color_provider_key.h"
 #include "ui/gfx/font_render_params.h"

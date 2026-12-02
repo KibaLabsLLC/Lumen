@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/aura_export.h"
 #include "ui/base/cursor/cursor.h"
 #include "ui/gfx/native_ui_types.h"

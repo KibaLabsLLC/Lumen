@@ -36,6 +36,8 @@
 #include "remoting/base/constants.h"
 #include "remoting/codec/encoder_bitrate_filter.h"
 #include "remoting/codec/utils.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/scoped_com_initializer.h"

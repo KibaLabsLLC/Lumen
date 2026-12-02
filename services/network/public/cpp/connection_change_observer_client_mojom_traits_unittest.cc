@@ -12,6 +12,7 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "net/base/reconnect_notifier.h"
 #include "net/base/request_priority.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {

@@ -17,6 +17,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/isolation_info.h"
+#include "services/network/public/mojom/websocket.mojom.h"
 
 namespace device {
 namespace cablev2 {

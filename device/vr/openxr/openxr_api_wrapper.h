@@ -28,6 +28,8 @@
 #include "device/vr/openxr/openxr_view_configuration.h"
 #include "device/vr/openxr/openxr_visibility_mask_handler.h"
 #include "device/vr/public/cpp/xr_session_feature_set.h"
+#include "device/vr/public/mojom/vr_service.mojom.h"
+#include "device/vr/public/mojom/xr_session.mojom.h"
 #include "device/vr/vr_export.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/openxr/src/include/openxr/openxr.h"

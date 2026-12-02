@@ -15,6 +15,7 @@
 #include "gpu/config/gpu_util.h"
 #include "gpu/config/webgpu_blocklist_impl.h"
 #include "services/on_device_model/public/cpp/features.h"
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"
 
 namespace ml {
 

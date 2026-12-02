@@ -18,6 +18,7 @@
 #include "content/public/test/test_renderer_host.h"
 #include "device/fido/public/fido_transport_protocol.h"
 #include "mojo/public/cpp/system/functions.h"
+#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 #include "url/origin.h"
 
 #if BUILDFLAG(IS_WIN)

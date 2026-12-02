@@ -22,6 +22,7 @@
 #include "extensions/renderer/bindings/interaction_provider.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "v8/include/v8.h"
 
 namespace extensions {
 class APIResponseValidator;

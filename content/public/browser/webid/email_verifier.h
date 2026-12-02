@@ -9,6 +9,7 @@
 #include "base/supports_user_data.h"
 #include "base/time/time.h"
 #include "content/public/browser/render_frame_host.h"
+#include "third_party/blink/public/mojom/webid/email_verification_request.mojom-shared.h"
 #include "ui/gfx/image/image.h"
 #include "url/origin.h"
 

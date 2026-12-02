@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/check.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_WIN)

@@ -20,6 +20,7 @@
 #include "remoting/protocol/errors.h"
 
 #if BUILDFLAG(REMOTING_MULTI_PROCESS)
+#include "remoting/host/mojom/peer_session.mojom.h"
 #endif
 
 namespace remoting {

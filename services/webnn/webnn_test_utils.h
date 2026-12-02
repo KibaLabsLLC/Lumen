@@ -14,6 +14,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/webnn/public/cpp/operand_descriptor.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph_builder.mojom.h"
 #include "services/webnn/webnn_graph_builder_impl.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 

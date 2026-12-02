@@ -25,6 +25,8 @@
 #include "base/containers/flat_map.h"
 #include "base/containers/queue.h"
 #include "base/files/scoped_file.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkSurface.h"
 #include "ui/ozone/platform/drm/gpu/drm_device.h"
 #include "ui/ozone/platform/drm/gpu/page_flip_request.h"
 

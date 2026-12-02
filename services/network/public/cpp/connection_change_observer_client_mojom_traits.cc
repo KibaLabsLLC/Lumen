@@ -12,6 +12,7 @@
 #include "net/base/reconnect_notifier.h"
 #include "services/network/public/cpp/network_ipc_param_traits.h"
 #include "services/network/public/cpp/url_request_param_mojom_traits.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom-shared.h"
 
 namespace mojo {
 

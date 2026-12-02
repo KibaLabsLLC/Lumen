@@ -10,6 +10,7 @@
 
 #include "base/component_export.h"
 #include "base/containers/enum_set.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 
 namespace network {
 

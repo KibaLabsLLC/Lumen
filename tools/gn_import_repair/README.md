@@ -516,6 +516,16 @@ everything else the two eras disagree about stays put, including all 863
 `third_party/blink` restores 286 includes in 160 files, every one of them a
 line both eras list.
 
+Carrying the newer oracle to the rest of the tree is what rules the replaced-
+block blindness out everywhere: `services`, `content`, `ui`, `ash`,
+`chromeos`, `net`, `cc`, `gpu`, `mojo`, `sandbox`, `device`, `storage`,
+`crypto`, `dbus`, `gin`, `ipc`, `sql`, `printing`, `build`, `buildtools`,
+`tools`, `pdf`, `google_apis`, `extensions`, `remoting` and `third_party`
+(`blink`, `grpc`, `mediapipe`, `protobuf`, `crashpad`, `abseil-cpp`, `rust`,
+`tflite_support`) take 213 more includes in 113 files, none of them in
+`third_party`. Every one landed inside an include block, and each affected
+directory now plans zero.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way
