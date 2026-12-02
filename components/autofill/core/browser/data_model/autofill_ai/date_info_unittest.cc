@@ -103,6 +103,7 @@ TEST(DateInfo, GetDateProto) {
 TEST(DateInfo, GetIcuDate_LocalizedPattern_AllPlatformLocales) {
   constexpr auto kPlatformLocales = std::to_array<base::i18n::LanguageTag>({
 #define PLATFORM_LOCALE(locale) base::i18n::GetKnownLanguageTag(#locale),
+#include "ui/base/l10n/l10n_util_locales_list.inc"
 #undef PLATFORM_LOCALE
   });
 

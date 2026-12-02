@@ -9,6 +9,7 @@
 #include "base/functional/bind.h"
 #include "base/memory_coordinator/memory_pressure_source.h"
 #include "base/strings/stringprintf.h"
+#include "components/breadcrumbs/core/application_breadcrumbs_not_user_action.inc"
 #include "components/breadcrumbs/core/breadcrumb_manager.h"
 #include "components/breadcrumbs/core/breadcrumb_persistent_storage_manager.h"
 

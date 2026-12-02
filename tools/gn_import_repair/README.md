@@ -428,6 +428,34 @@ the list is ordinary headers from the neighbouring era (`base/bits.h`,
 redundant where the code still compiles, and a restore must not guess between
 two eras when neither build file can decide.
 
+### Files an action writes, whatever the extension
+
+A generated include is not always a header. `base/i18n/internal/` writes the
+subtag tables into `bcp47_languages.inc`, `bcp47_scripts.inc`,
+`bcp47_regions.inc` and `bcp47_variants.inc` under `gen/`, and
+`bcp47_known_subtags.h` includes them between a `#define` and its `#undef`. The
+resolver only knew generated *headers* (`.h` named in a BUILD.gn), so an
+`#include ".../bcp47_languages.inc"` fell through to "this tree owns that
+directory and has no such file", which is the rule for a header the fork
+removed. The four lines stayed deleted and every file that reached the header
+failed on something else entirely:
+
+```
+../../base/i18n/internal/bcp47_known_subtags.h:20:7: error: no matching
+function for call to 'MakeFixedFlatSet'
+   20 |       base::MakeFixedFlatSet<std::string_view>(base::sorted_unique, {
+```
+
+An empty list gives `MakeFixedFlatSet` no `N` to deduce, so the error names a
+`base/containers/fixed_flat_set.h` overload that is in fact present and correct.
+The resolver now reads every GN `outputs` list, whatever the extension, and
+treats an include of one of those files as generated. That pass restored 18
+lines in 13 files: the four subtag tables, `canonical_language_tags.inc` in the
+i18n converters and tests, `l10n_util_locales_list.inc`,
+`application_breadcrumbs_not_user_action.inc` with its test counterpart, and the
+five `chrome_root_store` `-inc.cc` files under `net/data/ssl`. Re-running the
+pass over `base`, `net`, `components` and `ui` plans zero.
+
 ### Widening the newer oracle
 
 `--report-divergent` compares a file's include set against *every* oracle that

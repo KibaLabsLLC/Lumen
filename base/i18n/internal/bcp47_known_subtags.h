@@ -19,6 +19,7 @@ constexpr bool IsKnownLanguageSubtag(std::string_view subtag) {
   static constexpr auto kKnownLanguages =
       base::MakeFixedFlatSet<std::string_view>(base::sorted_unique, {
 #define IMPL_BCP47_LANGUAGE(tag) tag,
+#include "base/i18n/internal/bcp47_languages.inc"
 #undef IMPL_BCP47_LANGUAGE
                                                                     });
   return kKnownLanguages.contains(subtag);
@@ -32,6 +33,7 @@ constexpr bool IsKnownScriptSubtag(std::string_view subtag) {
   static constexpr auto kKnownScripts =
       base::MakeFixedFlatSet<std::string_view>(base::sorted_unique, {
 #define IMPL_BCP47_SCRIPT(tag) tag,
+#include "base/i18n/internal/bcp47_scripts.inc"
 #undef IMPL_BCP47_SCRIPT
                                                                     });
   return kKnownScripts.contains(subtag);
@@ -45,6 +47,7 @@ constexpr bool IsKnownRegionSubtag(std::string_view subtag) {
   static constexpr auto kKnownRegions =
       base::MakeFixedFlatSet<std::string_view>(base::sorted_unique, {
 #define IMPL_BCP47_REGION(tag) tag,
+#include "base/i18n/internal/bcp47_regions.inc"
 #undef IMPL_BCP47_REGION
                                                                     });
   return kKnownRegions.contains(subtag);
@@ -58,6 +61,7 @@ constexpr bool IsKnownVariantSubtag(std::string_view subtag) {
   static constexpr auto kKnownVariants =
       base::MakeFixedFlatSet<std::string_view>(base::sorted_unique, {
 #define IMPL_BCP47_VARIANT(tag) tag,
+#include "base/i18n/internal/bcp47_variants.inc"
 #undef IMPL_BCP47_VARIANT
                                                                     });
   return kKnownVariants.contains(subtag);

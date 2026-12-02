@@ -18,6 +18,7 @@ namespace base::i18n {
 IcuLocaleConverter::IcuLocaleConverter() {
   static constexpr const char* kCanonicalLanguageTags[] = {
 #define IMPL_LANGUAGECODE_TAG_NAME(tag, name) tag,
+#include "base/i18n/internal/canonical_language_tags.inc"
 #undef IMPL_LANGUAGECODE_TAG_NAME
   };
 

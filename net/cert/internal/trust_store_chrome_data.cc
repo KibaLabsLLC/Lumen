@@ -9,6 +9,8 @@ namespace net {
 
 namespace {
 
+#include "net/data/ssl/chrome_root_store/chrome-root-store-inc.cc"
+#include "net/data/ssl/chrome_root_store/signer-set-inc.cc"
 
 }  // namespace
 

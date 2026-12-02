@@ -15,6 +15,7 @@ namespace net {
 namespace {
 
 #if defined(PLATFORM_USES_CHROMIUM_EV_METADATA)
+#include "net/data/ssl/chrome_root_store/chrome-ev-roots-test-data-inc.cc"
 
 const char kFakePolicyStr[] = "2.16.840.1.42";
 

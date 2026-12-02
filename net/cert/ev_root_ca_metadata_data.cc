@@ -8,6 +8,7 @@ namespace net {
 
 namespace {
 
+#include "net/data/ssl/chrome_root_store/chrome-ev-roots-inc.cc"
 
 }  // namespace
 

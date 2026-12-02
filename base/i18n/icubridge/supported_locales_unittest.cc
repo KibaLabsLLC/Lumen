@@ -26,6 +26,7 @@ using ::testing::Not;
 
 constexpr auto kCanonicalTags = std::to_array<LanguageTag>({
 #define IMPL_LANGUAGECODE_TAG_NAME(tag, name) GetKnownLanguageTag(tag),
+#include "base/i18n/internal/canonical_language_tags.inc"
 #undef IMPL_LANGUAGECODE_TAG_NAME
 });
 
