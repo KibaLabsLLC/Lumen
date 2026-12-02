@@ -18,6 +18,7 @@
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/time.h"
 #include "components/sync/base/unique_position.h"
+#include "components/sync/protocol/attachment.pb.h"
 #include "components/sync/protocol/attachment_metadata.h"
 #include "components/sync/protocol/collaboration_metadata.h"
 #include "components/sync/protocol/entity_data.h"

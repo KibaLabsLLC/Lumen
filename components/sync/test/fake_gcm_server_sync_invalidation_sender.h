@@ -9,6 +9,7 @@
 
 #include "base/containers/flat_map.h"
 #include "components/gcm_driver/fake_gcm_server.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
 #include "components/sync/test/fake_sync_invalidation_sender.h"
 
 namespace base {

@@ -9,6 +9,7 @@
 #include "base/test/protobuf_matchers.h"
 #include "base/time/time.h"
 #include "components/sync/base/time.h"
+#include "components/sync/protocol/attachment.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

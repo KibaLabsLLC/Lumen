@@ -22,6 +22,7 @@
 #include "components/autofill/core/browser/webdata/personal_context/personal_context_entity_metadata_sync_util.h"
 #include "components/sync/model/data_type_store.h"
 #include "components/sync/model/data_type_sync_bridge.h"
+#include "components/sync/protocol/autofill_entity_suppression_specifics.pb.h"
 
 namespace os_crypt_async {
 class Encryptor;

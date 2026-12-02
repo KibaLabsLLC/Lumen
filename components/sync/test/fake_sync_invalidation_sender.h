@@ -11,6 +11,7 @@
 #include "base/containers/flat_map.h"
 #include "base/scoped_observation.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
 #include "components/sync/test/fake_server.h"
 
 namespace base {

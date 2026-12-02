@@ -13,6 +13,7 @@
 #include "base/files/file_path.h"
 #include "base/time/time.h"
 #include "components/sync/base/time.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
 
 namespace fake_server {
 
