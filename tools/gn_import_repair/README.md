@@ -386,7 +386,13 @@ never see it again. It now reads the Rust build files:
 
 - a `.rs.h` include resolves only if the `.rs` file it names is listed in the
   `cxx_bindings` of the closest BUILD.gn above it, literally or as that
-  target's own `crate_root`, and
+  target's own `crate_root`. The list may also be named by an identifier
+  (`cxx_bindings = skia_rust_common_ffi_cxx_bridge_srcs`, defined in the same
+  file or in an imported `.gni`) or written as
+  `rebase_path(<name>, ".", "src")`, which is how `//third_party/openh264rs`
+  names its bridge; all three spellings are read, and an expression that
+  cannot be resolved here (a list a missing tree defines) leaves the include
+  undecided rather than refused, and
 - a `<dir>/<target>.h` written by a `cpp_api_from_rust` target resolves, so
   `main`'s correct `#include "base/logging/rust_logger/rust_logger.h"` is still
   restorable (`h_out` defaults to `${target_gen_dir}/${crate_name or

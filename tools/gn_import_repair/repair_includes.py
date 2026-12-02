@@ -184,7 +184,24 @@ OUTPUTS_RE = re.compile(r'outputs\s*\+?=\s*\[([^\]]*)\]')
 # The Rust files a BUILD.gn hands to the cxx bridge, the crate root a
 # `cxx_bindings` list may name as `crate_root`, and the Crubit attributes that
 # make a C++ header from a crate.
-CXX_BINDINGS_RE = re.compile(r'cxx_bindings\s*\+?=\s*\[([^\]]*)\]')
+# The value side of a `cxx_bindings` assignment is a list in most targets,
+# but the tree also writes it as a name standing for a list
+# (`skia_rust_common_ffi_cxx_bridge_srcs`) or as `rebase_path(<name>, ".",
+# "src")`, which is how `//third_party/openh264rs` names its bindings.  A
+# future import that strips `<binding>.rs.h` must still be restorable for all
+# three spellings, so the whole expression is read, not just a literal list.
+CXX_BINDINGS_RE = re.compile(
+    r'cxx_bindings\s*\+?=\s*(\[[^\]]*\]|rebase_path\s*\([^)]*\)'
+    r'|[A-Za-z_]\w*)')
+# `rebase_path(paths, new_base, old_base)`: the build reads `paths` under
+# `old_base` and writes them relative to `new_base`.
+REBASE_PATH_RE = re.compile(
+    r'rebase_path\s*\(\s*(.+?)\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)',
+    re.S)
+# `name = <expression>` at the top level of a GN file: where the list a
+# `cxx_bindings` line names by identifier is defined.
+GN_ASSIGN_RE = re.compile(r'^[ \t]*([A-Za-z_]\w*)\s*=\s*(\S.*?)\s*$',
+                          re.MULTILINE)
 CRATE_ROOT_RE = re.compile(r'crate_root\s*=\s*"([^"]+)"')
 CRATE_NAME_RE = re.compile(r'crate_name\s*=\s*"([^"]+)"')
 CPP_API_RE = re.compile(r'cpp_api_from_rust\s*=\s*\{([^}]*)\}')
@@ -218,6 +235,75 @@ def _collect_jni_headers(tree, rel_dir, text):
     tree.jni_sources[(rel_dir, match.group(1))] = None if external else stems
 
 
+def _gn_texts(rel_dir, text):
+  """This GN file and the `.gni` files it imports, in that order.
+
+  A list a `cxx_bindings` line names by identifier is often defined in an
+  imported `.gni` (`openh264rs_cxx_bindings` comes from
+  `//third_party/openh264rs/src/sources.gni`), so the definitions are looked
+  for in both.
+  """
+  texts = [text]
+  for match in IMPORT_RE.finditer(text):
+    imported = match.group(1)
+    path = (ROOT / imported[2:] if imported.startswith('//')
+            else ROOT / rel_dir / imported)
+    try:
+      texts.append(path.read_text(errors='replace'))
+    except OSError:
+      continue
+  return texts
+
+
+def _gn_definitions(texts):
+  """`name = <expression>` for every name a GN text assigns."""
+  definitions = {}
+  for text in texts:
+    for match in GN_ASSIGN_RE.finditer(text):
+      definitions.setdefault(match.group(1), match.group(2))
+  return definitions
+
+
+def _gn_paths(expression, definitions, depth=0):
+  """The paths a GN expression names, or None when it cannot be read here.
+
+  A quoted path, a literal list, a name standing for one and
+  `rebase_path(<paths>, new_base, old_base)` are what this tree's
+  `cxx_bindings` lines use.  `rebase_path` from `"."` of paths read under
+  `old_base` writes each with that base in front, which is the path the cxx
+  bridge then generates `<path>.h` for.  An identifier the list names is left
+  for the caller, which knows `crate_root` is per target.
+  """
+  if depth > 4:
+    return None
+  expression = expression.strip()
+  quoted = re.fullmatch(r'"([^"]*)"', expression)
+  if quoted:
+    return [quoted.group(1)]
+  unrebased = REBASE_PATH_RE.fullmatch(expression)
+  if unrebased:
+    paths = _gn_paths(unrebased.group(1), definitions, depth + 1)
+    if paths is None:
+      return None
+    new_base = unrebased.group(2).strip('/')
+    old_base = unrebased.group(3).strip('/')
+    if new_base in ('', '.') and old_base not in ('', '.'):
+      return [f'{old_base}/{path}' if not path.startswith('/') else path
+              for path in paths]
+    if new_base == old_base:
+      return paths
+    return None
+  if expression.startswith('[') and expression.endswith(']'):
+    return [match.group(1) if match.group(1) is not None else match.group(2)
+            for match in re.finditer(r'"([^"]*)"|([A-Za-z_]\w*)',
+                                     expression[1:-1])]
+  if re.fullmatch(r'[A-Za-z_]\w*', expression):
+    definition = definitions.get(expression)
+    if definition is not None:
+      return _gn_paths(definition, definitions, depth + 1)
+  return None
+
+
 def _collect_rust_bindings(tree, rel_dir, text):
   """Index the C++ headers one directory's BUILD.gn makes from Rust.
 
@@ -227,18 +313,31 @@ def _collect_rust_bindings(tree, rel_dir, text):
   can build, so they are the only ones an include may name; see
   `Tree.cxx_header_generated`.
   """
+  definitions = _gn_definitions(_gn_texts(rel_dir, text))
   bindings = set()
   for match in CXX_BINDINGS_RE.finditer(text):
-    block = match.group(1)
-    bindings.update(re.findall(r'"([^"]+)"', block))
+    paths = _gn_paths(match.group(1), definitions)
+    if paths is None:
+      continue
     # `cxx_bindings = [ crate_root ]` is the binding file itself, and the root
     # is the one declared in this target, not the first one in the file
     # (`test_support`'s own `crate_root` is `test_support.rs`, while the
-    # `rust_logger` above it has `lib.rs`).
-    if re.search(r'\bcrate_root\b', block):
-      roots = list(CRATE_ROOT_RE.finditer(text, 0, match.start()))
-      if roots:
-        bindings.add(roots[-1].group(1))
+    # `rust_logger` above it has `lib.rs`).  That root can itself be written
+    # as a name or a `rebase_path`, which is why it goes through `_gn_paths`.
+    roots = list(CRATE_ROOT_RE.finditer(text, 0, match.start()))
+    # `CRATE_ROOT_RE` captures the quoted path itself, so it is a path and
+    # not an expression to read again.
+    root_paths = [roots[-1].group(1)] if roots else None
+    for path in paths:
+      if path == 'crate_root':
+        bindings.update(root_paths or ())
+      elif re.fullmatch(r'[A-Za-z_]\w*', path):
+        # A list may name another list (`cxx_bindings = [ some_bindings ]`).
+        expanded = _gn_paths(path, definitions)
+        bindings.update(entry for entry in (expanded or ())
+                        if isinstance(entry, str) and entry != 'crate_root')
+      else:
+        bindings.add(path)
   if bindings:
     known = tree.cxx_bindings.get(rel_dir, set())
     tree.cxx_bindings[rel_dir] = known | bindings
