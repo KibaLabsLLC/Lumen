@@ -29,6 +29,8 @@
 #ifndef __glext_h_
 // gl3.h must be included before gl2ext.h to define GL_APIENTRY.
 // clang-format off
+#include "third_party/angle/include/GLES3/gl3.h"
+#include "third_party/angle/include/GLES2/gl2ext.h"
 // clang-format on
 #endif
 

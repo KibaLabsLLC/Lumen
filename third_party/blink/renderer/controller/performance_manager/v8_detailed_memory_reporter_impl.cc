@@ -28,6 +28,7 @@
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 #include "third_party/blink/renderer/platform/wtf/ref_counted.h"
 #include "third_party/blink/renderer/platform/wtf/wtf.h"
+#include "v8/include/v8.h"
 
 namespace blink {
 

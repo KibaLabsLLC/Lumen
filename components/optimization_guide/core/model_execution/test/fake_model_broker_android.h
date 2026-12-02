@@ -11,6 +11,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "components/optimization_guide/core/model_execution/android/model_broker_android.h"
 #include "components/optimization_guide/core/model_execution/manifest_provider.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom.h"
 #include "components/prefs/testing_pref_service.h"
 #include "services/on_device_model/android/model_downloader_android.h"
 #include "services/on_device_model/android/on_device_model_bridge_native_unittest_helper.h"

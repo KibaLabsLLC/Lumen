@@ -36,6 +36,7 @@
 #include <string_view>
 
 #include "third_party/blink/public/platform/web_common.h"
+#include "third_party/blink/public/platform/web_runtime_features_base.h"
 
 namespace base {
 class ReadOnlySharedMemoryRegion;

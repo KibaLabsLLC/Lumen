@@ -15,6 +15,8 @@
 #include "base/containers/flat_map.h"
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
+#include "components/sync/protocol/agile_encryption_keys.pb.h"
+#include "components/sync/protocol/encryption.pb.h"
 #include "components/sync_tab_context/container_id.h"
 #include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/http_request.h"

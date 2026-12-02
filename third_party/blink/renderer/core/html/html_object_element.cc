@@ -25,6 +25,7 @@
 #include "third_party/blink/renderer/core/html/html_object_element.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_union_trustedscripturl_usvstring.h"
 #include "third_party/blink/renderer/core/css/style_change_reason.h"
 #include "third_party/blink/renderer/core/dom/attribute.h"
 #include "third_party/blink/renderer/core/dom/document.h"

@@ -27,6 +27,7 @@
 #include "third_party/blink/renderer/core/dom/tree_scope.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_observable_array_css_style_sheet.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_throw_dom_exception.h"
 #include "third_party/blink/renderer/core/animation/document_animations.h"
 #include "third_party/blink/renderer/core/css/css_style_sheet.h"

@@ -5,6 +5,7 @@
 #include "av1_video_rate_control_wrapper.h"
 
 #include "base/containers/span.h"
+#include "third_party/libaom/source/libaom/av1/ratectrl_rtc.h"
 
 namespace media {
 

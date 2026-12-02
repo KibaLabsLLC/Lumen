@@ -21,6 +21,7 @@
 #include "content/public/renderer/render_frame_observer.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "pdf/buildflags.h"
 #include "third_party/blink/public/web/web_local_frame_observer.h"
 #include "url/gurl.h"
 

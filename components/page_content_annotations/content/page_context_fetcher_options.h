@@ -14,6 +14,8 @@
 #include "base/functional/callback.h"
 #include "base/types/optional_ref.h"
 #include "components/page_content_annotations/core/page_content_annotations_enums.h"
+#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace content {
 class WebContents;

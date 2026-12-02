@@ -20,6 +20,7 @@
 
 #if BUILDFLAG(ENABLE_PDF)
 #include "skia/ext/font_utils.h"
+#include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 #endif  // BUILDFLAG(ENABLE_PDF)
 
 namespace font_service {

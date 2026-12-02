@@ -16,6 +16,7 @@
 #include "base/timer/timer.h"
 #include "base/values.h"
 #include "components/optimization_guide/core/model_execution/remote_model_executor.h"
+#include "components/optimization_guide/proto/features/streaming/ttc.pb.h"
 #include "components/ttc/app/public/page_context_types.h"
 #include "components/ttc/app/public/session_journal.h"
 #include "components/ttc/app/public/tool_types.h"

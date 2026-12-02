@@ -46,7 +46,9 @@
 #include "content/public/browser/web_contents.h"
 #include "net/base/url_util.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/blink/public/mojom/manifest/manifest.mojom.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 #include "components/webapps/browser/android/webapps_jni_headers/AppBannerManager_jni.h"

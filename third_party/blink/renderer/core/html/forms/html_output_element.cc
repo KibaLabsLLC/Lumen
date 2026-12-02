@@ -31,6 +31,7 @@
 #include "third_party/blink/renderer/core/html/forms/html_output_element.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/core/html_names.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 
 namespace blink {

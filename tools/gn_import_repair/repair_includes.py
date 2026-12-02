@@ -557,23 +557,31 @@ def body(lines):
           if not INCLUDE_RE.match(line) and not ANGLE_INCLUDE_RE.match(line)]
 
 
-def best_oracle(local, oracles):
-  """The upstream copy whose non-include lines match this checkout best."""
+def fitting_oracles(local, oracles):
+  """Every upstream copy whose non-include lines are close enough to trust."""
   local_body = body(local)
-  best, best_ratio = None, 0.0
+  fitting = []
   for label, lines in oracles:
     if not lines:
       continue
     ratio = difflib.SequenceMatcher(None, body(lines), local_body,
                                     autojunk=False).ratio()
-    if ratio > best_ratio:
-      best, best_ratio = (label, lines), ratio
-  return best, best_ratio
+    if ratio >= MIN_BODY_MATCH:
+      fitting.append((label, lines, ratio))
+  return fitting
+
+
+def includes_of(lines):
+  return {match.group(1)
+          for match in (INCLUDE_RE.match(line) for line in lines)
+          if match}
 
 
 # Built once and shared with the pool's workers by fork, so the tree is walked
 # and the GN files read once instead of once per process.
 _TREE = None
+# --common-only: restore only includes every fitting oracle lists.
+COMMON_ONLY = False
 
 
 def _plan_task(item):
@@ -600,20 +608,21 @@ def plan_file(rel, oracles, tree):
       materialized.append((label, lines))
   oracles = materialized
   local = local_path.read_text(errors='replace').split('\n')
-  best, ratio = best_oracle(local, oracles)
-  if best is None:
-    return rel, [], '', [], 'missing'
-  if ratio < MIN_BODY_MATCH:
+  fitting = fitting_oracles(local, oracles)
+  if not fitting:
     # Every copy is older or otherwise unlike this file: any include the import
     # stripped from it is invisible, so this file is unverified, not clean.
-    return rel, [], '', [], 'stale'
+    return rel, [], '', [], ('missing' if not oracles else 'stale')
+  best = max(fitting, key=lambda row: row[2])
   upstream = best[1]
+  # An include every fitting oracle lists is not an era difference: each of
+  # them describes this file and each still has the line, so a copy without
+  # it has had it stripped.  One oracle's word is not enough - `lib.rs.h`
+  # came from a tag whose own build config stopped applying here.
+  common = (set.intersection(*(includes_of(lines) for _, lines, _ in fitting))
+            if len(fitting) > 1 else set())
   present = {line.strip() for line in local}
-  present_includes = {
-      match.group(1)
-      for match in (INCLUDE_RE.match(line) for line in local)
-      if match
-  }
+  present_includes = includes_of(local)
 
   items = []
   skipped = []
@@ -624,8 +633,29 @@ def plan_file(rel, oracles, tree):
     removed = upstream[i1:i2]
     added = local[j1:j2]
     # The import only ever deleted lines.  A region whose local side still
-    # holds text is a real edit to this checkout, so leave it alone.
+    # holds text is a real edit to this checkout, so leave it alone - except
+    # for an include that every fitting oracle lists and this file lacks.  A
+    # renamed neighbour makes the whole block a replacement, and the stripped
+    # line inside it then went unseen: `memory_pressure_level_proto.h` here
+    # has `base/memory/memory_pressure_level.h` where era 159 has
+    # `memory_pressure_listener.h`, and both eras list the
+    # `base/tracing/protos/chrome_track_event.pbzero.h` after it, without
+    # which the file cannot name `perfetto::protos::pbzero` at all.
     if any(line.strip() for line in added):
+      for line in removed:
+        match = INCLUDE_RE.match(line)
+        if not match:
+          continue
+        include = match.group(1)
+        if include not in common or include in present_includes:
+          continue
+        if target_refused(include):
+          continue
+        if not tree.resolves(rel, include):
+          skipped.append((rel, include))
+          continue
+        present_includes.add(include)
+        items.append((j1 + len(added), [line]))
       continue
     # Restore the stripped includes one line at a time.  They are interleaved
     # with the blank and `#if` lines the import kept, so requiring the whole
@@ -640,6 +670,11 @@ def plan_file(rel, oracles, tree):
         continue
       include = match.group(1)
       if target_refused(include):
+        continue
+      # --common-only: an include one era has and the other does not cannot
+      # be restored on evidence, so leave it out of the plan, and a file only
+      # one oracle describes has nothing to corroborate with.
+      if COMMON_ONLY and (len(fitting) < 2 or include not in common):
         continue
       if line.strip() in present or include in present_includes:
         continue
@@ -838,7 +873,13 @@ def main():
   parser.add_argument('--report-divergent', action='store_true',
                       help='name includes two oracles that both fit a file '
                            'disagree about; needs two --oracle-tree values')
+  parser.add_argument('--common-only', action='store_true',
+                      help='restore only includes that two or more oracles '
+                           'fitting the file all list, so a line one era has '
+                           'and the other does not is left alone')
   args = parser.parse_args()
+  global COMMON_ONLY
+  COMMON_ONLY = args.common_only
 
   if args.verify_generated:
     return verify_generated_includes()

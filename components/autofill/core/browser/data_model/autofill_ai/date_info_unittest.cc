@@ -11,6 +11,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/containers/map_util.h"
 #include "base/i18n/language_tag.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "components/autofill/core/browser/data_model/data_model_util.h"
 #include "components/personal_context/proto/features/common_data.pb.h"

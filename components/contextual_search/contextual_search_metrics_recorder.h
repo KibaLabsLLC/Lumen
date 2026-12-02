@@ -15,6 +15,8 @@
 #include "components/contextual_search/contextual_search_types.h"
 #include "components/lens/lens_overlay_mime_type.h"
 #include "components/omnibox/common/input_state.h"
+#include "components/omnibox/composebox/composebox_query.mojom.h"
+#include "third_party/omnibox_proto/input_type.pb.h"
 
 namespace base {
 class ElapsedTimer;

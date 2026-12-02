@@ -10,6 +10,7 @@
 
 #include "base/i18n/language_tag.h"
 #include "components/autofill/core/browser/geo/region_data_loader.h"
+#include "third_party/libaddressinput/src/cpp/include/libaddressinput/preload_supplier.h"
 
 namespace i18n {
 namespace addressinput {

@@ -14,6 +14,7 @@
 #include "base/test/protobuf_matchers.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/types/optional_ref.h"
+#include "components/sync/protocol/webauthn_credential_specifics.pb.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_features.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_types.h"
 #include "components/webauthn/core/browser/passkey_model.h"

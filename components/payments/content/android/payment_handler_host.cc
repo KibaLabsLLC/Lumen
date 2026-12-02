@@ -9,6 +9,7 @@
 #include "base/android/jni_bytebuffer.h"
 #include "base/android/jni_string.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/blink/public/mojom/payments/payment_handler_host.mojom.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

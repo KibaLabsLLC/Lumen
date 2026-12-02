@@ -29,6 +29,7 @@
 #include "components/sync/model/client_tag_based_data_type_processor.h"
 #include "components/sync/model/crypto/agile_symmetric_key_set.h"
 #include "components/sync/model/data_type_local_change_processor.h"
+#include "components/sync/protocol/encrypted_tab_context_item_specifics.pb.h"
 #include "components/sync_tab_context/build_container_access_token.h"
 #include "components/sync_tab_context/ephemeral_key_fetcher.h"
 #include "components/sync_tab_context/pending_ephemeral_container.h"

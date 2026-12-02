@@ -43,6 +43,7 @@
 #include "media/formats/mp4/es_descriptor.h"
 #include "media/formats/mp4/fourccs.h"
 #include "media/formats/mp4/writable_box_definitions.h"
+#include "media/media_buildflags.h"
 #include "media/muxers/box_byte_stream.h"
 #include "media/muxers/mp4_fragment_box_writer.h"
 #include "media/muxers/mp4_movie_box_writer.h"

@@ -13,6 +13,7 @@
 #include "components/autofill/core/browser/filling/field_filling_util.h"
 #include "components/autofill/core/browser/filling/filling_product.h"
 #include "components/autofill/core/browser/suggestions/suggestion_util.h"
+#include "components/autofill/core/common/mojom/autofill_types.mojom-shared.h"
 
 namespace base::i18n {
 class LanguageTag;

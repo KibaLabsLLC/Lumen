@@ -12,6 +12,7 @@
 
 #include "base/base_export.h"
 #include "base/memory/memory_pressure_level.h"
+#include "base/tracing/protos/chrome_track_event.pbzero.h"
 
 namespace base {
 namespace trace_event {

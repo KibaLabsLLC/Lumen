@@ -31,6 +31,7 @@
 #include "third_party/blink/renderer/platform/weborigin/referrer.h"
 
 #include "base/no_destructor.h"
+#include "services/network/public/mojom/referrer_policy.mojom-blink.h"
 
 namespace blink {
 

@@ -25,6 +25,7 @@
 #include "base/task/thread_pool.h"
 #include "base/token.h"
 #include "base/types/expected.h"
+#include "build/branding_buildflags.h"
 #include "components/optimization_guide/core/model_execution/android/android_manifest.h"
 #include "components/optimization_guide/core/model_execution/manifest_provider.h"
 #include "components/optimization_guide/core/model_execution/on_device_features.h"

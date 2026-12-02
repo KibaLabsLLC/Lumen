@@ -12,6 +12,7 @@
 #include "base/time/time.h"
 #include "components/cast_streaming/browser/common/decoder_buffer_factory.h"
 #include "media/base/demuxer_stream.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "mojo/public/cpp/system/simple_watcher.h"
 #include "third_party/openscreen/src/cast/streaming/public/receiver.h"

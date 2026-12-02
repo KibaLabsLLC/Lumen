@@ -11,6 +11,8 @@
 #include "base/component_export.h"
 #include "base/feature_list.h"
 #include "base/time/time.h"
+#include "components/optimization_guide/proto/on_device_base_model_metadata.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker_debug.mojom-forward.h"
 #include "components/prefs/pref_service.h"
 #include "services/on_device_model/public/cpp/service_client.h"
 #include "services/on_device_model/public/mojom/on_device_model.mojom-shared.h"

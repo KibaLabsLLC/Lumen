@@ -11,6 +11,7 @@
 #include "media/base/video_types.h"
 #include "media/gpu/mac/vt_config_util.h"
 #include "media/parsers/av1_svc_utils.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 namespace media {
 

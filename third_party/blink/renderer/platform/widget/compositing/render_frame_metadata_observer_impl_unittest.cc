@@ -8,6 +8,7 @@
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "cc/input/browser_controls_snap_hint.h"
+#include "cc/mojom/render_frame_metadata.mojom-blink.h"
 #include "cc/trees/render_frame_metadata.h"
 #include "components/viz/common/quads/compositor_frame_metadata.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"

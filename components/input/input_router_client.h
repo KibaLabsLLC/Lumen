@@ -14,6 +14,8 @@
 #include "components/input/event_with_latency_info.h"
 #include "components/input/native_web_keyboard_event.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
+#include "third_party/blink/public/mojom/input/input_event_result.mojom-shared.h"
+#include "third_party/blink/public/mojom/input/input_handler.mojom.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "ui/events/win/stylus_handwriting_properties_win.h"

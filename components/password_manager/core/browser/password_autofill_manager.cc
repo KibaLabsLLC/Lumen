@@ -67,6 +67,7 @@
 #include "components/password_manager/core/browser/webauthn_credentials_delegate.h"
 #include "components/password_manager/core/common/password_manager_features.h"
 #include "components/signin/public/base/signin_metrics.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/trusted_vault/trusted_vault_client.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/gfx/image/image.h"

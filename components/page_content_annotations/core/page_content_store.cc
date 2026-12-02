@@ -18,6 +18,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "components/database_utils/url_converter.h"
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "components/page_content_annotations/core/page_content_annotations_features.h"
 #include "sql/database.h"

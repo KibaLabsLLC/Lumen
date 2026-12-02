@@ -23,6 +23,7 @@
 #include "third_party/blink/renderer/core/css/resolver/style_resolver_state.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom-blink.h"
 #include "third_party/blink/renderer/core/animation/css/css_animations.h"
 #include "third_party/blink/renderer/core/css/css_crossfade_value.h"
 #include "third_party/blink/renderer/core/css/css_gradient_value.h"

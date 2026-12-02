@@ -42,6 +42,8 @@
 #include "media/base/timestamp_constants.h"
 #include "media/base/video_util.h"
 #include "skia/ext/skia_utils_base.h"
+#include "third_party/skia/include/core/SkYUVAInfo.h"
+#include "third_party/skia/include/core/SkYUVAPixmaps.h"
 #include "ui/gfx/geometry/point.h"
 
 #if BUILDFLAG(IS_CHROMEOS)

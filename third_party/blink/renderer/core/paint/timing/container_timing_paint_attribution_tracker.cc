@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/core/paint/timing/container_timing_paint_attribution_tracker.h"
 
 #include "third_party/blink/renderer/core/html/html_element.h"
+#include "third_party/blink/renderer/core/html_names.h"
 #include "third_party/blink/renderer/core/layout/layout_object.h"
 #include "third_party/blink/renderer/core/paint/timing/paint_timing_utils.h"
 

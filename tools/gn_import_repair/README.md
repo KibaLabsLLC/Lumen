@@ -483,6 +483,39 @@ not applied here: a 0.90 body match cannot separate such a line from one
 `main` added together with code this checkout does not have, so they need the
 same evidence as any other restore before they are written.
 
+### When both eras agree
+
+The per-file diff has a blind spot of its own. When a neighbouring include was
+renamed between the two eras, the block is a *replacement* rather than a
+deletion, and the rule that leaves replacements alone hid the stripped line
+inside it. `base/trace_event/memory_pressure_level_proto.h` names
+`perfetto::protos::pbzero::MemoryPressureLevel`; this checkout has
+`base/memory/memory_pressure_level.h` where era 159 has
+`memory_pressure_listener.h`, and *both* eras list
+`base/tracing/protos/chrome_track_event.pbzero.h` after it. The build said:
+
+```
+../../base/trace_event/memory_pressure_level_proto.h:19:23: error: no member named 'protos' in namespace 'perfetto'
+```
+
+An include every oracle that fits the file lists is therefore restored even
+inside a replaced block: one era's word is not evidence — that is how
+`lib.rs.h` came back — but two eras' word is. `--common-only` restricts a run
+to exactly that:
+
+```bash
+python3 tools/gn_import_repair/repair_includes.py --apply --common-only \
+    --all-files --oracle-tree /tmp/era159 --oracle-tree /tmp/mainoracle \
+    --subtree base --subtree url
+# restored 1 includes in 1 files
+```
+
+In `base` and `url` that is the single `chrome_track_event.pbzero.h` line;
+everything else the two eras disagree about stays put, including all 863
+`main`-only candidates above. The same pass over `media`, `components` and
+`third_party/blink` restores 286 includes in 160 files, every one of them a
+line both eras list.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way

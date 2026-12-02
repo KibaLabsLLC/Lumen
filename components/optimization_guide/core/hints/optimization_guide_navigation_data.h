@@ -14,6 +14,8 @@
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decision.h"
+#include "components/optimization_guide/proto/hints.pb.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "url/gurl.h"
 
 namespace optimization_guide {

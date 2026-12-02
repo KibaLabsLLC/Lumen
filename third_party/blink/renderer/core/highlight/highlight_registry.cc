@@ -8,6 +8,8 @@
 
 #include "base/functional/function_ref.h"
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_highlight_hit_result.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_highlights_from_point_options.h"
 #include "third_party/blink/renderer/core/dom/abstract_range.h"
 #include "third_party/blink/renderer/core/dom/element.h"
 #include "third_party/blink/renderer/core/dom/node_range.h"
