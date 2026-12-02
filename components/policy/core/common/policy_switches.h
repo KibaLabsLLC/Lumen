@@ -6,6 +6,7 @@
 #define COMPONENTS_POLICY_CORE_COMMON_POLICY_SWITCHES_H_
 
 #include "build/build_config.h"
+#include "components/policy/buildflags/buildflags.h"
 #include "components/policy/policy_export.h"
 
 namespace policy {

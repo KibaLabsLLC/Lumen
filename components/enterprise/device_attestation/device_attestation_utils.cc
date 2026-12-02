@@ -11,6 +11,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/values.h"
 #include "build/build_config.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace enterprise {
 

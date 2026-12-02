@@ -32,6 +32,7 @@
 #include "media/capture/mojom/video_capture_buffer.mojom.h"
 #include "media/capture/video/video_frame_receiver_types.h"
 #include "media/media_buildflags.h"
+#include "media/mojo/mojom/media_types.mojom.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"

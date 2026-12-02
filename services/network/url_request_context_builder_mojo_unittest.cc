@@ -52,6 +52,8 @@
 #include "net/proxy_resolution/proxy_resolution_service.h"
 #include "net/test/gtest_util.h"
 #include "services/network/proxy_config_service_mojo.h"
+#include "services/network/public/mojom/proxy_config.mojom.h"
+#include "services/proxy_resolver/public/mojom/system_proxy_resolver.mojom.h"
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 
 namespace network {

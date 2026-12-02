@@ -21,6 +21,8 @@
 #include "components/optimization_guide/core/delivery/model_provider_registry.h"
 #include "components/optimization_guide/core/optimization_guide_logger.h"
 #include "components/optimization_guide/core/optimization_guide_proto_util.h"
+#include "components/optimization_guide/proto/category_classifier_metadata.pb.h"
+#include "components/optimization_guide/proto/models.pb.h"
 #include "components/page_content_annotations/content/producer.h"
 #include "components/page_content_annotations/core/on_device_category_classifier.h"
 #include "components/page_content_annotations/core/page_content_annotation_type.h"

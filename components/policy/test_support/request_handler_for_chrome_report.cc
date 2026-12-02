@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/report_storage.h"
 #include "components/policy/test_support/test_server_helpers.h"
 #include "net/http/http_status_code.h"

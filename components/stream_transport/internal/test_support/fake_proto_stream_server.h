@@ -9,9 +9,12 @@
 #include <string_view>
 
 #include "base/memory/raw_ptr.h"
+#include "components/sharing_message/proto/actuator_downstream_message.pb.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/system/data_pipe.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_loader.mojom.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "url/gurl.h"
 

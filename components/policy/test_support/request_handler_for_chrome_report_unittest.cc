@@ -5,6 +5,7 @@
 #include "components/policy/test_support/request_handler_for_chrome_report.h"
 
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/embedded_policy_test_server_test_base.h"
 #include "components/policy/test_support/report_storage.h"
 #include "net/http/http_status_code.h"

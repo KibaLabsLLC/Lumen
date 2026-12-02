@@ -15,6 +15,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/whitespace_constants.h"
 #include "services/network/public/cpp/features.h"
+#include "services/network/public/cpp/orb/orb_sniffers_rust.h"
 
 namespace network::orb {
 

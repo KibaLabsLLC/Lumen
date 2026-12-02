@@ -28,6 +28,7 @@
 #include "build/build_config.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
 #include "components/os_crypt/async/browser/test_utils.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "components/sqlite_encrypted_vfs/database_key_manager.h"
 #include "components/sqlite_encrypted_vfs/encrypted_database.h"

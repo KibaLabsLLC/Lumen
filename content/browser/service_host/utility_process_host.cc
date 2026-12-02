@@ -90,6 +90,7 @@
 
 #if BUILDFLAG(ENABLE_VR)
 #include "device/vr/public/cpp/switches.h"
+#include "components/vrp_flags/vrp_flags.h"
 #endif
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)

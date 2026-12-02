@@ -5,6 +5,7 @@
 #include "chromeos/ui/frame/multitask_menu/split_button_view.h"
 
 #include <memory>
+#include "chromeos/resources/grit/chromeos_strings.h"
 
 #include "chromeos/ui/frame/frame_utils.h"
 #include "chromeos/utils/haptics_util.h"

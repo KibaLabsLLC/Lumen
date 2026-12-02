@@ -12,6 +12,7 @@
 
 #include "base/containers/span.h"
 #include "base/types/expected.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 
 namespace stream_transport {
 

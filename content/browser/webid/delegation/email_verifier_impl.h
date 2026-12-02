@@ -17,6 +17,7 @@
 #include "content/browser/webid/delegation/email_verification_request.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/webid/email_verifier.h"
+#include "third_party/blink/public/mojom/webid/email_verification_request.mojom-shared.h"
 
 // An implementation of an email verifier that follows the
 // Email Verification Protocol as described here:

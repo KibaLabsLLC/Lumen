@@ -37,6 +37,8 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "content/browser/renderer_host/android_spare_renderer_navigation_throttle.h"
+#include "components/vrp_flags/vrp_flags.h"
+#include "content/browser/vrp_flags/vrp_navigation_throttle.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)

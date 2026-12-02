@@ -17,6 +17,7 @@
 
 #if BUILDFLAG(WEBNN_USE_LITERT)
 #include "services/webnn/tflite/context_impl_litert.h"  // nogncheck
+#include "third_party/litert/buildflags.h"              // nogncheck
 #endif
 
 namespace webnn {

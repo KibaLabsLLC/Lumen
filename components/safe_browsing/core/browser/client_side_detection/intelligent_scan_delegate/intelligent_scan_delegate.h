@@ -11,6 +11,7 @@
 #include "base/functional/callback.h"
 #include "base/unguessable_token.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 
 namespace safe_browsing {
 

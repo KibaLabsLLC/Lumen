@@ -16,6 +16,7 @@
 #include "components/prefs/pref_service.h"
 #include "components/segmentation_platform/embedder/home_modules/constants.h"
 #include "components/segmentation_platform/embedder/home_modules/ephemeral_module_utils.h"
+#include "components/segmentation_platform/public/proto/model_metadata.pb.h"
 
 namespace {
 

@@ -276,6 +276,9 @@
 #if BUILDFLAG(IS_FUCHSIA)
 #include "content/browser/renderer_host/media/fuchsia_media_cdm_provider_impl.h"
 #include "media/mojo/mojom/fuchsia_media.mojom.h"
+#include "components/vrp_flags/vrp_flags.h"
+#include "components/vrp_flags/vrp_flags_impl.h"
+#include "content/browser/vrp_flags/vrp_flags_factory_impl.h"
 #endif
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)

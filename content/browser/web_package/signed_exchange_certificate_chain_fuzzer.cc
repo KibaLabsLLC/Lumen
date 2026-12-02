@@ -4,6 +4,7 @@
 
 #include "content/browser/web_package/signed_exchange_certificate_chain.h"  // nogncheck
 
+#include "content/browser/web_package/signed_exchange_certificate_chain.h"
 #include "base/containers/span.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
 

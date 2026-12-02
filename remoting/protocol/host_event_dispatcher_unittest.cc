@@ -12,6 +12,8 @@
 #include "base/test/mock_log.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "remoting/proto/event.pb.h"
+#include "remoting/proto/internal.pb.h"
 #include "remoting/protocol/channel_dispatcher_base.h"
 #include "remoting/protocol/fake_message_pipe.h"
 #include "remoting/protocol/fake_message_pipe_wrapper.h"

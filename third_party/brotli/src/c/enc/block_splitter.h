@@ -10,6 +10,7 @@
 #define BROTLI_ENC_BLOCK_SPLITTER_H_
 
 #include "../common/platform.h"
+#include "common/platform.h"
 #include "command.h"
 #include "memory.h"
 

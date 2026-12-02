@@ -6,6 +6,7 @@
 #define PDF_PDF_INK_SIGNATURE_CREATION_HANDLER_H_
 
 #include "base/memory/raw_ref.h"
+#include "pdf/buildflags.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 

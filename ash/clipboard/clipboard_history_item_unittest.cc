@@ -8,6 +8,7 @@
 
 #include "ash/clipboard/clipboard_history_util.h"
 #include "ash/clipboard/test_support/clipboard_history_item_builder.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/test/ash_test_base.h"
 #include "base/files/file_path.h"
 #include "base/strings/string_util.h"

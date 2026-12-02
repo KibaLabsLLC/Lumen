@@ -52,6 +52,7 @@
 #include "net/cookies/cookie_partition_key.h"
 #include "net/cookies/site_for_cookies.h"
 #include "net/storage_access_api/status.h"
+#include "services/network/public/mojom/restricted_cookie_manager.mojom.h"
 #include "storage/browser/blob/blob_url_store_impl.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/messaging/message_port_channel.h"

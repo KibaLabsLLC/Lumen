@@ -20,6 +20,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "base/uuid.h"
+#include "components/browser_actuator/internal/proto/task_ingress.pb.h"
 #include "components/browser_actuator/internal/task_ingress_transport_handler_factory.h"
 #include "components/browser_actuator/public/browser_actuator_task_client.h"
 #include "components/browser_actuator/public/features.h"

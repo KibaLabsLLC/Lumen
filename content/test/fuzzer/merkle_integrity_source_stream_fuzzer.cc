@@ -4,6 +4,7 @@
 
 #include "content/browser/loader/merkle_integrity_source_stream.h"  // nogncheck
 
+#include "content/browser/loader/merkle_integrity_source_stream.h"
 #include <fuzzer/FuzzedDataProvider.h>
 
 #include <string>

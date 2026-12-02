@@ -19,6 +19,7 @@
 #include "media/base/video_decoder.h"
 #include "media/base/video_decoder_config.h"
 #include "media/ffmpeg/ffmpeg_deleters.h"
+#include "media/media_buildflags.h"
 
 struct AVCodecContext;
 struct AVFrame;

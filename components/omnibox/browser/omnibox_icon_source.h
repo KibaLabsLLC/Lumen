@@ -9,6 +9,7 @@
 
 #include "base/auto_reset.h"
 #include "base/observer_list_types.h"
+#include "third_party/omnibox_proto/icon_resource_ids.pb.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "third_party/skia/include/core/SkColor.h"
 

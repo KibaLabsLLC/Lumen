@@ -17,6 +17,7 @@
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
 #include "base/types/expected.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/public/common.h"
 #include "components/stream_transport/public/transport_handler.h"
 #include "components/stream_transport/public/transport_handler_factory.h"

@@ -17,6 +17,7 @@
 #include "base/test/test_simple_task_runner.h"
 #include "build/build_config.h"
 #include "components/media_gallery_util/local_media_data_source_factory.h"
+#include "media/media_buildflags.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"

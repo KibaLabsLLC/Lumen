@@ -22,6 +22,7 @@
 #include "content/public/test/test_renderer_host.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webid/email_verification_request.mojom-shared.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 

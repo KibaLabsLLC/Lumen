@@ -15,6 +15,8 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/metrics_reporting/fakes/fake_reporting_settings.h"
 #include "components/reporting/client/mock_report_queue.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 #include "components/reporting/util/status.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

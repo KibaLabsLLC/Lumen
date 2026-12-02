@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PASSWORD_MANAGER_CORE_BROWSER_PASSWORD_CHANGE_CHANGE_PASSWORD_GENERATION_UTIL_H_
 #define COMPONENTS_PASSWORD_MANAGER_CORE_BROWSER_PASSWORD_CHANGE_CHANGE_PASSWORD_GENERATION_UTIL_H_
 
+#include "components/autofill/core/browser/proto/password_requirements.pb.h"
 #include "components/password_manager/core/browser/password_string.h"
 
 namespace password_manager {

@@ -14,6 +14,7 @@
 #include "media/base/media_track.h"
 #include "media/base/pipeline_status.h"
 #include "media/filters/demuxer_manager.h"
+#include "media/media_buildflags.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "url/gurl.h"
 

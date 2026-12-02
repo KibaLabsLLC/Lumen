@@ -11,6 +11,7 @@
 #include "base/test/test_future.h"
 #include "build/build_config.h"
 #include "components/pdf/browser/pdf_document_helper_client.h"
+#include "components/pdf/common/pdf_accessibility.mojom.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_widget_host_view.h"
 #include "content/public/browser/touch_selection_controller_client_manager.h"

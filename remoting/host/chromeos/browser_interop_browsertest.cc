@@ -30,6 +30,7 @@
 #include "net/ssl/ssl_cert_request_info.h"
 #include "remoting/base/url_loader_network_service_observer.h"
 #include "remoting/host/chromoting_host_context.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace remoting {

@@ -13,6 +13,7 @@
 #include "chromeos/ash/components/metrics_reporting/reporting_settings.h"
 #include "components/reporting/client/report_queue.h"
 #include "components/reporting/proto/synced/metric_data.pb.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 
 namespace reporting::test {
 

@@ -10,6 +10,7 @@
 #include "base/logging.h"
 #include "base/sequence_checker.h"
 #include "components/stream_transport/internal/metrics_utils.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/public/transport_session.h"
 
 namespace stream_transport {

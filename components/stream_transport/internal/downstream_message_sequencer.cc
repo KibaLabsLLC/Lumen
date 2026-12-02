@@ -15,6 +15,7 @@
 #include "base/logging.h"
 #include "base/sequence_checker.h"
 #include "base/types/expected.h"
+#include "components/sharing_message/proto/actuator_downstream_message.pb.h"
 
 namespace stream_transport {
 

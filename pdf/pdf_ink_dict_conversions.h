@@ -6,6 +6,7 @@
 #define PDF_PDF_INK_DICT_CONVERSIONS_H_
 
 #include "base/values.h"
+#include "pdf/buildflags.h"
 #include "pdf/pdf_ink_text.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/geometry/rect_f.h"

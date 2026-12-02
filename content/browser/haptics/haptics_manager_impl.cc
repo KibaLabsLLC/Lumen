@@ -5,6 +5,7 @@
 #include "content/browser/haptics/haptics_manager_impl.h"
 
 #include "content/public/browser/device_service.h"
+#include "services/device/public/mojom/device_service.mojom.h"
 
 namespace content {
 

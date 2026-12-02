@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "components/policy/test_support/request_handler_for_realtime_reporting.h"
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
 
 #include "components/policy/test_support/embedded_policy_test_server_test_base.h"
 #include "components/policy/test_support/report_storage.h"

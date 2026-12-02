@@ -6,6 +6,7 @@
 #define CONTENT_SERVICES_RESOURCE_BROKER_ELIGIBILITY_EVALUATOR_H_
 
 #include <cstdint>
+#include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 
 namespace content {

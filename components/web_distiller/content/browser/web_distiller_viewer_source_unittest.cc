@@ -14,6 +14,7 @@
 #include "base/test/test_future.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
 #include "components/web_distiller/content/browser/distiller_javascript_service_impl.h"
+#include "components/web_distiller/content/common/mojom/distiller_javascript_service.mojom.h"
 #include "components/web_distiller/core/distilled_page_prefs.h"
 #include "components/web_distiller/core/distiller.h"
 #include "components/web_distiller/core/url_constants.h"

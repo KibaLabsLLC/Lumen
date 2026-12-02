@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/i18n/time_formatting.h"
 #include "components/private_insights/event_queue.h"
+#include "third_party/federated_compute/src/fcp/client/example_query_result.pb.h"
 
 namespace private_insights {
 

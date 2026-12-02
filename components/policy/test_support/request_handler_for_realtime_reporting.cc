@@ -5,6 +5,7 @@
 #include "components/policy/test_support/request_handler_for_realtime_reporting.h"
 
 #include <string>
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
 
 #include "components/policy/test_support/report_storage.h"
 #include "components/policy/test_support/test_server_helpers.h"

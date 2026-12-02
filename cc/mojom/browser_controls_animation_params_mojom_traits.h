@@ -12,6 +12,7 @@
 #include "base/numerics/ranges.h"
 #include "base/time/time.h"
 #include "cc/input/browser_controls_animation_params.h"
+#include "cc/mojom/browser_controls_animation_params.mojom-shared.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/gfx/geometry/cubic_bezier.h"

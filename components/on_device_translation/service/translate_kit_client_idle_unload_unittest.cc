@@ -19,6 +19,8 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "components/on_device_translation/public/mojom/on_device_translation_service.mojom.h"
+#include "components/on_device_translation/public/mojom/translator.mojom.h"
 #include "components/on_device_translation/service/on_device_translation_service.h"
 #include "components/on_device_translation/service/test/test_util.h"
 #include "components/on_device_translation/service/translate_kit_client.h"

@@ -15,8 +15,10 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
+#include "components/private_insights/events/contextual_cue_log_event.pb.h"
 #include "components/private_insights/populations/pending_events_batch.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/federated_compute/src/fcp/client/example_query_result.pb.h"
 
 namespace private_insights {
 

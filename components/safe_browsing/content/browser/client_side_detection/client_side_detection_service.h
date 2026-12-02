@@ -32,6 +32,7 @@
 #include "components/prefs/pref_change_registrar.h"
 #include "components/safe_browsing/core/browser/client_side_detection/client_side_detection_service_base.h"
 #include "components/safe_browsing/core/browser/client_side_detection/client_side_phishing_model.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_process_host_creation_observer.h"

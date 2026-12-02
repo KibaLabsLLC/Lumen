@@ -14,6 +14,7 @@
 #include "components/google/core/common/google_util.h"
 #include "components/optimization_guide/core/hints/optimization_guide_decider.h"
 #include "components/optimization_guide/core/hints/optimization_metadata.h"
+#include "components/optimization_guide/proto/hints.pb.h"
 #include "components/web_distiller/core/extraction_utils.h"
 
 namespace web_distiller {

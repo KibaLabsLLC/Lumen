@@ -8,6 +8,7 @@
 #include "ash/webui/common/sea_pen_resources_generated.h"
 
 #include "ash/constants/ash_features.h"
+#include "chromeos/resources/grit/chromeos_strings.h"
 #include "ui/base/webui/web_ui_util.h"
 
 namespace ash::common {

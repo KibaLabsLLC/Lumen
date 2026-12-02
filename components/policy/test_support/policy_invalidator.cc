@@ -15,6 +15,7 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/invalidation/invalidation_constants.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 
 namespace fakedms {
 

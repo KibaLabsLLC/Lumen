@@ -7,6 +7,7 @@
 
 #include "components/omnibox/browser/aim_eligibility_service.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/omnibox_proto/aim_eligibility_response.pb.h"
 
 class MockAimEligibilityService : public AimEligibilityService {
  public:

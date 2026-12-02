@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "chromeos/ash/components/metrics_reporting/collector_base.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting::test {
 

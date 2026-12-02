@@ -6,6 +6,7 @@
 #define DEVICE_VR_PUBLIC_CPP_XR_SESSION_FEATURE_SET_H_
 
 #include "base/containers/enum_set.h"
+#include "device/vr/public/mojom/xr_session.mojom-shared.h"
 
 namespace device {
 

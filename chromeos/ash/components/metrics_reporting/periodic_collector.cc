@@ -22,6 +22,7 @@
 #include "chromeos/ash/components/metrics_reporting/metric_reporting_controller.h"
 #include "chromeos/ash/components/metrics_reporting/sampler.h"
 #include "components/reporting/client/report_queue.h"
+#include "components/reporting/proto/synced/record_constants.pb.h"
 
 namespace reporting {
 

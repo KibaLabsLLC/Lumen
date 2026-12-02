@@ -8,6 +8,7 @@
 #include "base/android/scoped_java_ref.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/device/haptics/haptics_manager_impl.h"
+#include "services/device/public/mojom/haptics.mojom.h"
 
 namespace device {
 

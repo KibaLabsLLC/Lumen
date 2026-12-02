@@ -9,6 +9,7 @@
 
 #include "base/time/time.h"
 #include "cc/input/browser_controls_animation_params.h"
+#include "cc/mojom/browser_controls_animation_params.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/cubic_bezier.h"

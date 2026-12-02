@@ -17,6 +17,16 @@
 #include "base/task/task_traits.h"
 #include "base/test/test_future.h"
 #include "base/threading/thread.h"
+#include "content/browser/media/media_devices_util.h"
+#include "content/browser/media/media_internals.h"
+#include "content/browser/renderer_host/media/fake_video_capture_provider.h"
+#include "content/browser/renderer_host/media/in_process_video_capture_provider.h"
+#include "content/browser/renderer_host/media/media_stream_manager.h"
+#include "content/browser/renderer_host/media/media_stream_ui_proxy.h"
+#include "content/browser/renderer_host/media/service_video_capture_provider.h"
+#include "content/browser/renderer_host/media/video_capture_host.h"
+#include "content/browser/renderer_host/media/video_capture_manager.h"
+#include "content/browser/renderer_host/media/video_capture_provider_switcher.h"
 #include "content/browser/media/media_devices_util.h"  // nogncheck
 #include "content/browser/media/media_internals.h"     // nogncheck
 #include "content/browser/renderer_host/media/fake_video_capture_provider.h"  // nogncheck
@@ -48,6 +58,7 @@
 #include "media/capture/video_capture_types.h"
 #include "third_party/blink/public/common/mediastream/media_devices.h"
 #include "third_party/blink/public/common/mediastream/media_stream_controls.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom.h"
 #include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 constexpr const char* kCmdline[] = {"video_capture_host_mojolpm_fuzzer",

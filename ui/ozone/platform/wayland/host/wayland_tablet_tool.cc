@@ -9,6 +9,7 @@
 #include <tablet-unstable-v2-client-protocol.h>
 
 #include <cmath>
+#include "ui/base/cursor/mojom/cursor_type.mojom.h"
 
 #include "ui/events/event.h"
 #include "ui/gfx/geometry/point.h"

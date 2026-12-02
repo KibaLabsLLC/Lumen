@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "base/types/expected.h"
+#include "components/browser_actuator/internal/proto/task_ingress.pb.h"
 #include "components/browser_actuator/internal/task_ingress_transport_handler.h"
 #include "components/browser_actuator/public/browser_actuator_task_client.h"
 #include "components/stream_transport/public/common.h"

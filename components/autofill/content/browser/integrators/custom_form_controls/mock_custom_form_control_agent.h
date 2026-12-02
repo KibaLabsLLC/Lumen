@@ -6,6 +6,7 @@
 #define COMPONENTS_AUTOFILL_CONTENT_BROWSER_INTEGRATORS_CUSTOM_FORM_CONTROLS_MOCK_CUSTOM_FORM_CONTROL_AGENT_H_
 
 #include <string>
+#include "components/autofill/content/common/mojom/autofill_agent.mojom.h"
 
 #include "components/autofill/core/common/unique_ids.h"
 #include "mojo/public/cpp/bindings/associated_receiver_set.h"

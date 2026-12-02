@@ -31,6 +31,7 @@
 #include "base/version_info/version_info.h"
 #include "components/activity_reporter/activity_reporter.h"
 #include "components/activity_reporter/activity_reporter_for_testing.h"
+#include "components/activity_reporter/buildflags.h"
 #include "components/activity_reporter/constants.h"
 #include "components/activity_reporter/features.h"
 #include "components/prefs/pref_registry_simple.h"

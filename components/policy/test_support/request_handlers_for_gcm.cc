@@ -11,6 +11,7 @@
 #include "base/strings/string_split.h"
 #include "base/time/time.h"
 #include "components/policy/test_support/test_server_helpers.h"
+#include "google_apis/gcm/protocol/checkin.pb.h"
 #include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/http_request.h"
 #include "net/test/embedded_test_server/http_response.h"

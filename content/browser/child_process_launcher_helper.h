@@ -47,6 +47,7 @@
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include "sandbox/policy/fuchsia/sandbox_policy_fuchsia.h"
+#include "content/public/common/zygote/zygote_handle.h"
 #endif
 
 #if BUILDFLAG(USE_ZYGOTE)

@@ -7,6 +7,7 @@
 #include <limits>
 
 #include "cc/input/browser_controls_snap_hint.h"
+#include "cc/mojom/browser_controls_snap_hint.mojom.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -17,6 +17,7 @@
 #include "base/sequence_checker.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/thread_annotations.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 
 namespace net {
 class StreamSocket;

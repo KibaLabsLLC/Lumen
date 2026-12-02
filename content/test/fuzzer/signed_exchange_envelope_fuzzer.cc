@@ -4,6 +4,7 @@
 
 #include "content/browser/web_package/signed_exchange_envelope.h"  // nogncheck
 
+#include "content/browser/web_package/signed_exchange_envelope.h"
 #include <string>
 #include <vector>
 
@@ -11,6 +12,7 @@
 #include "base/containers/span.h"
 #include "base/i18n/icu_util.h"
 #include "base/no_destructor.h"
+#include "content/browser/web_package/signed_exchange_prologue.h"
 #include "content/browser/web_package/signed_exchange_prologue.h"  // nogncheck
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
 

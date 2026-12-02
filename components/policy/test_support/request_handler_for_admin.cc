@@ -19,6 +19,7 @@
 #include "base/strings/string_util.h"
 #include "base/values.h"
 #include "components/enterprise/connectors/core/reporting_event_mappings.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/policy/test_support/client_storage.h"
 #include "components/policy/test_support/embedded_policy_test_server.h"
 #include "components/policy/test_support/remote_commands_state.h"

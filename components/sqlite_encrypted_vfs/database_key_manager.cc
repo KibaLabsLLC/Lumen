@@ -25,6 +25,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
 #include "components/os_crypt/async/common/encryptor.h"
+#include "components/sqlite_encrypted_vfs/database_metadata.pb.h"
 #include "components/sqlite_encrypted_vfs/sqlite_encrypted_vfs.h"
 #include "components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.h"
 #include "crypto/random.h"

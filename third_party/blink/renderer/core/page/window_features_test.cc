@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include <optional>
+#include "third_party/blink/public/mojom/origin_trials/origin_trial_feature.mojom-shared.h"
 
 #include "third_party/blink/public/web/web_window_features.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"

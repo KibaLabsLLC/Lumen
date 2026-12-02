@@ -11,6 +11,7 @@
 
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
+#include "components/browser_actuator/public/proto/auto_password_change.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

@@ -13,6 +13,7 @@
 
 #include "base/containers/span.h"
 #include "base/values.h"
+#include "pdf/buildflags.h"
 #include "pdf/page_orientation.h"
 #include "pdf/pdf_ink_ids.h"
 #include "pdf/pdf_ink_module_client.h"

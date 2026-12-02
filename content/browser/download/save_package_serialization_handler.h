@@ -9,6 +9,7 @@
 
 #include "base/functional/callback.h"
 #include "content/common/content_export.h"
+#include "third_party/blink/public/mojom/frame/frame.mojom.h"
 
 namespace content {
 

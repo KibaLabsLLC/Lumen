@@ -13,11 +13,13 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/dbus/attestation/attestation_client.h"
+#include "chromeos/ash/components/dbus/attestation/interface.pb.h"
 #include "chromeos/ash/components/dbus/constants/attestation_constants.h"
 #include "chromeos/ash/components/install_attributes/install_attributes.h"
 #include "components/enterprise/device_attestation/common/device_attestation_types.h"
 #include "components/enterprise/device_attestation/device_attestation_metrics.h"
 #include "components/enterprise/device_attestation/device_attestation_utils.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "crypto/hash.h"
 
 namespace enterprise {

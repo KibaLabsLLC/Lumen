@@ -134,6 +134,7 @@
 #include "base/process/process_info.h"
 #include "content/browser/gpu/browser_child_process_backgrounded_bridge.h"
 #include "content/browser/gpu/ca_transaction_gpu_coordinator.h"
+#include "components/vrp_flags/vrp_flags.h"
 #endif
 
 #if BUILDFLAG(ENABLE_VRP_FLAGS)

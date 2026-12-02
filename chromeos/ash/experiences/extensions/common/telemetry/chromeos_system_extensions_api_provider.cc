@@ -10,6 +10,7 @@
 #include "base/logging.h"
 #include "chromeos/ash/experiences/extensions/common/telemetry/chromeos_system_extensions_api_permissions.h"
 #include "chromeos/ash/experiences/extensions/common/telemetry/chromeos_system_extensions_manifest_handler.h"
+#include "chromeos/ash/experiences/extensions/common/telemetry/grit/chromeos_system_extensions_resources.h"
 #include "extensions/common/features/feature_provider.h"
 #include "extensions/common/features/json_feature_provider_source.h"
 #include "extensions/common/manifest_handler.h"

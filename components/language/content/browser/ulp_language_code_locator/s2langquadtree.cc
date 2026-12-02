@@ -4,6 +4,7 @@
 #include "components/language/content/browser/ulp_language_code_locator/s2langquadtree.h"
 
 #include <string>
+#include "base/check.h"
 
 #include "third_party/s2cellid/src/s2/s2cellid.h"
 

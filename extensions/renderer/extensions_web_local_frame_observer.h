@@ -6,6 +6,7 @@
 #define EXTENSIONS_RENDERER_EXTENSIONS_WEB_LOCAL_FRAME_OBSERVER_H_
 
 #include "base/memory/weak_ptr.h"
+#include "extensions/common/mojom/app_window.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/receiver_set.h"
 #include "services/service_manager/public/cpp/binder_registry.h"

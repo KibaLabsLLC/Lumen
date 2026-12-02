@@ -7,6 +7,7 @@
 #include <string>
 
 #include "components/policy/test_support/embedded_policy_test_server_test_base.h"
+#include "google_apis/gcm/protocol/checkin.pb.h"
 #include "net/http/http_request_headers.h"
 #include "net/http/http_status_code.h"
 #include "testing/gtest/include/gtest/gtest.h"

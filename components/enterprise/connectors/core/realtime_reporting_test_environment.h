@@ -11,6 +11,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
 #include "components/policy/test_support/embedded_policy_test_server.h"
 
 namespace enterprise_connectors::test {

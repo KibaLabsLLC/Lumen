@@ -31,6 +31,7 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_BLOB_H_
 #define THIRD_PARTY_BLINK_PUBLIC_WEB_WEB_BLOB_H_
 
+#include "third_party/blink/public/mojom/blob/blob.mojom-shared.h"
 #include "third_party/blink/public/mojom/blob/serialized_blob.mojom-forward.h"
 #include "third_party/blink/public/platform/cross_variant_mojo_util.h"
 #include "third_party/blink/public/platform/web_common.h"

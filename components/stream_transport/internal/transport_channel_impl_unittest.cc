@@ -26,6 +26,7 @@
 #include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "components/stream_transport/internal/control_transport_handler.h"
 #include "components/stream_transport/internal/downstream_message_sequencer.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/internal/transport_message_observer.h"
 #include "components/stream_transport/internal/transport_session_impl.h"
 #include "components/stream_transport/internal/transport_session_registry_impl.h"

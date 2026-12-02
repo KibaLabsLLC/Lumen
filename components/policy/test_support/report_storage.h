@@ -11,6 +11,8 @@
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
+#include "components/enterprise/common/proto/upload_request_response.pb.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace policy {
 

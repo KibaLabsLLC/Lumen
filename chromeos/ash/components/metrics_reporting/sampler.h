@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "base/functional/callback.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting {
 

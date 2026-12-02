@@ -20,6 +20,7 @@
 #include "media/base/pipeline.h"
 #include "media/base/pipeline_status.h"
 #include "media/filters/chunk_demuxer.h"
+#include "media/media_buildflags.h"
 #include "net/storage_access_api/status.h"
 #include "url/origin.h"
 

@@ -8,6 +8,7 @@
 #include "base/check.h"
 #include "base/notreached.h"
 #include "cc/input/browser_controls_snap_hint.h"
+#include "cc/mojom/browser_controls_snap_hint.mojom-shared.h"
 #include "mojo/public/cpp/bindings/enum_traits.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

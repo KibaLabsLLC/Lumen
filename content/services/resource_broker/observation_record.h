@@ -11,6 +11,7 @@
 #include "base/time/time.h"
 #include "base/unguessable_token.h"
 #include "crypto/hash.h"
+#include "services/network/public/mojom/fetch_api.mojom-shared.h"
 
 namespace content {
 

@@ -23,7 +23,9 @@
 #include "base/test/task_environment.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
 #include "components/os_crypt/async/browser/test_utils.h"
+#include "components/os_crypt/async/common/algorithm.mojom.h"
 #include "components/os_crypt/async/common/encryptor.h"
+#include "components/sqlite_encrypted_vfs/database_metadata.pb.h"
 #include "components/sqlite_encrypted_vfs/sqlite_encrypted_vfs_metrics.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

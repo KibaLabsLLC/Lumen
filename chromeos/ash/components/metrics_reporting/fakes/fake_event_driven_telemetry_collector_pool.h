@@ -11,6 +11,7 @@
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/metrics_reporting/collector_base.h"
 #include "chromeos/ash/components/metrics_reporting/event_driven_telemetry_collector_pool.h"
+#include "components/reporting/proto/synced/metric_data.pb.h"
 
 namespace reporting::test {
 

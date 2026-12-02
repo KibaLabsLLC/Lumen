@@ -10,6 +10,7 @@
 #include <string>
 
 #include "base/containers/span.h"
+#include "components/browser_actuator/public/profile_registry/proto/chrome_profile_registry_entry.pb.h"
 
 namespace browser_actuator {
 

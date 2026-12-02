@@ -19,6 +19,7 @@
 #include "base/time/time.h"
 #include "components/policy/test_support/fcm_test_util.h"
 #include "google_apis/gcm/base/mcs_util.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "net/base/address_list.h"
 #include "net/base/io_buffer.h"
 #include "net/base/ip_address.h"

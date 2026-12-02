@@ -13,6 +13,7 @@
 #include "base/scoped_observation.h"
 #include "components/omnibox/browser/omnibox_icon_source.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/omnibox_proto/icon_resource_ids.pb.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 
 namespace omnibox {

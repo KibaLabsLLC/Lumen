@@ -6,6 +6,8 @@
 #define SERVICES_CERT_VERIFIER_PUBLIC_CPP_COMPONENT_DATA_TYPE_H_
 
 #include "base/containers/enum_set.h"
+#include "net/net_buildflags.h"
+#include "services/network/public/cpp/network_service_buildflags.h"
 
 namespace cert_verifier {
 

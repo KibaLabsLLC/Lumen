@@ -16,6 +16,8 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/omnibox/browser/actions/omnibox_action_factory_android.h"
+#include "build/branding_buildflags.h"             // nogncheck
+#include "components/vector_icons/vector_icons.h"  // nogncheck
 #endif
 
 #if defined(SUPPORT_PEDALS_VECTOR_ICONS)

@@ -20,6 +20,7 @@
 #include "base/values.h"
 #include "components/origin_matcher/origin_matcher.h"
 #include "content/browser/android/java/java_bridge_thread.h"
+#include "content/common/gin_java_bridge.mojom.h"
 #include "content/test/test_render_frame_host.h"
 #include "content/test/test_render_view_host.h"
 #include "content/test/test_web_contents.h"

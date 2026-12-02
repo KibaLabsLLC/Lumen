@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "base/logging.h"
 #include "base/sequence_checker.h"
+#include "components/browser_actuator/internal/proto/task_ingress.pb.h"
 #include "components/stream_transport/public/common.h"
 
 namespace browser_actuator {
