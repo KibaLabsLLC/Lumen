@@ -432,13 +432,24 @@ template("single_gcc_toolchain") {
       } else {
         main_so_file = sofile_with_symbols
       }
+
+      # `{{libs}}` carries a prebuilt Rust stdlib when `rust_prebuilt_stdlib` is
+      # set, and the Rust rlibs in `{{rlibs}}` refer back to it, so the two
+      # lists have to share one link group (see the comment in the `link`
+      # tool). The aix linker has no `--start-group`.
+      group_start_flag = ""
+      group_end_flag = ""
+      if (current_os != "aix") {
+        group_start_flag = "-Wl,--start-group"
+        group_end_flag = "-Wl,--end-group "
+      }
       link_command = "$ld -shared $soname_flag {{ldflags}}${extra_ldflags} -o \"$main_so_file\" "
 
       if (use_mold_separate_debug_file) {
         # TODO(40208899): See if it adding --detach for local builds helps.
         link_command += "\"-Wl,--separate-debug-file=$sofile_with_symbols\" -Wl,--no-detach "
       }
-      link_command += "@\"$rspfile\" {{rlibs}}"
+      link_command += "@\"$rspfile\" {{rlibs}} $group_end_flag"
 
       # Generate a map file to be used for binary size analysis.
       # Map file adds ~10% to the link time on a z620.
@@ -475,13 +486,13 @@ template("single_gcc_toolchain") {
       command += "-- $link_command $solink_extra_flags"
 
       if (target_cpu == "mipsel" && is_component_build && is_android) {
-        rspfile_content = "-Wl,--start-group -Wl,--whole-archive {{inputs}} {{solibs}} -Wl,--no-whole-archive {{libs}} -Wl,--end-group"
+        rspfile_content = "$group_start_flag -Wl,--whole-archive {{inputs}} {{solibs}} -Wl,--no-whole-archive {{libs}}"
       } else if (current_os == "aix") {
         # --whole-archive, --no-whole-archive flags are not available on the aix
         # ld.
         rspfile_content = "{{inputs}} {{solibs}} {{libs}}"
       } else {
-        rspfile_content = "-Wl,--whole-archive {{inputs}} {{solibs}} -Wl,--no-whole-archive {{libs}}"
+        rspfile_content = "-Wl,--whole-archive {{inputs}} {{solibs}} -Wl,--no-whole-archive $group_start_flag {{libs}}"
       }
 
       description = "SOLINK $sofile"
@@ -550,6 +561,17 @@ template("single_gcc_toolchain") {
       } else {
         main_so_file = sofile_with_symbols
       }
+
+      # `{{libs}}` carries a prebuilt Rust stdlib when `rust_prebuilt_stdlib` is
+      # set, and the Rust rlibs in `{{rlibs}}` refer back to it, so the two
+      # lists have to share one link group (see the comment in the `link`
+      # tool). The aix linker has no `--start-group`.
+      group_start_flag = ""
+      group_end_flag = ""
+      if (current_os != "aix") {
+        group_start_flag = "-Wl,--start-group"
+        group_end_flag = "-Wl,--end-group "
+      }
       link_command = "$ld -shared $soname_flag {{ldflags}}${extra_ldflags} -o \"$main_so_file\" "
 
       if (use_mold_separate_debug_file) {
@@ -575,7 +597,7 @@ template("single_gcc_toolchain") {
       link_wrapper =
           rebase_path("//build/toolchain/gcc_link_wrapper.py", root_build_dir)
       command = "\"$python_path\" \"$link_wrapper\" --output=\"$sofile\"$strip_switch$map_switch -- $link_command"
-      rspfile_content = "$whole_archive_flag {{inputs}} {{solibs}} $no_whole_archive_flag {{libs}} {{rlibs}}"
+      rspfile_content = "$whole_archive_flag {{inputs}} {{solibs}} $no_whole_archive_flag $group_start_flag {{libs}} {{rlibs}} $group_end_flag"
 
       description = "SOLINK_MODULE $sofile"
 
@@ -649,7 +671,18 @@ template("single_gcc_toolchain") {
       # We need to specify link groups, at least, for single pass linkers. I.e.
       # Rust libraries are alpha-sorted instead of by dependencies so they fail
       # to link if not properly ordered or grouped.
-      link_command += "$start_group_flag @\"$rspfile\" $end_group_flag {{solibs}} {{libs}} $start_group_flag {{rlibs}} $end_group_flag"
+      #
+      # `{{libs}}` is grouped together with `{{rlibs}}` for the same reason. A
+      # prebuilt Rust stdlib reaches the linker through `libs` (see
+      # //build/rust/std:prebuilt_stdlib_libs), so `libstd`, `libcore` and
+      # `liballoc` are named before the Rust rlibs in `{{rlibs}}`. When one of
+      # those rlibs refers to a shared generic instantiated in the stdlib (for
+      # example `<alloc::vec::Vec<u8> as core::ops::drop::Drop>::drop`, or
+      # `core::slice::copy_from_slice_impl::<u8>`), a single pass linker has
+      # already scanned the stdlib archives by then and fails with an undefined
+      # symbol. Keeping both lists in one group makes the stdlib resolvable
+      # from the rlibs regardless of that order.
+      link_command += "$start_group_flag @\"$rspfile\" $end_group_flag {{solibs}} $start_group_flag {{libs}} {{rlibs}} $end_group_flag"
 
       # Generate a map file to be used for binary size analysis.
       # Map file adds ~10% to the link time on a z620.

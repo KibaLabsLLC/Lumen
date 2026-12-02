@@ -55,18 +55,20 @@ if (toolchain_has_rust) {
     ]
   }
 
-  if (!use_chromium_rust_toolchain) {
-    # A custom toolchain (`rust_sysroot_absolute`, e.g. a distro Rust) keeps the
-    # backtrace decoder that `std` uses in separate rlibs inside its sysroot.
-    # Recent Rust releases ship `gimli`, `addr2line`, `miniz_oxide` and
-    # `adler2` there, and that toolchain's prebuilt `libstd` refers to them, so
-    # they have to reach the C++ link line too. Otherwise targets that link a
-    # Rust rlib from C++ fail with undefined `gimli::`/`addr2line::`/`miniz_`
-    # `oxide::` symbols (for instance `//net/tools/root_store_tool`).
+  if (!is_win && rust_prebuilt_stdlib) {
+    # A prebuilt `libstd` links its DWARF decoder and its decompressor as
+    # separate rlibs which ship in the same sysroot directory: `addr2line`,
+    # `gimli`, `miniz_oxide` and `adler2`. A C++ link that pulls in a Rust rlib
+    # needs them on the command line too, or it fails with undefined
+    # `gimli::`/`addr2line::`/`miniz_oxide::` symbols (for instance
+    # `//net/tools/root_store_tool`).
     #
-    # Upstream expects these through the `added_rust_stdlib_libs` GN arg, which
-    # no distro build sets; default them here so such a toolchain links without
-    # extra configuration. `removed_rust_stdlib_libs` can still drop them.
+    # Only the prebuilt path needs this: when the stdlib is built from source
+    # (see `rules`) those crates are GN targets and arrive through `std`.
+    # Upstream instead expects them in the `added_rust_stdlib_libs` GN arg,
+    # which a prebuilt-stdlib configuration does not set.
+    # `removed_rust_stdlib_libs` can still drop them for a toolchain that does
+    # not ship them.
     stdlib_files += [
       "addr2line",
       "adler2",
