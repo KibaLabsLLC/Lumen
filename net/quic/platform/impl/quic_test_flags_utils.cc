@@ -24,8 +24,10 @@ QuicFlagSaverImpl::QuicFlagSaverImpl() {
 QuicFlagSaverImpl::~QuicFlagSaverImpl() {
 #define QUICHE_FLAG(type, flag, internal_value, external_value, doc) \
   FLAGS_##flag = saved_##flag##_;
+#include "net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h"
 #undef QUICHE_FLAG
 #define QUICHE_PROTOCOL_FLAG(type, flag, ...) FLAGS_##flag = saved_##flag##_;
+#include "net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h"
 #undef QUICHE_PROTOCOL_FLAG
 }
 
@@ -35,6 +37,7 @@ QuicFlagChecker::QuicFlagChecker() {
       << "Flag set to an unexpected value.  A prior test is likely "      \
       << "setting a flag without using a QuicFlagSaver. Use QuicTest to " \
          "avoid this issue.";
+#include "net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h"
 #undef QUICHE_FLAG
 
 #define QUICHE_PROTOCOL_FLAG_CHECK(type, flag, value)                     \
@@ -54,6 +57,7 @@ QuicFlagChecker::QuicFlagChecker() {
               DEFINE_QUICHE_PROTOCOL_FLAG_SINGLE_VALUE)
 #define QUICHE_PROTOCOL_FLAG(...) \
   QUICHE_PROTOCOL_FLAG_MACRO_CHOOSER(__VA_ARGS__)(__VA_ARGS__)
+#include "net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h"
 #undef QUICHE_PROTOCOL_FLAG
 #undef QUICHE_PROTOCOL_FLAG_MACRO_CHOOSER
 #undef GET_6TH_ARG

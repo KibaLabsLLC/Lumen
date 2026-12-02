@@ -456,6 +456,64 @@ i18n converters and tests, `l10n_util_locales_list.inc`,
 five `chrome_root_store` `-inc.cc` files under `net/data/ssl`. Re-running the
 pass over `base`, `net`, `components` and `ui` plans zero.
 
+### When the `#define` and its `#undef` are all that are left
+
+The include an X-macro list reads is the line the import was least likely to
+leave a trace of: the `#define` above it and the `#undef` below stay, so the
+file still looks like a list, and the build reports what the empty list
+produced rather than the missing line. `--report-xmacro` looks for exactly that
+shape, and needs no oracle to see it:
+
+```
+python3 tools/gn_import_repair/repair_includes.py --report-xmacro \
+    --oracle-tree /tmp/era159 --oracle-tree /tmp/mainoracle
+empty #define/#undef blocks: 4 in 1 files (4 with an include to restore)
+  net/quic/platform/impl/quic_test_flags_utils.cc:25: QUICHE_FLAG - restore net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h
+  net/quic/platform/impl/quic_test_flags_utils.cc:28: QUICHE_PROTOCOL_FLAG - restore net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h
+  net/quic/platform/impl/quic_test_flags_utils.cc:33: QUICHE_FLAG - restore net/third_party/quiche/src/quiche/common/quiche_feature_flags_list.h
+  net/quic/platform/impl/quic_test_flags_utils.cc:55: QUICHE_PROTOCOL_FLAG - restore net/third_party/quiche/src/quiche/common/quiche_protocol_flags_list.h
+```
+
+A `#define` whose replacement text is only a comment is a documentation
+place-holder, not a list: `xxhash.h` keeps `#  define XXH_NAMESPACE /* YOUR NAME
+HERE */` directly above its `#undef`, inside `#ifdef XXH_DOXYGEN`, and a macro
+that expands to nothing but a comment cannot stand in for entries. A pair
+upstream writes the same way is not damage either: `render_frame_impl.cc`
+defines `STATIC_ASSERT_ENUM` and undefines it with nothing between, both
+fitting oracles do the same, and the report says so in place of an include
+(`2 fitting oracle(s) have no line there either`).
+
+The check found a real one straight away. `quic_test_flags_utils.cc` includes
+the flags list once per macro block - the saver, the restorer and the checker -
+and the restore pass had refused the second, third and fourth copies because
+the file already included that path, which is the rule that keeps a re-run from
+duplicating a line. A pair that holds nothing is now allowed to take its
+include back: four lines returned, and the file is byte-identical to era 159's
+again.
+
+### One guard per generated name
+
+The generated-name guards had grown to answer one question twice.
+`Tree.gn_strings` held every `.h` a GN file spells out and `Tree.gen_outputs`
+held every `outputs` entry; both were asked "may this name be missing from the
+checkout because the build writes it?", and an `outputs` entry naming a `.h`
+was in both. They are one set now (`gen_outputs`, any extension), so a `.inc`
+an `action` writes and a header a template writes get the same answer.
+
+`GENERATED_PATTERNS` keeps one entry per template that writes a name the GN
+text never spells out - `mojom(...)` writes `<name>.mojom.h`, protobuf writes
+`.pb.h`/`.pbzero.h`, `grit` and `vector_icons` likewise - and lost the three
+another entry already matched: `.mojom-shared-internal`, `.mojom-features` and
+`.mojom-mojolpm` are all `.mojom(-...).h`. `.rs.h` and `_jni.h` stay, at the
+end: the build-file guards refuse a header nothing generates, but a binding
+whose `.rs` file is not in the checkout falls through them, and only the
+pattern then says the header resolves. Dropping those two to "keep it tidy"
+changed the answer for 54 includes.
+
+The merge is a rewrite, not a change of mind: every quoted include in the tree
+- 769,312 of them - was resolved by the old code and by the new code, and the
+two agreed on every one.
+
 ### Widening the newer oracle
 
 `--report-divergent` compares a file's include set against *every* oracle that
@@ -618,6 +676,21 @@ under 290 trees (`opus`, `zlib`, `libvpx`, `iamf_tools`, `sentencepiece`, the
 rest). The 45 that had no copy are gone from both upstream mirrors. Against the
 fuller oracle the prune still plans nothing, and neither does the restore pass
 over the same trees.
+
+`skia/` was still missing from the newer oracle, and that cost a build:
+
+```
+../../skia/ext/skia_utils_base.h:30:54: error: unknown type name 'SkString'
+```
+
+This checkout's copy of that header is main's text minus one declaration, so
+main fits it easily - but the oracle tree had no `skia/` at all, only era 159
+did, and with a single fitting oracle `--common-only` restores nothing. Main's
+222 `skia/` files are in the oracle now; comparing again restores the four
+lines the import stripped from the header - `SkColor.h`, `SkColorType.h`,
+`SkFlattenable.h` and `SkFontConfigInterface.h`, which is what `SkColor`,
+`SkString`, `SkFontStyle` and `SkFontConfigInterface::FontIdentity` need - and
+`skia/` plans zero afterwards.
 
 An include that lands in a file with fork edits cannot be judged this way.
 Those stay, and `--report-divergent` is what names them.
