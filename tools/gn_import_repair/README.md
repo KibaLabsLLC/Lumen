@@ -738,12 +738,46 @@ over the same trees.
 
 This checkout's copy of that header is main's text minus one declaration, so
 main fits it easily - but the oracle tree had no `skia/` at all, only era 159
-did, and with a single fitting oracle `--common-only` restores nothing. Main's
-222 `skia/` files are in the oracle now; comparing again restores the four
-lines the import stripped from the header - `SkColor.h`, `SkColorType.h`,
+did, and a single fitting oracle used to corroborate nothing. Main's 222
+`skia/` files are in the oracle now; comparing again restores the four lines
+the import stripped from the header - `SkColor.h`, `SkColorType.h`,
 `SkFlattenable.h` and `SkFontConfigInterface.h`, which is what `SkColor`,
 `SkString`, `SkFontStyle` and `SkFontConfigInterface::FontIdentity` need - and
 `skia/` plans zero afterwards.
+
+### A file can hold fewer copies of a line than its copy does
+
+Widening the oracle did not finish that class, and the next build said so:
+
+```
+../../skia/ext/font_utils.cc:92:34: error: use of undeclared identifier
+    'SkFontScanner_Make_Fontations'
+```
+
+`font_utils.cc` names `SkFontScanner_Fontations.h` four times, once per
+platform block - Android, Linux/ChromeOS, Fuchsia, and under
+`SK_TYPEFACE_FACTORY_FONTATIONS` - and the import stripped the Linux and
+Fuchsia ones. Both eras list them, so `--common-only` was ready to restore
+them, and the planner refused: the file already included that path, which is
+the rule that keeps a re-run from duplicating a line.
+
+A duplicate is only a duplicate when the file already holds as many copies of
+the header as its copy does. Each deleted include line may come back while the
+copy has a spare, so the branch that lost its line is re-formed and a file
+that still has every copy keeps refusing the extra one. Copies are counted by
+header, not by line: the surviving copy usually carries a trailing `// IWYU
+pragma: export`, and a comment is not a second include. Planning that as a
+line count put 206 lines back into 110 files, every one of them a header the
+file already had under a comment difference; counting headers leaves the two
+that the build was missing. That also covers the X-macro blocks, which is why
+the empty-`#define`/`#undef` allowance and this one agree instead of
+overlapping.
+
+An empty oracle copy is not evidence of anything, and it looks exactly like a
+file the era does not have: the partial fetch left 51 `skia/` copies at zero
+bytes, and `--common-only` then saw a single fitting oracle for each of those
+files and restored nothing from them. Refetch a stub before reading its
+silence as a missing line.
 
 An include that lands in a file with fork edits cannot be judged this way.
 Those stay, and `--report-divergent` is what names them.

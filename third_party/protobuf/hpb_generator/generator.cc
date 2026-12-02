@@ -269,6 +269,7 @@ void WriteSource(const google::protobuf::FileDescriptor* file, Context& ctx) {
            R"cc(
 #include <stddef.h>
 #include "absl/log/absl_check.h"
+#include "absl/strings/string_view.h"
 #include "$header$"
            )cc");
 

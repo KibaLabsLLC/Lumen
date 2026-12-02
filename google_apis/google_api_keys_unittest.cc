@@ -208,6 +208,8 @@ namespace override_all_official_keys_config {
 // Undef include guard so things get defined again, within this namespace.
 #undef GOOGLE_APIS_INTERNAL_GOOGLE_CHROME_API_KEYS_
 #undef GOOGLE_APIS_INTERNAL_METRICS_SIGNING_KEY_H_
+#include "google_apis/internal/google_chrome_api_keys.h"
+#include "google_apis/internal/metrics_signing_key.h"
 
 // This file must be included after the internal files defining official keys.
 #include "google_apis/default_api_keys-inc.cc"

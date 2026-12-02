@@ -16,6 +16,7 @@
 
 #include "base/posix/eintr_wrapper.h"
 #include "gtest/gtest.h"
+#include "util/linux/socket.h"
 
 namespace crashpad {
 namespace test {

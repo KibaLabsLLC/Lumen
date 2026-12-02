@@ -26,6 +26,7 @@
 #include "private/buf.h"
 #include "private/html.h"
 #include "private/error.h"
+#include "private/html.h"
 #include "private/io.h"
 #include "private/save.h"
 #include "private/tree.h"

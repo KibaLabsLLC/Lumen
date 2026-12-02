@@ -942,11 +942,31 @@ def plan_file(rel, oracles, tree):
   # An include every fitting oracle lists is not an era difference: each of
   # them describes this file and each still has the line, so a copy without
   # it has had it stripped.  One oracle's word is not enough - `lib.rs.h`
-  # came from a tag whose own build config stopped applying here.
+  # came from a tag whose own build config stopped applying here - so a file
+  # only one oracle describes is unverified rather than clean.
   common = (set.intersection(*(includes_of(lines) for _, lines, _ in fitting))
             if len(fitting) > 1 else set())
   present = {line.strip() for line in local}
   present_includes = includes_of(local)
+
+  def include_copies(lines):
+    counts = {}
+    for line in lines:
+      match = INCLUDE_RE.match(line)
+      if match:
+        counts[match.group(1)] = counts.get(match.group(1), 0) + 1
+    return counts
+
+  # The import only deletes, so a copy can hold more copies of one header than
+  # the checkout does: `skia/ext/font_utils.cc` names
+  # `SkFontScanner_Fontations.h` once per platform block, and the Linux block
+  # lost its copy while the Android block kept one.  That is not a duplicate,
+  # so a line may come back while the copy has a spare.  Counted by header,
+  # not by line: the surviving copy usually carries a trailing `// IWYU
+  # pragma: export`, and a comment is not a second include.
+  copies_upstream = include_copies(upstream)
+  copies_local = include_copies(local)
+  copies_planned = {}
   # An include this file already has is normally refused as a duplicate, but a
   # `#define`/`#undef` pair that holds nothing proves the line was there: an
   # X-macro list header is included once per block that walks it
@@ -982,8 +1002,11 @@ def plan_file(rel, oracles, tree):
         include = match.group(1)
         if include not in common:
           continue
-        if (include in present_includes and
-            j1 + len(added) not in reimportable):
+        spare = (copies_upstream.get(include, 0) -
+                 copies_local.get(include, 0) -
+                 copies_planned.get(include, 0))
+        if (line.strip() in present or include in present_includes) and not (
+            j1 + len(added) in reimportable or spare > 0):
           continue
         if target_refused(include):
           continue
@@ -991,6 +1014,7 @@ def plan_file(rel, oracles, tree):
           skipped.append((rel, include))
           continue
         present_includes.add(include)
+        copies_planned[include] = copies_planned.get(include, 0) + 1
         items.append((j1 + len(added), [line]))
       continue
     # Restore the stripped includes one line at a time.  They are interleaved
@@ -1012,13 +1036,16 @@ def plan_file(rel, oracles, tree):
       # one oracle describes has nothing to corroborate with.
       if COMMON_ONLY and (len(fitting) < 2 or include not in common):
         continue
-      if (line.strip() in present or include in present_includes) \
-          and j1 + slot not in reimportable:
+      spare = (copies_upstream.get(include, 0) - copies_local.get(include, 0)
+               - copies_planned.get(include, 0))
+      if (line.strip() in present or include in present_includes) and not (
+          j1 + slot in reimportable or spare > 0):
         continue
       if not tree.resolves(rel, include):
         skipped.append((rel, include))
         continue
       present_includes.add(include)
+      copies_planned[include] = copies_planned.get(include, 0) + 1
       items.append((j1 + slot, [line]))
   return rel, items, best[0], skipped, 'ok'
 

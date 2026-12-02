@@ -35,6 +35,7 @@
 #include "package.h"
 #include "util/file/file_io.h"
 #include "util/net/http_body.h"
+#include "util/net/http_transport.h"
 #include "util/numeric/safe_assignment.h"
 #include "util/win/module_version.h"
 

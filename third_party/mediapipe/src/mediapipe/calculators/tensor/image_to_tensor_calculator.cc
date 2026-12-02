@@ -60,6 +60,8 @@
 #include "mediapipe/gpu/gpu_service.h"
 #else
 #include "mediapipe/calculators/tensor/image_to_tensor_converter_gl_texture.h"
+#include "mediapipe/gpu/gl_calculator_helper.h"
+#include "mediapipe/gpu/gpu_service.h"
 #if MEDIAPIPE_USE_WEBGPU
 #include "mediapipe/gpu/webgpu/image_to_tensor_converter_webgpu_texture.h"
 #include "mediapipe/gpu/webgpu/webgpu_service.h"

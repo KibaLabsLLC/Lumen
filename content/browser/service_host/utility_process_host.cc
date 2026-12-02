@@ -77,6 +77,7 @@
 #include "base/synchronization/waitable_event.h"
 #include "components/app_launch_prefetch/app_launch_prefetch.h"
 #include "services/audio/public/mojom/audio_service.mojom.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 #include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
 #include "services/webnn/webnn_switches.h"
 #endif

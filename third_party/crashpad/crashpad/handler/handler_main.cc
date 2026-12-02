@@ -78,6 +78,7 @@
 #include "util/mach/bootstrap.h"
 #include "util/mach/child_port_handshake.h"
 #include "util/posix/close_stdio.h"
+#include "util/posix/signals.h"
 #elif BUILDFLAG(IS_WIN)
 #include <windows.h>
 

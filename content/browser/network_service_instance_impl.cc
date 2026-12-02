@@ -105,6 +105,7 @@
 #if BUILDFLAG(IS_LINUX)
 #include "net/base/address_map_linux.h"
 #include "net/base/address_tracker_linux.h"
+#include "services/network/public/mojom/network_interface_change_listener.mojom.h"
 #endif
 
 namespace content {

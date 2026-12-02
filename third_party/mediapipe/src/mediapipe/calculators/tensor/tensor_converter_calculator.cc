@@ -41,6 +41,7 @@
 #if !MEDIAPIPE_DISABLE_GPU
 #include "mediapipe/gpu/gpu_buffer.h"
 #include "mediapipe/gpu/gpu_buffer_format.h"
+#include "mediapipe/gpu/gpu_origin.pb.h"
 
 #if MEDIAPIPE_METAL_ENABLED
 #include "mediapipe/calculators/tensor/tensor_converter_metal.h"
