@@ -29,6 +29,7 @@
 #include "base/compiler_specific.h"
 #include "base/no_destructor.h"
 #include "base/numerics/safe_conversions.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/text/icu_error.h"
 #include "third_party/blink/renderer/platform/text/text_break_iterator_internal_icu.h"
 #include "third_party/blink/renderer/platform/wtf/thread_specific.h"

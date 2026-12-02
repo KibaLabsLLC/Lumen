@@ -14,6 +14,7 @@
 #include "components/stream_transport/public/proto_stream/stream_framer.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 namespace stream_transport {
 namespace {

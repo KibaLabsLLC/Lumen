@@ -5,6 +5,7 @@
 #ifndef MEDIA_GPU_WINDOWS_D3D12_COMMAND_ALLOCATOR_PROVIDER_H_
 #define MEDIA_GPU_WINDOWS_D3D12_COMMAND_ALLOCATOR_PROVIDER_H_
 
+#include "third_party/microsoft_dxheaders/src/include/directx/d3d12.h"
 // Windows SDK headers should be included after DirectX headers.
 
 #include <stddef.h>

@@ -7,6 +7,7 @@
 
 #include "base/memory/raw_ref.h"
 #include "pdf/buildflags.h"
+#include "third_party/ink/src/ink/strokes/in_progress_stroke.h"
 
 static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 

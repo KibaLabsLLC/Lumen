@@ -12,6 +12,7 @@
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/event_observer.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 class Connection;

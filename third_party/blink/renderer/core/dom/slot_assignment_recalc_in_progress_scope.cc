@@ -7,6 +7,7 @@
 #include "base/check_op.h"
 #include "base/debug/crash_logging.h"
 #include "base/notreached.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "third_party/blink/renderer/platform/wtf/wtf.h"
 
 namespace blink {

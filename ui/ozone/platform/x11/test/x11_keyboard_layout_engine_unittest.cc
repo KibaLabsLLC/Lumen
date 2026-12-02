@@ -15,6 +15,7 @@
 #include "ui/events/ozone/layout/scoped_keyboard_layout_engine.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/xkb.h"
 
 namespace ui {
 

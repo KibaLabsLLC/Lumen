@@ -7,6 +7,7 @@
 #include "base/time/time.h"
 #include "third_party/blink/public/mojom/frame/user_activation_notification_type.mojom-blink.h"
 #include "third_party/blink/renderer/bindings/core/v8/frozen_array.h"
+#include "third_party/blink/renderer/bindings/modules/v8/v8_xr_environment_blend_mode.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_xr_handedness.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_xr_target_ray_mode.h"
 #include "third_party/blink/renderer/core/dom/element.h"

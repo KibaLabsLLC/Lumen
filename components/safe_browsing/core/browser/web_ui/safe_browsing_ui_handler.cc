@@ -12,6 +12,7 @@
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton.h"
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton_event_observer.h"
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton_event_observer_impl.h"
+#include "components/safe_browsing/core/common/proto/csd.to_value.h"
 #include "components/user_prefs/user_prefs.h"
 
 #if BUILDFLAG(SAFE_BROWSING_DB_LOCAL) || BUILDFLAG(IS_IOS)

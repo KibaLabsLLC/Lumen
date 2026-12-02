@@ -24,10 +24,17 @@
 #include "remoting/protocol/fake_video_renderer.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/libyuv/include/libyuv/convert_argb.h"
 #include "third_party/webrtc/api/make_ref_counted.h"
 #include "third_party/webrtc/api/media_stream_interface.h"
 #include "third_party/webrtc/api/test/mock_media_stream_interface.h"
 #include "third_party/webrtc/api/test/mock_video_track.h"
+#include "third_party/webrtc/api/video/i420_buffer.h"
+#include "third_party/webrtc/api/video/video_common.h"
+#include "third_party/webrtc/api/video/video_frame.h"
+#include "third_party/webrtc/api/video/video_frame_buffer.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_frame.h"
+#include "third_party/webrtc/modules/desktop_capture/desktop_geometry.h"
 
 using testing::_;
 using testing::Return;

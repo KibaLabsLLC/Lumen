@@ -13,6 +13,8 @@
 #include "base/time/time.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/screensaver.h"
+#include "ui/gfx/x/sync.h"
 
 namespace ui {
 

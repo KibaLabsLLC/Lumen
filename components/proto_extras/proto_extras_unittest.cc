@@ -3,10 +3,20 @@
 // found in the LICENSE file.
 
 #include "base/test/values_test_util.h"
+#include "components/proto_extras/test_proto/test_proto.equal.h"
+#include "components/proto_extras/test_proto/test_proto.ostream.h"
 #include "components/proto_extras/test_proto/test_proto.pb.h"
+#include "components/proto_extras/test_proto/test_proto.test.h"
+#include "components/proto_extras/test_proto/test_proto.to_value.h"
 #include "components/proto_extras/test_proto/test_proto_dependency.pb.h"
+#include "components/proto_extras/test_proto/test_proto_dependency.to_value.h"
+#include "components/proto_extras/test_proto2/test_proto2.equal.h"
+#include "components/proto_extras/test_proto2/test_proto2.ostream.h"
 #include "components/proto_extras/test_proto2/test_proto2.pb.h"
+#include "components/proto_extras/test_proto2/test_proto2.test.h"
+#include "components/proto_extras/test_proto2/test_proto2.to_value.h"
 #include "components/proto_extras/test_proto_edition/test_proto_edition.pb.h"
+#include "components/proto_extras/test_proto_edition/test_proto_edition.to_value.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace proto_extras {

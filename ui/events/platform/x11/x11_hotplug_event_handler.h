@@ -12,6 +12,7 @@
 
 #include "base/memory/weak_ptr.h"
 #include "ui/events/devices/x11/device_list_cache_x11.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace ui {
 

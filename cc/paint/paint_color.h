@@ -6,6 +6,7 @@
 #define CC_PAINT_PAINT_COLOR_H_
 
 #include "cc/paint/deferred_property_key.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

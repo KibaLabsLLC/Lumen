@@ -6,6 +6,7 @@
 #define MEDIA_PARSERS_AV1_SVC_UTILS_H_
 
 #include "media/base/media_export.h"
+#include "third_party/libgav1/src/src/obu_parser.h"
 
 // Helpers shared by the AV1 decoders and bitstream inspectors that need to
 // recognize spatial scalability (SVC) and the AV1 RTP payload format's

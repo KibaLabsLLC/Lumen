@@ -11,6 +11,7 @@
 #include "services/tracing/public/cpp/perfetto/custom_event_recorder.h"
 #include "services/tracing/public/cpp/perfetto/histogram_samples_data_source.h"
 #include "services/tracing/public/cpp/perfetto/track_name_recorder.h"
+#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 
 #if BUILDFLAG(USE_BLINK)
 #include "services/tracing/public/cpp/heap_profiling/heap_profiling_data_source.h"

@@ -16,6 +16,7 @@
 #include "content/public/browser/shape_detection_service.h"
 #include "services/service_manager/public/cpp/interface_provider.h"
 #include "services/shape_detection/public/mojom/barcodedetection_provider.mojom.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 
 namespace wallet {
 

@@ -10,6 +10,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/alarms.h"
 
 namespace base {
 class Clock;

@@ -26,6 +26,7 @@
 #include "components/on_device_translation/service/translate_kit_client.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/common/features_generated.h"
 
 namespace on_device_translation {
 namespace {

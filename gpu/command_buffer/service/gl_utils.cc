@@ -32,6 +32,7 @@
 #endif
 
 #if BUILDFLAG(IS_LINUX)
+#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
 #include "ui/gl/gl_display.h"
 #include "ui/gl/gl_surface_egl.h"
 #endif

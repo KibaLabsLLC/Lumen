@@ -8,6 +8,10 @@
 #include <string_view>
 
 #include "base/logging.h"
+#include "chromeos/ash/experiences/extensions/common/telemetry/api/api_features.h"
+#include "chromeos/ash/experiences/extensions/common/telemetry/api/generated_schemas.h"
+#include "chromeos/ash/experiences/extensions/common/telemetry/api/manifest_features.h"
+#include "chromeos/ash/experiences/extensions/common/telemetry/api/permission_features.h"
 #include "chromeos/ash/experiences/extensions/common/telemetry/chromeos_system_extensions_api_permissions.h"
 #include "chromeos/ash/experiences/extensions/common/telemetry/chromeos_system_extensions_manifest_handler.h"
 #include "chromeos/ash/experiences/extensions/common/telemetry/grit/chromeos_system_extensions_resources.h"

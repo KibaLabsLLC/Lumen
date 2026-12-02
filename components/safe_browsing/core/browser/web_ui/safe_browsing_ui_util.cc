@@ -19,6 +19,9 @@
 #include "components/safe_browsing/core/browser/referring_app_info/referring_app_info.h"
 #include "components/safe_browsing/core/browser/web_ui/web_ui_info_singleton_event_observer.h"
 #include "components/safe_browsing/core/common/features.h"
+#include "components/safe_browsing/core/common/proto/csd.to_value.h"
+#include "components/safe_browsing/core/common/proto/realtimeapi.to_value.h"
+#include "components/safe_browsing/core/common/proto/safebrowsingv5.to_value.h"
 #include "net/base/net_errors.h"
 
 #if BUILDFLAG(IS_ANDROID)
@@ -27,7 +30,9 @@
 #endif
 
 #if BUILDFLAG(SAFE_BROWSING_DOWNLOAD_PROTECTION)
+#include "components/enterprise/common/proto/upload_request_response.to_value.h"
 #include "components/enterprise/common/proto/connectors.pb.h"
+#include "components/enterprise/common/proto/connectors.to_value.h"
 #endif
 
 using sync_pb::GaiaPasswordReuse;

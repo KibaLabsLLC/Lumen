@@ -9,6 +9,7 @@
 #include <optional>
 #include <utility>
 
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().

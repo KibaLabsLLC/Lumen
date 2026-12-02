@@ -20,6 +20,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "net/base/base64.h"
 #include "net/base/features.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 #include "url/gurl.h"
 
 namespace net {

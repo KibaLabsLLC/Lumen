@@ -12,6 +12,7 @@
 #include "base/check_op.h"
 #include "base/memory/scoped_refptr.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xkb.h"
 #include "ui/gfx/x/xproto.h"
 #include "ui/gfx/x/xproto_internal.h"
 #include "ui/gfx/x/xproto_types.h"

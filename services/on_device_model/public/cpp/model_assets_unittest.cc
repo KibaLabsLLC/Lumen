@@ -16,6 +16,7 @@
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/dawn/include/dawn/dawn_proc.h"
 
 namespace on_device_model {
 namespace {

@@ -13,6 +13,7 @@
 #include "ui/events/ozone/layout/stub/stub_keyboard_layout_engine.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event_observer.h"
+#include "ui/gfx/x/xkb.h"
 
 namespace ui {
 

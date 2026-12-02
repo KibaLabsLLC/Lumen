@@ -23,6 +23,7 @@
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/zstd/src/lib/zstd.h"
 #include "ui/base/webui/web_ui_util.h"
 #include "url/gurl.h"
 
