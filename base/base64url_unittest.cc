@@ -12,6 +12,7 @@
 #include "base/strings/string_view_util.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 using testing::ElementsAreArray;
 using testing::Optional;

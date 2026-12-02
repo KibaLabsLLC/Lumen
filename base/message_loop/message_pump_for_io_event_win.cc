@@ -35,6 +35,7 @@
 #include "base/trace_event/interned_args_helper.h"
 #include "base/trace_event/typed_macros.h"
 #include "base/win/scoped_handle.h"
+#include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_message_pump.pbzero.h"
 
 namespace base {
 

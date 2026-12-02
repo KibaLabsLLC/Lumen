@@ -11,8 +11,10 @@
 #include <utility>
 
 #include "base/check.h"
+#include "base/i18n/transliterator_buildflags.h"
 
 #if BUILDFLAG(BUILD_RUST_TRANSLIT)
+#include "base/i18n/transliterator.rs.h"
 #include "base/strings/string_view_rust.h"
 #include "base/strings/utf_string_conversions.h"
 #include "third_party/rust/cxx/v1/cxx.h"
@@ -22,6 +24,7 @@
 #include "base/containers/fixed_flat_map.h"
 #include "base/i18n/unicodestring.h"
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/i18n/unicode/translit.h"
 #if UCONFIG_NO_TRANSLITERATION
 #error \
     "enable_rust_translit=false requires ICU4C transliteration (UCONFIG_NO_TRANSLITERATION=0)"

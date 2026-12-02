@@ -23,6 +23,7 @@
 #include "base/observer_list_internal.h"
 #include "base/sequence_checker.h"
 #include "build/build_config.h"
+#include "third_party/crubit/support/annotations.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 //

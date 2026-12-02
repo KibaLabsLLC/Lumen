@@ -11,6 +11,7 @@
 #include "base/synchronization/lock_subtle.h"
 #include "base/thread_annotations.h"  // IWYU pragma: export
 #include "build/build_config.h"
+#include "third_party/crubit/support/annotations.h"
 
 #if EXPENSIVE_DCHECKS_ARE_ON()
 #include "base/compiler_specific.h"

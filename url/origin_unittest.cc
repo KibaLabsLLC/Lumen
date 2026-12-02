@@ -9,7 +9,9 @@
 
 #include <type_traits>
 
+#include "base/base64.h"
 #include "base/memory/raw_ptr.h"
+#include "base/pickle.h"
 #include "base/test/scoped_feature_list.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

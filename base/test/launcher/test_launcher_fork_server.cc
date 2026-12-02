@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "base/check.h"
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/containers/span.h"
 #include "base/dcheck_is_on.h"

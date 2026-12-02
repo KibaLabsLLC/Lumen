@@ -11,6 +11,7 @@
 #include "base/task/single_thread_task_runner.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/memory_jni/MemoryPressureListener_jni.h"
 
 using base::android::JavaRef;
 

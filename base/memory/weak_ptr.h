@@ -85,6 +85,7 @@
 #include "base/memory/safe_ref_traits.h"
 #include "base/sequence_checker.h"
 #include "base/synchronization/atomic_flag.h"
+#include "third_party/crubit/support/annotations.h"
 
 namespace base {
 

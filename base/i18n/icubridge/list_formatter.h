@@ -14,6 +14,8 @@
 #include "base/i18n/language_tag.h"
 #include "base/memory/ref_counted.h"
 #include "base/types/pass_key.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/i18n/unicode/listformatter.h"
 
 namespace base::i18n {
 

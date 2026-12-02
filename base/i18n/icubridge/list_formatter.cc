@@ -16,6 +16,11 @@
 #include "base/i18n/language_tag.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/strings/string_util.h"
+#include "third_party/icu/source/common/unicode/locid.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/common/unicode/utypes.h"
+#include "third_party/icu/source/i18n/unicode/listformatter.h"
+#include "third_party/icu/source/i18n/unicode/ulistformatter.h"
 
 namespace base::i18n {
 

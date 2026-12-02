@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "base/i18n/transliterator_buildflags.h"
 #include "base/test/gtest_util.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"

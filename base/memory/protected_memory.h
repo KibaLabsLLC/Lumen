@@ -84,6 +84,7 @@
 #include "base/compiler_specific.h"
 #include "base/gtest_prod_util.h"
 #include "base/memory/page_size.h"
+#include "base/memory/protected_memory_buildflags.h"
 #include "base/memory/raw_ref.h"
 #include "base/no_destructor.h"
 #include "base/synchronization/lock.h"

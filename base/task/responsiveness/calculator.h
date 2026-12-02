@@ -19,6 +19,7 @@
 #include "base/time/time.h"
 #include "base/types/id_type.h"
 #include "build/build_config.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/application_status_listener.h"

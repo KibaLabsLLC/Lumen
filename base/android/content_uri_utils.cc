@@ -16,6 +16,7 @@
 #include "base/time/time.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "base/content_uri_utils_jni/ContentUriUtils_jni.h"
 
 using base::android::ConvertUTF8ToJavaString;
 using base::android::JavaRef;

@@ -13,6 +13,7 @@
 #include <utility>
 
 #include "base/component_export.h"
+#include "third_party/crubit/support/annotations.h"
 
 class GURL;
 

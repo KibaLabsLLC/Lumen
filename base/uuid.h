@@ -15,6 +15,7 @@
 #include "base/base_export.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "build/robolectric_buildflags.h"
 #include "third_party/abseil-cpp/absl/base/config.h"
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ROBOLECTRIC)

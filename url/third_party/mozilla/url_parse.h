@@ -15,6 +15,7 @@
 #include "base/compiler_specific.h"
 #include "base/component_export.h"
 #include "base/numerics/safe_conversions.h"
+#include "third_party/crubit/support/annotations.h"
 
 namespace url {
 
