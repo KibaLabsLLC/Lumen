@@ -27,6 +27,7 @@
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/native_ui_types.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/sync.h"
 #include "ui/gfx/x/xproto.h"
 #include "ui/ozone/test/mock_platform_window_delegate.h"
 #include "ui/platform_window/extensions/x11_extension_delegate.h"
