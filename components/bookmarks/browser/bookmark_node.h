@@ -22,6 +22,7 @@
 #include "base/uuid.h"
 #include "components/bookmarks/browser/bookmark_form_factor.h"
 #include "components/bookmarks/browser/titled_url_node.h"
+#include "ui/base/models/tree_node_model.h"
 #include "ui/gfx/image/image.h"
 #include "url/gurl.h"
 

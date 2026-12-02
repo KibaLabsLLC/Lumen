@@ -726,15 +726,54 @@ def prune_plan(rel, oracle_roots):
     copies.append(all_includes_of(lines))
   if not copies:
     return rel, [], 'stale'
-  extra = all_includes_of(local) - set.intersection(*copies)
+  kept = set.intersection(*copies)
+  extra = all_includes_of(local) - kept
+  # A copy that names the same header by another path is not evidence
+  # against it.  Brotli in main writes `common/platform.h` where this tree
+  # writes `../common/platform.h`; the header is the same one, reached through
+  # a different include dir, and dropping it would lose the macros the file
+  # uses.  The basename is what ties the two spellings together.
+  respelled = {include for include in extra
+               if any(include.rsplit('/', 1)[-1] == named.rsplit('/', 1)[-1]
+                      for named in kept)}
+  extra -= respelled
   if not extra:
-    return rel, [], 'ok'
+    return rel, [], ('respelled' if respelled else 'ok')
   drop = []
   for index, line in enumerate(local):
     match = INCLUDE_RE.match(line) or ANGLE_NAME_RE.match(line)
-    if match and match.group(1) in extra:
-      drop.append((index, line))
+    if not match or match.group(1) not in extra:
+      continue
+    if _header_only_this_tree_has(rel, match.group(1), oracle_roots):
+      continue
+    drop.append((index, line))
   return rel, drop, 'ok'
+
+
+def _header_only_this_tree_has(rel, include, oracle_roots):
+  """True when the include names a header this tree has and the copy's tree
+  does not - so the copy is a different revision of a vendored tree, not this
+  file's revision.
+
+  Brotli here is older than main's: this tree has `state.h` and
+  `static_init.h`, main renamed them to `enc_state.h` and
+  `enc_static_init.h`, and the file bodies agree either way.  Dropping the
+  include because main's copy spells the revision differently would take away
+  a header this tree still compiles against.  A generated header is never
+  counted: main generates it too, so its absence from the oracle tree says
+  nothing.
+  """
+  if include.startswith('gen/') or '/gen/' in include or 'grit/' in include:
+    return False
+  if include.endswith(('.pb.h', '.pbzero.h', '.mojom.h', '.rs.h', '_jni.h',
+                       '.inc', 'buildflags.h', 'build_config.h')):
+    return False
+  candidates = [os.path.normpath(os.path.join(os.path.dirname(rel), include)),
+                os.path.normpath(include)]
+  if not any(pathlib.Path(ROOT, c).is_file() for c in candidates):
+    return False
+  return not any(pathlib.Path(root, path).is_file()
+                 for root in oracle_roots for path in candidates)
 
 
 def _prune_task(item):
@@ -995,9 +1034,13 @@ def main():
       results = list(pool.map(_prune_task, todo, chunksize=16))
     plans = {rel: drop for rel, drop, status in results if drop}
     unproven = [rel for rel, _, status in results if status == 'stale']
+    respelled = [rel for rel, _, status in results if status == 'respelled']
     total = sum(len(drop) for drop in plans.values())
     print(f'files with an include the copy lacks: {len(plans)}  '
           f'includes: {total}')
+    if respelled:
+      print(f'files where the copy names a header by another path, left '
+            f'alone: {len(respelled)}')
     for rel in list(plans)[:10]:
       for index, line in plans[rel][:3]:
         print(f'  {rel}:{index + 1}: {line}')

@@ -8,6 +8,7 @@
 #include "ui/aura/window.h"
 #include "ui/aura/window_tree_host.h"
 #include "ui/base/test/ui_controls_aura.h"
+#include "ui/base/test/ui_controls_internal_win.h"
 
 namespace {
 

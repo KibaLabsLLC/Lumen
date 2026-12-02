@@ -558,6 +558,39 @@ dropped 860 includes in 737 files, `ipcz` now matches main byte for byte, and
 a second run finds nothing. Re-running the restore passes over the same
 subtrees still plans zero, so the two directions agree.
 
+The whole-tree run dropped 860 includes in 735 files. Nine of them were not
+stray lines at all: `ui/base/models/tree_node_model.h` is only called
+`ui/base/models/tree_model.h` in main, so `bookmark_node.h` here still needs
+it, and the same goes for the include of `ui/base/test/ui_controls_internal_win.h`,
+`services/network/public/cpp/avail_language_header_parser.h`, two woff2
+headers in `web_font_decoder.cc` and a moved Blink gles test header. Those
+nine are back; 851 stay gone.
+
+Two shapes look like a line the copy lacks but are not, and both are now
+refused:
+
+- **The copy names the same header by another path.** This tree writes
+  `../common/platform.h`, main writes `common/platform.h`; the header is the
+  same one reached through a different include dir, and dropping it would lose
+  `platform.h` outright. The basename is what ties the two spellings together.
+- **The header exists here and nowhere in the copy's tree.** A vendor import
+  carries its own revision, so a rename upstream reads as a deletion here:
+  main renamed `ui/base/models/tree_node_model.h` to `tree_model.h`, and
+  brotli's `state.h` and `static_init.h` to `enc_state.h` and
+  `enc_static_init.h`. Three brotli encoders still have the old names and still
+  compile against them. Generated headers are exempt: main generates those too,
+  so their absence from an oracle tree says nothing.
+
+With both, the run plans nothing and says how much it held back - 53 files on
+one path spelling or another, and the rest by renamed headers.
+
+The `third_party` trees that had no newer copy were covered one file at a time,
+because the archive endpoint refused those paths: 3,404 of 3,449 source files
+under 290 trees (`opus`, `zlib`, `libvpx`, `iamf_tools`, `sentencepiece`, the
+rest). The 45 that had no copy are gone from both upstream mirrors. Against the
+fuller oracle the prune still plans nothing, and neither does the restore pass
+over the same trees.
+
 An include that lands in a file with fork edits cannot be judged this way.
 Those stay, and `--report-divergent` is what names them.
 

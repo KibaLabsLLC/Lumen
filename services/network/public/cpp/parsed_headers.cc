@@ -16,6 +16,7 @@
 #include "net/http/http_response_headers.h"
 #include "net/reporting/reporting_header_parser.h"
 #include "net/url_request/clear_site_data.h"
+#include "services/network/public/cpp/avail_language_header_parser.h"
 #include "services/network/public/cpp/client_hints.h"
 #include "services/network/public/cpp/connection_allowlist.h"
 #include "services/network/public/cpp/connection_allowlist_parser.h"
