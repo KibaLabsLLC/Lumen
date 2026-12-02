@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_ui.h"

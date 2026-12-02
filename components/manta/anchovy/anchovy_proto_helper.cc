@@ -17,6 +17,7 @@
 #include "base/values.h"
 #include "components/manta/anchovy/anchovy_requests.h"
 #include "components/manta/manta_service_callbacks.h"
+#include "components/manta/proto/anchovy.pb.h"
 
 namespace manta::anchovy {
 

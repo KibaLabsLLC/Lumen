@@ -19,9 +19,11 @@
 #include "net/cert/x509_util.h"
 #include "services/cert_verifier/cert_net_url_loader/cert_net_fetcher_url_loader.h"
 #include "services/cert_verifier/cert_verifier_service_factory.h"
+#include "services/network/public/mojom/cert_verifier_service.mojom.h"
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
 #include "components/certificate_transparency/chrome_require_ct_delegate.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #endif  // BUILDFLAG(IS_CT_SUPPORTED)
 
 namespace cert_verifier {

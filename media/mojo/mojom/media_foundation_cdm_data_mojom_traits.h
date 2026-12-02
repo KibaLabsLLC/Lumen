@@ -8,6 +8,7 @@
 #include "base/files/file_path.h"
 #include "base/unguessable_token.h"
 #include "media/cdm/media_foundation_cdm_data.h"
+#include "media/mojo/mojom/cdm_document_service.mojom.h"
 
 namespace mojo {
 

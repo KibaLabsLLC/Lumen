@@ -19,6 +19,9 @@
 #include "ui/gfx/android/view_configuration.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/SuggestionInfo_jni.h"
+#include "content/public/android/content_jni_headers/TextSuggestionHost_jni.h"
+#include "content/public/android/content_jni_headers/TextSuggestionPopupController_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::ConvertJavaStringToUTF8;

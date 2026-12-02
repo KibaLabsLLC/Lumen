@@ -7,6 +7,8 @@
 #include "base/check.h"
 #include "base/no_destructor.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
+#include "third_party/skia/experimental/rust_ico/decoder/SkIcoRustDecoder.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace blink {
 

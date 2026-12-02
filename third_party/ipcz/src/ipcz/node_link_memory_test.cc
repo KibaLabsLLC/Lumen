@@ -17,6 +17,7 @@
 #include "ipcz/metrics.h"
 #include "ipcz/node.h"
 #include "ipcz/node_link.h"
+#include "ipcz/node_link_memory.h"
 #include "ipcz/node_name.h"
 #include "ipcz/parcel.h"
 #include "reference_drivers/sync_reference_driver.h"

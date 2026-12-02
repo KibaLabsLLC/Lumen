@@ -36,15 +36,22 @@
 #include "media/cast/sender/video_sender.h"
 #include "media/cast/test/openscreen_test_helpers.h"
 #include "media/cast/test/utility/default_config.h"
+#include "media/media_buildflags.h"
 #include "media/video/video_decode_accelerator.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/ip_address.h"
+#include "services/network/public/mojom/clear_data_filter.mojom.h"
 #include "services/viz/public/cpp/gpu/gpu.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/cast/streaming/message_fields.h"
+#include "third_party/openscreen/src/cast/streaming/public/offer_messages.h"
+#include "third_party/openscreen/src/cast/streaming/remoting_capabilities.h"
+#include "third_party/openscreen/src/cast/streaming/sender_message.h"
+#include "third_party/openscreen/src/cast/streaming/ssrc.h"
 
 using media::cast::FrameSenderConfig;
 using media::cast::MockSender;

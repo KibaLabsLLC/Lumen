@@ -11,6 +11,8 @@
 #include "base/time/time.h"
 #include "remoting/base/compound_buffer.h"
 #include "remoting/base/constants.h"
+#include "remoting/proto/event.pb.h"
+#include "remoting/proto/internal.pb.h"
 #include "remoting/protocol/input_stub.h"
 #include "remoting/protocol/message_serialization.h"
 

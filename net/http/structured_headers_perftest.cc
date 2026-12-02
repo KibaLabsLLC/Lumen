@@ -9,6 +9,7 @@
 
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
+#include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
 namespace net::structured_headers {
 

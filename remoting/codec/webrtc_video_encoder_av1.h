@@ -9,6 +9,9 @@
 #include "remoting/codec/encoder_bitrate_filter.h"
 #include "remoting/codec/video_encoder_active_map.h"
 #include "remoting/codec/webrtc_video_encoder.h"
+#include "third_party/libaom/source/libaom/aom/aom_encoder.h"
+#include "third_party/libaom/source/libaom/aom/aom_image.h"
+#include "third_party/libaom/source/libaom/aom/aomcx.h"
 
 namespace webrtc {
 class DesktopFrame;

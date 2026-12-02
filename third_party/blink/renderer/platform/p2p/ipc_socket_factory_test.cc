@@ -27,6 +27,7 @@
 #include "third_party/blink/renderer/platform/testing/fake_mojo_binding_context.h"
 #include "third_party/blink/renderer/platform/weborigin/known_ports.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
+#include "third_party/webrtc/api/transport/ecn_marking.h"
 #include "third_party/webrtc_overrides/environment.h"
 
 namespace blink {

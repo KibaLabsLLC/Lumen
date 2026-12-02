@@ -16,6 +16,8 @@
 #include "media/base/video_encoder.h"
 #include "media/base/video_frame_converter.h"
 #include "media/base/video_frame_pool.h"
+#include "third_party/libaom/source/libaom/aom/aom_encoder.h"
+#include "third_party/libaom/source/libaom/aom/aomcx.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/size.h"
 

@@ -21,7 +21,9 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "net/net_buildflags.h"
 #include "services/network/network_context.h"
+#include "services/network/public/mojom/url_loader_factory.mojom.h"
 
 namespace safe_browsing {
 

@@ -13,6 +13,7 @@
 #include "url/url_util.h"
 
 // List below origin_matcher_internal.h, so OriginMatcherRule's a complete type.
+#include "components/origin_matcher/origin_matcher.mojom.h"
 
 namespace origin_matcher {
 

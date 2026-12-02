@@ -29,7 +29,11 @@
 #include "gpu/config/gpu_finch_features.h"
 #include "gpu/config/gpu_switches.h"
 #include "gpu/config/webgpu_blocklist_impl.h"
+#include "skia/buildflags.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/angle/src/gpu_info_util/SystemInfo.h"  // nogncheck
+#include "third_party/skia/include/core/SkGraphics.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_context.h"
 #include "ui/gl/gl_egl_api_implementation.h"
@@ -57,6 +61,11 @@
 #endif
 
 #if BUILDFLAG(USE_DAWN)
+#include "third_party/dawn/include/dawn/dawn_proc.h"             // nogncheck
+#include "third_party/dawn/include/dawn/native/DawnNative.h"     // nogncheck
+#include "third_party/dawn/include/dawn/native/OpenGLBackend.h"  // nogncheck
+#include "third_party/dawn/include/dawn/webgpu.h"                // nogncheck
+#include "third_party/dawn/include/dawn/webgpu_cpp.h"            // nogncheck
 #if BUILDFLAG(IS_WIN)
 #endif
 #endif

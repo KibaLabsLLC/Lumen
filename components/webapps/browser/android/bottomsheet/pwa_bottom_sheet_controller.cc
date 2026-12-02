@@ -27,6 +27,8 @@
 #include "ui/gfx/text_elider.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/webapps/browser/android/webapps_jni_headers/PwaBottomSheetControllerProvider_jni.h"
+#include "components/webapps/browser/android/webapps_jni_headers/PwaBottomSheetController_jni.h"
 
 using base::ASCIIToUTF16;
 using base::android::ConvertUTF16ToJavaString;

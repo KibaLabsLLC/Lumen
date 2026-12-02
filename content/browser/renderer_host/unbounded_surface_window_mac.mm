@@ -28,6 +28,7 @@
 #include "content/public/common/content_switches.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/common/input/web_mouse_wheel_event.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/accelerated_widget_mac/display_ca_layer_tree.h"
 #import "ui/base/cocoa/base_view.h"
 #include "ui/base/cocoa/cursor_utils.h"

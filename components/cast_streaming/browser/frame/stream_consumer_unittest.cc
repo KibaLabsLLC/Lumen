@@ -21,6 +21,10 @@
 #include "components/cast_streaming/common/frame/frame_trace_flow.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/cast/streaming/impl/receiver_packet_router.h"  // nogncheck
+#include "third_party/openscreen/src/cast/streaming/public/constants.h"
+#include "third_party/openscreen/src/cast/streaming/public/environment.h"
+#include "third_party/openscreen/src/cast/streaming/public/receiver.h"
 
 namespace cast_streaming {
 namespace {

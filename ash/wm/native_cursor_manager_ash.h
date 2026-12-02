@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "ash/ash_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/display/display.h"
 #include "ui/wm/core/cursor_loader.h"
 #include "ui/wm/core/native_cursor_manager.h"

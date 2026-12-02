@@ -29,8 +29,10 @@
 #include "content/test/test_render_view_host.h"
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/blink/public/mojom/webid/digital_identity_request.mojom.h"
 
 namespace content {
 namespace {

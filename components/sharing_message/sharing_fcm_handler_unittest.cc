@@ -11,6 +11,7 @@
 #include "components/sharing_message/fake_sharing_handler_registry.h"
 #include "components/sharing_message/mock_sharing_message_handler.h"
 #include "components/sharing_message/mock_sharing_message_sender.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_handler_registry.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"

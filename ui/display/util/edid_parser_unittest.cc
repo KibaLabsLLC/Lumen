@@ -21,6 +21,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "crypto/hash.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/gfx/geometry/size.h"
 

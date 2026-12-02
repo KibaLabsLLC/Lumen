@@ -35,6 +35,7 @@
 #include "components/sync/model/metadata_batch.h"
 #include "components/sync/model/model_error.h"
 #include "components/sync/model/mutable_data_batch.h"
+#include "components/sync/protocol/autofill_entity_suppression_specifics.pb.h"
 #include "components/sync/protocol/entity_data.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

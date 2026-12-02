@@ -18,6 +18,7 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "remoting/base/util.h"
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
 
 namespace remoting {
 

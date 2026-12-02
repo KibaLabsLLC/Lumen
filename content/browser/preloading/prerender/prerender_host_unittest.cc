@@ -38,8 +38,10 @@
 #include "content/test/test_render_view_host.h"
 #include "content/test/test_web_contents.h"
 #include "net/http/http_request_headers.h"
+#include "services/metrics/public/cpp/ukm_builders.h"
 #include "services/network/public/cpp/headers_matcher.h"
 #include "third_party/blink/public/common/loader/loader_constants.h"
+#include "third_party/blink/public/mojom/speculation_rules/speculation_rules.mojom-shared.h"
 
 namespace content {
 namespace {

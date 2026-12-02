@@ -27,6 +27,7 @@
 #include "components/sync/nigori/keystore_keys_cryptographer.h"
 #include "components/sync/nigori/nigori_state.h"
 #include "components/sync/nigori/sync_encryption_handler_observer_list.h"
+#include "components/sync/protocol/nigori_specifics.pb.h"
 
 namespace syncer {
 

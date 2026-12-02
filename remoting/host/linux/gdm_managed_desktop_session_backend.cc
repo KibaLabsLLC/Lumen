@@ -35,6 +35,7 @@
 #include "remoting/host/desktop_session.h"
 #include "remoting/host/linux/desktop_session_linux.h"
 #include "remoting/host/linux/remote_display_session_manager.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 
 namespace remoting {
 

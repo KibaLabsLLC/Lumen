@@ -12,6 +12,10 @@
 #include "base/test/tracing/trace_test_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/platform/api/time.h"
+#include "third_party/openscreen/src/platform/api/trace_event.h"
+#include "third_party/openscreen/src/platform/base/error.h"
+#include "third_party/openscreen/src/platform/base/trace_logging_types.h"
 
 namespace openscreen_platform {
 namespace {

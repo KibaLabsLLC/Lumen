@@ -7,6 +7,8 @@
 
 #include "base/memory/self_deleting.h"
 #include "base/memory/weak_ptr.h"
+#include "components/web_distiller/content/common/mojom/distiller_javascript_service.mojom.h"
+#include "components/web_distiller/core/mojom/distilled_page_prefs.mojom.h"
 #include "content/public/browser/document_service.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 

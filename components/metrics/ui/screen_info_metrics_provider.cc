@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "build/build_config.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"
 

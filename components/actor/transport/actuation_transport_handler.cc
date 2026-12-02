@@ -14,6 +14,8 @@
 #include "base/functional/callback_helpers.h"
 #include "base/logging.h"
 #include "components/actor/core/task_id.h"
+#include "components/actor/public/mojom/actor_types.mojom.h"
+#include "components/actor/transport/proto/actuation_transport.pb.h"
 #include "components/stream_transport/public/common.h"
 #include "components/stream_transport/public/transport_session.h"
 

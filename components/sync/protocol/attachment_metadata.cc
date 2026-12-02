@@ -14,6 +14,7 @@
 #include "base/time/time.h"
 #include "base/trace_event/memory_usage_estimator.h"
 #include "components/sync/base/time.h"
+#include "components/sync/protocol/attachment.pb.h"
 
 namespace syncer {
 

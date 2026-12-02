@@ -17,6 +17,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/supported_types.h"
 #include "media/base/video_codecs.h"
+#include "media/media_buildflags.h"
 #include "ui/display/display_switches.h"
 
 #if BUILDFLAG(IS_ANDROID)

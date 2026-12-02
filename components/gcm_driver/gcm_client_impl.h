@@ -35,6 +35,7 @@
 #include "google_apis/gcm/engine/unregistration_request.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "net/http/http_status_code.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom.h"
 
 class GURL;
 

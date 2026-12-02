@@ -7,6 +7,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/trace_event/trace_session_observer.h"
+#include "third_party/openscreen/src/platform/api/trace_logging_platform.h"
 
 namespace openscreen_platform {
 

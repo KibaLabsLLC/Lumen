@@ -19,6 +19,7 @@
 #include "components/gcm_driver/common/gcm_message.h"
 #include "components/gcm_driver/registration_info.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "services/network/public/mojom/proxy_resolving_socket.mojom-forward.h"
 
 namespace base {
 class FilePath;

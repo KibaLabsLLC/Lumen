@@ -17,6 +17,7 @@
 #include "remoting/base/rsa_key_pair.h"
 #include "remoting/base/test_rsa_key_pair.h"
 #include "remoting/proto/remote_support_service.h"
+#include "remoting/proto/remoting/v1/remote_support_host_messages.pb.h"
 #include "remoting/signaling/fake_signal_strategy.h"
 #include "remoting/signaling/signaling_address.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"

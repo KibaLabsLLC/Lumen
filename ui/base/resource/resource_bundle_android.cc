@@ -25,6 +25,7 @@
 #include "ui/base/ui_base_paths.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/base/ui_base_jni_headers/ResourceBundle_jni.h"
 
 namespace ui {
 

@@ -40,6 +40,7 @@
 #include "net/test/test_data_directory.h"
 #include "services/cert_verifier/cert_net_url_loader/cert_net_fetcher_url_loader.h"
 #include "services/cert_verifier/cert_verifier_service_factory.h"
+#include "services/network/public/mojom/cert_verifier_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/platform_test.h"
 

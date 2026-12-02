@@ -16,6 +16,7 @@
 #include "net/quic/quic_session_key.h"
 #include "net/quic/quic_socket_config_step.h"
 #include "net/socket/socket_tag.h"
+#include "net/third_party/quiche/src/quiche/quic/core/quic_server_id.h"
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 namespace net::test {
 // static

@@ -29,6 +29,7 @@
 #include "components/metrics/metrics_service_accessor.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/private_insights/event_queue.h"
+#include "components/private_insights/events/contextual_cue_log_event.pb.h"
 #include "components/private_insights/populations/population.h"
 
 class PrefService;

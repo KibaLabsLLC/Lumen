@@ -14,6 +14,10 @@
 #include "base/types/strong_alias.h"
 #include "base/unguessable_token.h"
 #include "build/build_config.h"
+#include "printing/mojom/print.mojom-forward.h"
+#include "third_party/skia/include/core/SkDocument.h"
+#include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkSerialProcs.h"
 #include "ui/accessibility/ax_tree_update_forward.h"
 
 class SkWStream;

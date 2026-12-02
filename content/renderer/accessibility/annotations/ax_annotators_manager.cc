@@ -10,6 +10,7 @@
 #include "content/renderer/accessibility/annotations/ax_image_annotator.h"
 #include "content/renderer/accessibility/render_accessibility_impl.h"
 #include "content/renderer/render_frame_impl.h"
+#include "services/screen_ai/buildflags/buildflags.h"
 #include "third_party/blink/public/web/web_document.h"
 
 #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)

@@ -18,6 +18,8 @@
 #include "media/base/media_switches.h"
 #include "media/base/test_data_util.h"
 #include "media/cdm/clear_key_cdm_common.h"
+#include "media/media_buildflags.h"
+#include "media/mojo/buildflags.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/win/windows_version.h"

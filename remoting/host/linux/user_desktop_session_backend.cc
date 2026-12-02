@@ -45,6 +45,7 @@
 #include "remoting/host/linux/login_session_manager.h"
 #include "remoting/host/linux/session_routing_config.h"
 #include "remoting/host/linux/user_session_eligibility.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/pam_utils.h"
 
 namespace remoting {

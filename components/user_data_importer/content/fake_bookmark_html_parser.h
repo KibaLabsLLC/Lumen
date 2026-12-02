@@ -13,6 +13,7 @@
 
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
+#include "components/user_data_importer/mojom/bookmark_html_parser.mojom.h"
 
 namespace user_data_importer {
 

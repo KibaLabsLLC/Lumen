@@ -8,6 +8,8 @@
 
 #include "base/memory/read_only_shared_memory_region.h"
 #include "media/base/video_frame.h"
+#include "media/capture/mojom/video_capture_buffer.mojom.h"
+#include "media/capture/mojom/video_capture_types.mojom.h"
 #include "media/cast/test/utility/video_utility.h"
 
 namespace mirroring {

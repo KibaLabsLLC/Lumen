@@ -20,6 +20,8 @@
 #include "components/omnibox/common/composebox_features.h"
 #include "components/omnibox/common/input_state.h"
 #include "net/base/url_util.h"
+#include "third_party/omnibox_proto/tool_config.pb.h"
+#include "third_party/omnibox_proto/url_param.pb.h"
 #include "url/gurl.h"
 
 namespace contextual_search {

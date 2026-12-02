@@ -5,6 +5,7 @@
 #ifndef ASH_WEBUI_COMMON_SEA_PEN_PROVIDER_H_
 #define ASH_WEBUI_COMMON_SEA_PEN_PROVIDER_H_
 
+#include "ash/webui/common/mojom/sea_pen.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 
 namespace base::i18n {

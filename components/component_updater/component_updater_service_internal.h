@@ -19,6 +19,7 @@
 #include "base/sequence_checker.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
+#include "build/branding_buildflags.h"
 #include "components/component_updater/update_scheduler.h"
 #include "components/update_client/persisted_data.h"
 #include "net/base/network_change_notifier.h"

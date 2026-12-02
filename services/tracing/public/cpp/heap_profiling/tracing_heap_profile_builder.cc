@@ -16,6 +16,12 @@
 #include "base/threading/platform_thread.h"
 #include "services/tracing/public/cpp/heap_profiling/heap_profiling_data_source.h"
 #include "services/tracing/public/cpp/perfetto/perfetto_data_source_names.h"
+#include "third_party/perfetto/include/perfetto/tracing/platform.h"
+#include "third_party/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/profiling/profile_common.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/profiling/stack_sample.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet.pbzero.h"
+#include "third_party/perfetto/protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 
 namespace tracing {
 

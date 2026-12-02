@@ -9,6 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/webui/file_manager/file_manager_ui_delegate.h"
+#include "ash/webui/file_manager/mojom/file_manager.mojom.h"
 #include "ash/webui/system_apps/public/system_web_app_ui_config.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"

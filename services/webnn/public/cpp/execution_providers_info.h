@@ -12,6 +12,7 @@
 #include "base/memory/raw_span.h"
 #include "base/strings/cstring_view.h"
 #include "services/webnn/public/cpp/package_version.h"
+#include "services/webnn/public/mojom/webnn_device.mojom.h"
 
 namespace webnn {
 

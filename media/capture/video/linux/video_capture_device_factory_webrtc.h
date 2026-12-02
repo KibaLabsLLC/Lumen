@@ -9,8 +9,11 @@
 
 #include "base/memory/weak_ptr.h"
 #include "base/task/single_thread_task_runner.h"
+#include "build/config/linux/dbus/buildflags.h"
 #include "media/capture/video/video_capture_device_factory.h"
 #include "media/capture/video_capture_types.h"
+#include "third_party/webrtc/common_video/libyuv/include/webrtc_libyuv.h"
+#include "third_party/webrtc/modules/video_capture/video_capture_options.h"
 
 #if !defined(WEBRTC_USE_PIPEWIRE)
 #error "This file is only built when PipeWire is enabled (rtc_use_pipewire)."

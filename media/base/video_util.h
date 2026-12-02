@@ -15,6 +15,8 @@
 #include "media/base/video_transformation.h"
 #include "media/base/video_types.h"
 #include "skia/ext/rgba_to_yuva.h"
+#include "third_party/skia/include/core/SkImage.h"
+#include "third_party/skia/include/core/SkYUVAInfo.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 

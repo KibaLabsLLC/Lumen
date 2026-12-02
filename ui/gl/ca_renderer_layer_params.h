@@ -12,6 +12,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "third_party/abseil-cpp/absl/container/inlined_vector.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"

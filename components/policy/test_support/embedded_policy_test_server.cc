@@ -18,6 +18,7 @@
 #include "components/policy/test_support/request_handler_for_check_user_account.h"
 #include "components/policy/test_support/request_handler_for_chrome_report.h"
 #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
+#include "components/policy/proto/chrome_extension_policy.pb.h"
 #endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
 #include "components/policy/test_support/client_storage.h"
 #include "components/policy/test_support/policy_storage.h"

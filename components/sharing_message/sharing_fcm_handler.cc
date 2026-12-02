@@ -11,11 +11,14 @@
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 #include "components/gcm_driver/gcm_driver.h"
+#include "components/sharing_message/proto/sharing_message_type.pb.h"
 #include "components/sharing_message/sharing_constants.h"
 #include "components/sharing_message/sharing_handler_registry.h"
 #include "components/sharing_message/sharing_message_handler.h"
 #include "components/sharing_message/sharing_message_sender.h"
 #include "components/sharing_message/sharing_metrics.h"
+#include "third_party/perfetto/include/perfetto/tracing/track.h"
+#include "third_party/re2/src/re2/re2.h"
 
 namespace {
 

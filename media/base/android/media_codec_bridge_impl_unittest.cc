@@ -34,6 +34,7 @@
 #include "media/base/video_codecs.h"
 #include "media/base/video_frame.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/libyuv/include/libyuv/convert_from.h"
 
 using testing::ElementsAre;
 using testing::IsNull;

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/containers/flat_map.h"
+#include "components/user_data_importer/mojom/bookmark_html_parser.mojom.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 
 namespace user_data_importer {

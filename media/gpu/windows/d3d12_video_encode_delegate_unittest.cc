@@ -16,6 +16,7 @@
 #include "media/gpu/windows/d3d12_copy_command_list_wrapper.h"
 #include "media/gpu/windows/format_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/microsoft_dxheaders/src/include/directx/d3dx12_core.h"
 
 using testing::_;
 using testing::Mock;

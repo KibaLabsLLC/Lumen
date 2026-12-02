@@ -23,6 +23,7 @@
 #include "components/prefs/pref_name_set.h"
 #include "components/prefs/segregated_pref_store.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/preferences/public/mojom/tracked_preference_validation_delegate.mojom.h"
 #include "services/preferences/tracked/pref_hash_filter.h"
 #include "services/preferences/tracked/pref_hash_store_impl.h"
 #include "services/preferences/tracked/temp_scoped_dir_cleaner.h"

@@ -18,6 +18,7 @@
 #include "components/metrics/metrics_upload_scheduler.h"
 #include "components/metrics/structured/recorder.h"
 #include "components/metrics/structured/reporting/structured_metrics_reporting_service.h"
+#include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/structured_metrics_client.h"
 #include "components/metrics/structured/structured_metrics_prefs.h"
 #include "components/metrics/structured/structured_metrics_recorder.h"

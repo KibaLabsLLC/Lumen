@@ -11,6 +11,7 @@
 #include "media/base/video_transformation.h"
 #include "third_party/blink/renderer/platform/platform_export.h"
 #include "third_party/blink/renderer/platform/webrtc/webrtc_video_frame_adapter.h"
+#include "third_party/webrtc/api/video/video_frame_buffer.h"
 
 namespace blink {
 

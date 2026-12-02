@@ -15,6 +15,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/zlib/google/compression_utils_portable.h"
+#include "third_party/zstd/src/lib/zstd.h"
 #include "tools/binary_size/libsupersize/viewer/caspian/model.h"
 
 namespace caspian {

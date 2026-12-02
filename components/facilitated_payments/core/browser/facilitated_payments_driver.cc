@@ -14,6 +14,7 @@
 #include "build/build_config.h"
 #include "components/facilitated_payments/core/browser/facilitated_payments_client.h"
 #include "components/facilitated_payments/core/metrics/facilitated_payments_metrics.h"
+#include "components/facilitated_payments/core/validation/payment_qr_validator_cxx.rs.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/strings/utf_string_conversions.h"

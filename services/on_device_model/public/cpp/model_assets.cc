@@ -21,6 +21,7 @@
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/default_construct_tag.h"
+#include "third_party/dawn/include/dawn/dawn_proc.h"
 
 #if BUILDFLAG(IS_WIN)
 #include "base/task/thread_pool.h"

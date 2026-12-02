@@ -17,6 +17,8 @@
 #include "base/time/time.h"
 #include "components/endpoint_fetcher/endpoint_fetcher.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/manta.pb.h"
+#include "components/manta/proto/rpc_status.pb.h"
 #include "net/http/http_status_code.h"
 
 namespace manta {

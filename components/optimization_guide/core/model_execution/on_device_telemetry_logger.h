@@ -10,6 +10,7 @@
 
 #include "base/time/time.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_names.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-shared.h"
 
 namespace optimization_guide {
 

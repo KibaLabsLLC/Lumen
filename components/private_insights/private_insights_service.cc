@@ -38,6 +38,8 @@
 #include "google_apis/google_api_keys.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "third_party/abseil-cpp/absl/status/statusor.h"
+#include "third_party/federated_compute/src/fcp/client/example_query_result.pb.h"
+#include "third_party/federated_compute/src/fcp/client/fl_runner.h"
 #include "url/gurl.h"
 
 namespace private_insights {

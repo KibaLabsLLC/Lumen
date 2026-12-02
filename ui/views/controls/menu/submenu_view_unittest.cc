@@ -13,6 +13,7 @@
 #include "ui/accessibility/accessibility_features.h"
 #include "ui/accessibility/ax_tree_id.h"
 #include "ui/accessibility/platform/ax_platform_for_test.h"
+#include "ui/base/mojom/menu_source_type.mojom-shared.h"
 #include "ui/views/accessibility/tree/widget_ax_manager_test_api.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/menu/menu_controller.h"

@@ -18,6 +18,7 @@
 #include "components/crash/android/anr_build_id_provider.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/crash/android/anr_collector_jni_headers/AnrCollector_jni.h"
 
 namespace {
 

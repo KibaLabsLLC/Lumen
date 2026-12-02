@@ -16,9 +16,11 @@
 #include "gpu/command_buffer/service/scheduler.h"
 #include "gpu/config/gpu_finch_features.h"
 #include "gpu/ipc/common/command_buffer_id.h"
+#include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/service/gpu_channel_manager.h"
 #include "gpu/ipc/service/gpu_channel_test_common.h"
 #include "gpu/ipc/service/shared_image_stub.h"
+#include "ipc/constants.mojom.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 
 namespace gpu {

@@ -7,6 +7,7 @@
 
 #include <tuple>
 
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace ui::decoration {
 

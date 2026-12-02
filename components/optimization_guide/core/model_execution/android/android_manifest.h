@@ -10,6 +10,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/token.h"
 #include "base/types/expected.h"
+#include "components/optimization_guide/proto/manifest.pb.h"
+#include "components/optimization_guide/public/mojom/model_broker.mojom-forward.h"
 
 namespace optimization_guide {
 

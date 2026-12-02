@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
 

@@ -12,6 +12,7 @@
 #include "ui/aura/client/aura_constants.h"
 #include "ui/aura/window.h"
 #include "ui/base/class_property.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/color/color_provider_source_observer.h"
 #include "ui/views/widget/widget.h"
 #include "ui/wm/core/decoration_controller.h"

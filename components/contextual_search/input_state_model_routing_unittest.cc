@@ -16,6 +16,8 @@
 #include "components/omnibox/common/composebox_features.h"
 #include "components/omnibox/common/input_state.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/omnibox_proto/model_config.pb.h"
+#include "third_party/omnibox_proto/tool_config.pb.h"
 #include "url/gurl.h"
 
 namespace contextual_search {

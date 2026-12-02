@@ -30,6 +30,7 @@
 #include "media/cast/constants.h"
 #include "media/cast/encoding/encoding_support.h"
 #include "media/cast/encoding/video_encoder.h"
+#include "media/media_buildflags.h"
 #include "media/video/gpu_video_accelerator_factories.h"
 #include "media/video/video_encode_accelerator_adapter.h"
 #include "media/video/video_encoder_info.h"

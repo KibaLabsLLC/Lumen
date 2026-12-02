@@ -33,6 +33,7 @@
 #include "build/build_config.h"
 #include "components/activity_reporter/activity_reporter.h"
 #include "components/activity_reporter/activity_reporter_for_testing.h"
+#include "components/activity_reporter/buildflags.h"
 #include "components/activity_reporter/configurator.h"
 #include "components/activity_reporter/constants.h"
 #include "components/activity_reporter/features.h"

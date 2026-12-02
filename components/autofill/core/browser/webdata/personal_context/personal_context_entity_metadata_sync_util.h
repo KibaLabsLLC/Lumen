@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/types/strong_alias.h"
 #include "components/autofill/core/browser/data_model/autofill_ai/entity_type.h"
+#include "components/sync/protocol/autofill_entity_suppression_specifics.pb.h"
 #include "crypto/hash.h"
 
 namespace syncer {

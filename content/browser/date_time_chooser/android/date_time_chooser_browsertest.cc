@@ -14,6 +14,8 @@
 #include "content/public/test/content_browser_test_content_browser_client.h"
 #include "content/public/test/content_browser_test_utils.h"
 #include "content/shell/browser/shell.h"
+#include "third_party/blink/public/mojom/choosers/date_time_chooser.mojom.h"
+#include "ui/base/ime/mojom/ime_types.mojom.h"
 #include "url/gurl.h"
 
 namespace content {

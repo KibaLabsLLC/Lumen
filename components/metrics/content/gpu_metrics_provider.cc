@@ -8,6 +8,7 @@
 #include "build/build_config.h"
 #include "content/public/browser/gpu_data_manager.h"
 #include "gpu/config/gpu_info.h"
+#include "third_party/metrics_proto/system_profile.pb.h"
 
 namespace metrics {
 

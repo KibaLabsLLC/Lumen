@@ -7,6 +7,7 @@
 #include "components/omnibox/browser/autocomplete_scheme_classifier.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/omnibox/browser/scheme_classifier_jni/AutocompleteSchemeClassifier_jni.h"
 
 namespace jni_zero {
 template <>

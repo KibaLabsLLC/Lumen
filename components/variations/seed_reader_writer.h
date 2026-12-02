@@ -22,6 +22,7 @@
 #include "base/version_info/channel.h"
 #include "build/build_config.h"
 #include "components/variations/metrics.h"
+#include "components/variations/proto/stored_seed_info.pb.h"
 
 class PrefService;
 

@@ -17,6 +17,7 @@
 #include "content/public/browser/digital_identity_provider.h"
 #include "content/public/browser/document_service.h"
 #include "content/public/browser/web_contents_observer.h"
+#include "third_party/blink/public/mojom/webid/digital_identity_request.mojom.h"
 
 namespace content {
 

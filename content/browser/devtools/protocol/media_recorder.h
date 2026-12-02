@@ -23,13 +23,16 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "content/browser/devtools/devtools_stream_file.h"
+#include "content/browser/devtools/protocol/protocol.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/desktop_media_id.h"
+#include "content/services/devtools_media_encoding_service/public/mojom/devtools_media_encoding_service.mojom.h"
 #include "media/base/audio_capturer_source.h"
 #include "media/capture/video/video_frame_receiver.h"
 #include "media/capture/video/video_frame_receiver_types.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/shared_remote.h"
+#include "third_party/blink/public/mojom/mediastream/media_stream.mojom-shared.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace base {

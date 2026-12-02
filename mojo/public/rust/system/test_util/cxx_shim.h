@@ -19,6 +19,7 @@ using ScopedDefaultProcessErrorHandler =
     mojo::ScopedDefaultProcessErrorHandlerForTesting;
 }  // namespace rustmojo_system_api
 
+#include "mojo/public/rust/system/test_util/test_util.rs.h"
 
 namespace rustmojo_system_api {
 

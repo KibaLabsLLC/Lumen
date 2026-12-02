@@ -6,6 +6,8 @@
 
 #include "base/containers/heap_array.h"
 #include "third_party/blink/renderer/platform/fonts/shaping/hb_shim.h"
+#include "third_party/skia/include/core/SkStream.h"
+#include "third_party/skia/include/core/SkTypeface.h"
 
 namespace blink {
 

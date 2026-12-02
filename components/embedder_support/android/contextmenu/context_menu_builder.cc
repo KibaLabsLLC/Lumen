@@ -14,11 +14,13 @@
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_process_host.h"
 #include "third_party/blink/public/common/context_menu_data/context_menu_data.h"
+#include "third_party/blink/public/mojom/annotation/annotation.mojom-shared.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "ui/menus/android/menu_model_bridge.h"
 #include "url/android/gurl_android.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/embedder_support/android/context_menu_jni/ContextMenuParams_jni.h"
 
 using base::android::ConvertUTF16ToJavaString;
 

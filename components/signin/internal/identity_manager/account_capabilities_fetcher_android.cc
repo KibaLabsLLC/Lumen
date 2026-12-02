@@ -14,6 +14,7 @@
 #include "components/signin/public/identity_manager/account_info.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/signin/public/android/jni_headers/AccountCapabilitiesFetcher_jni.h"
 
 AccountCapabilitiesFetcherAndroid::AccountCapabilitiesFetcherAndroid(
     const CoreAccountInfo& account_info,

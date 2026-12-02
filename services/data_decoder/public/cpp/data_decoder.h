@@ -15,6 +15,8 @@
 #include "base/values.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/data_decoder/public/cpp/service_provider.h"
+#include "services/data_decoder/public/mojom/data_decoder_service.mojom.h"
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 
 namespace mojo_base {
 class BigBuffer;

@@ -12,6 +12,8 @@
 #include "base/test/test_discardable_memory_allocator.h"
 #include "base/time/time.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/compositor/layer.h"
 #include "ui/compositor/layer_nine_patch.h"
 #include "ui/decoration/decoration.h"

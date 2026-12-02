@@ -14,6 +14,7 @@
 
 #include "base/functional/callback.h"
 #include "base/values.h"
+#include "components/actor/public/mojom/actor_types.mojom-shared.h"
 
 namespace ttc {
 

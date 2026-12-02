@@ -20,6 +20,7 @@
 #include "build/build_config.h"
 #include "chromeos/ash/components/dbus/debug_daemon/debug_daemon_client.h"
 #include "components/prefs/pref_service.h"
+#include "third_party/cros_system_api/dbus/debugd/dbus-constants.h"
 
 #if !defined(ARCH_CPU_X86_64)
 #error "SchedulerConfigurationManager is only supported on x86_64."

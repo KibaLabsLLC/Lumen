@@ -31,6 +31,7 @@
 #include "base/types/expected.h"
 #include "build/build_config.h"
 #include "components/on_device_translation/features.h"
+#include "components/on_device_translation/service/proto/translate_kit_api.pb.h"
 #include "components/on_device_translation/service/translate_kit_structs.h"
 
 #if BUILDFLAG(IS_ANDROID)

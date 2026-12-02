@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/extension_id.h"
 #include "extensions/common/stack_frame.h"
 

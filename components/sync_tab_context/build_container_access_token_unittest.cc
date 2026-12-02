@@ -14,6 +14,8 @@
 #include "base/time/time.h"
 #include "base/uuid.h"
 #include "components/sync/model/crypto/agile_symmetric_key_set.h"
+#include "components/sync/protocol/encryption.pb.h"
+#include "components/sync/protocol/tab_context_container_access_token.pb.h"
 #include "components/sync_tab_context/container_id.h"
 #include "components/sync_tab_context/ephemeral_key_fetcher.h"
 #include "google_apis/gaia/gaia_id.h"

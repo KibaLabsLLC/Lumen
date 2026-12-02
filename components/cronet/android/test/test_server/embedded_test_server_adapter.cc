@@ -174,6 +174,7 @@ FromJniType<cronet::NativeTestServerServerCertificateConfig>(
 }  // namespace jni_zero
 
 // Uses the declarations above, so must come after them.
+#include "components/cronet/android/cronet_test_apk_jni/NativeTestServer_jni.h"
 
 namespace jni_zero {
 

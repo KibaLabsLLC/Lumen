@@ -34,6 +34,7 @@
 #include "remoting/host/linux/linux_process_launcher_delegate.h"
 #include "remoting/host/linux/login_session_manager.h"
 #include "remoting/host/linux/user_session_eligibility.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/pam_utils.h"
 #include "remoting/host/worker_process_launcher.h"
 

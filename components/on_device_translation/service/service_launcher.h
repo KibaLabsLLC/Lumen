@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "components/on_device_translation/public/mojom/on_device_translation_service.mojom-forward.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 
 namespace on_device_translation {

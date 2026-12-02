@@ -21,9 +21,14 @@
 #include "base/task/thread_pool.h"
 #include "base/types/expected_macros.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "services/webnn/buildflags.h"
 #include "services/webnn/error.h"
 #include "services/webnn/public/cpp/webnn_trace.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom.h"
+#include "services/webnn/public/mojom/webnn_device.mojom.h"
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
+#include "services/webnn/public/mojom/webnn_graph.mojom.h"
 #include "services/webnn/tflite/buffer_content_tflite.h"
 #include "services/webnn/tflite/context_impl_litert.h"
 #include "services/webnn/tflite/graph_builder_tflite.h"
@@ -32,16 +37,38 @@
 #include "services/webnn/webnn_graph_impl.h"
 #include "services/webnn/webnn_switches.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/dawn/include/dawn/native/DawnNative.h"
+#include "third_party/dawn/include/dawn/webgpu.h"
+#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
+#include "third_party/litert/buildflags.h"
+#include "third_party/litert/src/litert/c/litert_common.h"
+#include "third_party/litert/src/litert/cc/litert_compiled_model.h"
+#include "third_party/litert/src/litert/cc/litert_element_type.h"
+#include "third_party/litert/src/litert/cc/litert_environment.h"
+#include "third_party/litert/src/litert/cc/litert_environment_options.h"
+#include "third_party/litert/src/litert/cc/litert_expected.h"
+#include "third_party/litert/src/litert/cc/litert_layout.h"
+#include "third_party/litert/src/litert/cc/litert_model.h"
+#include "third_party/litert/src/litert/cc/litert_options.h"
+#include "third_party/litert/src/litert/cc/litert_ranked_tensor_type.h"
+#include "third_party/litert/src/litert/cc/litert_tensor_buffer.h"
+#include "third_party/litert/src/litert/cc/options/litert_gpu_options.h"
+#include "third_party/litert/src/litert/core/buffer_error_reporter.h"
+#include "third_party/litert/src/tflite/tools/verifier.h"
 
 #if BUILDFLAG(BUILD_LITERT_WITH_ML_DRIFT)
+#include "third_party/litert/src/litert/c/internal/litert_accelerator_def.h"
 
 extern "C" const LiteRtAcceleratorDef LiteRtAcceleratorImpl;
 #endif
 
 #if BUILDFLAG(BUILD_LITERT_WITH_XNNPACK)
+#include "third_party/litert/src/tflite/delegates/xnnpack/xnnpack_delegate.h"
+#include "third_party/xnnpack/src/include/xnnpack.h"  // nogncheck
 #endif
 
 #if BUILDFLAG(WEBNN_ENABLE_TFLITE_PROFILER)
+#include "third_party/litert/src/litert/cc/litert_profiler.h"
 #endif
 
 namespace webnn::litert {

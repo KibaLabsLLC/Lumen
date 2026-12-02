@@ -13,8 +13,10 @@
 #include "build/build_config.h"
 #include "components/optimization_guide/core/model_execution/on_device_model_names.h"
 #include "components/optimization_guide/core/model_execution/test/feature_config_builder.h"
+#include "components/optimization_guide/proto/on_device_model_execution_config.pb.h"
 #include "services/on_device_model/public/cpp/model_assets.h"
 #include "services/on_device_model/public/cpp/test_support/fake_service.h"
+#include "third_party/dawn/include/dawn/dawn_proc.h"
 
 namespace optimization_guide {
 

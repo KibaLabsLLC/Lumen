@@ -32,6 +32,9 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/content_switches.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
+#include "third_party/blink/public/mojom/webid/digital_identity_request.mojom-forward.h"
+#include "third_party/re2/src/re2/re2.h"
 
 using blink::mojom::RequestDigitalIdentityStatus;
 using RequestStatusForMetrics =

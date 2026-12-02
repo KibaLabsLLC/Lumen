@@ -8,6 +8,7 @@
 #include "base/files/file_path.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/values.h"
+#include "services/preferences/public/mojom/preferences.mojom.h"
 
 class PersistentPrefStore;
 namespace os_crypt_async {

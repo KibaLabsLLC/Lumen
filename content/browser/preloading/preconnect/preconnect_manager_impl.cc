@@ -25,6 +25,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "net/base/request_priority.h"
 #include "services/network/public/cpp/constants.h"
+#include "services/network/public/mojom/connection_change_observer_client.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 
 namespace content {
 

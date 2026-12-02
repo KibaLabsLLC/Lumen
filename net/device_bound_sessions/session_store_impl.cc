@@ -32,6 +32,7 @@
 #include "net/base/features.h"
 #include "net/base/schemeful_site.h"
 #include "net/device_bound_sessions/deletion_reason.h"
+#include "net/device_bound_sessions/proto/storage.pb.h"
 #include "net/device_bound_sessions/session.h"
 #include "net/device_bound_sessions/session_store.h"
 

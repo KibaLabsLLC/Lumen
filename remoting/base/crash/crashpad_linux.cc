@@ -32,6 +32,7 @@
 #include "remoting/base/passwd_utils.h"
 #include "remoting/base/secure_file_reader.h"
 #include "remoting/base/username.h"
+#include "remoting/base/version.h"
 #include "third_party/crashpad/crashpad/client/crashpad_client.h"
 
 namespace remoting {

@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "ui/events/devices/x11/events_devices_x11_export.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace base {
 template <typename T>

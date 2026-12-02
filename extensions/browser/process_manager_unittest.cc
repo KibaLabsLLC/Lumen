@@ -8,6 +8,7 @@
 
 #include "base/auto_reset.h"
 #include "base/process/kill.h"
+#include "build/android_buildflags.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/browser/site_instance.h"
 #include "content/public/common/content_client.h"

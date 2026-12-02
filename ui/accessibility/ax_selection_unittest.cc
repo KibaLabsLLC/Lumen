@@ -5,6 +5,7 @@
 #include "ui/accessibility/ax_selection.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/accessibility/ax_constants.mojom.h"
 #include "ui/accessibility/test_single_ax_tree_manager.h"
 
 // Helper macro for testing selection values and maintain

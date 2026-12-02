@@ -24,6 +24,10 @@
 #include "remoting/protocol/fake_video_renderer.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/webrtc/api/make_ref_counted.h"
+#include "third_party/webrtc/api/media_stream_interface.h"
+#include "third_party/webrtc/api/test/mock_media_stream_interface.h"
+#include "third_party/webrtc/api/test/mock_video_track.h"
 
 using testing::_;
 using testing::Return;

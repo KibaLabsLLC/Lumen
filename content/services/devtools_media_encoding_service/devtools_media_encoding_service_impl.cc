@@ -16,6 +16,7 @@
 #include "media/base/decoder_buffer.h"
 #include "media/base/offloading_audio_encoder.h"
 #include "media/base/video_frame.h"
+#include "media/media_buildflags.h"
 #include "media/mojo/common/media_type_converters.h"
 #include "media/muxers/mp4_muxer.h"
 #include "media/muxers/mp4_muxer_delegate.h"

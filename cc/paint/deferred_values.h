@@ -12,6 +12,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "cc/paint/animation_curve_proxy.h"
 #include "cc/paint/paint_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 
 namespace cc {
 

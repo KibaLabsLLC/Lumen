@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/logging.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 
 namespace em = enterprise_management;
 

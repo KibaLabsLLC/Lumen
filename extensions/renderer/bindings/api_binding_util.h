@@ -16,6 +16,7 @@
 #include "base/types/expected.h"
 #include "extensions/renderer/bindings/api_binding_hooks.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "v8/include/v8.h"
 
 namespace extensions {
 class APISignature;

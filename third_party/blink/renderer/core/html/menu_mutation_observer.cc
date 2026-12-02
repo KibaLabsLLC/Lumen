@@ -4,12 +4,14 @@
 
 #include "third_party/blink/renderer/core/html/menu_mutation_observer.h"
 
+#include "third_party/blink/renderer/bindings/core/v8/v8_mutation_observer_init.h"
 #include "third_party/blink/renderer/core/dom/element_traversal.h"
 #include "third_party/blink/renderer/core/dom/mutation_record.h"
 #include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/core/html/forms/select_mutation_observer.h"
 #include "third_party/blink/renderer/core/html/html_anchor_element.h"
 #include "third_party/blink/renderer/core/html/html_menu_owner_element.h"
+#include "third_party/blink/renderer/core/html_names.h"
 
 namespace blink {
 

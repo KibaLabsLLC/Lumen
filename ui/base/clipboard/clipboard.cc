@@ -25,6 +25,7 @@
 #include "build/build_config.h"
 #include "net/base/mime_util.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
+#include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/clipboard/clipboard_constants.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"

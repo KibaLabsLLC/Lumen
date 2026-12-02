@@ -6,6 +6,7 @@
 #define COMPONENTS_OMNIBOX_BROWSER_OMNIBOX_TRIGGERED_FEATURE_SERVICE_H_
 
 #include "base/containers/enum_set.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 // Tracks the features that trigger during an omnibox session and records them
 // to the logs. This is used for counterfactual slicing metrics by feature.

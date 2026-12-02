@@ -5,7 +5,10 @@
 #include "third_party/blink/renderer/core/sanitizer/sanitizer_builtins.h"
 
 #include "base/no_destructor.h"
+#include "third_party/blink/renderer/core/html_names.h"
+#include "third_party/blink/renderer/core/mathml_names.h"
 #include "third_party/blink/renderer/core/sanitizer/sanitizer.h"
+#include "third_party/blink/renderer/core/svg_names.h"
 #include "third_party/blink/renderer/platform/heap/persistent.h"
 
 namespace blink {

@@ -35,7 +35,9 @@
 #include "net/http/http_response_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/image_annotation/image_annotation_metrics.h"
+#include "services/image_annotation/public/mojom/image_annotation.mojom-forward.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
 #include "ui/accessibility/accessibility_features.h"
 #include "url/gurl.h"
 

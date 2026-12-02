@@ -10,8 +10,10 @@
 #include "base/feature_list.h"
 #include "base/numerics/checked_math.h"
 #include "third_party/jni_zero/jni_zero.h"
+#include "third_party/webrtc/api/video/video_common.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "content/public/android/content_jni_headers/ScreenCapture_jni.h"
 
 namespace content {
 

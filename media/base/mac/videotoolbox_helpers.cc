@@ -11,6 +11,7 @@
 #include "base/notreached.h"
 #include "base/numerics/byte_conversions.h"
 #include "media/base/video_codecs.h"
+#include "media/media_buildflags.h"
 
 namespace media::video_toolbox {
 

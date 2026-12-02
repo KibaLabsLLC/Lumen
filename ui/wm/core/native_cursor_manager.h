@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/component_export.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/wm/core/native_cursor_manager_delegate.h"
 
 namespace display {

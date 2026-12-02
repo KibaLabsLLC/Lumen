@@ -25,6 +25,7 @@
 #include "remoting/base/source_location.h"
 #include "remoting/host/desktop_session.h"
 #include "remoting/host/linux/login_session_manager.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/worker_process_ipc_delegate.h"
 
 namespace remoting {

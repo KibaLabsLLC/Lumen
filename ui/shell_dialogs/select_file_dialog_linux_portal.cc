@@ -32,6 +32,7 @@
 #include "ui/linux/linux_ui_delegate.h"
 #include "ui/shell_dialogs/activation_key_tracker_linux.h"
 #include "ui/shell_dialogs/selected_file_info.h"
+#include "ui/strings/grit/ui_strings.h"
 #include "ui/views/widget/desktop_aura/desktop_window_tree_host_linux.h"
 #include "url/gurl.h"
 #include "url/url_util.h"

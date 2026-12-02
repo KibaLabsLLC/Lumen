@@ -16,6 +16,8 @@
 #include "gpu/command_buffer/common/gl2_types.h"
 #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
 #include "gpu/gpu_gles2_export.h"
+#include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkYUVAInfo.h"
 
 struct SkIRect;
 struct SkISize;

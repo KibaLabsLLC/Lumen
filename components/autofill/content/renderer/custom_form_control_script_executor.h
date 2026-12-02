@@ -17,6 +17,8 @@
 #include "base/types/strong_alias.h"
 #include "content/public/renderer/render_frame_observer.h"
 #include "third_party/blink/public/web/web_node.h"
+#include "v8/include/v8-forward.h"
+#include "v8/include/v8-persistent-handle.h"
 
 namespace autofill {
 

@@ -7,6 +7,7 @@
 #include "base/containers/heap_array.h"
 #include "third_party/blink/renderer/platform/fonts/shaping/harfbuzz_face_from_typeface.h"
 #include "third_party/blink/renderer/platform/fonts/shaping/hb_shim.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace {
 SkFontTableTag kCpalTag = SkSetFourByteTag('C', 'P', 'A', 'L');

@@ -22,9 +22,11 @@
 #include "base/task/sequenced_task_runner.h"
 #include "services/webnn/public/cpp/in_renderer_tensor_handle.h"
 #include "services/webnn/public/cpp/webnn_trace.h"
+#include "services/webnn/public/mojom/webnn_tensor.mojom.h"
 #include "services/webnn/tflite/buffer_content_tflite.h"
 #include "services/webnn/webnn_context_impl.h"
 #include "services/webnn/webnn_utils.h"
+#include "third_party/tflite/src/tensorflow/lite/util.h"
 
 namespace webnn::tflite {
 

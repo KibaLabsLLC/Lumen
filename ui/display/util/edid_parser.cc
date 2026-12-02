@@ -27,6 +27,7 @@
 #include "base/strings/stringprintf.h"
 #include "crypto/hash.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
+#include "third_party/skia/include/core/SkColorSpace.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/display/util/display_util.h"
 #include "ui/gfx/geometry/size.h"

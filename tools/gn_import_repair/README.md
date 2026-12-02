@@ -782,6 +782,44 @@ silence as a missing line.
 An include that lands in a file with fork edits cannot be judged this way.
 Those stay, and `--report-divergent` is what names them.
 
+### Corroboration is per line, not per file
+
+`--common-only` asked the whole file to fit a copy, and a copy whose body had
+drifted past `MIN_BODY_MATCH` in any part of it corroborated nothing at all.
+A survey of the 95,100 files in the built trees found 4,327 where exactly one
+copy fits (90,558 fit both), and those single copies name 2,293 includes this
+checkout lacks. Split by whether the *other* copy of the same file also spells
+the line:
+
+| the other copy | lines | files | verdict |
+| --- | --- | --- | --- |
+| lists the line too | 1,370 | 597 | stripped line, restore |
+| exists, lacks the line | 464 | 228 | line added after era 159, leave |
+| does not exist | 456 | 267 | file postdates era 159, no second opinion |
+
+The first row is the blind spot the unchanged-macro pass had, one level down:
+`components/autofill/content/renderer/custom_form_control_script_executor.cc`
+holds 34 include lines here against 46 in main and 47 in era 159, and all
+eleven `v8/...` lines are in both copies - the file-level ratio was 0.87 over
+unrelated edits elsewhere. `ash/wm/native_cursor_manager_ash.cc` is the same
+shape with its `SkColor.h`.
+
+So an include is corroborated when every existing copy of the file lists it.
+Everything else about the pass is unchanged:
+
+- each of the 1,370 lines sits in a plain deletion gap, so nothing is
+  restored into a region this checkout has written; a block the checkout
+  edited still needs the copies that *fit* to agree, which is what the
+  `chrome_track_event.pbzero.h` rule above is for;
+- two copies are still required - a file with a single copy corroborates
+  nothing, which is why the three single-line files in that survey that have
+  only era 159 (`apps/launcher.cc`, `apps/launcher.h`,
+  `ui/base/x/x11_user_input_monitor.h`) stay unverified;
+- an empty copy is not a witness, so a stub cannot silence a line.
+
+`--apply --common-only` restores 1,370 includes in 597 files, and a re-run
+plans zero.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way

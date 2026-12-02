@@ -38,6 +38,7 @@ FromJniType<trusted_vault::TrustedVaultKeyAndVersion>(
 }  // namespace jni_zero
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/trusted_vault/android/jni_headers/TrustedVaultClient_jni.h"
 
 namespace trusted_vault {
 

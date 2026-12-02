@@ -8,6 +8,7 @@
 #include "base/component_export.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "services/webnn/public/cpp/package_version.h"
+#include "services/webnn/public/mojom/ep_package_info.mojom-shared.h"
 
 namespace mojo {
 

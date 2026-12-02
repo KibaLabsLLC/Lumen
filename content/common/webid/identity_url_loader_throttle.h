@@ -9,6 +9,7 @@
 
 #include "content/common/content_export.h"
 #include "content/public/common/web_identity.h"
+#include "services/network/public/mojom/fetch_api.mojom.h"
 #include "third_party/blink/public/common/loader/url_loader_throttle.h"
 #include "url/gurl.h"
 #include "url/origin.h"

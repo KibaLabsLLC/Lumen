@@ -30,6 +30,7 @@
 #include "net/base/network_interfaces.h"
 #include "sandbox/features.h"
 #include "sandbox/policy/features.h"
+#include "services/network/public/mojom/network_service.mojom.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace content {

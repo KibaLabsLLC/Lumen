@@ -7,6 +7,14 @@
 #include <algorithm>
 #include <memory>
 
+#include "clang/AST/Decl.h"
+#include "clang/AST/DeclCXX.h"
+#include "clang/Basic/LLVM.h"
+#include "clang/Basic/SourceManager.h"
+#include "clang/Lex/MacroInfo.h"
+#include "clang/Lex/PPCallbacks.h"
+#include "clang/Lex/Preprocessor.h"
+#include "llvm/ADT/DenseMap.h"
 
 // Records the locations in system headers where code from non-system files
 // shows up: expansions of macros that are defined in a non-system file. (Files

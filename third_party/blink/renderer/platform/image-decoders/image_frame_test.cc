@@ -8,6 +8,8 @@
 
 #include "base/compiler_specific.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/skia/include/private/chromium/SkPMColor.h"
+#include "third_party/skia/modules/skcms/skcms.h"
 
 namespace blink {
 namespace {

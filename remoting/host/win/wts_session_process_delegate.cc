@@ -49,6 +49,7 @@
 #include "remoting/base/crash/crash_reporting_crashpad.h"
 #include "remoting/host/base/switches.h"
 #include "remoting/host/ipc_constants.h"
+#include "remoting/host/mojom/desktop_session.mojom.h"
 #include "remoting/host/win/io_completion_port_drainer.h"
 #include "remoting/host/win/launch_process_with_token.h"
 #include "remoting/host/win/security_descriptor.h"

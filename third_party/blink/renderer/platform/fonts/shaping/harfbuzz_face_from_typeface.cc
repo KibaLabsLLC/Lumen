@@ -6,6 +6,7 @@
 
 #include "base/numerics/safe_conversions.h"
 #include "third_party/blink/renderer/platform/wtf/wtf_size_t.h"
+#include "third_party/skia/include/core/SkStream.h"
 
 namespace {
 static void DeleteTypefaceStream(void* stream_asset_ptr) {

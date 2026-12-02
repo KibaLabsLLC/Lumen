@@ -16,6 +16,8 @@
 #include "content/common/content_export.h"
 #include "content/renderer/accessibility/annotations/ax_annotator.h"
 #include "mojo/public/cpp/bindings/remote.h"
+#include "services/screen_ai/public/mojom/screen_ai_service.mojom.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/accessibility/ax_mode.h"
 
 namespace blink {

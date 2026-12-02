@@ -15,7 +15,10 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
+#include "build/blink_buildflags.h"
 #include "build/build_config.h"
+#include "services/data_decoder/public/mojom/gzipper.mojom.h"
+#include "services/data_decoder/public/mojom/xml_parser.mojom.h"
 
 #if !BUILDFLAG(USE_BLINK)
 #include "services/data_decoder/data_decoder_service.h"  // nogncheck

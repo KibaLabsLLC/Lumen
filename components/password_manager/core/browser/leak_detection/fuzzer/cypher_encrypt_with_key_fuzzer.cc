@@ -12,6 +12,7 @@
 #include "base/strings/string_view_util.h"
 #include "components/password_manager/core/browser/leak_detection/encryption_utils.h"
 #include "testing/libfuzzer/libfuzzer_base_wrappers.h"
+#include "third_party/boringssl/src/include/openssl/nid.h"
 #include "third_party/private-join-and-compute/src/private_join_and_compute/crypto/ec_commutative_cipher.h"
 
 namespace password_manager {

@@ -21,6 +21,8 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "services/webnn/ort/epcontext_model_validator_test_support.h"
 #include "services/webnn/public/cpp/execution_providers_info.h"
+#include "services/webnn/public/mojom/webnn_error.mojom.h"
+#include "services/webnn/public/mojom/webnn_model_loader.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/tokens/tokens.h"

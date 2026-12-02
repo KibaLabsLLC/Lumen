@@ -13,6 +13,8 @@
 #include "components/signin/public/identity_manager/account_info.h"
 #include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "components/sync/base/time.h"
+#include "components/sync/protocol/sync_entity.pb.h"
+#include "components/sync/protocol/sync_enums.pb.h"
 #include "components/sync/service/device_statistics_request.h"
 #include "components/sync/test/fake_device_statistics_request.h"
 #include "google_apis/gaia/core_account_id.h"

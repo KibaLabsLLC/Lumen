@@ -13,6 +13,7 @@
 #include "base/containers/to_vector.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
+#include "components/strings/grit/components_strings.h"
 #include "components/sync_device_info/device_info.h"
 #include "components/sync_device_info/device_info_tracker.h"
 #include "components/sync_device_info/device_name_util.h"
@@ -22,6 +23,7 @@
 #include "base/android/jni_string.h"
 
 // Must come after all includes for JniType conversions.
+#include "components/sync_device_info/jni_headers/RemoteDeviceInfo_jni.h"
 #endif
 
 namespace syncer {

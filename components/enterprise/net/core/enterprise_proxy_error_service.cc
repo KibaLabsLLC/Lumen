@@ -20,6 +20,7 @@
 #include "components/enterprise/net/core/features.h"
 #include "components/enterprise/net/core/utils.h"
 #include "components/error_page/common/localized_error.h"
+#include "components/strings/grit/components_strings.h"
 #include "net/http/http_auth_scheme.h"
 #include "net/http/http_status_code.h"
 #include "net/log/net_log_event_type.h"

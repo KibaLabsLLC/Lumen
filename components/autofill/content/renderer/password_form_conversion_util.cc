@@ -14,6 +14,7 @@
 #include "third_party/blink/public/web/web_form_control_element.h"
 #include "third_party/blink/public/web/web_form_element.h"
 #include "third_party/blink/public/web/web_input_element.h"
+#include "third_party/re2/src/re2/re2.h"
 #include "url/gurl.h"
 
 using blink::WebFormControlElement;

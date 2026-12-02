@@ -21,6 +21,7 @@
 #include "chromeos/ui/base/window_state_type.h"
 #include "chromeos/ui/frame/frame_utils.h"
 #include "ui/aura/client/aura_constants.h"
+#include "ui/base/mojom/window_show_state.mojom.h"
 #include "ui/color/color_provider.h"
 #include "ui/color/color_provider_source.h"
 #include "ui/color/color_provider_source_observer.h"

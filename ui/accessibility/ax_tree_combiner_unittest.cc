@@ -5,6 +5,7 @@
 #include "ui/accessibility/ax_tree_combiner.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 
 namespace ui {
 

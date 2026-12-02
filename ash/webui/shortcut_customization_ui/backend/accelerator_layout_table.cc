@@ -8,6 +8,8 @@
 
 #include "ash/public/cpp/accelerator_actions.h"
 #include "ash/public/cpp/accelerators_util.h"
+#include "ash/public/mojom/accelerator_info.mojom.h"
+#include "ash/strings/grit/ash_strings.h"
 #include "base/check_op.h"
 #include "base/containers/fixed_flat_map.h"
 #include "base/no_destructor.h"

@@ -36,6 +36,7 @@
 #include "remoting/host/linux/login_session_manager.h"
 #include "remoting/host/linux/remote_user_desktop_session_creator.h"
 #include "remoting/host/linux/session_routing_config.h"
+#include "remoting/host/mojom/desktop_session.mojom-forward.h"
 
 namespace remoting {
 

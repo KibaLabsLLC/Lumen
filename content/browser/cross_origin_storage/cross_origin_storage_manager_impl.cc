@@ -33,6 +33,8 @@
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "net/base/is_potentially_trustworthy.h"
 #include "net/http/http_response_headers.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_error.mojom.h"
+#include "third_party/blink/public/mojom/file_system_access/file_system_access_file_handle.mojom.h"
 
 namespace content {
 

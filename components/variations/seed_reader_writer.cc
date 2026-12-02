@@ -37,6 +37,7 @@
 #define USE_ZSTD_FOR_SEEDS !BUILDFLAG(IS_ANDROID)
 
 #if USE_ZSTD_FOR_SEEDS
+#include "third_party/zstd/src/lib/zstd.h"  // nogncheck
 #endif
 
 namespace variations {

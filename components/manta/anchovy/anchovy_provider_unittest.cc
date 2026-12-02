@@ -21,6 +21,8 @@
 #include "components/manta/anchovy/anchovy_requests.h"
 #include "components/manta/base_provider_test_helper.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/anchovy.pb.h"
+#include "components/manta/proto/manta.pb.h"
 #include "components/manta/provider_params.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/signin/public/identity_manager/identity_test_environment.h"

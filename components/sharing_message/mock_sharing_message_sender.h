@@ -10,8 +10,10 @@
 
 #include "base/functional/callback.h"
 #include "base/time/time.h"
+#include "components/sharing_message/proto/sharing_message.pb.h"
 #include "components/sharing_message/sharing_message_sender.h"
 #include "components/sharing_message/sharing_target_device_info.h"
+#include "components/sync/protocol/unencrypted_sharing_message.pb.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 class MockSharingMessageSender : public SharingMessageSender {

@@ -20,6 +20,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/browsing_data/content/android/jni_headers/BrowsingDataModel_jni.h"
 
 using base::android::ConvertJavaStringToUTF8;
 using base::android::JavaRef;

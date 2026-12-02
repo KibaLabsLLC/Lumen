@@ -35,6 +35,8 @@
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
 #include "remoting/base/http_status.h"
 #include "remoting/base/mock_oauth_token_getter.h"
+#include "remoting/base/protobuf_http_client_messages.pb.h"
+#include "remoting/base/protobuf_http_client_test_messages.pb.h"
 #include "remoting/base/protobuf_http_request.h"
 #include "remoting/base/protobuf_http_request_config.h"
 #include "remoting/base/protobuf_http_stream_request.h"

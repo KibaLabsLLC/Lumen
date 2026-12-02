@@ -5,6 +5,7 @@
 #include "components/omnibox/browser/omnibox_triggered_feature_service.h"
 
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/metrics_proto/omnibox_event.pb.h"
 
 class OmniboxTriggeredFeatureServiceTest : public testing::Test {
  public:

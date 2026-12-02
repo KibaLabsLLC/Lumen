@@ -22,6 +22,8 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "services/webnn/public/cpp/webgpu_context_properties.h"
 #include "services/webnn/public/cpp/webnn_types.h"
+#include "services/webnn/public/mojom/webnn_context_provider.mojom-forward.h"
+#include "services/webnn/public/mojom/webnn_error.mojom-forward.h"
 #include "services/webnn/tflite/graph_builder_tflite.h"
 #include "services/webnn/webnn_context_impl.h"
 #include "services/webnn/webnn_graph_impl.h"

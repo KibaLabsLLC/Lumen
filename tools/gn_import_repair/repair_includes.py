@@ -904,7 +904,7 @@ def report_empty_macros(files, oracle_sources=None):
 # Built once and shared with the pool's workers by fork, so the tree is walked
 # and the GN files read once instead of once per process.
 _TREE = None
-# --common-only: restore only includes every fitting oracle lists.
+# --common-only: restore only includes every copy of the file lists.
 COMMON_ONLY = False
 
 
@@ -939,13 +939,24 @@ def plan_file(rel, oracles, tree):
     return rel, [], '', [], ('missing' if not oracles else 'stale')
   best = max(fitting, key=lambda row: row[2])
   upstream = best[1]
-  # An include every fitting oracle lists is not an era difference: each of
-  # them describes this file and each still has the line, so a copy without
-  # it has had it stripped.  One oracle's word is not enough - `lib.rs.h`
-  # came from a tag whose own build config stopped applying here - so a file
-  # only one oracle describes is unverified rather than clean.
+  # An include every fitting copy lists is not an era difference: each of
+  # them describes this file and each still has the line.  This is the
+  # stronger test, and it is what a region the checkout has edited needs,
+  # because there the local side still holds text that this checkout wrote.
   common = (set.intersection(*(includes_of(lines) for _, lines, _ in fitting))
             if len(fitting) > 1 else set())
+  # Filling a gap the import emptied needs less: the test is per line, not per
+  # file, so a copy whose body has drifted past MIN_BODY_MATCH still witnesses
+  # the lines it spells.  Tying corroboration to the whole file left 1,373
+  # such lines in 600 files unproven because an unrelated part of the copy had
+  # moved on (`ash/wm/native_cursor_manager_ash.cc` and its `SkColor.h`).  One
+  # oracle's word is still not enough - `lib.rs.h` came from a tag whose own
+  # build config stopped applying here - so a file with a single copy
+  # corroborates nothing.  An empty copy is not a witness either: a stub proves
+  # the fetch failed, not that the line is gone.
+  witnesses = [lines for _, lines in oracles if lines]
+  corroborated = (set.intersection(*(includes_of(lines) for lines in witnesses))
+                  if len(witnesses) > 1 else set())
   present = {line.strip() for line in local}
   present_includes = includes_of(local)
 
@@ -987,7 +998,7 @@ def plan_file(rel, oracles, tree):
     added = local[j1:j2]
     # The import only ever deleted lines.  A region whose local side still
     # holds text is a real edit to this checkout, so leave it alone - except
-    # for an include that every fitting oracle lists and this file lacks.  A
+    # for an include that every copy lists and this file lacks.  A
     # renamed neighbour makes the whole block a replacement, and the stripped
     # line inside it then went unseen: `memory_pressure_level_proto.h` here
     # has `base/memory/memory_pressure_level.h` where era 159 has
@@ -1032,9 +1043,9 @@ def plan_file(rel, oracles, tree):
       if target_refused(include):
         continue
       # --common-only: an include one era has and the other does not cannot
-      # be restored on evidence, so leave it out of the plan, and a file only
-      # one oracle describes has nothing to corroborate with.
-      if COMMON_ONLY and (len(fitting) < 2 or include not in common):
+      # be restored on evidence, so leave it out of the plan.  A file with a
+      # single copy has an empty `corroborated`, so it plans nothing here.
+      if COMMON_ONLY and include not in corroborated:
         continue
       spare = (copies_upstream.get(include, 0) - copies_local.get(include, 0)
                - copies_planned.get(include, 0))

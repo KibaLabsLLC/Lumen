@@ -11,6 +11,7 @@
 #include "components/manta/anchovy/anchovy_requests.h"
 #include "components/manta/manta_service_callbacks.h"
 #include "components/manta/manta_status.h"
+#include "components/manta/proto/manta.pb.h"
 
 namespace manta::anchovy {
 

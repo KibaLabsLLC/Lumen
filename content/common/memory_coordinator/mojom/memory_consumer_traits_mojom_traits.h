@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "base/memory_coordinator/traits.h"
+#include "content/common/memory_coordinator/mojom/memory_coordinator.mojom.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 
 namespace mojo {

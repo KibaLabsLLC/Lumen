@@ -14,6 +14,7 @@
 #include "base/memory/weak_ptr.h"
 #include "components/actor/core/task_id.h"
 #include "components/actor/transport/actuation_delegate.h"
+#include "components/actor/transport/proto/actuation_transport.pb.h"
 #include "components/stream_transport/public/transport_handler.h"
 
 namespace stream_transport {

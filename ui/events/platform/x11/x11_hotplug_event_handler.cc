@@ -34,6 +34,7 @@
 #include "ui/events/devices/touchpad_device.h"
 #include "ui/events/devices/touchscreen_device.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/extension_manager.h"
 #include "ui/gfx/x/future.h"
 
 namespace ui {

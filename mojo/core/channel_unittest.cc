@@ -56,6 +56,7 @@
 
 #if BUILDFLAG(IS_MAC)
 #include "base/mac/process_requirement.h"
+#include "base/time/time.h"
 #endif
 
 namespace mojo::core {
