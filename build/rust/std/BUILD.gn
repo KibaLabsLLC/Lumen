@@ -55,6 +55,26 @@ if (toolchain_has_rust) {
     ]
   }
 
+  if (!use_chromium_rust_toolchain) {
+    # A custom toolchain (`rust_sysroot_absolute`, e.g. a distro Rust) keeps the
+    # backtrace decoder that `std` uses in separate rlibs inside its sysroot.
+    # Recent Rust releases ship `gimli`, `addr2line`, `miniz_oxide` and
+    # `adler2` there, and that toolchain's prebuilt `libstd` refers to them, so
+    # they have to reach the C++ link line too. Otherwise targets that link a
+    # Rust rlib from C++ fail with undefined `gimli::`/`addr2line::`/`miniz_`
+    # `oxide::` symbols (for instance `//net/tools/root_store_tool`).
+    #
+    # Upstream expects these through the `added_rust_stdlib_libs` GN arg, which
+    # no distro build sets; default them here so such a toolchain links without
+    # extra configuration. `removed_rust_stdlib_libs` can still drop them.
+    stdlib_files += [
+      "addr2line",
+      "adler2",
+      "gimli",
+      "miniz_oxide",
+    ]
+  }
+
   if (toolchain_for_rust_host_build_tools) {
     # When building proc macros, include the proc_macro crate in what should be
     # copied with find_stdlib. Otherwise it is not copied since it will be
