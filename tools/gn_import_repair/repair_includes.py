@@ -16,6 +16,10 @@ the header stays part of the build.  Four kinds of target were hit:
     `third_party/cros_system_api/...`;
   * headers GN generates — `*.mojom.h`, `*_buildflags.h`, `vector_icons.h`,
     `grit/*.h`, `*.pbzero.h`, `ui/chromeos/styles/cros_tokens_color_mappings.h`;
+  * headers an `include_dirs` entry points at from outside this checkout —
+    `third_party/crubit/support/annotations.h` is shipped inside the Rust
+    toolchain (`third_party/rust-toolchain/lib`), so no such file exists at the
+    root even though every annotation in `//base` and `//url` needs it;
   * trees this fork does not have at all — `//chrome` (stubbed), `//ios`,
     `//chromecast`, `//android_webview`.
 
@@ -88,6 +92,13 @@ SKIP_PREFIXES = ('chrome/', 'ios/', 'chromecast/', 'android_webview/')
 PA_PREFIXES = ('partition_alloc/',)
 
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"[ \t]*(?://.*)?$')
+# An include of something the build supplies rather than this checkout (the
+# standard library, libc).  These lines are never restored, but they are
+# include lines all the same: counting them as body text made a file whose
+# oracle copy only lacks an angle include look unlike the oracle, and a file
+# judged unlike its oracle is never compared at all
+# (`ash/app_list/model/search/search_box_model.h`).
+ANGLE_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+<[^>]+>[ \t]*(?://.*)?$')
 # Files whose presence in the tree is a signal that PartitionAlloc is in use.
 PA_REFERENCE_RE = re.compile(r'PA_BUILDFLAG\(|PA_DCHECK|PA_CHECK\b|'
                              r'PA_COMPONENT_EXPORT|PA_NOMERGE|PA_UNLIKELY|'
@@ -188,9 +199,18 @@ class Tree:
     # `include_dirs = [ "//third_party/skia" ]`: an include is relative to
     # one of these, not to the checkout root.
     self.include_dirs = set()
+    # Every directory named by a suffix of its own path, so an include whose
+    # parent directory lives under another prefix (`partition_alloc/` is
+    # base/allocator/partition_allocator/src/partition_alloc) is known to be
+    # this tree's namespace rather than one filled in from outside.
+    self.dir_suffixes = set()
     for dirpath, dirnames, filenames in os.walk(ROOT):
       dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
       rel_dir = os.path.relpath(dirpath, ROOT)
+      if rel_dir != '.':
+        parts = rel_dir.split(os.sep)
+        for start in range(len(parts)):
+          self.dir_suffixes.add('/'.join(parts[start:]))
       for name in filenames:
         rel = name if rel_dir == '.' else os.path.join(rel_dir, name)
         self.by_basename.setdefault(name, []).append(rel)
@@ -215,6 +235,12 @@ class Tree:
               suffix for suffix in TARGET_SUFFIX_RE.findall(text)
               if suffix)
         elif name.endswith(('.json5', '.pidl', '.in', '.tpl', '.tmpl')):
+          # `text` still names the previous GN file here if this is not read
+          # again, which picks up another directory's `include_dirs`.
+          try:
+            text = pathlib.Path(ROOT, rel).read_text(errors='replace')
+          except OSError:
+            continue
           self.generator_stems.add(name.rsplit('.', 1)[0])
           for block in INCLUDE_DIRS_RE.findall(text):
             self.include_dirs.update(
@@ -290,6 +316,13 @@ class Tree:
                                           in self.generator_stems):
         return True
     parent = os.path.dirname(include)
+    # This tree owns the include's directory, under whatever prefix, and does
+    # not have the file: the fork really lacks that header, so an oracle newer
+    # than this checkout listing it is describing its own code, not a line the
+    # import stripped (`partition_alloc/untagged_addr.h`, main's replacement
+    # for the `tagging.h` this tree actually has).
+    if parent and parent in self.dir_suffixes:
+      return False
     if not parent or not (ROOT / parent).exists():
       return True
     return False
@@ -362,7 +395,8 @@ def fetch_one(cache, rel, tag=None):
 
 def body(lines):
   """The file without its include lines, i.e. what the import did not touch."""
-  return [line for line in lines if not INCLUDE_RE.match(line)]
+  return [line for line in lines
+          if not INCLUDE_RE.match(line) and not ANGLE_INCLUDE_RE.match(line)]
 
 
 def best_oracle(local, oracles):
@@ -400,7 +434,7 @@ def plan_file(rel, oracles, tree):
   """
   local_path = ROOT / rel
   if not local_path.is_file():
-    return rel, [], '', []
+    return rel, [], '', [], 'missing'
   materialized = []
   for label, source in oracles:
     lines = oracle_lines(source, rel) if isinstance(source, str) else source
@@ -409,8 +443,12 @@ def plan_file(rel, oracles, tree):
   oracles = materialized
   local = local_path.read_text(errors='replace').split('\n')
   best, ratio = best_oracle(local, oracles)
-  if best is None or ratio < MIN_BODY_MATCH:
-    return rel, [], '', []
+  if best is None:
+    return rel, [], '', [], 'missing'
+  if ratio < MIN_BODY_MATCH:
+    # Every copy is older or otherwise unlike this file: any include the import
+    # stripped from it is invisible, so this file is unverified, not clean.
+    return rel, [], '', [], 'stale'
   upstream = best[1]
   present = {line.strip() for line in local}
   present_includes = {
@@ -452,7 +490,7 @@ def plan_file(rel, oracles, tree):
         continue
       present_includes.add(include)
       items.append((j1 + slot, [line]))
-  return rel, items, best[0], skipped
+  return rel, items, best[0], skipped, 'ok'
 
 
 def oracle_lines(tree_root, rel):
@@ -578,14 +616,21 @@ def main():
           print(f'  planned {count}/{len(todo)}', flush=True)
   else:
     results = [plan_file(rel, orc, tree) for rel, orc in todo]
-  with_oracle = sum(1 for _, _, oracle, _ in results if oracle)
+  with_oracle = sum(1 for result in results if result[2])
   print(f'files with an oracle copy: {with_oracle} of {len(files)}')
-  no_oracle = [rel for rel, _, oracle, _ in results if not oracle]
+  no_oracle = [rel for rel, _, _, _, status in results if status == 'missing']
   if no_oracle:
     print(f'files with no oracle copy: {len(no_oracle)}')
     for rel in no_oracle[:args.report_missing_oracle]:
       print(f'  {rel}')
-  for rel, items, oracle, unresolved in results:
+  stale = [rel for rel, _, _, _, status in results if status == 'stale']
+  if stale:
+    print(f'files whose every oracle copy is too old to compare: {len(stale)}'
+          f' (a newer oracle for their directory is what makes the lines the'
+          f' import stripped from them visible at all)')
+    for rel in stale[:args.report_missing_oracle]:
+      print(f'  {rel}')
+  for rel, items, oracle, unresolved, _ in results:
     if items:
       plans[rel] = items
       chosen[rel] = oracle

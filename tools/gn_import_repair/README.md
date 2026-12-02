@@ -286,13 +286,81 @@ Guards, so a re-run cannot add anything wrong or twice:
 * an include whose directory is absent here comes from outside the checkout (a
   DEPS tree, `gen/`, a system include path) and is restored; one whose
   directory *is* here but whose file is missing means the fork removed that
-  header, and the include stays deleted;
+  header, and the include stays deleted. "Is here" counts a directory this tree
+  owns under any prefix, so `partition_alloc/` (at
+  `base/allocator/partition_allocator/src/partition_alloc`) refuses a newer
+  oracle's `partition_alloc/untagged_addr.h` while this tree still has
+  `tagging.h`;
 * a line already present in the file is never added again, and nothing is
   removed, changed or reordered.
 
 Only include lines are written; no other line is edited, deleted, reordered or
 reformatted, so the diff is additions only. A clean `--check` afterwards means
 the class is repaired; the compiler is still the end-to-end check.
+
+### Headers that live outside the checkout: the Rust toolchain
+
+Some includes resolve through an `include_dirs` entry that points at a tree
+that is not in the repository at all. The Crubit annotations are the case that
+broke a build: `build/rust/crubit/BUILD.gn` adds
+`${rust_crubit_root}/lib`, i.e. `third_party/rust-toolchain/lib`, so
+`#include "third_party/crubit/support/annotations.h"` is valid even though
+`third_party/crubit` holds only a `README.md` and `OWNERS` here (the header
+ships inside the Rust toolchain, and `third_party/rust-toolchain` is filled in
+by `gclient sync`). The resolver already accepted it — the directory is absent,
+so the header comes from outside — but the era-159 oracle predates the
+annotations, so the import's deletions were invisible and nothing was planned.
+
+What that looked like in the build, one file at a time:
+
+```
+../../base/synchronization/lock.h:33:2: error: expected expression
+   33 |  public:
+../../base/synchronization/lock.h:32:61: error: variable has incomplete type 'class CRUBIT_NEVER_BITWISE_RELOCATABLE'
+   32 | class CRUBIT_NEVER_BITWISE_RELOCATABLE LOCKABLE BASE_EXPORT Lock {
+```
+
+The macro is undefined, so it parses as the class name; the errors name
+`base::CRUBIT_NEVER_BITWISE_RELOCATABLE` and an incomplete `base::Lock`, which
+looks like a broken class rather than a missing include. Every header that uses
+one of these annotations lost the line together: `base/synchronization/lock.h`,
+`base/observer_list.h`, `base/memory/weak_ptr.h`, `url/gurl.h`, `url/origin.h`,
+`url/scheme_host_port.h` and `url/third_party/mozilla/url_parse.h`
+(`CRUBIT_NEVER_BITWISE_RELOCATABLE`, `CRUBIT_UNSAFE_BITWISE_RELOCATABLE`,
+`CRUBIT_BITWISE_RELOCATABLE_STD_STRING_ONLY_ON_LIBCXX`). All seven are
+byte-identical to upstream `main` again once the line is back.
+
+### When the oracle is older than the checkout
+
+A tag is only an oracle for the files that still match it. The checkout is a
+few rolls newer than 159, so files whose only difference from the tag is an
+`#include <optional>` were counted as body changes, judged unlike the oracle and
+skipped whole — the include stripped from them stayed stripped. `body()` now
+ignores angle includes too, and the run names what it could not compare
+separately from what it had no copy of:
+
+```
+files whose every oracle copy is too old to compare: 1651
+```
+
+The fix for a file in that list is a newer oracle for its directory, passed as
+a second `--oracle-tree`; per file the closest copy still wins, so an old tag
+then covers its own files and the newer tree covers the rest:
+
+```bash
+mkdir -p /tmp/mainoracle/base && curl -fsSL -o /tmp/dl/base.tar.gz \
+  "https://chromium.googlesource.com/chromium/src/+archive/refs/heads/main/base.tar.gz" \
+  && gzip -t /tmp/dl/base.tar.gz && tar xzf /tmp/dl/base.tar.gz -C /tmp/mainoracle/base
+
+python3 tools/gn_import_repair/repair_includes.py --apply --all-files \
+    --oracle-tree /tmp/era159 --oracle-tree /tmp/mainoracle --subtree base --subtree url
+```
+
+That run restored the seven annotation includes plus 34 others under `base/`
+and `url/`, and left `partition_alloc/untagged_addr.h` and `zero_segment.h`
+alone (see the rule above). Files the fork itself edited — the Gemini app-list
+code removed from `ash/app_list/model/search/*` — stay in the list: their
+upstream copies are not their ancestors, so no oracle can say what they lost.
 
 ### Which files a pass covers
 
