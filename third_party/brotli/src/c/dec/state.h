@@ -11,7 +11,6 @@
 
 #include "../common/constants.h"
 #include "../common/platform.h"
-#include "common/platform.h"
 #include <brotli/shared_dictionary.h>
 #include <brotli/decode.h>
 #include "bit_reader.h"

@@ -16,8 +16,6 @@
 #include "histogram.h"
 #include "memory.h"
 #include "params.h"
-#include "common/context.h"
-#include "common/platform.h"
 #include "../common/context.h"
 #include "../common/platform.h"
 

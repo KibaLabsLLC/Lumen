@@ -9,7 +9,6 @@
 #endif
 
 #if defined(SUPPORTS_SSE_2)
-#include "common/platform.h"
 #include <immintrin.h>
 #endif
 

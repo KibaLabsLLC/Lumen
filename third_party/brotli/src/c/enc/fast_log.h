@@ -10,7 +10,6 @@
 #define BROTLI_ENC_FAST_LOG_H_
 
 #include <math.h>
-#include "common/platform.h"
 
 #include "../common/platform.h"
 

@@ -36,7 +36,7 @@
 #include "components/version_info/version_info.h"
 #include "gpu/command_buffer/service/memory_cache.h"
 #include "gpu/config/gpu_finch_features.h"
-#include "ipc/common/gpu_client_ids.h"
+#include "gpu/ipc/common/gpu_client_ids.h"
 #include "ui/gl/gl_bindings.h"
 
 namespace gpu {

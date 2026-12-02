@@ -10,7 +10,6 @@
 #define BROTLI_DEC_HUFFMAN_H_
 
 #include "../common/platform.h"
-#include "common/platform.h"
 
 #if defined(__cplusplus) || defined(c_plusplus)
 extern "C" {

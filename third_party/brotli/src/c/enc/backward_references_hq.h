@@ -11,8 +11,6 @@
 
 #include "../common/context.h"
 #include "../common/platform.h"
-#include "common/context.h"
-#include "common/platform.h"
 #include "command.h"
 #include "hash.h"
 #include "memory.h"

@@ -14,9 +14,6 @@
 
 #if (BROTLI_STATIC_INIT != BROTLI_STATIC_INIT_NONE)
 #include "../common/dictionary.h"
-#include "common/platform.h"
-#include "common/static_init.h"
-#include "common/dictionary.h"
 #endif
 
 #if defined(__cplusplus) || defined(c_plusplus)

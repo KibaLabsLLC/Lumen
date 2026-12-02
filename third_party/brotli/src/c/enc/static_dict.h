@@ -11,7 +11,6 @@
 
 #include "../common/platform.h"
 
-#include "common/platform.h"
 #include "encoder_dict.h"
 
 #if defined(__cplusplus) || defined(c_plusplus)
