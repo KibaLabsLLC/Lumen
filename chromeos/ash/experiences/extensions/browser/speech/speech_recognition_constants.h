@@ -6,6 +6,7 @@
 #define CHROMEOS_ASH_EXPERIENCES_EXTENSIONS_BROWSER_SPEECH_SPEECH_RECOGNITION_CONSTANTS_H_
 
 #include "build/build_config.h"
+#include "chromeos/ash/experiences/extensions/common/api/speech_recognition_private.h"
 
 static_assert(BUILDFLAG(IS_CHROMEOS));
 

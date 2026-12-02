@@ -10,6 +10,7 @@
 #include "base/memory/raw_ptr.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

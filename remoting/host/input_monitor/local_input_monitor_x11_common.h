@@ -8,6 +8,7 @@
 #include "base/containers/flat_set.h"
 #include "ui/events/devices/x11/xinput_util.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace remoting {
 

@@ -7,6 +7,7 @@
 
 #include "base/lazy_instance.h"
 #include "extensions/browser/api/system_info/system_info_provider.h"
+#include "extensions/common/api/system_memory.h"
 
 namespace extensions {
 

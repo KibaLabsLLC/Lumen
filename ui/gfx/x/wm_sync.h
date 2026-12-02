@@ -11,6 +11,7 @@
 #include "base/scoped_observation.h"
 #include "ui/gfx/x/event_observer.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

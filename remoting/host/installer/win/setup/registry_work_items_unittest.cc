@@ -28,6 +28,7 @@
 #include "remoting/host/installer/win/setup/installer_constants.h"
 #include "remoting/host/installer/win/setup/native_messaging_entries.h"
 #include "remoting/host/installer/win/setup/registry_util.h"
+#include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/core_resource.h"
 #include "remoting/host/win/security_descriptor.h"
 #include "testing/gtest/include/gtest/gtest.h"

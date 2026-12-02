@@ -6,6 +6,7 @@
 
 #include "base/task/single_thread_task_runner.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace ui {
 

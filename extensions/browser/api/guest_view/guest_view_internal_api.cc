@@ -16,6 +16,7 @@
 #include "components/guest_view/common/guest_view_constants.h"
 #include "content/public/browser/render_process_host.h"
 #include "extensions/browser/api/extensions_api_client.h"
+#include "extensions/common/api/guest_view_internal.h"
 
 using guest_view::GuestViewBase;
 using guest_view::GuestViewManager;

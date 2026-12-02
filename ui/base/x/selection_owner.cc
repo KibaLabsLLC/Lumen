@@ -17,6 +17,7 @@
 #include "ui/events/platform/x11/x11_event_source.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xproto.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "base/strings/string_view_util.h"

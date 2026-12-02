@@ -20,6 +20,7 @@
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/extension_function_histogram_value.h"
+#include "extensions/common/api/bluetooth_low_energy.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
 namespace extensions {

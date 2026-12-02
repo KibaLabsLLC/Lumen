@@ -10,6 +10,7 @@
 #include "base/gtest_prod_util.h"
 #include "base/memory/raw_ptr.h"
 #include "extensions/browser/api/socket/socket_api.h"
+#include "extensions/common/api/sockets_udp.h"
 
 namespace extensions {
 class ResumableUDPSocket;

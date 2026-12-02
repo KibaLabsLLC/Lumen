@@ -18,6 +18,7 @@
 #include "extensions/browser/api/socket/tcp_socket.h"
 #include "extensions/browser/api/socket/tls_socket.h"
 #include "extensions/browser/api/sockets_tcp/tcp_socket_event_dispatcher.h"
+#include "extensions/common/api/sockets_tcp.h"
 #include "net/base/net_errors.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 

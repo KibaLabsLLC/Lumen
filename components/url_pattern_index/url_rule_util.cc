@@ -6,6 +6,7 @@
 
 #include "base/notreached.h"
 #include "base/strings/string_util.h"
+#include "components/url_pattern_index/flat/url_pattern_index_generated.h"
 
 namespace url_pattern_index {
 

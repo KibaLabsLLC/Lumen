@@ -11,6 +11,7 @@
 #include "base/logging.h"
 #include "extensions/browser/api/offscreen/audio_lifetime_enforcer.h"
 #include "extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.h"
+#include "extensions/common/api/offscreen.h"
 
 namespace extensions {
 

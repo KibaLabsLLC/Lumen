@@ -21,6 +21,7 @@
 #include "components/feedback/system_logs/system_logs_source.h"
 #include "content/public/browser/browser_context.h"
 #include "extensions/browser/api/feedback_private/access_rate_limiter.h"
+#include "extensions/common/api/feedback_private.h"
 #include "extensions/common/extension_id.h"
 
 namespace extensions {

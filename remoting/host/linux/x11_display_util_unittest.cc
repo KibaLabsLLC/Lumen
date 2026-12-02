@@ -7,6 +7,7 @@
 #include "remoting/proto/control.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/gfx/geometry/vector2d.h"
+#include "ui/gfx/x/randr.h"
 
 namespace remoting {
 

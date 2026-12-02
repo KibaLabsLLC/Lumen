@@ -22,6 +22,7 @@
 #include "base/system/sys_info.h"
 #include "base/values.h"
 #include "components/variations/client_filterable_state.h"
+#include "components/variations/field_trial_config/fieldtrial_testing_config.h"
 #include "components/variations/study_filtering.h"
 #include "components/variations/variations_seed_processor.h"
 #include "components/variations/variations_switches.h"

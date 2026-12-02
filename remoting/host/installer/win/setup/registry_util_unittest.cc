@@ -18,6 +18,7 @@
 #include "base/win/registry.h"
 #include "base/win/scoped_localalloc.h"
 #include "remoting/base/registry_test_helper_win.h"
+#include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/security_descriptor.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

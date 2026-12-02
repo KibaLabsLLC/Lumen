@@ -19,6 +19,8 @@
 #include "ui/base/x/x11_cursor.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/x/property_cache.h"
+#include "ui/gfx/x/render.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace ui {
 

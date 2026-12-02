@@ -12,6 +12,7 @@
 #include "extensions/browser/api/printer_provider/printer_provider_internal_api_observer.h"
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/printer_provider_internal.h"
 
 namespace base {
 class RefCountedMemory;

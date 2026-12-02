@@ -7,6 +7,7 @@
 
 #include "extensions/browser/api/media_perception_private/media_perception_api_manager.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/media_perception_private.h"
 
 namespace extensions {
 

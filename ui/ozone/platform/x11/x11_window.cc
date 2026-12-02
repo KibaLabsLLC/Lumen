@@ -50,6 +50,7 @@
 #include "ui/gfx/x/window_event_manager.h"
 #include "ui/gfx/x/wm_sync.h"
 #include "ui/gfx/x/x11_path.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/ozone/platform/x11/hit_test_x11.h"
 #include "ui/ozone/platform/x11/x11_window_manager.h"
 #include "ui/ozone/platform/x11/x11_wm_move_loop.h"

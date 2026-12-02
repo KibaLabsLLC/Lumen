@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 
+#include "extensions/common/api/scripts_internal.h"
 #include "extensions/common/user_script.h"
 
 namespace extensions {

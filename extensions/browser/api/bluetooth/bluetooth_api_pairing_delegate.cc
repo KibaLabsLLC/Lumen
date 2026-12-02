@@ -13,6 +13,7 @@
 #include "extensions/browser/api/bluetooth/bluetooth_api_utils.h"
 #include "extensions/browser/event_router.h"
 #include "extensions/browser/extension_system.h"
+#include "extensions/common/api/bluetooth_private.h"
 #include "extensions/common/event_args.h"
 
 namespace extensions {

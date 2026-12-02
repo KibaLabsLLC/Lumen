@@ -26,6 +26,7 @@
 #include "ui/base/glib/scoped_gobject.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/randr.h"
 #include "ui/gfx/x/x11_crtc_resizer.h"
 
 namespace remoting {

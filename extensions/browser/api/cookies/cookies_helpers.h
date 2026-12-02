@@ -17,6 +17,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/types/expected.h"
 #include "base/values.h"
+#include "extensions/common/api/cookies.h"
 #include "net/cookies/canonical_cookie.h"
 #include "net/cookies/cookie_options.h"
 #include "services/network/public/mojom/cookie_manager.mojom.h"

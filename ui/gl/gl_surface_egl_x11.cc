@@ -12,6 +12,7 @@
 #include "ui/gfx/frame_data.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/visual_manager.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gl/egl_util.h"
 
 namespace gl {

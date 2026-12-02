@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "base/values.h"
+#include "extensions/common/api/printer_provider.h"
+#include "extensions/common/api/printer_provider_internal.h"
 
 namespace extensions {
 

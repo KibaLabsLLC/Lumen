@@ -514,6 +514,58 @@ The merge is a rewrite, not a change of mind: every quoted include in the tree
 - 769,312 of them - was resolved by the old code and by the new code, and the
 two agreed on every one.
 
+### Names the build writes without spelling them out
+
+The gen directory is on the include path, so an include never says `gen/`: "does
+`ui/gfx/x/xproto.h` exist?" is a question about the build rules. GN writes most
+generated names by interpolating a stem into a literal tail, and the stem is a
+name the same build text holds:
+
+| the build text | writes |
+| --- | --- |
+| `protos = [ "xproto", ... ]` and `"${proto}.h"` | `ui/gfx/x/xproto.h` |
+| `sources = [ "cookies.webidl" ]` and `"{{source_name_part}}.h"` | `extensions/common/api/cookies.h` |
+| `sources = [ "audio.sb" ]` and `"{{source_name_part}}.sb.h"` | `sandbox/policy/mac/audio.sb.h` |
+| `output_name = "va_stubs"` and `"${invoker.output_name}.h"` | `media/gpu/vaapi/va_stubs.h` |
+| `sources = [ "ia2_api_all.idl" ]` and midl's `"{{source_name_part}}.h"` | `third_party/iaccessible2/ia2_api_all.h` |
+
+The resolver collects, per directory, the stems its build text holds and the
+literal tails its rules interpolate into. The text read is the directory's
+BUILD.gn plus what it imports, because the template that writes the tail
+(`generate_stubs`, `midl`, `generated_types`, `flatbuffer`) lives in a .gni
+while the stem is named at the call site. A `.mojom`/`.test-mojom` source
+sitting beside the include settles the Mojo variants
+(`rect.test-mojom-blink.h`), whose suffixes no GN text spells out at all.
+
+This is what most of the 588 "target does not resolve here" lines turned out
+to be. Reading the rules this way resolves 521 of them, which are back in the
+tree: `ui/gfx/x/xproto.h` and its eleven sibling extensions (173 call sites,
+written from the `protos` list), `extensions/common/api/*.h` (110, from the
+schema lists and their `.webidl`/`.json` inputs), FlatBuffers'
+`*_generated.h`, the MIDL headers, the sandbox profiles, the gperf DAFSA
+tables (`-inc.cc`), `va_stubs.h`, and the blink automation mojoms. 67 are
+left, and none of them is a line to add:
+
+- 14 are checkdeps' own fixtures (`buildtools/checkdeps/testdata/...`,
+  `/does_not_exist.h`): they include paths that do not exist on purpose, to
+  test the checker.
+- 26 are protoc-plugin outputs (`<name>.to_value.h`, `.equal.h`, `.ostream.h`,
+  `.test.h` from `components/proto_extras`): the names live in the plugin's
+  contract, not in any list GN is given.
+- 13 name a header this checkout does not have and no BUILD.gn here lists
+  (`gl_helper_scaling.h`, `texture_pool.h`, `cache_storage_helper.h`,
+  `color_panel_bridge.h`, `frame_generator_util.h`,
+  `activation_sequence_mojom_traits.h`, the media_router test data and the
+  like): the line would point at a file that does not exist.
+- 14 are generated names that need more than a stem and a tail:
+  `core_probe_sink.h` (composed from `invoker` properties and a variable
+  holding `$root_gen_dir`), `pulse_stubs.h` (`output_name` set in the parent
+directory, whose BUILD.gn has no such name), perfetto's
+  `chrome_track_event.descriptor.h`, the wayland client helpers, mediapipe's
+  `metadata_schema_generated.h`, and `build/util/LASTCHANGE_commit_position.h`,
+  which nothing in this tree writes. `dbus/dbus-protocol.h` is libdbus's own
+  header, reached through pkg-config rather than this checkout.
+
 ### Widening the newer oracle
 
 `--report-divergent` compares a file's include set against *every* oracle that
@@ -638,8 +690,9 @@ python3 tools/gn_import_repair/repair_includes.py --all-files \
 ```
 
 The newer tree alone is the oracle for this run. Passing era 159 as well is
-harmless (an identical copy there vetoes) but pointless: the lines being
-looked for are exactly the ones it has and main does not. The whole-tree run
+not harmless: the kept set is the intersection of the copies, so an era-159
+copy that lacks a line main has also names it (155 such lines in today's
+trees, every one of them a line the era-159 pass restored from main's text). The whole-tree run
 dropped 860 includes in 737 files, `ipcz` now matches main byte for byte, and
 a second run finds nothing. Re-running the restore passes over the same
 subtrees still plans zero, so the two directions agree.

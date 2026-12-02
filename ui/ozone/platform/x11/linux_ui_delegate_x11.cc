@@ -6,6 +6,7 @@
 
 #include "base/strings/stringprintf.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/ozone/platform/x11/x11_window.h"
 #include "ui/ozone/platform/x11/x11_window_manager.h"
 

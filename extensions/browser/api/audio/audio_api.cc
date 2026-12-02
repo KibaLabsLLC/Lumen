@@ -15,6 +15,7 @@
 #include "extensions/browser/api/audio/audio_device_id_calculator.h"
 #include "extensions/browser/api/audio/pref_names.h"
 #include "extensions/browser/event_router.h"
+#include "extensions/common/api/audio.h"
 #include "extensions/common/event_args.h"
 
 namespace {

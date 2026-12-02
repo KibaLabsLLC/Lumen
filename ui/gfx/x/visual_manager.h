@@ -9,6 +9,7 @@
 
 #include "base/component_export.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

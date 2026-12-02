@@ -7,6 +7,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "extensions/browser/app_window/app_window.h"
+#include "extensions/common/api/app_runtime.h"
 
 namespace content {
 class BrowserContext;

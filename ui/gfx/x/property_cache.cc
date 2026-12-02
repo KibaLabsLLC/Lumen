@@ -9,6 +9,7 @@
 #include "base/check_op.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

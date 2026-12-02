@@ -21,6 +21,7 @@
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/shape.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

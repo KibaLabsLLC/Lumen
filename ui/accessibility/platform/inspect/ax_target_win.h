@@ -11,6 +11,7 @@
 #include <variant>
 
 #include "base/component_export.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/platform/iaccessible2/scoped_co_mem_array.h"
 
 namespace ui {

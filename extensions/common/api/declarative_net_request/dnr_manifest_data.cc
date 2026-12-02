@@ -10,6 +10,7 @@
 #include "base/check_op.h"
 #include "base/containers/map_util.h"
 #include "base/containers/span.h"
+#include "extensions/common/api/declarative_net_request.h"
 
 namespace extensions {
 

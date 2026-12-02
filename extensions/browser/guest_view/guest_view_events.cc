@@ -10,6 +10,7 @@
 #include "components/guest_view/common/guest_view_constants.h"
 #include "extensions/browser/guest_view/extension_options/extension_options_constants.h"
 #include "extensions/browser/guest_view/web_view/web_view_constants.h"
+#include "extensions/common/api/extension_options_internal.h"
 
 namespace extensions {
 namespace guest_view_events {

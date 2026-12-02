@@ -21,6 +21,7 @@
 #include "base/time/time.h"
 #include "base/win/wrl_module.h"
 #include "remoting/base/auto_thread_task_runner.h"
+#include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/rdp_desktop_session.h"
 #include "remoting/host/win/rdp_desktop_session_class_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"

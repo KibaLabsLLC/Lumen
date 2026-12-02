@@ -28,6 +28,7 @@
 #include "extensions/browser/extension_registry_factory.h"
 #include "extensions/browser/extension_system.h"
 #include "extensions/browser/state_store.h"
+#include "extensions/common/api/alarms.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension_id.h"
 

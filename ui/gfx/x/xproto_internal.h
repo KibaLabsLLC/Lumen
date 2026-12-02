@@ -21,6 +21,7 @@
 #include "base/logging.h"
 #include "base/memory/ref_counted_memory.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gfx/x/xproto_types.h"
 
 namespace x11 {

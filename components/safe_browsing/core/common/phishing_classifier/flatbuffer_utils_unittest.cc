@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/strings/string_number_conversions.h"
+#include "components/safe_browsing/core/common/fbs/client_model_generated.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace safe_browsing {

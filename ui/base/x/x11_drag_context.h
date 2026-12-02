@@ -15,6 +15,7 @@
 #include "ui/base/x/selection_utils.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xproto.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "base/memory/weak_ptr.h"

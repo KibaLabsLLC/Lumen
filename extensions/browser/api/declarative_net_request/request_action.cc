@@ -7,6 +7,7 @@
 #include <tuple>
 #include <utility>
 
+#include "extensions/browser/api/declarative_net_request/flat/extension_ruleset_generated.h"
 #include "extensions/browser/api/declarative_net_request/utils.h"
 
 namespace extensions::declarative_net_request {

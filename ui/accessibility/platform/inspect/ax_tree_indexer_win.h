@@ -8,6 +8,7 @@
 #include <wrl/client.h>
 
 #include "base/values.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/platform/inspect/ax_inspect_utils_win.h"
 #include "ui/accessibility/platform/inspect/ax_tree_indexer.h"
 

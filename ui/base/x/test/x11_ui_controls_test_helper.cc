@@ -12,6 +12,7 @@
 #include "ui/events/test/x11_event_waiter.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/x/keysyms/keysyms.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace ui {
 namespace {

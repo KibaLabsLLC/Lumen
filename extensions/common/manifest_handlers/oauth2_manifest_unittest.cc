@@ -7,6 +7,7 @@
 #include "base/strings/strcat.h"
 #include "base/test/values_test_util.h"
 #include "base/values.h"
+#include "extensions/common/api/oauth2.h"
 #include "extensions/common/manifest_constants.h"
 #include "extensions/common/manifest_handler_helpers.h"
 #include "extensions/common/manifest_handlers/oauth2_manifest_handler.h"

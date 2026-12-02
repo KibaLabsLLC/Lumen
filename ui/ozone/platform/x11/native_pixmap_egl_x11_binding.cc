@@ -12,6 +12,7 @@
 #include "base/posix/eintr_wrapper.h"
 #include "ui/gfx/linux/native_pixmap_dmabuf.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/dri3.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_display.h"

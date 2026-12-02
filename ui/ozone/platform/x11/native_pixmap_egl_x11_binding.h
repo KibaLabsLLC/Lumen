@@ -10,6 +10,7 @@
 #include "components/viz/common/resources/shared_image_format.h"
 #include "ui/gfx/native_pixmap.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/glx.h"
 #include "ui/ozone/public/native_pixmap_gl_binding.h"
 
 typedef void* EGLSurface;

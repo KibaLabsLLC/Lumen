@@ -7,6 +7,7 @@
 
 #include <string>
 #include <vector>
+#include "extensions/common/api/networking_private.h"
 
 namespace extensions {
 

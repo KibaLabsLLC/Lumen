@@ -17,6 +17,7 @@
 #include "base/values.h"
 #include "extensions/browser/api/alarms/alarm_manager.h"
 #include "extensions/browser/api/alarms/alarms_api_constants.h"
+#include "extensions/common/api/alarms.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension_features.h"
 #include "third_party/blink/public/mojom/devtools/console_message.mojom.h"

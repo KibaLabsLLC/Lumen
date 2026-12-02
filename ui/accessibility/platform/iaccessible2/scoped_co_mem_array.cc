@@ -9,6 +9,7 @@
 #include <algorithm>
 
 #include "base/containers/span.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 
 namespace ui {
 

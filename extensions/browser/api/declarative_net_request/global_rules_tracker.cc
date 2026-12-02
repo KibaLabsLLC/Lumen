@@ -8,6 +8,7 @@
 #include "extensions/browser/api/declarative_net_request/utils.h"
 #include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registry.h"
+#include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/extension.h"
 
 namespace extensions::declarative_net_request {

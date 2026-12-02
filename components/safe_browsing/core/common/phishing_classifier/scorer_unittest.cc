@@ -24,6 +24,7 @@
 #include "base/test/test_future.h"
 #include "base/threading/thread.h"
 #include "build/build_config.h"
+#include "components/safe_browsing/core/common/fbs/client_model_generated.h"
 #include "components/safe_browsing/core/common/phishing_classifier/features.h"
 #include "components/safe_browsing/core/common/proto/client_model.pb.h"
 #include "components/safe_browsing/core/common/proto/csd.pb.h"

@@ -5,6 +5,7 @@
 #ifndef UI_GFX_X_VISUAL_PICKER_GLX_H_
 #define UI_GFX_X_VISUAL_PICKER_GLX_H_
 
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

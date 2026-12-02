@@ -12,6 +12,7 @@
 
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/glx.h"
 
 namespace x11 {
 

@@ -12,6 +12,7 @@
 #include "ui/events/keycodes/keycodes_x_export.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace ui {
 

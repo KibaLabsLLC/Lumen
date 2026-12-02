@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "base/test/values_test_util.h"
+#include "extensions/common/api/scripts_internal.h"
 #include "extensions/common/extension_builder.h"
 #include "extensions/common/manifest_constants.h"
 #include "testing/gmock/include/gmock/gmock.h"

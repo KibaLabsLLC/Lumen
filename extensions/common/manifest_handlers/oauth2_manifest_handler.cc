@@ -9,6 +9,7 @@
 
 #include "base/no_destructor.h"
 #include "base/strings/utf_string_conversions.h"
+#include "extensions/common/api/oauth2.h"
 #include "extensions/common/manifest_constants.h"
 #include "extensions/common/utils/extension_utils.h"
 

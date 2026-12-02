@@ -9,6 +9,7 @@
 #include <set>
 #include <vector>
 
+#include "extensions/common/api/automation_internal.h"
 #include "extensions/common/extension_id.h"
 #include "ui/accessibility/ax_location_and_scroll_updates.h"
 #include "ui/accessibility/ax_updates_and_events.h"

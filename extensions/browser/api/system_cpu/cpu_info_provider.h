@@ -10,6 +10,7 @@
 #include "base/lazy_instance.h"
 #include "build/build_config.h"
 #include "extensions/browser/api/system_info/system_info_provider.h"
+#include "extensions/common/api/system_cpu.h"
 
 #if defined(ARCH_CPU_X86_FAMILY)
 #include "base/cpu.h"

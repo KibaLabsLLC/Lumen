@@ -11,6 +11,7 @@
 #include "base/types/expected.h"
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/screenshot_access.h"
+#include "extensions/common/api/extension_types.h"
 
 class SkBitmap;
 

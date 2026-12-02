@@ -5,6 +5,7 @@
 #ifndef EXTENSIONS_COMMON_UTILS_EXTENSION_TYPES_UTILS_H_
 #define EXTENSIONS_COMMON_UTILS_EXTENSION_TYPES_UTILS_H_
 
+#include "extensions/common/api/extension_types.h"
 #include "extensions/common/mojom/execution_world.mojom-shared.h"
 #include "extensions/common/mojom/run_location.mojom-shared.h"
 

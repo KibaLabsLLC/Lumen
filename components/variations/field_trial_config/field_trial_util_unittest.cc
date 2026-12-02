@@ -15,6 +15,7 @@
 #include "base/system/sys_info.h"
 #include "base/test/scoped_feature_list.h"
 #include "components/variations/client_filterable_state.h"
+#include "components/variations/field_trial_config/fieldtrial_testing_config.h"
 #include "components/variations/service/variations_service_client.h"
 #include "components/variations/variations_associated_data.h"
 #include "components/variations/variations_seed_processor.h"

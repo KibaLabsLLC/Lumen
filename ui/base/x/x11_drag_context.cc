@@ -12,6 +12,7 @@
 #include "ui/base/x/x11_util.h"
 #include "ui/events/platform/platform_event_source.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "ui/base/clipboard/clipboard_constants.h"

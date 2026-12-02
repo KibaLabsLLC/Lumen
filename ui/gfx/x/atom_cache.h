@@ -10,6 +10,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

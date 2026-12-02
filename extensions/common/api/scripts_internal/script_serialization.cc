@@ -8,6 +8,7 @@
 
 #include "base/strings/string_util.h"
 #include "base/types/optional_util.h"
+#include "extensions/common/api/scripts_internal.h"
 #include "extensions/common/user_script.h"
 #include "extensions/common/utils/content_script_utils.h"
 #include "extensions/common/utils/extension_types_utils.h"

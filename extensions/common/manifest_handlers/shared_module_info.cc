@@ -18,6 +18,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/version.h"
 #include "components/crx_file/id_util.h"
+#include "extensions/common/api/shared_module.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/manifest_constants.h"

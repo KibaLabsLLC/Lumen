@@ -11,6 +11,7 @@
 #include "ui/gfx/native_ui_types.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace ui {
 

@@ -15,6 +15,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/randr.h"
 
 namespace remoting {
 

@@ -19,6 +19,7 @@
 #include "base/version_info/channel.h"
 #include "components/pdf/common/pdf_util.h"
 #include "content/public/common/webplugininfo.h"
+#include "extensions/common/api/mime_handlers.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension_features.h"

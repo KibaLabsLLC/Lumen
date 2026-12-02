@@ -21,6 +21,7 @@
 #include "remoting/base/util.h"
 #include "ui/gfx/x/extension_manager.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace remoting {
 

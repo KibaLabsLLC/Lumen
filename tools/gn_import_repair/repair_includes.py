@@ -167,6 +167,18 @@ TARGET_SUFFIX_RE = re.compile(
 TARGET_RE = re.compile(r'^\s*[a-z_]+\s*\(\s*"([^"$]+)"\s*\)', re.MULTILINE)
 # `include_dirs = [ ... ]` / `include_dirs += [ ... ]`, over several lines.
 INCLUDE_DIRS_RE = re.compile(r'include_dirs\s*\+?=\s*\[([^\]]*)\]')
+# A `import("//foo/bar.gni")`, whose text a directory's build rules share.
+IMPORT_RE = re.compile(r'^\s*import\s*\(\s*"([^"]+)"\s*\)', re.MULTILINE)
+# What GN substitutes into a string: `$target_gen_dir`, `${proto}`,
+# `{{source_name_part}}`.  Splitting a quoted string on these leaves the
+# literal tail the substituted name is written to (`.h`, `-inc.cc`).
+INTERPOLATION_RE = re.compile(r'\$\{[^}]*\}|\$[A-Za-z_]\w*|\{\{[^}]*\}\}')
+# `<source>.test-mojom-blink.h`: the Mojo generator names its variants after
+# the `.mojom` source it read.
+MOJOM_VARIANT_RE = re.compile(r'([A-Za-z0-9_]+)\.(?:test-)?mojom')
+# The first interpolation of a path under the gen root, which is where the
+# build writes a file for another directory to include.
+ROOT_GEN_DIR_RE = re.compile(r'\$\{root_gen_dir\}|\$root_gen_dir\b')
 # The files a GN action or copy target writes; any extension, not just `.h`.
 OUTPUTS_RE = re.compile(r'outputs\s*\+?=\s*\[([^\]]*)\]')
 # The Rust files a BUILD.gn hands to the cxx bridge, the crate root a
@@ -286,6 +298,16 @@ class Tree:
     self.gn_by_dir = {}
     self.dir_targets = {}
     self.target_suffixes = set()
+    # A directory's own GN text, for the names its build writes: the stems its
+    # rules interpolate and the literal tails they write them to.
+    self.gn_output_text = {}
+    self.generated = {}
+    # Full include paths of files a rule writes outside its own directory,
+    # spelled `$root_gen_dir/<path>/<name><tail>` in a GN file.
+    self.gen_paths = set()
+    # `import("//foo/bar.gni")` texts already read, by path, so a directory's
+    # rules are parsed once however many directories import them.
+    self._gn_imports = {}
     # Inputs a generator turns into a header of the same name
     # (blink's `event_type_names.json5` -> `event_type_names.h`).
     self.generator_stems = set()
@@ -350,6 +372,8 @@ class Tree:
               suffix for suffix in TARGET_SUFFIX_RE.findall(text)
               if suffix)
           if name == 'BUILD.gn':
+            self.gn_output_text[rel_dir] = text
+          if name == 'BUILD.gn':
             _collect_rust_bindings(self, rel_dir, text)
             _collect_jni_headers(self, rel_dir, text)
         elif name.endswith(('.json5', '.pidl', '.in', '.tpl', '.tmpl')):
@@ -364,6 +388,7 @@ class Tree:
             self.include_dirs.update(
                 path[2:] for path in re.findall(r'"([^"]+)"', block)
                 if path.startswith('//'))
+    self.generated = self._generated_names()
     # (root, include_dir) pairs whose directory exists in that root.
     self.include_dir_roots = []
     for root in (ROOT, *map(pathlib.Path, self.oracle_roots)):
@@ -379,6 +404,96 @@ class Tree:
     for entry in re.findall(r"'src/([^']*)'\s*:", deps):
       self.deps_dirs.add(entry.rstrip('/'))
 
+  def _generated_names(self):
+    """Per directory, the stems its build text names and the tails it writes.
+
+    GN spells out very few generated file names whole: it interpolates one -
+    `"${proto}.h"`, `"$target_gen_dir/{{source_name_part}}.sb.h"`,
+    `"${target_gen_dir}/${invoker.output_name}.h"` - and the stem comes from a
+    name the same text holds (`protos = [ "xproto", ... ]`,
+    `output_name = "va_stubs"`, `sources = [ "ia2_api_all.idl" ]`).  So
+    `<stem><tail>` is a file this directory's build writes into the gen dir,
+    and the gen dir is on the include path, which is why a file included as
+    `ui/gfx/x/xproto.h` is written as `gen/ui/gfx/x/xproto.h`.
+
+    The text read is the directory's BUILD.gn plus what it imports, because
+    the template that writes the tail (`generate_stubs`, `midl`,
+    `generated_types`) usually lives in a .gni, while the stem is named at the
+    call site.
+    """
+    cache = {}
+
+    def read(rel):
+      if rel not in cache:
+        try:
+          cache[rel] = pathlib.Path(ROOT, rel).read_text(errors='replace')
+        except OSError:
+          cache[rel] = ''
+      return cache[rel]
+
+    def with_imports(rel):
+      # Breadth first, so the directory's own imports are always read: a
+      # schema's target lists `import("//extensions/common/api/schema.gni")`
+      # alongside mojom.gni, and mojom.gni reaches the cap on its own.
+      seen = set()
+      parts = []
+      todo = [rel]
+      while todo and len(seen) < 120:
+        current = todo.pop(0)
+        if current in seen:
+          continue
+        seen.add(current)
+        body = read(current)
+        parts.append(body)
+        base = os.path.dirname(current)
+        for match in IMPORT_RE.finditer(body):
+          imported = match.group(1)
+          path = (imported[2:] if imported.startswith('//')
+                  else os.path.normpath(os.path.join(base, imported)))
+          if path not in seen:
+            todo.append(path)
+      return '\n'.join(parts)
+
+    generated = {}
+    for rel_dir in self.gn_output_text:
+      rel = (os.path.join(rel_dir, 'BUILD.gn') if rel_dir != '.'
+             else 'BUILD.gn')
+      # A commented-out name is not one the build writes.
+      text = re.sub(r'(?m)#[^"\n]*$', '', with_imports(rel))
+      stems = set()
+      tails = set()
+      for literal in re.findall(r'"([^"\n]*)"', text):
+        tail = INTERPOLATION_RE.split(literal)[-1]
+        if (('$' in literal or '{{' in literal) and tail and '.' in tail
+            and '/' not in tail):
+          tails.add(tail)
+        name = INTERPOLATION_RE.sub('', literal.rsplit('/', 1)[-1])
+        if name:
+          stems.add(name.rsplit('.', 1)[0] if '.' in name else name)
+      generated[rel_dir] = (stems, tails)
+      # A rule that writes into `$root_gen_dir` names the whole path, so the
+      # file sits in another directory's namespace: `probe_sink =
+      # "core_probe_sink"` beside `"$root_gen_dir/third_party/blink/renderer/
+      # core/${probe_sink}.h"` is `third_party/blink/renderer/core/
+      # core_probe_sink.h`, which is how the include spells it.
+      values = {}
+      for match in re.finditer(r'(?m)^\s*(\w+)\s*=\s*"([^"\n]*)"', text):
+        values.setdefault(match.group(1), set()).add(match.group(2))
+      for literal in re.findall(r'"([^"\n]*)"', text):
+        names = list(INTERPOLATION_RE.finditer(literal))
+        marker = ROOT_GEN_DIR_RE.search(literal)
+        if not names or not marker or marker.start() > names[-1].start():
+          continue
+        tail = literal[names[-1].end():]
+        if not tail or '.' not in tail or '/' in tail:
+          continue
+        directory = literal[marker.end():names[-1].start()].strip('/')
+        for value in values.get(names[-1].group(0).strip('${}'), ()):
+          name = value.rsplit('/', 1)[-1]
+          self.gen_paths.add('/'.join(part for part in (directory, name + tail)
+                                      if part))
+    return generated
+
   def covered_by_deps(self, include):
     return any(include == d or include.startswith(d + '/')
                for d in self.deps_dirs)
@@ -391,6 +506,7 @@ class Tree:
     if (ROOT / os.path.dirname(source) / include).is_file():
       return True
     basename = include.rsplit('/', 1)[-1]
+    parent_dir = os.path.dirname(include) or '.'
     # partition_alloc/... resolves through an include_dir, not from the root.
     if any(p == include or p.endswith('/' + include)
            for p in self.by_basename.get(basename, ())):
@@ -419,6 +535,30 @@ class Tree:
     # GN file spells out is written by the template that names it.
     if basename in self.gen_outputs:
       return True
+    # Written by a rule in this directory: the build text holds the stem and
+    # interpolates it into a name with this tail (`ui/gfx/x/xproto.h` from
+    # `protos = [ "xproto", ... ]` and `"${proto}.h"`).
+    for tail in self.generated.get(parent_dir, ((), ()))[1]:
+      if basename.endswith(tail) and basename[:-len(tail)] in \
+          self.generated[parent_dir][0]:
+        return True
+    # A file a rule writes outside its own directory, named whole in the GN
+    # text (`$root_gen_dir/.../core/${probe_sink}.h`).
+    if include in self.gen_paths:
+      return True
+    # Mojo writes one header per variant of a `.mojom` source it is handed
+    # (`rect.test-mojom-blink.h` beside `rect.mojom`), and the source is a name
+    # this directory's build text holds, or the source file sits right here
+    # while the target that reads it is declared above; the variant suffixes
+    # are the Mojo generator's, not anything the GN text spells out.
+    mojom = MOJOM_VARIANT_RE.match(basename)
+    if mojom:
+      head = mojom.group(1)
+      if head in self.generated.get(parent_dir, ((), ()))[0]:
+        return True
+      if any((ROOT / parent_dir / (head + suffix)).is_file()
+             for suffix in ('.mojom', '.test-mojom')):
+        return True
     # A generator in this directory writes it: the target's name plus the
     # template's suffix is the file name (style_variable_generator's
     # `cros_tokens` writes `cros_tokens_color_mappings.h`).

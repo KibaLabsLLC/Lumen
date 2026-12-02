@@ -64,6 +64,7 @@
 #include "base/types/is_instantiation.h"
 #include "net/base/lookup_string_in_fixed_set.h"
 #include "net/base/registry_controlled_domain_constants.h"
+#include "net/base/registry_controlled_domains/effective_tld_names-reversed-inc.cc"
 #include "net/base/url_util.h"
 #include "url/gurl.h"
 #include "url/origin.h"

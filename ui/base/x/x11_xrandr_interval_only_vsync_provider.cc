@@ -16,6 +16,7 @@
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/geometry_cache.h"
+#include "ui/gfx/x/randr.h"
 
 namespace ui {
 namespace {

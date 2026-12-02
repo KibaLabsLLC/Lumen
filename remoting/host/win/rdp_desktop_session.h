@@ -11,6 +11,7 @@
 #include <memory>
 
 // chromoting_lib.h contains MIDL-generated declarations.
+#include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/rdp_client.h"
 
 namespace remoting {

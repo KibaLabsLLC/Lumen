@@ -25,6 +25,7 @@
 #include "extensions/browser/lazy_context_task_queue.h"
 #include "extensions/browser/process_manager.h"
 #include "extensions/browser/view_type_utils.h"
+#include "extensions/common/api/app_runtime.h"
 #include "extensions/strings/grit/extensions_strings.h"
 #include "ui/base/mojom/window_open_disposition.mojom-shared.h"
 

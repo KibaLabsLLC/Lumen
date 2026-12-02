@@ -11,6 +11,7 @@
 
 #include "base/memory/raw_ptr.h"
 #include "device/bluetooth/bluetooth_device.h"
+#include "extensions/common/api/bluetooth_private.h"
 
 namespace content {
 class BrowserContext;

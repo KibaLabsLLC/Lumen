@@ -13,6 +13,8 @@
 #include "ui/display/types/display_config.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/randr.h"
+#include "ui/gfx/x/xproto.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "ui/linux/linux_ui.h"

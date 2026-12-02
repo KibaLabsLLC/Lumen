@@ -10,6 +10,7 @@
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/visual_picker_glx.h"
+#include "ui/gfx/x/xfixes.h"
 
 namespace x11 {
 

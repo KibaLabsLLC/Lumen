@@ -23,6 +23,7 @@
 #include "extensions/browser/webstore_install_result.h"
 #include "extensions/browser/webstore_installer.h"
 #include "extensions/buildflags/buildflags.h"
+#include "extensions/common/api/webstore_private.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 
 #if !BUILDFLAG(IS_ANDROID)

@@ -15,6 +15,7 @@
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/process_manager_observer.h"
+#include "extensions/common/api/webcam_private.h"
 #include "extensions/common/extension_id.h"
 #include "url/origin.h"
 

@@ -5,6 +5,7 @@
 #define EXTENSIONS_BROWSER_API_SYSTEM_CPU_SYSTEM_CPU_API_H_
 
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/system_cpu.h"
 
 namespace extensions {
 

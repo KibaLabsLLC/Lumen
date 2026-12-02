@@ -16,6 +16,7 @@
 namespace certificate_transparency {
 
 namespace {
+#include "components/certificate_transparency/data/log_list-inc.cc"
 }  // namespace
 
 base::Time GetLogListTimestamp() {

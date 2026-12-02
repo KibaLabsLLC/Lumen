@@ -15,6 +15,7 @@
 #include "remoting/host/input_monitor/local_hotkey_input_monitor.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace remoting {
 

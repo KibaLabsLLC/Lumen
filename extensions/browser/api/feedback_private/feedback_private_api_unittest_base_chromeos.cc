@@ -18,6 +18,7 @@
 #include "extensions/browser/api/feedback_private/feedback_private_delegate.h"
 #include "extensions/browser/api/feedback_private/log_source_access_manager.h"
 #include "extensions/browser/api/feedback_private/log_source_resource.h"
+#include "extensions/common/api/feedback_private.h"
 
 namespace extensions {
 

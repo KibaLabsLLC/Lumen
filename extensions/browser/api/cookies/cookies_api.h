@@ -20,6 +20,7 @@
 #include "extensions/browser/browser_context_lifetime_observer.h"
 #include "extensions/browser/event_router.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/cookies.h"
 #include "extensions/common/event_args.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"

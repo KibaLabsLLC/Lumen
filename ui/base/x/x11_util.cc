@@ -47,6 +47,9 @@
 #include "ui/gfx/skia_span_util.h"
 #include "ui/gfx/switches.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/screensaver.h"
+#include "ui/gfx/x/shm.h"
+#include "ui/gfx/x/xproto.h"
 
 #if BUILDFLAG(IS_FREEBSD)
 #include <sys/sysctl.h>

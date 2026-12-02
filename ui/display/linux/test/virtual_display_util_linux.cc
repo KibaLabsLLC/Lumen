@@ -20,6 +20,7 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/randr.h"
 #include "ui/gfx/x/randr_output_manager.h"
 
 namespace {

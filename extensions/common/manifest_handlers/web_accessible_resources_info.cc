@@ -14,6 +14,8 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/types/optional_util.h"
 #include "components/crx_file/id_util.h"
+#include "extensions/common/api/web_accessible_resources.h"
+#include "extensions/common/api/web_accessible_resources_mv2.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension_features.h"

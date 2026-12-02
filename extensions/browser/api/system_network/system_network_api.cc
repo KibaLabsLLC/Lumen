@@ -7,6 +7,7 @@
 #include "base/functional/bind.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/network_service_instance.h"
+#include "extensions/common/api/system_network.h"
 #include "services/network/public/mojom/network_service.mojom.h"
 
 namespace {

@@ -13,7 +13,10 @@
 #include "base/strings/string_view_util.h"
 #include "remoting/base/logging.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/randr.h"
+#include "ui/gfx/x/xinput.h"
 #include "ui/gfx/x/xproto_types.h"
+#include "ui/gfx/x/xtest.h"
 
 namespace remoting {
 

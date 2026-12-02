@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 
+#include "net/base/registry_controlled_domains/effective_tld_names_unittest1-reversed-inc.cc"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

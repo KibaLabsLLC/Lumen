@@ -16,6 +16,7 @@
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/randr.h"
 #include "ui/gfx/x/window_event_manager.h"
 
 namespace remoting {

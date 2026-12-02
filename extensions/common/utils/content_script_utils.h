@@ -9,6 +9,8 @@
 
 #include "base/auto_reset.h"
 #include "base/files/file_path.h"
+#include "extensions/common/api/content_scripts.h"
+#include "extensions/common/api/scripts_internal.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/extension_resource.h"
 #include "extensions/common/mojom/match_origin_as_fallback.mojom-forward.h"

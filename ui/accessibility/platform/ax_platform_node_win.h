@@ -22,6 +22,7 @@
 #include "base/sequence_checker.h"
 #include "base/timer/elapsed_timer.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/ax_enums.mojom-forward.h"
 #include "ui/accessibility/platform/ax_platform_node_base.h"
 #include "ui/accessibility/platform/ax_platform_text_boundary.h"

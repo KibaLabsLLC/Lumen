@@ -8,6 +8,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "chromeos/services/media_perception/public/mojom/media_perception_service.mojom.h"
+#include "extensions/common/api/media_perception_private.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "services/video_capture/public/mojom/video_source_provider.mojom.h"
 

@@ -36,6 +36,7 @@
 #include "extensions/browser/extension_util.h"
 #include "extensions/browser/extensions_browser_client.h"
 #include "extensions/browser/install_prefs_helper.h"
+#include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/switches.h"
 #include "services/metrics/public/cpp/ukm_builders.h"

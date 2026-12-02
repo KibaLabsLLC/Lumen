@@ -38,6 +38,7 @@
 #include "remoting/host/ipc_constants.h"
 #include "remoting/host/sas_injector.h"
 // MIDL-generated declarations and definitions.
+#include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/host_service.h"
 #include "remoting/host/win/rdp_client.h"
 #include "remoting/host/win/wts_session_process_delegate.h"

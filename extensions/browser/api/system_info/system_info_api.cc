@@ -25,6 +25,8 @@
 #include "extensions/browser/api/system_display/display_info_provider.h"
 #include "extensions/browser/api/system_info/system_info_provider.h"
 #include "extensions/browser/extensions_browser_client.h"
+#include "extensions/common/api/system_display.h"
+#include "extensions/common/api/system_storage.h"
 #include "extensions/common/event_args.h"
 
 namespace extensions {

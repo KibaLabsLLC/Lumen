@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "extensions/common/api/cec_private.h"
 
 namespace extensions::api {
 

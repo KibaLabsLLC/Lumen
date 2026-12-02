@@ -25,6 +25,7 @@
 #include "extensions/browser/api/declarative_net_request/rule_counts.h"
 #include "extensions/browser/api/declarative_net_request/utils.h"
 #include "extensions/browser/extension_file_task_runner.h"
+#include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/extension_features.h"
 

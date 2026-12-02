@@ -22,6 +22,7 @@
 #include "extensions/browser/script_executor.h"
 #include "extensions/browser/scripting_constants.h"
 #include "extensions/browser/user_script_manager.h"
+#include "extensions/common/api/scripts_internal.h"
 #include "extensions/common/content_script_injection_url_getter.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/manifest_constants.h"

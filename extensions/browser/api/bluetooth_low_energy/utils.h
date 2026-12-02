@@ -6,6 +6,7 @@
 #define EXTENSIONS_BROWSER_API_BLUETOOTH_LOW_ENERGY_UTILS_H_
 
 #include "base/values.h"
+#include "extensions/common/api/bluetooth_low_energy.h"
 
 namespace extensions {
 namespace api {

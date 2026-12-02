@@ -24,6 +24,8 @@
 #include "ui/gfx/x/extension_manager.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xkb.h"
+#include "ui/gfx/x/xproto.h"
 
 #if defined(USE_GLIB)
 #include "ui/events/platform/x11/x11_event_watcher_glib.h"

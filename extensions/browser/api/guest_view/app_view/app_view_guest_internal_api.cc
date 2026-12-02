@@ -6,6 +6,7 @@
 
 #include "content/public/browser/render_frame_host.h"
 #include "extensions/browser/guest_view/app_view/app_view_guest.h"
+#include "extensions/common/api/app_view_guest_internal.h"
 
 namespace extensions {
 

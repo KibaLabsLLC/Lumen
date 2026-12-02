@@ -13,6 +13,7 @@
 #include "extensions/browser/api/bluetooth/bluetooth_extension_function.h"
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/event_router.h"
+#include "extensions/common/api/bluetooth_private.h"
 
 namespace device {
 class BluetoothAdapter;

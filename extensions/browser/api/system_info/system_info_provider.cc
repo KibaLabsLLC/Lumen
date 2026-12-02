@@ -14,6 +14,7 @@
 #if !BUILDFLAG(IS_ANDROID)
 #include "components/storage_monitor/storage_info.h"  // nogncheck crbug.com/40147906
 #include "components/storage_monitor/storage_monitor.h"  // nogncheck crbug.com/40147906
+#include "extensions/common/api/system_storage.h"
 
 using storage_monitor::StorageInfo;
 using storage_monitor::StorageMonitor;

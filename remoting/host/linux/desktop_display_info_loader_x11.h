@@ -9,6 +9,7 @@
 #include "remoting/host/desktop_display_info_loader.h"
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/event_observer.h"
+#include "ui/gfx/x/randr.h"
 #include "ui/gfx/x/window_event_manager.h"
 
 namespace remoting {

@@ -45,6 +45,7 @@
 #include "extensions/browser/supervised_user_extensions_delegate.h"
 #include "extensions/browser/uninstall_reason.h"
 #include "extensions/buildflags/buildflags.h"
+#include "extensions/common/api/management.h"
 #include "extensions/common/error_utils.h"
 #include "extensions/common/event_args.h"
 #include "extensions/common/extension.h"

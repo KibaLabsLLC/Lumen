@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "extensions/common/api/audio.h"
 
 namespace extensions {
 

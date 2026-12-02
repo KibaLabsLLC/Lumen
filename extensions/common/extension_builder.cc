@@ -13,6 +13,7 @@
 #include "base/logging.h"
 #include "base/strings/stringprintf.h"
 #include "components/crx_file/id_util.h"
+#include "extensions/common/api/content_scripts.h"
 #include "extensions/common/api/extension_action/action_info.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest_constants.h"

@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/vsync_provider.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 class GeometryCache;

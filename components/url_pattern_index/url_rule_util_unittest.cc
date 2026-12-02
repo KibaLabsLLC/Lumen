@@ -9,6 +9,7 @@
 #include <utility>
 #include <vector>
 
+#include "components/url_pattern_index/flat/url_pattern_index_generated.h"
 #include "components/url_pattern_index/url_pattern.h"
 #include "components/url_pattern_index/url_pattern_index.h"
 #include "components/url_pattern_index/url_rule_test_support.h"

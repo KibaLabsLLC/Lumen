@@ -7,6 +7,7 @@
 #include "ui/base/x/x11_util.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/visual_manager.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gl/egl_util.h"
 #include "ui/gl/gl_bindings.h"
 

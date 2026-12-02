@@ -22,6 +22,7 @@
 #include "ui/events/platform_event.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace ui {
 

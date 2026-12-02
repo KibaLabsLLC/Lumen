@@ -44,6 +44,7 @@
 #include "base/win/windows_version.h"
 #include "skia/ext/skia_utils_win.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/accessibility_features.h"
 #include "ui/accessibility/ax_action_data.h"
 #include "ui/accessibility/ax_action_handler_registry.h"

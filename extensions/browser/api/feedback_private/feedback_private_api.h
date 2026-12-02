@@ -14,6 +14,7 @@
 #include "extensions/browser/api/feedback_private/feedback_service.h"
 #include "extensions/browser/browser_context_keyed_api_factory.h"
 #include "extensions/browser/extension_function.h"
+#include "extensions/common/api/feedback_private.h"
 #include "ui/gfx/geometry/rect.h"
 
 namespace extensions {

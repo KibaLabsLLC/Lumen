@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 
+#include "extensions/common/api/public_suffix.h"
 
 namespace extensions::api::public_suffix {
 

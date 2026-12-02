@@ -25,11 +25,23 @@
 
 #include <xcb/xcb.h>
 
+#include "ui/gfx/x/bigreq.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/dri3.h"
+#include "ui/gfx/x/glx.h"
+#include "ui/gfx/x/randr.h"
+#include "ui/gfx/x/render.h"
+#include "ui/gfx/x/screensaver.h"
 #include "ui/gfx/x/shape.h"
+#include "ui/gfx/x/shm.h"
 #include "ui/gfx/x/sync.h"
+#include "ui/gfx/x/xfixes.h"
+#include "ui/gfx/x/xinput.h"
+#include "ui/gfx/x/xkb.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gfx/x/xproto_internal.h"
 #include "ui/gfx/x/xproto_types.h"
+#include "ui/gfx/x/xtest.h"
 
 namespace x11 {
 

@@ -15,6 +15,7 @@
 #include "content/public/browser/document_user_data.h"
 #include "content/public/browser/frame_type.h"
 #include "content/public/browser/global_routing_id.h"
+#include "extensions/common/api/extension_types.h"
 
 namespace content {
 class NavigationHandle;

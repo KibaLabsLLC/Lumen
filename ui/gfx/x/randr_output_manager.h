@@ -14,6 +14,7 @@
 #include "base/component_export.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/vector2d.h"
+#include "ui/gfx/x/randr.h"
 
 namespace x11 {
 

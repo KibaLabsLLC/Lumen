@@ -12,6 +12,7 @@
 #include "base/memory/weak_ptr.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 class ScopedEventSelector;

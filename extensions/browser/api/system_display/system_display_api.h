@@ -9,6 +9,7 @@
 
 #include "extensions/browser/extension_function.h"
 #include "extensions/buildflags/buildflags.h"
+#include "extensions/common/api/system_display.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/memory/raw_ptr.h"

@@ -6,6 +6,7 @@
 #define UI_GFX_X_X11_PATH_H_
 
 #include "base/component_export.h"
+#include "ui/gfx/x/xproto.h"
 
 class SkPath;
 class SkRegion;

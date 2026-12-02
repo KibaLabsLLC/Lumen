@@ -30,6 +30,7 @@
 namespace {
 
 const uint8_t kCertData[] = {
+#include "net/data/ssl/certificates/spdy_pooling.inc"
 };
 
 class FuzzerDelegate : public net::SpdyStream::Delegate {

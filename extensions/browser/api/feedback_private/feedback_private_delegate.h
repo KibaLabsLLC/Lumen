@@ -9,6 +9,7 @@
 #include "base/values.h"
 #include "components/feedback/feedback_data.h"
 #include "components/feedback/system_logs/system_logs_fetcher.h"
+#include "extensions/common/api/feedback_private.h"
 
 #include <memory>
 #include <string>

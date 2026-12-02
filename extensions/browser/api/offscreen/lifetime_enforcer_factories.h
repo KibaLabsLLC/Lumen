@@ -10,6 +10,7 @@
 #include "base/functional/callback.h"
 #include "base/no_destructor.h"
 #include "extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.h"
+#include "extensions/common/api/offscreen.h"
 
 namespace extensions {
 

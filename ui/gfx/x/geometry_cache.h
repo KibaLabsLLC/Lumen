@@ -14,6 +14,7 @@
 #include "ui/gfx/x/event_observer.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/window_event_manager.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 

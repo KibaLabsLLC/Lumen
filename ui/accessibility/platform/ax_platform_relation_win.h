@@ -15,6 +15,7 @@
 
 #include <vector>
 
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/ax_text_utils.h"
 #include "ui/accessibility/platform/ax_platform_node_win.h"
 

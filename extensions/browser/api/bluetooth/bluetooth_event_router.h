@@ -19,6 +19,7 @@
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/extension_registry_observer.h"
 #include "extensions/common/api/bluetooth.h"
+#include "extensions/common/api/bluetooth_private.h"
 #include "extensions/common/extension_id.h"
 
 namespace content {

@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_SAFE_BROWSING_CORE_COMMON_PHISHING_CLASSIFIER_FLATBUFFER_UTILS_H_
 #define COMPONENTS_SAFE_BROWSING_CORE_COMMON_PHISHING_CLASSIFIER_FLATBUFFER_UTILS_H_
 
+#include "components/safe_browsing/core/common/fbs/client_model_generated.h"
 
 namespace safe_browsing {
 

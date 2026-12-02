@@ -35,6 +35,7 @@
 #include "ui/events/event_utils.h"
 #include "ui/events/platform/x11/x11_event_source.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/ozone/platform/x11/os_exchange_data_provider_x11.h"
 #include "ui/ozone/platform/x11/x11_window.h"
 #include "ui/platform_window/platform_window_init_properties.h"

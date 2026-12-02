@@ -4,6 +4,7 @@
 
 #include "components/url_formatter/spoof_checks/common_words/common_words_util.h"
 
+#include "components/url_formatter/spoof_checks/common_words/common_words_test-inc.cc"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using url_formatter::common_words::IsCommonWord;

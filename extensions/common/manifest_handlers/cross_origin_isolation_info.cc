@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "extensions/common/api/cross_origin_isolation.h"
 
 namespace extensions {
 namespace {

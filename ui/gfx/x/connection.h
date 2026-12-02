@@ -23,6 +23,7 @@
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/window_event_manager.h"
 #include "ui/gfx/x/xlib_support.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gfx/x/xproto_types.h"
 
 typedef struct xcb_connection_t xcb_connection_t;

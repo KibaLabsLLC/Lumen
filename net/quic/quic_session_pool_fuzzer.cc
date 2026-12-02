@@ -45,6 +45,7 @@ namespace net {
 namespace {
 
 const uint8_t kCertData[] = {
+#include "net/data/ssl/certificates/wildcard.inc"
 };
 
 }  // namespace

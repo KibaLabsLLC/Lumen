@@ -15,6 +15,7 @@
 #include "base/component_export.h"
 #include "base/containers/span.h"
 #include "base/memory/ref_counted_memory.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace ui {
 class SelectionData;

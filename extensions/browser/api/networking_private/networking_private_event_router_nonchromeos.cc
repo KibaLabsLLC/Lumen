@@ -9,6 +9,7 @@
 #include "extensions/browser/api/networking_private/networking_private_delegate_factory.h"
 #include "extensions/browser/api/networking_private/networking_private_delegate_observer.h"
 #include "extensions/browser/api/networking_private/networking_private_event_router.h"
+#include "extensions/common/api/networking_private.h"
 #include "extensions/common/event_args.h"
 
 namespace extensions {

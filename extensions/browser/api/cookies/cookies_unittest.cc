@@ -22,6 +22,7 @@
 #include "extensions/browser/extensions_test.h"
 #include "extensions/browser/test_extensions_browser_client.h"
 #include "extensions/buildflags/buildflags.h"
+#include "extensions/common/api/cookies.h"
 #include "extensions/common/extension_builder.h"
 #include "extensions/common/extension_features.h"
 #include "extensions/common/permissions/permissions_data.h"

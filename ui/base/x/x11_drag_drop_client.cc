@@ -17,6 +17,7 @@
 #include "ui/events/event_constants.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/window_cache.h"
+#include "ui/gfx/x/xproto.h"
 
 // Reading recommended for understanding the implementation in this file:
 //

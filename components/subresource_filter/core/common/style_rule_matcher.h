@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_span.h"
 #include "base/sequence_checker.h"
+#include "components/subresource_filter/core/common/flat/style_rule_index_generated.h"
 #include "components/subresource_filter/core/common/style_rule_bloom_filter.h"
 #include "url/origin.h"
 

@@ -10,6 +10,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback.h"
 #include "ui/base/cursor/platform_cursor.h"
+#include "ui/gfx/x/xproto.h"
 
 template <class T>
 class scoped_refptr;

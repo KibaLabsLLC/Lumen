@@ -20,6 +20,7 @@
 #include "base/thread_annotations.h"
 #include "components/optimization_guide/core/delivery/optimization_target_model_observer.h"
 #include "components/safe_browsing/core/browser/client_side_detection/csd_model_type.h"
+#include "components/safe_browsing/core/common/fbs/client_model_generated.h"
 #include "components/safe_browsing/core/common/proto/client_model.pb.h"
 
 namespace optimization_guide {

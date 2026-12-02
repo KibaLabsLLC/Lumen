@@ -28,6 +28,7 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/x/connection.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/xproto.h"
 
 class SkPixmap;
 

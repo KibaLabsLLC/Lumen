@@ -25,6 +25,7 @@
 #include "base/notreached.h"
 #include "base/numerics/checked_math.h"
 #include "base/strings/string_util.h"
+#include "components/url_pattern_index/flat/url_pattern_index_generated.h"
 #include "components/url_pattern_index/fuzzy_pattern_matching.h"
 #include "components/url_pattern_index/string_splitter.h"
 #include "url/gurl.h"

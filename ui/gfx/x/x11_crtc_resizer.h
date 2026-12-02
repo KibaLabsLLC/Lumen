@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/x/randr.h"
 
 namespace x11 {
 

@@ -15,6 +15,7 @@
 #include "base/json/json_reader.h"
 #include "base/types/expected.h"
 #include "base/values.h"
+#include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/api/declarative_net_request/constants.h"
 #include "url/gurl.h"
 

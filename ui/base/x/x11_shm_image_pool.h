@@ -19,6 +19,7 @@
 #include "ui/base/x/x11_util.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/x/event.h"
+#include "ui/gfx/x/shm.h"
 
 namespace ui {
 

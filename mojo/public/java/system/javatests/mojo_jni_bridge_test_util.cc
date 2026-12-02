@@ -13,6 +13,7 @@
 #include "base/notreached.h"
 #include "base/types/expected.h"
 #include "mojo/public/cpp/bindings/mojo_jni_bridge.h"
+#include "mojo/public/interfaces/bindings/tests/jni.test-mojom-jni.h"
 #include "mojo/public/interfaces/bindings/tests/jni.test-mojom.h"
 #include "mojo/public/interfaces/bindings/tests/rect.test-mojom.h"
 

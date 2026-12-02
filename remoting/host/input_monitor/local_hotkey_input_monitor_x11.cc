@@ -13,6 +13,7 @@
 #include "remoting/host/input_monitor/local_input_monitor_x11_common.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/keysyms/keysyms.h"
+#include "ui/gfx/x/xinput.h"
 
 namespace remoting {
 

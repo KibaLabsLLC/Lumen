@@ -8,6 +8,7 @@
 #include "extensions/browser/extension_function.h"
 #include "extensions/browser/extension_function_histogram_value.h"
 #include "extensions/browser/scripting_utils.h"
+#include "extensions/common/api/user_scripts.h"
 
 namespace extensions {
 

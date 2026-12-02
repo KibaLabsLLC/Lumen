@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/events/platform/platform_event_dispatcher.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace x11 {
 class Connection;

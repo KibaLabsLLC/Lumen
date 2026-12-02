@@ -17,6 +17,7 @@
 #include "components/keyed_service/content/browser_context_dependency_manager.h"
 #include "content/public/browser/browser_context.h"
 #include "extensions/browser/extension_system.h"
+#include "extensions/common/api/networking_private.h"
 #include "extensions/common/event_args.h"
 
 using ::ash::DeviceState;

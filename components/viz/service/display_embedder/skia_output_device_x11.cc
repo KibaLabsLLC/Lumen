@@ -15,6 +15,7 @@
 #include "third_party/skia/include/gpu/graphite/Context.h"
 #include "ui/base/x/x11_util.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/x/xproto.h"
 
 namespace viz {
 

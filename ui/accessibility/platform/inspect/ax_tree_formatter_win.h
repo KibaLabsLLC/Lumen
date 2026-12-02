@@ -9,6 +9,7 @@
 #include <wrl/client.h>
 
 #include "base/component_export.h"
+#include "third_party/iaccessible2/ia2_api_all.h"
 #include "ui/accessibility/platform/inspect/ax_tree_formatter_base.h"
 
 namespace ui {

@@ -34,6 +34,10 @@
 #include "ui/events/keycodes/dom/keycode_converter.h"
 #include "ui/gfx/x/future.h"
 #include "ui/gfx/x/keysyms/keysyms.h"
+#include "ui/gfx/x/xinput.h"
+#include "ui/gfx/x/xkb.h"
+#include "ui/gfx/x/xproto.h"
+#include "ui/gfx/x/xtest.h"
 
 namespace remoting {
 namespace {
