@@ -150,6 +150,55 @@ TARGET_SUFFIX_RE = re.compile(
 TARGET_RE = re.compile(r'^\s*[a-z_]+\s*\(\s*"([^"$]+)"\s*\)', re.MULTILINE)
 # `include_dirs = [ ... ]` / `include_dirs += [ ... ]`, over several lines.
 INCLUDE_DIRS_RE = re.compile(r'include_dirs\s*\+?=\s*\[([^\]]*)\]')
+# The Rust files a BUILD.gn hands to the cxx bridge, the crate root a
+# `cxx_bindings` list may name as `crate_root`, and the Crubit attributes that
+# make a C++ header from a crate.
+CXX_BINDINGS_RE = re.compile(r'cxx_bindings\s*\+?=\s*\[([^\]]*)\]')
+CRATE_ROOT_RE = re.compile(r'crate_root\s*=\s*"([^"]+)"')
+CRATE_NAME_RE = re.compile(r'crate_name\s*=\s*"([^"]+)"')
+CPP_API_RE = re.compile(r'cpp_api_from_rust\s*=\s*\{([^}]*)\}')
+H_OUT_RE = re.compile(r'h_out\s*=\s*"([^"]+)"')
+
+
+def _collect_rust_bindings(tree, rel_dir, text):
+  """Index the C++ headers one directory's BUILD.gn makes from Rust.
+
+  The cxx bridge writes `<binding>.h` into `gen/` for exactly the files a
+  target lists in `cxx_bindings`, and `cpp_api_from_rust` writes
+  `gen/<dir>/<target or crate>.h`.  Those are the only Rust headers this tree
+  can build, so they are the only ones an include may name; see
+  `Tree.cxx_header_generated`.
+  """
+  bindings = set()
+  for match in CXX_BINDINGS_RE.finditer(text):
+    block = match.group(1)
+    bindings.update(re.findall(r'"([^"]+)"', block))
+    # `cxx_bindings = [ crate_root ]` is the binding file itself, and the root
+    # is the one declared in this target, not the first one in the file
+    # (`test_support`'s own `crate_root` is `test_support.rs`, while the
+    # `rust_logger` above it has `lib.rs`).
+    if re.search(r'\bcrate_root\b', block):
+      roots = list(CRATE_ROOT_RE.finditer(text, 0, match.start()))
+      if roots:
+        bindings.add(roots[-1].group(1))
+  if bindings:
+    known = tree.cxx_bindings.get(rel_dir, set())
+    tree.cxx_bindings[rel_dir] = known | bindings
+  for match in CPP_API_RE.finditer(text):
+    target = crate = None
+    for declaration in TARGET_RE.finditer(text, 0, match.start()):
+      target = declaration.group(1)
+    for declaration in CRATE_NAME_RE.finditer(text, 0, match.start()):
+      crate = declaration.group(1)
+    h_out = H_OUT_RE.search(match.group(1))
+    if h_out and '$' not in h_out.group(1):
+      name = h_out.group(1).rsplit('/', 1)[-1]
+    elif crate or target:
+      # `h_out` defaults to `${target_gen_dir}/${crate_name or target}.h`.
+      name = f'{crate or target}.h'
+    else:
+      continue
+    tree.crubit_headers.add(f'{rel_dir}/{name}' if rel_dir != '.' else name)
 
 
 def target_refused(include):
@@ -204,6 +253,11 @@ class Tree:
     # base/allocator/partition_allocator/src/partition_alloc) is known to be
     # this tree's namespace rather than one filled in from outside.
     self.dir_suffixes = set()
+    # Rust source files a BUILD.gn lists in `cxx_bindings`, per directory, and
+    # the Crubit headers a `cpp_api_from_rust` target writes.  A `.rs.h`
+    # header is generated for a listed binding and for nothing else.
+    self.cxx_bindings = {}
+    self.crubit_headers = set()
     for dirpath, dirnames, filenames in os.walk(ROOT):
       dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
       rel_dir = os.path.relpath(dirpath, ROOT)
@@ -234,6 +288,8 @@ class Tree:
           self.target_suffixes.update(
               suffix for suffix in TARGET_SUFFIX_RE.findall(text)
               if suffix)
+          if name == 'BUILD.gn':
+            _collect_rust_bindings(self, rel_dir, text)
         elif name.endswith(('.json5', '.pidl', '.in', '.tpl', '.tmpl')):
           # `text` still names the previous GN file here if this is not read
           # again, which picks up another directory's `include_dirs`.
@@ -276,6 +332,17 @@ class Tree:
     # partition_alloc/... resolves through an include_dir, not from the root.
     if any(p == include or p.endswith('/' + include)
            for p in self.by_basename.get(basename, ())):
+      return True
+    # A Rust header is generated for a listed `cxx_bindings` entry or by a
+    # Crubit target, and for nothing else.  Treating every `.rs.h` as
+    # generated restored `base/logging/rust_logger/lib.rs.h` from an older
+    # oracle after this tree's `rust_logger/BUILD.gn` had dropped that binding
+    # (`cxx_bindings = [ "print_rust_log.rs" ]` plus a `cpp_api_from_rust`
+    # target), and the build stopped at `fatal error: 'lib.rs.h' file not
+    # found`.
+    if include.endswith('.rs.h') and not self.cxx_header_generated(include):
+      return False
+    if include in self.crubit_headers:
       return True
     if any(p.search(include) for p in GENERATED_PATTERNS):
       return True
@@ -326,6 +393,34 @@ class Tree:
     if not parent or not (ROOT / parent).exists():
       return True
     return False
+
+  def cxx_header_generated(self, include):
+    """Whether this tree's cxx bridge writes the header `include` names.
+
+    `include` is a `something.rs.h`; the binding is the same path without
+    `.h`.  The BUILD.gn nearest that binding lists it in `cxx_bindings` when
+    the bridge generates the header, which is the case for every cxx binding
+    this checkout still has.  A binding the checkout carries but no `cxx`
+    list names is one the build moved out of the bridge, so its old header
+    no longer exists to include.
+    """
+    binding = include[:-len('.h')]
+    if not (ROOT / binding).is_file():
+      # The Rust source is not in the checkout (a DEPS crate): there is
+      # nothing here to check its header against.
+      return True
+    directory = os.path.dirname(binding)
+    while True:
+      bindings = self.cxx_bindings.get(directory)
+      if bindings is not None:
+        relative = (os.path.relpath(binding, directory) if directory
+                    else binding)
+        return relative in bindings
+      if not directory:
+        # No `cxx_bindings` anywhere above the binding: `cargo_crate` and
+        # custom templates outside this tool's view, so assume it builds.
+        return True
+      directory = os.path.dirname(directory)
 
 
 def candidates(all_files):
@@ -529,6 +624,107 @@ def report_oracle_coverage(oracle_root):
             f'archive looks truncated - fetch it again', flush=True)
 
 
+def verify_rust_includes():
+  """Report `.rs.h` includes this tree's build rules cannot generate.
+
+  Every such include is a `fatal error: ... file not found` waiting for the
+  build to reach that file, and a tree-wide run of the tool never sees one
+  that is already in place: it only plans lines that are missing.  This pass
+  reads the includes that are there.
+  """
+  tree = Tree()
+  print(f'Crubit headers this tree generates: {len(tree.crubit_headers)}')
+  for include in sorted(tree.crubit_headers):
+    print(f'  {include}')
+  checked = 0
+  bad = []
+  for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+    for name in filenames:
+      if not name.endswith(SOURCE_EXTS):
+        continue
+      path = pathlib.Path(dirpath, name)
+      rel = str(path.relative_to(ROOT))
+      if file_refused(rel):
+        continue
+      try:
+        text = path.read_text(errors='replace')
+      except OSError:
+        continue
+      for line in text.split('\n'):
+        match = INCLUDE_RE.match(line)
+        if not match or not match.group(1).endswith('.rs.h'):
+          continue
+        checked += 1
+        if not tree.cxx_header_generated(match.group(1)):
+          bad.append((rel, match.group(1)))
+  print(f'.rs.h includes: {checked}  not generated here: {len(bad)}')
+  for rel, include in bad:
+    print(f'  {rel}: {include}')
+  return 1 if bad else 0
+
+
+def report_divergence(files, oracle_sources):
+  """Name includes that two oracles fitting this file disagree about.
+
+  Both copies describe a body this checkout has, but only one lists an
+  include, so the checkout sat between them and only its own build file says
+  which is real.  `base/logging.cc` was restored from era 159's
+  `rust_logger/lib.rs.h` while main - whose `rust_logger/BUILD.gn` this
+  checkout has byte for byte - includes `rust_logger/rust_logger.h`, and the
+  restored line failed the build.
+  """
+  if len(oracle_sources) < 2:
+    print('divergence: needs two --oracle-tree values')
+    return 0
+  differing = []
+  for rel in files:
+    local = oracle_lines(str(ROOT), rel)
+    if local is None:
+      continue
+    local_includes = {match.group(1)
+                      for match in (INCLUDE_RE.match(line) for line in local)
+                      if match}
+    fitting = []
+    for label, root in oracle_sources:
+      lines = oracle_lines(root, rel)
+      if lines is None:
+        continue
+      ratio = difflib.SequenceMatcher(None, body(lines), body(local),
+                                      autojunk=False).ratio()
+      if ratio >= MIN_BODY_MATCH:
+        fitting.append((label, lines))
+    if len(fitting) < 2:
+      continue
+    include_sets = {}
+    for label, lines in fitting:
+      include_sets[label] = {match.group(1)
+                              for match in (INCLUDE_RE.match(line)
+                                            for line in lines)
+                              if match}
+    labels = list(include_sets)
+    for index, first in enumerate(labels):
+      for second in labels[index + 1:]:
+        # Only what this checkout is actually missing: an include it already
+        # has is not a difference worth reporting.
+        only_first = (include_sets[first] - include_sets[second]
+                      - local_includes)
+        only_second = (include_sets[second] - include_sets[first]
+                       - local_includes)
+        for side, only in ((first, only_first), (second, only_second)):
+          for include in sorted(only):
+            generated = any(p.search(include) for p in GENERATED_PATTERNS)
+            differing.append((rel, side, include, generated))
+  generated_count = sum(1 for _, _, _, generated in differing if generated)
+  print(f'divergent includes the checkout lacks: {len(differing)} in '
+        f'{len({rel for rel, _, _, _ in differing})} files '
+        f'({generated_count} of them generated headers)')
+  for rel, side, include, generated in differing:
+    note = '  (generated header)' if generated else ''
+    print(f'  {rel}: only {side} has {include}{note}')
+  return 0
+
+
 def main():
   global _TREE
   parser = argparse.ArgumentParser(description=__doc__)
@@ -560,7 +756,17 @@ def main():
                       help='how many unresolved includes to name per run')
   parser.add_argument('--report-missing-oracle', type=int, default=5,
                       help='how many files with no oracle copy to name per run')
+  parser.add_argument('--verify-generated', action='store_true',
+                      help='check every `.rs.h` include against the '
+                           '`cxx_bindings` its directory lists (no oracle '
+                           'needed)')
+  parser.add_argument('--report-divergent', action='store_true',
+                      help='name includes two oracles that both fit a file '
+                           'disagree about; needs two --oracle-tree values')
   args = parser.parse_args()
+
+  if args.verify_generated:
+    return verify_rust_includes()
 
   files = sorted(set(candidates(args.all_files)))
   if args.ext:
@@ -595,6 +801,12 @@ def main():
           copy = pathlib.Path(cache, rel)
           oracles[rel].append(
               (label, copy.read_text(errors='replace').split('\n')))
+
+  if args.report_divergent:
+    if oracle_sources is None:
+      print('divergence: needs two --oracle-tree values')
+      return 1
+    return report_divergence(files, oracle_sources)
 
   plans = {}
   chosen = {}

@@ -362,6 +362,65 @@ alone (see the rule above). Files the fork itself edited — the Gemini app-list
 code removed from `ash/app_list/model/search/*` — stay in the list: their
 upstream copies are not their ancestors, so no oracle can say what they lost.
 
+### Headers the Rust build generates
+
+A `something.rs.h` header is not a file this checkout contains. The cxx bridge
+writes it into `gen/` for the Rust files a target lists in `cxx_bindings`, and
+`cpp_api_from_rust` writes `gen/<dir>/<target or crate>.h` for a Crubit
+`cpp_api`. Each exists only while that target's own BUILD.gn still asks for it,
+so a `.rs.h` include copied from an older oracle can name a header that nothing
+in this tree generates. The build stops on the include, not on any code:
+
+```
+../../base/logging.cc:38:10: fatal error: 'base/logging/rust_logger/lib.rs.h' file not found
+   38 | #include "base/logging/rust_logger/lib.rs.h"
+```
+
+`base/logging/rust_logger/BUILD.gn` here is byte-identical to upstream `main`'s
+and says `cxx_bindings = [ "print_rust_log.rs" ]` next to a
+`cpp_api_from_rust` target called `rust_logger`; era 159 still listed the crate
+root as a binding, so its `lib.rs.h` did exist. The resolver had treated every
+`.rs.h` include as generated and restored the tag's line — and because a
+restore is only ever planned for a *missing* line, the next tree-wide run could
+never see it again. It now reads the Rust build files:
+
+- a `.rs.h` include resolves only if the `.rs` file it names is listed in the
+  `cxx_bindings` of the closest BUILD.gn above it, literally or as that
+  target's own `crate_root`, and
+- a `<dir>/<target>.h` written by a `cpp_api_from_rust` target resolves, so
+  `main`'s correct `#include "base/logging/rust_logger/rust_logger.h"` is still
+  restorable (`h_out` defaults to `${target_gen_dir}/${crate_name or
+  target_name}.h`).
+
+`--verify-generated` checks the includes that are already in place, which a
+restore run never inspects:
+
+```
+python3 tools/gn_import_repair/repair_includes.py --verify-generated
+Crubit headers this tree generates: 15
+.rs.h includes: 55  not generated here: 0
+```
+
+`--report-divergent` names includes that two oracles fitting the same file
+disagree about and this checkout lacks, i.e. where a restore would have had to
+pick an era:
+
+```
+python3 tools/gn_import_repair/repair_includes.py --report-divergent --all-files \
+    --oracle-tree /tmp/era159 --oracle-tree /tmp/mainoracle --subtree base --subtree url
+divergent includes the checkout lacks: 63 in 34 files (2 of them generated headers)
+  base/logging.cc: only era159 has base/logging/rust_logger/lib.rs.h  (generated header)
+```
+
+Both generated-header entries there are now decided by the rules above: the
+`lib.rs.h` line is refused because this tree has no such binding, and the
+renamed `ThreadPoolTestHelpers_jni.h` path `main` uses is not needed because
+the checkout already includes the name its own GN files generate. The rest of
+the list is ordinary headers from the neighbouring era (`base/bits.h`,
+`base/types/expected_macros.h`, Android-only libunwindstack paths); they are
+redundant where the code still compiles, and a restore must not guess between
+two eras when neither build file can decide.
+
 ### Which files a pass covers
 
 The import emptied includes out of the C and Objective-C sources the same way
