@@ -9,6 +9,10 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkColorType.h"
+#include "third_party/skia/include/core/SkFlattenable.h"
+#include "third_party/skia/include/ports/SkFontConfigInterface.h"
 
 namespace base {
 class Pickle;
