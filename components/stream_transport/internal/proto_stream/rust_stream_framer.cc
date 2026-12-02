@@ -9,6 +9,7 @@
 
 #include "base/containers/span.h"
 #include "base/functional/bind.h"
+#include "components/stream_transport/internal/proto_stream/rust/stream_body_bridge.rs.h"
 
 namespace stream_transport {
 
