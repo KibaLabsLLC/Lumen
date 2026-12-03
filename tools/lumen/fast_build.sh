@@ -75,8 +75,9 @@
 # The tree-wide pass after gn gen uses the same rewrite for every C/C++ file in
 # the database, and it runs on every build. gn gen does not build generated
 # headers, so a file whose only error is one of those is reported as skipped
-# instead of failing the pass (the list of files ninja can produce is read from
-# `ninja -t targets all`); every other error stops the run before ninja starts.
+# instead of failing the pass: the ninja files gn gen wrote are read to find out
+# which headers the build will produce, and only a header that no edge writes is
+# a failure. Every other error stops the run before ninja starts.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -194,33 +195,24 @@ syntax_check() {
   return "$rc"
 }
 
-# autoninja picks -j for this machine; keep it if depot_tools is missing. The
-# tree check needs it only for the list of files a build can produce, which is
-# how a generated header is told apart from a missing one.
+# autoninja picks -j for this machine; keep it if depot_tools is missing.
 ninja_bin=autoninja
 if ! command -v autoninja >/dev/null 2>&1; then
   ninja_bin=ninja
 fi
 
 # The whole-tree pass. The caller has made sure $ccdb exists; this only runs
-# the front end over it. A header only ninja can generate is not a breakage, so
-# the list of files ninja knows how to produce is handed over as well.
+# the front end over it. A header only ninja can generate is not a breakage:
+# the helper reads the build graph gn gen wrote ($out/**/*.ninja, plus what is
+# already in $out/gen) to tell a generated header from a missing one, so no
+# ninja binary has to be on PATH for the check to run.
 tree_check() {
   local -a cache_args=()
-  local known rc=0
   if [ "$check_cache" = 0 ]; then
     cache_args+=(--no-cache)
   fi
-  known=$(mktemp)
-  if ! "$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null; then
-    : >"$known"
-    echo "fast_build: could not read the target list from $ninja_bin; headers that" >&2
-    echo "fast_build: ninja has not generated yet will be reported as missing." >&2
-  fi
-  python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
-    --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"} || rc=$?
-  rm -f "$known"
-  return "$rc"
+  python3 "$helper" --tree "$ccdb" --out-dir "$out" \
+    --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"}
 }
 
 # --check-tree is what a build that this script does not drive (CI, a PKGBUILD

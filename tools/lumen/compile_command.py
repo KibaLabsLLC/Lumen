@@ -9,7 +9,7 @@ Modes, all used by tools/lumen/fast_build.sh:
       records into an array, so quoting in the recorded command can never
       re-split an argument.
 
-  compile_command.py --tree <compile_commands.json> [--known-outputs FILE]
+  compile_command.py --tree <compile_commands.json> --out-dir DIR
                      [--jobs N] [--no-cache] [-- flags]
       Check every C/C++ translation unit in the database and stop at the first
       real failure, printing that compiler's diagnostics.
@@ -23,9 +23,10 @@ Modes, all used by tools/lumen/fast_build.sh:
       sources, flags and recorded headers are all unchanged is skipped without
       starting a compiler, so a re-run after an edit only touches what the edit
       can have affected. A file whose only error is a header ninja has not
-      generated yet (listed in FILE, the output of `ninja -t targets all`) is
-      counted as skipped instead: gn gen does not build generated headers, so
-      treating those as breakage would fail every tree check.
+      generated yet is counted as skipped instead: gn gen does not build
+      generated headers, so treating those as breakage would fail every tree
+      check. DIR is the output directory, whose ninja files say which headers
+      the build will write (see Generated below).
 
 Both modes drop what only matters to a real build - -c, -o, -MMD/-MF and the
 dependency-file flags, and the source argument itself - and append
@@ -177,34 +178,109 @@ def missing_headers(output):
     return [name.strip() for name in names if name.strip()]
 
 
-class KnownOutputs:
-    """Paths ninja can produce, read from `ninja -t targets all`."""
+# Directories inside an output directory that a build never writes ninja files
+# into; skipping them keeps the walk off the caches.
+NINJA_SKIP = {".git", ".cipd", ".siso", ".syntax_check", "node_modules"}
 
-    def __init__(self, path):
-        self.by_base = {}
-        if not path or not os.path.isfile(path):
-            return
-        with open(path, encoding="utf-8", errors="replace") as handle:
-            for line in handle:
-                target = line.split(":", 1)[0].strip()
-                if not target or " " in target:
-                    continue
-                self.by_base.setdefault(os.path.basename(target), []).append(target)
+
+class Generated:
+    """Evidence that the build will write a header the checkout does not have.
+
+    gn gen writes no headers: they are ninja's outputs, so a file that includes
+    one cannot build until ninja has made it. Two kinds of evidence are used,
+    cheapest first:
+
+      * <out>/gen/<header> already exists - it was generated, and <out>/gen is
+        on the include path the recorded commands use;
+      * a `build` edge in one of the <out>/**/*.ninja files names it as an
+        output, which is exactly what ninja itself reads to order the generator
+        before the compile.
+
+    Reading the graph needs nothing on PATH. Shelling out to `ninja -t targets
+    all` used to provide this, but a clean package build need not have ninja or
+    autoninja on PATH at all, and with an empty list every generated header
+    (`base/debug/debugging_buildflags.h`, `*_names.h`, grit and mojom headers)
+    looked like a missing source file and failed the check. A header the tree
+    does not have and no edge produces is a real breakage, and is reported.
+    """
+
+    def __init__(self, out_dir):
+        self.out_dir = os.path.abspath(out_dir) if out_dir else None
+        self._files = None
+        self._evidence = {}
+
+    def _ninja_files(self):
+        if self._files is not None:
+            return self._files
+        found = []
+        if self.out_dir and os.path.isdir(self.out_dir):
+            for base, dirs, names in os.walk(self.out_dir):
+                dirs[:] = [name for name in dirs if name not in NINJA_SKIP]
+                for name in names:
+                    if name.endswith(".ninja"):
+                        found.append(os.path.join(base, name))
+        self._files = found
+        return found
+
+    @staticmethod
+    def _outputs(line):
+        """The output paths of one `build` line, implicit ones included."""
+        if not line.startswith("build "):
+            return ()
+        colon = line.find(":")
+        if colon < 0:
+            return ()
+        # Explicit outputs come before the colon; implicit ones after a `|`.
+        # `||` and `|@` on that side are not outputs, so they become spaces.
+        head = line[6:colon].replace("||", " ").replace("|@", " ").replace("|", " ")
+        return tuple(head.split())
+
+    def _graph_has(self, header):
+        wanted = "/" + header
+        for path in self._ninja_files():
+            try:
+                with open(path, encoding="utf-8", errors="replace") as handle:
+                    for line in handle:
+                        if not line.startswith("build "):
+                            continue
+                        for output in self._outputs(line):
+                            if output == header or output.endswith(wanted):
+                                return True
+            except OSError:
+                continue
+        return False
+
+    def evidence(self, header):
+        """Why the build will produce this header, or None when it will not."""
+        if header in self._evidence:
+            return self._evidence[header]
+        found = None
+        if self.out_dir and os.path.exists(os.path.join(self.out_dir, "gen", header)):
+            found = "already generated under %s/gen" % self.out_dir
+        elif self.out_dir and self._graph_has(header):
+            found = "an edge in the ninja graph of %s writes it" % self.out_dir
+        self._evidence[header] = found
+        return found
 
     def covers(self, headers):
         """True when every missing header is an output ninja will write."""
         if not headers:
             return False
+        return all(self.evidence(header) for header in headers)
+
+    def explain(self, headers):
+        """The missing headers that no build will generate, with the reason."""
+        if not self.out_dir:
+            return ["no output directory was given, so no missing header can be known to be generated"]
+        lines = []
         for header in headers:
-            candidates = self.by_base.get(os.path.basename(header))
-            if not candidates:
-                return False
-            if not any(
-                candidate == header or candidate.endswith("/" + header)
-                for candidate in candidates
-            ):
-                return False
-        return True
+            if self.evidence(header):
+                continue
+            lines.append(
+                "missing %s: the checkout does not have it and no build edge in %s writes it"
+                % (header, self.out_dir)
+            )
+        return lines
 
 
 # --- cache ---------------------------------------------------------------
@@ -489,10 +565,10 @@ def run_group(key, group, cache, known, snapshot, use_cache):
     return "ok", 0, ""
 
 
-def check_tree(opts, extra, known_outputs_path, jobs, use_cache=True):
+def check_tree(opts, extra, out_dir, jobs, use_cache=True):
     ccdb = opts[0]
     entries = load_entries(ccdb)
-    known = KnownOutputs(known_outputs_path)
+    known = Generated(out_dir)
     groups, skipped_other = group_plans(entries, extra)
     if not groups:
         die("%s has no C/C++ translation units to check" % ccdb)
@@ -576,6 +652,8 @@ def check_tree(opts, extra, known_outputs_path, jobs, use_cache=True):
             lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
         for line in lines:
             sys.stderr.write("    " + line + "\n")
+        for line in known.explain(missing_headers(message)):
+            sys.stderr.write("fast_build: " + line + "\n")
         return 1
 
     sys.stderr.write(
@@ -657,7 +735,7 @@ def main(argv):
         extra = []
 
     tree = False
-    known_outputs = None
+    out_dir = None
     jobs = 0
     use_cache = True
     positional = []
@@ -667,8 +745,8 @@ def main(argv):
         if arg == "--tree":
             tree = True
             index += 1
-        elif arg == "--known-outputs" and index + 1 < len(args):
-            known_outputs = args[index + 1]
+        elif arg == "--out-dir" and index + 1 < len(args):
+            out_dir = args[index + 1]
             index += 2
         elif arg == "--jobs" and index + 1 < len(args):
             try:
@@ -686,7 +764,7 @@ def main(argv):
     if not positional:
         die("usage: compile_command.py [--tree] <compile_commands.json> [source] [-- flags]")
     if tree:
-        return check_tree(positional, extra, known_outputs, jobs, use_cache)
+        return check_tree(positional, extra, out_dir, jobs, use_cache)
     return check_one(positional, extra)
 
 
