@@ -23,6 +23,7 @@
 #include "ui/gfx/color_space.h"
 
 extern "C" {
+#include "third_party/dav2d/libdav2d/include/dav2d/dav2d.h"
 }
 
 namespace media {

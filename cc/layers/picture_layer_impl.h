@@ -22,6 +22,7 @@
 #include "cc/layers/layer.h"
 #include "cc/layers/tile_based_layer_impl.h"
 #include "cc/layers/tile_size_calculator.h"
+#include "cc/paint/deferred_property_key.h"
 #include "cc/paint/discardable_image_map.h"
 #include "cc/paint/image_id.h"
 #include "cc/raster/lcd_text_disallowed_reason.h"

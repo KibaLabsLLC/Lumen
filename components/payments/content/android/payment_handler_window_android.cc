@@ -26,6 +26,7 @@
 #include "url/gurl.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/payments/content/android/jni_headers/PaymentRequestService_jni.h"
 
 namespace payments::android {
 namespace {

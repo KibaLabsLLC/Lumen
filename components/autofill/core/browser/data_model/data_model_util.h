@@ -10,6 +10,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include "base/types/optional_ref.h"
 
 namespace autofill::data_util {
 

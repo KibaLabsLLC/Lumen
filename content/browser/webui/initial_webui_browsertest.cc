@@ -27,6 +27,7 @@
 #include "content/public/test/web_ui_browsertest_util.h"
 #include "content/shell/browser/shell.h"
 #include "content/test/content_browser_test_utils_internal.h"
+#include "services/network/public/mojom/content_security_policy.mojom.h"
 #include "url/url_constants.h"
 
 namespace content {

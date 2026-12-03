@@ -21,6 +21,7 @@
 #include "components/signin/public/identity_manager/access_token_info.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/base/sync_util.h"
 #include "components/sync/base/time.h"
 #include "google_apis/gaia/gaia_constants.h"
 #include "net/base/request_priority.h"

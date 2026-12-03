@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/containers/fixed_flat_map.h"
+#include "base/containers/span.h"
 #include "base/hash/hash.h"
 #include "base/strings/string_number_conversions.h"
 #include "components/component_updater/component_updater_service.h"

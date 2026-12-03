@@ -24,6 +24,7 @@
 #include "base/strings/sys_string_conversions.h"
 #include "base/values.h"
 #include "components/gwp_asan/crash_handler/crash_handler.h"
+#include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "tools/win/chromeexts/commands/task_trace_utils.h"
 
 namespace tools::win::chromeexts {

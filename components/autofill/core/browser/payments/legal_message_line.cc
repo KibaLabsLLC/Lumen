@@ -15,6 +15,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/values.h"
 #include "ui/gfx/range/range.h"
+#include "url/gurl.h"
 
 namespace autofill {
 namespace {

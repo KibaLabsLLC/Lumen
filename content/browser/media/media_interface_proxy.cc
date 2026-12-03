@@ -42,6 +42,7 @@
 #include "media/mojo/mojom/renderer_extensions.mojom.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/remote_set.h"
+#include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom.h"
 
 #if BUILDFLAG(ENABLE_CDM_PROVISION_FETCHER)
 #include "content/browser/media/provision_fetcher_impl.h"

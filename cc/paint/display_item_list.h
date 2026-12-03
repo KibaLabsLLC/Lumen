@@ -12,9 +12,11 @@
 #include <utility>
 #include <vector>
 
+#include "base/containers/flat_map.h"
 #include "base/gtest_prod_util.h"
 #include "base/memory/ref_counted.h"
 #include "cc/base/rtree.h"
+#include "cc/paint/deferred_property_key.h"
 #include "cc/paint/directly_composited_image_info.h"
 #include "cc/paint/discardable_image_map.h"
 #include "cc/paint/image_id.h"

@@ -47,6 +47,7 @@
 #include "third_party/webrtc/api/rtp_transceiver_direction.h"
 #include "third_party/webrtc/api/rtp_transceiver_interface.h"
 #include "third_party/webrtc/api/scoped_refptr.h"
+#include "third_party/webrtc/api/sframe/sframe_encryptor_interface.h"
 #include "third_party/webrtc/api/test/mock_peerconnectioninterface.h"
 
 namespace blink {

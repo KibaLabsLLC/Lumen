@@ -6,6 +6,7 @@
 
 #include "base/check.h"
 #include "base/compiler_specific.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
 
 // Triggers a memory fault / crash across all configurations (ASan, UBSan,
 // etc.). Uses a volatile pointer so the compiler cannot optimize away the

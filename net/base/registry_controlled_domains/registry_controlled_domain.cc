@@ -52,6 +52,7 @@
 
 #include "base/check_op.h"
 #include "base/containers/span.h"
+#include "base/functional/function_ref.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/no_destructor.h"
 #include "base/notreached.h"

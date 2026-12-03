@@ -51,6 +51,7 @@
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "services/webnn/public/cpp/in_process_context_provider.h"  // nogncheck
 #include "services/webnn/public/cpp/webgpu_context_properties.h"
+#include "third_party/litert/buildflags.h"  // nogncheck
 #endif                                      // BUILDFLAG(WEBNN_USE_LITERT)
 
 namespace webnn::test {

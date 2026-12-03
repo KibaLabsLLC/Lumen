@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/css/binary_data_font_face_source.h"
 
+#include "base/containers/span.h"
 #include "third_party/blink/renderer/core/css/css_font_face.h"
 #include "third_party/blink/renderer/core/probe/core_probes.h"
 #include "third_party/blink/renderer/platform/fonts/font_custom_platform_data.h"

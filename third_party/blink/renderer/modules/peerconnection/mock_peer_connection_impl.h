@@ -41,6 +41,7 @@
 #include "third_party/webrtc/api/sctp_transport_interface.h"
 #include "third_party/webrtc/api/set_local_description_observer_interface.h"
 #include "third_party/webrtc/api/set_remote_description_observer_interface.h"
+#include "third_party/webrtc/api/sframe/sframe_encryptor_interface.h"
 #include "third_party/webrtc/api/stats/rtc_stats_collector_callback.h"
 #include "third_party/webrtc/api/stats/rtc_stats_report.h"
 #include "third_party/webrtc/api/test/mock_peerconnectioninterface.h"

@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "base/files/file_path.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "base/test/scoped_feature_list.h"
@@ -13,6 +14,7 @@
 #include "base/test/test_future.h"
 #include "components/certificate_matching/certificate_principal_pattern.h"
 #include "components/device_signals/core/browser/mock_signals_aggregator.h"
+#include "components/device_signals/core/browser/signals_types.h"
 #include "components/device_signals/core/common/signals_features.h"
 #include "components/enterprise/browser/reporting/fake_browser_report_generator_delegate.h"
 #include "components/enterprise/browser/reporting/report_generation_config.h"

@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "base/types/optional_ref.h"
 #include "components/autofill/core/browser/country_type.h"
 #include "components/autofill/core/browser/field_types.h"
 #include "components/autofill/core/browser/geo/country_data.h"

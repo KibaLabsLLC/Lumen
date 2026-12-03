@@ -17,6 +17,7 @@
 #include "base/strings/string_util.h"
 #include "build/build_config.h"
 #include "crypto/hash.h"
+#include "crypto/obsolete/sha1.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
 
 namespace {

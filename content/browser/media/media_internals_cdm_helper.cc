@@ -7,6 +7,7 @@
 #include <memory>
 #include <string_view>
 
+#include "base/task/bind_post_task.h"
 #include "base/values.h"
 #include "content/browser/media/media_internals.h"
 #include "content/public/browser/web_ui.h"

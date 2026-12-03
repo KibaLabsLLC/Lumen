@@ -9,6 +9,7 @@
 
 #include "build/build_config.h"
 #include "gpu/config/gpu_config_export.h"
+#include "gpu/config/gpu_feature_info.h"
 #include "gpu/config/gpu_info.h"
 #include "gpu/config/gpu_preferences.h"
 #include "ui/gfx/gpu_extra_info.h"

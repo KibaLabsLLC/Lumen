@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/barrier_closure.h"
 #include "base/containers/extend.h"
 #include "base/containers/span.h"
 #include "base/functional/callback.h"

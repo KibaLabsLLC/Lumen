@@ -14,6 +14,7 @@
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "base/test/values_test_util.h"
+#include "base/types/expected_macros.h"
 #include "base/values.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

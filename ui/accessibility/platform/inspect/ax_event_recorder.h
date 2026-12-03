@@ -11,6 +11,7 @@
 #include "base/component_export.h"
 #include "base/functional/callback.h"
 #include "base/synchronization/lock.h"
+#include "base/thread_annotations.h"
 #include "ui/accessibility/platform/inspect/ax_inspect.h"
 
 namespace ui {

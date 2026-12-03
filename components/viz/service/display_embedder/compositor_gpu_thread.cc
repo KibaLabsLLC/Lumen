@@ -9,6 +9,7 @@
 #include "base/allocator/partition_alloc_support.h"
 #include "base/command_line.h"
 #include "base/feature_list.h"
+#include "base/functional/bind.h"
 #include "base/memory/ptr_util.h"
 #include "base/memory_coordinator/utils.h"
 #include "base/synchronization/waitable_event.h"

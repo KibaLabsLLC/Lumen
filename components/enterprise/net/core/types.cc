@@ -5,6 +5,7 @@
 #include "components/enterprise/net/core/types.h"
 
 #include <utility>
+#include "net/proxy_resolution/proxy_host_matching_rules.h"
 
 namespace enterprise_net {
 

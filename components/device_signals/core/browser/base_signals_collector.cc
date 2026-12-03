@@ -7,6 +7,7 @@
 #include <unordered_set>
 #include <utility>
 
+#include "base/containers/enum_set.h"
 #include "base/functional/callback.h"
 #include "components/device_signals/core/browser/metrics_utils.h"
 #include "components/device_signals/core/browser/signals_types.h"

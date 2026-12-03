@@ -11,6 +11,7 @@
 #include <memory>
 #include <vector>
 
+#include "base/byte_size.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_helpers.h"
 #include "base/memory/ref_counted.h"

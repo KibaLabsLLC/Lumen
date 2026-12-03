@@ -5,10 +5,12 @@
 #include "storage/browser/blob/blob_url_loader_factory.h"
 
 #include "base/functional/bind.h"
+#include "base/task/thread_pool.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/mojom/url_loader.mojom.h"
+#include "storage/browser/blob/blob_url_loader.h"
 #include "storage/browser/blob/blob_url_registry.h"
 
 namespace storage {

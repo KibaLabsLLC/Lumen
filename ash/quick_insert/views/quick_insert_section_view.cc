@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "ash/bubble/bubble_utils.h"
+#include "ash/clipboard/clipboard_history_util.h"
 #include "ash/quick_insert/quick_insert_asset_fetcher.h"
 #include "ash/quick_insert/quick_insert_category.h"
 #include "ash/quick_insert/quick_insert_search_result.h"

@@ -16,6 +16,7 @@
 #include "content/browser/renderer_host/media/preferred_audio_output_device_manager.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/browser/media_observer.h"
+#include "content/public/common/child_process_id.h"
 #include "content/public/common/content_client.h"
 #include "media/audio/audio_device_description.h"
 #include "media/audio/audio_logging.h"

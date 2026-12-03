@@ -10,6 +10,7 @@
 
 #include <psapi.h>
 
+#include "base/check.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/process/process.h"
 #include "base/strings/stringprintf.h"

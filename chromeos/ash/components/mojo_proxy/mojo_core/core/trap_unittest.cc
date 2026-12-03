@@ -11,6 +11,7 @@
 #include <memory>
 #include <set>
 
+#include "base/auto_reset.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
 #include "base/functional/bind.h"

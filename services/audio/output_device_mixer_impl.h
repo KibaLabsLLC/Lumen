@@ -10,6 +10,7 @@
 #include <string>
 
 #include "base/check.h"
+#include "base/containers/flat_map.h"
 #include "base/containers/unique_ptr_adapters.h"
 #include "base/dcheck_is_on.h"
 #include "base/functional/callback.h"

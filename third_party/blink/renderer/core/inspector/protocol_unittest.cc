@@ -11,6 +11,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/renderer/core/inspector/inspected_frames.h"
 #include "third_party/blink/renderer/core/inspector/inspector_layer_tree_agent.h"
+#include "third_party/blink/renderer/core/inspector/protocol/layer_tree.h"
 #include "third_party/blink/renderer/core/inspector/v8_inspector_string.h"
 #include "third_party/blink/renderer/core/testing/dummy_page_holder.h"
 #include "third_party/blink/renderer/platform/graphics/picture_snapshot.h"
@@ -33,6 +34,7 @@
 #include "third_party/skia/include/core/SkTextBlob.h"
 #include "third_party/skia/include/core/SkTypeface.h"
 #include "third_party/skia/include/effects/SkRuntimeEffect.h"
+#include "third_party/skia/include/utils/SkCustomTypeface.h"
 
 namespace blink {
 namespace protocol {

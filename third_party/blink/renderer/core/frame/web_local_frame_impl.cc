@@ -98,6 +98,7 @@
 
 #include "base/check_is_test.h"
 #include "base/compiler_specific.h"
+#include "base/containers/to_vector.h"
 #include "base/memory/unsafe_shared_memory_region.h"
 #include "base/no_destructor.h"
 #include "base/notreached.h"

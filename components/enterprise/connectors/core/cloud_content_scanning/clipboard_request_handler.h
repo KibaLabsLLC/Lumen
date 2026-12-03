@@ -9,6 +9,7 @@
 #include "components/enterprise/connectors/core/cloud_content_scanning/clipboard_analysis_request.h"
 #include "components/enterprise/connectors/core/cloud_content_scanning/common.h"
 #include "components/enterprise/connectors/core/cloud_content_scanning/request_handler_base.h"
+#include "ui/base/clipboard/clipboard_format_type.h"
 
 namespace enterprise_connectors {
 

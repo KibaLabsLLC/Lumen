@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "content/browser/devtools/worklet_devtools_agent_host.h"
+#include "content/browser/devtools/devtools_session.h"
+#include "content/public/browser/devtools_agent_host_client.h"
 
 namespace content {
 

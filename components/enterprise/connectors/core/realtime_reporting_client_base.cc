@@ -8,10 +8,12 @@
 #include <ctime>
 
 #include "base/containers/to_value_list.h"
+#include "base/feature_list.h"
 #include "base/i18n/time_formatting.h"
 #include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/task/thread_pool.h"
+#include "components/enterprise/browser/reporting/reporting_features.h"
 #include "components/enterprise/connectors/core/common.h"
 #include "components/enterprise/connectors/core/reporting_event_mappings.h"
 #include "components/enterprise/connectors/core/reporting_utils.h"

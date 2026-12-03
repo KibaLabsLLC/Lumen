@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "base/strings/string_util.h"
+#include "base/strings/string_view_util.h"
 #include "components/link_header_util/link_header_util.h"
 #include "third_party/blink/public/common/web_package/signed_exchange_consts.h"
 #include "third_party/blink/renderer/platform/wtf/text/parsing_utilities.h"

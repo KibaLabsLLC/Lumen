@@ -15,6 +15,7 @@
 #include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/metrics/histogram_macros.h"
+#include "base/native_library.h"
 #include "base/synchronization/lock.h"
 #include "base/win/windows_version.h"
 #include "third_party/microsoft_dxheaders/src/include/experimental-composition/experimental-dcomp.h"

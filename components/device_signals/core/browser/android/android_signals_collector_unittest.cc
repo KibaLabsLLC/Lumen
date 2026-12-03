@@ -12,6 +12,7 @@
 
 #include "base/android/android_info.h"
 #include "base/android/device_info_test_support.h"
+#include "base/containers/enum_set.h"
 #include "base/containers/flat_set.h"
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"

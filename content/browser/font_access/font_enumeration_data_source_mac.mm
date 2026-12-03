@@ -12,6 +12,7 @@
 
 #include "base/apple/bridging.h"
 #include "base/apple/scoped_cftyperef.h"
+#include "base/i18n/language_tag.h"
 #include "base/notreached.h"
 #include "base/strings/sys_string_conversions.h"
 #include "third_party/blink/public/common/font_access/font_enumeration_table.pb.h"

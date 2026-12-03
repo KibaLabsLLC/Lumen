@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/types/expected.h"
+#include "components/actor/public/mojom/actor_types.mojom-shared.h"
 #include "components/autofill/core/common/unique_ids.h"
 #include "url/origin.h"
 

@@ -29,6 +29,7 @@
 #include "ui/display/util/display_util.h"
 #include "ui/display/util/edid_parser.h"
 #include "ui/gfx/color_space.h"
+#include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_conversions.h"

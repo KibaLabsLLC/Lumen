@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "base/i18n/language_tag.h"
 #include "base/location.h"
 #include "base/sequence_checker.h"
 #include "base/threading/scoped_blocking_call.h"

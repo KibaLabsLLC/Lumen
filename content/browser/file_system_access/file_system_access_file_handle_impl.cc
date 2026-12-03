@@ -4,6 +4,7 @@
 
 #include "content/browser/file_system_access/file_system_access_file_handle_impl.h"
 
+#include "base/byte_size.h"
 #include "base/files/file_error_or.h"
 #include "base/files/file_util.h"
 #include "base/files/safe_base_name.h"

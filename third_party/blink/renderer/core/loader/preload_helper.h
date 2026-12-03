@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "third_party/blink/renderer/platform/loader/fetch/resource.h"
+#include "third_party/blink/renderer/platform/wtf/forward.h"
 
 namespace blink {
 

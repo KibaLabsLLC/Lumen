@@ -10,6 +10,8 @@
 #include <utility>
 #include <vector>
 
+#include "base/functional/callback.h"
+#include "base/functional/callback_helpers.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/unsafe_shared_memory_region.h"
 #include "mojo/public/cpp/bindings/remote.h"

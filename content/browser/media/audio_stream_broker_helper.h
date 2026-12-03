@@ -4,6 +4,7 @@
 
 #ifndef CONTENT_BROWSER_MEDIA_AUDIO_STREAM_BROKER_HELPER_H_
 #define CONTENT_BROWSER_MEDIA_AUDIO_STREAM_BROKER_HELPER_H_
+#include "content/public/common/child_process_id.h"
 
 namespace content {
 

@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "base/test/gtest_util.h"
+#include "build/build_config.h"
 #include "content/browser/fenced_frame/fenced_frame_config.h"
 #include "content/browser/fenced_frame/fenced_frame_reporter.h"
 #include "content/public/test/test_renderer_host.h"

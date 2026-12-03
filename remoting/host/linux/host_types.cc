@@ -22,6 +22,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
+#include "base/types/expected_macros.h"
 #include "base/values.h"
 #include "remoting/base/secure_file_reader.h"
 #include "remoting/host/linux/auto_session_host_type.h"

@@ -10,6 +10,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/tracing/test_trace_processor.h"
+#include "build/build_config.h"
 #include "components/input/features.h"
 #include "components/viz/common/constants.h"
 #include "components/viz/common/frame_sinks/begin_frame_source.h"
@@ -32,6 +33,8 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/perfetto/include/perfetto/tracing/tracing.h"
+#include "base/mac/workgroup.h"
+#include "base/test/scoped_command_line.h"
 
 namespace viz {
 namespace {

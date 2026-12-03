@@ -41,6 +41,7 @@
 #include "net/cert/do_nothing_ct_verifier.h"
 #include "net/cert/ev_root_ca_metadata.h"
 #include "net/cert/internal/system_trust_store.h"
+#include "net/cert/internal/test_helpers.h"
 #include "net/cert/sct_status_flags.h"
 #include "net/cert/time_conversions.h"
 #include "net/cert/x509_certificate.h"

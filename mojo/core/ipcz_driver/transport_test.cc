@@ -47,6 +47,8 @@
 #include <windows.h>
 
 #include "base/win/scoped_handle.h"
+#include "mojo/core/channel.h"
+#include "mojo/core/channel_linux.h"
 #endif
 
 namespace mojo::core::ipcz_driver {

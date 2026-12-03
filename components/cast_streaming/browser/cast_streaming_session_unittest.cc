@@ -16,6 +16,7 @@
 #include "components/cast/message_port/test_message_port_receiver.h"
 #include "components/openscreen_platform/event_trace_logging_platform.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "third_party/openscreen/src/platform/base/trace_logging_activation.h"
 
 namespace cast_streaming {
 

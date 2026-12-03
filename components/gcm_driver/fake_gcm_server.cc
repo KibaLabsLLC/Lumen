@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/check.h"
+#include "base/check_op.h"
 #include "base/command_line.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/map_util.h"
@@ -37,6 +38,8 @@
 #include "base/time/time.h"
 #include "base/values.h"
 #include "google_apis/gcm/engine/gservices_switches.h"
+#include "google_apis/gcm/protocol/checkin.pb.h"
+#include "google_apis/gcm/protocol/mcs.pb.h"
 #include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "net/test/embedded_test_server/http_request.h"

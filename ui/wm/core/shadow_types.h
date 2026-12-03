@@ -7,6 +7,8 @@
 
 #include "base/component_export.h"
 #include "ui/aura/window.h"
+#include "ui/base/class_property.h"
+#include "ui/decoration/highlight_border.h"
 
 namespace wm {
 

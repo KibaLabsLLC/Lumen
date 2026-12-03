@@ -31,6 +31,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/viz/public/mojom/compositing/compositor_frame_sink.mojom.h"
+#include "mojo/public/cpp/platform/platform_handle.h"
 
 namespace viz {
 class RasterContextProvider;

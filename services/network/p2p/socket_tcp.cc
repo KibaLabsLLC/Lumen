@@ -20,6 +20,7 @@
 #include "net/base/net_errors.h"
 #include "net/base/network_anonymization_key.h"
 #include "net/base/port_util.h"
+#include "net/base/url_util.h"
 #include "net/socket/client_socket_factory.h"
 #include "net/socket/client_socket_handle.h"
 #include "net/socket/ssl_client_socket.h"
@@ -29,6 +30,7 @@
 #include "services/network/public/cpp/p2p_param_traits.h"
 #include "third_party/webrtc/rtc_base/time_utils.h"
 #include "url/gurl.h"
+#include "url/url_canon.h"
 
 namespace network {
 namespace {

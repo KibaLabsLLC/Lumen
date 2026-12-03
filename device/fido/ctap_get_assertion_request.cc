@@ -10,6 +10,7 @@
 
 #include "base/containers/to_array.h"
 #include "base/feature_list.h"
+#include "base/numerics/safe_conversions.h"
 #include "crypto/hash.h"
 #include "device/fido/device_response_converter.h"
 #include "device/fido/pin.h"

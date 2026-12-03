@@ -44,6 +44,8 @@
 #include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/public/mojom/worker/dedicated_worker_host.mojom.h"
+#include "url/gurl.h"
+#include "url/url_constants.h"
 
 namespace content {
 

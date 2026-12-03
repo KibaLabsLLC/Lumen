@@ -8,6 +8,7 @@
 
 #include <memory>
 
+#include "ash/public/cpp/ash_prefs.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/test/ash_test_helper.h"
@@ -25,6 +26,7 @@
 #include "components/exo/toast_surface_manager.h"
 #include "components/exo/wayland/server.h"
 #include "components/exo/wm_helper.h"
+#include "components/prefs/testing_pref_service.h"
 #include "ui/aura/window_tree_host.h"
 #include "ui/wm/core/cursor_manager.h"
 #include "ui/wm/core/wm_core_switches.h"

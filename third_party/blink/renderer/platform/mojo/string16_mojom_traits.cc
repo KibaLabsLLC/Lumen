@@ -10,8 +10,11 @@
 
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
+#include "base/feature_list.h"
 #include "mojo/public/cpp/base/big_buffer.h"
 #include "mojo/public/cpp/base/big_buffer_mojom_traits.h"
+#include "third_party/blink/public/common/features.h"
+#include "third_party/blink/renderer/platform/wtf/text/string_impl.h"
 
 namespace mojo {
 

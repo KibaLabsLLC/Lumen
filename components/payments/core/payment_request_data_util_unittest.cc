@@ -9,6 +9,7 @@
 #include <set>
 #include <string>
 
+#include "base/i18n/language_tag.h"
 #include "base/json/json_writer.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/values.h"

@@ -18,6 +18,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/stream_transport/internal/probe_payload.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/public/common.h"
 #include "components/stream_transport/public/payload_type_mapping.h"
 #include "components/stream_transport/public/transport_session.h"

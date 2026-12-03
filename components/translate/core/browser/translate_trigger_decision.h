@@ -7,6 +7,7 @@
 
 #include <string>
 #include <vector>
+#include "base/i18n/language_tag.h"
 #include "components/translate/core/browser/translate_browser_metrics.h"
 
 namespace translate {

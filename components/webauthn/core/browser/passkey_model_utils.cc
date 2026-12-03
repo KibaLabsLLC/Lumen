@@ -26,6 +26,7 @@
 #include "base/time/time.h"
 #include "base/types/expected.h"
 #include "components/sync/protocol/webauthn_credential_specifics.pb.h"
+#include "components/trusted_vault/trusted_vault_key_and_version.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_features.h"
 #include "crypto/aead.h"
 #include "crypto/hash.h"

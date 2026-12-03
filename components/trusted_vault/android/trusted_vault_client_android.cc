@@ -10,6 +10,7 @@
 
 #include "base/android/jni_android.h"
 #include "base/android/jni_array.h"
+#include "base/check.h"
 #include "base/check_op.h"
 #include "base/containers/to_vector.h"
 #include "base/functional/bind.h"
@@ -22,6 +23,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after headers that provide symbols used by @JniType.
+#include "components/trusted_vault/android/jni_headers/TrustedVaultKeyAndVersion_jni.h"
 
 namespace jni_zero {
 

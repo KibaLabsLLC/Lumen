@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "base/check.h"
 #include "base/memory/ref_counted.h"
 #include "base/memory/weak_ptr.h"
 #include "base/no_destructor.h"
@@ -15,6 +16,7 @@
 #include "base/task/thread_pool.h"
 #include "base/threading/thread_checker.h"
 #include "build/build_config.h"
+#include "content/public/browser/browser_thread.h"
 #include "third_party/libyuv/include/libyuv.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "third_party/skia/include/core/SkColorType.h"

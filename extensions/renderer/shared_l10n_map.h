@@ -10,6 +10,7 @@
 
 #include "base/synchronization/lock.h"
 #include "extensions/common/extension_id.h"
+#include "url/gurl.h"
 
 namespace extensions {
 

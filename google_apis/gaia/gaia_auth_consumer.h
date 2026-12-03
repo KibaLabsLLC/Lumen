@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/component_export.h"
+#include "google_apis/gaia/gaia_id.h"
 
 class GoogleServiceAuthError;
 class OAuthMultiloginResult;

@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "components/input/fling_controller.h"
 #include "components/input/input_router.h"

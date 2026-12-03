@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "base/i18n/language_tag.h"
 #include "base/memory/raw_ptr.h"
 #include "components/live_caption/caption_controller_base.h"
 #include "media/mojo/mojom/speech_recognition.mojom.h"

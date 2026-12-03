@@ -32,6 +32,7 @@
 
 #include <optional>
 
+#include "base/check.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/renderer/core/dom/events/event.h"

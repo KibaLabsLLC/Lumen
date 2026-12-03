@@ -13,6 +13,7 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
 #include "components/page_image_service/mojom/page_image_service.mojom.h"
+#include "url/gurl.h"
 
 class AutocompleteSchemeClassifier;
 class GURL;

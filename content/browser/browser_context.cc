@@ -41,6 +41,7 @@
 #include "content/browser/preloading/prefetch/prefetch_type.h"
 #include "content/browser/push_messaging/push_messaging_router.h"
 #include "content/browser/site_info.h"
+#include "content/browser/storage_partition_impl.h"
 #include "content/browser/storage_partition_impl_map.h"
 #include "content/browser/webid/in_memory_federated_permission_context.h"
 #include "content/public/browser/blob_handle.h"

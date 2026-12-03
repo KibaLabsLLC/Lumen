@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "ash/public/cpp/test/test_coral_delegate.h"
+#include "base/i18n/language_tag.h"
 
 namespace ash {
 

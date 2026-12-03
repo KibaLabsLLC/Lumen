@@ -11,6 +11,7 @@
 #include "base/sync_socket.h"
 #include "base/test/bind.h"
 #include "base/test/mock_callback.h"
+#include "content/public/common/child_process_id.h"
 #include "content/public/test/browser_task_environment.h"
 #include "media/mojo/mojom/audio_input_stream.mojom.h"
 #include "media/mojo/mojom/audio_processing.mojom.h"

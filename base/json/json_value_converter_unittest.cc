@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/json/json_reader.h"
+#include "base/types/expected_macros.h"
 #include "base/values.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

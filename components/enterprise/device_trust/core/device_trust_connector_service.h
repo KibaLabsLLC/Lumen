@@ -15,6 +15,7 @@
 #include "components/device_signals/core/browser/user_delegate.h"
 #include "components/enterprise/device_trust/core/common_types.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/policy/core/common/policy_types.h"
 #include "components/prefs/pref_change_registrar.h"
 
 class PrefService;

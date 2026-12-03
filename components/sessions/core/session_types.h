@@ -14,6 +14,7 @@
 
 #include "base/time/time.h"
 #include "base/token.h"
+#include "base/uuid.h"
 #include "components/sessions/core/serialized_navigation_entry.h"
 #include "components/sessions/core/serialized_user_agent_override.h"
 #include "components/sessions/core/session_id.h"

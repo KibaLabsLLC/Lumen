@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "base/auto_reset.h"
+#include "base/check_is_test.h"
 #include "base/logging.h"
 #include "base/memory/singleton.h"
 #include "base/observer_list.h"

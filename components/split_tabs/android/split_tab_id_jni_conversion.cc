@@ -8,6 +8,8 @@
 #include "base/token.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/split_tabs/split_tabs_jni_headers/SplitTabId_jni.h"
+#include "components/tab_groups/tab_groups_jni_headers/TokenId_jni.h"
 
 namespace jni_zero {
 

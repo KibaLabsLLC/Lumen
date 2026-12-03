@@ -21,6 +21,7 @@
 #include <string_view>
 
 #include "base/component_export.h"
+#include "base/containers/enum_set.h"
 #include "base/metrics/field_trial.h"
 #include "base/time/time.h"
 #include "base/types/pass_key.h"

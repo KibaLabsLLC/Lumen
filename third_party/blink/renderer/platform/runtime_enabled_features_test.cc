@@ -6,10 +6,13 @@
 
 #include <cstdlib>
 
+#include "base/command_line.h"
+#include "base/containers/span.h"
 #include "base/test/gtest_util.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/features.h"
+#include "third_party/blink/public/common/switches.h"
 #include "third_party/blink/public/platform/web_runtime_features.h"
 #include "third_party/blink/renderer/platform/runtime_enabled_feature_checks.h"
 #include "third_party/blink/renderer/platform/testing/runtime_enabled_features_test_helpers.h"

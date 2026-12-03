@@ -6,6 +6,7 @@
 #define ASH_PUBLIC_CPP_TEST_TEST_CORAL_DELEGATE_H_
 
 #include "ash/public/cpp/coral_delegate.h"
+#include "base/i18n/language_tag.h"
 
 namespace ash {
 

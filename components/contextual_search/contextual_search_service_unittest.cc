@@ -4,6 +4,9 @@
 
 #include "components/contextual_search/contextual_search_service.h"
 
+#include "base/run_loop.h"
+#include "base/scoped_observation.h"
+#include "base/test/bind.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "components/contextual_search/contextual_search_types.h"

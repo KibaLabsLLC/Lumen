@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/base/user_selectable_type.h"
 #include "components/sync/service/sync_service.h"
 #include "components/trusted_vault/trusted_vault_client.h"
 

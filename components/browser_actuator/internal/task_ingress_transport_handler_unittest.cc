@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/strings/strcat.h"
 #include "base/types/expected.h"
+#include "components/browser_actuator/internal/proto/task_ingress.pb.h"
 #include "components/browser_actuator/internal/task_ingress_transport_handler_factory.h"
 #include "components/stream_transport/public/common.h"
 #include "components/stream_transport/public/payload_type_mapping.h"

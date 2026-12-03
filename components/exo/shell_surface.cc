@@ -16,6 +16,7 @@
 #include "ash/wm/window_state.h"
 #include "base/debug/crash_logging.h"
 #include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"
 #include "base/logging.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/trace_event/trace_event.h"

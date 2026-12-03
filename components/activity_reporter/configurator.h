@@ -15,6 +15,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/sequence_checker.h"
 #include "base/version_info/channel.h"
+#include "build/branding_buildflags.h"
 #include "components/update_client/configurator.h"
 
 class GURL;

@@ -9,6 +9,7 @@
 
 #include "base/feature_list.h"
 #include "components/optimization_guide/core/model_execution/model_execution_features.h"
+#include "components/variations/variations_associated_data.h"
 #include "components/variations/variations_ids_provider.h"
 
 namespace private_ai {

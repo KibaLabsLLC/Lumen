@@ -8,11 +8,13 @@
 #include <memory>
 #include <utility>
 
+#include "base/check_op.h"
 #include "base/compiler_specific.h"
 #include "base/containers/flat_map.h"
 #include "base/debug/crash_logging.h"
 #include "base/debug/dump_without_crashing.h"
 #include "base/logging.h"
+#include "base/no_destructor.h"
 #include "cc/base/features.h"
 #include "cc/paint/display_item_list.h"
 #include "cc/paint/paint_flags.h"

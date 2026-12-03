@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "base/feature_list.h"
+#include "base/strings/string_util.h"
 #include "components/webapps/isolated_web_apps/scheme.h"
 #include "components/webauthn/features.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"

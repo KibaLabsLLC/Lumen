@@ -7,9 +7,13 @@
 
 #include <memory>
 
+#include "base/component_export.h"
+#include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/time/clock.h"
+#include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "ui/aura/window_observer.h"
 #include "ui/compositor/layer_solid_color.h"

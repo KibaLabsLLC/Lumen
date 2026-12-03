@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "ash/shell_delegate.h"
+#include "url/gurl.h"
 
 namespace ash {
 

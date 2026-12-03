@@ -11,6 +11,7 @@
 #include "base/check_op.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "ui/android/ui_android_jni_headers/OverscrollRefreshHandlerHolder_jni.h"
 
 using base::android::AttachCurrentThread;
 using base::android::JavaRef;

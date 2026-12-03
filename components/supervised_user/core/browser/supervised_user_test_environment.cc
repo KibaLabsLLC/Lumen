@@ -9,6 +9,7 @@
 #include <string_view>
 #include <utility>
 
+#include "base/values.h"
 #include "components/policy/core/common/policy_pref_names.h"
 #include "components/prefs/pref_notifier_impl.h"
 #include "components/prefs/pref_service.h"

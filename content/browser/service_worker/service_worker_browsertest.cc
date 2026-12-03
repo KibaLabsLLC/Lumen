@@ -116,6 +116,7 @@
 #include "content/shell/browser/shell_browser_context.h"
 #include "content/shell/common/shell_switches.h"
 #include "content/test/content_browser_test_utils_internal.h"
+#include "content/test/mock_commit_deferring_condition.h"
 #include "media/media_buildflags.h"
 #include "net/base/features.h"
 #include "net/base/test_completion_callback.h"

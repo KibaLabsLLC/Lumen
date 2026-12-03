@@ -14,6 +14,7 @@
 #include "build/build_config.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/sync/base/data_type.h"
+#include "components/sync/base/sync_util.h"
 #include "components/sync/base/time.h"
 #include "components/sync/engine/net/url_translator.h"
 #include "components/sync/protocol/device_info_specifics.pb.h"

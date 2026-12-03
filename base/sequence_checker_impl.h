@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/base_export.h"
+#include "base/dcheck_is_on.h"
 #include "base/sequence_token.h"
 #include "base/synchronization/lock.h"
 #include "base/thread_annotations.h"

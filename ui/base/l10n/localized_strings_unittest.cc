@@ -17,6 +17,8 @@
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/platform_test.h"
+#include "ui/base/grit/ui_base_test_resources.h"
+#include "ui/base/resource/resource_bundle.h"
 
 namespace l10n_util {
 namespace {

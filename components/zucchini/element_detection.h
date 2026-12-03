@@ -10,6 +10,7 @@
 #include <memory>
 #include <optional>
 
+#include "base/containers/span.h"
 #include "base/functional/callback.h"
 #include "components/zucchini/buffer_view.h"
 #include "components/zucchini/image_utils.h"

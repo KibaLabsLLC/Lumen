@@ -8,6 +8,7 @@
 #include "base/sequence_checker.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"
+#include "content/public/common/child_process_id.h"
 #include "media/mojo/mojom/audio_output_stream.mojom.h"
 
 namespace content {

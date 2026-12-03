@@ -9,6 +9,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "base/containers/enum_set.h"
 #include "base/values.h"
 #include "build/build_config.h"
 #include "components/device_signals/core/common/common_types.h"

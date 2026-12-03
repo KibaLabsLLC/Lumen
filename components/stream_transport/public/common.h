@@ -6,6 +6,7 @@
 #define COMPONENTS_STREAM_TRANSPORT_PUBLIC_COMMON_H_
 
 #include "base/check.h"
+#include "base/strings/string_util.h"
 
 namespace stream_transport {
 

@@ -6,6 +6,7 @@
 
 #include "base/containers/map_util.h"
 #include "base/containers/span.h"
+#include "base/i18n/language_tag.h"
 #include "base/strings/strcat.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/test/gmock_expected_support.h"

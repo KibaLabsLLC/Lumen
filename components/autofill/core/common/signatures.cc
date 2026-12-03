@@ -16,6 +16,7 @@
 #include "components/autofill/core/common/autofill_util.h"
 #include "components/autofill/core/common/form_data.h"
 #include "components/autofill/core/common/form_field_data.h"
+#include "crypto/obsolete/sha1.h"
 #include "url/gurl.h"
 
 namespace autofill {

@@ -8,6 +8,7 @@
 #include <optional>
 #include <unordered_map>
 
+#include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/i18n/language_tag.h"
 #include "base/json/json_reader.h"

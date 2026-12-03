@@ -15,6 +15,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "base/clang_profiling_buildflags.h"
 #include "base/command_line.h"
 #include "base/compiler_specific.h"
 #include "base/containers/flat_map.h"

@@ -28,6 +28,8 @@
 #include "services/viz/public/mojom/compositing/thread.mojom.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
+#include "base/apple/scoped_mach_port.h"
+#include "base/mac/workgroup.h"
 
 namespace cc {
 namespace mojo_embedder {

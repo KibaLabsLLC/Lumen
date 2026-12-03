@@ -10,6 +10,8 @@
 #include <string_view>
 #include <vector>
 
+#include "base/containers/span.h"
+#include "base/functional/function_ref.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"

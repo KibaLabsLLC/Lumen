@@ -13,6 +13,7 @@
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "services/device/haptics/android/haptics_jni_headers/HapticsManagerAndroid_jni.h"
 
 namespace device {
 

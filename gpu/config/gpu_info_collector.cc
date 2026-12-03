@@ -26,6 +26,7 @@
 #include "base/strings/string_util.h"
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
+#include "gpu/config/gpu_driver_bug_workaround_type.h"
 #include "gpu/config/gpu_finch_features.h"
 #include "gpu/config/gpu_switches.h"
 #include "gpu/config/webgpu_blocklist_impl.h"
@@ -67,6 +68,7 @@
 #include "third_party/dawn/include/dawn/webgpu.h"                // nogncheck
 #include "third_party/dawn/include/dawn/webgpu_cpp.h"            // nogncheck
 #if BUILDFLAG(IS_WIN)
+#include "third_party/dawn/include/dawn/native/D3DBackend.h"  // nogncheck
 #endif
 #endif
 

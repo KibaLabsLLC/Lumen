@@ -9,6 +9,7 @@
 
 #include "base/dcheck_is_on.h"
 #include "base/memory/stack_allocated.h"
+#include "base/memory/values_equivalent.h"
 #include "cc/input/hit_test_opaqueness.h"
 #include "third_party/blink/renderer/platform/graphics/paint/display_item.h"
 #include "third_party/blink/renderer/platform/graphics/paint/paint_artifact.h"

@@ -7,6 +7,7 @@
 
 #include "base/memory/scoped_refptr.h"
 #include "cc/input/hit_test_opaqueness.h"
+#include "cc/paint/paint_color.h"
 #include "third_party/blink/renderer/platform/graphics/color.h"
 #include "third_party/blink/renderer/platform/graphics/paint/display_item_list.h"
 #include "third_party/blink/renderer/platform/graphics/paint/paint_artifact.h"

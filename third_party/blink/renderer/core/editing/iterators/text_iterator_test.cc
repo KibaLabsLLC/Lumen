@@ -33,6 +33,7 @@
 #include <tuple>
 #include <vector>
 
+#include "base/test/gtest_util.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/editing/ephemeral_range.h"
 #include "third_party/blink/renderer/core/editing/position.h"

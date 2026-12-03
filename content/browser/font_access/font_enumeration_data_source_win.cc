@@ -11,6 +11,7 @@
 #include <optional>
 #include <string>
 
+#include "base/i18n/language_tag.h"
 #include "base/location.h"
 #include "base/notreached.h"
 #include "base/sequence_checker.h"

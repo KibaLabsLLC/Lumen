@@ -7,6 +7,7 @@
 #include <memory>
 #include <string>
 
+#include "base/feature_list.h"
 #include "base/test/with_feature_override.h"
 #include "build/buildflag.h"
 #include "components/content_settings/core/browser/content_settings_mock_observer.h"

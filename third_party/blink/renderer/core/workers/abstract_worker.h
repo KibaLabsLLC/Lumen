@@ -33,6 +33,7 @@
 
 #include <optional>
 
+#include "base/memory/scoped_refptr.h"
 #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/dom/events/event_listener.h"

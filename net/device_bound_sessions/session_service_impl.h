@@ -33,6 +33,7 @@
 #include "net/device_bound_sessions/single_sign_on_key_manager.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#include "url/origin.h"
 
 namespace net {
 class URLRequest;

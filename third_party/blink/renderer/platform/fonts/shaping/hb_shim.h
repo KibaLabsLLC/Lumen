@@ -20,6 +20,8 @@
 
 #include "base/compiler_specific.h"
 #include "build/buildflag.h"
+#include "third_party/blink/renderer/platform/fonts/buildflags.h"
+#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
 namespace blink::hb_shim {
 

@@ -37,6 +37,7 @@
 #include "base/threading/scoped_blocking_call.h"
 #include "base/trace_event/trace_event.h"
 #include "cc/base/math_util.h"
+#include "cc/input/browser_controls_snap_hint.h"
 #include "cc/slim/layer.h"
 #include "components/input/cursor_manager.h"
 #include "components/input/events_helper.h"

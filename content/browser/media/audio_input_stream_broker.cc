@@ -18,6 +18,7 @@
 #include "content/browser/media/media_internals.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
+#include "content/public/common/child_process_id.h"
 #include "media/audio/audio_logging.h"
 #include "media/base/media_switches.h"
 #include "media/mojo/mojom/audio_processing.mojom.h"

@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "extensions/common/api/app_runtime.h"
 #include "extensions/common/constants.h"
 
 class GURL;

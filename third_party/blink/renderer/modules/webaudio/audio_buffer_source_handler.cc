@@ -8,6 +8,7 @@
 #include <cmath>
 #include <limits>
 
+#include "base/check_op.h"
 #include "base/containers/span.h"
 #include "base/numerics/safe_conversions.h"
 #include "third_party/blink/renderer/bindings/modules/v8/v8_audio_buffer_source_options.h"

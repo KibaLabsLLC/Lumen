@@ -8,6 +8,8 @@
 
 #include "base/base64.h"
 #include "base/base64url.h"
+#include "base/json/json_writer.h"
+#include "base/values.h"
 #include "build/build_config.h"
 #include "google_apis/gaia/gaia_id.h"
 #include "google_apis/gaia/list_accounts_response.pb.h"

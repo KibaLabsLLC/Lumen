@@ -25,6 +25,7 @@
 #include "base/types/expected.h"
 #include "components/signin/public/base/consent_level.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/internal/transport_channel_impl.h"
 #include "components/stream_transport/internal/transport_session_impl.h"
 #include "components/stream_transport/internal/transport_session_registry_impl.h"

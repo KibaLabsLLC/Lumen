@@ -11,6 +11,7 @@
 #include <optional>
 
 #include "base/scoped_observation.h"
+#include "components/omnibox/browser/jni_headers/OmniboxIconBridge_shared_jni.h"
 #include "components/omnibox/browser/omnibox_icon_source.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "third_party/omnibox_proto/icon_resource_ids.pb.h"

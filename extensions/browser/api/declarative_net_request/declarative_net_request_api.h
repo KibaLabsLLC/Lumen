@@ -11,6 +11,7 @@
 #include "extensions/browser/extension_function.h"
 #include "extensions/common/api/declarative_net_request.h"
 #include "extensions/common/permissions/permissions_data.h"
+#include "mojo/public/cpp/base/big_buffer.h"
 #include "net/http/http_response_headers.h"
 
 namespace extensions {

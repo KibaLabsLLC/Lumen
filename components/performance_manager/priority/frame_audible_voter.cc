@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "components/performance_manager/public/features.h"
 #include "components/performance_manager/public/graph/graph.h"
 
 namespace performance_manager {

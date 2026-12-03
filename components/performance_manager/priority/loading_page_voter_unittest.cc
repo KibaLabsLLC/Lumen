@@ -4,6 +4,7 @@
 
 #include "components/performance_manager/priority/loading_page_voter.h"
 
+#include "build/build_config.h"
 #include "components/performance_manager/public/decorators/page_live_state_decorator.h"
 #include "components/performance_manager/public/graph/graph.h"
 #include "components/performance_manager/test_support/graph_test_harness.h"

@@ -18,6 +18,8 @@
 #include "components/cast_streaming/common/public/features.h"
 #include "media/base/media_util.h"
 #include "media/mojo/common/media_type_converters.h"
+#include "third_party/openscreen/src/cast/streaming/public/frame_trace_ids.h"
+#include "third_party/openscreen/src/platform/api/time.h"
 #include "third_party/openscreen/src/platform/base/span.h"
 
 namespace cast_streaming {

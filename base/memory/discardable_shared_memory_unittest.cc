@@ -9,11 +9,15 @@
 
 #include <algorithm>
 
+#include "base/byte_size.h"
 #include "base/containers/span.h"
 #include "base/files/scoped_file.h"
 #include "base/memory/page_size.h"
+#include "base/memory/shared_memory_mapping.h"
 #include "base/memory/shared_memory_tracker.h"
+#include "base/memory/unsafe_shared_memory_region.h"
 #include "base/test/task_environment.h"
+#include "base/time/time.h"
 #include "base/trace_event/memory_allocator_dump.h"
 #include "base/trace_event/process_memory_dump.h"
 #include "base/tracing_buildflags.h"

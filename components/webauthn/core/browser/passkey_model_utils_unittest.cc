@@ -15,6 +15,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/types/optional_ref.h"
 #include "components/sync/protocol/webauthn_credential_specifics.pb.h"
+#include "components/trusted_vault/trusted_vault_key_and_version.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_features.h"
 #include "components/webauthn/core/browser/device_authorization/device_authorization_types.h"
 #include "components/webauthn/core/browser/passkey_model.h"

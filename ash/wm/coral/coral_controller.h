@@ -11,6 +11,7 @@
 #include "ash/ash_export.h"
 #include "ash/birch/coral_constants.h"
 #include "ash/public/cpp/scanner/scanner_feedback_info.h"
+#include "base/i18n/language_tag.h"
 #include "base/memory/weak_ptr.h"
 #include "base/token.h"
 #include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"

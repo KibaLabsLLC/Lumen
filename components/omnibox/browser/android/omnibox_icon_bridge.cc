@@ -13,6 +13,7 @@
 #include "ui/gfx/android/java_bitmap.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/omnibox/browser/jni_headers/OmniboxIconBridge_jni.h"
 
 namespace omnibox {
 

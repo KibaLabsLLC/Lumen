@@ -14,6 +14,7 @@
 #include <string_view>
 
 #include "base/debug/alias.h"
+#include "base/i18n/language_tag.h"
 #include "base/notreached.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/trace_event/trace_event.h"

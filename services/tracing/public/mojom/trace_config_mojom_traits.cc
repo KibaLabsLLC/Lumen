@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "base/numerics/safe_conversions.h"
+#include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "mojo/public/cpp/base/token_mojom_traits.h"
 #include "mojo/public/cpp/base/unguessable_token_mojom_traits.h"
 #include "services/tracing/public/mojom/data_source_config_mojom_traits.h"

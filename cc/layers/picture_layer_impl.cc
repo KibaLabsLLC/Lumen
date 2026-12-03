@@ -14,6 +14,7 @@
 #include <set>
 #include <utility>
 
+#include "base/containers/map_util.h"
 #include "base/memory/raw_ptr.h"
 #include "base/no_destructor.h"
 #include "base/system/sys_info.h"

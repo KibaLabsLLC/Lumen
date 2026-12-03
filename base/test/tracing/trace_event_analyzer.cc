@@ -20,6 +20,7 @@
 #include "base/trace_event/trace_buffer.h"
 #include "base/trace_event/trace_config.h"
 #include "base/trace_event/trace_log.h"
+#include "base/types/expected_macros.h"
 #include "base/values.h"
 
 namespace {

@@ -7,6 +7,7 @@
 #undef Bool
 
 #include "base/containers/span.h"
+#include "base/environment.h"
 #include "base/memory/ref_counted_memory.h"
 #include "base/numerics/byte_conversions.h"
 #include "testing/gtest/include/gtest/gtest.h"

@@ -6,9 +6,11 @@
 
 #include <string_view>
 
+#include "base/run_loop.h"
 #include "base/strings/string_view_util.h"
 #include "base/test/gmock_callback_support.h"
 #include "base/test/task_environment.h"
+#include "base/test/test_future.h"
 #include "crypto/random.h"
 #include "media/base/mock_media_log.h"
 #include "media/base/test_helpers.h"

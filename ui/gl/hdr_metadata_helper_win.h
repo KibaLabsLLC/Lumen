@@ -11,6 +11,7 @@
 #include <optional>
 #include <unordered_map>
 
+#include "base/functional/callback.h"
 #include "ui/gfx/hdr_metadata.h"
 #include "ui/gl/direct_composition_support.h"
 #include "ui/gl/gl_export.h"

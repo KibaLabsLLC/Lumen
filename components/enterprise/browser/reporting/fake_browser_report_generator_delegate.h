@@ -14,6 +14,7 @@
 #include "components/enterprise/browser/reporting/real_time_report_controller.h"
 #include "components/enterprise/browser/reporting/report_util.h"
 #include "components/enterprise/browser/reporting/reporting_delegate_factory.h"
+#include "components/policy/proto/device_management_backend.pb.h"
 #include "components/version_info/channel.h"
 
 namespace enterprise_management {

@@ -17,6 +17,7 @@
 #include "base/message_loop/message_pump_for_io.h"
 #include "base/process/process_handle.h"
 #include "base/sequence_checker.h"
+#include "base/win/scoped_handle.h"
 #include "remoting/host/win/windows_process_delegate.h"
 
 namespace base {

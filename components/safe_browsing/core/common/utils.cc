@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <string_view>
 
+#include "base/check_op.h"
 #include "base/feature_list.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/strcat.h"

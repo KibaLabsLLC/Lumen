@@ -15,6 +15,7 @@
 
 #include "base/containers/span.h"
 #include "base/i18n/char_iterator.h"
+#include "base/i18n/language_tag.h"
 #include "base/logging.h"
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"

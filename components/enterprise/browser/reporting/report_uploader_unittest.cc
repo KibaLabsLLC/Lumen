@@ -7,6 +7,8 @@
 #include <array>
 #include <utility>
 
+#include "base/containers/span.h"
+#include "base/functional/callback_helpers.h"
 #include "base/strings/strcat.h"
 #include "base/test/bind.h"
 #include "base/test/metrics/histogram_tester.h"
@@ -15,6 +17,7 @@
 #include "base/test/test_future.h"
 #include "build/build_config.h"
 #include "components/device_signals/core/common/signals_features.h"
+#include "components/enterprise/browser/reporting/report_generation_config.h"
 #include "components/enterprise/browser/reporting/report_request.h"
 #include "components/enterprise/browser/reporting/report_type.h"
 #include "components/policy/core/common/cloud/cloud_policy_constants.h"

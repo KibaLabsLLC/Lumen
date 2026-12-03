@@ -49,6 +49,8 @@
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 #if BUILDFLAG(IS_MAC)
+#include "base/apple/scoped_mach_port.h"
+#include "base/task/thread_type.h"
 #include "components/viz/service/frame_sinks/external_begin_frame_source_mojo_mac.h"
 #include "ui/display/display_features.h"
 #include "ui/display/mac/ca_display_link_mac.h"

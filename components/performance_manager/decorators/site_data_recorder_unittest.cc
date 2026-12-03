@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "base/byte_size.h"
+#include "base/functional/callback.h"
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"

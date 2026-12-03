@@ -23,6 +23,7 @@
 #include "components/image_fetcher/core/image_fetcher_metrics_reporter.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
+#include "crypto/obsolete/sha1.h"
 
 namespace {
 

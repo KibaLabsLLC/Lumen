@@ -10,6 +10,7 @@
 #include "base/command_line.h"
 #include "base/containers/flat_map.h"
 #include "base/files/file_path.h"
+#include "components/sync/protocol/sync_invalidations_payload.pb.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 
 namespace fake_server {

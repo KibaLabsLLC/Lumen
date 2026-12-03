@@ -56,6 +56,7 @@
 #include "third_party/blink/public/common/navigation/navigation_params.h"
 #include "third_party/blink/public/common/navigation/navigation_params_mojom_traits.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
+#include "third_party/blink/public/mojom/autoplay/autoplay.mojom.h"
 #include "third_party/blink/public/mojom/browser_interface_broker.mojom-forward.h"
 #include "third_party/blink/public/mojom/frame/frame_owner_properties.mojom.h"
 #include "third_party/blink/public/mojom/frame/frame_replication_state.mojom.h"
@@ -82,10 +83,15 @@
 
 #if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
 #include "base/test/test_future.h"
+#include "content/public/common/content_client.h"
 #include "content/public/renderer/key_system_support.h"
+#include "content/public/renderer/render_frame_observer.h"
 #include "media/base/cdm_capability.h"
 #include "media/base/key_system_capability.h"
+#include "media/base/key_system_info.h"
+#include "media/base/media_client.h"
 #include "media/mojo/mojom/key_system_support.mojom.h"
+#include "third_party/blink/public/mojom/permissions/permission.mojom.h"
 #endif
 
 using blink::WebURLRequest;

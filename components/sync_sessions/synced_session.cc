@@ -6,12 +6,15 @@
 
 #include <vector>
 
+#include "base/feature_list.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/uuid.h"
 #include "components/sessions/core/serialized_navigation_driver.h"
 #include "components/sync/base/features.h"
 #include "components/sync/base/page_transition_conversion.h"
 #include "components/sync/base/time.h"
 #include "components/sync_device_info/device_info_proto_enum_util.h"
+#include "components/sync_sessions/features.h"
 #include "ui/base/page_transition_types.h"
 
 namespace sync_sessions {

@@ -1,9 +1,17 @@
 // Compile with Skia's actual HarfBuzz shaper and PDF subsetter, substituting
 // HarfRust compatibility headers for the second executable.
+#include "include/core/SkCanvas.h"
 #include "include/core/SkData.h"
+#include "include/core/SkDocument.h"
 #include "include/core/SkFont.h"
 #include "include/core/SkFontArguments.h"
+#include "include/core/SkFontMgr.h"
 #include "include/core/SkPaint.h"
+#include "include/core/SkStream.h"
+#include "include/docs/SkPDFDocument.h"
+#include "include/ports/SkFontMgr_empty.h"
+#include "modules/skshaper/include/SkShaper_harfbuzz.h"
+#include "modules/skunicode/include/SkUnicode_icu.h"
 #include "src/pdf/SkPDFGlyphUse.h"
 #include "src/pdf/SkPDFSubsetFont.h"
 #include "src/ports/SkTypeface_proxy.h"

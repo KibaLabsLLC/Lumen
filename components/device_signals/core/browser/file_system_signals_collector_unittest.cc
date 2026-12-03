@@ -7,6 +7,7 @@
 #include <array>
 #include <utility>
 
+#include "base/containers/enum_set.h"
 #include "base/files/file_path.h"
 #include "base/run_loop.h"
 #include "base/test/task_environment.h"

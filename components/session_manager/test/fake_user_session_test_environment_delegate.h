@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "base/values.h"
 #include "components/account_id/account_id.h"
 #include "components/session_manager/test/user_session_test_environment.h"
 

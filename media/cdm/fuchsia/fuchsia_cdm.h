@@ -16,6 +16,7 @@
 #include "media/base/cdm_factory.h"
 #include "media/base/cdm_promise_adapter.h"
 #include "media/base/content_decryption_module.h"
+#include "media/base/media_export.h"
 #include "media/cdm/fuchsia/fuchsia_cdm_context.h"
 #include "media/cdm/fuchsia/fuchsia_decryptor.h"
 

@@ -13,6 +13,7 @@
 #include "content/browser/media/audio_stream_broker_helper.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
+#include "content/public/common/child_process_id.h"
 #include "media/mojo/mojom/audio_stream_factory.mojom.h"
 
 namespace content {

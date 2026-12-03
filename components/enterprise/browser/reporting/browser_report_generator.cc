@@ -6,8 +6,10 @@
 
 #include <utility>
 
+#include "base/functional/callback.h"
 #include "base/notreached.h"
 #include "base/version.h"
+#include "build/build_config.h"
 #include "components/enterprise/browser/reporting/report_util.h"
 #include "components/enterprise/browser/reporting/reporting_delegate_factory.h"
 #include "components/policy/core/common/cloud/cloud_policy_util.h"

@@ -26,6 +26,7 @@
 #include "base/feature_list.h"
 #include "base/functional/callback.h"
 #include "base/hash/hash.h"
+#include "base/i18n/language_tag.h"
 #include "base/memory/ref_counted.h"
 #include "base/metrics/field_trial.h"
 #include "base/metrics/metrics_hashes.h"

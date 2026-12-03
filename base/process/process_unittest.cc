@@ -29,6 +29,9 @@
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
 
+#include "base/base_paths.h"
+#include "base/files/file_path.h"
+#include "base/path_service.h"
 #include "base/win/base_win_buildflags.h"
 #include "base/win/windows_version.h"
 #endif

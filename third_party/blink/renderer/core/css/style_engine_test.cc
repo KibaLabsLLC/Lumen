@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "base/memory/stack_allocated.h"
+#include "base/test/gtest_util.h"
 #include "build/build_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/css/forced_colors.h"

@@ -13,6 +13,7 @@
 #include "content/browser/devtools/worker_devtools_manager.h"
 #include "content/browser/storage_partition_impl.h"
 #include "content/browser/worker_host/dedicated_worker_host.h"
+#include "content/public/browser/devtools_agent_host_client.h"
 
 namespace content {
 

@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "base/i18n/language_tag.h"
 #include "base/memory/raw_ref.h"
 #include "base/types/strong_alias.h"
 #include "base/values.h"

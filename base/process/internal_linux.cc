@@ -15,6 +15,7 @@
 
 #include "base/check_is_test.h"
 #include "base/containers/span.h"
+#include "base/debug/crash_logging.h"
 #include "base/files/file_util.h"
 #include "base/logging.h"
 #include "base/notreached.h"

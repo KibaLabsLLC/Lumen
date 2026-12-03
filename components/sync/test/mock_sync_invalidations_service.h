@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "base/functional/callback_forward.h"
 #include "components/sync/invalidations/sync_invalidations_service.h"
 #include "testing/gmock/include/gmock/gmock.h"
 

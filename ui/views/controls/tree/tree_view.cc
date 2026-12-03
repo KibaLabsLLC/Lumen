@@ -8,8 +8,11 @@
 #include <ranges>
 #include <utility>
 
+#include "base/check.h"
+#include "base/check_op.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/ptr_util.h"
+#include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
 #include "components/vector_icons/vector_icons.h"
 #include "ui/accessibility/ax_action_data.h"

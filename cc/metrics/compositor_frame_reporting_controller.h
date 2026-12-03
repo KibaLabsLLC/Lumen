@@ -24,6 +24,7 @@
 #include "cc/metrics/scroll_jank_dropped_frame_tracker.h"
 #include "cc/metrics/scroll_jank_os_reporter.h"
 #include "cc/metrics/scroll_jank_v4_processor.h"
+#include "cc/paint/element_id.h"
 
 namespace base {
 class ReadOnlySharedMemoryRegion;

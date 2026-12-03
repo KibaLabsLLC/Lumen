@@ -6,6 +6,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_FONTS_FONT_GLOBAL_CONTEXT_H_
 
 #include "base/containers/lru_cache.h"
+#include "base/feature_list.h"
 #include "base/memory_coordinator/memory_consumer.h"
 #include "base/types/pass_key.h"
 #include "third_party/blink/renderer/platform/fonts/font_cache.h"

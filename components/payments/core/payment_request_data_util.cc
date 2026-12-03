@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "base/i18n/language_tag.h"
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"

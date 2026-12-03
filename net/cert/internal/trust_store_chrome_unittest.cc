@@ -15,6 +15,7 @@
 #include "base/test/values_test_util.h"
 #include "crypto/sha2.h"
 #include "net/base/features.h"
+#include "net/cert/internal/test_helpers.h"
 #include "net/cert/root_store_proto_lite/root_store.pb.h"
 #include "net/cert/root_store_proto_lite/signer_set.pb.h"
 #include "net/cert/x509_certificate.h"

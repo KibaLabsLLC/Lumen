@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "base/notreached.h"
+#include "components/sharing_message/proto/actuator_downstream_message.pb.h"
 #include "components/stream_transport/public/common.h"
 
 namespace stream_transport {

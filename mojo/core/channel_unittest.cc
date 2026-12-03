@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/auto_reset.h"
 #include "base/compiler_specific.h"
 #include "base/containers/heap_array.h"
 #include "base/containers/span.h"
@@ -31,6 +32,8 @@
 #include "base/test/task_environment.h"
 #include "base/threading/thread.h"
 #include "build/build_config.h"
+#include "mojo/buildflags.h"
+#include "mojo/core/configuration.h"
 #include "mojo/core/embedder/features.h"
 #include "mojo/core/ipcz_driver/envelope.h"
 #include "mojo/core/platform_handle_utils.h"
@@ -56,7 +59,15 @@
 
 #if BUILDFLAG(IS_MAC)
 #include "base/mac/process_requirement.h"
+#include "base/numerics/byte_conversions.h"
+#include "base/rand_util.h"
+#include "base/synchronization/lock.h"
+#include "base/synchronization/waitable_event.h"
+#include "base/test/test_timeouts.h"
+#include "base/threading/platform_thread.h"
 #include "base/time/time.h"
+#include "mojo/core/channel_linux.h"
+#include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
 #endif
 
 namespace mojo::core {

@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "base/check.h"
 #include "base/check_op.h"
 #include "base/notreached.h"
 #include "third_party/blink/renderer/bindings/core/v8/serialization/serialized_script_value.h"

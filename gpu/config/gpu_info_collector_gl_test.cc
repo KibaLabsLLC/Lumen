@@ -7,6 +7,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "gpu/config/gpu_info_collector.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/gl/buildflags.h"
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/init/gl_factory.h"
 

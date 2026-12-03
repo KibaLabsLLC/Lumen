@@ -15,6 +15,7 @@
 #include "third_party/openscreen/src/platform/api/time.h"
 #include "third_party/openscreen/src/platform/api/trace_event.h"
 #include "third_party/openscreen/src/platform/base/error.h"
+#include "third_party/openscreen/src/platform/base/trace_logging_activation.h"
 #include "third_party/openscreen/src/platform/base/trace_logging_types.h"
 
 namespace openscreen_platform {

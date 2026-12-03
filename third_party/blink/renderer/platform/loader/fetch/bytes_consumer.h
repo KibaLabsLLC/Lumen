@@ -7,6 +7,7 @@
 
 #include <ostream>
 
+#include "base/feature_list.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/notreached.h"
 #include "third_party/blink/renderer/platform/blob/blob_data.h"

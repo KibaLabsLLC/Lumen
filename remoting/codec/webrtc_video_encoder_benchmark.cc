@@ -40,6 +40,7 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_timeouts.h"
 #include "base/time/time.h"
+#include "base/types/expected_macros.h"
 #include "base/values.h"
 #include "remoting/codec/encoder_bitrate_filter.h"
 #include "remoting/codec/utils.h"

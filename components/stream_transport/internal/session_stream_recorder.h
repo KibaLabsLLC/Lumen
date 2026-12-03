@@ -17,11 +17,15 @@
 
 #include "base/containers/circular_deque.h"
 #include "base/containers/span.h"
+#include "base/memory/raw_ptr.h"
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 #include "base/sequence_checker.h"
 #include "base/thread_annotations.h"
 #include "base/time/time.h"
+#include "base/values.h"
+#include "components/sharing_message/proto/actuator_downstream_message.pb.h"
+#include "components/stream_transport/internal/proto/transport_messages.pb.h"
 #include "components/stream_transport/internal/transport_message_observer.h"
 #include "components/stream_transport/public/transport_session_registry.h"
 

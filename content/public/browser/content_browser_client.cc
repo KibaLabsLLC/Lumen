@@ -110,6 +110,7 @@
 #else
 #include "content/public/browser/authenticator_request_client_delegate.h"
 #include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
+#include "components/app_launch_prefetch/app_launch_prefetch.h"
 #endif
 
 namespace content {

@@ -22,6 +22,7 @@
 #include "components/optimization_guide/core/delivery/profile_download_service_tracker.h"
 #include "components/optimization_guide/proto/models.pb.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
+#include "url/gurl.h"
 
 namespace download {
 class BackgroundDownloadService;

@@ -18,6 +18,8 @@
 #include <vector>
 
 #include "base/containers/circular_deque.h"
+#include "base/containers/linked_list.h"
+#include "base/feature.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/ref_counted.h"
 #include "base/memory/scoped_refptr.h"

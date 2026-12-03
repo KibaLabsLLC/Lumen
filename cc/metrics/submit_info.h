@@ -9,6 +9,7 @@
 
 #include "cc/cc_export.h"
 #include "cc/metrics/event_metrics.h"
+#include "cc/paint/element_id.h"
 
 namespace cc {
 

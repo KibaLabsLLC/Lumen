@@ -58,6 +58,8 @@
 #include "services/viz/public/mojom/compositing/video_detector_observer.mojom.h"
 
 #if BUILDFLAG(IS_MAC)
+#include "base/mac/workgroup.h"
+#include "mojo/public/cpp/platform/platform_handle.h"
 namespace ui {
 class WindowServerEventPumpThread;
 }

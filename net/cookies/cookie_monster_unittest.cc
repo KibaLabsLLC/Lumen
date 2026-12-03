@@ -26,6 +26,7 @@
 #include "base/memory/ref_counted.h"
 #include "base/metrics/histogram.h"
 #include "base/metrics/histogram_samples.h"
+#include "base/metrics/statistics_recorder.h"
 #include "base/notreached.h"
 #include "base/rand_util.h"
 #include "base/run_loop.h"

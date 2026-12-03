@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "base/debug/leak_annotations.h"
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/memory/ptr_util.h"

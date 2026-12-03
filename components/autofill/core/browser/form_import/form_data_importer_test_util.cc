@@ -31,6 +31,7 @@
 #include "components/autofill/core/common/form_field_data.h"
 #include "components/autofill/core/common/language_code.h"
 #include "url/gurl.h"
+#include "url/origin.h"
 
 namespace autofill {
 

@@ -20,6 +20,7 @@
 #include "base/strings/string_view_util.h"
 #include "base/task/single_thread_task_runner.h"
 #include "net/base/address_list.h"
+#include "net/base/features.h"
 #include "net/base/port_util.h"
 #include "net/base/request_priority.h"
 #include "net/base/url_util.h"

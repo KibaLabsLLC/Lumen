@@ -28,6 +28,7 @@
 #include "media/base/video_types.h"
 #include "media/base/video_util.h"
 #include "media/gfx/paint_canvas_video_renderer.h"
+#include "skia/ext/skia_utils_base.h"
 #include "third_party/blink/public/mojom/frame/lifecycle.mojom-blink.h"
 #include "third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom-blink.h"
 #include "third_party/blink/public/platform/platform.h"

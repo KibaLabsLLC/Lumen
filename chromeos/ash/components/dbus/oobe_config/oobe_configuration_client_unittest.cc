@@ -15,6 +15,7 @@
 #include "base/run_loop.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
+#include "base/test/test_future.h"
 #include "chromeos/ash/components/dbus/oobe_config/oobe_config.pb.h"
 #include "chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.h"
 #include "dbus/message.h"

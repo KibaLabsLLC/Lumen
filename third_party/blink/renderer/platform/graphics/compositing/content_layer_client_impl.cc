@@ -7,6 +7,8 @@
 #include <memory>
 #include <optional>
 
+#include "base/check.h"
+#include "base/check_op.h"
 #include "base/trace_event/traced_value.h"
 #include "base/types/optional_util.h"
 #include "cc/paint/paint_flags.h"

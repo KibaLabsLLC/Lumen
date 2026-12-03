@@ -5,6 +5,7 @@
 #include "components/split_tabs/android/split_tab_visual_data_jni_conversion.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
+#include "components/split_tabs/split_tabs_jni_headers/SplitTabVisualData_jni.h"
 
 namespace jni_zero {
 

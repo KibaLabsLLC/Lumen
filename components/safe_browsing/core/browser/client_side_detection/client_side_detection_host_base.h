@@ -31,6 +31,7 @@
 #include "components/safe_browsing/core/common/client_side_detection_enums.h"
 #include "components/safe_browsing/core/common/phishing_classifier/phishing_classifier.h"
 #include "components/safe_browsing/core/common/phishing_classifier/phishing_image_embedder.h"
+#include "components/safe_browsing/core/common/proto/csd.pb.h"
 #include "components/safe_browsing/core/common/threat_enums.h"
 #include "components/safe_browsing/core/common/visual_utils.h"
 #include "net/http/http_status_code.h"

@@ -9,6 +9,8 @@
 #include <string_view>
 #include <vector>
 
+#include "base/feature_list.h"
+#include "base/i18n/language_tag.h"
 #include "base/json/values_util.h"
 #include "base/memory/raw_ref.h"
 #include "base/run_loop.h"

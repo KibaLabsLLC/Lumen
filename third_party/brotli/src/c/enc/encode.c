@@ -23,6 +23,8 @@
 #include "compress_fragment.h"
 #include "dictionary_hash.h"
 #include "encoder_dict.h"
+#include "enc_state.h"
+#include "enc_static_init.h"
 #include "fast_log.h"
 #include "hash.h"
 #include "histogram.h"

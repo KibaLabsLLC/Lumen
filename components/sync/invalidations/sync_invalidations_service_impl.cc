@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "base/functional/callback.h"
 #include "components/sync/invalidations/fcm_handler.h"
 #include "components/sync/invalidations/interested_data_types_handler.h"
 

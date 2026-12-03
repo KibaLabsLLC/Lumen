@@ -14,6 +14,7 @@
 #include "components/autofill/core/browser/actor/actor_key_metrics_recorder.h"
 #include "components/autofill/core/browser/foundations/autofill_manager.h"
 #include "components/autofill/core/browser/foundations/scoped_autofill_managers_observation.h"
+#include "components/critical_actions/core/browser/critical_action_types.h"
 
 namespace critical_actions {
 class CriticalActionService;

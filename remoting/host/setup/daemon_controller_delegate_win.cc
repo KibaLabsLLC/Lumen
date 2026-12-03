@@ -22,6 +22,7 @@
 #include "base/logging.h"
 #include "base/memory/ptr_util.h"
 #include "base/process/process_info.h"
+#include "base/types/expected_macros.h"
 #include "base/unguessable_token.h"
 #include "base/values.h"
 #include "base/win/scoped_handle.h"

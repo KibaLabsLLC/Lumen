@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "base/values.h"
 #include "components/prefs/testing_pref_service.h"
 #include "components/user_manager/user_manager.h"
 

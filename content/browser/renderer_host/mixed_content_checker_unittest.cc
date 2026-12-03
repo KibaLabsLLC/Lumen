@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/test/scoped_feature_list.h"
+#include "content/browser/renderer_host/navigation_entry_impl.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/fake_local_frame.h"
 #include "content/public/test/test_utils.h"

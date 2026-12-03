@@ -33,6 +33,7 @@
 #include "components/policy/policy_constants.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/signin/public/identity_manager/account_managed_status_finder.h"
+#include "google_apis/gcm/engine/gservices_switches.h"
 
 namespace policy {
 

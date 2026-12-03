@@ -13,6 +13,7 @@
 #include "base/base64url.h"
 #include "base/memory/raw_ref.h"
 #include "base/numerics/safe_conversions.h"
+#include "base/scoped_observation.h"
 #include "base/test/bind.h"
 #include "base/test/icu_test_util.h"
 #include "base/test/metrics/histogram_tester.h"

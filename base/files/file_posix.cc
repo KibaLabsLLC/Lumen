@@ -21,6 +21,7 @@ static_assert(sizeof(base::stat_wrapper_t::st_size) >= 8);
 #include <atomic>
 #include <optional>
 
+#include "base/check.h"
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
 #include "base/containers/span.h"
@@ -28,6 +29,7 @@ static_assert(sizeof(base::stat_wrapper_t::st_size) >= 8);
 #include "base/files/file_tracing.h"
 #include "base/metrics/field_trial_params.h"
 #include "base/notreached.h"
+#include "base/numerics/checked_math.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/utf_string_conversions.h"

@@ -6,6 +6,7 @@
 #define CONTENT_PUBLIC_BROWSER_MEDIA_OBSERVER_H_
 
 #include "content/public/browser/media_request_state.h"
+#include "content/public/common/child_process_id.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
 
 class GURL;

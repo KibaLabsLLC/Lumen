@@ -52,6 +52,7 @@
 #include "third_party/openscreen/src/cast/streaming/remoting_capabilities.h"
 #include "third_party/openscreen/src/cast/streaming/sender_message.h"
 #include "third_party/openscreen/src/cast/streaming/ssrc.h"
+#include "third_party/openscreen/src/util/json/json_serialization.h"
 #include "third_party/openscreen/src/util/json/json_value.h"
 
 using media::cast::FrameSenderConfig;

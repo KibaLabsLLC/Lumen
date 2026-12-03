@@ -30,6 +30,7 @@
 #include "third_party/webrtc/api/test/mock_media_stream_interface.h"
 #include "third_party/webrtc/api/test/mock_video_track.h"
 #include "third_party/webrtc/api/video/i420_buffer.h"
+#include "third_party/webrtc/api/video/i444_buffer.h"
 #include "third_party/webrtc/api/video/video_common.h"
 #include "third_party/webrtc/api/video/video_frame.h"
 #include "third_party/webrtc/api/video/video_frame_buffer.h"

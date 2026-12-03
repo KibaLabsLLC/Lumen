@@ -7,6 +7,7 @@
 
 #include <unordered_map>
 
+#include "base/containers/enum_set.h"
 #include "base/functional/callback.h"
 #include "base/sequence_checker.h"
 #include "components/device_signals/core/browser/signals_collector.h"

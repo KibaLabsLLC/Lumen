@@ -14,6 +14,8 @@
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
 #include "components/optimization_guide/proto/models.pb.h"
+#include "url/gurl.h"
+#include "url/url_constants.h"
 
 namespace optimization_guide {
 

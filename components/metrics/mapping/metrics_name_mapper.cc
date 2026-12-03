@@ -17,8 +17,10 @@
 #include "base/containers/map_util.h"
 #include "base/containers/span.h"
 #include "base/metrics/field_trial_params.h"
+#include "base/metrics/histogram_base.h"
 #include "base/no_destructor.h"
 #include "components/metrics/mapping/metrics_mapping_features.h"
+#include "components/metrics/mapping/metrics_name_mapping.pb.h"
 
 namespace metrics {
 namespace {

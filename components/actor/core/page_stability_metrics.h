@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_ACTOR_CORE_PAGE_STABILITY_METRICS_H_
 #define COMPONENTS_ACTOR_CORE_PAGE_STABILITY_METRICS_H_
 
+#include "base/time/time.h"
 #include "components/page_content_annotations/core/page_stability_state.h"
 
 namespace actor {

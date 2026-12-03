@@ -23,6 +23,7 @@
 #include "base/version.h"
 #include "base/version_info/channel.h"
 #include "base/version_info/version_info.h"
+#include "build/branding_buildflags.h"
 #include "components/activity_reporter/constants.h"
 #include "components/policy/core/common/management/platform_management_service.h"
 #include "components/update_client/activity_data_service.h"

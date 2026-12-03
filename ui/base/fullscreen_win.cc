@@ -8,6 +8,9 @@
 
 #include <shellapi.h>
 
+#include "base/metrics/histogram_macros.h"
+#include "base/time/time.h"
+#include "base/timer/elapsed_timer.h"
 namespace ui {
 
 namespace {

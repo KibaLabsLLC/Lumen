@@ -10,6 +10,7 @@
 #include "build/build_config.h"
 #include "components/device_signals/core/browser/signals_types.h"
 #include "components/device_signals/core/common/signals_constants.h"
+#include "components/device_signals/core/common/signals_features.h"
 
 namespace device_signals::test {
 

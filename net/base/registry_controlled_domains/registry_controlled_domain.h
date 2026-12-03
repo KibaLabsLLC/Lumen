@@ -121,6 +121,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "base/memory/raw_span.h"
 #include "net/base/net_export.h"
 
 class GURL;

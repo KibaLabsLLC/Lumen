@@ -7,6 +7,7 @@
 
 #include "build/build_config.h"
 #include "components/enterprise/buildflags/buildflags.h"
+#include "components/enterprise/connectors/core/reporting_constants.h"
 
 class PrefRegistrySimple;
 

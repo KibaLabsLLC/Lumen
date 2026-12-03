@@ -86,6 +86,7 @@
 
 #if BUILDFLAG(IS_APPLE)
 #include "base/mac/mac_util.h"
+#include "ui/gfx/font_fallback_linux.h"
 #endif
 
 namespace gfx {

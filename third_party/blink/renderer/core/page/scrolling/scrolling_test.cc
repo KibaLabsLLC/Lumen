@@ -41,6 +41,7 @@
 #include "cc/trees/single_thread_proxy.h"
 #include "cc/trees/sticky_position_constraint.h"
 #include "components/viz/common/surfaces/tracked_element_rects.h"
+#include "components/viz/test/test_context_provider.h"
 #include "content/test/test_blink_web_unit_test_support.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/platform/web_cache.h"

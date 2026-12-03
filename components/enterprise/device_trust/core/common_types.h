@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "base/containers/enum_set.h"
 namespace enterprise_connectors {
 
 // Represents the various policy levels for the Device Trust connector.

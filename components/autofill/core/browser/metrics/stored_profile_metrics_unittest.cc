@@ -4,6 +4,7 @@
 
 #include "components/autofill/core/browser/metrics/stored_profile_metrics.h"
 
+#include "base/i18n/language_tag.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "components/autofill/core/browser/data_model/addresses/autofill_profile_test_api.h"
 #include "components/autofill/core/browser/field_types.h"

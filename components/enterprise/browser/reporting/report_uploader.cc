@@ -10,6 +10,7 @@
 #include "base/strings/strcat.h"
 #include "base/time/time.h"
 #include "components/device_signals/core/common/signals_features.h"
+#include "components/enterprise/browser/reporting/report_generation_config.h"
 #include "components/enterprise/browser/reporting/report_type.h"
 #include "components/enterprise/browser/reporting/report_util.h"
 #include "components/policy/core/common/cloud/cloud_policy_client.h"

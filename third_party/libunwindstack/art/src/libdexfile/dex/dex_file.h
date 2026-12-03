@@ -33,6 +33,7 @@
 #include "base/value_object.h"
 #include "dex_file_structs.h"
 #include "dex_file_types.h"
+#include "jni.h"
 #include "modifiers.h"
 
 namespace art {

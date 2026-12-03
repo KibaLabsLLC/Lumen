@@ -19,6 +19,7 @@
 #include "components/history/core/browser/keyword_search_term_util.h"
 #include "sql/database.h"
 #include "sql/test/test_helpers.h"
+#include "sql/transaction.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

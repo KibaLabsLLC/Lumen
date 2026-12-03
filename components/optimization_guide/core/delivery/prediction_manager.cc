@@ -49,6 +49,7 @@
 #include "components/services/unzip/public/cpp/unzip.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
+#include "url/gurl.h"
 
 namespace optimization_guide {
 

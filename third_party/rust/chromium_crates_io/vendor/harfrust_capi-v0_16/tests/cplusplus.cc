@@ -4,9 +4,12 @@
 #endif
 #include "hr-hb-cplusplus.hh"
 #ifdef HR_TEST_SUBSET_LAST
+#include "hr-hb-subset.h"
 #endif
 // Repeated includes must not redefine the subset vtables.
+#include "hr-hb-cplusplus.hh"
 #if defined(HR_TEST_SUBSET_FIRST) || defined(HR_TEST_SUBSET_LAST)
+#include "hr-hb-subset.h"
 #endif
 
 #include <cassert>

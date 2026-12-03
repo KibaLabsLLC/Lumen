@@ -4,11 +4,14 @@
 
 #include "pdf/pdf_transform.h"
 
+#include "pdf/page_rotation.h"
 #include "pdf/pdf_rect.h"
 #include "printing/units.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size_f.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 
 namespace chrome_pdf {

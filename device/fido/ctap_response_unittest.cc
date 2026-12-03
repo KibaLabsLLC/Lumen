@@ -9,6 +9,7 @@
 #include "base/compiler_specific.h"
 #include "base/containers/extend.h"
 #include "base/containers/to_vector.h"
+#include "base/numerics/safe_conversions.h"
 #include "components/cbor/reader.h"
 #include "components/cbor/values.h"
 #include "components/cbor/writer.h"
