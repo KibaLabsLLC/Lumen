@@ -14,7 +14,9 @@
 #     time (no source-level debugging in this build - use a second output
 #     directory with default symbols if you need a debugger);
 #   * -k 0 keeps going after a compile error, so one run reports every broken
-#     file instead of failing again on the next one an hour later.
+#     file instead of failing again on the next one an hour later;
+#   * --check compiles a single file with -fsyntax-only and the exact flags
+#     ninja would use, so a fix is verified in seconds instead of a rebuild.
 #
 # Usage:
 #   tools/lumen/fast_build.sh                  # configure + build chrome
@@ -22,22 +24,145 @@
 #   tools/lumen/fast_build.sh obj/ui/gfx/gfx/harfbuzz_font_skia.o
 #                                            # build one object (the path printed
 #                                            # in a FAILED: line) - seconds
+#   tools/lumen/fast_build.sh --check ui/gfx/render_text_harfbuzz.cc
+#   tools/lumen/fast_build.sh --check a.cc b.cc
+#                                            # syntax-only check of these files
+#                                            # with ninja's own flags
+#   tools/lumen/fast_build.sh --check a.cc -- -DENABLE_EXTRA_LOGGING
+#                                            # flags after -- are appended to the
+#                                            # recorded command
 #   OUT_DIR=out/dbg tools/lumen/fast_build.sh   # a second, differently named tree
 #
 # Run it from the checkout root, with depot_tools on PATH for gn/autoninja.
+#
+# --check reads <out>/compile_commands.json, strips the -c/-o/-MF/dependency
+# arguments from the recorded command, appends -fsyntax-only and runs it in the
+# directory gn recorded, so include paths, defines, sysroot and --target are
+# exactly what the real build uses. It catches what the compiler front end
+# rejects (missing headers, wrong signatures, template/constexpr/override
+# errors) in a second or two. It does not catch codegen errors, inline asm, or
+# link errors - build the object for those. A header the file includes that is
+# generated at build time (buildflags.h, a mojom/protoc output) must already
+# exist: if the check reports one missing, build the target that generates it
+# once, then re-run the check.
 set -euo pipefail
 
-cd "$(dirname "$0")/../.."
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$here/../.."
+# Turns a compile_commands.json entry into a -fsyntax-only command line.
+helper=$here/compile_command.py
 
 out=${OUT_DIR:-out/fast}
+
+mode=build
+case "${1:-}" in
+  --check | -c)
+    mode=check
+    shift
+    ;;
+esac
+
 targets=("$@")
-if [ ${#targets[@]} -eq 0 ]; then
+if [ "$mode" = build ] && [ ${#targets[@]} -eq 0 ]; then
   targets=(chrome)
 fi
 
 if [ ! -f build/config/BUILDCONFIG.gn ]; then
   echo "fast_build: run this from a Chromium checkout (no build/config found)" >&2
   exit 1
+fi
+
+# Syntax-check one file with the flags gn recorded for it.
+syntax_check() {
+  local src=$1
+  shift
+  local -a extra=("$@")
+  local -a parts=() argv=()
+  local tmp dir cc cc_path rc=0 start ms
+
+  tmp=$(mktemp)
+  # The helper prints the working directory and then one argv entry per
+  # NUL-terminated record, so quoting in the recorded command cannot break the
+  # argument list.
+  if ! python3 "$helper" "$ccdb" "$src" -- "${extra[@]}" >"$tmp"; then
+    rm -f "$tmp"
+    return 1
+  fi
+  mapfile -d '' -t parts <"$tmp"
+  rm -f "$tmp"
+
+  dir=${parts[0]}
+  argv=("${parts[@]:1}")
+  cc=${argv[0]}
+
+  case "$cc" in
+    /*) cc_path=$cc ;;
+    *) cc_path=$dir/$cc ;;
+  esac
+  if [ ! -x "$cc_path" ]; then
+    echo "fast_build: compiler '$cc' not found under $dir" >&2
+    echo "fast_build: the toolchain lives in third_party/llvm-build - gclient sync" >&2
+    return 1
+  fi
+
+  echo "fast_build: checking $src"
+  start=$(date +%s%N)
+  # errexit would end the function before the timing line; capture instead.
+  (cd "$dir" && "${argv[@]}") || rc=$?
+  ms=$((($(date +%s%N) - start) / 1000000))
+
+  if [ "$rc" -eq 0 ]; then
+    echo "fast_build: $src syntax OK (${ms} ms)"
+  else
+    echo "fast_build: $src syntax FAILED (${ms} ms)" >&2
+  fi
+  return "$rc"
+}
+
+if [ "$mode" = check ]; then
+  files=()
+  extra=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --)
+        shift
+        extra=("$@")
+        break
+        ;;
+      *)
+        files+=("$1")
+        shift
+        ;;
+    esac
+  done
+  if [ ${#files[@]} -eq 0 ]; then
+    echo "fast_build: --check needs at least one source file" >&2
+    exit 2
+  fi
+
+  ccdb=$out/compile_commands.json
+  if [ ! -s "$ccdb" ]; then
+    if [ ! -f "$out/args.gn" ]; then
+      echo "fast_build: $out is not configured; run tools/lumen/fast_build.sh" >&2
+      echo "fast_build: once to create it, or set OUT_DIR to an existing tree" >&2
+      exit 1
+    fi
+    if ! command -v gn >/dev/null 2>&1; then
+      echo "fast_build: gn is not on PATH (depot_tools); cannot write $ccdb" >&2
+      exit 1
+    fi
+    # One-off: gn writes the database for every file in the default toolchain.
+    echo "fast_build: writing $ccdb (gn gen --export-compile-commands)"
+    gn gen "$out" --export-compile-commands --fail-on-unused-args
+  fi
+
+  failed=0
+  for src in "${files[@]}"; do
+    if ! syntax_check "$src" ${extra[@]+"${extra[@]}"}; then
+      failed=1
+    fi
+  done
+  exit "$failed"
 fi
 
 # cc_wrapper is the hook build/toolchain/cc_wrapper.gni provides; this tree
