@@ -24,10 +24,11 @@
 #     file instead of failing again on the next one an hour later;
 #   * --check compiles a single file with -fsyntax-only and the exact flags
 #     ninja would use, so a fix is verified in seconds instead of a rebuild;
-#   * every build runs that check over the whole tree first, always, and exits
-#     non-zero on the first real error without running ninja at all, so a broken
-#     include surfaces in minutes rather than an hour into the build. There is
-#     no way to skip it: a build that has not been checked is not started.
+#   * every build runs that check over the whole tree first, always, and
+#     reports every real error it finds without running ninja at all, so the
+#     broken includes surface in minutes rather than an hour into the build and
+#     all of them at once instead of one per build. There is no way to skip it:
+#     a build that has not been checked is not started.
 #     Sources that share a target's flags are compiled in batches, and results
 #     are cached under <out>/.syntax_check: a re-run only checks files whose
 #     source, flags or recorded headers changed. CHECK_JOBS sets the parallelism
@@ -55,8 +56,8 @@
 #                                            # writes nothing there and never runs
 #                                            # ninja, so CI and a PKGBUILD can call
 #                                            # it before their own build step and
-#                                            # get a non-zero exit on the first
-#                                            # broken file
+#                                            # get a non-zero exit listing every
+#                                            # file that does not compile
 #   OUT_DIR=out/dbg tools/lumen/fast_build.sh   # a second, differently named tree
 #   CHECK_JOBS=2 tools/lumen/fast_build.sh     # the tree check on two cores
 #

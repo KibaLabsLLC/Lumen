@@ -11,8 +11,11 @@ Modes, all used by tools/lumen/fast_build.sh:
 
   compile_command.py --tree <compile_commands.json> --out-dir DIR
                      [--jobs N] [--no-cache] [-- flags]
-      Check every C/C++ translation unit in the database and stop at the first
-      real failure, printing that compiler's diagnostics.
+      Check every C/C++ translation unit in the database and report every
+      failure, printing each compiler's diagnostics. Nothing that can be
+      checked is skipped because something else broke: the run ends when the
+      whole database has been checked, so one invocation lists all the files a
+      fix has to touch instead of one per build.
 
       Files that share a working directory and flags are compiled in one
       process, up to BATCH_SIZE sources per invocation: gn gives every source
@@ -68,6 +71,11 @@ C_FAMILY = {".c", ".cc", ".cpp", ".cxx", ".m", ".mm"}
 BATCH_SIZE = 24
 
 PROGRESS_SECONDS = 5.0
+
+# Files whose diagnostics are printed in full when a run fails. The rest are
+# listed by name: a broken header can fail thousands of files, and the log is
+# meant to be readable, not complete at any cost.
+MAX_REPORTED_FAILURES = 200
 
 # Directories a cache snapshot never needs to look into.
 SNAPSHOT_SKIP = {".git", ".cipd", "node_modules", ".siso", ".svn"}
@@ -497,7 +505,7 @@ def group_plans(entries, extra):
 
 
 def run_group(key, group, cache, known, snapshot, use_cache):
-    """Check one flag group. Returns (status, deferred count, message)."""
+    """Check one flag group. Returns (status, deferred count, [(name, output)])."""
     directory, flags, names = group
     sources = [norm(os.path.join(directory, name)) for name in names]
     entry = cache.get(key) or {"sources": {}, "deps": {}}
@@ -534,7 +542,7 @@ def run_group(key, group, cache, known, snapshot, use_cache):
                 # before it compiles the file for real.
                 deferred += 1
                 continue
-            return "failed", 0, output
+            return "failed", deferred, [(name, output)]
         for header in found:
             if header not in deps:
                 current = stamp(header)
@@ -548,15 +556,14 @@ def run_group(key, group, cache, known, snapshot, use_cache):
         code, output = run_argv(directory, list(flags) + ["-fsyntax-only"] + batch)
         if code == 0:
             continue
-        # Attribute a batch failure by running only the files it names, so a
-        # broken target reports its own errors and nothing else.
+        # Attribute a batch failure by re-running the files it names on their
+        # own, so each one reports its own errors. When the output names none of
+        # them, every file in the batch is re-run: a file whose error clang does
+        # not attribute must not be dropped from the report.
         blamed = [
             name for name in batch if name in output or os.path.basename(name) in output
         ]
-        if not blamed:
-            failures.append(output)
-            break
-        for name in blamed:
+        for name in blamed or batch:
             one_code, one_output = run_argv(directory, list(flags) + ["-fsyntax-only", name])
             if not one_code:
                 continue
@@ -564,16 +571,14 @@ def run_group(key, group, cache, known, snapshot, use_cache):
             if headers and known.covers(headers):
                 deferred += 1
                 continue
-            failures.append(one_output)
-        if failures:
-            break
+            failures.append((name, one_output))
 
     if failures:
-        return "failed", 0, "\n".join(failures)
+        return "failed", deferred, failures
     if deferred:
         # A deferred file may hide a second error; keep the group out of the
         # cache so the next pass looks again once ninja has generated it.
-        return "deferred", deferred, ""
+        return "deferred", deferred, []
 
     updated = {"sources": {}, "deps": deps}
     for name, source in zip(names, sources):
@@ -585,7 +590,58 @@ def run_group(key, group, cache, known, snapshot, use_cache):
             updated["sources"][source] = [current[0], current[1], digest(source) or ""]
     if use_cache:
         cache.put(key, updated)
-    return "ok", 0, ""
+    return "ok", 0, []
+
+
+def report_failures(known, failures, deferred, done, total, elapsed):
+    """Print every failed file, one block per flag group, in a stable order."""
+    by_group = {}
+    for group, name, output in sorted(failures, key=lambda item: (item[0][0], item[1])):
+        by_group.setdefault((group[0], group[1]), (group, []))[1].append((name, output))
+
+    sys.stderr.write(
+        "fast_build: tree check FAILED: %d file(s) in %d flag group(s) did not compile\n"
+        % (len(failures), len(by_group))
+    )
+    sys.stderr.write("fast_build: %d of %d files checked in %ds\n" % (done, total, elapsed))
+    if deferred:
+        sys.stderr.write(
+            "fast_build: %d file(s) skipped (header not generated yet - ninja builds it)\n"
+            % deferred
+        )
+    sys.stderr.write(
+        "fast_build: the files that compiled are cached; a re-run checks only these\n"
+    )
+
+    shown = 0
+    rest = []
+    for group, items in by_group.values():
+        directory, flags, _names = group
+        sys.stderr.write(
+            "fast_build: --- %d file(s) under %s\n" % (len(items), directory)
+        )
+        sys.stderr.write("fast_build: flags: %s\n" % " ".join(flags))
+        for name, output in items:
+            if shown >= MAX_REPORTED_FAILURES:
+                rest.append(name)
+                continue
+            shown += 1
+            sys.stderr.write("fast_build: FAILED %s\n" % name)
+            lines = output.rstrip().splitlines()
+            if len(lines) > 40:
+                lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
+            for line in lines:
+                sys.stderr.write("    " + line + "\n")
+            for line in known.explain(missing_headers(output)):
+                sys.stderr.write("fast_build: " + line + "\n")
+
+    if rest:
+        sys.stderr.write(
+            "fast_build: %d more file(s) failed; the first %d are shown in full:\n"
+            % (len(rest), MAX_REPORTED_FAILURES)
+        )
+        for name in rest:
+            sys.stderr.write("fast_build:   %s\n" % name)
 
 
 def check_tree(opts, extra, out_dir, jobs, use_cache=True):
@@ -628,7 +684,7 @@ def check_tree(opts, extra, out_dir, jobs, use_cache=True):
     last_report = started
     done = 0
     deferred = 0
-    failure = None
+    failures = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {
@@ -637,22 +693,25 @@ def check_tree(opts, extra, out_dir, jobs, use_cache=True):
         }
         for future in concurrent.futures.as_completed(futures):
             try:
-                status, skipped, message = future.result()
+                status, skipped, group_failures = future.result()
             except concurrent.futures.CancelledError:
                 continue
             key = futures[future]
             done += len(groups[key][2])
-            if status == "deferred":
-                deferred += skipped
-            elif status == "failed" and failure is None:
-                failure = (groups[key], message)
-                for other in futures:
-                    other.cancel()
+            deferred += skipped
+            for name, output in group_failures:
+                failures.append((groups[key], name, output))
             now = time.time()
-            if failure is None and now - last_report >= PROGRESS_SECONDS:
+            if now - last_report >= PROGRESS_SECONDS:
                 sys.stderr.write(
-                    "\rfast_build: tree check %d/%d files (%d%%) %ds"
-                    % (done, todo_files, done * 100 // max(1, todo_files), int(now - started))
+                    "\rfast_build: tree check %d/%d files (%d%%) %ds, %d failed"
+                    % (
+                        done,
+                        todo_files,
+                        done * 100 // max(1, todo_files),
+                        int(now - started),
+                        len(failures),
+                    )
                 )
                 sys.stderr.flush()
                 last_report = now
@@ -661,22 +720,12 @@ def check_tree(opts, extra, out_dir, jobs, use_cache=True):
     elapsed = int(time.time() - started)
     sys.stderr.write("\r" + " " * 64 + "\r")
 
-    if failure:
-        group, message = failure
-        directory, flags, _names = group
-        sys.stderr.write(
-            "fast_build: tree check FAILED after %ds (%d of %d files checked)\n"
-            % (elapsed, done, todo_files)
-        )
-        sys.stderr.write("fast_build: working directory %s\n" % directory)
-        sys.stderr.write("fast_build: flags: %s\n" % " ".join(flags))
-        lines = message.rstrip().splitlines()
-        if len(lines) > 40:
-            lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
-        for line in lines:
-            sys.stderr.write("    " + line + "\n")
-        for line in known.explain(missing_headers(message)):
-            sys.stderr.write("fast_build: " + line + "\n")
+    # A failure does not stop the run: every group has been checked by now, so
+    # the report lists everything that needs fixing instead of the first thing
+    # clang happened to reach. Only then is one non-zero exit reported.
+    if failures:
+        report_failures(known, failures, deferred, done, todo_files, elapsed)
+        return 1
         return 1
 
     sys.stderr.write(
