@@ -31,6 +31,7 @@
 #include "ui/gfx/native_ui_types.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/x/connection.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gtk/gtk_ui_platform_stub.h"
 #include "url/gurl.h"
 

@@ -18,8 +18,10 @@
 #include "ui/gfx/x/event.h"
 #include "ui/gfx/x/event_observer.h"
 #include "ui/gfx/x/future.h"
+#include "ui/gfx/x/property_cache.h"
 #include "ui/gfx/x/shm.h"
 #include "ui/gfx/x/xkb.h"
+#include "ui/gfx/x/xproto.h"
 #include "ui/gfx/x/xproto_types.h"
 
 namespace x11 {
