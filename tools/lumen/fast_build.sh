@@ -16,7 +16,12 @@
 #   * -k 0 keeps going after a compile error, so one run reports every broken
 #     file instead of failing again on the next one an hour later;
 #   * --check compiles a single file with -fsyntax-only and the exact flags
-#     ninja would use, so a fix is verified in seconds instead of a rebuild.
+#     ninja would use, so a fix is verified in seconds instead of a rebuild;
+#   * every build runs that check over the whole tree first and stops at the
+#     first real error, so a broken include surfaces in minutes rather than an
+#     hour into the build. It produces no objects, so nothing caches it: on 4
+#     cores it costs a noticeable share of a full build every time. CHECK_JOBS
+#     sets the parallelism (default: one job per core).
 #
 # Usage:
 #   tools/lumen/fast_build.sh                  # configure + build chrome
@@ -32,6 +37,7 @@
 #                                            # flags after -- are appended to the
 #                                            # recorded command
 #   OUT_DIR=out/dbg tools/lumen/fast_build.sh   # a second, differently named tree
+#   CHECK_JOBS=2 tools/lumen/fast_build.sh     # the tree check on two cores
 #
 # Run it from the checkout root, with depot_tools on PATH for gn/autoninja.
 #
@@ -45,6 +51,12 @@
 # generated at build time (buildflags.h, a mojom/protoc output) must already
 # exist: if the check reports one missing, build the target that generates it
 # once, then re-run the check.
+#
+# The tree-wide pass after gn gen uses the same rewrite for every C/C++ file in
+# the database. gn gen does not build generated headers, so a file whose only
+# error is one of those is reported as skipped instead of failing the pass (the
+# list of files ninja can produce is read from `ninja -t targets all`); every
+# other error stops the run before ninja starts.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -217,14 +229,35 @@ else
 fi
 
 # gn re-reads every BUILD.gn on any change; --fail-on-unused-args catches an
-# arg this checkout no longer has instead of silently ignoring it.
-gn gen "$out" --fail-on-unused-args
+# arg this checkout no longer has instead of silently ignoring it. The exported
+# database is what the tree check below reads.
+gn gen "$out" --export-compile-commands --fail-on-unused-args
 
 # autoninja picks -j for this machine; keep it if depot_tools is missing.
 ninja_bin=autoninja
 if ! command -v autoninja >/dev/null 2>&1; then
   ninja_bin=ninja
 fi
+
+ccdb=$out/compile_commands.json
+if [ ! -s "$ccdb" ]; then
+  echo "fast_build: gn wrote no $ccdb - cannot check the tree" >&2
+  exit 1
+fi
+
+# Run the front end over every translation unit before spending an hour on a
+# build that will fail on the first broken include. Generated headers only
+# appear once ninja builds their targets, so hand the check the list of files
+# ninja knows how to produce: a missing one of those is not a breakage.
+known=$(mktemp)
+"$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null || : >"$known"
+if ! python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
+  --jobs "${CHECK_JOBS:-0}"; then
+  rm -f "$known"
+  echo "fast_build: tree check failed - stopping before the build, nothing was compiled" >&2
+  exit 1
+fi
+rm -f "$known"
 
 echo "fast_build: $ninja_bin -C $out -k 0 ${targets[*]}"
 NINJA_STATUS="${NINJA_STATUS:-[%f/%t %es] }" \
