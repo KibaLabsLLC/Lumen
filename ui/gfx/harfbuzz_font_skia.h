@@ -8,7 +8,6 @@
 #include "build/buildflag.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
 #include "third_party/skia/include/core/SkScalar.h"
-#include "ui/gfx/buildflags.h"
 #include "ui/gfx/font_render_params.h"
 
 #include <hb.h>

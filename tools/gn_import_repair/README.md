@@ -520,6 +520,27 @@ The merge is a rewrite, not a change of mind: every quoted include in the tree
 - 769,312 of them - was resolved by the old code and by the new code, and the
 two agreed on every one.
 
+### `buildflags.h` is only generated where a target writes one
+
+`GENERATED_PATTERNS` answered "generated" for every `buildflags.h`, which is
+true for the hundred-odd directories that declare a `buildflag_header` and
+false for `ui/gfx`. There, `harfbuzz_font_skia.h` and `render_text_harfbuzz.cc`
+came from an upstream revision that includes `ui/gfx/buildflags.h` for
+`USE_HARFRUST_GFX`, while this tree's `ui/gfx/BUILD.gn` predates the flag, so
+the restore only moved the failure one file along:
+
+```
+../../ui/gfx/harfbuzz_font_skia.h:11:10: fatal error: 'ui/gfx/buildflags.h' file not found
+```
+
+The resolver reads every `buildflag_header` target now - `header` plus
+`header_dir`, the GN file's own directory when that is absent - and resolves a
+`buildflags.h` include only against those 145 paths, reached from the checkout
+root or through an `include_dirs` entry (that is how
+`partition_alloc/buildflags.h` matches its target). Both `ui/gfx` restores were
+reverted, and the pass is back to `files needing restore: 0` with the two
+includes counted as unresolvable.
+
 ### Names the build writes without spelling them out
 
 The gen directory is on the include path, so an include never says `gen/`: "does

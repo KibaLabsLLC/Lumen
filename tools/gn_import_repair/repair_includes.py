@@ -421,6 +421,9 @@ class Tree:
     # an `action` and included from inside a `#define`/`#undef` block, and an
     # include of one is as real as an include of a header.
     self.gen_outputs = set()
+    # `buildflags.h` paths a `buildflag_header` target writes, filled on first
+    # use by `buildflag_paths`.
+    self._buildflag_paths = None
     # Paths added to the include path by a GN config, e.g. skia's
     # `include_dirs = [ "//third_party/skia" ]`: an include is relative to
     # one of these, not to the checkout root.
@@ -616,6 +619,57 @@ class Tree:
                                         if part))
     return generated
 
+  def _buildflag_headers(self):
+    """The `<dir>/buildflags.h` files a `buildflag_header` target writes.
+
+    `buildflags.h` is a generated name, but only where a target writes one.
+    `ui/gfx/render_text_harfbuzz.cc` and `ui/gfx/harfbuzz_font_skia.h` came
+    from a newer upstream revision that includes `ui/gfx/buildflags.h` for
+    `USE_HARFRUST_GFX`, while this tree's `ui/gfx/BUILD.gn` still predates
+    that flag: nothing writes the header, so restoring the include only moves
+    the failure to `'ui/gfx/buildflags.h' file not found`.  A target names its
+    file with `header` plus `header_dir` (the GN file's own directory when
+    that is absent), and the include reaches it from the checkout root or
+    through an `include_dirs` entry (`partition_alloc/buildflags.h`).
+    """
+    paths = set()
+    for path in pathlib.Path(ROOT).rglob('BUILD.gn'):
+      try:
+        text = path.read_text(errors='replace')
+      except OSError:
+        continue
+      if 'buildflag_header' not in text:
+        continue
+      rel = str(path.relative_to(ROOT))
+      for match in re.finditer(r'buildflag_header\("[\w_]+"\)\s*\{', text):
+        depth, index = 1, match.end()
+        while index < len(text) and depth:
+          if text[index] == '{':
+            depth += 1
+          elif text[index] == '}':
+            depth -= 1
+          index += 1
+        body = text[match.end():index - 1]
+        header = re.search(r'header\s*=\s*"([^"]+)"', body)
+        if not header:
+          continue
+        directory = re.search(r'header_dir\s*=\s*"([^"]*)"', body)
+        base = directory.group(1) if directory else os.path.dirname(rel)
+        paths.add(os.path.normpath(os.path.join(base, header.group(1))))
+    return paths
+
+  @property
+  def buildflag_paths(self):
+    if self._buildflag_paths is None:
+      self._buildflag_paths = self._buildflag_headers()
+    return self._buildflag_paths
+
+  def buildflag_header_generated(self, include):
+    """True when a `buildflag_header` target writes this `buildflags.h`."""
+    return any(path == include or path.endswith('/' + include)
+               or include.endswith('/' + path)
+               for path in self.buildflag_paths)
+
   def covered_by_deps(self, include):
     return any(include == d or include.startswith(d + '/')
                for d in self.deps_dirs)
@@ -648,6 +702,10 @@ class Tree:
       jni = self.jni_header_generated(include)
       if jni is not None:
         return jni
+    # A `buildflags.h` is generated only where a `buildflag_header` target
+    # writes one, so the generated-name pattern is not evidence on its own.
+    if basename == 'buildflags.h' and not self.buildflag_header_generated(include):
+      return False
     if any(p.search(include) for p in GENERATED_PATTERNS):
       return True
     if self.covered_by_deps(include):
