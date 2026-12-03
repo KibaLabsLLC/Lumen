@@ -22,6 +22,7 @@
 #include "media/base/audio_timestamp_helper.h"
 
 #if defined(DLOPEN_PULSEAUDIO)
+#include "media/audio/pulse/pulse_stubs.h"
 
 using media_audio_pulse::kModulePulse;
 using media_audio_pulse::InitializeStubs;

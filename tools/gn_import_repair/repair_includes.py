@@ -179,6 +179,10 @@ MOJOM_VARIANT_RE = re.compile(r'([A-Za-z0-9_]+)\.(?:test-)?mojom')
 # The first interpolation of a path under the gen root, which is where the
 # build writes a file for another directory to include.
 ROOT_GEN_DIR_RE = re.compile(r'\$\{root_gen_dir\}|\$root_gen_dir\b')
+# The caller's own gen directory, which an imported template writes into
+# (`"${target_gen_dir}/${invoker.output_name}.h"` reads back as the target's
+# directory here).
+TARGET_GEN_DIR_RE = re.compile(r'\$\{target_gen_dir\}|\$target_gen_dir\b')
 # The files a GN action or copy target writes; any extension, not just `.h`.
 OUTPUTS_RE = re.compile(r'outputs\s*\+?=\s*\[([^\]]*)\]')
 # The Rust files a BUILD.gn hands to the cxx bridge, the crate root a
@@ -591,6 +595,25 @@ class Tree:
           name = value.rsplit('/', 1)[-1]
           self.gen_paths.add('/'.join(part for part in (directory, name + tail)
                                       if part))
+      # A template written for its callers (`generate_stubs`) writes into
+      # *their* `${target_gen_dir}` and takes the file's subdirectory from a
+      # path-valued `output_name`: `output_name = "pulse/pulse_stubs"` in
+      # media/audio/BUILD.gn with `"${target_gen_dir}/${invoker.output_name}.h"`
+      # in tools/generate_stubs/rules.gni is `gen/media/audio/pulse/
+      # pulse_stubs.h`, included as `media/audio/pulse/pulse_stubs.h`.
+      for literal in re.findall(r'"([^"\n]*)"', text):
+        names = list(INTERPOLATION_RE.finditer(literal))
+        marker = TARGET_GEN_DIR_RE.search(literal)
+        if not names or not marker or marker.start() > names[-1].start():
+          continue
+        tail = literal[names[-1].end():]
+        if not tail or '.' not in tail or '/' in tail:
+          continue
+        key = names[-1].group(0).strip('${}').replace('invoker.', '', 1)
+        for value in values.get(key, ()):
+          if '/' in value:
+            self.gen_paths.add('/'.join(part for part in (rel_dir, value + tail)
+                                        if part))
     return generated
 
   def covered_by_deps(self, include):
