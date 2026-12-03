@@ -49,8 +49,10 @@
 #                                            # recorded command
 #   OUT_DIR=out/Release tools/lumen/fast_build.sh --check-tree
 #                                            # the tree check alone, on an output
-#                                            # directory another build owns: it
-#                                            # never writes args.gn and never runs
+#                                            # directory another build owns. Needs
+#                                            # that build to have configured with
+#                                            # gn gen --export-compile-commands; it
+#                                            # writes nothing there and never runs
 #                                            # ninja, so CI and a PKGBUILD can call
 #                                            # it before their own build step and
 #                                            # get a non-zero exit on the first
@@ -222,11 +224,13 @@ tree_check() {
 }
 
 # --check-tree is what a build that this script does not drive (CI, a PKGBUILD
-# with its own out/Release and its own args) calls before it starts compiling.
-# It refuses to configure anything itself: the output directory has to exist,
-# and its args.gn is never rewritten, so the check runs with exactly the flags
-# that build will use. Only the compile database is (re)generated, which gn has
-# to do anyway, and results are cached like a build-mode run.
+# with its own output directory and its own args) calls before it starts
+# compiling. It never configures anything: no args.gn is written and no gn gen
+# runs, because regenerating somebody else's output directory without their
+# flags (--root-target, --root, the args themselves) can replace a working
+# graph with a wrong one. It reads the compile database that gn wrote when that
+# build was configured, so the check runs with exactly the commands that build
+# will run, and fails if the database is missing rather than guessing.
 if [ "$mode" = tree ]; then
   if [ ! -f "$out/args.gn" ]; then
     echo "fast_build: $out/args.gn does not exist, so there is no build to check" >&2
@@ -239,21 +243,20 @@ if [ "$mode" = tree ]; then
   fi
 
   ccdb=$out/compile_commands.json
-  if [ ! -s "$ccdb" ] || [ "$out/args.gn" -nt "$ccdb" ]; then
-    gen=""
-    if command -v gn >/dev/null 2>&1; then
-      gen=gn
-    elif [ -x buildtools/linux64/gn ]; then
-      gen=buildtools/linux64/gn
-    fi
-    if [ -z "$gen" ]; then
-      echo "fast_build: no gn on PATH and no buildtools/linux64/gn, so" >&2
-      echo "fast_build: $ccdb cannot be written and the tree cannot be checked" >&2
-      exit 1
-    fi
-    echo "fast_build: writing $ccdb ($gen gen --export-compile-commands)"
-    "$gen" gen "$out" --export-compile-commands --fail-on-unused-args || exit 1
-    [ -s "$ccdb" ] || { echo "fast_build: $gen wrote no $ccdb" >&2; exit 1; }
+  if [ ! -s "$ccdb" ]; then
+    echo "fast_build: $ccdb is missing, so there are no recorded commands to" >&2
+    echo "fast_build: check. Configure the build with --export-compile-commands," >&2
+    echo "fast_build: e.g. gn gen $out --export-compile-commands <its other flags>," >&2
+    echo "fast_build: and run this again before the build. This mode does not run" >&2
+    echo "fast_build: gn gen itself: it would have to guess the flags that build" >&2
+    echo "fast_build: configures with, and a wrong guess rewrites its graph." >&2
+    exit 1
+  fi
+  if [ "$out/args.gn" -nt "$ccdb" ]; then
+    echo "fast_build: $out/args.gn is newer than $ccdb, so the recorded commands" >&2
+    echo "fast_build: are from an older configuration. Re-run the gn gen that" >&2
+    echo "fast_build: writes this directory before checking the tree." >&2
+    exit 1
   fi
 
   if ! tree_check; then
