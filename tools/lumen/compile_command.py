@@ -182,6 +182,11 @@ def missing_headers(output):
 # into; skipping them keeps the walk off the caches.
 NINJA_SKIP = {".git", ".cipd", ".siso", ".syntax_check", "node_modules"}
 
+# Suffixes a file can be #included by and be generated: grit strings and
+# resources, buildflag headers, mojom and proto headers are all .h, and some
+# generators write .inc files.
+HEADER_SUFFIXES = (".h", ".hh", ".hpp", ".inc")
+
 
 class Generated:
     """Evidence that the build will write a header the checkout does not have.
@@ -207,6 +212,7 @@ class Generated:
     def __init__(self, out_dir):
         self.out_dir = os.path.abspath(out_dir) if out_dir else None
         self._files = None
+        self._outputs_index = None
         self._evidence = {}
 
     def _ninja_files(self):
@@ -235,8 +241,17 @@ class Generated:
         head = line[6:colon].replace("||", " ").replace("|@", " ").replace("|", " ")
         return tuple(head.split())
 
-    def _graph_has(self, header):
-        wanted = "/" + header
+    def _header_outputs(self):
+        """Every header path the ninja files name as an output, built once.
+
+        Reading the graph per missing header would re-read hundreds of
+        megabytes for each one; one pass over the files collects them all, and
+        the paths are stored the way an #include spells them (without the
+        leading `gen/`) as well as gn writes them.
+        """
+        if self._outputs_index is not None:
+            return self._outputs_index
+        found = set()
         for path in self._ninja_files():
             try:
                 with open(path, encoding="utf-8", errors="replace") as handle:
@@ -244,11 +259,19 @@ class Generated:
                         if not line.startswith("build "):
                             continue
                         for output in self._outputs(line):
-                            if output == header or output.endswith(wanted):
-                                return True
+                            if not output.endswith(HEADER_SUFFIXES):
+                                continue
+                            found.add(output)
+                            if output.startswith("gen/"):
+                                found.add(output[4:])
             except OSError:
                 continue
-        return False
+        self._outputs_index = found
+        return found
+
+    def _graph_has(self, header):
+        outputs = self._header_outputs()
+        return header in outputs or ("gen/" + header) in outputs
 
     def evidence(self, header):
         """Why the build will produce this header, or None when it will not."""
