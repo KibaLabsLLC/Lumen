@@ -47,6 +47,14 @@
 #   tools/lumen/fast_build.sh --check a.cc -- -DENABLE_EXTRA_LOGGING
 #                                            # flags after -- are appended to the
 #                                            # recorded command
+#   OUT_DIR=out/Release tools/lumen/fast_build.sh --check-tree
+#                                            # the tree check alone, on an output
+#                                            # directory another build owns: it
+#                                            # never writes args.gn and never runs
+#                                            # ninja, so CI and a PKGBUILD can call
+#                                            # it before their own build step and
+#                                            # get a non-zero exit on the first
+#                                            # broken file
 #   OUT_DIR=out/dbg tools/lumen/fast_build.sh   # a second, differently named tree
 #   CHECK_JOBS=2 tools/lumen/fast_build.sh     # the tree check on two cores
 #
@@ -88,6 +96,10 @@ while [ $# -gt 0 ]; do
       mode=check
       shift
       ;;
+    --check-tree | --check-only)
+      mode=tree
+      shift
+      ;;
     --no-check | --skip-check)
       echo "fast_build: the tree check always runs before the build and cannot be" >&2
       echo "fast_build: skipped; a failure there stops the run and exits non-zero." >&2
@@ -122,6 +134,10 @@ fi
 targets=("$@")
 if [ "$mode" = build ] && [ ${#targets[@]} -eq 0 ]; then
   targets=(chrome)
+fi
+if [ "$mode" = tree ] && [ ${#targets[@]} -ne 0 ]; then
+  echo "fast_build: --check-tree checks the whole tree and takes no targets" >&2
+  exit 2
 fi
 
 if [ ! -f build/config/BUILDCONFIG.gn ]; then
@@ -175,6 +191,77 @@ syntax_check() {
   fi
   return "$rc"
 }
+
+# autoninja picks -j for this machine; keep it if depot_tools is missing. The
+# tree check needs it only for the list of files a build can produce, which is
+# how a generated header is told apart from a missing one.
+ninja_bin=autoninja
+if ! command -v autoninja >/dev/null 2>&1; then
+  ninja_bin=ninja
+fi
+
+# The whole-tree pass. The caller has made sure $ccdb exists; this only runs
+# the front end over it. A header only ninja can generate is not a breakage, so
+# the list of files ninja knows how to produce is handed over as well.
+tree_check() {
+  local -a cache_args=()
+  local known rc=0
+  if [ "$check_cache" = 0 ]; then
+    cache_args+=(--no-cache)
+  fi
+  known=$(mktemp)
+  if ! "$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null; then
+    : >"$known"
+    echo "fast_build: could not read the target list from $ninja_bin; headers that" >&2
+    echo "fast_build: ninja has not generated yet will be reported as missing." >&2
+  fi
+  python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
+    --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"} || rc=$?
+  rm -f "$known"
+  return "$rc"
+}
+
+# --check-tree is what a build that this script does not drive (CI, a PKGBUILD
+# with its own out/Release and its own args) calls before it starts compiling.
+# It refuses to configure anything itself: the output directory has to exist,
+# and its args.gn is never rewritten, so the check runs with exactly the flags
+# that build will use. Only the compile database is (re)generated, which gn has
+# to do anyway, and results are cached like a build-mode run.
+if [ "$mode" = tree ]; then
+  if [ ! -f "$out/args.gn" ]; then
+    echo "fast_build: $out/args.gn does not exist, so there is no build to check" >&2
+    echo "fast_build: point OUT_DIR at the output directory the build uses" >&2
+    exit 1
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "fast_build: python3 is required for the tree check" >&2
+    exit 1
+  fi
+
+  ccdb=$out/compile_commands.json
+  if [ ! -s "$ccdb" ] || [ "$out/args.gn" -nt "$ccdb" ]; then
+    gen=""
+    if command -v gn >/dev/null 2>&1; then
+      gen=gn
+    elif [ -x buildtools/linux64/gn ]; then
+      gen=buildtools/linux64/gn
+    fi
+    if [ -z "$gen" ]; then
+      echo "fast_build: no gn on PATH and no buildtools/linux64/gn, so" >&2
+      echo "fast_build: $ccdb cannot be written and the tree cannot be checked" >&2
+      exit 1
+    fi
+    echo "fast_build: writing $ccdb ($gen gen --export-compile-commands)"
+    "$gen" gen "$out" --export-compile-commands --fail-on-unused-args || exit 1
+    [ -s "$ccdb" ] || { echo "fast_build: $gen wrote no $ccdb" >&2; exit 1; }
+  fi
+
+  if ! tree_check; then
+    echo "fast_build: tree check failed - the build that comes next would fail" >&2
+    exit 1
+  fi
+  exit 0
+fi
 
 if [ "$mode" = check ]; then
   files=()
@@ -288,12 +375,6 @@ fi
 # time and a few hundred megabytes on disk, which is the price of checking.
 gn gen "$out" --export-compile-commands --fail-on-unused-args
 
-# autoninja picks -j for this machine; keep it if depot_tools is missing.
-ninja_bin=autoninja
-if ! command -v autoninja >/dev/null 2>&1; then
-  ninja_bin=ninja
-fi
-
 ccdb=$out/compile_commands.json
 if [ ! -s "$ccdb" ]; then
   echo "fast_build: gn wrote no $ccdb - cannot check the tree, so not building" >&2
@@ -306,27 +387,11 @@ fi
 
 # Run the front end over every translation unit before spending an hour on a
 # build that will fail on the first broken include. This is not optional: a
-# failure here exits non-zero and ninja never starts. Generated headers only
-# appear once ninja builds their targets, so hand the check the list of files
-# ninja knows how to produce: a missing one of those is not a breakage.
-known=$(mktemp)
-trap 'rm -f "$known"' EXIT
-if ! "$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null; then
-  : >"$known"
-  echo "fast_build: could not read the target list from $ninja_bin; headers that" >&2
-  echo "fast_build: ninja has not generated yet will be reported as missing." >&2
-fi
-cache_args=()
-if [ "$check_cache" = 0 ]; then
-  cache_args+=(--no-cache)
-fi
-if ! python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
-  --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"}; then
+# failure here exits non-zero and ninja never starts.
+if ! tree_check; then
   echo "fast_build: tree check failed - stopping before the build, nothing was compiled" >&2
   exit 1
 fi
-trap - EXIT
-rm -f "$known"
 
 echo "fast_build: $ninja_bin -C $out -k 0 ${targets[*]}"
 NINJA_STATUS="${NINJA_STATUS:-[%f/%t %es] }" \
