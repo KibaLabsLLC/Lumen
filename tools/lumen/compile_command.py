@@ -1,37 +1,52 @@
 #!/usr/bin/env python3
 """Turn compile_commands.json entries into -fsyntax-only checks.
 
-Two modes, both used by tools/lumen/fast_build.sh:
+Modes, all used by tools/lumen/fast_build.sh:
 
   compile_command.py <compile_commands.json> <source> [-- flags]
       Print the absolute working directory and then one NUL-terminated argv
       record per argument, for checking that one file. The shell reads the
-      records into an array, so shell quoting in the recorded command can never
+      records into an array, so quoting in the recorded command can never
       re-split an argument.
 
   compile_command.py --tree <compile_commands.json> [--known-outputs FILE]
-                     [--jobs N] [-- flags]
-      Check every C/C++ translation unit in the database in parallel and stop
-      at the first file that fails, printing that compiler's diagnostics. A
-      file whose only error is a header that ninja has not generated yet
-      (listed in FILE, the output of `ninja -t targets all`) is counted as
-      skipped instead: gn gen does not build generated headers, so treating
-      those as breakage would fail every tree check.
+                     [--jobs N] [--no-cache] [-- flags]
+      Check every C/C++ translation unit in the database and stop at the first
+      real failure, printing that compiler's diagnostics.
+
+      Files that share a working directory and flags are compiled in one
+      process, up to BATCH_SIZE sources per invocation: gn gives every source
+      of a target the same flags, so a target with 200 files costs one process
+      instead of 200.
+
+      Results are cached in .syntax_check/ next to the database. A group whose
+      sources, flags and recorded headers are all unchanged is skipped without
+      starting a compiler, so a re-run after an edit only touches what the edit
+      can have affected. A file whose only error is a header ninja has not
+      generated yet (listed in FILE, the output of `ninja -t targets all`) is
+      counted as skipped instead: gn gen does not build generated headers, so
+      treating those as breakage would fail every tree check.
 
 Both modes drop what only matters to a real build - -c, -o, -MMD/-MF and the
-other dependency-file flags, and the source argument itself - and append
--fsyntax-only plus the source, so the compiler sees the same include paths,
+dependency-file flags, and the source argument itself - and append
+-fsyntax-only plus the sources, so the compiler sees the same include paths,
 defines, sysroot and --target as ninja would give it.
 """
 
 import concurrent.futures
+import hashlib
 import json
 import os
+import pickle
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
+
+# Bump when the on-disk cache layout or the flag rewrite changes.
+CACHE_VERSION = 3
 
 # Flags that write a file; the argument after each one goes too.
 WRITES_PAIR = {"-o", "-MF", "-MT", "-MQ", "-MJ", "--serialize-diagnostics"}
@@ -48,7 +63,13 @@ NOT_FOUND_PATTERNS = (
 # by different rules and would fail -fsyntax-only for the wrong reason.
 C_FAMILY = {".c", ".cc", ".cpp", ".cxx", ".m", ".mm"}
 
+# Sources per compiler process.
+BATCH_SIZE = 24
+
 PROGRESS_SECONDS = 5.0
+
+# Directories a cache snapshot never needs to look into.
+SNAPSHOT_SKIP = {".git", ".cipd", "node_modules", ".siso", ".svn"}
 
 
 def die(message):
@@ -74,7 +95,7 @@ def load_entries(ccdb):
 
 
 def syntax_argv(entry, extra):
-    """(working directory, argv) that syntax-checks the entry's source."""
+    """(working directory, argv without the source) for a syntax-only run."""
     argv = entry.get("arguments")
     if argv:
         argv = list(argv)
@@ -116,7 +137,7 @@ def syntax_argv(entry, extra):
         # The source as gn records it: relative to the build directory
         # (../../ui/gfx/x.cc), to the checkout root, or absolute. The last test
         # also catches a bare argument that names the same file by another
-        # relative route, which the -fsyntax-only path below replaces.
+        # relative route, which the sources passed below replace.
         if (
             norm(token) in path_forms
             or norm(os.path.abspath(os.path.join(directory, token))) == absolute
@@ -131,7 +152,6 @@ def syntax_argv(entry, extra):
         # about them unless told not to.
         rewritten += ["-Wno-unused-command-line-argument"]
     rewritten += extra
-    rewritten += ["-fsyntax-only", path]
     return directory, rewritten
 
 
@@ -146,8 +166,8 @@ def run_argv(directory, argv):
             errors="replace",
         )
     except OSError as exc:
-        return directory, argv, 127, "fast_build: cannot run %s: %s" % (argv[0], exc)
-    return directory, argv, proc.returncode, proc.stdout
+        return 127, "fast_build: cannot run %s: %s" % (argv[0], exc)
+    return proc.returncode, proc.stdout
 
 
 def missing_headers(output):
@@ -185,6 +205,392 @@ class KnownOutputs:
             ):
                 return False
         return True
+
+
+# --- cache ---------------------------------------------------------------
+
+
+def stamp(path):
+    """[mtime_ns, size] for a file, or None when it is gone."""
+    try:
+        info = os.stat(path)
+    except OSError:
+        return None
+    return [info.st_mtime_ns, info.st_size]
+
+
+def digest(path):
+    hasher = hashlib.sha1()
+    try:
+        with open(path, "rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                hasher.update(chunk)
+    except OSError:
+        return None
+    return hasher.hexdigest()
+
+
+def tree_snapshot(root):
+    """path -> [mtime_ns, size] for the checkout, in one directory walk.
+
+    Statting a few million recorded headers one at a time is what makes an
+    incremental check slow; walking the tree once and looking paths up in the
+    result is far cheaper, so cache entries are validated against this.
+    """
+    snapshot = {}
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [name for name in dirs if name not in SNAPSHOT_SKIP]
+        for name in files:
+            path = os.path.join(base, name)
+            try:
+                info = os.stat(path, follow_symlinks=False)
+            except OSError:
+                continue
+            snapshot[path] = [info.st_mtime_ns, info.st_size]
+    return snapshot
+
+
+def cache_path(ccdb):
+    return os.path.join(os.path.dirname(os.path.abspath(ccdb)), ".syntax_check", "cache.pickle")
+
+
+class Cache:
+    """Per flag-group records: sources (mtime, size, sha1) and headers (mtime, size)."""
+
+    def __init__(self, path, enabled):
+        self.path = path
+        self.enabled = enabled
+        self.groups = {}
+        if not enabled or not os.path.isfile(path):
+            return
+        try:
+            with open(path, "rb") as handle:
+                data = pickle.load(handle)
+        except (OSError, pickle.UnpicklingError, EOFError, ValueError):
+            sys.stderr.write("fast_build: ignoring unreadable cache %s\n" % path)
+            return
+        if isinstance(data, dict) and data.get("version") == CACHE_VERSION:
+            self.groups = data.get("groups") or {}
+
+    def get(self, key):
+        return self.groups.get(key)
+
+    def put(self, key, value):
+        self.groups[key] = value
+
+    def save(self):
+        if not self.enabled:
+            return
+        try:
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            tmp = self.path + ".%d.tmp" % os.getpid()
+            with open(tmp, "wb") as handle:
+                pickle.dump({"version": CACHE_VERSION, "groups": self.groups}, handle, 4)
+            os.replace(tmp, self.path)
+        except OSError as exc:
+            sys.stderr.write("fast_build: cannot write cache %s: %s\n" % (self.path, exc))
+
+
+def parse_depfile(path):
+    """Dependency paths from a compiler -MM/-MD depfile."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            text = handle.read()
+    except OSError:
+        return []
+    text = text.replace("\\\n", " ").replace("\\\r\n", " ")
+    # Everything after the first unescaped colon is the dependency list.
+    colon = 0
+    while True:
+        colon = text.find(":", colon)
+        if colon <= 0 or text[colon - 1] != "\\":
+            break
+        colon += 1
+    deps = []
+    token = []
+    index = colon + 1
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text):
+            token.append(text[index + 1])
+            index += 2
+            continue
+        if char.isspace():
+            if token:
+                deps.append("".join(token))
+                token = []
+            index += 1
+            continue
+        token.append(char)
+        index += 1
+    if token:
+        deps.append("".join(token))
+    return deps
+
+
+def clean_group(key, sources, cache, snapshot):
+    """The cached record, when nothing it depends on has changed."""
+    entry = cache.get(key)
+    if not entry:
+        return None
+    stored = entry.get("sources") or {}
+    if set(stored) != set(sources):
+        return None
+    deps = entry.get("deps") or {}
+    if not deps:
+        # Without a dependency list there is nothing to trust.
+        return None
+    for header, record in deps.items():
+        current = snapshot.get(header) or stamp(header)
+        if current is None or current[0] != record[0] or current[1] != record[1]:
+            return None
+    for source, record in stored.items():
+        current = snapshot.get(source) or stamp(source)
+        if current is None:
+            return None
+        if current[0] == record[0] and current[1] == record[1]:
+            continue
+        # Touched (checkout, restore, a touch): compare contents before
+        # spending a compile on it.
+        if digest(source) != record[2]:
+            return None
+    return entry
+
+
+def refresh_deps(directory, flags, name):
+    """(header paths, error output) for one source, via a preprocess-only run."""
+    handle, depfile = tempfile.mkstemp(prefix="fast_build_deps_", suffix=".d")
+    os.close(handle)
+    try:
+        argv = list(flags) + ["-MM", "-MF", depfile, name]
+        code, output = run_argv(directory, argv)
+        if code != 0:
+            return None, output
+        return [norm(os.path.join(directory, dep)) for dep in parse_depfile(depfile)], ""
+    finally:
+        try:
+            os.unlink(depfile)
+        except OSError:
+            pass
+
+
+# --- grouping and the tree check -----------------------------------------
+
+
+def group_plans(entries, extra):
+    """{key: (directory, flags, [source names as gn records them])}."""
+    groups = {}
+    skipped_other = 0
+    for entry in entries:
+        path = entry.get("file")
+        if not path:
+            continue
+        if os.path.splitext(path)[1] not in C_FAMILY:
+            skipped_other += 1
+            continue
+        directory, flags = syntax_argv(entry, extra)
+        key = hashlib.sha1(("\0".join([directory] + flags)).encode()).hexdigest()
+        group = groups.get(key)
+        if group is None:
+            group = groups[key] = [directory, tuple(flags), []]
+        group[2].append(path)
+    return groups, skipped_other
+
+
+def run_group(key, group, cache, known, snapshot, use_cache):
+    """Check one flag group. Returns (status, deferred count, message)."""
+    directory, flags, names = group
+    sources = [norm(os.path.join(directory, name)) for name in names]
+    entry = cache.get(key) or {"sources": {}, "deps": {}}
+    stored = entry.get("sources") or {}
+    deps = dict(entry.get("deps") or {})
+
+    # Sources whose include graph may have moved need a fresh dependency run;
+    # unchanged ones reuse what was recorded. Skipping the run for unchanged
+    # sources is what keeps a re-check after one edit down to that edit.
+    stale = set()
+    for name, source in zip(names, sources):
+        record = stored.get(source)
+        current = snapshot.get(source) or stamp(source)
+        if not record or current is None:
+            stale.add(name)
+        elif record[0] != current[0] or record[1] != current[1]:
+            if digest(source) != record[2]:
+                stale.add(name)
+
+    # Deferral is per file, not per group: gn gives every source of a target the
+    # same flags, so one file waiting on a generated header must not stop its
+    # target's other files from being checked.
+    deferred = 0
+    live = []
+    for name in names:
+        if name not in stale:
+            live.append(name)
+            continue
+        found, output = refresh_deps(directory, flags, name)
+        if found is None:
+            headers = missing_headers(output)
+            if headers and known.covers(headers):
+                # gn gen does not build generated headers; ninja makes this one
+                # before it compiles the file for real.
+                deferred += 1
+                continue
+            return "failed", 0, output
+        for header in found:
+            if header not in deps:
+                current = stamp(header)
+                if current:
+                    deps[header] = current
+        live.append(name)
+
+    failures = []
+    for start in range(0, len(live), BATCH_SIZE):
+        batch = live[start : start + BATCH_SIZE]
+        code, output = run_argv(directory, list(flags) + ["-fsyntax-only"] + batch)
+        if code == 0:
+            continue
+        # Attribute a batch failure by running only the files it names, so a
+        # broken target reports its own errors and nothing else.
+        blamed = [
+            name for name in batch if name in output or os.path.basename(name) in output
+        ]
+        if not blamed:
+            failures.append(output)
+            break
+        for name in blamed:
+            one_code, one_output = run_argv(directory, list(flags) + ["-fsyntax-only", name])
+            if not one_code:
+                continue
+            headers = missing_headers(one_output)
+            if headers and known.covers(headers):
+                deferred += 1
+                continue
+            failures.append(one_output)
+        if failures:
+            break
+
+    if failures:
+        return "failed", 0, "\n".join(failures)
+    if deferred:
+        # A deferred file may hide a second error; keep the group out of the
+        # cache so the next pass looks again once ninja has generated it.
+        return "deferred", deferred, ""
+
+    updated = {"sources": {}, "deps": deps}
+    for name, source in zip(names, sources):
+        record = stored.get(source)
+        current = snapshot.get(source) or stamp(source) or [0, 0]
+        if record and record[0] == current[0] and record[1] == current[1]:
+            updated["sources"][source] = record
+        else:
+            updated["sources"][source] = [current[0], current[1], digest(source) or ""]
+    if use_cache:
+        cache.put(key, updated)
+    return "ok", 0, ""
+
+
+def check_tree(opts, extra, known_outputs_path, jobs, use_cache=True):
+    ccdb = opts[0]
+    entries = load_entries(ccdb)
+    known = KnownOutputs(known_outputs_path)
+    groups, skipped_other = group_plans(entries, extra)
+    if not groups:
+        die("%s has no C/C++ translation units to check" % ccdb)
+    cache = Cache(cache_path(ccdb), use_cache)
+    snapshot = tree_snapshot(os.getcwd())
+
+    total_files = sum(len(group[2]) for group in groups.values())
+    todo = []
+    reused = 0
+    for key, group in groups.items():
+        sources = [norm(os.path.join(group[0], name)) for name in group[2]]
+        if use_cache and clean_group(key, sources, cache, snapshot):
+            reused += len(group[2])
+        else:
+            todo.append((key, group))
+    todo_files = sum(len(group[2]) for _, group in todo)
+
+    workers = jobs if jobs > 0 else (os.cpu_count() or 2)
+    workers = max(1, min(workers, 64))
+    sys.stderr.write(
+        "fast_build: tree check: %d files in %d flag groups, %d jobs"
+        % (total_files, len(groups), workers)
+    )
+    if reused:
+        sys.stderr.write(", %d unchanged (cached)" % reused)
+    if skipped_other:
+        sys.stderr.write(", %d non-C/C++ skipped" % skipped_other)
+    sys.stderr.write("\n")
+    if not todo:
+        sys.stderr.write("fast_build: tree check passed: nothing changed since the last pass\n")
+        return 0
+
+    started = time.time()
+    last_report = started
+    done = 0
+    deferred = 0
+    failure = None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {
+            pool.submit(run_group, key, group, cache, known, snapshot, use_cache): key
+            for key, group in todo
+        }
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                status, skipped, message = future.result()
+            except concurrent.futures.CancelledError:
+                continue
+            key = futures[future]
+            done += len(groups[key][2])
+            if status == "deferred":
+                deferred += skipped
+            elif status == "failed" and failure is None:
+                failure = (groups[key], message)
+                for other in futures:
+                    other.cancel()
+            now = time.time()
+            if failure is None and now - last_report >= PROGRESS_SECONDS:
+                sys.stderr.write(
+                    "\rfast_build: tree check %d/%d files (%d%%) %ds"
+                    % (done, todo_files, done * 100 // max(1, todo_files), int(now - started))
+                )
+                sys.stderr.flush()
+                last_report = now
+    cache.save()
+
+    elapsed = int(time.time() - started)
+    sys.stderr.write("\r" + " " * 64 + "\r")
+
+    if failure:
+        group, message = failure
+        directory, flags, _names = group
+        sys.stderr.write(
+            "fast_build: tree check FAILED after %ds (%d of %d files checked)\n"
+            % (elapsed, done, todo_files)
+        )
+        sys.stderr.write("fast_build: working directory %s\n" % directory)
+        sys.stderr.write("fast_build: flags: %s\n" % " ".join(flags))
+        lines = message.rstrip().splitlines()
+        if len(lines) > 40:
+            lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
+        for line in lines:
+            sys.stderr.write("    " + line + "\n")
+        return 1
+
+    sys.stderr.write(
+        "fast_build: tree check passed: %d of %d files checked in %ds"
+        % (done, todo_files, elapsed)
+    )
+    if deferred:
+        sys.stderr.write(
+            ", %d file(s) skipped (header not generated yet - ninja builds it)" % deferred
+        )
+    sys.stderr.write("\n")
+    return 0
+
+
+# --- single file ---------------------------------------------------------
 
 
 def check_one(opts, extra):
@@ -233,121 +639,12 @@ def check_one(opts, extra):
             % (len(matches), src)
         )
 
-    directory, argv = syntax_argv(entry, extra)
+    directory, flags = syntax_argv(entry, extra)
+    argv = list(flags) + ["-fsyntax-only", entry["file"]]
     out = sys.stdout.buffer
     for record in [directory] + argv:
         out.write(record.encode("utf-8") + b"\0")
     out.flush()
-    return 0
-
-
-def check_tree(opts, extra, known_outputs_path, jobs):
-    entries = load_entries(opts[0])
-    known = KnownOutputs(known_outputs_path)
-
-    plans = []
-    seen = set()
-    other = 0
-    for entry in entries:
-        path = entry.get("file")
-        if not path:
-            continue
-        if os.path.splitext(path)[1] not in C_FAMILY:
-            other += 1
-            continue
-        directory = entry.get("directory") or "."
-        key = norm(os.path.abspath(os.path.join(directory, path)))
-        if key in seen:
-            # Same translation unit in another toolchain; checking the first is
-            # enough to find a broken include or a bad signature.
-            continue
-        seen.add(key)
-        plans.append(syntax_argv(entry, extra))
-
-    total = len(plans)
-    if not total:
-        die("%s has no C/C++ translation units to check" % opts[0])
-
-    workers = jobs if jobs > 0 else (os.cpu_count() or 2)
-    workers = max(1, min(workers, 64))
-    sys.stderr.write(
-        "fast_build: tree check: %d translation units, %d jobs%s\n"
-        % (total, workers, ", %d non-C/C++ skipped" % other if other else "")
-    )
-
-    started = time.time()
-    last_report = started
-    done = 0
-    deferred = 0
-    failure = None
-    pending = set()
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        remaining = iter(plans)
-
-        def fill():
-            while len(pending) < workers * 2:
-                try:
-                    pending.add(pool.submit(run_argv, *next(remaining)))
-                except StopIteration:
-                    return
-
-        fill()
-        while pending:
-            finished, pending = concurrent.futures.wait(
-                pending, return_when=concurrent.futures.FIRST_COMPLETED
-            )
-            for future in finished:
-                directory, argv, code, output = future.result()
-                done += 1
-                if code != 0:
-                    headers = missing_headers(output)
-                    if headers and known.covers(headers):
-                        # gn gen does not build generated headers; ninja makes
-                        # this one before it compiles the file for real.
-                        deferred += 1
-                    else:
-                        failure = (directory, argv, output)
-                        break
-            if failure:
-                break
-            fill()
-            now = time.time()
-            if now - last_report >= PROGRESS_SECONDS:
-                sys.stderr.write(
-                    "\rfast_build: tree check %d/%d (%d%%) %ds"
-                    % (done, total, done * 100 // total, int(now - started))
-                )
-                sys.stderr.flush()
-                last_report = now
-
-    elapsed = int(time.time() - started)
-    sys.stderr.write("\r" + " " * 60 + "\r")
-
-    if failure:
-        directory, argv, output = failure
-        sys.stderr.write(
-            "fast_build: tree check FAILED at file %d of %d after %ds\n"
-            % (done, total, elapsed)
-        )
-        sys.stderr.write("fast_build: working directory %s\n" % directory)
-        sys.stderr.write("fast_build: command: %s\n" % " ".join(argv))
-        lines = output.rstrip().splitlines()
-        if len(lines) > 40:
-            lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
-        for line in lines:
-            sys.stderr.write("    " + line + "\n")
-        return 1
-
-    sys.stderr.write(
-        "fast_build: tree check passed: %d of %d checked in %ds"
-        % (done - deferred, total, elapsed)
-    )
-    if deferred:
-        sys.stderr.write(
-            ", %d skipped (header not generated yet - ninja builds it)" % deferred
-        )
-    sys.stderr.write("\n")
     return 0
 
 
@@ -362,6 +659,7 @@ def main(argv):
     tree = False
     known_outputs = None
     jobs = 0
+    use_cache = True
     positional = []
     index = 0
     while index < len(args):
@@ -378,6 +676,9 @@ def main(argv):
             except ValueError:
                 die("--jobs needs a number")
             index += 2
+        elif arg == "--no-cache":
+            use_cache = False
+            index += 1
         else:
             positional.append(arg)
             index += 1
@@ -385,7 +686,7 @@ def main(argv):
     if not positional:
         die("usage: compile_command.py [--tree] <compile_commands.json> [source] [-- flags]")
     if tree:
-        return check_tree(positional, extra, known_outputs, jobs)
+        return check_tree(positional, extra, known_outputs, jobs, use_cache)
     return check_one(positional, extra)
 
 
