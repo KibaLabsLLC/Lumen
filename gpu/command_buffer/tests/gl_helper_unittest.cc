@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 
-#include "gpu/command_buffer/client/gl_helper.h"
+#include "ui/gl/gl_helper.h"
 
 #include <GLES2/gl2chromium.h>
 #include <GLES2/gl2ext.h>

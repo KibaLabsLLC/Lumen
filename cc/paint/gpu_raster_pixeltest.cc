@@ -42,7 +42,7 @@
 #include "gpu/command_buffer/service/gr_shader_cache.h"
 #include "gpu/command_buffer/service/graphite_utils.h"
 #include "gpu/config/gpu_finch_features.h"
-#include "ipc/common/gpu_client_ids.h"
+#include "gpu/ipc/common/gpu_client_ids.h"
 #include "skia/ext/font_utils.h"
 #include "skia/ext/legacy_display_globals.h"
 #include "skia/ext/skcolorspace_trfn.h"
