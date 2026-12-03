@@ -24,18 +24,18 @@
 #     file instead of failing again on the next one an hour later;
 #   * --check compiles a single file with -fsyntax-only and the exact flags
 #     ninja would use, so a fix is verified in seconds instead of a rebuild;
-#   * every build runs that check over the whole tree first and stops at the
-#     first real error, so a broken include surfaces in minutes rather than an
-#     hour into the build. Sources that share a target's flags are compiled in
-#     batches, and results are cached under <out>/.syntax_check: a re-run only
-#     checks files whose source, flags or recorded headers changed. CHECK_JOBS
-#     sets the parallelism (default: one job per core).
+#   * every build runs that check over the whole tree first, always, and exits
+#     non-zero on the first real error without running ninja at all, so a broken
+#     include surfaces in minutes rather than an hour into the build. There is
+#     no way to skip it: a build that has not been checked is not started.
+#     Sources that share a target's flags are compiled in batches, and results
+#     are cached under <out>/.syntax_check: a re-run only checks files whose
+#     source, flags or recorded headers changed. CHECK_JOBS sets the parallelism
+#     (default: one job per core).
 #
 # Usage:
 #   tools/lumen/fast_build.sh                  # configure + check + build chrome
 #   tools/lumen/fast_build.sh chrome media     # configure + check + build these
-#   tools/lumen/fast_build.sh --no-check       # build without the tree check
-#   SKIP_CHECK=1 tools/lumen/fast_build.sh     # same, for scripts that wrap it
 #   tools/lumen/fast_build.sh --no-cache       # tree check, ignoring results
 #   tools/lumen/fast_build.sh obj/ui/gfx/gfx/harfbuzz_font_skia.o
 #                                            # build one object (the path printed
@@ -63,10 +63,10 @@
 # target that generates it once, then re-run the check.
 #
 # The tree-wide pass after gn gen uses the same rewrite for every C/C++ file in
-# the database. gn gen does not build generated headers, so a file whose only
-# error is one of those is reported as skipped instead of failing the pass (the
-# list of files ninja can produce is read from `ninja -t targets all`); every
-# other error stops the run before ninja starts.
+# the database, and it runs on every build. gn gen does not build generated
+# headers, so a file whose only error is one of those is reported as skipped
+# instead of failing the pass (the list of files ninja can produce is read from
+# `ninja -t targets all`); every other error stops the run before ninja starts.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -80,7 +80,6 @@ usage() {
 
 out=${OUT_DIR:-out/fast}
 mode=build
-check_tree=1
 check_cache=1
 
 while [ $# -gt 0 ]; do
@@ -89,9 +88,10 @@ while [ $# -gt 0 ]; do
       mode=check
       shift
       ;;
-    --no-check)
-      check_tree=0
-      shift
+    --no-check | --skip-check)
+      echo "fast_build: the tree check always runs before the build and cannot be" >&2
+      echo "fast_build: skipped; a failure there stops the run and exits non-zero." >&2
+      exit 2
       ;;
     --no-cache)
       check_cache=0
@@ -107,10 +107,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-# Same switch for callers that cannot pass arguments (a build script, a git
-# hook, an IDE): SKIP_CHECK=1 skips the tree check.
+# Older callers passed SKIP_CHECK=1 to bypass the check. That is deliberately
+# no longer possible, so say so instead of quietly building an unchecked tree.
 if [ "${SKIP_CHECK:-0}" != "0" ]; then
-  check_tree=0
+  echo "fast_build: SKIP_CHECK is no longer supported - the tree check always runs" >&2
+  echo "fast_build: before the build and exits non-zero when it finds an error." >&2
+  exit 2
 fi
 
 if [ "$mode" = build ] && [ "${1:-}" = "--" ]; then
@@ -282,13 +284,9 @@ fi
 
 # gn re-reads every BUILD.gn on any change; --fail-on-unused-args catches an
 # arg this checkout no longer has instead of silently ignoring it. The exported
-# database is what the tree check reads, and it is skipped with --no-check
-# because writing it costs gn time and a few hundred megabytes on disk.
-gn_args=()
-if [ "$check_tree" = 1 ]; then
-  gn_args+=(--export-compile-commands)
-fi
-gn gen "$out" ${gn_args[@]+"${gn_args[@]}"} --fail-on-unused-args
+# database is what the tree check reads, so it is always written; it costs gn
+# time and a few hundred megabytes on disk, which is the price of checking.
+gn gen "$out" --export-compile-commands --fail-on-unused-args
 
 # autoninja picks -j for this machine; keep it if depot_tools is missing.
 ninja_bin=autoninja
@@ -296,33 +294,39 @@ if ! command -v autoninja >/dev/null 2>&1; then
   ninja_bin=ninja
 fi
 
-if [ "$check_tree" = 0 ]; then
-  echo "fast_build: tree check skipped (--no-check or SKIP_CHECK)"
-else
-  ccdb=$out/compile_commands.json
-  if [ ! -s "$ccdb" ]; then
-    echo "fast_build: gn wrote no $ccdb - cannot check the tree" >&2
-    exit 1
-  fi
-
-  # Run the front end over every translation unit before spending an hour on a
-  # build that will fail on the first broken include. Generated headers only
-  # appear once ninja builds their targets, so hand the check the list of files
-  # ninja knows how to produce: a missing one of those is not a breakage.
-  known=$(mktemp)
-  "$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null || : >"$known"
-  cache_args=()
-  if [ "$check_cache" = 0 ]; then
-    cache_args+=(--no-cache)
-  fi
-  if ! python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
-    --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"}; then
-    rm -f "$known"
-    echo "fast_build: tree check failed - stopping before the build, nothing was compiled" >&2
-    exit 1
-  fi
-  rm -f "$known"
+ccdb=$out/compile_commands.json
+if [ ! -s "$ccdb" ]; then
+  echo "fast_build: gn wrote no $ccdb - cannot check the tree, so not building" >&2
+  exit 1
 fi
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "fast_build: python3 is required for the tree check, and it always runs" >&2
+  exit 1
+fi
+
+# Run the front end over every translation unit before spending an hour on a
+# build that will fail on the first broken include. This is not optional: a
+# failure here exits non-zero and ninja never starts. Generated headers only
+# appear once ninja builds their targets, so hand the check the list of files
+# ninja knows how to produce: a missing one of those is not a breakage.
+known=$(mktemp)
+trap 'rm -f "$known"' EXIT
+if ! "$ninja_bin" -C "$out" -t targets all >"$known" 2>/dev/null; then
+  : >"$known"
+  echo "fast_build: could not read the target list from $ninja_bin; headers that" >&2
+  echo "fast_build: ninja has not generated yet will be reported as missing." >&2
+fi
+cache_args=()
+if [ "$check_cache" = 0 ]; then
+  cache_args+=(--no-cache)
+fi
+if ! python3 "$helper" --tree "$ccdb" --known-outputs "$known" \
+  --jobs "${CHECK_JOBS:-0}" ${cache_args[@]+"${cache_args[@]}"}; then
+  echo "fast_build: tree check failed - stopping before the build, nothing was compiled" >&2
+  exit 1
+fi
+trap - EXIT
+rm -f "$known"
 
 echo "fast_build: $ninja_bin -C $out -k 0 ${targets[*]}"
 NINJA_STATUS="${NINJA_STATUS:-[%f/%t %es] }" \
