@@ -25,11 +25,14 @@ Modes, all used by tools/lumen/fast_build.sh:
       Results are cached in .syntax_check/ next to the database. A group whose
       sources, flags and recorded headers are all unchanged is skipped without
       starting a compiler, so a re-run after an edit only touches what the edit
-      can have affected. A file whose only error is a header ninja has not
-      generated yet is counted as skipped instead: gn gen does not build
-      generated headers, so treating those as breakage would fail every tree
-      check. DIR is the output directory, whose ninja files say which headers
-      the build will write (see Generated below).
+      can have affected. A file whose only error is a generated file ninja has
+      not written yet is counted as skipped instead: gn gen builds no generated
+      headers or sources, so treating those as breakage would fail every tree
+      check. A missing header counts as generated when a ninja edge writes it,
+      when it is already under DIR/gen, or - when no ninja graph can be read at
+      all - when the command's own include path resolves it into DIR/gen, where
+      only the build writes; and a missing source under DIR/gen is a generated
+      source. DIR is the output directory (see Generated below).
 
 Both modes drop what only matters to a real build - -c, -o, -MMD/-MF and the
 dependency-file flags, and the source argument itself - and append
@@ -195,26 +198,37 @@ NINJA_SKIP = {".git", ".cipd", ".siso", ".syntax_check", "node_modules"}
 # generators write .inc files.
 HEADER_SUFFIXES = (".h", ".hh", ".hpp", ".inc")
 
+# The directory inside an output directory that generated files are written
+# into. Nothing hand-written lives there, so anything missing from it has not
+# been generated yet.
+GEN_DIR = "gen"
+
 
 class Generated:
     """Evidence that the build will write a header the checkout does not have.
 
     gn gen writes no headers: they are ninja's outputs, so a file that includes
-    one cannot build until ninja has made it. Two kinds of evidence are used,
+    one cannot build until ninja has made it. Three kinds of evidence are used,
     cheapest first:
 
       * <out>/gen/<header> already exists - it was generated, and <out>/gen is
         on the include path the recorded commands use;
       * a `build` edge in one of the <out>/**/*.ninja files names it as an
         output, which is exactly what ninja itself reads to order the generator
-        before the compile.
+        before the compile;
+      * one of the command's own -I directories resolves the header into
+        <out>/gen, which only the build writes into. This is the evidence that
+        needs no graph, and it is used only when the graph answers nothing -
+        an output directory whose ninja files are absent or unreadable, which
+        is what a clean package build hands the check.
 
     Reading the graph needs nothing on PATH. Shelling out to `ninja -t targets
     all` used to provide this, but a clean package build need not have ninja or
     autoninja on PATH at all, and with an empty list every generated header
     (`base/debug/debugging_buildflags.h`, `*_names.h`, grit and mojom headers)
     looked like a missing source file and failed the check. A header the tree
-    does not have and no edge produces is a real breakage, and is reported.
+    does not have and that nothing resolves into gen/ is a real breakage, and
+    is reported.
     """
 
     def __init__(self, out_dir):
@@ -222,6 +236,7 @@ class Generated:
         self._files = None
         self._outputs_index = None
         self._evidence = {}
+        self._warned = False
 
     def _ninja_files(self):
         if self._files is not None:
@@ -281,36 +296,95 @@ class Generated:
         outputs = self._header_outputs()
         return header in outputs or ("gen/" + header) in outputs
 
-    def evidence(self, header):
+    def gen_root(self, build_dir=None):
+        """The gen directory of the build, if its location is known."""
+        root = self.out_dir or build_dir
+        return norm(os.path.join(root, GEN_DIR)) if root else None
+
+    def under_gen(self, path, build_dir=None):
+        """True when path is inside the directory the build generates into."""
+        root = self.gen_root(build_dir)
+        if not root:
+            return False
+        return norm(path).startswith(root + os.sep)
+
+    def resolves_into_gen(self, header, include_dirs, build_dir=None):
+        """True when an include path the command uses finds header in gen/.
+
+        A header the checkout lacks but that `-Igen` (or any other include
+        directory of that command) resolves under the output directory's gen
+        directory is one the build writes before it compiles the file: only
+        generated files live there. On its own this cannot tell a generated
+        header from a misspelt include, so it is only used when no ninja graph
+        can answer (see evidence).
+        """
+        root = self.gen_root(build_dir)
+        if not root:
+            return False
+        for directory in include_dirs:
+            if norm(os.path.join(directory, header)).startswith(root + os.sep):
+                return True
+        return False
+
+    def _fallback_evidence(self, header, include_dirs, build_dir):
+        """Gen-directory evidence, for a run with no readable ninja graph."""
+        if self._header_outputs():
+            return None
+        if not self.resolves_into_gen(header, include_dirs, build_dir):
+            return None
+        if not self._warned:
+            self._warned = True
+            sys.stderr.write(
+                "fast_build: no readable ninja graph in %s, so a header the "
+                "command's include path resolves into %s is treated as generated\n"
+                % (self.out_dir or build_dir, GEN_DIR)
+            )
+        return "the command's include path finds it in %s" % self.gen_root(build_dir)
+
+    def evidence(self, header, include_dirs=(), build_dir=None):
         """Why the build will produce this header, or None when it will not."""
         if header in self._evidence:
-            return self._evidence[header]
-        found = None
-        if self.out_dir and os.path.exists(os.path.join(self.out_dir, "gen", header)):
-            found = "already generated under %s/gen" % self.out_dir
-        elif self.out_dir and self._graph_has(header):
-            found = "an edge in the ninja graph of %s writes it" % self.out_dir
-        self._evidence[header] = found
-        return found
+            found = self._evidence[header]
+        else:
+            found = None
+            if self.out_dir and os.path.exists(
+                os.path.join(self.out_dir, GEN_DIR, header)
+            ):
+                found = "already generated under %s/%s" % (self.out_dir, GEN_DIR)
+            elif self.out_dir and self._graph_has(header):
+                found = "an edge in the ninja graph of %s writes it" % self.out_dir
+            self._evidence[header] = found
+        if found:
+            return found
+        return self._fallback_evidence(header, include_dirs, build_dir)
 
-    def covers(self, headers):
-        """True when every missing header is an output ninja will write."""
+    def covers(self, headers, include_dirs=(), build_dir=None):
+        """True when every missing header is a file the build will write."""
         if not headers:
             return False
-        return all(self.evidence(header) for header in headers)
+        return all(
+            self.evidence(header, include_dirs, build_dir) for header in headers
+        )
 
-    def explain(self, headers):
+    def explain(self, headers, include_dirs=(), build_dir=None):
         """The missing headers that no build will generate, with the reason."""
         if not self.out_dir:
             return ["no output directory was given, so no missing header can be known to be generated"]
+        graph_read = bool(self._header_outputs())
         lines = []
         for header in headers:
-            if self.evidence(header):
+            if self.evidence(header, include_dirs, build_dir):
                 continue
-            lines.append(
-                "missing %s: the checkout does not have it and no build edge in %s writes it"
-                % (header, self.out_dir)
-            )
+            if graph_read:
+                lines.append(
+                    "missing %s: the checkout does not have it and no build edge in %s writes it"
+                    % (header, self.out_dir)
+                )
+            else:
+                lines.append(
+                    "missing %s: the checkout does not have it, no ninja graph in %s was readable, and the include path does not resolve it into %s"
+                    % (header, self.out_dir, GEN_DIR)
+                )
         return lines
 
 
@@ -504,10 +578,37 @@ def group_plans(entries, extra):
     return groups, skipped_other
 
 
+def include_dirs(directory, flags):
+    """The directories a command searches for headers, as absolute paths."""
+    dirs = []
+    index = 0
+    while index < len(flags):
+        token = flags[index]
+        index += 1
+        value = None
+        for prefix in ("-I", "-isystem", "-iquote", "-idirafter"):
+            if token == prefix:
+                if index < len(flags):
+                    value = flags[index]
+                    index += 1
+                break
+            if token.startswith(prefix):
+                value = token[len(prefix) :]
+                break
+        if value:
+            dirs.append(
+                norm(value)
+                if os.path.isabs(value)
+                else norm(os.path.join(directory, value))
+            )
+    return dirs
+
+
 def run_group(key, group, cache, known, snapshot, use_cache):
     """Check one flag group. Returns (status, deferred count, [(name, output)])."""
     directory, flags, names = group
     sources = [norm(os.path.join(directory, name)) for name in names]
+    search = include_dirs(directory, flags)
     entry = cache.get(key) or {"sources": {}, "deps": {}}
     stored = entry.get("sources") or {}
     deps = dict(entry.get("deps") or {})
@@ -529,20 +630,35 @@ def run_group(key, group, cache, known, snapshot, use_cache):
     # same flags, so one file waiting on a generated header must not stop its
     # target's other files from being checked.
     deferred = 0
+    failures = []
     live = []
-    for name in names:
+    for name, source in zip(names, sources):
         if name not in stale:
             live.append(name)
+            continue
+        if stamp(source) is None:
+            # A source the build writes (a .mojom.cc, a .pb.cc, a Rust shim)
+            # is on no disk until ninja has run, so it can only be checked
+            # then. One the tree itself should hold is a failure.
+            if known.under_gen(source, directory):
+                deferred += 1
+                continue
+            failures.append(
+                (name, "%s: no such file, and the build does not write it\n" % name)
+            )
             continue
         found, output = refresh_deps(directory, flags, name)
         if found is None:
             headers = missing_headers(output)
-            if headers and known.covers(headers):
+            if headers and known.covers(headers, search, directory):
                 # gn gen does not build generated headers; ninja makes this one
                 # before it compiles the file for real.
                 deferred += 1
                 continue
-            return "failed", deferred, [(name, output)]
+            # One file waiting on a header nothing generates is not a reason
+            # to skip the rest of the target: the report has to name them all.
+            failures.append((name, output))
+            continue
         for header in found:
             if header not in deps:
                 current = stamp(header)
@@ -550,7 +666,6 @@ def run_group(key, group, cache, known, snapshot, use_cache):
                     deps[header] = current
         live.append(name)
 
-    failures = []
     for start in range(0, len(live), BATCH_SIZE):
         batch = live[start : start + BATCH_SIZE]
         code, output = run_argv(directory, list(flags) + ["-fsyntax-only"] + batch)
@@ -568,7 +683,7 @@ def run_group(key, group, cache, known, snapshot, use_cache):
             if not one_code:
                 continue
             headers = missing_headers(one_output)
-            if headers and known.covers(headers):
+            if headers and known.covers(headers, search, directory):
                 deferred += 1
                 continue
             failures.append((name, one_output))
@@ -606,7 +721,7 @@ def report_failures(known, failures, deferred, done, total, elapsed):
     sys.stderr.write("fast_build: %d of %d files checked in %ds\n" % (done, total, elapsed))
     if deferred:
         sys.stderr.write(
-            "fast_build: %d file(s) skipped (header not generated yet - ninja builds it)\n"
+            "fast_build: %d file(s) skipped (generated file not written yet - ninja builds it)\n"
             % deferred
         )
     sys.stderr.write(
@@ -617,6 +732,7 @@ def report_failures(known, failures, deferred, done, total, elapsed):
     rest = []
     for group, items in by_group.values():
         directory, flags, _names = group
+        search = include_dirs(directory, flags)
         sys.stderr.write(
             "fast_build: --- %d file(s) under %s\n" % (len(items), directory)
         )
@@ -632,7 +748,7 @@ def report_failures(known, failures, deferred, done, total, elapsed):
                 lines = lines[:20] + ["  ... %d more lines ..." % (len(lines) - 40)] + lines[-20:]
             for line in lines:
                 sys.stderr.write("    " + line + "\n")
-            for line in known.explain(missing_headers(output)):
+            for line in known.explain(missing_headers(output), search, directory):
                 sys.stderr.write("fast_build: " + line + "\n")
 
     if rest:
@@ -734,7 +850,7 @@ def check_tree(opts, extra, out_dir, jobs, use_cache=True):
     )
     if deferred:
         sys.stderr.write(
-            ", %d file(s) skipped (header not generated yet - ninja builds it)" % deferred
+            ", %d file(s) skipped (generated file not written yet - ninja builds it)" % deferred
         )
     sys.stderr.write("\n")
     return 0
