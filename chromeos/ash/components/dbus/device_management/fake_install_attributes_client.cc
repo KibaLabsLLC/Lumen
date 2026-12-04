@@ -5,15 +5,10 @@
 #include "chromeos/ash/components/dbus/device_management/fake_install_attributes_client.h"
 
 #include "base/compiler_specific.h"
-#include "base/files/file_path.h"
-#include "base/files/file_util.h"
 #include "base/location.h"
 #include "base/logging.h"
 #include "base/notimplemented.h"
-#include "base/path_service.h"
 #include "base/task/single_thread_task_runner.h"
-#include "base/threading/thread_restrictions.h"
-#include "chromeos/dbus/constants/dbus_paths.h"
 
 namespace ash {
 
@@ -27,11 +22,6 @@ FakeInstallAttributesClient* g_instance = nullptr;
 FakeInstallAttributesClient::FakeInstallAttributesClient() {
   DCHECK(!g_instance);
   g_instance = this;
-
-  base::FilePath cache_path;
-  locked_ = base::PathService::Get(
-                chromeos::dbus_paths::FILE_INSTALL_ATTRIBUTES, &cache_path) &&
-            base::PathExists(cache_path);
 }
 
 FakeInstallAttributesClient::~FakeInstallAttributesClient() {
@@ -118,36 +108,6 @@ FakeInstallAttributesClient::BlockingInstallAttributesFinalize(
     const ::device_management::InstallAttributesFinalizeRequest& request) {
   locked_ = true;
   ::device_management::InstallAttributesFinalizeReply reply;
-
-  // Persist the install attributes so that they can be reloaded if the
-  // browser is restarted. This is used for ease of development when device
-  // enrollment is required.
-  base::FilePath cache_path;
-  if (!base::PathService::Get(chromeos::dbus_paths::FILE_INSTALL_ATTRIBUTES,
-                              &cache_path)) {
-    reply.set_error(::device_management::DeviceManagementErrorCode::
-                        DEVICE_MANAGEMENT_ERROR_INSTALL_ATTRIBUTES_FINALIZE_FAILED);
-    return reply;
-  }
-
-  cryptohome::SerializedInstallAttributes install_attrs_proto;
-  for (const auto& it : install_attrs_) {
-    const std::string& name = it.first;
-    const std::string& value = it.second;
-    cryptohome::SerializedInstallAttributes::Attribute* attr_entry =
-        install_attrs_proto.add_attributes();
-    attr_entry->set_name(name);
-    attr_entry->set_value(value);
-  }
-
-  std::string result;
-  install_attrs_proto.SerializeToString(&result);
-
-  // The real implementation does a blocking wait on the dbus call; the fake
-  // implementation must have this file written before returning.
-  base::ScopedAllowBlockingForTesting allow_io;
-  base::WriteFile(cache_path, result);
-
   return reply;
 }
 std::optional<::device_management::InstallAttributesGetStatusReply>

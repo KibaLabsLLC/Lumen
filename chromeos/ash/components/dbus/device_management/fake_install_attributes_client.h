@@ -106,7 +106,7 @@ class COMPONENT_EXPORT(DEVICE_MANAGEMENT_CLIENT) FakeInstallAttributesClient
   std::map<std::string, std::string> install_attrs_;
 
   // Set to true if install attributes are finalized.
-  bool locked_;
+  bool locked_ = false;
 
   // WaitForServiceToBeAvailable() related fields:
 

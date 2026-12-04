@@ -32,7 +32,6 @@ source_set("test_support") {
   testonly = true
   configs += [ "//build/config/linux/dbus" ]
   public_deps = [
-    "//chromeos/dbus/constants",
     "//dbus",
     "//dbus:test_support",
   ]
