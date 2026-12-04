@@ -38,7 +38,6 @@
 #include "components/viz/service/debugger/viz_debugger.h"
 #include "components/viz/service/display/bsp_tree.h"
 #include "components/viz/service/display/bsp_walk_action.h"
-#include "components/viz/service/display/hdr_video_passthrough.h"
 #include "components/viz/service/display/output_surface.h"
 #include "components/viz/service/display/render_pass_alpha_type.h"
 #include "components/viz/service/display/skia_output_surface.h"
