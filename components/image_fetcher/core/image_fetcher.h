@@ -10,16 +10,11 @@
 #include <utility>
 
 #include "base/functional/callback.h"
-#include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "components/image_fetcher/core/image_fetcher_types.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "ui/gfx/geometry/size.h"
 #include "url/gurl.h"
-
-namespace data_decoder {
-class DataDecoder;
-}  // namespace data_decoder
 
 namespace image_fetcher {
 
@@ -111,15 +106,6 @@ class ImageFetcherParams {
     expiration_interval_ = expiration_interval;
   }
 
-  // Sets the data decoder to use for this image. Using the same data decoder
-  // across multiple image fetches allows them to be decoded in the same
-  // process.
-  void set_data_decoder(data_decoder::DataDecoder* data_decoder) {
-    data_decoder_ = data_decoder;
-  }
-
-  data_decoder::DataDecoder* data_decoder() const { return data_decoder_; }
-
   // Image encoding format used when storing transcoded images in the disk
   // cache.
   enum class TranscodeFormat {
@@ -168,10 +154,6 @@ class ImageFetcherParams {
   // Encoding format used for the transcoded image when stored in the disk
   // cache.
   TranscodeFormat transcode_format_ = TranscodeFormat::kPng;
-
-  // The data decoder to use for decoding this image. If null, a new data
-  // decoder will be created for each fetch.
-  raw_ptr<data_decoder::DataDecoder> data_decoder_ = nullptr;
 };
 
 // A class used to fetch server images. It can be called from any thread and the

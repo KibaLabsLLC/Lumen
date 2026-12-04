@@ -15,7 +15,6 @@
 #include "media/capture/video/chromeos/camera_app_device_bridge_impl.h"
 #include "media/capture/video/chromeos/camera_device_context.h"
 #include "media/capture/video/chromeos/camera_metadata_utils.h"
-#include "media/capture/video/chromeos/mojom/document_scanner.mojom.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "third_party/cros_system_api/mojo/service_constants.h"
 #include "third_party/libyuv/include/libyuv.h"
@@ -29,42 +28,6 @@ constexpr int kDetectionHeight = 256;
 
 }  // namespace
 
-class CameraAppDeviceImpl::DocumentScanner {
- public:
-  using DetectCornersFromNV12ImageCallback =
-      base::OnceCallback<void(bool success,
-                              const std::vector<gfx::PointF>& results)>;
-
-  DocumentScanner() {
-    if (!ash::mojo_service_manager::IsServiceManagerBound()) {
-      return;
-    }
-    ash::mojo_service_manager::GetServiceManagerProxy()->Request(
-        chromeos::mojo_services::kCrosDocumentScanner, std::nullopt,
-        document_scanner_remote_.BindNewPipeAndPassReceiver().PassPipe());
-  }
-
-  DocumentScanner(const DocumentScanner&) = delete;
-  DocumentScanner& operator=(const DocumentScanner&) = delete;
-
-  ~DocumentScanner() = default;
-
-  void DetectCornersFromNV12Image(base::ReadOnlySharedMemoryRegion nv12_image,
-                                  DetectCornersFromNV12ImageCallback callback) {
-    document_scanner_remote_->DetectCornersFromNV12Image(
-        std::move(nv12_image),
-        base::BindOnce(
-            [](DetectCornersFromNV12ImageCallback callback,
-               cros::mojom::DetectCornersResultPtr detect_result) {
-              std::move(callback).Run(detect_result->success,
-                                      std::move(detect_result->corners));
-            },
-            std::move(callback)));
-  }
-
- private:
-  mojo::Remote<cros::mojom::CrosDocumentScanner> document_scanner_remote_;
-};
 
 // static
 int CameraAppDeviceImpl::GetPortraitSegResultCode(
@@ -82,8 +45,7 @@ CameraAppDeviceImpl::CameraAppDeviceImpl(
     : device_id_(device_id),
       allow_new_ipc_weak_ptrs_(true),
       capture_intent_(cros::mojom::CaptureIntent::kDefault),
-      camera_device_context_(nullptr),
-      document_scanner_(ui_task_runner) {}
+      camera_device_context_(nullptr) {}
 
 CameraAppDeviceImpl::~CameraAppDeviceImpl() {
   // If the instance is bound, then this instance should only be destroyed when
@@ -424,11 +386,12 @@ void CameraAppDeviceImpl::DetectDocumentCornersOnMojoThread(
   has_ongoing_document_detection_task_ = true;
   document_detection_timer_ = std::make_unique<base::ElapsedTimer>();
 
-  document_scanner_.AsyncCall(&DocumentScanner::DetectCornersFromNV12Image)
-      .WithArgs(std::move(memory.region),
-                base::BindPostTaskToCurrentDefault(base::BindOnce(
-                    &CameraAppDeviceImpl::OnDetectedDocumentCornersOnMojoThread,
-                    weak_ptr_factory_for_mojo_.GetWeakPtr(), rotation)));
+  // Corner detection lived in the Ash camera app's WebUI service, which this
+  // build no longer ships. Report the scan as unsuccessful instead.
+  base::BindPostTaskToCurrentDefault(base::BindOnce(
+      &CameraAppDeviceImpl::OnDetectedDocumentCornersOnMojoThread,
+      weak_ptr_factory_for_mojo_.GetWeakPtr(), rotation))
+      .Run(false, {});
 }
 
 void CameraAppDeviceImpl::OnDetectedDocumentCornersOnMojoThread(

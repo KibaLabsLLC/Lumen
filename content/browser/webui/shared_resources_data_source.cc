@@ -27,7 +27,6 @@
 #include "url/origin.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
-#include "ash/webui/grit/ash_webui_common_resources_map.h"
 #include "content/grit/content_resources.h"
 #include "content/grit/content_resources_map.h"
 #include "mojo/public/js/grit/mojo_bindings_resources.h"
@@ -124,7 +123,6 @@ void PopulateSharedResourcesDataSource(WebUIDataSourceImpl* source) {
 
   source->AddResourcePaths(kWebuiResources);
 #if BUILDFLAG(IS_CHROMEOS)
-  source->AddResourcePaths(kAshWebuiCommonResources);
   // Deprecated -lite style mojo bindings.
   source->AddResourcePaths(kMojoBindingsResources);
   AddResources(GetContentResourceIds(), kContentResources, source);

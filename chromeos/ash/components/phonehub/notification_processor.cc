@@ -12,7 +12,9 @@
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/phonehub/notification.h"
 #include "chromeos/ash/components/phonehub/notification_manager.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
+#include "base/task/thread_pool.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "ui/gfx/codec/skia_image_decoder.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/image/image_skia.h"
@@ -20,6 +22,9 @@
 namespace ash::phonehub {
 
 namespace {
+
+// Same budget the data decoder service used to apply to decoded images.
+constexpr size_t kMaxImageSizeInBytes = 128u * 1024u * 1024u;
 
 // Constants to override the Messages app monochrome icon color.
 const char kMessagesPackageName[] = "com.google.android.apps.messaging";
@@ -309,12 +314,18 @@ void NotificationProcessor::StartDecodingImages(
 void NotificationProcessor::ImageDecoderDelegate::PerformImageDecode(
     const std::string& data,
     DecodeImageCallback single_image_decoded_closure) {
-  data_decoder::DecodeImage(&data_decoder_, base::as_byte_span(data),
-                            data_decoder::mojom::ImageCodec::kDefault,
-                            /*shrink_to_fit=*/true,
-                            data_decoder::kDefaultMaxSizeInBytes,
-                            /*desired_image_frame_size=*/gfx::Size(),
-                            std::move(single_image_decoded_closure));
+  // The encoded bytes are copied into the decode task, since the notification
+  // request may be cancelled while it runs.
+  base::ThreadPool::PostTaskAndReplyWithResult(
+      FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
+      base::BindOnce(
+          [](std::string encoded_image) {
+            return gfx::DecodeImageWithSkia(
+                base::as_byte_span(encoded_image), gfx::Size(),
+                /*shrink_to_fit=*/true, kMaxImageSizeInBytes);
+          },
+          data),
+      std::move(single_image_decoded_closure));
 }
 
 void NotificationProcessor::OnDecodedBitmapReady(

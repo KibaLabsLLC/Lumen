@@ -1130,7 +1130,6 @@ std::vector<WebContents*> GetAllWebContents();
 // executing the tests.
 //
 // Returns true if tests ran successfully, false otherwise.
-bool ExecuteWebUIResourceTest(WebContents* web_contents);
 #endif
 
 // Returns the serialized cookie string for the given url. Uses an inclusive

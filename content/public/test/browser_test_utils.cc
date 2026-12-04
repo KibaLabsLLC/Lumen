@@ -168,7 +168,6 @@
 #endif  // !BUILDFLAG(IS_ANDROID)
 
 #if BUILDFLAG(IS_CHROMEOS)
-#include "ash/webui/grit/ash_webui_common_resources.h"
 #endif
 
 #if BUILDFLAG(IS_WIN)
@@ -2280,48 +2279,6 @@ std::vector<WebContents*> GetAllWebContents() {
 }
 
 #if BUILDFLAG(IS_CHROMEOS)
-bool ExecuteWebUIResourceTest(WebContents* web_contents) {
-  // Inject WebUI test runner script.
-  std::string script;
-  scoped_refptr<base::RefCountedMemory> bytes =
-      ui::ResourceBundle::GetSharedInstance().LoadDataResourceBytes(
-          IDR_ASH_WEBUI_COMMON_WEBUI_RESOURCE_TEST_JS);
-
-  if (net::GZipHeader::HasGZipHeader(base::span(*bytes))) {
-    AppendGzippedResource(*bytes, &script);
-  } else {
-    auto chars = base::as_chars(base::span(*bytes));
-    script.append(chars.data(), chars.size());
-  }
-
-  script.append("\n");
-  ExecuteScriptAsync(web_contents, script);
-
-  DOMMessageQueue message_queue(web_contents);
-
-  bool should_wait_flag = base::CommandLine::ForCurrentProcess()->HasSwitch(
-      switches::kWaitForDebuggerWebUI);
-
-  if (should_wait_flag) {
-    ExecuteScriptAsync(
-        web_contents,
-        "window.waitUser = true; "
-        "window.go = function() { window.waitUser = false }; "
-        "console.log('Waiting for debugger...'); "
-        "console.log('Run: go() in the JS console when you are ready.');");
-  }
-
-  ExecuteScriptAsync(web_contents, "runTests()");
-
-  std::string message;
-  do {
-    if (!message_queue.WaitForMessage(&message)) {
-      return false;
-    }
-  } while (message.compare("\"PENDING\"") == 0);
-
-  return message.compare("\"SUCCESS\"") == 0;
-}
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 std::string GetCookies(BrowserContext* browser_context,

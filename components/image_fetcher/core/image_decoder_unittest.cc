@@ -28,9 +28,9 @@ TEST(ImageDecoderTest, StringAdapterRetainsBinaryData) {
   ImageDecodedCallback forwarded_callback;
   bool callback_ran = false;
   const gfx::Size frame_size(16, 16);
-  EXPECT_CALL(decoder, DecodeImage(_, frame_size, nullptr, _))
+  EXPECT_CALL(decoder, DecodeImage(_, frame_size, _))
       .WillOnce([&](ImageData data, const gfx::Size&,
-                    data_decoder::DataDecoder*, ImageDecodedCallback callback) {
+                    ImageDecodedCallback callback) {
         retained = std::move(data);
         forwarded_callback = std::move(callback);
       });
@@ -38,7 +38,7 @@ TEST(ImageDecoderTest, StringAdapterRetainsBinaryData) {
     const std::string bytes("a\0b\xff", 4);
     // Exercise the real adapter; the mock only captures the resulting buffer.
     decoder.DecodeImageFromString(
-        bytes, frame_size, nullptr,
+        bytes, frame_size,
         base::BindLambdaForTesting(
             [&](const gfx::Image&) { callback_ran = true; }));
   }
@@ -53,13 +53,12 @@ TEST(ImageDecoderTest, StringAdapterRetainsBinaryData) {
 
 TEST(ImageDecoderTest, StringAdapterPassesEmptyNonNullBuffer) {
   MockImageDecoder decoder;
-  EXPECT_CALL(decoder, DecodeImage(_, _, nullptr, _))
-      .WillOnce([](ImageData data, const gfx::Size&, data_decoder::DataDecoder*,
-                   ImageDecodedCallback) {
+  EXPECT_CALL(decoder, DecodeImage(_, _, _))
+      .WillOnce([](ImageData data, const gfx::Size&, ImageDecodedCallback) {
         ASSERT_TRUE(data);
         EXPECT_EQ(data->size(), 0u);
       });
-  decoder.DecodeImageFromString(std::string(), gfx::Size(), nullptr,
+  decoder.DecodeImageFromString(std::string(), gfx::Size(),
                                 base::DoNothing());
 }
 

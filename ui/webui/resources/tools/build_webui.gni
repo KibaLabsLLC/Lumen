@@ -33,7 +33,6 @@ if (is_chromeos) {
   # a CrOS-specific default TS config file for some targets.
   ash_folders = [
     # Source code folders
-    "//ash/webui",
     "//ui/file_manager",
   ]
 }

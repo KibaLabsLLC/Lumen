@@ -8,19 +8,13 @@
 
 #include "base/functional/bind.h"
 #include "base/time/time.h"
-#include "build/blink_buildflags.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/generic_pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "services/data_decoder/gzipper.h"
+#include "services/data_decoder/image_decoder_impl.h"
 #include "services/data_decoder/public/mojom/image_decoder.mojom.h"
 #include "services/data_decoder/xml_parser.h"
-
-#if BUILDFLAG(USE_BLINK)
-#include "services/data_decoder/image_decoder_impl.h"
-#else
-#include "base/logging.h"
-#endif
 
 namespace data_decoder {
 
@@ -40,12 +34,8 @@ void DataDecoderService::BindReceiver(
 
 void DataDecoderService::BindImageDecoder(
     mojo::PendingReceiver<mojom::ImageDecoder> receiver) {
-#if !BUILDFLAG(USE_BLINK)
-  LOG(FATAL) << "ImageDecoder not supported on non-Blink platforms.";
-#else
   mojo::MakeSelfOwnedReceiver(std::make_unique<ImageDecoderImpl>(),
                               std::move(receiver));
-#endif
 }
 
 void DataDecoderService::BindXmlParser(

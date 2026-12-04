@@ -7,12 +7,13 @@
 #include <string.h>
 
 #include <utility>
+#include <vector>
 
+#include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
 #include "skia/ext/image_operations.h"
-#include "third_party/blink/public/platform/web_data.h"
-#include "third_party/blink/public/web/web_image.h"
 #include "third_party/skia/include/core/SkBitmap.h"
+#include "ui/gfx/codec/skia_image_decoder.h"
 
 #if BUILDFLAG(IS_CHROMEOS)
 #include "ui/gfx/codec/png_codec.h"
@@ -86,9 +87,11 @@ void ImageDecoderImpl::DecodeImage(mojo_base::BigBuffer encoded_data,
   }
 #endif  // BUILDFLAG(IS_CHROMEOS)
   if (codec == mojom::ImageCodec::kDefault) {
-    decoded_image = blink::WebImage::FromData(
-        blink::WebData(base::as_byte_span(encoded_data)),
-        desired_image_frame_size);
+    // The size budget is enforced below, on the serialized image.
+    decoded_image = gfx::DecodeImageWithSkia(encoded_data,
+                                             desired_image_frame_size,
+                                             /*shrink_to_fit=*/false,
+                                             /*max_size_in_bytes=*/0);
   }
 
   if (!decoded_image.isNull())
@@ -107,9 +110,10 @@ void ImageDecoderImpl::DecodeAnimation(mojo_base::BigBuffer encoded_data,
     return;
   }
 
-  auto frames = blink::WebImage::AnimationFromData(
-      blink::WebData(base::as_byte_span(encoded_data)));
-  if (frames.size() == 0) {
+  std::vector<gfx::DecodedImageFrame> frames =
+      gfx::DecodeAnimationWithSkia(encoded_data, /*shrink_to_fit=*/false,
+                                   /*max_size_in_bytes=*/0);
+  if (frames.empty()) {
     std::move(callback).Run({});
     return;
   }
@@ -117,18 +121,22 @@ void ImageDecoderImpl::DecodeAnimation(mojo_base::BigBuffer encoded_data,
   int64_t max_frame_size_in_bytes = max_size_in_bytes / frames.size();
   std::vector<mojom::AnimationFramePtr> decoded_images;
 
-  for (const blink::WebImage::AnimationFrame& frame : frames) {
-    auto image_frame = mojom::AnimationFrame::New();
-    image_frame->bitmap = frame.bitmap;
-    image_frame->duration = frame.duration;
-
-    ResizeImage(&image_frame->bitmap, shrink_to_fit, max_frame_size_in_bytes);
+  for (gfx::DecodedImageFrame& frame : frames) {
+    SkBitmap frame_bitmap = std::move(frame.bitmap);
+    ResizeImage(&frame_bitmap, shrink_to_fit, max_frame_size_in_bytes);
     // Resizing reset the frame because it was too large. Clear out any
     // previously decoded frames so we do not return a partially decoded image.
-    if (image_frame->bitmap.isNull()) {
+    if (frame_bitmap.isNull()) {
       decoded_images.clear();
       break;
     }
+
+    auto image_frame = mojom::AnimationFrame::New();
+    image_frame->bitmap.image_info = frame_bitmap.info();
+    const size_t pixel_bytes = frame_bitmap.computeByteSize();
+    auto* pixels = static_cast<const uint8_t*>(frame_bitmap.getPixels());
+    image_frame->bitmap.pixel_data.assign(pixels, pixels + pixel_bytes);
+    image_frame->duration = frame.duration;
 
     decoded_images.push_back(std::move(image_frame));
   }

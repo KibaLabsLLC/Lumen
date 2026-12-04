@@ -68,7 +68,7 @@ class FakeDecoderDelegate
 
   void DecodeThumbnail(
       const CameraRollThumbnailDecoderImpl::DecodeRequest& request,
-      data_decoder::DecodeImageCallback callback) override {
+      CameraRollThumbnailDecoderImpl::DecodeImageCallback callback) override {
     pending_callbacks_[request.GetMetadata().key()] = std::move(callback);
   }
 
@@ -94,7 +94,7 @@ class FakeDecoderDelegate
   }
 
  private:
-  base::flat_map<std::string, data_decoder::DecodeImageCallback>
+  base::flat_map<std::string, CameraRollThumbnailDecoderImpl::DecodeImageCallback>
       pending_callbacks_;
 };
 

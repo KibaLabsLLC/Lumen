@@ -15,7 +15,6 @@
 #include <vector>
 
 #include "base/functional/callback.h"
-#include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "components/image_fetcher/core/image_data_fetcher.h"
 #include "components/image_fetcher/core/image_decoder.h"
@@ -67,7 +66,6 @@ class ImageFetcherImpl : public ImageFetcher {
     bool block_local_requests = false;
     int frame_width;
     int frame_height;
-    raw_ptr<data_decoder::DataDecoder> data_decoder;
   };
 
   // State related to an image fetch (id, pending callbacks).

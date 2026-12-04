@@ -207,7 +207,6 @@ component("evdev") {
   }
 
   visibility += [
-    "//ash/webui/diagnostics_ui/*",
     "//ui/chromeos/*",
     "//ui/events/*",
     "//ui/ozone/*",
@@ -257,7 +256,6 @@ source_set("event_device_info") {
 
   visibility += [
     "//ash:ash_unittests",
-    "//ash/webui/diagnostics_ui/backend:*",
     "//chromeos/ash/services/cros_healthd/*",
     "//ui/chromeos/*",
     "//ui/events/ash/*",
@@ -279,7 +277,6 @@ source_set("event_device_info_test_utils") {
   ]
 
   visibility += [
-    "//ash/webui/diagnostics_ui/backend:unit_tests",
     "//ui/events/ash:unit_tests",
   ]
 }

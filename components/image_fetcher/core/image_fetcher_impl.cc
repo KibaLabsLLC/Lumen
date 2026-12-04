@@ -40,8 +40,7 @@ void ImageFetcherImpl::FetchImageAndData(
       .max_download_size = params.max_download_size(),
       .block_local_requests = params.block_local_requests(),
       .frame_width = params.frame_size().width(),
-      .frame_height = params.frame_size().height(),
-      .data_decoder = params.data_decoder()};
+      .frame_height = params.frame_size().height()};
   // Share an in-flight request only when its download and decode options match.
   auto it = pending_net_requests_.find(request_key);
   if (it == pending_net_requests_.end()) {
@@ -122,7 +121,6 @@ void ImageFetcherImpl::OnImageURLFetched(const ImageRequestKey& request_key,
     return;
   }
   image_decoder_->DecodeImage(std::move(image_data), params.frame_size(),
-                              params.data_decoder(),
                               base::BindOnce(&ImageFetcherImpl::OnImageDecoded,
                                              weak_this, request_key, metadata));
 }

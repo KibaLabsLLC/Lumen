@@ -1066,8 +1066,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<DesksController> desks_controller_;
   std::unique_ptr<SavedDeskController> saved_desk_controller_;
   std::unique_ptr<SavedDeskDelegate> saved_desk_delegate_;
-  std::unique_ptr<diagnostics::DiagnosticsLogController>
-      diagnostics_log_controller_;
   std::unique_ptr<DisplayHighlightController> display_highlight_controller_;
   std::unique_ptr<DisplayPerformanceModeController>
       display_performance_mode_controller_;

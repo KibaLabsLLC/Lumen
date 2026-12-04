@@ -103,7 +103,7 @@ class PhoneStatusProcessorTest : public testing::Test {
     ~TestDecoderDelegate() override = default;
 
     void Decode(const IconDecoder::DecodingData& data,
-                data_decoder::DecodeImageCallback callback) override {
+                IconDecoderImpl::DecodeImageCallback callback) override {
       pending_callbacks_[data.id] = std::move(callback);
       CompleteRequest(data.id);
     }
@@ -128,7 +128,7 @@ class PhoneStatusProcessorTest : public testing::Test {
     }
 
    private:
-    base::flat_map<unsigned long, data_decoder::DecodeImageCallback>
+    base::flat_map<unsigned long, IconDecoderImpl::DecodeImageCallback>
         pending_callbacks_;
   };
 

@@ -9,7 +9,6 @@ assert(is_chromeos)
 mojom("mojom") {
   sources = [ "input.mojom" ]
 
-  webui_module_path = "/ash/webui/diagnostics_ui"
 
   # Non-CQ target //chromeos/services/chromebox_for_meetings has a transitive
   # dependency on this file, and relies on the deprecated legacy bindings.

@@ -21,7 +21,6 @@
 #include "components/image_fetcher/core/image_fetcher.h"
 #include "components/image_fetcher/core/image_fetcher_metrics_reporter.h"
 #include "components/image_fetcher/core/image_fetcher_service.h"
-#include "services/data_decoder/public/cpp/data_decoder.h"
 #include "ui/gfx/android/java_bitmap.h"
 #include "ui/gfx/image/image.h"
 #include "url/gurl.h"
@@ -73,11 +72,6 @@ net::NetworkTrafficAnnotationTag GetTrafficAnnotation(int32_t annotation_hash) {
                    annotation_hash);
 }
 
-data_decoder::DataDecoder* GetDataDecoder() {
-  static base::NoDestructor<data_decoder::DataDecoder> data_decoder;
-  return data_decoder.get();
-}
-
 }  // namespace
 
 ImageFetcherBridge::~ImageFetcherBridge() = default;
@@ -125,7 +119,6 @@ void ImageFetcherBridge::FetchImageData(
     params.set_hold_for_expiration_interval(
         base::Minutes(j_expiration_interval_mins));
   }
-  params.set_data_decoder(GetDataDecoder());
 
   GURL gurl(url);
   // GIF parsing is not safe in the browser process unless loading from a
@@ -175,7 +168,6 @@ void ImageFetcherBridge::FetchImage(
     params.set_hold_for_expiration_interval(
         base::Minutes(j_expiration_interval_mins));
   }
-  params.set_data_decoder(GetDataDecoder());
 
   SimpleFactoryKey* key =
       simple_factory_key::SimpleFactoryKeyFromJavaHandle(j_simple_factory_key);

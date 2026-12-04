@@ -6,6 +6,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "base/compiler_specific.h"
@@ -14,39 +15,18 @@
 #include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/memory/raw_ptr.h"
-#include "base/no_destructor.h"
 #include "base/test/bind.h"
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
-#include "gin/array_buffer.h"
-#include "gin/public/isolate_holder.h"
-#include "mojo/public/cpp/bindings/binder_map.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/platform/platform.h"
-#include "third_party/blink/public/web/blink.h"
 #include "third_party/skia/include/core/SkBitmap.h"
-#include "tools/v8_context_snapshot/buildflags.h"
 #include "ui/gfx/codec/jpeg_codec.h"
-
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-#include "gin/v8_initializer.h"
-#endif
 
 namespace data_decoder {
 
 namespace {
 
 const int64_t kTestMaxImageSize = 128 * 1024;
-
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-#if BUILDFLAG(USE_V8_CONTEXT_SNAPSHOT)
-constexpr gin::V8SnapshotFileType kSnapshotType =
-    gin::V8SnapshotFileType::kWithAdditionalContext;
-#else
-constexpr gin::V8SnapshotFileType kSnapshotType =
-    gin::V8SnapshotFileType::kDefault;
-#endif
-#endif
 
 std::optional<std::vector<uint8_t>> CreateJPEGImage(int width,
                                                     int height,
@@ -85,70 +65,23 @@ class Request {
   SkBitmap bitmap_;
 };
 
-// We need to ensure that Blink and V8 are initialized in order to use content's
-// image decoding call.
-class BlinkInitializer : public blink::Platform {
- public:
-  BlinkInitializer() {
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-    gin::V8Initializer::LoadV8Snapshot(kSnapshotType);
-#endif  // V8_USE_EXTERNAL_STARTUP_DATA
-
-    mojo::BinderMap binders;
-    blink::CreateMainThreadAndInitialize(this, &binders);
-    blink::CreateMainThreadIsolate();
-  }
-
-  BlinkInitializer(const BlinkInitializer&) = delete;
-  BlinkInitializer& operator=(const BlinkInitializer&) = delete;
-
-  ~BlinkInitializer() override = default;
-
-  // Required for binders to work, for testing, run on a single thread.
-  scoped_refptr<base::SequencedTaskRunner> MediaThreadTaskRunner() override {
-    return base::SequencedTaskRunner::GetCurrentDefault();
-  }
-
-  scoped_refptr<base::SingleThreadTaskRunner> GetIOTaskRunner() const override {
-    return base::SingleThreadTaskRunner::GetCurrentDefault();
-  }
-};
-
 class ImageDecoderImplTest : public testing::Test {
  public:
   ImageDecoderImplTest() = default;
   ~ImageDecoderImplTest() override = default;
 
-  void SetUp() override {
-    static base::NoDestructor<BlinkInitializer> instance;
-  }
-
  protected:
   ImageDecoderImpl* decoder() { return &decoder_; }
 
  private:
-  // V8 is generally multi threaded and may use tasks for arbitrary reasons,
-  // such as GC and off-thread compilation.
   base::test::TaskEnvironment task_environment_;
   ImageDecoderImpl decoder_;
 };
 
 }  // namespace
 
-// TODO(crbug.com/585642950): On Android, Blink/V8 setup here conflicts with
-// ProxyResolverV8Test's V8 setup when batched in one process, crashing either.
-#if BUILDFLAG(IS_ANDROID)
-#define MAYBE_DecodeImageSizeLimit DISABLED_DecodeImageSizeLimit
-#define MAYBE_DecodeImageFailed DISABLED_DecodeImageFailed
-#define MAYBE_DecodeAnimationFailed DISABLED_DecodeAnimationFailed
-#else
-#define MAYBE_DecodeImageSizeLimit DecodeImageSizeLimit
-#define MAYBE_DecodeImageFailed DecodeImageFailed
-#define MAYBE_DecodeAnimationFailed DecodeAnimationFailed
-#endif
-
 // Test that DecodeImage() doesn't return image message > (max message size)
-TEST_F(ImageDecoderImplTest, MAYBE_DecodeImageSizeLimit) {
+TEST_F(ImageDecoderImplTest, DecodeImageSizeLimit) {
   // Approx max height for 3:2 image that will fit in the allotted space.
   // 1.5 for width/height ratio, 4 for bytes/pixel.
   int max_height_for_msg = sqrt(kTestMaxImageSize / (1.5 * 4));
@@ -177,8 +110,6 @@ TEST_F(ImageDecoderImplTest, MAYBE_DecodeImageSizeLimit) {
     // Check that image has been shrunk appropriately
     EXPECT_LT(request.bitmap().computeByteSize() + base_msg_size,
               static_cast<uint64_t>(kTestMaxImageSize));
-// Android does its own image shrinking for memory conservation deeper in
-// the decode, so more specific tests here won't work.
 #if !BUILDFLAG(IS_ANDROID)
     EXPECT_EQ(widths[i] >> i, request.bitmap().width());
     EXPECT_EQ(heights[i] >> i, request.bitmap().height());
@@ -194,7 +125,7 @@ TEST_F(ImageDecoderImplTest, MAYBE_DecodeImageSizeLimit) {
   }
 }
 
-TEST_F(ImageDecoderImplTest, MAYBE_DecodeImageFailed) {
+TEST_F(ImageDecoderImplTest, DecodeImageFailed) {
   // The "jpeg" is just some "random" data;
   auto jpg = base::ToVector<unsigned char>("u gycfy7xdjkhfgui bdui ");
   Request request(decoder());
@@ -202,7 +133,7 @@ TEST_F(ImageDecoderImplTest, MAYBE_DecodeImageFailed) {
   EXPECT_TRUE(request.bitmap().isNull());
 }
 
-TEST_F(ImageDecoderImplTest, MAYBE_DecodeAnimationFailed) {
+TEST_F(ImageDecoderImplTest, DecodeAnimationFailed) {
   auto data = base::as_byte_span("this ASCII text is *defintely* an animation");
 
   std::vector<mojom::AnimationFramePtr> frames;

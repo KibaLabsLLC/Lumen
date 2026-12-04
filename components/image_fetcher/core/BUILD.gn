@@ -24,10 +24,13 @@ static_library("core") {
     "reduced_mode_image_fetcher.h",
     "request_metadata.cc",
     "request_metadata.h",
+    "skia_image_decoder.cc",
+    "skia_image_decoder.h",
   ]
   deps = [
     ":metrics",
     "//services/network/public/mojom",
+    "//ui/gfx/codec",
   ]
   public_deps = [
     ":types",
@@ -102,7 +105,7 @@ source_set("unit_tests") {
     "//components/prefs:test_support",
     "//net",
     "//net:test_support",
-    "//services/data_decoder/public/cpp",
+    "//ui/gfx/codec",
     "//services/network/public/mojom",
     "//testing/gmock",
     "//testing/gtest",

@@ -33,7 +33,6 @@ class IOSImageDecoderImpl : public ImageDecoder {
   // (http://crbug/697596).
   void DecodeImage(ImageData image_data,
                    const gfx::Size& desired_image_frame_size,
-                   data_decoder::DataDecoder* data_decoder,
                    ImageDecodedCallback callback) override;
 };
 
@@ -43,7 +42,6 @@ IOSImageDecoderImpl::~IOSImageDecoderImpl() = default;
 
 void IOSImageDecoderImpl::DecodeImage(ImageData image_data,
                                       const gfx::Size& desired_image_frame_size,
-                                      data_decoder::DataDecoder* data_decoder,
                                       ImageDecodedCallback callback) {
   // Copy the encoded bytes into the platform decoding buffer.
   NSData* data = [NSData dataWithBytes:image_data->data()

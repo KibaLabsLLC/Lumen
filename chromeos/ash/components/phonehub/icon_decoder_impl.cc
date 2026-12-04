@@ -13,29 +13,41 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "base/strings/string_number_conversions.h"
+#include "base/task/thread_pool.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
-#include "services/data_decoder/public/mojom/image_decoder.mojom.h"
 #include "ubidiimp.h"
+#include "ui/gfx/codec/skia_image_decoder.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 
 namespace ash::phonehub {
 
+namespace {
+
+// Same budget the data decoder service used to apply to decoded images.
+constexpr size_t kMaxImageSizeInBytes = 128u * 1024u * 1024u;
+
+}  // namespace
+
 IconDecoderImpl::DecoderDelegate::DecoderDelegate() = default;
 
 IconDecoderImpl::DecoderDelegate::~DecoderDelegate() = default;
 
-void IconDecoderImpl::DecoderDelegate::Decode(
-    const DecodingData& request,
-    data_decoder::DecodeImageCallback callback) {
-  const std::string& encoded_icon = *request.input_data;
-  data_decoder::DecodeImage(
-      &data_decoder_, base::as_byte_span(encoded_icon),
-      data_decoder::mojom::ImageCodec::kDefault,
-      /*shrink_to_fit=*/true, data_decoder::kDefaultMaxSizeInBytes,
-      /*desired_image_frame_size=*/gfx::Size(), std::move(callback));
+void IconDecoderImpl::DecoderDelegate::Decode(const DecodingData& request,
+                                             DecodeImageCallback callback) {
+  // The encoded bytes are copied into the decode task, since the request may be
+  // cancelled while it runs.
+  base::ThreadPool::PostTaskAndReplyWithResult(
+      FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
+      base::BindOnce(
+          [](std::string encoded_icon) {
+            return gfx::DecodeImageWithSkia(
+                base::as_byte_span(encoded_icon), gfx::Size(),
+                /*shrink_to_fit=*/true, kMaxImageSizeInBytes);
+          },
+          *request.input_data),
+      std::move(callback));
 }
 
 IconDecoderImpl::IconDecoderImpl()

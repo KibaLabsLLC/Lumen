@@ -11,8 +11,8 @@
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/phonehub/camera_roll_item.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
-#include "services/data_decoder/public/mojom/image_decoder.mojom.h"
+#include "base/task/thread_pool.h"
+#include "ui/gfx/codec/skia_image_decoder.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 
@@ -23,6 +23,9 @@ namespace {
 using BatchDecodeCallback =
     ::base::OnceCallback<void(CameraRollThumbnailDecoder::BatchDecodeResult,
                               const std::vector<CameraRollItem>&)>;
+
+// Same budget the data decoder service used to apply to decoded images.
+constexpr size_t kMaxImageSizeInBytes = 128u * 1024u * 1024u;
 
 }  // namespace
 
@@ -64,13 +67,19 @@ CameraRollThumbnailDecoderImpl::DecoderDelegate::~DecoderDelegate() = default;
 
 void CameraRollThumbnailDecoderImpl::DecoderDelegate::DecodeThumbnail(
     const DecodeRequest& request,
-    data_decoder::DecodeImageCallback callback) {
-  const std::string& encoded_thumbnail = request.GetEncodedThumbnail();
-  data_decoder::DecodeImage(
-      &data_decoder_, base::as_byte_span(encoded_thumbnail),
-      data_decoder::mojom::ImageCodec::kDefault,
-      /*shrink_to_fit=*/true, data_decoder::kDefaultMaxSizeInBytes,
-      /*desired_image_frame_size=*/gfx::Size(), std::move(callback));
+    DecodeImageCallback callback) {
+  // The encoded bytes are copied into the decode task, since the request may be
+  // cancelled while it runs.
+  base::ThreadPool::PostTaskAndReplyWithResult(
+      FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
+      base::BindOnce(
+          [](std::string encoded_thumbnail) {
+            return gfx::DecodeImageWithSkia(
+                base::as_byte_span(encoded_thumbnail), gfx::Size(),
+                /*shrink_to_fit=*/true, kMaxImageSizeInBytes);
+          },
+          request.GetEncodedThumbnail()),
+      std::move(callback));
 }
 
 CameraRollThumbnailDecoderImpl::CameraRollThumbnailDecoderImpl()

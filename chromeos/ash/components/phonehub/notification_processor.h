@@ -13,9 +13,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "services/data_decoder/public/cpp/data_decoder.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
 #include "ui/gfx/image/image.h"
+
+class SkBitmap;
 
 namespace ash::phonehub {
 
@@ -33,7 +33,7 @@ class NotificationManager;
 // process asynchronously, but removals are carried out synchronously.
 class NotificationProcessor {
  public:
-  using DecodeImageCallback = data_decoder::DecodeImageCallback;
+  using DecodeImageCallback = base::OnceCallback<void(const SkBitmap&)>;
 
   explicit NotificationProcessor(NotificationManager* notification_manager);
   virtual ~NotificationProcessor();
@@ -102,12 +102,6 @@ class NotificationProcessor {
     virtual void PerformImageDecode(
         const std::string& data,
         DecodeImageCallback single_image_decoded_closure);
-
-   private:
-    // The instance of the Data Decoder used by this ImageDecoderDelegate to
-    // perform any image decoding operations. The underlying service instance is
-    // started lazily when needed and torn down when not in use.
-    data_decoder::DataDecoder data_decoder_;
   };
 
   NotificationProcessor(NotificationManager* notification_manager,

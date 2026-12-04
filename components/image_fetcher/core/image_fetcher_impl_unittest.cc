@@ -25,7 +25,6 @@
 #include "net/base/net_errors.h"
 #include "net/http/http_util.h"
 #include "net/traffic_annotation/network_traffic_annotation_test_helper.h"
-#include "services/data_decoder/public/cpp/data_decoder.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -120,9 +119,9 @@ TEST_F(ImageFetcherImplTest, SharesDownloadedBufferWithDecoder) {
   ImageDecodedCallback pending_decode;
   base::test::TestFuture<void> decoding_started;
   auto decoder = std::make_unique<MockImageDecoder>();
-  EXPECT_CALL(*decoder, DecodeImage(_, _, _, _))
+  EXPECT_CALL(*decoder, DecodeImage(_, _, _))
       .WillOnce([&](ImageData data, const gfx::Size&,
-                    data_decoder::DataDecoder*, ImageDecodedCallback callback) {
+                    ImageDecodedCallback callback) {
         EXPECT_EQ(data.get(), downloaded_data.get());
         decoder_data = std::move(data);
         pending_decode = std::move(callback);
@@ -326,9 +325,8 @@ TEST_P(ImageFetcherRequestOptionsTest, ConcurrentRequestsHonorFrameSizes) {
   auto decoder = std::make_unique<MockImageDecoder>();
   // Model selection of an embedded ICO frame using the size passed to the
   // decoder, without assuming whether downloads or decoding are shared.
-  EXPECT_CALL(*decoder, DecodeImage(_, _, _, _))
+  EXPECT_CALL(*decoder, DecodeImage(_, _, _))
       .WillRepeatedly([](ImageData, const gfx::Size& size,
-                         data_decoder::DataDecoder*,
                          ImageDecodedCallback callback) {
         std::move(callback).Run(
             gfx::test::CreateImage(size.width(), size.height()));
@@ -473,15 +471,13 @@ TEST_F(ImageFetcherImplTest, DifferentFrameSizeWhileDecodingStartsNewRequest) {
   ImageDecodedCallback pending_decode;
   base::test::TestFuture<void> decoding_started;
   auto decoder = std::make_unique<MockImageDecoder>();
-  EXPECT_CALL(*decoder, DecodeImage(_, gfx::Size(16, 16), _, _))
-      .WillOnce([&](ImageData, const gfx::Size&, data_decoder::DataDecoder*,
-                    ImageDecodedCallback callback) {
+  EXPECT_CALL(*decoder, DecodeImage(_, gfx::Size(16, 16), _))
+      .WillOnce([&](ImageData, const gfx::Size&, ImageDecodedCallback callback) {
         pending_decode = std::move(callback);
         decoding_started.SetValue();
       });
-  EXPECT_CALL(*decoder, DecodeImage(_, gfx::Size(64, 64), _, _))
-      .WillOnce([](ImageData, const gfx::Size&, data_decoder::DataDecoder*,
-                   ImageDecodedCallback callback) {
+  EXPECT_CALL(*decoder, DecodeImage(_, gfx::Size(64, 64), _))
+      .WillOnce([](ImageData, const gfx::Size&, ImageDecodedCallback callback) {
         std::move(callback).Run(gfx::test::CreateImage(64, 64));
       });
   RecreateFetcherWithDecoder(std::move(decoder));
@@ -615,46 +611,6 @@ TEST_F(ImageFetcherImplTest, ImageCallbackCanDestroyFetcher) {
       GURL(kImageURL), ImageDataFetcherCallback(), cancelled.Get(), params);
   test_url_loader_factory()->AddResponse(kImageURL, kImageData);
   ASSERT_TRUE(destroyed.Wait());
-}
-
-TEST_F(ImageFetcherImplTest, DifferentDataDecodersAreSeparate) {
-  data_decoder::DataDecoder first_decoder;
-  data_decoder::DataDecoder second_decoder;
-  auto decoder = std::make_unique<MockImageDecoder>();
-  auto finish_decode = [](ImageData, const gfx::Size&,
-                          data_decoder::DataDecoder*,
-                          ImageDecodedCallback callback) {
-    std::move(callback).Run(gfx::test::CreateImage(2, 3));
-  };
-  EXPECT_CALL(*decoder, DecodeImage(_, _, &first_decoder, _))
-      .WillOnce(finish_decode);
-  EXPECT_CALL(*decoder, DecodeImage(_, _, &second_decoder, _))
-      .WillOnce(finish_decode);
-  RecreateFetcherWithDecoder(std::move(decoder));
-
-  ImageFetcherParams first_params(TRAFFIC_ANNOTATION_FOR_TESTS, kImageUmaName);
-  first_params.set_data_decoder(&first_decoder);
-  ImageFetcherParams second_params(TRAFFIC_ANNOTATION_FOR_TESTS, kImageUmaName);
-  second_params.set_data_decoder(&second_decoder);
-  base::test::TestFuture<gfx::Image, RequestMetadata> first;
-  base::test::TestFuture<gfx::Image, RequestMetadata> second;
-  image_fetcher()->FetchImageAndData(
-      GURL(kImageURL), ImageDataFetcherCallback(),
-      first.GetCallback<const gfx::Image&, const RequestMetadata&>(),
-      first_params);
-  image_fetcher()->FetchImageAndData(
-      GURL(kImageURL), ImageDataFetcherCallback(),
-      second.GetCallback<const gfx::Image&, const RequestMetadata&>(),
-      second_params);
-  EXPECT_EQ(2, test_url_loader_factory()->NumPending());
-  test_url_loader_factory()->AddResponse(kImageURL, kImageData);
-
-  ASSERT_TRUE(first.Wait());
-  ASSERT_TRUE(second.Wait());
-  EXPECT_FALSE(first.Get<0>().IsEmpty());
-  EXPECT_FALSE(second.Get<0>().IsEmpty());
-  // The selected decoders must outlive the ImageDecoder owned by the fetcher.
-  DestroyImageFetcher();
 }
 
 INSTANTIATE_TEST_SUITE_P(,

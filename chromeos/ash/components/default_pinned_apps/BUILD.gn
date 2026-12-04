@@ -15,7 +15,6 @@ static_library("default_pinned_apps") {
   deps = [
     "//ash/constants",
     "//chromeos/ash/components/file_manager:constants",
-    "//ash/webui/mall:app_id",
     "//build:branding_buildflags",
     "//chromeos/ash/experiences/arc:arc_app_constants",
     "//chromeos/constants",

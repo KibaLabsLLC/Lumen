@@ -9,9 +9,6 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/resources/vector_icons/vector_icons.h"
-#include "ash/webui/grit/ash_mall_cros_app_resources.h"
-#include "ash/webui/grit/ash_personalization_app_resources.h"
-#include "ash/webui/grit/ash_print_management_resources.h"
 #include "base/compiler_specific.h"
 #include "base/logging.h"
 #include "base/notreached.h"
@@ -226,7 +223,7 @@ std::optional<int> GetBuiltInImageResourceId(
     case BuiltInImage::kMall:
       return IDR_GROWTH_FRAMEWORK_MALL_PNG;
     case BuiltInImage::kPrintJobsIcon:
-      return IDR_ASH_PRINT_MANAGEMENT_PRINT_MANAGEMENT_192_PNG;
+      return std::nullopt;
     case BuiltInImage::kGoogleDocsIcon:
       return IDR_SCALABLE_IPH_GOOGLE_DOCS_ICON_120_PNG;
     case BuiltInImage::kYouTubeIcon:
@@ -236,9 +233,9 @@ std::optional<int> GetBuiltInImageResourceId(
     case BuiltInImage::kRNotification:
       return IDR_GROWTH_FRAMEWORK_R_NOTIFICATION_PNG;
     case growth::BuiltInImage::kMallAppIcon:
-      return IDR_ASH_MALL_CROS_APP_IMAGES_MALL_ICON_192_PNG;
+      return std::nullopt;
     case growth::BuiltInImage::kPersonalizationIcon:
-      return IDR_ASH_PERSONALIZATION_APP_HUB_ICON_192_PNG;
+      return std::nullopt;
   }
 
   return std::nullopt;

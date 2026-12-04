@@ -145,8 +145,6 @@ class CAPTURE_EXPORT CameraAppDeviceImpl : public cros::mojom::CameraAppDevice {
   std::optional<std::vector<int32_t>> GetCropRegion();
 
  private:
-  class DocumentScanner;
-
   void OnMojoConnectionError();
 
   bool IsCloseToPreviousDetectionRequest();
@@ -220,9 +218,6 @@ class CAPTURE_EXPORT CameraAppDeviceImpl : public cros::mojom::CameraAppDevice {
   std::unique_ptr<base::ElapsedTimer> document_detection_timer_ = nullptr;
 
   mojo::RemoteSet<cros::mojom::CameraInfoObserver> camera_info_observers_;
-
-  // Client to connect to the CrosDocumentScanner service.
-  base::SequenceBound<DocumentScanner> document_scanner_;
 
   base::Lock multi_stream_lock_;
   bool multi_stream_enabled_ GUARDED_BY(multi_stream_lock_) = false;

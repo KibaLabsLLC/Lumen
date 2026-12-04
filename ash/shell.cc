@@ -153,7 +153,6 @@
 #include "ash/system/camera/autozoom_controller_impl.h"
 #include "ash/system/camera/camera_effects_controller.h"
 #include "ash/system/caps_lock_notification_controller.h"
-#include "ash/system/diagnostics/diagnostics_log_controller.h"
 #include "ash/system/firmware_update/firmware_update_notification_controller.h"
 #include "ash/system/focus_mode/focus_mode_controller.h"
 #include "ash/system/geolocation/geolocation_controller.h"
@@ -1225,8 +1224,6 @@ Shell::~Shell() {
   // before it.
   touch_devices_controller_ = nullptr;
 
-  diagnostics_log_controller_.reset();
-
   firmware_update_notification_controller_.reset();
 
   firmware_update_manager_.reset();
@@ -1360,10 +1357,6 @@ void Shell::Init(ShellInitParams init_params) {
     snooping_protection_controller_ =
         std::make_unique<SnoopingProtectionController>();
   }
-
-  // Manages lifetime of DiagnosticApp logs.
-  diagnostics_log_controller_ =
-      std::make_unique<diagnostics::DiagnosticsLogController>();
 
   pcie_peripheral_notification_controller_ =
       std::make_unique<PciePeripheralNotificationController>(

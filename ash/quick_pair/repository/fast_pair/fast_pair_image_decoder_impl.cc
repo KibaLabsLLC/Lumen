@@ -12,8 +12,10 @@
 #include "components/image_fetcher/core/image_fetcher.h"
 #include "components/image_fetcher/core/image_fetcher_impl.h"
 #include "components/image_fetcher/core/request_metadata.h"
+#include "base/task/thread_pool.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
+#include "ui/gfx/codec/skia_image_decoder.h"
+#include "ui/gfx/geometry/size.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/gfx/image/image_skia_rep_default.h"
@@ -25,6 +27,9 @@ constexpr char kImageFetcherUmaClientName[] = "FastPair";
 // Needs to stay in sync with |kLargeImageMaxHeight| declared in
 // ui/message_center/views/notification_view_md.cc.
 const int kMaxNotificationHeight = 218;
+
+// Same budget the data decoder service used to apply to decoded images.
+constexpr size_t kMaxImageSizeInBytes = 128u * 1024u * 1024u;
 
 constexpr net::NetworkTrafficAnnotationTag kTrafficAnnotation =
     net::DefineNetworkTrafficAnnotation("fast_pair_image_decoder", R"(
@@ -62,7 +67,7 @@ void ToImage(DecodeImageCallback on_image_decoded_callback,
              const SkBitmap& bitmap) {
   if (bitmap.empty()) {
     CD_LOG(WARNING, Feature::FP)
-        << "Call to DecodeImageIsolated returned null.";
+        << "Image decoding returned null.";
     std::move(on_image_decoded_callback).Run(gfx::Image());
     return;
   }
@@ -119,10 +124,13 @@ void FastPairImageDecoderImpl::DecodeImage(
     const std::vector<uint8_t>& encoded_image_bytes,
     bool resize_to_notification_size,
     DecodeImageCallback on_image_decoded_callback) {
-  data_decoder::DecodeImageIsolated(
-      encoded_image_bytes, data_decoder::mojom::ImageCodec::kDefault,
-      /*shrink_to_fit=*/false, data_decoder::kDefaultMaxSizeInBytes,
-      /*desired_image_frame_size=*/gfx::Size(),
+  // Device images are decoded with Skia: they are small, and the image no
+  // longer has to travel through the data decoder service to be decoded.
+  base::ThreadPool::PostTaskAndReplyWithResult(
+      FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
+      base::BindOnce(&gfx::DecodeImageWithSkia, encoded_image_bytes,
+                     gfx::Size(), /*shrink_to_fit=*/false,
+                     kMaxImageSizeInBytes),
       base::BindOnce(&ToImage, std::move(on_image_decoded_callback),
                      resize_to_notification_size));
 }

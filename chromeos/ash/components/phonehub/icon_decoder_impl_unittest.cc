@@ -37,7 +37,7 @@ class TestDecoderDelegate : public IconDecoderImpl::DecoderDelegate {
   ~TestDecoderDelegate() override = default;
 
   void Decode(const IconDecoder::DecodingData& data,
-              data_decoder::DecodeImageCallback callback) override {
+              IconDecoderImpl::DecodeImageCallback callback) override {
     pending_callbacks_[data.id] = std::move(callback);
   }
 
@@ -61,7 +61,7 @@ class TestDecoderDelegate : public IconDecoderImpl::DecoderDelegate {
   }
 
  private:
-  base::flat_map<unsigned long, data_decoder::DecodeImageCallback>
+  base::flat_map<unsigned long, IconDecoderImpl::DecodeImageCallback>
       pending_callbacks_;
 };
 

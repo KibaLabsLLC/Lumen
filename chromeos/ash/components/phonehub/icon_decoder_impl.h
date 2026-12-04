@@ -10,13 +10,15 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "services/data_decoder/public/cpp/data_decoder.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
+
+class SkBitmap;
 
 namespace ash::phonehub {
 
 class IconDecoderImpl : public IconDecoder {
  public:
+  using DecodeImageCallback = base::OnceCallback<void(const SkBitmap&)>;
+
   IconDecoderImpl();
   ~IconDecoderImpl() override;
 
@@ -37,13 +39,7 @@ class IconDecoderImpl : public IconDecoder {
     virtual ~DecoderDelegate();
 
     virtual void Decode(const DecodingData& data,
-                        data_decoder::DecodeImageCallback callback);
-
-   private:
-    // The instance of DataDecoder to decode thumbnail images. The underlying
-    // service instance is started lazily when needed and torn down when not in
-    // use.
-    data_decoder::DataDecoder data_decoder_;
+                        DecodeImageCallback callback);
   };
 
   void OnIconDecoded(DecodingData& decoding_data, const SkBitmap& result);

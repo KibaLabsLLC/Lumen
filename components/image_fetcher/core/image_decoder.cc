@@ -13,10 +13,9 @@ namespace image_fetcher {
 void ImageDecoder::DecodeImageFromString(
     const std::string& image_data,
     const gfx::Size& desired_image_frame_size,
-    data_decoder::DataDecoder* data_decoder,
     ImageDecodedCallback callback) {
   DecodeImage(base::MakeRefCounted<base::RefCountedString>(image_data),
-              desired_image_frame_size, data_decoder, std::move(callback));
+              desired_image_frame_size, std::move(callback));
 }
 
 }  // namespace image_fetcher

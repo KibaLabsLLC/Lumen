@@ -10,14 +10,16 @@
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "services/data_decoder/public/cpp/data_decoder.h"
-#include "services/data_decoder/public/cpp/decode_image.h"
 #include "ui/gfx/image/image.h"
+
+class SkBitmap;
 
 namespace ash::phonehub {
 
 class CameraRollThumbnailDecoderImpl : public CameraRollThumbnailDecoder {
  public:
+  using DecodeImageCallback = base::OnceCallback<void(const SkBitmap&)>;
+
   CameraRollThumbnailDecoderImpl();
   ~CameraRollThumbnailDecoderImpl() override;
 
@@ -68,13 +70,7 @@ class CameraRollThumbnailDecoderImpl : public CameraRollThumbnailDecoder {
     virtual ~DecoderDelegate();
 
     virtual void DecodeThumbnail(const DecodeRequest& request,
-                                 data_decoder::DecodeImageCallback callback);
-
-   private:
-    // The instance of DataDecoder to decode thumbnail images. The underlying
-    // service instance is started lazily when needed and torn down when not in
-    // use.
-    data_decoder::DataDecoder data_decoder_;
+                                 DecodeImageCallback callback);
   };
 
   void OnThumbnailDecoded(const proto::CameraRollItemMetadata& item_metadata,
