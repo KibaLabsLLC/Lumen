@@ -4107,12 +4107,6 @@ deps = {
       'condition': 'checkout_src_internal',
   },
 
-  'src/ui/file_manager/internal': {
-      'url': Var('chrome_git') + '/chrome/file_manager.git' + '@' +
-        'a84801be1d5ef906cc03db7eeadd25ce0245ce44',
-      'condition': '(checkout_chromeos or checkout_linux) and checkout_src_internal',
-  },
-
   'src/ui/webui/internal': {
       'url': Var('chrome_git') + '/chrome/ui-webui-internal.git' + '@' +
         '4afc450a9363ab44f45c3639d0661daa7dbe5bda',

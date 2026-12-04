@@ -15,7 +15,6 @@ def isInAshFolder(path):
     'chrome/browser/resources/chromeos',
     'chrome/browser/resources/dlp_internals',
     'chromeos/ash',
-    'ui/file_manager',
     # Test folders
     'chrome/test/data/webui/chromeos',
     'chrome/test/data/webui/cr_components/chromeos',
