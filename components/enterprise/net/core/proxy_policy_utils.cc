@@ -9,14 +9,11 @@
 #include "base/feature_list.h"
 #include "base/values.h"
 #include "components/enterprise/net/core/features.h"
-#include "components/policy/core/browser/configuration_policy_handler.h"
-#include "components/policy/core/browser/policy_error_map.h"
 #include "components/policy/core/common/management/management_service.h"
 #include "components/policy/core/common/management/platform_management_service.h"
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_types.h"
 #include "components/policy/policy_constants.h"
-#include "components/strings/grit/components_strings.h"
 
 namespace enterprise_net {
 
@@ -89,36 +86,6 @@ bool IsUnaffiliatedUserProxyPolicyAllowed(const policy::PolicyMap& policies) {
   return value && value->GetInt() == 1;
 }
 
-bool CheckUserAffiliatedProxyPolicy(const policy::PolicyMap& policies,
-                                    const std::string& policy_name,
-                                    policy::PolicyErrorMap* errors) {
-  if (errors &&
-      !errors->HasError(policy::key::kEnableProxyOverrideRulesForAllUsers)) {
-    policy::IntRangePolicyHandler enabled_for_all_users_handler(
-        policy::key::kEnableProxyOverrideRulesForAllUsers,
-        /*pref_path=*/nullptr,
-        /*min=*/0,
-        /*max=*/1,
-        /*clamp=*/false);
-    enabled_for_all_users_handler.CheckPolicySettings(policies, errors);
-  }
-
-  const policy::PolicyMap::Entry* entry = policies.Get(policy_name);
-  if (!entry) {
-    return true;
-  }
-
-  if (entry->scope == policy::PolicyScope::POLICY_SCOPE_USER &&
-      !policies.IsUserAffiliated() &&
-      !IsUnaffiliatedUserProxyPolicyAllowed(policies) &&
-      IsDeviceManaged(policies)) {
-    if (errors) {
-      errors->AddError(policy_name, IDS_POLICY_UNAFFILIATED_USER_ERROR);
-    }
-    return false;
-  }
-  return true;
-}
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) ||
         // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
 

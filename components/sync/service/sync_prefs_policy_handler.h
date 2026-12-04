@@ -12,11 +12,9 @@
 namespace syncer {
 
 // SyncPrefsPolicyHandler applies appropriate changes to Sync Prefs when the
-// SyncDisabled policy, or SyncTypesListDisabled policy is applied.
-// Note: There's another class, SyncPolicyHandler, which sets policy-controlled
-// values of the prefs (as is usual for policies). This class updates the actual
-// user-controlled values of the prefs, so that, if the policy gets lifted, sync
-// or its data types don't suddenly become active.
+// SyncDisabled policy, or SyncTypesListDisabled policy is applied. It updates
+// the actual user-controlled values of the prefs, so that, if the policy gets
+// lifted, sync or its data types don't suddenly become active.
 class SyncPrefsPolicyHandler : public SyncServiceObserver {
  public:
   explicit SyncPrefsPolicyHandler(SyncService* sync_service);
