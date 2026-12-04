@@ -9,7 +9,6 @@ include_rules = [
   "+components/keyed_service/core",
   "+components/services/app_service/public/cpp",
   "+components/sync/protocol",
-  "+components/sync_device_info",
   "+components/tab_groups",
   "+ui/base/mojom",
   "+ui/base/ui_base_types.h",

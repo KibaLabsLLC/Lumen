@@ -34,7 +34,6 @@ static_library("desks_storage") {
     "//components/app_restore",
     "//components/prefs",
     "//components/sync/protocol",
-    "//components/sync_device_info",
     "//components/tab_groups",
     "//ui/gfx/geometry",
   ]
