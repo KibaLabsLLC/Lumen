@@ -3894,36 +3894,6 @@
             ]
         }
     ],
-    "BocaMaterialTypeUiIndicator": [
-        {
-            "platforms": [
-                "chromeos"
-            ],
-            "experiments": [
-                {
-                    "name": "Disabled",
-                    "disable_features": [
-                        "BocaMaterialTypeUiIndicator"
-                    ]
-                }
-            ]
-        }
-    ],
-    "BocaMigrateSpeechRecongnizerClient": [
-        {
-            "platforms": [
-                "chromeos"
-            ],
-            "experiments": [
-                {
-                    "name": "Disabled",
-                    "disable_features": [
-                        "BocaMigrateSpeechRecongnizerClient"
-                    ]
-                }
-            ]
-        }
-    ],
     "BookmarkBarVisibilityIPH": [
         {
             "platforms": [
@@ -14891,24 +14861,6 @@
             ]
         }
     ],
-    "OnTaskStatusCheck": [
-        {
-            "platforms": [
-                "chromeos"
-            ],
-            "experiments": [
-                {
-                    "name": "Enabled",
-                    "params": {
-                        "OnTaskStatusCheckInterval": "60s"
-                    },
-                    "enable_features": [
-                        "OnTaskStatusCheck"
-                    ]
-                }
-            ]
-        }
-    ],
     "OneStepAimAccess": [
         {
             "platforms": [
@@ -18078,25 +18030,6 @@
                     "enable_features": [
                         "HappinessTrackingSurveysForDesktopScheduledRestart",
                         "ScheduledRestart"
-                    ]
-                }
-            ]
-        }
-    ],
-    "SchoolToolsBocaPollingInterval": [
-        {
-            "platforms": [
-                "chromeos"
-            ],
-            "experiments": [
-                {
-                    "name": "Enabled_0",
-                    "params": {
-                        "InSessionPollingIntervalInSeconds": "0",
-                        "IndefinitePollingIntervalInSeconds": "0"
-                    },
-                    "enable_features": [
-                        "BocaCustomPolling"
                     ]
                 }
             ]

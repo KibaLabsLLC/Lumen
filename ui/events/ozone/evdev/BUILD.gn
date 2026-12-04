@@ -226,7 +226,6 @@ source_set("mouse_button_property") {
   ]
 
   visibility += [
-    "//components/exo",
     "//ash/*",
   ]
 }

@@ -46,20 +46,10 @@ constexpr char kClassifyUrlKidPermissionOAuth2Scope[] =
     "https://www.googleapis.com/auth/kid.permission";
 // OAuth 2 scopes for Google Classroom API.
 // https://developers.google.com/identity/protocols/oauth2/scopes#classroom
-constexpr char kClassroomCourseWorkMaterialsOAuthScope[] =
-    "https://www.googleapis.com/auth/classroom.courseworkmaterials";
-constexpr char kClassroomProfileEmailOauth2Scope[] =
-    "https://www.googleapis.com/auth/classroom.profile.emails";
-constexpr char kClassroomProfilePhotoUrlScope[] =
-    "https://www.googleapis.com/auth/classroom.profile.photos";
 constexpr char kClassroomReadOnlyCoursesOAuth2Scope[] =
     "https://www.googleapis.com/auth/classroom.courses.readonly";
 constexpr char kClassroomReadOnlyCourseWorkSelfOAuth2Scope[] =
     "https://www.googleapis.com/auth/classroom.coursework.me.readonly";
-constexpr char kClassroomReadOnlyCourseWorkStudentsOAuth2Scope[] =
-    "https://www.googleapis.com/auth/classroom.coursework.students.readonly";
-constexpr char kClassroomReadOnlyRostersOAuth2Scope[] =
-    "https://www.googleapis.com/auth/classroom.rosters.readonly";
 constexpr char kClassroomReadOnlyStudentSubmissionsSelfOAuth2Scope[] =
     "https://www.googleapis.com/auth/classroom.student-submissions.me.readonly";
 // OAuth2 scope for access for DriveFS to use client-side notifications.
@@ -183,8 +173,6 @@ constexpr char kProgrammaticChallengeOAuth2Scope[] =
 // OAuth2 scope for push notifications.
 constexpr char kPushNotificationOAuth2Scope[] =
     "https://www.googleapis.com/auth/notifications";
-constexpr char kSchoolToolsAuthScope[] =
-    "https://www.googleapis.com/auth/chromeosschooltools";
 // OAuth2 scope for Site Automation Index.
 constexpr char kSiteAutomationIndexOAuth2Scope[] =
     "https://www.googleapis.com/auth/siteautomationindex";
@@ -296,8 +284,6 @@ constexpr char kChromeMemexName[] = "chrome_memex";
 constexpr char kDevtoolsAidaName[] = "devtools_aida_client";
 constexpr char kDevtoolsAiCodeName[] = "devtools_aicode_client";
 constexpr char kChromeOsBabelOrcaName[] = "chromeos_babel_orca";
-constexpr char kChromeOsBocaSchoolToolsAuthName[] =
-    "chromeos_boca_school_tools_auth";
 constexpr char kSharedDataPreviewName[] = "shared_data_preview";
 constexpr char kAccessCodeCastDiscoveryName[] = "access_code_cast_discovery";
 constexpr char kAuthServiceDriveApiName[] = "auth_service_drive_api";
@@ -309,7 +295,6 @@ constexpr char kYouTubeMusicName[] = "youtube_music";
 
 constexpr char kDevtoolsGdpName[] = "devtools_gdp_client";
 constexpr char kAshDriveIntegrationName[] = "ash_drive_integration";
-constexpr char kAshClassroomPageHandlerName[] = "ash_classroom_page_handler";
 constexpr char kAshScannerKeyedServiceName[] = "ash_scanner_keyed_service";
 constexpr char kAshAutotestPrivateApiName[] = "ash_autotest_private_api";
 constexpr char kSyncDeviceStatisticsMetricsName[] =
@@ -642,10 +627,6 @@ OAuthConsumer OAuthConsumerRegistry::GetOAuthConsumerFromId(
       return OAuthConsumer(
           /*name=*/kChromeOsBabelOrcaName,
           /*scopes=*/{kTachyonOAuthScope});
-    case signin::OAuthConsumerId::kChromeOsBocaSchoolToolsAuth:
-      return OAuthConsumer(
-          /*name=*/kChromeOsBocaSchoolToolsAuthName,
-          /*scopes=*/{kSchoolToolsAuthScope});
     case OAuthConsumerId::kSharedDataPreview:
       return OAuthConsumer(
           /*name=*/kSharedDataPreviewName,
@@ -691,15 +672,6 @@ OAuthConsumer OAuthConsumerRegistry::GetOAuthConsumerFromId(
       return OAuthConsumer(
           /*name=*/kAshDriveIntegrationName,
           /*scopes=*/{kDriveReadOnlyOAuth2Scope});
-    case OAuthConsumerId::kAshBocaClassroomPageHandler:
-      return OAuthConsumer(
-          /*name=*/kAshClassroomPageHandlerName,
-          /*scopes=*/{kClassroomReadOnlyRostersOAuth2Scope,
-                      kClassroomReadOnlyCoursesOAuth2Scope,
-                      kClassroomReadOnlyCourseWorkStudentsOAuth2Scope,
-                      kClassroomProfileEmailOauth2Scope,
-                      kClassroomProfilePhotoUrlScope,
-                      kClassroomCourseWorkMaterialsOAuthScope});
     case OAuthConsumerId::kAshScannerKeyedService:
       return OAuthConsumer(
           /*name=*/kAshScannerKeyedServiceName,

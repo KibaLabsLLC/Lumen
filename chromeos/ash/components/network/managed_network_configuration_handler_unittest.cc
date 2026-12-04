@@ -50,7 +50,6 @@
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "chromeos/ash/components/network/test_cellular_esim_profile_handler.h"
 #include "chromeos/ash/components/network/text_message_suppression_state.h"
-#include "chromeos/ash/experiences/arc/arc_prefs.h"
 #include "chromeos/ash/services/network_config/public/cpp/cros_network_config_test_helper.h"
 #include "chromeos/components/onc/onc_signature.h"
 #include "chromeos/components/onc/onc_test_utils.h"
@@ -420,14 +419,6 @@ class ManagedNetworkConfigurationHandlerTest : public testing::Test {
   void FastForwardAutoConnectWaiting() {
     task_environment_.FastForwardBy(
         CellularConnectionHandler::kWaitingForAutoConnectTimeout);
-  }
-
-  void SetArcAlwaysOnUserPrefs(std::string package_name,
-                               bool vpn_configured_allowed = false) {
-    user_prefs_.SetUserPref(arc::prefs::kAlwaysOnVpnPackage,
-                            base::Value(package_name));
-    user_prefs_.SetUserPref(prefs::kVpnConfigAllowed,
-                            base::Value(vpn_configured_allowed));
   }
 
   ProhibitedTechnologiesHandler* prohibited_technologies_handler() {
@@ -2575,24 +2566,6 @@ TEST_F(ManagedNetworkConfigurationHandlerTest, ActiveProxySettingsPreference) {
   ASSERT_TRUE(dictionary_after_pref.has_value());
   ASSERT_NE(dictionary_before_pref, dictionary_after_pref);
   ASSERT_EQ(*policy_after_pref, "Direct");
-}
-
-TEST_F(ManagedNetworkConfigurationHandlerTest, IsProhibitedFromConfiguringVpn) {
-  arc::prefs::RegisterProfilePrefs(user_prefs_.registry());
-  user_prefs_.registry()->RegisterBooleanPref(prefs::kVpnConfigAllowed, true);
-
-  for (const std::string& package_name : {"", "package_name"}) {
-    for (const bool vpn_configure_allowed : {true, false}) {
-      SetArcAlwaysOnUserPrefs(package_name, vpn_configure_allowed);
-      if (package_name.empty() || vpn_configure_allowed) {
-        EXPECT_FALSE(managed_network_configuration_handler_
-                         ->IsProhibitedFromConfiguringVpn());
-        continue;
-      }
-      EXPECT_TRUE(managed_network_configuration_handler_
-                      ->IsProhibitedFromConfiguringVpn());
-    }
-  }
 }
 
 }  // namespace ash

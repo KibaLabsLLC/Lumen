@@ -49,7 +49,6 @@
 #include "chromeos/ash/components/network/shill_property_util.h"
 #include "chromeos/ash/components/network/tether_constants.h"
 #include "chromeos/ash/components/network/text_message_suppression_state.h"
-#include "chromeos/ash/experiences/arc/arc_prefs.h"
 #include "chromeos/components/onc/onc_signature.h"
 #include "chromeos/components/onc/onc_utils.h"
 #include "chromeos/components/onc/onc_validator.h"
@@ -1198,18 +1197,9 @@ bool ManagedNetworkConfigurationHandlerImpl::
 
 bool ManagedNetworkConfigurationHandlerImpl::IsProhibitedFromConfiguringVpn()
     const {
-  if (!user_prefs_ ||
-      !user_prefs_->FindPreference(arc::prefs::kAlwaysOnVpnPackage) ||
-      !user_prefs_->FindPreference(prefs::kVpnConfigAllowed)) {
-    return false;
-  }
-
-  // When an admin Activate Always ON VPN for all user traffic with an Android
-  // VPN, arc::prefs::kAlwaysOnVpnPackage will be non empty. If additionally,
-  // the admin prohibits users from disconnecting from a VPN manually,
-  // prefs::kVpnConfigAllowed becomes false. See go/test-cros-vpn-policies.
-  return !user_prefs_->GetString(arc::prefs::kAlwaysOnVpnPackage).empty() &&
-         !user_prefs_->GetBoolean(prefs::kVpnConfigAllowed);
+  // The always-on-VPN restriction only exists for Android (ARC) VPNs, which
+  // this build does not support.
+  return false;
 }
 
 std::vector<std::string>

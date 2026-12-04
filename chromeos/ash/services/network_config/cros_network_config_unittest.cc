@@ -48,7 +48,6 @@
 #include "chromeos/ash/components/network/proxy/ui_proxy_config_service.h"
 #include "chromeos/ash/components/network/system_token_cert_db_storage.h"
 #include "chromeos/ash/components/network/technology_state_controller.h"
-#include "chromeos/ash/experiences/arc/arc_prefs.h"
 #include "chromeos/ash/services/network_config/public/cpp/cros_network_config_test_helper.h"
 #include "chromeos/ash/services/network_config/public/cpp/cros_network_config_test_observer.h"
 #include "chromeos/ash/services/network_config/test_apn_data.h"
@@ -802,14 +801,6 @@ class CrosNetworkConfigTest : public testing::Test {
   void SetAlwaysOnVpn(mojom::AlwaysOnVpnPropertiesPtr properties) {
     cros_network_config()->SetAlwaysOnVpn(std::move(properties));
     base::RunLoop().RunUntilIdle();
-  }
-
-  void SetArcAlwaysOnUserPrefs(std::string package_name,
-                               bool vpn_configured_allowed = false) {
-    user_prefs_.SetUserPref(arc::prefs::kAlwaysOnVpnPackage,
-                            base::Value(package_name));
-    user_prefs_.SetUserPref(prefs::kVpnConfigAllowed,
-                            base::Value(vpn_configured_allowed));
   }
 
   std::vector<std::string> GetSupportedVpnTypes() {
@@ -4340,25 +4331,6 @@ TEST_F(CrosNetworkConfigTest, SetAlwaysOnVpn) {
   EXPECT_EQ(vpn_path(), helper()->GetProfileStringProperty(
                             helper()->ProfilePathUser(),
                             shill::kAlwaysOnVpnServiceProperty));
-}
-
-TEST_F(CrosNetworkConfigTest, IsProhibitedFromConfiguringVpn) {
-  arc::prefs::RegisterProfilePrefs(user_prefs_.registry());
-  user_prefs_.registry()->RegisterBooleanPref(prefs::kVpnConfigAllowed, true);
-
-  for (const std::string& package_name : {"", "package_name"}) {
-      for (const bool vpn_configure_allowed : {true, false}) {
-        SetArcAlwaysOnUserPrefs(package_name, vpn_configure_allowed);
-        const std::string guid = ConfigureNetwork(
-            CreateFakeVpnConfig("name", "host", mojom::VpnType::kArc),
-            /*shared=*/true);
-        if (package_name.empty() || vpn_configure_allowed) {
-          EXPECT_FALSE(guid.empty());
-          continue;
-        }
-        EXPECT_TRUE(guid.empty());
-      }
-  }
 }
 
 TEST_F(CrosNetworkConfigTest, GetSupportedVpnTypes) {

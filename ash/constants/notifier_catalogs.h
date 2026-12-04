@@ -213,7 +213,6 @@ enum class NotificationCatalogName {
   kScannerAction = 193,
   kChromeAppDeprecation = 194,
   kDownloadImageFromLobster = 195,
-  kBocaSpotlightStarted = 196,
   kFaceGazeActive = 197,
   kUsbPeripheralDeviceOrEndpointLimit = 198,
   kDemoMode = 199,

@@ -375,10 +375,6 @@ component("cpp") {
   defines = [ "ASH_PUBLIC_IMPLEMENTATION" ]
 
   assert_no_deps = [
-    "//chromeos/ash/experiences/arc",
-    "//chromeos/ash/experiences/arc/intent_helper",
-    "//chromeos/ash/experiences/arc/message_center",
-    "//components/exo",
     "//components/soda",
   ]
 
@@ -452,7 +448,6 @@ component("cpp") {
     "//base/i18n:language_tag",
     "//chromeos/ash/components/audio/public/mojom",
     "//chromeos/ash/components/login/auth",
-    "//chromeos/ash/experiences/arc/mojom:notifications",
     "//chromeos/ash/services/bluetooth_config/public/mojom",
     "//chromeos/ash/services/cellular_setup/public/mojom",
     "//chromeos/ash/services/connectivity/public/mojom",

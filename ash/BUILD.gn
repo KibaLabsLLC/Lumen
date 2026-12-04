@@ -390,15 +390,6 @@ component("ash") {
     "birch/coral_item_remover.h",
     "bluetooth_devices_observer.cc",
     "bluetooth_devices_observer.h",
-    "boca/on_task/on_task_pod_controller.h",
-    "boca/on_task/on_task_pod_utils.cc",
-    "boca/on_task/on_task_pod_utils.h",
-    "boca/on_task/on_task_pod_view.cc",
-    "boca/on_task/on_task_pod_view.h",
-    "boca/spotlight/spotlight_notification_bubble_controller.cc",
-    "boca/spotlight/spotlight_notification_bubble_controller.h",
-    "boca/spotlight/spotlight_notification_bubble_view.cc",
-    "boca/spotlight/spotlight_notification_bubble_view.h",
     "booting/booting_animation_controller.cc",
     "booting/booting_animation_controller.h",
     "booting/booting_animation_view.cc",
@@ -3311,7 +3302,6 @@ component("ash") {
     "//ash/system/video_conference/resources:vc_resources_grit",
     "//ash/webui/annotator/public/cpp",
     "//ash/webui/common/mojom:sea_pen",
-    "//ash/webui/diagnostics_ui/mojom",
     "//ash/webui/eche_app_ui:eche_connection_status",
     "//ash/webui/eche_app_ui:system_info_provider",
     "//ash/webui/eche_app_ui/mojom",
@@ -3330,7 +3320,6 @@ component("ash") {
     "//chromeos/ash/components/audio",
     "//chromeos/ash/components/auth_panel/impl",
     "//chromeos/ash/components/auth_panel/public",
-    "//chromeos/ash/components/boca",
     "//chromeos/ash/components/channel",
     "//chromeos/ash/components/cryptohome",
     "//chromeos/ash/components/cryptohome:public",
@@ -3548,11 +3537,8 @@ component("ash") {
   data_deps = [ ":dbus_service_files" ]
 
   assert_no_deps = [
-    "//chromeos/ash/experiences/arc",
 
     # Ash should not depend upon content at all.
-    "//content/public/browser",
-    "//content/public/common",
 
     # //ui/base/idle depends on SessionManagerClient so disallow it.
     "//ui/base/idle",
@@ -3756,9 +3742,6 @@ test("ash_unittests") {
     "birch/birch_ranker_unittest.cc",
     "birch/birch_weather_provider_unittest.cc",
     "birch/coral_item_remover_unittest.cc",
-    "boca/on_task/on_task_pod_view_unittest.cc",
-    "boca/spotlight/spotlight_notification_bubble_controller_unittest.cc",
-    "boca/spotlight/spotlight_notification_bubble_view_unittest.cc",
     "bubble//simple_grid_layout_unittest.cc",
     "bubble/bubble_event_filter_unittest.cc",
     "bubble/bubble_utils_unittest.cc",
@@ -4552,7 +4535,6 @@ test("ash_unittests") {
     "//ash/style/mojom:color_scheme_shared_cpp_sources",
     "//ash/utility:proto",
     "//ash/webui/common/mojom:sea_pen",
-    "//ash/webui/diagnostics_ui/mojom",
     "//ash/webui/personalization_app/mojom:mojom_shared_cpp_sources",
     "//ash/webui/personalization_app/proto",
     "//ash/webui/projector_app/public/cpp",
@@ -4591,7 +4573,6 @@ test("ash_unittests") {
     "//chromeos/ash/components/favicon:test_support",
     "//chromeos/ash/components/feature_usage",
     "//chromeos/ash/components/fwupd",
-    "//chromeos/ash/components/game_mode",
     "//chromeos/ash/components/geolocation",
     "//chromeos/ash/components/growth:test_support",
     "//chromeos/ash/components/human_presence",
@@ -4611,7 +4592,6 @@ test("ash_unittests") {
     "//chromeos/ash/components/sync:test_support",
     "//chromeos/ash/components/system",
     "//chromeos/ash/components/system_web_apps:system_web_app_type",
-    "//chromeos/ash/experiences/arc:notification_test_support",
     "//chromeos/ash/services/assistant:test_support",
     "//chromeos/ash/services/assistant/public/cpp",
     "//chromeos/ash/services/bluetooth_config:test_support",
@@ -4796,8 +4776,6 @@ test("ash_unittests") {
 
   # Disallow depending directly on content.
   assert_no_deps = [
-    "//content/public/browser",
-    "//content/public/common",
   ]
 
   if (include_ash_ambient_animation_resources) {
@@ -5431,7 +5409,6 @@ static_library("test_support") {
     "//components/desks_storage:test_support",
     "//components/drive",
     "//components/drive:test_support",
-    "//components/exo/wayland:ui_controls_protocol_stub",
     "//components/manta",
     "//components/manta/proto",
     "//components/prefs:test_support",

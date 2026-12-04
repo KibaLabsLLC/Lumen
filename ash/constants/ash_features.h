@@ -55,76 +55,6 @@ extern const base::FeatureParam<double> kBatterySaverActivationChargePercent;
 COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBatterySaverAlwaysOn);
 COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBluetoothQualityReport);
 COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBluetoothWbsDogfood);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBoca);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaUber);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaConsumer);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaCustomPolling);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<base::TimeDelta> kOnTaskStatusCheckInterval;
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kOnTaskStatusCheck);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<base::TimeDelta>
-    kBocaIndefinitePeriodicJobIntervalInSeconds;
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<base::TimeDelta>
-    kBocaInSessionPeriodicJobIntervalInSeconds;
-
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaOnTaskPod);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaOnTaskUnmuteBrowserTabsOnUnlock);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaLockedModeCustomCountdownDuration);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<base::TimeDelta>
-    kBocaLockedModeCountdownDurationInSeconds;
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaStudentHeartbeat);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaStudentHeartbeatCustomInterval);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<base::TimeDelta>
-    kBocaStudentHeartbeatPeriodicJobIntervalInSeconds;
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaSpotlight);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<std::string> kBocaSpotlightUrlTemplate;
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaGeminiIntegration);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<std::string> kBocaGeminiUrl;
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<std::string> kBocaGeminiGuidedLearningUrl;
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaNetworkRestriction);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaSequentialSessionLoad);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaClientTypeForSpeechRecognition);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaAdjustCaptionBubbleOnExpand);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaKeepSWAOpenOnSessionEnded);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaMaterialTypeUiIndicator);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaLockPauseUpdate);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaNavSettingsDialog);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaCaptionToggle);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaSpotlightRobotRequester);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaSequentialInsertActivity);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaTranslateToggle);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaMigrateSpeechRecongnizerClient);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaReceiverApp);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaConfigureMaxStudents);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-extern const base::FeatureParam<int> kBocaMaxNumStudentsAllowed;
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaScreenSharingTeacher);
-COMPONENT_EXPORT(ASH_CONSTANTS)
-BASE_DECLARE_FEATURE(kBocaScreenSharingStudent);
-COMPONENT_EXPORT(ASH_CONSTANTS) BASE_DECLARE_FEATURE(kBocaAudioForKiosk);
 COMPONENT_EXPORT(ASH_CONSTANTS)
 COMPONENT_EXPORT(ASH_CONSTANTS)
 COMPONENT_EXPORT(ASH_CONSTANTS)
@@ -764,58 +694,11 @@ COMPONENT_EXPORT(ASH_CONSTANTS) bool IsArcInputOverlayAlphaV2Enabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsAutoNightLightEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsAudioSelectionImprovementEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsAutoSignOutEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBabelOrcaAvailable();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBatteryChargeLimitAvailable();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBatterySaverAvailable();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBatterySaverAlwaysOn();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBirchVideoConferenceSuggestionsEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBluetoothQualityReportEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaUberEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaConsumerEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaCustomPollingEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsOnTaskStatusCheckEnabled();
-
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaOnTaskPodEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaOnTaskUnmuteBrowserTabsOnUnlockEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaLockedModeCustomCountdownDurationEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaStudentHeartbeatEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaStudentHeartbeatCustomIntervalEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaSpotlightEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaGeminiIntegrationEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaNetworkRestrictionEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaClientTypeForSpeechRecognitionEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaAdjustCaptionBubbleOnExpandEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaKeepSWAOpenOnSessionEndedEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaMaterialTypeUiIndicatorEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaSequentialSessionLoadEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaLockPauseUpdateEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaNavSettingsDialogEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaCaptionToggleEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaSpotlightRobotRequesterEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaSequentialInsertActivityEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaTranslateToggleEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaMigrateSpeechRecognizerClientEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaReceiverAppEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsBocaConfigureMaxStudentsEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaCourseWorkMaterialApiEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaScreenSharingTeacherEnabled();
-COMPONENT_EXPORT(ASH_CONSTANTS) bool IsBocaScreenSharingStudentEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsCaptureModeOnDeviceOcrEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsClipboardHistoryPolicyEnabled();
 COMPONENT_EXPORT(ASH_CONSTANTS) bool IsCoralFeatureEnabled();

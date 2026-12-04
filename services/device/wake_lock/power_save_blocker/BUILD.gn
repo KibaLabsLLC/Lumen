@@ -14,7 +14,6 @@ source_set("power_save_blocker") {
   visibility = [
     # Exo Wayland idle inhibit protocol needs to directly use the Ash
     # PowerSaveBlocker.
-    "//components/exo/wayland",
 
     # //remoting runs in a separate process which is outside of the context of
     # the ServiceManager-based world. Instead of embedding a Service Manager

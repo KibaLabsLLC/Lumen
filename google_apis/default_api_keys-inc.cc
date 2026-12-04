@@ -102,10 +102,6 @@
 #define GOOGLE_API_KEY_FRESNEL google_apis::DefaultApiKeys::kUnsetApiToken
 #endif
 
-#if !defined(GOOGLE_API_KEY_BOCA)
-#define GOOGLE_API_KEY_BOCA google_apis::DefaultApiKeys::kUnsetApiToken
-#endif
-
 // API key for ChromeOS system services to resolve location.
 #if !defined(GOOGLE_API_KEY_CROS_SYSTEM_GEO)
 #define GOOGLE_API_KEY_CROS_SYSTEM_GEO \
@@ -161,7 +157,6 @@ constexpr ::google_apis::DefaultApiKeys GetDefaultApiKeysFromDefinedValues() {
       .google_api_key_sharing = GOOGLE_API_KEY_SHARING,
       .google_api_key_read_aloud = GOOGLE_API_KEY_READ_ALOUD,
       .google_api_key_fresnel = GOOGLE_API_KEY_FRESNEL,
-      .google_api_key_boca = GOOGLE_API_KEY_BOCA,
       .google_api_key_cros_system_geo_ = GOOGLE_API_KEY_CROS_SYSTEM_GEO,
       .google_api_key_cros_chrome_geo_ = GOOGLE_API_KEY_CROS_CHROME_GEO,
 #endif

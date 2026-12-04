@@ -7026,46 +7026,9 @@
         Not in Class Tools
       </message>
 
-      <!-- Strings for Class Hub notifications -->
-      <message name="IDS_BOCA_CONNECTED_TO_CLASS_NOTIFICATION_MESSAGE" desc="Message of the notification telling users that they're currently connected to a class tools session.">
-        Class Tools is connected to students
-      </message>
-      <message name="IDS_BOCA_CONNECTED_TO_CLASS_BUTTON_TEXT" desc="Text for the button to open class tools app.">
-        Open app
-      </message>
-      <message name="IDS_BOCA_MICROPHONE_IN_USE_NOTIFICATION_MESSAGE" desc="Message of the notification telling users that class tools is currently using their microphone.">
-        Class Tools is using your microphone
-      </message>
-      <message name="IDS_BOCA_NOTIFICATION_TITLE" desc="Title of the class tools notification">
-        Class Tools
-      </message>
-       <message name="IDS_BOCA_SHARE_SCREEN_NOTIFICATION_MESSAGE" desc="Message of a notification that tells the user that the Class Tools app is sharing their screen to a display">
-        Class Tools is sharing your screen to <ph name="RECEIVER_NAME">$1<ex>Classroom 101</ex></ph>
-      </message>
-      <message name="IDS_BOCA_UNKNOWN_RECEIVER" desc="Text to display when the receiver name is unknown.">
-        an unknown receiver
-      </message>
 
-      <!-- Strings for Spotlight notifications -->
-      <message name="IDS_BOCA_SPOTLIGHT_NOTIFICATION_MESSAGE" desc="Message signaling the countdown before the start of a Spotlight session in the Boca app.">
-        Your teacher will view your screen in <ph name="NUM_SECONDS">$1<ex>3</ex></ph> seconds
-      </message>
-      <message name="IDS_BOCA_SPOTLIGHT_PERSISTENT_NOTIFICATION_MESSAGE" desc="Message of the notiification telling users their screen is currently being viewed.">
-       <ph name="TEACHER_NAME">$1<ex>John Doe</ex></ph> is viewing your screen
-      </message>
 
-      <!-- Strings for Class Tools caption bubble -->
-      <message name="IDS_BOCA_CAPTIONS_TRANSLATION_AVAILABLE_BUTTON_TEXT" desc="Text for the button to start captions translation.">
-        Translation available
-      </message>
-      <message name="IDS_BOCA_CAPTIONS_STOP_TRANSLATING_BUTTON_TEXT" desc="Text for the button to stop captions translation.">
-        Stop translating
-      </message>
 
-      <!-- Strings for Class Tools remote receiver -->
-      <message name="IDS_BOCA_RECEIVER_TITLE" desc="Title of an app which runs in kiosk mode and receives incoming screen share presentations. Screen share presentations are initiated from the Class Tools app on another ChromeOS device.">
-        Class Tools display
-      </message>
 
       <!-- Dictation accessibility feature confirmation dialog -->
       <message name="IDS_ACCESSIBILITY_DICTATION_CONFIRMATION_TITLE" desc="The title for the modal dialog shown the first time the user enables dictation. Only displayed if the user is using network speech recognition.">

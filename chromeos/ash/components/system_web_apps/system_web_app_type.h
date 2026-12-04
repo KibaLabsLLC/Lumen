@@ -114,11 +114,6 @@ enum class SystemWebAppType {
 
   // PRINT_PREVIEW_CROS = 26,
 
-  // Boca implementation.
-  // Source: //ash/webui/boca_ui/
-  // Contact: cros-edu-eng@google.com
-  BOCA = 27,
-
   // Mall is an app for finding and installing other apps.
   // Source: //ash/webui/mall/
   // Contact: crosdev-commerce-eng@google.com

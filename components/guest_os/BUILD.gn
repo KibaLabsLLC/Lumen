@@ -11,7 +11,6 @@ static_library("guest_os") {
     "//chromeos/ash/components/dbus/session_manager",
     "//chromeos/dbus/power",
     "//chromeos/dbus/power:power_manager_proto",
-    "//components/exo",
     "//components/prefs",
     "//components/session_manager/core",
     "//ui/wm/public",

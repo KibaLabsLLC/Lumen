@@ -15,7 +15,6 @@
 #include "base/trace_event/trace_event.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/dbus/power_manager/idle.pb.h"
-#include "components/exo/wm_helper.h"
 #include "components/guest_os/guest_os_prefs.h"
 #include "components/prefs/pref_service.h"
 #include "components/session_manager/core/session_manager.h"
@@ -60,9 +59,7 @@ GuestOsEngagementMetrics::GuestOsEngagementMetrics(
       clock_(clock),
       tick_clock_(tick_clock),
       last_update_ticks_(tick_clock_->NowTicks()) {
-  // WMHelper, SessionManager and PowerManagerClient may not exist in tests.
-  if (exo::WMHelper::HasInstance())
-    exo::WMHelper::GetInstance()->AddActivationObserver(this);
+  // SessionManager and PowerManagerClient may not exist in tests.
 
   if (session_manager::SessionManager::Get()) {
     session_active_ =
@@ -97,10 +94,6 @@ GuestOsEngagementMetrics::~GuestOsEngagementMetrics() {
   if (session_manager::SessionManager::Get())
     session_manager::SessionManager::Get()->RemoveObserver(this);
 
-  // If WMHelper is already destroyed, do nothing.
-  // TODO(crbug.com/40531599): Fix shutdown order.
-  if (exo::WMHelper::HasInstance())
-    exo::WMHelper::GetInstance()->RemoveActivationObserver(this);
 }
 
 void GuestOsEngagementMetrics::SetBackgroundActive(bool background_active) {

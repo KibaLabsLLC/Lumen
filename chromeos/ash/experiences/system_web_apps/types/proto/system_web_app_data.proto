@@ -37,7 +37,7 @@ message SystemWebAppDataProto {
     FACE_ML = 24;
     VC_BACKGROUND = 25;
     // Removed: PRINT_PREVIEW_CROS = 26;
-    BOCA = 27;
+    // Removed: BOCA = 27;
     MALL = 28;
     OS_SANITIZE = 29;
     RECORDER = 30;

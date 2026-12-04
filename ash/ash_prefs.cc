@@ -104,7 +104,6 @@
 #include "ash/wm/window_cycle/window_cycle_controller.h"
 #include "ash/wm/window_restore/window_restore_util.h"
 #include "ash/wm/window_util.h"
-#include "chromeos/ash/components/boca/boca_role_util.h"
 #include "chromeos/ash/components/editor_menu/public/cpp/editor_enterprise_policy_enums.h"
 #include "chromeos/ash/components/growth/campaigns_manager.h"
 #include "chromeos/components/magic_boost/public/cpp/magic_boost_state.h"
@@ -137,7 +136,6 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry,
   BirchItem::RegisterProfilePrefs(registry);
   BirchModel::RegisterProfilePrefs(registry);
   BirchPrivacyNudgeController::RegisterProfilePrefs(registry);
-  boca_util::RegisterPrefs(registry);
   CalendarController::RegisterProfilePrefs(registry);
   camera_app_prefs::RegisterProfilePrefs(registry);
   CameraEffectsController::RegisterProfilePrefs(registry);

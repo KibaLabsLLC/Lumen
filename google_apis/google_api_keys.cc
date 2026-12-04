@@ -115,10 +115,6 @@ const std::string& GetFresnelAPIKey() {
   return GetApiKeyCacheInstance().api_key_fresnel();
 }
 
-const std::string& GetBocaAPIKey() {
-  return GetApiKeyCacheInstance().api_key_boca();
-}
-
 const std::string& GetCrosSystemGeoAPIKey() {
   return GetApiKeyCacheInstance().api_key_cros_system_geo();
 }

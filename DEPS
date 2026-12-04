@@ -3450,28 +3450,6 @@ deps = {
     'dep_type': 'cipd',
   },
 
-  'src/ash/webui/boca_receiver_app_ui/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/boca_receiver_app/app',
-        'version': '7Pdw-JUHnDdhtjhzmyXRB6iT69QpWxmwm2VYglz_UpIC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
-
-  'src/ash/webui/boca_ui/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/boca_app/app',
-        'version': '84271XxYgpfl0XKuCc8V4MlGLx_s0OtmO53FNI6gJysC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
-
   'src/ash/webui/help_app_ui/resources/prod': {
     'packages': [
       {

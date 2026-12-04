@@ -31,7 +31,7 @@ struct ASH_PUBLIC_EXPORT TabInfo {
   base::TimeTicks last_access_timetick;
 };
 
-// This delegate is owned by Shell and used by //ash/webui/boca_ui to fetch
+// This delegate is owned by Shell and used by WebUI apps to fetch
 // opened tabs in browser windows.
 class ASH_PUBLIC_EXPORT TabStripDelegate {
  public:
