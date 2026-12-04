@@ -21,7 +21,6 @@
 #include "services/resource_coordinator/public/cpp/memory_instrumentation/memory_instrumentation.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
-#include "base/mac/mac_util.h"
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/android_info.h"
 // TODO: Remove this definition by targeting version 22+ NDK at build time.
