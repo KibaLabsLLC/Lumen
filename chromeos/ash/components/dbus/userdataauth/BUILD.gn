@@ -18,7 +18,6 @@ component("userdataauth") {
     "//chromeos/ash/components/dbus/cryptohome",
     "//chromeos/ash/components/dbus/cryptohome:cryptohome_proto",
     "//chromeos/dbus/common",
-    "//components/policy/proto",
     "//dbus",
   ]
 

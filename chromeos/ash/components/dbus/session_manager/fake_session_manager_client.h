@@ -16,7 +16,6 @@
 #include "base/compiler_specific.h"
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
-#include "base/containers/flat_set.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/raw_ptr.h"
@@ -32,10 +31,9 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
     : public SessionManagerClient {
  public:
   enum class PolicyStorageType {
-    kOnDisk,    // Store policy in regular files on disk. Usually used for
-                // fake D-Bus client implementation, see
-                // SessionManagerClient::Create().
-    kInMemory,  // Store policy in memory only. Usually used for tests.
+    kOnDisk,    // Use files under PathService paths for stub state keys.
+                // Usually used for the fake D-Bus client implementation.
+    kInMemory,  // Keep stub state keys in memory only. Usually used for tests.
   };
 
   enum class ServerBackedStateKeysHandling {
@@ -105,32 +103,12 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
   void LoadShillProfile(
       const cryptohome::AccountIdentifier& cryptohome_id) override;
   void StartDeviceWipe(chromeos::VoidDBusMethodCallback callback) override;
-  void StartRemoteDeviceWipe(
-      const enterprise_management::SignedData& signed_command) override;
   void ClearBlockDevmodeVpd(chromeos::VoidDBusMethodCallback callback) override;
   void StartTPMFirmwareUpdate(const std::string& update_mode) override;
   void RequestLockScreen() override;
   void NotifyLockScreenShown() override;
   void NotifyLockScreenDismissed() override;
   void RetrieveActiveSessions(ActiveSessionsCallback callback) override;
-  void RetrievePolicy(const login_manager::PolicyDescriptor& descriptor,
-                      RetrievePolicyCallback callback) override;
-  RetrievePolicyResponseType BlockingRetrievePolicy(
-      const login_manager::PolicyDescriptor& descriptor,
-      std::string* policy_out) override;
-  void StoreDevicePolicy(const std::string& policy_blob,
-                         chromeos::VoidDBusMethodCallback callback) override;
-  void StorePolicyForUser(const cryptohome::AccountIdentifier& cryptohome_id,
-                          login_manager::PolicyDomain domain,
-                          const std::string& policy_blob,
-                          chromeos::VoidDBusMethodCallback callback) override;
-  void StoreDeviceLocalAccountPolicy(
-      const std::string& account_id,
-      const std::string& policy_blob,
-      chromeos::VoidDBusMethodCallback callback) override;
-  void StorePolicy(const login_manager::PolicyDescriptor& descriptor,
-                   const std::string& policy_blob,
-                   chromeos::VoidDBusMethodCallback callback) override;
   bool SupportsBrowserRestart() const override;
   void SetFlagsForUser(const cryptohome::AccountIdentifier& cryptohome_id,
                        const std::vector<std::string>& flags) override;
@@ -206,39 +184,10 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
     stop_session_callback_ = std::move(callback);
   }
 
-  // If |force_failure| is true, forces StorePolicy() to fail.
-  void ForceStorePolicyFailure(bool force_failure) {
-    force_store_policy_failure_ = force_failure;
-  }
-
-  // If |force_load_error| is true, forces RetrievePolicy() to succeed with an
-  // empty policy blob. This simulates a policy load error in session manager.
-  void ForceRetrievePolicyLoadError(bool force_load_error) {
-    force_retrieve_policy_load_error_ = force_load_error;
-  }
-
-  // Accessors for device policy. Only available for
-  // PolicyStorageType::kInMemory.
+  // Device policy blob, as set through set_device_policy(). Session manager
+  // does not store it anywhere, the fake only remembers the last value.
   const std::string& device_policy() const;
   void set_device_policy(const std::string& policy_blob);
-
-  // Accessors for user policy. Only available for PolicyStorageType::kInMemory.
-  const std::string& user_policy(
-      const cryptohome::AccountIdentifier& cryptohome_id,
-      login_manager::PolicyDomain domain) const;
-  void set_user_policy(const cryptohome::AccountIdentifier& cryptohome_id,
-                       login_manager::PolicyDomain domain,
-                       const std::string& policy_blob);
-
-  // Accessors for device local account policy. Only available for
-  // PolicyStorageType::kInMemory.
-  const std::string& device_local_account_policy(
-      const std::string& account_id) const;
-  void set_device_local_account_policy(const std::string& account_id,
-                                       const std::string& policy_blob);
-
-  // Notify observers about a property change completion.
-  void OnPropertyChangeComplete(bool success);
 
   // Default realistic time quantum index (representing year ~2026, where
   // 1.78e9 seconds / 2^23 ~= 213).
@@ -357,11 +306,6 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
   }
 
  private:
-  // Called in response to writing owner key file specified in new device
-  // policy - used for in-memory fake only.
-  // Notifies OwnerKeySet() observers, and runs |callback_to_run|.
-  void HandleOwnerKeySet(base::OnceClosure callback_to_run);
-
   // Whether browser restarts should be handled - intended for use in tests.
   bool supports_browser_restart_ = false;
 
@@ -395,17 +339,10 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
 
   std::string psm_device_active_secret_;
 
-  // Policy is stored in |policy_| if |policy_storage_| type is
-  // PolicyStorageType::kInMemory. Uses the relative stub file path as key.
+  // Selects between on-disk and in-memory stub state keys.
   const PolicyStorageType policy_storage_;
-  std::map<std::string, std::string> policy_;
 
-  // If set to true, StorePolicy() always fails.
-  bool force_store_policy_failure_ = false;
-
-  // If set to true, RetrievePolicy() always succeeds with an empty policy blob.
-  // This simulates a policy load error in session manager.
-  bool force_retrieve_policy_load_error_ = false;
+  std::string device_policy_;
 
   // The response that will be returned when QueryAdbSideload() is called.
   AdbSideloadResponseCode adb_sideload_response_ =
@@ -415,8 +352,7 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
   int unblock_dev_mode_enrollment_call_count_ = 0;
   int unblock_dev_mode_init_state_call_count_ = 0;
   int unblock_dev_mode_carrier_lock_call_count_ = 0;
-  // Callback which is run after calling |StartDeviceWipe| or
-  // |StartRemoteDeviceWipe|.
+  // Callback which is run after calling |StartDeviceWipe|.
   base::OnceClosure on_start_device_wipe_callback_;
   int start_device_wipe_call_count_ = 0;
   int request_lock_screen_call_count_ = 0;
@@ -456,8 +392,6 @@ class COMPONENT_EXPORT(SESSION_MANAGER) FakeSessionManagerClient
   std::optional<std::string> primary_user_id_;
 
   base::flat_map<std::string, std::string> login_screen_storage_;
-
-  base::flat_set<base::FilePath> files_to_clean_up_;
 
   base::WeakPtrFactory<FakeSessionManagerClient> weak_ptr_factory_{this};
 };

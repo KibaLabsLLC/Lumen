@@ -10,7 +10,6 @@ component("install_attributes") {
     "//base",
     "//chromeos/ash/components/dbus/device_management",
     "//chromeos/dbus/tpm_manager:tpm_manager_proto",
-    "//components/policy/core/common:common_constants",
     "//third_party/abseil-cpp:absl",
   ]
   deps = [
@@ -18,7 +17,6 @@ component("install_attributes") {
     "//chromeos/ash/components/dbus/device_management:device_management_proto",
     "//chromeos/dbus/constants",
     "//chromeos/dbus/tpm_manager",
-    "//components/policy/proto",
     "//google_apis",
   ]
   sources = [
@@ -32,7 +30,6 @@ source_set("test_support") {
   public_deps = [ ":install_attributes" ]
   deps = [
     "//base",
-    "//components/policy/core/common:common_constants",
   ]
   sources = [
     "stub_install_attributes.cc",
@@ -50,7 +47,6 @@ source_set("unit_tests") {
     "//chromeos/ash/components/dbus/device_management",
     "//chromeos/dbus/constants",
     "//chromeos/dbus/tpm_manager",
-    "//components/policy/proto",
     "//google_apis",
     "//testing/gmock",
     "//testing/gtest",

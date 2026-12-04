@@ -33,11 +33,7 @@
 #include "base/unguessable_token.h"
 #include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 #include "chromeos/ash/components/dbus/login_manager/login_screen_storage.pb.h"
-#include "chromeos/ash/components/dbus/login_manager/policy_descriptor.pb.h"
 #include "chromeos/ash/components/dbus/session_manager/fake_session_manager_client.h"
-#include "chromeos/ash/components/dbus/session_manager/policy_descriptor.h"
-#include "chromeos/dbus/common/blocking_method_caller.h"
-#include "components/policy/proto/device_management_backend.pb.h"
 #include "dbus/bus.h"
 #include "dbus/error.h"
 #include "dbus/message.h"
@@ -52,34 +48,12 @@ namespace {
 
 SessionManagerClient* g_instance = nullptr;
 
-using RetrievePolicyResponseType =
-    SessionManagerClient::RetrievePolicyResponseType;
-
-constexpr char kEmptyAccountId[] = "";
-
 // 10MB. It's the current restriction enforced by session manager.
 const size_t kSharedMemoryDataSizeLimit = 10 * 1024 * 1024;
 
 // Copy of values from login_manager::SessionManagerImpl.
 // TODO(crbug.com/40071048): Move to system_api/dbus/service_constants.h
 constexpr char kStopping[] = "stopping";
-
-// Helper to get the enum type of RetrievePolicyResponseType based on error
-// name.
-RetrievePolicyResponseType GetPolicyResponseTypeByError(
-    std::string_view error_name) {
-  if (error_name == login_manager::dbus_error::kNone) {
-    return RetrievePolicyResponseType::SUCCESS;
-  } else if (error_name == login_manager::dbus_error::kGetServiceFail ||
-             error_name == login_manager::dbus_error::kSessionDoesNotExist) {
-    // TODO(crbug.com/41344863): Remove kSessionDoesNotExist case once Chrome OS
-    // has switched to kGetServiceFail.
-    return RetrievePolicyResponseType::GET_SERVICE_FAIL;
-  } else if (error_name == login_manager::dbus_error::kSigEncodeFail) {
-    return RetrievePolicyResponseType::POLICY_ENCODE_ERROR;
-  }
-  return RetrievePolicyResponseType::OTHER_ERROR;
-}
 
 // Creates a pipe that contains the given data. The data will be prefixed by a
 // size_t sized variable containing the size of the data to read. Since we don't
@@ -387,21 +361,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
     }
   }
 
-  void StartRemoteDeviceWipe(
-      const enterprise_management::SignedData& signed_command) override {
-    dbus::MethodCall method_call(
-        login_manager::kSessionManagerInterface,
-        login_manager::kSessionManagerStartRemoteDeviceWipe);
-    dbus::MessageWriter writer(&method_call);
-    writer.AppendProtoAsArrayOfBytes(signed_command);
-    session_manager_proxy_->CallMethod(&method_call,
-                                       dbus::ObjectProxy::TIMEOUT_USE_DEFAULT,
-                                       base::DoNothing());
-    for (auto& observer : observers_) {
-      observer.PowerwashRequested(/*admin_requested*/ true);
-    }
-  }
-
   void ClearBlockDevmodeVpd(
       chromeos::VoidDBusMethodCallback callback) override {
     dbus::MethodCall method_call(
@@ -450,50 +409,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
                        weak_ptr_factory_.GetWeakPtr(),
                        login_manager::kSessionManagerRetrieveActiveSessions,
                        std::move(callback)));
-  }
-
-  void RetrievePolicy(const login_manager::PolicyDescriptor& descriptor,
-                      RetrievePolicyCallback callback) override {
-    CallRetrievePolicy(descriptor, std::move(callback));
-  }
-
-  RetrievePolicyResponseType BlockingRetrievePolicy(
-      const login_manager::PolicyDescriptor& descriptor,
-      std::string* policy_out) override {
-    return CallBlockingRetrievePolicy(descriptor, policy_out);
-  }
-
-  void StoreDevicePolicy(const std::string& policy_blob,
-                         chromeos::VoidDBusMethodCallback callback) override {
-    login_manager::PolicyDescriptor descriptor = ash::MakePolicyDescriptor(
-        login_manager::ACCOUNT_TYPE_DEVICE, login_manager::POLICY_DOMAIN_CHROME,
-        kEmptyAccountId);
-    CallStorePolicy(descriptor, policy_blob, std::move(callback));
-  }
-
-  void StorePolicyForUser(const cryptohome::AccountIdentifier& cryptohome_id,
-                          login_manager::PolicyDomain domain,
-                          const std::string& policy_blob,
-                          chromeos::VoidDBusMethodCallback callback) override {
-    login_manager::PolicyDescriptor descriptor = ash::MakePolicyDescriptor(
-        login_manager::ACCOUNT_TYPE_USER, domain, cryptohome_id.account_id());
-    CallStorePolicy(descriptor, policy_blob, std::move(callback));
-  }
-
-  void StoreDeviceLocalAccountPolicy(
-      const std::string& account_name,
-      const std::string& policy_blob,
-      chromeos::VoidDBusMethodCallback callback) override {
-    login_manager::PolicyDescriptor descriptor = ash::MakePolicyDescriptor(
-        login_manager::ACCOUNT_TYPE_DEVICE_LOCAL_ACCOUNT,
-        login_manager::POLICY_DOMAIN_CHROME, account_name);
-    CallStorePolicy(descriptor, policy_blob, std::move(callback));
-  }
-
-  void StorePolicy(const login_manager::PolicyDescriptor& descriptor,
-                   const std::string& policy_blob,
-                   chromeos::VoidDBusMethodCallback callback) override {
-    CallStorePolicy(descriptor, policy_blob, std::move(callback));
   }
 
   bool SupportsBrowserRestart() const override { return true; }
@@ -627,8 +542,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
     session_manager_proxy_ = bus->GetObjectProxy(
         login_manager::kSessionManagerServiceName,
         dbus::ObjectPath(login_manager::kSessionManagerServicePath));
-    blocking_method_caller_ = std::make_unique<chromeos::BlockingMethodCaller>(
-        bus, session_manager_proxy_);
 
     // Signals emitted on the session manager's interface.
     session_manager_proxy_->ConnectToSignal(
@@ -685,69 +598,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
   void OnVoidMethod(chromeos::VoidDBusMethodCallback callback,
                     dbus::Response* response) {
     std::move(callback).Run(response);
-  }
-
-  // Non-blocking call to Session Manager to retrieve policy.
-  void CallRetrievePolicy(const login_manager::PolicyDescriptor& descriptor,
-                          RetrievePolicyCallback callback) {
-    dbus::MethodCall method_call(
-        login_manager::kSessionManagerInterface,
-        login_manager::kSessionManagerRetrievePolicyEx);
-    dbus::MessageWriter writer(&method_call);
-    const std::string descriptor_blob = descriptor.SerializeAsString();
-    // static_cast does not work due to signedness.
-    writer.AppendArrayOfBytes(base::as_byte_span(descriptor_blob));
-    session_manager_proxy_->CallMethodWithErrorResponse(
-        &method_call, dbus::ObjectProxy::TIMEOUT_USE_DEFAULT,
-        base::BindOnce(&SessionManagerClientImpl::OnRetrievePolicy,
-                       weak_ptr_factory_.GetWeakPtr(),
-                       descriptor.account_type(), std::move(callback)));
-  }
-
-  // Blocking call to Session Manager to retrieve policy.
-  RetrievePolicyResponseType CallBlockingRetrievePolicy(
-      const login_manager::PolicyDescriptor& descriptor,
-      std::string* policy_out) {
-    dbus::MethodCall method_call(
-        login_manager::kSessionManagerInterface,
-        login_manager::kSessionManagerRetrievePolicyEx);
-    dbus::MessageWriter writer(&method_call);
-    const std::string descriptor_blob = descriptor.SerializeAsString();
-    // static_cast does not work due to signedness.
-    writer.AppendArrayOfBytes(base::as_byte_span(descriptor_blob));
-    auto result = blocking_method_caller_->CallMethodAndBlock(&method_call);
-    RetrievePolicyResponseType response_type =
-        RetrievePolicyResponseType::SUCCESS;
-    if (!result.has_value() && result.error().IsValid()) {
-      response_type = GetPolicyResponseTypeByError(result.error().name());
-    }
-    if (response_type == RetrievePolicyResponseType::SUCCESS) {
-      ExtractPolicyResponseString(descriptor.account_type(),
-                                  result.has_value() ? result->get() : nullptr,
-                                  policy_out);
-    } else {
-      policy_out->clear();
-    }
-    return response_type;
-  }
-
-  void CallStorePolicy(const login_manager::PolicyDescriptor& descriptor,
-                       const std::string& policy_blob,
-                       chromeos::VoidDBusMethodCallback callback) {
-    dbus::MethodCall method_call(login_manager::kSessionManagerInterface,
-                                 login_manager::kSessionManagerStorePolicyEx);
-    dbus::MessageWriter writer(&method_call);
-    const std::string descriptor_blob = descriptor.SerializeAsString();
-    // static_cast does not work due to signedness.
-    writer.AppendArrayOfBytes(base::as_byte_span(descriptor_blob));
-    writer.AppendArrayOfBytes(base::as_byte_span(policy_blob));
-    // The timeout is intentionally chosen to be that big because on some
-    // devices the operation is slow and a short timeout would lead to
-    // unnecessary enrollment failures. See crbug.com/1155533 for context.
-    session_manager_proxy_->CallMethod(
-        &method_call, /*timeout_ms=*/180000,
-        base::BindOnce(&SessionManagerClientImpl::OnVoidMethod,
-                       weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
   }
 
   // Called when kSessionManagerRetrieveActiveSessions method is complete.
@@ -837,44 +687,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
       return;
     }
     std::move(callback).Run(std::move(keys), std::nullopt /* error */);
-  }
-
-  // Reads an array of policy data bytes data as std::string.
-  void ExtractPolicyResponseString(
-      login_manager::PolicyAccountType account_type,
-      dbus::Response* response,
-      std::string* extracted) {
-    if (!response) {
-      LOG(ERROR) << "Failed to call RetrievePolicyEx for account type "
-                 << account_type;
-      return;
-    }
-    dbus::MessageReader reader(response);
-    base::span<const uint8_t> values;
-    if (!reader.PopArrayOfBytes(&values)) {
-      LOG(ERROR) << "Invalid response: " << response->ToString();
-      return;
-    }
-    *extracted = base::as_string_view(values);
-  }
-
-  // Called when kSessionManagerRetrievePolicy or
-  // kSessionManagerRetrievePolicyForUser method is complete.
-  void OnRetrievePolicy(login_manager::PolicyAccountType account_type,
-                        RetrievePolicyCallback callback,
-                        dbus::Response* response,
-                        dbus::ErrorResponse* error) {
-    if (!response) {
-      RetrievePolicyResponseType response_type =
-          GetPolicyResponseTypeByError(error ? error->GetErrorName() : "");
-      std::move(callback).Run(response_type, std::string());
-      return;
-    }
-
-    dbus::MessageReader reader(response);
-    std::string proto_blob;
-    ExtractPolicyResponseString(account_type, response, &proto_blob);
-    std::move(callback).Run(RetrievePolicyResponseType::SUCCESS, proto_blob);
   }
 
   // Called when the owner key set signal is received.
@@ -1098,7 +910,6 @@ class SessionManagerClientImpl : public SessionManagerClient {
   }
 
   raw_ptr<dbus::ObjectProxy> session_manager_proxy_ = nullptr;
-  std::unique_ptr<chromeos::BlockingMethodCaller> blocking_method_caller_;
   base::ObserverList<Observer> observers_{
       SessionManagerClient::kObserverListPolicy};
 

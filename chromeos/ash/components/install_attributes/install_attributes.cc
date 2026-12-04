@@ -27,7 +27,6 @@
 #include "chromeos/dbus/constants/dbus_paths.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager.pb.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager_client.h"
-#include "components/policy/proto/install_attributes.pb.h"
 #include "google_apis/gaia/gaia_auth_util.h"
 #include "third_party/cros_system_api/dbus/service_constants.h"
 
@@ -193,7 +192,7 @@ void InstallAttributes::ReadAttributesIfReady(
     return;
   }
 
-  registration_mode_ = policy::DEVICE_MODE_NOT_SET;
+  registration_mode_ = DEVICE_MODE_NOT_SET;
   // TODO(b/183608597): Migrate this to check reply->state() to avoid the
   // blocking calls below.
   if (!install_attributes_util::InstallAttributesIsInvalid() &&
@@ -236,14 +235,14 @@ void InstallAttributes::SetBlockDevmodeInTpm(
       request, std::move(callback));
 }
 
-void InstallAttributes::LockDevice(policy::DeviceMode device_mode,
+void InstallAttributes::LockDevice(DeviceMode device_mode,
                                    const std::string& domain,
                                    const std::string& realm,
                                    const std::string& device_id,
                                    LockResultCallback callback) {
-  CHECK((device_mode == policy::DEVICE_MODE_ENTERPRISE && !domain.empty() &&
+  CHECK((device_mode == DEVICE_MODE_ENTERPRISE && !domain.empty() &&
          realm.empty() && !device_id.empty()) ||
-        (device_mode == policy::DEVICE_MODE_DEMO && !domain.empty() &&
+        (device_mode == DEVICE_MODE_DEMO && !domain.empty() &&
          realm.empty() && !device_id.empty()));
   DCHECK(callback);
   CHECK_EQ(device_lock_running_, false);
@@ -291,7 +290,7 @@ void InstallAttributes::LockDevice(policy::DeviceMode device_mode,
 }
 
 void InstallAttributes::LockDeviceIfAttributesIsReady(
-    policy::DeviceMode device_mode,
+    DeviceMode device_mode,
     const std::string& domain,
     const std::string& realm,
     const std::string& device_id,
@@ -360,7 +359,7 @@ void InstallAttributes::LockDeviceIfAttributesIsReady(
                      device_id, std::move(callback)));
 }
 
-void InstallAttributes::OnReadImmutableAttributes(policy::DeviceMode mode,
+void InstallAttributes::OnReadImmutableAttributes(DeviceMode mode,
                                                   const std::string& domain,
                                                   const std::string& realm,
                                                   const std::string& device_id,
@@ -381,22 +380,22 @@ bool InstallAttributes::IsEnterpriseManaged() const {
   if (!device_locked_) {
     return false;
   }
-  return registration_mode_ == policy::DEVICE_MODE_ENTERPRISE ||
-         registration_mode_ == policy::DEVICE_MODE_DEMO;
+  return registration_mode_ == DEVICE_MODE_ENTERPRISE ||
+         registration_mode_ == DEVICE_MODE_DEMO;
 }
 
 bool InstallAttributes::IsCloudManaged() const {
   if (!device_locked_) {
     return false;
   }
-  return registration_mode_ == policy::DEVICE_MODE_ENTERPRISE ||
-         registration_mode_ == policy::DEVICE_MODE_DEMO;
+  return registration_mode_ == DEVICE_MODE_ENTERPRISE ||
+         registration_mode_ == DEVICE_MODE_DEMO;
 }
 
 bool InstallAttributes::IsDeviceInDemoMode() const {
   bool is_demo_device_mode =
-      registration_mode_ == policy::DeviceMode::DEVICE_MODE_DEMO;
-  bool is_demo_device_domain = registration_domain_ == policy::kDemoModeDomain;
+      registration_mode_ == DEVICE_MODE_DEMO;
+  bool is_demo_device_domain = registration_domain_ == kDemoModeDomain;
 
   // We check device mode and domain to allow for dev/test
   // setup that is done by manual enrollment into demo domain. Device mode is
@@ -434,8 +433,8 @@ void InstallAttributes::OnTpmStatusComplete(
   // is deleted so the value from result is empty.
   if (reply.status() == ::tpm_manager::STATUS_SUCCESS) {
     const bool is_cloud_managed =
-        registration_mode_ == policy::DEVICE_MODE_ENTERPRISE ||
-        registration_mode_ == policy::DEVICE_MODE_DEMO;
+        registration_mode_ == DEVICE_MODE_ENTERPRISE ||
+        registration_mode_ == DEVICE_MODE_DEMO;
     state = (device_locked_ ? 1 : 0) | (is_cloud_managed ? 2 : 0) |
             (!reply.is_owner_password_present() ? 4 : 0);
   } else {
@@ -488,45 +487,45 @@ void InstallAttributes::OnCryptohomeServiceInitiallyAvailable(
   TriggerConsistencyCheck(kDbusRetryCount);
 }
 
-std::string InstallAttributes::GetDeviceModeString(policy::DeviceMode mode) {
+std::string InstallAttributes::GetDeviceModeString(DeviceMode mode) {
   switch (mode) {
-    case policy::DEVICE_MODE_CONSUMER:
+    case DEVICE_MODE_CONSUMER:
       return InstallAttributes::kConsumerDeviceMode;
-    case policy::DEVICE_MODE_ENTERPRISE:
+    case DEVICE_MODE_ENTERPRISE:
       return InstallAttributes::kEnterpriseDeviceMode;
-    case policy::DEPRECATED_DEVICE_MODE_LEGACY_RETAIL_MODE:
+    case DEPRECATED_DEVICE_MODE_LEGACY_RETAIL_MODE:
       return InstallAttributes::kLegacyRetailDeviceMode;
-    case policy::DEPRECATED_DEVICE_MODE_CONSUMER_KIOSK_AUTOLAUNCH:
+    case DEPRECATED_DEVICE_MODE_CONSUMER_KIOSK_AUTOLAUNCH:
       return InstallAttributes::kLegacyConsumerKioskDeviceMode;
-    case policy::DEVICE_MODE_DEMO:
+    case DEVICE_MODE_DEMO:
       return InstallAttributes::kDemoDeviceMode;
-    case policy::DEVICE_MODE_PENDING:
-    case policy::DEVICE_MODE_NOT_SET:
+    case DEVICE_MODE_PENDING:
+    case DEVICE_MODE_NOT_SET:
       break;
   }
   NOTREACHED() << "Invalid device mode: " << mode;
 }
 
-policy::DeviceMode InstallAttributes::GetDeviceModeFromString(
+DeviceMode InstallAttributes::GetDeviceModeFromString(
     const std::string& mode) {
   if (mode == InstallAttributes::kConsumerDeviceMode)
-    return policy::DEVICE_MODE_CONSUMER;
+    return DEVICE_MODE_CONSUMER;
   if (mode == InstallAttributes::kEnterpriseDeviceMode)
-    return policy::DEVICE_MODE_ENTERPRISE;
+    return DEVICE_MODE_ENTERPRISE;
   if (mode == InstallAttributes::kLegacyRetailDeviceMode)
-    return policy::DEPRECATED_DEVICE_MODE_LEGACY_RETAIL_MODE;
+    return DEPRECATED_DEVICE_MODE_LEGACY_RETAIL_MODE;
   if (mode == InstallAttributes::kLegacyConsumerKioskDeviceMode) {
-    return policy::DEPRECATED_DEVICE_MODE_CONSUMER_KIOSK_AUTOLAUNCH;
+    return DEPRECATED_DEVICE_MODE_CONSUMER_KIOSK_AUTOLAUNCH;
   }
   if (mode == InstallAttributes::kDemoDeviceMode)
-    return policy::DEVICE_MODE_DEMO;
-  return policy::DEVICE_MODE_NOT_SET;
+    return DEVICE_MODE_DEMO;
+  return DEVICE_MODE_NOT_SET;
 }
 
 void InstallAttributes::DecodeInstallAttributes(
     const std::map<std::string, std::string>& attr_map) {
   // Start from a clean slate.
-  registration_mode_ = policy::DEVICE_MODE_NOT_SET;
+  registration_mode_ = DEVICE_MODE_NOT_SET;
   registration_domain_.clear();
   registration_realm_.clear();
   registration_device_id_.clear();
@@ -547,17 +546,17 @@ void InstallAttributes::DecodeInstallAttributes(
 
     // Set registration_mode_.
     registration_mode_ = GetDeviceModeFromString(mode);
-    if (registration_mode_ != policy::DEVICE_MODE_ENTERPRISE &&
-        registration_mode_ != policy::DEVICE_MODE_DEMO) {
+    if (registration_mode_ != DEVICE_MODE_ENTERPRISE &&
+        registration_mode_ != DEVICE_MODE_DEMO) {
       if (!mode.empty()) {
         LOG(WARNING) << "Bad " << kAttrEnterpriseMode << ": " << mode
                      << ", will default to DEVICE_MODE_ENTERPRISE";
       }
-      registration_mode_ = policy::DEVICE_MODE_ENTERPRISE;
+      registration_mode_ = DEVICE_MODE_ENTERPRISE;
     }
 
-    if (registration_mode_ == policy::DEVICE_MODE_ENTERPRISE ||
-        registration_mode_ == policy::DEVICE_MODE_DEMO) {
+    if (registration_mode_ == DEVICE_MODE_ENTERPRISE ||
+        registration_mode_ == DEVICE_MODE_DEMO) {
       // Either set registration_domain_ ...
       WarnIfNonempty(attr_map, kAttrEnterpriseRealm);
       if (!domain.empty()) {
@@ -584,7 +583,7 @@ void InstallAttributes::DecodeInstallAttributes(
   WarnIfNonempty(attr_map, kAttrEnterpriseRealm);
   WarnIfNonempty(attr_map, kAttrEnterpriseDeviceId);
 
-  registration_mode_ = policy::DEVICE_MODE_CONSUMER;
+  registration_mode_ = DEVICE_MODE_CONSUMER;
 }
 
 }  // namespace ash

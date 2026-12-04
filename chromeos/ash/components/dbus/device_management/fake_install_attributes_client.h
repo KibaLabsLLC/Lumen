@@ -90,8 +90,6 @@ class COMPONENT_EXPORT(DEVICE_MANAGEMENT_CLIENT) FakeInstallAttributesClient
       const ReplyType& reply,
       chromeos::DBusMethodCallback<ReplyType> callback);
 
-  // Loads install attributes from the stub file.
-  bool LoadInstallAttributes();
 
   // FWMP related:
 

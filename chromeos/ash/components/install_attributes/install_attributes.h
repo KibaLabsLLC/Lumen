@@ -18,9 +18,35 @@
 #include "base/memory/weak_ptr.h"
 #include "chromeos/ash/components/dbus/device_management/install_attributes_client.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager.pb.h"
-#include "components/policy/core/common/cloud/cloud_policy_constants.h"
 
 namespace ash {
+
+// List of modes that the device can be locked into. The names of these values
+// are persisted in the install attributes lockbox and the numeric ids in
+// metrics, so neither may change. Some ids are skipped because they were used by
+// modes that have since been deleted.
+enum DeviceMode {
+  DEVICE_MODE_PENDING = 0,     // The device mode is not yet available.
+  DEVICE_MODE_NOT_SET = 1,     // The device is not yet enrolled or owned.
+  DEVICE_MODE_CONSUMER = 2,    // The device is locally owned as consumer
+                               // device.
+  DEVICE_MODE_ENTERPRISE = 3,  // The device is enrolled as an enterprise
+                               // device.
+  DEPRECATED_DEVICE_MODE_LEGACY_RETAIL_MODE = 5,  // The device is enrolled as a
+                                                  // retail kiosk device. This
+                                                  // is deprecated.
+  DEPRECATED_DEVICE_MODE_CONSUMER_KIOSK_AUTOLAUNCH = 6,  // The device is
+                                                         // locally owned as
+                                                         // consumer kiosk with
+                                                         // ability to auto
+                                                         // launch a kiosk
+                                                         // webapp. This is
+                                                         // deprecated.
+  DEVICE_MODE_DEMO = 7,  // The device is in demo mode.
+};
+
+// Domain that demo mode devices are enrolled into: cros-demo-mode.com
+inline constexpr char kDemoModeDomain[] = "cros-demo-mode.com";
 
 // Brokers access to the installation-time attributes on Chrome OS.  When
 // initialized with kInstallAttributesFileName, the attributes are fully trusted
@@ -94,7 +120,7 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
   // that the passed parameters fully agree with the locked attributes.
   // |callback| must not be null and is called with the result.  Must not be
   // called while a previous LockDevice() invocation is still pending.
-  void LockDevice(policy::DeviceMode device_mode,
+  void LockDevice(DeviceMode device_mode,
                   const std::string& domain,
                   const std::string& realm,
                   const std::string& device_id,
@@ -111,7 +137,7 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
 
   // Return the mode the device was enrolled to. The return value for devices
   // that are not locked yet is DEVICE_MODE_UNKNOWN.
-  policy::DeviceMode GetMode() const { return registration_mode_; }
+  DeviceMode GetMode() const { return registration_mode_; }
 
   // Return the domain this device belongs to or an empty string if the device
   // is not a cloud-managed enterprise device.
@@ -145,7 +171,7 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
 
   // The actual install attributes.  Populated by DecodeInstallAttributes()
   // exclusively.
-  policy::DeviceMode registration_mode_ = policy::DEVICE_MODE_PENDING;
+  DeviceMode registration_mode_ = DEVICE_MODE_PENDING;
   std::string registration_domain_;
   std::string registration_realm_;
   std::string registration_device_id_;
@@ -180,10 +206,10 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
   void OnCryptohomeServiceInitiallyAvailable(bool service_is_ready);
 
   // Translates DeviceMode constants to strings used in the lockbox.
-  std::string GetDeviceModeString(policy::DeviceMode mode);
+  std::string GetDeviceModeString(DeviceMode mode);
 
   // Translates strings used in the lockbox to DeviceMode values.
-  policy::DeviceMode GetDeviceModeFromString(const std::string& mode);
+  DeviceMode GetDeviceModeFromString(const std::string& mode);
 
   // Decode the install attributes provided in |attr_map| (including some
   // normalization and processing for backward compatibility) and guarantee that
@@ -199,7 +225,7 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
   // Helper for LockDevice(). Handles the result of InstallAttributesIsReady()
   // and continue processing LockDevice if the result is true.
   void LockDeviceIfAttributesIsReady(
-      policy::DeviceMode device_mode,
+      DeviceMode device_mode,
       const std::string& domain,
       const std::string& realm,
       const std::string& device_id,
@@ -207,7 +233,7 @@ class COMPONENT_EXPORT(ASH_INSTALL_ATTRIBUTES) InstallAttributes {
       std::optional<device_management::InstallAttributesGetStatusReply> reply);
 
   // Confirms the registered user and invoke the callback.
-  void OnReadImmutableAttributes(policy::DeviceMode mode,
+  void OnReadImmutableAttributes(DeviceMode mode,
                                  const std::string& domain,
                                  const std::string& realm,
                                  const std::string& device_id,

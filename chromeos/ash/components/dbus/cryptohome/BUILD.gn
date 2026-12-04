@@ -17,7 +17,6 @@ component("cryptohome") {
     ":cryptohome_proto",
     "//base",
     "//chromeos/dbus/common",
-    "//components/policy/proto",
     "//dbus",
   ]
 

@@ -15,7 +15,6 @@ component("device_management") {
     ":device_management_proto",
     "//base",
     "//chromeos/dbus/common",
-    "//components/policy/proto",
     "//dbus",
   ]
 

@@ -4,7 +4,6 @@
 
 #include "chromeos/ash/components/install_attributes/stub_install_attributes.h"
 
-#include "components/policy/core/common/cloud/cloud_policy_constants.h"
 
 namespace ash {
 
@@ -44,14 +43,14 @@ std::unique_ptr<StubInstallAttributes> StubInstallAttributes::CreateDemoMode() {
 }
 
 void StubInstallAttributes::Clear() {
-  registration_mode_ = policy::DEVICE_MODE_NOT_SET;
+  registration_mode_ = DEVICE_MODE_NOT_SET;
   registration_domain_.clear();
   registration_realm_.clear();
   registration_device_id_.clear();
 }
 
 void StubInstallAttributes::SetConsumerOwned() {
-  registration_mode_ = policy::DEVICE_MODE_CONSUMER;
+  registration_mode_ = DEVICE_MODE_CONSUMER;
   registration_domain_.clear();
   registration_realm_.clear();
   registration_device_id_.clear();
@@ -59,15 +58,15 @@ void StubInstallAttributes::SetConsumerOwned() {
 
 void StubInstallAttributes::SetCloudManaged(const std::string& domain,
                                             const std::string& device_id) {
-  registration_mode_ = policy::DEVICE_MODE_ENTERPRISE;
+  registration_mode_ = DEVICE_MODE_ENTERPRISE;
   registration_domain_ = domain;
   registration_realm_.clear();
   registration_device_id_ = device_id;
 }
 
 void StubInstallAttributes::SetDemoMode() {
-  registration_mode_ = policy::DEVICE_MODE_DEMO;
-  registration_domain_ = policy::kDemoModeDomain;
+  registration_mode_ = DEVICE_MODE_DEMO;
+  registration_domain_ = kDemoModeDomain;
   registration_realm_.clear();
   registration_device_id_ = "demo-device-id";
 }

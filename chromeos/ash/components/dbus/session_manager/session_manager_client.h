@@ -17,7 +17,6 @@
 #include "base/observer_list_types.h"
 #include "base/time/time.h"
 #include "base/types/expected.h"
-#include "chromeos/ash/components/dbus/login_manager/policy_descriptor.pb.h"
 #include "chromeos/dbus/common/dbus_callback.h"
 #include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
 
@@ -29,13 +28,8 @@ namespace dbus {
 class Bus;
 }
 
-namespace enterprise_management {
-class SignedData;
-}
-
 namespace login_manager {
 class LoginScreenStorageMetadata;
-class PolicyDescriptor;
 }  // namespace login_manager
 
 namespace ash {
@@ -45,28 +39,6 @@ class COMPONENT_EXPORT(SESSION_MANAGER) SessionManagerClient {
  public:
   static constexpr base::ObserverListPolicy kObserverListPolicy =
       base::ObserverListPolicy::EXISTING_ONLY;
-
-  // The result type received from session manager on request to retrieve the
-  // policy. Used to define the buckets for an enumerated UMA histogram.
-  // Hence,
-  //   (a) existing enumerated constants should never be deleted or reordered.
-  //   (b) new constants should be inserted immediately before COUNT.
-  enum class RetrievePolicyResponseType {
-    // Other type of error while retrieving policy data (e.g. D-Bus timeout).
-    OTHER_ERROR = 0,
-    // The policy was retrieved successfully.
-    SUCCESS = 1,
-    // Retrieve policy request issued before session started (deprecated, use
-    // GET_SERVICE_FAIL).
-    SESSION_DOES_NOT_EXIST_DEPRECATED = 2,
-    // Session manager failed to encode the policy data.
-    POLICY_ENCODE_ERROR = 3,
-    // Session manager failed to get the policy service, possibly because a user
-    // session hasn't started yet or the account id was invalid.
-    GET_SERVICE_FAIL = 4,
-    // Has to be the last value of enumeration. Used for UMA.
-    COUNT
-  };
 
   enum class AdbSideloadResponseCode {
     // ADB sideload operation has finished successfully.
@@ -245,12 +217,6 @@ class COMPONENT_EXPORT(SESSION_MANAGER) SessionManagerClient {
   // Starts the factory reset.
   virtual void StartDeviceWipe(chromeos::VoidDBusMethodCallback callback) = 0;
 
-  // Starts a remotely initiated factory reset, similar to |StartDeviceWipe|
-  // above, but also performs additional checks on Chrome OS side.
-  // session_manager validates |signed_command| against SHA256_RSA.
-  virtual void StartRemoteDeviceWipe(
-      const enterprise_management::SignedData& signed_command) = 0;
-
   // Set the block_demode flag to 0 in the VPD.
   virtual void ClearBlockDevmodeVpd(
       chromeos::VoidDBusMethodCallback callback) = 0;
@@ -284,63 +250,6 @@ class COMPONENT_EXPORT(SESSION_MANAGER) SessionManagerClient {
   // user_id_hash for one user. This method is used to retrieve list of all
   // active users.
   virtual void RetrieveActiveSessions(ActiveSessionsCallback callback) = 0;
-
-  // TODO(crbug.com/41344863): Change the policy storage interface so that it
-  // has a single StorePolicy, RetrievePolicy, BlockingRetrivePolicy method that
-  // takes a PolicyDescriptor.
-
-  // Used for RetrieveDevicePolicy, RetrievePolicyForUser and
-  // RetrieveDeviceLocalAccountPolicy. Takes a serialized protocol buffer as
-  // string.  Upon success, we will pass a protobuf and SUCCESS |response_type|
-  // to the callback. On failure, we will pass "" and the details of error type
-  // in |response_type|.
-  using RetrievePolicyCallback =
-      base::OnceCallback<void(RetrievePolicyResponseType response_type,
-                              const std::string& protobuf)>;
-
-  // Fetches a policy blob stored by the session manager. Invokes |callback|
-  // upon completion.
-  virtual void RetrievePolicy(const login_manager::PolicyDescriptor& descriptor,
-                              RetrievePolicyCallback callback) = 0;
-
-  // Same as RetrievePolicy() but blocks until a reply is
-  // received, and populates the policy synchronously. Returns SUCCESS when
-  // successful, or the corresponding error from enum in case of a failure.
-  // This may only be called in situations where blocking the UI thread is
-  // considered acceptable (e.g. restarting the browser after a crash or after
-  // a flag change).
-  // TODO(crbug.com/40296212): Get rid of blocking calls.
-  virtual RetrievePolicyResponseType BlockingRetrievePolicy(
-      const login_manager::PolicyDescriptor& descriptor,
-      std::string* policy_out) = 0;
-
-  // Attempts to asynchronously store |policy_blob| as device policy.  Upon
-  // completion of the store attempt, we will call callback.
-  virtual void StoreDevicePolicy(const std::string& policy_blob,
-                                 chromeos::VoidDBusMethodCallback callback) = 0;
-
-  // Attempts to asynchronously store |policy_blob| as user policy for the
-  // given |cryptohome_id|. Upon completion of the store attempt, we will call
-  // callback.
-  virtual void StorePolicyForUser(
-      const cryptohome::AccountIdentifier& cryptohome_id,
-      login_manager::PolicyDomain domain,
-      const std::string& policy_blob,
-      chromeos::VoidDBusMethodCallback callback) = 0;
-
-  // Sends a request to store a policy blob for the specified device-local
-  // account. The result of the operation is reported through |callback|.
-  virtual void StoreDeviceLocalAccountPolicy(
-      const std::string& account_id,
-      const std::string& policy_blob,
-      chromeos::VoidDBusMethodCallback callback) = 0;
-
-  // Sends a request to store a |policy_blob| to Session Manager. The storage
-  // location is determined by |descriptor|. The result of the operation is
-  // reported through |callback|.
-  virtual void StorePolicy(const login_manager::PolicyDescriptor& descriptor,
-                           const std::string& policy_blob,
-                           chromeos::VoidDBusMethodCallback callback) = 0;
 
   // Returns whether session manager can be used to restart Chrome in order to
   // apply per-user session flags, or start guest session.

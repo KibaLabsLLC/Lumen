@@ -18,7 +18,6 @@
 #include "chromeos/ash/components/dbus/device_management/install_attributes_util.h"
 #include "chromeos/dbus/constants/dbus_paths.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager_client.h"
-#include "components/policy/proto/install_attributes.pb.h"
 #include "google_apis/gaia/gaia_auth_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -80,7 +79,7 @@ class InstallAttributesTest : public testing::Test {
   std::unique_ptr<InstallAttributes> install_attributes_;
 
   InstallAttributes::LockResult LockDeviceAndWaitForResult(
-      policy::DeviceMode device_mode,
+      DeviceMode device_mode,
       const std::string& domain,
       const std::string& realm,
       const std::string& device_id) {
@@ -97,7 +96,7 @@ class InstallAttributesTest : public testing::Test {
 TEST_F(InstallAttributesTest, Lock) {
   EXPECT_EQ(
       InstallAttributes::LOCK_SUCCESS,
-      LockDeviceAndWaitForResult(policy::DEVICE_MODE_ENTERPRISE, kTestDomain,
+      LockDeviceAndWaitForResult(DEVICE_MODE_ENTERPRISE, kTestDomain,
                                  std::string(),  // realm
                                  kTestDeviceId));
   EXPECT_EQ(chromeos::TpmManagerClient::Get()
@@ -108,20 +107,20 @@ TEST_F(InstallAttributesTest, Lock) {
   // Locking an already locked device should succeed if the parameters match.
   EXPECT_EQ(
       InstallAttributes::LOCK_SUCCESS,
-      LockDeviceAndWaitForResult(policy::DEVICE_MODE_ENTERPRISE, kTestDomain,
+      LockDeviceAndWaitForResult(DEVICE_MODE_ENTERPRISE, kTestDomain,
                                  std::string(),  // realm
                                  kTestDeviceId));
 
   // But another domain should fail.
   EXPECT_EQ(InstallAttributes::LOCK_WRONG_DOMAIN,
-            LockDeviceAndWaitForResult(policy::DEVICE_MODE_ENTERPRISE,
+            LockDeviceAndWaitForResult(DEVICE_MODE_ENTERPRISE,
                                        "anotherexample.com",
                                        std::string(),  // realm
                                        kTestDeviceId));
 
   // A non-matching mode should fail as well.
   EXPECT_EQ(InstallAttributes::LOCK_WRONG_MODE,
-            LockDeviceAndWaitForResult(policy::DEVICE_MODE_DEMO,
+            LockDeviceAndWaitForResult(DEVICE_MODE_DEMO,
                                        kTestDomain,      // domain
                                        std::string(),    // realm
                                        kTestDeviceId));  // device id
@@ -132,7 +131,7 @@ TEST_F(InstallAttributesTest, IsEnterpriseManagedCloud) {
   EXPECT_FALSE(install_attributes_->IsEnterpriseManaged());
   ASSERT_EQ(
       InstallAttributes::LOCK_SUCCESS,
-      LockDeviceAndWaitForResult(policy::DEVICE_MODE_ENTERPRISE, kTestDomain,
+      LockDeviceAndWaitForResult(DEVICE_MODE_ENTERPRISE, kTestDomain,
                                  std::string(),  // realm
                                  kTestDeviceId));
   EXPECT_TRUE(install_attributes_->IsEnterpriseManaged());
@@ -144,7 +143,7 @@ TEST_F(InstallAttributesTest, IsEnterpriseManagedDemoMode) {
   install_attributes_->Init(GetTempPath());
   EXPECT_FALSE(install_attributes_->IsEnterpriseManaged());
   ASSERT_EQ(InstallAttributes::LOCK_SUCCESS,
-            LockDeviceAndWaitForResult(policy::DEVICE_MODE_DEMO, kTestDomain,
+            LockDeviceAndWaitForResult(DEVICE_MODE_DEMO, kTestDomain,
                                        std::string(),  // realm
                                        kTestDeviceId));
   EXPECT_TRUE(install_attributes_->IsEnterpriseManaged());
@@ -154,16 +153,16 @@ TEST_F(InstallAttributesTest, IsEnterpriseManagedDemoMode) {
 
 TEST_F(InstallAttributesTest, GettersCloud) {
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_PENDING, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_PENDING, install_attributes_->GetMode());
   EXPECT_EQ(std::string(), install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
   ASSERT_EQ(
       InstallAttributes::LOCK_SUCCESS,
-      LockDeviceAndWaitForResult(policy::DEVICE_MODE_ENTERPRISE, kTestDomain,
+      LockDeviceAndWaitForResult(DEVICE_MODE_ENTERPRISE, kTestDomain,
                                  std::string(),  // realm
                                  kTestDeviceId));
-  EXPECT_EQ(policy::DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
   EXPECT_EQ(kTestDomain, install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(kTestDeviceId, install_attributes_->GetDeviceId());
@@ -172,15 +171,15 @@ TEST_F(InstallAttributesTest, GettersCloud) {
 
 TEST_F(InstallAttributesTest, GettersDemoMode) {
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_PENDING, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_PENDING, install_attributes_->GetMode());
   EXPECT_EQ(std::string(), install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
   ASSERT_EQ(InstallAttributes::LOCK_SUCCESS,
-            LockDeviceAndWaitForResult(policy::DEVICE_MODE_DEMO, kTestDomain,
+            LockDeviceAndWaitForResult(DEVICE_MODE_DEMO, kTestDomain,
                                        std::string(),  // realm
                                        kTestDeviceId));
-  EXPECT_EQ(policy::DEVICE_MODE_DEMO, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_DEMO, install_attributes_->GetMode());
   EXPECT_EQ(kTestDomain, install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(kTestDeviceId, install_attributes_->GetDeviceId());
@@ -189,7 +188,7 @@ TEST_F(InstallAttributesTest, GettersDemoMode) {
 
 TEST_F(InstallAttributesTest, ConsumerDevice) {
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_PENDING, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_PENDING, install_attributes_->GetMode());
   // Lock the attributes empty.
   ASSERT_TRUE(install_attributes_util::InstallAttributesFinalize());
   base::RunLoop loop;
@@ -197,7 +196,7 @@ TEST_F(InstallAttributesTest, ConsumerDevice) {
   loop.Run();
 
   ASSERT_FALSE(install_attributes_util::InstallAttributesIsFirstInstall());
-  EXPECT_EQ(policy::DEVICE_MODE_CONSUMER, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_CONSUMER, install_attributes_->GetMode());
   EXPECT_EQ(std::string(), install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
@@ -211,7 +210,7 @@ TEST_F(InstallAttributesTest, Init) {
   const std::string blob(install_attrs_proto.SerializeAsString());
   ASSERT_TRUE(base::WriteFile(GetTempPath(), blob));
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
   EXPECT_EQ(std::string(), install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
@@ -223,12 +222,12 @@ TEST_F(InstallAttributesTest, InitForEnterpriseDemo) {
   SetAttribute(&install_attrs_proto, InstallAttributes::kAttrEnterpriseOwned,
                "true");
   SetAttribute(&install_attrs_proto, InstallAttributes::kAttrEnterpriseDomain,
-               policy::kDemoModeDomain);
+               kDemoModeDomain);
   const std::string blob(install_attrs_proto.SerializeAsString());
   ASSERT_TRUE(base::WriteFile(GetTempPath(), blob));
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
-  EXPECT_EQ(policy::kDemoModeDomain, install_attributes_->GetDomain());
+  EXPECT_EQ(DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
+  EXPECT_EQ(kDemoModeDomain, install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
   EXPECT_TRUE(install_attributes_->IsDeviceInDemoMode());
@@ -241,7 +240,7 @@ TEST_F(InstallAttributesTest, VerifyFakeInstallAttributesCache) {
 
   // Verify that no attributes are initially set.
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_PENDING, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_PENDING, install_attributes_->GetMode());
 
   // Write test values.
   ASSERT_TRUE(install_attributes_util::InstallAttributesSet(
@@ -250,7 +249,7 @@ TEST_F(InstallAttributesTest, VerifyFakeInstallAttributesCache) {
 
   // Verify that InstallAttributes correctly decodes the stub cache file.
   install_attributes_->Init(GetTempPath());
-  EXPECT_EQ(policy::DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
+  EXPECT_EQ(DEVICE_MODE_ENTERPRISE, install_attributes_->GetMode());
   EXPECT_EQ(std::string(), install_attributes_->GetDomain());
   EXPECT_EQ(std::string(), install_attributes_->GetRealm());
   EXPECT_EQ(std::string(), install_attributes_->GetDeviceId());
