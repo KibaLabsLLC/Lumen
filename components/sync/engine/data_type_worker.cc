@@ -28,7 +28,6 @@
 #include "base/time/time.h"
 #include "base/trace_event/memory_usage_estimator.h"
 #include "base/uuid.h"
-#include "components/autofill/core/browser/webdata/payments/payments_sync_util.h"
 #include "components/sync/base/client_tag_hash.h"
 #include "components/sync/base/data_type.h"
 #include "components/sync/base/data_type_histogram.h"
@@ -111,45 +110,6 @@ class CommitQueueProxy : public CommitQueue {
   const scoped_refptr<base::SequencedTaskRunner> commit_queue_thread_ =
       base::SequencedTaskRunner::GetCurrentDefault();
 };
-
-void MaybeAdaptClientTagIfMissing(DataType data_type,
-                                  syncer::EntityData& data) {
-  CHECK(!data.specifics.has_encrypted());
-  if (!data.client_tag_hash.value().empty() || data.is_deleted()) {
-    // Client tag hash is already set, or the entity is a deletion (which has
-    // no specifics from which to infer a client tag).
-    return;
-  }
-  // Server does not send any client tags for wallet data entities or valuable
-  // entities. This code manually asks the bridge to create the client tags for
-  // each entity, so that we can use ClientTagBasedDataTypeProcessor for
-  // AUTOFILL_WALLET_DATA or AUTOFILL_VALUABLE.
-  if (data.legacy_parent_id == "0") {
-    // Ignore the permanent root node as that one should have no client tag
-    // hash.
-    return;
-  }
-  switch (data_type) {
-    case AUTOFILL_WALLET_DATA:
-      CHECK(data.specifics.has_autofill_wallet());
-      data.client_tag_hash = ClientTagHash::FromUnhashed(
-          AUTOFILL_WALLET_DATA,
-          autofill::GetUnhashedClientTagFromAutofillWalletSpecifics(
-              data.specifics.autofill_wallet()));
-      break;
-    case AUTOFILL_VALUABLE:
-      CHECK(data.specifics.has_autofill_valuable());
-      data.client_tag_hash = ClientTagHash::FromUnhashed(
-          AUTOFILL_VALUABLE,
-          autofill::GetUnhashedClientTagFromAutofillValuableSpecifics(
-              data.specifics.autofill_valuable()));
-      break;
-    default:
-      // Other datatypes populate the client tag hash in the protocol and there
-      // is no need to infer it client-side.
-      break;
-  }
-}
 
 void AdaptWebAuthnClientTagHash(syncer::EntityData& data) {
   // Google Play Services may create entities where the client_tag_hash doesn't
@@ -766,7 +726,6 @@ DataTypeWorker::DecryptionStatus DataTypeWorker::PopulateUpdateResponseData(
   } else if (data_type == WEBAUTHN_CREDENTIAL) {
     AdaptWebAuthnClientTagHash(data);
   }
-  MaybeAdaptClientTagIfMissing(data_type, data);
 
   response_data->entity = std::move(data);
   return SUCCESS;

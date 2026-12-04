@@ -21,7 +21,6 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/threading/thread_restrictions.h"
-#include "components/autofill/core/common/credit_card_number_validation.h"
 #include "components/feedback/redaction_tool/ip_address.h"
 #include "components/feedback/redaction_tool/pii_types.h"
 #ifdef USE_SYSTEM_RE2
@@ -553,12 +552,6 @@ bool FindAndConsumeAndGetSkipped(std::string_view* input,
   return FindAndConsumeAndGetSkippedN(input, pattern, skipped_input, args);
 }
 
-bool HasRepeatedChar(std::string_view text, char c) {
-  return std::adjacent_find(text.begin(), text.end(), [c](char c1, char c2) {
-           return (c1 == c) && (c2 == c);
-         }) != text.end();
-}
-
 // The following MAC addresses will not be redacted as they are not specific
 // to a device but have general meanings.
 const char* const kUnredactedMacAddresses[] = {
@@ -598,7 +591,6 @@ std::map<PIIType, std::set<std::string>> RedactionTool::Detect(
 
   std::map<PIIType, std::set<std::string>> detected;
 
-  RedactCreditCardNumbers(input, &detected);
   RedactMACAddresses(input, &detected);
   // This function will add to |detected| only on Chrome OS as Android app
   // storage paths are only detected for Chrome OS.
@@ -647,13 +639,6 @@ std::string RedactionTool::RedactAndKeepSelected(
   // Copy |input| so we can modify it.
   std::string redacted = input;
 
-  // Do this before MAC addresses as credit cards can use the - as identifier as
-  // well and the length could also match a MAC address. Since the credit card
-  // check does additional validation against issuer length and Luhns checksum
-  // the number of false positives should be lower when ordered like this.
-  if (!pii_types_to_keep.Has(PIIType::kCreditCard)) {
-    redacted = RedactCreditCardNumbers(std::move(redacted), nullptr);
-  }
   if (!pii_types_to_keep.Has(PIIType::kMACAddress)) {
     redacted = RedactMACAddresses(std::move(redacted), nullptr);
   }
@@ -680,10 +665,6 @@ std::string RedactionTool::RedactAndKeepSelected(
                                                        redaction_start);
 
   return redacted;
-}
-
-void RedactionTool::EnableCreditCardRedaction(const bool enabled) {
-  redact_credit_cards_ = enabled;
 }
 
 RE2* RedactionTool::GetRegExp(const std::string& pattern) {
@@ -880,100 +861,6 @@ std::string RedactionTool::RedactAndroidAppStoragePaths(
 #else
   return input;
 #endif  // BUILDFLAG(IS_CHROMEOS)
-}
-
-std::string RedactionTool::RedactCreditCardNumbers(
-    const std::string& input,
-    std::map<PIIType, std::set<std::string>>* detected) {
-  std::string result;
-  result.reserve(input.size());
-
-  RE2* cc_re = GetRegExp(
-      "[^\\d\\n]{1,5}[ :='\"]"  // pre sequence: Make sure we're not
-                                // matching a memory dump or in some
-                                // continuous string of numbers.
-      "((?:[\\d -]){12,37})"    // sequence: Creditcard length is 12-19 and we
-                                // allow up to one separation character (space
-                                // or hyphen) between each of them.
-      "(\n|\\D{2,3})");         // post sequence: Not trying to match inside a
-                                // continuous number block, so the characters
-                                // after the potential match should either be a
-                                // newline or 2-3 non digits.
-
-  std::string_view text(input);
-  std::string_view skipped;
-  std::string_view sequence;
-  std::string_view post_sequence;
-
-  while (FindAndConsumeAndGetSkipped(&text, *cc_re, &skipped, &sequence,
-                                     &post_sequence)) {
-    result.append(skipped);
-    metrics_recorder_->RecordCreditCardRedactionHistogram(
-        CreditCardDetection::kRegexMatch);
-
-    // Timestamps in ms have a surprisingly high number of false positives.
-    // Also log entries but those usually only match if there are several spaces
-    // tying unrelated numbers together.
-    if (post_sequence.find("ms") != std::string_view::npos) {
-      metrics_recorder_->RecordCreditCardRedactionHistogram(
-          CreditCardDetection::kTimestamp);
-      result.append(sequence);
-      result.append(post_sequence);
-      continue;
-    }
-
-    if (HasRepeatedChar(sequence, ' ') || HasRepeatedChar(sequence, '-')) {
-      metrics_recorder_->RecordCreditCardRedactionHistogram(
-          CreditCardDetection::kRepeatedChars);
-      result.append(sequence);
-      result.append(post_sequence);
-      continue;
-    }
-
-    const std::u16string stripped_number =
-        autofill::StripSeparatorsAndNormalizeDigits(
-            base::UTF8ToUTF16(sequence));
-    const std::string u8number = base::UTF16ToUTF8(stripped_number);
-
-    const auto cc_it = credit_cards_.find(u8number);
-    if (cc_it != credit_cards_.cend()) {
-      result += cc_it->second;
-      result.append(post_sequence);
-      metrics_recorder_->RecordCreditCardRedactionHistogram(
-          CreditCardDetection::kValidated);
-      metrics_recorder_->RecordPIIRedactedHistogram(PIIType::kCreditCard);
-      continue;
-    }
-
-    const bool only_zeros =
-        stripped_number.find_first_not_of(u'0', 0) == std::u16string::npos;
-    if (!only_zeros && autofill::IsValidCreditCardNumber(stripped_number)) {
-      metrics_recorder_->RecordCreditCardRedactionHistogram(
-          CreditCardDetection::kValidated);
-      const auto& [it, success] = credit_cards_.emplace(
-          u8number,
-          base::StrCat({"(CREDITCARD: ",
-                        base::NumberToString(credit_cards_.size() + 1), ")"}));
-      if (redact_credit_cards_) {
-        metrics_recorder_->RecordPIIRedactedHistogram(PIIType::kCreditCard);
-        result += it->second;
-      } else {
-        result.append(sequence);
-      }
-      if (detected) {
-        (*detected)[PIIType::kCreditCard].insert(it->first);
-      }
-    } else {
-      metrics_recorder_->RecordCreditCardRedactionHistogram(
-          CreditCardDetection::kDoesntValidate);
-      result.append(sequence);
-    }
-    result.append(post_sequence);
-  }
-
-  result.append(text);
-
-  return result;
 }
 
 std::string RedactionTool::RedactIbans(

@@ -41,7 +41,6 @@ std::string GetOsVersion() {
 scoped_refptr<feedback::FeedbackData> RedactFeedbackData(
     scoped_refptr<feedback::FeedbackData> feedback_data) {
   redaction::RedactionTool redactor;
-  redactor.EnableCreditCardRedaction(true);
   feedback_data->RedactDescription(redactor);
   return feedback_data;
 }

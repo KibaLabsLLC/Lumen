@@ -202,34 +202,9 @@ const StringWithRedaction kStringsWithRedactions[] = {
      "/root/(HASH:2754 1)/foo", PIIType::kStableIdentifier},  // Hash string.
     {"B3mcFTkQAHofv94DDTUuVJGGEI/BbzsyDncplMCR2P4=", "(UID: 1)",
      PIIType::kStableIdentifier},
-    {"foo=4012-8888-8888-1881", "foo=(CREDITCARD: 1)", PIIType::kCreditCard},
-    {"foo=40 12 88 88 88 88 18 81", "foo=(CREDITCARD: 1)",
-     PIIType::kCreditCard},
-    // Max length
-    {"foo=5019717010103742", "foo=(CREDITCARD: 2)", PIIType::kCreditCard},
-    {"foo=5-0-1-9-7-1-7-0-1-0-1-0-3-7-4-2-7-8-7", "foo=(CREDITCARD: 3)",
-     PIIType::kCreditCard},
-    // Too long to match.
-    {"foo=5-0-1-9-7-1-7-0-1-0-1-0-3-7-4-2-7-8-7-2",
-     "foo=5-0-1-9-7-1-7-0-1-0-1-0-3-7-4-2-7-8-7-2", PIIType::kNone},
-    // Number is too long.
-    {"foo=12345678901234567894", "foo=12345678901234567894", PIIType::kNone},
-    // Number is too short.
-    {"foo=12345678903", "foo=12345678903", PIIType::kNone},
-    // Luhn checksum doesn't validate.
-    {"foo=4111 1111 1111 1112", "foo=4111 1111 1111 1112", PIIType::kNone},
-    // This is probably just a timestamp.
-    {"foo=4012888888881881ms", "foo=4012888888881881ms", PIIType::kNone},
-    // This is probably just a timestamp as well.
-    {"foo=4012888888881881 ms", "foo=4012888888881881 ms", PIIType::kNone},
     // Probably a log entry.
     {"foo=12:00:00.359  1000   155   155 INFO",
      "foo=12:00:00.359  1000   155   155 INFO", PIIType::kNone},
-    // Invalid IIN.
-    {"foo=0000-0000-0000-0000", "foo=0000-0000-0000-0000", PIIType::kNone},
-    // This is not a timestamp even though "ms" appears after the number.
-    {"Use 4012888888881881 or moms creditcard",
-     "Use (CREDITCARD: 1)or moms creditcard", PIIType::kCreditCard},
     {":GB82 WEST 1234 5698 7654 32", ":(IBAN: 1)", PIIType::kIBAN},
     {":GB33BUKB20201555555555", ":(IBAN: 2)", PIIType::kIBAN},
     {":GB82-WEST-1234-5698-7654-32", ":(IBAN: 1)", PIIType::kIBAN},
@@ -714,7 +689,6 @@ TEST_F(RedactionToolTest, RedactCustomPatternWithoutContext) {
 }
 
 TEST_F(RedactionToolTest, RedactChunk) {
-  redactor_.EnableCreditCardRedaction(true);
   std::string redaction_input;
   std::string redaction_output;
   ExpectBucketCount(kRedactionToolCallerHistogram,
@@ -742,12 +716,6 @@ TEST_F(RedactionToolTest, RedactChunk) {
   ExpectBucketCount(kRedactionToolCallerHistogram,
                     RedactionToolCaller::kUnknown, 0);
 
-  using enum CreditCardDetection;
-  ExpectBucketCount(kCreditCardRedactionHistogram, kRegexMatch, 0);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kTimestamp, 0);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kRepeatedChars, 0);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kDoesntValidate, 0);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kValidated, 0);
   EXPECT_EQ(metrics_tester_->GetNumBucketEntries(
                 RedactionToolMetricsRecorder::
                     GetTimeSpentRedactingHistogramNameForTesting()),
@@ -807,11 +775,6 @@ TEST_F(RedactionToolTest, RedactChunk) {
   ExpectBucketCount(kRedactionToolCallerHistogram,
                     RedactionToolCaller::kUnknown, 0);
 
-  ExpectBucketCount(kCreditCardRedactionHistogram, kRegexMatch, 16);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kTimestamp, 2);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kRepeatedChars, 1);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kDoesntValidate, 8);
-  ExpectBucketCount(kCreditCardRedactionHistogram, kValidated, 5);
   EXPECT_EQ(metrics_tester_->GetNumBucketEntries(
                 RedactionToolMetricsRecorder::
                     GetTimeSpentRedactingHistogramNameForTesting()),
@@ -819,7 +782,6 @@ TEST_F(RedactionToolTest, RedactChunk) {
 }
 
 TEST_F(RedactionToolTest, RedactAndKeepSelected) {
-  redactor_.EnableCreditCardRedaction(true);
   std::string redaction_input;
   std::string redaction_output;
   for (const auto& s : kStringsWithRedactions) {
@@ -988,8 +950,6 @@ TEST_F(RedactionToolTest, DetectPII) {
            "27540283740a0897ab7c8de0f809add2bacde78f",
            "B3mcFTkQAHofv94DDTUuVJGGEI/BbzsyDncplMCR2P4=",
        }},
-      {PIIType::kCreditCard,
-       {"4012888888881881", "5019717010103742", "5019717010103742787"}},
       {PIIType::kIBAN, {"GB82WEST12345698765432", "GB33BUKB20201555555555"}},
       {PIIType::kCrashId, {"153c963587d8d8d4", "153C963587D8D8D4b"}}};
 

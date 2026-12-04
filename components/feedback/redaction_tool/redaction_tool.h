@@ -96,19 +96,6 @@ class RedactionTool {
       const std::set<PIIType>& pii_types_to_keep,
       const base::Location& location = base::Location::Current());
 
-  // Setting `enabled` to `true` redacts credit card numbers in addition to
-  // gathering UMA metrics. If not called or `enabled` set to `false` credit
-  // cards will only be detected and gathered as UMA metric.
-  //
-  // This method is only temporary to validate that credit card redaction
-  // doesn't produce a large number of false positives in contexts where a lot
-  // of numbers are used. As there is no guaranteed context for credit cards we
-  // validate with several factors like Luhn checksum and IIN. Even with these
-  // in place the possibility of false positives remains, even though reduced by
-  // a lot. Until validation is complete, this should thus not be used in
-  // automated context like error/crash reporters.
-  void EnableCreditCardRedaction(bool enabled);
-
  private:
   friend class RedactionToolTest;
 
@@ -129,11 +116,6 @@ class RedactionTool {
   // redacted hashes to |detected| if |detected| is not nullptr.
   std::string RedactHashes(const std::string& input,
                            std::map<PIIType, std::set<std::string>>* detected);
-  // Redact credit card numbers matching the specific issuer length (if
-  // applicable) and matching the Luhn checksum.
-  std::string RedactCreditCardNumbers(
-      const std::string& input,
-      std::map<PIIType, std::set<std::string>>* detected);
   // Redacts IBANs from |input| and returns the redacted string. Adds the
   // redacted IBANs to |detected| under the |PIIType::kIBAN| if |detected| is
   // not a nullptr.
@@ -195,10 +177,6 @@ class RedactionTool {
   // incremented for each newly discovered hash.
   std::map<std::string, std::string> hashes_;
 
-  // Map of number only representation of a (probably) valid credit card to
-  // the redacted representation.
-  std::map<std::string, std::string> credit_cards_;
-
   // Map of IBANs discovered in strings to their redacted representations. The
   // key is stored without any separators.
   std::map<std::string, std::string> ibans_;
@@ -216,8 +194,6 @@ class RedactionTool {
   // Cache to prevent the repeated compilation of the same regular expression
   // pattern. Key is the string representation of the RegEx.
   std::map<std::string, std::unique_ptr<re2::RE2>> regexp_cache_;
-
-  bool redact_credit_cards_ = false;
 
   std::unique_ptr<RedactionToolMetricsRecorder> metrics_recorder_;
 

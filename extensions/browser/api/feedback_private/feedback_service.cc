@@ -152,7 +152,6 @@ void IncludeVariations(scoped_refptr<feedback::FeedbackData> feedback_data) {
 
 void RedactFeedbackData(scoped_refptr<feedback::FeedbackData> feedback_data) {
   redaction::RedactionTool redactor;
-  redactor.EnableCreditCardRedaction(true);
   feedback_data->RedactDescription(redactor);
 }
 
