@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//third_party/protobuf/proto_library.gni")
+
 assert(is_chromeos)
 
 component("install_attributes") {
@@ -13,6 +15,7 @@ component("install_attributes") {
     "//third_party/abseil-cpp:absl",
   ]
   deps = [
+    ":install_attributes_proto",
     "//chromeos/ash/components/dbus/cryptohome:cryptohome_proto",
     "//chromeos/ash/components/dbus/device_management:device_management_proto",
     "//chromeos/dbus/constants",
@@ -23,6 +26,11 @@ component("install_attributes") {
     "install_attributes.cc",
     "install_attributes.h",
   ]
+}
+
+proto_library("install_attributes_proto") {
+  sources = [ "install_attributes.proto" ]
+  proto_out_dir = "chromeos/ash/components/install_attributes"
 }
 
 source_set("test_support") {
@@ -41,9 +49,9 @@ source_set("unit_tests") {
   testonly = true
   deps = [
     ":install_attributes",
+    ":install_attributes_proto",
     "//base",
     "//base/test:test_support",
-    "//chromeos/ash/components/dbus/cryptohome:cryptohome_proto",
     "//chromeos/ash/components/dbus/device_management",
     "//chromeos/dbus/constants",
     "//chromeos/dbus/tpm_manager",

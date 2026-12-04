@@ -1,0 +1,26 @@
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Wire format of the install attributes lockbox cache file written by
+// lockbox-cache and read by ash::InstallAttributes. The field numbers and types
+// are a persisted OS-level contract and must not change. The message used to be
+// defined in components/policy/proto/install_attributes.proto; it lives here
+// now that nothing else uses the policy protos.
+
+syntax = "proto2";
+
+option optimize_for = LITE_RUNTIME;
+
+package ash.install_attributes;
+
+message SerializedInstallAttributes {
+  message Attribute {
+    required string name = 1;
+    required bytes value = 2;
+  }
+  // Specifies the version of the install attributes used to write the file.
+  // Should be incremented when fallback behavior is needed.
+  optional uint32 version = 1 [default = 1];
+  repeated Attribute attributes = 2;
+};

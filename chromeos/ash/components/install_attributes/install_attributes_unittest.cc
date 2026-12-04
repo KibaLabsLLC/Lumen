@@ -14,8 +14,8 @@
 #include "base/run_loop.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/task_environment.h"
-#include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 #include "chromeos/ash/components/dbus/device_management/install_attributes_util.h"
+#include "chromeos/ash/components/install_attributes/install_attributes.pb.h"
 #include "chromeos/dbus/constants/dbus_paths.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager_client.h"
 #include "google_apis/gaia/gaia_auth_util.h"
@@ -65,10 +65,10 @@ class InstallAttributesTest : public testing::Test {
   }
 
   void SetAttribute(
-      cryptohome::SerializedInstallAttributes* install_attrs_proto,
+      install_attributes::SerializedInstallAttributes* install_attrs_proto,
       const std::string& name,
       const std::string& value) {
-    cryptohome::SerializedInstallAttributes::Attribute* attribute;
+    install_attributes::SerializedInstallAttributes::Attribute* attribute;
     attribute = install_attrs_proto->add_attributes();
     attribute->set_name(name);
     attribute->set_value(value);
@@ -204,7 +204,7 @@ TEST_F(InstallAttributesTest, ConsumerDevice) {
 }
 
 TEST_F(InstallAttributesTest, Init) {
-  cryptohome::SerializedInstallAttributes install_attrs_proto;
+  install_attributes::SerializedInstallAttributes install_attrs_proto;
   SetAttribute(&install_attrs_proto, InstallAttributes::kAttrEnterpriseOwned,
                "true");
   const std::string blob(install_attrs_proto.SerializeAsString());
@@ -218,7 +218,7 @@ TEST_F(InstallAttributesTest, Init) {
 }
 
 TEST_F(InstallAttributesTest, InitForEnterpriseDemo) {
-  cryptohome::SerializedInstallAttributes install_attrs_proto;
+  install_attributes::SerializedInstallAttributes install_attrs_proto;
   SetAttribute(&install_attrs_proto, InstallAttributes::kAttrEnterpriseOwned,
                "true");
   SetAttribute(&install_attrs_proto, InstallAttributes::kAttrEnterpriseDomain,

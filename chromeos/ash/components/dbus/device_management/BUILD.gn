@@ -14,7 +14,9 @@ component("device_management") {
   deps = [
     ":device_management_proto",
     "//base",
+    "//chromeos/ash/components/install_attributes:install_attributes_proto",
     "//chromeos/dbus/common",
+    "//chromeos/dbus/constants",
     "//dbus",
   ]
 

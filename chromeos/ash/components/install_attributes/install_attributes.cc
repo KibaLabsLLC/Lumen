@@ -24,6 +24,7 @@
 #include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 #include "chromeos/ash/components/dbus/device_management/device_management_interface.pb.h"
 #include "chromeos/ash/components/dbus/device_management/install_attributes_util.h"
+#include "chromeos/ash/components/install_attributes/install_attributes.pb.h"
 #include "chromeos/dbus/constants/dbus_paths.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager.pb.h"
 #include "chromeos/dbus/tpm_manager/tpm_manager_client.h"
@@ -146,7 +147,7 @@ void InstallAttributes::Init(const base::FilePath& cache_file) {
     return;
   }
 
-  cryptohome::SerializedInstallAttributes install_attrs_proto;
+  install_attributes::SerializedInstallAttributes install_attrs_proto;
   if (!install_attrs_proto.ParseFromArray(buf, len)) {
     LOG(ERROR) << "Failed to parse install attributes cache.";
     return;
