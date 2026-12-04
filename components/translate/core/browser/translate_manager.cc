@@ -28,7 +28,6 @@
 #include "components/language/core/browser/language_model.h"
 #include "components/language/core/common/language_experiments.h"
 #include "components/language/core/common/locale_util.h"
-#include "components/language_detection/core/constants.h"
 #include "components/prefs/pref_service.h"
 #include "components/translate/core/browser/language_state.h"
 #include "components/translate/core/browser/page_translated_details.h"
@@ -62,6 +61,11 @@
 
 namespace translate {
 namespace {
+
+// The language code reported when the language of a page could not be
+// detected. It matches the unknown-language sentinel of the language detection
+// component (CLD's "und") and tells the server to detect the language itself.
+constexpr char kUnknownLanguageCode[] = "und";
 
 using ::base::i18n::GetKnownLanguageTag;
 using ::base::i18n::GetLanguageTagFromString;
@@ -449,7 +453,7 @@ void TranslateManager::TranslatePage(std::string_view original_source_lang,
   // server side auto language detection.
   std::string source_lang(original_source_lang);
   if (!TranslateDownloadManager::IsSupportedLanguage(source_lang))
-    source_lang = std::string(language_detection::kUnknownLanguageCode);
+    source_lang = std::string(kUnknownLanguageCode);
 
   // Capture the translate event if we were triggered from the menu.
   if (triggered_from_menu) {
@@ -465,7 +469,7 @@ void TranslateManager::TranslatePage(std::string_view original_source_lang,
     // page with multiple languages we often detect same language, but the
     // Translation service is able to translate the various languages using it's
     // own language detection.
-    source_lang = language_detection::kUnknownLanguageCode;
+    source_lang = kUnknownLanguageCode;
   }
 
   // Trigger the "translating now" UI.
@@ -627,7 +631,7 @@ void TranslateManager::PageTranslated(std::string_view source_lang,
   language_state_.set_translation_error(error_type != TranslateErrors::NONE);
 
   if ((error_type == TranslateErrors::NONE) &&
-      source_lang != language_detection::kUnknownLanguageCode &&
+      source_lang != kUnknownLanguageCode &&
       !TranslateDownloadManager::IsSupportedLanguage(source_lang)) {
     error_type = TranslateErrors::UNSUPPORTED_LANGUAGE;
   }
@@ -697,7 +701,7 @@ std::string TranslateManager::GetTargetLanguage(
   // preference.
   // We don't enable auto translate feature in incognito profiles so this will
   // always be empty for incognito.
-  if (source_lang_code != language_detection::kUnknownLanguageCode) {
+  if (source_lang_code != kUnknownLanguageCode) {
     const std::string forced_lang = GetForcedTranslateLanguage();
     if (!forced_lang.empty() &&
         TranslateDownloadManager::IsSupportedLanguage(forced_lang)) {
@@ -1192,7 +1196,7 @@ void TranslateManager::FilterForHrefTranslate(
       // "und" as the source language to make the translate service attempt to
       // detect the language as it processes the page content.
       decision->href_translate_source =
-          language_detection::kUnknownLanguageCode;
+          kUnknownLanguageCode;
     } else {
       decision->PreventAutoHrefTranslate();
       decision->PreventShowingHrefTranslateUI();
@@ -1232,7 +1236,7 @@ void TranslateManager::FilterForPredefinedTarget(
     // and send "und" as the source language to make the translate service
     // attempt to detect the language as it processes the page content.
     decision->predefined_translate_source =
-        language_detection::kUnknownLanguageCode;
+        kUnknownLanguageCode;
   }
 }
 
