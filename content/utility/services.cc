@@ -106,10 +106,6 @@ extern sandbox::TargetServices* g_utility_target_services;
 #include "media/mojo/services/mediadrm_support_service.h"  // nogncheck
 #endif  // BUILDFLAG(IS_ANDROID)
 
-#if BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-#include "chromeos/ash/experiences/arc/video_accelerator/oop_arc_video_accelerator_factory.h"
-#endif  // BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-
 #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
 #include "media/mojo/services/oop_video_decoder_factory_process_service.h"  // nogncheck
 #endif  // BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
@@ -383,15 +379,6 @@ auto RunXrDeviceService(
 }
 #endif
 
-#if BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-auto RunOOPArcVideoAcceleratorFactoryService(
-    mojo::PendingReceiver<arc::mojom::VideoAcceleratorFactory> receiver) {
-  return std::make_unique<arc::OOPArcVideoAcceleratorFactory>(
-      std::move(receiver));
-}
-#endif  // BUILDFLAG(IS_CHROMEOS) && \
-        // BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-
 #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
 auto RunOOPVideoDecoderFactoryProcessService(
     mojo::PendingReceiver<media::mojom::VideoDecoderFactoryProcess> receiver) {
@@ -474,11 +461,6 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
 #if BUILDFLAG(ENABLE_VR) && !BUILDFLAG(IS_ANDROID)
   services.Add(RunXrDeviceService);
 #endif
-
-#if BUILDFLAG(IS_CHROMEOS) && BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-  services.Add(RunOOPArcVideoAcceleratorFactoryService);
-#endif  // BUILDFLAG(IS_CHROMEOS) && \
-        // BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
 
 #if BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
   services.Add(RunVideoEncodeAcceleratorProviderFactory);

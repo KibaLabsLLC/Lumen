@@ -31,53 +31,44 @@ constexpr char kUser1[] = "user1@test.com";
 constexpr char kDummyCollectionId[] = "testCollectionId";
 
 // Returns a set of images with the given |type|.
-std::vector<backdrop::Image> ImageSet(backdrop::Image_ImageType type,
+std::vector<OnlineWallpaperImage> ImageSet(OnlineWallpaperImageType type,
                                       size_t size) {
-  std::vector<backdrop::Image> images;
+  std::vector<OnlineWallpaperImage> images;
   for (size_t i = 0; i < size; i++) {
-    images.emplace_back();
-    images.back().set_image_url(
-        base::StringPrintf("https://test_wallpaper/%zu", i));
-    // A "unique" asset id.
-    images.back().set_asset_id(42 + i);
-    // Images should all have a different unit id except in a light/dark pair.
-    images.back().set_unit_id(13 + i);
-    images.back().set_image_type(type);
+    // A "unique" asset id and unit id, except in a light/dark pair.
+    images.push_back(OnlineWallpaperImage{
+        /*asset_id=*/42 + i, /*unit_id=*/13 + i,
+        base::StringPrintf("https://test_wallpaper/%zu", i), type});
   }
   return images;
 }
 
 // Returns the time of day wallpapers in order of light, morning, late
 // afternoon, and dark.
-std::vector<backdrop::Image> TimeOfDayImageSet() {
+std::vector<OnlineWallpaperImage> TimeOfDayImageSet() {
   const uint64_t kUnitId = 439;
-  const std::vector<backdrop::Image_ImageType> image_types = {
-      backdrop::Image::IMAGE_TYPE_LIGHT_MODE,
-      backdrop::Image::IMAGE_TYPE_MORNING_MODE,
-      backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE,
-      backdrop::Image::IMAGE_TYPE_DARK_MODE};
+  const std::vector<OnlineWallpaperImageType> image_types = {
+      OnlineWallpaperImageType::kLightMode,
+      OnlineWallpaperImageType::kMorningMode,
+      OnlineWallpaperImageType::kLateAfternoonMode,
+      OnlineWallpaperImageType::kDarkMode};
 
-  std::vector<backdrop::Image> images;
+  std::vector<OnlineWallpaperImage> images;
   for (size_t i = 0; i < image_types.size(); ++i) {
     const uint64_t asset_id = i + 99;
     const std::string url =
         base::StringPrintf("https://preferred_wallpaper/images/%zu", asset_id);
-    backdrop::Image image;
-    image.set_asset_id(asset_id);
-    image.set_unit_id(kUnitId);
-    image.set_image_type(image_types[i]);
-    image.set_image_url(url);
-    images.push_back(image);
+    images.push_back(OnlineWallpaperImage{asset_id, kUnitId, url,
+                                          image_types[i]});
   }
   return images;
 }
 
 std::vector<OnlineWallpaperVariant> ConvertToVariants(
-    const std::vector<backdrop::Image>& image_set) {
+    const std::vector<OnlineWallpaperImage>& image_set) {
   std::vector<OnlineWallpaperVariant> variants;
-  for (const backdrop::Image& image : image_set) {
-    variants.emplace_back(image.asset_id(), GURL(image.image_url()),
-                          image.image_type());
+  for (const OnlineWallpaperImage& image : image_set) {
+    variants.emplace_back(image.asset_id, GURL(image.image_url), image.type);
   }
   return variants;
 }
@@ -128,7 +119,7 @@ TEST_F(OnlineWallpaperVariantInfoFetcherTest,
   // Add some images for a new collection id.
   const std::string kCollectionId = "FetchDaily";
   client_.AddCollection(kCollectionId,
-                        ImageSet(backdrop::Image::IMAGE_TYPE_UNKNOWN, 6u));
+                        ImageSet(OnlineWallpaperImageType::kUnknown, 6u));
 
   // First fetch
   base::test::TestFuture<std::optional<OnlineWallpaperParams>> test_future;
@@ -167,23 +158,14 @@ TEST_F(OnlineWallpaperVariantInfoFetcherTest,
   const uint64_t kUnitId = 432;
 
   // Initially populate the collection with images we won't use.
-  std::vector<backdrop::Image> images =
-      ImageSet(backdrop::Image::IMAGE_TYPE_UNKNOWN, 6u);
+  std::vector<OnlineWallpaperImage> images =
+      ImageSet(OnlineWallpaperImageType::kUnknown, 6u);
 
   // Push a dark and light asset that share a unit id.
-  backdrop::Image light_image;
-  light_image.set_asset_id(kLightAssetId);
-  light_image.set_unit_id(kUnitId);
-  light_image.set_image_type(backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
-  light_image.set_image_url(kLightUrl);
-  images.push_back(light_image);
-
-  backdrop::Image dark_image;
-  dark_image.set_asset_id(kDarkAssetId);
-  dark_image.set_unit_id(kUnitId);
-  dark_image.set_image_type(backdrop::Image::IMAGE_TYPE_DARK_MODE);
-  dark_image.set_image_url(kDarkUrl);
-  images.push_back(dark_image);
+  images.push_back(OnlineWallpaperImage{
+      kLightAssetId, kUnitId, kLightUrl, OnlineWallpaperImageType::kLightMode});
+  images.push_back(OnlineWallpaperImage{
+      kDarkAssetId, kUnitId, kDarkUrl, OnlineWallpaperImageType::kDarkMode});
 
   client_.AddCollection(kCollectionId, images);
 
@@ -200,9 +182,9 @@ TEST_F(OnlineWallpaperVariantInfoFetcherTest,
       result->variants,
       UnorderedElementsAre(
           OnlineWallpaperVariant(kLightAssetId, GURL(kLightUrl),
-                                 backdrop::Image::IMAGE_TYPE_LIGHT_MODE),
+                                 OnlineWallpaperImageType::kLightMode),
           OnlineWallpaperVariant(kDarkAssetId, GURL(kDarkUrl),
-                                 backdrop::Image::IMAGE_TYPE_DARK_MODE)));
+                                 OnlineWallpaperImageType::kDarkMode)));
 }
 
 // Verify that time of day variants with matching unit id are matched with the
@@ -243,7 +225,7 @@ TEST_F(OnlineWallpaperVariantInfoFetcherTest, FetchOnlineWallpaper_FromInfo) {
   const std::string kCollectionId = "PrePopulatedCollection";
   const uint64_t kUnitId = 31;
   const std::vector<OnlineWallpaperVariant> kVariants = {OnlineWallpaperVariant(
-      kAssetId, kUrl, backdrop::Image::IMAGE_TYPE_UNKNOWN)};
+      kAssetId, kUrl, OnlineWallpaperImageType::kUnknown)};
   OnlineWallpaperParams params(
       kAccount1, kCollectionId, WallpaperLayout::WALLPAPER_LAYOUT_CENTER,
       /*preview_mode=*/false, /*from_user=*/true,

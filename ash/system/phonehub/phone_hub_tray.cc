@@ -20,8 +20,6 @@
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
-#include "ash/system/eche/eche_icon_loading_indicator_view.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/system/phonehub/onboarding_nudge_controller.h"
 #include "ash/system/phonehub/phone_hub_content_view.h"
@@ -76,7 +74,6 @@ constexpr int kHidePhoneHubIconCommandId = 1;
 // Padding for tray icons (dp; the button that shows the phone_hub menu).
 constexpr int kTrayIconMainAxisInset = 6;
 constexpr int kTrayIconCrossAxisInset = 0;
-constexpr int kEcheIconMinSize = 24;
 constexpr int kIconSpacing = 12;
 
 constexpr int kHidePhoneHubContexMenuIconSize = 20;
@@ -107,29 +104,6 @@ PhoneHubTray::PhoneHubTray(Shelf* shelf)
   observed_session_.Observe(Shell::Get()->session_controller());
 
   tray_container()->SetMargin(kTrayIconMainAxisInset, kTrayIconCrossAxisInset);
-  // TODO(nayebi): Think about constructing the eche_icon outside of this class,
-  // either as an input argument or being set through a setter.
-  auto eche_icon = std::make_unique<views::ImageButton>(base::BindRepeating(
-      &PhoneHubTray::EcheIconActivated, weak_factory_.GetWeakPtr()));
-  eche_icon->SetButtonController(std::make_unique<views::ButtonController>(
-      /*views::Button*=*/eche_icon.get(),
-      std::make_unique<TrayBackgroundView::TrayButtonControllerDelegate>(
-          /*views::Button*=*/eche_icon.get(),
-          TrayBackgroundViewCatalogName::kPhoneHub)));
-  eche_icon->SetImageVerticalAlignment(
-      views::ImageButton::VerticalAlignment::ALIGN_MIDDLE);
-  eche_icon->SetImageHorizontalAlignment(
-      views::ImageButton::HorizontalAlignment::ALIGN_CENTER);
-  eche_icon->SetMinimumImageSize(gfx::Size(kEcheIconMinSize, kEcheIconMinSize));
-  eche_icon->SetTooltipText(
-      l10n_util::GetStringUTF16(IDS_ASH_PHONE_HUB_TRAY_ACCESSIBLE_NAME));
-  eche_icon->SetVisible(false);
-  eche_loading_indicator_ = eche_icon->AddChildView(
-      std::make_unique<EcheIconLoadingIndicatorView>(eche_icon.get()));
-  eche_loading_indicator_->SetVisible(false);
-  eche_icon_ = tray_container()->AddChildView(std::move(eche_icon));
-  eche_icon_->SetPaintToLayer();
-  eche_icon_->layer()->SetFillsBoundsOpaquely(false);
   tray_container()->SetSpacingBetweenChildren(kIconSpacing);
   auto icon = std::make_unique<views::ImageButton>(base::BindRepeating(
       &PhoneHubTray::PhoneHubIconActivated, weak_factory_.GetWeakPtr()));
@@ -170,9 +144,6 @@ PhoneHubTray::PhoneHubTray(Shelf* shelf)
 PhoneHubTray::~PhoneHubTray() {
   if (bubble_)
     bubble_->bubble_view()->ResetDelegate();
-  if (phone_hub_manager_) {
-    phone_hub_manager_->GetAppStreamManager()->RemoveObserver(this);
-  }
   if (phone_hub_manager_ && onboarding_nudge_controller_) {
     phone_hub_manager_->GetFeatureStatusProvider()->RemoveObserver(
         onboarding_nudge_controller_.get());
@@ -183,12 +154,6 @@ PhoneHubTray::~PhoneHubTray() {
 void PhoneHubTray::SetPhoneHubManager(
     phonehub::PhoneHubManager* phone_hub_manager) {
   ui_controller_->SetPhoneHubManager(phone_hub_manager);
-  if (phone_hub_manager_) {
-    phone_hub_manager_->GetAppStreamManager()->RemoveObserver(this);
-  }
-  if (phone_hub_manager) {
-    phone_hub_manager->GetAppStreamManager()->AddObserver(this);
-  }
   phone_hub_manager_ = phone_hub_manager;
   if (phone_hub_manager_ && onboarding_nudge_controller_) {
     phone_hub_manager_->GetFeatureStatusProvider()->AddObserver(
@@ -385,50 +350,6 @@ bool PhoneHubTray::IsPhoneHubIconClickedWhenNudgeVisible() {
   return is_icon_clicked_when_nudge_visible_;
 }
 
-void PhoneHubTray::OnAppStreamUpdate(
-    const phonehub::proto::AppStreamUpdate app_stream_update) {
-  auto* app = &app_stream_update.foreground_app();
-  // TODO(nayebi): Try to extract this decoding process into a shared code
-  // inside the icon decoder.
-  // Decode the icon
-  std::unique_ptr<std::vector<phonehub::IconDecoder::DecodingData>>
-      decoding_data_list =
-          std::make_unique<std::vector<phonehub::IconDecoder::DecodingData>>();
-  std::hash<std::string> str_hash;
-  std::string key = app->package_name() + base::NumberToString(app->user_id());
-  phonehub::IconDecoder::DecodingData decoding_data =
-      phonehub::IconDecoder::DecodingData(str_hash(key), app->icon());
-  // load with default image
-  decoding_data.result =
-      gfx::Image(CreateVectorIcon(kPhoneHubPhoneIcon, gfx::kGoogleGrey700));
-  decoding_data_list->push_back(decoding_data);
-  phone_hub_manager_->GetIconDecoder()->BatchDecode(
-      std::move(decoding_data_list),
-      base::BindOnce(&PhoneHubTray::OnIconsDecoded, weak_factory_.GetWeakPtr(),
-                     app->visible_name()));
-}
-
-void PhoneHubTray::OnIconsDecoded(
-    std::string visible_name,
-    std::unique_ptr<std::vector<phonehub::IconDecoder::DecodingData>>
-        decoding_data_list) {
-  if (decoding_data_list->empty())
-    return;
-  EcheTray* eche_tray = Shell::GetPrimaryRootWindowController()
-                            ->GetStatusAreaWidget()
-                            ->eche_tray();
-  if (!eche_tray)
-    return;
-
-  eche_tray->SetIcon(decoding_data_list->front().result,
-                     base::UTF8ToUTF16(visible_name));
-}
-
-void PhoneHubTray::SetEcheIconActivationCallback(
-    base::RepeatingCallback<void()> callback) {
-  eche_icon_callback_ = std::move(callback);
-}
-
 void PhoneHubTray::CloseBubbleInternal() {
   if (!bubble_)
     return;
@@ -447,11 +368,6 @@ void PhoneHubTray::CloseBubbleInternal() {
 
   if (phone_status_view_dont_use_) {
     phone_status_view_dont_use_ = nullptr;
-  }
-
-  if (phone_hub_manager_->GetAppStreamLauncherDataModel()) {
-    phone_hub_manager_->GetAppStreamLauncherDataModel()
-        ->SetShouldShowMiniLauncher(false);
   }
 
   bubble_.reset();
@@ -511,17 +427,12 @@ void PhoneHubTray::UpdateHeaderVisibility() {
 
   DCHECK(ui_controller_.get());
   auto ui_state = ui_controller_->ui_state();
-  GetPhoneStatusView()->SetVisible(
-      ui_state != PhoneHubUiController::UiState::kMiniLauncher);
+  GetPhoneStatusView()->SetVisible(true);
 }
 
 void PhoneHubTray::TemporarilyDisableAnimation() {
   base::SequencedTaskRunner::GetCurrentDefault()->PostDelayedTask(
       FROM_HERE, DisableShowAnimation().Release(), base::Seconds(5));
-}
-
-void PhoneHubTray::EcheIconActivated(const ui::Event& event) {
-  eche_icon_callback_.Run();
 }
 
 void PhoneHubTray::PhoneHubIconActivated(const ui::Event& event) {

@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <utility>
 
-#include "ash/ambient/ambient_controller.h"
 #include "ash/birch/birch_coral_item.h"
 #include "ash/birch/birch_coral_provider.h"
 #include "ash/birch/birch_item_remover.h"
@@ -86,15 +85,12 @@ class CoralControllerTestBase : public AshTestBase {
     birch_model->SetClientAndInit(birch_client_.get());
 
     // BirchWeatherProvider fetches weather in the morning if a non-stub user is
-    // signed in (which ScopedCoralGenAIAvailability does). On official/branded
-    // builds, AmbientController defaults to AmbientBackendControllerImpl which
-    // makes real network requests that hang in unit tests. Install
-    // FakeAmbientBackendControllerImpl so weather fetches complete immediately.
-    // Reset existing controller first to satisfy DCHECK(!g_ambient_backend_controller).
-    Shell::Get()->ambient_controller()->set_backend_controller_for_testing(
-        nullptr);
-    Shell::Get()->ambient_controller()->set_backend_controller_for_testing(
-        std::make_unique<FakeAmbientBackendControllerImpl>());
+    // signed in (which ScopedCoralGenAIAvailability does). Install
+    // FakeAmbientBackendControllerImpl so weather fetches complete immediately
+    // instead of hanging on a network request. AmbientBackendController::Get()
+    // returns whatever instance was constructed last, so the fixture owns it.
+    fake_ambient_backend_controller_ =
+        std::make_unique<FakeAmbientBackendControllerImpl>();
 
     base::RunLoop run_loop;
     birch_model->GetItemRemoverForTest()->SetProtoInitCallbackForTest(
@@ -108,8 +104,7 @@ class CoralControllerTestBase : public AshTestBase {
   }
 
   void TearDown() override {
-    Shell::Get()->ambient_controller()->set_backend_controller_for_testing(
-        nullptr);
+    fake_ambient_backend_controller_.reset();
     Shell::Get()->birch_model()->SetClientAndInit(nullptr);
     birch_client_.reset();
     // Do not reset `coral_gen_ai_availability_` here: it installs the
@@ -121,6 +116,8 @@ class CoralControllerTestBase : public AshTestBase {
 
  private:
   std::unique_ptr<TestBirchClient> birch_client_;
+  std::unique_ptr<FakeAmbientBackendControllerImpl>
+      fake_ambient_backend_controller_;
   std::unique_ptr<ScopedCoralGenAIAvailability> coral_gen_ai_availability_;
 
   base::test::ScopedFeatureList feature_list_{features::kCoralFeature};

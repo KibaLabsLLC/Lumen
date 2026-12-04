@@ -9,15 +9,8 @@
 
 #include "base/functional/callback.h"
 #include "base/time/time.h"
-#include "chromeos/ash/components/phonehub/app_stream_launcher_data_model.h"
-#include "chromeos/ash/components/phonehub/app_stream_manager.h"
 
 namespace ash {
-
-namespace eche_app {
-class EcheConnectionStatusHandler;
-class SystemInfoProvider;
-}  // namespace eche_app
 
 namespace phonehub {
 
@@ -33,12 +26,10 @@ class NotificationManager;
 class OnboardingUiTracker;
 class PhoneModel;
 class PingManager;
-class RecentAppsInteractionHandler;
 class ScreenLockManager;
 class TetherController;
 class UserActionRecorder;
 class IconDecoder;
-class AppStreamManager;
 class PhoneHubUiReadinessRecorder;
 class PhoneHubStructuredMetricsLogger;
 
@@ -64,24 +55,13 @@ class PhoneHubManager {
   GetNotificationInteractionHandler() = 0;
   virtual NotificationManager* GetNotificationManager() = 0;
   virtual OnboardingUiTracker* GetOnboardingUiTracker() = 0;
-  virtual AppStreamLauncherDataModel* GetAppStreamLauncherDataModel() = 0;
   virtual PhoneModel* GetPhoneModel() = 0;
   virtual PingManager* GetPingManager() = 0;
-  virtual RecentAppsInteractionHandler* GetRecentAppsInteractionHandler() = 0;
   virtual ScreenLockManager* GetScreenLockManager() = 0;
   virtual TetherController* GetTetherController() = 0;
   virtual UserActionRecorder* GetUserActionRecorder() = 0;
   virtual IconDecoder* GetIconDecoder() = 0;
-  virtual AppStreamManager* GetAppStreamManager() = 0;
-  virtual eche_app::EcheConnectionStatusHandler*
-  GetEcheConnectionStatusHandler() = 0;
   virtual PhoneHubUiReadinessRecorder* GetPhoneHubUiReadinessRecorder() = 0;
-  virtual void SetEcheConnectionStatusHandler(
-      eche_app::EcheConnectionStatusHandler*
-          eche_connection_status_handler) = 0;
-  virtual void SetSystemInfoProvider(
-      eche_app::SystemInfoProvider* system_info_provider) = 0;
-  virtual eche_app::SystemInfoProvider* GetSystemInfoProvider() = 0;
   virtual PhoneHubStructuredMetricsLogger*
   GetPhoneHubStructuredMetricsLogger() = 0;
 

@@ -8,7 +8,6 @@
 #include <optional>
 
 #include "ash/accessibility/magnifier/docked_magnifier_controller.h"
-#include "ash/annotator/annotator_controller.h"
 #include "ash/capture_mode/capture_mode_behavior.h"
 #include "ash/capture_mode/capture_mode_camera_controller.h"
 #include "ash/capture_mode/capture_mode_camera_preview_view.h"
@@ -135,10 +134,6 @@ CameraPreviewView* GetCameraPreviewView() {
       ->camera_preview_view();
 }
 
-bool PointerHighlightingEnabled() {
-  return !Shell::Get()->annotator_controller()->is_annotator_enabled();
-}
-
 }  // namespace
 
 // -----------------------------------------------------------------------------
@@ -245,15 +240,6 @@ VideoRecordingWatcher::VideoRecordingWatcher(
   //    capture mode session to take a screenshot while recording a video).
   window_being_recorded_->AddPreTargetHandler(
       this, ui::EventTarget::Priority::kAccessibility);
-
-  if (active_behavior_->ShouldCreateAnnotationsOverlayController()) {
-    std::optional<gfx::Rect> region_bounds =
-        recording_source_ == CaptureModeSource::kRegion
-            ? std::optional<gfx::Rect>(partial_region_bounds_)
-            : std::nullopt;
-    Shell::Get()->annotator_controller()->CreateAnnotationOverlayForWindow(
-        window_being_recorded_, region_bounds);
-  }
 
   controller_->camera_controller()->OnRecordingStarted(active_behavior_);
 
@@ -579,7 +565,7 @@ void VideoRecordingWatcher::OnMouseEvent(ui::MouseEvent* event) {
       if (camera_preview_view)
         camera_preview_view->MaybeBlurFocus(*event);
 
-      if (demo_tools_controller_ && PointerHighlightingEnabled()) {
+      if (demo_tools_controller_) {
         demo_tools_controller_->PerformMousePressAnimation(location_in_window);
       }
     }
@@ -595,7 +581,7 @@ void VideoRecordingWatcher::OnMouseEvent(ui::MouseEvent* event) {
 }
 
 void VideoRecordingWatcher::OnTouchEvent(ui::TouchEvent* event) {
-  if (demo_tools_controller_ && PointerHighlightingEnabled()) {
+  if (demo_tools_controller_) {
     demo_tools_controller_->OnTouchEvent(
         event->type(), event->pointer_details().id,
         GetEventLocationInWindow(window_being_recorded_, *event));

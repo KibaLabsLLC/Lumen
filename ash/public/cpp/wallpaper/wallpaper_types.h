@@ -5,6 +5,9 @@
 #ifndef ASH_PUBLIC_CPP_WALLPAPER_WALLPAPER_TYPES_H_
 #define ASH_PUBLIC_CPP_WALLPAPER_WALLPAPER_TYPES_H_
 
+#include <cstdint>
+#include <optional>
+#include <string>
 #include <string_view>
 
 #include "ash/public/cpp/ash_public_export.h"
@@ -72,9 +75,7 @@ enum class WallpaperType {
   kOnceGooglePhotos = 11,   // `WallpaperInfo.location` contains the Google
                             // Photos photo id.
   kOobe = 12,               // Wallpaper shown during OOBE if not overridden.
-  kSeaPen = 13,             // User selected wallpaper from the Manta API.
-                            // @see //components/manta
-  kCount = 14
+  kCount = 13
 };
 
 // The color profile type, ordered as the color profiles applied in
@@ -88,6 +89,33 @@ enum class ColorProfileType {
   LIGHT_MUTED,
 
   NUM_OF_COLOR_PROFILES,
+};
+
+// The image type of an online (Backdrop) wallpaper variant. These values are
+// written to the wallpaper pref, so they must stay stable.
+enum class OnlineWallpaperImageType {
+  kUnknown = 0,
+  kLightMode = 1,
+  kDarkMode = 2,
+  kMorningMode = 3,
+  kLateAfternoonMode = 4,
+  kPreviewMode = 5,
+};
+
+// One image of an online wallpaper collection, as returned by the browser.
+struct ASH_PUBLIC_EXPORT OnlineWallpaperImage {
+  uint64_t asset_id = 0;
+  // The unit that groups the variants of one wallpaper together.
+  uint64_t unit_id = 0;
+  std::string image_url;
+  OnlineWallpaperImageType type = OnlineWallpaperImageType::kUnknown;
+};
+
+// The parts of a Google Photos photo that Ash needs to use it as a wallpaper.
+struct ASH_PUBLIC_EXPORT GooglePhotosPhoto {
+  std::string id;
+  std::string url;
+  std::optional<std::string> dedup_key;
 };
 
 ASH_PUBLIC_EXPORT std::string_view WallpaperTypeToString(WallpaperType type);

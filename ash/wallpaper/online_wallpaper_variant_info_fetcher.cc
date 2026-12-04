@@ -14,7 +14,6 @@
 #include "ash/wallpaper/wallpaper_constants.h"
 #include "ash/wallpaper/wallpaper_metrics_manager.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_online_variant_utils.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "base/logging.h"
@@ -26,7 +25,7 @@ namespace {
 
 OnlineWallpaperVariantInfoFetcher* g_instance = nullptr;
 
-// The filtered results from a set of backdrop::Images for a given |location|
+// The filtered results from a set of OnlineWallpaperImages for a given |location|
 // and |unit_id| value.
 class VariantMatches {
  public:
@@ -40,10 +39,10 @@ class VariantMatches {
   // Filters |images| to only the entries that match |location|.
   static std::optional<VariantMatches> FromImages(
       const std::string& location,
-      const std::vector<backdrop::Image>& images) {
+      const std::vector<OnlineWallpaperImage>& images) {
     // Find the exact image in the |images| collection.
     auto image_iter =
-        std::ranges::find(images, location, &backdrop::Image::image_url);
+        std::ranges::find(images, location, &OnlineWallpaperImage::image_url);
 
     if (image_iter == images.end()) {
       return std::nullopt;
@@ -57,14 +56,12 @@ class VariantMatches {
   // `location`, `unit_id` is used instead.
   static std::optional<VariantMatches> FromImages(
       uint64_t unit_id,
-      const std::vector<backdrop::Image>& images) {
+      const std::vector<OnlineWallpaperImage>& images) {
     std::vector<OnlineWallpaperVariant> variants;
     for (const auto& image : images) {
-      if (image.unit_id() == unit_id) {
-        variants.emplace_back(image.asset_id(), GURL(image.image_url()),
-                              image.has_image_type()
-                                  ? image.image_type()
-                                  : backdrop::Image::IMAGE_TYPE_UNKNOWN);
+      if (image.unit_id == unit_id) {
+        variants.emplace_back(image.asset_id, GURL(image.image_url),
+                          image.type);
       }
     }
     if (variants.empty()) {
@@ -214,7 +211,7 @@ void OnlineWallpaperVariantInfoFetcher::OnSingleFetch(
     std::unique_ptr<OnlineWallpaperRequest> request,
     FetchParamsCallback callback,
     bool success,
-    const backdrop::Image& image) {
+    const OnlineWallpaperImage& image) {
   if (!success) {
     std::move(callback).Run(std::nullopt);
     return;
@@ -229,7 +226,7 @@ void OnlineWallpaperVariantInfoFetcher::OnSingleFetch(
       collection_id,
       base::BindOnce(
           &OnlineWallpaperVariantInfoFetcher::FindAndSetOnlineWallpaperVariants,
-          weak_factory_.GetWeakPtr(), std::move(request), image.image_url(),
+          weak_factory_.GetWeakPtr(), std::move(request), image.image_url,
           std::move(callback)));
 }
 
@@ -238,7 +235,7 @@ void OnlineWallpaperVariantInfoFetcher::FindAndSetOnlineWallpaperVariants(
     const std::string& location,
     FetchParamsCallback callback,
     bool success,
-    const std::vector<backdrop::Image>& images) {
+    const std::vector<OnlineWallpaperImage>& images) {
   if (!success) {
     LOG(WARNING) << "Failed to fetch online wallpapers";
     std::move(callback).Run(std::nullopt);
@@ -264,7 +261,7 @@ void OnlineWallpaperVariantInfoFetcher::OnTimeOfDayWallpapersFetched(
     uint64_t unit_id,
     FetchParamsCallback callback,
     bool success,
-    const std::vector<backdrop::Image>& images) {
+    const std::vector<OnlineWallpaperImage>& images) {
   if (!success) {
     LOG(WARNING) << "Failed to fetch online wallpapers";
     std::move(callback).Run(std::nullopt);

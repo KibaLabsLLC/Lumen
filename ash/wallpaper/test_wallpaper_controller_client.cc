@@ -4,8 +4,6 @@
 
 #include "ash/wallpaper/test_wallpaper_controller_client.h"
 
-#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "base/i18n/time_formatting.h"
 #include "base/logging.h"
 #include "base/time/time.h"
@@ -13,29 +11,20 @@
 namespace ash {
 
 TestWallpaperControllerClient::TestWallpaperControllerClient() {
-  std::vector<backdrop::Image>& images = variations_[kDummyCollectionId];
-  backdrop::Image image1;
-  image1.set_asset_id(1);
-  image1.set_image_url("https://best_wallpaper/1");
-  image1.add_attribution()->set_text("test");
-  image1.set_unit_id(1);
-  image1.set_image_type(backdrop::Image::IMAGE_TYPE_DARK_MODE);
-  images.push_back(image1);
-
-  backdrop::Image image2;
-  image2.set_asset_id(2);
-  image2.set_image_url("https://best_wallpaper/2");
-  image2.add_attribution()->set_text("test");
-  image2.set_unit_id(1);
-  image2.set_image_type(backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
-  images.push_back(image2);
+  std::vector<OnlineWallpaperImage>& images = variations_[kDummyCollectionId];
+  images.push_back(OnlineWallpaperImage{
+      /*asset_id=*/1, /*unit_id=*/1, "https://best_wallpaper/1",
+      OnlineWallpaperImageType::kDarkMode});
+  images.push_back(OnlineWallpaperImage{
+      /*asset_id=*/2, /*unit_id=*/1, "https://best_wallpaper/2",
+      OnlineWallpaperImageType::kLightMode});
 }
 
 TestWallpaperControllerClient::~TestWallpaperControllerClient() = default;
 
 void TestWallpaperControllerClient::AddCollection(
     const std::string& collection_id,
-    const std::vector<backdrop::Image>& images) {
+    const std::vector<OnlineWallpaperImage>& images) {
   variations_[collection_id] = images;
 }
 
@@ -57,12 +46,12 @@ void TestWallpaperControllerClient::FetchDailyRefreshWallpaper(
   auto iter = variations_.find(collection_id);
   fetch_daily_refresh_wallpaper_param_ = collection_id;
   if (fetch_daily_refresh_info_fails_ || iter == variations_.end()) {
-    std::move(callback).Run(/*success=*/false, std::move(backdrop::Image()));
+    std::move(callback).Run(/*success=*/false, OnlineWallpaperImage());
     return;
   }
 
   image_index_ = ++image_index_ % iter->second.size();
-  backdrop::Image image(iter->second.at(image_index_));
+  OnlineWallpaperImage image(iter->second.at(image_index_));
   std::move(callback).Run(/*success=*/true, std::move(image));
 }
 
@@ -72,11 +61,12 @@ void TestWallpaperControllerClient::FetchImagesForCollection(
   fetch_images_for_collection_count_++;
   auto iter = variations_.find(collection_id);
   if (fetch_images_for_collection_fails_ || iter == variations_.end()) {
-    std::move(callback).Run(/*success=*/false, std::vector<backdrop::Image>());
+    std::move(callback).Run(/*success=*/false,
+                            std::vector<OnlineWallpaperImage>());
     return;
   }
 
-  std::vector<backdrop::Image> images = iter->second;
+  std::vector<OnlineWallpaperImage> images = iter->second;
   std::move(callback).Run(/*success=*/true, std::move(images));
 }
 
@@ -88,7 +78,7 @@ void TestWallpaperControllerClient::FetchGooglePhotosPhoto(
   auto iter = wallpaper_google_photos_integration_enabled_.find(account_id);
   if (iter != wallpaper_google_photos_integration_enabled_.end() &&
       !iter->second) {
-    std::move(callback).Run(/*photo=*/nullptr, /*success=*/true);
+    std::move(callback).Run(/*photo=*/std::nullopt, /*success=*/true);
     return;
   }
   base::Time time;
@@ -99,13 +89,11 @@ void TestWallpaperControllerClient::FetchGooglePhotosPhoto(
                                                  .hour = 12};
   CHECK(base::Time::FromUTCExploded(kTime, &time));
   if (fetch_google_photos_photo_fails_ || google_photo_has_been_deleted_) {
-    std::move(callback).Run(nullptr,
+    std::move(callback).Run(std::nullopt,
                             /*success=*/google_photo_has_been_deleted_);
   } else {
     std::move(callback).Run(
-        personalization_app::mojom::GooglePhotosPhoto::New(
-            id, "dedup_key", "test_name", base::TimeFormatFriendlyDate(time),
-            GURL("https://google.com/picture.png"), "home"),
+        GooglePhotosPhoto{id, "https://google.com/picture.png", "dedup_key"},
         /*success=*/true);
   }
 }

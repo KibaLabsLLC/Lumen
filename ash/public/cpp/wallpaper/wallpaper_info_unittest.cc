@@ -7,7 +7,6 @@
 #include "ash/public/cpp/wallpaper/google_photos_wallpaper_params.h"
 #include "ash/public/cpp/wallpaper/online_wallpaper_params.h"
 #include "ash/public/cpp/wallpaper/wallpaper_types.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "base/time/time.h"
 #include "base/values.h"
 #include "components/account_id/account_id.h"
@@ -56,7 +55,7 @@ TEST_F(WallpaperInfoTest, ToAndFromDict) {
         /*daily_refresh_enabled=*/false, kUnitId,
         /*variants=*/
         {{kAssetId, GURL("https://example.com/image.png"),
-          backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+          OnlineWallpaperImageType::kUnknown}});
     WallpaperInfo actual_info = WallpaperInfo(params, params.variants[0]);
     base::DictValue dict = actual_info.ToDict();
     std::optional<WallpaperInfo> expected_info = WallpaperInfo::FromDict(dict);

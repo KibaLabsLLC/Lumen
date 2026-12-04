@@ -30,7 +30,6 @@
 #include "ash/keyboard/keyboard_controller_impl.h"
 #include "ash/media/media_controller_impl.h"
 #include "ash/public/cpp/accelerator_actions.h"
-#include "ash/public/cpp/annotator/annotator_controller_base.h"
 #include "ash/public/cpp/app_types_util.h"
 #include "ash/public/cpp/capture_mode/capture_mode_api.h"
 #include "ash/public/cpp/new_window_delegate.h"
@@ -720,9 +719,8 @@ bool CanTogglePrivacyScreen() {
 }
 
 bool CanToggleProjectorMarker() {
-  auto* annotator_controller = AnnotatorControllerBase::Get();
-  return annotator_controller &&
-         annotator_controller->GetAnnotatorAvailability();
+  // The projector marker was drawn by the removed annotation overlay.
+  return false;
 }
 
 bool CanToggleResizeLockMenu() {
@@ -1803,11 +1801,7 @@ void TogglePrivacyScreen() {
   controller->SetEnabled(!controller->GetEnabled());
 }
 
-void ToggleProjectorMarker() {
-  if (auto* annotator_controller = AnnotatorControllerBase::Get()) {
-    annotator_controller->ToggleAnnotationTray();
-  }
-}
+void ToggleProjectorMarker() {}
 
 void ToggleStylusTools() {
   StatusAreaWidget* status_area_widget =

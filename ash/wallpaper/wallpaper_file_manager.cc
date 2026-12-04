@@ -70,15 +70,6 @@ base::FilePath GetExistingWallpaperPath(const WallpaperType type,
 
   wallpaper_path = wallpaper_dir.Append(location);
 
-  if (type == WallpaperType::kSeaPen) {
-    // SeaPen wallpaper stores WallpaperInfo::location with just the numeric id
-    // with no extension. In that case, `ReplaceExtension` will simply append
-    // ".jpg". However, other code paths may call this with location="xxx.jpg".
-    // `ReplaceExtension` behavior is therefore safer than calling
-    // `AddExtension` which may result in ".jpg.jpg".
-    wallpaper_path = wallpaper_path.ReplaceExtension(".jpg");
-  }
-
   if (!base::PathExists(wallpaper_path)) {
     return base::FilePath();
   }
@@ -197,9 +188,8 @@ base::FilePath SaveWallpaperPerType(const WallpaperType type,
     }
     case WallpaperType::kOnceGooglePhotos:
     case WallpaperType::kDailyGooglePhotos:
-    case WallpaperType::kSeaPen:
-      // Save the Google Photo and Sea Pen wallpaper in original size to the
-      // local file system.
+      // Save the Google Photo wallpaper in original size to the local file
+      // system.
       return SaveWallpaperToPath(type, wallpaper_dir, file_name, layout, image);
     default:
       NOTREACHED() << "Invalid wallpaper type.";

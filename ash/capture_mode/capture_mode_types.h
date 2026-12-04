@@ -88,7 +88,6 @@ enum class AudioRecordingMode {
 // Specifies the capture mode behavior types.
 enum class BehaviorType {
   kDefault,
-  kProjector,
   kGameDashboard,
   kSunfish,
 };

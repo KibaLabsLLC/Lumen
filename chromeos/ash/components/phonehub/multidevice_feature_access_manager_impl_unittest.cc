@@ -6,7 +6,6 @@
 
 #include <memory>
 
-#include "ash/webui/eche_app_ui/pref_names.h"
 #include "chromeos/ash/components/phonehub/combined_access_setup_operation.h"
 #include "chromeos/ash/components/phonehub/fake_connection_scheduler.h"
 #include "chromeos/ash/components/phonehub/fake_feature_status_provider.h"
@@ -130,7 +129,7 @@ class MultideviceFeatureAccessManagerImplTest : public testing::Test {
     fake_message_sender_ = std::make_unique<FakeMessageSender>();
     fake_connection_scheduler_ = std::make_unique<FakeConnectionScheduler>();
     pref_service_.registry()->RegisterIntegerPref(
-        eche_app::prefs::kAppsAccessStatus,
+        prefs::kAppsAccessStatus,
         /*default_value=*/0);
   }
 
@@ -159,7 +158,7 @@ class MultideviceFeatureAccessManagerImplTest : public testing::Test {
 
   void InitializeAppsAccessStatus(MultideviceFeatureAccessManager::AccessStatus
                                       apps_access_expected_status) {
-    pref_service_.SetInteger(eche_app::prefs::kAppsAccessStatus,
+    pref_service_.SetInteger(prefs::kAppsAccessStatus,
                              static_cast<int>(apps_access_expected_status));
   }
 
@@ -204,7 +203,7 @@ class MultideviceFeatureAccessManagerImplTest : public testing::Test {
   void VerifyAppsAccessGrantedState(
       MultideviceFeatureAccessManager::AccessStatus expected_status) {
     EXPECT_EQ(static_cast<int>(expected_status),
-              pref_service_.GetInteger(eche_app::prefs::kAppsAccessStatus));
+              pref_service_.GetInteger(prefs::kAppsAccessStatus));
     EXPECT_EQ(expected_status, manager_->GetAppsAccessStatus());
   }
 

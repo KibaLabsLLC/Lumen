@@ -240,13 +240,8 @@ void RecordScreenshotNotificationQuickAction(CaptureQuickAction action) {
 
 void RecordSaveToLocation(CaptureModeSaveToLocation save_location,
                           const CaptureModeBehavior* behavior) {
-  // Save-to location metrics should not be recorded for the
-  // projector-inititated capture mode session.
-  const CaptureModeBehavior* modified_behavior =
-      behavior->behavior_type() == BehaviorType::kProjector ? nullptr
-                                                            : behavior;
   base::UmaHistogramEnumeration(
-      BuildHistogramName(kSaveToLocationHistogramRootWord, modified_behavior,
+      BuildHistogramName(kSaveToLocationHistogramRootWord, behavior,
                          /*append_ui_mode_suffix=*/true),
       save_location);
 }

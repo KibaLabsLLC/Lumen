@@ -530,14 +530,6 @@ void VideoConferenceTray::ConstructBubbleWithMediaApps(MediaApps apps) {
   toggle_bubble_button_->SetToggled(true);
 }
 
-void VideoConferenceTray::SetBackgroundReplaceUiVisible(bool visible) {
-  auto* bubble_view = GetBubbleView();
-  if (bubble_view) {
-    views::AsViewClass<video_conference::BubbleView>(bubble_view)
-        ->SetBackgroundReplaceUiVisible(visible);
-  }
-}
-
 BEGIN_METADATA(VideoConferenceTray)
 END_METADATA
 

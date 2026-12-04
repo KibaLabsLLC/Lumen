@@ -7,13 +7,11 @@
 
 #include <string>
 
-#include "ash/annotator/annotator_test_util.h"
 #include "ash/capture_mode/capture_mode_camera_controller.h"
 #include "ash/capture_mode/capture_mode_controller.h"
 #include "ash/capture_mode/capture_mode_types.h"
 #include "ash/capture_mode/test_capture_mode_delegate.h"
 #include "ash/capture_mode/user_nudge_controller.h"
-#include "ash/public/cpp/test/mock_projector_client.h"
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
@@ -179,37 +177,6 @@ void SelectCaptureModeRegion(ui::test::EventGenerator* event_generator,
 
 // Verifies that capture mode session is active and has behavior of `type`.
 void VerifyActiveBehavior(BehaviorType type);
-
-// Defines a helper class to allow setting up and testing the Projector feature
-// in multiple test fixtures. Note that this helper initializes the Projector-
-// related features in its constructor, so test fixtures that use this should
-// also initialize their `ScopedFeatureList` in their constructors to avoid
-// DCHECKing when nested ScopedFeatureLists being destroyed in a different order
-// than they are initialized.
-class ProjectorCaptureModeIntegrationHelper {
- public:
-  ProjectorCaptureModeIntegrationHelper();
-  ProjectorCaptureModeIntegrationHelper(
-      const ProjectorCaptureModeIntegrationHelper&) = delete;
-  ProjectorCaptureModeIntegrationHelper& operator=(
-      const ProjectorCaptureModeIntegrationHelper&) = delete;
-  ~ProjectorCaptureModeIntegrationHelper() = default;
-
-  MockProjectorClient* projector_client() { return &projector_client_; }
-
-  // Sets up the projector feature. Must be called after `AshTestBase::SetUp()`
-  // has been called.
-  void SetUp();
-
-  bool CanStartProjectorSession() const;
-
-  // Starts a new projector capture session.
-  void StartProjectorModeSession();
-
- private:
-  MockProjectorClient projector_client_;
-  AnnotatorIntegrationHelper annotator_helper_;
-};
 
 // Defines a waiter to observe the visibility change of the view.
 class ViewVisibilityChangeWaiter : public views::ViewObserver {

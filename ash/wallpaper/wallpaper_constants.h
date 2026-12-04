@@ -31,11 +31,6 @@ inline constexpr uint64_t kDefaultTimeOfDayWallpaperUnitId = 18;
 inline constexpr std::string_view kAlternateWallpaperCustomizationId = "navi";
 inline constexpr uint64_t kAlternateTimeOfDayWallpaperUnitId = 19;
 
-// The subdirectory name for storing SeaPen wallpaper. There is a SeaPen
-// subdirectory in the global wallpaper directory, and in
-// <user_profile_directory>/wallpaper/sea_pen.
-inline constexpr char kSeaPenWallpaperDirName[] = "sea_pen";
-
 }  // namespace ash::wallpaper_constants
 
 #endif  // ASH_WALLPAPER_WALLPAPER_CONSTANTS_H_

@@ -233,11 +233,6 @@ class ASH_EXPORT RootWindowController {
   // Called when the login status changes after login (such as lock/unlock).
   void UpdateAfterLoginStatusChange(LoginStatus status);
 
-  void CreateAmbientWidget();
-  void CloseAmbientWidget(bool immediately);
-  bool HasAmbientWidget() const;
-
-  views::Widget* ambient_widget_for_testing() { return ambient_widget_.get(); }
   AppMenuModelAdapter* menu_model_adapter_for_testing() {
     return root_window_menu_model_adapter_.get();
   }
@@ -345,7 +340,6 @@ class ASH_EXPORT RootWindowController {
 
   std::unique_ptr<::wm::ScopedCaptureClient> capture_client_;
 
-  std::unique_ptr<views::Widget> ambient_widget_;
 
   std::unique_ptr<curtain::SecurityCurtainWidgetController>
       security_curtain_widget_controller_;

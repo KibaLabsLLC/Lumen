@@ -16,7 +16,6 @@
 #include "ash/system/tray/tray_bubble_view.h"
 #include "ash/system/video_conference/bubble/bubble_view_ids.h"
 #include "ash/system/video_conference/bubble/return_to_app_panel.h"
-#include "ash/system/video_conference/bubble/set_camera_background_view.h"
 #include "ash/system/video_conference/bubble/set_value_effects_view.h"
 #include "ash/system/video_conference/bubble/title_view.h"
 #include "ash/system/video_conference/bubble/toggle_effects_view.h"
@@ -189,10 +188,6 @@ void BubbleView::AddedToWidget() {
         std::make_unique<SetValueEffectsView>(controller_));
   }
 
-  if (GetCameraEffectsController()->IsEligibleForBackgroundReplace()) {
-    set_camera_background_view_ = scroll_contents_view->AddChildView(
-        std::make_unique<SetCameraBackgroundView>(this, controller_.get()));
-  }
 }
 
 void BubbleView::ChildPreferredSizeChanged(View* child) {
@@ -202,16 +197,6 @@ void BubbleView::ChildPreferredSizeChanged(View* child) {
 
 bool BubbleView::CanActivate() const {
   return true;
-}
-
-void BubbleView::SetBackgroundReplaceUiVisible(bool visible) {
-  CHECK(GetCameraEffectsController()->is_eligible_for_background_replace() &&
-        set_camera_background_view_)
-      << "Can't show set_camera_background_view before it is constructed.";
-
-  views::AsViewClass<SetCameraBackgroundView>(set_camera_background_view_)
-      ->SetBackgroundReplaceUiVisible(visible);
-  ChildPreferredSizeChanged(set_camera_background_view_);
 }
 
 void BubbleView::OnDLCDownloadStateInError(

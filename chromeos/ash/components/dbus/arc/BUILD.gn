@@ -1,0 +1,23 @@
+# Copyright 2020 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//third_party/protobuf/proto_library.gni")
+
+assert(is_chromeos, "Non-ChromeOS builds cannot depend on //chromeos/ash")
+
+# The ARC dbus clients went away with ARC support, but the concierge protos
+# still import arc.proto, so keep the generated proto around.
+static_library("arc_proto") {
+  public_deps = [ ":arc_proto_lib" ]
+  all_dependent_configs = [ ":arc_proto_config" ]
+}
+
+config("arc_proto_config") {
+  include_dirs = [ "${root_gen_dir}/chromeos/ash/components/dbus" ]
+}
+
+proto_library("arc_proto_lib") {
+  sources = [ "//third_party/cros_system_api/dbus/arc/arc.proto" ]
+  proto_out_dir = "chromeos/ash/components/dbus/arc"
+}

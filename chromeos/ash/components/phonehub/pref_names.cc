@@ -59,14 +59,15 @@ const char kNeedsOneTimeNotificationAccessUpdate[] =
 // the numerical value associated with the ScreenLockManager::LockStatus enum.
 const char kScreenLockStatus[] = "cros.phonehub.screen_lock_status";
 
-// The last provided recent app information before the Eche disconnects. The
-// pref stores the vector value associated with Notification::AppMetadata.
-const char kRecentAppsHistory[] = "cros.phonehub.recent_apps_history";
-
 // Whether the phone supports setting up multiple features at the same time
 // using the FeatureSetupRequest.
 const char kFeatureSetupRequestSupported[] =
     "cros.phonehub.feature_setup_request_supported";
+
+// The last provided apps access status provided by the phone. This pref stores
+// the numerical value associated with the
+// phonehub::MultideviceFeatureAccessManager::AccessStatus enum.
+const char kAppsAccessStatus[] = "cros.echeapps.apps_access_status";
 
 const char kPhoneManufacturer[] = "cros.phonehub.phone_manufacturer";
 const char kPhoneModel[] = "cros.phonehub.phone_model";

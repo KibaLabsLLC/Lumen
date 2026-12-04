@@ -7,10 +7,8 @@
 #include <memory>
 
 #include "ash/constants/ash_features.h"
-#include "ash/system/phonehub/app_stream_connection_error_dialog.h"
 #include "ash/system/phonehub/camera_roll_view.h"
 #include "ash/system/phonehub/multidevice_feature_opt_in_view.h"
-#include "ash/system/phonehub/phone_hub_recent_apps_view.h"
 #include "ash/system/phonehub/phone_hub_view_ids.h"
 #include "ash/system/phonehub/phone_status_view.h"
 #include "ash/system/phonehub/quick_action_item.h"
@@ -74,24 +72,12 @@ PhoneConnectedView::PhoneConnectedView(
         camera_roll_manager, phone_hub_manager->GetUserActionRecorder()));
   }
 
-  auto* recent_apps_handler =
-      phone_hub_manager->GetRecentAppsInteractionHandler();
-  if (recent_apps_handler) {
-    AddChildView(std::make_unique<PhoneHubRecentAppsView>(
-        recent_apps_handler, phone_hub_manager, this));
-  }
-
   auto* ping_manager = phone_hub_manager->GetPingManager();
   if (ping_manager) {
     ping_manager->SendPingRequest();
   }
 
   phone_hub_manager->GetUserActionRecorder()->RecordUiOpened();
-
-  if (phone_hub_manager->GetAppStreamLauncherDataModel()) {
-    phone_hub_manager->GetAppStreamLauncherDataModel()->SetLauncherSize(
-        GetPreferredSize().height(), GetPreferredSize().width());
-  }
 }
 
 PhoneConnectedView::~PhoneConnectedView() = default;
@@ -99,51 +85,15 @@ PhoneConnectedView::~PhoneConnectedView() = default;
 void PhoneConnectedView::ChildPreferredSizeChanged(View* child) {
   // Resize the bubble when the child change its size.
   PreferredSizeChanged();
-  if (phone_hub_manager_ &&
-      phone_hub_manager_->GetAppStreamLauncherDataModel()) {
-    phone_hub_manager_->GetAppStreamLauncherDataModel()->SetLauncherSize(
-        GetPreferredSize().height(), GetPreferredSize().width());
-  }
 }
 
 void PhoneConnectedView::ChildVisibilityChanged(View* child) {
   // Resize the bubble when the child change its visibility.
   PreferredSizeChanged();
-  if (phone_hub_manager_ &&
-      phone_hub_manager_->GetAppStreamLauncherDataModel()) {
-    phone_hub_manager_->GetAppStreamLauncherDataModel()->SetLauncherSize(
-        GetPreferredSize().height(), GetPreferredSize().width());
-  }
 }
 
 phone_hub_metrics::Screen PhoneConnectedView::GetScreenForMetrics() const {
   return phone_hub_metrics::Screen::kPhoneConnected;
-}
-
-void PhoneConnectedView::ShowAppStreamErrorDialog(bool is_different_network,
-                                                  bool is_phone_on_cellular) {
-  app_stream_error_dialog_ = std::make_unique<AppStreamConnectionErrorDialog>(
-      this,
-      base::BindOnce(&PhoneConnectedView::OnAppStreamErrorDialogClosed,
-                     base::Unretained(this)),
-      base::BindOnce(&PhoneConnectedView::OnAppStreamErrorDialogButtonClicked,
-                     base::Unretained(this)),
-      is_different_network, is_phone_on_cellular);
-  app_stream_error_dialog_->UpdateBounds();
-  app_stream_error_dialog_->widget()->Show();
-}
-
-void PhoneConnectedView::OnAppStreamErrorDialogClosed() {
-  app_stream_error_dialog_.reset();
-}
-
-void PhoneConnectedView::OnAppStreamErrorDialogButtonClicked(
-    const ui::Event& event) {
-  auto* enable_hotspot = quick_actions_view_->GetEnableHotspotQuickActionItem();
-  if (enable_hotspot->IsToggled()) {
-    return;
-  }
-  enable_hotspot->icon_button()->NotifyClick(event);
 }
 
 BEGIN_METADATA(PhoneConnectedView)

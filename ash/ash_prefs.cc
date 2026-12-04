@@ -11,8 +11,6 @@
 #include "ash/accelerators/system_shortcut_behavior_policy.h"
 #include "ash/accessibility/accessibility_controller.h"
 #include "ash/accessibility/magnifier/docked_magnifier_controller.h"
-#include "ash/ambient/ambient_controller.h"
-#include "ash/ambient/managed/screensaver_images_policy_handler.h"
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/app_list/views/app_list_nudge_controller.h"
 #include "ash/birch/birch_coral_provider.h"
@@ -38,7 +36,6 @@
 #include "ash/login/ui/management_disclosure_field_trial.h"
 #include "ash/media/media_controller_impl.h"
 #include "ash/metrics/feature_discovery_duration_reporter_impl.h"
-#include "ash/projector/projector_controller_impl.h"
 #include "ash/public/cpp/holding_space/holding_space_prefs.h"
 #include "ash/public/cpp/lobster/lobster_enums.h"
 #include "ash/quick_insert/quick_insert_controller.h"
@@ -64,7 +61,6 @@
 #include "ash/system/input_device_settings/input_device_settings_metadata_manager.h"
 #include "ash/system/input_device_settings/input_device_settings_notification_controller.h"
 #include "ash/system/input_device_settings/input_device_tracker.h"
-#include "ash/system/keyboard_brightness/keyboard_backlight_color_controller.h"
 #include "ash/system/keyboard_brightness/keyboard_brightness_controller.h"
 #include "ash/system/mahi/mahi_nudge_controller.h"
 #include "ash/system/mahi/mahi_utils.h"
@@ -90,11 +86,9 @@
 #include "ash/system/video_conference/video_conference_tray_controller.h"
 #include "ash/touch/touch_devices_controller.h"
 #include "ash/user_education/user_education_controller.h"
-#include "ash/wallpaper/sea_pen_wallpaper_manager.h"
 #include "ash/wallpaper/wallpaper_daily_refresh_scheduler.h"
 #include "ash/wallpaper/wallpaper_pref_manager.h"
 #include "ash/wallpaper/wallpaper_time_of_day_scheduler.h"
-#include "ash/webui/help_app_ui/help_app_prefs.h"
 #include "ash/wm/desks/desks_restore_util.h"
 #include "ash/wm/desks/templates/saved_desk_util.h"
 #include "ash/wm/float/tablet_mode_tuck_education.h"
@@ -130,7 +124,6 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry,
   AshAcceleratorConfiguration::RegisterProfilePrefs(registry);
   AutozoomControllerImpl::RegisterProfilePrefs(registry);
   AutozoomNudgeController::RegisterProfilePrefs(registry);
-  AmbientController::RegisterProfilePrefs(registry);
   BirchBarController::RegisterProfilePrefs(registry);
   BirchCoralProvider::RegisterProfilePrefs(registry);
   BirchItem::RegisterProfilePrefs(registry);
@@ -159,7 +152,6 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry,
   GeolocationController::RegisterProfilePrefs(registry);
   GlanceablesController::RegisterUserProfilePrefs(registry);
   graduation_prefs::RegisterProfilePrefs(registry);
-  help_app::prefs::RegisterProfilePrefs(registry);
   holding_space_prefs::RegisterProfilePrefs(registry);
   HotspotInfoCache::RegisterProfilePrefs(registry);
   InputDeviceSettingsControllerImpl::RegisterProfilePrefs(registry);
@@ -168,7 +160,6 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry,
   LoginScreenController::RegisterProfilePrefs(registry, for_test);
   LogoutButtonTray::RegisterProfilePrefs(registry);
   LogoutConfirmationController::RegisterProfilePrefs(registry);
-  KeyboardBacklightColorController::RegisterPrefs(registry);
   KeyboardControllerImpl::RegisterProfilePrefs(registry, country);
   MahiNudgeController::RegisterProfilePrefs(registry);
   MediaControllerImpl::RegisterProfilePrefs(registry);
@@ -180,12 +171,10 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry,
   PciePeripheralNotificationController::RegisterProfilePrefs(registry);
   PrivacyHubController::RegisterProfilePrefs(registry);
   PrivacyScreenController::RegisterProfilePrefs(registry);
-  ProjectorControllerImpl::RegisterProfilePrefs(registry);
   QuickInsertController::RegisterProfilePrefs(registry);
   quick_pair::Mediator::RegisterProfilePrefs(registry);
   RegisterSystemShortcutBehaviorProfilePrefs(registry);
   ScannerController::RegisterProfilePrefs(registry);
-  ScreensaverImagesPolicyHandler::RegisterPrefs(registry);
   ShelfController::RegisterProfilePrefs(registry);
   SnoopingProtectionController::RegisterProfilePrefs(registry);
   system::BrightnessControllerChromeos::RegisterProfilePrefs(registry);
@@ -266,7 +255,6 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry, bool for_test) {
   LockStateController::RegisterPrefs(registry);
   quick_pair::Mediator::RegisterLocalStatePrefs(registry);
   QuickSettingsFooter::RegisterLocalStatePrefs(registry);
-  KeyboardBacklightColorController::RegisterPrefs(registry);
   BatterySaverController::RegisterLocalStatePrefs(registry);
   PowerSoundsController::RegisterLocalStatePrefs(registry);
   PowerNotificationController::RegisterLocalStatePrefs(registry);

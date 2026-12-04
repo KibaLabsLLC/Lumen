@@ -18,16 +18,16 @@ namespace {
 TEST(WallpaperOnlineVariantUtilsTest, FirstValidVariant) {
   const OnlineWallpaperVariant dark_variant =
       OnlineWallpaperVariant(1, GURL("http://example.com/1"),
-                             backdrop::Image_ImageType_IMAGE_TYPE_DARK_MODE);
+                             OnlineWallpaperImageType::kDarkMode);
   const OnlineWallpaperVariant light_variant =
       OnlineWallpaperVariant(2, GURL("http://example.com/2"),
-                             backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE);
+                             OnlineWallpaperImageType::kLightMode);
   const OnlineWallpaperVariant morning_variant =
       OnlineWallpaperVariant(3, GURL("http://example.com/3"),
-                             backdrop::Image_ImageType_IMAGE_TYPE_MORNING_MODE);
+                             OnlineWallpaperImageType::kMorningMode);
   const OnlineWallpaperVariant late_afternoon_variant = OnlineWallpaperVariant(
       4, GURL("http://example.com/4"),
-      backdrop::Image_ImageType_IMAGE_TYPE_LATE_AFTERNOON_MODE);
+      OnlineWallpaperImageType::kLateAfternoonMode);
 
   std::vector<OnlineWallpaperVariant> variants = {
       light_variant, dark_variant, morning_variant, late_afternoon_variant};
@@ -41,16 +41,16 @@ TEST(WallpaperOnlineVariantUtilsTest, FirstValidVariant) {
 }
 
 TEST(WallpaperOnlineVariantUtilsTest, IsSuitableOnlineWallpaperVariant) {
-  const std::map<ScheduleCheckpoint, backdrop::Image::ImageType>
+  const std::map<ScheduleCheckpoint, OnlineWallpaperImageType>
       expected_mapping = {
           {ScheduleCheckpoint::kSunrise,
-           backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE},
+           OnlineWallpaperImageType::kLightMode},
           {ScheduleCheckpoint::kMorning,
-           backdrop::Image_ImageType_IMAGE_TYPE_MORNING_MODE},
+           OnlineWallpaperImageType::kMorningMode},
           {ScheduleCheckpoint::kLateAfternoon,
-           backdrop::Image_ImageType_IMAGE_TYPE_LATE_AFTERNOON_MODE},
+           OnlineWallpaperImageType::kLateAfternoonMode},
           {ScheduleCheckpoint::kSunset,
-           backdrop::Image_ImageType_IMAGE_TYPE_DARK_MODE}};
+           OnlineWallpaperImageType::kDarkMode}};
 
   for (const auto& mapping_pair : expected_mapping) {
     const OnlineWallpaperVariant variant = OnlineWallpaperVariant(
@@ -61,19 +61,19 @@ TEST(WallpaperOnlineVariantUtilsTest, IsSuitableOnlineWallpaperVariant) {
 
 TEST(WallpaperOnlineVariantUtilsTest,
      IsSuitableOnlineWallpaperVariant_PreviewType) {
-  const std::map<ScheduleCheckpoint, backdrop::Image::ImageType>
+  const std::map<ScheduleCheckpoint, OnlineWallpaperImageType>
       expected_mapping = {{ScheduleCheckpoint::kSunrise,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE},
+                           OnlineWallpaperImageType::kPreviewMode},
                           {ScheduleCheckpoint::kMorning,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE},
+                           OnlineWallpaperImageType::kPreviewMode},
                           {ScheduleCheckpoint::kLateAfternoon,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE},
+                           OnlineWallpaperImageType::kPreviewMode},
                           {ScheduleCheckpoint::kSunset,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE},
+                           OnlineWallpaperImageType::kPreviewMode},
                           {ScheduleCheckpoint::kDisabled,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE},
+                           OnlineWallpaperImageType::kPreviewMode},
                           {ScheduleCheckpoint::kEnabled,
-                           backdrop::Image_ImageType_IMAGE_TYPE_PREVIEW_MODE}};
+                           OnlineWallpaperImageType::kPreviewMode}};
 
   for (const auto& mapping_pair : expected_mapping) {
     const OnlineWallpaperVariant variant = OnlineWallpaperVariant(
@@ -84,19 +84,19 @@ TEST(WallpaperOnlineVariantUtilsTest,
 
 TEST(WallpaperOnlineVariantUtilsTest,
      IsSuitableOnlineWallpaperVariant_MatchSubType) {
-  const std::map<ScheduleCheckpoint, backdrop::Image::ImageType>
+  const std::map<ScheduleCheckpoint, OnlineWallpaperImageType>
       expected_mapping = {{ScheduleCheckpoint::kSunrise,
-                           backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE},
+                           OnlineWallpaperImageType::kLightMode},
                           {ScheduleCheckpoint::kMorning,
-                           backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE},
+                           OnlineWallpaperImageType::kLightMode},
                           {ScheduleCheckpoint::kLateAfternoon,
-                           backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE},
+                           OnlineWallpaperImageType::kLightMode},
                           {ScheduleCheckpoint::kSunset,
-                           backdrop::Image_ImageType_IMAGE_TYPE_DARK_MODE},
+                           OnlineWallpaperImageType::kDarkMode},
                           {ScheduleCheckpoint::kDisabled,
-                           backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE},
+                           OnlineWallpaperImageType::kLightMode},
                           {ScheduleCheckpoint::kEnabled,
-                           backdrop::Image_ImageType_IMAGE_TYPE_DARK_MODE}};
+                           OnlineWallpaperImageType::kDarkMode}};
 
   for (const auto& mapping_pair : expected_mapping) {
     const OnlineWallpaperVariant variant = OnlineWallpaperVariant(

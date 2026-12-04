@@ -8,7 +8,6 @@
 #include <utility>
 #include <vector>
 
-#include "ash/ambient/ambient_controller.h"
 #include "ash/birch/birch_icon_cache.h"
 #include "ash/birch/birch_item.h"
 #include "ash/birch/birch_model.h"
@@ -48,16 +47,13 @@ class BirchWeatherProviderTest : public AshTestBase {
 
     image_downloader_ = std::make_unique<ash::TestImageDownloader>();
 
-    Shell::Get()->ambient_controller()->set_backend_controller_for_testing(
-        nullptr);
-    auto ambient_backend_controller =
+    owned_ambient_backend_controller_ =
         std::make_unique<FakeAmbientBackendControllerImpl>();
-    ambient_backend_controller_ = ambient_backend_controller.get();
-    Shell::Get()->ambient_controller()->set_backend_controller_for_testing(
-        std::move(ambient_backend_controller));
+    ambient_backend_controller_ = owned_ambient_backend_controller_.get();
   }
   void TearDown() override {
     ambient_backend_controller_ = nullptr;
+    owned_ambient_backend_controller_.reset();
     image_downloader_.reset();
     AshTestBase::TearDown();
   }
@@ -67,6 +63,8 @@ class BirchWeatherProviderTest : public AshTestBase {
   static void SetTestTime(base::Time test_time) { test_time_ = test_time; }
 
   raw_ptr<FakeAmbientBackendControllerImpl> ambient_backend_controller_;
+  std::unique_ptr<FakeAmbientBackendControllerImpl>
+      owned_ambient_backend_controller_;
   std::unique_ptr<TestImageDownloader> image_downloader_;
 
  private:
@@ -480,7 +478,7 @@ TEST_F(BirchWeatherProviderTest, AllowOneFetchAtATime) {
   auto* birch_model = Shell::Get()->birch_model();
   BirchWeatherProvider provider(birch_model);
 
-  // Set up the ambient controller so it pauses on FetchWeather().
+  // Set up the ambient backend controller so it pauses on FetchWeather().
   ambient_backend_controller_->set_run_fetch_weather_callback(false);
   ASSERT_EQ(ambient_backend_controller_->fetch_weather_count(), 0);
 

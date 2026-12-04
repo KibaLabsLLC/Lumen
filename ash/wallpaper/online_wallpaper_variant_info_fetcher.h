@@ -91,7 +91,7 @@ class ASH_EXPORT OnlineWallpaperVariantInfoFetcher {
   void OnSingleFetch(std::unique_ptr<OnlineWallpaperRequest> request,
                      FetchParamsCallback callback,
                      bool success,
-                     const backdrop::Image& image);
+                     const OnlineWallpaperImage& image);
 
   // Finishes variants fetch by populating the remaining fields for
   // OnlineWallpaperParams in |callback|. Combines data from |request| with
@@ -101,7 +101,7 @@ class ASH_EXPORT OnlineWallpaperVariantInfoFetcher {
       const std::string& location,
       FetchParamsCallback callback,
       bool success,
-      const std::vector<backdrop::Image>& images);
+      const std::vector<OnlineWallpaperImage>& images);
 
   // Used as callback when the time of day wallpapers are fetched.
   void OnTimeOfDayWallpapersFetched(
@@ -109,7 +109,7 @@ class ASH_EXPORT OnlineWallpaperVariantInfoFetcher {
       uint64_t unit_id,
       FetchParamsCallback callback,
       bool success,
-      const std::vector<backdrop::Image>& images);
+      const std::vector<OnlineWallpaperImage>& images);
 
   raw_ptr<WallpaperControllerClient> wallpaper_controller_client_ =
       nullptr;  // not owned

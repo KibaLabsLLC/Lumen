@@ -59,7 +59,6 @@
 #include "ash/shelf/test/hotseat_state_watcher.h"
 #include "ash/shelf/test/shelf_layout_manager_test_base.h"
 #include "ash/shell.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/ime_menu/ime_menu_tray.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/system/status_area_widget_test_helper.h"
@@ -5218,56 +5217,7 @@ TEST_P(NavigationWidgetRTLTest, VerifyHomeButtonBounds) {
   }
 }
 
-class ShelfLayoutManagerWithEcheTest : public ShelfLayoutManagerTestBase {
- public:
-  template <typename... TaskEnvironmentTraits>
-  explicit ShelfLayoutManagerWithEcheTest(TaskEnvironmentTraits&&... traits)
-      : ShelfLayoutManagerTestBase(
-            std::forward<TaskEnvironmentTraits>(traits)...) {}
-
- protected:
-  void SetUp() override { ShelfLayoutManagerTestBase::SetUp(); }
-
- private:
-  // Calling the factory constructor is enough to set it up.
-  TestAshWebViewFactory test_web_view_factory_;
-};
-
-TEST_F(ShelfLayoutManagerWithEcheTest, AutoHideShelfWithEcheHidden) {
-  // Create and maximize a widget to cycle force auto hidden shelf.
-  views::Widget* widget = CreateTestWidget();
-  widget->Maximize();
-  // Set the shelf to auto-hide.
-  Shelf* shelf = GetPrimaryShelf();
-  shelf->SetAutoHideBehavior(ShelfAutoHideBehavior::kAlways);
-  GetShelfLayoutManager()->UpdateVisibilityState(/*force_layout=*/false);
-
-  EXPECT_EQ(SHELF_AUTO_HIDE, shelf->GetVisibilityState());
-  EXPECT_EQ(SHELF_AUTO_HIDE_HIDDEN, shelf->GetAutoHideState());
-
-  // Create and show Eche Bubble.
-  StatusAreaWidget* status_area =
-      StatusAreaWidgetTestHelper::GetStatusAreaWidget();
-  SkBitmap bitmap;
-  bitmap.allocN32Pixels(30, 30);
-  gfx::ImageSkia image_skia = gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
-  image_skia.MakeThreadSafe();
-  status_area->eche_tray()->LoadBubble(
-      GURL("http://google.com"), gfx::Image(image_skia), u"app 1",
-      u"your phone",
-      eche_app::mojom::ConnectionStatus::kConnectionStatusDisconnected,
-      eche_app::mojom::AppStreamLaunchEntryPoint::RECENT_APPS);
-  status_area->eche_tray()->ShowBubble();
-  UpdateAutoHideStateNow();
-
-  EXPECT_EQ(SHELF_AUTO_HIDE_SHOWN, shelf->GetAutoHideState());
-
-  // Hide Eche Bubble.
-  status_area->eche_tray()->HideBubble();
-  UpdateAutoHideStateNow();
-
-  EXPECT_EQ(SHELF_AUTO_HIDE_HIDDEN, shelf->GetAutoHideState());
-}
+;
 
 class TrustedPinnedShelfLayoutManagerTest
     : public ShelfLayoutManagerTestBase,

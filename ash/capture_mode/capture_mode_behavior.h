@@ -38,7 +38,7 @@ struct CaptureModeSessionConfigs {
 };
 
 // Defines the interface for the capture mode behavior which will be implemented
-// by `DefaultBehavior` and `ProjectorBehavior`. The `CaptureModeController`
+// by `DefaultBehavior` and the other specialized behaviors. The
 // owns the instance of this interface.
 class CaptureModeBehavior {
  public:
@@ -93,7 +93,6 @@ class CaptureModeBehavior {
   virtual bool ShouldGifBeSupported() const;
   virtual bool ShouldShowPreviewNotification() const;
   virtual bool ShouldSkipVideoRecordingCountDown() const;
-  virtual bool ShouldCreateAnnotationsOverlayController() const;
   virtual bool ShouldShowUserNudge() const;
   virtual bool ShouldAutoSelectFirstCamera() const;
   virtual bool RequiresCaptureFolderCreation() const;
@@ -125,8 +124,8 @@ class CaptureModeBehavior {
   virtual void SetPreSelectedWindow(aura::Window* pre_selected_window);
 
   // Returns the client specific string component to be inserted to a histogram
-  // in order to differentiate the metrics for example "Projector." is used to
-  // indicate the histogram is for a projector-initiated capture mode session.
+  // in order to differentiate the metrics for example "GameDashboard." is used
+  // to indicate the histogram is for a game-dashboard capture mode session.
   virtual const char* GetClientMetricComponent() const;
 
   // Returns the client specific buttons info to be shown in the notification

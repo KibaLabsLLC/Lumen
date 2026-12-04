@@ -8,10 +8,9 @@
 #include "base/memory/ptr_util.h"
 #include "base/notreached.h"
 #include "base/run_loop.h"
+#include "base/strings/strcat.h"
 #include "base/strings/stringprintf.h"
 #include "base/values.h"
-#include "chromeos/ash/components/browser_context_helper/browser_context_helper.h"
-#include "chromeos/ash/components/browser_context_helper/fake_browser_context_helper_delegate.h"
 #include "chromeos/ash/components/login/login_state/login_state.h"
 #include "chromeos/ash/components/network/cellular_metrics_logger.h"
 #include "chromeos/ash/components/network/network_handler_test_helper.h"
@@ -30,6 +29,20 @@
 #include "google_apis/gaia/gaia_id.h"
 
 namespace ash::sync_wifi {
+
+namespace {
+
+// The directory ChromeOS names after a user's hash. Nothing in this tree maps
+// an AccountId to a browser context any more, so tests only need a stable path
+// to register the fake profile under.
+base::FilePath GetProfilePathForUserHash(std::string_view user_hash) {
+  // Matches user_manager::User::GetDirName(), which prefixes the hash with
+  // "u-", without requiring the user_manager library to be linked here.
+  return base::FilePath("/home/chronos").Append(
+      base::StrCat({"u-", user_hash}));
+}
+
+}  // namespace
 
 NetworkTestHelper::NetworkTestHelper()
     : CrosNetworkConfigTestHelper(/*initialize= */ false) {
@@ -76,9 +89,6 @@ NetworkTestHelper::NetworkTestHelper()
       /*network_configs_onc=*/base::ListValue(),
       /*global_network_config=*/base::DictValue());
 
-  browser_context_helper_ = std::make_unique<BrowserContextHelper>(
-      std::make_unique<FakeBrowserContextHelperDelegate>());
-
   LoginUser(primary_user_);
 
   Initialize(managed_network_configuration_handler_.get());
@@ -93,7 +103,6 @@ NetworkTestHelper::~NetworkTestHelper() {
   secondary_user_ = nullptr;
   network_handler_test_helper_.reset();
   Shutdown();
-  browser_context_helper_.reset();
   managed_network_configuration_handler_.reset();
   ui_proxy_config_service_.reset();
   network_configuration_handler_.reset();
@@ -105,8 +114,7 @@ void NetworkTestHelper::SetUp() {
   network_handler_test_helper_->InitializePrefs(&user_prefs_, &local_state_);
   network_state_helper_.ResetDevicesAndServices();
   network_state_helper_.profile_test()->AddProfile(
-      BrowserContextHelper::Get()
-          ->GetBrowserContextPathByUserIdHash(primary_user_->username_hash())
+      GetProfilePathForUserHash(primary_user_->username_hash())
           .AsUTF8Unsafe(),
       primary_user_->username_hash());
   base::RunLoop().RunUntilIdle();
@@ -139,8 +147,7 @@ std::string NetworkTestHelper::ConfigureWiFiNetwork(
                  : R"("SecurityClass": "none", )";
   std::string profile_entry = base::StringPrintf(
       R"("Profile": "%s", )",
-      user ? BrowserContextHelper::Get()
-                 ->GetBrowserContextPathByUserIdHash(user->username_hash())
+      user ? GetProfilePathForUserHash(user->username_hash())
                  .AsUTF8Unsafe()
                  .c_str()
            : "/profile/default");

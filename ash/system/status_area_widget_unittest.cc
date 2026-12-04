@@ -22,7 +22,6 @@
 #include "ash/shell.h"
 #include "ash/system/accessibility/dictation_button_tray.h"
 #include "ash/system/accessibility/select_to_speak/select_to_speak_tray.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/ime_menu/ime_menu_tray.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/system/model/virtual_keyboard_model.h"
@@ -762,61 +761,11 @@ TEST_F(StatusAreaWidgetCollapseStateTest,
   EXPECT_TRUE(!drag_handle_widget || drag_handle_widget->IsClosed());
 }
 
-class StatusAreaWidgetEcheTest : public AshTestBase {
- protected:
-  void SetUp() override {
-    DCHECK(test_web_view_factory_.get());
-    AshTestBase::SetUp();
-  }
-
- private:
-  // Calling the factory constructor is enough to set it up.
-  std::unique_ptr<TestAshWebViewFactory> test_web_view_factory_ =
-      std::make_unique<TestAshWebViewFactory>();
-};
+;
 
 // Tests that Eche Tray is shown or hidden
-TEST_F(StatusAreaWidgetEcheTest, EcheTrayShowHide) {
-  StatusAreaWidget* status_area =
-      StatusAreaWidgetTestHelper::GetStatusAreaWidget();
-  gfx::ImageSkia image_skia = CreateTestImage({30, 30});
-  status_area->eche_tray()->LoadBubble(
-      GURL("http://google.com"), gfx::Image(image_skia), u"app 1",
-      u"your phone",
-      eche_app::mojom::ConnectionStatus::kConnectionStatusDisconnected,
-      eche_app::mojom::AppStreamLaunchEntryPoint::APPS_LIST);
-  status_area->eche_tray()->ShowBubble();
-
-  // Auto-hidden shelf would be forced to be visible.
-  EXPECT_TRUE(status_area->ShouldShowShelf());
-
-  status_area->eche_tray()->HideBubble();
-
-  // Auto-hidden shelf would not be forced to be visible.
-  EXPECT_FALSE(status_area->ShouldShowShelf());
-}
-
 // Tests that `StatusAreaWidget` keep track of its `open_shelf_pod_bubble()`
 // when eche is showing/hiding its bubble.
-TEST_F(StatusAreaWidgetEcheTest, StatusAreaOpenTrayBubble) {
-  StatusAreaWidget* status_area =
-      StatusAreaWidgetTestHelper::GetStatusAreaWidget();
-  auto* eche_tray = status_area->eche_tray();
-  gfx::ImageSkia image_skia = CreateTestImage({30, 30});
-  eche_tray->LoadBubble(
-      GURL("http://google.com"), gfx::Image(image_skia), u"app 1",
-      u"your phone",
-      eche_app::mojom::ConnectionStatus::kConnectionStatusDisconnected,
-      eche_app::mojom::AppStreamLaunchEntryPoint::APPS_LIST);
-  eche_tray->ShowBubble();
-
-  EXPECT_EQ(eche_tray->GetBubbleView(), status_area->open_shelf_pod_bubble());
-
-  eche_tray->HideBubble();
-
-  EXPECT_EQ(nullptr, status_area->open_shelf_pod_bubble());
-}
-
 TEST_F(StatusAreaWidgetTest, AddCustomTrayIcons) {
   StatusAreaWidget* status_area =
       StatusAreaWidgetTestHelper::GetStatusAreaWidget();

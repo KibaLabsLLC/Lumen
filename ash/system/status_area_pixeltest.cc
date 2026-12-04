@@ -7,7 +7,6 @@
 #include "ash/public/cpp/shelf_types.h"
 #include "ash/public/cpp/test/shell_test_api.h"
 #include "ash/shelf/shelf.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/media/media_tray.h"
 #include "ash/system/model/fake_power_status.h"
 #include "ash/system/model/scoped_fake_power_status.h"
@@ -217,7 +216,6 @@ TEST_P(StatusAreaParamerterizedAlignmentPixelTest, DISABLED_OverflowTray) {
   notification_test_api()->AddNotification();
   auto* status_area_widget = GetPrimaryShelf()->GetStatusAreaWidget();
   status_area_widget->media_tray()->SetVisiblePreferred(true);
-  status_area_widget->eche_tray()->SetVisiblePreferred(true);
 
   auto* overflow_tray = status_area_widget->overflow_button_tray();
 

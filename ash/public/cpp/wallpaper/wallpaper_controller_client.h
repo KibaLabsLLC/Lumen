@@ -7,19 +7,15 @@
 
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "ash/public/cpp/ash_public_export.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
+#include "ash/public/cpp/wallpaper/wallpaper_types.h"
 #include "base/functional/callback.h"
-#include "mojo/public/cpp/bindings/struct_ptr.h"
 
 class AccountId;
 
 namespace ash {
-
-namespace personalization_app::mojom {
-class GooglePhotosPhoto;
-}
 
 // Used by ash to control a Chrome client of the WallpaperController.
 class ASH_PUBLIC_EXPORT WallpaperControllerClient {
@@ -30,7 +26,7 @@ class ASH_PUBLIC_EXPORT WallpaperControllerClient {
   // Downloads and sets a new random wallpaper from the collection of the
   // specified collection_id.
   using DailyWallpaperUrlFetchedCallback =
-      base::OnceCallback<void(bool success, const backdrop::Image& image)>;
+      base::OnceCallback<void(bool success, const OnlineWallpaperImage& image)>;
   virtual void FetchDailyRefreshWallpaper(
       const std::string& collection_id,
       DailyWallpaperUrlFetchedCallback callback) = 0;
@@ -39,15 +35,15 @@ class ASH_PUBLIC_EXPORT WallpaperControllerClient {
       const AccountId& account_id,
       base::OnceCallback<void(const std::string&)> files_id_callback) const = 0;
 
-  using FetchImagesForCollectionCallback =
-      base::OnceCallback<void(bool success,
-                              const std::vector<backdrop::Image>& images)>;
+  using FetchImagesForCollectionCallback = base::OnceCallback<void(
+      bool success,
+      const std::vector<OnlineWallpaperImage>& images)>;
   virtual void FetchImagesForCollection(
       const std::string& collection_id,
       FetchImagesForCollectionCallback callback) = 0;
 
   using FetchGooglePhotosPhotoCallback = base::OnceCallback<void(
-      mojo::StructPtr<ash::personalization_app::mojom::GooglePhotosPhoto>,
+      std::optional<GooglePhotosPhoto> photo,
       bool success)>;
   virtual void FetchGooglePhotosPhoto(
       const AccountId& account_id,

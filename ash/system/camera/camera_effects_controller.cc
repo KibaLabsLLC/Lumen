@@ -6,7 +6,6 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_pref_names.h"
-#include "ash/public/cpp/wallpaper/sea_pen_image.h"
 #include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/root_window_controller.h"
 #include "ash/session/session_controller_impl.h"
@@ -62,7 +61,6 @@ constexpr char kMetadataSuffix[] = ".metadata";
 
 constexpr char kSupportedImages[] = FILE_PATH_LITERAL("*.jpg");
 
-constexpr unsigned int k3M = 3 * 1024 * 1024;
 
 // Max number of images kept as camera background.
 constexpr unsigned int kMaxNumberOfImageKeptOnDisk = 12;
@@ -189,28 +187,6 @@ bool RemoveBackgroundImageOnWorker(const base::FilePath& filepath) {
 
 // Writes `jpeg_bytes` to the `camera_background_img_dir`.
 // Returns basename if succeeds, empty path otherwise.
-base::FilePath WriteImageToBackgroundDir(
-    const base::FilePath& camera_background_img_dir,
-    SeaPenImage&& sea_pen_image,
-    const std::string& metadata) {
-  const base::FilePath basename =
-      CameraEffectsController::SeaPenIdToRelativePath(sea_pen_image.id);
-  const base::FilePath background_image_filepath =
-      camera_background_img_dir.Append(basename);
-  const base::FilePath background_metadata_filepath =
-      GetMetadataFilePath(background_image_filepath);
-
-  if (base::CreateDirectory(camera_background_img_dir) &&
-      base::WriteFile(background_image_filepath, sea_pen_image.jpg_bytes) &&
-      base::WriteFile(background_metadata_filepath, metadata)) {
-    return basename;
-  }
-
-  // We don't want keep corrupted images.
-  RemoveBackgroundImageOnWorker(background_image_filepath);
-  return base::FilePath();
-}
-
 // Copies `source` to `destination` without overwriting an existing file at
 // `destination` -- such a file is deleted, if present.
 bool CopyWithoutOverwrite(const base::FilePath& source,
@@ -374,18 +350,6 @@ std::vector<BackgroundImageInfo> GetRecentlyUsedBackgroundImagesOnWorker(
   return background_image_info;
 }
 
-void SetBackgroundReplaceUiVisible(bool visible) {
-  for (auto* root_window_controller :
-       Shell::Get()->GetAllRootWindowControllers()) {
-    DCHECK(root_window_controller);
-    DCHECK(root_window_controller->GetStatusAreaWidget());
-
-    root_window_controller->GetStatusAreaWidget()
-        ->video_conference_tray()
-        ->SetBackgroundReplaceUiVisible(visible);
-  }
-}
-
 cros::mojom::InferenceBackend GetInferenceBackend(
     const base::Feature& feature) {
   const std::string value =
@@ -430,10 +394,6 @@ void CameraEffectsController::RegisterProfilePrefs(
 }
 
 // static
-base::FilePath CameraEffectsController::SeaPenIdToRelativePath(uint32_t id) {
-  return base::FilePath(base::NumberToString(id)).AddExtension(".jpg");
-}
-
 BackgroundImageInfo::BackgroundImageInfo(const BackgroundImageInfo& info) =
     default;
 BackgroundImageInfo::BackgroundImageInfo(const base::Time& creation_time,
@@ -507,29 +467,6 @@ void CameraEffectsController::SetBackgroundImage(
                    std::move(callback));
 }
 
-void CameraEffectsController::SetBackgroundImageFromContent(
-    const SeaPenImage& sea_pen_image,
-    const std::string& metadata,
-    base::OnceCallback<void(bool)> callback) {
-  CHECK(!camera_background_img_dir_.empty())
-      << "SetBackgroundImageFromContent should not be called when "
-         "camera_background_img_dir_ is not set.";
-
-  CHECK(!sea_pen_image.jpg_bytes.empty());
-  CHECK_LT(sea_pen_image.jpg_bytes.size(), k3M)
-      << "Can't use an image that is larger than 30M as a background";
-
-  // Write images to disk;
-  blocking_task_runner_->PostTaskAndReplyWithResult(
-      FROM_HERE,
-      base::BindOnce(&WriteImageToBackgroundDir, camera_background_img_dir_,
-                     SeaPenImage(sea_pen_image.jpg_bytes, sea_pen_image.id),
-                     metadata),
-      base::BindOnce(
-          &CameraEffectsController::OnSaveBackgroundImageFileComplete,
-          weak_factory_.GetWeakPtr(), std::move(callback)));
-}
-
 void CameraEffectsController::RemoveBackgroundImage(
     const base::FilePath& basename,
     base::OnceCallback<void(bool)> callback) {
@@ -600,28 +537,7 @@ void CameraEffectsController::GetBackgroundImageInfo(
 }
 
 bool CameraEffectsController::IsEligibleForBackgroundReplace() {
-  SessionControllerImpl* session_controller =
-      Shell::Get()->session_controller();
-  if (!session_controller) {
-    return false;
-  }
-
-  AccountId account_id =
-      Shell::Get()->session_controller()->GetActiveAccountId();
-  return features::IsVideoConferenceEnabled() &&
-         std::get<0>(Shell::Get()->session_controller()->IsEligibleForSeaPen(
-             account_id));
-}
-
-bool CameraEffectsController::IsVcBackgroundAllowedByEnterprise() {
-  SessionControllerImpl* session_controller =
-      Shell::Get()->session_controller();
-  if (!session_controller) {
-    return false;
-  }
-
-  AccountId account_id = session_controller->GetActiveAccountId();
-  return std::get<1>(session_controller->IsEligibleForSeaPen(account_id));
+  return features::IsVideoConferenceEnabled();
 }
 
 // Set the `camera_background_img_dir_` when the `account_id` becomes active.
@@ -629,8 +545,7 @@ void CameraEffectsController::OnActiveUserSessionChanged(
     const AccountId& account_id) {
   is_eligible_for_background_replace_ = IsEligibleForBackgroundReplace();
 
-  is_background_replace_disabled_by_enterprise_ =
-      !IsVcBackgroundAllowedByEnterprise();
+  is_background_replace_disabled_by_enterprise_ = false;
 
   const base::FilePath profile_path =
       Shell::Get()->session_controller()->GetProfilePath(account_id);
@@ -715,17 +630,9 @@ void CameraEffectsController::OnEffectControlActivated(
       }
       if (state.value() ==
           CameraEffectsController::BackgroundBlurPrefValue::kImage) {
-        SetBackgroundReplaceUiVisible(true);
-
-        // Clicking on the Image button should just show the
-        // BackgroundReplaceUi, no effects change is required.
+        // Background images are selected from files now; no effects change is
+        // required for the "image" blur value itself.
         return;
-      }
-
-      // Only change the SetCameraBackgroundView visibility if background
-      // replace is enabled; otherwise the view is null.
-      if (is_eligible_for_background_replace_) {
-        SetBackgroundReplaceUiVisible(false);
       }
 
       auto [blur_level, blur_enabled] =
@@ -830,7 +737,7 @@ void CameraEffectsController::OnCameraEffectChanged(
 
 void CameraEffectsController::OnVideoConferenceBubbleOpened() {
   const bool is_eligible = IsEligibleForBackgroundReplace();
-  const bool is_enterprise_disabled = !IsVcBackgroundAllowedByEnterprise();
+  const bool is_enterprise_disabled = false;
 
   // If the updated eligible state is false, no further action required.
   if (!is_eligible) {

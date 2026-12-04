@@ -111,7 +111,6 @@ TEST_P(WallpaperFileManagerTest, SaveAndLoadSameWallpaper) {
     case WallpaperType::kCustomized:
       location = "original/wallpaper_files_id/test_file_name.jpg";
       break;
-    case WallpaperType::kSeaPen:
     case WallpaperType::kDefault:
     case WallpaperType::kDevice:
     case WallpaperType::kPolicy:

@@ -6,12 +6,8 @@
 #define ASH_SYSTEM_PHONEHUB_PHONE_HUB_METRICS_H_
 
 #include "base/time/time.h"
-#include "chromeos/ash/components/phonehub/recent_apps_interaction_handler.h"
 
 namespace ash::phone_hub_metrics {
-
-using RecentAppsUiState =
-    phonehub::RecentAppsInteractionHandler::RecentAppsUiState;
 
 // Keep in sync with corresponding PhoneHubInterstitialScreenEvent enum in
 // //tools/metrics/histograms/metadata/phonehub/enums.xml.
@@ -43,8 +39,7 @@ enum class Screen {
   kInvalid = 8,
   kPhoneConnecting = 9,
   kTetherConnectionPending = 10,
-  kMiniLauncher = 11,
-  kMaxValue = kMiniLauncher
+  kMaxValue = kTetherConnectionPending
 };
 // LINT.ThenChange(//tools/metrics/histograms/metadata/phonehub/enums.xml:PhoneHubScreen)
 
@@ -119,29 +114,6 @@ enum class CameraRollContextMenuDownload {
 };
 // LINT.ThenChange(//tools/metrics/histograms/metadata/phonehub/enums.xml:PhoneHubCameraRollContextMenuDownload)
 
-// Keep in sync with corresponding MoreAppsButtonLoadingState enum in
-// //tools/metrics/histograms/metadata/phonehub/enums.xml.
-//
-// LINT.IfChange(MoreAppsButtonLoadingState)
-enum class MoreAppsButtonLoadingState {
-  kAnimationShown = 0,
-  kMoreAppsButtonLoaded = 1,
-  kMaxValue = kMoreAppsButtonLoaded
-};
-// LINT.ThenChange(//tools/metrics/histograms/metadata/phonehub/enums.xml:MoreAppsButtonLoadingState)
-
-// Keep in sync with corresponding RecentAppsViewUiState enum in
-// //tools/metrics/histograms/metadata/phonehub/enums.xml.
-//
-// LINT.IfChange(RecentAppsViewUiState)
-enum class RecentAppsViewUiState {
-  kLoading = 0,
-  kError = 1,
-  kApps = 2,
-  kMaxValue = kApps,
-};
-// LINT.ThenChange(//tools/metrics/histograms/metadata/phonehub/enums.xml:RecentAppsViewUiState)
-
 // Keep in sync with MultideviceSetupNudgeInteraction enum in
 // //tools/metrics/histograms/metadata/cross_device/enums.xml.
 //
@@ -193,25 +165,6 @@ void LogCameraRollContextMenuDownload(int index, CameraRollMediaType mediaType);
 
 // Logs the display of any Camera Roll item. Emits once per opening of bubble.
 void LogCameraRollContentPresent();
-
-// Logs if the glimmer animation was shown or not (more apps button was shown
-// instead) when Phone Hub is opened.
-void LogMoreAppsButtonAnimationOnShow(MoreAppsButtonLoadingState loading_state);
-
-// Logs the time latency from initializing the More Apps button and when we
-// receive/load the full apps list.
-void LogMoreAppsButtonFullAppsLatency(const base::TimeDelta latency);
-
-// Logs the recent apps UI state when the Phone Hub bubble is opened.
-void LogRecentAppsStateOnBubbleOpened(RecentAppsUiState ui_state);
-
-// Logs the latency between showing the loading animation in the Recent Apps
-// view to the connection failed error button.
-void LogRecentAppsTransitionToFailedLatency(const base::TimeDelta latency);
-
-// Logs the latency between showing the loading animation in the Recent Apps
-// view to showing the recent apps icons and more apps button.
-void LogRecentAppsTransitionToSuccessLatency(const base::TimeDelta latency);
 
 // Logs the interaction with Multidedevice setup notification when it is
 // visible.

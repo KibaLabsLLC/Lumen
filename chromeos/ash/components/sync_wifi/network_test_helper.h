@@ -28,7 +28,6 @@ class User;
 
 namespace ash {
 
-class BrowserContextHelper;
 class NetworkHandlerTestHelper;
 
 namespace sync_wifi {
@@ -77,7 +76,6 @@ class NetworkTestHelper : public network_config::CrosNetworkConfigTestHelper {
   std::unique_ptr<ManagedNetworkConfigurationHandler>
       managed_network_configuration_handler_;
 
-  std::unique_ptr<BrowserContextHelper> browser_context_helper_;
   std::unique_ptr<NetworkHandlerTestHelper> network_handler_test_helper_;
 
   // 3. Pointers to objects owned by user_session_test_environment_ (must be

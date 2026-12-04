@@ -11,7 +11,6 @@
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_pref_names.h"
 #include "ash/constants/tray_background_view_catalog.h"
-#include "ash/projector/projector_controller_impl.h"
 #include "ash/public/cpp/shelf_config.h"
 #include "ash/public/cpp/stylus_utils.h"
 #include "ash/public/cpp/system_tray_client.h"
@@ -367,20 +366,6 @@ void PaletteTray::OnLockStateChanged(bool locked) {
   }
 }
 
-void PaletteTray::OnShellInitialized() {
-  ProjectorControllerImpl* projector_controller =
-      Shell::Get()->projector_controller();
-  projector_session_observation_.Observe(
-      projector_controller->projector_session());
-  annotator_controller_observation_.Observe(
-      Shell::Get()->annotator_controller());
-}
-
-void PaletteTray::OnShellDestroying() {
-  projector_session_observation_.Reset();
-  annotator_controller_observation_.Reset();
-}
-
 void PaletteTray::OnDidApplyDisplayChanges() {
   UpdateIconVisibility();
 }
@@ -482,30 +467,6 @@ void PaletteTray::HidePaletteImmediately() {
   if (bubble_)
     bubble_->bubble_widget()->SetVisibilityChangedAnimationsEnabled(false);
   HidePalette();
-}
-
-void PaletteTray::OnProjectorSessionActiveStateChanged(bool active) {
-  is_palette_visibility_paused_ = active;
-  // If the projector session is active, the palette tray should be disabled and
-  // hidden.
-  if (active) {
-    DeactivateActiveTool();
-    SetVisiblePreferred(false);
-  } else {
-    UpdateIconVisibility();
-  }
-}
-
-void PaletteTray::OnAnnotatorStateChanged(bool enabled) {
-  if (enabled) {
-    // If the annotator is enabled, hide the palette tray. The marker remains
-    // the active tool.
-    DeactivateActiveTool();
-    SetVisiblePreferred(false);
-  } else {
-    // Once the annotator gets disabled, show the tray again.
-    UpdateIconVisibility();
-  }
 }
 
 void PaletteTray::OnActiveToolChanged() {
@@ -680,10 +641,10 @@ void PaletteTray::SetDisplayHasStylusForTesting() {
 }
 
 void PaletteTray::UpdateIconVisibility() {
-  bool visible_preferred =
-      is_palette_enabled_ && !is_palette_visibility_paused_ &&
-      stylus_utils::HasStylusInput() && ShouldShowOnDisplay() &&
-      palette_utils::IsInUserSession();
+  bool visible_preferred = is_palette_enabled_ &&
+                           stylus_utils::HasStylusInput() &&
+                           ShouldShowOnDisplay() &&
+                           palette_utils::IsInUserSession();
   SetVisiblePreferred(visible_preferred);
   if (visible_preferred)
     UpdateLayout();

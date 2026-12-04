@@ -8,7 +8,6 @@
 
 #include "ash/accelerators/accelerator_controller_impl.h"
 #include "ash/accelerometer/accelerometer_reader.h"
-#include "ash/ambient/test/ambient_ash_test_helper.h"
 #include "ash/app_list/test/app_list_test_helper.h"
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_switches.h"
@@ -58,7 +57,6 @@
 #include "chromeos/ash/components/dbus/rgbkbd/rgbkbd_client.h"
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
 #include "chromeos/ash/components/favicon/fake_favicon_service_provider.h"
-#include "chromeos/ash/components/fwupd/fake_fwupd_download_client.h"
 #include "chromeos/ash/components/geolocation/cached_location_provider.h"
 #include "chromeos/ash/components/geolocation/live_location_provider.h"
 #include "chromeos/ash/components/geolocation/location_fetcher.h"
@@ -178,8 +176,6 @@ void AshTestHelper::TearDown() {
   // Corresponds to ChromeBrowserMainExtraPartsAsh::PostMainMessageLoopRun()
   // before ash_shell_init_.reset().
   // --------------------------------------------------------------------------
-  fwupd_download_client_.reset();
-
   // SavedDeskTestHelper must be shut down before Shell is deleted so that it
   // can unregister its models from the Shell's TestSavedDeskDelegate.
   // Note on non-reverse order: While saved_desk_test_helper_ was constructed
@@ -191,16 +187,13 @@ void AshTestHelper::TearDown() {
     saved_desk_test_helper_->Shutdown();
   }
 
-  // AppListTestHelper, AmbientAshTestHelper, clients and observers hold
-  // references/observers to controllers owned by Shell and must be reset before
-  // Shell is destroyed.
-  // Note on non-reverse order: Objects like ambient_ash_test_helper_ and
-  // new_window_delegate_ were created in Phase 2 before Shell, but are reset
-  // before Shell destruction to prevent dangling references during
-  // Shell::DeleteInstance().
+  // AppListTestHelper, clients and observers hold references/observers to
+  // controllers owned by Shell and must be reset before Shell is destroyed.
+  // Note on non-reverse order: Objects like new_window_delegate_ were created
+  // in Phase 2 before Shell, but are reset before Shell destruction to prevent
+  // dangling references during Shell::DeleteInstance().
   // TODO(crbug.com/332481586): Revisit teardown ordering.
   app_list_test_helper_.reset();
-  ambient_ash_test_helper_.reset();
   if (Shell::HasInstance()) {
     if (Shell::Get()->wallpaper_controller()) {
       Shell::Get()->wallpaper_controller()->SetClient(nullptr);
@@ -506,7 +499,6 @@ void AshTestHelper::SetUp(InitParams init_params) {
 
   LoginState::Initialize();
 
-  ambient_ash_test_helper_ = std::make_unique<AmbientAshTestHelper>();
   quick_pair_browser_delegate_ =
       std::make_unique<quick_pair::FakeQuickPairBrowserDelegate>();
 
@@ -623,8 +615,6 @@ void AshTestHelper::SetUp(InitParams init_params) {
     // Browser shortcut.
     ShelfTestUtil::AddAppShortcut("default_app", TYPE_BROWSER_SHORTCUT);
   }
-
-  fwupd_download_client_ = std::make_unique<FakeFwupdDownloadClient>();
 
   session_controller_client_ = std::make_unique<TestSessionControllerClient>(
       shell->session_controller(), prefs_provider_.get(),

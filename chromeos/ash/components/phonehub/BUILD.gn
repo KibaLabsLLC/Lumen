@@ -6,10 +6,6 @@ assert(is_chromeos, "Phone Hub is ChromeOS only")
 
 static_library("phonehub") {
   sources = [
-    "app_stream_launcher_data_model.cc",
-    "app_stream_launcher_data_model.h",
-    "app_stream_manager.cc",
-    "app_stream_manager.h",
     "browser_tabs_metadata_fetcher.h",
     "browser_tabs_model.cc",
     "browser_tabs_model.h",
@@ -114,11 +110,6 @@ static_library("phonehub") {
     "pref_names.h",
     "public/cpp/attestation_certificate_generator.cc",
     "public/cpp/attestation_certificate_generator.h",
-    "recent_app_click_observer.h",
-    "recent_apps_interaction_handler.cc",
-    "recent_apps_interaction_handler.h",
-    "recent_apps_interaction_handler_impl.cc",
-    "recent_apps_interaction_handler_impl.h",
     "screen_lock_manager.cc",
     "screen_lock_manager.h",
     "screen_lock_manager_impl.cc",
@@ -140,10 +131,6 @@ static_library("phonehub") {
     "//ash/constants",
     "//ash/public/cpp",
     "//ash/resources/vector_icons",
-    "//ash/webui/eche_app_ui:eche_app_ui_pref",
-    "//ash/webui/eche_app_ui:eche_connection_status",
-    "//ash/webui/eche_app_ui:system_info_provider",
-    "//ash/webui/eche_app_ui/mojom",
     "//base",
     "//chromeos/ash/components/multidevice",
     "//chromeos/ash/components/multidevice/logging",
@@ -199,8 +186,6 @@ static_library("debug") {
     "fake_phone_hub_manager.h",
     "fake_ping_manager.cc",
     "fake_ping_manager.h",
-    "fake_recent_apps_interaction_handler.cc",
-    "fake_recent_apps_interaction_handler.h",
     "fake_screen_lock_manager.cc",
     "fake_screen_lock_manager.h",
     "fake_tether_controller.cc",
@@ -213,8 +198,6 @@ static_library("debug") {
 
   deps = [
     "//ash/constants",
-    "//ash/webui/eche_app_ui:eche_connection_status",
-    "//ash/webui/eche_app_ui:system_info_provider",
     "//base",
     "//chromeos/ash/components/multidevice/logging",
     "//chromeos/ash/components/phonehub/proto",
@@ -260,7 +243,6 @@ source_set("unit_tests") {
   testonly = true
 
   sources = [
-    "app_stream_launcher_data_model_unittest.cc",
     "browser_tabs_model_controller_unittest.cc",
     "browser_tabs_model_unittest.cc",
     "camera_roll_item_unittest.cc",
@@ -288,7 +270,6 @@ source_set("unit_tests") {
     "phone_status_model_unittest.cc",
     "phone_status_processor_unittest.cc",
     "ping_manager_impl_unittest.cc",
-    "recent_apps_interaction_handler_impl_unittest.cc",
     "screen_lock_manager_impl_unittest.cc",
     "tether_controller_impl_unittest.cc",
     "user_action_recorder_impl_unittest.cc",
@@ -299,9 +280,6 @@ source_set("unit_tests") {
     ":phonehub",
     ":test_support",
     "//ash/constants",
-    "//ash/webui/eche_app_ui:eche_app_ui_pref",
-    "//ash/webui/eche_app_ui:eche_connection_status",
-    "//ash/webui/eche_app_ui:system_info_provider",
     "//base",
     "//base/test:test_support",
     "//chromeos/ash/components/multidevice",

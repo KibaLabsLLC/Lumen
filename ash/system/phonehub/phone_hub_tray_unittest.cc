@@ -95,9 +95,6 @@ class PhoneHubTrayTest : public AshTestBase {
 
     phone_hub_manager_.mutable_phone_model()->SetPhoneStatusModel(
         phonehub::CreateFakePhoneStatusModel());
-    phone_hub_manager_.fake_recent_apps_interaction_handler()
-        ->set_ui_state_for_testing(phonehub::RecentAppsInteractionHandler::
-                                       RecentAppsUiState::ITEMS_VISIBLE);
   }
 
   void TearDown() override {
@@ -120,10 +117,6 @@ class PhoneHubTrayTest : public AshTestBase {
 
   phonehub::FakeOnboardingUiTracker* GetOnboardingUiTracker() {
     return phone_hub_manager_.fake_onboarding_ui_tracker();
-  }
-
-  phonehub::AppStreamLauncherDataModel* GetAppStreamLauncherDataModel() {
-    return phone_hub_manager_.fake_app_stream_launcher_data_model();
   }
 
   void ClickTrayButton() { LeftClickOn(phone_hub_tray_); }
@@ -565,36 +558,6 @@ TEST_F(PhoneHubTrayTest, DismissOnboardingFlowByRightClickIcon) {
   EXPECT_FALSE(GetOnboardingUiTracker()->ShouldShowOnboardingUi());
 }
 
-TEST_F(PhoneHubTrayTest, ShouldNotShowMiniLauncherOnCloseBubble) {
-  GetFeatureStatusProvider()->SetStatus(
-      phonehub::FeatureStatus::kEnabledAndConnected);
-
-  ClickTrayButton();
-  EXPECT_TRUE(phone_hub_tray_->is_active());
-
-  // Simulate showing the app stream mini launcher
-  GetAppStreamLauncherDataModel()->SetShouldShowMiniLauncher(true);
-  EXPECT_TRUE(GetAppStreamLauncherDataModel()->GetShouldShowMiniLauncher());
-
-  // Simulate a click outside the bubble.
-  const ui::MouseEvent event(ui::EventType::kMousePressed, gfx::Point(),
-                             gfx::Point(), ui::EventTimeForNow(), 0, 0);
-  phone_hub_tray_->ClickedOutsideBubble(event);
-
-  // Clicking outside should dismiss the bubble and should not show the app
-  // stream mini launcher.
-  EXPECT_FALSE(phone_hub_tray_->GetBubbleView());
-  EXPECT_TRUE(phone_hub_tray_->GetVisible());
-  EXPECT_FALSE(GetAppStreamLauncherDataModel()->GetShouldShowMiniLauncher());
-
-  // Opening the bubble again should still have the app stream mini launcher
-  // not shown.
-  ClickTrayButton();
-  EXPECT_TRUE(phone_hub_tray_->GetBubbleView());
-  EXPECT_TRUE(phone_hub_tray_->GetVisible());
-  EXPECT_FALSE(GetAppStreamLauncherDataModel()->GetShouldShowMiniLauncher());
-}
-
 TEST_F(PhoneHubTrayTest, ClickButtonsOnDisconnectedView) {
   // Simulates a phone disconnected error state to show the disconnected view.
   GetFeatureStatusProvider()->SetStatus(
@@ -806,20 +769,6 @@ TEST_F(PhoneHubTrayTest, ShowAndHideNudge) {
 }
 
 // TODO(crbug.com/579117404): Re-enable the test
-TEST_F(PhoneHubTrayTest, DISABLED_EcheIconActivatesCallback) {
-  bool launched_app_window = false;
-  phone_hub_tray_->SetEcheIconActivationCallback(
-      base::BindLambdaForTesting([&]() { launched_app_window = true; }));
-  phone_hub_tray_->OnAppStreamUpdate(phonehub::proto::AppStreamUpdate());
-  phone_hub_manager_.fake_icon_decoder()->FinishLastCall();
-
-  views::RunAccessibilityPaintChecks(phone_hub_tray_->GetWidget());
-
-  LeftClickOn(phone_hub_tray_->eche_icon_);
-
-  EXPECT_TRUE(launched_app_window);
-}
-
 // Makes sure metrics are recorded for the phone hub tray or any nested button
 // being pressed.
 TEST_F(PhoneHubTrayTest, TrayPressedMetrics) {
@@ -831,8 +780,6 @@ TEST_F(PhoneHubTrayTest, TrayPressedMetrics) {
   LeftClickOn(phone_hub_tray()->icon_);
   histogram_tester.ExpectTotalCount(kTrayBackgroundViewHistogramName, 2);
 
-  LeftClickOn(phone_hub_tray()->eche_icon_);
-  histogram_tester.ExpectTotalCount(kTrayBackgroundViewHistogramName, 3);
 }
 
 TEST_F(PhoneHubTrayTest, AccessibleNames) {
@@ -844,15 +791,6 @@ TEST_F(PhoneHubTrayTest, AccessibleNames) {
     EXPECT_EQ(node_data.GetString16Attribute(ax::mojom::StringAttribute::kName),
               tray_accessible_name);
   }
-  {
-    ui::AXNodeData eche_node_data;
-    phone_hub_tray_->eche_icon_->GetViewAccessibility().GetAccessibleNodeData(
-        &eche_node_data);
-    EXPECT_EQ(
-        eche_node_data.GetString16Attribute(ax::mojom::StringAttribute::kName),
-        tray_accessible_name);
-  }
-
   Shell::Get()->focus_cycler()->FocusWidget(phone_hub_tray_->GetWidget());
   phone_hub_tray_->RequestFocus();
   PressAndReleaseKey(ui::KeyboardCode::VKEY_RETURN);
@@ -873,29 +811,6 @@ TEST_F(PhoneHubTrayTest, AccessibleNames) {
               phone_hub_tray()->GetAccessibleNameForBubble());
   }
 
-  phonehub::proto::AppStreamUpdate app_stream_update;
-  app_stream_update.mutable_foreground_app()->set_visible_name("Test App");
-  phone_hub_tray_->OnAppStreamUpdate(app_stream_update);
-  phone_hub_manager_.fake_icon_decoder()->FinishLastCall();
-  {
-    ui::AXNodeData eche_node_data;
-    phone_hub_tray_->eche_icon_->GetViewAccessibility().GetAccessibleNodeData(
-        &eche_node_data);
-    EXPECT_EQ(
-        eche_node_data.GetString16Attribute(ax::mojom::StringAttribute::kName),
-        u"Test App");
-  }
-
-  phone_hub_tray_->OnAppStreamUpdate(phonehub::proto::AppStreamUpdate());
-  phone_hub_manager_.fake_icon_decoder()->FinishLastCall();
-  {
-    ui::AXNodeData eche_node_data;
-    phone_hub_tray_->eche_icon_->GetViewAccessibility().GetAccessibleNodeData(
-        &eche_node_data);
-    EXPECT_EQ(
-        eche_node_data.GetString16Attribute(ax::mojom::StringAttribute::kName),
-        tray_accessible_name);
-  }
   views::RunAccessibilityPaintChecks(phone_hub_tray_->GetWidget());
 }
 

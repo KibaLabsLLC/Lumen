@@ -29,14 +29,11 @@
 #include "ash/wallpaper/google_photos_wallpaper_manager.h"
 #include "ash/wallpaper/online_wallpaper_manager.h"
 #include "ash/wallpaper/online_wallpaper_variant_info_fetcher.h"
-#include "ash/wallpaper/sea_pen_wallpaper_manager.h"
 #include "ash/wallpaper/wallpaper_blur_manager.h"
 #include "ash/wallpaper/wallpaper_file_manager.h"
 #include "ash/wallpaper/wallpaper_pref_manager.h"
 #include "ash/wallpaper/wallpaper_time_of_day_scheduler.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_calculated_colors.h"
-#include "ash/webui/common/mojom/sea_pen.mojom.h"
-#include "ash/webui/personalization_app/mojom/personalization_app.mojom-forward.h"
 #include "ash/wm/overview/overview_observer.h"
 #include "base/containers/flat_map.h"
 #include "base/files/file_path.h"
@@ -288,10 +285,6 @@ class ASH_EXPORT WallpaperControllerImpl
                               const std::string& file_name,
                               WallpaperLayout layout,
                               const gfx::ImageSkia& image) override;
-  void SetSeaPenWallpaper(const AccountId& account_id,
-                          uint32_t image_id,
-                          bool preview_mode,
-                          SetWallpaperCallback callback) override;
   void ConfirmPreviewWallpaper() override;
   void CancelPreviewWallpaper() override;
   void UpdateCurrentWallpaperLayout(const AccountId& account_id,
@@ -518,13 +511,13 @@ class ASH_EXPORT WallpaperControllerImpl
   void OnGooglePhotosPhotoFetched(
       GooglePhotosWallpaperParams params,
       SetWallpaperCallback callback,
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       bool success);
 
   void OnDailyGooglePhotosPhotoFetched(
       const GooglePhotosWallpaperParams& params,
       RefreshWallpaperCallback callback,
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       bool success);
 
   void OnDailyGooglePhotosWallpaperDecoded(const AccountId& account_id,
@@ -561,21 +554,6 @@ class ASH_EXPORT WallpaperControllerImpl
                                  bool show_wallpaper,
                                  SetWallpaperCallback callback,
                                  const gfx::ImageSkia& image);
-
-  // Used as the callback of SeaPen wallpaper decoding. Shows the wallpaper
-  // immediately if `account_id` is for the active user.
-  void OnSeaPenWallpaperDecoded(const AccountId& account_id,
-                                uint32_t sea_pen_image_id,
-                                bool preview_mode,
-                                SetWallpaperCallback callback,
-                                const gfx::ImageSkia& image_skia);
-
-  void OnSeaPenWallpaperSavedToPublic(const AccountId& account_id,
-                                      const gfx::ImageSkia& image_skia,
-                                      uint32_t sea_pen_image_id,
-                                      bool preview_mode,
-                                      SetWallpaperCallback callback,
-                                      const base::FilePath& file_path);
 
   // Saves |image| to disk if the user's data is not ephemeral, or if it is a
   // policy wallpaper for public accounts. Shows the wallpaper immediately if
@@ -719,7 +697,6 @@ class ASH_EXPORT WallpaperControllerImpl
 
   base::FilePath GetUserGooglePhotosWallpaperDir(
       const AccountId& account_id) const;
-  base::FilePath GetUserSeaPenWallpaperDir(const AccountId& account_id) const;
 
   // Checks to make sure the currently selected Google Photos wallpaper still
   // exists in the user's Google Photos library.
@@ -727,7 +704,7 @@ class ASH_EXPORT WallpaperControllerImpl
                                   const WallpaperInfo& info);
   void HandleGooglePhotosStalenessCheck(
       const AccountId& account_id,
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       bool success);
 
   void SaveWallpaperToDriveFsAndSyncInfo(const AccountId& account_id,
@@ -821,7 +798,6 @@ class ASH_EXPORT WallpaperControllerImpl
   base::FilePath wallpapers_dir_;
   base::FilePath custom_wallpapers_dir_;
   base::FilePath google_photos_wallpapers_dir_;
-  base::FilePath sea_pen_wallpaper_dir_;
 
   // The paths of the customized default wallpapers, if they exist.
   base::FilePath customized_default_small_path_;
@@ -861,10 +837,6 @@ class ASH_EXPORT WallpaperControllerImpl
   // which include downloading and saving wallpapers to disk, or loading the
   // wallpapers from disk.
   GooglePhotosWallpaperManager google_photos_wallpaper_manager_;
-
-  // A utility class that handles file operations and decoding for SeaPen
-  // wallpapers.
-  SeaPenWallpaperManager sea_pen_wallpaper_manager_;
 
   // Provides signals to trigger wallpaper daily refresh.
   std::unique_ptr<WallpaperDailyRefreshScheduler> daily_refresh_scheduler_;

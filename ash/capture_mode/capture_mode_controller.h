@@ -388,14 +388,6 @@ class ASH_EXPORT CaptureModeController
       bool shutting_down,
       OnCaptureModeDlpRestrictionChecked callback);
 
-  // Returns true if the video recording is in progress and annotating is
-  // supported.
-  bool ShouldAllowAnnotating() const;
-
-  // Returns true is annotating should be supported for the current capture mode
-  // behavior.
-  bool IsAnnotatingSupported() const;
-
   // TODO(hewer): Remove the `image` param when cleaning up the native
   // implementation.
   // Called by `CaptureModeDelegate` when the search result is fetched. Opens

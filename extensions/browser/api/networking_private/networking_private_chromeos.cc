@@ -10,7 +10,6 @@
 #include "base/functional/callback.h"
 #include "base/logging.h"
 #include "base/values.h"
-#include "chromeos/ash/components/browser_context_helper/browser_context_helper.h"
 #include "chromeos/ash/components/network/device_state.h"
 #include "chromeos/ash/components/network/managed_network_configuration_handler.h"
 #include "chromeos/ash/components/network/network_certificate_handler.h"
@@ -84,15 +83,12 @@ bool IsSharedNetwork(const std::string& service_path) {
   return !network->IsPrivate();
 }
 
-bool GetPrimaryUserIdHash(content::BrowserContext* browser_context,
+bool GetPrimaryUserIdHash(content::BrowserContext* /*browser_context*/,
                           std::string* user_hash,
                           std::string* error) {
-  std::string context_user_hash =
-      ash::BrowserContextHelper::GetUserIdHashFromBrowserContext(
-          browser_context);
-
-  // Currently Chrome OS only configures networks for the primary user.
-  // Configuration attempts from other browser contexts should fail.
+  // Chrome OS only configures networks for the primary user, and this tree no
+  // longer annotates an AccountId on browser contexts, so there is no other
+  // user a context could belong to.
   const session_manager::Session* primary_session =
       session_manager::SessionManager::Get()->GetPrimarySession();
   const user_manager::User* primary_user =
@@ -102,18 +98,15 @@ bool GetPrimaryUserIdHash(content::BrowserContext* browser_context,
   const std::string primary_user_hash =
       primary_user ? primary_user->username_hash() : "";
 
-  if (context_user_hash != primary_user_hash) {
-    // Disallow class requiring a user id hash from a non-primary user context
-    // to avoid complexities with the policy code.
-    LOG(ERROR) << "networkingPrivate API call from non primary user: "
-               << context_user_hash;
+  if (primary_user_hash.empty()) {
+    LOG(ERROR) << "networkingPrivate API call without a primary user";
     if (error) {
       *error = "Error.NonPrimaryUser";
     }
     return false;
   }
   if (user_hash) {
-    *user_hash = context_user_hash;
+    *user_hash = primary_user_hash;
   }
   return true;
 }

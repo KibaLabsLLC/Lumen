@@ -6,7 +6,6 @@
 
 #include <string>
 
-#include "ash/ambient/ambient_controller.h"
 #include "ash/birch/birch_item.h"
 #include "ash/birch/birch_model.h"
 #include "ash/birch/birch_ranker.h"
@@ -105,12 +104,19 @@ void BirchWeatherProvider::RequestBirchDataFetch() {
 }
 
 void BirchWeatherProvider::FetchWeather() {
-  Shell::Get()
-      ->ambient_controller()
-      ->ambient_backend_controller()
-      ->FetchWeather("chromeos-system-ui",
-                     base::BindOnce(&BirchWeatherProvider::OnWeatherInfoFetched,
-                                    weak_factory_.GetWeakPtr()));
+  AmbientBackendController* ambient_backend_controller =
+      AmbientBackendController::Get();
+  if (!ambient_backend_controller) {
+    // The Backdrop client used to live in Ambient mode's controller, which this
+    // build does not ship, so there is no weather source to fetch from.
+    OnWeatherInfoFetched(std::nullopt);
+    return;
+  }
+
+  ambient_backend_controller->FetchWeather(
+      "chromeos-system-ui",
+      base::BindOnce(&BirchWeatherProvider::OnWeatherInfoFetched,
+                     weak_factory_.GetWeakPtr()));
 }
 
 void BirchWeatherProvider::OnWeatherInfoFetched(

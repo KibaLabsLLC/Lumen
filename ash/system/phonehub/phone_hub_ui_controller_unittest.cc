@@ -9,7 +9,6 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/shell.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/phonehub/phone_hub_view_ids.h"
 #include "ash/system/status_area_widget_test_helper.h"
 #include "ash/system/tray/tray_bubble_wrapper.h"
@@ -49,9 +48,7 @@ class PhoneHubUiControllerTest : public NoSessionAshTestBase,
   void SetUp() override {
     NoSessionAshTestBase::SetUp();
 
-    handler_ = std::make_unique<eche_app::EcheConnectionStatusHandler>();
     phone_hub_manager_.set_host_last_seen_timestamp(std::nullopt);
-    phone_hub_manager_.set_eche_connection_handler(handler_.get());
 
     // Log into usr1.
     SimulateUserLogin(AccountId::FromUserEmail(kUser1Email));
@@ -106,7 +103,6 @@ class PhoneHubUiControllerTest : public NoSessionAshTestBase,
     ui_state_changed_ = true;
   }
 
-  std::unique_ptr<eche_app::EcheConnectionStatusHandler> handler_;
   phonehub::FakePhoneHubManager phone_hub_manager_;
   std::unique_ptr<PhoneHubUiController> controller_;
   bool ui_state_changed_ = false;
@@ -381,23 +377,6 @@ TEST_F(PhoneHubUiControllerTest, TimerExpiresBluetoothDisconnectedView) {
 
   auto content_view = OpenBubbleAndCreateView();
   EXPECT_EQ(PhoneHubViewID::kBluetoothDisabledView, content_view->GetID());
-}
-
-TEST_F(PhoneHubUiControllerTest, HandleBubbleOpenedShouldCloseEcheBubble) {
-  EcheTray* eche_tray =
-      StatusAreaWidgetTestHelper::GetStatusAreaWidget()->eche_tray();
-  eche_tray->LoadBubble(
-      GURL("http://google.com"), gfx::Image(), u"app 1", u"your phone",
-      eche_app::mojom::ConnectionStatus::kConnectionStatusDisconnected,
-      eche_app::mojom::AppStreamLaunchEntryPoint::APPS_LIST);
-  eche_tray->ShowBubble();
-  EXPECT_TRUE(
-      eche_tray->get_bubble_wrapper_for_test()->bubble_view()->GetVisible());
-
-  controller_->HandleBubbleOpened();
-
-  EXPECT_FALSE(
-      eche_tray->get_bubble_wrapper_for_test()->bubble_view()->GetVisible());
 }
 
 }  // namespace ash

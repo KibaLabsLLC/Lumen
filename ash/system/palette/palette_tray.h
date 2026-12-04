@@ -7,9 +7,7 @@
 
 #include <memory>
 
-#include "ash/annotator/annotator_controller.h"
 #include "ash/ash_export.h"
-#include "ash/public/cpp/projector/projector_session.h"
 #include "ash/public/cpp/session/session_observer.h"
 #include "ash/shelf/shelf_observer.h"
 #include "ash/shell_observer.h"
@@ -55,10 +53,8 @@ class TrayBubbleWrapper;
 // class also controls the lifetime for all of the tools available in the
 // palette. PaletteTray has one instance per-display. It is only made visible if
 // the display has stylus hardware.
-class ASH_EXPORT PaletteTray : public AnnotatorController::AnnotatorObserver,
-                               public display::DisplayManagerObserver,
+class ASH_EXPORT PaletteTray : public display::DisplayManagerObserver,
                                public PaletteToolManager::Delegate,
-                               public ProjectorSessionObserver,
                                public SessionObserver,
                                public ShelfObserver,
                                public ShellObserver,
@@ -95,8 +91,6 @@ class ASH_EXPORT PaletteTray : public AnnotatorController::AnnotatorObserver,
 
   // ShellObserver:
   void OnLockStateChanged(bool locked) override;
-  void OnShellInitialized() override;
-  void OnShellDestroying() override;
 
   // display::DisplayManagerObserver:
   void OnDidApplyDisplayChanges() override;
@@ -115,12 +109,6 @@ class ASH_EXPORT PaletteTray : public AnnotatorController::AnnotatorObserver,
   // PaletteToolManager::Delegate:
   void HidePalette() override;
   void HidePaletteImmediately() override;
-
-  // ProjectorSessionObserver:
-  void OnProjectorSessionActiveStateChanged(bool active) override;
-
-  // AnnotatorObserver:
-  void OnAnnotatorStateChanged(bool enabled) override;
 
  private:
   friend class PaletteTrayTestApi;
@@ -195,10 +183,6 @@ class ASH_EXPORT PaletteTray : public AnnotatorController::AnnotatorObserver,
   // Cached palette pref value.
   bool is_palette_enabled_ = true;
 
-  // True when the palette tray should not be visible, regardless of palette
-  // pref values.
-  bool is_palette_visibility_paused_ = false;
-
   // Whether the palette should behave as though its display has a stylus.
   bool display_has_stylus_for_testing_ = false;
 
@@ -208,11 +192,6 @@ class ASH_EXPORT PaletteTray : public AnnotatorController::AnnotatorObserver,
 
   // Number of actions in pen palette bubble.
   int num_actions_in_bubble_ = 0;
-
-  base::ScopedObservation<ProjectorSession, ProjectorSessionObserver>
-      projector_session_observation_{this};
-  base::ScopedObservation<AnnotatorController, AnnotatorObserver>
-      annotator_controller_observation_{this};
 
   ScopedSessionObserver scoped_session_observer_;
 

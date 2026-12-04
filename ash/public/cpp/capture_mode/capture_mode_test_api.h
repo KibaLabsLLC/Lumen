@@ -34,7 +34,6 @@ namespace ash {
 
 class BaseCaptureModeSession;
 class CaptureModeController;
-class AnnotationsOverlayController;
 
 // Exposes a very limited API for browser tests, and possible autotest private
 // APIs to interact with the capture mode feature.
@@ -153,10 +152,6 @@ class ASH_EXPORT CaptureModeTestApi {
   // order to test that these events are correctly handled.
   void ResetRecordingServiceRemote();
   void ResetRecordingServiceClientReceiver();
-
-  // Returns the `AnnotationsOverlayController` which hosts the overlay widget.
-  // Can only be called while recording is in progress for a Projector session.
-  AnnotationsOverlayController* GetAnnotationsOverlayController();
 
   // Simulates the flow taken by users to open the folder selection dialog from
   // the settings menu, and waits until this dialog gets added.

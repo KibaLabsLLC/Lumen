@@ -11,7 +11,6 @@
 #include "ash/accessibility/accessibility_controller.h"
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/capture_mode/capture_mode_controller.h"
-#include "ash/public/cpp/projector/projector_session.h"
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/system/privacy_hub/privacy_hub_controller.h"
@@ -302,25 +301,15 @@ std::vector<std::u16string> PrivacyHubNotification::GetAppsAccessingSensors(
           IDS_ASH_STATUS_TRAY_ACCESSIBILITY_DICTATION));
     }
 
-    // Add Screencast (i.e. ProjectorSession) if it's active.
-    ProjectorSession* projector_session = ProjectorSession::Get();
-    bool is_projector_session_active =
-        projector_session != nullptr && projector_session->is_active();
-    if (is_projector_session_active) {
+    // Add the screen capture (triggered via keyboard) if it is recording.
+    CaptureModeController* capture_mode_controller =
+        CaptureModeController::Get();
+    bool is_capture_mode_active =
+        capture_mode_controller != nullptr &&
+        capture_mode_controller->IsAudioRecordingInProgress();
+    if (is_capture_mode_active) {
       app_names.push_back(
-          l10n_util::GetStringUTF16(IDS_ASH_PROJECTOR_DISPLAY_SOURCE));
-    } else {
-      // Checking the Screen capture (triggered via keyboard) only if the
-      // Screencast is not active.
-      CaptureModeController* capture_mode_controller =
-          CaptureModeController::Get();
-      bool is_capture_mode_active =
-          capture_mode_controller != nullptr &&
-          capture_mode_controller->IsAudioRecordingInProgress();
-      if (is_capture_mode_active) {
-        app_names.push_back(
-            l10n_util::GetStringUTF16(IDS_ASH_SCREEN_CAPTURE_DISPLAY_SOURCE));
-      }
+          l10n_util::GetStringUTF16(IDS_ASH_SCREEN_CAPTURE_DISPLAY_SOURCE));
     }
   }
 

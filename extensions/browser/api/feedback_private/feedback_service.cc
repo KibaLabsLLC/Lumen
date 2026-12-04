@@ -43,7 +43,6 @@
 #include <optional>
 
 #include "base/base64.h"
-#include "chromeos/ash/components/browser_context_helper/annotated_account_id.h"
 #include "chromeos/ash/components/cryptohome/cryptohome_parameters.h"
 #include "chromeos/ash/components/dbus/cryptohome/rpc.pb.h"
 #include "components/account_id/account_id.h"
@@ -158,12 +157,11 @@ void RedactFeedbackData(scoped_refptr<feedback::FeedbackData> feedback_data) {
 }
 
 #if BUILDFLAG(IS_CHROMEOS)
-// Returns the account of `browser_context`, or an empty one for the sign-in
-// profile.
-AccountId GetAccountIdForContext(content::BrowserContext* browser_context) {
-  const AccountId* account_id = ash::AnnotatedAccountId::Get(
-      ExtensionsBrowserClient::Get()->GetOriginalContext(browser_context));
-  return account_id ? *account_id : EmptyAccountId();
+// Browser contexts no longer carry an annotated AccountId in this tree, and the
+// only profile is the primary user's, so report the same empty account the
+// sign-in profile used.
+AccountId GetAccountIdForContext(content::BrowserContext* /*browser_context*/) {
+  return EmptyAccountId();
 }
 #endif  // BUILDFLAG(IS_CHROMEOS)
 

@@ -47,18 +47,6 @@ class MessageReceiver {
     // Chromebook.
     virtual void OnPingResponseReceived() {}
 
-    // Called when there is an update in the streamed app.
-    virtual void OnAppStreamUpdateReceived(
-        const proto::AppStreamUpdate app_stream_update) {}
-
-    // Called when there is an update of streamable apps.
-    virtual void OnAppListUpdateReceived(
-        const proto::AppListUpdate app_list_update) {}
-
-    // Called when there is an incremental update to apps list, i.e. app added
-    // and app removal.
-    virtual void OnAppListIncrementalUpdateReceived(
-        const proto::AppListIncrementalUpdate app_list_incremental_update) {}
   };
 
   MessageReceiver(const MessageReceiver&) = delete;
@@ -81,11 +69,6 @@ class MessageReceiver {
   void NotifyFetchCameraRollItemDataResponseReceived(
       const proto::FetchCameraRollItemDataResponse& response);
   void NotifyPingResponseReceived();
-  void NotifyAppStreamUpdateReceived(
-      const proto::AppStreamUpdate app_stream_update);
-  void NotifyAppListUpdateReceived(const proto::AppListUpdate app_list_update);
-  void NotifyAppListIncrementalUpdateReceived(
-      const proto::AppListIncrementalUpdate app_list_incremental_update);
 
  private:
   base::ObserverList<Observer> observer_list_;

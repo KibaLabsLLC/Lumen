@@ -7,9 +7,6 @@
 #include <memory>
 
 #include "ash/constants/ash_features.h"
-#include "ash/webui/eche_app_ui/system_info_provider.h"
-#include "chromeos/ash/components/phonehub/app_stream_launcher_data_model.h"
-#include "chromeos/ash/components/phonehub/app_stream_manager.h"
 #include "chromeos/ash/components/phonehub/browser_tabs_metadata_fetcher.h"
 #include "chromeos/ash/components/phonehub/browser_tabs_model_controller.h"
 #include "chromeos/ash/components/phonehub/browser_tabs_model_provider.h"
@@ -39,7 +36,6 @@
 #include "chromeos/ash/components/phonehub/phone_status_processor.h"
 #include "chromeos/ash/components/phonehub/ping_manager_impl.h"
 #include "chromeos/ash/components/phonehub/public/cpp/attestation_certificate_generator.h"
-#include "chromeos/ash/components/phonehub/recent_apps_interaction_handler_impl.h"
 #include "chromeos/ash/components/phonehub/screen_lock_manager_impl.h"
 #include "chromeos/ash/components/phonehub/tether_controller_impl.h"
 #include "chromeos/ash/components/phonehub/user_action_recorder_impl.h"
@@ -135,16 +131,8 @@ PhoneHubManagerImpl::PhoneHubManagerImpl(
           feature_status_provider_.get(),
           multidevice_setup_client,
           show_multidevice_setup_dialog_callback)),
-      app_stream_launcher_data_model_(
-          std::make_unique<AppStreamLauncherDataModel>()),
       notification_processor_(
           std::make_unique<NotificationProcessor>(notification_manager_.get())),
-      recent_apps_interaction_handler_(
-          std::make_unique<RecentAppsInteractionHandlerImpl>(
-              pref_service,
-              multidevice_setup_client,
-              multidevice_feature_access_manager_.get())),
-      app_stream_manager_(std::make_unique<AppStreamManager>()),
       phone_status_processor_(std::make_unique<PhoneStatusProcessor>(
           do_not_disturb_controller_.get(),
           feature_status_provider_.get(),
@@ -155,10 +143,6 @@ PhoneHubManagerImpl::PhoneHubManagerImpl(
           notification_processor_.get(),
           multidevice_setup_client,
           phone_model_.get(),
-          recent_apps_interaction_handler_.get(),
-          pref_service,
-          app_stream_manager_.get(),
-          app_stream_launcher_data_model_.get(),
           icon_decoder_.get(),
           phone_hub_ui_readiness_recorder_.get(),
           phone_hub_structured_metrics_logger_.get())),
@@ -241,22 +225,12 @@ OnboardingUiTracker* PhoneHubManagerImpl::GetOnboardingUiTracker() {
   return onboarding_ui_tracker_.get();
 }
 
-AppStreamLauncherDataModel*
-PhoneHubManagerImpl::GetAppStreamLauncherDataModel() {
-  return app_stream_launcher_data_model_.get();
-}
-
 PhoneModel* PhoneHubManagerImpl::GetPhoneModel() {
   return phone_model_.get();
 }
 
 PingManager* PhoneHubManagerImpl::GetPingManager() {
   return ping_manager_.get();
-}
-
-RecentAppsInteractionHandler*
-PhoneHubManagerImpl::GetRecentAppsInteractionHandler() {
-  return recent_apps_interaction_handler_.get();
 }
 
 ScreenLockManager* PhoneHubManagerImpl::GetScreenLockManager() {
@@ -275,10 +249,6 @@ IconDecoder* PhoneHubManagerImpl::GetIconDecoder() {
   return icon_decoder_.get();
 }
 
-AppStreamManager* PhoneHubManagerImpl::GetAppStreamManager() {
-  return app_stream_manager_.get();
-}
-
 PhoneHubUiReadinessRecorder*
 PhoneHubManagerImpl::GetPhoneHubUiReadinessRecorder() {
   return phone_hub_ui_readiness_recorder_.get();
@@ -287,27 +257,6 @@ PhoneHubManagerImpl::GetPhoneHubUiReadinessRecorder() {
 void PhoneHubManagerImpl::GetHostLastSeenTimestamp(
     base::OnceCallback<void(std::optional<base::Time>)> callback) {
   connection_manager_->GetHostLastSeenTimestamp(std::move(callback));
-}
-
-eche_app::EcheConnectionStatusHandler*
-PhoneHubManagerImpl::GetEcheConnectionStatusHandler() {
-  return eche_connection_status_handler_;
-}
-
-void PhoneHubManagerImpl::SetEcheConnectionStatusHandler(
-    eche_app::EcheConnectionStatusHandler* eche_connection_status_handler) {
-  eche_connection_status_handler_ = eche_connection_status_handler;
-  recent_apps_interaction_handler_->SetConnectionStatusHandler(
-      eche_connection_status_handler_);
-}
-
-void PhoneHubManagerImpl::SetSystemInfoProvider(
-    eche_app::SystemInfoProvider* system_info_provider) {
-  system_info_provider_ = system_info_provider;
-}
-
-eche_app::SystemInfoProvider* PhoneHubManagerImpl::GetSystemInfoProvider() {
-  return system_info_provider_;
 }
 
 PhoneHubStructuredMetricsLogger*
@@ -327,7 +276,6 @@ void PhoneHubManagerImpl::Shutdown() {
   browser_tabs_model_provider_.reset();
   tether_controller_.reset();
   phone_status_processor_.reset();
-  recent_apps_interaction_handler_.reset();
   notification_processor_.reset();
   onboarding_ui_tracker_.reset();
   notification_manager_.reset();

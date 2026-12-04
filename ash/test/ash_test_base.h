@@ -68,7 +68,6 @@ class Rect;
 
 namespace ash {
 
-class AmbientAshTestHelper;
 class AppListTestHelper;
 class AshPixelDiffer;
 class AshPixelTestHelper;
@@ -297,8 +296,6 @@ class AshTestBase : public testing::Test {
   AppListTestHelper* GetAppListTestHelper();
 
   TestAppListClient* GetTestAppListClient();
-
-  AmbientAshTestHelper* GetAmbientAshTestHelper();
 
   // Simulates a user sign-in, and returns an AccountId used to sign in.
   // Please see `AshTestHelper::SimulateUserLogin` for more details.

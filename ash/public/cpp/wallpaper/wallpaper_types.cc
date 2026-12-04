@@ -36,8 +36,6 @@ std::string_view WallpaperTypeToString(WallpaperType type) {
       return "OnceGooglePhotos";
     case WallpaperType::kOobe:
       return "Oobe";
-    case WallpaperType::kSeaPen:
-      return "SeaPen";
     case WallpaperType::kCount:
       NOTREACHED() << " Unhandled type=" << std::to_underlying(type);
   }
@@ -59,7 +57,6 @@ bool IsAllowedInPrefs(WallpaperType type) {
     case WallpaperType::kPolicy:
     case WallpaperType::kDailyGooglePhotos:
     case WallpaperType::kOnceGooglePhotos:
-    case WallpaperType::kSeaPen:
       return true;
   }
   LOG(ERROR) << __func__
@@ -81,7 +78,6 @@ bool IsWallpaperTypeSyncable(WallpaperType type) {
     case WallpaperType::kDevice:
     case WallpaperType::kOneShot:
     case WallpaperType::kOobe:
-    case WallpaperType::kSeaPen:
     case WallpaperType::kCount:
       return false;
   }

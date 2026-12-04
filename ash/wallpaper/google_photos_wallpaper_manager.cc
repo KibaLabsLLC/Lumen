@@ -31,7 +31,7 @@ void GooglePhotosWallpaperManager::SetClient(
 void GooglePhotosWallpaperManager::GetGooglePhotosWallpaper(
     const base::FilePath& wallpaper_dir,
     const GooglePhotosWallpaperParams& params,
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     LoadGooglePhotosWallpaperCallback callback) {
   const std::string location = photo->id;
   auto on_load = base::BindOnce(&GooglePhotosWallpaperManager::
@@ -45,7 +45,7 @@ void GooglePhotosWallpaperManager::GetGooglePhotosWallpaper(
 }
 
 void GooglePhotosWallpaperManager::DownloadGooglePhotosWallpaper(
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     const AccountId& account_id,
     LoadGooglePhotosWallpaperCallback callback) {
   wallpaper_controller_client_->FetchGooglePhotosAccessToken(
@@ -56,7 +56,7 @@ void GooglePhotosWallpaperManager::DownloadGooglePhotosWallpaper(
 }
 
 void GooglePhotosWallpaperManager::OnGooglePhotosAuthenticationTokenFetched(
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     const AccountId& account_id,
     LoadGooglePhotosWallpaperCallback callback,
     const std::optional<std::string>& access_token) {
@@ -79,7 +79,7 @@ void GooglePhotosWallpaperManager::OnGooglePhotosWallpaperDownloaded(
 void GooglePhotosWallpaperManager::OnLoadExistingGooglePhotosWallpaperComplete(
     const base::FilePath& wallpaper_dir,
     const GooglePhotosWallpaperParams& params,
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     LoadGooglePhotosWallpaperCallback callback,
     const gfx::ImageSkia& image) {
   DCHECK(callback);

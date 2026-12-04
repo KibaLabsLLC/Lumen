@@ -14,7 +14,6 @@
 #include "base/observer_list.h"
 #include "base/observer_list_types.h"
 #include "base/timer/timer.h"
-#include "chromeos/ash/components/phonehub/app_stream_launcher_data_model.h"
 #include "chromeos/ash/components/phonehub/feature_status_provider.h"
 #include "chromeos/ash/components/phonehub/onboarding_ui_tracker.h"
 #include "chromeos/ash/components/phonehub/phone_model.h"
@@ -35,7 +34,6 @@ class ASH_EXPORT PhoneHubUiController
     : public phonehub::FeatureStatusProvider::Observer,
       public phonehub::OnboardingUiTracker::Observer,
       public phonehub::PhoneModel::Observer,
-      public phonehub::AppStreamLauncherDataModel::Observer,
       public SessionObserver {
  public:
   class Observer : public base::CheckedObserver {
@@ -56,8 +54,7 @@ class ASH_EXPORT PhoneHubUiController
     kPhoneDisconnected,
     kPhoneConnected,
     kTetherConnectionPending,
-    kMiniLauncher,
-    kMaxValue = kMiniLauncher
+    kMaxValue = kTetherConnectionPending
   };
 
   PhoneHubUiController();
@@ -93,9 +90,6 @@ class ASH_EXPORT PhoneHubUiController
 
   // phonehub::OnboardingUiTracker::Observer:
   void OnShouldShowOnboardingUiChanged() override;
-
-  // phonehub::AppStreamLauncherDataModel::Observer:
-  void OnShouldShowMiniLauncherChanged() override;
 
   // phonehub::PhoneModel::Observer:
   void OnModelChanged() override;

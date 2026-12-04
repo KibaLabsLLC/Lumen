@@ -108,9 +108,9 @@ class AndroidAppCommunication : public base::SupportsUserData::Data {
   content::BrowserContext* context() { return context_; }
 
  private:
-  // Defined in platform-specific implementation files. See:
-  // components/payments/content/android_app_communication_chromeos.cc
-  // components/payments/content/android_app_communication_stub.cc
+  // Defined in components/payments/content/android_app_communication_stub.cc.
+  // Every platform that builds this component uses the stub implementation,
+  // because the Android payment app bridge (ARC) is not part of this build.
   static std::unique_ptr<AndroidAppCommunication> Create(
       content::BrowserContext* context);
 

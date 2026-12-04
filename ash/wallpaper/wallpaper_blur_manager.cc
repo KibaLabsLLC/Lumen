@@ -47,7 +47,6 @@ bool WallpaperBlurManager::IsBlurAllowedForLockState(
     case WallpaperType::kDailyGooglePhotos:
     case WallpaperType::kOnceGooglePhotos:
     case WallpaperType::kOobe:
-    case WallpaperType::kSeaPen:
     // May receive kCount if wallpaper not loaded yet.
     case WallpaperType::kCount:
       return true;

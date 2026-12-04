@@ -57,9 +57,7 @@ class TestViewsDelegate;
 namespace ash {
 
 class AppListTestHelper;
-class AmbientAshTestHelper;
 class FakeDlcserviceClient;
-class FakeFwupdDownloadClient;
 class SavedDeskTestHelper;
 class TestKeyboardControllerObserver;
 class TestNewWindowDelegate;
@@ -198,10 +196,6 @@ class AshTestHelper : public aura::test::AuraTestHelper {
     return test_keyboard_controller_observer_.get();
   }
 
-  AmbientAshTestHelper* ambient_ash_test_helper() {
-    return ambient_ash_test_helper_.get();
-  }
-
   bluetooth_config::ScopedBluetoothConfigTestHelper*
   bluetooth_config_test_helper() {
     return scoped_bluetooth_config_test_helper_.has_value()
@@ -279,12 +273,10 @@ class AshTestHelper : public aura::test::AuraTestHelper {
   std::unique_ptr<TestSessionControllerClient> session_controller_client_;
   std::unique_ptr<TestKeyboardControllerObserver>
       test_keyboard_controller_observer_;
-  std::unique_ptr<AmbientAshTestHelper> ambient_ash_test_helper_;
   std::unique_ptr<TestWallpaperControllerClient> wallpaper_controller_client_;
   std::unique_ptr<FakeFaviconServiceProvider> favicon_service_provider_;
   std::unique_ptr<FakeSyncServiceProvider> sync_service_provider_;
   std::unique_ptr<SavedDeskTestHelper> saved_desk_test_helper_;
-  std::unique_ptr<FakeFwupdDownloadClient> fwupd_download_client_;
   std::unique_ptr<quick_pair::Mediator::Factory> quick_pair_mediator_factory_;
   std::unique_ptr<quick_pair::QuickPairBrowserDelegate>
       quick_pair_browser_delegate_;

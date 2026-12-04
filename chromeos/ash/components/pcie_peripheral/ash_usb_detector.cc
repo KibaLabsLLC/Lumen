@@ -8,8 +8,6 @@
 
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
-#include "chromeos/ash/components/dbus/fwupd/fwupd_client.h"
-#include "chromeos/ash/components/fwupd/firmware_update_manager.h"
 #include "chromeos/ash/components/peripheral_notification/peripheral_notification_manager.h"
 #include "content/public/browser/device_service.h"
 
@@ -123,11 +121,6 @@ void AshUsbDetector::OnDeviceManagerConnectionError() {
 void AshUsbDetector::RequestUpdates() {
   if (is_testing_) {
     ++num_request_for_fetch_updates_for_testing_;
-  } else {
-    if (FirmwareUpdateManager::IsInitialized()) {
-      FirmwareUpdateManager::Get()->RequestAllUpdates(
-          FirmwareUpdateManager::Source::kUSBChange);
-    }
   }
 
   --num_request_updates_repeats_;

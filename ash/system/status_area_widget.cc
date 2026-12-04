@@ -10,7 +10,6 @@
 #include <string>
 #include <utility>
 
-#include "ash/annotator/annotation_tray.h"
 #include "ash/capture_mode/stop_recording_button_tray.h"
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_switches.h"
@@ -26,7 +25,6 @@
 #include "ash/system/accessibility/dictation_button_tray.h"
 #include "ash/system/accessibility/mouse_keys/mouse_keys_tray.h"
 #include "ash/system/accessibility/select_to_speak/select_to_speak_tray.h"
-#include "ash/system/eche/eche_tray.h"
 #include "ash/system/focus_mode/focus_mode_tray.h"
 #include "ash/system/holding_space/holding_space_tray.h"
 #include "ash/system/ime_menu/ime_menu_tray.h"
@@ -130,13 +128,9 @@ void StatusAreaWidget::Initialize() {
   stop_recording_button_tray_ =
       AddTrayButton(std::make_unique<StopRecordingButtonTray>(shelf_));
 
-  annotation_tray_ = AddTrayButton(std::make_unique<AnnotationTray>(shelf_));
-
   palette_tray_ = AddTrayButton(std::make_unique<PaletteTray>(shelf_));
 
   media_tray_ = AddTrayButton(std::make_unique<MediaTray>(shelf_));
-
-  eche_tray_ = AddTrayButton(std::make_unique<EcheTray>(shelf_));
 
   if (features::IsPhoneHubEnabled()) {
     phone_hub_tray_ = AddTrayButton(std::make_unique<PhoneHubTray>(shelf_));
@@ -307,7 +301,6 @@ void StatusAreaWidget::LogVisiblePodCountMetric() {
       case TrayBackgroundViewCatalogName::kProjectorAnnotation:
       case TrayBackgroundViewCatalogName::kDictationStatusArea:
       case TrayBackgroundViewCatalogName::kSelectToSpeakStatusArea:
-      case TrayBackgroundViewCatalogName::kEche:
       case TrayBackgroundViewCatalogName::kMediaPlayer:
       case TrayBackgroundViewCatalogName::kPalette:
       case TrayBackgroundViewCatalogName::kPhoneHub:
@@ -511,11 +504,8 @@ void StatusAreaWidget::CalculateButtonVisibilityForCollapsedState() {
 }
 
 void StatusAreaWidget::EnsureTrayOrder() {
-  if (annotation_tray_) {
-    status_area_widget_delegate_->ReorderChildView(annotation_tray_, 1);
-  }
   status_area_widget_delegate_->ReorderChildView(stop_recording_button_tray_,
-                                                 annotation_tray_ ? 2 : 1);
+                                                 1);
 
   auto reorder_before = [&](views::View* view_to_move, views::View* ref_view) {
     size_t target_index =

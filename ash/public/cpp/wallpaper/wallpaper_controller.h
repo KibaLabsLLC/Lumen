@@ -12,10 +12,8 @@
 #include "ash/public/cpp/ash_public_export.h"
 #include "ash/public/cpp/wallpaper/google_photos_wallpaper_params.h"
 #include "ash/public/cpp/wallpaper/online_wallpaper_params.h"
-#include "ash/public/cpp/wallpaper/sea_pen_image.h"
 #include "ash/public/cpp/wallpaper/wallpaper_info.h"
 #include "ash/public/cpp/wallpaper/wallpaper_types.h"
-#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
 #include "base/containers/hashing_lru_cache.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_helpers.h"
@@ -215,16 +213,6 @@ class ASH_PUBLIC_EXPORT WallpaperController {
                                       const std::string& file_name,
                                       WallpaperLayout layout,
                                       const gfx::ImageSkia& image) = 0;
-
-  // Sets `image_id` as system wallpaper for user with `account_id`. A
-  // corresponding image with id `image_id` is expected to be present on disk
-  // and will be loaded via SeaPenWallpaperManager. Calls `callback` with
-  // boolean success. Can fail if `account_id` is not allowed to set wallpaper,
-  // or the image failed to decode.
-  virtual void SetSeaPenWallpaper(const AccountId& account_id,
-                                  uint32_t image_id,
-                                  bool preview_mode,
-                                  SetWallpaperCallback callback) = 0;
 
   // Confirms the wallpaper being previewed to be set as the actual user
   // wallpaper. Must be called in preview mode.

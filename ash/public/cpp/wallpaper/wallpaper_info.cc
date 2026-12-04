@@ -65,7 +65,7 @@ void PopulateOnlineWallpaperInfo(WallpaperInfo* info,
         if (base::StringToUint64(*variant_asset_id_str, &variant_asset_id)) {
           variants.emplace_back(
               variant_asset_id, GURL(*url),
-              static_cast<backdrop::Image::ImageType>(type.value()));
+              static_cast<OnlineWallpaperImageType>(type.value()));
         }
       }
     }
@@ -145,7 +145,6 @@ bool WallpaperInfo::MatchesSelection(const WallpaperInfo& other) const {
       // enough.
       return type == other.type && layout == other.layout &&
              user_file_path == other.user_file_path;
-    case WallpaperType::kSeaPen:
     case WallpaperType::kDefault:
     case WallpaperType::kPolicy:
     case WallpaperType::kThirdParty:
@@ -175,7 +174,6 @@ bool WallpaperInfo::MatchesAsset(const WallpaperInfo& other) const {
     case WallpaperType::kDevice:
     case WallpaperType::kOneShot:
     case WallpaperType::kOobe:
-    case WallpaperType::kSeaPen:
     case WallpaperType::kCount:
       return true;
   }

@@ -9,7 +9,6 @@
 
 #include "chromeos/ash/experiences/arc/mojom/video_common.mojom-shared.h"
 #include "chromeos/ash/experiences/arc/mojom/video_decoder.mojom-shared.h"
-#include "chromeos/ash/experiences/arc/video_accelerator/video_frame_plane.h"
 #include "media/base/color_plane_layout.h"
 #include "media/base/decoder_status.h"
 #include "media/base/status.h"
@@ -26,22 +25,6 @@ struct EnumTraits<arc::mojom::VideoCodecProfile, media::VideoCodecProfile> {
 
   static std::optional<media::VideoCodecProfile> FromMojom(
       arc::mojom::VideoCodecProfile input);
-};
-
-template <>
-struct StructTraits<arc::mojom::VideoFramePlaneDataView, arc::VideoFramePlane> {
-  static int32_t offset(const arc::VideoFramePlane& r) {
-    DCHECK_GE(r.offset, 0);
-    return r.offset;
-  }
-
-  static int32_t stride(const arc::VideoFramePlane& r) {
-    DCHECK_GE(r.stride, 0);
-    return r.stride;
-  }
-
-  static bool Read(arc::mojom::VideoFramePlaneDataView data,
-                   arc::VideoFramePlane* out);
 };
 
 template <>

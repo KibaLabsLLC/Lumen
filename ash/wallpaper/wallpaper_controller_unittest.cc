@@ -20,7 +20,6 @@
 #include "ash/public/cpp/test/shell_test_api.h"
 #include "ash/public/cpp/wallpaper/online_wallpaper_params.h"
 #include "ash/public/cpp/wallpaper/online_wallpaper_variant.h"
-#include "ash/public/cpp/wallpaper/sea_pen_image.h"
 #include "ash/public/cpp/wallpaper/wallpaper_controller_client.h"
 #include "ash/public/cpp/wallpaper/wallpaper_controller_observer.h"
 #include "ash/public/cpp/wallpaper/wallpaper_info.h"
@@ -36,8 +35,6 @@
 #include "ash/system/time/calendar_unittest_utils.h"
 #include "ash/test/ash_test_base.h"
 #include "ash/test/ash_test_util.h"
-#include "ash/wallpaper/sea_pen_wallpaper_manager.h"
-#include "ash/wallpaper/test_sea_pen_wallpaper_manager_session_delegate.h"
 #include "ash/wallpaper/test_wallpaper_controller_client.h"
 #include "ash/wallpaper/test_wallpaper_drivefs_delegate.h"
 #include "ash/wallpaper/test_wallpaper_image_downloader.h"
@@ -50,11 +47,8 @@
 #include "ash/wallpaper/wallpaper_metrics_manager.h"
 #include "ash/wallpaper/wallpaper_pref_manager.h"
 #include "ash/wallpaper/wallpaper_time_of_day_scheduler.h"
-#include "ash/wallpaper/wallpaper_utils/sea_pen_metadata_utils.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_file_utils.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_resizer.h"
-#include "ash/webui/common/mojom/sea_pen.mojom-forward.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
 #include "ash/wm/overview/overview_controller.h"
 #include "ash/wm/window_cycle/window_cycle_controller.h"
 #include "ash/wm/window_state.h"
@@ -480,11 +474,11 @@ class WallpaperChangedBarrier : public WallpaperControllerObserver {
 
 // Returns the image in `backdrop_image_data` whose `image_url` matches `url`,
 // or nullptr if no match is found.
-const backdrop::Image* GetImageMatchingUrl(
+const OnlineWallpaperImage* GetImageMatchingUrl(
     const GURL& url,
-    const std::vector<backdrop::Image>& backdrop_image_data) {
-  for (const backdrop::Image& image : backdrop_image_data) {
-    if (image.image_url() == url.spec()) {
+    const std::vector<OnlineWallpaperImage>& backdrop_image_data) {
+  for (const OnlineWallpaperImage& image : backdrop_image_data) {
+    if (image.image_url == url.spec()) {
       return &image;
     }
   }
@@ -493,14 +487,14 @@ const backdrop::Image* GetImageMatchingUrl(
 
 // Returns the time of day wallpapers in order of light, morning, late
 // afternoon, and dark.
-std::vector<backdrop::Image> TimeOfDayImageSet() {
-  const std::vector<backdrop::Image_ImageType> image_types = {
-      backdrop::Image::IMAGE_TYPE_LIGHT_MODE,
-      backdrop::Image::IMAGE_TYPE_MORNING_MODE,
-      backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE,
-      backdrop::Image::IMAGE_TYPE_DARK_MODE};
+std::vector<OnlineWallpaperImage> TimeOfDayImageSet() {
+  const std::vector<OnlineWallpaperImageType> image_types = {
+      OnlineWallpaperImageType::kLightMode,
+      OnlineWallpaperImageType::kMorningMode,
+      OnlineWallpaperImageType::kLateAfternoonMode,
+      OnlineWallpaperImageType::kDarkMode};
 
-  std::vector<backdrop::Image> images;
+  std::vector<OnlineWallpaperImage> images;
   uint64_t current_asset_id = 99;
   for (const auto unit_id :
        {wallpaper_constants::kDefaultTimeOfDayWallpaperUnitId,
@@ -510,32 +504,24 @@ std::vector<backdrop::Image> TimeOfDayImageSet() {
       current_asset_id++;
       const std::string url = base::StringPrintf(
           "https://preferred_wallpaper/images/%zu", asset_id);
-      backdrop::Image image;
-      image.set_asset_id(asset_id);
-      image.set_unit_id(unit_id);
-      image.set_image_type(image_type);
-      image.set_image_url(url);
-      images.push_back(image);
+      images.push_back(
+          OnlineWallpaperImage{asset_id, unit_id, url, image_type});
     }
   }
   return images;
 }
 
 // Returns a collection of images with randomized asset ids.
-std::vector<backdrop::Image> ImageSet() {
+std::vector<OnlineWallpaperImage> ImageSet() {
   const size_t image_size = 10;
   const auto base_asset_id = base::RandGenerator(100);
-  std::vector<backdrop::Image> images;
+  std::vector<OnlineWallpaperImage> images;
   for (size_t i = 0; i < image_size; ++i) {
     const uint64_t asset_id = i + base_asset_id;
     const std::string url =
         base::StringPrintf("https://preferred_wallpaper/images/%zu", asset_id);
-    backdrop::Image image;
-    image.set_asset_id(asset_id);
-    image.set_unit_id(asset_id);
-    image.set_image_type(backdrop::Image::IMAGE_TYPE_UNKNOWN);
-    image.set_image_url(url);
-    images.push_back(image);
+    images.push_back(OnlineWallpaperImage{
+        asset_id, asset_id, url, OnlineWallpaperImageType::kUnknown});
   }
   return images;
 }
@@ -557,8 +543,6 @@ void InitTimeOfDayFeatureList(
       enabled_features = personalization_app::GetTimeOfDayFeatures();
       break;
   }
-  enabled_features.push_back(features::kFeatureManagementSeaPen);
-  enabled_features.push_back(features::kSeaPenDemoMode);
   enabled_features.push_back(features::kDemoModeWallpaperUpdate);
   scoped_feature_list.InitWithFeatures(enabled_features, disabled_features);
 }
@@ -591,8 +575,6 @@ class WallpaperControllerTestBase : public NoSessionAshTestBase {
 
     NoSessionAshTestBase::SetUp();
 
-    SeaPenWallpaperManager::GetInstance()->SetSessionDelegateForTesting(
-        std::make_unique<TestSeaPenWallpaperManagerSessionDelegate>());
     controller_ = Shell::Get()->wallpaper_controller();
     controller_->set_wallpaper_reload_no_delay_for_test();
 
@@ -827,7 +809,7 @@ class WallpaperControllerTestBase : public NoSessionAshTestBase {
       uint64_t unit_id,
       WallpaperController::SetWallpaperCallback callback) {
     const OnlineWallpaperVariant variant(asset_id, GURL(url),
-                                         backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                         OnlineWallpaperImageType::kUnknown);
     const OnlineWallpaperParams params = {
         account_id,   collection_id, layout,
         preview_mode, from_user,     /*daily_refresh_enabled=*/false,
@@ -893,7 +875,7 @@ class WallpaperControllerTestBase : public NoSessionAshTestBase {
             /*preview_mode=*/false, /*from_user=*/false,
             /*daily_refresh_enabled=*/false, kUnitId,
             /*variants=*/
-            {{kAssetId, GURL(path), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+            {{kAssetId, GURL(path), OnlineWallpaperImageType::kUnknown}}),
         base::DoNothing());
     RunAllTasksUntilIdle();
 
@@ -906,34 +888,6 @@ class WallpaperControllerTestBase : public NoSessionAshTestBase {
         /*preview_mode=*/false, base::DoNothing(), /*file_path=*/"",
         CreateImage(640, 480, kWallpaperColor));
     RunAllTasksUntilIdle();
-  }
-
-  void SetSeaPenWallpaper(const AccountId& account_id,
-                          SkColor color,
-                          uint32_t id,
-                          bool preview_mode,
-                          gfx::ImageSkia* image) {
-    TestWallpaperControllerObserver observer(controller_);
-    std::string jpg_bytes = CreateEncodedImageForTesting(
-        {1, 1}, color, data_decoder::mojom::ImageCodec::kDefault, image);
-    ASSERT_TRUE(!jpg_bytes.empty());
-
-    base::test::TestFuture<bool> save_sea_pen_image_future;
-    auto* sea_pen_wallpaper_manager = SeaPenWallpaperManager::GetInstance();
-    sea_pen_wallpaper_manager->SaveSeaPenImage(
-        account_id, {std::move(jpg_bytes), id},
-        personalization_app::mojom::SeaPenQuery::NewTextQuery("search_query"),
-        save_sea_pen_image_future.GetCallback());
-    ASSERT_TRUE(save_sea_pen_image_future.Get());
-
-    base::test::TestFuture<bool> set_wallpaper_future;
-    controller_->SetSeaPenWallpaper(account_id, id, preview_mode,
-                                    set_wallpaper_future.GetCallback());
-
-    EXPECT_TRUE(set_wallpaper_future.Take());
-    EXPECT_EQ(1, observer.wallpaper_changed_count());
-    histogram_tester().ExpectUniqueSample("Ash.Wallpaper.SeaPen.Result2",
-                                          SetWallpaperResult::kSuccess, 1);
   }
 
   TestWallpaperImageDownloader* test_wallpaper_image_downloader() {
@@ -1622,7 +1576,7 @@ TEST_P(WallpaperControllerTest,
       /*preview_mode=*/false, /*from_user=*/false,
       /*daily_refresh_enabled=*/false, kUnitId,
       /*variants=*/
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
   controller_->SetOnlineWallpaper(params, base::DoNothing());
   RunAllTasksUntilIdle();
   // Verify that the user wallpaper info is updated.
@@ -1644,7 +1598,7 @@ TEST_P(WallpaperControllerTest,
       /*preview_mode=*/false, /*from_user=*/false,
       /*daily_refresh_enabled=*/false, kUnitId2,
       /*variants=*/
-      {{kAssetId2, GURL(kDummyUrl2), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId2, GURL(kDummyUrl2), OnlineWallpaperImageType::kUnknown}});
   controller_->SetOnlineWallpaper(new_params, base::DoNothing());
   RunAllTasksUntilIdle();
   EXPECT_EQ(0, GetWallpaperCount());
@@ -1669,7 +1623,7 @@ TEST_P(WallpaperControllerTest, SetOnlineWallpaper) {
       /*preview_mode=*/false, /*from_user=*/true,
       /*daily_refresh_enabled=*/false, kUnitId,
       /*variants=*/
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
   controller_->SetOnlineWallpaper(
       params, base::BindLambdaForTesting([&run_loop](bool success) {
         EXPECT_TRUE(success);
@@ -1717,7 +1671,7 @@ TEST_P(WallpaperControllerTest,
       /*preview_mode=*/false, /*from_user=*/true,
       /*daily_refresh_enabled=*/false, kUnitId,
       /*variants=*/
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
   {
     // Verify that calling |SetOnlineWallpaper| will download the image data if
     // it does not exist. Verify that the wallpaper is set successfully.
@@ -1913,7 +1867,7 @@ TEST_P(WallpaperControllerTest,
   // Keep OOBE state.
   SetSessionState(SessionState::OOBE);
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo synced_info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -2276,330 +2230,7 @@ TEST_P(WallpaperControllerTest, SetThirdPartyWallpaper_PolicyWallpaper) {
   EXPECT_TRUE(wallpaper_info.MatchesSelection(policy_wallpaper_info));
 }
 
-TEST_P(WallpaperControllerTest, SetSeaPenWallpaper) {
-  SimulateUserLogin(kAccountId1);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  gfx::ImageSkia expected_image;
-  SetSeaPenWallpaper(kAccountId1, SK_ColorGREEN, /*id=*/777u,
-                     /*preview_mode=*/false, &expected_image);
-  EXPECT_TRUE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-  EXPECT_EQ("777", wallpaper_info.location);
-  EXPECT_TRUE(wallpaper_info.user_file_path.empty());
-
-  // Use `AreBitmapsClose` because jpg encoding/decoding can alter the color
-  // channels +- 1.
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-
-  base::FileEnumerator file_enumerator(GetOnlineWallpaperDir(),
-                                       /*recursive=*/true,
-                                       base::FileEnumerator::FileType::FILES);
-
-  std::vector<base::FilePath> wallpaper_files;
-  for (auto path = file_enumerator.Next(); !path.empty();
-       path = file_enumerator.Next()) {
-    wallpaper_files.push_back(path);
-  }
-
-  // One SeaPen image file saved to global wallpaper directory for account.
-  EXPECT_EQ(std::vector<base::FilePath>(
-                {GetOnlineWallpaperDir()
-                     .Append(wallpaper_constants::kSeaPenWallpaperDirName)
-                     .Append(kAccountId1.GetAccountIdKey())
-                     .Append("777")
-                     .AddExtension(".jpg")}),
-            wallpaper_files);
-}
-
-TEST_P(WallpaperControllerTest,
-       SeaPenWallpaperRemovedAfterSettingAnotherWallpaperType) {
-  const auto global_sea_pen_dir =
-      GetOnlineWallpaperDir().Append("sea_pen").Append(
-          kAccountId1.GetAccountIdKey());
-
-  SimulateUserLogin(kAccountId1);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  {
-    // Sets a sea pen wallpaper.
-    gfx::ImageSkia expected_image;
-    SetSeaPenWallpaper(kAccountId1, SK_ColorGREEN, /*id=*/848u,
-                       /*preview_mode=*/false, &expected_image);
-    EXPECT_TRUE(
-        pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-    EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-    EXPECT_EQ("848", wallpaper_info.location);
-    EXPECT_TRUE(wallpaper_info.user_file_path.empty());
-    // Expects the sea pen wallpaper is saved to the global SeaPen directory.
-    ASSERT_TRUE(
-        base::PathExists(global_sea_pen_dir.Append(wallpaper_info.location)
-                             .ReplaceExtension(".jpg")));
-  }
-
-  {
-    // Sets an online wallpaper.
-    base::RunLoop run_loop;
-    const OnlineWallpaperParams& params = OnlineWallpaperParams(
-        kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
-        WALLPAPER_LAYOUT_CENTER_CROPPED,
-        /*preview_mode=*/false, /*from_user=*/true,
-        /*daily_refresh_enabled=*/false, kUnitId,
-        /*variants=*/
-        {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
-    controller_->SetOnlineWallpaper(
-        params, base::BindLambdaForTesting(
-                    [quit = run_loop.QuitClosure()](bool success) {
-                      EXPECT_TRUE(success);
-                      std::move(quit).Run();
-                    }));
-    run_loop.Run();
-    EXPECT_EQ(controller_->GetWallpaperType(), WallpaperType::kOnline);
-  }
-
-  // Waits for clean up tasks to finish.
-  RunAllTasksUntilIdle();
-
-  // Expects the sea pen wallpaper is removed from the global SeaPen directory.
-  ASSERT_FALSE(
-      base::PathExists(global_sea_pen_dir.Append(wallpaper_info.location)
-                           .ReplaceExtension(".jpg")));
-}
-
-TEST_P(WallpaperControllerTest, ShowSeaPenWallpaperOnLogin) {
-  SimulateUserLogin(kAccountId1);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  gfx::ImageSkia expected_image;
-  SetSeaPenWallpaper(kAccountId1, SK_ColorBLUE, 888u, /*preview_mode=*/false,
-                     &expected_image);
-  EXPECT_TRUE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-  EXPECT_EQ("888", wallpaper_info.location);
-  EXPECT_TRUE(wallpaper_info.user_file_path.empty());
-
-  // Simulates device reboot.
-  controller_->ReloadWallpaperForTesting(/*clear_cache=*/true);
-  ClearWallpaper();
-  ClearLogin();
-  SimulateUserLogin(kAccountId1);
-  const AccountId active_account_id =
-      Shell::Get()->session_controller()->GetActiveAccountId();
-  controller_->ShowUserWallpaper(active_account_id);
-  RunAllTasksUntilIdle();
-
-  WallpaperInfo new_wallpaper_info;
-  EXPECT_TRUE(pref_manager_->GetUserWallpaperInfo(active_account_id,
-                                                  &new_wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, new_wallpaper_info.type);
-  EXPECT_TRUE(wallpaper_info.MatchesAsset(new_wallpaper_info));
-
-  // Use `AreBitmapsClose` because jpg encoding/decoding can alter the color
-  // channels +- 1.
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-}
-
-TEST_P(WallpaperControllerTest, LoadsSeaPenWallpaperWithInvalidUserFilePath) {
-  SimulateUserLogin(kAccountId1);
-
-  gfx::ImageSkia expected_image;
-  SetSeaPenWallpaper(kAccountId1, SK_ColorBLUE, 888u, /*preview_mode=*/false,
-                     &expected_image);
-
-  WallpaperInfo wallpaper_info;
-  EXPECT_TRUE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  // info.user_file_path should be ignored, but older versions may have invalid
-  // strings in it. Write an older WallpaperInfo to prefs.
-  ASSERT_TRUE(pref_manager_->SetUserWallpaperInfo(
-      kAccountId1, WallpaperInfo(wallpaper_info.location, wallpaper_info.layout,
-                                 WallpaperType::kSeaPen, base::Time::Now(),
-                                 "invalid_user_file_path")));
-
-  {
-    // Simulates device reboot.
-    controller_->ReloadWallpaperForTesting(/*clear_cache=*/true);
-    ClearWallpaper();
-    ClearLogin();
-
-    // Log in.
-    SimulateUserLogin(kAccountId1);
-    controller_->ShowUserWallpaper(kAccountId1);
-    RunAllTasksUntilIdle();
-  }
-
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-}
-
 // TODO(crbug.com/41484478): Flaky on linux-chromeos-rel.
-TEST_P(WallpaperControllerTest, DISABLED_SetSeaPenWallpaperFromFile) {
-  SimulateUserLogin(kAccountId1);
-  TestWallpaperControllerObserver observer(controller_);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  gfx::ImageSkia expected_image;
-  std::string jpg_bytes = CreateEncodedImageForTesting(
-      {1, 1}, SK_ColorGREEN, data_decoder::mojom::ImageCodec::kDefault,
-      &expected_image);
-  ASSERT_TRUE(!jpg_bytes.empty());
-
-  base::ScopedTempDir scoped_temp_dir;
-  ASSERT_TRUE(scoped_temp_dir.CreateUniqueTempDir());
-  base::FilePath file_path = scoped_temp_dir.GetPath().Append("111.jpg");
-  ASSERT_TRUE(base::WriteFile(file_path, jpg_bytes));
-  // Updates the last modified time for the file.
-  ASSERT_TRUE(base::TouchFile(file_path, base::Time::Now() - base::Minutes(5),
-                              base::Time::Now() - base::Minutes(5)));
-  base::Time old_last_modified_time = GetLastModifiedTime(file_path);
-
-  base::test::TestFuture<bool> set_wallpaper_future;
-  controller_->SetSeaPenWallpaper(kAccountId1, 111u, /*preview_mode=*/false,
-                                  set_wallpaper_future.GetCallback());
-
-  EXPECT_TRUE(set_wallpaper_future.Take());
-  EXPECT_TRUE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-  EXPECT_EQ(1, observer.wallpaper_changed_count());
-  histogram_tester().ExpectUniqueSample("Ash.Wallpaper.SeaPen.Result2",
-                                        SetWallpaperResult::kSuccess, 1);
-  // Use `AreBitmapsClose` because jpg encoding/decoding can alter the color
-  // channels +- 1.
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-
-  // Last Modified Time should be updated to current time.
-  EXPECT_TRUE(GetLastModifiedTime(file_path) > old_last_modified_time);
-}
-
-TEST_P(WallpaperControllerTest, CancelSetSeaPenWallpaperInTabletMode) {
-  SimulateUserLogin(kAccountId1);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  gfx::ImageSkia expected_image;
-  TestWallpaperControllerObserver observer(controller_);
-  SetSeaPenWallpaper(kAccountId1, SK_ColorBLUE, /*id=*/777u,
-                     /*preview_mode=*/true, &expected_image);
-  RunAllTasksUntilIdle();
-
-  EXPECT_TRUE(observer.is_in_wallpaper_preview());
-
-  controller_->CancelPreviewWallpaper();
-
-  EXPECT_FALSE(observer.is_in_wallpaper_preview());
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-}
-
-TEST_P(WallpaperControllerTest, ConfirmSetSeaPenWallpaperInTabletMode) {
-  SimulateUserLogin(kAccountId1);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_FALSE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-
-  gfx::ImageSkia expected_image;
-  TestWallpaperControllerObserver observer(controller_);
-  SetSeaPenWallpaper(kAccountId1, SK_ColorGREEN, /*id=*/777u,
-                     /*preview_mode=*/true, &expected_image);
-  RunAllTasksUntilIdle();
-
-  EXPECT_TRUE(observer.is_in_wallpaper_preview());
-
-  controller_->ConfirmPreviewWallpaper();
-
-  EXPECT_FALSE(observer.is_in_wallpaper_preview());
-  EXPECT_TRUE(
-      pref_manager_->GetUserWallpaperInfo(kAccountId1, &wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-  EXPECT_EQ("777", wallpaper_info.location);
-  EXPECT_TRUE(wallpaper_info.user_file_path.empty());
-
-  // Use `AreBitmapsClose` because jpg encoding/decoding can alter the color
-  // channels +- 1.
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-
-  base::FileEnumerator file_enumerator(GetOnlineWallpaperDir(),
-                                       /*recursive=*/true,
-                                       base::FileEnumerator::FileType::FILES);
-
-  std::vector<base::FilePath> wallpaper_files;
-  for (auto path = file_enumerator.Next(); !path.empty();
-       path = file_enumerator.Next()) {
-    wallpaper_files.push_back(path);
-  }
-
-  // One SeaPen image file saved to global wallpaper directory for account.
-  EXPECT_EQ(std::vector<base::FilePath>(
-                {GetOnlineWallpaperDir()
-                     .Append(wallpaper_constants::kSeaPenWallpaperDirName)
-                     .Append(kAccountId1.GetAccountIdKey())
-                     .Append("777")
-                     .AddExtension(".jpg")}),
-            wallpaper_files);
-}
-
-TEST_P(WallpaperControllerTest, SetSeaPenWallpaperForPublicAccount) {
-  const auto account_id = SimulateUserLogin(
-      {.account_id = AccountId::FromUserEmail("public_session"),
-       .user_type = user_manager::UserType::kPublicAccount});
-
-  gfx::ImageSkia expected_image;
-  SetSeaPenWallpaper(account_id, SK_ColorBLUE, 12345u, /*preview_mode=*/false,
-                     &expected_image);
-
-  WallpaperInfo wallpaper_info;
-  ASSERT_TRUE(pref_manager_->GetUserWallpaperInfo(account_id, &wallpaper_info));
-  EXPECT_EQ(WallpaperType::kSeaPen, wallpaper_info.type);
-  EXPECT_EQ("12345", wallpaper_info.location);
-
-  // Use `AreBitmapsClose` because jpg encoding/decoding can alter the color
-  // channels +- 1.
-  EXPECT_TRUE(gfx::test::AreBitmapsClose(
-      *expected_image.bitmap(), *controller_->GetWallpaperImage().bitmap(),
-      /*max_deviation=*/1));
-
-  base::FileEnumerator file_enumerator(GetOnlineWallpaperDir(),
-                                       /*recursive=*/true,
-                                       base::FileEnumerator::FileType::FILES);
-
-  std::vector<base::FilePath> wallpaper_files;
-  for (auto path = file_enumerator.Next(); !path.empty();
-       path = file_enumerator.Next()) {
-    wallpaper_files.push_back(path);
-  }
-
-  // No wallpaper files saved to global wallpaper directory for public account.
-  EXPECT_TRUE(wallpaper_files.empty());
-}
-
 TEST_P(WallpaperControllerTest, SetDefaultWallpaperForRegularAccount) {
   gfx::ImageSkia image = CreateImage(640, 480, kWallpaperColor);
   SimulateUserLogin(kAccountId1);
@@ -2907,7 +2538,7 @@ TEST_P(WallpaperControllerTest, IgnoreWallpaperRequestInKioskMode) {
           /*preview_mode=*/false, /*from_user=*/false,
           /*daily_refresh_enabled=*/false, kUnitId,
           /*variants=*/
-          {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+          {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}),
       base::BindLambdaForTesting([&run_loop](bool success) {
         EXPECT_FALSE(success);
         run_loop->Quit();
@@ -2993,7 +2624,7 @@ TEST_P(WallpaperControllerTest, IgnoreWallpaperRequestWhenPolicyIsEnforced) {
             /*preview_mode=*/false, /*from_user=*/false,
             /*daily_refresh_enabled=*/false, kUnitId,
             /*variants=*/
-            {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+            {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}),
         base::BindLambdaForTesting(
             [quit = run_loop.QuitClosure()](bool success) {
               EXPECT_FALSE(success);
@@ -3018,7 +2649,7 @@ TEST_P(WallpaperControllerTest, IgnoreWallpaperRequestWhenPolicyIsEnforced) {
             /*preview_mode=*/false, /*from_user=*/false,
             /*daily_refresh_enabled=*/false, kUnitId,
             /*variants=*/
-            {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+            {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}),
         base::BindLambdaForTesting(
             [quit = run_loop.QuitClosure()](bool success) {
               EXPECT_FALSE(success);
@@ -3070,7 +2701,7 @@ TEST_P(WallpaperControllerTest, VerifyWallpaperCache) {
           /*preview_mode=*/false, /*from_user=*/false,
           /*daily_refresh_enabled=*/false, kUnitId,
           /*variants=*/
-          {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+          {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}),
       base::DoNothing());
   RunAllTasksUntilIdle();
   EXPECT_TRUE(
@@ -3326,7 +2957,7 @@ TEST_P(WallpaperControllerTest, UpdateCurrentWallpaperLayout) {
       /*preview_mode=*/false, /*from_user=*/false,
       /*daily_refresh_enabled=*/false, kUnitId,
       /*variants=*/
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
   controller_->SetOnlineWallpaper(params, base::DoNothing());
   RunAllTasksUntilIdle();
   EXPECT_EQ(1, GetWallpaperCount());
@@ -4013,7 +3644,7 @@ TEST_P(WallpaperControllerTest, ConfirmPreviewWallpaper) {
   // Verify that the user wallpaper info is now updated to the online wallpaper
   // info.
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo online_wallpaper_info(
       OnlineWallpaperParams(kAccountId1,
                             TestWallpaperControllerClient::kDummyCollectionId,
@@ -4219,7 +3850,7 @@ TEST_P(WallpaperControllerTest, WallpaperSyncedDuringPreview) {
   EXPECT_EQ(kWallpaperColor, GetWallpaperColor());
   // However, the user wallpaper info should already be updated to the new info.
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl2),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo synced_online_wallpaper_info = WallpaperInfo(
       OnlineWallpaperParams(kAccountId1,
                             TestWallpaperControllerClient::kDummyCollectionId,
@@ -4781,7 +4412,7 @@ TEST_P(WallpaperControllerTest, MigrateWallpaperInfoCustomized) {
 TEST_P(WallpaperControllerTest, MigrateWallpaperInfoDaily) {
   SimulateUserLogin(kAccountId1);
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo expected_info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -4801,7 +4432,7 @@ TEST_P(WallpaperControllerTest,
        MigrateWallpaperInfoDoesntHappenWhenSyncedInfoAlreadyExists) {
   SimulateUserLogin(kAccountId1);
   OnlineWallpaperVariant local_variant(kAssetId, GURL(kDummyUrl),
-                                       backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                       OnlineWallpaperImageType::kUnknown);
   WallpaperInfo local_info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -4809,7 +4440,7 @@ TEST_P(WallpaperControllerTest,
           /*daily_refresh_enabled=*/false, kUnitId, {local_variant}),
       local_variant);
   OnlineWallpaperVariant synced_variant(kAssetId2, GURL(kDummyUrl2),
-                                        backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                        OnlineWallpaperImageType::kUnknown);
   WallpaperInfo synced_info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -4946,7 +4577,7 @@ TEST_P(WallpaperControllerTest, HandleWallpaperInfoSyncedOnline) {
   // it succeeds this time because |SetOnlineWallpaper| has saved the file.
   ClearWallpaperCount();
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -4996,7 +4627,7 @@ TEST_P(WallpaperControllerTest, UpdateDailyRefreshWallpaperCalledOnLogin) {
   SimulateUserLogin(kAccountId1);
 
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
@@ -5196,9 +4827,9 @@ TEST_P(WallpaperControllerTest, UpdateWallpaperOnScheduleCheckpointChanged) {
     ClearWallpaperCount();
     std::vector<OnlineWallpaperVariant> variants;
     variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                          backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                          OnlineWallpaperImageType::kDarkMode);
     variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                          backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                          OnlineWallpaperImageType::kLightMode);
     const OnlineWallpaperParams& params = OnlineWallpaperParams(
         active_account_id, TestWallpaperControllerClient::kDummyCollectionId,
         WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5249,9 +4880,9 @@ TEST_P(WallpaperControllerAutoScheduleTest, UpdateWallpaperOnAutoColorMode) {
   ClearWallpaperCount();
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5303,22 +4934,22 @@ TEST_P(WallpaperControllerAutoScheduleTest,
   const auto backdrop_image_data = TimeOfDayImageSet();
   client_.AddCollection(wallpaper_constants::kTimeOfDayWallpaperCollectionId,
                         backdrop_image_data);
-  const base::flat_map<backdrop::Image_ImageType, gfx::ImageSkia> test_images =
-      {{backdrop::Image::IMAGE_TYPE_LIGHT_MODE,
+  const base::flat_map<OnlineWallpaperImageType, gfx::ImageSkia> test_images =
+      {{OnlineWallpaperImageType::kLightMode,
         CreateSolidColorTestImage(kTestImageSize, kSunriseImageColor)},
-       {backdrop::Image::IMAGE_TYPE_MORNING_MODE,
+       {OnlineWallpaperImageType::kMorningMode,
         CreateSolidColorTestImage(kTestImageSize, kMorningImageColor)},
-       {backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE,
+       {OnlineWallpaperImageType::kLateAfternoonMode,
         CreateSolidColorTestImage(kTestImageSize, kLateAfternoonImageColor)},
-       {backdrop::Image::IMAGE_TYPE_DARK_MODE,
+       {OnlineWallpaperImageType::kDarkMode,
         CreateSolidColorTestImage(kTestImageSize, kSunsetImageColor)}};
   test_wallpaper_image_downloader()->set_image_generator(
       base::BindLambdaForTesting([backdrop_image_data,
                                   test_images](const GURL& url) {
-        const backdrop::Image* match_found =
+        const OnlineWallpaperImage* match_found =
             GetImageMatchingUrl(url, backdrop_image_data);
         return match_found
-                   ? test_images.at(match_found->image_type())
+                   ? test_images.at(match_found->type)
                    : CreateSolidColorTestImage(kTestImageSize, SK_ColorBLACK);
       }));
 
@@ -5331,10 +4962,10 @@ TEST_P(WallpaperControllerAutoScheduleTest,
       /*preview_mode=*/false, /*from_user=*/true,
       /*daily_refresh_enabled=*/false,
       wallpaper_constants::kDefaultTimeOfDayWallpaperUnitId, /*variants=*/{});
-  for (const backdrop::Image& backdrop_image : backdrop_image_data) {
-    params.variants.emplace_back(backdrop_image.asset_id(),
-                                 GURL(backdrop_image.image_url()),
-                                 backdrop_image.image_type());
+  for (const OnlineWallpaperImage& backdrop_image : backdrop_image_data) {
+    params.variants.emplace_back(backdrop_image.asset_id,
+                                 GURL(backdrop_image.image_url),
+                                 backdrop_image.type);
   }
 
   const auto wallpaper_has_color = [this](SkColor color) {
@@ -5381,9 +5012,9 @@ TEST_P(WallpaperControllerTest,
   ClearWallpaperCount();
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5406,9 +5037,9 @@ TEST_P(WallpaperControllerTest,
   std::vector<OnlineWallpaperVariant> updated_variants;
   const std::string updated_light_url = "https://light/new_light_url.jpg";
   updated_variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                                backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                                OnlineWallpaperImageType::kDarkMode);
   updated_variants.emplace_back(kAssetId2, GURL(updated_light_url),
-                                backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                                OnlineWallpaperImageType::kLightMode);
   local_info.variants = updated_variants;
   EXPECT_TRUE(pref_manager_->SetUserWallpaperInfo(kAccountId1, local_info));
 
@@ -5445,9 +5076,9 @@ TEST_P(WallpaperControllerTest,
   ClearWallpaperCount();
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5471,9 +5102,9 @@ TEST_P(WallpaperControllerTest,
   std::vector<OnlineWallpaperVariant> updated_variants;
   const std::string updated_light_url = "https://light/new_light_url.jpg";
   updated_variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                                backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                                OnlineWallpaperImageType::kDarkMode);
   updated_variants.emplace_back(kAssetId2, GURL(updated_light_url),
-                                backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                                OnlineWallpaperImageType::kLightMode);
   local_info.variants = updated_variants;
   EXPECT_TRUE(pref_manager_->SetUserWallpaperInfo(kAccountId1, local_info));
   // Simulate a failure in image downloading.
@@ -5503,13 +5134,13 @@ TEST_P(WallpaperControllerTest,
   ClearWallpaperCount();
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                        OnlineWallpaperImageType::kUnknown);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
       /*preview_mode=*/false, /*from_user=*/true,
       /*daily_refresh_enabled=*/false, kUnitId,
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
   controller_->SetOnlineWallpaper(
       params, base::BindLambdaForTesting([&run_loop](bool success) {
         EXPECT_TRUE(success);
@@ -5534,9 +5165,9 @@ TEST_P(WallpaperControllerTest,
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5554,7 +5185,7 @@ TEST_P(WallpaperControllerTest,
 TEST_P(WallpaperControllerTest, SetOnlineWallpaperWithoutInternet) {
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                        OnlineWallpaperImageType::kUnknown);
   SimulateUserLogin(kAccountId1);
 
   // Set an online wallpaper with image data. Verify that the wallpaper is set
@@ -5607,9 +5238,9 @@ TEST_P(WallpaperControllerTest,
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5640,9 +5271,9 @@ TEST_P(WallpaperControllerTest,
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5698,7 +5329,7 @@ TEST_P(WallpaperControllerTest, WallpaperCustomization_UnusedForNonDefault) {
           /*preview_mode=*/false, /*from_user=*/false,
           /*daily_refresh_enabled=*/false, kUnitId,
           /*variants=*/
-          {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}),
+          {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}),
       base::DoNothing());
   // Let the task queue run so that we run `ShowWallpaperImage()`.
   task_environment()->RunUntilIdle();
@@ -5723,13 +5354,13 @@ TEST_P(WallpaperControllerTest, TimeOfDayWallpapers_NotSyncedIn) {
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId3, GURL(kDummyUrl3),
-                        backdrop::Image::IMAGE_TYPE_MORNING_MODE);
+                        OnlineWallpaperImageType::kMorningMode);
   variants.emplace_back(kAssetId4, GURL(kDummyUrl4),
-                        backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE);
+                        OnlineWallpaperImageType::kLateAfternoonMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5765,13 +5396,13 @@ TEST_P(WallpaperControllerTest, TimeOfDayWallpapers_NotSyncedOut) {
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId3, GURL(kDummyUrl3),
-                        backdrop::Image::IMAGE_TYPE_MORNING_MODE);
+                        OnlineWallpaperImageType::kMorningMode);
   variants.emplace_back(kAssetId4, GURL(kDummyUrl4),
-                        backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE);
+                        OnlineWallpaperImageType::kLateAfternoonMode);
   const OnlineWallpaperParams& params = OnlineWallpaperParams(
       kAccountId1, wallpaper_constants::kTimeOfDayWallpaperCollectionId,
       WALLPAPER_LAYOUT_CENTER_CROPPED,
@@ -5801,7 +5432,7 @@ TEST_P(WallpaperControllerTest, SetGooglePhotosWallpaper) {
        /*from_user=*/true,
        /*daily_refresh_enabled=*/false,
        kUnitId,
-       {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}},
+       {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}},
       online_future.GetCallback());
   ASSERT_TRUE(online_future.Wait());
   ASSERT_EQ(1, GetWallpaperCount());
@@ -5844,7 +5475,7 @@ TEST_P(WallpaperControllerTest, SetGooglePhotosWallpaperFails) {
        /*from_user=*/true,
        /*daily_refresh_enabled=*/false,
        kUnitId,
-       {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}}});
+       {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}}});
   controller_->SetOnlineWallpaper(online_params, online_future.GetCallback());
   ASSERT_TRUE(online_future.Wait());
   ASSERT_EQ(1, GetWallpaperCount());
@@ -6219,7 +5850,7 @@ TEST_P(WallpaperControllerTest, EmptyDailyGooglePhotosAlbumsDoNothing) {
       /*preview_mode=*/false, /*from_user=*/true,
       /*daily_refresh_enabled=*/false, kUnitId,
       /*variants=*/
-      {{kAssetId, GURL(kDummyUrl), backdrop::Image::IMAGE_TYPE_UNKNOWN}});
+      {{kAssetId, GURL(kDummyUrl), OnlineWallpaperImageType::kUnknown}});
 
   WallpaperInfo online_info(online_params, online_params.variants.front());
   pref_manager_->SetUserWallpaperInfo(kAccountId1, online_info);
@@ -6504,7 +6135,7 @@ TEST_P(WallpaperControllerDailyRefreshSchedulerTest,
   SimulateUserLogin(kAccountId1);
 
   OnlineWallpaperVariant variant(kAssetId, GURL(kDummyUrl),
-                                 backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                                 OnlineWallpaperImageType::kUnknown);
   WallpaperInfo info = WallpaperInfo(
       OnlineWallpaperParams(
           kAccountId1, TestWallpaperControllerClient::kDummyCollectionId,

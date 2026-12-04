@@ -64,7 +64,7 @@ void BaseCaptureModeSession::Shutdown() {
       controller_->camera_controller()->SetShouldShowPreview(false);
 
       // Reset the camera selection if it was auto-selected in a client-
-      // initiated (e.g. Projector or Game Dashboard) capture mode session if
+      // initiated (e.g. Game Dashboard, Sunfish) capture mode session if
       // this session is ending and no video recording is active. We need to do
       // this to avoid the camera selection settings of the next default capture
       // mode session being overridden by the client-initiated capture mode

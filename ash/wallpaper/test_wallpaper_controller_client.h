@@ -32,7 +32,7 @@ class TestWallpaperControllerClient : public WallpaperControllerClient {
   // Add a set of |images| for |collection_id| that will be returned for
   // FetchDailyRefreshWallpaper and FetchImagesForCollection.
   void AddCollection(const std::string& collection_id,
-                     const std::vector<backdrop::Image>& images);
+                     const std::vector<OnlineWallpaperImage>& images);
 
   size_t open_count() const { return open_count_; }
   size_t fetch_images_for_collection_count() const {
@@ -105,7 +105,7 @@ class TestWallpaperControllerClient : public WallpaperControllerClient {
   std::map<AccountId, bool> wallpaper_google_photos_integration_enabled_;
 
   int image_index_ = 0;
-  base::flat_map<std::string, std::vector<backdrop::Image>> variations_;
+  base::flat_map<std::string, std::vector<OnlineWallpaperImage>> variations_;
 };
 
 }  // namespace ash

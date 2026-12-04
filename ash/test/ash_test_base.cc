@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "ash/accessibility/ui/accessibility_panel_layout_manager.h"
-#include "ash/ambient/test/ambient_ash_test_helper.h"
 #include "ash/app_list/test/app_list_test_helper.h"
 #include "ash/constants/ash_switches.h"
 #include "ash/display/extended_mouse_warp_controller.h"
@@ -435,10 +434,6 @@ AppListTestHelper* AshTestBase::GetAppListTestHelper() {
 
 TestAppListClient* AshTestBase::GetTestAppListClient() {
   return GetAppListTestHelper()->app_list_client();
-}
-
-AmbientAshTestHelper* AshTestBase::GetAmbientAshTestHelper() {
-  return ash_test_helper_->ambient_ash_test_helper();
 }
 
 AccountId AshTestBase::SimulateUserLogin(const LoginInfo& info,

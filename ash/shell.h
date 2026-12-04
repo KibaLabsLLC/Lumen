@@ -103,9 +103,7 @@ class AccessibilityDelegate;
 class AccessibilityEventHandlerManager;
 class AccessibilityFocusRingControllerImpl;
 class AdaptiveChargingController;
-class AmbientController;
 class AnchoredNudgeManagerImpl;
-class AnnotatorController;
 class AppListControllerImpl;
 class AppListFeatureUsageMetrics;
 class AshAcceleratorConfiguration;
@@ -152,8 +150,6 @@ class DragDropController;
 class EventClientImpl;
 class EventRewriterControllerImpl;
 class EventTransformationHandler;
-class FirmwareUpdateManager;
-class FirmwareUpdateNotificationController;
 class FloatController;
 class FocusCycler;
 class FocusModeController;
@@ -177,7 +173,6 @@ class InSessionAuthDialogControllerImpl;
 class WebAuthNDialogController;
 class WebAuthNDialogControllerImpl;
 class KeyAccessibilityEnabler;
-class KeyboardBacklightColorController;
 class KeyboardBrightnessControlDelegate;
 class KeyboardControllerImpl;
 class LaserPointerController;
@@ -218,13 +213,11 @@ class PowerPrefs;
 class PrivacyHubController;
 class PrivacyScreenController;
 class ProjectingObserver;
-class ProjectorControllerImpl;
 class QuickInsertController;
 class RapidKeySequenceRecorder;
 class RefreshRateController;
 class ResizeShadowController;
 class ResolutionNotificationController;
-class RgbKeyboardManager;
 class RootWindowController;
 class SavedDeskController;
 class SavedDeskDelegate;
@@ -443,7 +436,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   AdaptiveChargingController* adaptive_charging_controller() {
     return adaptive_charging_controller_.get();
   }
-  AmbientController* ambient_controller() { return ambient_controller_.get(); }
   AnchoredNudgeManagerImpl* anchored_nudge_manager() {
     return anchored_nudge_manager_.get();
   }
@@ -568,11 +560,6 @@ class ASH_EXPORT Shell : public SessionObserver,
     return event_transformation_handler_.get();
   }
 
-  FirmwareUpdateNotificationController*
-  firmware_update_notification_controller() {
-    return firmware_update_notification_controller_.get();
-  }
-
   FloatController* float_controller() { return float_controller_.get(); }
   ::wm::FocusController* focus_controller() { return focus_controller_.get(); }
   AshFocusRules* focus_rules() { return focus_rules_; }
@@ -609,9 +596,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   }
   KeyAccessibilityEnabler* key_accessibility_enabler() {
     return key_accessibility_enabler_.get();
-  }
-  KeyboardBacklightColorController* keyboard_backlight_color_controller() {
-    return keyboard_backlight_color_controller_.get();
   }
   KeyboardBrightnessControlDelegate* keyboard_brightness_control_delegate() {
     return keyboard_brightness_control_delegate_.get();
@@ -722,9 +706,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   }
   ResolutionNotificationController* resolution_notification_controller() {
     return resolution_notification_controller_.get();
-  }
-  RgbKeyboardManager* rgb_keyboard_manager() {
-    return rgb_keyboard_manager_.get();
   }
   SunfishScannerFeatureWatcher* sunfish_scanner_feature_watcher() {
     return sunfish_scanner_feature_watcher_.get();
@@ -840,14 +821,6 @@ class ASH_EXPORT Shell : public SessionObserver,
 
   FrameThrottlingController* frame_throttling_controller() {
     return frame_throttling_controller_.get();
-  }
-
-  ProjectorControllerImpl* projector_controller() {
-    return projector_controller_.get();
-  }
-
-  AnnotatorController* annotator_controller() {
-    return annotator_controller_.get();
   }
 
   PciePeripheralNotificationController*
@@ -1006,7 +979,6 @@ class ASH_EXPORT Shell : public SessionObserver,
 
   // SessionObserver:
   void OnFirstSessionStarted() override;
-  void OnFirstSessionReady() override;
   void OnSessionStateChanged(session_manager::SessionState state) override;
   void OnLoginStatusChanged(LoginStatus login_status) override;
   void OnLockStateChanged(bool locked) override;
@@ -1043,7 +1015,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<AccessibilityFocusRingControllerImpl>
       accessibility_focus_ring_controller_;
   std::unique_ptr<AdaptiveChargingController> adaptive_charging_controller_;
-  std::unique_ptr<AmbientController> ambient_controller_;
   std::unique_ptr<AnchoredNudgeManagerImpl> anchored_nudge_manager_;
   std::unique_ptr<AppListControllerImpl> app_list_controller_;
   std::unique_ptr<AppListFeatureUsageMetrics> app_list_feature_usage_metrics_;
@@ -1071,9 +1042,6 @@ class ASH_EXPORT Shell : public SessionObserver,
       display_performance_mode_controller_;
   std::unique_ptr<DisplaySpeakerController> display_speaker_controller_;
   std::unique_ptr<DragDropController> drag_drop_controller_;
-  std::unique_ptr<FirmwareUpdateManager> firmware_update_manager_;
-  std::unique_ptr<FirmwareUpdateNotificationController>
-      firmware_update_notification_controller_;
   std::unique_ptr<FocusCycler> focus_cycler_;
   std::unique_ptr<FloatController> float_controller_;
   std::unique_ptr<FocusModeController> focus_mode_controller_;
@@ -1088,8 +1056,6 @@ class ASH_EXPORT Shell : public SessionObserver,
       human_presence_orientation_controller_;
   std::unique_ptr<ImeControllerImpl> ime_controller_;
   std::unique_ptr<WebAuthNDialogControllerImpl> webauthn_dialog_controller_;
-  std::unique_ptr<KeyboardBacklightColorController>
-      keyboard_backlight_color_controller_;
   std::unique_ptr<InSessionAuthDialogControllerImpl>
       in_session_auth_dialog_controller_;
   std::unique_ptr<KeyboardBrightnessControlDelegate>
@@ -1123,7 +1089,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<PrivacyHubController> privacy_hub_controller_;
   std::unique_ptr<UsbPeripheralNotificationController>
       usb_peripheral_notification_controller_;
-  std::unique_ptr<RgbKeyboardManager> rgb_keyboard_manager_;
   std::unique_ptr<ResizeShadowController> resize_shadow_controller_;
   std::unique_ptr<SessionControllerImpl> session_controller_;
   // Must be after `session_controller_`.
@@ -1279,10 +1244,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<KeyAccessibilityEnabler> key_accessibility_enabler_;
 
   std::unique_ptr<FrameThrottlingController> frame_throttling_controller_;
-
-  std::unique_ptr<ProjectorControllerImpl> projector_controller_;
-
-  std::unique_ptr<AnnotatorController> annotator_controller_;
 
   std::unique_ptr<AccessibilityEventHandlerManager>
       accessibility_event_handler_manager_;

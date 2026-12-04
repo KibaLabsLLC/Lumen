@@ -36,7 +36,8 @@ class ASH_EXPORT BirchWeatherProvider : public BirchDataProvider {
   void ResetCacheForTest();
 
  private:
-  // Performs the weather fetch via the ambient controller.
+  // Performs the weather fetch via the ambient backend controller, if one is
+  // installed (none is in builds without Ambient mode).
   void FetchWeather();
 
   // Called in response to a weather info request. It initiates icon fetch from

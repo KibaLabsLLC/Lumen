@@ -9,8 +9,6 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
-#include "chromeos/ash/components/phonehub/app_stream_launcher_data_model.h"
-#include "chromeos/ash/components/phonehub/app_stream_manager.h"
 #include "chromeos/ash/components/phonehub/feature_setup_response_processor.h"
 #include "chromeos/ash/components/phonehub/icon_decoder.h"
 #include "chromeos/ash/components/phonehub/phone_hub_manager.h"
@@ -81,28 +79,16 @@ class PhoneHubManagerImpl : public PhoneHubManager, public KeyedService {
   NotificationInteractionHandler* GetNotificationInteractionHandler() override;
   NotificationManager* GetNotificationManager() override;
   OnboardingUiTracker* GetOnboardingUiTracker() override;
-  AppStreamLauncherDataModel* GetAppStreamLauncherDataModel() override;
   PhoneModel* GetPhoneModel() override;
   PingManager* GetPingManager() override;
-  RecentAppsInteractionHandler* GetRecentAppsInteractionHandler() override;
   ScreenLockManager* GetScreenLockManager() override;
   TetherController* GetTetherController() override;
   UserActionRecorder* GetUserActionRecorder() override;
   IconDecoder* GetIconDecoder() override;
-  AppStreamManager* GetAppStreamManager() override;
   PhoneHubUiReadinessRecorder* GetPhoneHubUiReadinessRecorder() override;
 
   void GetHostLastSeenTimestamp(
       base::OnceCallback<void(std::optional<base::Time>)> callback) override;
-
-  eche_app::EcheConnectionStatusHandler* GetEcheConnectionStatusHandler()
-      override;
-  void SetEcheConnectionStatusHandler(
-      eche_app::EcheConnectionStatusHandler* eche_connection_status_handler)
-      override;
-  void SetSystemInfoProvider(
-      eche_app::SystemInfoProvider* system_info_provider) override;
-  eche_app::SystemInfoProvider* GetSystemInfoProvider() override;
   PhoneHubStructuredMetricsLogger* GetPhoneHubStructuredMetricsLogger()
       override;
 
@@ -131,11 +117,7 @@ class PhoneHubManagerImpl : public PhoneHubManager, public KeyedService {
       notification_interaction_handler_;
   std::unique_ptr<NotificationManager> notification_manager_;
   std::unique_ptr<OnboardingUiTracker> onboarding_ui_tracker_;
-  std::unique_ptr<AppStreamLauncherDataModel> app_stream_launcher_data_model_;
   std::unique_ptr<NotificationProcessor> notification_processor_;
-  std::unique_ptr<RecentAppsInteractionHandler>
-      recent_apps_interaction_handler_;
-  std::unique_ptr<AppStreamManager> app_stream_manager_;
   std::unique_ptr<PhoneStatusProcessor> phone_status_processor_;
   std::unique_ptr<TetherController> tether_controller_;
   std::unique_ptr<BrowserTabsModelProvider> browser_tabs_model_provider_;
@@ -148,9 +130,6 @@ class PhoneHubManagerImpl : public PhoneHubManager, public KeyedService {
   std::unique_ptr<FeatureSetupResponseProcessor>
       feature_setup_response_processor_;
   std::unique_ptr<PingManager> ping_manager_;
-  raw_ptr<eche_app::EcheConnectionStatusHandler>
-      eche_connection_status_handler_ = nullptr;
-  raw_ptr<eche_app::SystemInfoProvider> system_info_provider_ = nullptr;
 };
 
 }  // namespace phonehub

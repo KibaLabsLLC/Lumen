@@ -449,13 +449,13 @@ TEST_F(WallpaperPrefManagerTest, ShouldSyncOut) {
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId3, GURL(kDummyUrl3),
-                        backdrop::Image::IMAGE_TYPE_MORNING_MODE);
+                        OnlineWallpaperImageType::kMorningMode);
   variants.emplace_back(kAssetId4, GURL(kDummyUrl4),
-                        backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE);
+                        OnlineWallpaperImageType::kLateAfternoonMode);
   WallpaperInfo info = InfoWithType(WallpaperType::kOnline);
   info.variants = variants;
   info.collection_id = wallpaper_constants::kTimeOfDayWallpaperCollectionId;
@@ -470,13 +470,13 @@ TEST_F(WallpaperPrefManagerTest, ShouldSyncIn) {
 
   std::vector<OnlineWallpaperVariant> variants;
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        backdrop::Image::IMAGE_TYPE_LIGHT_MODE);
+                        OnlineWallpaperImageType::kLightMode);
   variants.emplace_back(kAssetId2, GURL(kDummyUrl2),
-                        backdrop::Image::IMAGE_TYPE_DARK_MODE);
+                        OnlineWallpaperImageType::kDarkMode);
   variants.emplace_back(kAssetId3, GURL(kDummyUrl3),
-                        backdrop::Image::IMAGE_TYPE_MORNING_MODE);
+                        OnlineWallpaperImageType::kMorningMode);
   variants.emplace_back(kAssetId4, GURL(kDummyUrl4),
-                        backdrop::Image::IMAGE_TYPE_LATE_AFTERNOON_MODE);
+                        OnlineWallpaperImageType::kLateAfternoonMode);
   local_info.variants = variants;
   local_info.collection_id =
       wallpaper_constants::kTimeOfDayWallpaperCollectionId;
@@ -484,14 +484,6 @@ TEST_F(WallpaperPrefManagerTest, ShouldSyncIn) {
                                                   /*is_oobe=*/false));
   EXPECT_TRUE(WallpaperPrefManager::ShouldSyncIn(synced_info, local_info,
                                                  /*is_oobe=*/true));
-}
-
-TEST_F(WallpaperPrefManagerTest, ShouldNotSyncInIfLocalWallpaperIsSeaPen) {
-  WallpaperInfo local_info = InfoWithType(WallpaperType::kSeaPen);
-  WallpaperInfo synced_info = InfoWithType(WallpaperType::kDaily);
-  local_info.location = "6868";
-  EXPECT_FALSE(WallpaperPrefManager::ShouldSyncIn(synced_info, local_info,
-                                                  /*is_oobe=*/false));
 }
 
 // Verifies that creating a wallpaper info from prefs with an invalid layout
@@ -554,8 +546,8 @@ TEST_F(WallpaperPrefManagerTest,
   std::vector<OnlineWallpaperVariant> variants;
   // Mangles pref data with invalid wallpaper type.
   variants.emplace_back(kAssetId, GURL(kDummyUrl),
-                        static_cast<backdrop::Image::ImageType>(
-                            backdrop::Image::IMAGE_TYPE_LIGHT_MODE + 1000));
+                        static_cast<OnlineWallpaperImageType>(
+                            OnlineWallpaperImageType::kLightMode + 1000));
   info.variants = variants;
   info.collection_id = "_test_collection_id";
   info.asset_id = kAssetId;

@@ -208,18 +208,6 @@ EnumTraits<arc::mojom::VideoPixelFormat, media::VideoPixelFormat>::FromMojom(
 }
 
 // static
-bool StructTraits<arc::mojom::VideoFramePlaneDataView, arc::VideoFramePlane>::
-    Read(arc::mojom::VideoFramePlaneDataView data, arc::VideoFramePlane* out) {
-  if (data.offset() < 0 || data.stride() < 0) {
-    return false;
-  }
-
-  out->offset = data.offset();
-  out->stride = data.stride();
-  return true;
-}
-
-// static
 bool StructTraits<arc::mojom::SizeDataView, gfx::Size>::Read(
     arc::mojom::SizeDataView data,
     gfx::Size* out) {

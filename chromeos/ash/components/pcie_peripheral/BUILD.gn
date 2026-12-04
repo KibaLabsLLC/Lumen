@@ -13,7 +13,6 @@ component("pcie_peripheral") {
   deps = [
     "//base",
     "//chromeos/ash/components/dbus/fwupd",
-    "//chromeos/ash/components/fwupd",
     "//chromeos/ash/components/peripheral_notification",
     "//content/public/browser",
     "//mojo/public/cpp/bindings",

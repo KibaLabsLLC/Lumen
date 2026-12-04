@@ -50,8 +50,6 @@ class ASH_EXPORT BubbleView : public TrayBubbleView {
   // TrayBubbleView:
   bool CanActivate() const override;
 
-  void SetBackgroundReplaceUiVisible(bool visible);
-
  private:
   // Unowned by `BubbleView`.
   raw_ptr<VideoConferenceTrayController> controller_;
@@ -60,8 +58,6 @@ class ASH_EXPORT BubbleView : public TrayBubbleView {
   std::set<std::u16string> feature_tile_error_string_ids_;
 
   const raw_ref<const MediaApps> media_apps_;
-
-  raw_ptr<views::View> set_camera_background_view_ = nullptr;
 
   base::WeakPtrFactory<BubbleView> weak_factory_{this};
 };

@@ -71,7 +71,7 @@ void OnlineWallpaperManager::DownloadAndSaveAllVariants(
     // OnlineWallpaperVariant's `asset_id` and `type` are not actually used in
     // this function, so they can have dummy values here.
     variants.emplace_back(/*asset_id=*/0, GURL(wallpaper_info.location),
-                          backdrop::Image::IMAGE_TYPE_UNKNOWN);
+                          OnlineWallpaperImageType::kUnknown);
   }
 
   // There's only one variant that is actually needed to fulfill the immediate

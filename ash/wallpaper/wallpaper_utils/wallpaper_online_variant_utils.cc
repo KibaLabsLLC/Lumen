@@ -17,34 +17,34 @@ namespace {
 // Not all wallpapers have variants that map 1:1 to the checkpoints. D/L
 // wallpapers are an example. In order to gracefully support these wallpapers,
 // this method accepts a boolean |match_subtype| so that if true, variants with
-// |backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE| is also considered valid
+// |OnlineWallpaperImageType::kLightMode| is also considered valid
 // for |ScheduleCheckpoint::kMorning| and |ScheduleCheckpoint::kLateAfternoon|.
 bool IsSuitableOnlineWallpaperVariantInternal(
     const OnlineWallpaperVariant& variant,
     ScheduleCheckpoint checkpoint,
     bool match_subtype) {
-  if (variant.type == backdrop::Image_ImageType_IMAGE_TYPE_UNKNOWN) {
+  if (variant.type == OnlineWallpaperImageType::kUnknown) {
     return true;
   }
   switch (checkpoint) {
     case ScheduleCheckpoint::kSunrise:
-      return variant.type == backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE;
+      return variant.type == OnlineWallpaperImageType::kLightMode;
     // `kDisabled` is equivalent to Light mode.
     case ScheduleCheckpoint::kDisabled:
     case ScheduleCheckpoint::kMorning:
       return variant.type ==
-                 backdrop::Image_ImageType_IMAGE_TYPE_MORNING_MODE ||
+                 OnlineWallpaperImageType::kMorningMode ||
              (match_subtype &&
-              variant.type == backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE);
+              variant.type == OnlineWallpaperImageType::kLightMode);
     case ScheduleCheckpoint::kLateAfternoon:
       return variant.type ==
-                 backdrop::Image_ImageType_IMAGE_TYPE_LATE_AFTERNOON_MODE ||
+                 OnlineWallpaperImageType::kLateAfternoonMode ||
              (match_subtype &&
-              variant.type == backdrop::Image_ImageType_IMAGE_TYPE_LIGHT_MODE);
+              variant.type == OnlineWallpaperImageType::kLightMode);
     case ScheduleCheckpoint::kSunset:
     // `kEnabled` is equivalent to Dark mode.
     case ScheduleCheckpoint::kEnabled:
-      return variant.type == backdrop::Image_ImageType_IMAGE_TYPE_DARK_MODE;
+      return variant.type == OnlineWallpaperImageType::kDarkMode;
   }
 }
 

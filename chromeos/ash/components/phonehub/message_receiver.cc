@@ -54,23 +54,4 @@ void MessageReceiver::NotifyPingResponseReceived() {
     observer.OnPingResponseReceived();
 }
 
-void MessageReceiver::NotifyAppStreamUpdateReceived(
-    const proto::AppStreamUpdate app_stream_update) {
-  for (auto& observer : observer_list_)
-    observer.OnAppStreamUpdateReceived(app_stream_update);
-}
-
-void MessageReceiver::NotifyAppListUpdateReceived(
-    const proto::AppListUpdate app_list_update) {
-  for (auto& observer : observer_list_)
-    observer.OnAppListUpdateReceived(app_list_update);
-}
-
-void MessageReceiver::NotifyAppListIncrementalUpdateReceived(
-    const proto::AppListIncrementalUpdate app_list_incremental_update) {
-  for (auto& observer : observer_list_) {
-    observer.OnAppListIncrementalUpdateReceived(app_list_incremental_update);
-  }
-}
-
 }  // namespace ash::phonehub

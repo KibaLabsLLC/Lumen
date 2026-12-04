@@ -48,14 +48,6 @@ class FakeObserver : public MessageReceiver::Observer {
 
   size_t ping_response_num_calls() const { return ping_response_num_calls_; }
 
-  size_t app_stream_update_calls() const { return app_stream_update_calls_; }
-
-  size_t app_list_update_calls() const { return app_list_update_calls_; }
-
-  size_t app_list_incremental_update_calls() const {
-    return app_list_incremental_update_calls_;
-  }
-
   proto::PhoneStatusSnapshot last_snapshot() const { return last_snapshot_; }
 
   proto::PhoneStatusUpdate last_status_update() const {
@@ -64,18 +56,6 @@ class FakeObserver : public MessageReceiver::Observer {
 
   proto::FeatureSetupResponse last_feature_setup_response() const {
     return last_feature_setup_response_;
-  }
-
-  proto::AppStreamUpdate last_app_stream_update() const {
-    return last_app_stream_update_;
-  }
-
-  proto::AppListUpdate last_app_list_update() const {
-    return last_app_list_update_;
-  }
-
-  proto::AppListIncrementalUpdate last_app_list_incremental_update() const {
-    return last_app_list_incremental_update_;
   }
 
   proto::FetchCameraRollItemsResponse last_fetch_camera_roll_items_response()
@@ -119,24 +99,7 @@ class FakeObserver : public MessageReceiver::Observer {
     ++fetch_camera_roll_item_data_response_calls_;
   }
 
-  void OnAppStreamUpdateReceived(
-      proto::AppStreamUpdate app_stream_update) override {
-    last_app_stream_update_ = app_stream_update;
-    ++app_stream_update_calls_;
-  }
-
   void OnPingResponseReceived() override { ++ping_response_num_calls_; }
-
-  void OnAppListUpdateReceived(proto::AppListUpdate app_list_update) override {
-    last_app_list_update_ = app_list_update;
-    ++app_list_update_calls_;
-  }
-
-  void OnAppListIncrementalUpdateReceived(
-      proto::AppListIncrementalUpdate app_list_incremental_update) override {
-    last_app_list_incremental_update_ = app_list_incremental_update;
-    ++app_list_incremental_update_calls_;
-  }
 
  private:
   size_t phone_status_snapshot_updated_num_calls_ = 0;
@@ -145,15 +108,9 @@ class FakeObserver : public MessageReceiver::Observer {
   size_t fetch_camera_roll_items_response_calls_ = 0;
   size_t fetch_camera_roll_item_data_response_calls_ = 0;
   size_t ping_response_num_calls_ = 0;
-  size_t app_stream_update_calls_ = 0;
-  size_t app_list_update_calls_ = 0;
-  size_t app_list_incremental_update_calls_ = 0;
   proto::PhoneStatusSnapshot last_snapshot_;
   proto::PhoneStatusUpdate last_status_update_;
   proto::FeatureSetupResponse last_feature_setup_response_;
-  proto::AppStreamUpdate last_app_stream_update_;
-  proto::AppListUpdate last_app_list_update_;
-  proto::AppListIncrementalUpdate last_app_list_incremental_update_;
   proto::FetchCameraRollItemsResponse last_fetch_camera_roll_items_response_;
   proto::FetchCameraRollItemDataResponse
       last_fetch_camera_roll_item_data_response_;
@@ -237,18 +194,6 @@ class MessageReceiverImplTest : public testing::Test {
     return fake_observer_.ping_response_num_calls();
   }
 
-  size_t GetNumAppStreamUpdateCalls() const {
-    return fake_observer_.app_stream_update_calls();
-  }
-
-  size_t GetNumAppListUpdateCalls() const {
-    return fake_observer_.app_list_update_calls();
-  }
-
-  size_t GetNumAppListIncrementalUpdateCalls() const {
-    return fake_observer_.app_list_incremental_update_calls();
-  }
-
   proto::PhoneStatusSnapshot GetLastSnapshot() const {
     return fake_observer_.last_snapshot();
   }
@@ -269,18 +214,6 @@ class MessageReceiverImplTest : public testing::Test {
   proto::FetchCameraRollItemDataResponse
   GetLastFetchCameraRollItemDataResponse() const {
     return fake_observer_.last_fetch_camera_roll_item_data_response();
-  }
-
-  proto::AppStreamUpdate GetLastAppStreamUpdate() const {
-    return fake_observer_.last_app_stream_update();
-  }
-
-  proto::AppListUpdate GetLastAppListUpdate() const {
-    return fake_observer_.last_app_list_update();
-  }
-
-  proto::AppListIncrementalUpdate GetLastAppListIncrementalUpdate() const {
-    return fake_observer_.last_app_list_incremental_update();
   }
 
   base::test::TaskEnvironment task_environment_;
@@ -435,81 +368,6 @@ TEST_F(MessageReceiverImplTest, OnPingResponseReceived) {
   EXPECT_EQ(1u, GetNumPingResponseCalls());
 }
 
-TEST_F(MessageReceiverImplTest, OnAppStreamUpdateReceived) {
-  proto::AppStreamUpdate expected_app_stream_update;
-  auto* app = expected_app_stream_update.mutable_foreground_app();
-  app->set_user_id(12);
-  app->set_package_name("package1");
-  app->set_visible_name("visible1");
-
-  // Simulate receiving a message.
-  const std::string expected_message =
-      SerializeMessage(proto::APP_STREAM_UPDATE, &expected_app_stream_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  proto::AppStreamUpdate actual_app_stream_update = GetLastAppStreamUpdate();
-
-  EXPECT_EQ(1u, GetNumAppStreamUpdateCalls());
-  EXPECT_EQ(12, actual_app_stream_update.foreground_app().user_id());
-  EXPECT_EQ("package1",
-            actual_app_stream_update.foreground_app().package_name());
-  EXPECT_EQ("visible1",
-            actual_app_stream_update.foreground_app().visible_name());
-}
-
-TEST_F(MessageReceiverImplTest, OnAppListUpdateReceived) {
-  proto::AppListUpdate expected_app_list_update;
-  auto* streamable_apps = expected_app_list_update.mutable_all_apps();
-  streamable_apps->add_apps();
-
-  // Simulate receiving a message.
-  const std::string expected_message =
-      SerializeMessage(proto::APP_LIST_UPDATE, &expected_app_list_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  proto::AppListUpdate actual_app_list_update = GetLastAppListUpdate();
-
-  EXPECT_EQ(1u, GetNumAppListUpdateCalls());
-  EXPECT_TRUE(actual_app_list_update.has_all_apps());
-  EXPECT_EQ(1, actual_app_list_update.all_apps().apps_size());
-}
-
-TEST_F(MessageReceiverImplTest, OnAppListUpdateReceivedNoStreamableApps) {
-  proto::AppListUpdate expected_app_list_update;
-
-  // Simulate receiving a message.
-  const std::string expected_message =
-      SerializeMessage(proto::APP_LIST_UPDATE, &expected_app_list_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  proto::AppListUpdate actual_app_list_update = GetLastAppListUpdate();
-
-  EXPECT_EQ(1u, GetNumAppListUpdateCalls());
-  EXPECT_FALSE(actual_app_list_update.has_all_apps());
-}
-
-TEST_F(MessageReceiverImplTest, OnAppListIncremenatlUpdateReceived) {
-  proto::AppListIncrementalUpdate expected_app_list_incremental_update;
-  auto* installed_app =
-      expected_app_list_incremental_update.mutable_installed_apps();
-  installed_app->add_apps();
-
-  // Simulate receiving a message.
-  const std::string expected_message =
-      SerializeMessage(proto::APP_LIST_INCREMENTAL_UPDATE,
-                       &expected_app_list_incremental_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  proto::AppListIncrementalUpdate actual_app_list_incremental_update =
-      GetLastAppListIncrementalUpdate();
-
-  EXPECT_EQ(1u, GetNumAppListIncrementalUpdateCalls());
-  EXPECT_TRUE(actual_app_list_incremental_update.has_installed_apps());
-  EXPECT_FALSE(actual_app_list_incremental_update.has_removed_apps());
-  EXPECT_EQ(1,
-            actual_app_list_incremental_update.installed_apps().apps_size());
-}
-
 TEST_F(MessageReceiverImplTest, OnMessageReceivedParseFailureStates) {
 
   std::string expected_message;
@@ -553,30 +411,6 @@ TEST_F(MessageReceiverImplTest, OnMessageReceivedParseFailureStates) {
   fake_connection_manager_->NotifyMessageReceived(expected_message);
 
   EXPECT_EQ(0u, GetNumFetchCameraRollItemDataResponseCalls());
-
-  proto::AppStreamUpdate expected_app_stream_update;
-  // Simulate receiving an incorrect message by malforming the last byte.
-  expected_message = SerializeMessageIncorrectly(proto::APP_STREAM_UPDATE,
-                                                 &expected_app_stream_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  EXPECT_EQ(0u, GetNumAppStreamUpdateCalls());
-
-  proto::AppListUpdate expected_app_list_update;
-  // Simulate receiving an incorrect message by malforming the last byte.
-  expected_message = SerializeMessageIncorrectly(proto::APP_LIST_UPDATE,
-                                                 &expected_app_list_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  EXPECT_EQ(0u, GetNumAppListUpdateCalls());
-
-  proto::AppListIncrementalUpdate expected_incremental_update;
-  // Simulate receiving an incorrect message by malforming the last byte.
-  expected_message = SerializeMessageIncorrectly(
-      proto::APP_LIST_INCREMENTAL_UPDATE, &expected_incremental_update);
-  fake_connection_manager_->NotifyMessageReceived(expected_message);
-
-  EXPECT_EQ(0u, GetNumAppListIncrementalUpdateCalls());
 }
 
 }  // namespace ash::phonehub

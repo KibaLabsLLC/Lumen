@@ -528,8 +528,6 @@ void MaybeUnlockCursor(bool was_cursor_originally_blocked) {
 // it, or default behavior if none exists.
 BehaviorType ToBehaviorType(CaptureModeEntryType entry_type) {
   switch (entry_type) {
-    case CaptureModeEntryType::kProjector:
-      return BehaviorType::kProjector;
     case CaptureModeEntryType::kGameDashboard:
       return BehaviorType::kGameDashboard;
     case CaptureModeEntryType::kSunfish:
@@ -1430,16 +1428,6 @@ void CaptureModeController::CheckScreenCaptureDlpRestrictions(
                                                   std::move(callback));
 }
 
-bool CaptureModeController::ShouldAllowAnnotating() const {
-  return is_recording_in_progress() && IsAnnotatingSupported();
-}
-
-bool CaptureModeController::IsAnnotatingSupported() const {
-  return video_recording_watcher_ &&
-         video_recording_watcher_->active_behavior()
-             ->ShouldCreateAnnotationsOverlayController();
-}
-
 bool CaptureModeController::ActiveUserDefaultSearchProviderIsGoogle() const {
   return delegate_->ActiveUserDefaultSearchProviderIsGoogle();
 }
@@ -1962,8 +1950,8 @@ void CaptureModeController::CaptureImage(const CaptureParams& capture_params,
 
   // A screenshot can be requested via the fullscreen screenshot keyboard
   // shortcut (which uses the default `behavior`) even though an active capture
-  // mode session belongs to a different `behavior` kind (e.g. Projector or
-  // Game Dashboard). In this case, the assumption is that the user wants to
+  // mode session belongs to a different `behavior` kind (e.g. Game Dashboard
+  // or Sunfish). In this case, the assumption is that the user wants to
   // take a screenshot of the screen in its current state (i.e. while keeping
   // the session active). Therefore, we don't stop the session in this case.
   // See http://b/353908198 for more details.
@@ -2415,8 +2403,8 @@ void CaptureModeController::OnVideoFileSaved(
   }
 
   // If `on_file_saved_callback_for_test_` is not empty, it means that it hasn't
-  // been consumed yet since file size metric will not be recorded if saved on
-  // DriveFs for example the projector-initiated capture mode. In this case, we
+  // been consumed yet since the file size metric is not recorded in some cases
+  // (e.g. when the file is saved to DriveFS). In this case, we
   // need to explicitly run the callback to let the running wait runloop quit on
   // file saved.
   if (on_file_saved_callback_for_test_) {
@@ -2897,10 +2885,6 @@ void CaptureModeController::OnDlpRestrictionCheckedAtSessionInit(
   // in the capture mode bar will be disabled.
   if (!can_start_new_recording()) {
     SetType(CaptureModeType::kImage);
-  } else if (entry_type == CaptureModeEntryType::kProjector) {
-    CHECK(!delegate_->IsAudioCaptureDisabledByPolicy())
-        << "A projector session should not be allowed to begin if audio "
-           "capture is disabled by policy.";
   }
   const BehaviorType behavior_type = ToBehaviorType(entry_type);
 

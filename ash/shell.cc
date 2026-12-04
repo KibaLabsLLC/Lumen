@@ -34,8 +34,6 @@
 #include "ash/accessibility/mouse_locator/mouse_shake_to_locate_controller.h"
 #include "ash/accessibility/sticky_keys/sticky_keys_controller.h"
 #include "ash/accessibility/ui/accessibility_focus_ring_controller_impl.h"
-#include "ash/ambient/ambient_controller.h"
-#include "ash/annotator/annotator_controller.h"
 #include "ash/api/tasks/tasks_controller.h"
 #include "ash/api/tasks/tasks_delegate.h"
 #include "ash/app_list/app_list_controller_impl.h"
@@ -111,7 +109,6 @@
 #include "ash/multi_device_setup/multi_device_notification_presenter.h"
 #include "ash/multi_user/multi_user_window_manager.h"
 #include "ash/policy/policy_recommendation_restorer.h"
-#include "ash/projector/projector_controller_impl.h"
 #include "ash/public/cpp/accelerator_keycode_lookup_cache.h"
 #include "ash/public/cpp/ash_prefs.h"
 #include "ash/public/cpp/clipboard_image_model_factory.h"
@@ -128,7 +125,6 @@
 #include "ash/public/cpp/views_text_services_context_menu_ash.h"
 #include "ash/quick_insert/quick_insert_controller.h"
 #include "ash/quick_pair/keyed_service/quick_pair_mediator.h"
-#include "ash/rgb_keyboard/rgb_keyboard_manager.h"
 #include "ash/root_window_controller.h"
 #include "ash/scanner/scanner_controller.h"
 #include "ash/session/session_controller_impl.h"
@@ -153,7 +149,6 @@
 #include "ash/system/camera/autozoom_controller_impl.h"
 #include "ash/system/camera/camera_effects_controller.h"
 #include "ash/system/caps_lock_notification_controller.h"
-#include "ash/system/firmware_update/firmware_update_notification_controller.h"
 #include "ash/system/focus_mode/focus_mode_controller.h"
 #include "ash/system/geolocation/geolocation_controller.h"
 #include "ash/system/hotspot/hotspot_icon_animation.h"
@@ -165,7 +160,6 @@
 #include "ash/system/input_device_settings/input_device_settings_dispatcher.h"
 #include "ash/system/input_device_settings/input_device_tracker.h"
 #include "ash/system/input_device_settings/touchscreen_metrics_recorder.h"
-#include "ash/system/keyboard_brightness/keyboard_backlight_color_controller.h"
 #include "ash/system/keyboard_brightness/keyboard_brightness_controller.h"
 #include "ash/system/keyboard_brightness_control_delegate.h"
 #include "ash/system/locale/locale_update_controller_impl.h"
@@ -253,10 +247,8 @@
 #include "base/system/sys_info.h"
 #include "base/trace_event/trace_event.h"
 #include "chromeos/ash/components/audio/system_sounds_delegate.h"
-#include "chromeos/ash/components/dbus/fwupd/fwupd_client.h"
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
 #include "chromeos/ash/components/dbus/usb/usbguard_client.h"
-#include "chromeos/ash/components/fwupd/firmware_update_manager.h"
 #include "chromeos/ash/components/peripheral_notification/peripheral_notification_manager.h"
 #include "chromeos/constants/chromeos_features.h"
 #include "chromeos/dbus/init/initialize_dbus_client.h"
@@ -926,8 +918,6 @@ Shell::~Shell() {
   // Accelerometer file reader stops listening to tablet mode controller.
   AccelerometerReader::GetInstance()->StopListenToTabletModeController();
 
-  ambient_controller_.reset();
-
   mouse_shake_to_locate_controller_.reset();
 
   // Because this function will call |TabletModeController::RemoveObserver|, do
@@ -983,14 +973,6 @@ Shell::~Shell() {
   // Has to happen before ~MruWindowTracker.
   window_cycle_controller_.reset();
 
-  // As a client of `projector_controller_` and `capture_mode_controller_`,
-  // `annotator_controller_` needs to be destroyed first.
-  annotator_controller_.reset();
-
-  // As clients of `capture_mode_controller_`, `projector_controller_` and
-  // `game_dashboard_controller_` need to be destroyed before
-  // `capture_mode_controller_`.
-  projector_controller_.reset();
   game_dashboard_controller_.reset();
 
   // This must be called before `capture_mode_controller_` is destroyed. Note
@@ -1099,10 +1081,6 @@ Shell::~Shell() {
 
   ScreenAsh::CreateScreenForShutdown();
   display_configuration_controller_.reset();
-
-  // Needs to be destructed before `ime_controller_`.
-  keyboard_backlight_color_controller_.reset();
-  rgb_keyboard_manager_.reset();
 
   // Depends on `dark_light_mode_controller_` and `wallpaper_controller_` so it
   // should be destroyed first.
@@ -1224,10 +1202,6 @@ Shell::~Shell() {
   // before it.
   touch_devices_controller_ = nullptr;
 
-  firmware_update_notification_controller_.reset();
-
-  firmware_update_manager_.reset();
-
   pcie_peripheral_notification_controller_.reset();
 
   usb_peripheral_notification_controller_.reset();
@@ -1259,10 +1233,6 @@ Shell::~Shell() {
 
   // Must be shut down after detachable_base_handler_.
   HammerdClient::Shutdown();
-
-  if (FwupdClient::Get()) {
-    FwupdClient::Shutdown();
-  }
 
   for (auto& observer : shell_observers_) {
     observer.OnShellDestroyed();
@@ -1341,9 +1311,6 @@ void Shell::Init(ShellInitParams init_params) {
 
   tablet_mode_controller_ = std::make_unique<TabletModeController>();
 
-  rgb_keyboard_manager_ =
-      std::make_unique<RgbKeyboardManager>(ime_controller_.get());
-
   // Observes the tablet mode controller if any hps feature is enabled.
   if (features::IsSnoopingProtectionEnabled() ||
       features::IsQuickDimEnabled()) {
@@ -1393,12 +1360,6 @@ void Shell::Init(ShellInitParams init_params) {
   views::FocusManagerFactory::Install(new AshFocusManagerFactory);
 
   wallpaper_controller_ = WallpaperControllerImpl::Create(local_state_);
-
-  // Initialized after |rgb_keyboard_manager_| to observe the state of rgb
-  // keyboard and |wallpaper_controller_| because we will need to observe when
-  // the extracted wallpaper color changes.
-  keyboard_backlight_color_controller_ =
-      std::make_unique<KeyboardBacklightColorController>(local_state_);
 
   native_cursor_manager_ = new NativeCursorManagerAsh;
   cursor_manager_ = std::make_unique<CursorManager>(
@@ -1648,12 +1609,6 @@ void Shell::Init(ShellInitParams init_params) {
   multi_display_metrics_controller_ =
       std::make_unique<MultiDisplayMetricsController>();
 
-  mojo::PendingRemote<device::mojom::Fingerprint> ambient_fingerprint;
-  shell_delegate_->BindFingerprint(
-      ambient_fingerprint.InitWithNewPipeAndPassReceiver());
-  ambient_controller_ =
-      std::make_unique<AmbientController>(std::move(ambient_fingerprint));
-
   // Depends on `session_controller_` (instantiated in the constructor).
   // Must be instantiated before `capture_mode_controller_`,
   // `scanner_controller_` and `app_list_controller_` (controllers which may use
@@ -1827,9 +1782,6 @@ void Shell::Init(ShellInitParams init_params) {
   if (features::AreAnyGlanceablesTimeManagementViewsEnabled()) {
     glanceables_controller_ = std::make_unique<GlanceablesController>();
   }
-
-  projector_controller_ = std::make_unique<ProjectorControllerImpl>();
-  annotator_controller_ = std::make_unique<AnnotatorController>();
 
   float_controller_ = std::make_unique<FloatController>();
   informed_restore_controller_ = std::make_unique<InformedRestoreController>();
@@ -2073,27 +2025,6 @@ void Shell::OnFirstSessionStarted() {
   // the session starts.
   app_list_feature_usage_metrics_ =
       std::make_unique<AppListFeatureUsageMetrics>();
-}
-
-void Shell::OnFirstSessionReady() {
-  // Initialize the fwupd (firmware updater) DBus client only when the user
-  // session is active. Since the fwupd service is only relevant during an
-  // active user session, this prevents a bug in which the service would start
-  // up earlier than expected and causes a delay during boot.
-  // See b/250002264 for more details.
-  if (!FwupdClient::Get() && !firmware_update_notification_controller_ &&
-      !features::IsBlockFwupdClientEnabled()) {
-    chromeos::InitializeDBusClient<FwupdClient>(dbus_bus_.get());
-    firmware_update_manager_ = std::make_unique<FirmwareUpdateManager>();
-    // The notification controller is registered as an observer before
-    // requesting updates to allow a notification to be shown if a critical
-    // firmware update is found.
-    firmware_update_notification_controller_ =
-        std::make_unique<FirmwareUpdateNotificationController>(
-            message_center::MessageCenter::Get());
-    firmware_update_manager_->RequestAllUpdates(
-        FirmwareUpdateManager::Source::kStartup);
-  }
 }
 
 void Shell::OnSessionStateChanged(session_manager::SessionState state) {

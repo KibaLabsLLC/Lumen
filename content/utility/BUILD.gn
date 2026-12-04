@@ -92,9 +92,6 @@ source_set("utility") {
       "//chromeos/ash/services/ime:sandbox_hook",
       "//chromeos/services/tts:sandbox_hook",
     ]
-    if (use_linux_video_acceleration) {
-      deps += [ "//chromeos/ash/experiences/arc/video_accelerator" ]
-    }
   }
 
   if (is_linux || is_chromeos) {

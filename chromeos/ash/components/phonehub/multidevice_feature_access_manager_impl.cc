@@ -5,7 +5,6 @@
 #include "chromeos/ash/components/phonehub/multidevice_feature_access_manager_impl.h"
 
 #include "ash/constants/ash_features.h"
-#include "ash/webui/eche_app_ui/pref_names.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
 #include "chromeos/ash/components/phonehub/connection_scheduler.h"
 #include "chromeos/ash/components/phonehub/message_sender.h"
@@ -68,7 +67,7 @@ MultideviceFeatureAccessManagerImpl::MultideviceFeatureAccessManagerImpl(
 
   pref_change_registrar_.Init(pref_service_);
   pref_change_registrar_.Add(
-      eche_app::prefs::kAppsAccessStatus,
+      prefs::kAppsAccessStatus,
       base::BindRepeating(
           &MultideviceFeatureAccessManagerImpl::NotifyAppsAccessChanged,
           base::Unretained(this)));
@@ -111,10 +110,7 @@ MultideviceFeatureAccessManagerImpl::GetCameraRollAccessStatus() const {
 
 MultideviceFeatureAccessManager::AccessStatus
 MultideviceFeatureAccessManagerImpl::GetAppsAccessStatus() const {
-  // TODO(samchiu): The AppsAccessStatus will be updated by eche_app_ui
-  // component only. We should listen to pref change and update it to
-  // MultiDeviceFeatureOptInView.
-  int status = pref_service_->GetInteger(eche_app::prefs::kAppsAccessStatus);
+  int status = pref_service_->GetInteger(prefs::kAppsAccessStatus);
   return static_cast<AccessStatus>(status);
 }
 

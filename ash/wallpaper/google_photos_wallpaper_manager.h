@@ -11,7 +11,6 @@
 #include "ash/public/cpp/wallpaper/wallpaper_controller_client.h"
 #include "ash/public/cpp/wallpaper/wallpaper_types.h"
 #include "ash/wallpaper/wallpaper_file_manager.h"
-#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/weak_ptr.h"
@@ -46,17 +45,17 @@ class ASH_EXPORT GooglePhotosWallpaperManager {
   void GetGooglePhotosWallpaper(
       const base::FilePath& wallpaper_dir,
       const GooglePhotosWallpaperParams& params,
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       LoadGooglePhotosWallpaperCallback callback);
 
  private:
   void DownloadGooglePhotosWallpaper(
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       const AccountId& account_id,
       LoadGooglePhotosWallpaperCallback callback);
 
   void OnGooglePhotosAuthenticationTokenFetched(
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       const AccountId& account_id,
       LoadGooglePhotosWallpaperCallback callback,
       const std::optional<std::string>& access_token);
@@ -72,7 +71,7 @@ class ASH_EXPORT GooglePhotosWallpaperManager {
   void OnLoadExistingGooglePhotosWallpaperComplete(
       const base::FilePath& wallpaper_dir,
       const GooglePhotosWallpaperParams& params,
-      ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+      std::optional<GooglePhotosPhoto> photo,
       LoadGooglePhotosWallpaperCallback callback,
       const gfx::ImageSkia& image);
 

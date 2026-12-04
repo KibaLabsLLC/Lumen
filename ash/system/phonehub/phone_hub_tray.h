@@ -21,7 +21,6 @@
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/time/time.h"
-#include "chromeos/ash/components/phonehub/app_stream_manager.h"
 #include "chromeos/ash/components/phonehub/icon_decoder.h"
 #include "chromeos/ash/components/phonehub/phone_hub_manager.h"
 #include "ui/base/metadata/metadata_header_macros.h"
@@ -35,16 +34,12 @@ class ImageButton;
 }
 namespace ash {
 
-class EcheIconLoadingIndicatorView;
 class OnboardingNudgeController;
 class PhoneHubContentView;
 class TrayBubbleWrapper;
 class SessionControllerImpl;
 
 namespace phonehub {
-namespace proto {
-class AppStreamUpdate;
-}  // namespace proto
 class PhoneHubManager;
 }
 
@@ -56,8 +51,7 @@ class ASH_EXPORT PhoneHubTray : public TrayBackgroundView,
                                 public PhoneHubUiController::Observer,
                                 public ui::SimpleMenuModel::Delegate,
                                 public SessionObserver,
-                                public display::DisplayManagerObserver,
-                                public phonehub::AppStreamManager::Observer {
+                                public display::DisplayManagerObserver {
   METADATA_HEADER(PhoneHubTray, TrayBackgroundView)
 
  public:
@@ -93,28 +87,6 @@ class ASH_EXPORT PhoneHubTray : public TrayBackgroundView,
   // display::DisplayManagerObserver
   void OnDidApplyDisplayChanges() override;
 
-  // AppStreamManager::Observer:
-  void OnAppStreamUpdate(
-      const phonehub::proto::AppStreamUpdate app_stream_update) override;
-
-  void OnIconsDecoded(
-      std::string visible_name,
-      std::unique_ptr<std::vector<phonehub::IconDecoder::DecodingData>>
-          decoding_data_list);
-
-  // Provides the Eche icon and Eche loading indicator to
-  // `EcheTray` in order to let `EcheTray` control the visibiliity
-  // of them. Please note that these views are in control of 'EcheTray'
-  // and the phone hub area is "borrowed" by `EcheTray` for the
-  // purpose of grouping the icons together.
-  views::ImageButton* eche_icon_view() { return eche_icon_; }
-  EcheIconLoadingIndicatorView* eche_loading_indicator() {
-    return eche_loading_indicator_;
-  }
-
-  // Sets a callback that will be called when eche icon is activated.
-  void SetEcheIconActivationCallback(base::RepeatingCallback<void()> callback);
-
   views::View* content_view_for_testing() { return content_view_; }
 
   PhoneHubUiController* ui_controller() { return ui_controller_.get(); }
@@ -129,7 +101,6 @@ class ASH_EXPORT PhoneHubTray : public TrayBackgroundView,
                                      bool aborted) override;
 
  private:
-  FRIEND_TEST_ALL_PREFIXES(PhoneHubTrayTest, EcheIconActivatesCallback);
   FRIEND_TEST_ALL_PREFIXES(PhoneHubTrayTest, SafeAccessToHeaderView);
   FRIEND_TEST_ALL_PREFIXES(PhoneHubTrayTest, TrayPressedMetrics);
   FRIEND_TEST_ALL_PREFIXES(PhoneHubTrayTest, AccessibleNames);
@@ -164,9 +135,7 @@ class ASH_EXPORT PhoneHubTray : public TrayBackgroundView,
   // connected.
   void TemporarilyDisableAnimation();
 
-  // Button click/press handlers for main phone hub icon and secondary
-  // Eche icon.
-  void EcheIconActivated(const ui::Event& event);
+  // Button click/press handler for the main phone hub icon.
   void PhoneHubIconActivated(const ui::Event& event);
 
   views::View* GetPhoneStatusView();
@@ -180,15 +149,6 @@ class ASH_EXPORT PhoneHubTray : public TrayBackgroundView,
 
   // Icon of the tray. Unowned.
   raw_ptr<views::ImageButton> icon_;
-
-  // Icon for Eche. Unowned.
-  raw_ptr<views::ImageButton> eche_icon_ = nullptr;
-
-  // The loading indicator, showing a throbber animation on top of the icon.
-  raw_ptr<EcheIconLoadingIndicatorView> eche_loading_indicator_ = nullptr;
-
-  // This callback is called when the Eche icon is activated.
-  base::RepeatingCallback<void()> eche_icon_callback_ = base::DoNothing();
 
   // Controls the main content view displayed in the bubble based on the current
   // PhoneHub state.

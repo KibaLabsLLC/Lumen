@@ -11,7 +11,6 @@
 #include "ash/accessibility/chromevox/touch_exploration_controller.h"
 #include "ash/accessibility/chromevox/touch_exploration_manager.h"
 #include "ash/accessibility/ui/accessibility_panel_layout_manager.h"
-#include "ash/ambient/ambient_controller.h"
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/app_menu/app_menu_model_adapter.h"
 #include "ash/constants/ash_constants.h"
@@ -710,7 +709,6 @@ void RootWindowController::Shutdown(aura::Window* destination_root) {
   touch_exploration_manager_.reset();
   wallpaper_widget_controller_.reset();
   EndSplitViewOverviewSession(SplitViewOverviewSessionExitPoint::kShutdown);
-  CloseAmbientWidget(/*immediately=*/true);
 
   CloseChildWindows();
   GetRootWindowSettings(root_window)->controller = nullptr;
@@ -869,32 +867,6 @@ void RootWindowController::UpdateAfterLoginStatusChange(LoginStatus status) {
   }
 }
 
-void RootWindowController::CreateAmbientWidget() {
-  DCHECK(!ambient_widget_);
-
-  auto* ambient_controller = Shell::Get()->ambient_controller();
-  if (ambient_controller) {
-    ambient_widget_ = ambient_controller->CreateWidget(
-        GetRootWindow()->GetChildById(kShellWindowId_AmbientModeContainer));
-  }
-}
-
-void RootWindowController::CloseAmbientWidget(bool immediately) {
-  if (ambient_widget_) {
-    if (immediately) {
-      ambient_widget_->CloseNow();
-    } else {
-      ambient_widget_->CloseWithReason(views::Widget::ClosedReason::kLostFocus);
-    }
-  }
-
-  ambient_widget_.reset();
-}
-
-bool RootWindowController::HasAmbientWidget() const {
-  return !!ambient_widget_;
-}
-
 AccessibilityPanelLayoutManager*
 RootWindowController::GetAccessibilityPanelLayoutManagerForTest() {
   return GetAccessibilityPanelLayoutManager();
@@ -1025,8 +997,6 @@ void RootWindowController::Init(RootWindowType root_window_type) {
   wallpaper_widget_controller_->Init(
       shell->session_controller()->IsUserSessionBlocked());
   GetRootWindowLayoutManager()->OnWindowResized();
-
-  CreateAmbientWidget();
 
   // Explicitly update the desks controller before notifying the ShellObservers.
   // This is to make sure the desks' states are correct before clients are

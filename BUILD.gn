@@ -396,7 +396,6 @@ group("gn_all") {
         "//chromeos/ash/components/proximity_auth:proximity_auth_unittests",
         "//chromeos/ash/experiences:ash_components_unittests",
         "//chromeos/components:chromeos_components_unittests",
-        "//components/exo/wayland:wayland_client_compatibility_tests",
         "//components/session_manager/core",
         "//lumen:chrome",
         "//third_party/shell-encryption:shell_encryption_unittests",
@@ -883,9 +882,6 @@ if (is_chromeos) {
 
       # tast.camera.DecodeAccelJPEG is informational.
       "//components/chromeos_camera:jpeg_decode_accelerator_unittest",
-      "//components/exo/wayland:wayland_client_integration_tests",
-      "//components/exo/wayland:wayland_client_perftests",
-      "//components/exo/wayland:wayland_client_tests",
       "//media:media_unittests",
       "//media/capture:capture_unittests",
       "//services/screen_ai:screen_ai_ocr_perf_test",

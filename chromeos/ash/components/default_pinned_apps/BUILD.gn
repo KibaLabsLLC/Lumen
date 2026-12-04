@@ -16,7 +16,6 @@ static_library("default_pinned_apps") {
     "//ash/constants",
     "//chromeos/ash/components/file_manager:constants",
     "//build:branding_buildflags",
-    "//chromeos/ash/experiences/arc:arc_app_constants",
     "//chromeos/constants",
     "//extensions/common:common_constants",
   ]

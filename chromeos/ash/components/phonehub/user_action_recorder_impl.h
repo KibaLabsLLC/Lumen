@@ -39,8 +39,7 @@ class UserActionRecorderImpl : public UserActionRecorder {
     kNotificationDismissal = 5,
     kNotificationReply = 6,
     kCameraRollDownload = 7,
-    kAppStreamLauncherOpened = 8,
-    kMaxValue = kAppStreamLauncherOpened,
+    kMaxValue = kCameraRollDownload,
   };
   // LINT.ThenChange(//tools/metrics/histograms/metadata/phonehub/enums.xml:PhoneHubUserAction)
 
@@ -53,7 +52,6 @@ class UserActionRecorderImpl : public UserActionRecorder {
   void RecordNotificationDismissAttempt() override;
   void RecordNotificationReplyAttempt() override;
   void RecordCameraRollDownloadAttempt() override;
-  void RecordAppStreamLauncherOpened() override;
 
   void HandleUserAction(UserAction action);
 

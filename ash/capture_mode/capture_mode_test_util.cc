@@ -18,10 +18,6 @@
 #include "ash/capture_mode/fake_video_source_provider.h"
 #include "ash/capture_mode/test_capture_mode_delegate.h"
 #include "ash/public/cpp/capture_mode/capture_mode_test_api.h"
-#include "ash/public/cpp/projector/projector_controller.h"
-#include "ash/public/cpp/projector/projector_new_screencast_precondition.h"
-#include "ash/public/cpp/projector/projector_session.h"
-#include "ash/public/cpp/projector/speech_recognition_availability.h"
 #include "ash/shell.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/pill_button.h"
@@ -441,48 +437,6 @@ void VerifyActiveBehavior(BehaviorType type) {
       controller->capture_mode_session()->active_behavior();
   ASSERT_TRUE(active_behavior);
   EXPECT_EQ(active_behavior->behavior_type(), type);
-}
-
-// -----------------------------------------------------------------------------
-// ProjectorCaptureModeIntegrationHelper:
-
-ProjectorCaptureModeIntegrationHelper::ProjectorCaptureModeIntegrationHelper() =
-    default;
-
-void ProjectorCaptureModeIntegrationHelper::SetUp() {
-  annotator_helper_.SetUp();
-  auto* projector_controller = ProjectorController::Get();
-  projector_controller->SetClient(&projector_client_);
-  ON_CALL(projector_client_, StopSpeechRecognition).WillByDefault([]() {
-    ProjectorController::Get()->OnSpeechRecognitionStopped(
-        /*forced=*/false);
-  });
-
-  // Simulate the availability of speech recognition.
-  SpeechRecognitionAvailability availability;
-  availability.on_device_availability =
-      OnDeviceRecognitionAvailability::kAvailable;
-  ON_CALL(projector_client_, GetSpeechRecognitionAvailability)
-      .WillByDefault(testing::Return(availability));
-  EXPECT_CALL(projector_client_, IsDriveFsMounted())
-      .WillRepeatedly(testing::Return(true));
-}
-
-bool ProjectorCaptureModeIntegrationHelper::CanStartProjectorSession() const {
-  return ProjectorController::Get()->GetNewScreencastPrecondition().state !=
-         NewScreencastPreconditionState::kDisabled;
-}
-
-void ProjectorCaptureModeIntegrationHelper::StartProjectorModeSession() {
-  auto* projector_session = ProjectorSession::Get();
-  EXPECT_FALSE(projector_session->is_active());
-  auto* projector_controller = ProjectorController::Get();
-  EXPECT_CALL(projector_client_, MinimizeProjectorApp());
-  projector_controller->StartProjectorSession(
-      base::SafeBaseName::Create("projector_data").value());
-  EXPECT_TRUE(projector_session->is_active());
-  auto* controller = CaptureModeController::Get();
-  EXPECT_EQ(controller->source(), CaptureModeSource::kFullscreen);
 }
 
 // -----------------------------------------------------------------------------

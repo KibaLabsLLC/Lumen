@@ -65,7 +65,6 @@ source_set("networking_private") {
                 "networking_private_event_router_chromeos.cc",
               ]
     deps += [
-      "//chromeos/ash/components/browser_context_helper",
       "//chromeos/ash/components/network",
       "//chromeos/components/onc",
       "//components/proxy_config",

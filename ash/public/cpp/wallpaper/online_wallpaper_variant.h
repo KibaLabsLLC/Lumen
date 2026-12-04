@@ -8,7 +8,7 @@
 #include <cstdint>
 
 #include "ash/public/cpp/ash_public_export.h"
-#include "ash/webui/personalization_app/proto/backdrop_wallpaper.pb.h"
+#include "ash/public/cpp/wallpaper/wallpaper_types.h"
 #include "url/gurl.h"
 
 namespace ash {
@@ -16,7 +16,7 @@ namespace ash {
 struct ASH_PUBLIC_EXPORT OnlineWallpaperVariant {
   OnlineWallpaperVariant(uint64_t asset_id,
                          const GURL& raw_url,
-                         backdrop::Image::ImageType type);
+                         OnlineWallpaperImageType type);
 
   OnlineWallpaperVariant(const OnlineWallpaperVariant& other);
 
@@ -35,7 +35,7 @@ struct ASH_PUBLIC_EXPORT OnlineWallpaperVariant {
   // The wallpaper url.
   GURL raw_url;
   // The image type.
-  backdrop::Image::ImageType type;
+  OnlineWallpaperImageType type;
 };
 
 }  // namespace ash

@@ -7,14 +7,9 @@
 #include <memory>
 #include <string>
 
-#include "ash/annotator/annotation_source_watcher.h"
-#include "ash/annotator/annotation_tray.h"
-#include "ash/annotator/annotator_controller.h"
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_pref_names.h"
 #include "ash/constants/ash_switches.h"
-#include "ash/projector/model/projector_session_impl.h"
-#include "ash/projector/projector_controller_impl.h"
 #include "ash/public/cpp/stylus_utils.h"
 #include "ash/root_window_controller.h"
 #include "ash/session/session_controller_impl.h"
@@ -28,7 +23,6 @@
 #include "ash/system/status_area_widget_test_helper.h"
 #include "ash/test/ash_test_base.h"
 #include "ash/test_shell_delegate.h"
-#include "ash/webui/annotator/test/mock_annotator_client.h"
 #include "base/command_line.h"
 #include "base/files/safe_base_name.h"
 #include "base/memory/ptr_util.h"
@@ -799,134 +793,6 @@ TEST_F(PaletteTrayTestMultiDisplay, MirrorModeEnable) {
   // The external tray will have been deleted, so only check if
   // we're visible on the internal display now.
   EXPECT_TRUE(palette_tray_->GetVisible());
-}
-
-class PaletteTrayTestWithProjector : public PaletteTrayTest {
- public:
-  PaletteTrayTestWithProjector() = default;
-
-  PaletteTrayTestWithProjector(const PaletteTrayTestWithProjector&) = delete;
-  PaletteTrayTestWithProjector& operator=(const PaletteTrayTestWithProjector&) =
-      delete;
-
-  ~PaletteTrayTestWithProjector() override = default;
-
-  // AshTestBase:
-  void SetUp() override {
-    PaletteTrayTest::SetUp();
-    projector_session_ = ProjectorControllerImpl::Get()->projector_session();
-  }
-
-  void TearDown() override {
-    projector_session_ = nullptr;
-    PaletteTrayTest::TearDown();
-  }
-
- protected:
-  raw_ptr<ProjectorSessionImpl> projector_session_;
-};
-
-// Verify that the palette tray is hidden during a Projector session.
-TEST_F(PaletteTrayTestWithProjector,
-       PaletteTrayNotVisibleDuringProjectorSession) {
-  active_user_pref_service()->SetBoolean(prefs::kEnableStylusTools, true);
-  local_state()->SetBoolean(prefs::kHasSeenStylus, true);
-  test_api_->palette_tool_manager()->ActivateTool(PaletteToolId::LASER_POINTER);
-
-  EXPECT_TRUE(palette_tray_->GetVisible());
-  EXPECT_EQ(
-      test_api_->palette_tool_manager()->GetActiveTool(PaletteGroup::MODE),
-      PaletteToolId::LASER_POINTER);
-
-  // Verify palette tray is hidden and the active tool is deactivated during
-  // Projector session.
-  projector_session_->Start(
-      base::SafeBaseName::Create("projector_data").value());
-  EXPECT_FALSE(palette_tray_->GetVisible());
-  EXPECT_EQ(
-      test_api_->palette_tool_manager()->GetActiveTool(PaletteGroup::MODE),
-      PaletteToolId::NONE);
-
-  // Verify palette tray is visible when Projector session ends.
-  projector_session_->Stop();
-  EXPECT_TRUE(palette_tray_->GetVisible());
-}
-
-class PaletteTrayTestWithAnnotator : public PaletteTrayTest {
- public:
-  PaletteTrayTestWithAnnotator() = default;
-
-  PaletteTrayTestWithAnnotator(const PaletteTrayTestWithAnnotator&) = delete;
-  PaletteTrayTestWithAnnotator& operator=(const PaletteTrayTestWithAnnotator&) =
-      delete;
-
-  ~PaletteTrayTestWithAnnotator() override = default;
-
-  // AshTestBase:
-  void SetUp() override {
-    PaletteTrayTest::SetUp();
-    annotator_controller()->SetToolClient(&annotator_client_);
-  }
-
-  AnnotatorController* annotator_controller() {
-    return Shell::Get()->annotator_controller();
-  }
-
-  AnnotationTray* annotation_tray() {
-    return Shell::GetPrimaryRootWindowController()
-        ->GetStatusAreaWidget()
-        ->annotation_tray();
-  }
-
- protected:
-  MockAnnotatorClient annotator_client_;
-};
-
-// Verify that the palette tray behavior in marker mode.
-TEST_F(PaletteTrayTestWithAnnotator,
-       PaletteTrayChangesVisibilityOnAnnotatorChanges) {
-  active_user_pref_service()->SetBoolean(prefs::kEnableStylusTools, true);
-  local_state()->SetBoolean(prefs::kHasSeenStylus, true);
-
-  // Activate laser tool and verify the palette is visible
-  test_api_->palette_tool_manager()->ActivateTool(PaletteToolId::LASER_POINTER);
-  EXPECT_TRUE(palette_tray_->GetVisible());
-  EXPECT_EQ(
-      test_api_->palette_tool_manager()->GetActiveTool(PaletteGroup::MODE),
-      PaletteToolId::LASER_POINTER);
-
-  // Simulate activating marker in the controller.
-  annotator_controller()->OnCanvasInitialized(true);
-  annotator_controller()->RegisterView(Shell::GetPrimaryRootWindow());
-  annotator_controller()->CreateAnnotationOverlayForMarkerMode(
-      Shell::GetPrimaryRootWindow());
-  annotator_controller()->EnableAnnotatorTool();
-
-  // Verify annotation tray is shown, palette tray is hidden.
-  EXPECT_FALSE(palette_tray_->GetVisible());
-  EXPECT_TRUE(annotation_tray()->visible_preferred());
-
-  // Reset Marker, verify annotation tray is hidden, both marker and palette
-  // tray is shown and the active tool is none.
-  annotator_controller()->ResetTools();
-  EXPECT_TRUE(annotation_tray()->visible_preferred());
-  EXPECT_TRUE(palette_tray_->GetVisible());
-  EXPECT_EQ(
-      test_api_->palette_tool_manager()->GetActiveTool(PaletteGroup::MODE),
-      PaletteToolId::NONE);
-
-  // Enable marker tools again.
-  annotator_controller()->OnCanvasInitialized(true);
-  annotator_controller()->EnableAnnotatorTool();
-
-  // Disable annotator. Verify annotation tray is hidden, palette tray is shown
-  // and the active tool is none.
-  annotator_controller()->DisableAnnotator();
-  EXPECT_FALSE(annotation_tray()->visible_preferred());
-  EXPECT_TRUE(palette_tray_->GetVisible());
-  EXPECT_EQ(
-      test_api_->palette_tool_manager()->GetActiveTool(PaletteGroup::MODE),
-      PaletteToolId::NONE);
 }
 
 }  // namespace ash

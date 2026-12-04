@@ -9,17 +9,11 @@
 #include <string>
 
 #include "ash/constants/ash_features.h"
-#include "ash/resources/vector_icons/vector_icons.h"
 #include "base/containers/flat_set.h"
-#include "base/metrics/histogram_functions.h"
-#include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/multidevice/logging/logging.h"
-#include "chromeos/ash/components/phonehub/app_stream_manager.h"
 #include "chromeos/ash/components/phonehub/do_not_disturb_controller.h"
 #include "chromeos/ash/components/phonehub/find_my_device_controller.h"
-#include "chromeos/ash/components/phonehub/icon_decoder.h"
-#include "chromeos/ash/components/phonehub/icon_decoder_impl.h"
 #include "chromeos/ash/components/phonehub/message_receiver.h"
 #include "chromeos/ash/components/phonehub/multidevice_feature_access_manager.h"
 #include "chromeos/ash/components/phonehub/mutable_phone_model.h"
@@ -27,14 +21,8 @@
 #include "chromeos/ash/components/phonehub/phone_hub_structured_metrics_logger.h"
 #include "chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.h"
 #include "chromeos/ash/components/phonehub/proto/phonehub_api.pb.h"
-#include "chromeos/ash/components/phonehub/recent_apps_interaction_handler.h"
 #include "chromeos/ash/components/phonehub/screen_lock_manager_impl.h"
-#include "chromeos/ash/services/multidevice_setup/public/cpp/prefs.h"
 #include "chromeos/ash/services/multidevice_setup/public/mojom/multidevice_setup.mojom.h"
-#include "components/prefs/pref_service.h"
-#include "ui/gfx/image/image.h"
-#include "ui/gfx/image/image_skia.h"
-#include "ui/gfx/paint_vector_icon.h"
 
 namespace ash::phonehub {
 
@@ -183,38 +171,6 @@ PhoneStatusModel CreatePhoneStatusModel(const proto::PhoneProperties& proto) {
       proto.battery_percentage());
 }
 
-std::vector<RecentAppsInteractionHandler::UserState> GetUserStates(
-    const RepeatedPtrField<proto::UserState>& user_states) {
-  std::vector<RecentAppsInteractionHandler::UserState> states;
-
-  for (const auto& user_state : user_states) {
-    RecentAppsInteractionHandler::UserState state;
-    state.user_id = user_state.user_id();
-    state.is_enabled = !user_state.is_quiet_mode_enabled();
-    states.emplace_back(state);
-  }
-  return states;
-}
-
-bool ShouldUpdateRecents(
-    PhoneStatusProcessor::AppListUpdateType app_list_update_type) {
-  return app_list_update_type ==
-             PhoneStatusProcessor::AppListUpdateType::kOnlyRecentApps ||
-         app_list_update_type == PhoneStatusProcessor::AppListUpdateType::kBoth;
-}
-
-bool ShouldUpdateLauncher(
-    PhoneStatusProcessor::AppListUpdateType app_list_update_type) {
-  return app_list_update_type ==
-         PhoneStatusProcessor::AppListUpdateType::kOnlyLauncherApps;
-}
-
-bool IsIncrementalAppUpdate(
-    PhoneStatusProcessor::AppListUpdateType app_list_update_type) {
-  return app_list_update_type ==
-         PhoneStatusProcessor::AppListUpdateType::kIncrementalAppUpdate;
-}
-
 }  // namespace
 
 PhoneStatusProcessor::PhoneStatusProcessor(
@@ -227,11 +183,6 @@ PhoneStatusProcessor::PhoneStatusProcessor(
     NotificationProcessor* notification_processor,
     MultiDeviceSetupClient* multidevice_setup_client,
     MutablePhoneModel* phone_model,
-    RecentAppsInteractionHandler* recent_apps_interaction_handler,
-    PrefService* pref_service,
-    AppStreamManager* app_stream_manager,
-    AppStreamLauncherDataModel* app_stream_launcher_data_model,
-    IconDecoder* icon_decoder,
     PhoneHubUiReadinessRecorder* phone_hub_ui_readiness_recorder,
     PhoneHubStructuredMetricsLogger* phone_hub_structured_metrics_logger)
     : do_not_disturb_controller_(do_not_disturb_controller),
@@ -242,11 +193,6 @@ PhoneStatusProcessor::PhoneStatusProcessor(
       notification_processor_(notification_processor),
       multidevice_setup_client_(multidevice_setup_client),
       phone_model_(phone_model),
-      recent_apps_interaction_handler_(recent_apps_interaction_handler),
-      pref_service_(pref_service),
-      app_stream_manager_(app_stream_manager),
-      app_stream_launcher_data_model_(app_stream_launcher_data_model),
-      icon_decoder_(icon_decoder),
       phone_hub_ui_readiness_recorder_(phone_hub_ui_readiness_recorder),
       phone_hub_structured_metrics_logger_(
           phone_hub_structured_metrics_logger) {
@@ -258,9 +204,6 @@ PhoneStatusProcessor::PhoneStatusProcessor(
   DCHECK(notification_processor_);
   DCHECK(multidevice_setup_client_);
   DCHECK(phone_model_);
-  DCHECK(pref_service_);
-  DCHECK(app_stream_manager_);
-  DCHECK(icon_decoder_);
   DCHECK(phone_hub_ui_readiness_recorder_);
   DCHECK(phone_hub_structured_metrics_logger_);
 
@@ -328,12 +271,6 @@ void PhoneStatusProcessor::SetReceivedPhoneStatusModelStates(
   find_my_device_controller_->SetPhoneRingingStatusInternal(
       ComputeFindMyDeviceStatus(phone_properties));
 
-  recent_apps_interaction_handler_->set_user_states(
-      GetUserStates(phone_properties.user_states()));
-
-  SetEcheFeatureStatusReceivedFromPhoneHub(
-      phone_properties.eche_feature_status());
-
   multidevice_feature_access_manager_->SetFeatureSetupRequestSupportedInternal(
       phone_properties.feature_setup_config()
           .feature_setup_request_supported());
@@ -347,36 +284,6 @@ void PhoneStatusProcessor::MaybeSetPhoneModelName(
   }
 
   phone_model_->SetPhoneName(base::UTF8ToUTF16(remote_device->name()));
-}
-
-void PhoneStatusProcessor::SetEcheFeatureStatusReceivedFromPhoneHub(
-    proto::FeatureStatus eche_feature_status) {
-  auto eche_support_received_from_phone_hub =
-      ash::multidevice_setup::EcheSupportReceivedFromPhoneHub::kNotSpecified;
-  if (eche_feature_status == proto::FeatureStatus::FEATURE_STATUS_SUPPORTED ||
-      eche_feature_status == proto::FeatureStatus::FEATURE_STATUS_ENABLED ||
-      eche_feature_status ==
-          proto::FeatureStatus::FEATURE_STATUS_PROHIBITED_BY_POLICY) {
-    eche_support_received_from_phone_hub =
-        ash::multidevice_setup::EcheSupportReceivedFromPhoneHub::kSupported;
-  } else if (eche_feature_status ==
-                 proto::FeatureStatus::FEATURE_STATUS_UNSUPPORTED ||
-             eche_feature_status ==
-                 proto::FeatureStatus::FEATURE_STATUS_ATTESTATION_FAILED) {
-    eche_support_received_from_phone_hub =
-        ash::multidevice_setup::EcheSupportReceivedFromPhoneHub::kNotSupported;
-  } else if (eche_feature_status ==
-             proto::FeatureStatus::FEATURE_STATUS_UNSPECIFIED) {
-    eche_support_received_from_phone_hub =
-        ash::multidevice_setup::EcheSupportReceivedFromPhoneHub::kNotSpecified;
-  } else {
-    NOTREACHED();
-  }
-
-  pref_service_->SetInteger(
-      ash::multidevice_setup::
-          kEcheOverriddenSupportReceivedFromPhoneHubPrefName,
-      static_cast<int>(eche_support_received_from_phone_hub));
 }
 
 void PhoneStatusProcessor::OnFeatureStatusChanged() {
@@ -397,15 +304,8 @@ void PhoneStatusProcessor::OnPhoneStatusSnapshotReceived(
 
   phone_hub_ui_readiness_recorder_->RecordPhoneStatusSnapShotReceived();
 
-  if (!has_received_first_app_list_update_ &&
-      connection_initialized_timestamp_ == base::TimeTicks()) {
-    connection_initialized_timestamp_ = base::TimeTicks::Now();
-  }
-
   ProcessReceivedNotifications(phone_status_snapshot.notifications());
   SetReceivedPhoneStatusModelStates(phone_status_snapshot.properties());
-  GenerateAppListWithIcons(phone_status_snapshot.streamable_apps(),
-                           AppListUpdateType::kBoth);
   multidevice_feature_access_manager_
       ->UpdatedFeatureSetupConnectionStatusIfNeeded();
 }
@@ -423,130 +323,10 @@ void PhoneStatusProcessor::OnPhoneStatusUpdateReceived(
   }
 }
 
-void PhoneStatusProcessor::OnAppStreamUpdateReceived(
-    const proto::AppStreamUpdate app_stream_update) {
-  if (!app_stream_update.has_foreground_app())
-    return;
-  auto* app = &app_stream_update.foreground_app();
-  if (app->icon().empty())
-    return;
-  app_stream_manager_->NotifyAppStreamUpdate(app_stream_update);
-}
-
 void PhoneStatusProcessor::OnHostStatusChanged(
     const MultiDeviceSetupClient::HostStatusWithDevice&
         host_device_with_status) {
   MaybeSetPhoneModelName(host_device_with_status.second);
-}
-
-void PhoneStatusProcessor::OnAppListUpdateReceived(
-    const proto::AppListUpdate app_list_update) {
-  if (app_list_update.has_all_apps()) {
-    GenerateAppListWithIcons(app_list_update.all_apps(),
-                             AppListUpdateType::kOnlyLauncherApps);
-  }
-  if (app_list_update.has_recent_apps()) {
-    GenerateAppListWithIcons(app_list_update.recent_apps(),
-                             AppListUpdateType::kOnlyRecentApps);
-  }
-}
-
-void PhoneStatusProcessor::OnAppListIncrementalUpdateReceived(
-    const proto::AppListIncrementalUpdate app_incremental_update) {
-  if (app_incremental_update.has_removed_apps()) {
-    for (const auto& app : app_incremental_update.removed_apps().apps()) {
-      if (app_stream_launcher_data_model_) {
-        app_stream_launcher_data_model_->RemoveAppFromList(app);
-      }
-      if (recent_apps_interaction_handler_) {
-        recent_apps_interaction_handler_->RemoveStreamableApp(app);
-      }
-    }
-  }
-
-  if (app_incremental_update.has_installed_apps()) {
-    GenerateAppListWithIcons(app_incremental_update.installed_apps(),
-                             AppListUpdateType::kIncrementalAppUpdate);
-  }
-}
-
-void PhoneStatusProcessor::GenerateAppListWithIcons(
-    const proto::StreamableApps& streamable_apps,
-    AppListUpdateType app_list_update_type) {
-  PA_LOG(INFO) << "Received a list of " << streamable_apps.apps_size()
-               << " apps, app_list_update_type="
-               << static_cast<int>(app_list_update_type);
-  if (streamable_apps.apps_size() == 0) {
-    return;
-  }
-  std::unique_ptr<std::vector<IconDecoder::DecodingData>> decoding_data_list =
-      std::make_unique<std::vector<IconDecoder::DecodingData>>();
-  std::hash<std::string> str_hash;
-  gfx::Image image =
-      gfx::Image(CreateVectorIcon(kPhoneHubPhoneIcon, gfx::kGoogleGrey700));
-  std::vector<Notification::AppMetadata> apps_list;
-  for (const auto& app : streamable_apps.apps()) {
-    // TODO(nayebi): AppMetadata is no longer limited to Notification class,
-    // let's move it outside of the Notification class.s2
-    apps_list.emplace_back(Notification::AppMetadata(
-        base::UTF8ToUTF16(app.visible_name()), app.package_name(),
-        /* color_icon= */ image,
-        /* monochrome_icon_mask= */ std::nullopt,
-        /* icon_color = */ std::nullopt,
-        /* icon_is_monochrome = */ false, app.user_id(),
-        app.app_streamability_status()));
-    std::string key = app.package_name() + base::NumberToString(app.user_id());
-    decoding_data_list->emplace_back(
-        IconDecoder::DecodingData(str_hash(key), app.icon()));
-  }
-
-  icon_decoder_->BatchDecode(
-      std::move(decoding_data_list),
-      base::BindOnce(&PhoneStatusProcessor::IconsDecoded,
-                     weak_ptr_factory_.GetWeakPtr(), base::OwnedRef(apps_list),
-                     app_list_update_type));
-}
-
-void PhoneStatusProcessor::IconsDecoded(
-    std::vector<Notification::AppMetadata>& apps_list,
-    AppListUpdateType app_list_update_type,
-    std::unique_ptr<std::vector<IconDecoder::DecodingData>> decode_items) {
-  std::hash<std::string> str_hash;
-  for (const IconDecoder::DecodingData& decoding_data : *decode_items) {
-    if (decoding_data.result.IsEmpty())
-      continue;
-    // find the associated app metadata
-    for (auto& app_metadata : apps_list) {
-      std::string key = app_metadata.package_name +
-                        base::NumberToString(app_metadata.user_id);
-      if (decoding_data.id == str_hash(key)) {
-        app_metadata.color_icon = decoding_data.result;
-        continue;
-      }
-    }
-  }
-  if (recent_apps_interaction_handler_ &&
-      ShouldUpdateRecents(app_list_update_type)) {
-    recent_apps_interaction_handler_->SetStreamableApps(apps_list);
-  }
-
-  if (app_stream_launcher_data_model_ &&
-      ShouldUpdateLauncher(app_list_update_type)) {
-    app_stream_launcher_data_model_->SetAppList(apps_list);
-  }
-  if (app_list_update_type == AppListUpdateType::kOnlyLauncherApps &&
-      !has_received_first_app_list_update_ &&
-      connection_initialized_timestamp_ != base::TimeTicks()) {
-    base::UmaHistogramTimes(
-        "Eche.AppListUpdate.Latency",
-        base::TimeTicks::Now() - connection_initialized_timestamp_);
-    has_received_first_app_list_update_ = true;
-  }
-
-  if (IsIncrementalAppUpdate(app_list_update_type) &&
-      app_stream_launcher_data_model_) {
-    app_stream_launcher_data_model_->AddAppToList(apps_list.at(0));
-  }
 }
 
 }  // namespace ash::phonehub

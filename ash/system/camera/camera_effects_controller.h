@@ -11,7 +11,6 @@
 #include "ash/ash_export.h"
 #include "ash/public/cpp/session/session_controller.h"
 #include "ash/public/cpp/session/session_observer.h"
-#include "ash/public/cpp/wallpaper/sea_pen_image.h"
 #include "ash/system/camera/autozoom_observer.h"
 #include "ash/system/video_conference/effects/video_conference_tray_effects_delegate.h"
 #include "ash/system/video_conference/video_conference_tray_controller.h"
@@ -92,8 +91,6 @@ class ASH_EXPORT CameraEffectsController
   // Called inside ash/ash_prefs.cc to register related prefs.
   static void RegisterProfilePrefs(PrefRegistrySimple* registry);
 
-  static base::FilePath SeaPenIdToRelativePath(uint32_t id);
-
   CameraEffectsController();
 
   CameraEffectsController(const CameraEffectsController&) = delete;
@@ -115,12 +112,6 @@ class ASH_EXPORT CameraEffectsController
   // file has to exist for the effect to work.
   void SetBackgroundImage(const base::FilePath& relative_path,
                           base::OnceCallback<void(bool)> callback);
-
-  // Saves the `jpeg_bytes` as an image file with `metadata` and apply that as
-  // camera background.
-  void SetBackgroundImageFromContent(const SeaPenImage& sea_pen_image,
-                                     const std::string& metadata,
-                                     base::OnceCallback<void(bool)> callback);
 
   // Removes `basename` from the camera background directory; remove background
   // effect if the same file is used as camera background right now.
@@ -147,8 +138,6 @@ class ASH_EXPORT CameraEffectsController
           callback);
 
   bool IsEligibleForBackgroundReplace();
-
-  bool IsVcBackgroundAllowedByEnterprise();
 
   // SessionObserver:
   void OnActiveUserSessionChanged(const AccountId& account_id) override;

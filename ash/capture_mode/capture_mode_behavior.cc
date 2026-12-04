@@ -20,7 +20,6 @@
 #include "ash/capture_mode/sunfish_capture_bar_view.h"
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_pref_names.h"
-#include "ash/projector/projector_controller_impl.h"
 #include "ash/public/cpp/capture_mode/capture_mode_api.h"
 #include "ash/scanner/scanner_controller.h"
 #include "ash/scanner/scanner_disclaimer.h"
@@ -135,79 +134,6 @@ class DefaultBehavior : public CaptureModeBehavior {
       session->AddSmartActionsButton();
     }
   }
-};
-
-// -----------------------------------------------------------------------------
-// ProjectorBehavior:
-// Implements the `CaptureModeBehavior` interface with behavior defined for the
-// projector-initiated capture mode.
-class ProjectorBehavior : public CaptureModeBehavior {
- public:
-  ProjectorBehavior()
-      : CaptureModeBehavior(
-            {CaptureModeType::kVideo, CaptureModeSource::kFullscreen,
-             RecordingType::kWebM, AudioRecordingMode::kMicrophone,
-             /*demo_tools_enabled=*/true},
-            BehaviorType::kProjector) {}
-
-  ProjectorBehavior(const ProjectorBehavior&) = delete;
-  ProjectorBehavior& operator=(const ProjectorBehavior&) = delete;
-  ~ProjectorBehavior() override = default;
-
-  bool ShouldImageCaptureTypeBeAllowed() const override { return false; }
-  bool ShouldSaveToSettingsBeIncluded() const override { return false; }
-  bool ShouldGifBeSupported() const override { return false; }
-  bool ShouldShowPreviewNotification() const override { return false; }
-  bool SupportsAudioRecordingMode(AudioRecordingMode mode) const override {
-    switch (mode) {
-      case AudioRecordingMode::kOff:
-      case AudioRecordingMode::kSystem:
-        // Projector does not support turning off audio recording nor recording
-        // the system audio separately without the microphone.
-        return false;
-      case AudioRecordingMode::kMicrophone:
-      case AudioRecordingMode::kSystemAndMicrophone:
-        return true;
-    }
-  }
-  bool ShouldCreateAnnotationsOverlayController() const override {
-    return true;
-  }
-  bool ShouldShowUserNudge() const override { return false; }
-  bool ShouldAutoSelectFirstCamera() const override { return true; }
-  bool RequiresCaptureFolderCreation() const override { return true; }
-  void CreateCaptureFolder(OnCaptureFolderCreatedCallback callback) override {
-    ProjectorControllerImpl::Get()->CreateScreencastContainerFolder(
-        base::BindOnce(&ProjectorBehavior::OnScreencastContainerFolderCreated,
-                       weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
-  }
-  std::vector<RecordingType> GetSupportedRecordingTypes() const override {
-    return std::vector<RecordingType>{RecordingType::kWebM};
-  }
-  const char* GetClientMetricComponent() const override { return "Projector."; }
-
- protected:
-  int GetCaptureBarWidth() const override {
-    return kFullCaptureBarWidth - capture_mode::kButtonSize.width() -
-           capture_mode::kSpaceBetweenCaptureModeTypeButtons;
-  }
-
- private:
-  // Called when the Projector controller creates the DriveFS folder that will
-  // host the video file along with the associated metadata file created by the
-  // Projector session.
-  void OnScreencastContainerFolderCreated(
-      OnCaptureFolderCreatedCallback callback,
-      const base::FilePath& capture_file_full_path) {
-    base::FilePath path;
-    // An empty path is sent to indicate an error.
-    if (!capture_file_full_path.empty()) {
-      path = capture_file_full_path.AddExtension("webm");
-    }
-    std::move(callback).Run(path);
-  }
-
-  base::WeakPtrFactory<ProjectorBehavior> weak_ptr_factory_{this};
 };
 
 // -----------------------------------------------------------------------------
@@ -443,8 +369,6 @@ CaptureModeBehavior::~CaptureModeBehavior() = default;
 std::unique_ptr<CaptureModeBehavior> CaptureModeBehavior::Create(
     BehaviorType behavior_type) {
   switch (behavior_type) {
-    case BehaviorType::kProjector:
-      return std::make_unique<ProjectorBehavior>();
     case BehaviorType::kGameDashboard:
       return std::make_unique<GameDashboardBehavior>();
     case BehaviorType::kDefault:
@@ -536,10 +460,6 @@ bool CaptureModeBehavior::ShouldShowPreviewNotification() const {
 }
 
 bool CaptureModeBehavior::ShouldSkipVideoRecordingCountDown() const {
-  return false;
-}
-
-bool CaptureModeBehavior::ShouldCreateAnnotationsOverlayController() const {
   return false;
 }
 

@@ -36,7 +36,6 @@
 #include "ash/system/scheduled_feature/scheduled_feature.h"
 #include "ash/system/time/time_of_day.h"
 #include "ash/wallpaper/online_wallpaper_manager.h"
-#include "ash/wallpaper/sea_pen_wallpaper_manager.h"
 #include "ash/wallpaper/views/wallpaper_view.h"
 #include "ash/wallpaper/views/wallpaper_widget_controller.h"
 #include "ash/wallpaper/wallpaper_blur_manager.h"
@@ -45,7 +44,6 @@
 #include "ash/wallpaper/wallpaper_image_downloader.h"
 #include "ash/wallpaper/wallpaper_metrics_manager.h"
 #include "ash/wallpaper/wallpaper_pref_manager.h"
-#include "ash/wallpaper/wallpaper_utils/sea_pen_metadata_utils.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_calculated_colors.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_color_calculator.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_customization_id.h"
@@ -55,7 +53,6 @@
 #include "ash/wallpaper/wallpaper_utils/wallpaper_resizer.h"
 #include "ash/wallpaper/wallpaper_utils/wallpaper_resolution.h"
 #include "ash/wallpaper/wallpaper_window_state_manager.h"
-#include "ash/webui/personalization_app/mojom/personalization_app.mojom.h"
 #include "ash/wm/overview/overview_controller.h"
 #include "base/barrier_closure.h"
 #include "base/check.h"
@@ -293,8 +290,6 @@ WallpaperControllerImpl::WallpaperControllerImpl(
   CHECK(base::PathService::Get(ash::DIR_CUSTOM_WALLPAPERS,
                                &custom_wallpapers_dir_));
   google_photos_wallpapers_dir_ = wallpapers_dir_.Append("google_photos/");
-  sea_pen_wallpaper_dir_ =
-      wallpapers_dir_.Append(wallpaper_constants::kSeaPenWallpaperDirName);
 
   pref_manager_observation_.Observe(pref_manager_.get());
   SetDevicePolicyWallpaperPath(
@@ -1013,31 +1008,6 @@ bool WallpaperControllerImpl::SetThirdPartyWallpaper(
   return allowed_to_set_wallpaper && allowed_to_show_wallpaper;
 }
 
-void WallpaperControllerImpl::SetSeaPenWallpaper(
-    const AccountId& account_id,
-    const uint32_t image_id,
-    const bool preview_mode,
-    SetWallpaperCallback callback) {
-  DCHECK(Shell::Get()->session_controller()->IsActiveUserSessionStarted());
-  if (!CanSetUserWallpaper(account_id)) {
-    wallpaper_metrics_manager_->LogWallpaperResult(
-        WallpaperType::kSeaPen, SetWallpaperResult::kPermissionDenied);
-    // Return early to skip the work of decoding.
-    std::move(callback).Run(/*success=*/false);
-    return;
-  }
-
-  sea_pen_wallpaper_manager_.TouchFile(account_id, image_id);
-
-  // Invalidate weak ptrs to cancel prior requests to set wallpaper.
-  set_wallpaper_weak_factory_.InvalidateWeakPtrs();
-  sea_pen_wallpaper_manager_.GetImage(
-      account_id, image_id,
-      base::BindOnce(&WallpaperControllerImpl::OnSeaPenWallpaperDecoded,
-                     set_wallpaper_weak_factory_.GetWeakPtr(), account_id,
-                     image_id, preview_mode, std::move(callback)));
-}
-
 void WallpaperControllerImpl::ConfirmPreviewWallpaper() {
   if (!confirm_preview_wallpaper_callback_) {
     DCHECK(!reload_preview_wallpaper_callback_);
@@ -1144,8 +1114,7 @@ void WallpaperControllerImpl::ShowUserWallpaper(
 
   if (IsOnlineWallpaper(info.type) ||
       info.type == WallpaperType::kOnceGooglePhotos ||
-      info.type == WallpaperType::kDailyGooglePhotos ||
-      info.type == WallpaperType::kSeaPen) {
+      info.type == WallpaperType::kDailyGooglePhotos) {
     // Load wallpaper according to WallpaperInfo.
     SetWallpaperFromInfo(account_id, info);
     return;
@@ -1325,9 +1294,9 @@ void WallpaperControllerImpl::LoadPreviewImage(
 
   auto variants = current_wallpaper_->wallpaper_info().variants;
   auto it =
-      std::ranges::find(variants, backdrop::Image::IMAGE_TYPE_PREVIEW_MODE,
+      std::ranges::find(variants, OnlineWallpaperImageType::kPreviewMode,
                         &OnlineWallpaperVariant::type);
-  // No image with |backdrop::Image::IMAGE_TYPE_PREVIEW_MODE|, fallback to
+  // No image with |OnlineWallpaperImageType::kPreviewMode|, fallback to
   // |resized|.
   if (it == variants.end()) {
     sequenced_task_runner_->PostTaskAndReplyWithResult(
@@ -2013,7 +1982,7 @@ bool WallpaperControllerImpl::IsOobeWallpaper() const {
 void WallpaperControllerImpl::OnGooglePhotosPhotoFetched(
     GooglePhotosWallpaperParams params,
     SetWallpaperCallback callback,
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     bool success) {
   // It should be impossible for us to get back a photo successfully from
   // a request that failed.
@@ -2027,7 +1996,7 @@ void WallpaperControllerImpl::OnGooglePhotosPhotoFetched(
     return;
   }
 
-  if (photo.is_null()) {
+  if (!photo.has_value()) {
     // The photo doesn't exist, or has been deleted. If this photo is the
     // wallpaper for `params.account_id`, we need to reset to the default.
     WallpaperInfo wallpaper_info;
@@ -2068,12 +2037,12 @@ void WallpaperControllerImpl::OnGooglePhotosPhotoFetched(
 void WallpaperControllerImpl::OnDailyGooglePhotosPhotoFetched(
     const GooglePhotosWallpaperParams& params,
     RefreshWallpaperCallback callback,
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     bool success) {
   // It should be impossible for us to get back a photo successfully from
   // a request that failed.
-  DCHECK(success || !photo);
-  if (!success || photo.is_null()) {
+  DCHECK(success || !photo.has_value());
+  if (!success || !photo.has_value()) {
     std::move(callback).Run(false);
     WallpaperInfo info;
     if (GetUserWallpaperInfo(params.account_id, &info) &&
@@ -2243,19 +2212,6 @@ void WallpaperControllerImpl::SetWallpaperFromInfo(const AccountId& account_id,
                        /*show_wallpaper=*/true));
     return;
   }
-  if (info.type == WallpaperType::kSeaPen) {
-    const auto user_sea_pen_wallpaper_dir =
-        GetUserSeaPenWallpaperDir(account_id);
-    wallpaper_file_manager_->LoadWallpaper(
-        WallpaperType::kSeaPen, user_sea_pen_wallpaper_dir, info.location,
-        base::BindOnce(&WallpaperControllerImpl::OnWallpaperDecoded,
-                       weak_factory_.GetWeakPtr(), account_id,
-                       user_sea_pen_wallpaper_dir.Append(info.location)
-                           .ReplaceExtension(".jpg"),
-                       info, /*show_wallpaper=*/true));
-    return;
-  }
-
   LOG(ERROR) << "Wallpaper reverts to default unexpected.";
   wallpaper_cache_map_.erase(account_id);
   SetDefaultWallpaperImpl(GetUserType(account_id), /*show_wallpaper=*/true,
@@ -2292,88 +2248,6 @@ void WallpaperControllerImpl::OnDefaultWallpaperDecoded(
                        WallpaperType::kDefault, base::Time::Now());
     ShowWallpaperImage(cached_default_wallpaper_.image, info,
                        /*preview_mode=*/false, /*is_override=*/false);
-  }
-}
-
-void WallpaperControllerImpl::OnSeaPenWallpaperDecoded(
-    const AccountId& account_id,
-    const uint32_t sea_pen_image_id,
-    const bool preview_mode,
-    SetWallpaperCallback callback,
-    const gfx::ImageSkia& image_skia) {
-  if (image_skia.isNull()) {
-    wallpaper_metrics_manager_->LogWallpaperResult(
-        WallpaperType::kSeaPen, SetWallpaperResult::kDecodingError);
-    std::move(callback).Run(false);
-    return;
-  }
-
-  if (IsEphemeralUser(account_id)) {
-    DCHECK(features::IsSeaPenDemoModeEnabled());
-    // Demo mode users are eligible for SeaPen but should not save the wallpaper
-    // image. Set a fake file path to use for the in memory wallpaper cache.
-    const auto cache_file_path =
-        base::FilePath("in_memory_cache")
-            .Append(wallpaper_constants::kSeaPenWallpaperDirName)
-            .Append(base::NumberToString(sea_pen_image_id))
-            .AddExtension(".jpg");
-    OnSeaPenWallpaperSavedToPublic(account_id, image_skia, sea_pen_image_id,
-                                   /*preview_mode=*/false, std::move(callback),
-                                   cache_file_path);
-    return;
-  }
-
-  // Save a copy of the currently selected SeaPen wallpaper in the global
-  // wallpaper directory so that it is available on lock screen.
-  wallpaper_file_manager_->SaveWallpaperToDisk(
-      WallpaperType::kSeaPen, GetUserSeaPenWallpaperDir(account_id),
-      base::FilePath(base::NumberToString(sea_pen_image_id))
-          .AddExtension(".jpg")
-          .value(),
-      WALLPAPER_LAYOUT_CENTER_CROPPED, image_skia,
-      base::BindOnce(&WallpaperControllerImpl::OnSeaPenWallpaperSavedToPublic,
-                     set_wallpaper_weak_factory_.GetWeakPtr(), account_id,
-                     image_skia, sea_pen_image_id, preview_mode,
-                     std::move(callback)));
-}
-
-void WallpaperControllerImpl::OnSeaPenWallpaperSavedToPublic(
-    const AccountId& account_id,
-    const gfx::ImageSkia& image_skia,
-    const uint32_t sea_pen_image_id,
-    const bool preview_mode,
-    SetWallpaperCallback callback,
-    const base::FilePath& file_path) {
-  if (file_path.empty()) {
-    wallpaper_metrics_manager_->LogWallpaperResult(
-        WallpaperType::kSeaPen, SetWallpaperResult::kFileNotFound);
-    std::move(callback).Run(false);
-    return;
-  }
-  wallpaper_metrics_manager_->LogWallpaperResult(WallpaperType::kSeaPen,
-                                                 SetWallpaperResult::kSuccess);
-  for (auto& observer : observers_) {
-    observer.OnUserSetWallpaper(account_id);
-  }
-  std::move(callback).Run(true);
-
-  WallpaperInfo wallpaper_info(base::NumberToString(sea_pen_image_id),
-                               WALLPAPER_LAYOUT_CENTER_CROPPED,
-                               WallpaperType::kSeaPen, base::Time::Now());
-
-  if (preview_mode) {
-    confirm_preview_wallpaper_callback_ = base::BindOnce(
-        &WallpaperControllerImpl::SetWallpaperImpl, base::Unretained(this),
-        account_id, wallpaper_info, image_skia, /*show_wallpaper=*/false);
-    reload_preview_wallpaper_callback_ =
-        base::BindRepeating(&WallpaperControllerImpl::ShowWallpaperImage,
-                            base::Unretained(this), image_skia, wallpaper_info,
-                            /*preview_mode=*/true, /*is_override=*/false);
-    // Show the preview wallpaper.
-    reload_preview_wallpaper_callback_.Run();
-  } else {
-    SetWallpaperImpl(account_id, wallpaper_info, image_skia,
-                     /*show_wallpaper=*/IsActiveUser(account_id));
   }
 }
 
@@ -2710,7 +2584,6 @@ void WallpaperControllerImpl::HandleWallpaperInfoSyncedIn(
     case WallpaperType::kDevice:
     case WallpaperType::kOneShot:
     case WallpaperType::kOobe:
-    case WallpaperType::kSeaPen:
     case WallpaperType::kCount:
       DCHECK(false) << "Synced in an unsyncable wallpaper type";
       break;
@@ -2921,13 +2794,6 @@ base::FilePath WallpaperControllerImpl::GetUserGooglePhotosWallpaperDir(
   return google_photos_wallpapers_dir_.Append(account_id.GetAccountIdKey());
 }
 
-base::FilePath WallpaperControllerImpl::GetUserSeaPenWallpaperDir(
-    const AccountId& account_id) const {
-  CHECK(account_id.HasAccountIdKey());
-  CHECK(!sea_pen_wallpaper_dir_.empty());
-  return sea_pen_wallpaper_dir_.Append(account_id.GetAccountIdKey());
-}
-
 void WallpaperControllerImpl::CheckGooglePhotosStaleness(
     const AccountId& account_id,
     const WallpaperInfo& info) {
@@ -2940,7 +2806,7 @@ void WallpaperControllerImpl::CheckGooglePhotosStaleness(
 
 void WallpaperControllerImpl::HandleGooglePhotosStalenessCheck(
     const AccountId& account_id,
-    ash::personalization_app::mojom::GooglePhotosPhotoPtr photo,
+    std::optional<GooglePhotosPhoto> photo,
     bool success) {
   // If `success` is false, then we failed to connect to the Google Photos API
   // for some reason. We're already set to try again later, since the timer was
@@ -3101,13 +2967,6 @@ void WallpaperControllerImpl::CleanUpBeforeSettingUserWallpaperInfo(
     } else {
       directories_to_remove.push_back(
           GetUserGooglePhotosWallpaperDir(account_id));
-    }
-  }
-  if (account_id.HasAccountIdKey() && info.type != WallpaperType::kSeaPen) {
-    if (sea_pen_wallpaper_dir_.empty()) {
-      CHECK_IS_TEST();
-    } else {
-      directories_to_remove.push_back(GetUserSeaPenWallpaperDir(account_id));
     }
   }
   sequenced_task_runner_->PostTask(
