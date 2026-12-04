@@ -78,10 +78,6 @@ namespace ash {
 class ArcNotificationContentView;
 }  // namespace ash
 
-namespace exo {
-class ShellSurfaceBase;
-}
-
 namespace eye_dropper {
 class EyeDropperView;
 }
@@ -293,7 +289,6 @@ class VIEWS_EXPORT View : public ui::LayerDelegate,
     friend class ::StatusIconButtonLinux;
     friend class ::arc::CustomTab;
     friend class ::ash::ArcNotificationContentView;
-    friend class ::exo::ShellSurfaceBase;
     friend class ::eye_dropper::EyeDropperView;
     FRIEND_TEST_ALL_PREFIXES(WebViewUnitTest, CrashedOverlayView);
 

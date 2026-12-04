@@ -167,10 +167,6 @@ namespace crostini {
 class AppRestartDialog;
 }
 
-namespace exo {
-class ShellSurfaceBase;
-}
-
 namespace extensions {
 class WebFileHandlersPermissionHandler;
 }
@@ -419,7 +415,6 @@ class VIEWS_EXPORT WidgetDelegate {
     friend class ::constrained_window::BrowserModalHelper;
     friend class ::content::ShellPlatformDelegate;
     friend class ::crostini::AppRestartDialog;
-    friend class ::exo::ShellSurfaceBase;
     friend class ::extensions::WebFileHandlersPermissionHandler;
     friend class ::javascript_dialogs::AppModalDialogViewViews;
     friend class ::remoting::MessageBoxCore;

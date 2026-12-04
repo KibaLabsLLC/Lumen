@@ -91,11 +91,6 @@ namespace arc {
 class ArcSplashScreenDialogView;
 class BaseDialogDelegateView;
 class ResizeConfirmationDialogView;
-
-namespace input_overlay {
-class DeleteEditShortcut;
-class RichNudge;
-}  // namespace input_overlay
 }  // namespace arc
 
 namespace ash {
@@ -961,8 +956,6 @@ class VIEWS_EXPORT BubbleDialogDelegateView : public View,
   friend class ::arc::ArcSplashScreenDialogView;
   friend class ::arc::BaseDialogDelegateView;
   friend class ::arc::ResizeConfirmationDialogView;
-  friend class ::arc::input_overlay::DeleteEditShortcut;
-  friend class ::arc::input_overlay::RichNudge;
   friend class ::ash::AnchoredNudge;
   friend class ::ash::ContextualNudge;
   friend class ::ash::DictationBubbleView;
