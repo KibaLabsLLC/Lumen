@@ -2485,7 +2485,7 @@ void AppsGridView::ReparentItemForReorder(AppListItem* item,
 
   // Move the item from its parent folder to top level item list. Calculate the
   // target position in the top level list.
-  syncer::StringOrdinal target_position;
+  ash::StringOrdinal target_position;
   if (target_item_index < static_cast<int>(item_list_->item_count()))
     target_position = item_list_->item_at(target_item_index)->position();
 

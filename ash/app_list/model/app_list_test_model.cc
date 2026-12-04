@@ -68,7 +68,7 @@ const char* AppListTestModel::AppListTestItem::GetItemType() const {
 }
 
 void AppListTestModel::AppListTestItem::SetPosition(
-    const syncer::StringOrdinal& new_position) {
+    const ash::StringOrdinal& new_position) {
   set_position(new_position);
 }
 
@@ -87,7 +87,7 @@ AppListItem* AppListTestModel::AddItem(AppListItem* item) {
 
 void AppListTestModel::RequestPositionUpdate(
     std::string id,
-    const syncer::StringOrdinal& new_position,
+    const ash::StringOrdinal& new_position,
     RequestPositionUpdateReason reason) {
   // Copy the logic of `ChromeAppListModelUpdater::HandleSetPosition()`.
   auto metadata = FindItem(id)->CloneMetadata();
@@ -100,8 +100,8 @@ void AppListTestModel::RequestMoveItemToFolder(std::string id,
   // Copy the logic of `ChromeAppListModelUpdater::RequestMoveItemToFolder()`.
   AppListFolderItem* dest_folder = FindFolderItem(folder_id);
   DCHECK(dest_folder);
-  const syncer::StringOrdinal target_position =
-      dest_folder->item_list()->CreatePositionBefore(syncer::StringOrdinal());
+  const ash::StringOrdinal target_position =
+      dest_folder->item_list()->CreatePositionBefore(ash::StringOrdinal());
 
   auto metadata = FindItem(id)->CloneMetadata();
   metadata->folder_id = folder_id;
@@ -111,7 +111,7 @@ void AppListTestModel::RequestMoveItemToFolder(std::string id,
 
 void AppListTestModel::RequestMoveItemToRoot(
     std::string id,
-    syncer::StringOrdinal target_position) {
+    ash::StringOrdinal target_position) {
   // Copy the logic of `ChromeAppListModelUpdater::RequestMoveItemToRoot()`.
   auto metadata = FindItem(id)->CloneMetadata();
   metadata->folder_id = "";
@@ -123,7 +123,7 @@ std::string AppListTestModel::RequestFolderCreation(
     std::string merge_target_id,
     std::string item_to_merge_id) {
   auto target_item_metadata = FindItem(merge_target_id)->CloneMetadata();
-  const syncer::StringOrdinal target_item_position =
+  const ash::StringOrdinal target_item_position =
       target_item_metadata->position;
 
   const std::string folder_id = AppListFolderItem::GenerateId();
@@ -240,11 +240,11 @@ std::string AppListTestModel::GetModelContent() {
   return base::JoinString(ids, ",");
 }
 
-syncer::StringOrdinal AppListTestModel::CalculatePosition() {
+ash::StringOrdinal AppListTestModel::CalculatePosition() {
   size_t nitems = top_level_item_list()->item_count();
-  syncer::StringOrdinal position;
+  ash::StringOrdinal position;
   if (nitems == 0) {
-    position = syncer::StringOrdinal::CreateInitialOrdinal();
+    position = ash::StringOrdinal::CreateInitialOrdinal();
   } else {
     position =
         top_level_item_list()->item_at(nitems - 1)->position().CreateAfter();

@@ -70,7 +70,7 @@ AppListFolderItem* AppListModel::CreateFolderItem(
   std::unique_ptr<AppListFolderItem> new_folder =
       std::make_unique<AppListFolderItem>(folder_id, delegate_);
   new_folder->set_position(
-      top_level_item_list_->CreatePositionBefore(syncer::StringOrdinal()));
+      top_level_item_list_->CreatePositionBefore(ash::StringOrdinal()));
   AppListItem* new_folder_item = AddItemToRootListAndNotify(
       std::move(new_folder), ReparentItemReason::kAdd);
   return static_cast<AppListFolderItem*>(new_folder_item);
@@ -206,7 +206,7 @@ void AppListModel::MoveItemToFolder(AppListItem* item,
 }
 
 bool AppListModel::MoveItemToRootAt(AppListItem* item,
-                                    syncer::StringOrdinal position) {
+                                    ash::StringOrdinal position) {
   DVLOG(2) << "MoveItemToRootAt: "
            << "[" << position.ToDebugString() << "]"
            << " <- " << item->ToDebugString();
@@ -224,7 +224,7 @@ bool AppListModel::MoveItemToRootAt(AppListItem* item,
 }
 
 void AppListModel::SetItemPosition(AppListItem* item,
-                                   const syncer::StringOrdinal& new_position) {
+                                   const ash::StringOrdinal& new_position) {
   if (!item->IsInFolder()) {
     SetRootItemPosition(item, new_position);
     return;
@@ -400,7 +400,7 @@ void AppListModel::DeleteFolderIfEmpty(std::string_view folder_id) {
 
 void AppListModel::SetRootItemPosition(
     AppListItem* item,
-    const syncer::StringOrdinal& new_position) {
+    const ash::StringOrdinal& new_position) {
   DCHECK(!item->IsInFolder());
   DCHECK(FindItem(item->id()));
 

@@ -17,6 +17,7 @@
 #include "ash/app_list/model/app_list_model_export.h"
 #include "ash/public/cpp/app_list/app_list_model_delegate.h"
 #include "ash/public/cpp/app_list/app_list_types.h"
+#include "ash/public/cpp/app_list/string_ordinal.h"
 #include "base/memory/raw_ptr.h"
 #include "base/observer_list.h"
 #include "base/scoped_multi_source_observation.h"
@@ -105,13 +106,13 @@ class APP_LIST_MODEL_EXPORT AppListModel : public AppListItemListObserver {
   // moved. NOTE: This should only be called by the View code (not the sync
   // code); it enforces folder restrictions (e.g. the source folder can not be
   // type OEM).
-  bool MoveItemToRootAt(AppListItem* item, syncer::StringOrdinal position);
+  bool MoveItemToRootAt(AppListItem* item, ash::StringOrdinal position);
 
   // Sets the position of |item| either in |top_level_item_list_| or the
   // folder specified by |item|->folder_id(). If |new_position| is invalid,
   // move the item to the end of the list.
   void SetItemPosition(AppListItem* item,
-                       const syncer::StringOrdinal& new_position);
+                       const ash::StringOrdinal& new_position);
 
   // Sets the name of |item| and notifies observers.
   void SetItemName(AppListItem* item, const std::string& name);
@@ -181,7 +182,7 @@ class APP_LIST_MODEL_EXPORT AppListModel : public AppListItemListObserver {
 
   // Sets the position of a root item.
   void SetRootItemPosition(AppListItem* item,
-                           const syncer::StringOrdinal& new_position);
+                           const ash::StringOrdinal& new_position);
 
   // Used to initiate updates on app list items from the ash side.
   const raw_ptr<AppListModelDelegate> delegate_;

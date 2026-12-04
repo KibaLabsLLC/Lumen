@@ -16,7 +16,7 @@
 #include "ash/app_list/model/app_list_model_export.h"
 #include "base/memory/raw_ptr.h"
 #include "base/observer_list.h"
-#include "components/sync/model/string_ordinal.h"
+#include "ash/public/cpp/app_list/string_ordinal.h"
 
 namespace ash {
 
@@ -72,7 +72,7 @@ class APP_LIST_MODEL_EXPORT AppListItemList {
   // TODO(crbug.com/40200822): It is confusing to have a method that
   // shares the similar functionality with a delegate but is only available to
   // external classes. Fixing this issue can eliminate such confusion.
-  bool SetItemPosition(AppListItem* item, syncer::StringOrdinal new_position);
+  bool SetItemPosition(AppListItem* item, ash::StringOrdinal new_position);
 
   AppListItem* item_at(size_t index) {
     DCHECK_LT(index, app_list_items_.size());
@@ -95,8 +95,8 @@ class APP_LIST_MODEL_EXPORT AppListItemList {
 
   // Returns a unique, valid StringOrdinal immediately before |position| or at
   // the end of the list if |position| is invalid.
-  syncer::StringOrdinal CreatePositionBefore(
-      const syncer::StringOrdinal& position);
+  ash::StringOrdinal CreatePositionBefore(
+      const ash::StringOrdinal& position);
 
   // Adds |item| to the end of |app_list_items_|. Takes ownership of |item|.
   // Triggers observers_.OnListItemAdded(). Returns a pointer to the added item
@@ -125,7 +125,7 @@ class APP_LIST_MODEL_EXPORT AppListItemList {
 
   // Returns the index at which to insert an item in |app_list_items_| based on
   // |position| (which must be valid) and |id| (if the positions are equal).
-  size_t GetItemSortOrderIndex(const syncer::StringOrdinal& position,
+  size_t GetItemSortOrderIndex(const ash::StringOrdinal& position,
                                std::string_view id);
 
   // Fixes the position of the item at |index| when the position matches the

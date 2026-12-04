@@ -14,7 +14,6 @@
 #include "base/values.h"
 #include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "components/app_restore/restore_data.h"
-#include "components/sync_device_info/device_info.h"
 
 namespace aura {
 class Window;
@@ -117,15 +116,6 @@ class ASH_PUBLIC_EXPORT DeskTemplate {
   }
   const std::string& client_cache_guid() const { return client_cache_guid_; }
 
-  const syncer::DeviceInfo::FormFactor& device_form_factor() const {
-    return device_form_factor_;
-  }
-
-  void set_device_form_factor(
-      const syncer::DeviceInfo::FormFactor& device_form_factor) {
-    device_form_factor_ = device_form_factor;
-  }
-
   // Used in cases where copies of a DeskTemplate are needed to be made.
   // This specifically used in the DeskSyncBridge which requires a map
   // of DeskTemplate unique pointers to be valid and needs to pass
@@ -202,9 +192,6 @@ class ASH_PUBLIC_EXPORT DeskTemplate {
   // The device sync id associated with this desk template. This is only set
   // for templates saved via `DeskSyncBridge`.
   std::string client_cache_guid_;
-
-  // Form Factor of device this template is from.
-  syncer::DeviceInfo::FormFactor device_form_factor_;
 
   // Contains the app launching and window information that can be used to
   // create a new desk instance with the same set of apps/windows specified in

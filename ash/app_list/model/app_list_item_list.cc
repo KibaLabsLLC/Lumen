@@ -87,7 +87,7 @@ void AppListItemList::MoveItem(size_t from_index, size_t to_index) {
   AppListItem* prev = to_index > 0 ? item_at(to_index - 1) : nullptr;
   AppListItem* next = to_index < item_count() ? item_at(to_index) : nullptr;
   CHECK_NE(prev, next);
-  syncer::StringOrdinal new_position;
+  ash::StringOrdinal new_position;
   if (!prev) {
     new_position = next->position().CreateBefore();
   } else if (!next) {
@@ -113,7 +113,7 @@ void AppListItemList::MoveItem(size_t from_index, size_t to_index) {
 }
 
 bool AppListItemList::SetItemPosition(AppListItem* item,
-                                      syncer::StringOrdinal new_position) {
+                                      ash::StringOrdinal new_position) {
   DCHECK(item);
   size_t from_index;
   if (!FindItemIndex(item->id(), &from_index)) {
@@ -163,10 +163,10 @@ std::string AppListItemList::ToString() {
 
 // AppListItemList private
 
-syncer::StringOrdinal AppListItemList::CreatePositionBefore(
-    const syncer::StringOrdinal& position) {
+ash::StringOrdinal AppListItemList::CreatePositionBefore(
+    const ash::StringOrdinal& position) {
   if (app_list_items_.empty())
-    return syncer::StringOrdinal::CreateInitialOrdinal();
+    return ash::StringOrdinal::CreateInitialOrdinal();
 
   size_t nitems = app_list_items_.size();
   size_t index;
@@ -226,12 +226,12 @@ void AppListItemList::DeleteItemAt(size_t index) {
 }
 
 void AppListItemList::EnsureValidItemPosition(AppListItem* item) {
-  syncer::StringOrdinal position = item->position();
+  ash::StringOrdinal position = item->position();
   if (position.IsValid())
     return;
   size_t nitems = app_list_items_.size();
   if (nitems == 0) {
-    position = syncer::StringOrdinal::CreateInitialOrdinal();
+    position = ash::StringOrdinal::CreateInitialOrdinal();
   } else {
     position = item_at(nitems - 1)->position().CreateAfter();
   }
@@ -239,7 +239,7 @@ void AppListItemList::EnsureValidItemPosition(AppListItem* item) {
 }
 
 size_t AppListItemList::GetItemSortOrderIndex(
-    const syncer::StringOrdinal& position,
+    const ash::StringOrdinal& position,
     std::string_view id) {
   DCHECK(position.IsValid());
   for (size_t index = 0; index < app_list_items_.size(); ++index) {
@@ -263,7 +263,7 @@ void AppListItemList::FixItemPosition(size_t index) {
   DCHECK_GT(index, 0u);
   // Update the position of |index| and any necessary subsequent items.
   // First, find the next item that has a different position.
-  const syncer::StringOrdinal duplicate_position =
+  const ash::StringOrdinal duplicate_position =
       item_at(index - 1)->position();
   size_t last_index = index + 1;
   for (; last_index < nitems; ++last_index) {
@@ -273,9 +273,9 @@ void AppListItemList::FixItemPosition(size_t index) {
 
   // Store the pairs of ids and new positions before requesting to update
   // positions. Because position update may result in item list reorder.
-  std::vector<std::pair<std::string, syncer::StringOrdinal>> id_position_pairs;
+  std::vector<std::pair<std::string, ash::StringOrdinal>> id_position_pairs;
 
-  syncer::StringOrdinal new_position = duplicate_position;
+  ash::StringOrdinal new_position = duplicate_position;
   AppListItem* last = last_index < nitems ? item_at(last_index) : nullptr;
   for (size_t i = index; i < last_index; ++i) {
     new_position = last ? new_position.CreateBetween(last->position())

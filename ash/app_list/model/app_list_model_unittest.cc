@@ -103,7 +103,7 @@ class AppListModelTest : public testing::Test {
 
   bool MoveItemToFolderAt(AppListItem* item,
                           const std::string& folder_id,
-                          const syncer::StringOrdinal& position) {
+                          const ash::StringOrdinal& position) {
     if (item->folder_id() == folder_id)
       return false;
 
@@ -571,7 +571,7 @@ TEST_F(AppListModelFolderTest, OemFolder) {
   // Should not be able to move to an OEM folder with MergeItems.
   AppListItem* item0 = new AppListItem("Item 0");
   model_->AddItem(item0);
-  syncer::StringOrdinal item0_pos = item0->position();
+  ash::StringOrdinal item0_pos = item0->position();
   std::string new_folder = model_->MergeItems(folder_id, item0->id());
   EXPECT_EQ("", new_folder);
   EXPECT_EQ("", item0->folder_id());
@@ -580,8 +580,8 @@ TEST_F(AppListModelFolderTest, OemFolder) {
   // Should not be able to move from an OEM folder with MoveItemToFolderAt.
   AppListItem* item1 = new AppListItem("Item 1");
   model_->AddItemToFolder(item1, folder_id);
-  syncer::StringOrdinal item1_pos = item1->position();
-  bool move_res = MoveItemToFolderAt(item1, "", syncer::StringOrdinal());
+  ash::StringOrdinal item1_pos = item1->position();
+  bool move_res = MoveItemToFolderAt(item1, "", ash::StringOrdinal());
   EXPECT_FALSE(move_res);
   EXPECT_TRUE(item1->position().Equals(item1_pos));
 }

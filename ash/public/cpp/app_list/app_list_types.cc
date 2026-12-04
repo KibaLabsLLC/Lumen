@@ -138,8 +138,7 @@ constexpr int IconColor::kHueMax;
 
 IconColor::IconColor() = default;
 
-IconColor::IconColor(sync_pb::AppListSpecifics::ColorGroup background_color,
-                     int hue)
+IconColor::IconColor(IconColorGroup background_color, int hue)
     : background_color_(background_color), hue_(hue) {}
 
 IconColor::IconColor(const IconColor& rhs)
@@ -194,8 +193,7 @@ bool IconColor::operator!=(const IconColor& rhs) const {
 
 bool IconColor::IsValid() const {
   const bool is_hue_valid = (hue_ >= kHueMin && hue_ <= kHueMax);
-  return background_color_ != sync_pb::AppListSpecifics::COLOR_EMPTY &&
-         is_hue_valid;
+  return background_color_ != IconColorGroup::kEmpty && is_hue_valid;
 }
 
 ////////////////////////////////////////////////////////////////////////////////

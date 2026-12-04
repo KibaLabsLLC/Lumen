@@ -41,7 +41,6 @@ component("app_list_model") {
     "//ash/public/cpp",
     "//base:i18n",
     "//cc/paint",
-    "//components/sync",
     "//skia",
     "//third_party/icu",
     "//ui/base",

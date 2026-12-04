@@ -17,8 +17,7 @@
 #include "base/files/file_path.h"
 #include "base/functional/callback_forward.h"
 #include "base/task/thread_pool.h"
-#include "components/sync/model/string_ordinal.h"
-#include "components/sync/protocol/app_list_specifics.pb.h"
+#include "ash/public/cpp/app_list/string_ordinal.h"
 #include "ui/base/models/image_model.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/range/range.h"
@@ -66,6 +65,21 @@ enum class SearchResultTextItemType {
   kIconifiedText,  // Text to be styled like an icon e.g. "Alt", "Ctrl".
 };
 
+// The background color groups an app list item icon can use. The values match
+// the ones formerly stored in the AppListSpecifics proto so that persisted item
+// colors keep their meaning.
+enum class IconColorGroup {
+  kEmpty = 0,
+  kWhite = 1,
+  kRed = 2,
+  kOrange = 3,
+  kYellow = 4,
+  kGreen = 5,
+  kBlue = 6,
+  kMagenta = 7,
+  kBlack = 8,
+};
+
 // A structure holding an item icon' color information.
 class ASH_PUBLIC_EXPORT IconColor {
  public:
@@ -80,7 +94,7 @@ class ASH_PUBLIC_EXPORT IconColor {
   static constexpr int kHueInvalid = kHueMin - 1;
 
   IconColor();
-  IconColor(sync_pb::AppListSpecifics::ColorGroup background_color, int hue);
+  IconColor(IconColorGroup background_color, int hue);
   IconColor(const IconColor&);
   IconColor& operator=(const IconColor&);
   ~IconColor();
@@ -98,15 +112,12 @@ class ASH_PUBLIC_EXPORT IconColor {
   // non-empty and `hue_` is in the valid range.
   bool IsValid() const;
 
-  sync_pb::AppListSpecifics::ColorGroup background_color() const {
-    return background_color_;
-  }
+  IconColorGroup background_color() const { return background_color_; }
   int hue() const { return hue_; }
 
  private:
   // Indicates an icon's background color.
-  sync_pb::AppListSpecifics::ColorGroup background_color_ =
-      sync_pb::AppListSpecifics::COLOR_EMPTY;
+  IconColorGroup background_color_ = IconColorGroup::kEmpty;
 
   // Indicates an icon's hue. NOTE: `hue_` falls in the range of [-1,360] that
   // is different from the normal range which is [0, 360). See the comments for
@@ -147,7 +158,7 @@ struct ASH_PUBLIC_EXPORT AppListItemMetadata {
   AppStatus app_status = AppStatus::kReady;  // App status.
 
   std::string folder_id;           // Id of folder where the item resides.
-  syncer::StringOrdinal position;  // Position of the item.
+  ash::StringOrdinal position;  // Position of the item.
   bool is_folder = false;          // Whether this item is a folder.
 
   // Whether the folder was system created (e.g. the OEM folder or Linux apps

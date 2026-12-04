@@ -3,7 +3,6 @@ include_rules = [
   "+ash/strings",
   "+chromeos/utils",
   "+components/keyed_service/core",
-  "+components/sync",
   "+mojo/public/cpp",
   "+net/http/http_response_headers.h",
   "+skia",

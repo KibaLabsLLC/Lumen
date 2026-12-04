@@ -42,14 +42,14 @@ class AppListItemListWithUpdater : public AppListModelDelegate {
 
   // AppListModelDelegate:
   void RequestPositionUpdate(std::string id,
-                             const syncer::StringOrdinal& new_position,
+                             const ash::StringOrdinal& new_position,
                              RequestPositionUpdateReason reason) override {
     item_list_->SetItemPosition(item_list_->FindItem(id), new_position);
   }
   void RequestMoveItemToFolder(std::string id,
                                const std::string& folder_id) override {}
   void RequestMoveItemToRoot(std::string id,
-                             syncer::StringOrdinal target_position) override {}
+                             ash::StringOrdinal target_position) override {}
   std::string RequestFolderCreation(std::string merge_target_id,
                                     std::string item_to_merge_id) override {
     return "";
@@ -141,9 +141,9 @@ class AppListItemListTest : public testing::Test {
   std::unique_ptr<AppListItem> CreateItem(const std::string& name) {
     std::unique_ptr<AppListItem> item(new AppListItem(name));
     size_t nitems = item_list_->item_count();
-    syncer::StringOrdinal position;
+    ash::StringOrdinal position;
     if (nitems == 0)
-      position = syncer::StringOrdinal::CreateInitialOrdinal();
+      position = ash::StringOrdinal::CreateInitialOrdinal();
     else
       position = item_list_->item_at(nitems - 1)->position().CreateAfter();
     item->set_position(position);
@@ -163,8 +163,8 @@ class AppListItemListTest : public testing::Test {
     return item_list_->RemoveItemAt(index);
   }
 
-  syncer::StringOrdinal CreatePositionBefore(
-      const syncer::StringOrdinal& position) {
+  ash::StringOrdinal CreatePositionBefore(
+      const ash::StringOrdinal& position) {
     return item_list_->CreatePositionBefore(position);
   }
 
@@ -358,8 +358,8 @@ TEST_F(AppListItemListTest, SamePosition) {
 
 TEST_F(AppListItemListTest, CreatePositionBefore) {
   CreateAndAddItem(GetItemId(0));
-  syncer::StringOrdinal position0 = item_list_->item_at(0)->position();
-  syncer::StringOrdinal new_position;
+  ash::StringOrdinal position0 = item_list_->item_at(0)->position();
+  ash::StringOrdinal new_position;
   new_position = CreatePositionBefore(position0.CreateBefore());
   EXPECT_TRUE(new_position.LessThan(position0));
   new_position = CreatePositionBefore(position0);
@@ -368,14 +368,14 @@ TEST_F(AppListItemListTest, CreatePositionBefore) {
   EXPECT_TRUE(new_position.GreaterThan(position0));
 
   CreateAndAddItem(GetItemId(1));
-  syncer::StringOrdinal position1 = item_list_->item_at(1)->position();
+  ash::StringOrdinal position1 = item_list_->item_at(1)->position();
   EXPECT_TRUE(position1.GreaterThan(position0));
   new_position = CreatePositionBefore(position1);
   EXPECT_TRUE(new_position.GreaterThan(position0));
   EXPECT_TRUE(new_position.LessThan(position1));
 
   // Invalid ordinal should return a position at the end of the list.
-  new_position = CreatePositionBefore(syncer::StringOrdinal());
+  new_position = CreatePositionBefore(ash::StringOrdinal());
   EXPECT_TRUE(new_position.GreaterThan(position1));
 }
 

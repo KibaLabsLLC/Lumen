@@ -40,7 +40,7 @@ class AppListTestModel : public AppListModel, public AppListModelDelegate {
     std::unique_ptr<ui::SimpleMenuModel> CreateContextMenuModel();
     const char* GetItemType() const override;
 
-    void SetPosition(const syncer::StringOrdinal& new_position);
+    void SetPosition(const ash::StringOrdinal& new_position);
 
    private:
     const raw_ptr<AppListTestModel> model_;
@@ -56,12 +56,12 @@ class AppListTestModel : public AppListModel, public AppListModelDelegate {
 
   // AppListModelDelegate:
   void RequestPositionUpdate(std::string id,
-                             const syncer::StringOrdinal& new_position,
+                             const ash::StringOrdinal& new_position,
                              RequestPositionUpdateReason reason) override;
   void RequestMoveItemToFolder(std::string id,
                                const std::string& folder_id) override;
   void RequestMoveItemToRoot(std::string id,
-                             syncer::StringOrdinal target_position) override;
+                             ash::StringOrdinal target_position) override;
   std::string RequestFolderCreation(std::string merge_target_id,
                                     std::string item_to_merge_id) override;
   void RequestFolderRename(std::string id,
@@ -130,7 +130,7 @@ class AppListTestModel : public AppListModel, public AppListModelDelegate {
  private:
   void ItemActivated(AppListTestItem* item);
 
-  syncer::StringOrdinal CalculatePosition();
+  ash::StringOrdinal CalculatePosition();
 
   int activate_count_ = 0;
   raw_ptr<AppListItem> last_activated_ = nullptr;

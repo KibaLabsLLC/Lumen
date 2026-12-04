@@ -18,7 +18,7 @@
 #include "ash/public/cpp/shelf_types.h"
 #include "base/gtest_prod_util.h"
 #include "base/observer_list.h"
-#include "components/sync/model/string_ordinal.h"
+#include "ash/public/cpp/app_list/string_ordinal.h"
 #include "ui/gfx/image/image_skia.h"
 
 namespace ash {
@@ -86,7 +86,7 @@ class APP_LIST_MODEL_EXPORT AppListItem {
 
   const std::string& id() const { return metadata_->id; }
   const std::string& folder_id() const { return metadata_->folder_id; }
-  const syncer::StringOrdinal& position() const { return metadata_->position; }
+  const ash::StringOrdinal& position() const { return metadata_->position; }
   float progress() const { return metadata_->progress; }
 
   void SetProgress(float progress);
@@ -185,7 +185,7 @@ class APP_LIST_MODEL_EXPORT AppListItem {
   // Updates whether the notification badge is shown on the view.
   void UpdateNotificationBadge(bool has_badge);
 
-  void set_position(const syncer::StringOrdinal& new_position) {
+  void set_position(const ash::StringOrdinal& new_position) {
     DCHECK(new_position.IsValid());
     metadata_->position = new_position;
   }

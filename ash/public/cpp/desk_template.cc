@@ -12,7 +12,6 @@
 #include "base/values.h"
 #include "chromeos/ui/base/app_types.h"
 #include "chromeos/ui/base/window_properties.h"
-#include "components/sync_device_info/local_device_info_util.h"
 #include "components/tab_groups/tab_group_info.h"
 #include "ui/aura/window.h"
 
@@ -47,8 +46,7 @@ DeskTemplate::DeskTemplate(base::Uuid uuid,
       source_(source),
       type_(type),
       created_time_(created_time),
-      template_name_(base::UTF8ToUTF16(name)),
-      device_form_factor_(syncer::GetLocalDeviceFormFactor()) {}
+      template_name_(base::UTF8ToUTF16(name)) {}
 
 DeskTemplate::DeskTemplate(base::Uuid uuid,
                            DeskTemplateSource source,
@@ -62,8 +60,7 @@ DeskTemplate::DeskTemplate(base::Uuid uuid,
       type_(type),
       created_time_(created_time),
       template_name_(base::UTF8ToUTF16(name)),
-      should_launch_on_startup_(should_launch_on_startup),
-      device_form_factor_(syncer::GetLocalDeviceFormFactor()) {
+      should_launch_on_startup_(should_launch_on_startup) {
   policy_definition_ = std::move(policy);
 }
 
