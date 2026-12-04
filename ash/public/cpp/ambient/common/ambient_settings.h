@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "ash/public/cpp/ash_public_export.h"
-#include "ash/webui/personalization_app/mojom/personalization_app.mojom-shared.h"
 
 namespace ash {
 
@@ -59,6 +58,14 @@ enum class AmbientModeTemperatureUnit {
   kMaxValue = kCelsius
 };
 
+// Source of the photos shown in Ambient mode.
+enum class AmbientModeTopicSource {
+  kMinValue = 0,
+  kArtGallery = kMinValue,
+  kGooglePhotos = 1,
+  kMaxValue = kGooglePhotos
+};
+
 struct ASH_PUBLIC_EXPORT AmbientSettings {
   AmbientSettings();
   AmbientSettings(const AmbientSettings&);
@@ -67,8 +74,7 @@ struct ASH_PUBLIC_EXPORT AmbientSettings {
   AmbientSettings& operator=(AmbientSettings&&);
   ~AmbientSettings();
 
-  personalization_app::mojom::TopicSource topic_source =
-      personalization_app::mojom::TopicSource::kArtGallery;
+  AmbientModeTopicSource topic_source = AmbientModeTopicSource::kArtGallery;
 
   // Only a subset Settings of Art gallery.
   std::vector<ArtSetting> art_settings;
