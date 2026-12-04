@@ -24,7 +24,7 @@ Subsequently the client can start adding/updating/deleting data and search. For 
 
 ### Out-of-process clients
 If a client is running out-of-process, the client will need to
-1. Set up a remote to `mojom::LocalSearchServiceProxy`, have the receiving end bound to its implementation via `LocalSearchServiceProxyFactory::GetForProfile(profile)->BindReceiver`.
-2. Set up a remote to `mojom::IndexProxy`, have the receiving end bound to its implementation via `mojom::LocalSearchServiceProxy::GetIndex`.
+1. Own a `LocalSearchServiceProxy` and set up a remote to `mojom::Index`, having the receiving end bound to its implementation via `LocalSearchServiceProxy::GetIndex(index_id, backend, index_receiver)`.
+2. Use the `mojom::Index` remote to add, update, delete and search documents.
 
-Functions will be similar to their in-process counterparts, except the calls now will be asynchronous and results will be returned via callbacks. For details, please see `proxy/local_search_service_proxy.mojom`'
+Functions will be similar to their in-process counterparts, except the calls now will be asynchronous and results will be returned via callbacks. For details, please see `public/mojom/index.mojom`.
