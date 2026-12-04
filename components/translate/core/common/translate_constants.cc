@@ -12,5 +12,6 @@ const int kDesktopPartialTranslateBubbleShowDelayMs = 500;
 
 const char kPdfMimeType[] = "application/pdf";
 const char kReadingModeSidePanelHost[] = "read-anything-side-panel.top-chrome";
+const char kUnknownLanguageCode[] = "und";
 
 }  // namespace translate

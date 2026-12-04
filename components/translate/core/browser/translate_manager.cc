@@ -62,11 +62,6 @@
 namespace translate {
 namespace {
 
-// The language code reported when the language of a page could not be
-// detected. It matches the unknown-language sentinel of the language detection
-// component (CLD's "und") and tells the server to detect the language itself.
-constexpr char kUnknownLanguageCode[] = "und";
-
 using ::base::i18n::GetKnownLanguageTag;
 using ::base::i18n::GetLanguageTagFromString;
 using ::base::i18n::LanguageTag;

@@ -19,6 +19,11 @@ extern const int kDesktopPartialTranslateBubbleShowDelayMs;
 extern const char kPdfMimeType[];
 extern const char kReadingModeSidePanelHost[];
 
+// The language code used when the language of the page could not be detected.
+// It matches what the language detection component reports (the "und" code of
+// CLD) and tells the translate service to detect the language itself.
+extern const char kUnknownLanguageCode[];
+
 }  // namespace translate
 
 #endif  // COMPONENTS_TRANSLATE_CORE_COMMON_TRANSLATE_CONSTANTS_H_

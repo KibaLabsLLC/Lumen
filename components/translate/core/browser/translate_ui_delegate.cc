@@ -10,7 +10,6 @@
 #include "base/metrics/histogram_macros.h"
 #include "components/language/core/browser/pref_names.h"
 #include "components/language/core/common/language_experiments.h"
-#include "components/language_detection/core/constants.h"
 #include "components/translate/core/browser/translate_client.h"
 #include "components/translate/core/browser/translate_download_manager.h"
 #include "components/translate/core/browser/translate_driver.h"
@@ -18,6 +17,7 @@
 #include "components/translate/core/browser/translate_metrics_logger.h"
 #include "components/translate/core/browser/translate_prefs.h"
 #include "components/translate/core/browser/translate_ui_languages_manager.h"
+#include "components/translate/core/common/translate_constants.h"
 #include "components/translate/core/common/translate_util.h"
 #include "net/base/url_util.h"
 #include "third_party/metrics_proto/translate_event.pb.h"
@@ -309,7 +309,7 @@ bool TranslateUIDelegate::ShouldShowAlwaysTranslateShortcut() const {
              translate_ui_languages_manager_->GetSourceLanguageCode()) >=
              kAlwaysTranslateShortcutMinimumAccepts &&
          translate_ui_languages_manager_->GetSourceLanguageCode() !=
-             language_detection::kUnknownLanguageCode;
+             kUnknownLanguageCode;
 }
 
 bool TranslateUIDelegate::ShouldShowNeverTranslateShortcut() const {
@@ -361,7 +361,7 @@ bool TranslateUIDelegate::ShouldAutoAlwaysTranslate() {
   const std::string& source_language =
       translate_ui_languages_manager_->GetSourceLanguageCode();
   // Don't trigger for unknown source language.
-  if (source_language == language_detection::kUnknownLanguageCode) {
+  if (source_language == kUnknownLanguageCode) {
     return false;
   }
 

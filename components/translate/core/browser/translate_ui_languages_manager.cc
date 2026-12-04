@@ -14,12 +14,12 @@
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
 #include "components/language/core/common/language_experiments.h"
-#include "components/language_detection/core/constants.h"
 #include "components/strings/grit/components_strings.h"
 #include "components/translate/core/browser/language_state.h"
 #include "components/translate/core/browser/translate_client.h"
 #include "components/translate/core/browser/translate_download_manager.h"
 #include "components/translate/core/browser/translate_driver.h"
+#include "components/translate/core/common/translate_constants.h"
 #include "components/translate/core/common/translate_language_matcher.h"
 #include "components/translate/core/common/translate_util.h"
 #include "components/variations/variations_associated_data.h"
@@ -138,13 +138,13 @@ size_t TranslateUILanguagesManager::GetNumberOfLanguages() const {
 
 std::string TranslateUILanguagesManager::GetSourceLanguageCode() const {
   return (GetSourceLanguageIndex() == kNoIndex)
-             ? language_detection::kUnknownLanguageCode
+             ? kUnknownLanguageCode
              : GetLanguageCodeAt(GetSourceLanguageIndex());
 }
 
 std::string TranslateUILanguagesManager::GetTargetLanguageCode() const {
   return (GetTargetLanguageIndex() == kNoIndex)
-             ? language_detection::kUnknownLanguageCode
+             ? kUnknownLanguageCode
              : GetLanguageCodeAt(GetTargetLanguageIndex());
 }
 
