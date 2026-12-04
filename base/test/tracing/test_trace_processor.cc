@@ -15,6 +15,7 @@
 #endif
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
+#include "base/test/chrome_track_event.descriptor.h"
 #include "base/test/perfetto_sql_stdlib.h"
 #include "base/threading/thread_restrictions.h"
 #include "base/trace_event/builtin_categories.h"
