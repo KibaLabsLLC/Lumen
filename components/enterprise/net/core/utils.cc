@@ -15,6 +15,7 @@
 #include "base/hash/hash.h"
 #include "base/json/json_reader.h"
 #include "base/json/json_writer.h"
+#include "base/logging.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_tokenizer.h"
@@ -34,7 +35,6 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_IOS)
-#include "base/logging.h"
 #include "net/base/ip_address.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #endif  // BUILDFLAG(IS_IOS)
@@ -275,7 +275,7 @@ ParseProxy(const base::DictValue& proxy_dict) {
       const bool has_browser_auth =
           !type || !base::EqualsCaseInsensitiveASCII(*type, kAuthNone);
       if (has_browser_auth && !proxy_server.is_https()) {
-        LOG_POLICY(WARNING, ENTERPRISE_PROXY)
+        LOG(WARNING)
             << "Ignoring non-HTTPS proxy '" << id
             << "' because browser proxy authentication requires HTTPS.";
         return std::nullopt;
@@ -647,7 +647,7 @@ std::optional<ProvisioningDomainProxyConfig> ParseProvisioningDomainConfig(
              !config_data.proxy_endpoints.contains(proxy_id);
     });
     if (routing_rule->proxies.empty()) {
-      LOG_POLICY(WARNING, ENTERPRISE_PROXY)
+      LOG(WARNING)
           << "Ignoring proxy-match rule in PvD '" << config_data.pvd_id
           << "' because none of its referenced proxy endpoints are valid.";
       continue;

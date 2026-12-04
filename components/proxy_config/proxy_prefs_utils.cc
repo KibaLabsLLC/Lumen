@@ -6,11 +6,16 @@
 
 #include "build/build_config.h"
 #include "components/enterprise/net/core/proxy_policy_utils.h"
+#include "components/prefs/pref_service.h"
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
+    BUILDFLAG(IS_ANDROID)
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_namespace.h"
 #include "components/policy/core/common/policy_service.h"
 #include "components/policy/core/common/policy_types.h"
-#include "components/prefs/pref_service.h"
+#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
+        // BUILDFLAG(IS_ANDROID)
+
 #include "components/proxy_config/proxy_config_pref_names.h"
 #include "net/base/proxy_string_util.h"
 #include "net/base/url_util.h"

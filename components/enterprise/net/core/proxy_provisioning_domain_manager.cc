@@ -8,6 +8,7 @@
 
 #include "base/check.h"
 #include "base/functional/bind.h"
+#include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/notreached.h"
 #include "base/strings/strcat.h"
@@ -190,7 +191,7 @@ ProxyProvisioningDomainManager::ProxyProvisioningDomainManager(
 
   const base::DictValue* dict = policy_val.GetIfDict();
   if (!dict || !ParseProxyProvisioningDomainPolicy(*dict).has_value()) {
-    LOG_POLICY(ERROR, ENTERPRISE_PROXY)
+    LOG(ERROR)
         << "Invalid ProxyProvisioningDomains policy entry"
         << (policy_.pvd_id.empty()
                 ? ""
@@ -220,11 +221,11 @@ ProxyProvisioningDomainManager::ProxyProvisioningDomainManager(
         fetched_config_ = std::move(*parsed);
         fetched_config_.state =
             ProvisioningDomainProxyConfig::State::kRefreshNeeded;
-        VLOG_POLICY(1, ENTERPRISE_PROXY)
+        VLOG(1)
             << "Restored cached configuration for PvD '" << policy_.pvd_id
             << "' " << FormatConfigSummary(fetched_config_) << ".";
       } else {
-        LOG_POLICY(WARNING, ENTERPRISE_PROXY)
+        LOG(WARNING)
             << "Failed to parse cached configuration for PvD '"
             << policy_.pvd_id << "'.";
       }
@@ -350,14 +351,14 @@ void ProxyProvisioningDomainManager::StartRefreshInternal(
   }
 
   if (!url_loader_factory_) {
-    LOG_POLICY(ERROR, ENTERPRISE_PROXY)
+    LOG(ERROR)
         << "Failed to start refresh for PvD '" << policy_.pvd_id
         << "': URL loader factory is unavailable.";
     consecutive_transient_failures_++;
     TransitionToState(ProvisioningDomainProxyConfig::State::kFailedTransient);
     return;
   }
-  VLOG_POLICY(1, ENTERPRISE_PROXY)
+  VLOG(1)
       << "Fetching configuration for PvD '" << policy_.pvd_id << "'.";
   fetcher_ = std::make_unique<ProvisioningDomainFetcher>(policy_, auth_service_,
                                                          url_loader_factory_);
@@ -374,7 +375,7 @@ void ProxyProvisioningDomainManager::OnRefreshComplete(
 
   if (result.has_value()) {
     fetched_config_ = std::move(*result);
-    LOG_POLICY(INFO, ENTERPRISE_PROXY)
+    LOG(INFO)
         << "Successfully fetched configuration for PvD '" << policy_.pvd_id
         << "' " << FormatConfigSummary(fetched_config_) << ".";
     TransitionToState(ProvisioningDomainProxyConfig::State::kValid);
@@ -389,7 +390,7 @@ void ProxyProvisioningDomainManager::OnRefreshComplete(
     if (error_state == ProvisioningDomainProxyConfig::State::kFailedTransient) {
       consecutive_transient_failures_++;
       if (consecutive_transient_failures_ >= kMaxTransientRetries) {
-        LOG_POLICY(ERROR, ENTERPRISE_PROXY)
+        LOG(ERROR)
             << "Failed to fetch configuration for PvD '" << policy_.pvd_id
             << "': " << FormatFetchError(error) << ". Max transient retries ("
             << kMaxTransientRetries << ") reached; transitioning to "
@@ -398,7 +399,7 @@ void ProxyProvisioningDomainManager::OnRefreshComplete(
             << ".";
         TransitionToState(ProvisioningDomainProxyConfig::State::kFailedBlocked);
       } else {
-        LOG_POLICY(WARNING, ENTERPRISE_PROXY)
+        LOG(WARNING)
             << "Transient failure fetching configuration for PvD '"
             << policy_.pvd_id << "' (attempt "
             << consecutive_transient_failures_ << "/" << kMaxTransientRetries
@@ -410,7 +411,7 @@ void ProxyProvisioningDomainManager::OnRefreshComplete(
             ProvisioningDomainProxyConfig::State::kFailedTransient);
       }
     } else {
-      LOG_POLICY(ERROR, ENTERPRISE_PROXY)
+      LOG(ERROR)
           << "Failed to fetch configuration for PvD '" << policy_.pvd_id
           << "': " << FormatFetchError(error) << ". Transitioning to "
           << ProvisioningDomainStateToString(error_state) << ".";

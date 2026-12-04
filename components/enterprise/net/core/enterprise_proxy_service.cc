@@ -12,6 +12,7 @@
 
 #include "base/check.h"
 #include "base/functional/bind.h"
+#include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/strings/escape.h"
 #include "base/strings/strcat.h"
@@ -523,13 +524,13 @@ void EnterpriseProxyService::OnProvisioningDomainStateChanged(
   const size_t new_count = refreshing_managers_.size();
 
   if (old_count == 0 && new_count > 0) {
-    VLOG_POLICY(1, ENTERPRISE_PROXY)
+    VLOG(1)
         << "Enterprise proxy configuration refresh in progress; pausing "
            "network traffic.";
     BeginNetworkPause();
     observers_.Notify(&Observer::OnDynamicProxyConfigsStatusChanged);
   } else if (old_count > 0 && new_count == 0) {
-    LOG_POLICY(INFO, ENTERPRISE_PROXY)
+    LOG(INFO)
         << "Enterprise proxy configuration refresh completed ("
         << GetDynamicRoutingConfig().routing_rules.size()
         << " active routing rule(s)).";
@@ -542,7 +543,7 @@ void EnterpriseProxyService::OnNetworkChanged(
     net::NetworkChangeNotifier::ConnectionType type) {
   if (type != net::NetworkChangeNotifier::CONNECTION_NONE) {
     if (!provisioning_domain_managers_.empty()) {
-      VLOG_POLICY(1, ENTERPRISE_PROXY)
+      VLOG(1)
           << "Network connection changed; refreshing all provisioning domains.";
     }
     ForceRefreshAllConfigsWithTrigger(
@@ -552,7 +553,7 @@ void EnterpriseProxyService::OnNetworkChanged(
 
 void EnterpriseProxyService::OnAccountStateChanged() {
   if (!provisioning_domain_managers_.empty()) {
-    VLOG_POLICY(1, ENTERPRISE_PROXY)
+    VLOG(1)
         << "Account state changed; refreshing all provisioning domains.";
   }
   ForceRefreshAllConfigsWithTrigger(
@@ -611,7 +612,7 @@ void EnterpriseProxyService::RecreateProvisioningDomainManagers(
   const net::ProxyConfig::DynamicRoutingConfig old_routing_config =
       GetDynamicRoutingConfig();
   if (!provisioning_domain_managers_.empty() || !policy_domains.empty()) {
-    LOG_POLICY(INFO, ENTERPRISE_PROXY)
+    LOG(INFO)
         << "ProxyProvisioningDomains policy updated with "
         << policy_domains.size() << " domain(s).";
   }
@@ -648,7 +649,7 @@ void EnterpriseProxyService::RecreateProvisioningDomainManagers(
   }
 
   if (!refreshing_managers_.empty()) {
-    VLOG_POLICY(1, ENTERPRISE_PROXY)
+    VLOG(1)
         << "Enterprise proxy configuration refresh in progress; pausing "
            "network traffic.";
     BeginNetworkPause();
@@ -663,7 +664,7 @@ void EnterpriseProxyService::RecreateProvisioningDomainManagers(
   const net::ProxyConfig::DynamicRoutingConfig new_routing_config =
       GetDynamicRoutingConfig();
   if (new_routing_config.routing_rules != old_routing_config.routing_rules) {
-    LOG_POLICY(INFO, ENTERPRISE_PROXY)
+    LOG(INFO)
         << "Dynamic proxy routing configuration updated ("
         << new_routing_config.routing_rules.size()
         << " active routing rule(s)).";
