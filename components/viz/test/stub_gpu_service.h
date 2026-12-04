@@ -62,14 +62,6 @@ class StubGpuService : public mojom::GpuService {
   void CreateVideoEncodeAcceleratorProvider(
       mojo::PendingReceiver<media::mojom::VideoEncodeAcceleratorProvider>
           receiver) override;
-  void BindWebNNContextProvider(
-      mojo::PendingReceiver<webnn::mojom::WebNNContextProvider> receiver,
-      int32_t client_id,
-      uint64_t client_tracing_id,
-      bool is_incognito) override;
-  void BindWebNNServiceIntrospection(
-      mojo::PendingReceiver<webnn::mojom::WebNNServiceIntrospection> receiver)
-      override;
   void GetVideoMemoryUsageStats(
       GetVideoMemoryUsageStatsCallback callback) override;
 #if BUILDFLAG(IS_WIN)
