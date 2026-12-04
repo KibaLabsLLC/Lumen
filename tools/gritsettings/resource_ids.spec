@@ -976,10 +976,6 @@
     "META": {"align": 100},
     "messages": [5700],
   },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/ambient/resources/lottie_resources.grd": {
-    "META": {"sizes": {"includes": [100],}},
-    "includes": [5720],
-  },
   "chromeos/ash/components/emoji/emoji.grd" : {
     "META": {"sizes": {"includes": [45],}},
     "includes" : [5740],
@@ -996,226 +992,33 @@
   # Both boca_receiver_app_bundle_resources.grd and
   # boca_receiver_app_bundle_mock_resources.grd start with the same id because
   # only one of them is built depending on if actual app is available.
-  "ash/webui/boca_receiver_app_ui/resources/prod/boca_receiver_app_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [100],}},
-    "includes": [5822],
-  },
-  "ash/webui/boca_receiver_app_ui/resources/mock/boca_receiver_app_bundle_mock_resources.grd": {
-    "META": {"sizes": {"includes": [100],}},
-    "includes": [5822],
-  },
-  "ash/webui/boca_receiver_app_ui/resources/trusted/boca_receiver_trusted_resources.grd": {
-    "META": {"sizes": {"includes": [10],}},
-    "includes": [5825],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/boca_receiver_app_ui/resources/untrusted/resources.grd": {
-    "META": {"sizes": {"includes": [40],}},
-    "includes": [5830],
-  },
   # Both boca_app_bundle_resources.grd and boca_app_bundle_mock_resources.grd
   # start with the same id because only one of them is built depending on if
   # actual app is available.
-  "ash/webui/boca_ui/resources/prod/boca_app_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [120],}},
-    "includes": [5840],
-  },
-  "ash/webui/boca_ui/resources/mock/boca_app_bundle_mock_resources.grd": {
-    "META": {"sizes": {"includes": [120],}},
-    "includes": [5840],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/boca_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [5860],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/camera_app_ui/ash_camera_app_resources.grd": {
-    "META": {"sizes": {"includes": [300],}},
-    "includes": [5880],
-  },
-  "ash/webui/camera_app_ui/resources/strings/camera_strings.grd": {
-    "messages": [5900],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/color_internals/resources/resources.grd": {
-    "META": {"sizes": {"includes": [20],}},
-    "includes": [5920],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/common/resources/office_fallback/resources.grd": {
-    "META": {"sizes": {"includes": [5]}},
-    "includes": [5940],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/connectivity_diagnostics/resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [5960],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/diagnostics_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [200],}},
-    "includes": [5980],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/file_manager/resources/file_manager_swa_resources.grd": {
-    "META": {"sizes": {"includes": [200]}},
-    "includes": [6000],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/file_manager/untrusted_resources/file_manager_untrusted_resources.grd": {
-    "META": {"sizes": {"includes": [20]}},
-    "includes": [6020],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/files_internals/ash_files_internals_resources.grd": {
-    "META": {"sizes": {"includes": [10],}},
-    "includes": [6040],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/focus_mode/resources/resources.grd": {
-    "META": {"sizes": {"includes": [10],}},
-    "includes": [6060],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/focus_mode/untrusted_resources/resources.grd": {
-    "META": {"sizes": {"includes": [10],}},
-    "includes": [6080],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/graduation/resources/resources.grd": {
-    "META": {"sizes": {"includes": [20],}},
-    "includes": [6090],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/recorder_app_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [200],}},
-    "includes": [6100],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/common/resources/resources.grd": {
-    "META": {"sizes": {"includes": [1000]}},
-    "includes": [6120],
-  },
-  "ash/webui/help_app_ui/resources/help_app_resources.grd": {
-    "includes": [6140],
-  },
   # Both help_app_kids_magazine_bundle_resources.grd and
   # help_app_kids_magazine_bundle_mock_resources.grd start with the same id
   # because only one of them is built depending on if src_internal is available.
   # Lower bound for number of resource ids is the number of files, which is 3 in
   # in this case (HTML, JS and CSS file).
-  "ash/webui/help_app_ui/resources/prod/help_app_kids_magazine_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [15],}},
-    "includes": [6160],
-  },
-  "ash/webui/help_app_ui/resources/mock/help_app_kids_magazine_bundle_mock_resources.grd": {
-    "includes": [6160],
-  },
   # Both help_app_bundle_resources.grd and help_app_bundle_mock_resources.grd
   # start with the same id because only one of them is built depending on if
   # src_internal is available. Lower bound is that we bundle ~100 images for
   # offline articles with the app, as well as strings in every language (74),
   # and bundled content in the top 25 languages (25 x 2).
-  "ash/webui/help_app_ui/resources/prod/help_app_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [300],}},  # Relies on src-internal.
-    "includes": [6180],
-  },
-  "ash/webui/help_app_ui/resources/mock/help_app_bundle_mock_resources.grd": {
-    "includes": [6180],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/mall/resources/resources.grd": {
-    "META": {"join": 2, "sizes": {"includes": [10],}},
-    "includes": [6200],
-  },
-  "ash/webui/media_app_ui/resources/media_app_resources.grd": {
-    "includes": [6220],
-  },
   # Both media_app_bundle_resources.grd and media_app_bundle_mock_resources.grd
   # start with the same id because only one of them is built depending on if
   # src_internal is available. Lower bound for number of resource ids is number
   # of languages (74).
-  "ash/webui/media_app_ui/resources/prod/media_app_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [130],}},  # Relies on src-internal.
-    "includes": [6240],
-  },
-  "ash/webui/media_app_ui/resources/mock/media_app_bundle_mock_resources.grd": {
-    "includes": [6240],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/print_management/resources/resources.grd": {
-    "META": {"join": 2, "sizes": {"includes": [20]}},
-    "includes": [6260],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/sample_system_web_app_ui/resources/trusted/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6300],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/sample_system_web_app_ui/resources/untrusted/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6320],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/sanitize_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6340],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/scanning/resources/resources.grd": {
-    "META": {"sizes": {"includes": [100],}},
-    "includes": [6360],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/status_area_internals/resources/resources.grd": {
-    "META": {"sizes": {"includes": [30],}},
-    "includes": [6380],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/eche_app_ui/ash_eche_app_resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6420],
-  },
   # Both ash_eche_bundle_resources.grd and ash_eche_bundle_mock_resources.grd
   # start with the same id because only one of them is built depending on if
   # src_internal is available.
-  "ash/webui/eche_app_ui/resources/prod/ash_eche_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [120],}},
-    "includes": [6440],
-  },
-  "ash/webui/eche_app_ui/resources/mock/ash_eche_bundle_mock_resources.grd": {
-    "META": {"sizes": {"includes": [120],}},
-    "includes": [6440],
-  },
-  "ash/webui/multidevice_debug/resources/multidevice_debug_resources.grd": {
-    "META": {"join": 2},
-    "includes": [6460],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/scanner_feedback_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [20],}},
-    "includes": [6470],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/personalization_app/resources/resources.grd": {
-    "META": {"sizes": {"includes": [200],}},
-    "includes": [6480],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/demo_mode_app_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-   "includes": [6500],
-  },
 
- "<(SHARED_INTERMEDIATE_DIR)/ash/webui/projector_app/resources/app/untrusted/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6520],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/annotator/resources/untrusted/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6540],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/projector_app/resources/common/ash_projector_common_resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [6560],
-  },
 
   # Both projector_app_bundle_resources.grd and projector_app_bundle_mock_resources.grd
   # start with the same id because only one of them is built depending on if
   # src_internal is available. Lower bound for number of resource ids is number
   # of languages (79).
-  "ash/webui/projector_app/resources/prod/projector_app_bundle_resources.grd": {
-    "META": {"sizes": {"includes": [120],}}, # Relies on src-internal.
-    "includes": [6580],
-  },
-  "ash/webui/projector_app/resources/mock/projector_app_bundle_mock_resources.grd": {
-    "includes": [6580],
-  },
 
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/vc_background_ui/resources/resources.grd": {
-    "META": {"join": 2, "sizes": {"includes": [50],}},
-    "includes": [6600],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/growth_internals/resources.grd": {
-    "META": {"sizes": {"includes": [10],}},
-    "includes": [6620],
-  },
   # END chromeos/ section.
 
   # START components/ section.
@@ -1582,41 +1385,12 @@
     "META": {"align": 100},
     "messages": [9000],
   },
-  # TODO(b/207518736): Input overlay resources will be changed to proto soon,
-  # thus not rushing to update it for now.
-  "chromeos/ash/experiences/arc/input_overlay/resources/input_overlay_resources.grd": {
-    # Big alignment at start of section.
-    "includes": [9010],
-  },
   "chromeos/ash/experiences/extensions/chromeos_extensions_resources.grd": {
     "includes": [9015],
   },
   "<(SHARED_INTERMEDIATE_DIR)/chromeos/ash/experiences/extensions/common/telemetry/chromeos_system_extensions_resources.grd": {
     "META": {"sizes": {"includes": [10],}},
     "includes": [9016],
-  },
-  "chromeos/ash/experiences/settings_ui/resources/ash_settings_strings.grd": {
-    "messages": [9018],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/os_feedback_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [9020],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/os_feedback_ui/untrusted_resources/resources.grd": {
-    "META": {"sizes": {"includes": [50],}},
-    "includes": [9040],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/firmware_update_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [200],}},
-    "includes": [9060],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/shortcut_customization_ui/resources/resources.grd": {
-    "META": {"sizes": {"includes": [200],}},
-    "includes": [9080],
-  },
-  "<(SHARED_INTERMEDIATE_DIR)/ash/webui/shimless_rma/resources/resources.grd": {
-    "META": {"sizes": {"includes": [100],}},
-    "includes": [9100],
   },
   "ash/keyboard/ui/keyboard_resources.grd": {
     "includes": [9120],

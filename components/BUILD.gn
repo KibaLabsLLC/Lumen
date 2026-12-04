@@ -1051,7 +1051,6 @@ test("components_unittests") {
 
 repack("components_tests_pak") {
   sources = [
-    "$root_gen_dir/components/arc/input_overlay_resources.pak",
     "$root_gen_dir/components/autofill/core/browser/geo/autofill_address_rewriter_resources.pak",
     "$root_gen_dir/components/autofill/core/browser/geo/autofill_alternative_state_name_map_resources.pak",
     "$root_gen_dir/components/components_resources.pak",
