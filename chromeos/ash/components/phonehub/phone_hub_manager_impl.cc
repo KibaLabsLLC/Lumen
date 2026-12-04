@@ -143,7 +143,6 @@ PhoneHubManagerImpl::PhoneHubManagerImpl(
           notification_processor_.get(),
           multidevice_setup_client,
           phone_model_.get(),
-          icon_decoder_.get(),
           phone_hub_ui_readiness_recorder_.get(),
           phone_hub_structured_metrics_logger_.get())),
       tether_controller_(
