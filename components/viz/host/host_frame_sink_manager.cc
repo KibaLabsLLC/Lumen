@@ -19,7 +19,6 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
-#include "components/input/utils.h"
 #include "components/viz/common/frame_sinks/copy_output_result.h"
 #include "components/viz/common/input/viz_touch_state.h"
 #include "components/viz/common/performance_hint_utils.h"
@@ -58,11 +57,6 @@ void HostFrameSinkManager::BindAndSetManager(
 
   frame_sink_manager_remote_.set_disconnect_handler(base::BindOnce(
       &HostFrameSinkManager::OnConnectionLost, base::Unretained(this)));
-
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    frame_sink_manager_->SetupRendererInputRouterDelegateRegistry(
-        rir_delegate_registry_.BindNewPipeAndPassReceiver());
-  }
 
   if (connection_was_lost_) {
     RegisterAfterConnectionLoss();
@@ -253,10 +247,9 @@ void HostFrameSinkManager::CreateCompositorFrameSink(
     const FrameSinkId& frame_sink_id,
     mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
     mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-    input::mojom::RenderInputRouterConfigPtr render_input_router_config) {
+    ) {
   CreateFrameSink(frame_sink_id, /*bundle_id=*/std::nullopt,
-                  std::move(receiver), std::move(client),
-                  std::move(render_input_router_config));
+                  std::move(receiver), std::move(client));
 }
 
 void HostFrameSinkManager::CreateFrameSinkBundle(
@@ -273,15 +266,14 @@ void HostFrameSinkManager::CreateBundledCompositorFrameSink(
     mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
     mojo::PendingRemote<mojom::CompositorFrameSinkClient> client) {
   CreateFrameSink(frame_sink_id, bundle_id, std::move(receiver),
-                  std::move(client), /* render_input_router_config= */ nullptr);
+                  std::move(client));
 }
 
 void HostFrameSinkManager::CreateFrameSink(
     const FrameSinkId& frame_sink_id,
     std::optional<FrameSinkBundleId> bundle_id,
     mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-    mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-    input::mojom::RenderInputRouterConfigPtr render_input_router_config) {
+    mojo::PendingRemote<mojom::CompositorFrameSinkClient> client) {
   FrameSinkData& data = frame_sink_data_map_[frame_sink_id];
   DCHECK(data.IsFrameSinkRegistered());
 
@@ -295,8 +287,7 @@ void HostFrameSinkManager::CreateFrameSink(
   data.is_root = false;
   data.has_created_compositor_frame_sink = true;
   frame_sink_manager_->CreateCompositorFrameSink(
-      frame_sink_id, bundle_id, std::move(receiver), std::move(client),
-      std::move(render_input_router_config));
+      frame_sink_id, bundle_id, std::move(receiver), std::move(client));
 }
 
 void HostFrameSinkManager::OnFrameTokenChanged(
@@ -426,30 +417,6 @@ void HostFrameSinkManager::RequestCopyOfOutput(
                                            capture_exact_surface_id, timeout);
 }
 
-void HostFrameSinkManager::SetupRenderInputRouterDelegateConnection(
-    const FrameSinkId& frame_sink_id,
-    mojo::PendingAssociatedRemote<input::mojom::RenderInputRouterDelegateClient>
-        rir_delegate_client_remote,
-    mojo::PendingAssociatedReceiver<input::mojom::RenderInputRouterDelegate>
-        rir_delegate_receiver) {
-  CHECK(input::InputUtils::IsTransferInputToVizSupported());
-
-  rir_delegate_registry_->SetupRenderInputRouterDelegateConnection(
-      frame_sink_id, std::move(rir_delegate_client_remote),
-      std::move(rir_delegate_receiver));
-}
-
-void HostFrameSinkManager::NotifyRendererBlockStateChanged(
-    bool blocked,
-    const std::vector<FrameSinkId>& render_input_routers) {
-  frame_sink_manager_->NotifyRendererBlockStateChanged(blocked,
-                                                       render_input_routers);
-}
-
-void HostFrameSinkManager::RequestInputBack() {
-  frame_sink_manager_->RequestInputBack();
-}
-
 const VizTouchState* HostFrameSinkManager::GetVizTouchStatePtr() const {
   if (viz_touch_state_ro_mapping_.IsValid()) {
     return viz_touch_state_ro_mapping_.GetMemoryAs<const VizTouchState>();
@@ -514,7 +481,6 @@ void HostFrameSinkManager::OnConnectionLost() {
   // frame_sink_manager_remote_.reset() to avoid dangling ptr.
   frame_sink_manager_ = nullptr;
   frame_sink_manager_remote_.reset();
-  rir_delegate_registry_.reset();
 
   metrics_recorder_remote_.reset();
 

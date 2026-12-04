@@ -28,7 +28,6 @@
 #include "base/trace_event/typed_macros.h"
 #include "build/build_config.h"
 #include "cc/base/features.h"
-#include "components/input/utils.h"
 #include "components/viz/common/constants.h"
 #include "components/viz/common/display/display_scheduler_draw_result.h"
 #include "components/viz/common/features.h"

@@ -26,7 +26,6 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
-#include "components/input/render_input_router.mojom.h"
 #include "components/viz/common/constants.h"
 #include "components/viz/common/hit_test/hit_test_data_provider.h"
 #include "components/viz/common/surfaces/frame_sink_bundle_id.h"
@@ -72,7 +71,6 @@ class CompositorFrameSinkSupport;
 class FrameSinkBundleImpl;
 class GmbVideoFramePoolContextProvider;
 class HintSessionFactory;
-class InputManager;
 class OutputSurfaceProvider;
 class SharedImageInterfaceProvider;
 struct VideoCaptureTarget;
@@ -138,8 +136,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
     shared_image_interface_provider_ = provider;
   }
 
-  void SetInputManagerForTesting(std::unique_ptr<InputManager> input_manager);
-
   // Sets up a direction connection to |client| without using Mojo.
   void SetLocalClient(
       mojom::FrameSinkManagerClient* client,
@@ -172,9 +168,7 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
       const FrameSinkId& frame_sink_id,
       const std::optional<FrameSinkBundleId>& bundle_id,
       mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-      input::mojom::RenderInputRouterConfigPtr render_input_router_config)
-      override;
+      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client) override;
   void DestroyCompositorFrameSink(
       const FrameSinkId& frame_sink_id,
       DestroyCompositorFrameSinkCallback callback) override;
@@ -220,13 +214,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
       override;
   void EnableFrameSinkManagerTestApi(
       mojo::PendingReceiver<mojom::FrameSinkManagerTestApi> receiver) override;
-  void SetupRendererInputRouterDelegateRegistry(
-      mojo::PendingReceiver<mojom::RendererInputRouterDelegateRegistry>
-          receiver) override;
-  void NotifyRendererBlockStateChanged(
-      bool blocked,
-      const std::vector<FrameSinkId>& render_input_routers) override;
-  void RequestInputBack() override;
 
   // mojom::FrameSinksMetricsTracker implementation:
   void StartFrameCounting(base::TimeTicks start_time,
@@ -243,9 +230,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
   void SetSameDocNavigationScreenshotSize(
       const gfx::Size& result_size,
       SetSameDocNavigationScreenshotSizeCallback callback) override;
-  void GetForceEnableZoomState(
-      const FrameSinkId& frame_sink_id,
-      GetForceEnableZoomStateCallback callback) override;
   void WaitForSurfaceAnimationManager(
       const FrameSinkId& frame_sink_id,
       WaitForSurfaceAnimationManagerCallback callback) override;
@@ -327,8 +311,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
 
   SurfaceManager* surface_manager() { return &surface_manager_; }
   const HitTestManager* hit_test_manager() { return &hit_test_manager_; }
-
-  virtual InputManager* GetInputManager();  // virtual for testing.
 
   bool SubmitHitTestRegionList(
       const SurfaceId& surface_id,
@@ -562,11 +544,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
   // never do anything, because the longer interval wins
   bool ThrottleIntervalHasEffect() const;
 
-  // Clears HitTestQuery stored for |frame_sink_id| in
-  // `display_hit_test_query_` when `InputOnViz` flag is enabled.
-  void MaybeEraseHitTestQuery(const FrameSinkId& frame_sink_id);
-  void MaybeAddHitTestQuery(const FrameSinkId& frame_sink_id);
-
   // Consumes the pending RequestNonEmptyFrameNotification() for `frame_sink_id`
   // and notifies the client. There must be a pending request.
   void NotifyFirstNonEmptyFrame(const FrameSinkId& frame_sink_id);
@@ -582,10 +559,6 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
 
   // Must be created after and destroyed before |surface_manager_|.
   HitTestManager hit_test_manager_;
-
-  // InputManager is created only when `kInputOnViz` (Android-only) flag is
-  // enabled. This is a pointer for testing.
-  std::unique_ptr<InputManager> input_manager_;
 
   // Restart id to generate unique begin frames across process restarts.  Used
   // for creating a BeginFrameSource for RootCompositorFrameSink.

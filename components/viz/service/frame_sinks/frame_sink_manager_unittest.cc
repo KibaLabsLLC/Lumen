@@ -9,17 +9,13 @@
 #include "base/run_loop.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/test/scoped_feature_list.h"
-#include "base/test/tracing/test_trace_processor.h"
 #include "build/build_config.h"
-#include "components/input/features.h"
 #include "components/viz/common/constants.h"
 #include "components/viz/common/frame_sinks/begin_frame_source.h"
 #include "components/viz/common/surfaces/parent_local_surface_id_allocator.h"
 #include "components/viz/common/surfaces/region_capture_bounds.h"
 #include "components/viz/service/frame_sinks/compositor_frame_sink_support.h"
 #include "components/viz/service/gl/mock_gpu_service_impl.h"
-#include "components/viz/service/input/mock_input_manager.h"
-#include "components/viz/service/input/render_input_router_iterator_impl.h"
 #include "components/viz/service/surfaces/surface.h"
 #include "components/viz/service/surfaces/surface_manager.h"
 #include "components/viz/test/begin_frame_source_test.h"
@@ -32,7 +28,6 @@
 #include "mojo/public/cpp/bindings/associated_remote.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 #if BUILDFLAG(IS_MAC)
 #include "base/mac/workgroup.h"
 #endif
@@ -111,12 +106,6 @@ class FrameSinkManagerTest : public testing::Test {
     return manager_->support_map_.find(id)->second;
   }
 
-  bool InputManagerExists() { return manager_->GetInputManager(); }
-
-  MockInputManager* GetMockInputManager() {
-    return static_cast<MockInputManager*>(manager_->GetInputManager());
-  }
-
   CapturableFrameSink* FindCapturableFrameSink(const FrameSinkId& id) {
     return manager_->FindCapturableFrameSink(VideoCaptureTarget(id));
   }
@@ -146,35 +135,15 @@ class FrameSinkManagerTest : public testing::Test {
 
   // Creates a CompositorFrameSinkImpl.
   void CreateCompositorFrameSink(
-      const FrameSinkId& frame_sink_id,
-      input::mojom::RenderInputRouterConfigPtr config) {
+      const FrameSinkId& frame_sink_id) {
     MockCompositorFrameSinkClient compositor_frame_sink_client;
     mojo::Remote<mojom::CompositorFrameSink> compositor_frame_sink;
 
     manager_->CreateCompositorFrameSink(
         frame_sink_id, /*bundle_id=*/std::nullopt,
         compositor_frame_sink.BindNewPipeAndPassReceiver(),
-        compositor_frame_sink_client.BindInterfaceRemote(), std::move(config));
+        compositor_frame_sink_client.BindInterfaceRemote());
     EXPECT_TRUE(CompositorFrameSinkExists(frame_sink_id));
-  }
-
-  input::mojom::RenderInputRouterConfigPtr CreateRIRConfig(
-      const base::UnguessableToken& grouping_id) {
-    auto config = input::mojom::RenderInputRouterConfig::New();
-    mojo::PendingReceiver<blink::mojom::RenderInputRouterClient>
-        rir_client_receiver;
-    config->rir_client = rir_client_receiver.InitWithNewPipeAndPassRemote();
-    config->grouping_id = grouping_id;
-    return config;
-  }
-
-  base::flat_set<FrameSinkId> GetEmbeddedRenderInputRouters(
-      const FrameSinkId& frame_sink_id) {
-    auto rir_iterator =
-        GetMockInputManager()->GetEmbeddedRenderInputRouters(frame_sink_id);
-
-    return static_cast<RenderInputRouterIteratorImpl*>(rir_iterator.get())
-        ->GetRenderInputRoutersForTesting();
   }
 
   void RecurseChildren(const FrameSinkId& frame_sink_id,
@@ -195,8 +164,6 @@ class FrameSinkManagerTest : public testing::Test {
     surface_observer_ =
         std::make_unique<FakeSurfaceObserver>(manager_->surface_manager());
 
-    manager_->SetInputManagerForTesting(
-        std::make_unique<MockInputManager>(manager_.get()));
   }
 
   // testing::Test implementation.
@@ -304,29 +271,11 @@ TEST_F(FrameSinkManagerTest, CreateRootCompositorFrameSink) {
   EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdRoot));
 }
 
-TEST_F(FrameSinkManagerTest, InputManagerCreation) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA,
-                            /* render_input_router_config= */ nullptr);
-
-  // InputManager's existence should match support.
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-}
-
 TEST_F(FrameSinkManagerTest, CreateCompositorFrameSink) {
   manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
 
   // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA,
-                            /* render_input_router_config= */ nullptr);
+  CreateCompositorFrameSink(kFrameSinkIdA);
 
   // Invalidating should destroy the CompositorFrameSinkImpl.
   manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
@@ -346,8 +295,7 @@ TEST_F(FrameSinkManagerTest, CreateCompositorFrameSinkWithExistingSupport) {
   manager_->CreateCompositorFrameSink(
       kUnboundedFrameSinkId, /*bundle_id=*/std::nullopt,
       compositor_frame_sink.BindNewPipeAndPassReceiver(),
-      compositor_frame_sink_client.BindInterfaceRemote(),
-      /*render_input_router_config=*/nullptr);
+      compositor_frame_sink_client.BindInterfaceRemote());
 
   // The request is dropped, and the existing support stays registered.
   EXPECT_FALSE(CompositorFrameSinkExists(kUnboundedFrameSinkId));
@@ -365,8 +313,7 @@ TEST_F(FrameSinkManagerTest, CompositorFrameSinkConnectionLost) {
   manager_->CreateCompositorFrameSink(
       kFrameSinkIdA, /*bundle_id=*/std::nullopt,
       compositor_frame_sink.BindNewPipeAndPassReceiver(),
-      compositor_frame_sink_client.BindInterfaceRemote(),
-      /* render_input_router_config= */ nullptr);
+      compositor_frame_sink_client.BindInterfaceRemote());
   EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdA));
 
   // Close the connection from the renderer.
@@ -1177,8 +1124,7 @@ TEST_F(FrameSinkManagerTest,
   manager_->RegisterBeginFrameSource(&source, kFrameSinkIdA);
 
   // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA,
-                            /* render_input_router_config= */ nullptr);
+  CreateCompositorFrameSink(kFrameSinkIdA);
 
   ParentLocalSurfaceIdAllocator allocator;
   allocator.GenerateId();
@@ -1221,8 +1167,7 @@ TEST_F(FrameSinkManagerTest, ExactCopyOutputRequestTakenBySurfaceRightAway) {
   manager_->RegisterBeginFrameSource(&source, kFrameSinkIdA);
 
   // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA,
-                            /* render_input_router_config= */ nullptr);
+  CreateCompositorFrameSink(kFrameSinkIdA);
 
   ParentLocalSurfaceIdAllocator allocator;
   allocator.GenerateId();
@@ -1269,8 +1214,7 @@ TEST_F(FrameSinkManagerTest,
   manager_->RegisterBeginFrameSource(&source, kFrameSinkIdA);
 
   // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA,
-                            /* render_input_router_config= */ nullptr);
+  CreateCompositorFrameSink(kFrameSinkIdA);
 
   ParentLocalSurfaceIdAllocator allocator;
   allocator.GenerateId();
@@ -1301,708 +1245,6 @@ TEST_F(FrameSinkManagerTest,
   manager_->UnregisterBeginFrameSource(&source);
 }
 
-#if BUILDFLAG(IS_ANDROID)
-class AndroidFrameSinkManagerTest : public FrameSinkManagerTest,
-                                    public ::testing::WithParamInterface<bool> {
- public:
-  AndroidFrameSinkManagerTest() {
-    scoped_feature_list_.InitWithFeatureState(input::features::kInputOnViz,
-                                              /* enabled= */ GetParam());
-  }
-
-  bool ExpectedInputManagerCreation() {
-    return input::InputUtils::IsTransferInputToVizSupported();
-  }
-
-  bool IsRenderInputRouterSupportChildFrame(const FrameSinkId& frame_sink_id) {
-    auto* mock_input_manager = GetMockInputManager();
-    EXPECT_TRUE(mock_input_manager);
-    auto* support = mock_input_manager->GetSupportForFrameSink(frame_sink_id);
-    EXPECT_TRUE(support);
-    return support->IsRenderInputRouterSupportChildFrame();
-  }
-
- private:
-  base::test::TracingEnvironment tracing_environment_;
-};
-
-TEST_P(AndroidFrameSinkManagerTest, InputManagerCreation) {
-  EXPECT_EQ(InputManagerExists(), ExpectedInputManagerCreation());
-}
-
-TEST_P(AndroidFrameSinkManagerTest, RenderInputRouterLifecycle) {
-  EXPECT_EQ(InputManagerExists(), ExpectedInputManagerCreation());
-
-  base::test::TestTraceProcessor ttp;
-  ttp.StartTrace("viz");
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  // Create a grouping id.
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-
-  if (InputManagerExists()) {
-    EXPECT_TRUE(GetMockInputManager()->RIRExistsForFrameSinkId(kFrameSinkIdA));
-  }
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdA));
-
-  if (InputManagerExists()) {
-    EXPECT_FALSE(GetMockInputManager()->RIRExistsForFrameSinkId(kFrameSinkIdA));
-  }
-
-  absl::Status status = ttp.StopAndParseTrace();
-  EXPECT_TRUE(status.ok()) << status.message();
-
-  std::string query = R"(
-    SELECT COUNT(*) AS cnt,
-    EXTRACT_ARG(arg_set_id, 'debug.config_is_null') as config_is_null,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_client_id')
-      as client_id,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_id') as sink_id
-    FROM slice
-    WHERE slice.name = 'InputManager::OnCreateCompositorFrameSink'
-  )";
-
-  auto result = ttp.RunQuery(query);
-  EXPECT_TRUE(result.has_value());
-
-  // `result.value()` would look something like this: {{"cnt", "config_is_null",
-  // "client_id", "sink_id"}, {"<num>", "<boolean>" "<clientId>", "<sinkId>"}}.
-  EXPECT_EQ(result.value().size(), 2u);
-  EXPECT_EQ(result.value()[1].size(), 4u);
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    // Checks if `InputManger::OnCreateCompositorFrameSink` was called for
-    // kFrameSinkIdA.
-    EXPECT_THAT(
-        result.value(),
-        testing::ElementsAre(
-            testing::ElementsAre("cnt", "config_is_null", "client_id",
-                                 "sink_id"),
-            testing::ElementsAre(
-                "1", "0", base::NumberToString(kFrameSinkIdA.client_id()),
-                base::NumberToString(kFrameSinkIdA.sink_id()))));
-  } else {
-    EXPECT_EQ(result.value()[1][0], "0");
-  }
-
-  std::string query2 = R"(
-    SELECT COUNT(*) AS cnt,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_client_id')
-      as client_id,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_id') as sink_id
-    FROM slice
-    WHERE slice.name = 'InputManager::OnDestroyedCompositorFrameSink'
-  )";
-
-  auto result2 = ttp.RunQuery(query2);
-  EXPECT_TRUE(result2.has_value());
-
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    EXPECT_THAT(result2.value(),
-                testing::ElementsAre(
-                    testing::ElementsAre("cnt", "client_id", "sink_id"),
-                    testing::ElementsAre(
-                        "1", base::NumberToString(kFrameSinkIdA.client_id()),
-                        base::NumberToString(kFrameSinkIdA.sink_id()))));
-  } else {
-    EXPECT_EQ(result2.value()[1][0], "0");
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest,
-       RenderInputRouterLifecycleNonLayerFrameSink) {
-  EXPECT_EQ(InputManagerExists(), ExpectedInputManagerCreation());
-
-  base::test::TestTraceProcessor ttp;
-  ttp.StartTrace("viz");
-
-  // Register a non layer tree frame sink.
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-  CreateCompositorFrameSink(kFrameSinkIdB,
-                            /* render_input_router_config= */ nullptr);
-
-  if (InputManagerExists()) {
-    // RIR should not be created for non layer tree frame sink.
-    EXPECT_FALSE(GetMockInputManager()->RIRExistsForFrameSinkId(kFrameSinkIdB));
-  }
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdB));
-
-  if (InputManagerExists()) {
-    EXPECT_FALSE(GetMockInputManager()->RIRExistsForFrameSinkId(kFrameSinkIdB));
-  }
-
-  absl::Status status = ttp.StopAndParseTrace();
-  EXPECT_TRUE(status.ok()) << status.message();
-
-  std::string query = R"(
-    SELECT COUNT(*) AS cnt,
-    EXTRACT_ARG(arg_set_id, 'debug.config_is_null') as config_is_null,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_client_id')
-      as client_id,
-    EXTRACT_ARG(arg_set_id, 'debug.frame_sink_id.frame_sink_id') as sink_id
-    FROM slice
-    WHERE slice.name = 'InputManager::OnCreateCompositorFrameSink'
-  )";
-
-  auto result = ttp.RunQuery(query);
-  EXPECT_TRUE(result.has_value());
-
-  // `result.value()` would look something like this: {{"cnt", "config_is_null",
-  // "client_id", "sink_id"}, {"<num>", "<boolean>" "<clientId>", "<sinkId>"}}.
-  EXPECT_EQ(result.value().size(), 2u);
-  EXPECT_EQ(result.value()[1].size(), 4u);
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    EXPECT_THAT(
-        result.value(),
-        testing::ElementsAre(
-            testing::ElementsAre("cnt", "config_is_null", "client_id",
-                                 "sink_id"),
-            testing::ElementsAre(
-                "1", "1", base::NumberToString(kFrameSinkIdB.client_id()),
-                base::NumberToString(kFrameSinkIdB.sink_id()))));
-  } else {
-    EXPECT_EQ(result.value()[1][0], "0");
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest, RWHIERLifecycleDiffWebContents) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  base::UnguessableToken grouping_id_1 = base::UnguessableToken::Create();
-  base::UnguessableToken grouping_id_2 = base::UnguessableToken::Create();
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id_1));
-
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-
-  // Create another CompositorFrameSinkImpl for a different WebContent.
-  CreateCompositorFrameSink(kFrameSinkIdB, CreateRIRConfig(grouping_id_2));
-
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-
-  auto* mock_input_manager = GetMockInputManager();
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 2);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 2);
-  }
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdA));
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 1);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 1);
-  }
-
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdB));
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 0);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 0);
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest, RWHIERLifecycleSameWebContents) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-
-  // Create another CompositorFrameSinkImpl for the same WebContent.
-  CreateCompositorFrameSink(kFrameSinkIdB, CreateRIRConfig(grouping_id));
-
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-
-  auto* mock_input_manager = GetMockInputManager();
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 2);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 1);
-  }
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdA));
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 1);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 1);
-  }
-
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdB));
-
-  if (expected_creation) {
-    EXPECT_EQ(mock_input_manager->GetRenderInputRouterMapSize(), 0);
-    EXPECT_EQ(mock_input_manager->GetInputEventRouterMapSize(), 0);
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest, VizRIRDelegateLifecycle) {
-  base::test::TestTraceProcessor ttp;
-  ttp.StartTrace("viz, input");
-
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-
-  EXPECT_EQ(InputManagerExists(), expected_creation);
-  EXPECT_EQ(InputManagerExists(), ExpectedInputManagerCreation());
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdA));
-
-  absl::Status status = ttp.StopAndParseTrace();
-  EXPECT_TRUE(status.ok()) << status.message();
-
-  std::string query = R"(
-    SELECT name
-    FROM slice
-    WHERE
-    (
-      name = 'RenderInputRouter::RenderInputRouter'
-      OR
-      name = 'RenderInputRouter::~RenderInputRouter'
-      OR
-      name = 'RenderInputRouterDelegateImpl::RenderInputRouterDelegateImpl'
-      OR
-      name = 'RenderInputRouterDelegateImpl::~RenderInputRouterDelegateImpl'
-    )
-    ORDER BY ts ASC
-  )";
-
-  auto result = ttp.RunQuery(query);
-  EXPECT_TRUE(result.has_value());
-
-  // `result.value()` would look something like this: {{"name"},
-  // {"<name1>"}, {"<name2>"}, {"<name3>"}, {"<name4>"}}.
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    EXPECT_EQ(result.value().size(), 5u);
-    EXPECT_EQ(result.value()[1].size(), 1u);
-
-    EXPECT_THAT(
-        result.value(),
-        testing::ElementsAre(
-            testing::ElementsAre("name"),
-            testing::ElementsAre("RenderInputRouterDelegateImpl::"
-                                 "RenderInputRouterDelegateImpl"),
-            testing::ElementsAre("RenderInputRouter::RenderInputRouter"),
-            testing::ElementsAre("RenderInputRouter::~RenderInputRouter"),
-            testing::ElementsAre("RenderInputRouterDelegateImpl::~"
-                                 "RenderInputRouterDelegateImpl")));
-  } else {
-    EXPECT_EQ(result.value()[0][0], "name");
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest, VizRenderInputRouterSupportBaseLifecycle) {
-  base::test::TestTraceProcessor ttp;
-  ttp.StartTrace("viz, input");
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-
-  // Create a grouping id.
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  // Create a CompositorFrameSinkImpl.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-
-  EXPECT_EQ(InputManagerExists(), ExpectedInputManagerCreation());
-
-  // Invalidating should destroy the CompositorFrameSinkImpl.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-
-  EXPECT_FALSE(CompositorFrameSinkExists(kFrameSinkIdA));
-
-  absl::Status status = ttp.StopAndParseTrace();
-  ASSERT_TRUE(status.ok()) << status.message();
-
-  std::string query = R"(
-    SELECT name
-    FROM slice
-    WHERE
-    (
-      name = 'RenderInputRouter::RenderInputRouter'
-      OR
-      name = 'RenderInputRouter::~RenderInputRouter'
-      OR
-      name = 'RenderInputRouterSupportBase::RenderInputRouterSupportBase'
-      OR
-      name = 'RenderInputRouterSupportBase::~RenderInputRouterSupportBase'
-    )
-    ORDER BY ts ASC
-  )";
-
-  auto result = ttp.RunQuery(query);
-  ASSERT_TRUE(result.has_value());
-
-  // `result.value()` would look something like this: {{"name"},
-  // {"<name1>"}, {"<name2>"}, {"<name3>"}, {"<name4>"}}.
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    EXPECT_THAT(
-        result.value(),
-        testing::ElementsAre(
-            testing::ElementsAre("name"),
-            testing::ElementsAre("RenderInputRouter::RenderInputRouter"),
-            testing::ElementsAre(
-                "RenderInputRouterSupportBase::RenderInputRouterSupportBase"),
-            testing::ElementsAre(
-                "RenderInputRouterSupportBase::~RenderInputRouterSupportBase"),
-            testing::ElementsAre("RenderInputRouter::~RenderInputRouter")));
-  } else {
-    EXPECT_EQ(result.value()[0][0], "name");
-  }
-}
-
-TEST_P(AndroidFrameSinkManagerTest, RenderInputRouterSupportTraversals) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-
-  if (!expected_creation) {
-    return;
-  }
-
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  RootCompositorFrameSinkData root_data1;
-  manager_->CreateRootCompositorFrameSink(
-      root_data1.BuildParams(kFrameSinkIdRoot));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot));
-
-  RootCompositorFrameSinkData root_data2;
-  manager_->CreateRootCompositorFrameSink(
-      root_data2.BuildParams(kFrameSinkIdRoot2));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot2));
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdC, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdD, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdE, true /* report_activation */);
-
-  // Create CompositorFrameSinkImpl's.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdB, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdC, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdD, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdE, CreateRIRConfig(grouping_id));
-
-  // Set up initial hierarchy.
-  // root1 -> A -> B -> C
-  //               + -> D
-  // root2 -> E
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdE);
-
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdA, kFrameSinkIdB);
-  EXPECT_EQ(
-      GetMockInputManager()->GetParentRenderInputRouterSupport(kFrameSinkIdB),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-  EXPECT_EQ(
-      GetMockInputManager()->GetParentRenderInputRouterSupport(kFrameSinkIdC),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdB));
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdD);
-  EXPECT_EQ(
-      GetMockInputManager()->GetParentRenderInputRouterSupport(kFrameSinkIdD),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdB));
-
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdB),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdC),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdD),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-
-  // Attach A into root2's subtree, like a window moving across displays.
-  // root1 -> A -> B -> C
-  //               + -> D
-  // root2 -> E -> A -> B -> C
-  //                    + -> D
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdE, kFrameSinkIdA);
-
-  // With the heuristic of just keeping existing parent in the face of multiple,
-  // no client's corresponding RootCompositorFrameSink should change.
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdB),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdC),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdD),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdA));
-
-  // Detach A from root1.
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-
-  // root1
-  // root2 -> E -> A -> B -> C
-  //                    + -> D
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdB),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdE));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdC),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdE));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdD),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdE));
-
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdE);
-
-  // root1
-  // root2
-  // E -> A -> B -> C
-  //           + -> D
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdD),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdE));
-  EXPECT_EQ(
-      GetMockInputManager()->GetRootRenderInputRouterSupport(kFrameSinkIdA),
-      GetMockInputManager()->GetSupportForFrameSink(kFrameSinkIdE));
-
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdA, kFrameSinkIdB);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdD);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdE, kFrameSinkIdA);
-
-  // Delete RootCompositorFrameSinks.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot2, {});
-
-  // Invalidating should destroy the CompositorFrameSinkImpl's.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdC, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdD, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdE, {});
-}
-
-TEST_P(AndroidFrameSinkManagerTest, EmbeddedRenderInputRouters) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-
-  if (!expected_creation) {
-    return;
-  }
-
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  RootCompositorFrameSinkData root_data1;
-  manager_->CreateRootCompositorFrameSink(
-      root_data1.BuildParams(kFrameSinkIdRoot));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot));
-
-  RootCompositorFrameSinkData root_data2;
-  manager_->CreateRootCompositorFrameSink(
-      root_data2.BuildParams(kFrameSinkIdRoot2));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot2));
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdC, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdD, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdE, true /* report_activation */);
-
-  // Create CompositorFrameSinkImpl's.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdB, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdC, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdD, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdE, CreateRIRConfig(grouping_id));
-
-  // Set up initial hierarchy.
-  // root1 -> A -> B -> C
-  //               + -> D
-  // root2 -> E
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdE);
-
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdA, kFrameSinkIdB);
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdD);
-
-  EXPECT_THAT(
-      GetEmbeddedRenderInputRouters(kFrameSinkIdA),
-      testing::ContainerEq(base::flat_set<FrameSinkId>({kFrameSinkIdB})));
-  EXPECT_THAT(GetEmbeddedRenderInputRouters(kFrameSinkIdB),
-              testing::ContainerEq(
-                  base::flat_set<FrameSinkId>({kFrameSinkIdC, kFrameSinkIdD})));
-  EXPECT_THAT(GetEmbeddedRenderInputRouters(kFrameSinkIdC),
-              testing::ContainerEq(base::flat_set<FrameSinkId>({})));
-
-  // Attach A into root2's subtree, like a window moving across displays.
-  // root1 -> A -> B -> C
-  //               + -> D
-  // root2 -> E -> A -> B -> C
-  //                    + -> D
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdE, kFrameSinkIdA);
-
-  // Detach A from root1.
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-
-  // root1
-  // root2 -> E -> A -> B -> C
-  //                    + -> D
-  EXPECT_THAT(
-      GetEmbeddedRenderInputRouters(kFrameSinkIdE),
-      testing::ContainerEq(base::flat_set<FrameSinkId>({kFrameSinkIdA})));
-  EXPECT_THAT(
-      GetEmbeddedRenderInputRouters(kFrameSinkIdA),
-      testing::ContainerEq(base::flat_set<FrameSinkId>({kFrameSinkIdB})));
-  EXPECT_THAT(GetEmbeddedRenderInputRouters(kFrameSinkIdB),
-              testing::ContainerEq(
-                  base::flat_set<FrameSinkId>({kFrameSinkIdC, kFrameSinkIdD})));
-  EXPECT_THAT(
-      GetEmbeddedRenderInputRouters(kFrameSinkIdRoot2),
-      testing::ContainerEq(base::flat_set<FrameSinkId>({kFrameSinkIdE})));
-
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdE);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdA, kFrameSinkIdB);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdD);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdE, kFrameSinkIdA);
-
-  // Delete RootCompositorFrameSinks.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot2, {});
-
-  // Invalidating should destroy the CompositorFrameSinkImpl's.
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdC, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdD, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdE, {});
-}
-
-TEST_P(AndroidFrameSinkManagerTest, ReconstructsRenderInputRouterSupports) {
-  const bool expected_creation =
-      input::InputUtils::IsTransferInputToVizSupported();
-
-  if (!expected_creation) {
-    return;
-  }
-
-  base::UnguessableToken grouping_id = base::UnguessableToken::Create();
-
-  RootCompositorFrameSinkData root_data1;
-  manager_->CreateRootCompositorFrameSink(
-      root_data1.BuildParams(kFrameSinkIdRoot));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot));
-
-  RootCompositorFrameSinkData root_data2;
-  manager_->CreateRootCompositorFrameSink(
-      root_data2.BuildParams(kFrameSinkIdRoot2));
-  EXPECT_TRUE(CompositorFrameSinkExists(kFrameSinkIdRoot2));
-
-  manager_->RegisterFrameSinkId(kFrameSinkIdA, true /* report_activation */);
-  manager_->RegisterFrameSinkId(kFrameSinkIdB, true /* report_activation */);
-
-  // Create CompositorFrameSinkImpl's.
-  CreateCompositorFrameSink(kFrameSinkIdA, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdB, CreateRIRConfig(grouping_id));
-  CreateCompositorFrameSink(kFrameSinkIdC, CreateRIRConfig(grouping_id));
-
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdB));
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdC));
-
-  // root1 -> A
-  //       -> C
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdC);
-  // root2 -> B
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdB);
-
-  // RenderInputRouterSupport is reconstructed as non-child support.
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdB));
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdC));
-
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdA);
-  // `A` has multiple parents, nothing should have happened until the number of
-  // parents go back to 1.
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-
-  // root1 -> C
-  // root2 -> B -> A
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  // `A` becomes a child support.
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-
-  // root1
-  // root2 -> B -> A
-  //            -> C
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdC);
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdC));
-  // C becomes a child support.
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdC));
-
-  // root1 -> A
-  // root2 -> B -> C
-  // Move A back under root 1
-  manager_->RegisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  // `A` stays as a child support since it has multiple parents.
-  EXPECT_TRUE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdA);
-  EXPECT_FALSE(IsRenderInputRouterSupportChildFrame(kFrameSinkIdA));
-
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot, kFrameSinkIdA);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdRoot2, kFrameSinkIdB);
-  manager_->UnregisterFrameSinkHierarchy(kFrameSinkIdB, kFrameSinkIdC);
-
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdRoot2, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdA, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdB, {});
-  manager_->InvalidateFrameSinkId(kFrameSinkIdC, {});
-}
-
-INSTANTIATE_TEST_SUITE_P(All,
-                         AndroidFrameSinkManagerTest,
-                         ::testing::Bool(),
-                         [](auto& info) {
-                           return info.param ? "InputOnViz_Enabled"
-                                             : "InputOnViz_Disabled";
-                         });
-#endif  // BUILDFLAG(IS_ANDROID)
 
 namespace {
 

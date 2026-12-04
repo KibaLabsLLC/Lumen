@@ -232,20 +232,8 @@ viz_component("service") {
     "hit_test/hit_test_aggregator_delegate.h",
     "hit_test/hit_test_manager.cc",
     "hit_test/hit_test_manager.h",
-    "input/input_manager.cc",
-    "input/input_manager.h",
-    "input/input_on_viz_state_processing_result.cc",
-    "input/input_on_viz_state_processing_result.h",
     "input/peak_gpu_memory_tracker_impl.cc",
     "input/peak_gpu_memory_tracker_impl.h",
-    "input/render_input_router_delegate_impl.cc",
-    "input/render_input_router_delegate_impl.h",
-    "input/render_input_router_iterator_impl.cc",
-    "input/render_input_router_iterator_impl.h",
-    "input/render_input_router_support_base.cc",
-    "input/render_input_router_support_base.h",
-    "input/render_input_router_support_child_frame.cc",
-    "input/render_input_router_support_child_frame.h",
     "layers/layer_context_impl.cc",
     "layers/layer_context_impl.h",
     "layers/viz_layer_tree_host_impl.cc",
@@ -292,8 +280,6 @@ viz_component("service") {
     "//cc/base",
     "//cc/paint",
     "//components/crash/core/common:crash_key",
-    "//components/input",
-    "//components/input:mojom",
     "//components/startup_metric_utils",
 
     # Note that dependency on //gpu/ipc/client is for MappableBuffer. This
@@ -317,7 +303,6 @@ viz_component("service") {
     "//services/viz/privileged/mojom",
     "//skia",
     "//skia:skcms",
-    "//third_party/blink/public/common",
     "//third_party/libyuv",
     "//ui/base:ozone_buildflags",
     "//ui/display/types",
@@ -436,14 +421,6 @@ viz_component("service") {
       "frame_sinks/external_begin_frame_source_android.h",
       "gl/throw_uncaught_exception.cc",
       "gl/throw_uncaught_exception.h",
-      "input/android_state_transfer_handler.cc",
-      "input/android_state_transfer_handler.h",
-      "input/fling_scheduler_android.cc",
-      "input/fling_scheduler_android.h",
-      "input/render_input_router_support_android.cc",
-      "input/render_input_router_support_android.h",
-      "input/viz_touch_state_handler.cc",
-      "input/viz_touch_state_handler.h",
     ]
 
     deps += [
@@ -645,8 +622,6 @@ viz_source_set("unit_tests") {
     "gl/mock_gpu_service_impl.cc",
     "gl/mock_gpu_service_impl.h",
     "hit_test/hit_test_aggregator_unittest.cc",
-    "input/mock_input_manager.cc",
-    "input/mock_input_manager.h",
     "layers/layer_context_impl_animation_unittest.cc",
     "layers/layer_context_impl_base_unittest.cc",
     "layers/layer_context_impl_base_unittest.h",
@@ -697,7 +672,6 @@ viz_source_set("unit_tests") {
     "//cc:test_support",
     "//cc/mojo_embedder",
     "//cc/paint",
-    "//components/input",
     "//components/viz/client",
     "//components/viz/common",
     "//components/viz/host",
@@ -776,9 +750,6 @@ viz_source_set("unit_tests") {
       "display/overlay_processor_surface_control_unittest.cc",
       "display/overlay_unittest.cc",
       "frame_sinks/external_begin_frame_source_android_unittest.cc",
-      "frame_sinks/fling_scheduler_android_unittest.cc",
-      "input/android_state_transfer_handler_unittest.cc",
-      "input/viz_touch_state_handler_unittest.cc",
     ]
     deps += [ "//ui/events:motionevent_jni_headers" ]
   }
@@ -845,7 +816,6 @@ if (is_android) {
     sources = [
       "java/src/org/chromium/components/viz/service/frame_sinks/ExternalBeginFrameSourceAndroid.java",
       "java/src/org/chromium/components/viz/service/gl/ThrowUncaughtException.java",
-      "java/src/org/chromium/components/viz/service/input/InputTransferHandlerViz.java",
     ]
   }
 
@@ -853,7 +823,6 @@ if (is_android) {
     sources = [
       "java/src/org/chromium/components/viz/service/frame_sinks/ExternalBeginFrameSourceAndroid.java",
       "java/src/org/chromium/components/viz/service/gl/ThrowUncaughtException.java",
-      "java/src/org/chromium/components/viz/service/input/InputTransferHandlerViz.java",
     ]
   }
 }

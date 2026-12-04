@@ -271,7 +271,6 @@ source_set("intents") {
   deps = [
     ":app_types",
     "//base",
-    "//third_party/blink/public/common",
     "//url",
   ]
 

@@ -28,7 +28,6 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
-#include "components/input/utils.h"
 #include "components/viz/common/features.h"
 #include "components/viz/common/performance_hint_utils.h"
 #include "components/viz/common/quads/compositor_frame.h"
@@ -41,7 +40,6 @@
 #include "components/viz/service/frame_sinks/shared_image_interface_provider.h"
 #include "components/viz/service/frame_sinks/video_capture/capturable_frame_sink.h"
 #include "components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.h"
-#include "components/viz/service/input/input_manager.h"
 #include "components/viz/service/performance_hint/hint_session.h"
 #include "components/viz/service/surfaces/pending_copy_output_request.h"
 #include "components/viz/service/surfaces/surface.h"
@@ -116,10 +114,6 @@ FrameSinkManagerImpl::FrameSinkManagerImpl(const InitParams& params)
   }
   surface_manager_.AddObserver(&hit_test_manager_);
   surface_manager_.AddObserver(this);
-
-  if (input::InputUtils::IsTransferInputToVizSupported()) {
-    input_manager_ = std::make_unique<InputManager>(this);
-  }
 
 #if BUILDFLAG(IS_MAC)
   // The VSyncProviderMac must execute on the Viz thread.
@@ -203,15 +197,6 @@ void FrameSinkManagerImpl::BindAndSetClient(
              frame_sink_manager_receiver_);
   client_remote_.Bind(std::move(client));
   client_ = client_remote_.get();
-
-  if (client_ && input_manager_) {
-    base::ReadOnlySharedMemoryRegion region =
-        input_manager_->DuplicateVizTouchStateRegion();
-    if (region.IsValid()) {
-      // Send via the Mojo interface implemented by HostFrameSinkManager.
-      client_->OnVizTouchStateAvailable(std::move(region));
-    }
-  }
 }
 
 void FrameSinkManagerImpl::SetLocalClient(
@@ -221,15 +206,6 @@ void FrameSinkManagerImpl::SetLocalClient(
   CHECK(!ui_task_runner_);
   client_ = client;
   ui_task_runner_ = ui_task_runner;
-}
-
-void FrameSinkManagerImpl::SetInputManagerForTesting(
-    std::unique_ptr<InputManager> input_manager) {
-  if (!input::InputUtils::IsTransferInputToVizSupported()) {
-    return;
-  }
-
-  input_manager_ = std::move(input_manager);
 }
 
 void FrameSinkManagerImpl::RegisterFrameSinkId(const FrameSinkId& frame_sink_id,
@@ -255,8 +231,6 @@ void FrameSinkManagerImpl::InvalidateFrameSinkId(
   surface_manager_.InvalidateFrameSinkId(frame_sink_id);
   if (video_detector_)
     video_detector_->OnFrameSinkIdInvalidated(frame_sink_id);
-
-  MaybeEraseHitTestQuery(frame_sink_id);
 
   pending_non_empty_frame_notifications_.erase(frame_sink_id);
 
@@ -343,12 +317,6 @@ void FrameSinkManagerImpl::CreateRootCompositorFrameSink(
     root_frame_sink_id_ = frame_sink_id;
   }
 
-  bool create_input_receiver = false;
-#if BUILDFLAG(IS_ANDROID)
-  create_input_receiver = params->create_input_receiver;
-#endif
-  gpu::SurfaceHandle widget = params->widget;
-
   // Creating RootCompositorFrameSinkImpl can fail and return null.
   auto root_compositor_frame_sink = RootCompositorFrameSinkImpl::Create(
       std::move(params), this, output_surface_provider_, restart_id_,
@@ -357,16 +325,7 @@ void FrameSinkManagerImpl::CreateRootCompositorFrameSink(
 
   if (root_compositor_frame_sink) {
     root_sink_map_[frame_sink_id] = std::move(root_compositor_frame_sink);
-    if (GetInputManager()) {
-      GetInputManager()->OnCreateCompositorFrameSink(
-          frame_sink_id,
-          /*is_root=*/true,
-          /*render_input_router_config=*/nullptr, create_input_receiver,
-          widget);
-    }
   }
-
-  MaybeAddHitTestQuery(frame_sink_id);
 }
 
 #if BUILDFLAG(IS_MAC)
@@ -416,8 +375,7 @@ void FrameSinkManagerImpl::CreateCompositorFrameSink(
     const FrameSinkId& frame_sink_id,
     const std::optional<FrameSinkBundleId>& bundle_id,
     mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-    mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-    input::mojom::RenderInputRouterConfigPtr render_input_router_config) {
+    mojo::PendingRemote<mojom::CompositorFrameSinkClient> client) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   TRACE_EVENT("viz", "FrameSinkManagerImpl::CreateCompositorFrameSink",
               "frame_sink_id", frame_sink_id);
@@ -445,20 +403,6 @@ void FrameSinkManagerImpl::CreateCompositorFrameSink(
 
   sink_map_[frame_sink_id] = std::make_unique<CompositorFrameSinkImpl>(
       this, frame_sink_id, bundle_id, std::move(receiver), std::move(client));
-
-  if (GetInputManager()) {
-    GetInputManager()->OnCreateCompositorFrameSink(
-        frame_sink_id,
-        /*is_root=*/false, std::move(render_input_router_config),
-        /*create_input_receiver=*/false, gpu::SurfaceHandle());
-    // Set BeginFrameSource here since RenderInputRouter associated with
-    // |frame_sink_id| would've been created by now.
-    FrameSinkSourceMapping* mapping =
-        base::FindOrNull(frame_sink_source_map_, frame_sink_id);
-    if (mapping && mapping->source) {
-      GetInputManager()->SetBeginFrameSource(frame_sink_id, mapping->source);
-    }
-  }
 }
 
 void FrameSinkManagerImpl::DestroyCompositorFrameSink(
@@ -890,13 +834,6 @@ void FrameSinkManagerImpl::RecursivelyAttachBeginFrameSource(
     CompositorFrameSinkSupport* support =
         base::FindPtrOrNull(support_map_, frame_sink_id);
     if (support) {
-      // Updates the InputManager(or FlingScheduler) of BeginFrameSource changes
-      // before CompositorFrameSinkSupport since it is 1:1 with
-      // RenderInputRouter (for layer tree frame sinks associated CFSS) and
-      // updating it earlier may cause UAF bugs.
-      if (GetInputManager()) {
-        GetInputManager()->SetBeginFrameSource(frame_sink_id, source);
-      }
       support->SetBeginFrameSource(source);
     }
   }
@@ -921,13 +858,6 @@ void FrameSinkManagerImpl::RecursivelyDetachBeginFrameSource(
     CompositorFrameSinkSupport* support =
         base::FindPtrOrNull(support_map_, frame_sink_id);
     if (support) {
-      // Updates the InputManager(or FlingScheduler) of BeginFrameSource changes
-      // before CompositorFrameSinkSupport since it is 1:1 with
-      // RenderInputRouter (for layer tree frame sinks associated CFSS) and
-      // updating it earlier may cause UAF bugs.
-      if (GetInputManager()) {
-        GetInputManager()->SetBeginFrameSource(frame_sink_id, nullptr);
-      }
       support->SetBeginFrameSource(nullptr);
     }
   }
@@ -1026,10 +956,6 @@ bool FrameSinkManagerImpl::ChildContains(
       return true;
   }
   return false;
-}
-
-InputManager* FrameSinkManagerImpl::GetInputManager() {
-  return input_manager_.get();
 }
 
 bool FrameSinkManagerImpl::SubmitHitTestRegionList(
@@ -1386,30 +1312,6 @@ bool FrameSinkManagerImpl::ThrottleIntervalHasEffect() const {
          throttle_interval_ > global_throttle_interval_;
 }
 
-void FrameSinkManagerImpl::MaybeEraseHitTestQuery(
-    const FrameSinkId& frame_sink_id) {
-  if (!input::InputUtils::IsTransferInputToVizSupported()) {
-    return;
-  }
-  display_hit_test_query_.erase(frame_sink_id);
-}
-
-void FrameSinkManagerImpl::MaybeAddHitTestQuery(
-    const FrameSinkId& frame_sink_id) {
-  if (!input::InputUtils::IsTransferInputToVizSupported()) {
-    return;
-  }
-  CompositorFrameSinkSupport* support =
-      base::FindPtrOrNull(support_map_, frame_sink_id);
-  // Only create a HitTestQuery for `frame_sink_id` if `InputOnViz` flag is
-  // enabled and a corresponding CompositorFrameSinkSupport* has been created
-  // for this RootCompositorFrameSink.
-  if (support) {
-    display_hit_test_query_[frame_sink_id] = std::make_unique<HitTestQuery>(
-        support->GetHitTestAggregator()->GetDataProviderSafeRef());
-  }
-}
-
 void FrameSinkManagerImpl::CacheSurfaceAnimationManager(
     const blink::ViewTransitionToken& transition_token,
     std::unique_ptr<SurfaceAnimationManager> manager) {
@@ -1547,17 +1449,6 @@ void FrameSinkManagerImpl::SetSameDocNavigationScreenshotSize(
   std::move(callback).Run();
 }
 
-void FrameSinkManagerImpl::GetForceEnableZoomState(
-    const FrameSinkId& frame_sink_id,
-    GetForceEnableZoomStateCallback callback) {
-  CHECK(GetInputManager());
-  CHECK(GetInputManager()->GetRenderInputRouterFromFrameSinkId(frame_sink_id));
-  bool enabled = GetInputManager()
-                     ->GetRenderInputRouterFromFrameSinkId(frame_sink_id)
-                     ->GetForceEnableZoom();
-  std::move(callback).Run(enabled);
-}
-
 void FrameSinkManagerImpl::WaitForSurfaceAnimationManager(
     const FrameSinkId& frame_sink_id,
     WaitForSurfaceAnimationManagerCallback callback) {
@@ -1582,25 +1473,6 @@ void FrameSinkManagerImpl::EnableFrameSinkManagerTestApi(
     mojo::PendingReceiver<mojom::FrameSinkManagerTestApi> receiver) {
   CHECK(!test_api_receiver_.is_bound());
   test_api_receiver_.Bind(std::move(receiver));
-}
-
-void FrameSinkManagerImpl::SetupRendererInputRouterDelegateRegistry(
-    mojo::PendingReceiver<mojom::RendererInputRouterDelegateRegistry>
-        receiver) {
-  input_manager_->SetupRendererInputRouterDelegateRegistry(std::move(receiver));
-}
-
-void FrameSinkManagerImpl::NotifyRendererBlockStateChanged(
-    bool blocked,
-    const std::vector<FrameSinkId>& render_input_routers) {
-  input_manager_->NotifyRendererBlockStateChanged(blocked,
-                                                  render_input_routers);
-}
-
-void FrameSinkManagerImpl::RequestInputBack() {
-  bool success = input_manager_->ReturnInputBackToBrowser();
-  TRACE_EVENT_INSTANT("viz", "FrameSinkManagerImpl::RequestInputBack",
-                      "success", success);
 }
 
 void FrameSinkManagerImpl::RequestBeginFrameForGpuService(bool toggle) {

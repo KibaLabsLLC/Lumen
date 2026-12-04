@@ -11,9 +11,6 @@ specific_include_rules = {
   "instance_registry\\.h": [
     "+ui/aura/window.h",
   ],
-  "intent_util\\.cc" : [
-    "+third_party/blink/public/common/mime_util/mime_util.h",
-  ],
   "instance\\.h": [
     "+ui/aura/window.h",
   ],

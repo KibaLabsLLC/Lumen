@@ -24,7 +24,6 @@
 #include "base/memory/weak_ptr.h"
 #include "base/observer_list.h"
 #include "base/time/time.h"
-#include "components/input/render_input_router.mojom.h"
 #include "components/viz/common/hit_test/hit_test_data_provider.h"
 #include "components/viz/common/hit_test/hit_test_query.h"
 #include "components/viz/common/hit_test/hit_test_region_observer.h"
@@ -198,9 +197,7 @@ class VIZ_HOST_EXPORT HostFrameSinkManager
   void CreateCompositorFrameSink(
       const FrameSinkId& frame_sink_id,
       mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-      input::mojom::RenderInputRouterConfigPtr render_input_router_config =
-          nullptr);
+      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client);
 
   // Creates a connection to control a set of related frame sinks through
   // batched IPCs on the FrameSinkBundle and FrameSinkBundleClient interfaces.
@@ -275,32 +272,6 @@ class VIZ_HOST_EXPORT HostFrameSinkManager
                            std::unique_ptr<CopyOutputRequest> request,
                            bool capture_exact_surface_id = false,
                            base::TimeDelta timeout = base::TimeDelta());
-
-  // Setup the connection between the Browser (at RenderWidgetHost level) and
-  // the VizCompositor thread (at InputManager level) to allow transferring
-  // information from Viz to the Browser and vice versa. Viz can inform Browser
-  // about inputs that it process on VizCompositor thread, and Browser can
-  // inform Viz about |TouchTransferState| to start processing input events for
-  // a sequence.
-  void SetupRenderInputRouterDelegateConnection(
-      const FrameSinkId& frame_sink_id,
-      mojo::PendingAssociatedRemote<
-          input::mojom::RenderInputRouterDelegateClient>
-          rir_delegate_client_remote,
-      mojo::PendingAssociatedReceiver<input::mojom::RenderInputRouterDelegate>
-          rir_delegate_receiver);
-
-  // Notifies the VizCompositor thread (at InputManager level) about block state
-  // changes of |render_input_routers|, for input event handling with
-  // InputVizard.
-  void NotifyRendererBlockStateChanged(
-      bool blocked,
-      const std::vector<FrameSinkId>& render_input_routers);
-
-  // Requests input handling to be transferred back to BrowserMain thread from
-  // VizCompositor thread for cases like touch selection, overscrolls. See
-  // crbug.com/392044047 for more details.
-  void RequestInputBack();
 
   const VizTouchState* GetVizTouchStatePtr() const;
 
@@ -422,8 +393,7 @@ class VIZ_HOST_EXPORT HostFrameSinkManager
       const FrameSinkId& frame_sink_id,
       std::optional<FrameSinkBundleId> bundle_id,
       mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-      input::mojom::RenderInputRouterConfigPtr render_input_router_config);
+      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client);
 
   // Handles connection loss to |frame_sink_manager_remote_|. This should only
   // happen when the GPU process crashes.
@@ -457,8 +427,6 @@ class VIZ_HOST_EXPORT HostFrameSinkManager
   void OnViewTransitionResourcesCaptured(
       const blink::ViewTransitionToken& transition_token) override;
 
-  mojo::Remote<mojom::RendererInputRouterDelegateRegistry>
-      rir_delegate_registry_;
   // Connections to/from FrameSinkManagerImpl.
   mojo::Remote<mojom::FrameSinkManager> frame_sink_manager_remote_;
   // This will point to |frame_sink_manager_remote_| if using mojo or it may

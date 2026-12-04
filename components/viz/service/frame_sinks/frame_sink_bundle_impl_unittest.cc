@@ -134,8 +134,7 @@ struct TestFrameSink {
     }
     manager_->CreateCompositorFrameSink(
         id, bundle_id, frame_sink.BindNewPipeAndPassReceiver(),
-        client_receiver_.BindNewPipeAndPassRemote(),
-        /* render_input_router_config= */ nullptr);
+        client_receiver_.BindNewPipeAndPassRemote());
     manager_->GetFrameSinkForId(id)->SetNeedsBeginFrame(true);
   }
 

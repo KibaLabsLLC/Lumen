@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "base/time/time.h"
-#include "components/input/render_input_router.mojom.h"
 #include "components/viz/common/surfaces/frame_sink_bundle_id.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -60,9 +59,7 @@ class TestFrameSinkManagerImpl : public mojom::FrameSinkManager {
       const FrameSinkId& frame_sink_id,
       const std::optional<FrameSinkBundleId>& bundle_id,
       mojo::PendingReceiver<mojom::CompositorFrameSink> receiver,
-      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-      input::mojom::RenderInputRouterConfigPtr render_input_router_config)
-      override {}
+      mojo::PendingRemote<mojom::CompositorFrameSinkClient> client) override {}
   void DestroyCompositorFrameSink(
       const FrameSinkId& frame_sink_id,
       DestroyCompositorFrameSinkCallback callback) override;
@@ -102,13 +99,6 @@ class TestFrameSinkManagerImpl : public mojom::FrameSinkManager {
   void EnableFrameSinkManagerTestApi(
       mojo::PendingReceiver<mojom::FrameSinkManagerTestApi> receiver) override {
   }
-  void SetupRendererInputRouterDelegateRegistry(
-      mojo::PendingReceiver<mojom::RendererInputRouterDelegateRegistry>
-          receiver) override {}
-  void NotifyRendererBlockStateChanged(
-      bool blocked,
-      const std::vector<FrameSinkId>& render_input_routers) override {}
-  void RequestInputBack() override {}
 
   mojo::Receiver<mojom::FrameSinkManager> receiver_{this};
   mojo::Remote<mojom::FrameSinkManagerClient> client_;

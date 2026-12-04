@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/compiler_specific.h"
+#include "base/containers/fixed_flat_set.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
@@ -22,7 +23,6 @@
 #include "base/strings/string_util.h"
 #include "base/strings/to_string.h"
 #include "base/values.h"
-#include "third_party/blink/public/common/mime_util/mime_util.h"
 
 namespace {
 
@@ -50,6 +50,42 @@ bool ComponentMatched(std::string_view intent_component,
                       std::string_view filter_component) {
   return filter_component == kWildCardAny ||
          intent_component == filter_component;
+}
+
+// Types that are excluded from the rule that allows all text/ types because,
+// while they are technically text, a user is very unlikely to expect them
+// rendered in text form. Kept in sync with
+// //third_party/blink/common/mime_util/mime_util.cc so that App Service does not
+// need a dependency on Blink.
+constexpr auto kUnsupportedTextTypes =
+    base::MakeFixedFlatSet<std::string_view>({
+        "text/calendar",
+        "text/x-calendar",
+        "text/x-vcalendar",
+        "text/vcalendar",
+        "text/vcard",
+        "text/x-vcard",
+        "text/directory",
+        "text/ldif",
+        "text/qif",
+        "text/x-qif",
+        "text/x-csv",
+        "text/x-vcf",
+        "text/rtf",
+        "text/comma-separated-values",
+        "text/csv",
+        "text/tab-separated-values",
+        "text/tsv",
+        "text/ofx",                          // https://crbug.com/162238
+        "text/vnd.sun.j2me.app-descriptor",  // https://crbug.com/176450
+        "text/x-ms-iqy",                     // https://crbug.com/1054863
+        "text/x-ms-odc",                     // https://crbug.com/1054863
+        "text/x-ms-rqy",                     // https://crbug.com/1054863
+        "text/x-ms-contact"                  // https://crbug.com/1054863
+    });
+
+bool IsUnsupportedTextMimeType(std::string_view mime_type) {
+  return kUnsupportedTextTypes.contains(base::ToLowerASCII(mime_type));
 }
 
 }  // namespace
@@ -221,7 +257,7 @@ bool IsGenericFileHandler(const apps::IntentPtr& intent,
     for (const auto& file : intent->files) {
       DCHECK(file);
       if (file->mime_type.has_value() &&
-          blink::IsUnsupportedTextMimeType(file->mime_type.value())) {
+          IsUnsupportedTextMimeType(file->mime_type.value())) {
         return true;
       }
     }

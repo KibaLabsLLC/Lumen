@@ -27,9 +27,7 @@ import "services/viz/public/mojom/compositing/surface_info.mojom";
 import "services/viz/public/mojom/compositing/video_detector_observer.mojom";
 import "services/viz/public/mojom/hit_test/aggregated_hit_test_region.mojom";
 import "third_party/blink/public/mojom/tokens/tokens.mojom";
-import "third_party/blink/public/mojom/widget/platform_widget.mojom";
 import "ui/gfx/geometry/mojom/geometry.mojom";
-import "components/input/render_input_router.mojom";
 
 // Initialization parameters for a RootCompositorFrameSink.
 struct RootCompositorFrameSinkParams {
@@ -40,10 +38,6 @@ struct RootCompositorFrameSinkParams {
   bool send_swap_size_notifications = false;
   // Disables begin frame rate limiting for the display compositor.
   bool disable_frame_rate_limit = false;
-
-  // Whether to create a surface control input receiver on Viz.
-  [EnableIf=is_android]
-  bool create_input_receiver = false;
 
   // Whether to enable the heuristic for detecting video conferencing in the
   // frame interval decider.
@@ -162,15 +156,11 @@ interface FrameSinkManager {
   // in batch with notifications for other bundled frame sinks; it also means
   // the client can submit frames for this sink in batch with other bundled
   // sinks using the FrameSinkBundle interface.
-  //
-  // `config` is only set when `InputOnViz` flag is enabled,
-  // and a layer tree frame sink for renderer is being requested.
   CreateCompositorFrameSink(
       FrameSinkId frame_sink_id,
       FrameSinkBundleId? bundle_id,
       pending_receiver<CompositorFrameSink> compositor_frame_sink,
-      pending_remote<CompositorFrameSinkClient> compositor_frame_sink_client,
-      input.mojom.RenderInputRouterConfig? config);
+      pending_remote<CompositorFrameSinkClient> compositor_frame_sink_client);
 
   // Destroys CompositorFrameSink created by Create[Root]CompositorFrameSink().
   // This function should only be used synchronously for destroying root
@@ -265,23 +255,6 @@ interface FrameSinkManager {
   [RuntimeFeature=EnableVizTestApis]
   EnableFrameSinkManagerTestApi(
       pending_receiver<FrameSinkManagerTestApi> receiver);
-
-  // Sets up the RendererInputRouterDelegateRegistry interface for managing
-  // RenderInputRouterDelegate connections between RenderWidgetHosts (on
-  // CrBrowserMain thread) and the InputManager (on VizCompositor thread).
-  SetupRendererInputRouterDelegateRegistry(
-    pending_receiver<RendererInputRouterDelegateRegistry> receiver);
-
-  // Notifies list of RenderInputRouters of their block state changes for input
-  // event handling on the VizCompositorThread.
-  NotifyRendererBlockStateChanged(
-    bool blocked,
-    array<FrameSinkId> render_input_routers);
-
-  // Requests input handling to be transferred back to the CrBrowserMain thread
-  // from the VizCompositorThread. Safe to call even if the VizCompositorThread
-  // is not currently handling input, the request is a no-op in that case.
-  RequestInputBack();
 };
 
 // The FrameSinkManagerClient interface is implemented by the Display
@@ -339,25 +312,6 @@ interface FrameSinkManagerClient {
   // shutdown the old renderer process.
   OnViewTransitionResourcesCaptured(
       blink.mojom.ViewTransitionToken transition_token);
-};
-
-// Implemented by the GPU process (VizCompositorThread) and called from the
-// browser process (CrBrowserMain thread). This allows the
-// RenderInputRouterDelegate[Client] interface to use the same mojo pipe to
-// send/receive information for input handling between the CrBrowserMain and the
-// VizCompositorThread.
-interface RendererInputRouterDelegateRegistry {
-  // Setup the connection between the Browser (at RenderWidgetHost level) and
-  // the VizCompositor thread (at InputManager level) in both directions to
-  // allow transferring information from Viz to the Browser and vice versa,
-  // when the VizCompositor thread is handling input using RenderInputRouters
-  // with InputVizard. This connection is per FrameSinkId.
-  SetupRenderInputRouterDelegateConnection(
-      FrameSinkId id,
-      pending_associated_remote<input.mojom.RenderInputRouterDelegateClient>
-          rir_delegate_client_remote,
-      pending_associated_receiver<input.mojom.RenderInputRouterDelegate>
-          rir_delegate_receiver);
 };
 
 // Initialization parameters for CreateCompositorDisplayLink.
