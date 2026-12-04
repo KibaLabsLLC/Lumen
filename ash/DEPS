@@ -7,7 +7,6 @@ include_rules = [
   "+cc/paint",
   "+components/access_code_cast",
   "+components/account_id",
-  "+components/history",
   "+components/favicon",
   "+components/favicon_base",
   "+components/app_constants",

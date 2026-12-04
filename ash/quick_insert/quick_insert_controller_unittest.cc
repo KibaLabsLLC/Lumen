@@ -35,15 +35,12 @@
 #include "ash/shell.h"
 #include "ash/test/ash_test_base.h"
 #include "ash/test/view_drawn_waiter.h"
-#include "base/files/scoped_temp_dir.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/scoped_observation.h"
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/mock_callback.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_future.h"
-#include "components/history/core/browser/history_service.h"
-#include "components/history/core/test/history_service_test_util.h"
 #include "components/metrics/structured/structured_events.h"
 #include "components/metrics/structured/test/test_structured_metrics_recorder.h"
 #include "components/prefs/pref_registry_simple.h"
@@ -166,23 +163,16 @@ class TestQuickInsertClient : public MockQuickInsertClient {
   TestQuickInsertClient(QuickInsertController* controller, PrefService* prefs)
       : controller_(controller) {
     controller_->SetClient(this);
-    CHECK(history_dir_.CreateUniqueTempDir());
-    history_service_ =
-        history::CreateHistoryService(history_dir_.GetPath(), true);
     // Set default behaviours. These can be overridden with `WillOnce` and
     // `WillRepeatedly`.
     ON_CALL(*this, GetSharedURLLoaderFactory)
         .WillByDefault(
             base::MakeRefCounted<network::TestSharedURLLoaderFactory>);
-    ON_CALL(*this, GetHistoryService)
-        .WillByDefault(Return(history_service_.get()));
   }
   ~TestQuickInsertClient() override { controller_->SetClient(nullptr); }
 
  private:
   raw_ptr<QuickInsertController> controller_ = nullptr;
-  base::ScopedTempDir history_dir_;
-  std::unique_ptr<history::HistoryService> history_service_;
 };
 
 class QuickInsertControllerTest : public AshTestBase {

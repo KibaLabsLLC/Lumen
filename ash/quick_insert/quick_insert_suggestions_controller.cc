@@ -25,7 +25,6 @@ namespace ash {
 namespace {
 
 constexpr int kMaxRecentFiles = 10;
-constexpr int kMaxRecentLinks = 10;
 constexpr base::TimeDelta kMaxLocalFileSuggestionRecencyDelta = base::Days(30);
 constexpr base::TimeDelta kMaxLocalFileCategoryRecencyDelta = base::Days(3652);
 
@@ -114,15 +113,7 @@ void QuickInsertSuggestionsController::GetSuggestions(
     // asking for 1 result.
     // TODO: b/357740941: Request only one Drive file once directory filtering
     // is implemented inside DriveFS.
-    // TODO: b/366237507 - Request only one Link result once HistoryService
-    // supports filtering.
     switch (category) {
-      case QuickInsertCategory::kLinks:
-        link_suggester_.GetSuggestedLinks(
-            client.GetHistoryService(), client.GetFaviconService(),
-            /*max_results=*/10,
-            base::BindRepeating(&GetMostRecentResults, 1).Then(callback));
-        break;
       case QuickInsertCategory::kLocalFiles: {
         const size_t max_results = 3;
         client.GetRecentLocalFileResults(
@@ -156,11 +147,9 @@ void QuickInsertSuggestionsController::GetSuggestionsForCategory(
     case QuickInsertCategory::kLobsterWithSelectedText:
       NOTREACHED();
     case QuickInsertCategory::kLinks:
-      // TODO: b/366237507 - Request only kMaxRecentLinks results once
-      // HistoryService supports filtering.
-      link_suggester_.GetSuggestedLinks(
-          client.GetHistoryService(), client.GetFaviconService(),
-          kMaxRecentLinks * 3, std::move(callback));
+      // Link suggestions are derived from browsing history, which this tree
+      // does not have.
+      callback.Run({});
       return;
     case QuickInsertCategory::kEmojisGifs:
     case QuickInsertCategory::kEmojis:
