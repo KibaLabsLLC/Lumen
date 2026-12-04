@@ -107,8 +107,8 @@ class DeskModel {
   DeskModel& operator=(const DeskModel&) = delete;
   virtual ~DeskModel();
 
-  // TODO(crbug.com/1320805): Once DeskSyncBridge is set to support saved desk,
-  // add methods to support operations on both types of templates.
+  // TODO(crbug.com/1320805): Add methods to support operations on both types
+  // of templates.
   // Returns all entries in the model.
   virtual GetAllEntriesResult GetAllEntries() = 0;
 

@@ -116,10 +116,8 @@ class ASH_PUBLIC_EXPORT DeskTemplate {
   }
   const std::string& client_cache_guid() const { return client_cache_guid_; }
 
-  // Used in cases where copies of a DeskTemplate are needed to be made.
-  // This specifically used in the DeskSyncBridge which requires a map
-  // of DeskTemplate unique pointers to be valid and needs to pass
-  // that information in DeskModel callbacks.
+  // Used in cases where copies of a DeskTemplate are needed to be made, e.g.
+  // to hand out a map of DeskTemplate unique pointers in DeskModel callbacks.
   std::unique_ptr<DeskTemplate> Clone() const;
 
   // Indicates the last time the user created or updated this template.
@@ -190,7 +188,7 @@ class ASH_PUBLIC_EXPORT DeskTemplate {
   bool should_launch_on_startup_ = false;
 
   // The device sync id associated with this desk template. This is only set
-  // for templates saved via `DeskSyncBridge`.
+  // for templates populated from a sync proto.
   std::string client_cache_guid_;
 
   // Contains the app launching and window information that can be used to

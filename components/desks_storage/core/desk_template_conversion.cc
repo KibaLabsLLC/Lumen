@@ -868,7 +868,6 @@ base::ListValue ConvertURLsToBrowserAppTabValues(
 
 std::string GetAppTypeForJson(apps::AppRegistryCache* apps_cache,
                               const std::string& app_id) {
-  // This switch should follow the same structure as DeskSyncBridge#FillApp.
   switch (apps_cache->GetAppType(app_id)) {
     case apps::AppType::kWeb:
     case apps::AppType::kSystemWeb:
