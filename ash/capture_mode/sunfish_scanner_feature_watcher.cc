@@ -10,10 +10,16 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "base/functional/bind.h"
-#include "components/lens/lens_overlay_permission_utils.h"
 #include "ui/aura/window.h"
 
 namespace ash {
+namespace {
+
+// Mirrors `lens::prefs::kLensOverlaySettings`. Kept local so Ash does not
+// depend on //components/lens.
+constexpr char kLensOverlaySettingsPref[] = "lens.policy.lens_overlay_settings";
+
+}  // namespace
 
 SunfishScannerFeatureWatcher::SunfishScannerFeatureWatcher(
     SessionControllerImpl& session_controller,
@@ -72,8 +78,7 @@ void SunfishScannerFeatureWatcher::OnActiveUserPrefServiceChanged(
                           weak_ptr_factory_.GetWeakPtr());
 
   // Sunfish prefs:
-  pref_change_registrar_.Add(lens::prefs::kLensOverlaySettings,
-                             update_feature_states);
+  pref_change_registrar_.Add(kLensOverlaySettingsPref, update_feature_states);
 
   // Scanner prefs:
   pref_change_registrar_.Add(prefs::kScannerEnabled, update_feature_states);
