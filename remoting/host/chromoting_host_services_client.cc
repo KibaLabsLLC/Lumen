@@ -33,6 +33,7 @@
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
+#elif BUILDFLAG(IS_MAC)
 #include "base/mac/process_requirement.h"
 #include "remoting/host/mac/constants_mac.h"
 #endif

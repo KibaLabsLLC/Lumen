@@ -33,7 +33,9 @@
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/perfetto/include/perfetto/tracing/tracing.h"
+#if BUILDFLAG(IS_MAC)
 #include "base/mac/workgroup.h"
+#endif
 #include "base/test/scoped_command_line.h"
 
 namespace viz {
