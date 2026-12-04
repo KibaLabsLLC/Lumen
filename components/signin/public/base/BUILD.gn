@@ -117,7 +117,6 @@ static_library("base") {
 
   if (is_chromeos) {
     deps += [ "//components/user_manager" ]
-    public_deps += [ "//components/account_manager_core" ]
   }
 
   if (enable_dice_support) {

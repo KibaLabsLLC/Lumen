@@ -23,7 +23,6 @@ component("proxy_config") {
   deps = [
     "//base",
     "//components/enterprise/net/core",
-    "//components/policy/core/common",
     "//components/prefs",
     "//components/strings",
     "//net",
@@ -37,7 +36,10 @@ component("proxy_config") {
   if (is_chromeos) {
     check_includes = false
   } else {
-    deps += [ "//components/pref_registry" ]
+    deps += [
+      "//components/policy/core/common",
+      "//components/pref_registry",
+    ]
   }
 }
 

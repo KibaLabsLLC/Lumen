@@ -23,7 +23,6 @@
 #include "components/enterprise/net/core/auth_scope_metadata.h"
 #include "components/enterprise/net/core/features.h"
 #include "components/enterprise/net/core/prefs.h"
-#include "components/policy/core/common/policy_logger.h"
 #include "components/prefs/pref_service.h"
 #include "net/base/auth.h"
 #include "net/base/proxy_chain.h"

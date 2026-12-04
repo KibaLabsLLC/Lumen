@@ -29,7 +29,6 @@
 #include "base/task/thread_pool.h"
 #include "components/account_manager_core/account.h"
 #include "components/account_manager_core/chromeos/tokens.pb.h"
-#include "components/policy/core/common/policy_pref_names.h"
 #include "components/prefs/pref_service.h"
 #include "crypto/obsolete/sha1.h"
 #include "google_apis/gaia/gaia_access_token_fetcher.h"
@@ -609,12 +608,6 @@ void AccountManager::UpsertAccountInternal(
     // |AccountManager::SetPrefService| has been called on this object, which in
     // turn guarantees that |pref_service_| is not null.
     DCHECK(pref_service_);
-    if (!pref_service_->GetBoolean(
-            policy::policy_prefs::kSecondaryGoogleAccountSigninAllowed)) {
-      // Secondary Account additions are disabled by policy and all flows for
-      // adding a Secondary Account are already blocked.
-      CHECK(accounts_.empty());
-    }
     accounts_.emplace(account_key, account);
     PersistAccountsAsync();
     NotifyTokenObservers(

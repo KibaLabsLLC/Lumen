@@ -56,8 +56,6 @@ static_library("core") {
       "//components/enterprise/browser/identifiers",
       "//components/error_page/common",
       "//components/language/core/browser",
-      "//components/policy:generated",
-      "//components/policy/core/common",
       "//components/signin/public/identity_manager",
       "//components/strings:components_strings",
       "//net",
@@ -65,6 +63,14 @@ static_library("core") {
       "//ui/base",
       "//url",
     ]
+    # Only the non-ChromeOS builds compile the proxy-policy helpers that read
+    # policy values.
+    if (!is_chromeos) {
+      deps += [
+        "//components/policy:generated",
+        "//components/policy/core/common",
+      ]
+    }
   }
 }
 

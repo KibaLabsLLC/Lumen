@@ -28,7 +28,6 @@ component("account_manager_core") {
 
   deps = [
     "//base",
-    "//components/policy/core/common:common_constants",
     "//components/prefs",
     "//crypto",
     "//google_apis",
@@ -74,7 +73,6 @@ source_set("unit_tests") {
     ":account_manager_core",
     ":test_support",
     "//base/test:test_support",
-    "//components/policy/core/common:common_constants",
     "//components/prefs:test_support",
     "//crypto",
     "//google_apis",

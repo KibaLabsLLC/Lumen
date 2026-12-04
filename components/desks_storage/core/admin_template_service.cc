@@ -13,7 +13,6 @@
 #include "base/values.h"
 #include "components/app_constants/constants.h"
 #include "components/desks_storage/core/desk_template_conversion.h"
-#include "components/policy/policy_constants.h"
 #include "components/services/app_service/public/cpp/app_types.h"
 
 namespace desks_storage {
