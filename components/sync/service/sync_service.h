@@ -346,15 +346,6 @@ class SyncService : public KeyedService {
   // details.
   virtual bool HasSyncConsent() const = 0;
 
-  // Returns whether the SyncService has completed at least one Sync cycle since
-  // starting up (i.e. since browser startup or signin). This can be useful
-  // in combination with GetAuthError(), if you need to know if the user's
-  // refresh token is really valid: Before a Sync cycle has been completed,
-  // Sync hasn't tried using the refresh token, so doesn't know if it's valid.
-  // TODO(crbug.com/41382444): If Chrome would persist auth errors, this would
-  // not be necessary.
-  bool HasCompletedSyncCycle() const;
-
   // The last persistent authentication error that was encountered by the
   // SyncService. It gets cleared when the error is resolved. Note that auth
   // errors are not persisted to disk, so during browser or profile startup the

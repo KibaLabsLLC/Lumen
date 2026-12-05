@@ -7,7 +7,6 @@ import("//third_party/protobuf/proto_library.gni")
 
 group("sync") {
   public_deps = [
-    "//components/sync/engine",
     "//components/sync/model",
     "//components/sync/service",
   ]

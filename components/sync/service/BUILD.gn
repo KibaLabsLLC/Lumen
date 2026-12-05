@@ -20,7 +20,6 @@ static_library("service") {
   public_deps = [
     "//base",
     "//components/sync/base",
-    "//components/sync/engine",
     "//components/sync/model",
     "//components/sync/protocol",
     "//components/sync/protocol:util",

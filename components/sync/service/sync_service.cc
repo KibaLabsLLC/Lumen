@@ -7,7 +7,6 @@
 #include <utility>
 
 #include "components/signin/public/identity_manager/account_info.h"
-#include "components/sync/engine/cycle/sync_cycle_snapshot.h"
 #include "components/sync/service/sync_user_settings.h"
 
 namespace syncer {
@@ -18,12 +17,6 @@ SyncSetupInProgressHandle::SyncSetupInProgressHandle(
 
 SyncSetupInProgressHandle::~SyncSetupInProgressHandle() {
   std::move(on_destroy_).Run();
-}
-
-bool SyncService::HasCompletedSyncCycle() const {
-  // Stats on the last Sync cycle are only available in internal "for debugging"
-  // information. Better to access that here than making clients do it.
-  return GetLastCycleSnapshotForDebugging().is_initialized();
 }
 
 bool SyncService::IsSyncFeatureEnabled() const {
