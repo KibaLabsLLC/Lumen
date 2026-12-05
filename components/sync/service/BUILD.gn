@@ -5,8 +5,6 @@
 static_library("service") {
   sources = [
     "local_data_description.h",
-    "sync_error.cc",
-    "sync_error.h",
     "sync_service.cc",
     "sync_service.h",
     "sync_service_observer.cc",
