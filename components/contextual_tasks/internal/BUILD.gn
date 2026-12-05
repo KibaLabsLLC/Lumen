@@ -85,7 +85,6 @@ source_set("unit_tests") {
     "//components/prefs:test_support",
     "//components/sessions:session_id",
     "//components/signin/public/identity_manager:test_support",
-    "//components/sync:test_support",
     "//components/sync/model",
     "//testing/gmock",
     "//testing/gtest",

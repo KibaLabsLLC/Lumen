@@ -1209,10 +1209,6 @@
     "META": {"sizes": {"includes": [5]}},
     "includes": [7470],
   },
-  "<(SHARED_INTERMEDIATE_DIR)/components/sync/service/resources/resources.grd": {
-   "META": {"sizes": {"includes": [30],}},
-    "includes": [7480],
-  },
     "<(SHARED_INTERMEDIATE_DIR)/components/webui/regional_capabilities_internals/resources/resources.grd": {
     "META": {"sizes": {"includes": [5]}},
     "includes": [7490],

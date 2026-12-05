@@ -194,7 +194,6 @@ source_set("unit_tests") {
     "//components/prefs:test_support",
     "//components/reading_list/core",
     "//components/reading_list/core:test_support",
-    "//components/sync:test_support",
     "//components/user_data_importer/common",
     "//components/user_data_importer/mojom",
     "//mojo/public/cpp/bindings",

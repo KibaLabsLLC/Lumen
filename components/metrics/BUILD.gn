@@ -656,7 +656,6 @@ if (!is_cronet_build) {
       "//components/network_time:network_time_test_support",
       "//components/prefs:test_support",
       "//components/sampling_profiler:profile_params",
-      "//components/sync:test_support",
       "//components/sync/base",
       "//components/variations",
       "//components/variations:test_support",

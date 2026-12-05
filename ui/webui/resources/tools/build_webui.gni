@@ -571,7 +571,6 @@ template("build_webui") {
         "//components/ntp_tiles/webui/resources",
         "//components/policy/resources/webui",
         "//components/signin/core/browser/resources",
-        "//components/sync/service/resources",
         "//components/ukm/debug",
         "//components/webui/flags/resources",
         "//components/webui/safe_browsing/resources",

@@ -48,7 +48,6 @@ static_library("sync_tab_context") {
   deps = [
     "//components/signin/public/identity_manager",
     "//components/sync/model",
-    "//components/sync/model/crypto",
     "//components/sync/protocol",
     "//components/sync/service",
     "//google_apis",
@@ -73,7 +72,6 @@ static_library("test_support") {
   public_deps = [
     ":sync_tab_context",
     "//base",
-    "//components/sync:test_support",
     "//components/sync/base",
     "//components/sync/model",
     "//components/sync/protocol",
@@ -84,7 +82,6 @@ static_library("test_support") {
   ]
 
   deps = [
-    "//components/sync/model/crypto",
     "//google_apis",
     "//third_party/zlib/google:compression_utils",
   ]
@@ -108,7 +105,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//components/signin/public/identity_manager",
     "//components/signin/public/identity_manager:test_support",
-    "//components/sync:test_support",
     "//components/sync/model",
     "//components/sync/protocol",
     "//components/sync/service",

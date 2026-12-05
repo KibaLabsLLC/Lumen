@@ -4361,7 +4361,6 @@ test("ash_unittests") {
     "//components/session_manager/test:test_support",
     "//components/soda",
     "//components/strings:components_strings_grit",
-    "//components/sync:test_support",
     "//components/sync_preferences:test_support",
     "//components/ukm:test_support",
     "//components/user_education/common",

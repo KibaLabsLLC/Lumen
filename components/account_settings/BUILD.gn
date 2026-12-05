@@ -52,7 +52,6 @@ source_set("unit_tests") {
     ":account_settings",
     "//base",
     "//base/test:test_support",
-    "//components/sync:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

@@ -145,7 +145,6 @@ source_set("unit_tests") {
     "//components/sharing_message/ios_push",
     "//components/sharing_message/proto",
     "//components/strings",
-    "//components/sync:test_support",
     "//components/sync/model",
     "//components/sync_device_info",
     "//components/sync_device_info:test_support",

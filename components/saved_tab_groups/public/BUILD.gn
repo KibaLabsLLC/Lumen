@@ -149,7 +149,6 @@ source_set("unit_tests") {
     "//components/saved_tab_groups/proto",
     "//components/saved_tab_groups/test_support",
     "//components/sync",
-    "//components/sync:test_support",
     "//components/sync_device_info",
     "//components/sync_device_info:test_support",
     "//components/tab_groups",

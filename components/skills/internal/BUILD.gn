@@ -117,7 +117,6 @@ source_set("unit_tests") {
     "//components/skills/mocks",
     "//components/skills/proto",
     "//components/skills/public",
-    "//components/sync:test_support",
     "//components/sync/base",
     "//components/sync/model",
     "//components/sync/protocol",

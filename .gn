@@ -170,7 +170,6 @@ no_check_generated_targets = [
   "//components/services/filesystem:filesystem_service_unittests__library__jni_registration_source_set",
   "//components/services/paint_preview_compositor:paint_preview_compositor_unit_tests__library__jni_registration_source_set",
   "//components/signin/core/browser/resources:resources",
-  "//components/sync/service/resources:resources",
   "//components/tracing:tracing_perftests__library__jni_registration_source_set",
   "//components/translate/core/language_detection:language_detection_util_fuzztest__library__jni_registration_source_set",
   "//components/translate/translate_internals:resources",

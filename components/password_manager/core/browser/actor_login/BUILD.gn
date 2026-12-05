@@ -112,7 +112,6 @@ source_set("unit_tests") {
     "//components/password_manager/core/browser/actor_login/internal:permission_service_impl",
     "//components/password_manager/core/browser/actor_login/test:test_support",
     "//components/prefs:test_support",
-    "//components/sync:test_support",
     "//components/translate/core/browser:test_support",
     "//components/variations:test_support",
     "//testing/gmock",

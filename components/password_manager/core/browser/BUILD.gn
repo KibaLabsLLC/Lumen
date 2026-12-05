@@ -518,7 +518,6 @@ static_library("test_support") {
     "//components/password_manager/core/browser/password_store:test_support",
     "//components/safe_browsing:buildflags",
     "//components/signin/public/identity_manager:test_support",
-    "//components/sync:test_support",
     "//components/ukm",
     "//services/network/public/cpp",
     "//testing/gmock",

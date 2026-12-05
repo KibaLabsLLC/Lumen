@@ -45,7 +45,6 @@ static_library("sync_device_info") {
   public_deps = [
     "//base",
     "//components/sync",
-    "//components/sync/invalidations",
     "//components/sync/protocol",
   ]
   deps = [
@@ -111,8 +110,6 @@ static_library("test_support") {
   ]
 
   public_deps = [ ":sync_device_info" ]
-
-  deps = [ "//components/sync:test_support" ]
 }
 
 source_set("unit_tests") {
@@ -138,7 +135,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//components/prefs:test_support",
     "//components/strings",
-    "//components/sync:test_support",
     "//components/version_info:version_string",
     "//testing/gmock",
     "//testing/gtest",

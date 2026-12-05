@@ -37,7 +37,6 @@ static_library("test_support") {
 
   public_deps = [
     ":sync_user_events",
-    "//components/sync:test_support",
   ]
 }
 
