@@ -1586,6 +1586,9 @@ You can also use the keyboard shortcut. First, highlight text, then press <ph na
       <message name="IDS_ASH_STATUS_TRAY_REBOOT" desc="The accessible text for the reboot button.">
         Restart
       </message>
+      <message name="IDS_ASH_STATUS_TRAY_RESTART_KIBAOS" desc="The accessible text for the button that restarts KibaOS.">
+        Restart KibaOS
+      </message>
       <message name="IDS_ASH_STATUS_TRAY_SHUTDOWN" desc="The accessible text for the shutdown button.">
         Shut down
       </message>
