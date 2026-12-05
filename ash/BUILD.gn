@@ -3100,6 +3100,7 @@ component("ash") {
     "//ash/quick_pair/ui",
     "//ash/search_box",
     "//ash/style",
+    "//ash/style/mojom:color_scheme_shared_cpp_sources",
     "//ash/system/mahi/resources:mahi_resources_grit",
     "//ash/system/video_conference/resources:vc_resources_grit",
     "//ash/wm/overview/birch/resources:coral_resources_grit",
