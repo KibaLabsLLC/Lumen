@@ -17,8 +17,6 @@
 #include "chromeos/ash/components/phonehub/do_not_disturb_controller_impl.h"
 #include "chromeos/ash/components/phonehub/feature_status_provider_impl.h"
 #include "chromeos/ash/components/phonehub/find_my_device_controller_impl.h"
-#include "chromeos/ash/components/phonehub/icon_decoder.h"
-#include "chromeos/ash/components/phonehub/icon_decoder_impl.h"
 #include "chromeos/ash/components/phonehub/invalid_connection_disconnector.h"
 #include "chromeos/ash/components/phonehub/message_receiver_impl.h"
 #include "chromeos/ash/components/phonehub/message_sender_impl.h"
@@ -63,8 +61,7 @@ PhoneHubManagerImpl::PhoneHubManagerImpl(
     const base::RepeatingClosure& show_multidevice_setup_dialog_callback,
     std::unique_ptr<AttestationCertificateGenerator>
         attestation_certificate_generator)
-    : icon_decoder_(std::make_unique<IconDecoderImpl>()),
-      phone_hub_structured_metrics_logger_(
+    : phone_hub_structured_metrics_logger_(
           std::make_unique<PhoneHubStructuredMetricsLogger>(pref_service)),
       connection_manager_(
           std::make_unique<secure_channel::ConnectionManagerImpl>(
@@ -242,10 +239,6 @@ TetherController* PhoneHubManagerImpl::GetTetherController() {
 
 UserActionRecorder* PhoneHubManagerImpl::GetUserActionRecorder() {
   return user_action_recorder_.get();
-}
-
-IconDecoder* PhoneHubManagerImpl::GetIconDecoder() {
-  return icon_decoder_.get();
 }
 
 PhoneHubUiReadinessRecorder*

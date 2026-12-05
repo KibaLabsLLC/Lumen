@@ -12,7 +12,6 @@
 #include "chromeos/ash/components/phonehub/fake_do_not_disturb_controller.h"
 #include "chromeos/ash/components/phonehub/fake_feature_status_provider.h"
 #include "chromeos/ash/components/phonehub/fake_find_my_device_controller.h"
-#include "chromeos/ash/components/phonehub/fake_icon_decoder.h"
 #include "chromeos/ash/components/phonehub/fake_multidevice_feature_access_manager.h"
 #include "chromeos/ash/components/phonehub/fake_notification_interaction_handler.h"
 #include "chromeos/ash/components/phonehub/fake_notification_manager.h"
@@ -21,7 +20,6 @@
 #include "chromeos/ash/components/phonehub/fake_screen_lock_manager.h"
 #include "chromeos/ash/components/phonehub/fake_tether_controller.h"
 #include "chromeos/ash/components/phonehub/fake_user_action_recorder.h"
-#include "chromeos/ash/components/phonehub/icon_decoder.h"
 #include "chromeos/ash/components/phonehub/mutable_phone_model.h"
 #include "chromeos/ash/components/phonehub/phone_hub_manager.h"
 #include "chromeos/ash/components/phonehub/phone_hub_structured_metrics_logger.h"
@@ -92,8 +90,6 @@ class FakePhoneHubManager : public PhoneHubManager {
 
   FakePingManager* fake_ping_manager() { return &fake_ping_manager_; }
 
-  FakeIconDecoder* fake_icon_decoder() { return &fake_icon_decoder_; }
-
   void set_host_last_seen_timestamp(std::optional<base::Time> timestamp) {
     host_last_seen_timestamp_ = timestamp;
   }
@@ -118,7 +114,6 @@ class FakePhoneHubManager : public PhoneHubManager {
   UserActionRecorder* GetUserActionRecorder() override;
   void GetHostLastSeenTimestamp(
       base::OnceCallback<void(std::optional<base::Time>)> callback) override;
-  IconDecoder* GetIconDecoder() override;
   PhoneHubUiReadinessRecorder* GetPhoneHubUiReadinessRecorder() override;
   PhoneHubStructuredMetricsLogger* GetPhoneHubStructuredMetricsLogger()
       override;
@@ -138,7 +133,6 @@ class FakePhoneHubManager : public PhoneHubManager {
   FakeBrowserTabsModelProvider fake_browser_tabs_model_provider_;
   FakeCameraRollManager fake_camera_roll_manager_;
   FakePingManager fake_ping_manager_;
-  FakeIconDecoder fake_icon_decoder_;
   raw_ptr<PhoneHubUiReadinessRecorder> phone_hub_ui_readiness_recorder_ =
       nullptr;
   raw_ptr<PhoneHubStructuredMetricsLogger>

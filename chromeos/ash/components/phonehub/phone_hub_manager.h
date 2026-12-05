@@ -29,7 +29,6 @@ class PingManager;
 class ScreenLockManager;
 class TetherController;
 class UserActionRecorder;
-class IconDecoder;
 class PhoneHubUiReadinessRecorder;
 class PhoneHubStructuredMetricsLogger;
 
@@ -60,7 +59,6 @@ class PhoneHubManager {
   virtual ScreenLockManager* GetScreenLockManager() = 0;
   virtual TetherController* GetTetherController() = 0;
   virtual UserActionRecorder* GetUserActionRecorder() = 0;
-  virtual IconDecoder* GetIconDecoder() = 0;
   virtual PhoneHubUiReadinessRecorder* GetPhoneHubUiReadinessRecorder() = 0;
   virtual PhoneHubStructuredMetricsLogger*
   GetPhoneHubStructuredMetricsLogger() = 0;

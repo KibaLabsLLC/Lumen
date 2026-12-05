@@ -10,7 +10,6 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/ash/components/phonehub/feature_setup_response_processor.h"
-#include "chromeos/ash/components/phonehub/icon_decoder.h"
 #include "chromeos/ash/components/phonehub/phone_hub_manager.h"
 #include "chromeos/ash/components/phonehub/phone_hub_structured_metrics_logger.h"
 #include "chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.h"
@@ -84,7 +83,6 @@ class PhoneHubManagerImpl : public PhoneHubManager, public KeyedService {
   ScreenLockManager* GetScreenLockManager() override;
   TetherController* GetTetherController() override;
   UserActionRecorder* GetUserActionRecorder() override;
-  IconDecoder* GetIconDecoder() override;
   PhoneHubUiReadinessRecorder* GetPhoneHubUiReadinessRecorder() override;
 
   void GetHostLastSeenTimestamp(
@@ -96,7 +94,6 @@ class PhoneHubManagerImpl : public PhoneHubManager, public KeyedService {
   // KeyedService:
   void Shutdown() override;
 
-  std::unique_ptr<IconDecoder> icon_decoder_;
   std::unique_ptr<PhoneHubStructuredMetricsLogger>
       phone_hub_structured_metrics_logger_;
   std::unique_ptr<secure_channel::ConnectionManager> connection_manager_;

@@ -80,10 +80,6 @@ void FakePhoneHubManager::GetHostLastSeenTimestamp(
   std::move(callback).Run(host_last_seen_timestamp_);
 }
 
-IconDecoder* FakePhoneHubManager::GetIconDecoder() {
-  return &fake_icon_decoder_;
-}
-
 PhoneHubUiReadinessRecorder*
 FakePhoneHubManager::GetPhoneHubUiReadinessRecorder() {
   return phone_hub_ui_readiness_recorder_;
