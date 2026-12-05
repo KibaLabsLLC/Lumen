@@ -88,8 +88,8 @@ void AddKibaosColorMixer(ui::ColorProvider* provider,
   }
   mixer[kColorAshKibaosDialogBackgroundColor] = {dark ? kDialogSurfaceDark
                                                       : kDialogSurfaceLight};
-  mixer[kColorAshSystemUIMenuBackground] = {dark ? kMenuSurfaceDark
-                                                 : kMenuSurfaceLight};
+  mixer[ui::kColorAshSystemUIMenuBackground] = {dark ? kMenuSurfaceDark
+                                                : kMenuSurfaceLight};
   // Menu rows use the sheet's pale blue selection fill.
   const SkColor menu_selection =
       dark ? SkColorSetA(SkColorSetRGB(0x7E, 0xA9, 0xF6), 0x3D)
