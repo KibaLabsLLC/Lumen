@@ -194,7 +194,7 @@ TEST_F(OnlineWallpaperVariantInfoFetcherTest, FetchTimeOfDayWallpaper) {
   client_.AddCollection(wallpaper_constants::kTimeOfDayWallpaperCollectionId,
                         images);
   base::test::TestFuture<std::optional<OnlineWallpaperParams>> test_future;
-  wallpaper_fetcher_->FetchTimeOfDayWallpaper(kAccount1, images[0].unit_id(),
+  wallpaper_fetcher_->FetchTimeOfDayWallpaper(kAccount1, images[0].unit_id,
                                               test_future.GetCallback());
   auto result = test_future.Get();
   ASSERT_TRUE(result);

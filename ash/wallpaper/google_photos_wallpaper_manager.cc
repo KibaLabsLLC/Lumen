@@ -12,6 +12,7 @@
 #include "base/functional/bind.h"
 #include "components/account_id/account_id.h"
 #include "ui/gfx/image/image.h"
+#include "url/gurl.h"
 
 namespace ash {
 
@@ -61,7 +62,7 @@ void GooglePhotosWallpaperManager::OnGooglePhotosAuthenticationTokenFetched(
     LoadGooglePhotosWallpaperCallback callback,
     const std::optional<std::string>& access_token) {
   wallpaper_image_downloader_->DownloadGooglePhotosImage(
-      photo->url, account_id, access_token, std::move(callback));
+      GURL(photo->url), account_id, access_token, std::move(callback));
 }
 
 void GooglePhotosWallpaperManager::OnGooglePhotosWallpaperDownloaded(

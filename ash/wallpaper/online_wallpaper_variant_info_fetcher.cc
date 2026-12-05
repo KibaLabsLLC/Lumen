@@ -48,7 +48,7 @@ class VariantMatches {
       return std::nullopt;
     }
 
-    uint64_t unit_id = image_iter->unit_id();
+    uint64_t unit_id = image_iter->unit_id;
     return FromImages(unit_id, images);
   }
 
