@@ -58,7 +58,6 @@ source_set("unit_tests") {
   deps = [
     "//ash/constants",
     "//base/test:test_support",
-    "//chromeos:test_support",
     "//chromeos/ash/components/network",
     "//chromeos/ash/components/network:test_support",
     "//chromeos/components/onc",
@@ -75,7 +74,6 @@ source_set("unit_tests") {
     "//testing/gtest",
   ]
   sources = [
-    "network_onc_utils_unittest.cc",
     "onc_certificate_importer_impl_unittest.cc",
     "onc_certificate_pattern_unittest.cc",
     "onc_merger_unittest.cc",

@@ -4247,7 +4247,6 @@ test("ash_unittests") {
     "//base/test:test_support",
     "//build:branding_buildflags",
     "//cc:test_support",
-    "//chromeos:test_support",
     "//chromeos/ash/components/assistant:buildflags",
     "//chromeos/ash/components/audio",
     "//chromeos/ash/components/auth_panel/impl",

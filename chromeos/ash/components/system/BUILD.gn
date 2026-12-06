@@ -41,12 +41,10 @@ source_set("unit_tests") {
     ":system",
     "//ash/constants",
     "//base/test:test_support",
-    "//chromeos:test_support",
     "//testing/gtest",
   ]
   sources = [
     "factory_ping_embargo_check_unittest.cc",
-    "kiosk_oem_manifest_parser_unittest.cc",
     "name_value_pairs_parser_unittest.cc",
     "statistics_provider_impl_unittest.cc",
   ]
