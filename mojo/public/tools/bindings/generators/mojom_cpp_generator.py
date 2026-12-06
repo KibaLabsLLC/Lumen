@@ -525,7 +525,6 @@ class Generator(generator.Generator):
       "extra_public_headers": self._GetExtraPublicHeaders(),
       "extra_traits_headers": self._GetExtraTraitsHeaders(),
       "features": self.module.features,
-      "for_blink": self.for_blink,
       "imports": self.module.imports,
       "typemap_forward_declarations": typemap_forward_declarations,
       "interfaces": self.module.interfaces,
@@ -959,25 +958,16 @@ class Generator(generator.Generator):
         kind, add_same_module_namespaces=add_same_module_namespaces
       )
     if mojom.IsArrayKind(kind):
-      pattern = "::blink::Vector<%s>" if self.for_blink else "std::vector<%s>"
+      pattern = "std::vector<%s>"
       if mojom.IsNullableKind(kind):
         pattern = _AddOptional(pattern)
       return pattern % self._GetCppWrapperType(
         kind.kind, add_same_module_namespaces=add_same_module_namespaces
       )
     if mojom.IsHashMapKind(kind):
-      pattern = (
-        "::blink::HashMap<%s, %s>"
-        if self.for_blink
-        else "absl::flat_hash_map<%s, %s>"
-      )
+      pattern = "absl::flat_hash_map<%s, %s>"
     elif mojom.IsMapKind(kind):
-      # TODO(crbug.com/527629109): Maybe fail if `for_blink`?
-      pattern = (
-        "::blink::HashMap<%s, %s>"
-        if self.for_blink
-        else "base::flat_map<%s, %s>"
-      )
+      pattern = "base::flat_map<%s, %s>"
     if mojom.IsMapKind(kind):
       if mojom.IsNullableKind(kind):
         pattern = _AddOptional(pattern)
@@ -1006,8 +996,6 @@ class Generator(generator.Generator):
         kind.kind, add_same_module_namespaces=add_same_module_namespaces
       )
     if mojom.IsStringKind(kind):
-      if self.for_blink:
-        return "::blink::String"
       type_name = "std::string"
       return (
         _AddOptional(type_name) if mojom.IsNullableKind(kind) else type_name
@@ -1130,9 +1118,6 @@ class Generator(generator.Generator):
       if mojom.IsMapKind(kind):
         if kind.key_kind.module == imported_module:
           # Map keys need the full definition.
-          return True
-        if self.for_blink and kind.value_kind.module == imported_module:
-          # For Blink, map values need the full definition for tracing.
           return True
 
     for constant in self.module.constants:

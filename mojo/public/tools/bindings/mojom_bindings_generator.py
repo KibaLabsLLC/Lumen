@@ -294,7 +294,6 @@ class MojomProcessor:
           typemap=typemap.get(language, {}),
           variant=args.variant,
           bytecode_path=args.bytecode_path,
-          for_blink=args.for_blink,
           js_generate_struct_deserializers=args.js_generate_struct_deserializers,
           export_attribute=args.export_attribute,
           export_header=args.export_header,
@@ -504,11 +503,6 @@ def _CreateArgumentParser():
       "bytecode, run %s precompile BYTECODE_PATH"
       % os.path.basename(sys.argv[0])
     ),
-  )
-  generate_parser.add_argument(
-    "--for_blink",
-    action="store_true",
-    help="Use WTF types as generated types for mojo string/array/map.",
   )
   generate_parser.add_argument(
     "--js_generate_struct_deserializers",

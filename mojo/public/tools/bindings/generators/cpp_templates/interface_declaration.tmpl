@@ -104,9 +104,9 @@ class {{export_attribute|append_space_if_nonempty}}{{interface.name}}
   using {{method.name}}Callback = {{interface_macros.declare_result_callback(method)}};
   using {{method.name}}Result = {{interface_macros.result_response_to_expected(method.result_response)}};
 {%-     else %}
-  using {{method.name}}Callback = {{interface_macros.declare_callback(method, for_blink)}};
+  using {{method.name}}Callback = {{interface_macros.declare_callback(method)}};
 {%-     endif %}
-  using {{method.name}}MojoCallback = {{interface_macros.declare_callback(method, for_blink)}};
+  using {{method.name}}MojoCallback = {{interface_macros.declare_callback(method)}};
 {%   endif -%}
   {{ kythe_annotation("%s.%s"|format(interface_prefix, method.name)) }}
   virtual void {{method.name}}({{interface_macros.declare_request_params("", method)}}) = 0;

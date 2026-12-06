@@ -335,7 +335,6 @@ class Generator(generator.Generator):
             "export_header": self.export_header,
             "extra_public_headers": self._GetExtraPublicHeaders(),
             "extra_traits_headers": self._GetExtraTraitsHeaders(),
-            "for_blink": self.for_blink,
             "imports": self.module.imports,
             "interfaces": self.module.interfaces,
             "kinds": self.module.kinds,
@@ -651,20 +650,14 @@ class Generator(generator.Generator):
                 kind, add_same_module_namespaces=add_same_module_namespaces
             )
         if mojom.IsArrayKind(kind):
-            pattern = (
-                "blink::Vector<%s>" if self.for_blink else "std::vector<%s>"
-            )
+            pattern = "std::vector<%s>"
             if mojom.IsNullableKind(kind):
                 pattern = _AddOptional(pattern)
             return pattern % self._GetCppWrapperType(
                 kind.kind, add_same_module_namespaces=add_same_module_namespaces
             )
         if mojom.IsMapKind(kind):
-            pattern = (
-                "blink::HashMap<%s, %s>"
-                if self.for_blink
-                else "std::unordered_map<%s, %s>"
-            )
+            pattern = "std::unordered_map<%s, %s>"
             if mojom.IsNullableKind(kind):
                 pattern = _AddOptional(pattern)
             return pattern % (
@@ -694,8 +687,6 @@ class Generator(generator.Generator):
                 kind.kind, add_same_module_namespaces=add_same_module_namespaces
             )
         if mojom.IsStringKind(kind):
-            if self.for_blink:
-                return "blink::String"
             type_name = "std::string"
             return (
                 _AddOptional(type_name)

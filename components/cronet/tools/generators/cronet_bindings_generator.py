@@ -247,7 +247,6 @@ class MojomProcessor(object):
                     typemap=self._typemap.get(language, {}),
                     variant=args.variant,
                     bytecode_path=args.bytecode_path,
-                    for_blink=args.for_blink,
                     export_attribute=args.export_attribute,
                     export_header=args.export_header,
                     generate_non_variant_code=args.generate_non_variant_code,
@@ -425,11 +424,6 @@ def main():
             "bytecode, run %s precompile BYTECODE_PATH"
             % os.path.basename(sys.argv[0])
         ),
-    )
-    generate_parser.add_argument(
-        "--for_blink",
-        action="store_true",
-        help="Use WTF types as generated types for mojo string/array/map.",
     )
     generate_parser.add_argument(
         "--export_attribute",

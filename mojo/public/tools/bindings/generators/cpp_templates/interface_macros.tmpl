@@ -7,7 +7,7 @@
 {%-   endfor %}
 {%- endmacro %}
 
-{%- macro declare_callback(method, for_blink) -%}
+{%- macro declare_callback(method) -%}
 base::OnceCallback<void(
 {%-   for param in method.response_parameters -%}
 {{param.kind|cpp_wrapper_param_type}}

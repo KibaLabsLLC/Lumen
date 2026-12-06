@@ -309,7 +309,7 @@ if (enable_scrambled_message_ids) {
 #       annotate public symbol definitions with
 #       COMPONENT_EXPORT(FOO_BAR_{suffix}). "suffix" in this case depends on
 #       which internal subtarget is generating the code (e.g. "SHARED", or a
-#       variant name like "BLINK").
+#       variant name).
 #
 #   enabled_features (optional)
 #       Definitions in a mojom file can be guarded by an EnableIf attribute. If
@@ -1873,8 +1873,8 @@ template("mojom") {
   # Targets needed by both TS and JS bindings targets. These are needed
   # unconditionally for JS bindings targets, and are needed for TS bindings
   # targets when generate_legacy_js is true. This option is provided
-  # since the legacy bindings are needed by Blink tests and non-Chromium users,
-  # which are not expected to migrate to modules or TypeScript.
+  # since the legacy bindings are also needed by non-Chromium users, which are
+  # not expected to migrate to modules or TypeScript.
   if (generate_legacy_js) {
     if (sources_list != []) {
       generator_js_target_name = "${target_name}_js__generator"

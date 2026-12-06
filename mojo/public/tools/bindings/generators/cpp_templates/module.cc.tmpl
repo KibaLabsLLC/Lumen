@@ -54,10 +54,6 @@
 #include "{{variant_path(module.path, variant)}}-import-headers.h"
 #include "{{variant_path(module.path, variant)}}-test-utils.h"
 
-{%- if for_blink %}
-#include "mojo/public/cpp/bindings/lib/wtf_serialization.h"
-{%- endif %}
-
 {%- for header in extra_traits_headers %}
 #include "{{header}}"
 {%- endfor %}

@@ -153,7 +153,7 @@ uint32_t {{interface.name}}::{{method.name}}_Sym::IPCStableHash() {
   // symbolization. So each IPCStableHash should have a unique address.
   // Returning a unique hash ensures that the function body is unique, and thus
   // prevents identical code folding (except for the variants of the same
-  // method, e.g. blink and non-blink, which is fine).
+  // method, which is fine).
 {%-     set message_name = "%s::%s::%s"|format(namespace_as_string, interface.name, method.name) %}
   return {{message_name|ipc_hash}};  // IPCStableHash for {{message_name}}
 }
