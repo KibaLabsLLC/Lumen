@@ -561,18 +561,6 @@ mojom("interfaces") {
         ]
       },
     ]
-    blink_cpp_typemaps += [
-      {
-        types = [
-          {
-            mojom = "gpu.mojom.Luid"
-            cpp = "::CHROME_LUID"
-          },
-        ]
-        traits_headers = [ "luid_mojom_traits.h" ]
-        traits_public_deps = []
-      },
-    ]
   }
 
   cpp_proxy_target = ":common"
