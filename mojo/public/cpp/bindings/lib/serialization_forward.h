@@ -21,8 +21,7 @@
 
 // This file is included by serialization implementation files to avoid circular
 // includes.
-// Users of the serialization funtions should include serialization.h (and also
-// wtf_serialization.h if necessary).
+// Users of the serialization funtions should include serialization.h.
 
 namespace mojo {
 namespace internal {
