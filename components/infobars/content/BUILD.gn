@@ -11,8 +11,6 @@ static_library("content") {
   public_deps = [
     "//base",
     "//components/infobars/core",
-    "//content/public/browser",
-    "//content/public/common",
     "//ui/base",
   ]
 }
@@ -25,9 +23,6 @@ source_set("unit_tests") {
   deps = [
     ":content",
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/test:test_support",
     "//testing/gtest",
     "//ui/base",
     "//url",

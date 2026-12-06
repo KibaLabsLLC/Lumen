@@ -35,8 +35,6 @@ static_library("browser") {
     "//components/crash/core/common:crash_key",
     "//components/guest_view/common:mojom",
     "//components/zoom",
-    "//content/public/browser",
-    "//content/public/common",
     "//net",
     "//third_party/blink/public/common",
     "//ui/gfx/geometry",
@@ -53,7 +51,6 @@ static_library("test_support") {
 
   public_deps = [
     ":browser",
-    "//content/test:test_support",
   ]
 }
 

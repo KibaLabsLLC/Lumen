@@ -21,8 +21,6 @@ static_library("content") {
   deps = [
     "//base",
     "//components/favicon_base",
-    "//content/public/browser",
-    "//content/public/common",
     "//url",
   ]
 }
@@ -38,9 +36,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//components/favicon/core",
     "//components/favicon/core/test:test_support",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/test:test_support",
     "//net",
     "//skia",
     "//testing/gmock",

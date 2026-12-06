@@ -22,8 +22,6 @@ source_set("browser") {
     "//components/privacy_sandbox",
     "//components/security_state/core",
     "//components/url_formatter",
-    "//content/public/browser",
-    "//content/public/common",
     "//third_party/blink/public:buildflags",
   ]
 }
@@ -36,7 +34,6 @@ source_set("test_support") {
   ]
   deps = [
     ":browser",
-    "//content/public/browser",
   ]
 }
 
@@ -58,7 +55,6 @@ source_set("unit_tests") {
     "//components/security_state/core",
     "//components/services/storage/public/cpp",
     "//components/sync_preferences:test_support",
-    "//content/test:test_support",
     "//net",
     "//testing/gmock",
     "//testing/gtest",

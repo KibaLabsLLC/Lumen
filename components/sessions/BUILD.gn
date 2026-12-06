@@ -38,12 +38,10 @@ if (use_blink && !(is_ios && target_platform == "iphoneos")) {
 
     public_deps = [
       ":shared",
-      "//content/public/browser",
     ]
 
     deps = [
       "//base",
-      "//content/public/common",
       "//ui/base",
       "//url",
     ]
@@ -186,8 +184,6 @@ static_library("test_support") {
       "content/content_test_helper.h",
     ]
     deps += [
-      "//content/public/browser",
-      "//content/public/common",
     ]
   }
 }
@@ -233,8 +229,6 @@ source_set("unit_tests") {
 
   if (use_blink && !(is_ios && target_platform == "iphoneos")) {
     deps += [
-      "//content/public/common",
-      "//content/test:test_support",
     ]
   } else {
     deps += [

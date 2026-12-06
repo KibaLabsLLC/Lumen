@@ -15,7 +15,6 @@ static_library("common") {
     ":interfaces",
     "//base",
     "//components/visitedlink/core",
-    "//content/public/common",
     "//crypto",
     "//ipc",
     "//url",

@@ -26,7 +26,6 @@ source_set("webui") {
   deps = [
     "//components/notebooks/internals/webui/resources",
     "//components/notebooks/public",
-    "//content/public/browser",
     "//ui/webui",
   ]
 }

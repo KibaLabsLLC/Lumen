@@ -84,7 +84,6 @@ if (is_chromeos) {
     ]
     deps = [
       ":macros",
-      "//content/public/browser",
       "//skia",
       "//ui/aura",
       "//ui/compositor",
@@ -353,7 +352,6 @@ source_set("unit_tests") {
     ":intents",
     ":preferred_apps",
     ":test_support",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 

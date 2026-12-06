@@ -42,7 +42,6 @@ static_library("renderer") {
     "//components/resources:components_resources",
     "//components/resources:components_scaled_resources",
     "//components/strings",
-    "//content/public/common",
     "//gin",
     "//ipc",
     "//net",
@@ -67,7 +66,6 @@ static_library("renderer") {
 
   public_deps = [
     "//components/pdf/common:mojom",
-    "//content/public/renderer",
     "//mojo/public/cpp/bindings",
     "//pdf:structs",
     "//pdf/mojom",

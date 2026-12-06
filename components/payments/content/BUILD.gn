@@ -83,7 +83,6 @@ static_library("content") {
     "//components/webauthn/core/browser:common_utils",
     "//components/webdata/common",
     "//components/webdata_services",
-    "//content/public/browser",
     "//crypto",
     "//device/fido",
     "//services/data_decoder/public/cpp",
@@ -128,7 +127,6 @@ static_library("content_common") {
   ]
 
   deps = [
-    "//content/public/browser",
     "//skia",
   ]
 }
@@ -164,7 +162,6 @@ static_library("utils") {
     "//components/security_state/core",
     "//components/strings",
     "//components/webdata/common",
-    "//content/public/browser",
     "//net",
     "//third_party/blink/public:blink_headers",
     "//ui/base",
@@ -192,7 +189,6 @@ static_library("test_support") {
     "//components/payments/core",
     "//components/webdata/common",
     "//components/webdata_services",
-    "//content/public/browser",
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/blink/public:blink_headers",
@@ -283,7 +279,6 @@ source_set("payment_content_unit_tests") {
     "//components/webauthn/core/browser",
     "//components/webauthn/core/browser:test_support",
     "//components/webdata/common",
-    "//content/test:test_support",
     "//crypto:test_support",
     "//net:test_support",
     "//services/metrics/public/cpp:metrics_cpp",

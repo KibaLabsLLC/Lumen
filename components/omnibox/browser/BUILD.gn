@@ -504,7 +504,6 @@ static_library("browser") {
     ]
   }
   if (use_blink) {
-    public_deps += [ "//content/public/browser" ]
   }
 
   if (!is_ios) {
@@ -536,7 +535,6 @@ static_library("browser") {
       "history_cluster_provider.cc",
       "history_cluster_provider.h",
     ]
-    deps += [ "//content/public/common" ]
   }
 }
 
@@ -1074,7 +1072,6 @@ source_set("unit_tests") {
   }
   if (use_blink) {
     deps += [
-      "//content/test:test_support",
       "//ui/base/clipboard:clipboard_test_support",
     ]
   }

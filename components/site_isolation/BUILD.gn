@@ -26,7 +26,6 @@ source_set("site_isolation") {
     "//components/prefs",
     "//components/resources:components_resources_grit",
     "//components/user_prefs",
-    "//content/public/browser",
     "//ui/base",
     "//url",
   ]
@@ -44,8 +43,6 @@ source_set("unit_tests") {
     "//components/prefs:test_support",
     "//components/user_prefs",
     "//components/variations",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

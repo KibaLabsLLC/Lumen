@@ -46,7 +46,6 @@ source_set("password_protection") {
       "//components/signin/public/base",
       "//components/signin/public/identity_manager",
       "//components/url_formatter",
-      "//content/public/browser",
       "//mojo/public/mojom/base:protobuf_support",
       "//net",
       "//third_party/protobuf:protobuf_lite",
@@ -94,7 +93,6 @@ source_set("password_protection_unittest") {
       "//components/signin/public/identity_manager",
       "//components/signin/public/identity_manager:test_support",
       "//components/sync_preferences:test_support",
-      "//content/test:test_support",
       "//mojo/public/cpp/base:protobuf_support",
       "//net:test_support",
       "//services/network:test_support",
@@ -136,7 +134,6 @@ source_set("test_support") {
       ":mock_password_protection",
       ":password_protection",
       "//base",
-      "//content/public/browser",
       "//testing/gmock",
     ]
   }

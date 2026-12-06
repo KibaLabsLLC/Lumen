@@ -12,7 +12,5 @@ static_library("content") {
 
   deps = [
     "//components/web_distiller/core",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 }

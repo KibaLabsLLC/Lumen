@@ -9,7 +9,6 @@ static_library("browser") {
   ]
   public_deps = [ "//base" ]
   deps = [
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//services/service_manager/public/cpp",
     "//third_party/blink/public/common",
@@ -22,7 +21,6 @@ source_set("unit_tests") {
 
   deps = [
     ":browser",
-    "//content/test:test_support",
   ]
 }
 
@@ -33,8 +31,5 @@ source_set("browser_tests") {
 
   deps = [
     ":browser",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
   ]
 }

@@ -25,7 +25,6 @@ static_library("browser") {
     "//components/version_info",
     "//components/visitedlink/browser",
     "//components/visitedlink/core",
-    "//content/public/browser",
     "//url",
   ]
 }
@@ -42,7 +41,6 @@ source_set("unit_tests") {
     "//base",
     "//components/history/core/browser",
     "//components/history/core/test",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

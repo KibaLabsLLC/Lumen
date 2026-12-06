@@ -26,7 +26,6 @@ source_set("blocked_content") {
     "//base",
     "//components/content_settings/core/browser",
     "//components/tabs:public",
-    "//content/public/browser",
     "//ui/base/unowned_user_data",
   ]
   deps = [
@@ -97,7 +96,6 @@ source_set("unit_tests") {
     "//components/tabs:test_support",
     "//components/user_prefs",
     "//components/variations:test_support",
-    "//content/test:test_support",
     "//net:test_support",
     "//testing/gmock",
     "//testing/gtest",

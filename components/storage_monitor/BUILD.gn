@@ -23,7 +23,6 @@ component("storage_monitor") {
 
   deps = [
     "//base",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//services/service_manager/public/cpp",
     "//ui/base",
@@ -105,7 +104,6 @@ static_library("test_support") {
   public_deps = [
     ":storage_monitor",
     "//base",
-    "//content/public/browser",
   ]
 
   deps = []
@@ -142,7 +140,6 @@ source_set("unit_tests") {
   deps = [
     ":test_support",
     "//base/test:test_support",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 

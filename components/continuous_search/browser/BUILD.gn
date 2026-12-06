@@ -13,7 +13,6 @@ source_set("browser") {
     "//components/continuous_search/common",
     "//components/continuous_search/common/public/mojom",
     "//components/google/core/common",
-    "//content/public/browser",
     "//skia",
     "//url",
   ]
@@ -29,7 +28,6 @@ source_set("unit_tests") {
     "//base",
     "//components/continuous_search/browser/test:test_support",
     "//components/continuous_search/common/public/mojom",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
     "//url",

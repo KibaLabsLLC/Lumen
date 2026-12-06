@@ -17,8 +17,6 @@ static_library("browser") {
     "//base",
     "//components/visitedlink/common",
     "//components/visitedlink/core",
-    "//content/public/browser",
-    "//content/public/common",
     "//url",
   ]
 }

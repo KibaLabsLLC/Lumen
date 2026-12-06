@@ -164,8 +164,6 @@ source_set("unit_tests") {
   if (!is_ios) {
     deps += [
       ":background_tracing_utils",
-      "//content/public/browser",
-      "//content/test:test_support",
       "//services/tracing:lib",
       "//services/tracing:test_utils",
       "//services/tracing/public/cpp/background_tracing",

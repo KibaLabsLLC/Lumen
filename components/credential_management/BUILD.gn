@@ -17,8 +17,6 @@ source_set("browser") {
     "//components/back_forward_cache",
     "//components/password_manager/core/browser",
     "//components/password_manager/core/common",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 }
 
@@ -29,8 +27,6 @@ source_set("unit_tests") {
     ":browser",
     "//base/test:test_support",
     "//components/password_manager/core/common",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//mojo/public/cpp/test_support:test_utils",
     "//testing/gmock",
   ]

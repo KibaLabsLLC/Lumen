@@ -60,7 +60,6 @@ source_set("on_device_translation") {
     ":translation_installer",
     "//components/on_device_translation/service:launcher_interface",
     "//components/prefs",
-    "//content/public/browser",
   ]
   deps = [
     "//base",

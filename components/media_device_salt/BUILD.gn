@@ -17,7 +17,6 @@ static_library("media_device_salt") {
     "//components/pref_registry",
     "//components/prefs",
     "//components/user_prefs",
-    "//content/public/browser",
     "//sql",
   ]
 }
@@ -35,7 +34,6 @@ source_set("unit_tests") {
     "//components/prefs:test_support",
     "//components/sync_preferences:test_support",
     "//components/user_prefs",
-    "//content/test:test_support",
     "//sql",
     "//testing/gtest/",
   ]

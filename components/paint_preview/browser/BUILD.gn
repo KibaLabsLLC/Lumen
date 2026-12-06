@@ -40,7 +40,6 @@ source_set("browser") {
     "//components/strings:components_strings_grit",
     "//components/ukm/content",
     "//components/version_info",
-    "//content/public/browser",
     "//mojo/public/cpp/base",
     "//mojo/public/cpp/bindings",
     "//services/metrics/public/cpp:metrics_cpp",
@@ -75,7 +74,6 @@ source_set("test_support") {
   deps = [
     "//base",
     "//components/keyed_service/core",
-    "//content/public/browser",
   ]
 
   public_deps = [ ":browser" ]
@@ -98,8 +96,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//components/paint_preview/common:test_utils",
     "//components/version_info",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
     "//ui/gfx/geometry",

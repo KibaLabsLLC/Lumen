@@ -23,8 +23,6 @@ static_library("zoom") {
   deps = [
     "//base",
     "//components/prefs",
-    "//content/public/browser",
-    "//content/public/common",
     "//ipc",
     "//net",
     "//third_party/blink/public/common",
@@ -41,7 +39,6 @@ static_library("test_support") {
   deps = [
     ":zoom",
     "//base",
-    "//content/test:test_support",
   ]
 }
 
@@ -51,7 +48,6 @@ source_set("unit_tests") {
   deps = [
     ":zoom",
     "//components/prefs",
-    "//content/public/common",
     "//testing/gtest",
   ]
 }

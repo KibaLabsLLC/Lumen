@@ -17,7 +17,6 @@ source_set("tracked_element") {
   ]
 
   public_deps = [
-    "//content/public/browser",
     "//ui/base/interaction",
     "//ui/webui/resources/js/tracked_element:mojo_bindings",
   ]
@@ -32,7 +31,6 @@ source_set("tracked_element") {
   if (!is_android) {
     deps += [
       "//ui/views",
-      "//ui/views/controls/webview",
     ]
   }
 }
@@ -47,7 +45,6 @@ source_set("test_support") {
   if (!is_android) {
     deps += [
       "//ui/views",
-      "//ui/views/controls/webview",
     ]
   }
   public_deps = [
@@ -69,7 +66,6 @@ source_set("unit_tests") {
     ":test_support",
     ":tracked_element",
     "//base/test:test_support",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//mojo/public/cpp/test_support:test_utils",
     "//testing/gmock",
@@ -81,7 +77,6 @@ source_set("unit_tests") {
     deps += [
       "//ui/views",
       "//ui/views:test_support",
-      "//ui/views/controls/webview",
     ]
   }
 }

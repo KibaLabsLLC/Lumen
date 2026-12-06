@@ -21,8 +21,6 @@ source_set("renderer") {
     "//components/page_load_metrics/common",
     "//components/page_load_metrics/common:page_load_metrics_mojom",
     "//components/subresource_filter/content/renderer",
-    "//content/public/common",
-    "//content/public/renderer",
     "//net",
     "//services/network/public/cpp",
     "//third_party/blink/public:blink_headers",

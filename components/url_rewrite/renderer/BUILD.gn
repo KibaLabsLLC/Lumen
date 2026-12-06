@@ -8,7 +8,6 @@ source_set("renderer") {
   public_deps = [
     "//base",
     "//components/url_rewrite/common",
-    "//content/public/renderer",
     "//mojo/public/cpp/bindings",
   ]
 }

@@ -39,7 +39,6 @@ source_set("service") {
 
     deps = [
       "//components/strings",
-      "//content/public/browser",
     ]
   }
 }

@@ -43,7 +43,6 @@ source_set("prediction_service") {
     "//components/passage_embeddings/core",
     "//components/permissions:permissions_common",
     "//components/version_info",
-    "//content/public/browser",
     "//services/network/public/cpp",
     "//skia",
     "//third_party/protobuf:protobuf_lite",

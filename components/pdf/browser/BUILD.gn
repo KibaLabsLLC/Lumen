@@ -20,7 +20,6 @@ source_set("browser") {
   public_deps = [
     "//base",
     "//components/pdf/common:mojom",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//pdf/mojom",
     "//ui/base/mojom:ui_base_types",
@@ -31,7 +30,6 @@ source_set("browser") {
   deps = [
     "//components/pdf/common:constants",
     "//components/pdf/common:util",
-    "//content/public/common",
     "//pdf:buildflags",
     "//pdf:features",
     "//services/screen_ai/buildflags",
@@ -58,7 +56,6 @@ source_set("interceptors") {
   ]
 
   public_deps = [
-    "//content/public/browser",
     "//skia",
     "//url",
   ]
@@ -93,8 +90,6 @@ source_set("unit_tests") {
     ":interceptors",
     "//base",
     "//base/test:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//mojo/public/cpp/system",
     "//net",

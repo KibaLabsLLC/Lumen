@@ -3,7 +3,10 @@
 # found in the LICENSE file.
 
 import("//build/config/features.gni")
-import("//content/public/common/features.gni")
+# //content does not exist in this checkout; `enable_plugins` used to come
+# from //content/public/common/features.gni, so define it here with the same
+# desktop value it had there.
+enable_plugins = !is_android && !is_ios
 
 static_library("browser") {
   sources = [

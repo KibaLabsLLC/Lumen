@@ -114,7 +114,6 @@ source_set("unit_tests") {
       "//url",
     ]
     if (!is_ios) {
-      deps += [ "//content/test:test_support" ]
     }
   }
 }

@@ -12,8 +12,6 @@ static_library("browser") {
 
   deps = [
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 
   if (enable_guest_contents) {
@@ -31,7 +29,6 @@ source_set("unit_tests") {
 
   sources = [ "guest_contents_handle_unittest.cc" ]
 
-  public_deps = [ "//content/test:test_support" ]
 
   deps = [
     ":browser",
@@ -55,9 +52,6 @@ source_set("browser_tests") {
     "//base/test:test_support",
     "//components/guest_contents/common:mojom",
     "//components/network_session_configurator/common",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//net:test_support",
     "//testing/gtest",
   ]

@@ -9,7 +9,6 @@ static_library("content") {
     "//base",
     "//components/enterprise/net/core",
     "//components/tabs:public",
-    "//content/public/browser",
     "//ui/base/unowned_user_data",
     "//url",
   ]
@@ -26,8 +25,6 @@ source_set("unit_tests") {
     "//components/enterprise/net/core",
     "//components/enterprise/net/core:test_support",
     "//components/tabs:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//net",
     "//net:test_support",
     "//testing/gmock",

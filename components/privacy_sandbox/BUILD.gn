@@ -47,7 +47,6 @@ if (use_blink) {
       "//components/keyed_service/core",
       "//components/pref_registry",
       "//components/prefs",
-      "//content/public/browser",
       "//third_party/blink/public/common",
       "//url",
     ]
@@ -70,7 +69,6 @@ if (use_blink) {
       "//components/prefs",
       "//components/privacy_sandbox/privacy_sandbox_attestations",
       "//components/strings:components_strings_grit",
-      "//content/public/browser",
       "//net",
       "//third_party/blink/public/common",
       "//ui/base",
@@ -104,7 +102,6 @@ if (use_blink) {
       "//components/privacy_sandbox/privacy_sandbox_attestations",
       "//components/privacy_sandbox/privacy_sandbox_attestations:test_support",
       "//components/sync_preferences:test_support",
-      "//content/test:test_support",
       "//net",
       "//testing/gmock",
       "//testing/gtest",
@@ -145,8 +142,6 @@ source_set("unit_tests") {
       "//components/privacy_sandbox/privacy_sandbox_attestations",
       "//components/privacy_sandbox/privacy_sandbox_attestations:test_support",
       "//components/strings:components_strings_grit",
-      "//content/public/browser",
-      "//content/test:test_support",
       "//net",
     ]
   }

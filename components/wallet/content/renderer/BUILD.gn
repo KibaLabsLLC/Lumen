@@ -10,7 +10,6 @@ source_set("renderer") {
   deps = [
     "//base",
     "//components/wallet/content/common/mojom",
-    "//content/public/renderer",
     "//mojo/public/cpp/bindings",
     "//services/service_manager/public/cpp",
     "//skia",
@@ -26,7 +25,6 @@ source_set("browser_tests") {
     "//base/test:test_support",
     "//components/wallet/content/common/mojom",
     "//components/wallet/content/renderer",
-    "//content/test:test_support",
     "//testing/gtest",
     "//ui/gfx/codec",
   ]

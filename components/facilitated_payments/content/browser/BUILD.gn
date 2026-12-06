@@ -19,7 +19,6 @@ static_library("browser") {
     "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
     "//components/wallet/content/browser",
     "//components/wallet/core/browser",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//third_party/blink/public/common",
   ]
@@ -53,7 +52,6 @@ source_set("unit_tests") {
     "//components/wallet/content/browser",
     "//components/wallet/content/common/mojom",
     "//components/wallet/core/browser",
-    "//content/test:test_support",
     "//services/metrics/public/cpp:ukm_builders",
     "//services/shape_detection/public/mojom",
     "//testing/gtest",

@@ -20,7 +20,6 @@ component("cdm_factory_daemon_browser") {
     "//ash",
     "//base",
     "//chromeos/ash/components/dbus/cdm_factory_daemon",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//ui/display/manager",
   ]
@@ -72,7 +71,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//chromeos/components/cdm_factory_daemon/mojom",
     "//chromeos/components/cdm_factory_daemon/mojom:unit_tests",
-    "//content/test:test_support",
     "//media:test_support",
     "//mojo/public/cpp/bindings",
     "//testing/gmock",

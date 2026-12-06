@@ -27,7 +27,6 @@ static_library("agent") {
     "//base",
     "//components/language_detection/content/common",
     "//components/language_detection/core",
-    "//content/public/renderer",
   ]
 
   public_deps = [ "//third_party/blink/public:blink_headers" ]

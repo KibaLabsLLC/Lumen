@@ -12,7 +12,6 @@ static_library("renderer") {
     "//base",
     "//components/facilitated_payments/core/features",
     "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
-    "//content/public/renderer",
     "//mojo/public/cpp/bindings",
     "//third_party/blink/public:blink_headers",
     "//third_party/blink/public/common",
@@ -30,7 +29,6 @@ source_set("unit_tests") {
     ":renderer",
     "//base/test:test_support",
     "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//testing/gmock",
     "//testing/gtest",
@@ -47,8 +45,6 @@ source_set("browser_tests") {
     ":renderer",
     "//base",
     "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
-    "//content/public/renderer",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

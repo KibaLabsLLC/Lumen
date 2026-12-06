@@ -124,7 +124,6 @@ static_library("app") {
     "//build:chromeos_buildflags",
     "//components/crash/core/common:crash_key",
     "//components/crash/core/common:shared_memory_user_stream",
-    "//content/public/common:content_descriptors",
     "//third_party/crashpad/crashpad/client",
     "//third_party/crashpad/crashpad/handler:common",
     "//third_party/crashpad/crashpad/minidump",
@@ -137,7 +136,6 @@ static_library("app") {
   }
 
   if (is_ios) {
-    deps -= [ "//content/public/common:content_descriptors" ]
     public_deps += [ "//third_party/crashpad/crashpad/client" ]
   }
 

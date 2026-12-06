@@ -45,7 +45,6 @@ source_set("public") {
     "//base",
     "//components/split_tabs",
     "//components/tab_groups",
-    "//content/public/browser",
   ]
 
   deps = [ "//ui/gfx/range" ]

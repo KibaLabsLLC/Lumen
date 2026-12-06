@@ -18,7 +18,6 @@ source_set("producer") {
   sources = [ "producer.h" ]
   public_deps = [
     "//base",
-    "//content/public/browser",
   ]
 }
 
@@ -55,7 +54,6 @@ source_set("content") {
     "//components/paint_preview/public",
     "//components/tabs:public",
     "//components/viz/common",
-    "//content/public/browser",
     "//skia",
     "//ui/base/unowned_user_data",
     "//ui/gfx/geometry",
@@ -103,7 +101,6 @@ source_set("page_embeddings") {
     "//components/keyed_service/core",
     "//components/page_content_annotations/core",
     "//components/passage_embeddings/core",
-    "//content/public/browser",
     "//services/metrics/public/cpp:metrics_cpp",
     "//url",
   ]
@@ -133,7 +130,6 @@ source_set("test_support") {
     "//base",
     "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/passage_embeddings/core:passage_embeddings_types",
-    "//content/public/browser",
   ]
 }
 
@@ -143,7 +139,6 @@ source_set("producer_unit_tests") {
   deps = [
     ":producer",
     "//base/test:test_support",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]
@@ -179,7 +174,6 @@ source_set("unit_tests") {
     "//components/pdf/common:constants",
     "//components/tabs:test_support",
     "//components/ukm:test_support",
-    "//content/test:test_support",
     "//pdf:buildflags",
     "//services/metrics/public/cpp:metrics_cpp",
     "//testing/gmock",

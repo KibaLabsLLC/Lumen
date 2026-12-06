@@ -18,7 +18,6 @@ static_library("background_sync") {
     "//components/content_settings/core/common",
     "//components/permissions",
     "//components/variations",
-    "//content/public/browser",
     "//services/metrics/public/cpp:ukm_builders",
     "//third_party/blink/public/common:headers",
   ]
@@ -37,8 +36,6 @@ source_set("unit_tests") {
     "//components/content_settings/core/browser",
     "//components/permissions",
     "//components/permissions:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gtest",
     "//url",
   ]

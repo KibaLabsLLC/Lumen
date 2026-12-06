@@ -20,7 +20,6 @@ static_library("browser") {
     "//base",
     "//components/optimization_guide/content/browser",
     "//components/wallet/core/browser",
-    "//content/public/browser",
   ]
 }
 
@@ -31,7 +30,6 @@ source_set("unit_tests") {
     ":browser",
     "//base/test:test_support",
     "//components/wallet/content/common/mojom",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//services/shape_detection/public/mojom",
     "//skia",

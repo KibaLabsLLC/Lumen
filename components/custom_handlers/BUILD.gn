@@ -21,8 +21,6 @@ static_library("custom_handlers") {
     "//components/prefs",
     "//components/strings",
     "//components/user_prefs",
-    "//content/public/browser",
-    "//content/public/common",
     "//net",
     "//services/network/public/cpp:cpp_base",
     "//third_party/blink/public/common:headers",
@@ -55,7 +53,6 @@ source_set("test_support") {
     ":custom_handlers",
     "//base",
     "//components/keyed_service/content",
-    "//content/public/browser",
   ]
 }
 
@@ -72,9 +69,6 @@ source_set("unit_tests") {
     "//components/sync_preferences",
     "//components/sync_preferences:test_support",
     "//components/user_prefs",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/blink/public/common:headers",
@@ -101,9 +95,6 @@ source_set("browser_tests") {
     ":test_support",
     "//base/test:test_support",
     "//components/keyed_service/content",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//net:test_support",
     "//testing/gmock",
     "//testing/gtest",

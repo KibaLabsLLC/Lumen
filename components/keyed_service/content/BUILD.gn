@@ -28,7 +28,6 @@ component("content") {
 
   deps = [
     "//components/pref_registry",
-    "//content/public/browser",
   ]
 }
 
@@ -38,8 +37,6 @@ source_set("unit_tests") {
   deps = [
     ":content",
     "//base",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

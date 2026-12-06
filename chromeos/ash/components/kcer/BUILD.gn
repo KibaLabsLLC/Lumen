@@ -57,7 +57,6 @@ component("kcer") {
     "//chromeos/ash/components/chaps_util",
     "//chromeos/ash/components/dbus/chaps",
     "//chromeos/constants",
-    "//content/public/browser",
     "//crypto",
     "//net",
   ]

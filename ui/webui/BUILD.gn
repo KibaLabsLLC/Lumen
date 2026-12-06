@@ -27,7 +27,6 @@ if (use_blink) {
     deps = [
       "//base",
       "//components/content_settings/core/browser",
-      "//content/public/browser",
       "//services/service_manager/public/cpp",
       "//ui/webui/resources:resources_grit",
     ]
@@ -73,8 +72,6 @@ if (use_blink) {
     deps = [
       ":webui",
       "//base",
-      "//content/public/browser",
-      "//content/test:test_support",
     ]
   }
 }  # !is_ios

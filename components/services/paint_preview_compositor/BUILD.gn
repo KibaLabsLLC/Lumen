@@ -24,7 +24,6 @@ static_library("paint_preview_compositor") {
     "//components/discardable_memory/client",
     "//components/paint_preview/common",
     "//components/paint_preview/common/proto",
-    "//content/public/utility",
     "//mojo/public/cpp/base:protobuf_support",
     "//mojo/public/cpp/bindings",
     "//skia",

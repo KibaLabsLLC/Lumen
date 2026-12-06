@@ -33,7 +33,6 @@ source_set("content") {
 
   deps = [
     "//components/embedder_support",
-    "//content/public/browser",
     "//third_party/blink/public/common",
   ]
 }
@@ -58,7 +57,6 @@ source_set("unit_tests") {
     "//components/captive_portal/core:test_support",
     "//components/embedder_support",
     "//components/prefs:test_support",
-    "//content/test:test_support",
     "//net",
     "//testing/gtest",
   ]

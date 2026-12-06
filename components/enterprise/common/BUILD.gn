@@ -38,8 +38,6 @@ source_set("unit_tests") {
     deps = [
       ":files_scan_data",
       "//base/test:test_support",
-      "//content/public/browser",
-      "//content/test:test_support",
       "//testing/gtest",
     ]
   }

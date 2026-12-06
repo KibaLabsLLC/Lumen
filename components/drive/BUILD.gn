@@ -99,7 +99,6 @@ source_set("unit_tests") {
     ":test_support",
     "//base",
     "//base/test:test_support",
-    "//content/test:test_support",
     "//google_apis/common:test_support",
     "//google_apis/drive",
     "//testing/gtest",

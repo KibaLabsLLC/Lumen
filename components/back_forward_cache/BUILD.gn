@@ -10,7 +10,6 @@ static_library("back_forward_cache") {
 
   public_deps = [
     ":enum",
-    "//content/public/browser",
   ]
 }
 

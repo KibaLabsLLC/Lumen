@@ -26,8 +26,6 @@ source_set("ui") {
     "//components/strings",
     "//components/tabs:public",
     "//components/vector_icons",
-    "//content/public/browser",
-    "//content/public/common",
     "//services/metrics/public/cpp:ukm_builders",
     "//ui/base",
     "//ui/gfx",

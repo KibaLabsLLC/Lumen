@@ -22,7 +22,6 @@ static_library("common") {
 
   deps = [
     "//base",
-    "//content/public/common",
     "//media",
   ]
 
@@ -60,7 +59,6 @@ if (enable_library_cdms) {
     sources = [ "cdm_manifest_unittest.cc" ]
     deps = [
       ":common",
-      "//content/public/common",
       "//media",
       "//media/cdm:cdm_api",
       "//testing/gmock",

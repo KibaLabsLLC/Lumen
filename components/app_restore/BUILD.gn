@@ -68,7 +68,6 @@ source_set("unit_tests") {
   deps = [
     ":app_restore",
     "//components/app_constants",
-    "//content/test:test_support",
     "//testing/gtest",
     "//ui/aura:test_support",
     "//ui/views:test_support",

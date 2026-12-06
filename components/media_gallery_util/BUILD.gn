@@ -21,7 +21,6 @@ source_set("media_gallery_util") {
   deps = [
     "//base",
     "//components/strings",
-    "//content/public/browser",
     "//media:media_buildflags",
     "//third_party/libyuv",
   ]

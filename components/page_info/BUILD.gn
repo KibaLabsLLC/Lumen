@@ -39,7 +39,6 @@ static_library("page_info") {
     "//components/ukm/content",
     "//components/url_formatter",
     "//components/vector_icons",
-    "//content/public/browser",
     "//services/device/public/cpp:device_features",
     "//services/metrics/public/cpp:ukm_builders",
     "//third_party/blink/public:buildflags",

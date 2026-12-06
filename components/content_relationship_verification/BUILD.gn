@@ -12,8 +12,6 @@ source_set("content_relationship_verification") {
 
   deps = [
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
     "//net",
     "//services/network/public/cpp",
     "//url",
@@ -39,7 +37,6 @@ source_set("unit_tests") {
   deps = [
     ":content_relationship_verification",
     "//base",
-    "//content/test:test_support",
     "//net",
     "//services/network:test_support",
     "//testing/gtest",

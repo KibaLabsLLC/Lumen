@@ -32,7 +32,6 @@ source_set("webui") {
     "//components/user_education/common",
     "//components/user_education/common:events",
     "//components/vector_icons",
-    "//content/public/browser",
     "//skia",
     "//third_party/abseil-cpp:absl",
     "//ui/accessibility",
@@ -45,7 +44,6 @@ source_set("webui") {
     deps += [
       "//components/user_education/views",
       "//ui/views",
-      "//ui/views/controls/webview",
       "//ui/webui/resources/js/browser_command:mojo_bindings",
     ]
   }
@@ -72,8 +70,6 @@ source_set("unit_tests") {
     "//components/user_education/test",
     "//components/variations",
     "//components/vector_icons",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//skia",
     "//testing/gmock",
     "//testing/gtest",

@@ -29,7 +29,6 @@ static_library("browser") {
     "//components/translate/core/language_detection",
     "//components/variations",
     "//components/variations/net",
-    "//content/public/browser",
     "//net",
     "//services/network/public/cpp",
     "//services/network/public/mojom",

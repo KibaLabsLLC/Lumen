@@ -10,8 +10,6 @@ source_set("console_message_logger") {
 
   deps = [
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 }
 
@@ -22,8 +20,6 @@ source_set("unit_tests") {
   deps = [
     ":console_message_logger",
     "//base/test:test_support",
-    "//content/public/browser",
-    "//content/public/common",
     "//testing/gmock",
     "//testing/gtest",
   ]

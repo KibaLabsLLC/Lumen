@@ -40,7 +40,6 @@ source_set("service_launcher") {
     "//components/on_device_translation",
     "//components/on_device_translation:features",
     "//components/on_device_translation/public/mojom",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
   ]
 }

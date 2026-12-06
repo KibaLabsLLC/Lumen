@@ -15,7 +15,6 @@ source_set("browser") {
   public_deps = [
     "//base",
     "//components/page_content_annotations/content/mojom",
-    "//content/public/browser",
     "//pdf:buildflags",
   ]
 

@@ -37,7 +37,6 @@ static_library("webdata_services") {
     ]
     deps += [
       "//components/keyed_service/content",
-      "//content/public/browser",
     ]
   }
 }

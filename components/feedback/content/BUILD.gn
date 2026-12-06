@@ -11,8 +11,6 @@ static_library("content") {
   deps = [
     "//base",
     "//components/feedback",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 }
 
@@ -26,7 +24,5 @@ static_library("factory") {
     "//base",
     "//components/feedback",
     "//components/keyed_service/content",
-    "//content/public/browser",
-    "//content/public/common",
   ]
 }

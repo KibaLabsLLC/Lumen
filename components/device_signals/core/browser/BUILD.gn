@@ -68,7 +68,6 @@ static_library("browser") {
   ]
 
   if (use_blink) {
-    deps += [ "//content/public/browser" ]
   }
 
   if (is_android) {

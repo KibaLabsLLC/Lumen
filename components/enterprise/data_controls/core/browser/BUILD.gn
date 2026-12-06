@@ -80,7 +80,6 @@ source_set("browser") {
   }
 
   if (use_blink) {
-    deps += [ "//content/public/browser/" ]
   }
 }
 

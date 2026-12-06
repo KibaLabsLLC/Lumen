@@ -23,7 +23,6 @@ source_set("public") {
 
   deps = [
     "//components/download/public/background_service:public",
-    "//content/public/browser",
   ]
 }
 
@@ -34,7 +33,6 @@ source_set("unit_tests") {
 
   deps = [
     ":public",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

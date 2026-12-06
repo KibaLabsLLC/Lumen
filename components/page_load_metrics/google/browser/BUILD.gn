@@ -35,7 +35,6 @@ source_set("browser") {
     "//components/policy/core/common",
     "//components/prefs",
     "//components/user_prefs",
-    "//content/public/browser",
     "//services/metrics/public/cpp:ukm_builders",
     "//services/network/public/mojom",
   ]

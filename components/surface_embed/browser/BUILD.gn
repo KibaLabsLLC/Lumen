@@ -27,7 +27,6 @@ static_library("browser") {
 
   deps = [
     "//components/viz/common",
-    "//content/public/browser",
     "//skia",
     "//ui/accessibility",
     "//ui/compositor",
@@ -47,10 +46,6 @@ source_set("browser_tests") {
     "//base",
     "//base/test:test_support",
     "//components/surface_embed/common",
-    "//content/public/browser",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//net:test_support",
     "//skia",

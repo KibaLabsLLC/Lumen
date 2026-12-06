@@ -13,8 +13,6 @@ static_library("renderer") {
     "//components/printing/common",
     "//components/printing/common:mojo_interfaces",
     "//components/resources",
-    "//content/public/common",
-    "//content/public/renderer",
     "//net",
     "//printing",
     "//printing/common",

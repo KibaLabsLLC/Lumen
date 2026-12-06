@@ -25,7 +25,6 @@ static_library("strings_provider") {
     "//chromeos/resources:strings",
     "//components/login",
     "//components/strings:components_strings",
-    "//content/public/browser",
     "//ui/base",
     "//ui/chromeos",
     "//ui/chromeos/strings:strings_grit",

@@ -29,7 +29,6 @@ source_set("ad_metrics") {
     "//components/subresource_filter/core/common",
     "//components/subresource_filter/core/mojom",
     "//components/ukm/content",
-    "//content/public/browser",
     "//services/metrics/public/cpp:ukm_builders",
   ]
 }
@@ -43,7 +42,6 @@ source_set("test_support") {
   deps = [
     ":ad_metrics",
     "//components/page_load_metrics/browser:test_support",
-    "//content/test:test_support",
     "//net:test_support",
   ]
 }
@@ -68,7 +66,6 @@ source_set("unit_tests") {
     "//components/subresource_filter/content/browser:test_support",
     "//components/subresource_filter/core/common",
     "//components/ukm:test_support",
-    "//content/test:test_support",
     "//services/metrics/public/cpp:ukm_builders",
   ]
 }

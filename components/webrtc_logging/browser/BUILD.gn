@@ -13,7 +13,6 @@ source_set("browser") {
   deps = [
     "//base",
     "//components/upload_list",
-    "//content/public/browser",
   ]
 }
 
@@ -27,7 +26,6 @@ source_set("unit_tests") {
     ":browser",
     "//base",
     "//base/test:test_support",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

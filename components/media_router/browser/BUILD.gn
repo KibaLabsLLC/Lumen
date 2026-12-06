@@ -56,8 +56,6 @@ source_set("browser") {
     "//components/prefs",
     "//components/sessions",
     "//components/user_prefs",
-    "//content/public/browser",
-    "//content/public/common",
     "//crypto",
     "//net",
     "//net/traffic_annotation",
@@ -116,7 +114,6 @@ source_set("test_support") {
   ]
   deps = [
     "//base/test:test_support",
-    "//content/public/browser",
     "//testing/gmock",
   ]
   public_deps = [
@@ -147,7 +144,6 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//components/media_router/common:test_support",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

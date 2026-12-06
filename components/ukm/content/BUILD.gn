@@ -9,7 +9,6 @@ static_library("content") {
   ]
   deps = [
     "//base",
-    "//content/public/browser",
     "//net",
     "//services/metrics/public/cpp:metrics_cpp",
     "//services/metrics/public/cpp:ukm_builders",
@@ -29,8 +28,6 @@ source_set("unit_tests") {
     "//components/metrics:test_support",
     "//components/ukm",
     "//components/ukm:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gtest",
     "//url",
   ]

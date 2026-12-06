@@ -24,7 +24,6 @@ component("web_modal") {
 
   public_deps = [
     "//base",
-    "//content/public/browser",
     "//ui/gfx",
   ]
 
@@ -70,7 +69,6 @@ source_set("unit_tests") {
     ":test_support",
     ":web_modal",
     "//base",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
     "//url",

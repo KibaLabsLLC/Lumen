@@ -15,7 +15,6 @@ source_set("browser") {
   ]
   deps = [
     "//base",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//net",
     "//services/network/public/cpp:cpp_base",

@@ -8,5 +8,4 @@ static_library("common") {
     "utils.h",
   ]
   public_deps = [ "//url" ]
-  deps = [ "//content/public/common" ]
 }

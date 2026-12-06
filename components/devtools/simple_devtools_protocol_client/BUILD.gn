@@ -14,7 +14,6 @@ static_library("simple_devtools_protocol_client") {
 
   deps = [
     "//base",
-    "//content/public/browser",
   ]
 }
 
@@ -25,8 +24,6 @@ source_set("unit_tests") {
   deps = [
     ":simple_devtools_protocol_client",
     "//base",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

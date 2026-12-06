@@ -12,7 +12,6 @@ source_set("content") {
 
   deps = [
     "//components/private_ai",
-    "//content/public/browser",
     "//mojo/public/cpp/bindings",
     "//services/cert_verifier/public/mojom",
     "//services/network/public/mojom",
@@ -27,7 +26,6 @@ source_set("unit_tests") {
   ]
   deps = [
     ":content",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//services/network/public/mojom",
     "//testing/gtest",

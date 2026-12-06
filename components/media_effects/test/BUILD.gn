@@ -24,7 +24,6 @@ source_set("test_support") {
     "//base",
     "//base/test:test_support",
     "//components/media_effects",
-    "//content/public/browser",
     "//services/audio/public/cpp:test_support",
     "//services/video_capture/public/cpp:mocks",
     "//services/video_capture/public/mojom",

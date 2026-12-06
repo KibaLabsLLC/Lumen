@@ -92,7 +92,6 @@ component("ui_devtools") {
   deps = [
     ":features",
     "//base",
-    "//content/public/common",
     "//mojo/public/cpp/bindings",
     "//mojo/public/cpp/system",
     "//net",
@@ -103,7 +102,6 @@ component("ui_devtools") {
 
   public_deps = [
     ":protocol_generated_sources",
-    "//content/public/browser",
     "//services/service_manager/public/cpp",
     "//services/tracing/public/cpp",
     "//services/tracing/public/mojom",

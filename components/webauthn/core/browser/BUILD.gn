@@ -211,7 +211,6 @@ static_library("test_support") {
     ]
     deps += [
       ":browser",
-      "//content/public/browser",
       "//testing/gmock",
     ]
   }

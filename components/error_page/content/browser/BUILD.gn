@@ -9,7 +9,6 @@ static_library("browser") {
 
   public_deps = [
     "//base",
-    "//content/public/browser",
     "//services/network/public/cpp",
     "//services/network/public/mojom",
   ]
@@ -31,10 +30,6 @@ source_set("browser_tests") {
     ":browser",
     "//base",
     "//base/test:test_support",
-    "//content/public/browser",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//net",
     "//net:test_support",
     "//services/network:test_support",

@@ -37,7 +37,6 @@ source_set("content") {
     "//components/variations",
     "//components/webapps/browser:webapps_client",
     "//components/webapps/common",
-    "//content/public/browser",
     "//third_party/blink/public/mojom:mojom_platform_headers",
     "//url",
   ]
@@ -67,7 +66,6 @@ source_set("unit_tests") {
     "//components/site_engagement/core/mojom:mojo_bindings",
     "//components/tabs:test_support",
     "//components/user_prefs",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

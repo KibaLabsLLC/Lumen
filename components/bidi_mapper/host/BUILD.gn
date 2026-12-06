@@ -36,14 +36,12 @@ static_library("host") {
 
   public_deps = [
     "//base",
-    "//content/public/browser",
     "//ui/webui",
   ]
 
   deps = [
     ":features",
     "//components/resources:components_resources_grit",
-    "//content/public/common",
     "//url",
   ]
 }
@@ -76,11 +74,6 @@ source_set("browser_tests") {
     "//base",
     "//base/test:test_support",
     "//components/resources:components_resources_grit",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//net:test_support",
     "//testing/gmock",
     "//testing/gtest",

@@ -15,8 +15,6 @@ static_library("navigation_interception") {
 
   deps = [
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
     "//net",
     "//ui/base",
   ]
@@ -46,8 +44,6 @@ source_set("unit_tests") {
     ":navigation_interception",
     "//base",
     "//base/test:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]

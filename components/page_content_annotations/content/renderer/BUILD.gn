@@ -16,7 +16,6 @@ source_set("renderer") {
   public_deps = [
     "//base",
     "//components/page_content_annotations/content/mojom",
-    "//content/public/renderer",
     "//mojo/public/cpp/bindings",
     "//third_party/blink/public:blink_headers",
     "//ui/base",

@@ -31,7 +31,6 @@ static_library("web_ui") {
     "//components/safe_browsing/core/browser/web_ui:util",
     "//components/safe_browsing/core/common/proto:csd_proto",
     "//components/safe_browsing/core/common/proto:webui_proto",
-    "//content/public/browser",
     "//net",
     "//services/network/public/mojom",
   ]
@@ -76,7 +75,6 @@ source_set("unit_tests") {
     "//components/safe_browsing/core/browser/web_ui:event_observer",
     "//components/safe_browsing/core/common:features",
     "//components/safe_browsing/core/common/proto:safebrowsingv5_proto",
-    "//content/test:test_support",
     "//testing/gtest",
   ]
 }

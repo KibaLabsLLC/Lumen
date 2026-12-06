@@ -17,7 +17,6 @@ source_set("browser") {
     "//base",
     "//components/content_capture/common",
     "//components/content_capture/common:mojo_interfaces",
-    "//content/public/browser",
     "//ui/gfx/geometry",
   ]
 
@@ -44,6 +43,5 @@ source_set("unit_tests") {
   deps = [
     ":test_support",
     "//base/test:test_support",
-    "//content/test:test_support",
   ]
 }

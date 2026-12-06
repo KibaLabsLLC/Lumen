@@ -48,7 +48,6 @@ if (is_ios) {
       "$root_out_dir/ui_test.pak",
     ]
     if (use_blink) {
-      public_deps += [ "//content/shell:pak" ]
       sources += [ "$root_out_dir/content_shell.pak" ]
     }
     outputs = [ "{{bundle_resources_dir}}/{{source_file_part}}" ]
@@ -678,7 +677,6 @@ test("components_unittests") {
   }  # iOS / !iOS
 
   if (is_mac || is_linux || is_chromeos) {
-    data_deps += [ "//content/shell:pak" ]
   }
 
   if (is_android) {
@@ -751,7 +749,6 @@ test("components_unittests") {
       "//components/webapps/browser/android:unit_tests",
       "//components/webauthn/android:unit_tests",
       "//content/public/android:content_java",
-      "//content/public/browser",
       "//gin:v8_snapshot_assets",
       "//net",
       "//services/on_device_model/android:java",
@@ -1085,7 +1082,6 @@ if (is_android) {
     ]
     deps = [
       ":components_tests_pak",
-      "//content/shell:pak",
       "//gin:v8_snapshot_assets",
       "//third_party/icu:icu_assets",
     ]
@@ -1216,12 +1212,6 @@ if (use_blink) {
       "//components/web_distiller/content/browser",
       "//components/web_distiller/core",
       "//components/web_distiller/core:test_support",
-      "//content/public/browser",
-      "//content/shell:content_shell_lib",
-      "//content/test:browsertest_support",
-      "//content/test:content_test_entry",
-      "//content/test:default_content_test_launcher",
-      "//content/test:test_support",
       "//device/bluetooth",
       "//google_apis",
       "//net:test_support",
@@ -1374,7 +1364,6 @@ if (use_blink) {
       deps += [
         "//components/prefs:test_support",
         "//components/variations",
-        "//content/test:content_test_mojo_bindings",
         "//sandbox",
       ]
     }

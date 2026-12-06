@@ -8,7 +8,6 @@ source_set("media_effects") {
     "//components/keyed_service/content",
     "//components/user_prefs",
     "//components/viz/host",
-    "//content/public/browser",
     "//services/audio/public/mojom",
     "//services/video_capture/public/mojom",
     "//third_party/abseil-cpp:absl",
@@ -28,7 +27,6 @@ source_set("unit_tests") {
     "//build:buildflag_header_h",
     "//components/media_effects/test:test_support",
     "//components/user_prefs/test:test_support",
-    "//content/test:test_support",
     "//testing/gtest",
     "//third_party/mediapipe",
   ]

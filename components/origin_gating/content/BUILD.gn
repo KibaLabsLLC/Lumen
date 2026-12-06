@@ -15,7 +15,6 @@ source_set("content") {
   public_deps = [
     "//base",
     "//components/origin_gating/core",
-    "//content/public/browser",
     "//ui/base",
     "//url",
   ]
@@ -31,9 +30,6 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//components/origin_gating/core",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
     "//ui/base",
@@ -51,10 +47,6 @@ source_set("browser_tests") {
     ":content",
     "//base",
     "//components/origin_gating/core",
-    "//content/public/browser",
-    "//content/shell:content_shell_lib",
-    "//content/test:browsertest_support",
-    "//content/test:test_support",
     "//net:test_support",
     "//testing/gmock",
     "//testing/gtest",

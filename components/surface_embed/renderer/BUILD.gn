@@ -20,7 +20,6 @@ component("renderer") {
     "//base",
     "//cc",
     "//components/surface_embed/common",
-    "//content/public/renderer",
     "//skia",
     "//third_party/blink/public:blink",
     "//ui/accessibility",

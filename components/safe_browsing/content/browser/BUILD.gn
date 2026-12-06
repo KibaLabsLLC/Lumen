@@ -21,7 +21,6 @@ source_set("safe_browsing_service") {
     "//components/safe_browsing/core/browser:referring_app_info",
     "//components/safe_browsing/core/browser/db:database_manager",
     "//components/safe_browsing/core/common/proto:csd_proto",
-    "//content/public/browser",
   ]
 }
 
@@ -59,7 +58,6 @@ if (safe_browsing_mode > 0) {
       "//components/security_interstitials/content:security_interstitial_page",
       "//components/security_interstitials/core",
       "//components/security_interstitials/core:unsafe_resource",
-      "//content/public/browser",
       "//services/metrics/public/cpp:ukm_builders",
     ]
   }
@@ -128,8 +126,6 @@ source_set("browser") {
     "//components/signin/public/identity_manager",
     "//components/unified_consent",
     "//components/version_info",
-    "//content/public/browser",
-    "//content/public/common",
     "//net",
     "//net:extras",
     "//services/network/public/mojom",
@@ -185,7 +181,6 @@ source_set("unit_tests") {
     "//components/unified_consent",
     "//components/variations",
     "//components/version_info",
-    "//content/test:test_support",
     "//mojo/public/cpp/bindings",
     "//net/traffic_annotation:test_support",
     "//services/network:test_support",
@@ -238,7 +233,6 @@ source_set("client_side_detection_images_cache") {
     "//components/safe_browsing/core/browser/client_side_detection:client_side_detection_service_base",
     "//components/safe_browsing/core/common/fbs:client_model",
     "//components/safe_browsing/core/common/proto:csd_proto",
-    "//content/public/browser",
   ]
 
   if (safe_browsing_mode != 0) {
@@ -265,7 +259,6 @@ if (safe_browsing_mode != 0) {
       "//components/safe_browsing/core/common/fbs:client_model",
       "//components/safe_browsing/core/common/proto:client_model_proto",
       "//components/safe_browsing/core/common/proto:csd_proto",
-      "//content/public/browser",
       "//google_apis",
       "//net",
       "//net/traffic_annotation",
@@ -319,7 +312,6 @@ if (safe_browsing_mode != 0) {
       "//components/variations",
       "//components/viz/common",
       "//components/zoom",
-      "//content/public/browser",
       "//mojo/public/mojom/base:protobuf_support",
       "//ui/display",
       "//ui/gfx",
