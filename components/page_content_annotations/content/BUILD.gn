@@ -43,11 +43,9 @@ source_set("content") {
     ":metrics",
     ":producer",
     "//base",
-    "//components/content_extraction/content/browser",
     "//components/feature_engagement/public",
     "//components/feature_engagement/public:feature_constants",
     "//components/optimization_guide/content/browser",
-    "//components/page_content_annotations/content/browser",
     "//components/paint_preview/browser",
     "//components/paint_preview/common",
     "//components/paint_preview/common/mojom",
@@ -61,7 +59,6 @@ source_set("content") {
   ]
 
   deps = [
-    "//components/continuous_search/browser",
     "//components/optimization_guide/content/browser:page_context_eligibility",
     "//components/optimization_guide/core:page_content",
     "//components/page_content_annotations/core",
@@ -133,17 +130,6 @@ source_set("test_support") {
   ]
 }
 
-source_set("producer_unit_tests") {
-  testonly = true
-  sources = [ "producer_unittest.cc" ]
-  deps = [
-    ":producer",
-    "//base/test:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [
@@ -159,7 +145,6 @@ source_set("unit_tests") {
     ":metrics",
     ":page_embeddings",
     ":producer",
-    ":producer_unit_tests",
     "//base/test:test_support",
     "//components/feature_engagement/public:feature_constants",
     "//components/feature_engagement/test:test_support",

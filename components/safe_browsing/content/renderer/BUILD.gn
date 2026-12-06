@@ -5,24 +5,6 @@
 import("//components/safe_browsing/buildflags.gni")
 import("//extensions/buildflags/buildflags.gni")
 
-source_set("renderer") {
-  if (safe_browsing_mode != 0) {
-    sources = [
-      "threat_details/threat_dom_details.cc",
-      "threat_details/threat_dom_details.h",
-    ]
-
-    deps = [
-      "//base",
-      "//components/safe_browsing/content/common:interfaces",
-      "//components/safe_browsing/core/common",
-      "//ipc",
-      "//third_party/blink/public:blink",
-      "//url/ipc:url_ipc",
-    ]
-  }
-}
-
 source_set("throttles") {
   if (safe_browsing_mode != 0) {
     sources = [

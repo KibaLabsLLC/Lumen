@@ -6,40 +6,6 @@ import("//build/config/android/rules.gni")
 import("//third_party/jni_zero/jni_zero.gni")
 import("//tools/grit/grit_rule.gni")
 
-static_library("keyboard_suppressor") {
-  sources = [
-    "touch_to_fill_keyboard_suppressor.cc",
-    "touch_to_fill_keyboard_suppressor.h",
-  ]
-  public_deps = [
-    "//base",
-    "//components/autofill/content/browser",
-    "//components/autofill/core/browser",
-  ]
-  deps = [
-    "//components/autofill/core/common",
-    "//content/public/browser",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "touch_to_fill_keyboard_suppressor_unittest.cc" ]
-  deps = [
-    ":keyboard_suppressor",
-    "//base",
-    "//components/autofill/content/browser:test_support",
-    "//components/autofill/core/browser",
-    "//components/autofill/core/browser:test_support",
-    "//components/autofill/core/common",
-    "//content/public/browser",
-    "//content/public/common",
-    "//content/test:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}
-
 java_strings_grd("autofill_strings_grd") {
   grd_file = "java/strings/autofill_strings.grd"
   inputs = process_file_template(
@@ -254,7 +220,6 @@ android_library("main_autofill_java") {
     ":autofill_java_resources",
     ":payments_autofill_java",
     "//base:base_java",
-    "//content/public/android:content_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_appcompat_appcompat_resources_java",
     "//third_party/androidx:androidx_core_core_java",

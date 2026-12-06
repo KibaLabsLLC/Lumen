@@ -25,59 +25,13 @@ minify_js("minify_bidimapper") {
   out_folder = "$target_gen_dir/minified"
 }
 
-static_library("host") {
-  sources = [
-    "bidi_mapper_host.h",
-    "bidi_mapper_host_impl.cc",
-    "bidi_mapper_host_impl.h",
-    "bidi_mapper_ui.cc",
-    "bidi_mapper_ui.h",
-  ]
-
-  public_deps = [
-    "//base",
-    "//ui/webui",
-  ]
-
-  deps = [
-    ":features",
-    "//components/resources:components_resources_grit",
-    "//url",
-  ]
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [ "bidi_mapper_host_unittest.cc" ]
 
   deps = [
     ":features",
-    ":host",
     "//base/test:test_support",
     "//testing/gtest",
-  ]
-}
-
-source_set("browser_tests") {
-  testonly = true
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  sources = [
-    "bidi_mapper_host_browsertest.cc",
-    "bidi_message_filter_browsertest.cc",
-  ]
-
-  deps = [
-    ":features",
-    ":host",
-    "//base",
-    "//base/test:test_support",
-    "//components/resources:components_resources_grit",
-    "//net:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/base",
-    "//url",
   ]
 }

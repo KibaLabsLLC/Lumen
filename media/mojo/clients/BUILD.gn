@@ -11,11 +11,8 @@ source_set("clients") {
 
     # Mirroring Service needs the video accelerated encoder mojom interfaces.
     "//components/mirroring/service:mirroring_service",
-    "//content/renderer:*",
 
     # TODO(xhwang): Only allow //media/mojo/services:unit_tests
-    "//content/browser:*",
-    "//content/gpu:*",
     "//media/mojo:test_support",
     "//media/mojo/services:*",
 
@@ -25,7 +22,6 @@ source_set("clients") {
     "//third_party/blink/renderer/modules/webcodecs",
     "//third_party/blink/renderer/platform",
     "//media/test/*",
-    "//content/test/*",
   ]
 
   sources = [

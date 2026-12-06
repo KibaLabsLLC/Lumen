@@ -36,7 +36,6 @@ static_library("paint_preview_compositor") {
   }
 
   if (is_win || is_linux) {
-    deps += [ "//content/public/child" ]
   }
 
   public_deps =

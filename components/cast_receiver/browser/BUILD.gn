@@ -62,7 +62,6 @@ if (enable_cast_receiver) {
       "//third_party/blink/public/common:headers",
     ]
     deps = [
-      ":permissions_manager",
       "//base",
       "//components/cast/api_bindings:manager",
       "//components/cast/message_port",
@@ -73,13 +72,9 @@ if (enable_cast_receiver) {
       "//components/cast_streaming/common",
       "//components/cast_streaming/common:conversions",
       "//components/cast_streaming/common:mojom",
-      "//components/media_control/browser",
-      "//components/on_load_script_injector/browser",
       "//components/url_rewrite/browser",
       "//components/url_rewrite/common",
       "//components/url_rewrite/mojom",
-      "//content/public/browser",
-      "//content/public/common",
       "//media",
       "//media/mojo/mojom",
       "//mojo/public/cpp/bindings",
@@ -94,32 +89,10 @@ if (enable_cast_receiver) {
   }
 }
 
-source_set("permissions_manager") {
-  public = [ "public/permissions_manager.h" ]
-  sources = [
-    "permissions_manager_impl.cc",
-    "permissions_manager_impl.h",
-  ]
-  public_deps = [
-    "//third_party/blink/public/common:headers",
-    "//url",
-  ]
-  deps = [
-    "//base",
-  ]
-  friend = [
-    ":unit_tests",
-  ]
-  if (enable_cast_receiver) {
-    friend += [ ":browser" ]
-  }
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [ "permissions_manager_impl_unittest.cc" ]
   deps = [
-    ":permissions_manager",
     "//base/test:test_support",
     "//media",
     "//testing/gmock",
@@ -133,8 +106,6 @@ source_set("unit_tests") {
       "//components/cast/message_port",
       "//components/cast/message_port:test_message_port_receiver",
       "//components/cast_streaming/common:conversions",
-      "//content/public/browser",
-      "//content/test:test_support",
       "//ui/display:test_support",
       "//ui/events/devices",
       "//ui/events/devices:test_support",

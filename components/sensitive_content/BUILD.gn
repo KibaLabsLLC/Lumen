@@ -7,49 +7,6 @@ if (is_android) {
   import("//third_party/jni_zero/jni_zero.gni")
 }
 
-source_set("sensitive_content") {
-  sources = [
-    "sensitive_content_client.h",
-    "sensitive_content_manager.cc",
-    "sensitive_content_manager.h",
-  ]
-  deps = [
-    "//components/password_manager/content/browser:password_form_classification_util",
-    "//content/public/browser",
-  ]
-  public_deps = [
-    ":features",
-    "//base",
-    "//components/autofill/content/browser",
-    "//components/autofill/core/browser",
-    "//components/autofill/core/common",
-  ]
-  if (is_android) {
-    sources += [
-      "android/android_sensitive_content_client.cc",
-      "android/android_sensitive_content_client.h",
-    ]
-    deps += [ ":jni_headers" ]
-    public_deps += [ "//ui/android" ]
-  }
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "sensitive_content_manager_unittest.cc" ]
-  deps = [
-    ":sensitive_content",
-    "//base/test:test_support",
-    "//components/autofill/content/browser",
-    "//components/autofill/content/browser:test_support",
-    "//components/autofill/core/browser",
-    "//components/autofill/core/browser:test_support",
-    "//components/autofill/core/common",
-    "//content/test:test_support",
-    "//url",
-  ]
-}
-
 component("features") {
   output_name = "sensitive_content_features"
   defines = [ "IS_SENSITIVE_CONTENT_FEATURES_IMPL" ]
@@ -66,7 +23,6 @@ if (is_android) {
     deps = [
       "//base:base_java",
       "//base:tristate_java",
-      "//content/public/android:content_full_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
       "//third_party/jni_zero:jni_zero_java",
       "//ui/android:ui_no_recycler_view_java",
@@ -85,7 +41,6 @@ if (is_android) {
       ":java",
       "//base:base_java",
       "//base:base_junit_test_support",
-      "//content/public/android:content_full_java",
       "//third_party/junit",
       "//third_party/mockito:mockito_java",
       "//ui/android:ui_no_recycler_view_java",

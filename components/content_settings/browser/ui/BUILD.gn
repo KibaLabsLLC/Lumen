@@ -17,7 +17,6 @@ source_set("ui") {
   deps = [
     "//base",
     "//components/browsing_data/content",
-    "//components/content_settings/browser",
     "//components/content_settings/core/browser",
     "//components/content_settings/core/browser:cookie_settings",
     "//components/prefs",

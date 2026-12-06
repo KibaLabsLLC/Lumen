@@ -16,19 +16,7 @@ android_library("java") {
     "//base:resetters_java",
     "//build/android:build_java",
     "//components/prefs/android:java",
-    "//content/public/android:content_full_java",
-    "//content/public/android:content_main_dex_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/jni_zero:jni_zero_java",
-  ]
-}
-
-static_library("jni_cc") {
-  sources = [ "user_prefs_android.cc" ]
-  deps = [
-    ":jni_headers",
-    "//components/prefs",
-    "//components/user_prefs",
-    "//content/public/browser",
   ]
 }

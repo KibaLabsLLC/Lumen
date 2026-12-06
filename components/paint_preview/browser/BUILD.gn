@@ -38,7 +38,6 @@ source_set("browser") {
     "//components/discardable_memory/service",
     "//components/keyed_service/core",
     "//components/strings:components_strings_grit",
-    "//components/ukm/content",
     "//components/version_info",
     "//mojo/public/cpp/base",
     "//mojo/public/cpp/bindings",

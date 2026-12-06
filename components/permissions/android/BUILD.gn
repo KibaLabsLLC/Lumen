@@ -203,7 +203,6 @@ android_library("java") {
     "//components/location/android:location_java",
     "//components/omnibox/browser:scheme_classifier_java",
     "//components/webxr/android:features_java",
-    "//content/public/android:content_java",
     "//device/vr/public:java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_appcompat_appcompat_resources_java",
@@ -268,19 +267,6 @@ robolectric_library("components_permissions_junit_tests") {
   resources_package = "org.chromium.components.permissions"
 }
 
-source_set("native") {
-  sources = [
-    "nfc/nfc_system_level_setting.h",
-    "nfc/nfc_system_level_setting_impl.cc",
-    "nfc/nfc_system_level_setting_impl.h",
-  ]
-  deps = [
-    ":jni_headers",
-    "//base",
-    "//content/public/browser",
-  ]
-}
-
 source_set("test_support") {
   testonly = true
   sources = [
@@ -288,7 +274,6 @@ source_set("test_support") {
     "nfc/mock_nfc_system_level_setting.h",
   ]
   deps = [
-    ":native",
     "//base",
   ]
 }

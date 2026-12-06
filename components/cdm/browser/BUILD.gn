@@ -9,11 +9,9 @@ if (enable_media_drm_storage) {
     # See //components/cdm/README.md
     visibility = [
       "//components/cdm/*",
-      "//content/shell/*",
     ]
 
     if (is_android) {
-      visibility += [ "//components/browser_ui/site_settings/android" ]
     }
 
     sources = [
@@ -23,7 +21,6 @@ if (enable_media_drm_storage) {
 
     public_deps = [
       "//base",
-      "//content/public/browser",
       "//media/mojo/mojom",
       "//url",
     ]
@@ -31,7 +28,6 @@ if (enable_media_drm_storage) {
     deps = [
       "//components/prefs",
       "//components/user_prefs",
-      "//content/public/common",
       "//media",
     ]
   }
@@ -43,7 +39,6 @@ if (enable_media_drm_storage) {
       ":browser",
       "//base/test:test_support",
       "//components/prefs:test_support",
-      "//content/test:test_support",
       "//media/mojo/services",
       "//testing/gtest",
     ]

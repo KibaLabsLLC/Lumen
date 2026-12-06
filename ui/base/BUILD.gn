@@ -1369,7 +1369,6 @@ test("ui_base_unittests") {
     sources += [ "accelerators/global_accelerator_listener/global_accelerator_listener_linux_unittest.cc" ]
     deps += [
       "//components/dbus",
-      "//content/test:test_support",
       "//dbus:test_support",
       "//ui/base/accelerators/global_accelerator_listener",
       "//ui/linux:linux_ui",

@@ -74,22 +74,3 @@ source_set("test_support") {
     "//testing/gtest",
   ]
 }
-
-source_set("browsertest_support") {
-  testonly = true
-
-  sources = [
-    "performance_manager_browsertest_harness.cc",
-    "performance_manager_browsertest_harness.h",
-  ]
-
-  deps = [
-    ":test_support_common",
-    "//base/test:test_support",
-    "//components/performance_manager",
-    "//net:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/base",
-  ]
-}

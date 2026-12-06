@@ -20,8 +20,6 @@ static_library("web_contents_delegate") {
 
   deps = [
     "//base",
-    "//content/public/browser",
-    "//content/public/common",
     "//skia",
     "//ui/base",
     "//ui/gfx",

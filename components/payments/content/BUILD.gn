@@ -63,7 +63,6 @@ static_library("content") {
 
   deps = [
     ":content_common",
-    ":utils",
     "//base",
     "//components/autofill/core/browser",
     "//components/keyed_service/content",
@@ -76,9 +75,7 @@ static_library("content") {
     "//components/payments/mojom",
     "//components/prefs",
     "//components/strings:components_strings_grit",
-    "//components/ukm/content",
     "//components/url_formatter",
-    "//components/webauthn/content/browser",
     "//components/webauthn/core/browser",
     "//components/webauthn/core/browser:common_utils",
     "//components/webdata/common",
@@ -115,7 +112,6 @@ static_library("content") {
       "secure_payment_confirmation_controller.cc",
       "secure_payment_confirmation_controller.h",
     ]
-    deps += [ "//components/webauthn/content/browser" ]
   }
 }
 
@@ -131,48 +127,6 @@ static_library("content_common") {
   ]
 }
 
-static_library("utils") {
-  sources = [
-    "developer_console_logger.cc",
-    "developer_console_logger.h",
-    "installable_payment_app_crawler.cc",
-    "installable_payment_app_crawler.h",
-    "manifest_verifier.cc",
-    "manifest_verifier.h",
-    "payment_manifest_downloader.cc",
-    "payment_manifest_downloader.h",
-    "service_worker_payment_app_finder.cc",
-    "service_worker_payment_app_finder.h",
-    "ssl_validity_checker.cc",
-    "ssl_validity_checker.h",
-  ]
-
-  deps = [
-    ":content_common",
-    "//base",
-    "//components/autofill/core/browser",
-    "//components/link_header_util",
-    "//components/network_session_configurator/common",
-    "//components/payments/content/icon",
-    "//components/payments/content/utility",
-    "//components/payments/core",
-    "//components/payments/core:error_strings",
-    "//components/payments/core:method_strings",
-    "//components/security_state/content",
-    "//components/security_state/core",
-    "//components/strings",
-    "//components/webdata/common",
-    "//net",
-    "//third_party/blink/public:blink_headers",
-    "//ui/base",
-  ]
-
-  public_deps = [
-    "//third_party/icu",
-    "//third_party/libaddressinput",
-  ]
-}
-
 static_library("test_support") {
   testonly = true
   sources = [
@@ -184,7 +138,6 @@ static_library("test_support") {
   ]
   public_deps = [ "//components/payments/content/browser_binding:test_support" ]
   deps = [
-    ":utils",
     "//base/test:test_support",
     "//components/payments/core",
     "//components/webdata/common",
@@ -199,7 +152,6 @@ group("unit_tests") {
   testonly = true
   deps = [
     ":payment_content_unit_tests",
-    "//components/payments/content/browser_binding:passkey_browser_binder_unittests",
   ]
   if (is_android) {
     deps +=
@@ -261,7 +213,6 @@ source_set("payment_content_unit_tests") {
   deps = [
     ":content",
     ":test_support",
-    ":utils",
     "//base",
     "//base/test:test_support",
     "//components/autofill/core/browser",

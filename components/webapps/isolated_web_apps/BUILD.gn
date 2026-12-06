@@ -15,13 +15,11 @@ group("sources") {
   public_deps = [
     ":iwa_client",
     ":scheme",
-    "//components/webapps/isolated_web_apps/bundle_operations",
     "//components/webapps/isolated_web_apps/download",
     "//components/webapps/isolated_web_apps/error",
     "//components/webapps/isolated_web_apps/identity",
     "//components/webapps/isolated_web_apps/key_distribution",
     "//components/webapps/isolated_web_apps/reading",
-    "//components/webapps/isolated_web_apps/service",
     "//components/webapps/isolated_web_apps/types",
     "//components/webapps/isolated_web_apps/url_loading",
   ]

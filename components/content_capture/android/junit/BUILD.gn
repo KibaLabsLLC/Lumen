@@ -17,7 +17,6 @@ robolectric_library("components_content_capture_junit_tests") {
     "//base:base_junit_test_support",
     "//components/content_capture/android:java",
     "//components/content_capture/android/proto:proto_java",
-    "//content/public/android:content_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/jni_zero:jni_zero_java",
     "//third_party/junit",

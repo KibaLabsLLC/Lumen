@@ -18,7 +18,6 @@ source_set("cpp") {
     "//base",
     "//chromeos/ash/components/dbus/dlcservice",
     "//chromeos/ash/components/mojo_service_manager",
-    "//content/public/browser",
     "//ui/events/devices",
     "//ui/events/ozone/evdev:event_device_info",
   ]
@@ -40,4 +39,3 @@ copy("mojo_service_manager_policy") {
   sources = [ "cros_healthd_private_policy.json" ]
   outputs = [ "$root_out_dir/mojo_service_manager/{{source_file_part}}" ]
 }
-

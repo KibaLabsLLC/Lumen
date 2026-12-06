@@ -28,19 +28,6 @@ generate_jni("jni_headers") {
   sources = [ "java/src/org/chromium/components/enterprise/reporting/SignalsReportingSchedulerBridge.java" ]
 }
 
-source_set("signals_reporting_scheduler") {
-  sources = [
-    "signals_reporting_scheduler_bridge.cc",
-    "signals_reporting_scheduler_bridge.h",
-  ]
-
-  deps = [
-    ":jni_headers",
-    "//base",
-    "//content/public/browser",
-  ]
-}
-
 robolectric_library("junit") {
   resources_package = "org.chromium.components.enterprise.reporting"
   sources = [ "junit/src/org/chromium/components/enterprise/reporting/SignalsReportingBackgroundTaskTest.java" ]

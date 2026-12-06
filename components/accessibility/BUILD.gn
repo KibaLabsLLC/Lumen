@@ -7,22 +7,6 @@ if (is_android) {
   import("//third_party/jni_zero/jni_zero.gni")
 }
 
-source_set("penguin") {
-  sources = [
-    "penguin/penguin_client.cc",
-    "penguin/penguin_client.h",
-  ]
-
-  deps = [
-    "//base",
-    "//content/public/browser",
-  ]
-
-  if (is_android) {
-    deps += [ ":penguin_jni_headers" ]
-  }
-}
-
 if (is_android) {
   generate_jni("penguin_jni_headers") {
     sources = [ "android/java/src/org/chromium/components/accessibility/penguin/PenguinClient.java" ]
@@ -34,7 +18,6 @@ if (is_android) {
     sources = [ "android/java/src/org/chromium/components/accessibility/penguin/PenguinClient.java" ]
 
     deps = [
-      "//content/public/android:content_full_java",
       "//third_party/jni_zero:jni_zero_java",
     ]
   }

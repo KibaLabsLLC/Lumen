@@ -34,7 +34,6 @@ source_set("renderer") {
 # dependencies here.
 source_set("resource_provider") {
   visibility += [
-    "//content/renderer",
     "//components/cast_streaming/renderer/*",
   ]
   public = [

@@ -15,19 +15,3 @@ static_library("renderer") {
     "//third_party/blink/public:blink_headers",
   ]
 }
-
-static_library("agent") {
-  sources = [
-    "language_detection_agent.cc",
-    "language_detection_agent.h",
-  ]
-
-  deps = [
-    ":renderer",
-    "//base",
-    "//components/language_detection/content/common",
-    "//components/language_detection/core",
-  ]
-
-  public_deps = [ "//third_party/blink/public:blink_headers" ]
-}

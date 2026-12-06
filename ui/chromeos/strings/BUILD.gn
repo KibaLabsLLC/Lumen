@@ -12,22 +12,3 @@ grit_strings("strings") {
   outputs = [ "grit/ui_chromeos_strings.h" ]
   output_prefix = "ui_chromeos_strings_"
 }
-
-static_library("strings_provider") {
-  sources = [
-    "network/network_element_localized_strings_provider.cc",
-    "network/network_element_localized_strings_provider.h",
-  ]
-  deps = [
-    "//ash/constants",
-    "//chromeos/ash/components/login/login_state",
-    "//chromeos/ash/components/network",
-    "//chromeos/resources:strings",
-    "//components/login",
-    "//components/strings:components_strings",
-    "//ui/base",
-    "//ui/chromeos",
-    "//ui/chromeos/strings:strings_grit",
-    "//ui/strings:ui_strings_grit",
-  ]
-}

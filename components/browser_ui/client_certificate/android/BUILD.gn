@@ -24,7 +24,6 @@ android_library("java") {
     "//base:base_java",
     "//build/android:build_java",
     "//components/browser_ui/widget/android:java_resources",
-    "//content/public/android:content_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_appcompat_appcompat_java",
     "//third_party/jni_zero:jni_zero_java",
@@ -32,20 +31,6 @@ android_library("java") {
   ]
 
   resources_package = "org.chromium.components.browser_ui.client_certificate"
-}
-
-source_set("android") {
-  sources = [
-    "ssl_client_certificate_request.cc",
-    "ssl_client_certificate_request.h",
-  ]
-  deps = [
-    ":jni_headers",
-    "//base",
-    "//content/public/browser",
-    "//net",
-    "//ui/android",
-  ]
 }
 
 robolectric_library("junit") {

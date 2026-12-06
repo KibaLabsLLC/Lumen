@@ -21,7 +21,6 @@ static_library("print_to_pdf") {
     "//base",
     "//components/printing/browser",
     "//components/printing/common",
-    "//components/services/print_compositor",
     "//components/services/print_compositor/public/mojom",
     "//printing",
     "//printing/buildflags",

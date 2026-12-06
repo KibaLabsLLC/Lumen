@@ -7,5 +7,4 @@ import("//mojo/public/tools/bindings/mojom.gni")
 mojom("mojom") {
   sources = [ "media_playback_options.mojom" ]
 
-  deps = [ "//content/public/common:renderer_type" ]
 }

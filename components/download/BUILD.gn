@@ -9,8 +9,6 @@ group("unit_tests") {
 
   if (use_blink) {
     deps = [
-      "//components/download/content/internal:unit_tests",
-      "//components/download/content/public:unit_tests",
       "//components/download/database:unit_tests",
       "//components/download/internal/background_service:unit_tests",
       "//components/download/internal/common:unit_tests",

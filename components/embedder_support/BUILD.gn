@@ -12,22 +12,6 @@ static_library("embedder_support") {
   ]
 }
 
-static_library("content_settings") {
-  sources = [
-    "content_settings_utils.cc",
-    "content_settings_utils.h",
-  ]
-
-  deps = [
-    "//components/content_settings/browser",
-    "//components/content_settings/core/browser",
-    "//components/content_settings/core/browser:cookie_settings",
-    "//net",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
-    "//url",
-  ]
-}
-
 static_library("permissions") {
   sources = [
     "permission_context_utils.cc",

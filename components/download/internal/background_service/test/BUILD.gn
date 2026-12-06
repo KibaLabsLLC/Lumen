@@ -7,7 +7,6 @@ import("//build/config/features.gni")
 # Test target for download internal tests to depend on.
 source_set("test_support") {
   visibility = [
-    "//components/download/content/internal:unit_tests",
     "//components/download/internal/background_service:unit_tests",
     "//components/download/internal/background_service/ios:unit_tests",
   ]

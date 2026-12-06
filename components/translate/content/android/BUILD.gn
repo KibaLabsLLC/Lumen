@@ -39,34 +39,12 @@ android_library("java") {
     "//build/android:build_java",
     "//components/browser_ui/widget/android:java",
     "//components/messages/android:java",
-    "//content/public/android:content_java",
     "//third_party/android_deps:material_design_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_appcompat_appcompat_java",
     "//third_party/androidx:androidx_core_core_java",
     "//third_party/jni_zero:jni_zero_java",
     "//ui/android:ui_java",
-  ]
-}
-
-static_library("android") {
-  sources = [
-    "translate_message.cc",
-    "translate_message.h",
-  ]
-
-  deps = [
-    ":jni_headers",
-    "//base",
-    "//components/language/core/common",
-    "//components/language_detection/core",
-    "//components/messages/android",
-    "//components/metrics",
-    "//components/strings:components_strings_grit",
-    "//components/translate/core/browser",
-    "//components/translate/core/common",
-    "//content/public/browser",
-    "//ui/base",
   ]
 }
 
@@ -87,7 +65,6 @@ robolectric_library("junit") {
     "//base:base_junit_test_support",
     "//components/browser_ui/widget/android:java",
     "//components/messages/android:java",
-    "//content/public/android:content_java",
     "//third_party/androidx:androidx_appcompat_appcompat_java",
     "//third_party/jni_zero:jni_zero_java",
     "//third_party/junit",
@@ -108,8 +85,6 @@ android_library("unit_device_javatests") {
     "//components/browser_ui/test/android:test_support_java",
     "//components/browser_ui/widget/android:java",
     "//components/messages/android:java",
-    "//content/public/android:content_java",
-    "//content/public/test/android:content_java_test_support",
     "//third_party/android_deps:espresso_java",
     "//third_party/androidx:androidx_test_runner_java",
     "//third_party/hamcrest:hamcrest_java",
@@ -126,7 +101,6 @@ source_set("unit_tests") {
   testonly = true
   sources = [ "translate_message_unittest.cc" ]
   deps = [
-    ":android",
     "//base",
     "//base/test:test_support",
     "//components/infobars/core",
@@ -134,7 +108,6 @@ source_set("unit_tests") {
     "//components/language/core/browser:test_support",
     "//components/language/core/common",
     "//components/language_detection/core",
-    "//components/messages/android",
     "//components/metrics",
     "//components/pref_registry",
     "//components/prefs",

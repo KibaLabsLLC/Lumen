@@ -62,21 +62,6 @@ source_set("chromeos") {
 # (chrome/browser->remote_command->browser_interop->chrome/browser).
 # Targets depending on browser_interop must have //chrome/browser in their
 # dependency tree.
-source_set("browser_interop") {
-  sources = [
-    "browser_interop.cc",
-    "browser_interop.h",
-  ]
-
-  deps = [
-    "//base",
-    "//content/public/browser",
-    "//net",
-    "//remoting/base",
-    "//remoting/host",
-  ]
-}
-
 source_set("remoting_service") {
   sources = [
     "file_session_storage.cc",
@@ -98,7 +83,6 @@ source_set("remoting_service") {
   configs += [ "//remoting/build/config:version" ]
 
   deps = [
-    ":browser_interop",
     ":features",
     "//mojo/public/cpp/bindings",
     "//remoting/base",
@@ -154,14 +138,12 @@ source_set("unit_tests") {
   configs += [ "//remoting/build/config:version" ]
 
   deps = [
-    ":browser_interop",
     ":chromeos",
     ":features",
     ":remoting_service",
     "//base/test:test_support",
     "//components/policy/core/common:test_support",
     "//components/viz/service",
-    "//content/public/browser",
     "//media:test_support",
     "//remoting/host:common",
     "//remoting/host:test_support",
@@ -181,28 +163,6 @@ source_set("unit_tests") {
 }
 
 # Built as part of //chrome/test:browser_tests.
-source_set("browser_tests") {
-  testonly = true
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  sources = [ "browser_interop_browsertest.cc" ]
-
-  deps = [
-    ":browser_interop",
-    "//base",
-    "//base/test:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
-    "//mojo/public/cpp/bindings",
-    "//net",
-    "//remoting/base",
-    "//remoting/host",
-    "//services/network/public/mojom",
-    "//testing/gtest",
-  ]
-}
-
 source_set("features") {
   sources = [
     "features.cc",

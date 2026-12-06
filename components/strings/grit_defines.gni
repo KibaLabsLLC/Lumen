@@ -10,9 +10,8 @@ import("//services/screen_ai/buildflags/features.gni")
 import("//third_party/blink/public/public_features.gni")
 
 # Grit defines for targets that process //components/components_strings.grd.
-# //content does not exist in this checkout; `enable_plugins` used to come
-# from //content/public/common/features.gni, so define it here with the same
-# desktop value it had there.
+# The browser embedding layer this fork dropped supplied `enable_plugins` from
+# its features.gni, so define it here with the same desktop value it had there.
 enable_plugins = !is_android && !is_ios
 
 components_strings_grit_defines = [

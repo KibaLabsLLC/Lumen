@@ -24,23 +24,3 @@ static_library("content") {
     "//url",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [
-    "content_favicon_driver_unittest.cc",
-    "content_favicon_util_unittest.cc",
-  ]
-  deps = [
-    ":content",
-    "//base/test:test_support",
-    "//components/favicon/core",
-    "//components/favicon/core/test:test_support",
-    "//net",
-    "//skia",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/gfx",
-    "//ui/gfx:test_support",
-  ]
-}

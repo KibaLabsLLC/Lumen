@@ -36,7 +36,6 @@ if (safe_browsing_mode != 0) {
       "//components/crash/core/common:crash_key",
       "//components/paint_preview/common",
       "//components/safe_browsing/content/common:interfaces",
-      "//components/safe_browsing/content/renderer",
       "//components/safe_browsing/content/renderer/phishing_classifier/rust:phishing_model_setter_bridge",
       "//components/safe_browsing/core/common",
       "//components/safe_browsing/core/common:visual_utils",

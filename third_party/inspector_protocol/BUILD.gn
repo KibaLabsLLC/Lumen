@@ -52,7 +52,7 @@ source_set("crdtp_platform") {
   deps = [ "//base" ]
 }
 
-# These tests are linked into //content/test:content_unittests.
+# These tests are linked into the browser embedding layer's unittests.
 source_set("crdtp_test") {
   testonly = true
   sources = [

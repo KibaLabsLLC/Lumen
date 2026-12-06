@@ -16,7 +16,6 @@ static_library("test_support") {
     "//base",
     "//components/printing/common",
     "//components/printing/common:mojo_interfaces",
-    "//components/printing/renderer",
     "//ipc",
     "//pdf",
     "//pdf:buildflags",

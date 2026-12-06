@@ -31,19 +31,6 @@ source_set("launcher_interface") {
   ]
 }
 
-source_set("service_launcher") {
-  sources = [ "service_launcher.cc" ]
-  public_deps = [ ":launcher_interface" ]
-  deps = [
-    ":file_operation_proxy",
-    "//base",
-    "//components/on_device_translation",
-    "//components/on_device_translation:features",
-    "//components/on_device_translation/public/mojom",
-    "//mojo/public/cpp/bindings",
-  ]
-}
-
 source_set("on_device_translation_service") {
   sources = [
     "on_device_translation_service.cc",

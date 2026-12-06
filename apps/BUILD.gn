@@ -36,8 +36,6 @@ static_library("apps") {
   deps = [
     "//base",
     "//components/keyed_service/content",
-    "//content/public/browser",
-    "//content/public/common",
     "//extensions/browser",
     "//extensions/common",
     "//extensions/common/api",
@@ -59,7 +57,6 @@ static_library("test_support") {
   ]
 
   public_deps = [
-    "//content/public/browser",
     "//extensions/browser",
   ]
 }
@@ -78,30 +75,5 @@ source_set("unit_tests") {
     "//extensions/browser",
     "//extensions/common",
     "//testing/gtest",
-  ]
-}
-
-source_set("browser_tests") {
-  testonly = true
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  sources = [ "app_restore_service_browsertest.cc" ]
-
-  if (!is_chromeos) {
-    sources += [ "load_and_launch_browsertest.cc" ]
-  }
-
-  # NOTE: Some tests have //chrome dependencies, which are temporarily allowed
-  # by DEPS.
-  deps = [
-    ":apps",
-    "//base",
-    "//content/public/browser",
-    "//content/test:test_support",
-    "//extensions:test_support",
-    "//extensions/browser",
-    "//extensions/browser:test_support",
-    "//extensions/common",
   ]
 }

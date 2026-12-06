@@ -34,7 +34,6 @@ static_library("browser") {
     "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/search_engines",
     "//components/translate/core/language_detection",
-    "//components/ukm/content",
     "//components/user_prefs",
     "//google_apis",
     "//net",

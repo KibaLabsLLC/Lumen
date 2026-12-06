@@ -20,7 +20,6 @@ component("integrity") {
     "//components/account_id",
     "//components/prefs",
     "//components/user_manager",
-    "//content/public/browser",
   ]
   sources = [
     "misconfigured_user_cleaner.cc",

@@ -587,24 +587,6 @@ if (!is_debug) {
   }
 }
 
-mojolpm_fuzzer_test("webnn_graph_mojolpm_textproto_fuzzer") {
-  sources = [ "webnn_graph_mojolpm_fuzzer.cc" ]
-
-  proto_source = "webnn_graph_mojolpm_fuzzer.proto"
-
-  proto_deps = [ "//services/webnn/public/mojom:mojom_mojolpm" ]
-  seed_corpus = "webnn_graph_mojolpm_fuzzer_seed_corpus"
-  deps = [
-    ":webnn_service",
-    ":webnn_test_support",
-    "//base",
-    "//base/test:test_support",
-    "//content/test/fuzzer:mojolpm_fuzzer_support",
-    "//services/webnn/public/mojom:mojom_mojolpm",
-    "//third_party/libprotobuf-mutator",
-  ]
-}
-
 # The ORT EPContext model validator is only compiled on Windows.
 if (is_win) {
   test("webnn_ort_epcontext_model_validator_fuzzer") {

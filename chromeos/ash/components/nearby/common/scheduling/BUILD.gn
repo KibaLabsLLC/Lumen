@@ -24,8 +24,6 @@ source_set("scheduling") {
     "//base",
     "//components/cross_device/logging",
     "//components/prefs",
-    "//content/public/browser",
     "//services/network/public/cpp",
   ]
 }
-

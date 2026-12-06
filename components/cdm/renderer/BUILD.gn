@@ -9,7 +9,6 @@ static_library("renderer") {
   # See //components/cdm/README.md
   visibility = [
     "//components/cdm/*",
-    "//content/shell/*",
   ]
 
   sources = [
@@ -19,7 +18,6 @@ static_library("renderer") {
   deps = [
     "//base",
     "//components/cdm/common:buildflags",
-    "//content/public/renderer",
     "//media",
     "//media:media_buildflags",
     "//third_party/widevine/cdm:buildflags",

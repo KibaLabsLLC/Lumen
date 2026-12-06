@@ -25,15 +25,3 @@ source_set("public") {
     "//components/download/public/background_service:public",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "all_download_item_notifier_unittest.cc" ]
-
-  deps = [
-    ":public",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

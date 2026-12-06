@@ -2,31 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-static_library("renderer") {
-  sources = [
-    "facilitated_payments_agent.cc",
-    "facilitated_payments_agent.h",
-  ]
-
-  deps = [
-    "//base",
-    "//components/facilitated_payments/core/features",
-    "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
-    "//mojo/public/cpp/bindings",
-    "//third_party/blink/public:blink_headers",
-    "//third_party/blink/public/common",
-    "//ui/base",
-    "//ui/gfx/geometry",
-    "//url",
-  ]
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [ "facilitated_payments_agent_unittest.cc" ]
 
   deps = [
-    ":renderer",
     "//base/test:test_support",
     "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
     "//mojo/public/cpp/bindings",
@@ -34,17 +14,5 @@ source_set("unit_tests") {
     "//testing/gtest",
     "//third_party/blink/public:blink_headers",
     "//ui/base",
-  ]
-}
-
-source_set("browser_tests") {
-  testonly = true
-  sources = [ "facilitated_payments_agent_browsertest.cc" ]
-
-  deps = [
-    ":renderer",
-    "//base",
-    "//components/facilitated_payments/core/mojom:facilitated_payments_agent_mojom",
-    "//testing/gtest",
   ]
 }

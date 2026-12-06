@@ -205,6 +205,5 @@ source_set("native_messaging_host_main") {
   ]
 
   if (is_chromeos) {
-    deps += [ "//remoting/host/chromeos:browser_interop" ]
   }
 }

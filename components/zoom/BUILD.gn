@@ -30,18 +30,6 @@ static_library("zoom") {
   ]
 }
 
-static_library("test_support") {
-  testonly = true
-  sources = [
-    "test/zoom_test_utils.cc",
-    "test/zoom_test_utils.h",
-  ]
-  deps = [
-    ":zoom",
-    "//base",
-  ]
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [ "page_zoom_unittest.cc" ]

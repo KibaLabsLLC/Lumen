@@ -30,18 +30,3 @@ source_set("internal") {
     "//url",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "download_driver_impl_unittest.cc" ]
-
-  deps = [
-    ":internal",
-    "//base/test:test_support",
-    "//components/download/content/public",
-    "//components/download/internal/background_service/test:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

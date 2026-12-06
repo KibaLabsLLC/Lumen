@@ -40,7 +40,7 @@ declare_args() {
 # The OpenXR platforms where the runtime is an externally-installed desktop
 # runtime discovered through the loader, rather than part of the OS image as on
 # Android. They share the polling-for-availability and context-provider plumbing
-# in //content/services/isolated_xr_device, so it is guarded on this rather than
+# with the OpenXR device service, so it is guarded on this rather than
 # repeating (is_win || is_linux) at every site.
 is_desktop_openxr = is_win || is_linux
 

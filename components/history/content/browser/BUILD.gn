@@ -23,7 +23,6 @@ static_library("browser") {
     "//components/download/public/common:public",
     "//components/history/core/browser",
     "//components/version_info",
-    "//components/visitedlink/browser",
     "//components/visitedlink/core",
     "//url",
   ]

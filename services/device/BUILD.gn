@@ -31,8 +31,6 @@ source_set("lib") {
   visibility = [
     ":test_support",
     ":tests",
-    "//content/browser",
-    "//content/test:test_support",
     "//services/device/public/cpp:test_support",
   ]
   sources = [
@@ -500,13 +498,9 @@ if (is_android) {
   android_library("java") {
     # This should be visible only to embedders of the Device Service, and the
     # dependence should only be for the purpose of embedding the Device Service.
-    # //content/public/android:* here actually wants to identify the
-    # //content/public/android:content_java target and all of its generated
-    # targets which also need to see this target as well.
     # //services:* identifies //services:service_unittests and all of its
     # generated targets.
     visibility = [
-      "//content/public/android:*",
       "//services:*",
     ]
     sources = [

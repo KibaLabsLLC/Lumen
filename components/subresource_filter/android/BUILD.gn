@@ -58,7 +58,6 @@ source_set("android") {
     ":subresource_filter_jni_headers",
     "//base",
     "//components/subresource_filter/core/browser",
-    "//content/public/browser",
     "//ui/android",
   ]
 }

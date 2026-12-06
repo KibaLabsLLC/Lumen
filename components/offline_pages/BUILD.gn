@@ -28,7 +28,6 @@ if (use_blink) {
       # these deps need to be on the test() target and not the source_set
       # for renovations.
       deps += [
-        "//content/shell/android:content_shell_assets",
         "//net/android:net_java",
         "//ui/android:ui_java",
       ]
@@ -38,7 +37,6 @@ if (use_blink) {
   group("unit_tests") {
     testonly = true
     deps = [
-      "//components/offline_pages/content/background_loader:unit_tests",
       "//components/offline_pages/core:unit_tests",
       "//components/offline_pages/core/background:unit_tests",
       "//components/offline_pages/core/downloads:unit_tests",

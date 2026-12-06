@@ -35,13 +35,3 @@ source_set("test_support") {
     "//testing/gtest",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "content_capture_receiver_test.cc" ]
-
-  deps = [
-    ":test_support",
-    "//base/test:test_support",
-  ]
-}

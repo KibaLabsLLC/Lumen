@@ -82,6 +82,5 @@ source_set("unit_tests") {
   ]
 
   if (use_blink) {
-    deps += [ "//content/test:test_support" ]
   }
 }

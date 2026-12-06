@@ -23,26 +23,6 @@ source_set("lib") {
   }
 }
 
-source_set("service") {
-  public_deps = [
-    "//components/password_manager/services/csv_password/public/mojom",
-    "//mojo/public/cpp/bindings",
-  ]
-  if (is_ios) {
-    public_deps +=
-        [ "//components/password_manager/services/csv_password/ios:service" ]
-  } else {
-    sources = [
-      "csv_password_parser_service.cc",
-      "csv_password_parser_service.h",
-    ]
-
-    deps = [
-      "//components/strings",
-    ]
-  }
-}
-
 source_set("fake_password_parser_service") {
   testonly = true
 

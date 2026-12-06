@@ -24,32 +24,3 @@ action("process_json") {
     rebase_path("$target_gen_dir", root_build_dir),
   ]
 }
-
-static_library("frozen_update") {
-  sources = [
-    "frozen_gpu.h",
-    "frozen_update_notification.cc",
-    "frozen_update_notification.h",
-  ]
-
-  sources += process_json_outputs
-  public_deps = [ ":process_json" ]
-  deps = [
-    "//ash/constants",
-    "//ash/public/cpp",
-    "//ash/resources/vector_icons",
-    "//base",
-    "//chromeos/ash/components/install_attributes",
-    "//components/prefs",
-    "//components/strings",
-    "//components/supervised_user/core/browser",
-    "//components/user_manager",
-    "//content/public/browser",
-    "//ui/base",
-    "//ui/chromeos",
-    "//ui/chromeos/strings",
-    "//ui/message_center",
-    "//ui/message_center/public/cpp",
-  ]
-}
-

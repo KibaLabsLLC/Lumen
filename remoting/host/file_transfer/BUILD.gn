@@ -200,7 +200,6 @@ source_set("unit_tests") {
   if (is_chromeos) {
     sources += [ "file_chooser_chromeos_unittest.cc" ]
     deps += [
-      "//content/test:test_support",
       "//remoting/host/chromeos",
       "//remoting/host/chromeos:unit_tests",
       "//ui/shell_dialogs",

@@ -14,16 +14,3 @@ buildflag_header("media_control_buildflags") {
 
   flags = [ "ENABLE_MEDIA_CONTROL_LOGGING_OVERRIDE=$enable_media_control_logging_override" ]
 }
-
-static_library("renderer") {
-  sources = [
-    "media_playback_options.cc",
-    "media_playback_options.h",
-  ]
-
-  deps = [
-    ":media_control_buildflags",
-    "//components/media_control/mojom",
-    "//third_party/blink/public/common",
-  ]
-}

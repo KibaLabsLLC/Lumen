@@ -3,7 +3,8 @@
 # found in the LICENSE file.
 
 # There should be only one resource coordinator. It is currently
-# in the browser process. So, only //content/browser should link to this target.
+# in the browser process. So, only the browser's embedding layer should link to
+# this target.
 # Others modules should only need the public targets.
 source_set("lib") {
   sources = [

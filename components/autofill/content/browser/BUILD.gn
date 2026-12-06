@@ -74,7 +74,6 @@ static_library("browser") {
   ]
 
   if (!is_android) {
-    deps += [ "//components/webauthn/content/browser" ]
   }
 }
 
@@ -120,66 +119,5 @@ source_set("test_support") {
   deps = [
     "//base",
     "//components/keyed_service/content",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [
-    "autofill_internals_log_router_unittest.cc",
-    "content_autofill_driver_factory_unittest.cc",
-    "content_autofill_driver_unittest.cc",
-    "content_identity_credential_delegate_unittest.cc",
-    "integrators/actor/autofill_annotations_provider_impl_unittest.cc",
-    "integrators/custom_form_controls/custom_form_control_script_runner_test_api.h",
-    "integrators/custom_form_controls/custom_form_control_script_runner_unittest.cc",
-    "integrators/email_verifier/email_verifier_delegate_unittest.cc",
-    "suggestions/identity_credential_suggestion_generator_unittest.cc",
-  ]
-
-  deps = [
-    ":browser",
-    ":test_support",
-    "//base",
-    "//components/autofill/content/common/mojom",
-    "//components/autofill/core/browser",
-    "//components/autofill/core/browser:test_support",
-    "//components/autofill/core/common",
-    "//components/page_load_metrics/browser",
-    "//components/page_load_metrics/browser:test_support",
-    "//components/ukm:test_support",
-    "//components/version_info",
-    "//mojo/public/cpp/system",
-    "//mojo/public/cpp/test_support:test_utils",
-    "//net:test_support",
-    "//services/service_manager/public/cpp",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/gfx:test_support",
-    "//base/i18n:language_tag",
-  ]
-}
-
-source_set("browser_tests") {
-  testonly = true
-  sources = [
-    "renderer_data_validation_browsertest.cc",
-    "risk/fingerprint_browsertest.cc",
-  ]
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  deps = [
-    ":test_support",
-    "//base",
-    "//net:test_support",
-    "//services/device/public/cpp:test_support",
-    "//services/device/public/cpp/geolocation",
-    "//services/device/public/mojom",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/display",
-    "//ui/gfx/geometry",
-    "//base/i18n:language_tag",
   ]
 }

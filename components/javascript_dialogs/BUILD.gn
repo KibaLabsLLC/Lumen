@@ -26,7 +26,6 @@ static_library("javascript_dialogs") {
     "//components/javascript_dialogs/core:util",
     "//components/navigation_metrics/",
     "//components/strings",
-    "//components/ukm/content",
     "//net",
     "//services/metrics/public/cpp:metrics_cpp",
     "//services/metrics/public/cpp:ukm_builders",

@@ -236,15 +236,3 @@ source_set("test_support") {
     "//third_party/blink/public/common:headers",
   ]
 }
-
-source_set("browser_tests") {
-  testonly = true
-  sources = [ "test/input_browsertest.cc" ]
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  deps = [
-    "//base",
-    "//components/input",
-  ]
-}

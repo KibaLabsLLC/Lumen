@@ -54,24 +54,3 @@ generate_jni("jni_headers") {
     "java/src/org/chromium/components/trusted_vault/TrustedVaultKeyAndVersion.java",
   ]
 }
-
-source_set("android") {
-  sources = [
-    "trusted_vault_client_android.cc",
-    "trusted_vault_client_android.h",
-  ]
-
-  public_deps = [
-    "//base",
-    "//components/signin/public/identity_manager",
-    "//components/trusted_vault",
-  ]
-
-  deps = [
-    ":jni_headers",
-    "//components/sync/service",
-    "//content/public/browser",
-    "//google_apis",
-    "//third_party/jni_zero",
-  ]
-}

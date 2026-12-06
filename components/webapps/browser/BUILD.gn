@@ -103,7 +103,6 @@ source_set("browser") {
   deps = [
     "//base",
     "//build:android_buildflags",
-    "//components/back_forward_cache",
     "//components/content_settings/core/browser",
     "//components/favicon/content",
     "//components/favicon/core",
@@ -182,7 +181,6 @@ source_set("browser") {
     deps += [
       "//base",
       "//components/feature_engagement",
-      "//components/messages/android",
       "//components/messages/android:feature_flags",
       "//components/prefs",
       "//components/strings",

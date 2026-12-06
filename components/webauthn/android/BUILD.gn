@@ -19,7 +19,6 @@ generate_jni("jni_headers") {
 
 java_cpp_enum("java_enums_srcjar") {
   sources = [
-    "//content/browser/webauth/authenticator_request_outcome_enums.h",
     "cred_man_support.h",
     "webauthn_client_android.h",
     "webauthn_mode.h",
@@ -87,7 +86,6 @@ android_library("java") {
     "//components/externalauth/android:java",
     "//components/password_manager/core/browser:password_manager_java_enums",
     "//components/ukm/android:java",
-    "//content/public/android:content_java",
     "//mojo/public/java:bindings_java",
     "//mojo/public/java:system_java",
     "//mojo/public/mojom/base:base_java",
@@ -122,7 +120,6 @@ static_library("test_support") {
   deps = [
     ":android",
     "//base",
-    "//content/public/browser",
     "//testing/gmock",
   ]
 }
@@ -136,7 +133,6 @@ android_library("test_support_java") {
     "//base:base_java_test_support",
     "//components/payments/content/android:feature_list_java",
     "//components/payments/mojom:mojom_java",
-    "//content/public/android:content_java",
     "//mojo/public/mojom/base:base_java",
     "//third_party/android_deps:guava_android_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
@@ -173,11 +169,9 @@ source_set("android") {
     ":jni_headers",
     "//base",
     "//components/cbor",
-    "//components/ukm/android:ukm_recorder",
     "//components/webauthn:features",
     "//components/webauthn/core/browser",
     "//components/webauthn/json",
-    "//content/public/browser",
     "//device/fido",
     "//third_party/blink/public/mojom:authenticator_mojo_bindings",
     "//third_party/boringssl",
@@ -195,8 +189,6 @@ source_set("unit_tests") {
     ":android",
     ":test_support",
     "//base/test:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
   ]
@@ -240,7 +232,6 @@ robolectric_library("junit") {
     "//base:tristate_java",
     "//components/password_manager/core/browser:password_manager_java_enums",
     "//components/ukm/android:java",
-    "//content/public/android:content_java",
     "//mojo/public/mojom/base:base_java",
     "//net/android:net_java",
     "//services/device/public/java:device_feature_list_java",

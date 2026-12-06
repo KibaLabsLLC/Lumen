@@ -27,7 +27,6 @@ source_set("importer") {
     "//components/password_manager/core/browser/ui",
     "//components/password_manager/core/common:constants",
     "//components/password_manager/core/common:features",
-    "//components/password_manager/services/csv_password:service",
     "//components/sync/base",
   ]
 }

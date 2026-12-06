@@ -5,37 +5,3 @@
 if (is_android) {
   import("//build/config/android/rules.gni")
 }
-
-source_set("background_loader") {
-  sources = [
-    "background_loader_contents.cc",
-    "background_loader_contents.h",
-  ]
-
-  deps = [
-    "//url",
-  ]
-}
-
-source_set("test_support") {
-  testonly = true
-
-  sources = [
-    "background_loader_contents_stub.cc",
-    "background_loader_contents_stub.h",
-  ]
-
-  deps = [
-    ":background_loader",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "background_loader_contents_unittest.cc" ]
-  deps = [
-    ":background_loader",
-    "//base",
-    "//testing/gtest",
-  ]
-}

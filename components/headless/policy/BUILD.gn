@@ -15,7 +15,6 @@ source_set("policy") {
   deps = [
     "//base",
     "//components/policy:generated",
-    "//components/policy/content",
     "//components/policy/core/browser",
     "//components/prefs",
   ]

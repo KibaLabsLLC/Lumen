@@ -47,25 +47,6 @@ static_library("browser") {
   ]
 }
 
-source_set("password_form_classification_util") {
-  sources = [
-    "password_form_classification_util.cc",
-    "password_form_classification_util.h",
-  ]
-
-  public_deps = [
-    "//components/autofill/core/browser",
-    "//components/autofill/core/common",
-  ]
-
-  deps = [
-    "//base",
-    "//components/autofill/content/browser",
-    "//components/password_manager/core/browser:password_form",
-    "//components/password_manager/core/browser/form_parsing",
-  ]
-}
-
 source_set("test_support") {
   testonly = true
   deps = [ "//base" ]
@@ -83,31 +64,4 @@ source_set("test_support") {
 
     deps += [ "//testing/gmock" ]
   }
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [
-    "bad_message_unittest.cc",
-    "content_password_manager_driver_factory_unittest.cc",
-    "content_password_manager_driver_unittest.cc",
-    "form_submission_tracker_util_unittest.cc",
-    "password_manager_log_router_factory_unittest.cc",
-  ]
-
-  if (is_android) {
-    sources +=
-        [ "keyboard_replacing_surface_visibility_controller_impl_unittest.cc" ]
-  }
-
-  deps = [
-    ":browser",
-    ":test_support",
-    "//components/autofill/core/browser:test_support",
-    "//components/password_manager/core/browser:test_support",
-    "//components/prefs:test_support",
-    "//components/safe_browsing:buildflags",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
 }

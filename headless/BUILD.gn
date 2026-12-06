@@ -70,7 +70,6 @@ repack("resource_pack_data") {
 
   deps = [
     "//components/resources:components_resources",
-    "//content:content_resources",
     "//net:net_resources",
     "//third_party/blink/public:resources",
     "//third_party/blink/public:scaled_resources_100_percent",
@@ -104,7 +103,6 @@ repack("resource_pack_strings") {
   if (!is_fuchsia) {
     sources +=
         [ "$root_gen_dir/content/browser/devtools/devtools_resources.pak" ]
-    deps += [ "//content/browser/devtools:devtools_resources" ]
   }
 
   output = "$root_out_dir/headless_lib_strings.pak"
@@ -240,7 +238,6 @@ source_set("headless_renderer") {
   ]
 
   deps = [
-    "//content/public/common",
     "//gin",
     "//printing/buildflags",
     "//third_party/blink/public:blink",
@@ -249,14 +246,12 @@ source_set("headless_renderer") {
   ]
   public_deps = [
     ":headless_common",
-    "//content/public/renderer",
   ]
 
   if (enable_printing) {
     public_deps += [ "//skia" ]
     deps += [
       "//components/headless/command_handler:switches",
-      "//components/printing/renderer",
     ]
     sources += [
       "lib/renderer/headless_print_render_frame_helper_delegate.cc",
@@ -266,34 +261,6 @@ source_set("headless_renderer") {
   configs += [
     ":inside_headless_component",
     ":headless_defines_config",
-  ]
-}
-
-source_set("headless_utility") {
-  sources = [
-    "lib/utility/headless_content_utility_client.cc",
-    "lib/utility/headless_content_utility_client.h",
-  ]
-  public_deps = [
-    "//base",
-    "//content/public/utility",
-  ]
-  deps = [
-    ":headless_common",
-    "//mojo/public/cpp/bindings",
-    "//printing/buildflags",
-    "//services/proxy_resolver:lib",
-    "//services/proxy_resolver/public/mojom",
-  ]
-  if (enable_printing) {
-    deps += [
-      "//components/services/print_compositor",
-      "//components/services/print_compositor/public/mojom",
-    ]
-  }
-  configs += [
-    ":headless_defines_config",
-    ":inside_headless_component",
   ]
 }
 
@@ -377,7 +344,6 @@ source_set("headless_browser") {
     "//components/embedder_support:user_agent",
     "//components/headless/clipboard",
     "//components/headless/command_handler:switches",
-    "//components/headless/console_message_logger",
     "//components/headless/display_util",
     "//components/headless/screen_info",
     "//components/headless/select_file_dialog",
@@ -388,12 +354,8 @@ source_set("headless_browser") {
     "//components/origin_trials:common",
     "//components/os_crypt/browser",
     "//components/profile_metrics",
-    "//components/security_state/content",
     "//components/security_state/core",
     "//components/version_info",
-    "//content/public/app",
-    "//content/public/browser",
-    "//content/public/common",
     "//printing/buildflags",
     "//sandbox/policy",
     "//services/cert_verifier/public/mojom",
@@ -479,7 +441,6 @@ source_set("headless_browser") {
   if (enable_printing) {
     deps += [
       "//components/printing/browser",
-      "//components/services/print_compositor",
       "//components/services/print_compositor/public/mojom",
     ]
   }
@@ -551,7 +512,6 @@ group("headless_tests") {
   testonly = true
 
   deps = [
-    ":headless_browsertests",
     ":headless_unittests",
   ]
 }
@@ -573,11 +533,6 @@ test("headless_unittests") {
     "//base/test:test_support",
     "//components/embedder_support",
     "//components/embedder_support:user_agent",
-    "//components/security_state/content",
-    "//content/public/app",
-    "//content/public/browser",
-    "//content/public/child",
-    "//content/public/common",
     "//device/bluetooth/public/cpp",
     "//testing/gmock",
     "//testing/gtest",
@@ -611,173 +566,6 @@ if (is_mac) {
   }
 }
 
-test("headless_browsertests") {
-  configs += [ "//v8:external_startup_data" ]
-  sources = [
-    "test/headless_browser_browsertest.cc",
-    "test/headless_browser_context_browsertest.cc",
-    "test/headless_browser_test.cc",
-    "test/headless_browser_test.h",
-    "test/headless_browser_test_utils.cc",
-    "test/headless_browser_test_utils.h",
-    "test/headless_browser_user_agent_metadata_browsertest.cc",
-    "test/headless_client_browsertest.cc",
-    "test/headless_devtooled_browsertest.cc",
-    "test/headless_devtooled_browsertest.h",
-    "test/headless_devtools_client_browsertest.cc",
-    "test/headless_origin_trials_browsertest.cc",
-    "test/headless_test_launcher.cc",
-    "test/headless_web_contents_browsertest.cc",
-  ]
-
-  if (is_mac) {
-    sources += [ "test/headless_browser_test_mac.mm" ]
-  }
-
-  if (enable_printing && enable_pdf) {
-    sources += [
-      "test/headless_pdf_browsertest.cc",
-      "test/headless_pdf_browsertest.h",
-      "test/headless_printtopdf_browsertest.cc",
-      "test/headless_structured_pdf_browsertest.cc",
-    ]
-  }
-
-  if (headless_enable_commands) {
-    sources += [ "test/headless_command_browsertest.cc" ]
-  }
-
-  # TODO(crbug.com/40222911): Enable on Fuchsia when no longer flakily timeout.
-  if (!is_fuchsia) {
-    sources += [
-      "test/headless_compositor_browsertest.cc",
-      "test/headless_protocol_browsertest.cc",
-      "test/headless_protocol_browsertest.h",
-    ]
-  }
-
-  data = [
-    "test/data/",
-    "test/dom_tree_extraction_expected_nodes.txt",
-    "test/dom_tree_extraction_expected_styles.txt",
-    "$root_out_dir/headless_lib_data.pak",
-    "$root_out_dir/headless_lib_strings.pak",
-    "//components/headless/test/data",
-    "//net/tools/testserver/",
-    "//third_party/blink/web_tests/http/tests/inspector-protocol/",
-    "//third_party/pywebsocket3/",
-  ]
-
-  if (bundle_hyphen_data) {
-    data += [ "$root_out_dir/hyphen-data/hyph-en-us.hyb" ]
-  }
-
-  data_deps = []
-
-  if (headless_enable_commands) {
-    data += [ "$root_out_dir/headless_command_resources.pak" ]
-    data_deps += [ "//components/headless/command_handler" ]
-  }
-
-  if (is_fuchsia) {
-    additional_manifest_fragments = [
-      "//build/config/fuchsia/test/fonts.shard.test-cml",
-
-      # TODO(crbug.com/40055105): Investigate removing the requirement
-      # for VmexResource.
-      "//build/config/fuchsia/test/mark_vmo_executable.shard.test-cml",
-      "//build/config/fuchsia/test/network.shard.test-cml",
-      "//third_party/fuchsia-sdk/sdk/pkg/vulkan/client.shard.cml",
-    ]
-  }
-
-  if (is_mac) {
-    data_deps += [ ":mac_helpers" ]
-  }
-
-  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-
-  if (headless_use_embedded_resources) {
-    defines += [ "HEADLESS_USE_EMBEDDED_RESOURCES" ]
-  }
-
-  deps = [
-    ":headless_shell_lib",
-    "//base",
-    "//build/config/linux/dbus:buildflags",
-    "//cc:test_support",
-    "//components/devtools/simple_devtools_protocol_client",
-    "//components/embedder_support:user_agent",
-    "//components/headless/select_file_dialog",
-    "//components/headless/test",
-    "//components/headless/test:meta_info",
-    "//components/headless/test:shared_test",
-    "//components/infobars/content",
-    "//components/infobars/core",
-    "//components/optimization_guide/content/browser",
-    "//components/os_crypt/common:switches",
-    "//components/password_manager/core/browser:password_switches",
-    "//components/policy/core/browser",
-    "//components/security_state/content",
-    "//components/version_info",
-    "//content/test:test_support",
-    "//gin",
-    "//net:test_support",
-    "//pdf:buildflags",
-    "//printing/buildflags",
-    "//services/device/public/cpp:test_support",
-    "//services/network/public/mojom",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//tools/v8_context_snapshot:buildflags",
-    "//ui/base/clipboard",
-    "//ui/base/clipboard:clipboard_test_support",
-    "//ui/shell_dialogs",
-  ]
-
-  if (is_mac) {
-    deps += [ "//services/device/public/cpp:test_support" ]
-  }
-
-  if (!is_fuchsia) {
-    deps += [
-      "//third_party/crashpad/crashpad/client",
-      "//third_party/crashpad/crashpad/handler:common",
-      "//third_party/crashpad/crashpad/snapshot",
-      "//third_party/crashpad/crashpad/util",
-    ]
-  }
-
-  if (enable_printing) {
-    deps += [
-      "//components/headless/command_handler:switches",
-      "//components/printing/browser",
-      "//printing",
-    ]
-
-    if (enable_pdf) {
-      deps += [ "//pdf" ]
-    }
-  }
-
-  if (headless_enable_commands) {
-    deps += [
-      "//components/headless/command_handler",
-      "//components/headless/command_handler:switches",
-    ]
-  }
-
-  if (bundle_hyphen_data) {
-    deps += [ "//third_party/hyphenation-patterns:bundle_hyphen_data" ]
-  }
-
-  configs += [ ":headless_defines_config" ]
-
-  # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
-  # enable the diagnostic by removing this line.
-  configs += [ "//build/config/compiler:no_exit_time_destructors" ]
-}
-
 # Headless library with all included dependencies. Use this library unless you
 # have browser/child dependencies restrictions.
 component("headless_shell_lib") {
@@ -794,19 +582,8 @@ component("headless_shell_lib") {
     "//base/version_info",
     "//build:branding_buildflags",
     "//components/crash/core/common",
-    "//components/devtools/devtools_pipe",
-    "//components/devtools/simple_devtools_protocol_client",
     "//components/embedder_support",
     "//components/embedder_support/origin_trials",
-    "//components/headless/command_handler",
-    "//components/headless/gpu_util",
-    "//components/policy/content",
-    "//components/security_state/content",
-    "//content/public/app",
-    "//content/public/browser",
-    "//content/public/child",
-    "//content/public/common",
-    "//content/public/utility",
     "//printing/buildflags",
     "//sandbox/policy",
     "//v8",
@@ -821,7 +598,6 @@ component("headless_shell_lib") {
     ":embedded_resource_pack_strings",
     ":headless_browser",
     ":headless_renderer",
-    ":headless_utility",
     "//base",
     "//third_party/inspector_protocol:crdtp",
   ]
@@ -866,7 +642,6 @@ action("generate_headless_shell_license_file") {
     "license_file",
     rebase_path(_license_path, root_build_dir),
     "--gn-target",
-    "//headless:headless_shell",
     "--gn-out-dir",
     ".",
   ]
@@ -876,73 +651,9 @@ action("generate_headless_shell_license_file") {
 if (should_strip_binary) {
   strip_binary("strip_headless_shell_binary") {
     binary_input = "$root_out_dir/headless_shell"
-    deps = [ ":headless_shell" ]
   }
 
   group("strip_chrome_for_testing_linux_files") {
     deps = [ ":strip_headless_shell_binary" ]
   }
-}
-
-executable("headless_shell") {
-  configs -= [ "//build/config/compiler:thinlto_optimize_default" ]
-  configs += [ "//build/config/compiler:thinlto_optimize_max" ]
-
-  sources = [
-    "app/headless_shell.cc",
-    "app/headless_shell_main.cc",
-    "public/headless_shell.h",  # TODO(caseq): move it to app/
-  ]
-  defines = []
-
-  deps = [
-    ":headless_shell_lib",
-    "//build:branding_buildflags",
-    "//components/os_crypt/common:switches",
-    "//components/version_info",
-    "//content/public/app",
-    "//content/public/common",
-  ]
-
-  if (proprietary_codecs) {
-    deps += [ ":generate_headless_shell_license_file" ]
-  }
-
-  if (!headless_use_embedded_resources) {
-    data = [
-      "$root_out_dir/headless_lib_data.pak",
-      "$root_out_dir/headless_lib_strings.pak",
-    ]
-  }
-
-  if (is_win) {
-    deps += [
-      "//build/win:default_exe_manifest",
-      "//components/crash/core/app:run_as_crashpad_handler",
-      "//content:sandbox_helper_win",
-      "//sandbox/win:common",
-    ]
-    configs += [ "//build/config/win:delayloads" ]
-  }
-
-  if (is_mac) {
-    deps += [ "//sandbox/mac:seatbelt" ]
-  }
-
-  if (bundle_hyphen_data) {
-    deps += [ "//third_party/hyphenation-patterns:bundle_hyphen_data" ]
-  }
-
-  if (headless_enable_commands) {
-    deps += [
-      "//components/headless/command_handler",
-      "//components/headless/command_handler:switches",
-    ]
-  }
-
-  if (!is_fuchsia) {
-    deps += [ "//components/crash/core/app" ]
-  }
-
-  configs += [ ":headless_defines_config" ]
 }

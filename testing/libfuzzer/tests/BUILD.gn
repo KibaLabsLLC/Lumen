@@ -177,16 +177,10 @@ if (use_fuzzing_engine && !is_win) {
 # All targets are marked with `no_clusterfuzz` to prevent continuous fuzzing on
 # ClusterFuzz bots.
 
-# To catch bugs that only present themselves in content fuzzers, e.g.
-# https://crbug.com/524216727, depend on content when possible.
-#
-# In component builds, //content/public/browser brings in many shared libraries:
-# - Centipede attempts to symbolize all of them, which causes tests to time out.
-# - Debug builds take too long to load so many symbols, which also causes timeouts.
+# These fixtures used to pull in the browser embedding layer so that bugs which
+# only appear in its fuzzers would be caught too. That layer is gone from this
+# fork, so they no longer need any extra dependencies.
 _test_fuzzer_extra_deps = []
-if (use_blink && !use_centipede && !is_debug) {
-  _test_fuzzer_extra_deps += [ "//content/public/browser" ]
-}
 
 fuzzer_test("llvm_stub_fuzzer") {
   sources = [ "llvm_stub_fuzzer.cc" ]

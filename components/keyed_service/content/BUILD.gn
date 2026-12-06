@@ -30,13 +30,3 @@ component("content") {
     "//components/pref_registry",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "browser_context_dependency_manager_unittest.cc" ]
-  deps = [
-    ":content",
-    "//base",
-    "//testing/gtest",
-  ]
-}

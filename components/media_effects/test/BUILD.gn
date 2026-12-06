@@ -23,7 +23,6 @@ source_set("test_support") {
   deps = [
     "//base",
     "//base/test:test_support",
-    "//components/media_effects",
     "//services/audio/public/cpp:test_support",
     "//services/video_capture/public/cpp:mocks",
     "//services/video_capture/public/mojom",

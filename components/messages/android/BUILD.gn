@@ -29,7 +29,6 @@ android_library("java") {
     "//build/android:build_java",
     "//components/browser_ui/banners/android:java",
     "//components/browser_ui/widget/android:java",
-    "//content/public/android:content_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_appcompat_appcompat_resources_java",
     "//third_party/androidx:androidx_core_core_java",
@@ -61,26 +60,6 @@ generate_jni("feature_flags_jni_headers") {
       [ "java/src/org/chromium/components/messages/MessageFeatureMap.java" ]
 }
 
-static_library("android") {
-  sources = [
-    "message_dispatcher_bridge.cc",
-    "message_dispatcher_bridge.h",
-    "message_enums.h",
-    "message_wrapper.cc",
-    "message_wrapper.h",
-  ]
-  deps = [
-    ":jni_headers",
-    "//content/public/browser",
-  ]
-
-  public_deps = [
-    "//base",
-    "//skia",
-    "//ui/android",
-  ]
-}
-
 static_library("test_support") {
   testonly = true
   sources = [
@@ -89,7 +68,6 @@ static_library("test_support") {
   ]
 
   deps = [
-    ":android",
     "//testing/gmock",
   ]
 }
@@ -102,7 +80,6 @@ source_set("unit_tests") {
   ]
 
   deps = [
-    ":android",
     ":jni_headers",
     ":test_support",
     "//base",

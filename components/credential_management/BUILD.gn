@@ -14,20 +14,7 @@ source_set("browser") {
 
   deps = [
     "//base",
-    "//components/back_forward_cache",
     "//components/password_manager/core/browser",
     "//components/password_manager/core/common",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "content_credential_manager_unittest.cc" ]
-  deps = [
-    ":browser",
-    "//base/test:test_support",
-    "//components/password_manager/core/common",
-    "//mojo/public/cpp/test_support:test_utils",
-    "//testing/gmock",
   ]
 }

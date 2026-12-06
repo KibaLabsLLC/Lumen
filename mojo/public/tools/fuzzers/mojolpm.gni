@@ -53,17 +53,15 @@ import("//third_party/protobuf/proto_library.gni")
 #    sources = [ "foo_mojolpm_fuzzer.cc" ]
 #
 #    deps = [
-#      "//content/browser/foo:foo_mojolpm_fuzzer_proto",
-#      "//content/browser:for_content_tests",
-#      "//content/public/browser:browser_sources",
-#      "//content/test:test_support",
+#      "//foo/browser:foo_mojolpm_fuzzer_proto",
+#      "//foo/browser:for_tests",
 #      "//mojo/core/embedder",
 #      "//mojo/public/tools/fuzzers:mojolpm",
 #      "//third_party/libprotobuf-mutator",
 #    ]
 #
 #    proto_deps = [
-#      "//content/browser/bar/mojom:mojom_mojolpm","
+#      "//foo/browser/bar/mojom:mojom_mojolpm","
 #    ]
 #
 #    testcase_proto = "foo_mojolpm_fuzzer.proto"
@@ -246,17 +244,15 @@ template("mojolpm_fuzzer_test") {
 #    ]
 #
 #    deps = [
-#      "//content/browser/foo:foo_mojolpm_fuzzer_proto",
-#      "//content/browser:for_content_tests",
-#      "//content/public/browser:browser_sources",
-#      "//content/test:test_support",
+#      "//foo/browser:foo_mojolpm_fuzzer_proto",
+#      "//foo/browser:for_tests",
 #      "//mojo/core/embedder",
 #      "//mojo/public/tools/fuzzers:mojolpm",
 #      "//third_party/libprotobuf-mutator",
 #    ]
 #
 #    proto_deps = [
-#      "//content/browser/bar/mojom:mojom_mojolpm","
+#      "//foo/browser/bar/mojom:mojom_mojolpm","
 #    ]
 #
 #    seed_corpus_sources = [

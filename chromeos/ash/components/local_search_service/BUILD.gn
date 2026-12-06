@@ -57,7 +57,5 @@ source_set("local_search_service_provider") {
     ":local_search_service",
     "//chromeos/ash/components/local_search_service/public/cpp:local_search_service_provider",
     "//chromeos/ash/components/local_search_service/public/mojom",
-    "//content/public/browser",
   ]
 }
-

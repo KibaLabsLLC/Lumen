@@ -28,21 +28,7 @@ source_set("ad_metrics") {
     "//components/subresource_filter/core/browser",
     "//components/subresource_filter/core/common",
     "//components/subresource_filter/core/mojom",
-    "//components/ukm/content",
     "//services/metrics/public/cpp:ukm_builders",
-  ]
-}
-
-source_set("test_support") {
-  testonly = true
-  sources = [
-    "ad_intervention_browser_test_utils.cc",
-    "ad_intervention_browser_test_utils.h",
-  ]
-  deps = [
-    ":ad_metrics",
-    "//components/page_load_metrics/browser:test_support",
-    "//net:test_support",
   ]
 }
 

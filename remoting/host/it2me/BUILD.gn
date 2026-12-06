@@ -146,7 +146,6 @@ if (is_chromeos) {
       "//remoting/base",
       "//remoting/host:common",
       "//remoting/host:enterprise_params",
-      "//remoting/host/chromeos:browser_interop",
       "//remoting/host/chromeos:features",
       "//remoting/host/mojom",
       "//remoting/host/native_messaging",

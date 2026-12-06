@@ -16,5 +16,4 @@ source_set("content_accelerators") {
     "//ui/events/blink",
   ]
 
-  public_deps = [ "//content/public/browser" ]
 }

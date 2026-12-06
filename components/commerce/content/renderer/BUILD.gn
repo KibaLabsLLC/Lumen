@@ -9,7 +9,6 @@ static_library("renderer") {
   deps = [
     "//base",
     "//components/commerce/core/mojom:mojo_bindings",
-    "//content/public/renderer",
     "//ipc",
     "//third_party/blink/public:blink",
   ]

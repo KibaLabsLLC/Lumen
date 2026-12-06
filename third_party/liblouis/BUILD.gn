@@ -44,7 +44,6 @@ if (is_chromeos) {
     defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
     deps = [
       "//base",
-      "//content/test:test_support",
     ]
     data_deps = [ ":liblouis_test_data" ]
   }

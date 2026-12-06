@@ -2,17 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-static_library("back_forward_cache") {
-  sources = [
-    "back_forward_cache_disable.cc",
-    "back_forward_cache_disable.h",
-  ]
-
-  public_deps = [
-    ":enum",
-  ]
-}
-
 source_set("enum") {
   sources = [ "disabled_reason_id.h" ]
 }

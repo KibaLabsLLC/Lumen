@@ -48,8 +48,6 @@ generate_jni("jni_headers") {
 # This target is for the mobile version.
 group("safe_browsing_mobile") {
   deps = [
-    ":remote_database_manager",
-    ":safe_browsing_api_handler",
     ":safe_browsing_api_handler_util",
     "//components/safe_browsing/core/browser/db:safe_browsing_db_shared",
   ]
@@ -78,31 +76,6 @@ if (safe_browsing_mode == 2) {
   }
 }
 
-static_library("remote_database_manager") {
-  sources = [
-    "remote_database_manager.cc",
-    "remote_database_manager.h",
-  ]
-
-  deps = [
-    ":safe_browsing_api_handler",
-    "//base",
-    "//components/safe_browsing/core/browser/db:database_manager",
-    "//components/safe_browsing/core/browser/db:sb_protocol_manager_util",
-    "//components/safe_browsing/core/browser/db:v4_get_hash_protocol_manager",
-    "//components/safe_browsing/core/common",
-    "//components/variations",
-    "//content/public/browser",
-    "//net",
-    "//services/network/public/mojom",
-    "//url",
-  ]
-
-  if (safe_browsing_mode == 2) {
-    deps += [ ":real_time_url_checks_allowlist" ]
-  }
-}
-
 static_library("safe_browsing_api_handler_util") {
   sources = [
     "safe_browsing_api_handler_util.cc",
@@ -112,24 +85,6 @@ static_library("safe_browsing_api_handler_util") {
   deps = [
     "//base",
     "//components/safe_browsing/core/browser/db:util",
-  ]
-}
-
-source_set("safe_browsing_api_handler") {
-  sources = [
-    "safe_browsing_api_handler_bridge.cc",
-    "safe_browsing_api_handler_bridge.h",
-  ]
-
-  deps = [
-    ":jni_headers",
-    ":safe_browsing_api_handler_util",
-    "//base",
-    "//components/safe_browsing:buildflags",
-    "//components/safe_browsing/core/browser/db:util",
-    "//components/safe_browsing/core/common",
-    "//content/public/browser",
-    "//url",
   ]
 }
 
@@ -159,7 +114,6 @@ source_set("unit_tests_mobile_test_support") {
   ]
   deps = [
     ":native_j_unittests_jni_headers",
-    ":safe_browsing_api_handler",
     ":safe_browsing_api_handler_util",
     "//base",
     "//testing/gtest",
@@ -176,8 +130,6 @@ source_set("unit_tests_mobile") {
   ]
   deps = [
     ":native_java_unittests_java",
-    ":remote_database_manager",
-    ":safe_browsing_api_handler",
     ":safe_browsing_api_handler_util",
     ":unit_tests_mobile_test_support",
     "//base",
@@ -189,7 +141,6 @@ source_set("unit_tests_mobile") {
     "//components/safe_browsing/core/common",
     "//components/safe_browsing/core/common/proto:realtimeallowlist_proto",
     "//components/variations",
-    "//content/test:test_support",
     "//services/network:test_support",
     "//services/network/public/mojom",
     "//testing/gtest",
