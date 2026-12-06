@@ -87,8 +87,6 @@ default_args = {
 # "gn check --check-generated", or "gn gen --check". If only the generated files
 # in a target fail the check, add it to no_check_generated_targets instead.
 no_check_targets = [
-  "//device/bluetooth/public/mojom:deprecated_experimental_interfaces_blink",
-  "//device/bluetooth/public/mojom:fake_bluetooth_interfaces_blink",
   "//v8/src/inspector:inspector",  # https://crbug.com/v8/7330
   "//v8/test/cctest:cctest_sources",  # https://crbug.com/v8/7330
   "//v8/test/unittests:inspector_unittests_sources",  # https://crbug.com/v8/7330
@@ -258,7 +256,6 @@ no_check_generated_targets = [
   "//mojo/public/interfaces/bindings/tests:test_exported_import",
   "//mojo/public/java/system:mojo_java_unittests__jni_registration_source_set",
   "//mojo/public/js:resources",
-  "//mojo/public/mojom/base:base_blink",
   "//mojo/public/rust/bindings/test:bindings_unittests_cxx_generated",
   "//mojo/public/rust/bindings:bindings_cxx_generated",
   "//mojo:mojo_perftests__library__jni_registration_source_set",
@@ -273,12 +270,10 @@ no_check_generated_targets = [
   "//sandbox/policy/mac:packaged_sb_files",
   "//sandbox:sandbox_unittests__library__jni_registration_source_set",
   "//services/data_decoder/xml:xml_parser_rs_cxx_generated",
-  "//services/device/public/mojom:mojom_blink",
   "//services/network/public/cpp:coep_fuzztest__library__jni_registration_source_set",
   "//services/network/public/cpp:orb_sniffers_rust_bindings",
   "//services/network/public/mojom:cookies_mojom",
   "//services/network/public/mojom:mojom_integrity_policy",
-  "//services/network/public/mojom:mojom_ip_address_blink",
   "//services/network/public/mojom:mojom_network_anonymization_key",
   "//services/network/public/mojom:mojom_network_isolation_key",
   "//services/network/public/mojom:mojom_schemeful_site",
@@ -316,17 +311,11 @@ no_check_generated_targets = [
   "//third_party/blink/public/mojom/runtime_feature_state:runtime_feature_state",
   "//third_party/blink/public/mojom/storage_key:storage_key",
   "//third_party/blink/public/mojom/usb:usb",
-  "//third_party/blink/public/mojom/webnn:webnn_blink",
   "//third_party/blink/public/mojom:android_mojo_bindings",
-  "//third_party/blink/public/mojom:android_mojo_bindings_blink",
   "//third_party/blink/public/mojom:color_scheme_mojo_bindings",
   "//third_party/blink/public/mojom:embedded_frame_sink_mojo_bindings",
-  "//third_party/blink/public/mojom:mojom_core_blink",
   "//third_party/blink/public/mojom:mojom_mhtml_load_result",
-  "//third_party/blink/public/mojom:mojom_modules_blink",
-  "//third_party/blink/public/mojom:mojom_platform_blink",
   "//third_party/blink/public/mojom:web_bluetooth_mojo_bindings",
-  "//third_party/blink/public/mojom:web_bluetooth_mojo_bindings_blink",
   "//third_party/blink/renderer/bindings/core/v8:testing",
   "//third_party/blink/renderer/bindings/core/v8:v8",
   "//third_party/blink/renderer/bindings/extensions/v8:v8_webview",
@@ -447,7 +436,6 @@ no_check_generated_targets = [
   "//ui/views/resources:resources_grd",
   "//ui/webui/examples/resources/browser:resources",
   "//ui/webui/resources:resources",
-  "//url/mojom:url_mojom_gurl_blink",
   "//url/mojom:url_mojom_scheme_host_port",
   "//url:libgurl_robolectric__jni_registration_source_set",
   "//url:url_perftests__library__jni_registration_source_set",

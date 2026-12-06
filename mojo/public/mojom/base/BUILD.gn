@@ -588,9 +588,7 @@ mojom_component("base") {
       ]
     },
 
-    # Split from `common_typemaps` because `blink_cpp_typemaps` must include
-    # `base_hash_traits.h` so `base::Token` can be used as a key in
-    # `blink::HashMap`, whereas non-Blink targets cannot include Blink headers.
+    # Kept out of `common_typemaps` because it includes `base_hash_traits.h`.
     {
       types = [
         {
@@ -605,9 +603,7 @@ mojom_component("base") {
       ]
     },
 
-    # Split from `common_typemaps` because `blink_cpp_typemaps` must include
-    # `base_hash_traits.h` so `base::i18n::LanguageTag` can be used as a key in
-    # `blink::HashMap`, whereas non-Blink targets cannot include Blink headers.
+    # Kept out of `common_typemaps` because it includes `base_hash_traits.h`.
     {
       types = [
         {

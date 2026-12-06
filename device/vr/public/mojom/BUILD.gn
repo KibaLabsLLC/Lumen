@@ -6,7 +6,6 @@ import("//device/vr/buildflags/buildflags.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom_component("vr_service") {
-  generate_blink = true
   output_prefix = "device_vr_service_mojo_bindings"
   macro_prefix = "DEVICE_VR_SERVICE_MOJO_BINDINGS"
 
@@ -66,7 +65,6 @@ mojom_component("vr_service") {
   }
 
   cpp_typemaps = [ shared_cpp_typemap ]
-  blink_cpp_typemaps = [ shared_cpp_typemap ]
 }
 
 # Separating the public mojom interface into vr_service and isolated_xr_service
@@ -116,7 +114,6 @@ component("vr_public_typemaps") {
 }
 
 mojom_component("xr_common") {
-  generate_blink = true
   output_prefix = "device_xr_common_mojo_bindings"
   macro_prefix = "DEVICE_XR_COMMON_MOJO_BINDINGS"
 

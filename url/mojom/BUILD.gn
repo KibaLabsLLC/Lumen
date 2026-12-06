@@ -25,7 +25,6 @@ mojom("url_mojom_gurl") {
     },
   ]
 
-
   ts_typemaps = [
     {
       source = "url_converter.ts"
@@ -54,8 +53,6 @@ mojom("url_mojom_origin") {
     "//mojo/public/mojom/base",
   ]
 
-  check_includes_blink = false
-
   cpp_typemaps = [
     {
       types = [
@@ -71,7 +68,6 @@ mojom("url_mojom_origin") {
       ]
     },
   ]
-
 
   webui_module_path = "chrome://resources/mojo/url/mojom"
   generate_legacy_js_bindings = true
@@ -93,7 +89,6 @@ mojom("url_mojom_scheme_host_port") {
       traits_public_deps = [ "//url" ]
     },
   ]
-
 }
 
 mojom("test_url_mojom_gurl") {

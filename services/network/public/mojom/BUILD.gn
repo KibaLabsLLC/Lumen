@@ -168,7 +168,6 @@ mojom("mojom_network_isolation_key") {
     "//url/mojom:url_mojom_origin",
   ]
 
-
   cpp_typemaps = [
     {
       types = [
@@ -198,7 +197,6 @@ mojom("mojom_shared_dictionary") {
     "//mojo/public/mojom/base",
     "//url/mojom:url_mojom_origin",
   ]
-
 
   cpp_typemaps = [
     {
@@ -244,7 +242,6 @@ mojom("mojom_network_anonymization_key") {
     "//mojo/public/mojom/base",
     "//url/mojom:url_mojom_origin",
   ]
-
 
   cpp_typemaps = [
     {
@@ -365,7 +362,6 @@ mojom("mojom_proxy_config") {
   ]
 
   cpp_typemaps += shared_cpp_typemaps
-
 }
 
 mojom("mojom_connection_allowlist") {
@@ -609,8 +605,7 @@ mojom("url_loader_base") {
     enabled_features += [ "use_network_interface_change_listener" ]
   }
 
-
-  # Shared by cpp_typemaps and blink_cpp_typemaps.
+  # Shared by cpp_typemaps.
   shared_typemaps = [
     {
       types = [
@@ -1029,7 +1024,6 @@ mojom("url_loader_base") {
   }
 
   cpp_typemaps += shared_typemaps
-
 }
 
 # Make this a separate target to avoid a circular dependency.
@@ -1038,7 +1032,6 @@ mojom("mojom_schemeful_site") {
   sources = [ "schemeful_site.mojom" ]
 
   public_deps = [ "//url/mojom:url_mojom_origin" ]
-
 
   cpp_typemaps = [
     {
@@ -1088,8 +1081,7 @@ mojom("mojom_network_param") {
     enabled_features += [ "is_chrome_root_store_supported" ]
   }
 
-
-  # Typemaps which apply to both Blink and non-Blink bindings.
+  # Typemaps shared by all C++ bindings.
   shared_cpp_typemaps = [
     {
       types = [
@@ -1333,7 +1325,6 @@ mojom("websocket_mojom") {
   generate_java = true
   sources = [ "websocket.mojom" ]
 
-
   public_deps = [
     ":mojom_ip_address",
     ":mojom_network_param",
@@ -1348,7 +1339,6 @@ mojom("mojom_storage_access_api") {
   sources = [ "storage_access_api.mojom" ]
 
   public_deps = [ "//mojo/public/mojom/base" ]
-
 
   shared_typemaps = [
     {
@@ -1390,8 +1380,7 @@ mojom("cookies_mojom") {
     "//url/mojom:url_mojom_origin",
   ]
 
-
-  # Typemaps which apply to both Blink and non-Blink bindings.
+  # Typemaps shared by all C++ bindings.
   shared_cpp_typemaps = [
     {
       types = [
@@ -1415,7 +1404,7 @@ mojom("cookies_mojom") {
     },
   ]
 
-  # Typemaps applied only to non-Blink bindings
+  # Typemaps applied to the C++ bindings.
   cpp_typemaps = [
     {
       types = [
@@ -1536,7 +1525,6 @@ mojom("mojom_host_resolver") {
     "//mojo/public/mojom/base",
     "//url/mojom:url_mojom_scheme_host_port",
   ]
-
 
   shared_cpp_typemaps = [
     {
@@ -1661,7 +1649,6 @@ mojom("mojom_permissions_policy") {
   ]
   cpp_typemaps = shared_cpp_typemaps
 
-
   # Don't scramble message IDs so they are redistributable to external tests.
   scramble_message_ids = false
 }
@@ -1767,7 +1754,6 @@ mojom("mojom") {
     enabled_features += [ "win_permissions_validation" ]
   }
 
-
   if (enable_reporting) {
     enabled_features += [ "enable_reporting" ]
   }
@@ -1787,7 +1773,7 @@ mojom("mojom") {
     enabled_features += [ "enable_disk_cache_sql_backend" ]
   }
 
-  # Typemaps which apply to both Blink and non-Blink bindings.
+  # Typemaps shared by all C++ bindings.
   shared_cpp_typemaps = []
 
   if (is_p2p_enabled) {
@@ -1829,7 +1815,7 @@ mojom("mojom") {
     ]
   }
 
-  # Typemaps applied only to non-Blink bindings
+  # Typemaps applied to the C++ bindings.
   cpp_typemaps = [
     {
       types = [

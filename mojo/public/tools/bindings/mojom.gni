@@ -137,9 +137,6 @@ if (enable_scrambled_message_ids) {
 #   foo
 #       C++ bindings.
 #
-#   foo_blink
-#       C++ bindings using Blink standard types.
-#
 #   foo_java
 #       Java bindings.
 #
@@ -194,15 +191,9 @@ if (enable_scrambled_message_ids) {
 #
 #   visibility (optional)
 #
-#   visibility_blink (optional)
-#       The value to use for visibility for the blink variant. If unset,
-#       |visibility| is used.
-
-#
 #   cpp_typemaps (optional)
 #       A list of typemaps to be applied to the generated C++ bindings for this
-#       mojom target. Note that this only applies to the non-Blink variant of
-#       generated C++ bindings.
+#       mojom target.
 #
 #       Every typemap is a GN scope describing how one or more mojom types maps
 #       to a non-mojom C++ type, including necessary deps and headers required
@@ -224,9 +215,6 @@ if (enable_scrambled_message_ids) {
 #       to a non-mojom Rust type, including the source file defining the
 #       conversion. See the Typemaps section below.
 #
-#   blink_cpp_typemaps (optional)
-#       Same as above, but for the Blink variant of generated C++ bindings.
-#
 #   cpp_proxy_target (optional)
 #       The name of a target which all C++ dependencies will link against
 #       instead of linking directly against this mojom target's generated C++
@@ -240,16 +228,8 @@ if (enable_scrambled_message_ids) {
 #       This is useful primarily in conjunction with export_define et al to
 #       embed generated C++ bindings within an existing component target.
 #
-#   blink_cpp_proxy_target (optional)
-#       Same concept as `cpp_proxy_target` above, but affects the generated
-#       "foo_blink" Blink-variant C++ bindings.
-#
 #   cpp_configs (optional)
 #       A list of extra configs to apply to the default variant of generated C++
-#       bindings.
-#
-#   blink_cpp_configs (optional)
-#       A list of extra configs to apply to the Blink variant of generated C++
 #       bindings.
 #
 #   mojom_source_deps (optional)
@@ -260,17 +240,9 @@ if (enable_scrambled_message_ids) {
 #       that set `cpp_proxy_target`, and only when the dependent mojom() would
 #       otherwise have circular dependencies with that proxy target.
 #
-#   mojom_blink_source_deps (optional)
-#       Same as above but depends on "foo_blink_cpp_sources" and is used for
-#       dependencies that specify a `blink_cpp_proxy_target`.
-#
 #   generate_cpp (optional)
 #       If `false`, no C++ bindings will be generated for the target. Defaults
 #       to `true`.
-#
-#   generate_blink (optional)
-#       If `true`, blink bindings will be generated for the target.
-#       Defaults to `false`.
 #
 #   generate_java (optional)
 #       If `true`, Java bindings are generated for Android builds. Defaults
@@ -379,11 +351,10 @@ if (enable_scrambled_message_ids) {
 #
 # The following parameters are used to support the component build. They are
 # needed so that bindings which are linked with a component can use the same
-# export settings for classes. The first three are for the chromium variant, and
-# the last three are for the blink variant. These parameters can also override
-# |component_macro_prefix| for a specific variant, allowing e.g. one variant
-# to be linked into a larger non-mojom component target, while all other
-# variants get their own unique component target.
+# export settings for classes. These parameters can also override
+# |component_macro_prefix|, allowing the bindings to be linked into a larger
+# non-mojom component target instead of getting their own unique component
+# target.
 #   export_class_attribute (optional)
 #       The attribute to add to the class declaration. e.g. "CONTENT_EXPORT"
 #   export_define (optional)
@@ -392,32 +363,17 @@ if (enable_scrambled_message_ids) {
 #   export_header (optional)
 #       A header to be added to the generated bindings to support the component
 #       build. e.g. "content/common/content_export.h"
-#   export_class_attribute_blink (optional)
-#   export_define_blink (optional)
-#   export_header_blink (optional)
-#       These three parameters are the blink variants of the previous 3.
-#
 # The following parameters are used to correct component build dependencies.
 # They are needed so mojom-mojom dependencies follow the rule that dependencies
 # on a source set in another component are replaced by a dependency on the
-# containing component. The first two are for the chromium variant; the other
-# two are for the blink variant.
+# containing component.
 #   overridden_deps (optional)
 #       The list of mojom deps to be overridden.
 #   component_deps (optional)
 #       The list of component deps to add to replace overridden_deps.
-#   overridden_deps_blink (optional)
-#   component_deps_blink (optional)
-#       These two parameters are the blink variants of the previous two.
-#
-#   check_includes_blink (optional)
-#       Overrides the check_includes variable for the blink variant.
-#       If check_includes_blink is not defined, the check_includes variable
-#       retains its original value.
-#
 # Typemaps
 # ========
-# The cpp_typemaps, blink_cpp_typemaps, and rust_typemaps each specify an
+# The cpp_typemaps and rust_typemaps each specify an
 # optional list of typemapping configurations. Each configuration is a GN scope
 # with metadata describing what and how to map.
 #
@@ -522,10 +478,6 @@ if (enable_scrambled_message_ids) {
 #       Prefer using |traits_public_deps| over inlined |traits_sources|, as this
 #       will generally lead to easier build maintenance over time.
 #
-#       NOTE: If a typemap is shared by Blink and non-Blink bindings, you cannot
-#       use this and MUST use |traits_public_deps| to reference traits built
-#       within a separate target.
-#
 #   traits_deps / traits_public_deps (optional)
 #       Any dependencies of sources in |traits_headers| or |traits_sources| must
 #       be listed here.
@@ -547,39 +499,15 @@ template("mojom") {
     assert(defined(invoker.export_define) || defined(invoker.cpp_configs))
     assert(defined(invoker.export_header))
   }
-  if (defined(invoker.export_class_attribute_blink) ||
-      defined(invoker.export_define_blink) ||
-      defined(invoker.export_header_blink)) {
-    assert(defined(invoker.export_class_attribute_blink))
-    assert(defined(invoker.export_define_blink) ||
-           defined(invoker.blink_cpp_configs))
-    assert(defined(invoker.export_header_blink))
-
-    # Not all platforms use the Blink variant, so make sure GN doesn't complain
-    # about these values being inconsequential.
-    not_needed(invoker,
-               [
-                 "export_class_attribute_blink",
-                 "export_define_blink",
-                 "export_header_blink",
-               ])
-  }
   if (defined(invoker.overridden_deps) || defined(invoker.component_deps)) {
     assert(defined(invoker.overridden_deps))
     assert(defined(invoker.component_deps))
-  }
-
-  if (defined(invoker.overridden_deps_blink) ||
-      defined(invoker.component_deps_blink)) {
-    assert(defined(invoker.overridden_deps_blink))
-    assert(defined(invoker.component_deps_blink))
   }
 
   # Type-mapping may be disabled or we may not generate C++ bindings.
   not_needed(invoker,
              [
                "cpp_typemaps",
-               "blink_cpp_typemaps",
                "generate_jni",
              ])
 
@@ -600,9 +528,6 @@ template("mojom") {
   }
   if (defined(invoker.mojom_source_deps)) {
     all_deps += invoker.mojom_source_deps
-  }
-  if (defined(invoker.mojom_blink_source_deps)) {
-    all_deps += invoker.mojom_blink_source_deps
   }
   not_needed([ "mojom_deps" ])
 
@@ -1218,24 +1143,11 @@ template("mojom") {
     generate_cpp = invoker.generate_cpp
   }
 
-  generate_blink = false
-  if (defined(invoker.generate_blink)) {
-    generate_blink = invoker.generate_blink
-  }
-
-  # Generate code for variants.
+  # Generate code for the target's bindings.
   default_variant = {
     component_macro_suffix = ""
   }
   enabled_configurations = [ default_variant ]
-  if (generate_blink && use_blink) {
-    blink_variant = {
-      variant = "blink"
-      component_macro_suffix = "_BLINK"
-      for_blink = true
-    }
-    enabled_configurations += [ blink_variant ]
-  }
   foreach(bindings_configuration, enabled_configurations) {
     generate_cpp_for_variant =
         generate_cpp || defined(bindings_configuration.variant)
@@ -1255,57 +1167,29 @@ template("mojom") {
     output_visibility = []
     output_visibility = [ "*" ]
     cpp_source_deps = []
-    if (defined(bindings_configuration.for_blink) &&
-        bindings_configuration.for_blink) {
-      if (defined(invoker.blink_cpp_typemaps)) {
-        cpp_typemap_configs = invoker.blink_cpp_typemaps
-      }
-      if (defined(invoker.ts_typemaps)) {
-        ts_typemap_configs = invoker.ts_typemaps
-      }
-      if (defined(invoker.export_define_blink)) {
-        export_defines_overridden = true
-        export_defines = [ invoker.export_define_blink ]
-        force_source_set = true
-      }
-      if (defined(invoker.blink_cpp_configs)) {
-        extra_configs += invoker.blink_cpp_configs
-      }
-      if (defined(invoker.blink_cpp_proxy_target)) {
-        proxy_target = invoker.blink_cpp_proxy_target
-      }
-      if (defined(invoker.visibility_blink)) {
-        output_visibility = []
-        output_visibility = invoker.visibility_blink
-      }
-      if (defined(invoker.mojom_blink_source_deps)) {
-        cpp_source_deps = invoker.mojom_blink_source_deps
-      }
-    } else {
-      if (defined(invoker.cpp_typemaps)) {
-        cpp_typemap_configs = invoker.cpp_typemaps
-      }
-      if (defined(invoker.ts_typemaps)) {
-        ts_typemap_configs = invoker.ts_typemaps
-      }
-      if (defined(invoker.export_define)) {
-        export_defines_overridden = true
-        export_defines = [ invoker.export_define ]
-        force_source_set = true
-      }
-      if (defined(invoker.cpp_configs)) {
-        extra_configs += invoker.cpp_configs
-      }
-      if (defined(invoker.cpp_proxy_target)) {
-        proxy_target = invoker.cpp_proxy_target
-      }
-      if (defined(invoker.visibility)) {
-        output_visibility = []
-        output_visibility = invoker.visibility
-      }
-      if (defined(invoker.mojom_source_deps)) {
-        cpp_source_deps = invoker.mojom_source_deps
-      }
+    if (defined(invoker.cpp_typemaps)) {
+      cpp_typemap_configs = invoker.cpp_typemaps
+    }
+    if (defined(invoker.ts_typemaps)) {
+      ts_typemap_configs = invoker.ts_typemaps
+    }
+    if (defined(invoker.export_define)) {
+      export_defines_overridden = true
+      export_defines = [ invoker.export_define ]
+      force_source_set = true
+    }
+    if (defined(invoker.cpp_configs)) {
+      extra_configs += invoker.cpp_configs
+    }
+    if (defined(invoker.cpp_proxy_target)) {
+      proxy_target = invoker.cpp_proxy_target
+    }
+    if (defined(invoker.visibility)) {
+      output_visibility = []
+      output_visibility = invoker.visibility
+    }
+    if (defined(invoker.mojom_source_deps)) {
+      cpp_source_deps = invoker.mojom_source_deps
     }
     not_needed([ "cpp_typemap_configs" ])
     if (proxy_target != "") {
@@ -1337,18 +1221,7 @@ template("mojom") {
     if (sources_list != []) {
       export_args = []
       export_args_overridden = false
-      if (defined(bindings_configuration.for_blink) &&
-          bindings_configuration.for_blink) {
-        if (defined(invoker.export_class_attribute_blink)) {
-          export_args_overridden = true
-          export_args += [
-            "--export_attribute",
-            invoker.export_class_attribute_blink,
-            "--export_header",
-            invoker.export_header_blink,
-          ]
-        }
-      } else if (defined(invoker.export_class_attribute)) {
+      if (defined(invoker.export_class_attribute)) {
         export_args_overridden = true
         export_args += [
           "--export_attribute",
@@ -1366,10 +1239,6 @@ template("mojom") {
           "base/component_export.h",
         ]
       }
-      if (defined(variant) && variant == "blink") {
-        export_defines += [ "BLINK_MOJO_IMPL=1" ]
-      }
-
       generator_cpp_output_suffixes = []
       variant_dash_suffix = ""
       if (defined(variant)) {
@@ -1460,11 +1329,6 @@ template("mojom") {
             "--typemap",
             rebase_path(type_mappings_path, root_build_dir),
           ]
-
-          if (defined(bindings_configuration.for_blink) &&
-              bindings_configuration.for_blink) {
-            args += [ "--for_blink" ]
-          }
 
           if (enable_kythe_annotations) {
             args += [ "--enable_kythe_annotations" ]
@@ -1684,35 +1548,15 @@ template("mojom") {
             "${full_name}${variant_suffix}_cpp_sources",
           ]
         }
-        if (defined(bindings_configuration.for_blink) &&
-            bindings_configuration.for_blink) {
-          if (defined(invoker.overridden_deps_blink)) {
-            foreach(d, invoker.overridden_deps_blink) {
-              # Resolve the name, so that a target //mojo/something becomes
-              # //mojo/something:something and we can append variant_suffix
-              # to get the cpp dependency name.
-              full_name = get_label_info("$d", "label_no_toolchain")
-              public_deps -= [ "${full_name}${variant_suffix}" ]
-            }
-            public_deps += invoker.component_deps_blink
+        if (defined(invoker.overridden_deps)) {
+          foreach(d, invoker.overridden_deps) {
+            # Resolve the name, so that a target //mojo/something becomes
+            # //mojo/something:something and we can append variant_suffix
+            # to get the cpp dependency name.
+            full_name = get_label_info("$d", "label_no_toolchain")
+            public_deps -= [ "${full_name}${variant_suffix}" ]
           }
-          if (defined(invoker.check_includes_blink)) {
-            check_includes = invoker.check_includes_blink
-          }
-        } else {
-          if (defined(invoker.check_includes_blink)) {
-            not_needed(invoker, [ "check_includes_blink" ])
-          }
-          if (defined(invoker.overridden_deps)) {
-            foreach(d, invoker.overridden_deps) {
-              # Resolve the name, so that a target //mojo/something becomes
-              # //mojo/something:something and we can append variant_suffix
-              # to get the cpp dependency name.
-              full_name = get_label_info("$d", "label_no_toolchain")
-              public_deps -= [ "${full_name}${variant_suffix}" ]
-            }
-            public_deps += invoker.component_deps
-          }
+          public_deps += invoker.component_deps
         }
         foreach(config, cpp_typemap_configs) {
           if (defined(config.traits_sources)) {

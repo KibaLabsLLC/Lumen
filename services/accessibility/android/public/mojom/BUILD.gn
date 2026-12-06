@@ -33,5 +33,4 @@ mojom("mojom") {
   ]
 
   cpp_typemaps = common_typemaps
-  blink_cpp_typemaps = common_typemaps
 }

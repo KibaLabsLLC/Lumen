@@ -5,7 +5,6 @@
 import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom_component("mojom") {
-  generate_blink = true
   output_prefix = "performance_manager_public_mojom"
   macro_prefix = "PERFORMANCE_MANAGER_PUBLIC_MOJOM"
 

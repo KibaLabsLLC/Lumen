@@ -5,7 +5,6 @@
 import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom_component("mojom") {
-  generate_blink = true
   sources = [ "gamepad.mojom" ]
 
   deps = [ "//mojo/public/mojom/base" ]
@@ -73,5 +72,4 @@ mojom_component("mojom") {
   }
 
   cpp_typemaps = [ shared_cpp_typemap ]
-  blink_cpp_typemaps = [ shared_cpp_typemap ]
 }

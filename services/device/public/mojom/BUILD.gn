@@ -63,22 +63,13 @@ mojom("mojom") {
   if (is_ios && target_platform == "iphoneos") {
     enabled_features = [ "is_ios_iphoneos" ]
   }
-
-  if (use_blink) {
-    # The blink variant of the Device Service mojom are depended on by the
-    # blink platform target. All blink variant mojoms use WTF types, which are
-    # part of the blink platform component. In order to avoid a dependency
-    # cycle, these targets must be part of that component.
-
-  }
 }
 
 mojom("device_service") {
   sources = [ "device_service.mojom" ]
 
-  # We can't depend on the Blink variant of ":generic_sensors", but we need the
-  # non-Blink variant as a dependency. Blink can never use the DeviceService
-  # interface directly anyway, so don't generate bindings for it.
+  # The DeviceService interface is never used from the web, so don't generate
+  # legacy JS bindings for it.
   generate_legacy_js = false
 
   # The interfaces defined here are privileged, and not vended to a renderer, so
@@ -110,7 +101,6 @@ mojom("generic_sensor") {
     "sensor_provider.mojom",
   ]
 
-
   # Generic Sensor Mojom interfaces are exposed publicly to layout tests which
   # use prepackaged redistributable JS bindings. It is therefore not desirable
   # to scramble these messages.
@@ -136,7 +126,6 @@ mojom("generic_sensor") {
     },
   ]
 
-
   public_deps = [ "//mojo/public/mojom/base" ]
 }
 
@@ -159,14 +148,6 @@ mojom("usb") {
   # scramble these messages.
   scramble_message_ids = false
 
-  if (use_blink) {
-    # The blink variant of the usb mojom is depended on by the blink platform
-    # target. All blink variant mojoms use WTF types, which are part of the
-    # blink platform component. In order to avoid a dependency cycle, these
-    # targets must be part of that component.
-
-  }
-
   webui_module_path = "/"
 
   # Generate legacy JS bindings in addition to WebUI TS bindings for Blink Web
@@ -185,13 +166,6 @@ mojom("geoposition") {
   generate_java = true
   sources = [ "geoposition.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
-
-  if (use_blink) {
-    # The blink variant of the geoposition mojom is depended on by the blink
-    # platform target. All blink variant mojoms use WTF types, which are part of
-    # the blink platform component. In order to avoid a dependency cycle, these
-    # targets must be part of that component.
-  }
 
   webui_module_path = "/"
   generate_legacy_js_bindings = true

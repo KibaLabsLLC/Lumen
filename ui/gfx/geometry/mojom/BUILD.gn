@@ -10,8 +10,6 @@ mojom("mojom") {
   generate_java = true
   sources = [ "geometry.mojom" ]
 
-  check_includes_blink = false
-
   shared_cpp_typemap = {
     types = [
       {

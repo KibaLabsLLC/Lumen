@@ -49,7 +49,6 @@ action_foreach("validation_test_data_list") {
 }
 
 mojom("test_deserializer_interface") {
-  generate_blink = true
   testonly = true
   generate_java = true
   sources = [ "deserializer.test-mojom" ]
@@ -64,7 +63,6 @@ mojom("test_jni_interfaces") {
 }
 
 mojom("test_interfaces") {
-  generate_blink = true
   testonly = true
   generate_java = true
   webui_module_path = "/"
@@ -164,44 +162,6 @@ mojom("test_interfaces") {
     },
   ]
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "mojo.test.TypemappedRect"
-          cpp = "::mojo::test::RectBlink"
-          hashable = true
-        },
-        {
-          mojom = "mojo.test.SharedTypemappedRect"
-          cpp = "::mojo::test::SharedRect"
-        },
-      ]
-      traits_headers = [
-        "//mojo/public/cpp/bindings/tests/rect_blink_traits.h",
-        "//mojo/public/cpp/bindings/tests/shared_rect_traits.h",
-      ]
-    },
-    {
-      types = [
-        {
-          mojom = "mojo.test.PickledEnum"
-          cpp = "::mojo::test::PickledEnumBlink"
-        },
-        {
-          mojom = "mojo.test.PickledStruct"
-          cpp = "::mojo::test::PickledStructBlink"
-          move_only = true
-        },
-      ]
-      traits_sources =
-          [ "//mojo/public/cpp/bindings/tests/pickled_types_blink.cc" ]
-      traits_headers =
-          [ "//mojo/public/cpp/bindings/tests/pickled_types_blink.h" ]
-      traits_deps = [ "//ipc" ]
-    },
-  ]
-
   # Validation tests require precise message content matching, so we avoid
   # scrambling message IDs for test interfaces.
   scramble_message_ids = false
@@ -231,42 +191,22 @@ component("test_export_component") {
   deps = [ ":test_export" ]
 }
 
-if (use_blink) {
-  component("test_export_blink_component") {
-    testonly = true
-    public_deps = [ ":test_export_blink" ]
-  }
-}
-
 mojom("test_export") {
-  generate_blink = true
   testonly = true
   sources = [ "test_export.test-mojom" ]
   export_class_attribute = "MOJO_TEST_EXPORT"
   export_define = "MOJO_TEST_IMPLEMENTATION=1"
   export_header = "mojo/public/cpp/bindings/tests/mojo_test_export.h"
   visibility = [ ":test_export_component" ]
-  if (use_blink) {
-    export_class_attribute_blink = "MOJO_TEST_BLINK_EXPORT"
-    export_define_blink = "MOJO_TEST_BLINK_IMPLEMENTATION=1"
-    export_header_blink =
-        "mojo/public/cpp/bindings/tests/mojo_test_blink_export.h"
-    visibility_blink = [ ":test_export_blink_component" ]
-  }
 }
 
 mojom("test_exported_import") {
-  generate_blink = true
   testonly = true
   sources = [ "test_import.test-mojom" ]
   public_deps = [ ":test_export" ]
 
   overridden_deps = [ ":test_export" ]
   component_deps = [ ":test_export_component" ]
-  if (use_blink) {
-    overridden_deps_blink = [ ":test_export" ]
-    component_deps_blink = [ ":test_export_blink_component" ]
-  }
 }
 
 # Used to test that it is okay to call mojom::Foo::Serialize()/Deserialize()
@@ -291,7 +231,6 @@ mojom("test_export2") {
 }
 
 mojom("test_mojom_import") {
-  generate_blink = true
   testonly = true
   generate_java = true
   webui_module_path = "/"
@@ -300,21 +239,18 @@ mojom("test_mojom_import") {
 }
 
 mojom("test_mojom_import_wrapper") {
-  generate_blink = true
   testonly = true
   generate_java = true
   public_deps = [ ":test_mojom_import" ]
 }
 
 mojom("test_mojom_import_wrapper_wrapper") {
-  generate_blink = true
   testonly = true
   generate_java = true
   public_deps = [ ":test_mojom_import_wrapper" ]
 }
 
 mojom("test_mojom_import2") {
-  generate_blink = true
   testonly = true
   generate_java = true
   webui_module_path = "/"
@@ -401,7 +337,6 @@ mojom("test_associated_interfaces") {
 }
 
 mojom("test_wtf_types") {
-  generate_blink = true
   testonly = true
 
   sources = [ "test_wtf_types.test-mojom" ]
@@ -414,7 +349,6 @@ mojom("test_no_sources") {
 }
 
 mojom("echo") {
-  generate_blink = true
   testonly = true
   generate_java = true
   sources = [
