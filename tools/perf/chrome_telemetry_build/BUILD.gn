@@ -15,15 +15,6 @@ if (is_remote_platform) {
   import("//build/symlink.gni")
 }
 
-if (is_chromeos_device) {
-  import("//build/config/chromeos/rules.gni")
-
-  generate_runner_script("cros_update_wrapper") {
-    generated_script = "$root_build_dir/bin/cros_update_wrapper"
-    deploy_chrome = true
-  }
-}
-
 if (is_remote_platform) {
   # Create a symlink from root_build_dir -> clang_x64/trace_processor_shell so
   # the stripped binary is actually included in the isolate.
