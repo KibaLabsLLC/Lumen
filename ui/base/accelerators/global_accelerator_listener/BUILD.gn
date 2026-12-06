@@ -24,10 +24,6 @@ component("global_accelerator_listener") {
     "//ui/gfx",
   ]
 
-  if (is_android || is_mac || is_win) {
-    deps += [ "//content/public/browser" ]
-  }
-
   if (is_android) {
     sources += [
       "global_accelerator_listener_android.cc",

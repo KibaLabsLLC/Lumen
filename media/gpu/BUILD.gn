@@ -41,8 +41,6 @@ component("gpu") {
     "//chromeos/ash/experiences/arc/mojom:media_mojolpm",
     "//components/mirroring/service:mirroring_service",
     "//components/viz/service/main",
-    "//content/gpu:*",
-    "//content/renderer:*",
     "//media/audio:unit_tests",
     "//media/parsers:unit_tests",
     "//remoting/codec:encoder",
@@ -56,12 +54,6 @@ component("gpu") {
     "//media/gpu/vaapi/*",
     "//media/mojo/*",
   ]
-
-  if (is_apple) {
-    # On Mac, content/common reaches into here to do some pre-sandbox
-    # initialization.
-    visibility += [ "//content/common" ]
-  }
 
   defines = [
     "MEDIA_GPU_IMPLEMENTATION",

@@ -18,9 +18,6 @@ source_set("dns") {
   # Internals only intended for use inside network stack (and tests).
   friend = [
     "//components/certificate_transparency:unit_tests",
-
-    # Needed for brokering system DNS resolution out of the network service.
-    "//content/browser/system_dns_resolution",
   ]
 
   public = []
@@ -249,9 +246,6 @@ source_set("host_resolver") {
     # URLRequestContext and HttpNetworkSession::Context creation for iOS.
 
     # Tests and test support.
-    "//content/shell:content_shell_lib",
-    "//content/test:*",
-
     # Stand-alone tools.
     "//google_apis/gcm:mcs_probe",
 
