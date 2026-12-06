@@ -255,7 +255,6 @@ source_set("event_device_info") {
   ]
 
   visibility += [
-    "//ash:ash_unittests",
     "//chromeos/ash/services/cros_healthd/*",
     "//ui/chromeos/*",
     "//ui/events/ash/*",
