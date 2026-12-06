@@ -73,6 +73,7 @@ source_set("ash_shell_init") {
     "//ash/keyboard/ui:test_support",
     "//base",
     "//components/prefs",
+    "//dbus",
     "//ui/aura",
     "//ui/base/ime/init",
     "//ui/compositor:test_support",
