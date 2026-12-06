@@ -12,7 +12,6 @@ import("//services/network/public/cpp/features.gni")
 # which comes from the fact that proxy_resolver service uses these interfaces,
 # and the network service uses the proxy_resolver service.
 mojom("mojom_ip_address") {
-  generate_blink = true
   generate_java = true
   sources = [
     "address_family.mojom",
@@ -132,34 +131,10 @@ mojom("mojom_ip_address") {
   ]
   cpp_typemaps += shared_cpp_typemaps
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "network.mojom.IPAddress"
-          cpp = "::net::IPAddress"
-        },
-      ]
-      traits_headers = [
-        "//services/network/public/cpp/ip_address_mojom_traits.h",
-
-        # The blink variants need HashTraits for net::IPAddress.
-        "//third_party/blink/renderer/platform/network/ip_address.h",
-      ]
-      traits_public_deps = [
-        "//net",
-        "//services/network/public/cpp:ip_address_mojom_support",
-
-        # Depending on //url is a hack to depend on blink/platform.
-        "//url",
-      ]
-    },
-  ]
   blink_cpp_typemaps += shared_cpp_typemaps
 }
 
 mojom("mojom_network_isolation_partition") {
-  generate_blink = true
   generate_java = true
   sources = [ "network_isolation_partition.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
@@ -185,7 +160,6 @@ mojom("mojom_network_isolation_partition") {
 # Separate from |mojom_ip_address| because a bunch of other consumers are
 # depending on that and don't need this.
 mojom("mojom_network_isolation_key") {
-  generate_blink = true
   generate_java = true
   sources = [ "network_isolation_key.mojom" ]
 
@@ -196,11 +170,6 @@ mojom("mojom_network_isolation_key") {
     "//url/mojom:url_mojom_origin",
   ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   cpp_typemaps = [
     {
@@ -219,7 +188,6 @@ mojom("mojom_network_isolation_key") {
 }
 
 mojom("mojom_shared_dictionary") {
-  generate_blink = true
   generate_java = true
   sources = [
     "shared_dictionary_error.mojom",
@@ -233,11 +201,6 @@ mojom("mojom_shared_dictionary") {
     "//url/mojom:url_mojom_origin",
   ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   cpp_typemaps = [
     {
@@ -274,7 +237,6 @@ mojom("mojom_shared_dictionary") {
 # Separate from `mojom_ip_address` because a bunch of other consumers are
 # depending on that and don't need this.
 mojom("mojom_network_anonymization_key") {
-  generate_blink = true
   generate_java = true
   sources = [ "network_anonymization_key.mojom" ]
 
@@ -285,11 +247,6 @@ mojom("mojom_network_anonymization_key") {
     "//url/mojom:url_mojom_origin",
   ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   cpp_typemaps = [
     {
@@ -311,7 +268,6 @@ mojom("mojom_network_anonymization_key") {
 # is separate from other targets because only this needs to be included in
 # proxy_resolver_win builds.
 mojom("mojom_proxy_config") {
-  generate_blink = true
   generate_java = true
   sources = [
     "mutable_network_traffic_annotation_tag.mojom",
@@ -412,22 +368,15 @@ mojom("mojom_proxy_config") {
 
   cpp_typemaps += shared_cpp_typemaps
 
-  blink_cpp_typemaps = shared_cpp_typemaps
 }
 
 mojom("mojom_connection_allowlist") {
-  generate_blink = true
   generate_java = true
   sources = [ "connection_allowlist.mojom" ]
   public_deps = [
     "//mojo/public/mojom/base",
     "//url/mojom:url_mojom_gurl",
   ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   shared_cpp_typemaps = [
     {
@@ -449,42 +398,23 @@ mojom("mojom_connection_allowlist") {
     },
   ]
   cpp_typemaps = shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 }
 
 mojom("mojom_cors_origin_pattern") {
-  generate_blink = true
   generate_java = true
   sources = [ "cors_origin_pattern.mojom" ]
   public_deps = [ "//url/mojom:url_mojom_origin" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_integrity_algorithm") {
-  generate_blink = true
   generate_java = true
   sources = [ "integrity_algorithm.mojom" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_integrity_metadata") {
-  generate_blink = true
   generate_java = true
   sources = [ "integrity_metadata.mojom" ]
   public_deps = [ ":mojom_integrity_algorithm" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   shared_cpp_typemaps = [
     {
@@ -502,45 +432,25 @@ mojom("mojom_integrity_metadata") {
     },
   ]
   cpp_typemaps = shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 }
 
 mojom("mojom_unencoded_digest") {
-  generate_blink = true
   generate_java = true
   sources = [ "unencoded_digest.mojom" ]
   public_deps = [ ":mojom_integrity_metadata" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_source_location") {
-  generate_blink = true
   generate_java = true
   sources = [ "source_location.mojom" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_web_sandbox_flags") {
-  generate_blink = true
   generate_java = true
   sources = [ "web_sandbox_flags.mojom" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_content_security_policy") {
-  generate_blink = true
   generate_java = true
   sources = [ "content_security_policy.mojom" ]
   public_deps = [
@@ -551,28 +461,16 @@ mojom("mojom_content_security_policy") {
     "//url/mojom:url_mojom_gurl",
     "//url/mojom:url_mojom_origin",
   ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_origin_or_wildcard_header_value") {
-  generate_blink = true
   generate_java = true
   sources = [ "origin_or_wildcard_header_value.mojom" ]
   public_deps = [ "//url/mojom:url_mojom_origin" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 mojom("mojom_http_request_headers") {
   generate_rust = true
-  generate_blink = true
   generate_java = true
   sources = [ "http_request_headers.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
@@ -609,26 +507,18 @@ mojom("mojom_http_request_headers") {
       ]
     },
   ]
-  blink_cpp_typemaps = cpp_typemaps
 }
 
 mojom("mojom_cache_storage_side_data_writer") {
-  generate_blink = true
   generate_java = true
   sources = [ "cache_storage_side_data_writer.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 }
 
 # These .mojom files are put in their own target to avoid a circular dependency,
 # which comes from the fact that the typemap for url_loader.mojom
 # (ResourceRequest) depends on them.
 mojom("url_loader_base") {
-  generate_blink = true
   generate_java = true
   sources = [
     "accept_ch_frame_observer.mojom",
@@ -721,11 +611,6 @@ mojom("url_loader_base") {
     enabled_features += [ "use_network_interface_change_listener" ]
   }
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   # Shared by cpp_typemaps and blink_cpp_typemaps.
   shared_typemaps = [
@@ -1147,22 +1032,15 @@ mojom("url_loader_base") {
 
   cpp_typemaps += shared_typemaps
 
-  blink_cpp_typemaps = shared_typemaps
 }
 
 # Make this a separate target to avoid a circular dependency.
 mojom("mojom_schemeful_site") {
-  generate_blink = true
   generate_java = true
   sources = [ "schemeful_site.mojom" ]
 
   public_deps = [ "//url/mojom:url_mojom_origin" ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   cpp_typemaps = [
     {
@@ -1177,27 +1055,6 @@ mojom("mojom_schemeful_site") {
       traits_public_deps = [ "//net" ]
     },
   ]
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "network.mojom.SchemefulSite"
-          cpp = "::blink::BlinkSchemefulSite"
-        },
-      ]
-      traits_headers = [ "//third_party/blink/renderer/platform/network/blink_schemeful_site_mojom_traits.h" ]
-      traits_sources = [ "//third_party/blink/renderer/platform/network/blink_schemeful_site_mojom_traits.cc" ]
-
-      # The dependency on //url is a bit of a hack to ultimately depend upon
-      # blink/platform. We're doing this because directly depending on platform
-      # results in a difficult to solve circular dependency. Also, we do
-      # actually depend upon url so it's not that unreasonable.
-      traits_public_deps = [
-        "//net",
-        "//url",
-      ]
-    },
-  ]
 
   webui_module_path = "/"
 
@@ -1206,7 +1063,6 @@ mojom("mojom_schemeful_site") {
 }
 
 mojom("mojom_network_param") {
-  generate_blink = true
   generate_java = true
   sources = [
     "auth.mojom",
@@ -1234,11 +1090,6 @@ mojom("mojom_network_param") {
     enabled_features += [ "is_chrome_root_store_supported" ]
   }
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   # Typemaps which apply to both Blink and non-Blink bindings.
   shared_cpp_typemaps = [
@@ -1476,22 +1327,15 @@ mojom("mojom_network_param") {
   ]
 
   cpp_typemaps += shared_cpp_typemaps
-  blink_cpp_typemaps = []
   blink_cpp_typemaps += shared_cpp_typemaps
 }
 
 # This target is split from "mojom" target as the lazy serialization may
 # cause problems. See https://crbug.com/822732.
 mojom("websocket_mojom") {
-  generate_blink = true
   generate_java = true
   sources = [ "websocket.mojom" ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   public_deps = [
     ":mojom_ip_address",
@@ -1503,17 +1347,11 @@ mojom("websocket_mojom") {
 }
 
 mojom("mojom_storage_access_api") {
-  generate_blink = true
   generate_java = true
   sources = [ "storage_access_api.mojom" ]
 
   public_deps = [ "//mojo/public/mojom/base" ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   shared_typemaps = [
     {
@@ -1530,11 +1368,9 @@ mojom("mojom_storage_access_api") {
     },
   ]
   cpp_typemaps = shared_typemaps
-  blink_cpp_typemaps = shared_typemaps
 }
 
 mojom("cookies_mojom") {
-  generate_blink = true
   generate_java = true
   sources = [
     "cookie_access_observer.mojom",
@@ -1557,11 +1393,6 @@ mojom("cookies_mojom") {
     "//url/mojom:url_mojom_origin",
   ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   # Typemaps which apply to both Blink and non-Blink bindings.
   shared_cpp_typemaps = [
@@ -1695,23 +1526,10 @@ mojom("cookies_mojom") {
   ]
   cpp_typemaps += shared_cpp_typemaps
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "network.mojom.CanonicalCookie"
-          cpp = "::net::CanonicalCookie"
-        },
-      ]
-      traits_headers =
-          [ "//services/network/public/cpp/cookie_manager_mojom_traits.h" ]
-    },
-  ]
   blink_cpp_typemaps += shared_cpp_typemaps
 }
 
 mojom("mojom_host_resolver") {
-  generate_blink = true
   generate_java = true
   sources = [ "host_resolver.mojom" ]
 
@@ -1724,11 +1542,6 @@ mojom("mojom_host_resolver") {
     "//url/mojom:url_mojom_scheme_host_port",
   ]
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   shared_cpp_typemaps = [
     {
@@ -1788,20 +1601,13 @@ mojom("mojom_host_resolver") {
   ]
 
   cpp_typemaps += shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 }
 
 mojom("mojom_integrity_policy") {
-  generate_blink = true
   generate_java = true
   sources = [ "integrity_policy.mojom" ]
 
   public_deps = []
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   shared_cpp_typemaps = [
     {
@@ -1817,11 +1623,9 @@ mojom("mojom_integrity_policy") {
   ]
 
   cpp_typemaps = shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 }
 
 mojom("mojom_permissions_policy") {
-  generate_blink = true
   generate_java = true
   sources = [
     "permissions_policy/permissions_policy.mojom",
@@ -1861,20 +1665,13 @@ mojom("mojom_permissions_policy") {
     },
   ]
   cpp_typemaps = shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 
-  if (!is_ios) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   # Don't scramble message IDs so they are redistributable to external tests.
   scramble_message_ids = false
 }
 
 mojom("mojom") {
-  generate_blink = true
   generate_java = true
   sources = [
     "cache_encryption_provider.mojom",
@@ -1975,11 +1772,6 @@ mojom("mojom") {
     enabled_features += [ "win_permissions_validation" ]
   }
 
-  if (use_blink) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-  }
 
   if (enable_reporting) {
     enabled_features += [ "enable_reporting" ]
@@ -2247,5 +2039,4 @@ mojom("mojom") {
   }
 
   cpp_typemaps += shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 }

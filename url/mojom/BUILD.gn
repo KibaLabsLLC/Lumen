@@ -6,7 +6,6 @@ import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom("url_mojom_gurl") {
   generate_rust = true
-  generate_blink = true
   generate_java = true
   sources = [ "url.mojom" ]
 
@@ -26,21 +25,6 @@ mojom("url_mojom_gurl") {
     },
   ]
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "url.mojom.Url"
-          cpp = "::blink::KURL"
-        },
-      ]
-      traits_headers = [
-        "//third_party/blink/renderer/platform/mojo/kurl_mojom_traits.h",
-        "//third_party/blink/renderer/platform/weborigin/kurl_hash.h",
-      ]
-      traits_public_deps = [ "//url" ]
-    },
-  ]
 
   ts_typemaps = [
     {
@@ -62,7 +46,6 @@ mojom("url_mojom_gurl") {
 }
 
 mojom("url_mojom_origin") {
-  generate_blink = true
   generate_java = true
   sources = [ "origin.mojom" ]
 
@@ -89,26 +72,12 @@ mojom("url_mojom_origin") {
     },
   ]
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "url.mojom.Origin"
-          cpp = "::scoped_refptr<const ::blink::SecurityOrigin>"
-          nullable_is_same_type = true
-        },
-      ]
-      traits_headers = [ "//third_party/blink/renderer/platform/mojo/security_origin_mojom_traits.h" ]
-      traits_public_deps = [ "//url" ]
-    },
-  ]
 
   webui_module_path = "chrome://resources/mojo/url/mojom"
   generate_legacy_js_bindings = true
 }
 
 mojom("url_mojom_scheme_host_port") {
-  generate_blink = true
   generate_java = true
   sources = [ "scheme_host_port.mojom" ]
 
@@ -125,11 +94,9 @@ mojom("url_mojom_scheme_host_port") {
     },
   ]
 
-  blink_cpp_typemaps = cpp_typemaps
 }
 
 mojom("test_url_mojom_gurl") {
-  generate_blink = true
   sources = [ "url_test.mojom" ]
 
   public_deps = [

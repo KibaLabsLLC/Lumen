@@ -5,7 +5,6 @@ import("//build/config/ui.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom("mojom") {
-  generate_blink = true
   sources = [
     "compositing/animation.mojom",
     "compositing/begin_frame_args.mojom",
@@ -79,9 +78,6 @@ mojom("mojom") {
     "//ui/gl/mojom",
     "//ui/latency/mojom",
   ]
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
   shared_cpp_typemaps = [
     {
       types = [
@@ -518,7 +514,6 @@ mojom("mojom") {
       traits_public_deps = [ "//components/viz/common" ]
     },
   ]
-  blink_cpp_typemaps = shared_cpp_typemaps
   blink_cpp_typemaps += [
     {
       types = [
@@ -660,7 +655,6 @@ mojom("mojom") {
 }
 
 mojom("surfaces") {
-  generate_blink = true
   sources = [
     "compositing/frame_sink_id.mojom",
     "compositing/local_surface_id.mojom",
@@ -669,9 +663,6 @@ mojom("surfaces") {
     "compositing/surface_info.mojom",
     "compositing/surface_range.mojom",
   ]
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
   shared_cpp_typemaps = [
     {
       types = [
@@ -753,7 +744,6 @@ mojom("surfaces") {
   ]
 
   cpp_typemaps = shared_cpp_typemaps
-  blink_cpp_typemaps = shared_cpp_typemaps
 
   deps = [
     "//mojo/public/mojom/base",

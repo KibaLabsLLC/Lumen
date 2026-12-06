@@ -388,7 +388,6 @@ test("printing_unittests") {
     "//printing/mojom",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public/common:headers",
     "//ui/base",
     "//ui/gfx",
     "//ui/gfx:test_support",

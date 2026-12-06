@@ -7,7 +7,6 @@ import("//mojo/public/tools/bindings/mojom.gni")
 # This target does NOT depend on skia. One can depend on this target to avoid
 # picking up a dependency on skia.
 mojom("mojom") {
-  generate_blink = true
   generate_java = true
   sources = [ "range.mojom" ]
 
@@ -27,7 +26,6 @@ mojom("mojom") {
     traits_public_deps = [ ":mojom_traits" ]
   }
   cpp_typemaps = [ shared_cpp_typemap ]
-  blink_cpp_typemaps = [ shared_cpp_typemap ]
 
   # Generate WebUI bindings in TypeScript and generate legacy JS bindings in
   # JavaScript for Blink.

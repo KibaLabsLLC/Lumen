@@ -22,7 +22,6 @@ component("shared_mojom_traits") {
 }
 
 mojom("mojom") {
-  generate_blink = true
   generate_java = true
   sources = [
     "ime_types.mojom",
@@ -84,10 +83,6 @@ mojom("mojom") {
       ]
     },
   ]
-  blink_cpp_typemaps = cpp_typemaps
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 mojom("test_interfaces") {

@@ -193,7 +193,6 @@ mojom("gpu_channel_mojom") {
 }
 
 mojom("shared_image_pool_client_interface") {
-  generate_blink = true
   generate_java = true
   visibility = [
     "//gpu/*",
@@ -207,7 +206,6 @@ mojom("shared_image_pool_client_interface") {
 }
 
 mojom("surface_handle") {
-  generate_blink = true
   generate_java = true
   sources = [ "surface_handle.mojom" ]
   cpp_typemaps = [
@@ -226,7 +224,6 @@ mojom("surface_handle") {
 }
 
 mojom("interfaces") {
-  generate_blink = true
   generate_java = true
   sources = [
     "capabilities.mojom",
@@ -546,52 +543,6 @@ mojom("interfaces") {
     ]
   }
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "gpu.mojom.Mailbox"
-          cpp = "::gpu::Mailbox"
-        },
-      ]
-      traits_headers = [ "mailbox_mojom_traits.h" ]
-    },
-    {
-      types = [
-        {
-          mojom = "gpu.mojom.ExportedSharedImage"
-          cpp = "::gpu::ExportedSharedImage"
-          move_only = true
-        },
-        {
-          mojom = "gpu.mojom.SharedImageExportResult"
-          cpp = "::gpu::SharedImageExportResult"
-          move_only = true
-        },
-      ]
-      traits_headers = [ "exported_shared_image_mojom_traits.h" ]
-    },
-    {
-      types = [
-        {
-          mojom = "gpu.mojom.SharedImageMetadata"
-          cpp = "::gpu::SharedImageMetadata"
-        },
-      ]
-      traits_headers = [ "shared_image_metadata_mojom_traits.h" ]
-      traits_public_deps =
-          [ "//services/viz/public/mojom/compositing:shared_image_format" ]
-    },
-    {
-      types = [
-        {
-          mojom = "gpu.mojom.SyncToken"
-          cpp = "::gpu::SyncToken"
-        },
-      ]
-      traits_headers = [ "sync_token_mojom_traits.h" ]
-    },
-  ]
 
   if (is_win) {
     cpp_typemaps += [
@@ -629,9 +580,6 @@ mojom("interfaces") {
   export_header = "gpu/gpu_export.h"
   cpp_configs = [ "//gpu:gpu_implementation" ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 
   # Because we use the export helpers above, our shared C++ sources target will
   # be a component. This gives it a globally unique library name.
@@ -639,7 +587,6 @@ mojom("interfaces") {
 }
 
 mojom("gpu_preferences_interface") {
-  generate_blink = true
   generate_java = true
   sources = [ "gpu_preferences.mojom" ]
 
@@ -675,7 +622,6 @@ mojom("gpu_preferences_interface") {
 
 if (enable_vulkan) {
   mojom("vulkan_interface") {
-    generate_blink = true
     generate_java = true
     webui_module_path = "/"
     generate_legacy_js_bindings = true

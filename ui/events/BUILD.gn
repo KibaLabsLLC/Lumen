@@ -752,7 +752,6 @@ if (use_blink) {
       "//skia",
       "//testing/gmock",
       "//testing/gtest",
-      "//third_party/blink/public:blink_headers",
       "//ui/base:test_support",
       "//ui/display",
       "//ui/events/blink",

@@ -94,24 +94,20 @@ source_set("task_queue_factory") {
   visibility = [ ":*" ]
   sources = [
     # Tested in
-    # third_party/blink/renderer/platform/peerconnection/coalesced_tasks_test.cc
     "coalesced_tasks.cc",
     "coalesced_tasks.h",
 
     # Tested in
-    # third_party/blink/renderer/platform/peerconnection/metronome_source_test.cc
     "metronome_source.cc",
     "metronome_source.h",
     "timer_based_tick_provider.cc",
     "timer_based_tick_provider.h",
 
     # Tested in
-    # third_party/blink/renderer/platform/peerconnection/task_queue_factory_test.cc
     "task_queue_factory.cc",
     "task_queue_factory.h",
 
     # Tested in
-    # third_party/blink/renderer/platform/peerconnection/low_precision_timer_test.cc
     "low_precision_timer.cc",
     "low_precision_timer.h",
   ]
@@ -185,7 +181,6 @@ source_set("bridge_ice_controller") {
   visibility = [ ":*" ]
   sources = [
     # Tested in
-    # third_party/blink/renderer/platform/peerconnection/bridge_ice_controller_test.cc
     "p2p/base/bridge_ice_controller.cc",
     "p2p/base/bridge_ice_controller.h",
     "p2p/base/bridge_ice_transport_factory.cc",

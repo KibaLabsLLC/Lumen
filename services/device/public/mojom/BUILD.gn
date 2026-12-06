@@ -11,7 +11,6 @@ if (is_ios) {
 }
 
 mojom("mojom") {
-  generate_blink = true
   generate_java = true
   sources = [
     "battery_monitor.mojom",
@@ -70,16 +69,7 @@ mojom("mojom") {
     # blink platform target. All blink variant mojoms use WTF types, which are
     # part of the blink platform component. In order to avoid a dependency
     # cycle, these targets must be part of that component.
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
 
-    visibility_blink = [
-      "//third_party/blink/renderer/platform:blink_platform_public_deps",
-      "//third_party/blink/renderer/platform/media:*",
-      "//third_party/blink/public/mojom:mojom_platform_blink",
-      "//third_party/blink/public/test/mojom:modules_test_automation_blink",
-    ]
   }
 }
 
@@ -114,25 +104,12 @@ mojom("device_service") {
 }
 
 mojom("generic_sensor") {
-  generate_blink = true
   generate_java = true
   sources = [
     "sensor.mojom",
     "sensor_provider.mojom",
   ]
 
-  if (use_blink) {
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
-
-    visibility_blink = [
-      ":mojom_blink",
-      "//third_party/blink/public/mojom:mojom_platform_blink",
-      "//third_party/blink/public/test/mojom:modules_test_automation_blink",
-      "//third_party/blink/renderer/platform:blink_platform_public_deps",
-    ]
-  }
 
   # Generic Sensor Mojom interfaces are exposed publicly to layout tests which
   # use prepackaged redistributable JS bindings. It is therefore not desirable
@@ -159,27 +136,11 @@ mojom("generic_sensor") {
     },
   ]
 
-  blink_cpp_typemaps = [
-    {
-      types = [
-        {
-          mojom = "device.mojom.SensorReadingRaw"
-          cpp = "::device::SensorReading"
-        },
-      ]
-      traits_headers = [
-        "//services/device/public/cpp/generic_sensor/sensor_mojom_traits.h",
-      ]
-      traits_public_deps =
-          [ "//services/device/public/cpp/generic_sensor:sensor_mojom_traits" ]
-    },
-  ]
 
   public_deps = [ "//mojo/public/mojom/base" ]
 }
 
 mojom("usb") {
-  generate_blink = true
   generate_java = true
   sources = [
     "usb_device.mojom",
@@ -203,16 +164,7 @@ mojom("usb") {
     # target. All blink variant mojoms use WTF types, which are part of the
     # blink platform component. In order to avoid a dependency cycle, these
     # targets must be part of that component.
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
 
-    visibility_blink = [
-      ":*",
-      "//chromeos/ash/experiences/arc/mojom:mojom_blink",
-      "//third_party/blink/public/mojom/usb:usb_blink",
-      "//third_party/blink/renderer/modules/webusb",
-    ]
   }
 
   webui_module_path = "/"
@@ -230,7 +182,6 @@ mojom("usb_test") {
 }
 
 mojom("geoposition") {
-  generate_blink = true
   generate_java = true
   sources = [ "geoposition.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
@@ -240,9 +191,6 @@ mojom("geoposition") {
     # platform target. All blink variant mojoms use WTF types, which are part of
     # the blink platform component. In order to avoid a dependency cycle, these
     # targets must be part of that component.
-    export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-    export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-    export_header_blink = "third_party/blink/public/platform/web_common.h"
   }
 
   webui_module_path = "/"

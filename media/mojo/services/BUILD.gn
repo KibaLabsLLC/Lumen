@@ -348,7 +348,6 @@ mojolpm_fuzzer_test("webrtc_video_perf_mojolpm_fuzzer") {
     "webrtc_video_perf_fuzzer_seed_corpus/update_record_and_get_perf.textproto",
   ]
 
-  proto_deps = [ "//third_party/blink/public/mojom:mojom_platform_mojolpm" ]
 
   deps = [
     ":services",
@@ -358,8 +357,6 @@ mojolpm_fuzzer_test("webrtc_video_perf_mojolpm_fuzzer") {
     "//media",
     "//media/capabilities:webrtc_video_stats_proto",
     "//media/mojo/mojom:mojom_mojolpm",
-    "//third_party/blink/public:blink",
-    "//third_party/blink/public/common",
     "//third_party/libprotobuf-mutator",
   ]
 }

@@ -21,7 +21,6 @@ component("shared_mojom_traits") {
 }
 
 mojom("mojom") {
-  generate_blink = true
   sources = [
     "browser_controls_state.mojom",
     "overscroll_behavior.mojom",
@@ -38,9 +37,6 @@ mojom("mojom") {
     "//ui/gfx/geometry/mojom",
   ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 
   shared_typemap = [
     {
@@ -97,13 +93,11 @@ mojom("mojom") {
   ]
 
   cpp_typemaps = shared_typemap
-  blink_cpp_typemaps = shared_typemap
 
   deps = [ "//services/viz/public/mojom:surfaces" ]
 }
 
 mojom("mojom_browser_controls") {
-  generate_blink = true
   sources = [
     "browser_controls_animation_params.mojom",
     "browser_controls_offset_tag_modifications.mojom",
@@ -114,9 +108,6 @@ mojom("mojom_browser_controls") {
 
   public_deps = [ "//mojo/public/mojom/base" ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 
   shared_typemaps = [
     {
@@ -172,23 +163,17 @@ mojom("mojom_browser_controls") {
     },
   ]
   cpp_typemaps = shared_typemaps
-  blink_cpp_typemaps = shared_typemaps
 
   deps = [ "//services/viz/public/mojom:surfaces" ]
 }
 
 mojom("android_mojo_bindings") {
-  generate_blink = true
   generate_java = true
   sources = [ "root_scroll_offset_update_frequency.mojom" ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 mojom("mojom_layer_trees") {
-  generate_blink = true
   sources = [
     "element_id.mojom",
     "hit_test_opaqueness.mojom",

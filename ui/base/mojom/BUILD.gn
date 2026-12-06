@@ -9,7 +9,6 @@ import("//mojo/public/tools/bindings/mojom.gni")
 mojom_component("mojom") {
   output_prefix = "ui_base_mojom"
   macro_prefix = "UI_BASE_MOJOM"
-  generate_blink = true
   generate_java = true
   sources = [
     "themes.mojom",
@@ -41,9 +40,6 @@ mojom_component("mojom") {
     ]
   }
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
   webui_module_path = "chrome://resources/mojo/ui/base/mojom"
 
   # Generate legacy bindings for Blink.
@@ -56,7 +52,6 @@ mojom_component("mojom") {
 # TODO(crbug.com/370252254): Move back `MenuSourceType` enum to
 # ui_base_types.mojom.
 mojom("ui_base_types") {
-  generate_blink = true
   generate_java = true
   sources = [
     "dialog_button.mojom",

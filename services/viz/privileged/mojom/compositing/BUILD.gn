@@ -109,5 +109,4 @@ mojom("compositing") {
         },
       ]
 
-  blink_cpp_typemaps = shared_cpp_typemaps
 }

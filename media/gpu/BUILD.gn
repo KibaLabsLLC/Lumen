@@ -44,8 +44,6 @@ component("gpu") {
     "//media/audio:unit_tests",
     "//media/parsers:unit_tests",
     "//remoting/codec:encoder",
-    "//third_party/blink/renderer/modules:unit_tests",
-    "//third_party/blink/renderer/modules/mediarecorder",
     "//ui/gl:gl_unittests",
     "//components/chromeos_camera/*",
     "//media/gpu/fuzzers/av1_builder/*",

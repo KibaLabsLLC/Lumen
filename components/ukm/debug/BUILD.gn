@@ -16,9 +16,6 @@ source_set("util") {
     "//components/ukm",
     "//services/metrics/public/cpp:ukm_builders",
   ]
-  if (use_blink) {
-    deps += [ "//third_party/blink/public/mojom:web_feature_mojo_bindings" ]
-  }
 }
 
 build_webui("build") {

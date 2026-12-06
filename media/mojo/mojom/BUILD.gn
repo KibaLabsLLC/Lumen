@@ -6,7 +6,6 @@ import("//media/media_options.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 
 mojom("mojom") {
-  generate_blink = true
   generate_java = true
 
   # TODO(crbug.com/40499115): Conditionally add source files in this list when
@@ -424,15 +423,10 @@ mojom("mojom") {
   }
 
   cpp_typemaps += shared_typemaps
-  blink_cpp_typemaps = shared_typemaps
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 mojom("media_types") {
-  generate_blink = true
   generate_java = true
   sources = [
     "channel_layout.mojom",
@@ -841,21 +835,15 @@ mojom("media_types") {
   ]
 
   cpp_typemaps += shared_typemaps
-  blink_cpp_typemaps = shared_typemaps
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 mojom("audio_data") {
-  generate_blink = true
   generate_java = true
   sources = [ "audio_data.mojom" ]
 }
 
 mojom("encryption_pattern") {
-  generate_blink = true
   generate_java = true
   sources = [ "encryption_pattern.mojom" ]
   cpp_typemaps = [
@@ -877,7 +865,6 @@ mojom("encryption_pattern") {
 }
 
 mojom("speech_recognition_audio_forwarder") {
-  generate_blink = true
   generate_java = true
   sources = [ "speech_recognition_audio_forwarder.mojom" ]
   public_deps = [ ":audio_data" ]
@@ -886,7 +873,6 @@ mojom("speech_recognition_audio_forwarder") {
 # Speech recognition API used between renderer/browser/service and between
 # LaCrOS/Ash.
 mojom("speech_recognition") {
-  generate_blink = true
   generate_java = true
   sources = [ "speech_recognition.mojom" ]
   cpp_typemaps = [
@@ -932,7 +918,6 @@ mojom("speech_recognition") {
 }
 
 mojom("speech_recognition_recognition_context") {
-  generate_blink = true
   generate_java = true
   sources = [ "speech_recognition_recognition_context.mojom" ]
   cpp_typemaps = [
@@ -959,20 +944,15 @@ mojom("speech_recognition_recognition_context") {
     },
   ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 mojom("media_log") {
-  generate_blink = true
   generate_java = true
   sources = [ "media_log.mojom" ]
   public_deps = [ ":media_types" ]
 }
 
 mojom("video_encode") {
-  generate_blink = true
   generate_java = true
   sources = [
     "video_encode_accelerator.mojom",
@@ -1072,9 +1052,6 @@ mojom("video_encode") {
       ]
     },
   ]
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }
 
 source_set("shared_mojom_traits") {
@@ -1176,7 +1153,6 @@ source_set("unit_tests") {
 }
 
 mojom("web_speech_recognition") {
-  generate_blink = true
   generate_java = true
 
   sources = [
@@ -1194,7 +1170,4 @@ mojom("web_speech_recognition") {
     "//url/mojom:url_mojom_gurl",
   ]
 
-  export_class_attribute_blink = "BLINK_PLATFORM_EXPORT"
-  export_define_blink = "BLINK_PLATFORM_IMPLEMENTATION=1"
-  export_header_blink = "third_party/blink/public/platform/web_common.h"
 }

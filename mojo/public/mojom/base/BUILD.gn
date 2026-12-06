@@ -7,7 +7,6 @@ import("//third_party/protobuf/proto_library.gni")
 
 mojom_component("base") {
   generate_rust = true
-  generate_blink = true
   generate_java = true
   sources = [
     "absl_status.mojom",
@@ -697,7 +696,6 @@ mojom_component("base") {
     ]
   }
 
-  blink_cpp_typemaps = common_typemaps
   blink_cpp_typemaps += [
     {
       types = [
@@ -708,8 +706,6 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
-        "//third_party/blink/renderer/platform/mojo/big_string_mojom_traits.h",
-        "//third_party/blink/renderer/platform/wtf/text/wtf_string.h",
       ]
       traits_public_deps = [ "//mojo/public/cpp/base" ]
     },
@@ -727,7 +723,6 @@ mojom_component("base") {
         },
       ]
       traits_headers = [
-        "//third_party/blink/renderer/platform/mojo/string16_mojom_traits.h",
       ]
     },
 
@@ -742,7 +737,6 @@ mojom_component("base") {
       ]
       traits_headers = [
         "//mojo/public/cpp/base/token_mojom_traits.h",
-        "//third_party/blink/renderer/platform/wtf/base_hash_traits.h",
       ]
       traits_public_deps = [
         "//base",
@@ -762,7 +756,6 @@ mojom_component("base") {
       ]
       traits_headers = [
         "//mojo/public/cpp/base/language_tag_mojom_traits.h",
-        "//third_party/blink/renderer/platform/wtf/base_hash_traits.h",
       ]
       traits_public_deps = [
         "//base",
@@ -833,7 +826,6 @@ mojom_component("base") {
 
 mojom_component("protobuf_support") {
   generate_rust = true
-  generate_blink = true
   sources = [ "proto_wrapper.mojom" ]
   generate_java = true
   webui_module_path = "chrome://resources/mojo/mojo/public/mojom/base"
@@ -859,6 +851,5 @@ mojom_component("protobuf_support") {
       ]
     },
   ]
-  blink_cpp_typemaps = cpp_typemaps
   public_deps = [ ":base" ]
 }
