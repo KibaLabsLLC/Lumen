@@ -264,9 +264,7 @@ source_set("tests") {
       "geolocation/wifi_data_provider_chromeos_unittest.cc",
     ]
     deps += [
-      "//chromeos/ash/components/dbus/biod:test_support",
       "//chromeos/ash/components/dbus/shill",
-      "//chromeos/ash/components/network:test_support",
       "//services/device/fingerprint",
       "//third_party/protobuf:protobuf_lite",
     ]

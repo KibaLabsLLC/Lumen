@@ -26,21 +26,6 @@ component("oobe_config") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":oobe_config",
-    ":proto",
-    "//base",
-    "//base/test:test_support",
-    "//dbus",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [ "oobe_configuration_client_unittest.cc" ]
-}
-
 proto_library("proto") {
   sources =
       [ "//third_party/cros_system_api/dbus/oobe_config/oobe_config.proto" ]

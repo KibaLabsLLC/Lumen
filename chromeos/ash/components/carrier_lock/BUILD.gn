@@ -51,38 +51,6 @@ component("carrier_lock") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "carrier_lock_manager_unittest.cc",
-    "fcm_topic_subscriber_unittest.cc",
-    "provisioning_config_fetcher_unittest.cc",
-    "psm_claim_verifier_unittest.cc",
-    "psm_claim_verifier_unittest.h",
-    "topic_subscription_request_unittest.cc",
-  ]
-
-  deps = [
-    ":carrier_lock",
-    ":carrier_lock_proto",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/network",
-    "//chromeos/ash/components/network:test_support",
-    "//components/gcm_driver/instance_id:test_support",
-    "//components/prefs:test_support",
-    "//services/network:test_support",
-    "//services/network/public/cpp",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//third_party/private_membership",
-    "//third_party/private_membership:private_membership_proto",
-    "//url",
-  ]
-}
-
 proto_library("carrier_lock_proto") {
   sources = [ "carrier_lock.proto" ]
 

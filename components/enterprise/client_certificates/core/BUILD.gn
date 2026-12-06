@@ -290,7 +290,6 @@ source_set("unit_tests") {
     deps += [
       "//chromeos/ash/components/kcer",
       "//chromeos/ash/components/kcer:chaps_proto",
-      "//chromeos/ash/components/kcer:test_support",
       "//content/test:test_support",
     ]
   }

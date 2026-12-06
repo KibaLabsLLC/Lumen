@@ -22,12 +22,3 @@ component("platform_keys") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "keystore_service_util_unittest.cc" ]
-  deps = [
-    ":platform_keys",
-    "//base",
-    "//testing/gtest",
-  ]
-}

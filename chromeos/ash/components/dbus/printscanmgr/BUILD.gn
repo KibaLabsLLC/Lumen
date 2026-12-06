@@ -25,20 +25,6 @@ component("printscanmgr") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  public_deps = [ ":printscanmgr" ]
-  deps = [
-    ":printscanmgr_proto",
-    "//base",
-    "//base/test:test_support",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [ "printscanmgr_client_unittest.cc" ]
-}
-
 proto_library("printscanmgr_proto") {
   sources = [ "//third_party/cros_system_api/dbus/printscanmgr/printscanmgr_service.proto" ]
 

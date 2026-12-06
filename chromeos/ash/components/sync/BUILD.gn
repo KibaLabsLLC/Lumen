@@ -14,17 +14,3 @@ component("sync_service_provider") {
   deps = [ "//base" ]
 }
 
-source_set("test_support") {
-  testonly = true
-
-  public = [ "fake_sync_service_provider.h" ]
-
-  sources = [ "fake_sync_service_provider.cc" ]
-
-  public_deps = [ ":sync_service_provider" ]
-
-  deps = [
-    "//base",
-    "//components/account_id",
-  ]
-}

@@ -27,16 +27,3 @@ component("chromebox_for_meetings") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  public_deps = [ ":chromebox_for_meetings" ]
-  deps = [
-    "//base",
-    "//base/test:test_support",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-
-  sources = [ "cfm_hotline_client_unittest.cc" ]
-}

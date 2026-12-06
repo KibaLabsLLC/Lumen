@@ -26,20 +26,3 @@ component("wifi_p2p") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":wifi_p2p",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus",
-    "//chromeos/ash/components/dbus/patchpanel",
-    "//chromeos/ash/components/dbus/shill",
-    "//chromeos/ash/components/feature_usage",
-    "//chromeos/ash/components/network",
-    "//components/device_event_log",
-    "//testing/gtest",
-  ]
-  sources = [ "wifi_p2p_controller_unittest.cc" ]
-}

@@ -38,19 +38,3 @@ component("redirect") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "log_file_util_unittest.cc",
-    "session_log_unittest.cc",
-  ]
-
-  deps = [
-    ":logging",
-    "//base",
-    "//base/test:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

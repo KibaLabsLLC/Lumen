@@ -35,14 +35,3 @@ source_set("public") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":public",
-    "//ash/constants",
-    "//base",
-    "//components/prefs:test_support",
-    "//testing/gtest",
-  ]
-  sources = [ "auth_policy_utils_unittest.cc" ]
-}

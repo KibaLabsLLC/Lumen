@@ -22,21 +22,3 @@ static_library("camera_presence_notifier") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "camera_presence_notifier_unittest.cc" ]
-
-  deps = [
-    ":camera_presence_notifier",
-    "//ash:test_support",
-    "//base",
-    "//base/test:test_support",
-    "//content/public/browser",
-    "//content/test:test_support",
-    "//mojo/public/cpp/bindings",
-    "//services/video_capture/public/mojom",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

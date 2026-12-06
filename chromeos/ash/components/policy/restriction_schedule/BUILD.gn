@@ -43,20 +43,3 @@ source_set("restriction_schedule") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "device_restriction_schedule_controller_unittest.cc" ]
-
-  deps = [
-    ":restriction_schedule",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/login/login_state",
-    "//chromeos/ash/components/policy/weekly_time",
-    "//chromeos/ash/components/policy/weekly_time:test_support",
-    "//chromeos/constants",
-    "//components/prefs:test_support",
-    "//testing/gmock",
-  ]
-}

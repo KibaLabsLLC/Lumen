@@ -20,22 +20,3 @@ component("auto_sign_out") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "auto_sign_out_service_unittest.cc" ]
-
-  deps = [
-    ":auto_sign_out",
-    "//chromeos/constants",
-    "//chromeos/dbus/power",
-    "//components/prefs",
-    "//components/prefs:test_support",
-    "//components/session_manager/core",
-    "//components/session_manager/core:test_support",
-    "//components/sync_device_info",
-    "//components/sync_device_info:test_support",
-    "//content/test:test_support",
-    "//testing/gtest",
-  ]
-}

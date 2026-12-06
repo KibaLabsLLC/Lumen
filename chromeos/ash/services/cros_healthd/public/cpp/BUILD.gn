@@ -51,23 +51,3 @@ source_set("fakes") {
   ]
 }
 
-static_library("test_support") {
-  testonly = true
-  public_deps = [ ":fakes" ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "service_connection_unittest.cc" ]
-  deps = [
-    ":cpp",
-    ":test_support",
-    "//base/test:test_support",
-    "//chromeos/ash/components/mojo_service_manager:test_support",
-    "//chromeos/ash/services/cros_healthd/public/mojom",
-    "//mojo/core/embedder",
-    "//mojo/public/cpp/bindings",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

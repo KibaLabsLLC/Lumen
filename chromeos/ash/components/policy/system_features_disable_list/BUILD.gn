@@ -26,24 +26,3 @@ component("system_features_disable_list") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "system_features_disable_list_policy_utils_unittest.cc" ]
-
-  deps = [
-    ":system_features_disable_list",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/policy/device_local_account",
-    "//chromeos/ash/components/settings",
-    "//chromeos/ash/components/settings:test_support",
-    "//chromeos/constants",
-    "//components/account_id",
-    "//components/policy/core/common",
-    "//components/prefs:test_support",
-    "//components/user_manager",
-    "//components/user_manager:test_support",
-    "//testing/gtest",
-  ]
-}

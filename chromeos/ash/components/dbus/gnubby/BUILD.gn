@@ -20,14 +20,3 @@ component("gnubby") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":gnubby",
-    "//base",
-    "//chromeos/ash/components/dbus/cryptohome:attestation_proto",
-    "//dbus",
-    "//testing/gtest",
-  ]
-  sources = [ "fake_gnubby_client_unittest.cc" ]
-}

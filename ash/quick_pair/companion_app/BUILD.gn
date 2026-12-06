@@ -56,7 +56,6 @@ source_set("unit_tests") {
     "//ash/quick_pair/repository:test_support",
     "//base",
     "//base/test:test_support",
-    "//chromeos/ash/components/signin:test_support",
     "//components/account_id:test_support",
     "//components/prefs:test_support",
     "//components/session_manager/core",

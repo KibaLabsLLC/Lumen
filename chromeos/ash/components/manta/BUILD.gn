@@ -14,17 +14,3 @@ component("manta_service_provider") {
   deps = [ "//base" ]
 }
 
-source_set("test_support") {
-  testonly = true
-
-  public = [ "fake_manta_service_provider.h" ]
-
-  sources = [ "fake_manta_service_provider.cc" ]
-
-  public_deps = [ ":manta_service_provider" ]
-
-  deps = [
-    "//base",
-    "//components/account_id",
-  ]
-}

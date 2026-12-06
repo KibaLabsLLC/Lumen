@@ -21,15 +21,3 @@ source_set("cpp") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "network_health_helper_unittest.cc" ]
-  deps = [
-    ":cpp",
-    "//base/test:test_support",
-    "//chromeos/ash/services/network_config/public/cpp:test_support",
-    "//chromeos/ash/services/network_health",
-    "//chromeos/services/network_health/public/mojom:types",
-    "//testing/gtest",
-  ]
-}

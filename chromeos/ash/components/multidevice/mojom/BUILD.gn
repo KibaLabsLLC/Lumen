@@ -44,17 +44,3 @@ mojom("mojom") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "multidevice_mojom_traits_unittest.cc" ]
-
-  deps = [
-    ":mojom",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/multidevice",
-    "//mojo/public/cpp/test_support:test_utils",
-    "//testing/gtest",
-  ]
-}

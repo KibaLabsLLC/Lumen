@@ -16,14 +16,3 @@ component("identity_manager_provider") {
   ]
 }
 
-source_set("test_support") {
-  testonly = true
-  public = [ "fake_identity_manager_provider.h" ]
-  sources = [ "fake_identity_manager_provider.cc" ]
-
-  public_deps = [ ":identity_manager_provider" ]
-  deps = [
-    "//base",
-    "//components/account_id",
-  ]
-}

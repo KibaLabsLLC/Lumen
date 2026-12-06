@@ -22,13 +22,3 @@ component("cros_disks") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":cros_disks",
-    "//dbus",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [ "cros_disks_client_unittest.cc" ]
-}

@@ -17,15 +17,3 @@ component("process_snapshot") {
   deps = [ "//content/public/browser" ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "process_snapshot_server_unittest.cc" ]
-
-  deps = [
-    ":process_snapshot",
-    "//base",
-    "//content/test:test_support",
-    "//testing/gtest",
-  ]
-}

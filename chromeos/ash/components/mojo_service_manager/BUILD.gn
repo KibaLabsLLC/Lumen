@@ -13,11 +13,6 @@ group("mojo_service_manager") {
   }
 }
 
-group("test_support") {
-  testonly = true
-  public_deps = [ ":fake_mojo_service_manager" ]
-}
-
 component("mojo_service_manager_impl") {
   visibility = [ ":*" ]
   sources = [

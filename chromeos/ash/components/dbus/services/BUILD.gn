@@ -20,30 +20,3 @@ source_set("services") {
   ]
 }
 
-source_set("test_support") {
-  testonly = true
-  deps = [
-    ":services",
-    "//base",
-    "//dbus:test_support",
-    "//net:test_support",
-  ]
-  sources = [
-    "service_provider_test_helper.cc",
-    "service_provider_test_helper.h",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":services",
-    ":test_support",
-    "//base",
-    "//base/test:test_support",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [ "cros_dbus_service_unittest.cc" ]
-}

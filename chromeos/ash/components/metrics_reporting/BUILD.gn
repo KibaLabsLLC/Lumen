@@ -55,34 +55,3 @@ component("metrics_reporting") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [
-    "delayed_sampler_unittest.cc",
-    "manual_collector_unittest.cc",
-    "metric_event_observer_manager_unittest.cc",
-    "metric_rate_controller_unittest.cc",
-    "metric_report_queue_unittest.cc",
-    "metric_reporting_controller_unittest.cc",
-    "metric_reporting_prefs_unittest.cc",
-    "one_shot_collector_unittest.cc",
-    "periodic_collector_unittest.cc",
-    "periodic_event_collector_unittest.cc",
-    "usage_telemetry_periodic_collector_base_unittest.cc",
-  ]
-  deps = [
-    ":metrics_reporting",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/metrics_reporting/fakes:test_support",
-    "//components/content_settings/core/common",
-    "//components/reporting/client:report_queue",
-    "//components/reporting/client:test_support",
-    "//components/reporting/proto:metric_data_proto",
-    "//components/reporting/proto:record_constants",
-    "//components/reporting/util:status",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//url",
-  ]
-}

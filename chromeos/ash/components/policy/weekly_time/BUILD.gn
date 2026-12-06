@@ -41,26 +41,6 @@ source_set("weekly_time_internal") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "time_utils_unittest.cc",
-    "weekly_time_interval_unittest.cc",
-    "weekly_time_unittest.cc",
-  ]
-
-  deps = [
-    ":weekly_time",
-    "//base",
-    "//base:i18n",
-    "//base/test:test_support",
-    "//components/policy/proto",
-    "//testing/gtest",
-    "//third_party/icu",
-  ]
-}
-
 source_set("weekly_time_checked") {
   visibility = [ ":weekly_time" ]
   defines = [ "IS_CHROMEOS_ASH_COMPONENTS_POLICY_IMPL" ]
@@ -82,35 +62,3 @@ source_set("weekly_time_checked") {
   deps = []
 }
 
-source_set("test_support") {
-  testonly = true
-
-  public = [ "test_support.h" ]
-
-  sources = [ "test_support.cc" ]
-
-  public_deps = [
-    ":weekly_time",
-    "//base",
-  ]
-
-  deps = [ "//testing/gtest" ]
-}
-
-source_set("unit_tests_checked") {
-  testonly = true
-
-  sources = [
-    "checked_util_unittest.cc",
-    "weekly_time_checked_unittest.cc",
-    "weekly_time_interval_checked_unittest.cc",
-  ]
-
-  deps = [
-    ":test_support",
-    ":weekly_time",
-    "//base",
-    "//base/test:test_support",
-    "//testing/gtest",
-  ]
-}

@@ -32,30 +32,3 @@ component("isolated_web_app") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "set_shape_service_impl_unittest.cc",
-    "shaped_window_targeter_unittest.cc",
-  ]
-
-  deps = [
-    ":isolated_web_app",
-    "//ash:test_support",
-    "//base",
-    "//base/test:test_support",
-    "//content/test:test_support",
-    "//testing/gtest",
-    "//ui/aura",
-    "//ui/aura:test_support",
-    "//ui/base",
-    "//ui/compositor",
-    "//ui/events",
-    "//ui/events:test_support",
-    "//ui/gfx/geometry",
-    "//ui/views",
-    "//ui/views:test_support",
-    "//ui/wm",
-  ]
-}

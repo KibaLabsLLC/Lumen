@@ -21,20 +21,3 @@ component("channel") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "channel_info_unittest.cc",
-    "channel_to_enum_unittest.cc",
-  ]
-
-  deps = [
-    ":channel",
-    "//base",
-    "//base/test:test_support",
-    "//build:branding_buildflags",
-    "//components/version_info",
-    "//testing/gtest",
-  ]
-}

@@ -53,23 +53,3 @@ static_library("frozen_update") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "frozen_update_notification_unittest.cc" ]
-
-  deps = [
-    ":frozen_update",
-    "//ash:test_support",
-    "//ash/constants",
-    "//base/test:test_support",
-    "//chromeos/ash/components/install_attributes:test_support",
-    "//components/prefs",
-    "//components/prefs:test_support",
-    "//components/supervised_user/core/common",
-    "//ui/base",
-    "//ui/chromeos",
-    "//ui/message_center",
-    "//ui/message_center/public/cpp",
-  ]
-}

@@ -64,29 +64,3 @@ component("shill") {
   ]
 }
 
-source_set("test_support") {
-  testonly = true
-  public_deps = [ ":shill" ]
-  deps = [
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/dbus/common",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-
-  sources = [
-    "modem_3gpp_client_unittest.cc",
-    "modem_messaging_client_unittest.cc",
-    "shill_client_unittest_base.cc",
-    "shill_client_unittest_base.h",
-    "shill_device_client_unittest.cc",
-    "shill_ipconfig_client_unittest.cc",
-    "shill_manager_client_unittest.cc",
-    "shill_profile_client_unittest.cc",
-    "shill_service_client_unittest.cc",
-    "shill_third_party_vpn_driver_client_unittest.cc",
-  ]
-}

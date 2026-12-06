@@ -308,7 +308,6 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//chromeos/ash/components/feature_usage",
-    "//chromeos/ash/services/assistant:test_support",
     "//chromeos/ash/services/assistant/public/cpp",
     "//mojo/core/embedder",
     "//mojo/public/cpp/bindings",

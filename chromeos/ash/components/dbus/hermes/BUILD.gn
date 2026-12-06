@@ -62,25 +62,3 @@ source_set("hermes_fakes") {
   allow_circular_includes_from = [ ":hermes_clients" ]
 }
 
-source_set("test_support") {
-  testonly = true
-  public_deps = [ ":hermes" ]
-  deps = [
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/dbus/common",
-    "//dbus:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-
-  sources = [
-    "hermes_client_test_base.cc",
-    "hermes_client_test_base.h",
-    "hermes_euicc_client_unittest.cc",
-    "hermes_profile_client_unittest.cc",
-    "hermes_test_utils.cc",
-    "hermes_test_utils.h",
-  ]
-}

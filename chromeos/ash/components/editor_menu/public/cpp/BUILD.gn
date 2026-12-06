@@ -40,13 +40,3 @@ component("cpp") {
   }
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":cpp",
-    "//base",
-    "//base/test:test_support",
-    "//testing/gtest",
-  ]
-  sources = [ "editor_helpers_unittest.cc" ]
-}

@@ -27,20 +27,6 @@ component("biod") {
   ]
 }
 
-source_set("test_support") {
-  testonly = true
-  public_deps = [ ":biod" ]
-  deps = [
-    ":biod_proto",
-    "//base",
-    "//dbus",
-  ]
-  sources = [
-    "test_utils.cc",
-    "test_utils.h",
-  ]
-}
-
 proto_library("biod_proto") {
   sources = [
     "//third_party/cros_system_api/dbus/biod/constants.proto",

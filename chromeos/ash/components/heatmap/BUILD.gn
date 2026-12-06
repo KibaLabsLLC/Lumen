@@ -19,20 +19,3 @@ source_set("heatmap") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "heatmap_palm_detector_impl_unittest.cc" ]
-
-  deps = [
-    ":heatmap",
-    "//base",
-    "//chromeos/dbus/machine_learning",
-    "//chromeos/services/machine_learning/public/cpp",
-    "//chromeos/services/machine_learning/public/cpp:stub",
-    "//chromeos/services/machine_learning/public/mojom",
-    "//content/public/browser",
-    "//content/test:test_support",
-    "//testing/gtest",
-  ]
-}

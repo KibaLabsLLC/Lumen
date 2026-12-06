@@ -145,7 +145,6 @@ if (is_chromeos) {
       ":user_manager",
       "//ash/constants",
       "//base/test:test_support",
-      "//chromeos/ash/components/install_attributes:test_support",
       "//components/account_id",
       "//components/account_id:test_support",
       "//components/prefs:test_support",

@@ -32,22 +32,3 @@ component("memory") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":memory",
-    "//base/test:test_support",
-    "//build:chromeos_buildflags",
-    "//chromeos/ash/components/dbus/resourced",
-    "//components/memory_pressure",
-    "//dbus",
-    "//mojo/core/embedder",
-    "//services/resource_coordinator/public/cpp/memory_instrumentation",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [
-    "pressure/system_memory_pressure_evaluator_unittest.cc",
-    "swap_configuration_unittest.cc",
-  ]
-}

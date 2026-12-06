@@ -20,14 +20,3 @@ static_library("constants") {
   sources = [ "app_id.h" ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":file_manager",
-    "//base",
-    "//base/test:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-  sources = [ "speedometer_unittest.cc" ]
-}

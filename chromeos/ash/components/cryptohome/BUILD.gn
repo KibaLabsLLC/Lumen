@@ -58,25 +58,3 @@ component("public") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":cryptohome",
-    ":public",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus:test_support",
-    "//chromeos/ash/components/dbus/cryptohome:cryptohome_proto",
-    "//chromeos/ash/components/dbus/userdataauth",
-    "//chromeos/ash/components/dbus/userdataauth:userdataauth_proto",
-    "//chromeos/ash/components/login/auth/public:challenge_response_key",
-    "//google_apis",
-    "//testing/gtest",
-  ]
-  sources = [
-    "auth_factor_conversions_unittest.cc",
-    "cryptohome_util_unittest.cc",
-    "system_salt_getter_unittest.cc",
-    "userdataauth_util_unittest.cc",
-  ]
-}

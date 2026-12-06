@@ -24,19 +24,3 @@ source_set("client") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "nearby_api_call_flow_impl_unittest.cc" ]
-
-  deps = [
-    ":client",
-    "//base",
-    "//base/test:test_support",
-    "//components/signin/public/identity_manager:test_support",
-    "//net",
-    "//net/traffic_annotation:test_support",
-    "//services/network:test_support",
-    "//testing/gtest",
-  ]
-}

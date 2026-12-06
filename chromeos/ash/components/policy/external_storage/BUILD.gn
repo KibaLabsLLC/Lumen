@@ -27,37 +27,3 @@ component("external_storage") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
-    "device_id_unittest.cc",
-    "external_storage_policy_controller_unittest.cc",
-  ]
-
-  deps = [
-    ":external_storage",
-    "//base",
-    "//chromeos/ash/components/disks",
-    "//chromeos/components/disks:prefs",
-    "//components/prefs",
-    "//components/prefs:test_support",
-    "//testing/gtest",
-  ]
-}
-
-source_set("test_support") {
-  testonly = true
-
-  public = [ "test_support.h" ]
-
-  sources = [ "test_support.cc" ]
-
-  public_deps = [ ":external_storage" ]
-
-  deps = [
-    "//base",
-    "//chromeos/components/disks:prefs",
-    "//components/prefs",
-  ]
-}

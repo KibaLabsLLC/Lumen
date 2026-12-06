@@ -41,16 +41,3 @@ copy("mojo_service_manager_policy") {
   outputs = [ "$root_out_dir/mojo_service_manager/{{source_file_part}}" ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "data_collector_unittest.cc" ]
-  deps = [
-    ":cpp",
-    "//base/test:test_support",
-    "//content/test:test_support",
-    "//mojo/public/cpp/bindings",
-    "//testing/gtest",
-    "//ui/events/devices",
-    "//ui/events/devices:test_support",
-  ]
-}

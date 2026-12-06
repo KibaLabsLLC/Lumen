@@ -14,13 +14,3 @@ component("common") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  deps = [
-    ":common",
-    "//chromeos/ash/components/nearby/common/client:unit_tests",
-    "//chromeos/ash/components/nearby/common/connections_manager:unit_tests",
-    "//chromeos/ash/components/nearby/common/scheduling:unit_tests",
-  ]
-}

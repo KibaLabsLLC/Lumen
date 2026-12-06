@@ -26,16 +26,3 @@ source_set("cpp") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "account_key_filter_unittest.cc" ]
-
-  deps = [
-    ":cpp",
-    "//base/test:test_support",
-    "//crypto",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

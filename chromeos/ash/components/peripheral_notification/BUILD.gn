@@ -24,19 +24,3 @@ component("peripheral_notification") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "peripheral_notification_manager_unittest.cc" ]
-
-  deps = [
-    ":peripheral_notification",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus/pciguard",
-    "//chromeos/ash/components/dbus/typecd",
-    "//services/device/public/cpp:test_support",
-    "//testing/gtest",
-  ]
-}

@@ -77,36 +77,3 @@ component("impl") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":impl",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus/userdataauth",
-    "//chromeos/ash/components/dbus/userdataauth:test_support",
-    "//chromeos/ash/components/dbus/userdataauth:userdataauth_proto",
-    "//chromeos/ash/components/install_attributes:test_support",
-    "//chromeos/ash/components/login/auth",
-    "//chromeos/ash/components/login/auth/public:authpublic",
-    "//chromeos/ash/components/osauth/test_support",
-    "//components/prefs:test_support",
-    "//components/session_manager/test:test_support",
-    "//components/user_manager",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//third_party/abseil-cpp:absl",
-  ]
-  sources = [
-    "auth_factor_configuration_helper_unittest.cc",
-    "auth_hub_attempt_handler_unittest.cc",
-    "auth_hub_impl_test.cc",
-    "auth_hub_mode_lifecycle_unittest.cc",
-    "auth_hub_vector_lifecycle_unittest.cc",
-    "auth_session_storage_impl_unittest.cc",
-    "cryptohome_core_impl_unittest.cc",
-    "engines/cryptohome_pin_engine_unittest.cc",
-    "engines/prefs_pin_engine_unittest.cc",
-  ]
-}

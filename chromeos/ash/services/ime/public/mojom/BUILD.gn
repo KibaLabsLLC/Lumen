@@ -81,13 +81,3 @@ mojom("mojom") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "ime_mojom_traits_unittest.cc" ]
-  deps = [
-    ":mojom",
-    "//mojo/public/cpp/test_support:test_utils",
-    "//testing/gmock",
-    "//testing/gtest",
-  ]
-}

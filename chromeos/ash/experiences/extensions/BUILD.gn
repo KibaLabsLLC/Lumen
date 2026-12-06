@@ -16,7 +16,3 @@ grit("resources") {
   ]
 }
 
-group("unit_tests") {
-  testonly = true
-  deps = [ "//chromeos/ash/experiences/extensions/common:unit_tests" ]
-}

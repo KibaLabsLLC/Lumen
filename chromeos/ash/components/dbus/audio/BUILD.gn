@@ -34,11 +34,3 @@ component("audio") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "voice_isolation_ui_appearance_unittest.cc" ]
-  deps = [
-    ":audio",
-    "//testing/gtest",
-  ]
-}

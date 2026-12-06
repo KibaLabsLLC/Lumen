@@ -193,7 +193,6 @@ if (enable_rlz_support) {
     ]
     if (is_chromeos) {
       deps += [
-        "//chromeos/ash/components/dbus:test_support",
         "//chromeos/ash/components/dbus/debug_daemon",
         "//chromeos/ash/components/system",
       ]

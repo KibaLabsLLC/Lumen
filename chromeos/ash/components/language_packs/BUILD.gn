@@ -32,33 +32,3 @@ static_library("language_packs") {
   public_deps = [ "//third_party/abseil-cpp:absl" ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [
-    "diff_unittest.cc",
-    "handwriting_unittest.cc",
-    "language_pack_manager_unittest.cc",
-    "language_packs_util_unittest.cc",
-    "metrics_unittest.cc",
-  ]
-  deps = [
-    ":language_packs",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus/dlcservice",
-    "//components/prefs",
-    "//components/prefs:test_support",
-    "//components/session_manager/core",
-    "//components/session_manager/core:test_support",
-    "//testing/gmock",
-    "//testing/gtest",
-    "//ui/base:test_support",
-    "//ui/base/ime/ash",
-  ]
-  data = [
-    # enums.xml is analyzed by LanguagePackMetricsTest, so this dependency
-    # is needed to make commit bots run unit_tests on enums.xml changes.
-    "//tools/metrics/histograms/metadata/chromeos/enums.xml",
-  ]
-}

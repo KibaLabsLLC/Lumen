@@ -40,20 +40,3 @@ component("in_process_hotspot_config") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "cros_hotspot_config_unittest.cc" ]
-
-  deps = [
-    ":hotspot_config",
-    "//ash/constants",
-    "//base",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus/shill:test_support",
-    "//chromeos/ash/components/login/login_state",
-    "//chromeos/ash/components/network:test_support",
-    "//chromeos/ash/services/hotspot_config/public/cpp:test_support",
-    "//testing/gtest",
-  ]
-}

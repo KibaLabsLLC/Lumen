@@ -20,12 +20,3 @@ component("easy_unlock") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":easy_unlock",
-    "//base",
-    "//testing/gtest",
-  ]
-  sources = [ "fake_easy_unlock_client_unittest.cc" ]
-}

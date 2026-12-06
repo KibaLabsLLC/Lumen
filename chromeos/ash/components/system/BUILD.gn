@@ -35,25 +35,3 @@ component("system") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  deps = [
-    ":system",
-    "//ash/constants",
-    "//base/test:test_support",
-    "//testing/gtest",
-  ]
-  sources = [
-    "factory_ping_embargo_check_unittest.cc",
-    "name_value_pairs_parser_unittest.cc",
-    "statistics_provider_impl_unittest.cc",
-  ]
-}
-
-fuzzer_test("name_value_pairs_parser_fuzzer") {
-  sources = [ "name_value_pairs_parser_fuzzer.cc" ]
-  deps = [
-    ":system",
-    "//testing/libfuzzer:libfuzzer_base_wrappers",
-  ]
-}

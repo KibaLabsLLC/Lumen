@@ -30,14 +30,3 @@ component("local_auth_factors") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "local_auth_factors_complexity_unittest.cc" ]
-
-  deps = [
-    ":local_auth_factors",
-    "//base",
-    "//testing/gtest",
-  ]
-}

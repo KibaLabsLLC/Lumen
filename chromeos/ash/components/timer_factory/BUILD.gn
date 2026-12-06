@@ -13,21 +13,3 @@ source_set("timer_factory") {
   deps = [ "//base" ]
 }
 
-static_library("test_support") {
-  testonly = true
-
-  sources = [
-    "fake_one_shot_timer.cc",
-    "fake_one_shot_timer.h",
-    "fake_timer_factory.cc",
-    "fake_timer_factory.h",
-  ]
-
-  public_deps = [ ":timer_factory" ]
-
-  deps = [
-    "//base",
-    "//base/test:test_support",
-    "//testing/gtest",
-  ]
-}

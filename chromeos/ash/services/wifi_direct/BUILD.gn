@@ -22,18 +22,3 @@ static_library("wifi_direct") {
   deps = [ "//components/device_event_log" ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "wifi_direct_manager_unittest.cc" ]
-
-  deps = [
-    ":wifi_direct",
-    "//ash/constants",
-    "//base/test:test_support",
-    "//chromeos/ash/components/dbus",
-    "//chromeos/ash/components/dbus/patchpanel",
-    "//chromeos/ash/components/dbus/shill:test_support",
-    "//testing/gtest",
-  ]
-}

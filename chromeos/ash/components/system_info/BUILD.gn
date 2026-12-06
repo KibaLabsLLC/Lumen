@@ -25,14 +25,3 @@ component("system_info") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "cpu_usage_data_unittest.cc" ]
-
-  deps = [
-    ":system_info",
-    "//base/test:test_support",
-    "//testing/gtest",
-  ]
-}

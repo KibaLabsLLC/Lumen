@@ -302,7 +302,6 @@ source_set("unit_tests") {
       "//chromeos/ash/components/dbus/attestation",
       "//chromeos/ash/components/dbus/attestation:attestation_proto",
       "//chromeos/ash/components/dbus/constants",
-      "//chromeos/ash/components/install_attributes:test_support",
       "//crypto",
     ]
   }
