@@ -14,6 +14,3 @@ grit_strings("strings") {
   outputs = [ "grit/ash_strings.h" ]
   output_prefix = "ash_strings_"
 }
-
-# Creates locale-specific pak files with strings needed for ash_unittests, etc.
-# Creates a pak file containing en-US strings for ash_unittests, etc.
