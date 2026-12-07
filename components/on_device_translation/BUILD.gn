@@ -16,7 +16,6 @@ source_set("features") {
   deps = [
     "//base",
     "//crypto",
-    "//third_party/blink/public/common:headers",
   ]
 }
 
@@ -112,7 +111,6 @@ source_set("unit_tests") {
     "//mojo/public/cpp/system",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public/common:headers",
     "//url",
   ]
 }

@@ -25,7 +25,6 @@ static_library("zoom") {
     "//components/prefs",
     "//ipc",
     "//net",
-    "//third_party/blink/public/common",
     "//url",
   ]
 }

@@ -71,8 +71,6 @@ repack("resource_pack_data") {
   deps = [
     "//components/resources:components_resources",
     "//net:net_resources",
-    "//third_party/blink/public:resources",
-    "//third_party/blink/public:scaled_resources_100_percent",
     "//ui/resources",
   ]
 
@@ -94,9 +92,6 @@ repack("resource_pack_strings") {
 
   deps = [
     "//components/strings",
-    "//third_party/blink/public/strings",
-    "//third_party/blink/public/strings:permission_element_generated_strings",
-    "//third_party/blink/public/strings:permission_element_strings",
     "//ui/strings",
   ]
 
@@ -168,7 +163,6 @@ action("embedded_resource_pack_strings") {
 
 inspector_protocol_generate("protocol_sources") {
   visibility = [ ":backend_cdp_bindings" ]
-  deps = [ "//third_party/blink/public/devtools_protocol:protocol_version" ]
   _blink_protocol_path = rebase_path(
           "$root_gen_dir/third_party/blink/public/devtools_protocol/protocol.json",
           root_build_dir)
@@ -240,7 +234,6 @@ source_set("headless_renderer") {
   deps = [
     "//gin",
     "//printing/buildflags",
-    "//third_party/blink/public:blink",
     "//ui/gl",
     "//v8",
   ]
@@ -434,7 +427,6 @@ source_set("headless_browser") {
       "//components/pref_registry",
       "//components/prefs",
       "//components/user_prefs",
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -549,7 +541,6 @@ test("headless_unittests") {
       "//components/printing/browser/headless",
       "//printing",
       "//printing/buildflags",
-      "//third_party/blink/public:blink",
     ]
   }
 

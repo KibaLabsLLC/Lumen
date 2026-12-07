@@ -179,7 +179,6 @@ template("rust_cxx") {
     sources = get_target_outputs(":${target_name}_gen")
     public_deps = [ ":${target_name}_gen" ]
     if (!defined(deps)) {
-      deps = []
     }
     deps += [ "//build/rust:cxx_cppdeps" ]
     if (defined(invoker.configs)) {

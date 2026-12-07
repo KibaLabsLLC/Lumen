@@ -27,7 +27,6 @@ cargo_crate("lib") {
 
   allow_unsafe = false
 
-  deps = []
   if (is_win && current_cpu == "arm64") {
     deps += [ "//third_party/rust/windows_aarch64_msvc/v0_52:lib" ]
   }

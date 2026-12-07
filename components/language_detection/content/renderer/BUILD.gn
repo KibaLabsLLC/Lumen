@@ -12,6 +12,5 @@ static_library("renderer") {
     "//base",
     "//components/language_detection/content/common",
     "//components/language_detection/core",
-    "//third_party/blink/public:blink_headers",
   ]
 }

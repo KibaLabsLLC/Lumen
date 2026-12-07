@@ -108,7 +108,6 @@ template("fuzzable_proto_library") {
     }
 
     if (defined(invoker.deps)) {
-      deps = []
       foreach(dep, invoker.deps) {
         deps += [ get_label_info(dep, "label_no_toolchain") + "_fuzzable" ]
       }

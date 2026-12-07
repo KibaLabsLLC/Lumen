@@ -16,7 +16,6 @@ static_library("android_system_error_page") {
     "//components/resources",
     "//components/strings",
     "//net",
-    "//third_party/blink/public:blink",
     "//ui/base",
     "//url",
   ]

@@ -353,7 +353,6 @@ template("cargo_crate") {
       # do not need this response file.
       if (filter_include(rustflags, [ "--cap-lints=allow" ]) == []) {
         if (!defined(deps)) {
-          deps = []
         }
         deps += [ "//build/rust/gni_impl:allow_all_warnings" ]
       }
@@ -401,7 +400,6 @@ template("cargo_crate") {
       if (defined(invoker.build_root)) {
         # Uh-oh, we have a build script
         if (!defined(deps)) {
-          deps = []
         }
         if (!defined(sources)) {
           sources = []

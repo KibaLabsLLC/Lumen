@@ -62,7 +62,6 @@ source_set("libfuzzer") {
     defines = [ "tls_model(x)=" ]
   }
 
-  deps = []
   if (is_fuchsia) {
     deps += [ "//third_party/fuchsia-sdk/sdk:fdio" ]
   }

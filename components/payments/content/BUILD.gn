@@ -84,7 +84,6 @@ static_library("content") {
     "//device/fido",
     "//services/data_decoder/public/cpp",
     "//services/network/public/cpp",
-    "//third_party/blink/public:blink_headers",
     "//url",
   ]
 
@@ -144,7 +143,6 @@ static_library("test_support") {
     "//components/webdata_services",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -238,7 +236,6 @@ source_set("payment_content_unit_tests") {
     "//services/network/public/cpp",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:blink_headers",
     "//third_party/icu",
     "//third_party/libaddressinput:test_support",
   ]

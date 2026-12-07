@@ -16,7 +16,5 @@ static_library("renderer") {
     "//components/webapps/common",
     "//components/webapps/common:mojo_bindings",
     "//services/service_manager/public/cpp",
-    "//third_party/blink/public:blink_headers",
-    "//third_party/blink/public/common:headers",
   ]
 }

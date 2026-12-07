@@ -79,8 +79,6 @@ source_set("browser") {
     deps += [ "//chromeos/dbus/dlp:dlp_proto" ]
   }
 
-  if (use_blink) {
-  }
 }
 
 source_set("test_support") {

@@ -503,8 +503,6 @@ static_library("browser") {
       "geolocation_header_service.h",
     ]
   }
-  if (use_blink) {
-  }
 
   if (!is_ios) {
     deps += [ ":vector_icons" ]

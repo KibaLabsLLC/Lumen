@@ -32,7 +32,6 @@ static_library("slim_web_view") {
     "//components/url_pattern",
     "//components/zoom",
     "//net",
-    "//third_party/blink/public:blink_headers",
     "//url",
   ]
 }

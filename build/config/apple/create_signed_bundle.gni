@@ -236,7 +236,6 @@ template("apple_mobile_create_signed_bundle") {
     }
 
     if (!defined(public_deps)) {
-      public_deps = []
     }
 
     _bundle_identifier = ""
@@ -266,12 +265,10 @@ template("apple_mobile_create_signed_bundle") {
 
     if (defined(invoker.bundle_deps)) {
       if (!defined(deps)) {
-        deps = []
       }
       deps += invoker.bundle_deps
     }
     if (!defined(deps)) {
-      deps = []
     }
 
     post_processing_script = "//build/config/apple/codesign.py"

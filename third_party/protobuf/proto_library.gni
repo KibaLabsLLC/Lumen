@@ -475,7 +475,6 @@ template("proto_library") {
 
   group(_input_group_name) {
     public_configs = [ ":$_input_config_name" ]
-    public_deps = []
 
     # The deps may have steps that have to run before running protoc.
     if (defined(invoker.proto_deps)) {
@@ -721,7 +720,6 @@ template("proto_library") {
                              "visibility",
                            ])
     deps = [ ":$_action_name" ]
-    public_deps = []
 
     # This will link any libraries in the deps (the use of invoker.deps in the
     # action won't link it).

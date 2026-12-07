@@ -11,7 +11,6 @@ static_library("json") {
   ]
   public_deps = [
     "//base",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
   ]
   deps = [ "//device/fido" ]
 }

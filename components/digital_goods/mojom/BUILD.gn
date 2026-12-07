@@ -9,7 +9,6 @@ mojom("mojom") {
 
   sources = [ "digital_goods.mojom" ]
 
-  deps = []
 
   public_deps = [
     "//components/payments/mojom",

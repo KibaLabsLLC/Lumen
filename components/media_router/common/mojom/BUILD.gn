@@ -44,14 +44,11 @@ mojom("media_router") {
     "//media/mojo/mojom:remoting",
     "//mojo/public/mojom/base",
     "//services/network/public/mojom:mojom_ip_address",
-    "//third_party/blink/public/mojom:mojom_platform",
     "//url/mojom:url_mojom_gurl",
     "//url/mojom:url_mojom_origin",
   ]
 
   if (is_component_build) {
-    overridden_deps = [ "//third_party/blink/public/mojom:mojom_platform" ]
-    component_deps = [ "//third_party/blink/public/common" ]
   }
 
   generate_legacy_js = false

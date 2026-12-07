@@ -47,7 +47,6 @@ if (use_blink) {
       "//components/keyed_service/core",
       "//components/pref_registry",
       "//components/prefs",
-      "//third_party/blink/public/common",
       "//url",
     ]
 
@@ -70,7 +69,6 @@ if (use_blink) {
       "//components/privacy_sandbox/privacy_sandbox_attestations",
       "//components/strings:components_strings_grit",
       "//net",
-      "//third_party/blink/public/common",
       "//ui/base",
       "//url",
     ]

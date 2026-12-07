@@ -16,14 +16,12 @@ if (!is_win) {
     ]
     public_deps = [ "//base" ]
     deps = [
-      "//third_party/blink/public:blink",
     ]
   }
 }
 
 source_set("unit_tests") {
   testonly = true
-  deps = []
   sources = []
 
   if (!is_win) {

@@ -27,7 +27,6 @@ android_library("java") {
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_core_core_java",
     "//third_party/androidx:androidx_recyclerview_recyclerview_java",
-    "//third_party/blink/public/mojom:android_mojo_bindings_java",
     "//ui/android:ui_no_recycler_view_java",
     "//ui/android:ui_recycler_view_java",
     "//url:url_java",
@@ -66,7 +65,6 @@ robolectric_library("junit") {
     "//third_party/androidx:androidx_appcompat_appcompat_java",
     "//third_party/androidx:androidx_core_core_java",
     "//third_party/androidx:androidx_recyclerview_recyclerview_java",
-    "//third_party/blink/public/mojom:android_mojo_bindings_java",
     "//third_party/junit",
     "//third_party/mockito:mockito_java",
     "//ui/android:ui_java_test_support",
@@ -98,7 +96,6 @@ android_library("javatests") {
     "//components/payments/mojom:mojom_java",
     "//third_party/androidx:androidx_annotation_annotation_jvm_java",
     "//third_party/androidx:androidx_test_runner_java",
-    "//third_party/blink/public/mojom:android_mojo_bindings_java",
     "//third_party/google-truth:google_truth_java",
     "//third_party/junit",
     "//ui/android:ui_java_test_support",
@@ -127,7 +124,6 @@ android_library("browser_binding_java") {
     "//build/android:build_java",
     "//components/payments/content/android:feature_list_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
-    "//third_party/blink/public/mojom:authenticator_mojo_bindings_java",
     "//third_party/jni_zero:jni_zero_java",
   ]
 }
@@ -159,7 +155,6 @@ android_library("browser_binding_unit_device_javatests") {
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_test_monitor_java",
     "//third_party/androidx:androidx_test_runner_java",
-    "//third_party/blink/public/mojom:authenticator_mojo_bindings_java",
     "//third_party/junit",
     "//third_party/mockito:mockito_java",
   ]

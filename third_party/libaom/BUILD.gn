@@ -325,7 +325,6 @@ static_library("libaom") {
     # overflows in the transform functions.
     defines += [ "DO_RANGE_CHECK_CLAMP=1" ]
   }
-  deps = []
   if (current_cpu == "x86" || (current_cpu == "x64" && !is_msan)) {
     deps += [
       ":libaom_intrinsics_avx",

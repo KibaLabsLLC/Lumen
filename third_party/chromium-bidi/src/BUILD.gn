@@ -54,7 +54,6 @@ if (build_with_chromium) {
   devtools_protocol_types_deps = [
     ":devtools_protocol_ambient_dts",
     ":devtools_protocol_declare_dts",
-    "//third_party/blink/public/devtools_protocol:protocol_typescript_definitions",
   ]
   devtools_protocol_types_files = [
     devtools_protocol_declare_dts,

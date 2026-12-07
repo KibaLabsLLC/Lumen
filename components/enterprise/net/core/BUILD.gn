@@ -77,7 +77,6 @@ static_library("core") {
 source_set("unit_tests") {
   testonly = true
   sources = []
-  deps = []
 
   if (enterprise_proxy) {
     sources += [
@@ -113,8 +112,6 @@ source_set("unit_tests") {
       "//ui/base",
       "//url",
     ]
-    if (!is_ios) {
-    }
   }
 }
 

@@ -84,7 +84,6 @@ mojom("accelerator_configuration") {
 
   sources = [ "accelerator_configuration.mojom" ]
 
-  public_deps = []
 }
 
 # This is a separate target so that downstream WebUI targets can take
@@ -97,7 +96,6 @@ mojom("accelerator_keys") {
 
   sources = [ "accelerator_keys.mojom" ]
 
-  public_deps = []
 
   cpp_typemaps = [
     {
@@ -127,7 +125,6 @@ mojom("accelerator_actions") {
 
   sources = [ "accelerator_actions.mojom" ]
 
-  public_deps = []
 
   cpp_typemaps = [
     {

@@ -67,8 +67,6 @@ static_library("browser") {
     "//net",
   ]
 
-  if (use_blink) {
-  }
 
   if (is_android) {
     public += [

@@ -67,7 +67,6 @@ source_set("unit_tests") {
     "//net",
     "//services/network/public/cpp:flags_and_switches",
     "//testing/gtest",
-    "//third_party/blink/public:test_support",
     "//url",
   ]
 }

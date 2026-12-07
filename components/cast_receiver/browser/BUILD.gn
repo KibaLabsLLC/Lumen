@@ -59,7 +59,6 @@ if (enable_cast_receiver) {
     public_deps = [
       "//components/cast_receiver/proto",
       "//components/cast_streaming/browser",
-      "//third_party/blink/public/common:headers",
     ]
     deps = [
       "//base",

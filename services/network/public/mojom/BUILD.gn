@@ -1590,7 +1590,6 @@ mojom("mojom_integrity_policy") {
   generate_java = true
   sources = [ "integrity_policy.mojom" ]
 
-  public_deps = []
 
   shared_cpp_typemaps = [
     {

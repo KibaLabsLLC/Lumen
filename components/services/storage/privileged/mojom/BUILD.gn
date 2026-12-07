@@ -13,7 +13,6 @@ mojom("mojom_webui") {
   public_deps = [
     "//components/services/storage/public/mojom/buckets",
     "//mojo/public/mojom/base",
-    "//third_party/blink/public/mojom/tokens",
     "//url/mojom:url_mojom_gurl",
     "//url/mojom:url_mojom_origin",
   ]
@@ -29,7 +28,6 @@ mojom("mojom_webui") {
       traits_sources = [ "bucket_client_info_mojom_traits.cc" ]
       traits_public_deps = [
         "//components/services/storage/privileged/cpp",
-        "//third_party/blink/public/mojom/tokens",
       ]
     },
   ]
@@ -53,10 +51,7 @@ mojom("mojom") {
   public_deps = [
     ":mojom_webui",
     "//components/services/storage/public/mojom",
-    "//third_party/blink/public/mojom:mojom_modules",
   ]
 
-  overridden_deps = [ "//third_party/blink/public/mojom:mojom_modules" ]
 
-  component_deps = [ "//third_party/blink/public/common" ]
 }

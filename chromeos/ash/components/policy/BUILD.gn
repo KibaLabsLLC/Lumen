@@ -21,6 +21,5 @@ component("policy") {
     "value_validation",
   ]
 
-  deps = []
 }
 

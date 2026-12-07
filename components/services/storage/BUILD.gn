@@ -114,7 +114,6 @@ source_set("storage") {
     "//net",
     "//sql",
     "//third_party/abseil-cpp:absl",
-    "//third_party/blink/public/common",
     "//third_party/leveldatabase",
     "//url",
   ]

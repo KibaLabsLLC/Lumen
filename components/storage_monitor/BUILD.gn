@@ -106,7 +106,6 @@ static_library("test_support") {
     "//base",
   ]
 
-  deps = []
 
   if (is_chromeos) {
     sources += [

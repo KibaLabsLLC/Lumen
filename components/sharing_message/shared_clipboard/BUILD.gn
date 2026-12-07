@@ -4,5 +4,4 @@
 
 source_set("shared_clipboard") {
   sources = [ "remote_copy_handle_message_result.h" ]
-  deps = []
 }

@@ -46,7 +46,6 @@ if (safe_browsing_mode != 0) {
       "//mojo/public/mojom/base:protobuf_support",
       "//mojo/public/rust/bindings:cpp_router_handle_cc",
       "//skia",
-      "//third_party/blink/public:blink_headers",
       "//third_party/smhasher:murmurhash3",
       "//ui/base",
       "//ui/gfx",
@@ -83,7 +82,6 @@ if (safe_browsing_mode != 0) {
       "//components/safe_browsing/core/common/phishing_classifier",
       "//mojo/public/cpp/bindings",
       "//testing/gtest",
-      "//third_party/blink/public/common",
     ]
   }
 

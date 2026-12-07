@@ -29,7 +29,6 @@ mojom("gl") {
     "//gpu/ipc/common:surface_handle",
     "//media/mojo/mojom",
     "//media/mojo/mojom:video_encode",
-    "//third_party/blink/public/mojom/tokens",
     "//ui/gfx/geometry/mojom",
     "//ui/gfx/mojom",
     "//ui/gl/mojom",

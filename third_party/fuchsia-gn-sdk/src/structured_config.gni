@@ -129,7 +129,6 @@ template("fuchsia_structured_config_values") {
     cm = compiled_manifest
     value_file = _value_file
     if (!defined(deps)) {
-      deps = []
     }
     deps += [ "${invoker.cm_label}" ] + _value_file_deps
   }

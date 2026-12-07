@@ -75,7 +75,6 @@ template("fidl_base_library") {
       }
     }
 
-    deps = []
 
     if (defined(invoker.deps) || defined(invoker.public_deps)) {
       merged_deps = []
@@ -257,12 +256,10 @@ template("_fidl_cpp_library_impl") {
     }
 
     if (!defined(deps)) {
-      deps = []
     }
     deps += [ invoker.fidl_ir_target ]
 
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":${generation_target_name}" ]
 

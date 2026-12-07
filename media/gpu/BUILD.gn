@@ -388,7 +388,6 @@ source_set("common") {
     ]
   }
 
-  public_deps = []
   deps = [
     ":buildflags",
     "//base",

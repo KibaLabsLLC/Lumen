@@ -10,6 +10,5 @@ static_library("renderer") {
     "//base",
     "//components/commerce/core/mojom:mojo_bindings",
     "//ipc",
-    "//third_party/blink/public:blink",
   ]
 }

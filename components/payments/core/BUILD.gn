@@ -110,7 +110,6 @@ static_library("core") {
   ]
 
   if (use_blink) {
-    deps += [ "//third_party/blink/public:runtime_features_for_public" ]
   }
 
   public_deps = [

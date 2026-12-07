@@ -94,7 +94,6 @@ template("compiled_action") {
                              "visibility",
                            ])
     if (!defined(deps)) {
-      deps = []
     }
     if (!defined(inputs)) {
       inputs = []
@@ -160,7 +159,6 @@ template("compiled_action_foreach") {
       configs = []
     }
     if (!defined(deps)) {
-      deps = []
     }
     if (!defined(inputs)) {
       inputs = []

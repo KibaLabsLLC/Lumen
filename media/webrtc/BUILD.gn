@@ -68,7 +68,6 @@ source_set("unit_tests") {
 
 source_set("perftests") {
   testonly = true
-  deps = []
   if (chrome_wide_echo_cancellation_supported) {
     deps += [ "//media/webrtc/voice_isolation:perftests" ]
   }

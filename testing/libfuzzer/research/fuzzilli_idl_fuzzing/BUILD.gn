@@ -29,7 +29,6 @@ if (build_with_chromium && !is_ios) {
       "//testing/libfuzzer/research/fuzzilli_idl_fuzzing/ChromiumProfile.swift.tmpl",
       web_idl_database_filepath,
     ]
-    deps = [ "//third_party/blink/renderer/bindings:web_idl_database" ]
     outputs = [ "${root_build_dir}/ChromiumProfile.swift" ]
   }
 }

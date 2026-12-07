@@ -79,7 +79,6 @@ source_set("unit_tests") {
     "//components/on_device_translation/service:on_device_translation_service",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public/common:headers",
   ]
 }
 

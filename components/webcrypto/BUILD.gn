@@ -70,7 +70,6 @@ static_library("webcrypto") {
   deps = [
     "//base",
     "//crypto",
-    "//third_party/blink/public:blink_headers",
     "//third_party/boringssl",
   ]
 }
@@ -102,7 +101,6 @@ source_set("unit_tests") {
     "//crypto",
     "//testing/gtest",
     "//testing/perf",
-    "//third_party/blink/public:blink",
     "//third_party/boringssl",
     "//third_party/re2",
   ]
@@ -127,7 +125,6 @@ source_set("fuzzer_support") {
     "//base",
     "//crypto",
     "//mojo/core/embedder",
-    "//third_party/blink/public:blink",
   ]
 }
 
@@ -139,7 +136,6 @@ fuzzer_test("webcrypto_ec_import_key_pkcs8_fuzzer") {
     ":webcrypto",
     "//base",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -151,7 +147,6 @@ fuzzer_test("webcrypto_ec_import_key_spki_fuzzer") {
     ":webcrypto",
     "//base",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -163,7 +158,6 @@ fuzzer_test("webcrypto_ec_import_key_raw_fuzzer") {
     ":webcrypto",
     "//base",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -175,7 +169,6 @@ fuzzer_test("webcrypto_rsa_import_key_pkcs8_fuzzer") {
     ":webcrypto",
     "//base",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -187,7 +180,6 @@ fuzzer_test("webcrypto_rsa_import_key_spki_fuzzer") {
     ":webcrypto",
     "//base",
     "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/blink/public:blink_headers",
   ]
 }
 
@@ -207,7 +199,6 @@ test("webcrypto_testing_fuzzer") {
     "//base",
     "//crypto",
     "//mojo/core/embedder",
-    "//third_party/blink/public:blink",
     "//third_party/fuzztest:fuzztest_gtest_main",
   ]
 }

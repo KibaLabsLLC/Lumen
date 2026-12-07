@@ -23,7 +23,6 @@ static_library("custom_handlers") {
     "//components/user_prefs",
     "//net",
     "//services/network/public/cpp:cpp_base",
-    "//third_party/blink/public/common:headers",
   ]
 
   if (!is_android && !is_ios) {

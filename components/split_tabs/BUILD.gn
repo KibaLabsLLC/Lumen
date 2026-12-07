@@ -70,7 +70,6 @@ if (is_android) {
 source_set("unit_tests") {
   testonly = true
   sources = []
-  deps = []
 
   if (is_android) {
     sources += [

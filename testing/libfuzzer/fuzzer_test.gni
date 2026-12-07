@@ -74,7 +74,6 @@ template("fuzzer_test") {
   if (_should_build) {
     assert(defined(invoker.sources), "Need sources in $target_name.")
 
-    test_deps = []
     _exclude_main = defined(invoker.exclude_main) && invoker.exclude_main
 
     _is_fuzztest_compatible = true

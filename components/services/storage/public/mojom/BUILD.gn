@@ -32,12 +32,9 @@ mojom("mojom") {
     "//sandbox/policy/mojom",
     "//services/network/public/mojom:mojom_network_param",
     "//services/network/public/mojom:url_loader_base",
-    "//third_party/blink/public/mojom:mojom_platform",
     "//url/mojom:url_mojom_origin",
   ]
 
-  overridden_deps = [ "//third_party/blink/public/mojom:mojom_platform" ]
-  component_deps = [ "//third_party/blink/public/common" ]
 }
 
 mojom("test_api") {

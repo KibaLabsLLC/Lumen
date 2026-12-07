@@ -17,7 +17,6 @@ shared_library_with_jni("libcomponents_junit_tests") {
   java_targets = [ "//components:components_junit_tests" ]
 
   # Ensure all users of this library include themselves in java_targets.
-  visibility = []
   foreach(t, java_targets) {
     visibility += [ get_label_info(t, "dir") + ":*" ]
   }

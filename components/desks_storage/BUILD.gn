@@ -40,7 +40,6 @@ static_library("desks_storage") {
 
   defines = [ "IS_DESKS_STORAGE_IMPL" ]
 
-  public_deps = []
 }
 
 static_library("test_support") {

@@ -377,10 +377,8 @@ template("ios_app_bundle") {
                            ])
 
     if (!defined(deps)) {
-      deps = []
     }
 
-    visibility = []
     foreach(_variant, _variants) {
       visibility += [ ":${_variant.target_name}" ]
     }
@@ -650,7 +648,6 @@ template("ios_app_bundle") {
           "$target_gen_dir/${_variant.target_name}_partial_info.plist"
 
       if (!defined(deps)) {
-        deps = []
       }
       deps += [ ":$_generate_info_plist" ]
 
@@ -683,7 +680,6 @@ template("ios_app_bundle") {
       forward_variables_from(invoker, [ "testonly" ])
 
       script = "//build/config/ios/hardlink.py"
-      public_deps = []
       foreach(_variant, _variants) {
         public_deps += [ ":${_variant.target_name}" ]
       }
@@ -927,7 +923,6 @@ template("ios_framework_bundle") {
       configs += [ ":$_headers_map_config" ]
 
       if (!defined(deps)) {
-        deps = []
       }
       deps += [ ":$_framework_headers_target" ]
     }
@@ -1016,7 +1011,6 @@ template("ios_framework_bundle") {
       # we do not want to forward those dependencies.
       if (defined(invoker.public_deps)) {
         if (!defined(deps)) {
-          deps = []
         }
         deps += invoker.public_deps
       }
@@ -1100,7 +1094,6 @@ template("ios_framework_bundle") {
     disable_embedded_mobileprovision = true
 
     if (!defined(deps)) {
-      deps = []
     }
     deps += [ ":$_info_plist_bundle" ]
   }
@@ -1114,7 +1107,6 @@ template("ios_framework_bundle") {
                              "visibility",
                            ])
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":${_target_name}_signed_bundle" ]
 
@@ -1135,7 +1127,6 @@ template("ios_framework_bundle") {
                              "visibility",
                            ])
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":$_target_name" ]
 

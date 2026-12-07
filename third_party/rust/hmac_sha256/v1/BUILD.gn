@@ -31,7 +31,6 @@ cargo_crate("lib") {
 
   features = [ "default" ]
 
-  visibility = []
   visibility += [ "//build/rust/chromium_prelude:*" ]
 
   #####################################################################

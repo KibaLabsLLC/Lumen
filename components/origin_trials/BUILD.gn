@@ -20,7 +20,6 @@ source_set("browser") {
     "//components/prefs",
     "//components/user_prefs",
     "//net",
-    "//third_party/blink/public/common:headers",
     "//url",
   ]
 }
@@ -33,7 +32,6 @@ source_set("common") {
   ]
   deps = [
     "//base",
-    "//third_party/blink/public/common:headers",
     "//url",
   ]
 }
@@ -77,7 +75,6 @@ source_set("unit_tests") {
     "//components/user_prefs",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:test_headers",
     "//url",
   ]
 

@@ -23,7 +23,6 @@ template("service_executable") {
     }
 
     if (!defined(deps)) {
-      deps = []
     }
 
     deps += [ "//services/service_manager/public/cpp/service_executable:main" ]

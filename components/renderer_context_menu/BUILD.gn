@@ -22,7 +22,6 @@ static_library("renderer_context_menu") {
     "//components/search_engines",
     "//components/vector_icons",
     "//printing/buildflags",
-    "//third_party/blink/public:blink_headers",
     "//ui/base",
     "//ui/menus",
   ]

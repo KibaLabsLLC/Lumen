@@ -178,8 +178,6 @@ if (enterprise_cloud_content_analysis || is_android) {
       "//services/network/public/mojom",
     ]
 
-    if (!is_ios) {
-    }
 
     if (is_chromeos) {
       sources += [

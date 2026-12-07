@@ -148,7 +148,6 @@ template("cipd_archive") {
   }
 
   if (!defined(deps)) {
-    deps = []
   }
   deps += [
     ":${target_name}_license",
@@ -285,7 +284,6 @@ action("strip_chromedriver_binary") {
     rebase_path(prog_name, root_build_dir),
   ]
 
-  visibility = []
   visibility = [ ":*" ]
 }
 
@@ -318,7 +316,6 @@ cipd_test_archive("tests") {
     "//media:media_unittests_pkg",
     "//mojo:mojo_unittests_pkg",
     "//skia:skia_unittests_pkg",
-    "//third_party/blink/common:blink_common_unittests_pkg",
   ]
 
   _web_engine_tests = [ "${root_gen_dir}/fuchsia_web/webengine/web_engine_integration_tests/web_engine_integration_tests.far" ]

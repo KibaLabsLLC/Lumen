@@ -1278,7 +1278,6 @@ if (use_litert_tflite) {
       ":tflite_public_headers",
       "//third_party/flatbuffers",
     ]
-    public_deps = []
     public_deps_for_standalone = [ "//third_party/gemmlowp" ]
 
     conditional_deps = [ ":tflite_logging" ]

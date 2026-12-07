@@ -235,7 +235,6 @@ component("browser") {
     "//services/network/public/mojom",
     "//sql",
     "//storage/browser/quota:mojo_bindings",
-    "//third_party/blink/public/common",
     "//third_party/leveldatabase",
     "//third_party/sqlite",
     "//url",
@@ -337,7 +336,6 @@ source_set("unittests") {
     "//sql:test_support",
     "//storage/browser/quota:mojo_bindings",
     "//testing/gtest",
-    "//third_party/blink/public/common",
     "//third_party/leveldatabase",
     "//third_party/sqlite",
   ]

@@ -200,7 +200,6 @@ if (use_clang_modules && use_unified_system_module) {
     }
 
     group("sysroot_stdatomic") {
-      public_deps = []
     }
 
     group("sysroot_stdint") {
@@ -216,7 +215,6 @@ if (use_clang_modules && use_unified_system_module) {
     }
 
     group("sysroot_uchar") {
-      public_deps = []
     }
 
     group("sysroot_wchar") {

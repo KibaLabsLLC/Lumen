@@ -24,7 +24,6 @@ source_set("url_loading") {
     "//components/webapps/isolated_web_apps/types",
     "//mojo/public/cpp/system",
     "//services/network/public/cpp",
-    "//third_party/blink/public/common",
   ]
 
   public_deps = [

@@ -35,7 +35,6 @@ source_set("browser") {
     ]
 
     deps += [
-      "//third_party/blink/public/common",
       "//url",
     ]
   }

@@ -22,7 +22,6 @@ mojom("mojom") {
   deps = [
     "//mojo/public/mojom/base",
     "//services/viz/public/mojom",
-    "//third_party/blink/public/mojom:mojom_core",
   ]
 
   if (is_component_build) {
@@ -33,7 +32,5 @@ mojom("mojom") {
     # against the mojom target directly to avoid pulling in unnecessary
     # dependencies from blink/public/common.
     # See https://crbug.com/40480178.
-    overridden_deps = [ "//third_party/blink/public/mojom:mojom_core" ]
-    component_deps = [ "//third_party/blink/public/common" ]
   }
 }

@@ -94,7 +94,6 @@ component("input") {
     "//base",
     "//cc",
     "//services/viz/public/mojom",
-    "//third_party/blink/public/common:headers",
     "//ui/base",
     "//ui/base/cursor",
     "//ui/events",
@@ -165,13 +164,10 @@ mojom_component("mojom") {
   public_deps = [
     "//cc/mojom",
     "//services/viz/public/mojom",
-    "//third_party/blink/public/mojom:mojom_platform",
     "//ui/events/mojom",
     "//ui/events/mojom:event_latency_metadata_mojom",
   ]
 
-  overridden_deps = [ "//third_party/blink/public/mojom:mojom_platform" ]
-  component_deps = [ "//third_party/blink/public/common" ]
 
   output_prefix = "components_input_mojom"
   macro_prefix = "COMPONENTS_INPUT_MOJOM"
@@ -196,7 +192,6 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//testing/gtest",
-    "//third_party/blink/public/common:headers",
     "//ui/base:features",
     "//ui/events",
     "//ui/events:dom_keycode_converter",
@@ -233,6 +228,5 @@ source_set("test_support") {
     ":input",
     "//base",
     "//cc",
-    "//third_party/blink/public/common:headers",
   ]
 }

@@ -152,10 +152,8 @@ template("intent_definition") {
                            ])
 
     if (!defined(deps)) {
-      deps = []
     }
     if (!defined(public_deps)) {
-      public_deps = []
     }
     if (!defined(frameworks)) {
       frameworks = []

@@ -165,8 +165,6 @@ if (pdf_enable_v8) {
       seed_corpuses = [
         "corpora/pdf_codec_png",
         "//components/test/data/viz",
-        "//third_party/blink/web_tests/images/png-suite/samples",
-        "//third_party/blink/web_tests/images/resources/pngfuzz",
       ]
     }
 

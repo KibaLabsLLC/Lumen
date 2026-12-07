@@ -69,7 +69,6 @@ template("json_features") {
                              "visibility",
                            ])
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [
       ":$action_name",
@@ -78,7 +77,6 @@ template("json_features") {
 
     # The generated implementation uses printing build flags.
     if (!defined(deps)) {
-      deps = []
     }
     deps += [ "//printing/buildflags" ]
   }

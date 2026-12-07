@@ -38,7 +38,6 @@ static_library("common") {
     "mojom:media_route_provider_id",
     "mojom:route_request_result_code",
     "//components/media_router/common/providers/cast/channel:capability",
-    "//third_party/blink/public:blink_headers",
   ]
 
   if (!is_android || enable_extensions_core) {

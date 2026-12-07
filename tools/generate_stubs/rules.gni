@@ -95,7 +95,6 @@ template("generate_stubs") {
                              "visibility",
                            ])
     if (!defined(deps)) {
-      deps = []
     }
     if (!defined(macro_deps)) {
       deps += [ "//base" ]
@@ -103,7 +102,6 @@ template("generate_stubs") {
       deps += macro_deps
     }
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":${target_name}__stubs_gen" ]
     sources = [

@@ -220,6 +220,4 @@ source_set("unit_tests") {
     ]
   }
 
-  if (use_blink) {
-  }
 }

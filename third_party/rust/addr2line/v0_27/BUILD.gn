@@ -37,7 +37,6 @@ cargo_crate("lib") {
 
   allow_unsafe = true
 
-  deps = []
   if (!is_win) {
     deps += [ "//third_party/rust/gimli/v0_34:lib" ]
   }

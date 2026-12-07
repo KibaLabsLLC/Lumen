@@ -22,7 +22,6 @@ source_set("browser") {
     "//components/js_injection/common:common_mojom",
     "//components/origin_matcher",
     "//mojo/public/cpp/bindings",
-    "//third_party/blink/public/common",
     "//url",
   ]
 }

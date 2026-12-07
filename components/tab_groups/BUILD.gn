@@ -100,7 +100,6 @@ if (is_android) {
 source_set("unit_tests") {
   testonly = true
   sources = []
-  deps = []
 
   if (is_android) {
     sources += [ "android/tab_group_id_jni_conversion_unittest.cc" ]

@@ -22,7 +22,6 @@ template("webui_path_mappings") {
                              "visibility",
                            ])
 
-    deps = []
     if (defined(invoker.manifest_deps)) {
       deps += invoker.manifest_deps
     }

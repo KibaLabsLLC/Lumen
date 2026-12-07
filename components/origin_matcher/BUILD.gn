@@ -9,7 +9,6 @@ mojom("mojom") {
 
   public_deps = [
     "//mojo/public/mojom/base",
-    "//third_party/blink/public/mojom:mojom_core",
   ]
 
   cpp_typemaps = [
@@ -33,8 +32,6 @@ mojom("mojom") {
       traits_public_deps = [ ":origin_matcher" ]
     },
   ]
-  overridden_deps = [ "//third_party/blink/public/mojom:mojom_core" ]
-  component_deps = [ "//third_party/blink/public/common" ]
 }
 
 source_set("origin_matcher") {

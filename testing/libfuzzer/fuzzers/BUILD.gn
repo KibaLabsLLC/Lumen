@@ -111,8 +111,6 @@ fuzzer_test("libsrtp_fuzzer") {
 
 libpng_seed_corpuses = [
   "//components/test/data/viz",
-  "//third_party/blink/web_tests/images/png-suite/samples",
-  "//third_party/blink/web_tests/images/resources/pngfuzz",
 ]
 
 fuzzer_test("gfx_png_image_fuzzer") {

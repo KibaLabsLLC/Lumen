@@ -73,8 +73,6 @@ static_library("browser") {
     "//base/i18n:language_tag",
   ]
 
-  if (!is_android) {
-  }
 }
 
 proto_library("risk_proto") {

@@ -263,7 +263,6 @@ cargo_crate("lib") {
 
   allow_unsafe = false
 
-  deps = []
   if (is_win) {
     deps += [ "//third_party/rust/windows_targets/v0_52:lib" ]
   }

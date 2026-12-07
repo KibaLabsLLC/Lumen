@@ -59,6 +59,5 @@ source_set("weekly_time_checked") {
 
   public_deps = [ "//base" ]
 
-  deps = []
 }
 

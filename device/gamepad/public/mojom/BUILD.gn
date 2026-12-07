@@ -67,7 +67,6 @@ mojom_component("mojom") {
     traits_public_deps = [
       "//device/gamepad/public/cpp:shared_typemap_traits",
       "//device/gamepad/public/cpp:shared_with_blink",
-      "//third_party/blink/public:blink_headers",
     ]
   }
 

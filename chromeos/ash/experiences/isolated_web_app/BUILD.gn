@@ -23,7 +23,6 @@ component("isolated_web_app") {
     "//chromeos/constants",
     "//components/webapps/isolated_web_apps",
     "//mojo/public/cpp/bindings",
-    "//third_party/blink/public/mojom:mojom_platform",
     "//ui/aura",
     "//ui/compositor",
     "//ui/gfx/geometry",

@@ -707,7 +707,6 @@ source_set("imagedec") {
     configs += [ "//build/config/compiler:optimize_max" ]
   }
 
-  visibility = []
   visibility = [
     ":cwebp",
     ":libwebp_fuzz_utils",
@@ -751,7 +750,6 @@ if (current_toolchain == host_toolchain) {
   executable("cwebp") {
     # Depending on the `cwebp` executable doesn't result in having `libwebp`
     # linked into the browser binary.
-    visibility = []
     visibility = [ "*" ]
 
     sources = [

@@ -163,8 +163,6 @@ source_set("unit_tests") {
     "//net:test_support",
     "//services/network:test_support",
     "//testing/gtest",
-    "//third_party/blink/public/common",
-    "//third_party/blink/public/mojom:mojom_platform",
     "//ui/gfx:test_support",
     "//url",
   ]

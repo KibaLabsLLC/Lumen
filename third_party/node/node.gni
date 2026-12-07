@@ -43,7 +43,6 @@ template("node") {
     if (get_label_info(":" + target_name, "label_no_toolchain") !=
         "//third_party/node:check_version") {
       if (!defined(deps)) {
-        deps = []
       }
       deps += [ "//third_party/node:check_version" ]
     }

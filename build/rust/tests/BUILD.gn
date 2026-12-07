@@ -18,7 +18,6 @@ group("tests") {
 
 group("deps") {
   testonly = true
-  deps = []
   data_deps = []
 
   # All the rest require Rust.

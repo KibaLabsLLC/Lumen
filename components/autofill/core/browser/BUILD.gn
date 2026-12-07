@@ -1621,7 +1621,6 @@ static_library("browser") {
   if (use_blink) {
     deps += [
       "//components/webauthn/core/browser",
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -2017,7 +2016,6 @@ static_library("test_support") {
 
     deps += [
       "//components/webauthn/core/browser",
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -2572,7 +2570,6 @@ source_set("unit_tests") {
 
   if (use_blink) {
     deps += [
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -2641,8 +2638,6 @@ if (use_fuzzing_engine_with_lpm) {
     # TODO(crbug.com/505034799): Migrate to FUZZ_TEST.
     is_fuzztest_compatible = false
 
-    if (use_blink) {
-    }
   }
 }
 

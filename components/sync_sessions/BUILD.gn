@@ -102,7 +102,6 @@ static_library("test_support") {
     "//url",
   ]
 
-  deps = []
 }
 
 source_set("unit_tests") {

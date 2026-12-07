@@ -43,7 +43,6 @@ static_library("user_agent") {
     "//build:branding_buildflags",
     "//components/version_info",
     "//net",
-    "//third_party/blink/public/common:headers",
     "//ui/base",
   ]
 }
@@ -74,8 +73,6 @@ source_set("unit_tests") {
     "//net/traffic_annotation:test_support",
     "//services/network:test_support",
     "//testing/gtest",
-    "//third_party/blink/public/common:headers",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
     "//third_party/re2",
   ]
 

@@ -18,7 +18,6 @@ source_set("browser") {
     "//mojo/public/cpp/bindings",
     "//net",
     "//services/network/public/cpp:cpp_base",
-    "//third_party/blink/public/common",
     "//url",
   ]
   public_deps = [ "//components/url_rewrite/common" ]
@@ -36,6 +35,5 @@ source_set("unit_tests") {
     "//components/url_rewrite/mojom",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public/common",
   ]
 }

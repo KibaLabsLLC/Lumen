@@ -22,7 +22,6 @@ android_library("java") {
     "//third_party/androidx:androidx_annotation_annotation_experimental_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_core_core_java",
-    "//third_party/blink/public/mojom:android_mojo_bindings_java",
     "//ui/android:ui_no_recycler_view_java",
     "//ui/gfx/geometry/mojom:mojom_java",
   ]
@@ -48,7 +47,6 @@ robolectric_library("junit_test_support") {
     "junit/src/org/chromium/components/stylus_handwriting/test_support/ShadowGlobalSettings.java",
     "junit/src/org/chromium/components/stylus_handwriting/test_support/ShadowSecureSettings.java",
   ]
-  deps = []
 }
 
 robolectric_library("stylus_handwriting_junit_tests") {
@@ -68,8 +66,6 @@ robolectric_library("stylus_handwriting_junit_tests") {
     "//mojo/public/mojom/base:base_java",
     "//third_party/androidx:androidx_annotation_annotation_java",
     "//third_party/androidx:androidx_test_monitor_java",
-    "//third_party/blink/public:blink_headers_java",
-    "//third_party/blink/public/mojom:android_mojo_bindings_java",
     "//third_party/junit",
     "//third_party/mockito:mockito_java",
     "//ui/android:ui_no_recycler_view_java",

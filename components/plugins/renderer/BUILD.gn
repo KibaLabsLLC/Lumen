@@ -25,7 +25,6 @@ static_library("renderer") {
   deps = [
     "//gin",
     "//skia",
-    "//third_party/blink/public:blink",
     "//third_party/re2",
     "//ui/base",
     "//v8",

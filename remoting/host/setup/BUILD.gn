@@ -204,6 +204,4 @@ source_set("native_messaging_host_main") {
     "//services/network/public/mojom",
   ]
 
-  if (is_chromeos) {
-  }
 }

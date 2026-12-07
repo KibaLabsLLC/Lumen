@@ -22,7 +22,6 @@ mojom("mojo_bindings") {
     "web_page_metadata_agent.mojom",
   ]
 
-  deps = []
 
   public_deps = [
     "//mojo/public/mojom/base",

@@ -25,7 +25,6 @@ source_set("import") {
 source_set("unit_tests") {
   testonly = true
   sources = []
-  deps = []
 
   if (!is_android) {
     sources += [

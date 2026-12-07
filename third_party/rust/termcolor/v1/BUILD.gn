@@ -29,7 +29,6 @@ cargo_crate("lib") {
 
   allow_unsafe = false
 
-  deps = []
   if (is_win) {
     deps += [ "//third_party/rust/winapi_util/v0_1:lib" ]
   }

@@ -7,7 +7,6 @@ source_set("affiliation_match_helper") {
     "affiliated_match_helper.cc",
     "affiliated_match_helper.h",
   ]
-  deps = []
   public_deps = [
     "//base",
     "//components/affiliations/core/browser:affiliations",

@@ -34,7 +34,6 @@ source_set("browser") {
 
 source_set("signin_enabled_datasource") {
   sources = [ "signin_enabled_datasource.h" ]
-  deps = []
 }
 
 source_set("fake_signin_enabled_datasource") {
@@ -81,6 +80,4 @@ source_set("unit_tests") {
     "//third_party/ocmock",
   ]
 
-  if (use_blink) {
-  }
 }

@@ -111,7 +111,6 @@ template("bundle_data_ib_file") {
     forward_variables_from(invoker, "*", [ "source" ])
 
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":$_compile_target" ]
 
@@ -220,7 +219,6 @@ template("bundle_data_strings") {
                            ])
 
     if (!defined(public_deps)) {
-      public_deps = []
     }
     public_deps += [ ":$_convert_target" ]
 

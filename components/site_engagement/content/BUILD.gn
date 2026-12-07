@@ -37,7 +37,6 @@ source_set("content") {
     "//components/variations",
     "//components/webapps/browser:webapps_client",
     "//components/webapps/common",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
     "//url",
   ]
 

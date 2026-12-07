@@ -120,8 +120,6 @@ source_set("browser") {
     "//services/metrics/public/cpp:ukm_builders",
     "//services/network/public/cpp",
     "//skia",
-    "//third_party/blink/public/common",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
     "//url",
   ]
 
@@ -212,8 +210,6 @@ source_set("test_support") {
     "//base",
     "//components/webapps/common:mojo_bindings",
     "//skia",
-    "//third_party/blink/public/common:headers",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
     "//url",
   ]
 }
@@ -246,7 +242,6 @@ source_set("unit_tests") {
     "//components/site_engagement/content",
     "//components/user_prefs",
     "//testing/gtest",
-    "//third_party/blink/public/mojom:mojom_platform_headers",
   ]
 
   if (is_ios) {

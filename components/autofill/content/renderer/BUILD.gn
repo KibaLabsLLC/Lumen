@@ -63,8 +63,6 @@ static_library("renderer") {
     "//net",
     "//services/service_manager/public/cpp",
     "//skia",
-    "//third_party/blink/public:blink",
-    "//third_party/blink/public/common",
     "//third_party/re2",
     "//ui/base",
     "//url",
@@ -111,7 +109,6 @@ static_library("test_support") {
     "//skia",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:blink",
   ]
 }
 
@@ -164,7 +161,6 @@ source_set("browser_tests") {
     "//google_apis",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:blink",
   ]
 
   if (is_ios) {

@@ -22,7 +22,6 @@ if (use_clang_modules) {
       sources = [ invoker.modulemap ]
       module_name = target_name
       if (!defined(public_deps)) {
-        public_deps = []
       }
       public_deps += [ "//buildtools/third_party/libc++:generate_libcxx_modulemap($default_toolchain)" ]
 
@@ -221,7 +220,6 @@ template("apple_sysroot_module") {
     modulemap = "${sysroot_include_dir}/${invoker.modulemap_path}"
     public_configs = [ invoker.modulemap ]
     if (!defined(public_deps)) {
-      public_deps = []
     }
 
     # The no-op action above depends on SDK paths that differ between macOS and

@@ -13,7 +13,6 @@ mojom("mojo_bindings") {
 
   public_deps = [
     "//components/services/storage/public/mojom/buckets",
-    "//third_party/blink/public/mojom/quota",
     "//url/mojom:url_mojom_origin",
   ]
   component_output_prefix = "storage_browser_interfaces"

@@ -22,7 +22,6 @@ source_set("permissions_common") {
   ]
   public_deps = [
     "//printing/buildflags",
-    "//third_party/blink/public:buildflags",
   ]
 }
 
@@ -164,7 +163,6 @@ source_set("permissions") {
     "//services/device/public/mojom",
     "//services/metrics/public/cpp:ukm_builders",
     "//sql",
-    "//third_party/blink/public/common",
     "//ui/base",
     "//ui/strings:ui_strings_grit",
     "//url",

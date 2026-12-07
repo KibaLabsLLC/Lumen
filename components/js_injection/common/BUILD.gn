@@ -11,7 +11,6 @@ mojom("common_mojom") {
     ":enum_mojom",
     "//components/origin_matcher:mojom",
     "//mojo/public/mojom/base",
-    "//third_party/blink/public/mojom:mojom_core",
   ]
 
   cpp_typemaps = [
@@ -25,11 +24,8 @@ mojom("common_mojom") {
       ]
       traits_headers = [ "web_message_mojom_traits.h" ]
       traits_sources = [ "web_message_mojom_traits.cc" ]
-      traits_public_deps = [ "//third_party/blink/public/common" ]
     },
   ]
-  overridden_deps = [ "//third_party/blink/public/mojom:mojom_core" ]
-  component_deps = [ "//third_party/blink/public/common" ]
 }
 
 # Contains only the data (enum) types needed by Java.

@@ -296,7 +296,6 @@ source_set("ozone_switches") {
 }
 
 component("ozone") {
-  visibility = []
   visibility = [ "*" ]
   public_deps = [ ":platform" ]
 }
@@ -356,7 +355,6 @@ source_set("ui_test_support_headers") {
 }
 
 static_library("ui_test_support") {
-  visibility = []
   visibility = [ "//ui/views:test_support" ]
 
   testonly = true
@@ -389,7 +387,6 @@ source_set("ozone_interactive_ui_tests") {
 }
 
 static_library("test_support") {
-  visibility = []
   visibility = [
     ":*",
     "platform/flatland:flatland_unittests",
@@ -423,7 +420,6 @@ action("generate_ozone_platform_list") {
 }
 
 source_set("ozone_gpu_test_support") {
-  visibility = []
   visibility = [ "//components/viz/demo:viz_demo" ]
 
   sources = [ "public/ozone_gpu_test_helper.cc" ]

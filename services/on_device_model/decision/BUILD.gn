@@ -14,7 +14,6 @@ source_set("decision") {
     "//services/on_device_model/public/mojom",
   ]
 
-  deps = []
 
   if (!is_android && !is_fuchsia && !is_ios) {
     sources += [
@@ -38,7 +37,6 @@ source_set("decision") {
 source_set("unit_tests") {
   testonly = true
   sources = []
-  deps = []
 
   if (!is_android && !is_fuchsia && !is_ios) {
     sources += [ "laya_model_unittest.cc" ]

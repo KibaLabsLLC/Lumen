@@ -18,7 +18,6 @@ source_set("common") {
   public_deps = [
     "//base",
     "//components/url_rewrite/mojom",
-    "//third_party/blink/public/common",
   ]
 }
 
@@ -31,6 +30,5 @@ source_set("unit_tests") {
     "//components/url_rewrite/mojom",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public/common",
   ]
 }

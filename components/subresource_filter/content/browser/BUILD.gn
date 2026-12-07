@@ -67,7 +67,6 @@ static_library("browser") {
     "//components/ukm",
     "//ipc",
     "//net",
-    "//third_party/blink/public/common",
     "//third_party/protobuf:protobuf_lite",
     "//url",
   ]

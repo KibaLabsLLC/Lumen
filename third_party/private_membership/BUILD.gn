@@ -33,10 +33,6 @@ config("private_membership_internal_config") {
 
 config("private_membership_config") {
   defines = []
-  if (is_win) {
-    # TODO(crbug.com/1302848): Re-enable after solving other linking issues.
-    # defines += [ "PRIVATE_MEMBERSHIP_WIN_EXPORT" ]
-  }
   if (is_component_build) {
     defines += [
       # Build targets inside private_membership will need this macro to

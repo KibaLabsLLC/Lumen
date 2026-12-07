@@ -143,7 +143,6 @@ template("fidl_config_client_lib_source") {
     ]
 
     if (!defined(deps)) {
-      deps = []
     }
 
     outputs = [ source_file_path ]

@@ -30,7 +30,6 @@ if (use_blink) {
     defines = [ "IS_COMPONENTS_WEBRTC_MEDIA_CAPTURE_DISPATCHER_IMPL" ]
     public_deps = [
       "//base",
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -45,7 +44,6 @@ if (use_blink) {
 
     deps = [
       "//base",
-      "//third_party/blink/public/common",
     ]
   }
 
@@ -61,7 +59,6 @@ if (use_blink) {
       "//base",
       "//components/content_settings/core/common",
       "//components/permissions",
-      "//third_party/blink/public/common",
     ]
     if (is_android) {
       deps += [ "//ui/android" ]

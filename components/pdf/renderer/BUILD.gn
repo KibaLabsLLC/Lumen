@@ -54,7 +54,6 @@ static_library("renderer") {
     "//services/screen_ai/buildflags",
     "//services/strings",
     "//skia",
-    "//third_party/blink/public:blink",
     "//third_party/icu",
     "//ui/display",
     "//ui/gfx/geometry",
@@ -73,8 +72,6 @@ static_library("renderer") {
     "//ui/gfx/geometry",
   ]
 
-  if (enable_printing) {
-  }
   if (enable_screen_ai_service) {
     deps += [ "//services/screen_ai/public/mojom" ]
   }

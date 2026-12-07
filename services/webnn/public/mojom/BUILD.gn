@@ -69,7 +69,6 @@ mojom_component("mojom") {
     "//gpu/ipc/common:interfaces",
     "//mojo/public/mojom/base",
     "//sandbox/policy/mojom",
-    "//third_party/blink/public/mojom/tokens",
   ]
 
   public_deps = [

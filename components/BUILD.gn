@@ -644,8 +644,6 @@ test("components_unittests") {
     ]
   }  # iOS / !iOS
 
-  if (is_mac || is_linux || is_chromeos) {
-  }
 
   if (is_android) {
     deps += [
@@ -755,8 +753,6 @@ test("components_unittests") {
   }
 
   if (enable_guest_view) {
-    if (!enable_extensions_core) {
-    }
   }
 
   if (enable_library_cdms) {
@@ -1168,9 +1164,6 @@ if (use_blink) {
       data += [ "$root_out_dir/Content Shell.app/" ]
     }
 
-    if (toolkit_views && !is_mac && !is_castos) {
-      # TODO(crbug.com/349781050): Enable test on Mac.
-    }
 
     if (is_ios) {
       bundle_deps = [
@@ -1241,8 +1234,6 @@ if (use_blink) {
       ]
     }
 
-    if (enable_bidi_mapper) {
-    }
 
     if (enable_printing) {
       sources += [ "printing/test/print_render_frame_helper_browsertest.cc" ]
@@ -1275,8 +1266,6 @@ if (use_blink) {
       ]
     }
 
-    if (enable_guest_contents && !is_chromeos) {
-    }
   }
 
   test("components_perftests") {

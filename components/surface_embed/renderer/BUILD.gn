@@ -21,7 +21,6 @@ component("renderer") {
     "//cc",
     "//components/surface_embed/common",
     "//skia",
-    "//third_party/blink/public:blink",
     "//ui/accessibility",
     "//ui/gfx/geometry",
   ]

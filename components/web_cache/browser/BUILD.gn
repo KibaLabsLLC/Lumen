@@ -13,6 +13,5 @@ static_library("browser") {
     "//components/prefs",
     "//components/web_cache/public/mojom",
     "//services/service_manager/public/cpp",
-    "//third_party/blink/public:blink_headers",
   ]
 }

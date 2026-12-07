@@ -83,7 +83,6 @@ if (use_v8_context_snapshot) {
       ]
 
       deps += [
-        "//third_party/blink/renderer/bindings:v8_context_snapshot_influential_libs",
         "//v8",
       ]
     }
@@ -99,7 +98,6 @@ if (use_v8_context_snapshot) {
         "//gin",
         "//mojo/core/embedder",
         "//services/service_manager/public/cpp",
-        "//third_party/blink/public:blink",
         "//v8",
       ]
 

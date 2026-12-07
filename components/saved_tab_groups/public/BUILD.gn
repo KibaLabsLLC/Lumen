@@ -100,7 +100,6 @@ source_set("features") {
     "//base",
     "//components/data_sharing/public:features",
   ]
-  public_deps = []
 }
 
 source_set("prefs") {
@@ -116,7 +115,6 @@ source_set("prefs") {
     "//components/signin/public/base",
     "//components/sync/base",
   ]
-  public_deps = []
 }
 
 source_set("string_utils") {

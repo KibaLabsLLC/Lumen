@@ -10,7 +10,6 @@ source_set("in_memory") {
   deps = [
     "//base",
     "//services/network/public/cpp",
-    "//third_party/blink/public/common:headers",
     "//url",
   ]
 }

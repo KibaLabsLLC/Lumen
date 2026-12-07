@@ -61,7 +61,6 @@ cargo_crate("lib") {
 
   allow_unsafe = true
 
-  deps = []
   if (current_cpu == "x64" || current_cpu == "x86") {
     deps += [ "//third_party/rust/bytemuck/v1:lib" ]
   }

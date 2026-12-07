@@ -15,7 +15,5 @@ static_library("renderer") {
   deps = [
     "//base",
     "//components/visitedlink/common",
-    "//third_party/blink/public:blink",
-    "//third_party/blink/public/common",
   ]
 }

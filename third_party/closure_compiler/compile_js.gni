@@ -91,7 +91,6 @@ template("js_library") {
     }
     if (defined(extra_deps)) {
       if (!defined(deps)) {
-        deps = []
       }
       deps += extra_deps
     }
@@ -273,7 +272,6 @@ template("js_binary") {
 
     if (defined(extra_deps)) {
       if (!defined(deps)) {
-        deps = []
       }
       deps += extra_deps
     }

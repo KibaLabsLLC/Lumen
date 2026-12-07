@@ -20,13 +20,10 @@ static_library("renderer") {
     "//components/subresource_filter/core/mojom",
     "//components/url_pattern_index/proto:url_pattern_index",
     "//mojo/public/cpp/bindings",
-    "//third_party/blink/public:blink_headers",
     "//url",
   ]
   deps = [
     "//ipc",
-    "//third_party/blink/public:blink",
-    "//third_party/blink/public/common",
   ]
 }
 
@@ -42,7 +39,6 @@ source_set("unit_tests") {
     "//components/subresource_filter/core/common:test_support",
     "//testing/gmock",
     "//testing/gtest",
-    "//third_party/blink/public:blink",
     "//url",
   ]
   if (is_ios) {

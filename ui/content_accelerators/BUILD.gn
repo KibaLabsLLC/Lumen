@@ -10,7 +10,6 @@ source_set("content_accelerators") {
 
   deps = [
     "//components/input",
-    "//third_party/blink/public:blink_headers",
     "//ui/base",
     "//ui/events",
     "//ui/events/blink",

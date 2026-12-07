@@ -11,8 +11,6 @@ if (enable_media_drm_storage) {
       "//components/cdm/*",
     ]
 
-    if (is_android) {
-    }
 
     sources = [
       "media_drm_storage_impl.cc",
