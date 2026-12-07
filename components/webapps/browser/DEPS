@@ -7,6 +7,7 @@ include_rules = [
   "+components/infobars",
   "+components/messages",
   "+components/password_manager",
+  "+components/permissions",
   "+components/prefs",
   "+components/security_state/core",
   "+components/segmentation_platform",

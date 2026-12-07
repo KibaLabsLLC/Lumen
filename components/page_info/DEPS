@@ -9,6 +9,7 @@ include_rules = [
   "+components/optimization_guide/core",
   "+components/optimization_guide/proto",
   "+components/password_manager",
+  "+components/permissions",
   "+components/privacy_sandbox",
   "+components/prefs",
   "+components/pref_registry",
