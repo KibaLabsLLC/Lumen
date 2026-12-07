@@ -7,7 +7,6 @@ import("//build/config/cast.gni")
 import("//build/config/chrome_build.gni")
 import("//build/config/features.gni")
 import("//build/config/ui.gni")
-import("//components/bidi_mapper/buildflags.gni")
 import("//components/compose/features.gni")
 import("//components/enterprise/buildflags/buildflags.gni")
 import("//components/guest_contents/common/buildflags.gni")
@@ -883,10 +882,6 @@ test("components_unittests") {
       "//components/remote_cocoa/common:unit_tests",
       "//components/wifi:unit_tests",
     ]
-  }
-
-  if (enable_bidi_mapper) {
-    deps += [ "//components/bidi_mapper/host:unit_tests" ]
   }
 
   if (enable_on_device_translation) {

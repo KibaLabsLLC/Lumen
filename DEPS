@@ -921,21 +921,6 @@ deps = {
       },
     ],
   },
-  # Pull NPM dependencies for chromium-bidi.
-  'src/third_party/chromium-bidi/node_modules': {
-    'dep_type': 'gcs',
-    'bucket': 'chromium-nodejs',
-    'condition': 'non_git_source',
-    'objects': [
-      {
-        'object_name': 'chromium-bidi/7da310bf46956828c164237a912a201d21f51220dfbe60df454188dbad75889c',
-        'sha256sum': '7da310bf46956828c164237a912a201d21f51220dfbe60df454188dbad75889c',
-        'size_bytes': 20868481,
-        'generation': 1790681952304657,
-        'output_file': 'node_modules.tar.gz',
-      },
-    ],
-  },
   'src/third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
