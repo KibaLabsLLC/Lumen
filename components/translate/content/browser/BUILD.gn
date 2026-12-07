@@ -48,7 +48,6 @@ static_library("browser") {
       "pdf_translation_coordinator.h",
     ]
     deps += [
-      "//components/pdf/browser",
       "//pdf/mojom",
     ]
   }
@@ -79,7 +78,6 @@ source_set("unit_tests") {
   if (enable_pdf_translation) {
     sources += [ "pdf_translation_coordinator_unittest.cc" ]
     deps += [
-      "//components/pdf/browser",
       "//pdf/mojom",
     ]
   }

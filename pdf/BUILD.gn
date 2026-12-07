@@ -372,8 +372,6 @@ if (enable_pdf) {
     visibility = [
       ":*",
       "//components:components_browsertests${exec_target_suffix}",
-      "//components/pdf/renderer",
-      "//components/pdf/renderer:unit_tests",
     ]
 
     sources = [

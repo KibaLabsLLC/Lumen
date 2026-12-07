@@ -878,13 +878,6 @@ test("components_unittests") {
     }
   }
 
-  if (enable_pdf) {
-    deps += [
-      "//components/pdf/browser:unit_tests",
-      "//components/pdf/renderer:unit_tests",
-    ]
-  }
-
   if (enable_compose) {
     deps += [ "//components/compose/core/browser:unit_tests" ]
   }
@@ -1167,13 +1160,7 @@ if (use_blink) {
     }
 
     if (enable_pdf) {
-      sources += [
-        "pdf/browser/pdf_document_helper_browsertest.cc",
-        "pdf/renderer/pdf_accessibility_tree_browsertest.cc",
-      ]
       deps += [
-        "//components/pdf/browser",
-        "//components/pdf/renderer",
         "//pdf:accessibility",
         "//pdf:features",
         "//skia",

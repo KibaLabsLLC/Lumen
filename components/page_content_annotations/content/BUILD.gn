@@ -75,7 +75,6 @@ source_set("content") {
     ]
     public_deps += [ "//pdf/mojom" ]
     deps += [
-      "//components/pdf/browser",
       "//mojo/public/cpp/bindings",
     ]
   }
@@ -167,7 +166,6 @@ source_set("unit_tests") {
   ]
   if (enable_pdf) {
     deps += [
-      "//components/pdf/browser",
       "//mojo/public/cpp/bindings",
       "//pdf/mojom",
     ]

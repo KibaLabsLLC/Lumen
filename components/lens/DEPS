@@ -4,7 +4,6 @@ include_rules = [
   "+components/base32",
   "+components/endpoint_fetcher",
   "+components/optimization_guide/content/browser",
-  "+components/pdf/browser",
   "+components/prefs",
   "+components/sessions/content",
   "+components/sessions/core",

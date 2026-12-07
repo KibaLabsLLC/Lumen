@@ -1,5 +1,4 @@
 include_rules = [
-  "+components/pdf/browser",
   "+content/public/browser",
   "+content/public/test",
   "+components/touch_to_search/core/browser",

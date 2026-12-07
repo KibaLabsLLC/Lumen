@@ -86,7 +86,6 @@ static_library("lens") {
 
   if (enable_pdf) {
     public_deps += [
-      "//components/pdf/browser",
       "//pdf/mojom",
     ]
   }

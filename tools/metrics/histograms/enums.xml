@@ -24257,7 +24257,6 @@ Called by update_net_error_codes.py.-->
   <int value="2" label="Incremental"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/pdf/renderer/pdf_accessibility_metrics.h:HeaderFooterRepetition) -->
 
 <!-- LINT.IfChange(PdfAccessibilityHeadingClassifier) -->
 
@@ -24270,7 +24269,6 @@ Called by update_net_error_codes.py.-->
   <int value="6" label="Text Color"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/pdf/renderer/pdf_accessibility_metrics.h:HeadingClassifier) -->
 
 <!-- LINT.IfChange(PdfAccessibilityListEndReason) -->
 
@@ -24287,7 +24285,6 @@ Called by update_net_error_codes.py.-->
   <int value="9" label="Table"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/pdf/renderer/pdf_accessibility_metrics.h:PdfAccessibilityListEndReason) -->
 
 <!-- LINT.IfChange(PdfAccessibilityListStartReason) -->
 
@@ -24305,7 +24302,6 @@ Called by update_net_error_codes.py.-->
       label="Ordered ASCII lowercase Roman numeral marker starting above i"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/pdf/renderer/pdf_accessibility_metrics.h:PdfAccessibilityListStartReason) -->
 
 <!-- LINT.IfChange(PdfAccessibilityTableCandidateOutcome) -->
 
@@ -24322,7 +24318,6 @@ Called by update_net_error_codes.py.-->
   <int value="9" label="Overlapping table"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/pdf/renderer/pdf_accessibility_metrics.h:PdfAccessibilityTableCandidateOutcome) -->
 
 <enum name="PerformanceMonitor.UsageScenario.LongInterval">
   <int value="1" label="All Tabs Hidden Audio"/>
