@@ -170,7 +170,6 @@ if (current_toolchain == default_toolchain) {
     deps = [
       ":view_jni_java",
       "//build/android:build_java",
-      "//components/input/android:java",
       "//third_party/jni_zero:jni_zero_java",
       "//ui/android:ui_no_recycler_view_java",
     ]

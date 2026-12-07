@@ -695,10 +695,6 @@ if (use_blink) {
     use_xvfb = use_xvfb_in_this_config
 
     sources = [
-      "blink/blink_event_util_unittest.cc",
-      "blink/fling_booster_unittest.cc",
-      "blink/web_input_event_traits_unittest.cc",
-      "blink/web_input_event_unittest.cc",
       "event_dispatcher_unittest.cc",
       "event_processor_unittest.cc",
       "event_rewriter_unittest.cc",
@@ -709,7 +705,6 @@ if (use_blink) {
       "gesture_detection/gesture_provider_unittest.cc",
       "gesture_detection/snap_scroll_controller_unittest.cc",
       "gesture_detection/touch_disposition_gesture_filter_unittest.cc",
-      "gestures/blink/web_gesture_curve_impl_unittest.cc",
       "gestures/fling_curve_unittest.cc",
       "gestures/physics_based_fling_curve_unittest.cc",
       "keycodes/dom/keycode_converter_unittest.cc",
@@ -754,9 +749,7 @@ if (use_blink) {
       "//testing/gtest",
       "//ui/base:test_support",
       "//ui/display",
-      "//ui/events/blink",
       "//ui/events/devices",
-      "//ui/events/gestures/blink",
       "//ui/events/mojom",
       "//ui/events/platform",
       "//ui/gfx/geometry/mojom:mojom_traits",
@@ -802,7 +795,6 @@ if (use_blink) {
 
     if (is_win) {
       sources += [
-        "blink/web_input_event_builders_win_unittest.cc",
         "keycodes/platform_key_map_win_unittest.cc",
         "win/event_utils_win_unittest.cc",
         "win/media_keyboard_hook_win_unittest.cc",

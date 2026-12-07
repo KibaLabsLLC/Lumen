@@ -477,10 +477,6 @@ mojom("media_types") {
           cpp = "::media::AudioDecoderType"
         },
         {
-          mojom = "media.mojom.FullscreenVideoStatus"
-          cpp = "::blink::WebFullscreenVideoStatus"
-        },
-        {
           mojom = "media.mojom.MediaContainerName"
           cpp = "::media::container_names::MediaContainerName"
         },

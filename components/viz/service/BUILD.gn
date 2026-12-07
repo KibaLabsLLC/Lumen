@@ -426,7 +426,6 @@ viz_component("service") {
     deps += [
       ":service_jni_headers",
       "//ui/events:gesture_detection",
-      "//ui/events/blink",
     ]
   }
 

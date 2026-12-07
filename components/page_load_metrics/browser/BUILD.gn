@@ -111,7 +111,6 @@ source_set("browser") {
     "//services/metrics/public/cpp:ukm_builders",
     "//services/service_manager/public/cpp",
     "//ui/base",
-    "//ui/events/blink:blink_features",
   ]
 }
 

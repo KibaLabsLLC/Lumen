@@ -228,7 +228,6 @@ if (enable_pdf) {
       "//ui/base",
       "//ui/base/cursor/mojom:cursor_type",
       "//ui/events:events_base",
-      "//ui/events/blink",
       "//ui/gfx/codec",
       "//ui/gfx/range",
       "//ui/gfx/geometry",
@@ -452,7 +451,6 @@ if (enable_pdf) {
       "//skia",
       "//ui/base/cursor",
       "//ui/base/cursor/mojom:cursor_type",
-      "//ui/events/blink",
       "//ui/gfx/range",
       "//v8",
     ]
@@ -580,7 +578,6 @@ if (enable_pdf) {
       "//tools/v8_context_snapshot:buildflags",
       "//ui/base",
       "//ui/base/cursor",
-      "//ui/events/blink",
       "//ui/gfx:test_support",
       "//ui/gfx/geometry",
       "//ui/gfx/range",

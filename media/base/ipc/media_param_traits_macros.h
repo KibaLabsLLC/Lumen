@@ -32,7 +32,6 @@
 #include "media/base/waiting.h"
 #include "media/base/watch_time_keys.h"
 #include "media/media_buildflags.h"
-#include "third_party/blink/public/platform/web_fullscreen_video_status.h"
 
 #if BUILDFLAG(ENABLE_MEDIA_DRM_STORAGE)
 #include "media/base/media_drm_key_type.h"
@@ -44,9 +43,6 @@
 #define IPC_MESSAGE_EXPORT
 
 // Enum traits.
-
-IPC_ENUM_TRAITS_MAX_VALUE(blink::WebFullscreenVideoStatus,
-                          blink::WebFullscreenVideoStatus::kMaxValue)
 
 IPC_ENUM_TRAITS_MAX_VALUE(media::AudioCodec, media::AudioCodec::kMaxValue)
 IPC_ENUM_TRAITS_MAX_VALUE(media::AudioCodecProfile,

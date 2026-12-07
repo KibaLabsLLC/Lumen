@@ -122,7 +122,6 @@ _NATIVE_ALLOWLIST = {
   'media.mojom.EmeInitDataType',
   'media.mojom.EncryptionScheme',
   'media.mojom.Exception',
-  'media.mojom.FullscreenVideoStatus',
   'media.mojom.HdcpVersion',
   'media.mojom.KeyType',
   'media.mojom.MatrixID',
