@@ -29,6 +29,7 @@ component("cursor") {
 source_set("unittests") {
   testonly = true
   sources = []
+  deps = []
 
   if (!is_ios) {
     sources += [ "cursor_unittest.cc" ]

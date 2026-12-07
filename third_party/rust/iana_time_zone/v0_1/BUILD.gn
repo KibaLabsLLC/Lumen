@@ -45,6 +45,7 @@ cargo_crate("lib") {
 
   allow_unsafe = true
 
+  deps = []
   if (is_android) {
     deps += [ "//third_party/rust/android_system_properties/v0_1:lib" ]
   }

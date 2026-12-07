@@ -22,6 +22,7 @@ if (!is_win) {
 
 source_set("unit_tests") {
   testonly = true
+  deps = []
   sources = []
 
   if (!is_win) {

@@ -261,6 +261,7 @@ component("raw_ptr") {
   ]
   public_configs = [ ":public_includes" ]
   configs += [ ":wexit_time_destructors" ]
+  deps = []
 
   if (use_raw_ptr_backup_ref_impl) {
     sources += [
@@ -874,6 +875,7 @@ if (is_clang_or_gcc) {
       ":wexit_time_destructors",
     ]
 
+    deps = []
     if (use_partition_alloc_as_malloc_on_win_component_build) {
       # We need to add explicit libc++ dependency here because of
       # no_default_deps=true.
@@ -898,6 +900,7 @@ if (is_clang_or_gcc) {
 
   component("allocator_shim") {
     sources = []
+    deps = []
     all_dependent_configs = []
     public_configs = [ ":public_includes" ]
     configs += [
@@ -1064,6 +1067,7 @@ if (build_with_chromium) {
     testonly = true
 
     sources = []
+    deps = []
     deps += [ ":internal_headers" ]
 
     if (is_linux || is_chromeos || is_android) {
@@ -1199,6 +1203,7 @@ if (build_with_chromium) {
     testonly = true
 
     sources = []
+    deps = []
     deps += [ ":internal_headers" ]
 
     if (is_linux || is_chromeos || is_android) {

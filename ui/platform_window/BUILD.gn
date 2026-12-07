@@ -21,6 +21,7 @@ component("platform_window") {
 
   defines = [ "IS_PLATFORM_WINDOW_IMPL" ]
 
+  public_deps = []
 
   deps = [
     "//base",

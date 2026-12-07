@@ -163,6 +163,7 @@ static_library("test_support") {
     "//base",
     "//remoting/protocol",
   ]
+  public_deps = []
 
   if (is_chromeos) {
     public_deps += [ ":file_chooser_chromeos" ]

@@ -125,6 +125,7 @@ cargo_crate("lib") {
 
   allow_unsafe = true
 
+  deps = []
   if (!is_win) {
     deps += [ "//third_party/rust/memchr/v2:lib" ]
   }

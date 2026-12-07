@@ -670,6 +670,7 @@ template("write_build_config") {
         rebase_path(depfile, root_build_dir),
       ]
 
+      deps = []
       if (defined(invoker.deps)) {
         deps += invoker.deps
       }
@@ -809,6 +810,7 @@ template("test_runner_script") {
       _runner_script = "//build/android/test_runner.py"
     }
 
+    deps = []
     if (defined(invoker.deps)) {
       deps = invoker.deps
     }
@@ -1813,6 +1815,7 @@ if (enable_java_templates) {
         "--max-heap-size=$_max_heap_size",
       ]
       data = []
+      deps = []
       if (defined(invoker.deps)) {
         deps += invoker.deps
       }
@@ -2365,6 +2368,7 @@ if (enable_java_templates) {
         _webp_target = "//third_party/libwebp:cwebp($host_toolchain)"
         _webp_binary = get_label_info(_webp_target, "root_out_dir") + "/cwebp"
         if (!defined(deps)) {
+          deps = []
         }
         deps += [ _webp_target ]
         inputs += [ _webp_binary ]
@@ -4894,6 +4898,7 @@ if (enable_java_templates) {
       # The partial lint results of this target and its transitive deps, for
       # the lint step of apks. Must be defined wherever __assetres is.
       group("${target_name}__lint_partials") {
+        deps = []
         foreach(_lib_dep, _lib_deps) {
           deps += [ "${_lib_dep}__lint_partials" ]
         }
@@ -4905,6 +4910,7 @@ if (enable_java_templates) {
       # The annotations.zip of this target and its transitive deps, for the
       # analyses of dependents.
       group("${target_name}__lint_annotations") {
+        deps = []
         foreach(_lib_dep, _lib_deps) {
           deps += [ "${_lib_dep}__lint_annotations" ]
         }

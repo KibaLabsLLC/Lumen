@@ -148,6 +148,7 @@ template("cipd_archive") {
   }
 
   if (!defined(deps)) {
+    deps = []
   }
   deps += [
     ":${target_name}_license",
@@ -284,6 +285,7 @@ action("strip_chromedriver_binary") {
     rebase_path(prog_name, root_build_dir),
   ]
 
+  visibility = []
   visibility = [ ":*" ]
 }
 

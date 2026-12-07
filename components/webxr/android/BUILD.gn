@@ -39,6 +39,7 @@ android_library("xr_java") {
     "//components/browser_ui/widget/android:java",
   ]
 
+  public_deps = []
 
   if (enable_openxr) {
     public_deps += [ "//third_party/openxr:openxr_manifest_java" ]

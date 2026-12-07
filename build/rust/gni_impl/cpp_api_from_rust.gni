@@ -280,6 +280,7 @@ template("cpp_api_from_rust") {
                              "testonly",
                            ])
     if (!defined(deps)) {
+      deps = []
     }
     deps += [
       ":$_action_target_name",

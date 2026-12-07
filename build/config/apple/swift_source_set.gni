@@ -165,10 +165,12 @@ if (enable_swift_cxx_interop) {
       # C++ source set dependencies that implement imported symbols, which
       # the swift_source_set need to link against.
       if (!defined(public_deps)) {
+        public_deps = []
       }
       public_deps += [ ":${_modulemap_target}" ]
 
       if (!defined(deps)) {
+        deps = []
       }
       deps += [ ":${_apinotes_target}" ]
 
@@ -262,6 +264,7 @@ template("swift_source_set") {
 
     if (defined(_cxx_imports_target)) {
       if (!defined(deps)) {
+        deps = []
       }
       deps += [ ":${_cxx_imports_target}" ]
     }

@@ -147,6 +147,7 @@ template("ios_swift_framework_bundle") {
                            ])
 
     if (!defined(deps)) {
+      deps = []
     }
     if (!defined(bundle_deps)) {
       bundle_deps = []

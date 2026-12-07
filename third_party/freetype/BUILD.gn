@@ -70,6 +70,7 @@ config("freetype-warnings") {
 }
 
 component("freetype") {
+  visibility = []
   visibility = [ "//build/config/freetype" ]
 
   defines = []

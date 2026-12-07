@@ -806,6 +806,7 @@ template("build_webui") {
 
   # Groups together targets that run additional build time checks.
   group("lint") {
+    deps = []
     if (enable_type_aware_eslint_checks) {
       deps += [ ":lint_ts" ]
     }

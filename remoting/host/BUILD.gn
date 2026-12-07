@@ -1170,6 +1170,7 @@ source_set("unit_tests") {
 
 group("remoting_host_branded") {
   testonly = true
+  deps = []
   if (enable_remoting_host) {
     deps += [ ":remoting_host_installation" ]
   }
@@ -1180,6 +1181,7 @@ group("remoting_host_branded") {
 
 if (enable_remoting_host) {
   group("remoting_host_installation") {
+    deps = []
     if (is_win) {
       deps += [ "//remoting/host/installer/win:remoting_host_installation" ]
     }

@@ -4,6 +4,7 @@
 
 assert(is_fuchsia)
 
+visibility = []
 
 source_set("fuchsia_legacymetrics") {
   visibility += [

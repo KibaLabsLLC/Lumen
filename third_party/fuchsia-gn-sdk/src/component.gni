@@ -106,6 +106,7 @@ template("fuchsia_component_manifest") {
 
     # NOTE: must be kept in sync with path in structured_config.gni
     config_values_package_path = "$_manifest_name.cvf"
+    deps = []
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
@@ -253,6 +254,7 @@ template("fuchsia_component") {
                              ])
       if (defined(invoker.manifest_deps)) {
         if (!defined(deps)) {
+          deps = []
         }
         deps += invoker.manifest_deps
       }
@@ -289,6 +291,7 @@ template("fuchsia_component") {
     }
 
     if (!defined(deps)) {
+      deps = []
     }
     deps += [ cm_label ]
 

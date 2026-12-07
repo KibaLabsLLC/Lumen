@@ -1098,6 +1098,7 @@ mojom("test_interfaces") {
 source_set("test_support") {
   testonly = true
   sources = []
+  deps = []
 
   if (is_linux || is_chromeos) {
     sources += [

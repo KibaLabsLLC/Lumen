@@ -111,6 +111,7 @@ cargo_crate("lib") {
     "unstable",
   ]
 
+  visibility = []
   visibility += [ "//:*" ]
   visibility += [ "//base/i18n/*" ]
   visibility += [ "//third_party/rust/icu_capi/*" ]

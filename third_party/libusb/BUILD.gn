@@ -59,6 +59,7 @@ static_library("libusb") {
     "src/msvc/inttypes.h",
     "src/msvc/stdint.h",
   ]
+  deps = []
   include_dirs = [ "src/libusb/os" ]
 
   configs -= [ "//build/config/compiler:chromium_code" ]

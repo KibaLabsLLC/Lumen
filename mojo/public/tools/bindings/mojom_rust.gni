@@ -27,6 +27,7 @@ template("mojom_rust") {
   # Depends on all the mojom dependencies' metadata targets. A generated_file
   # rule will use this for GN metadata collection.
   group("${base_name}_deps_meta") {
+    deps = []
     foreach(d, all_deps) {
       full_name = get_label_info(d, "label_no_toolchain")
       deps += [ "${full_name}_rust_meta" ]
@@ -171,6 +172,7 @@ template("mojom_rust") {
         "//third_party/rust/ordered_float/v5:lib",
       ]
 
+      public_deps = []
       if (defined(rust_typemaps)) {
         foreach(typemap, rust_typemaps) {
           if (defined(typemap.traits_file)) {
@@ -201,6 +203,7 @@ template("mojom_rust") {
     }
 
     group(target_name) {
+      public_deps = []
       foreach(d, all_deps) {
         full_name = get_label_info(d, "label_no_toolchain")
         public_deps += [ "${full_name}_rust" ]

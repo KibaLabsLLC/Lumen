@@ -110,6 +110,7 @@ source_set("test_support") {
     "//ui/gfx",
   ]
 
+  public_deps = []
 
   if (is_chromeos) {
     sources += [

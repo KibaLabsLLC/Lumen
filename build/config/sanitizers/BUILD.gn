@@ -35,6 +35,7 @@ use_dlcloseshim = use_libfuzzer && (is_linux || is_chromeos)
 # Contains the dependencies needed for sanitizers to link into executables and
 # shared_libraries.
 group("deps") {
+  deps = []
   data = []
   if (using_sanitizer) {
     public_configs = [
@@ -230,6 +231,7 @@ if (use_dlcloseshim) {
   }
 } else {
   group("dlclose_shim") {
+    deps = []
   }
 }
 

@@ -225,6 +225,7 @@ template("proto_extras") {
                              "defines",
                              "visibility",
                            ])
+    public_deps = []
     foreach(_target, _all_targets) {
       public_deps += [ ":$_target" ]
     }

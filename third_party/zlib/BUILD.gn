@@ -325,6 +325,7 @@ component("zlib") {
   ]
 
   defines = []
+  deps = []
 
   if (!use_x86_x64_optimizations && !use_arm_neon_optimizations) {
     # Apparently android_cronet bot builds with NEON disabled and

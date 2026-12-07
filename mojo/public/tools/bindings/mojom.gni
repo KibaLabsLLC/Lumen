@@ -541,6 +541,7 @@ template("mojom") {
   # Explicitly ensure that all dependencies (invoker.deps and
   # invoker.public_deps) are mojom targets.
   group("${target_name}__check_deps_are_all_mojom") {
+    deps = []
     foreach(d, all_deps) {
       name = get_label_info(d, "label_no_toolchain")
       toolchain = get_label_info(d, "toolchain")
@@ -975,6 +976,8 @@ template("mojom") {
     if (defined(invoker.testonly)) {
       testonly = invoker.testonly
     }
+    deps = []
+    public_deps = []
     if (output_file_base_paths != []) {
       sources = []
       foreach(base_path, output_file_base_paths) {
@@ -1396,6 +1399,7 @@ template("mojom") {
     python_action(type_mappings_target_name) {
       python_binary = "$mojom_generator_root:generate_type_mappings"
       outputs = [ type_mappings_path ]
+      deps = []
       args = [
         "--output",
         rebase_path(type_mappings_path, root_build_dir),
@@ -1435,6 +1439,7 @@ template("mojom") {
     }
 
     group("${target_name}${variant_suffix}_headers") {
+      public_deps = []
       if (sources_list != []) {
         public_deps += [
           ":$generator_cpp_message_ids_target_name",
@@ -1633,6 +1638,7 @@ template("mojom") {
           deps = [ ":$output_target_name" ]
         } else {
           sources = []
+          deps = []
         }
 
         public_deps = [
@@ -1728,6 +1734,7 @@ template("mojom") {
           "--input-zips=$rebase_inputs",
           "--output=$rebase_output",
         ]
+        deps = []
         if (sources_list != []) {
           deps = [ ":$java_generator_target_name" ]
         }
@@ -1937,6 +1944,7 @@ template("mojom") {
     js_target_name = target_name + "_js"
 
     group(js_target_name) {
+      public_deps = []
       if (sources_list != []) {
         public_deps += [ ":$generator_js_target_name" ]
       }
@@ -1948,6 +1956,7 @@ template("mojom") {
     }
 
     group(js_data_deps_target_name) {
+      deps = []
       if (sources_list != []) {
         data = []
         foreach(base_path, output_file_base_paths) {
@@ -2006,6 +2015,7 @@ template("mojom") {
           "${externs_path}/mojo_core.js",
           "${externs_path}/pending.js",
         ]
+        deps = []
         if (!defined(invoker.disallow_native_types)) {
           deps += [ "//mojo/public/js:bindings_lite_sources" ]
         }

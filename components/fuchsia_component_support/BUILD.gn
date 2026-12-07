@@ -4,6 +4,7 @@
 
 assert(is_fuchsia)
 
+visibility = []
 
 # Integration helpers for fuchsia.* FIDL APIs used by Fuchsia Components.
 source_set("fuchsia_component_support") {

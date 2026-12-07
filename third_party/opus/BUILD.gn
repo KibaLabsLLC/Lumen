@@ -414,6 +414,7 @@ static_library("opus") {
     configs += [ "//build/config/compiler:optimize_speed" ]
   }
 
+  deps = []
 
   if (use_opus_x86_optimization) {
     sources += [

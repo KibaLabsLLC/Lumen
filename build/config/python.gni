@@ -268,6 +268,7 @@ template("python_action") {
     script =
         get_label_info(_python_binary, "target_out_dir") + "/$_pyz_name.pyz"
     if (!defined(deps)) {
+      deps = []
     }
     deps += [ _python_binary ]
   }

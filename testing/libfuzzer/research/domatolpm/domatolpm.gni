@@ -211,6 +211,7 @@ template("domatolpm_fuzzer") {
   proto_library(_proto_gen_target_name) {
     testonly = true
     proto_deps = [ ":${_generator_target_name}" ]
+    deps = []
     foreach(templated_dep, _templated_deps) {
       deps += [ "${templated_dep}_proto_gen" ]
     }

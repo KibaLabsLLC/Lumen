@@ -249,6 +249,7 @@ source_set("skia_core_public_headers") {
 }
 
 component("skia") {
+  deps = []
   public = [
     "ext/benchmarking_canvas.h",
     "ext/cicp.h",
@@ -957,6 +958,7 @@ template("skia_source_set") {
     check_includes = false
 
     if (!defined(deps)) {
+      deps = []
     }
     deps += [ "//base/allocator/partition_allocator:raw_ptr" ]
 
@@ -1029,6 +1031,7 @@ skia_source_set("skia_core_and_effects") {
   sources += skia_effects_sources
   sources += skia_effects_imagefilter_sources
   sources += skia_pathops_sources
+  deps = []
   if (skia_support_gpu) {
     deps += [ "//gpu/config:workaround_list" ]
   }
@@ -1299,6 +1302,7 @@ if (is_apple) {
 
 group("test_fonts_resources") {
   testonly = true
+  deps = []
   data_deps = []
 
   if (is_apple) {

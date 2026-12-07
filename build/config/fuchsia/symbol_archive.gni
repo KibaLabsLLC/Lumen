@@ -28,6 +28,7 @@ template("symbol_archive") {
     # For each package in |deps| it is necessary to additionally depend upon
     # the corresponding archive-manifest target, which is what creates the
     # ids.txt file.
+    deps = []
     foreach(package, invoker.deps) {
       deps += [
         package,

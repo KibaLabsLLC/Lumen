@@ -7,6 +7,7 @@
 import("//build/config/gclient_args.gni")
 
 # Chrome does not (and should not) depend on `libpng`.
+visibility = []
 
 # Dependency edges that are used in projects outside of Chromium that pull in
 # this directory (e.g. ones only needed in standalone PDFium builds).

@@ -211,6 +211,7 @@ component("capture_lib") {
 source_set("capture_gpu_channel") {
   defines = [ "CAPTURE_IMPLEMENTATION" ]
   sources = []
+  deps = []
 
   # Establish GPU Channel
   if (enable_gpu_channel_media_capture) {

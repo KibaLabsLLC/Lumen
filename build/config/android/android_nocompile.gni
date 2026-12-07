@@ -46,6 +46,7 @@ template("android_nocompile_test_suite") {
           "To avoid running 'gn gen' for each test, all tests in an android_nocompile_test_suite() should be declared in same BUILD.gn file")
     }
 
+    deps = []
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }

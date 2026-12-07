@@ -133,6 +133,7 @@ template("rust_unit_test") {
     # Duplicated from rust_target since we didn't use the rust_executable
     # template as it causes a GN cycle.
     if (!defined(deps)) {
+      deps = []
     }
 
     # `rustc --test` generates a test harness that links against the `test`
@@ -149,5 +150,6 @@ template("rust_unit_test") {
 
 set_defaults("rust_unit_test") {
   configs = default_executable_configs
+  deps = []
   rustflags = []
 }

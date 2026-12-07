@@ -65,6 +65,7 @@ component("url") {
 
   defines = [ "IS_URL_IMPL" ]
 
+  deps = []
 
   public_deps = [
     "//base",

@@ -90,6 +90,7 @@ if (!is_android && !is_ios) {
       "translation_dispatcher.h",
     ]
 
+    public_deps = []
 
     deps = [
       "//base",

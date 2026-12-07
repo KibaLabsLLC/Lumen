@@ -212,6 +212,7 @@ template("grit") {
 
     depfile = "$target_gen_dir/$target_name.d"
 
+    deps = []
     outputs = [ "${depfile}.stamp" ] + _grit_outputs + _pak_info_outputs
 
     _grit_flags = grit_args

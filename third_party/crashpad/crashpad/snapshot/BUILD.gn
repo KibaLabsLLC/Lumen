@@ -520,6 +520,7 @@ crashpad_loadable_module("crashpad_snapshot_test_module_large") {
   testonly = true
   sources = [ "crashpad_info_size_test_module.cc" ]
 
+  deps = []
   if (crashpad_is_linux || crashpad_is_android || crashpad_is_fuchsia) {
     sources += [ "crashpad_info_size_test_note.S" ]
     deps += [ "../util" ]
@@ -539,6 +540,7 @@ crashpad_loadable_module("crashpad_snapshot_test_module_small") {
   testonly = true
   sources = [ "crashpad_info_size_test_module.cc" ]
 
+  deps = []
   if (crashpad_is_linux || crashpad_is_android || crashpad_is_fuchsia) {
     sources += [ "crashpad_info_size_test_note.S" ]
     deps += [ "../util" ]

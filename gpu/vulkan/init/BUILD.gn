@@ -22,6 +22,7 @@ component("init") {
     "//gpu/vulkan",
   ]
 
+  deps = []
   if (is_android) {
     deps += [ "//gpu/vulkan/android" ]
   }

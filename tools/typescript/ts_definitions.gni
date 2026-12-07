@@ -64,6 +64,7 @@ template("ts_definitions") {
 
     if (defined(extra_deps)) {
       if (!defined(deps)) {
+        deps = []
       }
       deps += extra_deps
     }

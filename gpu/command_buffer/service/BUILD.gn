@@ -116,6 +116,7 @@ target(link_target_type, "gles2_sources") {
   # break.
   visibility = [ "//gpu/*" ]
 
+  deps = []
   defines = []
   sources = [
     "buffer_manager.cc",

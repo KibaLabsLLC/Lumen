@@ -26,6 +26,7 @@ source_set("remoting_sender") {
     "//url",
   ]
 
+  public_deps = []
 
   if (enable_media_remoting_rpc) {
     sources += [

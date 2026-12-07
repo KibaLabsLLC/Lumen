@@ -335,6 +335,7 @@ template("mac_framework_bundle") {
     }
 
     if (!defined(deps)) {
+      deps = []
     }
     deps += [ ":$_info_plist_bundle_data" ]
 
@@ -343,6 +344,7 @@ template("mac_framework_bundle") {
     }
 
     if (!defined(public_deps)) {
+      public_deps = []
     }
     public_deps += [
       ":$_framework_package_target",
@@ -542,6 +544,7 @@ template("mac_app_bundle") {
                              "testonly",
                            ])
     if (!defined(deps)) {
+      deps = []
     }
     if (defined(invoker.bundle_deps)) {
       deps += invoker.bundle_deps
@@ -627,6 +630,7 @@ template("mac_plugin_bundle") {
                              "visibility",
                            ])
     if (!defined(deps)) {
+      deps = []
     }
     deps += [ ":$_loadable_module_bundle_data" ]
 

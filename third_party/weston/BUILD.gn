@@ -305,6 +305,7 @@ shared_library("gl_renderer") {
   output_prefix_override = true
   output_name = "gl-renderer"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   # gl_renderer currently requires files under src/libweston and src/shared to
@@ -371,6 +372,7 @@ shared_library("wayland_backend") {
   output_prefix_override = true
   output_name = "wayland-backend"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   defines = [ "BUILD_WAYLAND_COMPOSITOR = 1" ]
@@ -408,6 +410,7 @@ shared_library("headless_backend") {
   output_prefix_override = true
   output_name = "headless-backend"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   defines = [ "BUILD_HEADLESS_COMPOSITOR=1" ]
@@ -542,6 +545,7 @@ shared_library("weston_systemd_notify") {
 executable("weston_keyboard") {
   output_name = "weston-keyboard"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   sources = [ "src/clients/keyboard.c" ]
@@ -564,6 +568,7 @@ executable("weston_keyboard") {
 executable("weston_screenshooter") {
   output_name = "weston-screenshooter"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   include_dirs = [ "src/libweston" ]
@@ -589,6 +594,7 @@ executable("weston_screenshooter") {
 executable("weston_desktop_shell") {
   output_name = "weston-desktop-shell"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   sources = [ "src/clients/desktop-shell.c" ]
@@ -612,6 +618,7 @@ shared_library("desktop_shell") {
   output_prefix_override = true
   output_name = "desktop-shell"
 
+  visibility = []
   visibility = [ ":weston" ]
 
   sources = [
@@ -637,6 +644,7 @@ shared_library("desktop_shell") {
 }
 
 executable("weston") {
+  visibility = []
   visibility = [ "//ui/ozone/platform/wayland" ]
   deps = [
     ":compositor",

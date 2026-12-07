@@ -130,6 +130,7 @@ component("ax_base") {
     ]
   }
 
+  deps = []
 
   if (is_chromeos) {
     deps += [ "//ash/constants" ]

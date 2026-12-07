@@ -789,6 +789,7 @@ source_set("quiche_tests") {
   if (is_ios) {
     deps += [ ":test_data" ]
   }
+  public_deps = []
 
   if (build_epoll_based_tools) {
     sources += [

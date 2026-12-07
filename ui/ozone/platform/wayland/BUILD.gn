@@ -701,6 +701,7 @@ source_set("ui_test_support") {
 }
 
 component("wayland_proxy") {
+  visibility = []
   visibility += [
     ":ui_test_support",
     ":wayland",

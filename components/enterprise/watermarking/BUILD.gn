@@ -20,6 +20,7 @@ source_set("watermarking") {
 
 source_set("watermarking_handler") {
   sources = []
+  deps = []
 
   if (enterprise_watermark) {
     sources += [

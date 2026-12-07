@@ -37,6 +37,7 @@ component("memory_instrumentation") {
 
   defines = [ "IS_RESOURCE_COORDINATOR_PUBLIC_MEMORY_INSTRUMENTATION_IMPL" ]
 
+  deps = []
   if (is_win) {
     deps += [ "//base/win:pe_image" ]
   }

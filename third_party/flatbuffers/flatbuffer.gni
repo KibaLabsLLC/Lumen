@@ -73,6 +73,7 @@ template("flatbuffer") {
   group(_flatc_gen_group) {
     public_configs = [ ":${_flatc_sources_config}" ]
     if (defined(invoker.public_deps)) {
+      public_deps = []
       foreach(dep, invoker.public_deps) {
         public_deps += [ "${dep}_flatc_gen" ]
       }

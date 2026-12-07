@@ -5,6 +5,7 @@
 import("//remoting/build/config/remoting_build.gni")
 
 source_set("crash") {
+  public_deps = []
   if (is_linux || is_win) {
     public_deps += [ ":crashpad" ]
   }

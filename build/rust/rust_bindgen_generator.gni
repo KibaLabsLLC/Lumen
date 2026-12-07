@@ -110,6 +110,7 @@ template("rust_bindgen_generator") {
     # Get rid of the visibility, the user should not control visibility.
     # We have to do it that way otherwise we might get "visibility not used"
     # errors.
+    visibility = []
 
     # This should only be allowed to be used by third_party code.
     # First-party code should use `rust_bindgen` template.
@@ -238,6 +239,7 @@ template("rust_bindgen_generator") {
                                  ])
       bindgen_output = get_target_outputs(":${_bindgen_target_name}")
       if (!defined(deps)) {
+        deps = []
       }
       deps += [ ":${_bindgen_target_name}" ]
 
@@ -254,6 +256,7 @@ template("rust_bindgen_generator") {
       # Get rid of the visibility, the user should not control visibility.
       # We have to do it that way otherwise we might get "visibility not used"
       # errors.
+      visibility = []
       if (defined(_library_name)) {
         # Allow both the rust target declared through `rust_bindgen` to depend
         # on this library.

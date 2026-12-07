@@ -9,6 +9,7 @@ source_set("testing") {
   testonly = true
 
   sources = []
+  deps = []
 
   if (build_allocation_stack_trace_recorder) {
     sources += [

@@ -110,6 +110,7 @@ template("remoting_localize") {
     if (defined(invoker.deps)) {
       deps = invoker.deps
     } else {
+      deps = []
     }
 
     # This script reads the messages strings from the generated resource files.

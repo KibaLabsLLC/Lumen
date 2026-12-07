@@ -104,6 +104,7 @@ template("mojolpm_fuzzer_test") {
       ]
 
       if (defined(invoker.proto_deps)) {
+        deps = []
         foreach(proto_dep, invoker.proto_deps) {
           deps += [ "${proto_dep}_proto" ]
         }
@@ -140,6 +141,7 @@ template("mojolpm_fuzzer_test") {
           rebase_path(inputs[0], root_build_dir),
         ]
 
+        deps = []
 
         if (defined(invoker.proto_deps)) {
           foreach(proto_dep, invoker.proto_deps) {
@@ -284,6 +286,7 @@ template("mojolpm_generated_fuzzer") {
       script = "//mojo/public/tools/fuzzers/mojolpm_generator.py"
       inputs = jinja2_sources
 
+      deps = []
       if (defined(invoker.deps)) {
         deps += invoker.deps
       }
@@ -322,6 +325,7 @@ template("mojolpm_generated_fuzzer") {
       proto_source = "${target_gen_dir}/${_target_name}.proto"
       proto_in_dir = "${root_gen_dir}"
       proto_out_dir = "."
+      deps = []
 
       if (defined(invoker.proto_deps)) {
         proto_deps = invoker.proto_deps
