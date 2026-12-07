@@ -58,7 +58,6 @@ if (use_blink) {
     deps = [
       "//base",
       "//components/content_settings/core/common",
-      "//components/permissions",
     ]
     if (is_android) {
       deps += [ "//ui/android" ]
@@ -134,7 +133,6 @@ source_set("unit_tests") {
 
     deps += [
       ":webrtc",
-      "//components/permissions",
     ]
 
     if (is_android) {

@@ -69,7 +69,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Dismiss via scrim click"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:DismissedReason) -->
 
 <!-- LINT.IfChange(ExternalProtocolScheme) -->
 
@@ -105,7 +104,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="DelayedDetectedNotEnglish"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_request_enums.h:LanguageDetectionStatus) -->
 
 <!-- LINT.IfChange(OneTimePermissionEvent) -->
 
@@ -119,7 +117,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Expired because the device was suspended"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:OneTimePermissionEvent) -->
 
 <!-- LINT.IfChange(OsScreenAction) -->
 
@@ -131,7 +128,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Grant OS prompt"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:OsScreenAction) -->
 
 <!-- LINT.IfChange(PermissionAction) -->
 
@@ -144,7 +140,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="GRANTED_ONCE"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_constants.h:PermissionAction) -->
 
 <!-- LINT.IfChange(PermissionAiRelevanceModel) -->
 
@@ -154,7 +149,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="AIv4"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_request_enums.h:PermissionAiRelevanceModel) -->
 
 <!-- LINT.IfChange(PermissionChangeAction) -->
 
@@ -166,7 +160,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Remember decision checkbox toggled"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionChangeAction) -->
 
 <!-- LINT.IfChange(PermissionChangeInfo) -->
 
@@ -182,7 +175,6 @@ chromium-metrics-reviews@google.com.
       label="Infobar not shown, no page reloaded, permission not used"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionChangeInfo) -->
 
 <!-- LINT.IfChange(PermissionEmbargoStatus) -->
 
@@ -194,7 +186,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="RECENT_DISPLAY"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionEmbargoStatus) -->
 
 <!-- LINT.IfChange(PermissionPredictionSource) -->
 
@@ -207,7 +198,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="AIv4 model"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_request_enums.h:PermissionPredictionSource) -->
 
 <!-- LINT.IfChange(PermissionPredictionSupportedType) -->
 
@@ -216,7 +206,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Geolocation"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_request_enums.h:PermissionPredictionSupportedType) -->
 
 <!-- LINT.IfChange(PermissionPromptDismissMethod) -->
 
@@ -234,7 +223,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="Dismiss via dialog's close button"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:DismissalType) -->
 
 <!-- LINT.IfChange(PermissionRequestIgnoredReason) -->
 
@@ -251,7 +239,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Other"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionIgnoredReason) -->
 
 <!-- LINT.IfChange(PermissionRequestLikelihood) -->
 
@@ -264,7 +251,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Very Likely"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/permissions/permission_request_enums.h:PermissionRequestLikelihood) -->
 
 <!-- LINT.IfChange(PermissionRequestRelevance) -->
 
@@ -277,7 +263,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Very High"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/permissions/permission_request_enums.h:PermissionRequestRelevance) -->
 
 <!-- LINT.IfChange(PermissionSourceUI) -->
 
@@ -295,7 +280,6 @@ chromium-metrics-reviews@google.com.
   <int value="9" label="Disruptive notification revocation"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionSourceUI) -->
 
 <!-- LINT.IfChange(PermissionsPolicyConfiguration) -->
 
@@ -308,7 +292,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="FEATURE_ALLOWLIST_DOES_NOT_MATCH_ORIGIN"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionHeaderPolicyForUMA) -->
 
 <enum name="SerialChooserOutcome">
   <int value="0" label="Chooser cancelled"/>

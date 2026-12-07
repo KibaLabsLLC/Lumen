@@ -3412,7 +3412,6 @@ shown properly on the user-facing crash UI.
   <int value="6" label="Go to system settings"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:ElementAnchoredBubbleAction) -->
 
 <!-- LINT.IfChange(ElementAnchoredBubbleVariant) -->
 
@@ -3427,7 +3426,6 @@ shown properly on the user-facing crash UI.
   <int value="7" label="ADMINISTRATOR_DENIED"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:ElementAnchoredBubbleVariant) -->
 
 <enum name="EmeApiType">
   <int value="0" label="Not expected"/>
@@ -4555,7 +4553,6 @@ shown properly on the user-facing crash UI.
   <int value="2" label="Upgrade to precise"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_constants.h:GeolocationPromptType) -->
 
 <enum name="GestureNavigationDirection">
   <int value="0" label="Gesture navigation back"/>
@@ -24345,7 +24342,6 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="PREVIOUSLY_AUTO_REVOKED"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_util.h:PermissionAutoRevocationHistory) -->
 
 <!-- LINT.IfChange(PermissionPromptDispositionReason) -->
 
@@ -24358,7 +24354,6 @@ Called by update_net_error_codes.py.-->
   <int value="5" label="Lack of user gesture"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_constants.h:PermissionPromptDispositionReason) -->
 
 <!-- LINT.IfChange(PermissionRepromptState) -->
 
@@ -24368,7 +24363,6 @@ Called by update_net_error_codes.py.-->
   <int value="2" label="Cannot show (internal state issue)"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/android/android_permission_util.h:PermissionRepromptState) -->
 
 <!-- LINT.IfChange(PermissionRequestType) -->
 
@@ -24433,7 +24427,6 @@ Called by update_net_error_codes.py.-->
   <int value="49" label="PERMISSION_BUBBLE_PERMISSION_AMBIENT_LOGIN"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/permissions/permission_uma_constants.h:RequestTypeForUma) -->
 
 <!-- LINT.IfChange(PermissionType) -->
 

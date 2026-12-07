@@ -25,7 +25,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="ContentSettings.ActiveExpiry.RevokedSettingType"
     enum="ContentType" expires_after="2027-04-14">
   <owner>antoniosartori@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the content setting type of each content setting exception that is
     actively revoked by HostContentSettingsMap because it is (nearly) expired.
@@ -69,7 +68,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Count of how often a specific content setting is set for an embedded URL by
     an extension. Only counts settings when the secondary pattern is different
@@ -84,7 +82,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Count of how often a specific content setting is set when only a single
     pattern is specified. Exactly one of this or
@@ -98,7 +95,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The number of user defined hostname patterns for content settings at browser
     start. Warning: this histogram was expired from 2022-08-28 to 2022-09-21;
@@ -111,7 +107,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Number of times a given permission was requested by a website and the user
     has the permission set to prompt (i.e. not blocked or allowed).
@@ -167,7 +162,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="ContentSettings.RegularProfile.DefaultAutoVerifySetting"
     enum="ContentSetting" expires_after="2027-03-28">
   <owner>ryankalla@google.com</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default Auto-verify setting at profile open. This histogram is only
     recorded for regular profiles.
@@ -177,7 +171,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="ContentSettings.RegularProfile.DefaultBackgroundSyncSetting"
     enum="ContentSetting" expires_after="2026-01-18">
   <owner>tungnh@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default permission setting for Background Sync at profile open. This
     histogram is only recorded for regular profiles.
@@ -214,7 +207,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="ContentSettings.RegularProfile.DefaultSensorsSetting"
     enum="ContentSetting" expires_after="2027-02-19">
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default sensors setting at profile open.
 
@@ -369,7 +361,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default autoplay setting at profile open.
 
@@ -386,7 +377,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important privacy metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default cookies setting at profile open.
 
@@ -406,7 +396,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default permission setting for idle detection at profile open.
 
@@ -425,7 +414,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default image setting at profile open.
 
@@ -445,7 +433,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default JavaScript setting at profile open.
 
@@ -463,7 +450,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default location setting at profile open.
 
@@ -481,7 +467,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default camera setting at profile open.
 
@@ -499,7 +484,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default microphone setting at profile open. Warning: this histogram was
     expired from 2022-06-19 to 2022-09-21; data may be missing.
@@ -518,7 +502,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default MIDI permission setting on sysex (system exclusive) messages at
     profile open. The default microphone setting at profile open. Warning: this
@@ -538,7 +521,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default notification setting at profile open.
 
@@ -555,7 +537,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default popups setting at profile open. Warning: this histogram was
     expired from 2022-08-21 to 2022-09-21; data may be missing.
@@ -590,7 +571,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default sound setting at profile open.
 
@@ -608,7 +588,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default subresource filter setting at profile open. Warning: this
     histogram was expired from 2022-06-19 to 2022-09-21; data may be missing.
@@ -627,7 +606,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default permission setting for WebUSB at profile open.
 
@@ -645,7 +623,6 @@ chromium-metrics-reviews@google.com.
 <!-- expires-never: tracked as an important permission metric. -->
 
   <owner>engedy@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     The default permission setting for Web Bluetooth at profile open. Warning:
     this histogram was expired from 2022-08-21 to 2022-09-21; data may be

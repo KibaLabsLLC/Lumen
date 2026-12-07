@@ -262,7 +262,6 @@ if (safe_browsing_mode != 0) {
       ":client_side_detection_service",
       "//components/autofill/content/browser",
       "//components/optimization_guide/proto:optimization_guide_proto",
-      "//components/permissions",
       "//components/safe_browsing:buildflags",
       "//components/safe_browsing/content/browser",
       "//components/safe_browsing/content/common:interfaces",

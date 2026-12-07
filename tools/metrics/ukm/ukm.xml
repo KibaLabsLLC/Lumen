@@ -19483,7 +19483,6 @@ be describing additional metrics about the same event.
       &quot;precise&quot; at the time when the action was taken.
     </summary>
   </metric>
-<!-- LINT.ThenChange(//components/permissions/permission_uma_constants.h:UkmPermissionPromptOptions) -->
 
   <metric name="SatisfiedAdaptiveTriggers">
     <summary>

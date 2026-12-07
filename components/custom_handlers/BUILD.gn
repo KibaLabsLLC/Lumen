@@ -34,7 +34,6 @@ static_library("custom_handlers") {
     ]
 
     deps += [
-      "//components/permissions",
       "//ui/base",
     ]
   }

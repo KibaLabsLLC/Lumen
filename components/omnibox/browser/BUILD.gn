@@ -495,7 +495,6 @@ static_library("browser") {
     deps += [ "//ui/base/clipboard" ]
     public_deps += [
       "//components/keyed_service/content",
-      "//components/permissions",
       "//services/device/public/mojom",
     ]
     sources += [
@@ -1060,7 +1059,6 @@ source_set("unit_tests") {
       ":fusebox_action_mojo_test_utils",
       ":fusebox_action_mojo_utils",
       ":suggest_template_info_mojo_utils",
-      "//components/permissions:test_support",
       "//services/device/public/cpp:test_support",
       "//services/device/public/mojom",
     ]

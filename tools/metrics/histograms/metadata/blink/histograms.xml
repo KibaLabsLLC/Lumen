@@ -520,7 +520,6 @@ chromium-metrics-reviews@google.com.
     enum="CapabilityElementGeolocationAccuracyMode" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the accuracy mode requested when a geolocation element requests
     location. Recorded once per geolocation request when the element initiates a
@@ -533,7 +532,6 @@ chromium-metrics-reviews@google.com.
     expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the error reason when a geolocation element's location query fails.
     Recorded once per failed geolocation request when the initial error callback
@@ -545,7 +543,6 @@ chromium-metrics-reviews@google.com.
     enum="CapabilityElementGeolocationRequestFlow" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records how a location query is initiated from a geolocation element:
     whether by a user click with permission already granted, a user click
@@ -558,7 +555,6 @@ chromium-metrics-reviews@google.com.
     enum="CapabilityElementGeolocationResult" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records whether a geolocation query initiated by a geolocation element
     succeeded or failed. Recorded once per geolocation request when the initial
@@ -570,7 +566,6 @@ chromium-metrics-reviews@google.com.
     expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the time elapsed from when a geolocation element initiates a
     location request to when the error callback is invoked. Recorded once per
@@ -582,7 +577,6 @@ chromium-metrics-reviews@google.com.
     expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the time elapsed from when a geolocation element initiates a
     location request to when the position callback is invoked with a successful
@@ -595,7 +589,6 @@ chromium-metrics-reviews@google.com.
     name="Blink.CapabilityElement.{CapabilityType}.GumApi.OverconstrainedError"
     enum="Boolean" expires_after="2027-06-02">
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records whether the getUserMedia (gUM) API call by the {CapabilityType}
     element failed specifically due to an OverconstrainedError (true) or some
@@ -607,7 +600,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Blink.CapabilityElement.{CapabilityType}.InvalidStyle.Reason"
     enum="PermissionElementInvalidStyleReason" expires_after="2027-07-01">
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the reason why the {CapabilityType} element's style is invalid. This
     metric is emitted when the element's style is calculated/recalculated. Note:
@@ -620,7 +612,6 @@ chromium-metrics-reviews@google.com.
     name="Blink.CapabilityElement.{CapabilityType}.UserInteraction.Accepted"
     enum="Boolean" expires_after="2027-04-11">
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Recorded every time a user clicks on a {CapabilityType} element. True
     indicates that the interaction was accepted, false indicates that the
@@ -635,7 +626,6 @@ chromium-metrics-reviews@google.com.
     enum="PermissionElementUserInteractionDeniedReason"
     expires_after="2027-04-11">
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the reason why the user interaction with the {CapabilityType}
     element was denied. Recorded when the element is clicked by the user.
@@ -648,7 +638,6 @@ chromium-metrics-reviews@google.com.
     expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records whether constraint validation succeeded or failed (missing audio,
     video, or both constraints) for the {MediaCapabilityType} element. Recorded
@@ -663,7 +652,6 @@ chromium-metrics-reviews@google.com.
     enum="CapabilityElementMediaRequestFlow" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the trigger flow for media requests initiated by a
     {MediaCapabilityType} element: whether the user clicked when permission was
@@ -677,7 +665,6 @@ chromium-metrics-reviews@google.com.
     enum="CapabilityElementMediaRequestOutcome" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the outcome of a media request initiated by a {MediaCapabilityType}
     element: success, constraints validation error, activation failure, or
@@ -692,7 +679,6 @@ chromium-metrics-reviews@google.com.
     enum="Boolean" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records whether setConstraints() was called on a {MediaCapabilityType}
     element for the first time (false) or repeatedly after already being
@@ -706,7 +692,6 @@ chromium-metrics-reviews@google.com.
     units="ms" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the time elapsed from when a {MediaCapabilityType} element initiates
     a media request to when an error occurs (validation error or getUserMedia
@@ -720,7 +705,6 @@ chromium-metrics-reviews@google.com.
     units="ms" expires_after="2027-04-01">
   <owner>tungnh@chromium.org</owner>
   <owner>ravjit@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <summary>
     Records the time elapsed from when a {MediaCapabilityType} element initiates
     a media request to when the MediaStream (or track) is successfully
@@ -3980,7 +3964,6 @@ chromium-metrics-reviews@google.com.
     name="Blink.PermissionElementIntersectionObserver.UpdateTime{BlinkUpdateTimeSuffixes}"
     units="microseconds" expires_after="2026-04-26">
   <owner>tungnh@chromium.org</owner>
-  <owner>src/components/permissions/PERMISSIONS_OWNERS</owner>
   <improvement direction="LOWER_IS_BETTER"/>
   <summary>
     Time spent computing IntersectionObserver observations in the Blink document
