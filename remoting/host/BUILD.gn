@@ -183,7 +183,6 @@ source_set("elevated_native_messaging_host") {
 
   deps = [
     "//base",
-    "//extensions/browser/api/messaging:native_messaging",
     "//remoting/host/base",
     "//remoting/host/native_messaging",
   ]

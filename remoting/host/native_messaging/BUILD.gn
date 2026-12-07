@@ -22,8 +22,5 @@ static_library("native_messaging") {
 
   configs += [ "//remoting/build/config:version" ]
 
-  deps = [
-    "//base",
-    "//extensions/browser/api/messaging:native_messaging",
-  ]
+  deps = [ "//base" ]
 }

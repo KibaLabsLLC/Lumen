@@ -85,7 +85,6 @@ static_library("common") {
     "//base:i18n",
     "//components/policy:policy_code_generate",
     "//components/webrtc:thread_wrapper",
-    "//extensions/browser/api/messaging:native_messaging",
     "//google_apis",
     "//mojo/core/embedder",
     "//net",
@@ -142,7 +141,6 @@ if (is_chromeos) {
 
     deps = [
       ":common",
-      "//extensions/browser/api/messaging:native_messaging",
       "//remoting/base",
       "//remoting/host:common",
       "//remoting/host:enterprise_params",

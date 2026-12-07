@@ -81,7 +81,6 @@ if (enable_remoting_host && !is_android && !is_chromeos) {
       ]
       deps = [
         ":test_support",
-        "//extensions/browser/api/messaging:native_messaging",
         "//mojo/core/embedder",
         "//remoting/base",
         "//remoting/base:authorization",

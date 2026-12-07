@@ -90,7 +90,6 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//extensions/buildflags",
-    "//extensions/common",
     "//testing/gmock",
     "//testing/gtest",
   ]

@@ -509,10 +509,7 @@ static_library("browser") {
   }
 
   if (enable_extensions_core) {
-    deps += [
-      "//extensions/common:common_constants",
-      "//extensions/common:extension_features",
-    ]
+    deps += [ "//extensions/common:common_constants" ]
 
     sources += [
       "omnibox_input_watcher.cc",
@@ -1076,10 +1073,6 @@ source_set("unit_tests") {
 
   if (is_chromeos) {
     deps += [ "//chromeos/constants" ]
-  }
-
-  if (enable_extensions) {
-    deps += [ "//extensions/common:extension_features" ]
   }
 
   if (use_blink) {

@@ -70,10 +70,7 @@ template("json_features") {
                            ])
     if (!defined(public_deps)) {
     }
-    public_deps += [
-      ":$action_name",
-      "//extensions/common",
-    ]
+    public_deps += [ ":$action_name" ]
 
     # The generated implementation uses printing build flags.
     if (!defined(deps)) {

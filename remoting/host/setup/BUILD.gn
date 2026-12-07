@@ -31,7 +31,6 @@ static_library("common") {
 
   deps = [
     "//base",
-    "//extensions/browser/api/messaging:native_messaging",
     "//google_apis",
     "//mojo/core/embedder",
     "//remoting/base",

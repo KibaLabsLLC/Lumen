@@ -36,9 +36,6 @@ static_library("apps") {
   deps = [
     "//base",
     "//components/keyed_service/content",
-    "//extensions/browser",
-    "//extensions/common",
-    "//extensions/common/api",
   ]
 
   if (is_chromeos) {
@@ -55,10 +52,6 @@ static_library("test_support") {
     "test/app_window_waiter.cc",
     "test/app_window_waiter.h",
   ]
-
-  public_deps = [
-    "//extensions/browser",
-  ]
 }
 
 source_set("unit_tests") {
@@ -72,8 +65,6 @@ source_set("unit_tests") {
     ":apps",
     "//base",
     "//base/test:test_support",
-    "//extensions/browser",
-    "//extensions/common",
     "//testing/gtest",
   ]
 }
