@@ -35,7 +35,6 @@ source_set("unit_tests") {
     "//components/safe_browsing/core/browser",
     "//components/safe_browsing/core/browser:referrer_chain_provider",
     "//components/safe_browsing/core/common",
-    "//components/subresource_filter/content/browser:test_support",
     "//components/tabs:public",
     "//components/tabs:test_support",
     "//testing/gmock",

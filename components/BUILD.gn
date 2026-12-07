@@ -526,8 +526,6 @@ test("components_unittests") {
       "//components/services/paint_preview_compositor:unit_tests",
       "//components/services/storage:tests",
       "//components/session_proto_db:unit_tests",
-      "//components/subresource_filter/content/browser:unit_tests",
-      "//components/subresource_filter/content/renderer:unit_tests",
       "//components/touch_to_search/core/browser:unit_tests",
       "//components/tracing:unit_tests",
       "//components/translate/content/browser:unit_tests",
