@@ -19,6 +19,7 @@ include_rules = [
     "+components/paint_preview",
     "+components/passage_embeddings/core",
     "+components/performance_manager/scenario_api",
+    "+components/pdf/browser",
     "+components/pdf/common",
     "+components/services/paint_preview_compositor",
     "+components/tabs/public",
