@@ -113,8 +113,6 @@ uploading your change for review.  These are checked by presubmit scripts.
       label="Cannot show due to existing PaymentRequest in different tab"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/payments/content/payment_request_display_manager.h:PaymentRequestTryShowOutcome) -->
-
 <!-- LINT.IfChange(SecurePaymentConfirmationBrowserBoundKeyAndroidCreateKeyResult) -->
 
 <enum name="SecurePaymentConfirmationBrowserBoundKeyAndroidCreateKeyResult">
@@ -127,8 +125,6 @@ uploading your change for review.  These are checked by presubmit scripts.
   <int value="6" label="StrongBox creation failed"/>
   <int value="7" label="Non-StrongBox creation failed"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/payments/content/android/spc/java/src/org/chromium/components/payments/browser_binding/BrowserBoundKeyStore.java:SecurePaymentConfirmationBrowserBoundKeyAndroidCreateKeyResult) -->
 
 <!-- LINT.IfChange(BrowserBoundKeys) -->
 
@@ -167,8 +163,6 @@ uploading your change for review.  These are checked by presubmit scripts.
   <int value="3" label="User wants to cancel their entire transation"/>
   <int value="4" label="User wants to opt out of future SPC authentications"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/payments/content/android/spc/java/src/org/chromium/components/payments/secure_payment_confirmation/SecurePaymentConfirmationController.java:SecurePaymentRequestOutcome, //components/payments/content/secure_payment_confirmation_controller.h:SecurePaymentRequestOutcome) -->
 
 <!-- LINT.IfChange(ThreeDSecureTransactionStatus) -->
 

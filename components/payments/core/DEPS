@@ -1,5 +1,4 @@
 include_rules = [
-  "-components/payments/content",
   "-content",
   "+components/autofill/core",
   "+components/keyed_service/core",
