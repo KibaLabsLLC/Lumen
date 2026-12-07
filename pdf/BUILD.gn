@@ -3,9 +3,6 @@
 # found in the LICENSE file.
 
 import("//build/buildflag_header.gni")
-# The browser embedding layer this fork dropped supplied `enable_plugins` from
-# its features.gni, so define it here with the same desktop value it had there.
-enable_plugins = !is_android && !is_ios
 import("//pdf/features.gni")
 import("//services/screen_ai/buildflags/features.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
