@@ -1120,10 +1120,6 @@
     'core_timing': {
       'filepath': 'third_party/blink/renderer/core/timing/' \
     },
-    'core_web_vitals_plm': {
-      'filepath': 'chrome/browser/page_load_metrics/observers/core/|' \
-                  'components/page_load_metrics/browser/observers/core/',
-    },
     'core_web_vitals_wpt': {
       'filepath': 'third_party/blink/web_tests/external/wpt/event-timing/|' \
                   'third_party/blink/web_tests/wpt_internal/event-timing/|' \
@@ -2017,13 +2013,6 @@
                   '|chrome/android/java/src/org/chromium/chrome/browser/page_info/'\
                   '|components/page_info_strings.grdp'\
                   '|ios/chrome/browser/page_info/'
-    },
-    'page_load_metrics' : {
-      'filepath': '/page_load_metrics/'
-    },
-    'page_load_metrics_abandoned_navigations': {
-      'filepath': 'chrome/browser/page_load_metrics/observers/gws_abandoned_page_load_metrics_observer.(cc|h)$|' \
-                  'components/page_load_metrics/browser/observers/abandoned_page_load_metrics_observer.(cc|h)$'
     },
     'page_zoom': {
       'filepath': 'host_zoom' \

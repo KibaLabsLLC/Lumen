@@ -43,7 +43,6 @@
 #include "components/autofill/core/common/autofill_prefs.h"
 #include "components/autofill/core/common/autofill_switches.h"
 #include "components/autofill/core/common/logging/log_macros.h"
-#include "components/page_load_metrics/browser/metrics_web_contents_observer.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/strike_database/history_clearable_strike_database.h"
@@ -860,14 +859,6 @@ void EmailVerifierDelegate::TriggerVerification(AutofillManager& manager,
                         EvpAutofillFlowResult::kVerifierUnavailable);
     return;
   }
-
-  // Record that the page has triggered the email verification protocol and
-  // the feature is active. We record this use counter when verification is
-  // first triggered on a page that successfully opted into the origin trial.
-  // Note that the use counter shouldn't depend on the status of strike or
-  // verify. It only represents whether the API is triggered on the website.
-  page_load_metrics::MetricsWebContentsObserver::RecordFeatureUsage(
-      rfh, blink::mojom::WebFeature::kEmailVerificationProtocol);
 
   const std::string strike_id =
       GetEmailVerificationStrikeDatabaseId(normalized_email);

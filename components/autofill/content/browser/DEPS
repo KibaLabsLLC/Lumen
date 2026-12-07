@@ -8,7 +8,6 @@ include_rules = [
   "+components/profile_metrics",
   "+components/webauthn",
   "+components/credential_management",
-  "+components/page_load_metrics/browser",
   "+components/strike_database",
   "+crypto/random.h",
   "+gpu/config/gpu_info.h",

@@ -260,7 +260,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Zyyy" summary="Common (Symbols, Math)"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/common/page_load_metrics.mojom:ScriptType) -->
 
 <variants name="GWSFontLoadingMilestone">
   <variant name="AFTEnd"
@@ -403,7 +402,6 @@ chromium-metrics-reviews@google.com.
   <variant name="ParseStart"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/abandoned_page_load_metrics_observer.h:NavigationMilestone) -->
 
 <variants name="NavigationScenario">
   <variant name=".NewWindow"

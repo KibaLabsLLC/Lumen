@@ -72,7 +72,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="kReused"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/gws_page_load_metrics_observer.h:ConnectionReuseStatus) -->
 
 <enum name="CrossOriginAdStatus">
   <int value="0" label="Ad Origin indeterminable"/>
@@ -93,7 +92,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="OffTheRecordAndRegularCold"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/google/browser/gws_page_load_metrics_observer.cc:WarmUpType) -->
 
 <enum name="HeavyAdStatus2">
   <int value="0" label="Not heavy"/>
@@ -187,7 +185,6 @@ chromium-metrics-reviews@google.com.
   <int value="14" label="kNewDuplicateNavigation"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/abandoned_page_load_metrics_observer.h:AbandonReason) -->
 
 <!-- LINT.IfChange(NavigationMilestoneEnum2) -->
 
@@ -219,7 +216,6 @@ chromium-metrics-reviews@google.com.
   <int value="24" label="kCommitReplySent"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/abandoned_page_load_metrics_observer.h:NavigationMilestone) -->
 
 <!-- LINT.IfChange(NavigationSourceTypeEnum) -->
 
@@ -232,7 +228,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="kStartedInBackgroundFromGWSPage"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/gws_page_load_metrics_observer.h:NavigationSourceType) -->
 
 <enum name="PageActionCTREvent">
   <int value="0" label="Shown"/>
@@ -351,7 +346,6 @@ chromium-metrics-reviews@google.com.
   <int value="26" label="Invalid order - activation start / first paint"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/page_load_metrics_update_dispatcher.h:PageLoadTimingStatus) -->
 
 <!-- LINT.IfChange(PaidContentState) -->
 
@@ -361,7 +355,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="No paid content found"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/paid_content_page_load_metrics_observer.cc:PaidContentState) -->
 
 <!-- LINT.IfChange(SearchPrewarmOutcome) -->
 
@@ -373,7 +366,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Cancelled before ready"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/google/browser/search_prewarm_outcome.h:SearchPrewarmOutcome) -->
 
 <!-- LINT.IfChange(SearchPrewarmPrerenderCoverageStatus) -->
 
@@ -392,7 +384,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="Spare process used"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/google/browser/search_prewarm_coverage_status.h:SearchPrewarmPrerenderCoverageStatus) -->
 
 <!-- LINT.IfChange(SoftNavigationPageLoadMetricsObserverState) -->
 
@@ -420,7 +411,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_load_metrics/browser/observers/soft_navigation_page_load_metrics_observer.h:SoftNavigationPageLoadMetricsObserverState) -->
 
 <!-- LINT.IfChange(WebViewPageAttemptResult) -->
 

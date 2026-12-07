@@ -50,7 +50,6 @@ static_library("browser") {
     "//base:i18n",
     "//components/autofill/core/browser/integrators/password_manager",
     "//components/credential_management:browser",
-    "//components/page_load_metrics/browser",
     "//components/prefs",
     "//components/profile_metrics",
     "//components/resources",
