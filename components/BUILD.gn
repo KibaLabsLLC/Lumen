@@ -600,7 +600,6 @@ test("components_unittests") {
     }
   } else {  #!is_ios
     deps += [
-      "//components/autofill/content/renderer:unit_tests",
       "//components/blocked_content:unit_tests",
       "//components/browser_apis:unit_tests",
       "//components/content_settings/browser/ui:unit_tests",
@@ -1109,9 +1108,6 @@ if (use_blink) {
       "//base",
       "//base/test:test_support",
       "//components/autofill/content/browser",
-      "//components/autofill/content/renderer",
-      "//components/autofill/content/renderer:browser_tests",
-      "//components/autofill/content/renderer:test_support",
       "//components/autofill/core/browser",
       "//components/browsing_data/content",
       "//components/content_settings/core/common",
