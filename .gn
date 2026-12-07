@@ -178,7 +178,6 @@ no_check_generated_targets = [
   "//components/variations:variations_unittests__library__jni_registration_source_set",
   "//components/viz:viz_perftests__library__jni_registration_source_set",
   "//components/viz:viz_unittests__library__jni_registration_source_set",
-  "//components/webcrypto:webcrypto_testing_fuzzer__library__jni_registration_source_set",
   "//components/webui/chrome_urls/resources:resources",
   "//components/webui/flags/resources:resources",
   "//components/webui/internal_debug_pages_disabled/resources:resources",

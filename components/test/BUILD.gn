@@ -182,11 +182,6 @@ if (is_ios) {
     filelist_name = "data/web_distiller/unit_tests_bundle_data.filelist"
   }
 
-  bundle_data_from_filelist("webcrypto_test_bundle_data") {
-    testonly = true
-    filelist_name = "data/webcrypto/unit_tests_bundle_data.filelist"
-  }
-
   bundle_data_from_filelist("web_package_test_bundle_data") {
     testonly = true
     filelist_name = "data/web_package/unit_tests_bundle_data.filelist"

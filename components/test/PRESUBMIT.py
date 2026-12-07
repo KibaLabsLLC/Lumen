@@ -100,9 +100,6 @@ def CheckChange(input_api, output_api):
             input_api, output_api, 'data/web_distiller/unit_tests_bundle_data'
         )
         results += presubmit_support.CheckBundleData(
-            input_api, output_api, 'data/webcrypto/unit_tests_bundle_data'
-        )
-        results += presubmit_support.CheckBundleData(
             input_api, output_api, 'data/web_package/unit_tests_bundle_data'
         )
     finally:
