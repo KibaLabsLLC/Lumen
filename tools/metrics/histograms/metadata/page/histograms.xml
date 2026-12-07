@@ -4223,7 +4223,6 @@ chromium-metrics-reviews@google.com.
     enum="Boolean" expires_after="2027-05-09">
   <owner>awillia@chromium.org</owner>
   <owner>sergiog@microsoft.com</owner>
-  <owner>src/components/page_load_metrics/OWNERS</owner>
   <summary>
     Determines if a navigation has not been completed due to not resulting in
     painted content before the maximum timeout allowed. The histogram will be
@@ -5638,7 +5637,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="PageLoad.Internal.PageLoadTimingStatus{Condition}"
     enum="PageLoadTimingStatus" expires_after="2027-09-28">
   <owner>toyoshim@chromium.org</owner>
-  <owner>src/components/page_load_metrics/OWNERS</owner>
   <owner>src/content/browser/preloading/prerender/OWNERS</owner>
   <summary>
     The status of validity check of PageLoadTiming structs received from the
