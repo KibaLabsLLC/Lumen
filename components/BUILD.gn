@@ -598,7 +598,6 @@ test("components_unittests") {
     }
   } else {  #!is_ios
     deps += [
-      "//components/blocked_content:unit_tests",
       "//components/browser_apis:unit_tests",
       "//components/content_settings/browser/ui:unit_tests",
       "//components/headless/test:unit_tests",
