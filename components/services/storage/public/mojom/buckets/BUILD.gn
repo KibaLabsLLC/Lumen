@@ -13,8 +13,6 @@ mojom("buckets") {
   public_deps = [
     "//mojo/public/mojom/base",
   ]
-  overridden_deps = [
-  ]
   cpp_typemaps = [
     {
       types = [
