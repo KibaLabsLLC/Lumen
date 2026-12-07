@@ -9,7 +9,6 @@
 #include "base/time/time.h"
 #include "components/page_load_metrics/browser/features.h"
 #include "components/page_load_metrics/browser/interaction_to_next_paint_calculator.h"
-#include "components/page_load_metrics/browser/observers/core/uma_page_load_metrics_observer.h"
 #include "components/page_load_metrics/browser/page_load_metrics_util.h"
 #include "components/page_load_metrics/common/page_visit_final_status.h"
 #include "content/public/browser/navigation_handle.h"

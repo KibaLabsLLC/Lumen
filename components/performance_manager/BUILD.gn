@@ -361,7 +361,6 @@ source_set("unit_tests") {
 
   sources = [
     "decorators/decorators_utils_unittest.cc",
-    "decorators/frame_input_state_decorator_unittest.cc",
     "decorators/frame_visibility_decorator_unittest.cc",
     "decorators/important_frame_decorator_unittest.cc",
     "decorators/page_aggregator_unittest.cc",

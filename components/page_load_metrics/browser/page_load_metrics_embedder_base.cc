@@ -8,7 +8,6 @@
 #include "base/timer/timer.h"
 #include "components/page_load_metrics/browser/navigation_scenario.h"
 #include "components/page_load_metrics/browser/observers/back_forward_cache_page_load_metrics_observer.h"
-#include "components/page_load_metrics/browser/observers/core/uma_page_load_metrics_observer.h"
 #include "components/page_load_metrics/browser/observers/core/unstarted_page_paint_observer.h"
 #include "components/page_load_metrics/browser/observers/cross_origin_page_load_metrics_observer.h"
 #include "components/page_load_metrics/browser/observers/early_hints_page_load_metrics_observer.h"
@@ -53,7 +52,6 @@ void PageLoadMetricsEmbedderBase::RegisterCommonObservers(
 
   tracker->AddObserver(
       std::make_unique<BackForwardCachePageLoadMetricsObserver>());
-  tracker->AddObserver(std::make_unique<UmaPageLoadMetricsObserver>());
   tracker->AddObserver(std::make_unique<UseCounterPageLoadMetricsObserver>());
   tracker->AddObserver(std::make_unique<EarlyHintsPageLoadMetricsObserver>());
   tracker->AddObserver(std::make_unique<PrerenderPageLoadMetricsObserver>());

@@ -12,15 +12,12 @@ static_library("renderer") {
   friend = [ ":unit_tests" ]
 
   public = [
-    "internal_plugin_renderer_helpers.h",
     "pdf_accessibility_metrics.h",
     "pdf_accessibility_tree.h",
     "pdf_ax_action_target.h",
-    "pdf_view_web_plugin_client.h",
   ]
 
   sources = [
-    "internal_plugin_renderer_helpers.cc",
     "pdf_accessibility_table_detector.cc",
     "pdf_accessibility_table_detector.h",
     "pdf_accessibility_text_utils.cc",
@@ -33,7 +30,6 @@ static_library("renderer") {
     "pdf_accessibility_tree_builder_structure.cc",
     "pdf_accessibility_tree_builder_structure.h",
     "pdf_ax_action_target.cc",
-    "pdf_view_web_plugin_client.cc",
   ]
 
   deps = [
@@ -49,7 +45,6 @@ static_library("renderer") {
     "//pdf:buildflags",
     "//pdf:features",
     "//pdf:pdf_accessibility_constants_helper",
-    "//pdf:pdf_view_web_plugin",
     "//printing/buildflags",
     "//services/screen_ai/buildflags",
     "//services/strings",
