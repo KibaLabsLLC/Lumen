@@ -1,0 +1,20 @@
+# The Gummi assistant card, the shell side of org.kibaos.Kiba1. It is plain
+# Views code: the shell hands it a parent window and it draws the card there, so
+# it does not depend on //ash and cannot form a cycle with the shell.
+
+source_set("assistant_card") {
+  sources = [
+    "assistant_card.cc",
+    "assistant_card.h",
+  ]
+
+  deps = [
+    "//base",
+    "//skia",
+    "//ui/aura",
+    "//ui/base",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+}

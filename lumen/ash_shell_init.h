@@ -40,6 +40,7 @@ class TestContextFactories;
 
 namespace kibaos {
 
+class KibaAssistant;
 class LumenViewsDelegate;
 class ShellGlue;
 
@@ -79,6 +80,9 @@ class AshShellInit {
   void StopShutdownSignalHandling();
   void OnShutdownPoll();
 
+  // The Gummi assistant card, live for as long as the shell is. Empty when
+  // there is no session bus for org.kibaos.Kiba1.
+  std::unique_ptr<KibaAssistant> assistant_;
   std::unique_ptr<PrefService> local_state_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;

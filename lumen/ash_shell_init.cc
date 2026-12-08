@@ -17,6 +17,7 @@
 #include "base/run_loop.h"
 #include "base/time/time.h"
 #include "components/prefs/pref_service.h"
+#include "lumen/kibaos_assistant.h"
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/lumen_shell_delegate.h"
@@ -139,6 +140,14 @@ bool AshShellInit::Init(ShellGlue* glue) {
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
 
+  // The assistant card is shell UI, so it needs Ash's root window. Starting it
+  // also asks org.kibaos.Kiba1 for its state, which is what activates the
+  // daemon; a session without a session bus simply gets no card.
+  assistant_ = std::make_unique<KibaAssistant>();
+  if (!assistant_->Start(ash::Shell::GetPrimaryRootWindow())) {
+    assistant_.reset();
+  }
+
   initialised_ = true;
   LOG(INFO) << "Ash shell created and initialised.";
   return true;
@@ -217,6 +226,10 @@ void AshShellInit::Shutdown() {
   StopShutdownSignalHandling();
 
   if (ash::Shell::HasInstance()) {
+    // The card is parented to the root window, so it has to go before the shell
+    // destroys its windows.
+    assistant_.reset();
+
     // Stop event dispatch before tearing the shell down, as Chrome's browser
     // process did; Ash asserts on this in debug builds.
     ash::Shell::Get()->ShutdownEventDispatch();

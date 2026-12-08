@@ -5,6 +5,10 @@ assert(is_chromeos)
 # KibaOS path, environment and preference glue.
 source_set("kibaos_glue") {
   sources = [
+    "kibaos_assistant.cc",
+    "kibaos_assistant.h",
+    "kibaos_assistant_client.cc",
+    "kibaos_assistant_client.h",
     "kibaos_environment.cc",
     "kibaos_environment.h",
     "kibaos_paths.cc",
@@ -17,9 +21,12 @@ source_set("kibaos_glue") {
   deps = [
     ":lumen_shell_delegate",
     "//ash/public/cpp",
+    "//ash/system/kibaos:assistant_card",
     "//base",
     "//components/prefs",
     "//components/version_info",
+    "//dbus",
+    "//ui/gfx",
   ]
 }
 
