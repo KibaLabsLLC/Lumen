@@ -4,6 +4,7 @@
 
 #include "lumen/kibaos_environment.h"
 
+#include <optional>
 #include <string>
 
 #include "base/environment.h"
@@ -28,15 +29,17 @@ std::string GetVersionString() {
 
 version_info::Channel GetChannel() {
   auto env = base::Environment::Create();
-  std::string channel_str;
-  if (!env->GetVar(kChannelEnvVar, &channel_str)) {
+  // GetVar returns nullopt when the variable is unset. A variable that is set
+  // to the empty string is not a channel, so it falls through to UNKNOWN.
+  const std::optional<std::string> channel_str = env->GetVar(kChannelEnvVar);
+  if (!channel_str.has_value()) {
     return version_info::Channel::UNKNOWN;
   }
 
-  if (channel_str == "stable") return version_info::Channel::STABLE;
-  if (channel_str == "beta")   return version_info::Channel::BETA;
-  if (channel_str == "dev")    return version_info::Channel::DEV;
-  if (channel_str == "canary") return version_info::Channel::CANARY;
+  if (*channel_str == "stable") return version_info::Channel::STABLE;
+  if (*channel_str == "beta")   return version_info::Channel::BETA;
+  if (*channel_str == "dev")    return version_info::Channel::DEV;
+  if (*channel_str == "canary") return version_info::Channel::CANARY;
   return version_info::Channel::UNKNOWN;
 }
 
@@ -49,8 +52,8 @@ void SetUpLockedFullscreenEnvironment() {
 
 bool IsLoggingRedirectDisabled() {
   auto env = base::Environment::Create();
-  std::string val;
-  return env->GetVar(kLoggingRedirectDisabledEnvVar, &val) && val == "1";
+  return env->GetVar(kLoggingRedirectDisabledEnvVar)
+             .value_or(std::string()) == "1";
 }
 
 }  // namespace kibaos

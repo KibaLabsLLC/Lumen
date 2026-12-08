@@ -5,6 +5,7 @@
 #include "lumen/kibaos_assistant_client.h"
 
 #include <memory>
+#include <utility>
 
 #include "base/check.h"
 #include "base/functional/bind.h"
@@ -49,7 +50,8 @@ bool AssistantClient::Start(Observer* observer) {
   // A private connection keeps the shell's assistant traffic off any other
   // dbus::Bus the process shares.
   options.connection_type = dbus::Bus::PRIVATE;
-  bus_ = base::MakeRefCounted<dbus::Bus>(options);
+  // dbus::Bus takes the options by value and they are move-only.
+  bus_ = base::MakeRefCounted<dbus::Bus>(std::move(options));
   if (!bus_->Connect()) {
     LOG(WARNING) << "No session bus; the Gummi assistant card stays out of the "
                     "shell.";
@@ -60,36 +62,38 @@ bool AssistantClient::Start(Observer* observer) {
 
   proxy_ = bus_->GetObjectProxy(kServiceName, dbus::ObjectPath(kObjectPath));
 
+  // OnConnectedCallback runs with the interface name, the signal name and the
+  // result, so the handler takes them from the proxy rather than binding them.
   proxy_->ConnectToSignal(
       kInterface, "StateChanged",
       base::BindRepeating(&AssistantClient::OnStateChanged,
                           weak_factory_.GetWeakPtr()),
       base::BindOnce(&AssistantClient::OnSignalConnected,
-                     weak_factory_.GetWeakPtr(), kInterface));
+                     weak_factory_.GetWeakPtr()));
   proxy_->ConnectToSignal(
       kInterface, "WakeHeard",
       base::BindRepeating(&AssistantClient::OnWakeHeard,
                           weak_factory_.GetWeakPtr()),
       base::BindOnce(&AssistantClient::OnSignalConnected,
-                     weak_factory_.GetWeakPtr(), kInterface));
+                     weak_factory_.GetWeakPtr()));
   proxy_->ConnectToSignal(
       kInterface, "Transcribed",
       base::BindRepeating(&AssistantClient::OnTranscribed,
                           weak_factory_.GetWeakPtr()),
       base::BindOnce(&AssistantClient::OnSignalConnected,
-                     weak_factory_.GetWeakPtr(), kInterface));
+                     weak_factory_.GetWeakPtr()));
   proxy_->ConnectToSignal(
       kInterface, "Answered",
       base::BindRepeating(&AssistantClient::OnAnswered,
                           weak_factory_.GetWeakPtr()),
       base::BindOnce(&AssistantClient::OnSignalConnected,
-                     weak_factory_.GetWeakPtr(), kInterface));
+                     weak_factory_.GetWeakPtr()));
   proxy_->ConnectToSignal(
       kInterface, "Level",
       base::BindRepeating(&AssistantClient::OnLevel,
                           weak_factory_.GetWeakPtr()),
       base::BindOnce(&AssistantClient::OnSignalConnected,
-                     weak_factory_.GetWeakPtr(), kInterface));
+                     weak_factory_.GetWeakPtr()));
 
   RequestProperty("State");
   RequestProperty("Status");
