@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- KibaOS desktop render.
+     A static 1:1 reconstruction of the Ash desktop the Lumen shell paints when
+     a session starts with no windows open: the solid KibaOS canvas, the shelf
+     stretched border to border, the launcher pill at its left edge, and the
+     status area (clock, network, battery) at its right edge. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KibaOS desktop</title>
+    <link rel="stylesheet" href="desktop.css" />
+  </head>
+  <body>
+    <div class="desktop">
+      <div class="taskbar">
+        <!-- ShelfNavigationWidget: the navigation controls' own surface. -->
+        <div class="navigation">
+          <!-- HomeButton, which in clamshell is the launcher. -->
+          <div class="launcher" role="img" aria-label="Launcher"></div>
+        </div>
+
+        <!-- StatusAreaWidget, right aligned: UnifiedSystemTray, which is the
+             clock followed by the network and power tray items. -->
+        <div class="status-area">
+          <span class="status-area__clock" id="clock"></span>
+          <span
+            class="status-area__icon"
+            data-icon="assets/icons/wifi.svg"
+            role="img"
+            aria-label="Network"
+          ></span>
+          <span
+            class="status-area__icon"
+            data-icon="assets/icons/battery.svg"
+            data-charge-rect="7,6,6,10"
+            role="img"
+            aria-label="Battery"
+          ></span>
+        </div>
+      </div>
+    </div>
+    <script src="desktop.js"></script>
+  </body>
+</html>

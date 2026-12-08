@@ -1,0 +1,175 @@
+/* KibaOS desktop render.
+ *
+ * Every value below is copied from the code that paints the real desktop. The
+ * source of each one is named next to it, so the render can be checked against
+ * the shell rather than against a design file.
+ */
+
+:root {
+  /* ash/style/kibaos_theme.h: kCanvasTop and kCanvasBottom describe "the
+   * default desktop backdrop: a vertical blue gradient". The wallpaper itself
+   * is an image the launcher passes in with --default-wallpaper-large (the
+   * kibaos-kai art package installs /usr/share/kibaos/default-wallpaper.png,
+   * which is not part of this checkout), so the backdrop here is rebuilt from
+   * the two tokens that define it. When the image is missing the shell falls
+   * back to a solid kCanvasTop
+   * (ash/wallpaper/wallpaper_controller_impl.cc kDefaultWallpaperColor). */
+  --kibaos-canvas-top: #dce8fb;
+  --kibaos-canvas-bottom: #eef4fe;
+
+  /* ui/chromeos/styles/cros_sys_colors.json5 `system-base-elevated`
+   * (= `surface3` = blend(primary40 11%, neutral99)):
+   * 0x0b/0x5b/0xe6 at 11% over 0xfb/0xfc/0xff.
+   * ShelfConfig::GetShelfBaseLayerColorId() picks it when the system blur
+   * feature is on, which is how KibaOS ships. */
+  --taskbar-surface: #e0eafc;
+
+  /* ash/style/kibaos_theme.h kTaskbarCornerRadius: "a 12 px soft-square
+   * taskbar that stretches border to border". Applied to the two top corners
+   * by ShelfBackgroundView::SetRoundedCornerRadius. */
+  --taskbar-radius: 12px;
+
+  /* ash/public/cpp/shelf_config.cc: clamshell shelf_size() is 48 and
+   * control_size() is 36; control_border_radius() is control_size() / 2. */
+  --shelf-height: 48px;
+  --control-size: 36px;
+  --control-radius: 18px;
+  /* control_button_edge_spacing(is_primary_axis_edge=true) in clamshell. */
+  --control-edge: 6px;
+
+  /* The launcher pill: HomeButton paints a rounded rect of
+   * `cros.sys.system-on-base` = rgba(neutralvariant99 #f9fbff, 0.6), and a ring
+   * of `cros.sys.on-surface` (neutral10) at radius 7 with a 1.5 px stroke
+   * (ash/shelf/home_button.cc PaintButtonContents). */
+  --launcher-surface: rgba(249, 251, 255, 0.6);
+  --launcher-ring: #101724;
+  --launcher-ring-radius: 6.25px; /* ceil(7) - 1.5 / 2 */
+  --launcher-ring-width: 1.5px;
+
+  /* ash/system/tray/tray_constants.h: kTrayItemSize 32, kUnifiedTrayIconSize 18,
+   * kTrayTextFontSizeIncrease 2. ash/system/status_area_widget_delegate.cc:
+   * kPaddingBetweenTrayItems 8, and the edge child gets the shelf's primary
+   * edge spacing (6). The tray container adds 4 px of hit-region padding. */
+  --tray-item-size: 32px;
+  --tray-icon-size: 18px;
+  --tray-gap: 8px;
+  --tray-edge: 6px;
+  --tray-hit-padding: 4px;
+  --on-surface: #101724;
+
+  /* Ash derives the tray text from the default font list with
+   * kTrayTextFontSizeIncrease (2) added, in medium weight. KibaOS typography
+   * (ui/chromeos/styles/cros_gm3_typography.json5) names Kiba Sans. */
+  --tray-font: "Kiba Sans Text", "Kiba Sans", "Noto Sans", Roboto, sans-serif;
+  --tray-font-size: 14px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(
+    180deg,
+    var(--kibaos-canvas-top),
+    var(--kibaos-canvas-bottom)
+  );
+  overflow: hidden;
+}
+
+.desktop {
+  position: fixed;
+  inset: 0;
+}
+
+/* The shelf (ShelfWidget) covers the bottom of the display border to border.
+ * Its background layer is extended 60 px past the screen edge so that only the
+ * top two corners are ever visible, which is why only those are rounded. */
+.taskbar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--shelf-height);
+  border-radius: var(--taskbar-radius) var(--taskbar-radius) 0 0;
+  background: var(--taskbar-surface);
+  /* ShelfBackgroundView::OnPaintBorder draws a views::HighlightBorder of
+   * kHighlightBorderThickness (1) over the background. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* The navigation controls share a widget (ShelfNavigationWidget). Its layer is
+ * rounded and translucent (SurfaceStyleFor(kRaised), radius
+ * control_border_radius), but the widget paints no fill of its own: what shows
+ * is the blur of the taskbar behind it, which on the solid KibaOS backdrop
+ * leaves nothing visible. The pill below is the only surface the launcher
+ * actually paints. */
+.navigation {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--control-size) + 2 * var(--control-edge));
+  height: var(--shelf-height);
+}
+
+/* HomeButton: a 36 px rounded square of the shelf control color at radius 18,
+ * holding the launcher ring. */
+.launcher {
+  position: absolute;
+  left: var(--control-edge);
+  top: calc((var(--shelf-height) - var(--control-size)) / 2);
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: var(--control-radius);
+  background: var(--launcher-surface);
+  display: grid;
+  place-items: center;
+}
+
+.launcher::before {
+  content: "";
+  width: calc(2 * var(--launcher-ring-radius));
+  height: calc(2 * var(--launcher-ring-radius));
+  border-radius: 50%;
+  border: var(--launcher-ring-width) solid var(--launcher-ring);
+  box-sizing: border-box;
+}
+
+/* The status area is flush with the right edge of the shelf. The unified tray
+ * holds the clock, the network icon and the battery icon in that order; each
+ * item is 32 px on the primary axis and 48 px tall, with the shelf's vertical
+ * padding. */
+.status-area {
+  position: absolute;
+  right: var(--tray-edge);
+  bottom: 0;
+  height: var(--shelf-height);
+  display: flex;
+  align-items: center;
+  gap: var(--tray-gap);
+  padding: 0 var(--tray-hit-padding);
+}
+
+.status-area__clock {
+  font: 500 var(--tray-font-size) / 1 var(--tray-font);
+  color: var(--on-surface);
+  white-space: nowrap;
+  padding: 0 var(--tray-hit-padding);
+  /* TimeView keeps the label on a single line, vertically centered in the
+   * 32 px item. */
+  line-height: var(--tray-item-size);
+}
+
+.status-area__icon {
+  width: var(--tray-item-size);
+  height: var(--tray-item-size);
+  display: grid;
+  place-items: center;
+  color: var(--on-surface);
+}
+
+.status-area__icon svg {
+  width: var(--tray-icon-size);
+  height: var(--tray-icon-size);
+  display: block;
+}
