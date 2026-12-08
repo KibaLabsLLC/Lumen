@@ -511,7 +511,11 @@ group("native_ui_types") {
 source_set("native_ui_types_sources") {
   visibility = [ ":*" ]  # Depend on through ":native_ui_types".
 
-  public = [ "native_ui_types.h" ]
+  public = [
+    "native_ui_types.h",
+    # Forwarding header for code that still includes the pre-rename name.
+    "native_widget_types.h",
+  ]
 
   public_deps = [ "//base" ]
 
