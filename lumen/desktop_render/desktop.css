@@ -10,8 +10,10 @@
    * backdrop". The launcher passes the wallpaper in with
    * --default-wallpaper-large (the kibaos-kai art package installs
    * /usr/share/kibaos/default-wallpaper.png, which is not part of this
-   * checkout), so the artwork in assets/wallpaper.jpg stands in for it. When no
-   * wallpaper is set the shell falls back to a solid kCanvasTop
+   * checkout). The render reads the wallpaper from the repo instead:
+   * lumen/desktop_render/assets/wallpaper.png. Put your own picture at that
+   * path, with that name, and the desktop shows it. When no wallpaper is set
+   * the shell falls back to a solid kCanvasTop
    * (ash/wallpaper/wallpaper_controller_impl.cc kDefaultWallpaperColor). */
   --kibaos-canvas-top: #dce8fb;
   --kibaos-canvas-bottom: #eef4fe;
@@ -130,10 +132,13 @@ body {
 }
 
 body {
-  /* The wallpaper the session is given; the canvas color stays underneath as
-   * the shell's own fallback. */
+  /* The wallpaper the session is given, loaded from
+   * lumen/desktop_render/assets/wallpaper.png; the canvas color stays
+   * underneath as the shell's own fallback. WallpaperController scales the
+   * image to cover the display, which is what `cover` does here, so any size
+   * and aspect ratio works. */
   background-color: var(--kibaos-canvas-top);
-  background-image: url("assets/wallpaper.jpg");
+  background-image: url("assets/wallpaper.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
