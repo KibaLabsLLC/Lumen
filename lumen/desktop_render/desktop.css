@@ -95,11 +95,16 @@
    * 0x1B, 0x33) (ash/style/kibaos_theme.cc). */
   --window-hairline: rgba(15, 27, 51, 0.12);
 
-  /* The card inside the window is the raised layer: alpha 0.94
-   * (kRaisedSurfaceAlpha), blur sigma 18 (kRaisedBackdropBlurSigma), radius 20
-   * (kRaisedCornerRadius = ash::kibaos::kCardCornerRadius). */
-  --card-surface: rgba(255, 255, 255, 0.94);
-  --card-blur: 18px;
+  /* The card inside the window is an ash::RoundedContainer
+   * (ash/style/rounded_container.cc): a solid background of
+   * `cros.sys.system-on-base` = rgba(neutralvariant99 #f9fbff, 0.6) on a layer
+   * that does not fill its bounds opaquely, at the KibaOS card radius 20
+   * (kCardCornerRadius). The container paints no blur of its own: it lets the
+   * glass of the window under it show through, which is where the blur is.
+   *
+   * The 0.94 raised alpha (kRaisedSurfaceAlpha) belongs to menus, not cards:
+   * the mixer paints it on kColorAshSystemUIMenuBackground. */
+  --card-surface: rgba(249, 251, 255, 0.6);
   --card-radius: 20px;
   --card-padding: 20px;
 
@@ -217,14 +222,12 @@ body {
   display: flex;
 }
 
-/* The raised layer: a card on the window surface. It blurs more of the sheet
- * under it, which is what makes a stack of KibaOS sheets read as depth. */
+/* The card, painted the way ash::RoundedContainer paints one: 60% white over
+ * the window's glass, so the desktop hue stays in the sheet. */
 .card {
   flex: 1;
   border-radius: var(--card-radius);
   background: var(--card-surface);
-  -webkit-backdrop-filter: blur(var(--card-blur));
-  backdrop-filter: blur(var(--card-blur));
   padding: var(--card-padding);
   box-sizing: border-box;
   display: flex;
