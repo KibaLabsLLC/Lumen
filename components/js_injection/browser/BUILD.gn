@@ -19,7 +19,6 @@ source_set("browser") {
 
   deps = [
     "//base",
-    "//components/js_injection/common:common_mojom",
     "//components/origin_matcher",
     "//mojo/public/cpp/bindings",
     "//url",

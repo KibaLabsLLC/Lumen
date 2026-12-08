@@ -34,7 +34,6 @@ static_library("content") {
     "//components/origin_trials:common",
     "//components/prefs",
     "//components/services/storage",
-    "//components/services/storage/privileged/mojom",
     "//components/site_isolation",
     "//components/webid",
     "//net",

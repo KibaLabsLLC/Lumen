@@ -27,7 +27,6 @@ component("cpp") {
     "//components/services/storage:storage_features",
     "//components/services/storage/public/cpp/buckets",
     "//components/services/storage/public/cpp/filesystem",
-    "//components/services/storage/public/mojom",
     "//net",
     "//third_party/snappy",
     "//third_party/zstd:decompress",

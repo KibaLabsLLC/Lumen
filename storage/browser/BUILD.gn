@@ -217,7 +217,6 @@ component("browser") {
 
   public_deps = [
     "//components/services/filesystem/public/mojom",
-    "//components/services/storage/public/mojom",
     "//storage/common",
   ]
   deps = [
@@ -234,7 +233,6 @@ component("browser") {
     "//services/network/public/cpp",
     "//services/network/public/mojom",
     "//sql",
-    "//storage/browser/quota:mojo_bindings",
     "//third_party/leveldatabase",
     "//third_party/sqlite",
     "//url",
@@ -334,7 +332,6 @@ source_set("unittests") {
     "//services/network/public/cpp",
     "//services/network/public/mojom",
     "//sql:test_support",
-    "//storage/browser/quota:mojo_bindings",
     "//testing/gtest",
     "//third_party/leveldatabase",
     "//third_party/sqlite",
@@ -399,7 +396,6 @@ static_library("test_support") {
     "//build:chromeos_buildflags",
     "//components/file_access",
     "//components/services/storage/public/cpp",
-    "//components/services/storage/public/mojom",
     "//net:test_support",
     "//services/network:network_service",
     "//testing/gtest",

@@ -67,7 +67,6 @@ source_set("browser") {
   public_deps = [
     "//build:android_buildflags",
     "//components/media_router/common",
-    "//components/media_router/common/mojom:media_router",
     "//extensions/buildflags",
   ]
 
