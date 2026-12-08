@@ -7,6 +7,7 @@
 
 #include "ash/ash_export.h"
 #include "base/containers/span.h"
+#include "ui/aura/kibaos_window_effects.h"
 #include "ui/color/color_provider_key.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
@@ -75,11 +76,22 @@ ASH_EXPORT inline constexpr int kWindowHeaderHeight = 48;
 ASH_EXPORT inline constexpr int kWindowControlSize = 32;
 ASH_EXPORT inline constexpr int kWindowHeaderInset = 12;
 
-// The surface model: KibaOS is corporate flat, so surfaces are fully opaque
-// and no backdrop blur is installed. The palette, not translucency, carries
-// the surface hierarchy.
-ASH_EXPORT inline constexpr float kSurfaceAlpha = 1.0f;
-ASH_EXPORT inline constexpr float kBackdropBlurSigma = 0.0f;
+// The surface model: KibaOS is layered glass. Every surface is a translucent
+// sheet over what is behind it, and the layer it belongs to decides how much
+// shows through: the base layer carries windows and the taskbar, the raised
+// layer carries cards, menus and the shelf navigation controls, and the overlay
+// layer carries dialogs and trays.
+//
+// The alpha, blur and radius of a layer live in ui/aura/kibaos_window_effects.h
+// so the compositor and the UI cannot drift apart; these helpers expose them to
+// Ash code that paints its own surface color or applies its own window style.
+ASH_EXPORT aura::kibaos::SurfaceStyle SurfaceStyleFor(
+    aura::kibaos::SurfaceLayer layer);
+
+// The surface color painted for `layer` with the layer's alpha baked in, so a
+// view filled with it lets the blurred backdrop through.
+ASH_EXPORT SkColor SurfaceColor(aura::kibaos::SurfaceLayer layer, bool dark);
+
 ASH_EXPORT inline constexpr float kBackdropBlurQuality = 0.33f;
 
 // The number of accent colors in the KibaOS color palette.

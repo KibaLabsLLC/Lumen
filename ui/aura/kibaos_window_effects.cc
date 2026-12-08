@@ -19,11 +19,49 @@ namespace {
 // for a backdrop blur nobody can see.
 constexpr float kOpaqueSurfaceAlpha = 0.995f;
 
+// Per-layer surface metrics. The alpha decides how much of the desktop shows
+// through a sheet and the blur how much of its detail: the layer a surface
+// belongs to is what makes a stack of sheets read as depth rather than as
+// several unrelated panels.
+constexpr float kBaseSurfaceAlpha = 0.88f;
+constexpr float kRaisedSurfaceAlpha = 0.94f;
+constexpr float kOverlaySurfaceAlpha = 0.90f;
+
+constexpr float kBaseBackdropBlurSigma = 12.0f;
+constexpr float kRaisedBackdropBlurSigma = 18.0f;
+constexpr float kOverlayBackdropBlurSigma = 24.0f;
+
+// Cards and navigation controls sit inside a base surface, so they take the
+// card radius; dialogs are full panels and take the panel radius.
+constexpr float kRaisedCornerRadius = 20.0f;
+
 // The compositor rejects blur qualities outside of this range.
 constexpr float kMinBackdropBlurQuality = 0.1f;
 constexpr float kMaxBackdropBlurQuality = 1.0f;
 
 }  // namespace
+
+SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer) {
+  SurfaceStyle style;
+  switch (layer) {
+    case SurfaceLayer::kBase:
+      style.corner_radius = kWindowCornerRadius;
+      style.surface_alpha = kBaseSurfaceAlpha;
+      style.backdrop_blur_sigma = kBaseBackdropBlurSigma;
+      break;
+    case SurfaceLayer::kRaised:
+      style.corner_radius = kRaisedCornerRadius;
+      style.surface_alpha = kRaisedSurfaceAlpha;
+      style.backdrop_blur_sigma = kRaisedBackdropBlurSigma;
+      break;
+    case SurfaceLayer::kOverlay:
+      style.corner_radius = kWindowCornerRadius;
+      style.surface_alpha = kOverlaySurfaceAlpha;
+      style.backdrop_blur_sigma = kOverlayBackdropBlurSigma;
+      break;
+  }
+  return style;
+}
 
 void ApplySurfaceStyle(Window* window, const SurfaceStyle& style) {
   CHECK(window);

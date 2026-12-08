@@ -7,14 +7,18 @@
 #include "ash/public/cpp/shelf_config.h"
 #include "ash/shelf/shelf_button_delegate.h"
 #include "ash/shell.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/style_util.h"
+#include "base/time/time.h"
 #include "chromeos/constants/chromeos_features.h"
 #include "ui/accessibility/ax_node_data.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/color/color_id.h"
 #include "ui/display/screen.h"
+#include "ui/gfx/animation/tween.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/animation/flood_fill_ink_drop_ripple.h"
@@ -71,6 +75,13 @@ ShelfControlButton::ShelfControlButton(
       this, std::make_unique<ShelfControlButtonHighlightPathGenerator>());
   SetPaintToLayer();
   layer()->SetFillsBoundsOpaquely(false);
+
+  // The highlight is the control's answer to the pointer: it eases in quickly
+  // and out a little more slowly than it arrived. views::Button is already the
+  // animation delegate and repaints on every frame, so no delegate of our own is
+  // needed here.
+  highlight_animation_.SetSlideDuration(base::Milliseconds(160));
+  highlight_animation_.SetTweenType(gfx::Tween::EASE_OUT);
 }
 
 ShelfControlButton::~ShelfControlButton() = default;
@@ -83,6 +94,44 @@ gfx::Size ShelfControlButton::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
   return gfx::Size(ShelfConfig::Get()->control_size(),
                    ShelfConfig::Get()->control_size());
+}
+
+void ShelfControlButton::StateChanged(ButtonState old_state) {
+  ShelfButton::StateChanged(old_state);
+
+  if (GetState() == STATE_HOVERED || GetState() == STATE_PRESSED) {
+    highlight_animation_.Show();
+  } else {
+    highlight_animation_.Hide();
+  }
+  // A press changes the strength immediately rather than animating to it, so
+  // the paint has to catch up with the state right away.
+  SchedulePaint();
+}
+
+void ShelfControlButton::OnPaintBackground(gfx::Canvas* canvas) {
+  ShelfButton::OnPaintBackground(canvas);
+
+  const double highlight = highlight_animation_.GetCurrentValue();
+  if (highlight <= 0.0) {
+    return;
+  }
+
+  gfx::RectF bounds(GetLocalBounds());
+  // A press contracts the sheet onto the icon, so the control answers the
+  // pointer before the click lands.
+  const bool pressed = GetState() == STATE_PRESSED;
+  if (pressed) {
+    bounds.Inset(1.0f);
+  }
+
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  const int max_alpha = pressed ? 0x66 : 0x38;
+  flags.setColor(
+      SkColorSetA(kibaos::kPrimary, static_cast<int>(max_alpha * highlight)));
+  canvas->DrawRoundRect(bounds, ShelfConfig::Get()->control_border_radius(),
+                        flags);
 }
 
 BEGIN_METADATA(ShelfControlButton)

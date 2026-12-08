@@ -406,16 +406,15 @@ gfx::Size SystemDialogDelegateView::GetMaximumSize() const {
 void SystemDialogDelegateView::OnWidgetInitialized() {
   UpdateDialogSize();
 
-  // Ash dialogs are flat KibaOS panels: round the dialog window and paint an
-  // opaque surface. The metrics come from the KibaOS theme so the dialog
-  // matches the rest of the system surfaces.
+  // Ash dialogs are the top layer of the KibaOS surface stack: a rounded,
+  // translucent sheet that blurs the window behind it. The layer metrics come
+  // from the KibaOS theme so the dialog matches the rest of the system
+  // surfaces.
   if (auto* widget = GetWidget();
       widget && chromeos::features::IsSystemBlurEnabled()) {
-    aura::kibaos::SurfaceStyle style;
-    style.corner_radius = kibaos::kPanelCornerRadius;
-    style.backdrop_blur_sigma = kibaos::kBackdropBlurSigma;
+    aura::kibaos::SurfaceStyle style = kibaos::SurfaceStyleFor(
+        aura::kibaos::SurfaceLayer::kOverlay);
     style.backdrop_blur_quality = kibaos::kBackdropBlurQuality;
-    style.surface_alpha = kibaos::kSurfaceAlpha;
     aura::kibaos::ApplySurfaceStyle(widget->GetNativeWindow(), style);
   }
 }

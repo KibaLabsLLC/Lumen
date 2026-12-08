@@ -18,15 +18,16 @@ inline constexpr float kWindowCornerRadius = 24.0f;
 
 // The KibaOS window surface model.
 //
-// KibaOS windows are 24 px rounded flat panels: the compositor rounds the
-// window's layer and paints an opaque surface over the desktop. This is the
-// compositor-level counterpart of ash::kibaos (ash/style/kibaos_theme.h),
-// which owns the colors and metrics.
+// KibaOS surfaces are layered glass: the compositor rounds the window's layer,
+// the UI paints a translucent fill and the compositor blurs the desktop behind
+// it. Which layer a surface belongs to decides the alpha, the blur and the
+// radius, so one plane on the desktop and one dialog on top of it read as two
+// sheets of the same material. This is the compositor-level counterpart of
+// ash::kibaos (ash/style/kibaos_theme.h), which owns the colors.
 struct SurfaceStyle {
   // The radius applied to all four corners of the window layer, in DIP.
   float corner_radius = kWindowCornerRadius;
-  // The sigma of the backdrop blur, in DIP. Zero disables the backdrop filter;
-  // KibaOS surfaces are flat, so this stays at zero.
+  // The sigma of the backdrop blur, in DIP. Zero disables the backdrop filter.
   float backdrop_blur_sigma = 0.0f;
   // The backdrop blur quality in (0, 1]. Lower values are cheaper to draw.
   float backdrop_blur_quality = 0.33f;
@@ -35,6 +36,22 @@ struct SurfaceStyle {
   // painted by the UI layer (see ash/style/kibaos_theme.h).
   float surface_alpha = 1.0f;
 };
+
+// The layers of the KibaOS surface stack. Every layer is a translucent sheet;
+// a surface on a higher layer is painted over the ones below it and blurs more
+// of what is behind it.
+enum class SurfaceLayer {
+  // Window frames, the taskbar and other surfaces that meet the desktop.
+  kBase,
+  // Cards, menus and the shelf navigation controls: surfaces that sit on a base
+  // surface rather than on the desktop itself.
+  kRaised,
+  // Dialogs, trays and transient sheets over everything else.
+  kOverlay,
+};
+
+// The KibaOS style for `layer`: corner radius, surface alpha and backdrop blur.
+AURA_EXPORT SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer);
 
 // Applies the KibaOS surface model to `window`'s compositor layer: the layer
 // is rounded to `style.corner_radius`, the window is made translucent so the

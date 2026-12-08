@@ -18,12 +18,15 @@
 #include "ash/shelf/shelf_widget.h"
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/system/status_area_widget.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/metrics/histogram_macros.h"
+#include "chromeos/constants/chromeos_features.h"
+#include "ui/aura/kibaos_window_effects.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/compositor/animation_throughput_reporter.h"
 #include "ui/compositor/compositor.h"
@@ -437,6 +440,15 @@ void ShelfNavigationWidget::Initialize(aura::Window* container) {
   set_focus_on_creation(false);
   delegate_->SetEnableArrowKeyTraversal(true);
   SetContentsView(delegate_);
+  // The navigation controls share one raised KibaOS surface: a translucent
+  // sheet that blurs the taskbar and desktop behind it, so the home and back
+  // controls read as one floating element instead of as loose icons.
+  if (chromeos::features::IsSystemBlurEnabled()) {
+    aura::kibaos::SurfaceStyle style =
+        kibaos::SurfaceStyleFor(aura::kibaos::SurfaceLayer::kRaised);
+    style.corner_radius = ShelfConfig::Get()->control_border_radius();
+    aura::kibaos::ApplySurfaceStyle(GetNativeWindow(), style);
+  }
   SetSize(CalculateIdealSize(/*only_visible_area=*/false));
   UpdateLayout(/*animate=*/false);
 }

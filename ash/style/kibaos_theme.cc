@@ -32,9 +32,9 @@ constexpr std::array<SkColor, kAccentColorCount> kAccentColors = {
     SkColorSetRGB(0x0F, 0x7B, 0xC4),  // Deep blue
 };
 
-// Flat surfaces. KibaOS is corporate flat: surfaces are fully opaque and the
-// palette carries the hierarchy instead of translucency (see
-// ui/aura/kibaos_window_effects.h).
+// Surface base hues. These are the colors a layer paints; the layer's alpha is
+// applied on top of them by SurfaceColor(), so a sheet keeps its hue and lets
+// the blurred backdrop through (see ui/aura/kibaos_window_effects.h).
 constexpr SkColor kSurfaceLight = SkColorSetRGB(0xFF, 0xFF, 0xFF);
 constexpr SkColor kSurfaceDark = SkColorSetRGB(0x1E, 0x28, 0x3C);
 constexpr SkColor kSurfaceInactiveLight = SkColorSetRGB(0xF5, 0xF8, 0xFF);
@@ -59,6 +59,13 @@ bool IsDarkMode(const ui::ColorProviderKey& key) {
   return key.color_mode == ui::ColorProviderKey::ColorMode::kDark;
 }
 
+// The alpha byte of `layer`'s surface, for the colors whose base hue differs
+// from the layer's own surface color (inactive frames, menus, dialogs).
+int SurfaceAlphaByte(aura::kibaos::SurfaceLayer layer) {
+  const float alpha = aura::kibaos::SurfaceStyleForLayer(layer).surface_alpha;
+  return static_cast<int>(alpha * 255.0f + 0.5f);
+}
+
 }  // namespace
 
 base::span<const SkColor> AccentColors() {
@@ -73,23 +80,54 @@ gfx::RoundedCornersF WindowRoundedCorners() {
   return gfx::RoundedCornersF(kWindowCornerRadius);
 }
 
+aura::kibaos::SurfaceStyle SurfaceStyleFor(aura::kibaos::SurfaceLayer layer) {
+  aura::kibaos::SurfaceStyle style = aura::kibaos::SurfaceStyleForLayer(layer);
+  // The KibaOS radius scale follows what a sheet is rather than which layer it
+  // is on: windows and panels take the window radius, cards and the navigation
+  // controls the card radius.
+  switch (layer) {
+    case aura::kibaos::SurfaceLayer::kBase:
+      style.corner_radius = kWindowCornerRadius;
+      break;
+    case aura::kibaos::SurfaceLayer::kRaised:
+      style.corner_radius = kCardCornerRadius;
+      break;
+    case aura::kibaos::SurfaceLayer::kOverlay:
+      style.corner_radius = kPanelCornerRadius;
+      break;
+  }
+  return style;
+}
+
+SkColor SurfaceColor(aura::kibaos::SurfaceLayer layer, bool dark) {
+  return SkColorSetA(dark ? kSurfaceDark : kSurfaceLight,
+                     SurfaceAlphaByte(layer));
+}
+
 void AddKibaosColorMixer(ui::ColorProvider* provider,
                          const ui::ColorProviderKey& key) {
   ui::ColorMixer& mixer = provider->AddMixer();
   const bool dark = IsDarkMode(key);
 
-  // Window frames and other floating surfaces are KibaOS glass panels. A
-  // user-selected custom theme owns the frame colors, so only apply the KibaOS
-  // frame when there is no custom theme.
+  // Window frames and other floating surfaces are KibaOS glass: each one paints
+  // its layer's alpha so the blur installed by aura::kibaos::ApplySurfaceStyle
+  // shows the desktop through the sheet. A user-selected custom theme owns the
+  // frame colors, so only apply the KibaOS frame when there is no custom theme.
   if (!key.custom_theme) {
-    mixer[ui::kColorFrameActive] = {dark ? kSurfaceDark : kSurfaceLight};
-    mixer[ui::kColorFrameInactive] = {dark ? kSurfaceInactiveDark
-                                           : kSurfaceInactiveLight};
+    mixer[ui::kColorFrameActive] = {
+        SurfaceColor(aura::kibaos::SurfaceLayer::kBase, dark)};
+    mixer[ui::kColorFrameInactive] = {
+        SkColorSetA(dark ? kSurfaceInactiveDark : kSurfaceInactiveLight,
+                    SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kBase))};
   }
-  mixer[kColorAshKibaosDialogBackgroundColor] = {dark ? kDialogSurfaceDark
-                                                      : kDialogSurfaceLight};
-  mixer[ui::kColorAshSystemUIMenuBackground] = {dark ? kMenuSurfaceDark
-                                                : kMenuSurfaceLight};
+  // Dialogs are the overlay layer: the most translucent sheet of the stack.
+  mixer[kColorAshKibaosDialogBackgroundColor] = {
+      SkColorSetA(dark ? kDialogSurfaceDark : kDialogSurfaceLight,
+                  SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kOverlay))};
+  // Menus are raised surfaces: they sit on a panel, not on the desktop.
+  mixer[ui::kColorAshSystemUIMenuBackground] = {
+      SkColorSetA(dark ? kMenuSurfaceDark : kMenuSurfaceLight,
+                  SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kRaised))};
   // Menu rows use the sheet's pale blue selection fill.
   const SkColor menu_selection =
       dark ? SkColorSetA(SkColorSetRGB(0x7E, 0xA9, 0xF6), 0x3D)
