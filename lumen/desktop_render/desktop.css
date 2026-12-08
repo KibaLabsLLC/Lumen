@@ -6,13 +6,12 @@
  */
 
 :root {
-  /* ash/style/kibaos_theme.h: kCanvasTop and kCanvasBottom describe "the
-   * default desktop backdrop: a vertical blue gradient". The wallpaper itself
-   * is an image the launcher passes in with --default-wallpaper-large (the
-   * kibaos-kai art package installs /usr/share/kibaos/default-wallpaper.png,
-   * which is not part of this checkout), so the backdrop here is rebuilt from
-   * the two tokens that define it. When the image is missing the shell falls
-   * back to a solid kCanvasTop
+  /* ash/style/kibaos_theme.h: kCanvasTop describes "the default desktop
+   * backdrop". The launcher passes the wallpaper in with
+   * --default-wallpaper-large (the kibaos-kai art package installs
+   * /usr/share/kibaos/default-wallpaper.png, which is not part of this
+   * checkout), so the artwork in assets/wallpaper.jpg stands in for it. When no
+   * wallpaper is set the shell falls back to a solid kCanvasTop
    * (ash/wallpaper/wallpaper_controller_impl.cc kDefaultWallpaperColor). */
   --kibaos-canvas-top: #dce8fb;
   --kibaos-canvas-bottom: #eef4fe;
@@ -62,6 +61,44 @@
    * (ui/chromeos/styles/cros_gm3_typography.json5) names Kiba Sans. */
   --tray-font: "Kiba Sans Text", "Kiba Sans", "Noto Sans", Roboto, sans-serif;
   --tray-font-size: 14px;
+
+  /* The KibaOS window surface (ui/aura/kibaos_window_effects.cc):
+   *   base layer    -> alpha 0.88 (kBaseSurfaceAlpha), blur sigma 12
+   *                    (kBaseBackdropBlurSigma), radius 24
+   *                    (kWindowCornerRadius = chromeos::kRoundedWindowCornerRadius).
+   * The frame color is `ui::kColorFrameActive` = ash::kibaos::SurfaceColor(kBase,
+   * light) = white at the base alpha (ash/style/kibaos_theme.cc mixer). */
+  --window-radius: 24px;
+  --window-surface: rgba(255, 255, 255, 0.88);
+  --window-blur: 12px;
+
+  /* The frame header height is the caption button container's height:
+   * views::GetCaptionButtonLayoutSize(kNonBrowserCaption) is 40 when rounded
+   * windows are on (ui/views/window/caption_button_layout_constants.cc), and
+   * FrameHeader::GetHeaderHeight() returns exactly that.
+   * The title color is DefaultFrameHeader::GetTitleColor(): the frame is light,
+   * so the title is SkColorSetRGB(40, 40, 40) blended for contrast. */
+  --window-header-height: 40px;
+  --window-title: #282828;
+  --window-title-size: 13px;
+  --window-title-inset: 8px;
+  /* ui::kColorAshWindowHeaderStrokeColor = kHairline = ARGB(0x1F, 0x0F,
+   * 0x1B, 0x33) (ash/style/kibaos_theme.cc). */
+  --window-hairline: rgba(15, 27, 51, 0.12);
+
+  /* The card inside the window is the raised layer: alpha 0.94
+   * (kRaisedSurfaceAlpha), blur sigma 18 (kRaisedBackdropBlurSigma), radius 20
+   * (kRaisedCornerRadius = ash::kibaos::kCardCornerRadius). */
+  --card-surface: rgba(255, 255, 255, 0.94);
+  --card-blur: 18px;
+  --card-radius: 20px;
+  --card-padding: 20px;
+
+  /* KibaOS shadows are wide and navy instead of neutral black: kShadowKey
+   * ARGB(0x33, 0x1E, 0x28, 0x3C) and kShadowAmbient ARGB(0x1A, 0x1E, 0x28,
+   * 0x3C) (ash/style/kibaos_theme.cc). */
+  --window-shadow-key: rgba(30, 40, 60, 0.2);
+  --window-shadow-ambient: rgba(30, 40, 60, 0.1);
 }
 
 html,
@@ -71,11 +108,13 @@ body {
 }
 
 body {
-  background: linear-gradient(
-    180deg,
-    var(--kibaos-canvas-top),
-    var(--kibaos-canvas-bottom)
-  );
+  /* The wallpaper the session is given; the canvas color stays underneath as
+   * the shell's own fallback. */
+  background-color: var(--kibaos-canvas-top);
+  background-image: url("assets/wallpaper.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 
@@ -84,12 +123,93 @@ body {
   inset: 0;
 }
 
+/* One KibaOS window over the desktop. Its size and position are the only values
+ * in this file that the code cannot supply: a window's bounds are the session's,
+ * not the style's. The surface is the base layer of the glass stack, so the
+ * wallpaper shows through it and the blur softens what is behind. */
+.window {
+  position: absolute;
+  left: 32%;
+  top: 26%;
+  width: 640px;
+  height: 360px;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border-radius: var(--window-radius);
+  background: var(--window-surface);
+  -webkit-backdrop-filter: blur(var(--window-blur));
+  backdrop-filter: blur(var(--window-blur));
+  box-shadow:
+    0 16px 32px var(--window-shadow-key),
+    0 2px 8px var(--window-shadow-ambient);
+  /* FrameViewAsh clips the window layer to the window radius, so the header and
+   * the content share one rounded sheet. */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The frame header: caption button height tall, title on the left, a hairline
+ * under it. */
+.window__header {
+  height: var(--window-header-height);
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--window-title-inset);
+  border-bottom: 1px solid var(--window-hairline);
+  box-sizing: border-box;
+}
+
+.window__title {
+  font: 500 var(--window-title-size) / 1 var(--tray-font);
+  color: var(--window-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window__content {
+  flex: 1;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+/* The raised layer: a card on the window surface. It blurs more of the sheet
+ * under it, which is what makes a stack of KibaOS sheets read as depth. */
+.card {
+  flex: 1;
+  border-radius: var(--card-radius);
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  backdrop-filter: blur(var(--card-blur));
+  padding: var(--card-padding);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ash::kibaos::AccentColors(): the eight accent colors of the KibaOS palette,
+ * left to right. The dot size and spacing are the render's own. */
+.card__accents {
+  display: flex;
+  gap: 8px;
+}
+
+.card__accents span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
 /* The shelf (ShelfWidget) covers the bottom of the display border to border.
- * Its background layer is extended 60 px past the screen edge so that only the
- * top two corners are ever visible, which is why only those are rounded. */
+ * Its background layer sits above window content. */
 .taskbar {
   position: absolute;
   inset: auto 0 0 0;
+  z-index: 2;
   height: var(--shelf-height);
   border-radius: var(--taskbar-radius) var(--taskbar-radius) 0 0;
   background: var(--taskbar-surface);
@@ -101,9 +221,8 @@ body {
 /* The navigation controls share a widget (ShelfNavigationWidget). Its layer is
  * rounded and translucent (SurfaceStyleFor(kRaised), radius
  * control_border_radius), but the widget paints no fill of its own: what shows
- * is the blur of the taskbar behind it, which on the solid KibaOS backdrop
- * leaves nothing visible. The pill below is the only surface the launcher
- * actually paints. */
+ * is the blur of the taskbar behind it. The pill below is the only surface the
+ * launcher actually paints. */
 .navigation {
   position: absolute;
   left: 0;
@@ -136,9 +255,8 @@ body {
 }
 
 /* The status area is flush with the right edge of the shelf. The unified tray
- * holds the clock, the network icon and the battery icon in that order; each
- * item is 32 px on the primary axis and 48 px tall, with the shelf's vertical
- * padding. */
+ * holds the clock and then the network icon; each item is 32 px on the primary
+ * axis and 48 px tall, with the shelf's vertical padding. */
 .status-area {
   position: absolute;
   right: var(--tray-edge);

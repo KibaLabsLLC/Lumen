@@ -20,22 +20,30 @@ setInterval(updateClock, 1000);
 // provider (TrayItemView paints them with `cros.sys.on-surface`). Inline the
 // converted sources so CSS can tint them the same way.
 async function inlineIcon(element) {
-  const source = element.dataset.icon;
-  const response = await fetch(source);
+  const response = await fetch(element.dataset.icon);
   element.innerHTML = await response.text();
-
-  // battery_image_source.cc draws the charge level into kDefaultFillRect
-  // (7, 6, 6, 10) of the 20 dp battery icon, in the foreground color. A full
-  // battery fills the whole rect, which is the state drawn here.
-  if (element.dataset.chargeRect) {
-    const [x, y, width, height] = element.dataset.chargeRect.split(",");
-    element.querySelector("svg").insertAdjacentHTML(
-      "beforeend",
-      `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="currentColor"/>`,
-    );
-  }
 }
 
 for (const element of document.querySelectorAll(".status-area__icon[data-icon]")) {
   inlineIcon(element);
+}
+
+// ash::kibaos::AccentColors() in ash/style/kibaos_theme.cc: the eight accents
+// of the KibaOS palette, in palette order. The card in the window shows them.
+const accents = [
+  "#2f6bea", // Royal blue
+  "#4d6fe8", // Periwinkle
+  "#7a8bf0", // Lilac
+  "#2bb8b0", // Teal
+  "#29b6d8", // Aqua
+  "#39a9dc", // Sky
+  "#2a93d4", // Azure
+  "#0f7bc4", // Deep blue
+];
+
+const accentRow = document.querySelector(".card__accents");
+for (const color of accents) {
+  const dot = document.createElement("span");
+  dot.style.background = color;
+  accentRow.append(dot);
 }
