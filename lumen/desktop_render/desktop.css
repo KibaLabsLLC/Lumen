@@ -71,6 +71,13 @@
   --window-radius: 24px;
   --window-surface: rgba(255, 255, 255, 0.88);
   --window-blur: 12px;
+  /* The blur quality is 0.33 of the layer (kBackdropBlurQuality, and
+   * ApplySurfaceStyle clamps it into the compositor's 0.1 to 1 range). It sets
+   * how many samples the backdrop blur takes, so it has no CSS equivalent: a
+   * backdrop-filter takes the sigma and always samples at full quality. */
+  --window-blur-quality: 0.33;
+  /* The layer animator runs with gfx::Tween::LINEAR by default
+   * (ui/compositor/layer_animation_element.cc), so the keyframes are linear. */
 
   /* The frame header height is the caption button container's height:
    * views::GetCaptionButtonLayoutSize(kNonBrowserCaption) is 40 when rounded
@@ -94,9 +101,24 @@
   --card-radius: 20px;
   --card-padding: 20px;
 
-  /* KibaOS shadows are wide and navy instead of neutral black: kShadowKey
-   * ARGB(0x33, 0x1E, 0x28, 0x3C) and kShadowAmbient ARGB(0x1A, 0x1E, 0x28,
-   * 0x3C) (ash/style/kibaos_theme.cc). */
+  /* The window decoration is ui::decoration::Shadow in the ChromeOS system UI
+   * style (ui/wm/core/decoration_controller.cc CreateDecorationForWindow),
+   * at the elevation of an active window: kShadowElevationActiveWindow = 24
+   * (ui/wm/core/shadow_types.h), while a window has no shadow when it is
+   * maximized, fullscreen, occluded, in overview or snapped
+   * (ash/wm/wm_decoration_controller_delegate.cc).
+   *
+   * gfx::ShadowValue::MakeChromeOSSystemUIShadowValues gives the two values:
+   * the key shadow is offset by the elevation and the ambient shadow has no
+   * offset; both blur by the elevation. (The function doubles the blur for
+   * Skia, which is why its own comment spells elevation 24 as
+   * `0 24px 24px rgba(0, 0, 0, .24), 0 0 24px rgba(0, 0, 0, .10)`.)
+   *
+   * The colors are the KibaOS ones the mixer feeds to
+   * kColorShadowValueKeyShadowElevationTwentyFour and its ambient pair: key
+   * kShadowKey ARGB(0x33, 0x1E, 0x28, 0x3C), ambient kShadowAmbient
+   * ARGB(0x1A, 0x1E, 0x28, 0x3C) (ash/style/kibaos_theme.cc). */
+  --window-shadow-elevation: 24px;
   --window-shadow-key: rgba(30, 40, 60, 0.2);
   --window-shadow-ambient: rgba(30, 40, 60, 0.1);
 }
@@ -140,13 +162,27 @@ body {
   -webkit-backdrop-filter: blur(var(--window-blur));
   backdrop-filter: blur(var(--window-blur));
   box-shadow:
-    0 16px 32px var(--window-shadow-key),
-    0 2px 8px var(--window-shadow-ambient);
+    0 var(--window-shadow-elevation) var(--window-shadow-elevation)
+      var(--window-shadow-key),
+    0 0 var(--window-shadow-elevation) var(--window-shadow-ambient);
   /* FrameViewAsh clips the window layer to the window radius, so the header and
    * the content share one rounded sheet. */
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  /* The show animation: Ash sets the layer's opacity from 0 to 1 over
+   * kFadeInAnimationMs (200 ms) in AnimateShowWindow_FadeIn
+   * (ash/wm/window_animations.cc). */
+  animation: kibaos-window-show 200ms linear both;
+}
+
+@keyframes kibaos-window-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* The frame header: caption button height tall, title on the left, a hairline
