@@ -7,11 +7,8 @@ if (!is_win) {
   source_set("renderer") {
     public = [ "public/content_renderer_client_mixins.h" ]
     sources = [
-      "content_renderer_client_mixins_impl.cc",
-      "content_renderer_client_mixins_impl.h",
       "url_rewrite_rules_provider.cc",
       "url_rewrite_rules_provider.h",
-      "wrapping_url_loader_throttle_provider.cc",
       "wrapping_url_loader_throttle_provider.h",
     ]
     public_deps = [ "//base" ]

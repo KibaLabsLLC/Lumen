@@ -6,12 +6,9 @@ component("renderer") {
   defines = [ "IS_SURFACE_EMBED_RENDERER_IMPL" ]
 
   sources = [
-    "create_plugin.cc",
     "create_plugin.h",
     "surface_embed_paint_holding_helper.cc",
     "surface_embed_paint_holding_helper.h",
-    "surface_embed_web_plugin.cc",
-    "surface_embed_web_plugin.h",
   ]
 
   deps = [

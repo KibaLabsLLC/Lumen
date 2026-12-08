@@ -10,7 +10,6 @@ component("cpp") {
     "compression.h",
     "constants.h",
     "inactivity_timer.h",
-    "quota_client_callback_wrapper.h",
     "quota_error_or.h",
   ]
 
@@ -19,7 +18,6 @@ component("cpp") {
     "compression.cc",
     "constants.cc",
     "inactivity_timer.cc",
-    "quota_client_callback_wrapper.cc",
   ]
 
   public_deps = [

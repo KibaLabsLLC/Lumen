@@ -4,17 +4,10 @@
 
 source_set("browser") {
   sources = [
-    "js_communication_host.cc",
-    "js_communication_host.h",
-    "js_to_browser_messaging.cc",
-    "js_to_browser_messaging.h",
-    "navigation_web_message_sender.cc",
-    "navigation_web_message_sender.h",
     "web_message.cc",
     "web_message.h",
     "web_message_host.h",
     "web_message_host_factory.h",
-    "web_message_reply_proxy.h",
   ]
 
   deps = [

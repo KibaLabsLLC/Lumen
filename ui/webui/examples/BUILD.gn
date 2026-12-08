@@ -20,7 +20,6 @@ static_library("webui_examples_lib") {
     "browser/browser_context.h",
     "browser/browser_main_parts.cc",
     "browser/browser_main_parts.h",
-    "browser/content_browser_client.cc",
     "browser/content_browser_client.h",
     "browser/devtools/devtools_frontend.cc",
     "browser/devtools/devtools_frontend.h",

@@ -1042,7 +1042,6 @@ if (use_blink) {
 
     sources = [
       "browsing_data/content/browsing_data_helper_browsertest.h",
-      "browsing_data/content/local_storage_helper_browsertest.cc",
       "content_settings/renderer/content_settings_agent_impl_browsertest.cc",
       "continuous_search/renderer/search_result_extractor_browsertest.cc",
       "optimization_guide/content/browser/page_content_image_extractor_browsertest.cc",

@@ -20,14 +20,12 @@ if (use_blink) {
     ]
 
     sources = [
-      "blob_task_proxy.cc",
       "blob_task_proxy.h",
       "controller_impl.cc",
       "controller_impl.h",
       "download_driver.h",
       "entry_utils.cc",
       "entry_utils.h",
-      "in_memory_download.cc",
       "in_memory_download.h",
       "in_memory_download_driver.cc",
       "in_memory_download_driver.h",
