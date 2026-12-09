@@ -308,6 +308,24 @@ The brief asked to verify its class names. All of these were read here:
   in `ash/style/liquid_corners.cc`, and the water clip plus the water and neck
   paths in `ash/style/liquid_slider.cc`. All of them now draw into an
   `SkPathBuilder`; the edit was made without a build here.
+- **Skia and gfx audit before the second build (no build here).** Every Skia and
+  gfx name that the flag-on code adds was checked against this tree. Skia: the
+  code uses `SkPathBuilder` (`addRect`, `addRRect`, `moveTo`, `lineTo`, `quadTo`,
+  `cubicTo`, `close`, `detach`), `SkPath` (default construction, and `SkPath::RRect`
+  in the media view), `SkRRect::MakeRectXY`, `SkRect::MakeLTRB`, `SkColorSetA`,
+  `SkColorGetA` and `SK_ColorTRANSPARENT`. Each of those is used on the same type
+  elsewhere in this tree, so each one exists. gfx: each call was read in its own
+  header here: `Canvas` (`Save`, `Restore`, `Translate`, `Scale`, `ClipPath`,
+  `DrawPath`, `DrawRoundRect`, `DrawCircle`, `DrawStringRectWithFlags`,
+  `GetStringWidth`, `TEXT_ALIGN_*`, `NO_SUBPIXEL_RENDERING`), `RectFToSkRect`,
+  `ToEnclosingRect`, `Insets` (`VH`, `TLBR`, `set_top`), `RoundedCornersF` (`Set`,
+  one radius and four), `RectF::CenterPoint`, `Tween` (`LINEAR`, `EASE_IN`,
+  `EASE_IN_OUT`, `TransformValueBetween`), `Animation::PrefersReducedMotion`,
+  `ALIGN_*`, the `FontList` constructor and `Font::Weight::MEDIUM`. The canvas of
+  `ui::PaintRecorder` is a `gfx::Canvas`, so `DrawPath` there is the gfx call.
+  Result: no Skia or gfx call of this class was missing, so this pass changed no
+  code. Three Skia headers are absent in the workspace where this work is done,
+  so the Skia evidence is usage elsewhere in the tree, not the header itself.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
