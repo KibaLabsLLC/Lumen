@@ -48,7 +48,7 @@ The brief asked to verify its class names. All of these were read here:
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
-| 8 | Polish: window header height and hairline outline; then launcher, timer, media artwork, RTL, multi-display | In progress |
+| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock; then media artwork, RTL, multi-display | In progress |
 
 ## 3. Decisions and deviations
 
@@ -345,6 +345,19 @@ The brief asked to verify its class names. All of these were read here:
   circular corner. Organic corners stay where Ash paints them: the bar, the
   shelf, the island, cards, dialogs and the launcher, which already call
   `liquid::OrganicRoundedRectPath()`.
+- **Phase 8b (launcher): the bubble takes the shell glass.**
+  `AppListBubbleView` filled itself with `kCrosSysSystemBaseElevated`, a solid
+  card colour from the old shell. Behind the flag it asks for
+  `liquid::CreateLiquidGlassBackground(kColorAshKibaosDialogBackgroundColor)`
+  with square radii, the same call and the same shape as the shelf background:
+  the launcher's own layer clip still rounds the bubble and carries the blur.
+  That radius was already `kBubbleCornerRadius`, which is
+  `kibaos::kPanelCornerRadius` (24), so no number moved.
+- **Phase 8b (launcher): the fullscreen launcher takes no background.**
+  `AppListView` paints nothing of its own; it is transparent over the
+  wallpaper. Its bounds already come from the display work area, which phase 4
+  shrank by the bar height, so the grid cannot run under the bar. Only the
+  bubble is a surface Ash paints, so only the bubble changed.
 
 ## 4. Open risks
 
@@ -370,6 +383,11 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 7c also makes a user theme affect the frame colour, which the old
   dialog-colour override hid. That is the intent, but it is a visible change for
   themed users.
+- The launcher glass assumes the backdrop blur. Its layer sets
+  `SetBackgroundBlur()` only when system blur is on; with blur off the fill is
+  the translucent surface colour over a sharp backdrop, which reads as tinted
+  rather than frosted. The shelf and the bar have the same assumption. The
+  fallback is to keep the opaque token when system blur is off.
 - Organic corners are dropped for windows and kept for Ash-painted glass. A
   window layer takes one rounded radius only, so an organic window needs a mask
   layer the size of the window, rebuilt on every resize, for about a pixel of

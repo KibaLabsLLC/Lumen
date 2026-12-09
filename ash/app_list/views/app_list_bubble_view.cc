@@ -26,6 +26,7 @@
 #include "ash/app_list/views/search_result_page_dialog_controller.h"
 #include "ash/ash_element_identifiers.h"
 #include "ash/bubble/bubble_constants.h"
+#include "ash/constants/ash_features.h"
 #include "ash/keyboard/ui/keyboard_ui_controller.h"
 #include "ash/public/cpp/app_list/app_list_config_provider.h"
 #include "ash/public/cpp/app_list/app_list_features.h"
@@ -37,9 +38,12 @@
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/style/icon_button.h"
+#include "ash/style/kibaos_theme.h"
+#include "ash/style/liquid_glass.h"
 #include "ash/style/style_util.h"
 #include "base/check.h"
 #include "base/check_op.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/i18n/rtl.h"
@@ -170,7 +174,15 @@ AppListBubbleView::AppListBubbleView(AppListViewDelegate* view_delegate)
       chromeos::features::IsSystemBlurEnabled()
           ? cros_tokens::kCrosSysSystemBaseElevated
           : cros_tokens::kCrosSysSystemBaseElevatedOpaque;
-  SetBackground(views::CreateSolidBackground(background_color_id));
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    // The Liquid Shell launcher is the same glass sheet as the rest of the
+    // shell. The layer clip above still rounds the corners, so the radii here
+    // stay square, exactly like the shelf background.
+    SetBackground(liquid::CreateLiquidGlassBackground(
+        kColorAshKibaosDialogBackgroundColor, gfx::RoundedCornersF()));
+  } else {
+    SetBackground(views::CreateSolidBackground(background_color_id));
+  }
 
   SetBorder(std::make_unique<views::HighlightBorder>(
       kBubbleCornerRadius,
