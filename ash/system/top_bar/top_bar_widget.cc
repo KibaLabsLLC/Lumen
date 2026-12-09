@@ -41,9 +41,18 @@ namespace {
 // clock and the button line up with the content of a card.
 constexpr int kBarPadding = 16;
 
-// The clock is updated this often. A minute is the smallest change the label
-// shows, so the timer can be slow and cheap.
-constexpr base::TimeDelta kClockUpdateInterval = base::Seconds(30);
+// The time left in the current minute on the local clock. The label shows
+// hours and minutes only, so the timer runs to the next whole minute instead
+// of on a fixed interval, which would let the label lag behind the clock.
+base::TimeDelta DelayToNextClockMinute(base::Time now) {
+  base::Time::Exploded exploded = {};
+  now.LocalExplode(&exploded);
+  // The part of the current second already spent, so the update lands on the
+  // minute and not up to a second after it.
+  const base::TimeDelta into_second = base::Milliseconds(
+      (now - base::Time::UnixEpoch()).InMilliseconds() % 1000);
+  return base::Seconds(60 - exploded.second) - into_second;
+}
 
 }  // namespace
 
@@ -80,8 +89,7 @@ class TopBarWidget::TopBarView : public views::WidgetDelegateView {
         l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER));
 
     UpdateClock();
-    clock_timer_.Start(FROM_HERE, kClockUpdateInterval, this,
-                       &TopBarView::UpdateClock);
+    ScheduleClockUpdate();
   }
 
   TopBarView(const TopBarView&) = delete;
@@ -94,11 +102,24 @@ class TopBarWidget::TopBarView : public views::WidgetDelegateView {
     clock_->SetText(base::TimeFormatTimeOfDay(base::Time::Now()));
   }
 
+  // The label changes once a minute, so one timer per minute is enough. The
+  // delay is taken from the clock again on every fire, so a time zone change, a
+  // manual clock change or a resume from sleep is followed at the next tick.
+  void ScheduleClockUpdate() {
+    clock_timer_.Start(FROM_HERE, DelayToNextClockMinute(base::Time::Now()),
+                       this, &TopBarView::OnClockTimer);
+  }
+
+  void OnClockTimer() {
+    UpdateClock();
+    ScheduleClockUpdate();
+  }
+
  private:
   raw_ptr<TopBarWidget> owner_;
   raw_ptr<views::Label> clock_ = nullptr;
   raw_ptr<views::LabelButton> control_center_button_ = nullptr;
-  base::RepeatingTimer clock_timer_;
+  base::OneShotTimer clock_timer_;
 };
 
 TopBarWidget::TopBarWidget(aura::Window* container) {

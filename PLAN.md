@@ -353,6 +353,15 @@ The brief asked to verify its class names. All of these were read here:
   the launcher's own layer clip still rounds the bubble and carries the blur.
   That radius was already `kBubbleCornerRadius`, which is
   `kibaos::kPanelCornerRadius` (24), so no number moved.
+- **Phase 8b (timer): the bar clock runs on the minute.** The timer was a 30 s
+  repeat, so the label could change up to half a minute after the minute turned,
+  and the error stayed where it was. It is a one-shot timer now: every fire
+  repaints the label and restarts for the time left in the current minute
+  (`DelayToNextClockMinute()`), so the change lands on the minute. The delay is
+  taken from `base::Time::Now()` again on every fire, so a time zone change, a
+  manual clock change or a resume from sleep is followed at the next tick. The
+  text still comes from `base::TimeFormatTimeOfDay()`, which prints hours and
+  minutes only.
 - **Phase 8b (launcher): the fullscreen launcher takes no background.**
   `AppListView` paints nothing of its own; it is transparent over the
   wallpaper. Its bounds already come from the display work area, which phase 4
