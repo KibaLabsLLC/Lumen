@@ -45,7 +45,7 @@ The brief asked to verify its class names. All of these were read here:
 | 2 | `ash::LiquidSlider`: paint, pointer input, keyboard, accessibility; drop-in for the volume and brightness sliders | Done |
 | 3 | `ash::liquid` corner paths (organic rounds, concentric radii), `LiquidGlassBackground`, and the tint seed and glass alpha prefs | Done |
 | 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
-| 5 | Remove the status area from the shelf layout behind the flag; restyle shelf items | Not started |
+| 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Not started |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Not started |
 | 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
@@ -166,6 +166,31 @@ The brief asked to verify its class names. All of these were read here:
   hide-on-fullscreen rule belongs to the window-motion phase.
 - **Phase 4 adds one string.** `IDS_ASH_LIQUID_CONTROL_CENTER` names the bar
   button and the panel title, so the shell does not invent user-visible text.
+- **Phase 5: the status area keeps zero width, it is not deleted.** The status
+  area widget must stay allocated: about eighty call sites read
+  `status_area_widget()` without a null check (layout, focus, tray bubbles,
+  locale, shutdown), so not creating it would be a tree-wide sweep with a crash
+  at every missed spot. Instead `StatusAreaWidget::CalculateTargetBounds()` sets
+  the main-axis size to 0 when the Liquid Shell owns the clock and the tray, so
+  the hotseat and the app icons get the whole shelf width. The widget also leaves
+  the focus order (`ShelfWidget::PostCreateShelf()`), so Tab does not reach a
+  button that cannot be seen.
+- **Phase 5: the removal only applies to a user session.** `IsStatusAreaInTopBar()`
+  also checks `session_controller()->IsUserSessionBlocked()`, so the login and
+  lock screens keep the shelf status area with the clock and the network
+  controls, which the login shelf expects.
+- **Phase 5: the shelf surfaces use the phase 3 glass.** The shelf background
+  (`ShelfBackgroundView`) and the launcher pill (`HomeButton`) paint
+  `liquid::CreateLiquidGlassBackground()` when `kLiquidShell` is on; the layer
+  clip still does the shelf's corners, and the launcher keeps
+  `ShelfConfig::control_border_radius()`. With the flag off both paint exactly as
+  before.
+- **Phase 5 gap: the tray has no shelf entry point.** The status area no longer
+  shows, so quick settings, the notification center and the other tray bubbles
+  can only be reached from the top bar's control center, which phase 4 gives the
+  volume and the brightness sliders. Keyboard paths that open a tray bubble
+  still work and may anchor to the invisible status area; the later phases move
+  them to the top bar.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text
@@ -181,3 +206,10 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 5 touches shelf layout, which also feeds bubble anchoring and the
   "keep the shelf visible" rule. It stays behind the flag with a zero-width
   status area first.
+- Phase 5 leaves some accessibility next-focus links pointing at the invisible
+  status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
+  and `DragHandle`). Tab no longer stops there because the widget left the focus
+  cycler, but the links should move to the top bar in the polish phase.
+- With `kLiquidShell` on, the login and lock screens show the top bar clock and
+  the shelf status area clock at the same time. The bar should hide outside a
+  user session; that is a polish item.

@@ -34,12 +34,14 @@
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/style/liquid_glass.h"
 #include "ash/style/style_util.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/wm/overview/overview_controller.h"
 #include "ash/wm/tablet_mode/tablet_mode_controller.h"
 #include "ash/wm/work_area_insets.h"
 #include "base/command_line.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/constants/chromeos_features.h"
@@ -110,7 +112,8 @@ class ShelfBackgroundView : public views::View {
     // The background is purely decorative; events in the empty shelf area
     // should be handled as before by the widget and its layout manager.
     SetCanProcessEventsWithinSubtree(false);
-    SetBackground(views::CreateSolidBackground(background_color_));
+    // Takes the Liquid Shell glass when kLiquidShell is on.
+    UpdateBackground();
   }
 
   ShelfBackgroundView(const ShelfBackgroundView&) = delete;
@@ -156,7 +159,14 @@ class ShelfBackgroundView : public views::View {
 
  private:
   void UpdateBackground() {
-    SetBackground(views::CreateSolidBackground(background_color_));
+    if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+      // The Liquid Shell shelf is a glass sheet of the same layer color. The
+      // layer clip still rounds the corners, so the radii here stay square.
+      SetBackground(liquid::CreateLiquidGlassBackground(background_color_,
+                                                        gfx::RoundedCornersF()));
+    } else {
+      SetBackground(views::CreateSolidBackground(background_color_));
+    }
     SchedulePaint();
   }
 
@@ -746,7 +756,11 @@ void ShelfWidget::PostCreateShelf() {
   focus_cycler->AddWidget(navigation_widget());
   focus_cycler->AddWidget(desk_button_widget());
   focus_cycler->AddWidget(hotseat_widget());
-  focus_cycler->AddWidget(status_area_widget());
+  // The Liquid Shell draws the status area in the top bar, so the shelf's own
+  // status area must not take focus.
+  if (!StatusAreaWidget::IsStatusAreaInTopBar()) {
+    focus_cycler->AddWidget(status_area_widget());
+  }
 
   shelf_layout_manager_->UpdateAutoHideState();
   ShowIfHidden();

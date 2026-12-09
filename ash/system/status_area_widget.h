@@ -78,6 +78,11 @@ class ASH_EXPORT StatusAreaWidget : public SessionObserver,
   // Returns the status area widget for the display that |window| is on.
   static StatusAreaWidget* ForWindow(aura::Window* window);
 
+  // True when the Liquid Shell draws the clock and the tray in the top bar
+  // (ash/system/top_bar/top_bar_widget.h) instead of the shelf. The status area
+  // then keeps no room in the shelf layout and no place in the focus order.
+  static bool IsStatusAreaInTopBar();
+
   // Creates the child tray views, initializes them, and shows the widget. Not
   // part of the constructor because some child views call back into this object
   // during construction.

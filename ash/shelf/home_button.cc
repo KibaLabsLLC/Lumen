@@ -14,6 +14,7 @@
 #include "ash/app_list/model/app_list_model.h"
 #include "ash/app_list/quick_app_access_model.h"
 #include "ash/ash_element_identifiers.h"
+#include "ash/constants/ash_features.h"
 #include "ash/public/cpp/ash_typography.h"
 #include "ash/public/cpp/shelf_config.h"
 #include "ash/public/cpp/shelf_types.h"
@@ -26,10 +27,12 @@
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
+#include "ash/style/liquid_glass.h"
 #include "ash/style/style_util.h"
 #include "ash/style/typography.h"
 #include "ash/user_education/user_education_class_properties.h"
 #include "base/check_op.h"
+#include "base/feature_list.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
 #include "base/metrics/user_metrics.h"
@@ -231,8 +234,15 @@ class HomeButton::ButtonImageView : public views::View {
       return;
     }
 
-    SetBackground(views::CreateRoundedRectBackground(
-        GetBackgroundColorId(), shelf_config->control_border_radius()));
+    if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+      // The launcher is organic glass at the control radius, the same surface
+      // the shelf itself wears.
+      SetBackground(liquid::CreateLiquidGlassBackground(
+          GetBackgroundColorId(), shelf_config->control_border_radius()));
+    } else {
+      SetBackground(views::CreateRoundedRectBackground(
+          GetBackgroundColorId(), shelf_config->control_border_radius()));
+    }
 
     if (shelf_config->in_tablet_mode() && !shelf_config->is_in_app()) {
       SetBorder(std::make_unique<views::HighlightBorder>(

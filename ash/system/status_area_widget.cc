@@ -46,6 +46,7 @@
 #include "ash/system/unified/unified_system_tray.h"
 #include "ash/system/unified/unified_system_tray_bubble.h"
 #include "ash/system/video_conference/video_conference_tray.h"
+#include "base/feature_list.h"
 #include "ash/system/virtual_keyboard/virtual_keyboard_tray.h"
 #include "ash/wm/tablet_mode/tablet_mode_controller.h"
 #include "ash/wm/window_pin_util.h"
@@ -328,6 +329,15 @@ void StatusAreaWidget::LogVisiblePodCountMetric() {
   }
 }
 
+// static
+bool StatusAreaWidget::IsStatusAreaInTopBar() {
+  // Only a user session has the top bar. The login and lock screens keep the
+  // status area on the shelf, where the login shelf expects the clock and the
+  // network controls.
+  return base::FeatureList::IsEnabled(features::kLiquidShell) &&
+         !Shell::Get()->session_controller()->IsUserSessionBlocked();
+}
+
 void StatusAreaWidget::CalculateTargetBounds() {
   for (TrayBackgroundView* tray_button : tray_buttons_) {
     tray_button->CalculateTargetBounds();
@@ -341,8 +351,18 @@ void StatusAreaWidget::CalculateTargetBounds() {
 
   if (shelf_->IsHorizontalAlignment()) {
     status_size.set_height(shelf_size.height());
+    if (IsStatusAreaInTopBar()) {
+      // The Liquid Shell shows the clock and the tray in the top bar, so the
+      // shelf gives the status area no width. The widget stays allocated (the
+      // shelf layout, the focus order and the shutdown paths all expect it),
+      // but every other shelf item gets the room.
+      status_size.set_width(0);
+    }
   } else {
     status_size.set_width(shelf_size.width());
+    if (IsStatusAreaInTopBar()) {
+      status_size.set_height(0);
+    }
   }
 
   gfx::Point status_origin = shelf_->SelectValueForShelfAlignment(
