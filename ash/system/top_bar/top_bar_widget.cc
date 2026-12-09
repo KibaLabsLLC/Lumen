@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "ash/focus/focus_cycler.h"
 #include "ash/shelf/shelf.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
@@ -176,6 +177,11 @@ void TopBarWidget::UpdateForSessionState() {
     control_center_.reset();
   }
 
+  // The bar takes the place of the status area in the focus cycle, so it joins
+  // while it shows and leaves while it hides. A hidden widget must not be a
+  // stop on the Tab route.
+  SetInFocusCycle(visible);
+
   if (root_window_ && Shell::HasInstance()) {
     if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
       insets->SetTopBarHeight(visible ? kTopBarHeight : 0);
@@ -187,8 +193,27 @@ void TopBarWidget::OnSessionStateChanged(session_manager::SessionState) {
   UpdateForSessionState();
 }
 
+void TopBarWidget::SetInFocusCycle(bool in_focus_cycle) {
+  if (in_focus_cycle_ == in_focus_cycle || !Shell::HasInstance()) {
+    return;
+  }
+  FocusCycler* focus_cycler = Shell::Get()->focus_cycler();
+  if (!focus_cycler) {
+    return;
+  }
+  if (in_focus_cycle) {
+    focus_cycler->AddWidget(this);
+  } else {
+    focus_cycler->RemoveWidget(this);
+  }
+  in_focus_cycle_ = in_focus_cycle;
+}
+
 TopBarWidget::~TopBarWidget() {
   control_center_.reset();
+  // The cycler drops a destroyed widget itself, but leaving it here costs one
+  // call and keeps the member state honest.
+  SetInFocusCycle(false);
   // The bar is gone, so its inset must go with it. The shell check covers the
   // teardown path: RootWindowController::ForWindow() needs a live shell, and the
   // work area object belongs to the root window controller.

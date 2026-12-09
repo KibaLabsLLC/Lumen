@@ -59,6 +59,11 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   // work-area inset equal to what the bar covers.
   void UpdateForSessionState();
 
+  // Adds the bar to the shell focus cycle, or takes it out. The bar takes the
+  // place the status area left, so Tab has to reach it while it shows and must
+  // not reach it while it hides.
+  void SetInFocusCycle(bool in_focus_cycle);
+
   // The system tray of this display, or null when there is no shelf yet.
   UnifiedSystemTray* SystemTray() const;
 
@@ -71,6 +76,10 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
 
   // Null while the control center is closed.
   std::unique_ptr<ControlCenterBubble> control_center_;
+
+  // True while the shell focus cycle holds this bar. `FocusCycler::AddWidget()`
+  // CHECKs against a second add, so the state is tracked here.
+  bool in_focus_cycle_ = false;
 
   // Declared last, so the observation ends before the other members.
   ScopedSessionObserver session_observer_{this};

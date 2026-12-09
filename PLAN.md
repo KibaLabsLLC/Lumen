@@ -390,6 +390,19 @@ The brief asked to verify its class names. All of these were read here:
   are never on screen together. The phase 4 panel stays as the fallback:
   `UnifiedSystemTray::ShowBubbleInternal()` returns early in kiosk app mode,
   where the button would otherwise do nothing.
+- **Phase 8h (focus cycle): the bar joins the cycle while it shows.**
+  `ShelfWidget::PostCreateShelf()` stopped adding the status area once it moved
+  to the top bar, and nothing added the bar, so Tab left the shelf group and the
+  bar was unreachable. `TopBarWidget::UpdateForSessionState()` now calls
+  `SetInFocusCycle(visible)`: it adds the bar to `Shell::Get()->focus_cycler()`
+  when the bar shows and removes it when the bar hides. `in_focus_cycle_`
+  tracks that state because `FocusCycler::AddWidget()` CHECKs against a second
+  add. The destructor leaves the cycle too. `RootWindowController::Init()` calls
+  `ShelfWidget::PostCreateShelf()` before `InitLayoutManagers()` creates the
+  shelf widget, so the shelf's own widgets enter the cycler first and the bar
+  is appended last. That is exactly the slot the status area held, so Tab order
+  is unchanged: shelf navigation, desk button, hotseat, then the bar. The login
+  screen never adds it, because the bar hides there.
 - **Phase 8g (a11y links): the shelf points at the bar, not at the invisible
   status area.** `ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
   and the hidden-hotseat branch of `DragHandle` both set their next focus to the
@@ -446,13 +459,11 @@ The brief asked to verify its class names. All of these were read here:
   space *above* the anchor, which is zero for an anchor at the top of the
   screen). That is a change of its own; the path the shell asked for works
   without it.
-- The bar is not in the shell focus cycle yet. `ShelfWidget::PostCreateShelf()`
-  stops adding the status area once `StatusAreaWidget::IsStatusAreaInTopBar()`
-  is true, and nothing adds the bar in its place, so Tab leaves the shelf group
-  and never reaches the bar. It needs its own change: `FocusCycler::AddWidget()`
-  CHECKs against a second add, and `RotateFocus()` only lands on an active
-  widget, so the bar has to be added and removed with the bar's own show and
-  hide.
+- Tab order across the shell is untested. The bar joins the focus cycle while
+  it shows, and it is appended after the shelf's own widgets, so the expected
+  order is shelf navigation, desk button, hotseat, then the bar. One look with a
+  keyboard is needed to confirm it, and to confirm that Tab leaves a window for
+  the bar at all.
 - Phase 7b hooks the open and close animation for every window that opted into
   a visibility animation, not only app windows. Bubbles, dialogs and the
   backdrop containers now take the 0.92 scale too. This needs one look on
