@@ -164,6 +164,10 @@ void Slider::SetAllowedValues(const base::flat_set<float>* allowed_values) {
   }
 }
 
+void Slider::SetValueForUser(float value) {
+  SetValueInternal(value, SliderChangeReason::kByUser);
+}
+
 float Slider::GetAnimatingValue() const {
   return move_animation_ && move_animation_->is_animating()
              ? move_animation_->CurrentValueBetween(initial_animating_value_,

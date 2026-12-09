@@ -7,11 +7,14 @@
 #include <memory>
 #include <utility>
 
+#include "ash/constants/ash_features.h"
 #include "ash/constants/quick_settings_catalogs.h"
+#include "ash/style/liquid_slider.h"
 #include "ash/system/tray/tray_constants.h"
 #include "ash/system/unified/quick_settings_metrics_util.h"
 #include "ash/system/unified/quick_settings_slider.h"
 #include "base/check_op.h"
+#include "base/feature_list.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
@@ -36,9 +39,13 @@ std::unique_ptr<views::Slider> CreateSlider(
     UnifiedSliderListener* listener,
     bool read_only,
     QuickSettingsSlider::Style slider_style) {
-  return read_only
-             ? std::make_unique<ReadOnlySlider>(slider_style)
-             : std::make_unique<QuickSettingsSlider>(listener, slider_style);
+  if (read_only) {
+    return std::make_unique<ReadOnlySlider>(slider_style);
+  }
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    return std::make_unique<LiquidSlider>(listener, slider_style);
+  }
+  return std::make_unique<QuickSettingsSlider>(listener, slider_style);
 }
 
 }  // namespace

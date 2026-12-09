@@ -97,6 +97,11 @@ class VIEWS_EXPORT Slider : public View,
   void OnWidgetVisibilityChanged(views::Widget* widget, bool visible) override;
 
  protected:
+  // Sets the value as if the user had changed it, so listeners receive
+  // SliderChangeReason::kByUser. Subclasses that replace the pointer and key
+  // handling of Slider call this after they map an event to a value.
+  void SetValueForUser(float value);
+
   // Returns the current position of the thumb on the slider.
   float GetAnimatingValue() const;
 

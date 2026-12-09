@@ -42,7 +42,7 @@ The brief asked to verify its class names. All of these were read here:
 | # | Deliverable | Status |
 | --- | --- | --- |
 | 1 | `ash::liquid::LiquidPhysics` (slider slosh + spring helpers), no Views/Aura dependency, plus `kLiquidShell` | Done |
-| 2 | `ash::LiquidSlider`: paint, input, keyboard, accessibility; drop-in for the volume and brightness sliders | Not started |
+| 2 | `ash::LiquidSlider`: paint, pointer input, keyboard, accessibility; drop-in for the volume and brightness sliders | Done |
 | 3 | Organic corner helpers, glass backgrounds, tint seed and glass alpha prefs | Not started |
 | 4 | Top bar widget, work-area inset, `ControlCenterView` anchored to it | Not started |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle shelf items | Not started |
@@ -72,10 +72,39 @@ The brief asked to verify its class names. All of these were read here:
   a tilt of over a thousand DIP. Clamping the forcing (and the mode
   displacement) keeps the simulation bounded; the drawn surface still uses the
   brief's `9 * tanh(eta / 9)` soft clamp.
-- **Goo filter fallback.** The brief allows drawing explicit necks between the
-  handle and the droplets when the blur + alpha-threshold filter is too costly.
-  Phase 2 will start with the filter and keep the neck path behind a constant,
-  so the fallback is one switch away.
+- **The slider paints an explicit neck, not a goo filter.** The brief allows
+  drawing the neck between the handle and the water when the blur plus
+  alpha-threshold pass is too costly. Phase 2 takes the neck: it is one path
+  instead of an offscreen layer, and it cannot keep the widget on the frame
+  clock after the water is calm. The goo pass can replace it later without
+  touching the input or the value model.
+- **`views::Slider` gets one protected method, `SetValueForUser()`.** The
+  volume, brightness and keyboard-brightness controllers ignore any change whose
+  reason is `kByApi` (`unified_volume_slider_controller.cc`, and the same check
+  in the other three sliders). A subclass that replaces the private pointer
+  handlers cannot call `SetValueInternal(value, kByUser)`, so without this
+  method the liquid sliders would paint but change nothing. The method is a
+  one-line wrapper and changes no existing behaviour.
+- **`LiquidSlider` derives `QuickSettingsSlider`, not `views::Slider`.** The
+  Quick Settings style enum, the muted/radio colours and the volume
+  announcement (`UpdateAccessibleValue`) all live there, and
+  `UnifiedVolumeView::Update()` casts `slider()` to `QuickSettingsSlider*` to
+  change the muted style. Keeping that base makes the swap in `CreateSlider()`
+  a true drop-in with no cast changes in the callers.
+- **The handle springs to the pointer, with no grab offset.** `Slider`
+  remembers where inside the thumb the press landed (`PrepareForMove`) so a
+  grab does not jump. That state is private, so `LiquidSlider` maps the pointer
+  straight to a value; the handle spring then covers the jump. A press exactly
+  on the thumb can therefore move the value by at most the offset between the
+  two mappings inside the thumb, which the spring hides.
+- **Keyboard and accessibility keep the `Slider` implementation.** They call
+  `SetValueInternal()` with `kByUser` and move the value; `LiquidSlider` listens
+  through `AnimationProgressed()` and moves the liquid target, so keys slosh
+  the water exactly as a drag does. Only the pointer mapping is replaced.
+- **RTL:** the canvas flip mirrors the tube, the water and the handle. The
+  percentage text in the value bubble is drawn inside that flipped canvas, so it
+  mirrors too. Text direction is part of phase 8; the bubble is the only text
+  this view paints.
 - **Island and top bar: primary display only in v1**, as the brief allows.
 
 ## 4. Open risks
