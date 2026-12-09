@@ -24,11 +24,11 @@ LiquidGlassBackground::~LiquidGlassBackground() = default;
 
 void LiquidGlassBackground::Paint(gfx::Canvas* canvas,
                                   views::View* view) const {
-  const SkColor color = color().ResolveToSkColor(view->GetColorProvider());
+  const SkColor resolved = color().ResolveToSkColor(view->GetColorProvider());
 
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
-  flags.setColor(ApplyGlassSettings(color, settings_));
+  flags.setColor(ApplyGlassSettings(resolved, settings_));
   canvas->DrawPath(
       OrganicRoundedRectPath(gfx::RectF(view->GetLocalBounds()), corners_),
       flags);

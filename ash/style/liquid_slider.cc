@@ -143,9 +143,7 @@ bool LiquidSlider::OnMousePressed(const ui::MouseEvent& event) {
     return false;
   }
   SetDragging(true);
-  if (listener_) {
-    listener_->SliderDragStarted(this);
-  }
+  OnSliderDragStarted();
   UpdateFromPointer(event.location());
   return true;
 }
@@ -157,18 +155,14 @@ bool LiquidSlider::OnMouseDragged(const ui::MouseEvent& event) {
 
 void LiquidSlider::OnMouseReleased(const ui::MouseEvent& event) {
   SetDragging(false);
-  if (listener_) {
-    listener_->SliderDragEnded(this);
-  }
+  OnSliderDragEnded();
 }
 
 void LiquidSlider::OnGestureEvent(ui::GestureEvent* event) {
   switch (event->type()) {
     case ui::EventType::kGestureTapDown:
       SetDragging(true);
-      if (listener_) {
-        listener_->SliderDragStarted(this);
-      }
+      OnSliderDragStarted();
       [[fallthrough]];
     case ui::EventType::kGestureScrollBegin:
     case ui::EventType::kGestureScrollUpdate:
@@ -180,9 +174,7 @@ void LiquidSlider::OnGestureEvent(ui::GestureEvent* event) {
       event->SetHandled();
       if (event->details().touch_points() <= 1) {
         SetDragging(false);
-        if (listener_) {
-          listener_->SliderDragEnded(this);
-        }
+        OnSliderDragEnded();
       }
       break;
     default:

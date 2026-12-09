@@ -120,6 +120,13 @@ class VIEWS_EXPORT Slider : public View,
   // implementation does nothing.
   void SetHighlighted(bool is_highlighted);
 
+  // Notify the listener_, if not NULL, that dragging started or ended, and
+  // update the highlight. A subclass that replaces the pointer and gesture
+  // handling of Slider calls these at the same points Slider does, so the
+  // listener_ pointer stays private.
+  void OnSliderDragStarted();
+  void OnSliderDragEnded();
+
   // gfx::AnimationDelegate:
   void AnimationProgressed(const gfx::Animation* animation) override;
   void AnimationEnded(const gfx::Animation* animation) override;
@@ -142,12 +149,6 @@ class VIEWS_EXPORT Slider : public View,
 
   // Moves the button to the specified point and updates the value accordingly.
   void MoveButtonTo(const gfx::Point& point);
-
-  // Notify the listener_, if not NULL, that dragging started.
-  void OnSliderDragStarted();
-
-  // Notify the listener_, if not NULL, that dragging ended.
-  void OnSliderDragEnded();
 
   // views::View:
   gfx::Size CalculatePreferredSize(

@@ -352,6 +352,23 @@ The brief asked to verify its class names. All of these were read here:
   `Shell::NotifyUserWorkAreaInsetsChanged`, `OneShotTimer::Start()` with a
   receiver and a method, the pref registry calls and `FindPreference`, and the
   implicit `ui::ColorVariant` constructors.
+- **Second build: two name-lookup errors in the flag-on code.** The build of
+  `ash/style/liquid_glass.cc` stopped at
+  `called object type 'SkColor' ... is not a function`, and `liquid_slider.cc`
+  at `'listener_' is a private member of 'views::Slider'` (8 errors).
+  - The glass had `const SkColor color = color().ResolveToSkColor(...)`. A name
+    is in scope from its declarator to the end of the statement, so the local
+    hid `Background::color()` inside its own initializer. The local is now
+    `resolved`. The sweep for this error class looks for a declared name that
+    repeats at the start of its own initializer in every file this port touches;
+    the glass was the only one.
+  - `Slider` keeps `listener_` private and the two helpers that notify it,
+    `OnSliderDragStarted()` and `OnSliderDragEnded()`, were private too.
+    `LiquidSlider` now calls those helpers, so the pointer stays private, and
+    the helpers sit in the protected block with the other three slider
+    virtuals. The sweep for this error class read every `_` field that the
+    added lines name: each one belongs to a Liquid Shell class, or is reached
+    through a public or protected member of its base.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
