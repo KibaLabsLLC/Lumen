@@ -101,6 +101,16 @@ The brief asked to verify its class names. All of these were read here:
   `SetValueInternal()` with `kByUser` and move the value; `LiquidSlider` listens
   through `AnimationProgressed()` and moves the liquid target, so keys slosh
   the water exactly as a drag does. Only the pointer mapping is replaced.
+- **The content box limits the drawn slosh height.** The tube is 22 DIP in a 32 DIP
+  content box, so only 5 DIP above the tube is inside the view, and the view
+  clips paint outside its bounds. The physics soft-clamps the surface at 9 DIP,
+  which is taller than that room. The painter therefore clamps every surface
+  sample to the headroom above the tube (`tube_top - content.y()`), and lets a
+  crest use the strip above the tube's flat top only, never the round caps. A
+  hard slosh goes flat at the top of the content box; it does not draw outside
+  the view. Droplets are held inside the content box the same way: the physics
+  bounces them at 14 DIP above the centre line, which is above the view's top
+  edge, so the painter also clamps each drop's centre by `kDropletRadius`.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text

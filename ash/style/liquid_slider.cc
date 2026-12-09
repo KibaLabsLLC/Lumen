@@ -286,28 +286,50 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
       gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight),
       kTubeHeight / 2.0, flags);
 
-  // The water, clipped to the tube so the caps stay round.
-  const SkPath tube_path = SkPath::RRect(SkRRect::MakeRectXY(
+  // The tube fills the middle of the content box, so the strip above it is the
+  // only room a crest has. The physics soft-clamps the surface at 9 DIP, which
+  // is more than this room at the Quick Settings height: 22 DIP of tube in 32
+  // DIP leaves 5 DIP above the tube. The drawn wave is clamped to the room, so
+  // the water stays inside the view at any speed. A very hard slosh goes flat
+  // at the top of the content box instead of leaving a cut edge.
+  const double headroom = std::max(0.0, tube_top - content.y());
+  // Returns by value: clamp() returns a reference, and its input here is a
+  // temporary.
+  const auto lift_at = [&](double x) -> double {
+    return std::clamp(physics_.surface_at(x), -kTubeHeight, headroom);
+  };
+
+  // The water is clipped to the tube, and to the strip above the tube's flat
+  // top so a crest can swell over the rim. The strip stops short of the round
+  // caps, where a square corner would read as a box, not as liquid.
+  const float cap = static_cast<float>(kTubeHeight / 2.0);
+  SkPath water_clip = SkPath::RRect(SkRRect::MakeRectXY(
       gfx::RectFToSkRect(
           gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight)),
       kTubeHeight / 2.0, kTubeHeight / 2.0));
+  if (headroom > 0.0 && content.width() > kTubeHeight) {
+    water_clip.addRect(SkRect::MakeLTRB(
+        static_cast<float>(content.x()) + cap,
+        static_cast<float>(tube_top - headroom),
+        static_cast<float>(content.right()) - cap,
+        static_cast<float>(tube_top) + 1.f));
+  }
 
   canvas->Save();
-  canvas->ClipPath(tube_path, /*do_anti_alias=*/true);
+  canvas->ClipPath(water_clip, /*do_anti_alias=*/true);
 
   flags.setColor(views::Slider::GetThumbColor());
   if (drawn_length > 0.0) {
     SkPath liquid;
     liquid.moveTo(content.x(), tube_bottom);
-    liquid.lineTo(content.x(), tube_top - physics_.surface_at(0.0));
+    liquid.lineTo(content.x(), tube_top - lift_at(0.0));
     // Sample the surface across the drawn water, so a slosh shows as a wave
     // along the top edge.
     constexpr double kStep = 4.0;
     for (double x = kStep; x < drawn_length; x += kStep) {
-      liquid.lineTo(content.x() + x, tube_top - physics_.surface_at(x));
+      liquid.lineTo(content.x() + x, tube_top - lift_at(x));
     }
-    liquid.lineTo(liquid_end,
-                  tube_top - physics_.surface_at(drawn_length));
+    liquid.lineTo(liquid_end, tube_top - lift_at(drawn_length));
     liquid.lineTo(liquid_end, tube_bottom);
     liquid.close();
     canvas->DrawPath(liquid, flags);
@@ -330,14 +352,22 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     canvas->DrawPath(neck, flags);
   }
 
-  // The droplets thrown by the splash.
+  // The droplets thrown by the splash. The physics bounces them off a ceiling
+  // 14 DIP above the centre line, which is taller than the room above the tube
+  // in this view, so the painter also holds every drop inside the content box.
+  constexpr double kDropletRadius = liquid::LiquidPhysics::kDropletRadius;
+  const double drop_x_offset = content.x() + pad;
+  const double drop_top = content.y() + kDropletRadius;
+  const double drop_bottom =
+      std::max(drop_top, content.bottom() - kDropletRadius);
   for (const liquid::Droplet& droplet : physics_.droplets()) {
     if (!droplet.active) {
       continue;
     }
     canvas->DrawCircle(
-        gfx::PointF(content.x() + pad + droplet.x, center_y - droplet.y),
-        static_cast<float>(liquid::LiquidPhysics::kDropletRadius), flags);
+        gfx::PointF(drop_x_offset + droplet.x,
+                    std::clamp(center_y - droplet.y, drop_top, drop_bottom)),
+        static_cast<float>(kDropletRadius), flags);
   }
 
   // The handle, stretched along the track by its speed.
