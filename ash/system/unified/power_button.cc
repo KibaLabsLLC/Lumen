@@ -26,6 +26,7 @@
 #include "ash/wm/lock_state_controller.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
+#include "base/notreached.h"
 #include "base/strings/utf_string_conversions.h"
 #include "components/user_manager/user_type.h"
 #include "ui/base/l10n/l10n_util.h"
@@ -143,6 +144,11 @@ bool ShouldShowEmailMenuItem() {
     case user_manager::UserType::kKioskArcvmApp:
       return false;
   }
+  // Every enumerator of `UserType` is handled above, and `kMaxValue` is an
+  // alias, not another value. Without this the compiler still has to assume a
+  // value outside the enum can arrive, and a non-void function that falls off
+  // the end is a `-Wreturn-type` error.
+  NOTREACHED();
 }
 
 // Returns the text for the email address item in the power menu.
