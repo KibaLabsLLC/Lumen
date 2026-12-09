@@ -21,6 +21,11 @@ namespace ash::liquid {
 // never its size.
 inline constexpr float kCornerControlFromCorner = 0.25f;
 
+// The control distance that makes a cubic match a quarter circle. A surface
+// that has to line up with a stock `gfx::RoundedCornersF` clip uses this, not
+// the organic round.
+inline constexpr float kCornerControlFromCircle = 0.4477152f;
+
 // Returns the path of `bounds` with the four corners of `corners` drawn as
 // organic rounds. Each radius shrinks to fit when two corners would overlap, so
 // any radius can be passed for any size.
@@ -29,6 +34,12 @@ SkPath OrganicRoundedRectPath(const gfx::RectF& bounds,
 
 // The same, with one radius for all four corners.
 SkPath OrganicRoundedRectPath(const gfx::RectF& bounds, float radius);
+
+// The same rectangle with plain circular corners. Use this for a shape that
+// must match a surface rounded by `gfx::RoundedCornersF`, such as a window
+// header, so an outline drawn on top of it cannot drift off the edge.
+SkPath CircleRoundedRectPath(const gfx::RectF& bounds,
+                             const gfx::RoundedCornersF& corners);
 
 // The corner radii of a glass sheet that sits `inset` DIP inside a sheet of
 // `outer_radius`: the two corners then curve around the same centre, which is

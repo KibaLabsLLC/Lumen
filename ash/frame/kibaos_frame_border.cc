@@ -62,8 +62,10 @@ void KibaosFrameBorder::OnPaintLayer(const ui::PaintContext& context) {
   flags.setStrokeWidth(kHairlineWidth);
   flags.setColor(kibaos::kHairline);
 
+  // A circular path, not the organic one: the frame header paints its corners
+  // with `gfx::RoundedCornersF`, and the outline has to sit on that edge.
   recorder.canvas()->DrawPath(
-      liquid::OrganicRoundedRectPath(stroke_bounds_, corners_), flags);
+      liquid::CircleRoundedRectPath(stroke_bounds_, corners_), flags);
 }
 
 void KibaosFrameBorder::OnWindowBoundsChanged(

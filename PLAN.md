@@ -330,13 +330,21 @@ The brief asked to verify its class names. All of these were read here:
 - **Phase 8a: the hairline is a child layer of the window layer.** Nothing
   clips an app window's layer to a rounded shape in this tree, and the frame
   only owns the header strip, so a 1 DIP outline around the whole window cannot
-  be a frame paint. It is a `ui::Layer` child of `widget_->GetLayer()`,
-  stacked on top, painted as one stroked `liquid::OrganicRoundedRectPath()`
+  be a frame paint. It is a `ui::LayerTextured` child of `widget_->GetLayer()`,
+  stacked on top, painted as one stroked `liquid::CircleRoundedRectPath()`
   inset by half a DIP. It takes its radii from
   `WindowState::GetWindowRoundedCorners()`, the same call the frame view uses,
   and only the top two corners are round because only the header paints
   corners. A maximized or fullscreen window reports zero radii, so the outline
   hides itself.
+- **Phase 8a: no mask layer on windows.** Organic corners on a window would
+  need a `ui::Layer` mask the size of the window, rebuilt on every resize, to
+  change one corner by about a pixel. That is out of the port. A window keeps
+  the circular radius from `kibaos::WindowRoundedCorners()`, and the outline
+  uses `liquid::CircleRoundedRectPath()` so it sits exactly on the header's
+  circular corner. Organic corners stay where Ash paints them: the bar, the
+  shelf, the island, cards, dialogs and the launcher, which already call
+  `liquid::OrganicRoundedRectPath()`.
 
 ## 4. Open risks
 
@@ -362,11 +370,13 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 7c also makes a user theme affect the frame colour, which the old
   dialog-colour override hid. That is the intent, but it is a visible change for
   themed users.
-- The organic corner arcs still wait in phase 8: a window layer takes one
-  rounded radius only, and nothing clips an app window at all today, so organic
-  corners need a mask layer on the window. Phase 8a draws the hairline on the
-  corners the header really paints (the top two) and leaves the bottom square,
-  so the outline never cuts across square content.
+- Organic corners are dropped for windows and kept for Ash-painted glass. A
+  window layer takes one rounded radius only, so an organic window needs a mask
+  layer the size of the window, rebuilt on every resize, for about a pixel of
+  difference. Windows stay circular until the rest of the port builds. Phase 8a
+  draws the hairline on the corners the header really paints (the top two, as a
+  circular path) and leaves the bottom square, so the outline never cuts across
+  square content.
 - The hairline layer covers the whole window, so a resize repaints one
   full-window transparent layer per frame. If that shows in a profile, the same
   picture can be drawn with `ui::LayerNinePatch` the way

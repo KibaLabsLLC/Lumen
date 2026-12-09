@@ -28,10 +28,12 @@ gfx::RoundedCornersF FitToBounds(const gfx::RectF& bounds,
   return corners;
 }
 
-}  // namespace
-
-SkPath OrganicRoundedRectPath(const gfx::RectF& bounds,
-                              const gfx::RoundedCornersF& corners) {
+// Builds the path for `bounds` with each corner drawn as a cubic whose control
+// points sit `control_from_corner` of the way from the corner point to each
+// end. 0.4477 of the way is a quarter circle; 0.25 is the organic round.
+SkPath RoundedRectPath(const gfx::RectF& bounds,
+                       const gfx::RoundedCornersF& corners,
+                       float control_from_corner) {
   SkPath path;
   if (bounds.IsEmpty()) {
     return path;
@@ -45,17 +47,19 @@ SkPath OrganicRoundedRectPath(const gfx::RectF& bounds,
 
   // Draws one corner: the line into `start`, the arc to `end`, and then the
   // line out of it on the next call.
-  auto corner_to = [&path](const gfx::PointF& corner, const gfx::PointF& start,
-                           const gfx::PointF& end) {
+  auto corner_to = [&path, control_from_corner](const gfx::PointF& corner,
+                                                const gfx::PointF& start,
+                                                const gfx::PointF& end) {
     path.lineTo(ToSkPoint(start));
-    // The controls sit near the corner point, so the arc bulges outwards
-    // instead of meeting the edges at a tangent like a circle does.
+    // The control distance decides the shape: pulled towards the corner point,
+    // the arc bulges outwards instead of meeting the edges at a tangent like a
+    // circle does.
     const gfx::PointF control1(
-        corner.x() + (start.x() - corner.x()) * kCornerControlFromCorner,
-        corner.y() + (start.y() - corner.y()) * kCornerControlFromCorner);
+        corner.x() + (start.x() - corner.x()) * control_from_corner,
+        corner.y() + (start.y() - corner.y()) * control_from_corner);
     const gfx::PointF control2(
-        corner.x() + (end.x() - corner.x()) * kCornerControlFromCorner,
-        corner.y() + (end.y() - corner.y()) * kCornerControlFromCorner);
+        corner.x() + (end.x() - corner.x()) * control_from_corner,
+        corner.y() + (end.y() - corner.y()) * control_from_corner);
     path.cubicTo(ToSkPoint(control1), ToSkPoint(control2), ToSkPoint(end));
   };
 
@@ -77,8 +81,20 @@ SkPath OrganicRoundedRectPath(const gfx::RectF& bounds,
   return path;
 }
 
+}  // namespace
+
+SkPath OrganicRoundedRectPath(const gfx::RectF& bounds,
+                              const gfx::RoundedCornersF& corners) {
+  return RoundedRectPath(bounds, corners, kCornerControlFromCorner);
+}
+
 SkPath OrganicRoundedRectPath(const gfx::RectF& bounds, float radius) {
   return OrganicRoundedRectPath(bounds, gfx::RoundedCornersF(radius));
+}
+
+SkPath CircleRoundedRectPath(const gfx::RectF& bounds,
+                             const gfx::RoundedCornersF& corners) {
+  return RoundedRectPath(bounds, corners, kCornerControlFromCircle);
 }
 
 gfx::RoundedCornersF ConcentricCorners(float outer_radius, float inset) {

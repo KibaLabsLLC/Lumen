@@ -30,9 +30,9 @@ namespace ash {
 // Nothing clips an app window's layer to a rounded shape in this tree: only the
 // frame header paints its own top corners. So the hairline needs its own layer
 // above the window content, a child layer of the window's layer stacked on top.
-// It paints `liquid::OrganicRoundedRectPath()` as a stroke, with the radii the
-// frame view also gives the header, so the outline follows the header's corners
-// and disappears when the window is square (maximized or fullscreen).
+// It paints `liquid::CircleRoundedRectPath()` as a stroke, with the radii the
+// frame view also gives the header, so the outline follows the header's circular
+// corners and disappears when the window is square (maximized or fullscreen).
 class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
                                      public aura::WindowObserver {
  public:
