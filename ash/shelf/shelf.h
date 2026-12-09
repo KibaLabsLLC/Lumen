@@ -264,12 +264,12 @@ class ASH_EXPORT Shelf : public ShelfLayoutManagerObserver {
   // Getters for the various shelf components.
   ShelfWidget* shelf_widget() const { return shelf_widget_.get(); }
 
-  // The Liquid Shell top bar of this display, or null when kLiquidShell is off
-  // or when the display is not the primary one.
+  // The Liquid Shell top bar of this display, or null when kLiquidShell is
+  // off. Every display has one.
   TopBarWidget* top_bar_widget() const { return top_bar_widget_.get(); }
 
   // The Liquid Shell dynamic island of this display, or null when
-  // kLiquidShell is off or when the display is not the primary one.
+  // kLiquidShell is off. Every display has one.
   DynamicIslandController* dynamic_island_controller() const {
     return dynamic_island_controller_.get();
   }
@@ -355,12 +355,10 @@ class ASH_EXPORT Shelf : public ShelfLayoutManagerObserver {
   std::unique_ptr<ShelfWidget> shelf_widget_;
   std::unique_ptr<LoginShelfWidget> login_shelf_widget_;
 
-  // The Liquid Shell top bar. Null unless kLiquidShell is on and this is the
-  // primary display.
+  // The Liquid Shell top bar. Null unless kLiquidShell is on.
   std::unique_ptr<TopBarWidget> top_bar_widget_;
 
-  // The Liquid Shell dynamic island. Null unless kLiquidShell is on and this
-  // is the primary display.
+  // The Liquid Shell dynamic island. Null unless kLiquidShell is on.
   std::unique_ptr<DynamicIslandController> dynamic_island_controller_;
 
   // These initial values hide the shelf until user preferences are available.

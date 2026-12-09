@@ -150,9 +150,8 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
   Init(std::move(params));
   set_focus_on_creation(false);
 
-  // The bar covers the full width of the display at the top edge. The bar is on
-  // the primary display only until the multi-display phase, and that display is
-  // the one its root window belongs to.
+  // The bar covers the full width of the display at the top edge. It belongs to
+  // the display of its root window, and every display has its own bar.
   gfx::Rect bounds(root_window_->GetBoundsInRootWindow().size());
   bounds.set_height(kTopBarHeight);
   SetBounds(bounds);

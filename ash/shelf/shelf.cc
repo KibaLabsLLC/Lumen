@@ -490,12 +490,10 @@ void Shelf::CreateShelfWidget(aura::Window* root) {
   status_area_widget_->InitializeAccessibleProperties();
   status_area_widget_->InitializeTrayButtonsAccessibleNavFocus();
 
-  // The Liquid Shell moves the status area into a top bar. Phase 4 builds the
-  // bar on the primary display only; the other displays keep the stock layout
-  // until the multi-display phase.
-  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
-      display::Screen::Get()->GetDisplayNearestWindow(root).id() ==
-          display::Screen::Get()->GetPrimaryDisplay().id()) {
+  // The Liquid Shell moves the status area into a top bar. Every display gets
+  // its own bar and island: both are built from this shelf's container, so the
+  // bar's bounds and its work-area inset stay on the root window it belongs to.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
     top_bar_widget_ = std::make_unique<TopBarWidget>(shelf_container);
     // Created after the bar, so the island stacks above it and its glass reads
     // as part of the same strip.

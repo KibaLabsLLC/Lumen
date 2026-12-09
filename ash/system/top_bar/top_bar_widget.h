@@ -25,7 +25,7 @@ class ControlCenterBubble;
 // rhythm.
 inline constexpr int kTopBarHeight = 48;
 
-// The KibaOS top bar: a glass strip across the top edge of the primary display,
+// The KibaOS top bar: a glass strip across the top edge of its display,
 // with the clock on the left and the control center button on the right.
 //
 // The bar is a widget in the shelf container, so it stacks above the desktop

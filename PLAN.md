@@ -48,7 +48,7 @@ The brief asked to verify its class names. All of these were read here:
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
-| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock, media artwork, RTL; then multi-display | In progress |
+| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock, media artwork, RTL, multi-display | Done |
 
 ## 3. Decisions and deviations
 
@@ -367,6 +367,17 @@ The brief asked to verify its class names. All of these were read here:
   wallpaper. Its bounds already come from the display work area, which phase 4
   shrank by the bar height, so the grid cannot run under the bar. Only the
   bubble is a surface Ash paints, so only the bubble changed.
+- **Phase 8e (multi-display): every display gets a bar and an island.** The
+  shelf built them only when its display was the primary one. Phase 5 had
+  already taken the status area off the shelf on every display, so a secondary
+  display had no clock and no tray at all. `Shelf` still owns one of each, and
+  it no longer looks at the display id, because every widget it makes is built
+  from that shelf's own container: the bar takes
+  `root_window_->GetBoundsInRootWindow()` for its width and
+  `WorkAreaInsets::ForWindow(root_window_)` for its inset, and the island
+  centres itself in its own root window. Two displays therefore get two bars,
+  two work-area insets and two islands, and a volume change shows on both,
+  because each controller observes the audio handler.
 - **Phase 8d (RTL): the bar and the control center follow the text direction.**
   `views::BoxLayout` in this tree has no direction handling at all (no `IsRTL`
   anywhere under `ui/views/layout/`), so it places its first child at the
@@ -444,6 +455,7 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 6 resizes a widget every frame during the island animation. That is one
   small `SetBounds()` per frame on a 360 DIP strip; if the profiler shows it,
   the island can animate a layer inside a fixed widget instead.
-- The island is above the bar but below the hotseat, because the shelf stacks the
-  hotseat last. They never overlap at the opposite edges of the screen, so this
-  is only a note for the multi-display phase.
+- The island is above the bar but below the hotseat, because the shelf stacks
+  the hotseat last. They never overlap at the opposite edges of the screen, and
+  each display stacks its own copies inside its own shelf container, so the
+  order stays a note for a display that puts its shelf at the top edge.
