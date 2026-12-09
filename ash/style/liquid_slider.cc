@@ -134,7 +134,6 @@ void LiquidSlider::UpdateFromPointer(const gfx::Point& location) {
 
 void LiquidSlider::SetDragging(bool dragging) {
   physics_.SetPressed(dragging);
-  SetHighlighted(dragging);
   StartTicking();
 }
 

@@ -369,6 +369,14 @@ The brief asked to verify its class names. All of these were read here:
     virtuals. The sweep for this error class read every `_` field that the
     added lines name: each one belongs to a Liquid Shell class, or is reached
     through a public or protected member of its base.
+- **One owner for the thumb highlight.** `LiquidSlider::SetDragging()` called
+  `SetHighlighted()`, and the four drag points also call
+  `OnSliderDragStarted()` or `OnSliderDragEnded()`, which set the same highlight
+  in `Slider`. So the highlight had two owners and was set twice per press.
+  `SetDragging()` now only presses or releases the simulation and starts the
+  frame observer; the base drag helpers own the highlight, as they do for
+  `Slider`. The sweep for this error class read every `SetHighlighted()` call
+  under `ash/`: the flag-on slider was the only one.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

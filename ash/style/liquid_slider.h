@@ -76,6 +76,8 @@ class LiquidSlider : public QuickSettingsSlider,
   // Maps a pointer position in view coordinates to a liquid position and a
   // value.
   void UpdateFromPointer(const gfx::Point& location);
+  // Presses or releases the simulation. The thumb highlight is not set here:
+  // `OnSliderDragStarted()` and `OnSliderDragEnded()` own it, as in Slider.
   void SetDragging(bool dragging);
   // Starts and stops the frame observer. Reduced motion snaps instead.
   void StartTicking();
