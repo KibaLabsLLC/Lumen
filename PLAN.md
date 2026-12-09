@@ -47,7 +47,7 @@ The brief asked to verify its class names. All of these were read here:
 | 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
-| 7 | Window drag spring, open/minimise/close springs, frame restyle | In progress: drag spring and the open/minimise/close springs are done, the frame restyle is next |
+| 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
 | 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
 
 ## 3. Decisions and deviations
@@ -258,6 +258,26 @@ The brief asked to verify its class names. All of these were read here:
   `EASE_OUT`, so a window release and a window open move alike. The transform is
   copied before scheduling, because the scheduler moves the layer to its start
   value first and a reference into the layer would change under it.
+- **Phase 7c: the frame radius comes from the KibaOS theme behind the flag.**
+  `FrameViewAsh` still only fills `kWindowRoundedCornersKey` when the window has
+  no radii of its own, so a PiP window keeps its own shape. With the flag on the
+  value is `kibaos::WindowRoundedCorners()`; with it off it stays
+  `chromeos::GetWindowRoundedCorners()`. Both are 24 DIP today, because
+  `chromeos/ui` was already rounded to the KibaOS value; the change makes
+  `ash/style/kibaos_theme.h` the one source of the number instead of a copy in
+  `chromeos_ui_constants.h`.
+- **Phase 7c: the frame colours are the base KibaOS glass.**
+  `FrameViewAsh::UpdateDefaultFrameColors()` stops overriding the frame with the
+  opaque dialog title bar colour behind the flag and asks the color provider for
+  `ui::kColorFrameActive` and `ui::kColorFrameInactive` instead. The KibaOS mixer
+  gives those ids the base surface colour with its alpha (0.88) baked in, so the
+  header is a sheet of glass over the blurred desktop, and it leaves them alone
+  for a user theme, so a theme still owns its frame. The stroke colour
+  (`kColorAshWindowHeaderStrokeColor`, the theme hairline) already came from the
+  mixer.
+- **Phase 7c: no chromeos/ui change.** The frame still paints whatever colour it
+  is handed; all of the new decision-making is in `ash/frame/frame_view_ash.cc`,
+  so `chromeos/ui` never reads `ash::features`.
 - **Phase 7b harness: 14 checks, all pass.** `SampleSpringCurve` is pure numbers,
   so it is checked like phase 1 and 7a: settle inside 0.1–1 s, first frame under
   0.5, last frame exactly 1, every frame in [0, 1], the curve never steps
@@ -313,6 +333,17 @@ The brief asked to verify its class names. All of these were read here:
   a visibility animation, not only app windows. Bubbles, dialogs and the
   backdrop containers now take the 0.92 scale too. This needs one look on
   hardware; the fallback is a narrower list of window types.
+- Phase 7c makes the frame header translucent (0.88 alpha). That reads as glass
+  only when the compositor blurs what is behind the window
+  (`aura::kibaos::ApplySurfaceStyle`). If any window type skips that call, its
+  header will look washed out. Needs one look on hardware.
+- Phase 7c also makes a user theme affect the frame colour, which the old
+  dialog-colour override hid. That is the intent, but it is a visible change for
+  themed users.
+- The 48 DIP header height, the 1 px hairline outline and the organic corner
+  arcs stay in phase 8: the height comes from the caption button container in
+  `chromeos/ui`, and an organic outline needs a mask layer, because a window
+  layer takes one rounded radius only.
 - The 0.23 s settle and the 0.92 scale are taste values. They come from the
   phase 1 tokens and one measured curve, not from a display.
 - Phase 6 resizes a widget every frame during the island animation. That is one

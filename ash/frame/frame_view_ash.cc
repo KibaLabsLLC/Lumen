@@ -6,14 +6,17 @@
 
 #include <memory>
 
+#include "ash/constants/ash_features.h"
 #include "ash/public/cpp/tablet_mode_observer.h"
 #include "ash/public/cpp/window_properties.h"
 #include "ash/shell.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/wm/tablet_mode/tablet_mode_controller.h"
 #include "ash/wm/window_state.h"
 #include "ash/wm/window_state_observer.h"
 #include "ash/wm/window_util.h"
 #include "base/check_op.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/constants/chromeos_features.h"
@@ -33,6 +36,7 @@
 #include "ui/base/hit_test.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/chromeos/styles/cros_tokens_color_mappings.h"
+#include "ui/color/color_id.h"
 #include "ui/display/display_observer.h"
 #include "ui/display/tablet_state.h"
 #include "ui/gfx/geometry/rect.h"
@@ -258,9 +262,16 @@ FrameViewAsh::FrameViewAsh(views::Widget* widget)
   }
 
   frame_window->SetProperty(kFrameViewAshKey, this);
+  // A window may already carry its own radii (a PiP window, for example), and
+  // those win. Otherwise the KibaOS theme owns the radius behind the flag and
+  // chromeos/ui keeps supplying it with the flag off. Both are 24 DIP today,
+  // so the flag only moves the source of the number into ash/style.
   if (!frame_window->GetProperty(aura::client::kWindowRoundedCornersKey)) {
-    frame_window->SetProperty(aura::client::kWindowRoundedCornersKey,
-                              chromeos::GetWindowRoundedCorners());
+    frame_window->SetProperty(
+        aura::client::kWindowRoundedCornersKey,
+        base::FeatureList::IsEnabled(features::kLiquidShell)
+            ? kibaos::WindowRoundedCorners()
+            : chromeos::GetWindowRoundedCorners());
   }
 
   window_observation_.Observe(frame_window);
@@ -604,6 +615,20 @@ void FrameViewAsh::UpdateDefaultFrameColors() {
     return;
 
   auto* color_provider = widget_->GetColorProvider();
+
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    // The Liquid Shell frame is the base KibaOS glass sheet. The color mixer
+    // gives these ids the surface colour of the base layer with its alpha baked
+    // in, so the header lets the blurred desktop through, and the mixer leaves
+    // them alone for a user theme, so a theme still owns its own frame.
+    frame_window->SetProperty(kFrameActiveColorKey,
+                              color_provider->GetColor(ui::kColorFrameActive));
+    frame_window->SetProperty(
+        kFrameInactiveColorKey,
+        color_provider->GetColor(ui::kColorFrameInactive));
+    return;
+  }
+
   const SkColor dialog_title_bar_color =
       color_provider->GetColor(cros_tokens::kDialogTitleBarColor);
 
