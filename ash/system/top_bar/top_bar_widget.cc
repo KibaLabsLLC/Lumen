@@ -17,6 +17,7 @@
 #include "ash/system/top_bar/control_center_bubble.h"
 #include "ash/wm/work_area_insets.h"
 #include "base/functional/bind.h"
+#include "base/i18n/rtl.h"
 #include "base/i18n/time_formatting.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
@@ -73,20 +74,32 @@ class TopBarWidget::TopBarView : public views::WidgetDelegateView {
         views::BoxLayout::Orientation::kHorizontal,
         gfx::Insets::VH(0, kBarPadding), 8));
 
-    clock_ = AddChildView(std::make_unique<views::Label>());
+    auto clock = std::make_unique<views::Label>();
+    clock_ = clock.get();
     clock_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
     clock_->SetEnabledColor(cros_tokens::kCrosSysOnSurface);
 
-    // The free space between the clock and the button.
-    views::View* spacer = AddChildView(std::make_unique<views::View>());
-    layout->SetFlexForView(spacer, 1);
-
-    control_center_button_ = AddChildView(std::make_unique<views::LabelButton>(
+    auto control_center_button = std::make_unique<views::LabelButton>(
         base::BindRepeating(&TopBarWidget::ToggleControlCenter,
                             base::Unretained(owner_)),
-        l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER)));
+        l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER));
+    control_center_button_ = control_center_button.get();
     control_center_button_->SetTooltipText(
         l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER));
+
+    // BoxLayout puts its first child at the physical left and does not mirror
+    // itself, so the child order is the RTL switch: the clock sits on the start
+    // edge and the button on the end edge. The view between them takes the free
+    // space.
+    if (base::i18n::IsRTL()) {
+      AddChildView(std::move(control_center_button));
+      layout->SetFlexForView(AddChildView(std::make_unique<views::View>()), 1);
+      AddChildView(std::move(clock));
+    } else {
+      AddChildView(std::move(clock));
+      layout->SetFlexForView(AddChildView(std::make_unique<views::View>()), 1);
+      AddChildView(std::move(control_center_button));
+    }
 
     UpdateClock();
     ScheduleClockUpdate();

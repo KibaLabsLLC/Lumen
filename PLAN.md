@@ -48,7 +48,7 @@ The brief asked to verify its class names. All of these were read here:
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
-| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock, media artwork; then RTL, multi-display | In progress |
+| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock, media artwork, RTL; then multi-display | In progress |
 
 ## 3. Decisions and deviations
 
@@ -367,6 +367,17 @@ The brief asked to verify its class names. All of these were read here:
   wallpaper. Its bounds already come from the display work area, which phase 4
   shrank by the bar height, so the grid cannot run under the bar. Only the
   bubble is a surface Ash paints, so only the bubble changed.
+- **Phase 8d (RTL): the bar and the control center follow the text direction.**
+  `views::BoxLayout` in this tree has no direction handling at all (no `IsRTL`
+  anywhere under `ui/views/layout/`), so it places its first child at the
+  physical left, always. The bar now adds its children in a direction-dependent
+  order: clock, spacer, button when the UI runs left to right, and button,
+  spacer, clock when it runs right to left, so the clock stays on the start edge.
+  The control center title asks for `gfx::ALIGN_RIGHT` in a right-to-left UI,
+  because a label's alignment is a physical edge and not a start edge. The rest
+  of the shell is already neutral: the island is centred, the hairline, the
+  glass fills and the shelf corners are symmetric, and `LiquidSlider` already
+  flips its canvas.
 - **Phase 8c (media artwork): Ash sets the radius, the component keeps its
   default.** The album art in the quick settings media view is a 74 DIP square
   clipped at `kDefaultArtworkCornerRadius` (12). That constant lives in
@@ -407,6 +418,10 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 7c also makes a user theme affect the frame colour, which the old
   dialog-colour override hid. That is the intent, but it is a visible change for
   themed users.
+- RTL is handled only where the Liquid Shell lays out its own children. The
+  quick settings media row keeps its 4 DIP left inset and its artwork on the
+  physical left, because that layout lives in `components/` and `views::BoxLayout`
+  does not mirror. The desktop launcher keeps the RTL behaviour it already had.
 - The launcher glass assumes the backdrop blur. Its layer sets
   `SetBackgroundBlur()` only when system blur is on; with blur off the fill is
   the translucent surface colour over a sharp backdrop, which reads as tinted

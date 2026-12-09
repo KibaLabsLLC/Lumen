@@ -16,6 +16,7 @@
 #include "ash/system/unified/unified_slider_view.h"
 #include "ash/system/unified/unified_system_tray_model.h"
 #include "base/functional/callback_helpers.h"
+#include "base/i18n/rtl.h"
 #include "base/memory/scoped_refptr.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
@@ -45,7 +46,10 @@ ControlCenterView::ControlCenterView(Shelf* shelf,
 
   views::Label* title = AddChildView(std::make_unique<views::Label>(
       l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER)));
-  title->SetHorizontalAlignment(gfx::ALIGN_LEFT);
+  // `gfx::ALIGN_LEFT` is a physical edge, so the title takes the start edge
+  // itself: the right one when the UI runs right to left.
+  title->SetHorizontalAlignment(base::i18n::IsRTL() ? gfx::ALIGN_RIGHT
+                                                    : gfx::ALIGN_LEFT);
   title->SetEnabledColor(cros_tokens::kCrosSysOnSurface);
 
   // The volume slider is the Quick Settings view, so it keeps its icon, its
