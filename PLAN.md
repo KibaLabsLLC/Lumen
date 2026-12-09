@@ -290,6 +290,14 @@ The brief asked to verify its class names. All of these were read here:
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text
   this view paints.
+- **Static pass over all of phase 8 (no build was possible).** Every call the
+  phase adds was checked against its declaration in this tree: the frame header
+  height setter, the layer API the hairline uses, the glass background factory,
+  the clock timer overload, the media artwork clip and its new setters, the RTL
+  helpers and layout calls, the tray and shelf getters, the accessibility link
+  setters and the focus cycler. Result: one GN dependency was missing and one
+  include was unneeded, both fixed in the pass. No signature mismatch was left
+  in the code.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

@@ -38,7 +38,6 @@
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/style/icon_button.h"
-#include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_glass.h"
 #include "ash/style/style_util.h"
 #include "base/check.h"
