@@ -582,6 +582,8 @@ component("ash") {
     "focus/shutdown_focus_rules.h",
     "frame/frame_view_ash.cc",
     "frame/frame_view_ash.h",
+    "frame/kibaos_frame_border.cc",
+    "frame/kibaos_frame_border.h",
     "frame/multitask_menu_nudge_delegate_ash.cc",
     "frame/multitask_menu_nudge_delegate_ash.h",
     "frame/snap_controller_impl.cc",

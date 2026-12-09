@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "ash/constants/ash_features.h"
+#include "ash/frame/kibaos_frame_border.h"
 #include "ash/public/cpp/tablet_mode_observer.h"
 #include "ash/public/cpp/window_properties.h"
 #include "ash/shell.h"
@@ -232,6 +233,17 @@ FrameViewAsh::FrameViewAsh(views::Widget* widget)
   auto overlay_view = std::make_unique<OverlayView>(header_view.get());
   header_view_ = overlay_view->AddChildView(std::move(header_view));
   header_view_->Init();
+
+  // KibaOS gives the header more air than the stock caption button strip.
+  // `LayoutHeaderInternal()` already grows the caption button container to a
+  // taller `painted_height_`, and `LayoutHeader()` then reads the grown
+  // container back into `painted_height_`. So one write here is enough: the
+  // first layout makes the container 48 tall and every later layout finds it
+  // already there. The value comes from ash; chromeos/ui still reads no flag.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    header_view_->GetFrameHeader()->SetHeaderHeightForPainting(
+        kibaos::kWindowHeaderHeight);
+  }
 
   // |header_view_| is set as the non client view's overlay view so that it can
   // overlay the web contents in immersive fullscreen.
@@ -575,6 +587,14 @@ void FrameViewAsh::OnDidSchedulePaint(const gfx::Rect& r) {
 }
 
 void FrameViewAsh::AddedToWidget() {
+  // The hairline needs the window's layer, so it is created here and not in the
+  // constructor.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !kibaos_frame_border_ && widget_->GetNativeWindow() &&
+      widget_->GetLayer()) {
+    kibaos_frame_border_ = std::make_unique<KibaosFrameBorder>(widget_);
+  }
+
   if (highlight_border_overlay_ ||
       !GetWidget()->GetNativeWindow()->GetProperty(
           chromeos::kShouldHaveHighlightBorderOverlay)) {

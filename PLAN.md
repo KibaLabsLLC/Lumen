@@ -48,7 +48,7 @@ The brief asked to verify its class names. All of these were read here:
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
-| 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
+| 8 | Polish: window header height and hairline outline; then launcher, timer, media artwork, RTL, multi-display | In progress |
 
 ## 3. Decisions and deviations
 
@@ -316,6 +316,28 @@ The brief asked to verify its class names. All of these were read here:
   island hides with the bar, and a hidden island also drops its activity.
 - **Island and top bar: primary display only in v1**, as the brief allows.
 
+- **Phase 8a: the 48 DIP header needs no chromeos/ui change.**
+  `FrameHeader::SetHeaderHeightForPainting()` already exists, and
+  `LayoutHeaderInternal()` grows the caption button container to
+  `painted_height_` when that is larger than the layout size ("Ensure buttons
+  fill custom header height if larger than standard size").
+  `LayoutHeader()` then reads the grown container back into `painted_height_`,
+  so one write from `FrameViewAsh` is a fixpoint: the first layout makes the
+  container 48 DIP tall and every later layout finds it already there.
+  `HeaderView::GetPreferredHeight()` returns the painted height, so the client
+  area and the title move with it, and ash passes the number: `chromeos/ui`
+  still reads no flag.
+- **Phase 8a: the hairline is a child layer of the window layer.** Nothing
+  clips an app window's layer to a rounded shape in this tree, and the frame
+  only owns the header strip, so a 1 DIP outline around the whole window cannot
+  be a frame paint. It is a `ui::Layer` child of `widget_->GetLayer()`,
+  stacked on top, painted as one stroked `liquid::OrganicRoundedRectPath()`
+  inset by half a DIP. It takes its radii from
+  `WindowState::GetWindowRoundedCorners()`, the same call the frame view uses,
+  and only the top two corners are round because only the header paints
+  corners. A maximized or fullscreen window reports zero radii, so the outline
+  hides itself.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, but
@@ -340,10 +362,16 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 7c also makes a user theme affect the frame colour, which the old
   dialog-colour override hid. That is the intent, but it is a visible change for
   themed users.
-- The 48 DIP header height, the 1 px hairline outline and the organic corner
-  arcs stay in phase 8: the height comes from the caption button container in
-  `chromeos/ui`, and an organic outline needs a mask layer, because a window
-  layer takes one rounded radius only.
+- The organic corner arcs still wait in phase 8: a window layer takes one
+  rounded radius only, and nothing clips an app window at all today, so organic
+  corners need a mask layer on the window. Phase 8a draws the hairline on the
+  corners the header really paints (the top two) and leaves the bottom square,
+  so the outline never cuts across square content.
+- The hairline layer covers the whole window, so a resize repaints one
+  full-window transparent layer per frame. If that shows in a profile, the same
+  picture can be drawn with `ui::LayerNinePatch` the way
+  `HighlightBorderOverlay` does it, so a resize stretches cached corners
+  instead of repainting.
 - The 0.23 s settle and the 0.92 scale are taste values. They come from the
   phase 1 tokens and one measured curve, not from a display.
 - Phase 6 resizes a widget every frame during the island animation. That is one

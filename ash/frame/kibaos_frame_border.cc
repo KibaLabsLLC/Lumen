@@ -1,0 +1,144 @@
+// Copyright 2026 The KibaOS Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "ash/frame/kibaos_frame_border.h"
+
+#include "ash/style/kibaos_theme.h"
+#include "ash/style/liquid_corners.h"
+#include "ash/wm/window_state.h"
+#include "chromeos/ui/base/window_properties.h"
+#include "chromeos/ui/frame/frame_utils.h"
+#include "ui/aura/window.h"
+#include "ui/compositor/layer.h"
+#include "ui/compositor/layer_textured.h"
+#include "ui/compositor/paint_recorder.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/geometry/point_f.h"
+#include "ui/gfx/geometry/size_f.h"
+#include "ui/views/widget/widget.h"
+
+namespace ash {
+
+namespace {
+
+// The KibaOS hairline. The stroke is 1 DIP and is drawn inset by half of it, so
+// the whole line sits inside the window and no pixel is clipped.
+constexpr float kHairlineWidth = 1.0f;
+
+}  // namespace
+
+KibaosFrameBorder::KibaosFrameBorder(views::Widget* widget)
+    : widget_(widget), window_(widget->GetNativeWindow()) {
+  // A textured layer painted by this class, the same shape
+  // `ash::AccessibilityLayer` uses for its focus ring.
+  layer_ = std::make_unique<ui::LayerTextured>();
+  layer_->set_delegate(this);
+  layer_->SetName("KibaosFrameBorder");
+  layer_->SetFillsBoundsOpaquely(false);
+
+  UpdateShape();
+
+  ui::Layer* window_layer = widget_->GetLayer();
+  window_layer->Add(layer_.get());
+  window_layer->StackAtTop(layer_.get());
+
+  window_observation_.Observe(window_);
+}
+
+KibaosFrameBorder::~KibaosFrameBorder() = default;
+
+void KibaosFrameBorder::OnPaintLayer(const ui::PaintContext& context) {
+  if (stroke_bounds_.IsEmpty()) {
+    return;
+  }
+
+  ui::PaintRecorder recorder(context, layer_->size());
+
+  // The recorder canvas is in DIP, the same space as `stroke_bounds_`.
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setStyle(cc::PaintFlags::kStroke_Style);
+  flags.setStrokeWidth(kHairlineWidth);
+  flags.setColor(kibaos::kHairline);
+
+  recorder.canvas()->DrawPath(
+      liquid::OrganicRoundedRectPath(stroke_bounds_, corners_), flags);
+}
+
+void KibaosFrameBorder::OnWindowBoundsChanged(
+    aura::Window* window,
+    const gfx::Rect& old_bounds,
+    const gfx::Rect& new_bounds,
+    ui::PropertyChangeReason reason) {
+  UpdateShape();
+}
+
+void KibaosFrameBorder::OnWindowPropertyChanged(aura::Window* window,
+                                                const void* key,
+                                                intptr_t old) {
+  // The window loses its radius when it is maximized or fullscreen, so the
+  // outline has to follow every property that can change the radius.
+  if (chromeos::CanPropertyEffectWindowRoundedCorners(key) ||
+      key == chromeos::kWindowStateTypeKey) {
+    UpdateShape();
+  }
+}
+
+void KibaosFrameBorder::OnWindowDestroying(aura::Window* window) {
+  window_observation_.Reset();
+  if (layer_) {
+    if (ui::Layer* parent = layer_->parent()) {
+      parent->Remove(layer_.get());
+    }
+  }
+  window_ = nullptr;
+}
+
+void KibaosFrameBorder::UpdateShape() {
+  if (!window_) {
+    return;
+  }
+
+  WindowState* window_state = WindowState::Get(window_);
+  if (!window_state || !layer_) {
+    if (layer_) {
+      layer_->SetVisible(false);
+    }
+    return;
+  }
+
+  // `GetWindowRoundedCorners()` is zero for a maximized or fullscreen window,
+  // so a square window gets no outline at all.
+  const gfx::RoundedCornersF window_corners =
+      window_state->GetWindowRoundedCorners();
+  corners_ = gfx::RoundedCornersF(window_corners.upper_left(),
+                                  window_corners.upper_right(), 0.0f, 0.0f);
+
+  const gfx::Size size = widget_->GetWindowBoundsInScreen().size();
+  if (size.IsEmpty() || corners_.upper_left() <= 0.0f) {
+    stroke_bounds_ = gfx::RectF();
+    layer_->SetVisible(false);
+    return;
+  }
+
+  const float half_stroke = kHairlineWidth / 2.0f;
+  stroke_bounds_ = gfx::RectF(
+      gfx::PointF(half_stroke, half_stroke),
+      gfx::SizeF(size.width() - kHairlineWidth,
+                 size.height() - kHairlineWidth));
+
+  if (layer_->bounds() != gfx::Rect(size)) {
+    layer_->SetBounds(gfx::Rect(size));
+  }
+  layer_->SetVisible(true);
+  layer_->SchedulePaint(gfx::Rect(size));
+
+  // `views` reorders the layers it owns on some layouts, so keep the outline on
+  // top of the window content.
+  if (ui::Layer* parent = layer_->parent()) {
+    parent->StackAtTop(layer_.get());
+  }
+}
+
+}  // namespace ash

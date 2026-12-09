@@ -33,6 +33,7 @@ class Widget;
 namespace ash {
 
 class FrameViewAshImmersiveHelper;
+class KibaosFrameBorder;
 
 // A FrameView used for packaged apps, dialogs and other non-browser
 // windows. It supports immersive fullscreen. When in immersive fullscreen, the
@@ -172,6 +173,9 @@ class ASH_EXPORT FrameViewAsh
 
   // Generates a nine patch layer painted with a highlight border.
   std::unique_ptr<HighlightBorderOverlay> highlight_border_overlay_;
+
+  // Draws the KibaOS hairline around the window behind the Liquid Shell flag.
+  std::unique_ptr<KibaosFrameBorder> kibaos_frame_border_;
 
   std::unique_ptr<FrameViewAshImmersiveHelper> immersive_helper_;
 
