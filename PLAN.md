@@ -326,6 +326,32 @@ The brief asked to verify its class names. All of these were read here:
   Result: no Skia or gfx call of this class was missing, so this pass changed no
   code. Three Skia headers are absent in the workspace where this work is done,
   so the Skia evidence is usage elsewhere in the tree, not the header itself.
+- **views, aura, cc and base audit before the second build.** Two calls the
+  Liquid Shell adds do not exist as written, and both are fixed:
+  - `views::Slider::GetThumbColor()`, `GetTroughColor()` and
+    `UpdateAccessibleValue()` were private. `LiquidSlider` calls the base
+    versions to paint the stock colours and to refresh the accessible value, so
+    they are protected now. Overriding a private virtual was legal; the
+    qualified base call was not.
+  - `ash/wm/window_resizer.cc` included `ui/gfx/transform.h`, which does not
+    exist in this tree. The header is `ui/gfx/geometry/transform.h`.
+  Everything else was read against its declaration here: `views::Widget`
+  (`Init(InitParams)`, `ShowInactive`, `Hide`, `SetBounds`, `GetCompositor`,
+  `set_focus_on_creation`, `GetWindowBoundsInScreen`), `views::BoxLayout`
+  (constructor, the two alignment setters, `SetFlexForView`), `views::Label`,
+  `views::LabelButton` with its `PressedCallback(base::RepeatingClosure)`,
+  `views::Background` (`Paint`, `OnViewThemeChanged`, `GetRoundedCornerRadii`),
+  `views::View::SetClipPath` and `RemoveAllChildViews`, every
+  `TrayBubbleView::InitParams` field used, the public static
+  `TrayBackgroundView::InitializeBubbleAnimations`, `InitializeAndShowBubble`,
+  `SetMaxHeight`, `SliderListener::SliderDragStarted` and `SliderDragEnded`,
+  `ui::Compositor::AddAnimationObserver`, the layer animation element and
+  sequence calls, `aura::Window::GetRootWindow`,
+  `RootWindowController::GetRootWindow`, `WindowState::GetWindowRoundedCorners`,
+  `WorkAreaInsets::ForWindow`, `Shelf::GetStatusAreaWidget`,
+  `Shell::NotifyUserWorkAreaInsetsChanged`, `OneShotTimer::Start()` with a
+  receiver and a method, the pref registry calls and `FindPreference`, and the
+  implicit `ui::ColorVariant` constructors.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

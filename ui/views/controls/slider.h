@@ -102,6 +102,17 @@ class VIEWS_EXPORT Slider : public View,
   // handling of Slider call this after they map an event to a value.
   void SetValueForUser(float value);
 
+  // The colours of the thumb and of the trough. A subclass that paints the
+  // slider itself overrides these, and calls the base version for the stock
+  // colours.
+  virtual SkColor GetThumbColor() const;
+  virtual SkColor GetTroughColor() const;
+
+  // Derived classes can override this method to update the accessible value.
+  // A subclass that skips `AddedToWidget()` of `Slider` calls the base version
+  // itself, so it is protected and not private.
+  virtual void UpdateAccessibleValue();
+
   // Returns the current position of the thumb on the slider.
   float GetAnimatingValue() const;
 
@@ -157,12 +168,7 @@ class VIEWS_EXPORT Slider : public View,
 
   void ApplyPendingAccessibleValueUpdate();
 
-  virtual SkColor GetThumbColor() const;
-  virtual SkColor GetTroughColor() const;
   int GetSliderExtraPadding() const;
-
-  // Derived classes can override this method to update the accessible value.
-  virtual void UpdateAccessibleValue();
 
   raw_ptr<SliderListener, AcrossTasksDanglingUntriaged> listener_;
 
