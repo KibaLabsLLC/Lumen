@@ -297,7 +297,17 @@ The brief asked to verify its class names. All of these were read here:
   helpers and layout calls, the tray and shelf getters, the accessibility link
   setters and the focus cycler. Result: one GN dependency was missing and one
   include was unneeded, both fixed in the pass. No signature mismatch was left
-  in the code.
+  in the code. One API was not in that pass, and the first build found it: see
+  the next bullet.
+- **First build: `SkPath` has no drawing calls in this tree.** The build of
+  `ash/style/liquid_corners.cc` stopped with `no member named 'lineTo' in
+  'SkPath'` (and `moveTo`, `cubicTo`, `close`). Here the path is built with
+  `SkPathBuilder` and moved into a path with `detach()`; `SkPath` keeps only the
+  static factories such as `RRect` and `Make`. The sweep for this error class
+  found every `SkPath` used as a builder in the flag-on code: `RoundedRectPath()`
+  in `ash/style/liquid_corners.cc`, and the water clip plus the water and neck
+  paths in `ash/style/liquid_slider.cc`. All of them now draw into an
+  `SkPathBuilder`; the edit was made without a build here.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

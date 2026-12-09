@@ -13,6 +13,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "cc/paint/paint_flags.h"
 #include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkRRect.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/chromeos/styles/cros_tokens_color_mappings.h"
@@ -303,24 +304,28 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
   // top so a crest can swell over the rim. The strip stops short of the round
   // caps, where a square corner would read as a box, not as liquid.
   const float cap = static_cast<float>(kTubeHeight / 2.0);
-  SkPath water_clip = SkPath::RRect(SkRRect::MakeRectXY(
+  // `SkPath` in this tree has no drawing calls, so the clip is built with
+  // `SkPathBuilder` and moved into a path at the end.
+  SkPathBuilder water_clip_builder;
+  water_clip_builder.addRRect(SkRRect::MakeRectXY(
       gfx::RectFToSkRect(
           gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight)),
       kTubeHeight / 2.0, kTubeHeight / 2.0));
   if (headroom > 0.0 && content.width() > kTubeHeight) {
-    water_clip.addRect(SkRect::MakeLTRB(
+    water_clip_builder.addRect(SkRect::MakeLTRB(
         static_cast<float>(content.x()) + cap,
         static_cast<float>(tube_top - headroom),
         static_cast<float>(content.right()) - cap,
         static_cast<float>(tube_top) + 1.f));
   }
+  const SkPath water_clip = water_clip_builder.detach();
 
   canvas->Save();
   canvas->ClipPath(water_clip, /*do_anti_alias=*/true);
 
   flags.setColor(views::Slider::GetThumbColor());
   if (drawn_length > 0.0) {
-    SkPath liquid;
+    SkPathBuilder liquid;
     liquid.moveTo(content.x(), tube_bottom);
     liquid.lineTo(content.x(), tube_top - lift_at(0.0));
     // Sample the surface across the drawn water, so a slosh shows as a wave
@@ -332,7 +337,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     liquid.lineTo(liquid_end, tube_top - lift_at(drawn_length));
     liquid.lineTo(liquid_end, tube_bottom);
     liquid.close();
-    canvas->DrawPath(liquid, flags);
+    canvas->DrawPath(liquid.detach(), flags);
   }
   canvas->Restore();
 
@@ -341,7 +346,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
   if (drawn_length > 0.0) {
     const double neck_start = std::min(handle_x, liquid_end);
     const double neck_half = kTubeHeight * 0.35;
-    SkPath neck;
+    SkPathBuilder neck;
     neck.moveTo(neck_start - kNeckLength, center_y - neck_half);
     neck.quadTo(neck_start - kNeckLength / 2.0, center_y, handle_x,
                 center_y - kHandleRadius);
@@ -349,7 +354,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     neck.quadTo(neck_start - kNeckLength / 2.0, center_y,
                 neck_start - kNeckLength, center_y + neck_half);
     neck.close();
-    canvas->DrawPath(neck, flags);
+    canvas->DrawPath(neck.detach(), flags);
   }
 
   // The droplets thrown by the splash. The physics bounces them off a ceiling

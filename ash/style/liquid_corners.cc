@@ -6,15 +6,12 @@
 
 #include <algorithm>
 
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "ui/gfx/geometry/point_f.h"
 
 namespace ash::liquid {
 
 namespace {
-
-SkPoint ToSkPoint(const gfx::PointF& point) {
-  return SkPoint::Make(point.x(), point.y());
-}
 
 // Shrinks every radius so that two corners can never overlap.
 gfx::RoundedCornersF FitToBounds(const gfx::RectF& bounds,
@@ -31,12 +28,14 @@ gfx::RoundedCornersF FitToBounds(const gfx::RectF& bounds,
 // Builds the path for `bounds` with each corner drawn as a cubic whose control
 // points sit `control_from_corner` of the way from the corner point to each
 // end. 0.4477 of the way is a quarter circle; 0.25 is the organic round.
+// `SkPath` in this tree has no drawing calls, so the path is built with
+// `SkPathBuilder` and moved into a path at the end.
 SkPath RoundedRectPath(const gfx::RectF& bounds,
                        const gfx::RoundedCornersF& corners,
                        float control_from_corner) {
-  SkPath path;
+  SkPathBuilder path;
   if (bounds.IsEmpty()) {
-    return path;
+    return SkPath();
   }
 
   const gfx::RoundedCornersF radii = FitToBounds(bounds, corners);
@@ -50,7 +49,7 @@ SkPath RoundedRectPath(const gfx::RectF& bounds,
   auto corner_to = [&path, control_from_corner](const gfx::PointF& corner,
                                                 const gfx::PointF& start,
                                                 const gfx::PointF& end) {
-    path.lineTo(ToSkPoint(start));
+    path.lineTo(start.x(), start.y());
     // The control distance decides the shape: pulled towards the corner point,
     // the arc bulges outwards instead of meeting the edges at a tangent like a
     // circle does.
@@ -60,11 +59,11 @@ SkPath RoundedRectPath(const gfx::RectF& bounds,
     const gfx::PointF control2(
         corner.x() + (end.x() - corner.x()) * control_from_corner,
         corner.y() + (end.y() - corner.y()) * control_from_corner);
-    path.cubicTo(ToSkPoint(control1), ToSkPoint(control2), ToSkPoint(end));
+    path.cubicTo(control1.x(), control1.y(), control2.x(), control2.y(),
+                 end.x(), end.y());
   };
 
-  path.moveTo(ToSkPoint(
-      gfx::PointF(left + radii.upper_left(), top)));
+  path.moveTo(left + radii.upper_left(), top);
   corner_to(gfx::PointF(right, top),
             gfx::PointF(right - radii.upper_right(), top),
             gfx::PointF(right, top + radii.upper_right()));
@@ -78,7 +77,7 @@ SkPath RoundedRectPath(const gfx::RectF& bounds,
             gfx::PointF(left, top + radii.upper_left()),
             gfx::PointF(left + radii.upper_left(), top));
   path.close();
-  return path;
+  return path.detach();
 }
 
 }  // namespace
