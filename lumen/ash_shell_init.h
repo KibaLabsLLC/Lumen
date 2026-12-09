@@ -41,6 +41,7 @@ class TestContextFactories;
 namespace kibaos {
 
 class KibaAssistant;
+class KibaWidgets;
 class LumenViewsDelegate;
 class ShellGlue;
 
@@ -80,6 +81,9 @@ class AshShellInit {
   void StopShutdownSignalHandling();
   void OnShutdownPoll();
 
+  // The desktop widgets on the wallpaper container, live for as long as the
+  // shell is.
+  std::unique_ptr<KibaWidgets> widgets_;
   // The Gummi assistant card, live for as long as the shell is. Empty when
   // there is no session bus for org.kibaos.Kiba1.
   std::unique_ptr<KibaAssistant> assistant_;

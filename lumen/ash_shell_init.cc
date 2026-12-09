@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "ash/keyboard/ui/test/test_keyboard_ui_factory.h"
+#include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "base/check.h"
@@ -20,9 +21,11 @@
 #include "lumen/kibaos_assistant.h"
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
+#include "lumen/kibaos_widgets.h"
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_views_delegate.h"
 #include "ui/aura/screen_ozone.h"
+#include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
 #include "ui/compositor/test/test_context_factories.h"
 #include "ui/gl/gpu_preference.h"
@@ -140,6 +143,18 @@ bool AshShellInit::Init(ShellGlue* glue) {
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
 
+  // The desktop widgets are shell furniture like the card: they live in the
+  // wallpaper container, so app windows cover them and a desk switch cannot
+  // leave them on one desk.
+  if (aura::Window* wallpaper_container =
+          ash::Shell::GetContainer(ash::Shell::GetPrimaryRootWindow(),
+                                   ash::kShellWindowId_WallpaperContainer)) {
+    widgets_ = std::make_unique<KibaWidgets>();
+    widgets_->Start(wallpaper_container);
+  } else {
+    LOG(WARNING) << "No wallpaper container; the desktop widgets stay off.";
+  }
+
   // The assistant card is shell UI, so it needs Ash's root window. Starting it
   // also asks org.kibaos.Kiba1 for its state, which is what activates the
   // daemon; a session without a session bus simply gets no card.
@@ -226,8 +241,9 @@ void AshShellInit::Shutdown() {
   StopShutdownSignalHandling();
 
   if (ash::Shell::HasInstance()) {
-    // The card is parented to the root window, so it has to go before the shell
-    // destroys its windows.
+    // The card is parented to the root window and the widgets to a shell
+    // container, so they have to go before the shell destroys its windows.
+    widgets_.reset();
     assistant_.reset();
 
     // Stop event dispatch before tearing the shell down, as Chrome's browser

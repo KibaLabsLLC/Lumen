@@ -30,6 +30,25 @@ source_set("kibaos_glue") {
   ]
 }
 
+# The desktop widgets: KibaOS surfaces painted in the wallpaper container, under
+# the desk containers, so app windows cover them. They are plain Views code on
+# top of the compositor's surface effects and the KibaOS theme.
+source_set("kibaos_widgets") {
+  sources = [
+    "kibaos_widgets.cc",
+    "kibaos_widgets.h",
+  ]
+  deps = [
+    "//ash",
+    "//base",
+    "//base:i18n",
+    "//ui/aura",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+}
+
 # LumenShellDelegate as a standalone target so kibaos_glue can depend on it
 # without a circular dep through the executable.
 source_set("lumen_shell_delegate") {
@@ -75,6 +94,7 @@ source_set("ash_shell_init") {
   ]
   deps = [
     ":kibaos_glue",
+    ":kibaos_widgets",
     ":lumen_shell_delegate",
     "//ash",
     "//ash/keyboard/ui:test_support",
