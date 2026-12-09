@@ -188,6 +188,14 @@ ToplevelWindowEventHandler::ScopedWindowResizer::ScopedWindowResizer(
 }
 
 ToplevelWindowEventHandler::ScopedWindowResizer::~ScopedWindowResizer() {
+  // This is the one place every drop of a resizer passes through, including the
+  // ones that never reach WindowResizer::OnDragCompleted(): the pinch reset and
+  // the reinitialisation in PrepareForDrag(), ResetWindowResizerForTesting(),
+  // and the pending delay after an event dispatch. A completed drag has already
+  // cleared the Liquid Shell trail, so this only acts when the drag was thrown
+  // away, and it never interrupts a settle that is running.
+  resizer_->ResetLiquidDrag();
+
   aura::Window* target = resizer_->GetTarget();
   target->RemoveObserver(this);
   WindowState::Get(target)->RemoveObserver(this);

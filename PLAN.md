@@ -204,8 +204,16 @@ The brief asked to verify its class names. All of these were read here:
   existing resizer path see the same bounds as before; only the picture trails.
   The offset is cleared in `EndLiquidDrag()`, called from
   `WindowResizer::OnDragCompleted()`, which the event handler runs for success,
-  revert and a destroyed window alike. The destructor must not touch the window
-  there, because it can already be gone.
+  revert and a destroyed window alike. The resizer's own destructor must not
+  touch the window there, because it can already be gone.
+- **Phase 7a: a dropped resizer also clears the trail.** Not every drop goes
+  through `OnDragCompleted()`: `PrepareForDrag()` resets the resizer when a
+  pinch replaces a drag, `PrepareForPinch()` does the same, and
+  `ResetWindowResizerForTesting()` drops it directly. All of those pass through
+  `~ToplevelWindowEventHandler::ScopedWindowResizer()`, so that destructor calls
+  the new `WindowResizer::ResetLiquidDrag()`, which puts the frame back at once.
+  The call is a no-op after a completed drag, because the spring is already
+  gone, so it cannot interrupt a running settle animation.
 - **Phase 7a: only a caption drag trails.** Resize drags keep their edges under
   the pointer, and `details().window_component != HTCAPTION` skips the spring.
   Reduced motion and `WindowAnimationsDisabled()` skip it too, so the window

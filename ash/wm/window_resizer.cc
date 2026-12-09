@@ -325,6 +325,23 @@ void WindowResizer::MaybeApplyLiquidDrag(const gfx::Rect& new_bounds) {
   window->layer()->SetTransform(transform);
 }
 
+void WindowResizer::ResetLiquidDrag() {
+  if (!liquid_drag_) {
+    return;
+  }
+
+  liquid_drag_.reset();
+  has_liquid_origin_ = false;
+
+  // No completion came, so there is nothing to settle: the frame goes back to
+  // its bounds at once.
+  aura::Window* window = GetTarget();
+  if (!window || !window->layer()) {
+    return;
+  }
+  window->layer()->SetTransform(gfx::Transform());
+}
+
 void WindowResizer::EndLiquidDrag() {
   if (!liquid_drag_) {
     return;

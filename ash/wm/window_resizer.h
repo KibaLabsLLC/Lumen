@@ -112,6 +112,13 @@ class ASH_EXPORT WindowResizer {
   virtual void OnDragCompleted();
   bool IsDragCompleted() const { return drag_completed_; }
 
+  // Gives back the Liquid Shell trailing transform at once, with no settle
+  // animation. The owner of the resizer calls this when it drops the resizer
+  // without calling `OnDragCompleted()`, for example when a pinch replaces a
+  // drag or when a test resets the handler. Safe to call after a completed
+  // drag: the spring is already gone and a running settle is left alone.
+  void ResetLiquidDrag();
+
  protected:
   gfx::Rect CalculateBoundsForDrag(const gfx::PointF& location);
 
