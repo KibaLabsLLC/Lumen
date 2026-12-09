@@ -191,6 +191,12 @@ The brief asked to verify its class names. All of these were read here:
   volume and the brightness sliders. Keyboard paths that open a tray bubble
   still work and may anchor to the invisible status area; the later phases move
   them to the top bar.
+- **The top bar follows the session.** `TopBarWidget` is a `SessionObserver`:
+  outside a user session (`SessionControllerImpl::IsUserSessionBlocked()`, which
+  covers the login screen and the lock screen) it hides and sets its work-area
+  inset to 0; in a user session it shows and sets the inset to `kTopBarHeight`.
+  The check is the same one `StatusAreaWidget::IsStatusAreaInTopBar()` uses, so
+  the bar and the shelf status area never show together.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text
@@ -210,6 +216,3 @@ The brief asked to verify its class names. All of these were read here:
   status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
   and `DragHandle`). Tab no longer stops there because the widget left the focus
   cycler, but the links should move to the top bar in the polish phase.
-- With `kLiquidShell` on, the login and lock screens show the top bar clock and
-  the shelf status area clock at the same time. The bar should hide outside a
-  user session; that is a polish item.

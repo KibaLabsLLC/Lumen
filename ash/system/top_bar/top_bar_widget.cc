@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "ash/shelf/shelf.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
@@ -121,13 +122,34 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
   gfx::Rect bounds(root_window_->GetBoundsInRootWindow().size());
   bounds.set_height(kTopBarHeight);
   SetBounds(bounds);
-  ShowInactive();
 
-  // The bar is a persistent system element at the top of the screen, so the
-  // work area starts below it.
-  if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
-    insets->SetTopBarHeight(kTopBarHeight);
+  // The shelf is created before the first session state arrives, so the bar
+  // takes its visibility from the controller now and then follows it.
+  UpdateForSessionState();
+}
+
+void TopBarWidget::UpdateForSessionState() {
+  const bool visible =
+      !Shell::Get()->session_controller()->IsUserSessionBlocked();
+
+  if (visible) {
+    ShowInactive();
+  } else {
+    // A hidden bar also drops its work-area inset, so the login and lock
+    // screens get the full display back.
+    Hide();
+    control_center_.reset();
   }
+
+  if (root_window_ && Shell::HasInstance()) {
+    if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
+      insets->SetTopBarHeight(visible ? kTopBarHeight : 0);
+    }
+  }
+}
+
+void TopBarWidget::OnSessionStateChanged(session_manager::SessionState) {
+  UpdateForSessionState();
 }
 
 TopBarWidget::~TopBarWidget() {

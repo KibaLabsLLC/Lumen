@@ -8,8 +8,8 @@
 #include <memory>
 
 #include "ash/ash_export.h"
+#include "ash/public/cpp/session/session_observer.h"
 #include "base/memory/raw_ptr.h"
-#include "base/timer/timer.h"
 #include "ui/views/widget/widget.h"
 
 namespace aura {
@@ -29,9 +29,13 @@ inline constexpr int kTopBarHeight = 48;
 // with the clock on the left and the control center button on the right.
 //
 // The bar is a widget in the shelf container, so it stacks above the desktop
-// and below the bubbles. While it exists it owns the top inset of the work area
+// and below the bubbles. While it shows it owns the top inset of the work area
 // (ash/wm/work_area_insets.h), so windows start below it.
-class ASH_EXPORT TopBarWidget : public views::Widget {
+//
+// The bar only exists for a user session. The login and lock screens keep their
+// own clock and tray on the shelf, so the bar hides there and its work-area
+// inset goes back to zero.
+class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
  public:
   explicit TopBarWidget(aura::Window* container);
   TopBarWidget(const TopBarWidget&) = delete;
@@ -41,8 +45,15 @@ class ASH_EXPORT TopBarWidget : public views::Widget {
   // Opens the control center, or closes it when it is open.
   void ToggleControlCenter();
 
+  // SessionObserver:
+  void OnSessionStateChanged(session_manager::SessionState state) override;
+
  private:
   class TopBarView;
+
+  // Shows the bar in a user session, hides it outside one, and keeps the
+  // work-area inset equal to what the bar covers.
+  void UpdateForSessionState();
 
   void ShowControlCenter(views::View* anchor);
   void HideControlCenter();
@@ -53,6 +64,9 @@ class ASH_EXPORT TopBarWidget : public views::Widget {
 
   // Null while the control center is closed.
   std::unique_ptr<ControlCenterBubble> control_center_;
+
+  // Declared last, so the observation ends before the other members.
+  ScopedSessionObserver session_observer_{this};
 };
 
 }  // namespace ash
