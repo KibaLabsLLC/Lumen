@@ -377,6 +377,49 @@ The brief asked to verify its class names. All of these were read here:
   frame observer; the base drag helpers own the highlight, as they do for
   `Slider`. The sweep for this error class read every `SetHighlighted()` call
   under `ash/`: the flag-on slider was the only one.
+- **Headers and generated targets audit before the next build (no build here).**
+  Every `#include` that the flag-on code adds was checked against this tree, and
+  every generated name was checked against the file it is generated from. The
+  check changed no code, because nothing was missing:
+  - Includes: of the 108 `#include` lines the port adds, 96 name a file that
+    exists here and 7 are the C++ standard headers. The last 5 are absent for a
+    known reason, so each was traced to the target that makes it:
+    `ash/strings/grit/ash_strings.h` and
+    `ui/chromeos/styles/cros_tokens_color_mappings.h` are generated (see the two
+    bullets below), and the three `third_party/skia` headers
+    (`SkColor.h`, `SkPath.h`, `SkPathBuilder.h`) belong to `//skia`, which is not
+    in this workspace.
+  - Ash strings: `ash/strings/BUILD.gn` has `grit_strings("strings")` with
+    `source = "../ash_strings.grd"` and `outputs = [ "grit/ash_strings.h" ]`,
+    which is the exact include path the port uses. `component("ash")` deps on
+    `//ash/strings`. Both new messages parse, are the only message with that
+    name, and `IDS_ASH_LIQUID_ISLAND_VOLUME` has the one placeholder its
+    `GetStringFUTF16()` call passes.
+  - Cros tokens: `ui/chromeos/styles/BUILD.gn` names the target `cros_tokens`, and
+    the `style_variable_generator` template adds the `cros_tokens_color_mappings`
+    and `_generator` targets only when the caller sets `color_id_start_value`,
+    which it does. So the `//ui/chromeos/styles:cros_tokens_color_mappings` dep in
+    `component("ash")` is a real target, and the header lands at the include path
+    the port uses. The port uses three tokens, `kCrosSysOnSurface`,
+    `kCrosSysSurface` and `kCrosSysPrimary`; each one is already used by tree
+    files that build today.
+  - chromeos/ headers: all eight exist (`chromeos/ui/{base,frame,wm}`,
+    `chromeos/ash/components/audio`, `chromeos/constants`). Each symbol the port
+    takes from them is declared in the header its file includes:
+    `chromeos::GetWindowRoundedCorners`, `CanPropertyEffectWindowRoundedCorners`,
+    `kWindowStateTypeKey`, `CrasAudioHandler::Get`, `AddAudioObserver`,
+    `RemoveAudioObserver`, `AudioObserver::OnOutputNodeVolumeChanged` and
+    `GetPrimaryActiveOutputNode`. `ash/DEPS` allows `+chromeos/ui` and
+    `+chromeos/ash/components/audio`.
+  - BUILD.gn: every new file is in `component("ash")` sources (`kibaos_frame_border`,
+    the eight `liquid_*`, `kibaos_theme`, the three `top_bar` and the three
+    `dynamic_island` pairs), and `ui/aura/kibaos_window_effects` and
+    `ui/compositor/layer_textured` are in their own targets. `component("ash")`
+    already deps on every library whose header the port newly includes:
+    `//skia`, `//cc/paint`, `//chromeos/ui/{base,frame,wm}`,
+    `//chromeos/ash/components/audio`, `//components/prefs`,
+    `//components/global_media_controls`, `//ui/{aura,compositor,display,gfx,wm}`,
+    `//ui/chromeos/styles:cros_tokens_color_mappings` and `//ash/strings`.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
