@@ -43,7 +43,7 @@ The brief asked to verify its class names. All of these were read here:
 | --- | --- | --- |
 | 1 | `ash::liquid::LiquidPhysics` (slider slosh + spring helpers), no Views/Aura dependency, plus `kLiquidShell` | Done |
 | 2 | `ash::LiquidSlider`: paint, pointer input, keyboard, accessibility; drop-in for the volume and brightness sliders | Done |
-| 3 | Organic corner helpers, glass backgrounds, tint seed and glass alpha prefs | Not started |
+| 3 | `ash::liquid` corner paths (organic rounds, concentric radii), `LiquidGlassBackground`, and the tint seed and glass alpha prefs | Done |
 | 4 | Top bar widget, work-area inset, `ControlCenterView` anchored to it | Not started |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle shelf items | Not started |
 | 6 | Dynamic island widget, controller, event feed | Not started |
@@ -101,6 +101,26 @@ The brief asked to verify its class names. All of these were read here:
   `SetValueInternal()` with `kByUser` and move the value; `LiquidSlider` listens
   through `AnimationProgressed()` and moves the liquid target, so keys slosh
   the water exactly as a drag does. Only the pointer mapping is replaced.
+- **Phase 3 corner shape: one constant, not the radius.** A KibaOS corner keeps
+  its radius from the existing scale in `ash/style/kibaos_theme.h` (24 panels
+  and windows, 20 cards and menus, 16 controls, 12 taskbar). The Liquid Shell
+  look comes from the arc only: `kCornerControlFromCorner` pulls the Bézier
+  control points to 0.25 of the radius from the corner point, where a quarter
+  circle needs 0.4477. That makes a fuller corner with no visible corner point.
+  It is one constant, so the shape can be tuned without touching a call site.
+- **The glass background paints no blur.** The blur belongs to the window or
+  widget that hosts the surface (`aura::kibaos::ApplySurfaceStyle`), so
+  `LiquidGlassBackground` stays a `views::Background`: one path, no offscreen
+  layer, no frame clock. This matches the dialogs, which already get their blur
+  from their window and their color from the KibaOS mixer.
+- **The tint seed is a palette index, not a color.** `kLiquidShellTintSeed`
+  picks one of the eight KibaOS accent colors (`kibaos::AccentColors()`), so the
+  glass can only take a hue that the design already owns. The seed replaces the
+  surface hue and keeps the layer's alpha; `kLiquidShellGlassAlpha` replaces the
+  alpha and keeps the hue. Their defaults (`-1` and `0`) mean "no tint" and "no
+  override": with `kLiquidShell` off, `GetGlassSettings()` returns those
+  defaults and no surface changes, which is why the prefs are registered even
+  when the flag is off.
 - **The content box limits the drawn slosh height.** The tube is 22 DIP in a 32 DIP
   content box, so only 5 DIP above the tube is inside the view, and the view
   clips paint outside its bounds. The physics soft-clamps the surface at 9 DIP,

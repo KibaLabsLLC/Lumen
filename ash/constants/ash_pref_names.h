@@ -4113,6 +4113,19 @@ inline constexpr char kDeskAPIThirdPartyAllowlist[] =
 inline constexpr char kInsightsExtensionEnabled[] =
     "insights_extension_enabled";
 
+//-----------------------------------------------------------------------------
+// Liquid Shell Prefs
+//-----------------------------------------------------------------------------
+
+// The index of the KibaOS accent color used to tint Liquid Shell glass
+// surfaces (see ash/style/liquid_prefs.h), or -1 for no tint.
+inline constexpr char kLiquidShellTintSeed[] = "ash.liquid_shell.tint_seed";
+
+// The alpha of Liquid Shell glass fills, between 0.05 and 1, or 0 to keep the
+// alpha of the KibaOS layer the surface belongs to.
+inline constexpr char kLiquidShellGlassAlpha[] =
+    "ash.liquid_shell.glass_alpha";
+
 // NOTE: New prefs should start with the "ash." prefix. Existing prefs moved
 // into this file should not be renamed, since they may be synced.
 
