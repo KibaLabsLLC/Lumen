@@ -8,9 +8,11 @@
 #include <memory>
 
 #include "ash/ash_export.h"
+#include "ash/style/liquid_drag_spring.h"
 #include "ash/wm/drag_details.h"
 #include "ash/wm/window_state.h"
 #include "base/memory/raw_ptr.h"
+#include "ui/gfx/geometry/point.h"
 #include "ui/wm/public/window_move_client.h"
 
 namespace aura {
@@ -152,7 +154,19 @@ class ASH_EXPORT WindowResizer {
   void CalculateBoundsWithAspectRatio(float aspect_ratio,
                                       gfx::Rect* new_bounds);
 
+  // The Liquid Shell drag spring. A caption drag trails the window slightly
+  // behind the pointer as a layer transform; the bounds stay exact, so
+  // snapping, hit testing and resizing see what they saw before.
+  void MaybeApplyLiquidDrag(const gfx::Rect& new_bounds);
+  // Gives back the trailing offset when the drag ends or is thrown away.
+  void EndLiquidDrag();
+
   std::unique_ptr<PresentationTimeRecorder> recorder_;
+
+  // Null unless a Liquid Shell caption drag is in progress.
+  std::unique_ptr<liquid::DragSpring> liquid_drag_;
+  gfx::Point last_liquid_origin_;
+  bool has_liquid_origin_ = false;
 
   uint32_t delete_block_count_ = 0;
 

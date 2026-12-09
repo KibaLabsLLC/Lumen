@@ -1346,6 +1346,8 @@ component("ash") {
     "style/keyboard_shortcut_view.h",
     "style/liquid_corners.cc",
     "style/liquid_corners.h",
+    "style/liquid_drag_spring.cc",
+    "style/liquid_drag_spring.h",
     "style/liquid_glass.cc",
     "style/liquid_glass.h",
     "style/liquid_physics.cc",

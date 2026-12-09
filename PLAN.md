@@ -34,7 +34,7 @@ The brief asked to verify its class names. All of these were read here:
 | Shell containers | `ash/public/cpp/shell_window_ids.h`; created in `ash/wm/root_window_controller.cc`. The wallpaper container sits below the desk containers. |
 | Colour system | `ui::ColorProvider` with cros tokens (`kCrosSysPrimary` and others, used across `ash/style/*`). KibaOS already overrides some ids in `ash/style/kibaos_theme.cc` (`AddKibaosColorMixer`). |
 | Animation helpers | `ash/wm/window_animations.cc` (show/hide), `ash/wm/overview/scoped_overview_animation_settings.cc` (smoothness pattern). |
-| Reduced motion | Ash checks the animations-disabled state in `ash/wm/*`; the exact helper is confirmed in phase 7. |
+| Reduced motion | Confirmed in phase 7: `gfx::Animation::PrefersReducedMotion()` for the shell-wide setting and `::wm::WindowAnimationsDisabled(window)` for a single window, as `ash/wm/window_animations.cc` already uses. |
 | Feature pattern | `BASE_FEATURE(kName, base::FEATURE_DISABLED_BY_DEFAULT);` in `ash/constants/ash_features.cc`, declared with `BASE_DECLARE_FEATURE` in `ash/constants/ash_features.h`. |
 
 ## 2. Phases
@@ -47,7 +47,7 @@ The brief asked to verify its class names. All of these were read here:
 | 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
-| 7 | Window drag spring, open/minimise/close springs, frame restyle | Not started |
+| 7 | Window drag spring, open/minimise/close springs, frame restyle | In progress: drag spring done, the window animations and the frame restyle are next |
 | 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
 
 ## 3. Decisions and deviations
@@ -197,6 +197,38 @@ The brief asked to verify its class names. All of these were read here:
   inset to 0; in a user session it shows and sets the inset to `kTopBarHeight`.
   The check is the same one `StatusAreaWidget::IsStatusAreaInTopBar()` uses, so
   the bar and the shelf status area never show together.
+- **Phase 7a: the drag lag is a layer transform, not a bounds change.**
+  `WindowResizer::SetBoundsDuringResize()` puts the real bounds where the drag
+  logic puts them and then sets `window->layer()->SetTransform()` to the trail
+  offset. Snapping, hit testing, attached windows, tab dragging and every
+  existing resizer path see the same bounds as before; only the picture trails.
+  The offset is cleared in `EndLiquidDrag()`, called from
+  `WindowResizer::OnDragCompleted()`, which the event handler runs for success,
+  revert and a destroyed window alike. The destructor must not touch the window
+  there, because it can already be gone.
+- **Phase 7a: only a caption drag trails.** Resize drags keep their edges under
+  the pointer, and `details().window_component != HTCAPTION` skips the spring.
+  Reduced motion and `WindowAnimationsDisabled()` skip it too, so the window
+  stays exactly under the pointer in those modes.
+- **Phase 7a: a fixed time step per drag update.**
+  `kLiquidDragStepSeconds` is 1/60 s, stepped once per `SetBoundsDuringResize()`
+  call. Pointer events arrive at 60 to 120 Hz, and a fixed step keeps the motion
+  the same on both and the spring reproducible; the harness relies on it.
+- **Phase 7a: the trail follows the pointer speed.** The target is
+  `-speed * kTimeConstant` (0.05 s), clamped to 18 DIP, so a slow drag trails
+  under 3 DIP and a flick trails at most 18 DIP. The clamp is applied to the
+  target and again after each step, because a spring overshoots its target.
+- **Phase 7a: the harness found one bug.** `SnapToRest()` set the position to
+  zero but left the old target, so `IsAtRest()` stayed false and the next step
+  pulled the window off the pointer again. The snap now clears the target first.
+  The harness lives outside the tree at `/tmp/liquid_drag_harness.cc` (the tree
+  has no test target) and runs with
+  `g++ -std=c++17 -O2 -I. /tmp/liquid_drag_harness.cc ash/style/liquid_drag_spring.cc ash/style/liquid_physics.cc -o /tmp/liquid_drag && /tmp/liquid_drag`.
+  All 14 checks pass.
+- **Phase 7a: the settle is a stock ease until 7b.** When the drag ends with a
+  trail left, the frame returns over 120 ms with `gfx::Tween::EASE_OUT`. The
+  window-motion part of phase 7 replaces that with the same spring keyframes it
+  uses for open, minimise and close.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text

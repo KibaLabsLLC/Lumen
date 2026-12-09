@@ -4,11 +4,14 @@
 
 #include "ash/wm/window_resizer.h"
 
+#include <cmath>
 #include <optional>
 
+#include "ash/constants/ash_features.h"
 #include "ash/public/cpp/presentation_time_recorder.h"
 #include "ash/wm/window_positioning_utils.h"
 #include "ash/wm/window_util.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/numerics/safe_conversions.h"
 #include "base/time/time.h"
@@ -22,18 +25,32 @@
 #include "ui/base/ui_base_types.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/layer.h"
+#include "ui/compositor/scoped_layer_animation_settings.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"
+#include "ui/gfx/animation/animation.h"
+#include "ui/gfx/animation/tween.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/resize_utils.h"
 #include "ui/gfx/presentation_feedback.h"
+#include "ui/gfx/transform.h"
 #include "ui/views/widget/widget.h"
 #include "ui/wm/core/coordinate_conversion.h"
+#include "ui/wm/core/window_animations.h"
 
 namespace ash {
 namespace {
 
 using ::chromeos::FrameHeader;
+
+// The drag spring is stepped once per drag update. Pointer events arrive at 60
+// to 120 Hz; a fixed step keeps the motion the same on both and makes the
+// spring reproducible.
+constexpr double kLiquidDragStepSeconds = 1.0 / 60.0;
+
+// How long the trailing offset takes to return when the drag ends. The spring
+// settle for the window-motion part of the Liquid Shell replaces it there.
+constexpr int kLiquidDragSettleMs = 120;
 
 // Returns true for resize components along the right edge, where a drag in
 // positive x will make the window larger.
@@ -95,6 +112,10 @@ WindowResizer::WindowResizer(WindowState* window_state)
 
 WindowResizer::~WindowResizer() {
   CHECK_EQ(delete_block_count_, 0u);
+  // The trailing transform is cleared in `EndLiquidDrag()`, which runs from
+  // `OnDragCompleted()`. `ToplevelWindowEventHandler::CompleteDrag()` calls that
+  // for every result, including a revert and a destroyed window, so this
+  // destructor must not touch the window: it may already be gone.
 }
 
 // static
@@ -261,6 +282,81 @@ gfx::Rect WindowResizer::CalculateBoundsForDrag(
 
 void WindowResizer::OnDragCompleted() {
   drag_completed_ = true;
+  EndLiquidDrag();
+}
+
+void WindowResizer::MaybeApplyLiquidDrag(const gfx::Rect& new_bounds) {
+  if (!base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    return;
+  }
+
+  // Only a caption drag moves the whole window. A resize drag keeps its edges
+  // under the pointer, so it must not trail.
+  if (details().window_component != HTCAPTION) {
+    return;
+  }
+
+  aura::Window* window = GetTarget();
+  if (!window || !window->layer()) {
+    return;
+  }
+
+  // Reduced motion, or a shell that has animations off, takes the stock path:
+  // the window stays exactly under the pointer.
+  if (gfx::Animation::PrefersReducedMotion() ||
+      ::wm::WindowAnimationsDisabled(window)) {
+    return;
+  }
+
+  if (!liquid_drag_) {
+    liquid_drag_ = std::make_unique<liquid::DragSpring>();
+    has_liquid_origin_ = false;
+  }
+
+  if (has_liquid_origin_) {
+    const gfx::Vector2d delta = new_bounds.origin() - last_liquid_origin_;
+    liquid_drag_->SetPointerDelta(delta.x(), delta.y(),
+                                  kLiquidDragStepSeconds);
+  }
+  last_liquid_origin_ = new_bounds.origin();
+  has_liquid_origin_ = true;
+
+  liquid_drag_->Step(kLiquidDragStepSeconds);
+
+  // The lag is a transform only: the bounds, and with them snapping and hit
+  // testing, stay exactly where the resizer put them.
+  gfx::Transform transform;
+  transform.Translate(liquid_drag_->x(), liquid_drag_->y());
+  window->layer()->SetTransform(transform);
+}
+
+void WindowResizer::EndLiquidDrag() {
+  if (!liquid_drag_) {
+    return;
+  }
+
+  const bool trailing = std::abs(liquid_drag_->x()) > 0.5 ||
+                        std::abs(liquid_drag_->y()) > 0.5;
+  liquid_drag_.reset();
+  has_liquid_origin_ = false;
+
+  aura::Window* window = GetTarget();
+  if (!window || !window->layer()) {
+    return;
+  }
+
+  if (!trailing || gfx::Animation::PrefersReducedMotion() ||
+      ::wm::WindowAnimationsDisabled(window)) {
+    window->layer()->SetTransform(gfx::Transform());
+    return;
+  }
+
+  // Put the frame back under the pointer with a short ease. The window-motion
+  // part of phase 7 replaces this with the spring keyframes.
+  ui::ScopedLayerAnimationSettings settings(window->layer()->GetAnimator());
+  settings.SetTweenType(gfx::Tween::EASE_OUT);
+  settings.SetTransitionDuration(base::Milliseconds(kLiquidDragSettleMs));
+  window->layer()->SetTransform(gfx::Transform());
 }
 
 void WindowResizer::SetBoundsDuringResize(const gfx::Rect& bounds) {
@@ -283,6 +379,8 @@ void WindowResizer::SetBoundsDuringResize(const gfx::Rect& bounds) {
   if (IsDragCompleted()) {
     return;
   }
+
+  MaybeApplyLiquidDrag(bounds);
 
   // Using `window->bounds()` instead of `bounds` to check size change because
   // whether "window->SetBounds()" could reject a bounds change. And when that
