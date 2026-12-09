@@ -1,0 +1,89 @@
+# Liquid Shell — plan and audit
+
+Implementation target: the Ash/Aura shell in this checkout.
+Behaviour source of truth: `liquid-shell-ash-implementation-spec.pdf`.
+Gate: every phase lands behind `ash::features::kLiquidShell` (off by default).
+
+## 0. Base and constraints
+
+- Tree: KibaLabsLLC/Lumen, a pruned ChromiumOS Ash tree. It builds for
+  `is_chromeos` only, and `lumen/main.cc` boots Ash in-process (see
+  `lumen/BUILD.gn`, `lumen/ash_shell_init.cc`).
+- There is no `gn`, `ninja` or clang toolchain in the workspace where this work
+  is done, so no phase can be built or run there. Every phase must be built by
+  the tree owner with `tools/lumen/fast_build.sh`.
+- This tree has **no Ash unit tests**: there is no `*_unittest.cc` under `ash/`
+  and no `ash_unittests` target. The brief's "build ash_unittests and run the
+  new tests" step cannot be followed. The phase 1 physics was verified with a
+  standalone `g++` harness instead (not committed — it lives outside the tree).
+
+## 1. Audit: real paths in this tree
+
+The brief asked to verify its class names. All of these were read here:
+
+| Brief name | Real path / finding in this tree |
+| --- | --- |
+| `QuickSettingsView` | `ash/system/unified/quick_settings_view.{h,cc}`. Contents arrive through `AddTiles()`, `AddSliderView()`, `AddMediaView()`, `SetDetailedView()`. |
+| Bubble creation | `UnifiedSystemTrayController::CreateQuickSettingsView(int max_height)` (`ash/system/unified/unified_system_tray_controller.cc:111`); the bubble adds it in `UnifiedSystemTrayBubble::Init` (`ash/system/unified/unified_system_tray_bubble.cc:52`). |
+| `QuickSettingsSlider` | `ash/system/unified/quick_settings_slider.{h,cc}`. Derives `views::Slider`, adds a `Style` enum, overrides `OnPaint`, `GetThumbColor`, `GetTroughColor`, `UpdateAccessibleValue`. |
+| Volume / brightness sliders | `ash/system/audio/unified_volume_view.{h,cc}`, `ash/system/brightness/unified_brightness_view.{h,cc}`. |
+| `views::Slider` | `ui/views/controls/slider.h`. Owns the value, the mouse/key handling, the move animation and the accessible value. Its `OnMousePressed` / `OnMouseDragged` / `OnMouseReleased` / `OnKeyPressed` are private overrides, so a subclass may replace them but cannot call them. `SetValue()` is public and is the single write path. |
+| `TrayBubbleView` | `ash/system/tray/tray_bubble_view.h`: `TrayBubbleView::InitParams`, `TrayBubbleType::kShelfPodBubble`, `AnchorMode::kView` / `kRect`. |
+| `StatusAreaWidget` | `ash/system/status_area_widget.{h,cc}`. |
+| `ShelfLayoutManager` | `ash/shelf/shelf_layout_manager.cc`; the status area's width is an input to the layout. |
+| Shell containers | `ash/public/cpp/shell_window_ids.h`; created in `ash/wm/root_window_controller.cc`. The wallpaper container sits below the desk containers. |
+| Colour system | `ui::ColorProvider` with cros tokens (`kCrosSysPrimary` and others, used across `ash/style/*`). KibaOS already overrides some ids in `ash/style/kibaos_theme.cc` (`AddKibaosColorMixer`). |
+| Animation helpers | `ash/wm/window_animations.cc` (show/hide), `ash/wm/overview/scoped_overview_animation_settings.cc` (smoothness pattern). |
+| Reduced motion | Ash checks the animations-disabled state in `ash/wm/*`; the exact helper is confirmed in phase 7. |
+| Feature pattern | `BASE_FEATURE(kName, base::FEATURE_DISABLED_BY_DEFAULT);` in `ash/constants/ash_features.cc`, declared with `BASE_DECLARE_FEATURE` in `ash/constants/ash_features.h`. |
+
+## 2. Phases
+
+| # | Deliverable | Status |
+| --- | --- | --- |
+| 1 | `ash::liquid::LiquidPhysics` (slider slosh + spring helpers), no Views/Aura dependency, plus `kLiquidShell` | Done |
+| 2 | `ash::LiquidSlider`: paint, input, keyboard, accessibility; drop-in for the volume and brightness sliders | Not started |
+| 3 | Organic corner helpers, glass backgrounds, tint seed and glass alpha prefs | Not started |
+| 4 | Top bar widget, work-area inset, `ControlCenterView` anchored to it | Not started |
+| 5 | Remove the status area from the shelf layout behind the flag; restyle shelf items | Not started |
+| 6 | Dynamic island widget, controller, event feed | Not started |
+| 7 | Window drag spring, open/minimise/close springs, frame restyle | Not started |
+| 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
+
+## 3. Decisions and deviations
+
+- **No unit-test file for phase 1.** The tree has no test target, so a
+  `*_unittest.cc` would be dead code. The physics is pure C++ with a fixed time
+  step, so it is verified by compiling `ash/style/liquid_physics.cc` with `g++`
+  and stepping it in a harness outside the tree. When the tree gets test
+  targets, the harness cases map directly onto gtest cases.
+- **The slider keeps `views::Slider` as its model.** The value, the range, the
+  accessible value and the `SliderListener` calls stay in the base class. The
+  liquid handle position is a separate physical quantity drawn by the subclass;
+  it follows the value, not the other way round, so keyboard and screen-reader
+  changes animate the same way as a drag.
+- **Mode damping is tuned to 0.3, not the brief's 0.04.** The lab-tank value
+  gives a time constant of about 3.5 s, so a slosh would keep the widget
+  animating for tens of seconds. The brief's own acceptance criterion (one
+  visible slosh that decays in about a second) is the requirement, so mode 1 is
+  set to about 0.5 s.
+- **The forcing is clamped to an 18 DIP static tilt.** A click across the track
+  accelerates the handle at about 12.5 g, which the unclamped formula turns into
+  a tilt of over a thousand DIP. Clamping the forcing (and the mode
+  displacement) keeps the simulation bounded; the drawn surface still uses the
+  brief's `9 * tanh(eta / 9)` soft clamp.
+- **Goo filter fallback.** The brief allows drawing explicit necks between the
+  handle and the droplets when the blur + alpha-threshold filter is too costly.
+  Phase 2 will start with the filter and keep the neck path behind a constant,
+  so the fallback is one switch away.
+- **Island and top bar: primary display only in v1**, as the brief allows.
+
+## 4. Open risks
+
+- No build here: phases 2–8 are written against headers read in this tree, but
+  the first real compile may find API mismatches.
+- The goo filter is an offscreen pass; it must stop when the slider is calm, or
+  it costs GPU time while idle.
+- Phase 5 touches shelf layout, which also feeds bubble anchoring and the
+  "keep the shelf visible" rule. It stays behind the flag with a zero-width
+  status area first.

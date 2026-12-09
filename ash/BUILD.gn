@@ -1344,6 +1344,8 @@ component("ash") {
     "style/icon_button.h",
     "style/keyboard_shortcut_view.cc",
     "style/keyboard_shortcut_view.h",
+    "style/liquid_physics.cc",
+    "style/liquid_physics.h",
     "style/option_button_base.cc",
     "style/option_button_base.h",
     "style/option_button_group.cc",
