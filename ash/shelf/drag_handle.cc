@@ -20,6 +20,7 @@
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/ash_color_id.h"
 #include "ash/system/status_area_widget.h"
+#include "ash/system/top_bar/top_bar_widget.h"
 #include "ash/wm/overview/overview_controller.h"
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
@@ -543,14 +544,21 @@ void DragHandle::UpdateAccessiblePreviousAndNextFocus() {
     case HotseatState::kShownClamshell:
     case HotseatState::kShownHomeLauncher:
       break;
-    case HotseatState::kHidden:
+    case HotseatState::kHidden: {
       // When the hotseat is kHidden, the focus traversal should go to the
       // status area as the next focus and the navigation area as the previous
-      // focus.
-      GetViewAccessibility().SetNextFocus(shelf_->GetStatusAreaWidget());
+      // focus. Behind kLiquidShell the top bar replaces the status area and the
+      // status area is invisible, so the bar takes the link; with the flag off
+      // there is no bar and the status area keeps it.
+      views::Widget* next = shelf_->top_bar_widget();
+      if (!next) {
+        next = shelf_->GetStatusAreaWidget();
+      }
+      GetViewAccessibility().SetNextFocus(next);
       GetViewAccessibility().SetPreviousFocus(
           shelf_->shelf_widget()->navigation_widget());
       break;
+    }
     case HotseatState::kExtended:
       // When the hotseat is kExtended, the focus traversal should go to the
       // hotseat as both the next and previous focus.

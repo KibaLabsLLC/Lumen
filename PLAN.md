@@ -390,6 +390,16 @@ The brief asked to verify its class names. All of these were read here:
   are never on screen together. The phase 4 panel stays as the fallback:
   `UnifiedSystemTray::ShowBubbleInternal()` returns early in kiosk app mode,
   where the button would otherwise do nothing.
+- **Phase 8g (a11y links): the shelf points at the bar, not at the invisible
+  status area.** `ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
+  and the hidden-hotseat branch of `DragHandle` both set their next focus to the
+  status area widget, which phase 5 took off the shelf and which stays
+  invisible in a user session. Both now point at `Shelf::top_bar_widget()` and
+  fall back to the status area when there is no bar, so a flag-off build keeps
+  the old link. The code reads no flag: the bar only exists behind
+  `kLiquidShell`, so its presence is the gate. `LoginShelfView` keeps pointing
+  at the status area, which is right there: the bar hides outside a user
+  session and the login shelf shows the status area itself.
 - **Phase 8f (tray entry): the button keeps its name.** It still reads "Control
   center" and still carries that accessible name, because in this shell the
   control center *is* the tray. A second label would make one button look like
@@ -436,11 +446,13 @@ The brief asked to verify its class names. All of these were read here:
   space *above* the anchor, which is zero for an anchor at the top of the
   screen). That is a change of its own; the path the shell asked for works
   without it.
-- Phase 5 leaves some accessibility next-focus links pointing at the invisible
-  status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
-  and `DragHandle`). Tab no longer stops there because the widget left the focus
-  cycler. The tray is reachable now, because the bar's button is focusable and
-  opens it, but the stale links are still open.
+- The bar is not in the shell focus cycle yet. `ShelfWidget::PostCreateShelf()`
+  stops adding the status area once `StatusAreaWidget::IsStatusAreaInTopBar()`
+  is true, and nothing adds the bar in its place, so Tab leaves the shelf group
+  and never reaches the bar. It needs its own change: `FocusCycler::AddWidget()`
+  CHECKs against a second add, and `RotateFocus()` only lands on an active
+  widget, so the bar has to be added and removed with the bar's own show and
+  hide.
 - Phase 7b hooks the open and close animation for every window that opted into
   a visibility animation, not only app windows. Bubbles, dialogs and the
   backdrop containers now take the 0.92 scale too. This needs one look on

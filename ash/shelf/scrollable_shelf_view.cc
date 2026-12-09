@@ -19,6 +19,7 @@
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/system/status_area_widget.h"
+#include "ash/system/top_bar/top_bar_widget.h"
 #include "ash/wm/desks/desk_button/desk_button_container.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
@@ -402,7 +403,15 @@ void ScrollableShelfView::ScrollToNewPage(bool forward) {
 }
 
 void ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus() {
-  GetViewAccessibility().SetNextFocus(GetShelf()->GetStatusAreaWidget());
+  // Behind kLiquidShell the top bar replaces the status area on the shelf, and
+  // the status area itself is invisible, so the next focus goes to the bar
+  // instead. With the flag off there is no bar and the status area keeps the
+  // link it always had.
+  views::Widget* next = GetShelf()->top_bar_widget();
+  if (!next) {
+    next = GetShelf()->GetStatusAreaWidget();
+  }
+  GetViewAccessibility().SetNextFocus(next);
   GetViewAccessibility().SetPreviousFocus(
       GetShelf()->shelf_widget()->navigation_widget());
 }
