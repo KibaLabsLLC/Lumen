@@ -9,6 +9,7 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/public/cpp/presentation_time_recorder.h"
+#include "ash/style/liquid_layer_animation.h"
 #include "ash/wm/window_positioning_utils.h"
 #include "ash/wm/window_util.h"
 #include "base/feature_list.h"
@@ -25,11 +26,9 @@
 #include "ui/base/ui_base_types.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/layer.h"
-#include "ui/compositor/scoped_layer_animation_settings.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"
 #include "ui/gfx/animation/animation.h"
-#include "ui/gfx/animation/tween.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/resize_utils.h"
 #include "ui/gfx/presentation_feedback.h"
@@ -47,10 +46,6 @@ using ::chromeos::FrameHeader;
 // to 120 Hz; a fixed step keeps the motion the same on both and makes the
 // spring reproducible.
 constexpr double kLiquidDragStepSeconds = 1.0 / 60.0;
-
-// How long the trailing offset takes to return when the drag ends. The spring
-// settle for the window-motion part of the Liquid Shell replaces it there.
-constexpr int kLiquidDragSettleMs = 120;
 
 // Returns true for resize components along the right edge, where a drag in
 // positive x will make the window larger.
@@ -351,12 +346,13 @@ void WindowResizer::EndLiquidDrag() {
     return;
   }
 
-  // Put the frame back under the pointer with a short ease. The window-motion
-  // part of phase 7 replaces this with the spring keyframes.
-  ui::ScopedLayerAnimationSettings settings(window->layer()->GetAnimator());
-  settings.SetTweenType(gfx::Tween::EASE_OUT);
-  settings.SetTransitionDuration(base::Milliseconds(kLiquidDragSettleMs));
-  window->layer()->SetTransform(gfx::Transform());
+  // Put the frame back under the pointer on the same spring the window open,
+  // minimise and close animations use. The transform is copied first: the
+  // scheduler moves the layer to its start value, and a reference into the
+  // layer would change under it.
+  const gfx::Transform trailing =
+      window->layer()->transform();
+  liquid::ScheduleSpringTransform(window->layer(), trailing, gfx::Transform());
 }
 
 void WindowResizer::SetBoundsDuringResize(const gfx::Rect& bounds) {

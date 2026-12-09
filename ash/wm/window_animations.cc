@@ -12,10 +12,12 @@
 #include <utility>
 #include <vector>
 
+#include "ash/constants/ash_features.h"
 #include "ash/public/cpp/metrics_util.h"
 #include "ash/public/cpp/window_animation_types.h"
 #include "ash/shelf/shelf.h"
 #include "ash/shell.h"
+#include "ash/style/liquid_layer_animation.h"
 #include "ash/wm/pip/pip_positioner.h"
 #include "ash/wm/resize_shadow_controller.h"
 #include "ash/wm/scoped_decoration_hider.h"
@@ -23,6 +25,7 @@
 #include "ash/wm/workspace_controller.h"
 #include "base/check.h"
 #include "base/check_op.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
@@ -51,6 +54,7 @@
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/transform_util.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 #include "ui/gfx/interpolated_transform.h"
 #include "ui/wm/core/coordinate_conversion.h"
@@ -446,6 +450,37 @@ void SetTransformForScaleAnimation(ui::Layer* layer,
   layer->SetTransform(transform);
 }
 
+// The Liquid Shell open and close: a short scale about the window centre with a
+// fade, on the phase 1 spring. Windows used to fade only; the scale reads as the
+// sheet of glass coming up off the desktop.
+void AnimateShowHideWindow_Liquid(aura::Window* window, bool show) {
+  ui::Layer* layer = window->layer();
+  constexpr float kOpenScale = 0.92f;
+  const gfx::Rect bounds = layer->bounds();
+
+  // Scale about the centre: translate the centre back to where it belongs, then
+  // scale, the same order SetTransformForScaleAnimation() uses.
+  gfx::Transform small;
+  small.Translate(-bounds.width() * (kOpenScale - 1.0f) / 2.0f,
+                  -bounds.height() * (kOpenScale - 1.0f) / 2.0f);
+  small.Scale(kOpenScale, kOpenScale);
+
+  if (show) {
+    layer->SetVisible(true);
+    liquid::ScheduleSpringOpacity(layer, kWindowAnimation_HideOpacity,
+                                  kWindowAnimation_ShowOpacity);
+    liquid::ScheduleSpringTransform(layer, small, gfx::Transform());
+    return;
+  }
+
+  liquid::ScheduleSpringOpacity(layer, kWindowAnimation_ShowOpacity,
+                                kWindowAnimation_HideOpacity);
+  liquid::ScheduleSpringTransform(layer, gfx::Transform(), small);
+  // The layer keeps the small transform while it is hidden; the next show
+  // starts from it, so the stale value is never seen.
+  layer->SetVisible(false);
+}
+
 void AddLayerAnimationsForMinimize(aura::Window* window, bool show) {
   // Recalculate the transform at restore time since the launcher item may have
   // moved while the window was minimized.
@@ -453,33 +488,50 @@ void AddLayerAnimationsForMinimize(aura::Window* window, bool show) {
   gfx::Rect target_bounds = GetMinimizeAnimationTargetBoundsInScreen(window);
   ::wm::ConvertRectFromScreen(window->parent(), &target_bounds);
 
-  float scale_x = static_cast<float>(target_bounds.width()) / bounds.width();
-  float scale_y = static_cast<float>(target_bounds.height()) / bounds.height();
+  const float scale_x =
+      static_cast<float>(target_bounds.width()) / bounds.width();
+  const float scale_y =
+      static_cast<float>(target_bounds.height()) / bounds.height();
 
-  std::unique_ptr<ui::InterpolatedTransform> scale =
-      std::make_unique<ui::InterpolatedScale>(
-          gfx::Point3F(1, 1, 1), gfx::Point3F(scale_x, scale_y, 1));
-
-  std::unique_ptr<ui::InterpolatedTransform> translation =
-      std::make_unique<ui::InterpolatedTranslation>(
-          gfx::PointF(), gfx::PointF(target_bounds.x() - bounds.x(),
-                                     target_bounds.y() - bounds.y()));
-
-  scale->SetChild(std::move(translation));
-  scale->SetReversed(show);
-
-  base::TimeDelta duration =
+  const base::TimeDelta duration =
       window->layer()->GetAnimator()->GetTransitionDuration();
 
-  std::unique_ptr<ui::LayerAnimationElement> transition =
-      ui::LayerAnimationElement::CreateInterpolatedTransformElement(
-          std::move(scale), duration);
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion()) {
+    // The same start and end as the interpolated transform below, played on the
+    // Liquid Shell spring: the window shrinks into the shelf item, or grows back
+    // out of it.
+    gfx::Transform minimized;
+    minimized.Translate(target_bounds.x() - bounds.x(),
+                        target_bounds.y() - bounds.y());
+    minimized.Scale(scale_x, scale_y);
 
-  transition->set_tween_type(show ? gfx::Tween::EASE_IN
-                                  : gfx::Tween::EASE_IN_OUT);
+    liquid::ScheduleSpringTransform(window->layer(),
+                                    show ? minimized : gfx::Transform(),
+                                    show ? gfx::Transform() : minimized);
+  } else {
+    std::unique_ptr<ui::InterpolatedTransform> scale =
+        std::make_unique<ui::InterpolatedScale>(
+            gfx::Point3F(1, 1, 1), gfx::Point3F(scale_x, scale_y, 1));
 
-  window->layer()->GetAnimator()->ScheduleAnimation(
-      new ui::LayerAnimationSequence(std::move(transition)));
+    std::unique_ptr<ui::InterpolatedTransform> translation =
+        std::make_unique<ui::InterpolatedTranslation>(
+            gfx::PointF(), gfx::PointF(target_bounds.x() - bounds.x(),
+                                       target_bounds.y() - bounds.y()));
+
+    scale->SetChild(std::move(translation));
+    scale->SetReversed(show);
+
+    std::unique_ptr<ui::LayerAnimationElement> transition =
+        ui::LayerAnimationElement::CreateInterpolatedTransformElement(
+            std::move(scale), duration);
+
+    transition->set_tween_type(show ? gfx::Tween::EASE_IN
+                                    : gfx::Tween::EASE_IN_OUT);
+
+    window->layer()->GetAnimator()->ScheduleAnimation(
+        new ui::LayerAnimationSequence(std::move(transition)));
+  }
 
   // When hiding a window, turn off blending until the animation is 3 / 4 done
   // to save bandwidth and reduce jank.
@@ -744,6 +796,24 @@ void PositionAnimation(aura::Window* window,
 bool AnimateOnChildWindowVisibilityChanged(aura::Window* window, bool visible) {
   if (::wm::WindowAnimationsDisabled(window))
     return false;
+
+  // The Liquid Shell opens and closes every window on its spring, including the
+  // default fade ui/wm would run for a window that just opts in to animations.
+  // A window that asked for STEP_END must still appear at once, and a window
+  // that opted out of the transition keeps no animation at all.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion() &&
+      ::wm::GetWindowVisibilityAnimationType(window) !=
+          WINDOW_VISIBILITY_ANIMATION_TYPE_STEP_END &&
+      (visible ? ::wm::HasWindowVisibilityAnimationTransition(
+                     window, ::wm::ANIMATE_SHOW)
+               : ::wm::HasWindowVisibilityAnimationTransition(
+                     window, ::wm::ANIMATE_HIDE)) &&
+      (visible || window->layer()->GetTargetOpacity() != 0.0f)) {
+    AnimateShowHideWindow_Liquid(window, visible);
+    return true;
+  }
+
   // Attempt to run CoreWm supplied animation types.
   if (::wm::AnimateOnChildWindowVisibilityChanged(window, visible))
     return true;

@@ -47,7 +47,7 @@ The brief asked to verify its class names. All of these were read here:
 | 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
-| 7 | Window drag spring, open/minimise/close springs, frame restyle | In progress: drag spring done, the window animations and the frame restyle are next |
+| 7 | Window drag spring, open/minimise/close springs, frame restyle | In progress: drag spring and the open/minimise/close springs are done, the frame restyle is next |
 | 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
 
 ## 3. Decisions and deviations
@@ -225,10 +225,38 @@ The brief asked to verify its class names. All of these were read here:
   has no test target) and runs with
   `g++ -std=c++17 -O2 -I. /tmp/liquid_drag_harness.cc ash/style/liquid_drag_spring.cc ash/style/liquid_physics.cc -o /tmp/liquid_drag && /tmp/liquid_drag`.
   All 14 checks pass.
-- **Phase 7a: the settle is a stock ease until 7b.** When the drag ends with a
-  trail left, the frame returns over 120 ms with `gfx::Tween::EASE_OUT`. The
-  window-motion part of phase 7 replaces that with the same spring keyframes it
-  uses for open, minimise and close.
+- **Phase 7b: one spring for every window animation.**
+  `liquid::SampleSpringCurve()` turns 700 / 0.9 into one value per display frame
+  and `liquid::ScheduleSpringTransform()` / `ScheduleSpringOpacity()` play those
+  values as a chain of linear `ui::LayerAnimationElement`s, so the compositor
+  does the work and the UI thread does nothing per frame. Measured on this tree:
+  the spring settles in about 0.23 s and overshoots by under 0.2% (peak 1.0015),
+  not the 4.6% of the textbook formula, so the curve is clamped to 1 and stays
+  monotonic. A surface never grows past its end and never steps backwards.
+- **Phase 7b: open and close are a scale about the centre plus a fade.** The
+  window starts at 0.92 and grows to 1, or the reverse, with opacity across the
+  same curve. The hook is in `AnimateOnChildWindowVisibilityChanged()`, before
+  the core default fade, because ui/wm would otherwise answer first for a window
+  that only opted in to animations. `WINDOW_VISIBILITY_ANIMATION_TYPE_STEP_END`
+  windows still appear at once, and a window that opted out of the transition
+  keeps no animation.
+- **Phase 7b: minimise and restore reuse their own start and end.**
+  `AddLayerAnimationsForMinimize()` already works out the shelf target in parent
+  coordinates; behind the flag those two transforms play on the spring instead
+  of `CreateInterpolatedTransformElement()`. The quick opacity fade, the blending
+  pause at 3/4 and the final identity reset stay exactly as they were.
+- **Phase 7b: the drag settle is the same spring.** `EndLiquidDrag()` now hands
+  the trailing transform to `ScheduleSpringTransform()` instead of a 120 ms
+  `EASE_OUT`, so a window release and a window open move alike. The transform is
+  copied before scheduling, because the scheduler moves the layer to its start
+  value first and a reference into the layer would change under it.
+- **Phase 7b harness: 14 checks, all pass.** `SampleSpringCurve` is pure numbers,
+  so it is checked like phase 1 and 7a: settle inside 0.1–1 s, first frame under
+  0.5, last frame exactly 1, every frame in [0, 1], the curve never steps
+  backwards, one value per frame, deterministic, a looser tolerance settles no
+  later, a finer step agrees on the settle time, and a softer spring takes
+  longer. The drag harness still passes too. Run with
+  `g++ -std=c++17 -O2 -I. /tmp/liquid_motion_harness.cc ash/style/liquid_window_motion.cc ash/style/liquid_physics.cc -o /tmp/liquid_motion && /tmp/liquid_motion`.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text
@@ -273,6 +301,12 @@ The brief asked to verify its class names. All of these were read here:
   status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
   and `DragHandle`). Tab no longer stops there because the widget left the focus
   cycler, but the links should move to the top bar in the polish phase.
+- Phase 7b hooks the open and close animation for every window that opted into
+  a visibility animation, not only app windows. Bubbles, dialogs and the
+  backdrop containers now take the 0.92 scale too. This needs one look on
+  hardware; the fallback is a narrower list of window types.
+- The 0.23 s settle and the 0.92 scale are taste values. They come from the
+  phase 1 tokens and one measured curve, not from a display.
 - Phase 6 resizes a widget every frame during the island animation. That is one
   small `SetBounds()` per frame on a 360 DIP strip; if the profiler shows it,
   the island can animate a layer inside a fixed widget instead.
