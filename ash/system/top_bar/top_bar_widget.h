@@ -19,14 +19,17 @@ class Window;
 namespace ash {
 
 class ControlCenterBubble;
+class UnifiedSystemTray;
 
 // The height of the KibaOS top bar in DIP. It is the shelf's clamshell height
 // (`ShelfConfig::shelf_size()`), so the two strips of the desktop share one
 // rhythm.
 inline constexpr int kTopBarHeight = 48;
 
-// The KibaOS top bar: a glass strip across the top edge of its display,
-// with the clock on the left and the control center button on the right.
+// The KibaOS top bar: a glass strip across the top edge of its display, with
+// the clock on the start edge and the button that opens the system tray on the
+// end edge. That button is the shell's one entry point to the tray, because the
+// status area that used to open it left the shelf.
 //
 // The bar is a widget in the shelf container, so it stacks above the desktop
 // and below the bubbles. While it shows it owns the top inset of the work area
@@ -42,7 +45,8 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   TopBarWidget& operator=(const TopBarWidget&) = delete;
   ~TopBarWidget() override;
 
-  // Opens the control center, or closes it when it is open.
+  // Opens the system tray, or closes it when it is open. When the tray refuses
+  // to open, the control center panel stands in for it.
   void ToggleControlCenter();
 
   // SessionObserver:
@@ -54,6 +58,9 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   // Shows the bar in a user session, hides it outside one, and keeps the
   // work-area inset equal to what the bar covers.
   void UpdateForSessionState();
+
+  // The system tray of this display, or null when there is no shelf yet.
+  UnifiedSystemTray* SystemTray() const;
 
   void ShowControlCenter(views::View* anchor);
   void HideControlCenter();

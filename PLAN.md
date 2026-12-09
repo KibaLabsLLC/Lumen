@@ -185,12 +185,13 @@ The brief asked to verify its class names. All of these were read here:
   clip still does the shelf's corners, and the launcher keeps
   `ShelfConfig::control_border_radius()`. With the flag off both paint exactly as
   before.
-- **Phase 5 gap: the tray has no shelf entry point.** The status area no longer
-  shows, so quick settings, the notification center and the other tray bubbles
-  can only be reached from the top bar's control center, which phase 4 gives the
-  volume and the brightness sliders. Keyboard paths that open a tray bubble
-  still work and may anchor to the invisible status area; the later phases move
-  them to the top bar.
+- **Phase 5 gap (closed in phase 8f): the tray had no entry point.** The status
+  area stopped showing, so quick settings, the notification center and the other
+  tray bubbles could not be opened from the shell at all: the top bar only had
+  the phase 4 panel with its volume and brightness sliders. The bar's button now
+  opens the system tray itself; see phase 8f below. A keyboard accelerator that
+  opens a tray bubble still anchors where the invisible status area is, which is
+  a risk in section 4.
 - **The top bar follows the session.** `TopBarWidget` is a `SessionObserver`:
   outside a user session (`SessionControllerImpl::IsUserSessionBlocked()`, which
   covers the login screen and the lock screen) it hides and sets its work-area
@@ -378,6 +379,21 @@ The brief asked to verify its class names. All of these were read here:
   centres itself in its own root window. Two displays therefore get two bars,
   two work-area insets and two islands, and a volume change shows on both,
   because each controller observes the audio handler.
+- **Phase 8f (tray entry): the bar button is the one path to the system tray.**
+  The tray (`UnifiedSystemTray`, quick settings) stayed alive inside the status
+  area widget that phase 5 took off the shelf, so nothing in the shell could
+  open it. `TopBarWidget::ToggleControlCenter()` now asks the shelf's
+  `UnifiedSystemTray` to show or close its bubble; the bar builds no tray of its
+  own, so `UnifiedSystemTrayBubble`, its event filter, its detailed views and
+  its accessibility all run unchanged and there is exactly one tray.
+  `HideControlCenter()` runs before the tray opens, so the panel and the tray
+  are never on screen together. The phase 4 panel stays as the fallback:
+  `UnifiedSystemTray::ShowBubbleInternal()` returns early in kiosk app mode,
+  where the button would otherwise do nothing.
+- **Phase 8f (tray entry): the button keeps its name.** It still reads "Control
+  center" and still carries that accessible name, because in this shell the
+  control center *is* the tray. A second label would make one button look like
+  two.
 - **Phase 8d (RTL): the bar and the control center follow the text direction.**
   `views::BoxLayout` in this tree has no direction handling at all (no `IsRTL`
   anywhere under `ui/views/layout/`), so it places its first child at the
@@ -414,10 +430,17 @@ The brief asked to verify its class names. All of these were read here:
 - Phase 5 touches shelf layout, which also feeds bubble anchoring and the
   "keep the shelf visible" rule. It stays behind the flag with a zero-width
   status area first.
+- The tray bubble opens where the old tray corner is, not under the bar button.
+  Moving it means reworking the max-height maths for the tray bubble
+  (`GetMaxTrayBubbleHeight()` in `ash/system/tray/tray_utils.cc` measures the free
+  space *above* the anchor, which is zero for an anchor at the top of the
+  screen). That is a change of its own; the path the shell asked for works
+  without it.
 - Phase 5 leaves some accessibility next-focus links pointing at the invisible
   status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
   and `DragHandle`). Tab no longer stops there because the widget left the focus
-  cycler, but the links should move to the top bar in the polish phase.
+  cycler. The tray is reachable now, because the bar's button is focusable and
+  opens it, but the stale links are still open.
 - Phase 7b hooks the open and close animation for every window that opted into
   a visibility animation, not only app windows. Bubbles, dialogs and the
   backdrop containers now take the 0.92 scale too. This needs one look on

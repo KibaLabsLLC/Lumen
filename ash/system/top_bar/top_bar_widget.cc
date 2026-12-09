@@ -14,7 +14,9 @@
 #include "ash/style/ash_color_id.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_glass.h"
+#include "ash/system/status_area_widget.h"
 #include "ash/system/top_bar/control_center_bubble.h"
+#include "ash/system/unified/unified_system_tray.h"
 #include "ash/wm/work_area_insets.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
@@ -198,11 +200,44 @@ TopBarWidget::~TopBarWidget() {
 }
 
 void TopBarWidget::ToggleControlCenter() {
+  // The system tray is the shell's tray, and this button is its one entry
+  // point: the status area that used to open it left the shelf in phase 5. The
+  // tray still lives in that status area widget, so the bar only asks it to
+  // show or close its bubble and never builds a second tray of its own.
+  UnifiedSystemTray* tray = SystemTray();
+  if (tray && tray->IsBubbleShown()) {
+    tray->CloseBubble();
+    return;
+  }
+  if (tray) {
+    // Only one surface at a time: the panel below is the fallback, not a second
+    // tray to sit next to.
+    HideControlCenter();
+    tray->ShowBubble();
+    if (tray->IsBubbleShown()) {
+      return;
+    }
+  }
+
+  // The tray refuses to open in kiosk app mode, so the panel stands in rather
+  // than leaving the button dead.
   if (control_center_) {
     HideControlCenter();
     return;
   }
   ShowControlCenter(view_->control_center_button());
+}
+
+UnifiedSystemTray* TopBarWidget::SystemTray() const {
+  if (!root_window_ || !Shell::HasInstance()) {
+    return nullptr;
+  }
+  Shelf* shelf = Shelf::ForWindow(root_window_);
+  if (!shelf) {
+    return nullptr;
+  }
+  StatusAreaWidget* status_area = shelf->status_area_widget();
+  return status_area ? status_area->unified_system_tray() : nullptr;
 }
 
 void TopBarWidget::ShowControlCenter(views::View* anchor) {
