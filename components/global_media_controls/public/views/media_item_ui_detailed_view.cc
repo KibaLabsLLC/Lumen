@@ -138,7 +138,8 @@ MediaItemUIDetailedView::MediaItemUIDetailedView(
     : container_(container),
       item_(std::move(item)),
       theme_(theme),
-      media_display_page_(media_display_page) {
+      media_display_page_(media_display_page),
+      artwork_corner_radius_(kDefaultArtworkCornerRadius) {
   CHECK(container_);
 
   // Media display page histogram for lock screen media view will be recorded in
@@ -502,12 +503,27 @@ void MediaItemUIDetailedView::UpdateWithMediaArtwork(
     artwork_view_->SetImage(ui::ImageModel::FromImageSkia(image));
 
     // Draw the image with rounded corners.
-    const SkPath path = SkPath::RRect(SkRRect::MakeRectXY(
-        RectToSkRect(gfx::Rect(kArtworkSize.width(), kArtworkSize.height())),
-        kDefaultArtworkCornerRadius, kDefaultArtworkCornerRadius));
-    artwork_view_->SetClipPath(path);
+    UpdateArtworkClipPath();
   }
   SchedulePaint();
+}
+
+void MediaItemUIDetailedView::SetArtworkCornerRadius(float radius) {
+  if (artwork_corner_radius_ == radius) {
+    return;
+  }
+  artwork_corner_radius_ = radius;
+  if (artwork_view_->GetVisible()) {
+    UpdateArtworkClipPath();
+  }
+}
+
+void MediaItemUIDetailedView::UpdateArtworkClipPath() {
+  const SkPath path = SkPath::RRect(SkRRect::MakeRectXY(
+      RectToSkRect(gfx::Rect(kArtworkSize.width(), kArtworkSize.height())),
+      artwork_corner_radius_, artwork_corner_radius_));
+  artwork_view_->SetClipPath(path);
+  artwork_view_->SchedulePaint();
 }
 
 void MediaItemUIDetailedView::UpdateWithChapterArtwork(

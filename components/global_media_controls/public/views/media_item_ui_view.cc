@@ -205,6 +205,10 @@ void MediaItemUIView::UpdateFooterView(
   view_->UpdateFooterView(std::move(footer_view));
 }
 
+void MediaItemUIView::SetArtworkCornerRadius(float radius) {
+  view_->SetArtworkCornerRadius(radius);
+}
+
 void MediaItemUIView::UpdateDeviceSelector(
     std::unique_ptr<MediaItemUIDeviceSelector> device_selector_view) {
   if (device_selector_view) {

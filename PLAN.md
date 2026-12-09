@@ -48,7 +48,7 @@ The brief asked to verify its class names. All of these were read here:
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
 | 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Done |
-| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock; then media artwork, RTL, multi-display | In progress |
+| 8 | Polish: window header height and hairline outline, launcher glass, minute-aligned clock, media artwork; then RTL, multi-display | In progress |
 
 ## 3. Decisions and deviations
 
@@ -367,6 +367,21 @@ The brief asked to verify its class names. All of these were read here:
   wallpaper. Its bounds already come from the display work area, which phase 4
   shrank by the bar height, so the grid cannot run under the bar. Only the
   bubble is a surface Ash paints, so only the bubble changed.
+- **Phase 8c (media artwork): Ash sets the radius, the component keeps its
+  default.** The album art in the quick settings media view is a 74 DIP square
+  clipped at `kDefaultArtworkCornerRadius` (12). That constant lives in
+  `components/`, which must not read `ash::features`, so the view gained the
+  data it needs instead of a flag: `MediaItemUIDetailedView::SetArtworkCornerRadius()`
+  stores a radius and re-clips the art when it changes, and
+  `MediaItemUIView::SetArtworkCornerRadius()` passes it on. The default is still
+  12, so every other platform and every flag-off build paints what it painted
+  before. `QuickSettingsMediaView::ShowItem()` sets
+  `kibaos::kControlCornerRadius` (16) behind the flag, so the art matches the
+  controls next to it.
+- **Phase 8c (media artwork): the clip is applied in one place.** The radius was
+  written into `UpdateWithMediaArtwork()` as a literal. That call still clips,
+  but through `UpdateArtworkClipPath()`, so the setter and the first artwork
+  cannot drift apart.
 
 ## 4. Open risks
 

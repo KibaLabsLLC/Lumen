@@ -109,6 +109,11 @@ class COMPONENT_EXPORT(GLOBAL_MEDIA_CONTROLS) MediaItemUIDetailedView
   bool OnKeyPressed(const ui::KeyEvent& event) override;
 
   // MediaItemUIDetailedView:
+  // The corner radius of the album art. It defaults to
+  // kDefaultArtworkCornerRadius, so a platform that wants its own number sets
+  // it before the art arrives.
+  void SetArtworkCornerRadius(float radius);
+
   void UpdateFooterView(std::unique_ptr<MediaItemUIFooter> footer_view);
   void UpdateDeviceSelector(
       std::unique_ptr<MediaItemUIDeviceSelector> device_selector_view);
@@ -138,6 +143,9 @@ class COMPONENT_EXPORT(GLOBAL_MEDIA_CONTROLS) MediaItemUIDetailedView
 
  private:
   friend class MediaItemUIDetailedViewTest;
+
+  // Re-clips the album art at `artwork_corner_radius_`.
+  void UpdateArtworkClipPath();
 
   // Callback for a media label being pressed.
   void MediaLabelPressed(MediaLabelButton* button);
@@ -217,6 +225,9 @@ class COMPONENT_EXPORT(GLOBAL_MEDIA_CONTROLS) MediaItemUIDetailedView
   bool in_picture_in_picture_ = false;
 
   raw_ptr<views::ImageView> artwork_view_ = nullptr;
+  // Set from kDefaultArtworkCornerRadius in the constructor, then by
+  // SetArtworkCornerRadius().
+  float artwork_corner_radius_;
   raw_ptr<MediaLabelButton> source_label_ = nullptr;
   raw_ptr<MediaLabelButton> artist_label_ = nullptr;
   raw_ptr<MediaLabelButton> title_label_ = nullptr;

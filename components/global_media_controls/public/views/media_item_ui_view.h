@@ -82,6 +82,10 @@ class COMPONENT_EXPORT(GLOBAL_MEDIA_CONTROLS) MediaItemUIView
   // Set the scroll view that is currently holding this item.
   void SetScrollView(views::ScrollView* scroll_view);
 
+  // The corner radius of the album art. It reaches the detailed view, which
+  // keeps the stock value unless the platform sets its own.
+  void SetArtworkCornerRadius(float radius);
+
   // Remove and add new views.
   void UpdateDeviceSelector(
       std::unique_ptr<MediaItemUIDeviceSelector> device_selector_view);

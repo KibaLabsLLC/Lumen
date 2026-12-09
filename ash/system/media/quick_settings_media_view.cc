@@ -4,11 +4,14 @@
 
 #include "ash/system/media/quick_settings_media_view.h"
 
+#include "ash/constants/ash_features.h"
 #include "ash/public/cpp/pagination/pagination_controller.h"
 #include "ash/public/cpp/pagination/pagination_model_observer.h"
 #include "ash/strings/grit/ash_strings.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/pagination_view.h"
 #include "ash/system/media/quick_settings_media_view_controller.h"
+#include "base/feature_list.h"
 #include "components/global_media_controls/public/views/media_item_ui_view.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_header_macros.h"
@@ -177,6 +180,11 @@ void QuickSettingsMediaView::ShowItem(
     const std::string& id,
     std::unique_ptr<global_media_controls::MediaItemUIView> item) {
   DCHECK(!items_.contains(id));
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    // The KibaOS artwork is cut at the control radius, so it reads as one of
+    // the shell's controls instead of the stock 12 DIP square.
+    item->SetArtworkCornerRadius(kibaos::kControlCornerRadius);
+  }
   items_[id] = media_scroll_view_->contents()->AddChildView(std::move(item));
 
   // Set the updated size of the media item based on the number of media items.
