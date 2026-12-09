@@ -70,6 +70,16 @@ class ASH_EXPORT WorkAreaInsets : public KeyboardControllerObserver {
     return in_session_user_work_area_insets_;
   }
 
+  // Returns the height in DIPs of the Liquid Shell top bar on this root
+  // window, or 0 when the bar does not exist.
+  int top_bar_height() const { return top_bar_height_; }
+
+  // Sets the height of the Liquid Shell top bar in DIPs. The bar is a
+  // persistent system element at the top of the screen, so its height is an
+  // inset of the work area next to the accessibility panels. Passing 0 removes
+  // the inset.
+  void SetTopBarHeight(int height);
+
   // Returns accessibility insets in DIPs.
   gfx::Insets GetAccessibilityInsets() const;
 
@@ -145,6 +155,10 @@ class ASH_EXPORT WorkAreaInsets : public KeyboardControllerObserver {
   // Cached height of the accessibility panel in DIPs at the top of the
   // screen. It needs to be removed from the available work area.
   int accessibility_panel_height_ = 0;
+
+  // Cached height of the Liquid Shell top bar in DIPs. It is 0 unless the bar
+  // exists on this root window (ash/system/top_bar/top_bar_widget.h).
+  int top_bar_height_ = 0;
 };
 
 }  // namespace ash

@@ -445,6 +445,9 @@ Style notes:
       <message name="IDS_ASH_STATUS_TRAY_SETTINGS_DISABLED" desc="The tooltip text for a settings button when disabled.">
         This setting is managed by your administrator
       </message>
+      <message name="IDS_ASH_LIQUID_CONTROL_CENTER" desc="The name of the button in the top bar that opens the control center, and the title of the control center panel.">
+        Control Center
+      </message>
       <message name="IDS_ASH_STATUS_TRAY_SPOKEN_FEEDBACK_ENABLED" desc="The message shown on a notification when spoken feedback is enabled">
         Press Ctrl + Alt + Z to disable spoken feedback.
       </message>

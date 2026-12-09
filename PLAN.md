@@ -44,7 +44,7 @@ The brief asked to verify its class names. All of these were read here:
 | 1 | `ash::liquid::LiquidPhysics` (slider slosh + spring helpers), no Views/Aura dependency, plus `kLiquidShell` | Done |
 | 2 | `ash::LiquidSlider`: paint, pointer input, keyboard, accessibility; drop-in for the volume and brightness sliders | Done |
 | 3 | `ash::liquid` corner paths (organic rounds, concentric radii), `LiquidGlassBackground`, and the tint seed and glass alpha prefs | Done |
-| 4 | Top bar widget, work-area inset, `ControlCenterView` anchored to it | Not started |
+| 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle shelf items | Not started |
 | 6 | Dynamic island widget, controller, event feed | Not started |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Not started |
@@ -131,6 +131,41 @@ The brief asked to verify its class names. All of these were read here:
   the view. Droplets are held inside the content box the same way: the physics
   bounces them at 14 DIP above the centre line, which is above the view's top
   edge, so the painter also clamps each drop's centre by `kDropletRadius`.
+- **Phase 4: the top bar is a widget in the shelf container.**
+  `TopBarWidget` (`ash/system/top_bar/top_bar_widget.{h,cc}`) is 48 DIP tall,
+  which is the shelf's clamshell height (`ShelfConfig::shelf_size()`), so the two
+  strips share one rhythm. It is created by `Shelf::CreateShelfWidget()` when
+  `kLiquidShell` is on and the root window belongs to the primary display, and
+  destroyed in `Shelf::ShutdownShelfWidget()`. Other displays keep the stock
+  layout until phase 8. Its glass comes from phase 3:
+  `liquid::CreateLiquidGlassBackground()` with the card radius on the two lower
+  corners only, because the bar meets the top edge of the screen.
+- **Phase 4: the work area inset lives in `WorkAreaInsets`.** Windows must start
+  below the bar, but the shelf's inset cannot carry it: the shelf is at the
+  bottom. So `WorkAreaInsets` gets `top_bar_height()` / `SetTopBarHeight()`, and
+  the height joins the accessibility panel and the docked magnifier in the top
+  inset. The bar sets it when it is created and clears it in its destructor, so
+  the inset exists exactly while the bar does; with the flag off, the bar does
+  not exist and every value stays 0.
+- **Phase 4: the control center reuses the Quick Settings sliders.**
+  `ControlCenterView` hosts `UnifiedVolumeSliderController` / `UnifiedVolumeView`
+  and `UnifiedBrightnessSliderController` / `UnifiedBrightnessView`, so the
+  values, the icons, the mute handling and the screen-reader announcements stay
+  the ones Ash already has, and behind `kLiquidShell` the slider in them is the
+  phase 2 `LiquidSlider`. The panel is the only new surface: it paints the glass
+  itself and the bubble is translucent, so the bubble adds only the arrow, the
+  shadow and close-on-deactivate.
+- **Phase 4: the bubble is created per open.** `ControlCenterBubble` is owned by
+  the bar and exists only while the panel is open, so the sliders and the tray
+  model cost nothing when the control center is shut. The bubble is deleted from
+  its own `OnWidgetDestroying()`, which is why that method touches no member
+  after it runs the owner's close callback.
+- **Phase 4: fullscreen windows also start below the bar.** Real ChromeOS hides
+  the shelf in fullscreen and gives the window the whole display. v1 keeps the
+  bar visible and keeps the inset, so a fullscreen window stops at the bar. The
+  hide-on-fullscreen rule belongs to the window-motion phase.
+- **Phase 4 adds one string.** `IDS_ASH_LIQUID_CONTROL_CENTER` names the bar
+  button and the panel title, so the shell does not invent user-visible text.
 - **RTL:** the canvas flip mirrors the tube, the water and the handle. The
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text

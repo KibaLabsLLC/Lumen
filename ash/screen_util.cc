@@ -44,9 +44,10 @@ gfx::Rect GetFullscreenWindowBoundsInParent(aura::Window* window) {
   gfx::Rect result = GetDisplayBoundsInParent(window);
   const WorkAreaInsets* const work_area_insets =
       WorkAreaInsets::ForWindow(window->GetRootWindow());
-  result.Inset(
-      gfx::Insets().set_top(work_area_insets->accessibility_panel_height() +
-                            work_area_insets->docked_magnifier_height()));
+  result.Inset(gfx::Insets().set_top(
+      work_area_insets->accessibility_panel_height() +
+      work_area_insets->docked_magnifier_height() +
+      work_area_insets->top_bar_height()));
   return result;
 }
 

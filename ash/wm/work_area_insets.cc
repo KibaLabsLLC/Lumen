@@ -80,8 +80,22 @@ WorkAreaInsets::~WorkAreaInsets() {
 }
 
 gfx::Insets WorkAreaInsets::GetAccessibilityInsets() const {
-  return gfx::Insets::TLBR(
-      accessibility_panel_height_ + docked_magnifier_height_, 0, 0, 0);
+  // The Liquid Shell top bar is part of this top inset as well: it is a
+  // persistent system element at the top edge, exactly like the accessibility
+  // panel and the docked magnifier, so every work-area path must skip it.
+  return gfx::Insets::TLBR(accessibility_panel_height_ +
+                               docked_magnifier_height_ + top_bar_height_,
+                           0, 0, 0);
+}
+
+void WorkAreaInsets::SetTopBarHeight(int height) {
+  if (top_bar_height_ == height) {
+    return;
+  }
+  top_bar_height_ = height;
+  UpdateWorkArea();
+  Shell::Get()->NotifyUserWorkAreaInsetsChanged(
+      root_window_controller_->GetRootWindow());
 }
 
 gfx::Rect WorkAreaInsets::ComputeStableWorkArea() const {

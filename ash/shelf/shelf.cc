@@ -9,6 +9,7 @@
 #include "ash/animation/animation_change_type.h"
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/constants/ash_constants.h"
+#include "ash/constants/ash_features.h"
 #include "ash/constants/ash_switches.h"
 #include "ash/metrics/login_unlock_throughput_recorder.h"
 #include "ash/public/cpp/keyboard/keyboard_controller_observer.h"
@@ -31,8 +32,10 @@
 #include "ash/shelf/shelf_widget.h"
 #include "ash/shell.h"
 #include "ash/system/status_area_widget.h"
+#include "ash/system/top_bar/top_bar_widget.h"
 #include "ash/wm/work_area_insets.h"
 #include "base/check.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/i18n/rtl.h"
@@ -40,6 +43,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/notreached.h"
+#include "ui/display/screen.h"
 #include "ui/display/types/display_constants.h"
 #include "ui/gfx/geometry/rect.h"
 
@@ -484,11 +488,24 @@ void Shelf::CreateShelfWidget(aura::Window* root) {
   desk_button_widget()->InitializeAccessibleProperties();
   status_area_widget_->InitializeAccessibleProperties();
   status_area_widget_->InitializeTrayButtonsAccessibleNavFocus();
+
+  // The Liquid Shell moves the status area into a top bar. Phase 4 builds the
+  // bar on the primary display only; the other displays keep the stock layout
+  // until the multi-display phase.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      display::Screen::Get()->GetDisplayNearestWindow(root).id() ==
+          display::Screen::Get()->GetPrimaryDisplay().id()) {
+    top_bar_widget_ = std::make_unique<TopBarWidget>(shelf_container);
+  }
 }
 
 void Shelf::ShutdownShelfWidget() {
   for (auto& observer : observers_)
     observer.OnShelfShuttingDown();
+
+  // The top bar owns a work-area inset, so it must go before the shelf layout
+  // manager does.
+  top_bar_widget_.reset();
 
   // Remove observers prior to destroying child widgets, this prevents
   // activation changes from triggering during shutdown, see
@@ -505,6 +522,7 @@ void Shelf::ShutdownShelfWidget() {
 
 void Shelf::DestroyShelfWidget() {
   DCHECK(shelf_widget_);
+  top_bar_widget_.reset();
   shelf_widget_.reset();
 }
 
