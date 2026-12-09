@@ -448,6 +448,9 @@ Style notes:
       <message name="IDS_ASH_LIQUID_CONTROL_CENTER" desc="The name of the button in the top bar that opens the control center, and the title of the control center panel.">
         Control Center
       </message>
+      <message name="IDS_ASH_LIQUID_ISLAND_VOLUME" desc="Text in the dynamic island at the top of the screen after the output volume changes. The placeholder is the new volume in percent.">
+        Volume <ph name="PERCENT">$1<ex>40</ex></ph>%
+      </message>
       <message name="IDS_ASH_STATUS_TRAY_SPOKEN_FEEDBACK_ENABLED" desc="The message shown on a notification when spoken feedback is enabled">
         Press Ctrl + Alt + Z to disable spoken feedback.
       </message>

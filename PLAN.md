@@ -46,7 +46,7 @@ The brief asked to verify its class names. All of these were read here:
 | 3 | `ash::liquid` corner paths (organic rounds, concentric radii), `LiquidGlassBackground`, and the tint seed and glass alpha prefs | Done |
 | 4 | Top bar widget, its work-area inset, and `ControlCenterView` in a bubble anchored to it | Done |
 | 5 | Remove the status area from the shelf layout behind the flag; restyle the shelf surfaces with the phase 3 glass | Done |
-| 6 | Dynamic island widget, controller, event feed | Not started |
+| 6 | Dynamic island widget, controller, event feed | Done |
 | 7 | Window drag spring, open/minimise/close springs, frame restyle | Not started |
 | 8 | Polish: launcher, timer, media artwork, RTL, multi-display | Not started |
 
@@ -201,6 +201,31 @@ The brief asked to verify its class names. All of these were read here:
   percentage text in the value bubble is drawn inside that flipped canvas, so it
   mirrors too. Text direction is part of phase 8; the bubble is the only text
   this view paints.
+- **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
+  sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
+  168x24, open 360x32). It changes its own bounds instead of drawing a wide
+  transparent frame, so the strip around the pill still takes clicks and the
+  bar's middle is not dead. The radius is always half the height, so the pill
+  stays round at every size, and the glass comes from the phase 3 helper.
+- **Phase 6: the motion is the phase 1 spring, stepped on the compositor.**
+  `ui::CompositorAnimationObserver` gives the frame time, `SpringResponse()`
+  gives the curve (standard spatial, 700 / 0.9), and the response is clamped to
+  1 so a small overshoot cannot open the pill wider than its open size. The
+  observer runs only while the island moves. `PrefersReducedMotion()` snaps.
+- **Phase 6: the model owns the timer, not the widget.** `DynamicIslandModel`
+  keeps one activity and a one-shot timer, so an activity has the same life
+  whether or not the island is on screen, and a new activity replaces the old
+  one and restarts the timer. That makes a volume drag read as one activity.
+  The feed is public: any source calls `model()->ShowActivity()`.
+- **Phase 6: the first feed is the output volume.**
+  `DynamicIslandController` observes `CrasAudioHandler` and shows the new level
+  for two seconds, only for `GetPrimaryActiveOutputNode()`. It is the one
+  system change a user makes often and cannot see anywhere else now that the
+  status area left the shelf. Mute has no activity yet.
+- **Phase 6: the compact pill is always visible in a user session.** The island
+  is part of the bar's look, like a notch, so it rests as a bare pill rather
+  than disappearing; only a session change hides it. Outside a user session the
+  island hides with the bar, and a hidden island also drops its activity.
 - **Island and top bar: primary display only in v1**, as the brief allows.
 
 ## 4. Open risks
@@ -216,3 +241,9 @@ The brief asked to verify its class names. All of these were read here:
   status area widget (`ScrollableShelfView::UpdateAccessiblePreviousAndNextFocus()`
   and `DragHandle`). Tab no longer stops there because the widget left the focus
   cycler, but the links should move to the top bar in the polish phase.
+- Phase 6 resizes a widget every frame during the island animation. That is one
+  small `SetBounds()` per frame on a 360 DIP strip; if the profiler shows it,
+  the island can animate a layer inside a fixed widget instead.
+- The island is above the bar but below the hotseat, because the shelf stacks the
+  hotseat last. They never overlap at the opposite edges of the screen, so this
+  is only a note for the multi-display phase.

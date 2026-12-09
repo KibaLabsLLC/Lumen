@@ -31,6 +31,7 @@
 #include "ash/shelf/shelf_tooltip_manager.h"
 #include "ash/shelf/shelf_widget.h"
 #include "ash/shell.h"
+#include "ash/system/dynamic_island/dynamic_island_controller.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/system/top_bar/top_bar_widget.h"
 #include "ash/wm/work_area_insets.h"
@@ -496,6 +497,10 @@ void Shelf::CreateShelfWidget(aura::Window* root) {
       display::Screen::Get()->GetDisplayNearestWindow(root).id() ==
           display::Screen::Get()->GetPrimaryDisplay().id()) {
     top_bar_widget_ = std::make_unique<TopBarWidget>(shelf_container);
+    // Created after the bar, so the island stacks above it and its glass reads
+    // as part of the same strip.
+    dynamic_island_controller_ =
+        std::make_unique<DynamicIslandController>(shelf_container);
   }
 }
 
@@ -504,7 +509,8 @@ void Shelf::ShutdownShelfWidget() {
     observer.OnShelfShuttingDown();
 
   // The top bar owns a work-area inset, so it must go before the shelf layout
-  // manager does.
+  // manager does. The island sits on top of the bar, so it goes first.
+  dynamic_island_controller_.reset();
   top_bar_widget_.reset();
 
   // Remove observers prior to destroying child widgets, this prevents
@@ -522,6 +528,7 @@ void Shelf::ShutdownShelfWidget() {
 
 void Shelf::DestroyShelfWidget() {
   DCHECK(shelf_widget_);
+  dynamic_island_controller_.reset();
   top_bar_widget_.reset();
   shelf_widget_.reset();
 }
