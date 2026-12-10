@@ -19,6 +19,7 @@ class Window;
 namespace ash {
 
 class ControlCenterBubble;
+class TopBarView;
 class UnifiedSystemTray;
 
 // The height of the KibaOS top bar in DIP. It is the shelf's clamshell height
@@ -53,8 +54,6 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   void OnSessionStateChanged(session_manager::SessionState state) override;
 
  private:
-  class TopBarView;
-
   // Shows the bar in a user session, hides it outside one, and keeps the
   // work-area inset equal to what the bar covers.
   void UpdateForSessionState();

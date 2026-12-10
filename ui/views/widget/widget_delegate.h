@@ -88,6 +88,7 @@ class DisclaimerView;
 class DockedMagnifierTest;
 class DropSenderView;
 class DropTargetView;
+class DynamicIslandView;
 class ExitWarningWidgetDelegateView;
 class FrameCaptionButtonContainerViewTest;
 class FrameSizeButtonTestWidgetDelegate;
@@ -125,6 +126,7 @@ class TestTextInputView;
 class TestWidgetBuilderDelegate;
 class TestWidgetDelegateAsh;
 class TestWindow;
+class TopBarView;
 class VirtualTrackpadView;
 class WallpaperWidgetDelegate;
 class WideFrameView;
@@ -393,6 +395,7 @@ class VIEWS_EXPORT WidgetDelegate {
     friend class ::ash::CaptureModeSessionFocusCycler;
     friend class ::ash::DeferredUpdateDialog;
     friend class ::ash::DisclaimerView;
+    friend class ::ash::DynamicIslandView;
     friend class ::ash::InSessionAuthDialog;
     friend class ::ash::InSessionAuthDialogControllerImpl;
     friend class ::ash::LocalAuthenticationWithPinControllerImpl;
@@ -410,6 +413,7 @@ class VIEWS_EXPORT WidgetDelegate {
     friend class ::ash::StatusAreaWidgetDelegate;
     friend class ::ash::StuckWidgetDelegate;
     friend class ::ash::SystemUIComponentsStyleViewerView;
+    friend class ::ash::TopBarView;
     friend class ::ash::VirtualTrackpadView;
     friend class ::ash::hud_display::HUDDisplayView;
     friend class ::constrained_window::BrowserModalHelper;
@@ -911,6 +915,7 @@ class VIEWS_EXPORT WidgetDelegateView : public WidgetDelegate, public View {
   friend class ::ash::DockedMagnifierTest;
   friend class ::ash::DropSenderView;
   friend class ::ash::DropTargetView;
+  friend class ::ash::DynamicIslandView;
   friend class ::ash::ExitWarningWidgetDelegateView;
   friend class ::ash::FrameCaptionButtonContainerViewTest;
   friend class ::ash::FrameSizeButtonTestWidgetDelegate;
@@ -933,6 +938,7 @@ class VIEWS_EXPORT WidgetDelegateView : public WidgetDelegate, public View {
   friend class ::ash::TestWidgetBuilderDelegate;
   friend class ::ash::TestWidgetDelegateAsh;
   friend class ::ash::TestWindow;
+  friend class ::ash::TopBarView;
   friend class ::ash::WallpaperWidgetDelegate;
   friend class ::ash::WideFrameView;
   friend class ::ash::WidgetWithSystemUIComponentView;

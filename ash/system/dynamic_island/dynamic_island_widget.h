@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_DYNAMIC_ISLAND_DYNAMIC_ISLAND_WIDGET_H_
 
 #include "ash/public/cpp/session/session_observer.h"
+#include "ash/system/dynamic_island/dynamic_island_model.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "ui/compositor/compositor_animation_observer.h"
@@ -25,7 +26,7 @@ class Compositor;
 
 namespace ash {
 
-class DynamicIslandModel;
+class DynamicIslandView;
 
 // The KibaOS dynamic island: a glass pill at the top centre of the primary
 // display, inside the top bar. It rests as a compact pill and opens to a wider
@@ -60,8 +61,6 @@ class DynamicIslandWidget : public views::Widget,
   void OnIslandActivityEnded() override;
 
  private:
-  class IslandView;
-
   // Shows the island in a user session and hides it outside one.
   void UpdateForSessionState();
   // Moves toward the open state (|expanded|) or the compact state.
@@ -75,7 +74,7 @@ class DynamicIslandWidget : public views::Widget,
 
   raw_ptr<aura::Window> root_window_ = nullptr;
   raw_ptr<DynamicIslandModel> model_ = nullptr;
-  raw_ptr<IslandView> view_ = nullptr;
+  raw_ptr<DynamicIslandView> view_ = nullptr;
 
   raw_ptr<ui::Compositor> compositor_ = nullptr;
   bool observing_compositor_ = false;

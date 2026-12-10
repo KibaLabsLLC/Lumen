@@ -60,9 +60,14 @@ int Interpolate(int compact, int expanded, double progress) {
 }  // namespace
 
 // The contents of the island: a glass pill with one line of text.
-class DynamicIslandWidget::IslandView : public views::WidgetDelegateView {
+//
+// The class sits at namespace scope, not inside DynamicIslandWidget, because
+// `views::WidgetDelegateView` and its `SetOwnedByWidget()` pass key take only
+// the classes named in the friend lists of ui/views/widget/widget_delegate.h,
+// and a nested class does not inherit the access of its enclosing class.
+class DynamicIslandView : public views::WidgetDelegateView {
  public:
-  IslandView() {
+  DynamicIslandView() {
     SetOwnedByWidget(OwnedByWidgetPassKey());
 
     views::BoxLayout* layout = SetLayoutManager(
@@ -82,9 +87,9 @@ class DynamicIslandWidget::IslandView : public views::WidgetDelegateView {
     UpdateBackground();
   }
 
-  IslandView(const IslandView&) = delete;
-  IslandView& operator=(const IslandView&) = delete;
-  ~IslandView() override = default;
+  DynamicIslandView(const DynamicIslandView&) = delete;
+  DynamicIslandView& operator=(const DynamicIslandView&) = delete;
+  ~DynamicIslandView() override = default;
 
   void SetText(const std::u16string& text) { label_->SetText(text); }
 
@@ -132,7 +137,7 @@ DynamicIslandWidget::DynamicIslandWidget(aura::Window* container,
   params.name = "DynamicIslandWidget";
   params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
   params.parent = container;
-  view_ = new IslandView();
+  view_ = new DynamicIslandView();
   params.delegate = view_;
   Init(std::move(params));
   set_focus_on_creation(false);

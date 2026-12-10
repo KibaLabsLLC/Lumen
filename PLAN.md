@@ -420,6 +420,28 @@ The brief asked to verify its class names. All of these were read here:
     `//chromeos/ash/components/audio`, `//components/prefs`,
     `//components/global_media_controls`, `//ui/{aura,compositor,display,gfx,wm}`,
     `//ui/chromeos/styles:cros_tokens_color_mappings` and `//ash/strings`.
+- **Third build: two lookups in the flag-on code that the tree refuses.** The
+  build stopped on `dynamic_island_widget.o`.
+  - `dynamic_island_widget.h` declared `DynamicIslandModel::Observer` as a base
+    while `DynamicIslandModel` was only forward declared, so the base was an
+    incomplete type (5 errors, including two `override`s and two `AddObserver`
+    calls that followed from it). The header now includes
+    `ash/system/dynamic_island/dynamic_island_model.h`, which it needs for the
+    base and for the inline `has_activity()` and `activity()` calls. The sweep
+    for this error class read every base that the port names through another
+    class: `CrasAudioHandler::AudioObserver` includes its class too, and every
+    other such base is a plain namespace type.
+  - `views::WidgetDelegateView()` and
+    `WidgetDelegate::OwnedByWidgetPassKey()` are private, and only the classes
+    in the friend lists of `ui/views/widget/widget_delegate.h` can call them.
+    `TopBarView` and `IslandView` were nested classes, and a nested class does
+    not inherit the access of its enclosing class, so being a friend of
+    `TopBarWidget` would not have been enough either. Both classes now sit at
+    `ash` namespace scope as `TopBarView` and `DynamicIslandView`, are
+    forward declared next to the other `ash` names in `widget_delegate.h`, and
+    are named in both friend lists there. The sweep for this error class read
+    every `views::WidgetDelegateView` and `SetOwnedByWidget()` use in the port:
+    these two files were the only ones.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

@@ -61,7 +61,12 @@ base::TimeDelta DelayToNextClockMinute(base::Time now) {
 }  // namespace
 
 // The contents of the bar.
-class TopBarWidget::TopBarView : public views::WidgetDelegateView {
+//
+// The class sits at namespace scope, not inside TopBarWidget, because
+// `views::WidgetDelegateView` and its `SetOwnedByWidget()` pass key take only
+// the classes named in the friend lists of ui/views/widget/widget_delegate.h,
+// and a nested class does not inherit the access of its enclosing class.
+class TopBarView : public views::WidgetDelegateView {
  public:
   explicit TopBarView(TopBarWidget* owner) : owner_(owner) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
