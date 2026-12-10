@@ -754,6 +754,10 @@ void MultiWindowResizeController::Resize(const gfx::PointF& location_in_screen,
 void MultiWindowResizeController::CompleteResize() {
   DCHECK(is_resizing_);
   is_resizing_ = false;
+  // Tell the resizer the drag is over before it completes, the order
+  // `ToplevelWindowEventHandler::CompleteDrag()` uses. A resizer dropped here
+  // would otherwise never clear its Liquid Shell trail.
+  window_resizer_->OnDragCompleted();
   window_resizer_->CompleteDrag();
   WindowState::Get(window_resizer_->GetTarget())->DeleteDragDetails();
   window_resizer_.reset();
@@ -785,6 +789,9 @@ void MultiWindowResizeController::CancelResize() {
   if (!window_resizer_) {
     return;
   }
+  // Same order as the handler: the drag is over before it reverts, so a
+  // Liquid Shell trail does not stay on the window.
+  window_resizer_->OnDragCompleted();
   window_resizer_->RevertDrag();
   WindowState::Get(window_resizer_->GetTarget())->DeleteDragDetails();
   Hide();

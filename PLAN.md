@@ -637,6 +637,31 @@ The brief asked to verify its class names. All of these were read here:
   this class read every `WindowResizer` member in this tree that holds a second
   resizer: `DragWindowResizer::next_window_resizer_` is the only one, because
   `TabletModeWindowResizer` holds a delegate and the rest are leaves.
+- **The sweep for resizers dropped without `OnDragCompleted()`.** Three owners
+  exist in this tree; the handler, `MultiWindowResizeController` and the PiP and
+  tablet resizers it builds.
+  - `ToplevelWindowEventHandler`: its three resets (the pinch reset, the
+    reinitialisation in `PrepareForDrag()` and `ResetWindowResizerForTesting()`)
+    and its own destructor all destroy a `ScopedWindowResizer`, which now calls
+    the virtual `ResetLiquidDrag()`, and `DragWindowResizer` forwards it to the
+    inner resizer. Covered.
+  - `MultiWindowResizeController`: it owns a `WorkspaceWindowResizer` directly
+    and dropped it in `CompleteResize()` and `CancelResize()` without the
+    notification the handler sends. Both sites now call `OnDragCompleted()`
+    first. No trail exists on this path today, because the drag details use
+    `HTRIGHT` or `HTBOTTOM` and `MaybeApplyLiquidDrag()` only acts on
+    `HTCAPTION`; the call closes the path rather than fixing a visible offset.
+  - PiP: `CreateWindowResizer()` always wraps `PipWindowResizer` in a
+    `DragWindowResizer`, and that decorator now forwards the reset, so the
+    trail on the PiP resizer is reached.
+  - Tablet mode: `TabletModeWindowResizer::Drag()` sets the window bounds
+    through its delegate with `SetBounds()`, never through
+    `SetBoundsDuringResize()`, so it never creates a trail.
+    `TabletModeFloatWindowResizer` does create one, but it is created through
+    `CreateWindowResizer()` and owned by the handler, so the reset reaches it.
+  The sweep listed every `SetBoundsDuringResize()` caller (PiP, tablet float,
+  workspace, default), every owner of a `unique_ptr<WindowResizer>` and every
+  `reset()` on such a pointer, in the whole tree. No other drop path exists.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
