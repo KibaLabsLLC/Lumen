@@ -30,6 +30,7 @@
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
+#include "ui/views/accessible_pane_view.h"
 #include "ui/views/background.h"
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/label.h"
@@ -62,11 +63,18 @@ base::TimeDelta DelayToNextClockMinute(base::Time now) {
 
 // The contents of the bar.
 //
+// The view is an `AccessiblePaneView` because that is what the shell focus
+// cycle expects of a widget it holds: the pane takes focus as one unit, Tab
+// stays inside it, and `SetPaneFocusAndFocusDefault()` puts focus on the one
+// control when the cycle activates the bar. `StatusAreaWidgetDelegate` is the
+// same pair of bases.
+//
 // The class sits at namespace scope, not inside TopBarWidget, because
 // `views::WidgetDelegateView` and its `SetOwnedByWidget()` pass key take only
 // the classes named in the friend lists of ui/views/widget/widget_delegate.h,
 // and a nested class does not inherit the access of its enclosing class.
-class TopBarView : public views::WidgetDelegateView {
+class TopBarView : public views::AccessiblePaneView,
+                   public views::WidgetDelegate {
  public:
   explicit TopBarView(TopBarWidget* owner) : owner_(owner) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
@@ -117,6 +125,12 @@ class TopBarView : public views::WidgetDelegateView {
   TopBarView& operator=(const TopBarView&) = delete;
   ~TopBarView() override = default;
 
+  // views::WidgetDelegate. The view is its own contents view, and it reports
+  // the widget it lives in, because both bases declare `GetWidget()`.
+  views::View* GetContentsView() override { return this; }
+  views::Widget* GetWidget() override { return View::GetWidget(); }
+  const views::Widget* GetWidget() const override { return View::GetWidget(); }
+
   views::View* control_center_button() { return control_center_button_; }
 
   void UpdateClock() {
@@ -157,6 +171,7 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
   params.delegate = view_;
   Init(std::move(params));
   set_focus_on_creation(false);
+  SetContentsView(view_);
 
   // The bar covers the full width of the display at the top edge. It belongs to
   // the display of its root window, and every display has its own bar.
@@ -196,6 +211,19 @@ void TopBarWidget::UpdateForSessionState() {
 
 void TopBarWidget::OnSessionStateChanged(session_manager::SessionState) {
   UpdateForSessionState();
+}
+
+bool TopBarWidget::OnNativeWidgetActivationChanged(bool active) {
+  if (!Widget::OnNativeWidgetActivationChanged(active)) {
+    return false;
+  }
+  // The focus cycle reaches the bar by activating it, so the pane takes the
+  // default focus here. Without this the bar would be active with no focused
+  // view, and the user would see no focus until the next Tab.
+  if (active) {
+    view_->SetPaneFocusAndFocusDefault();
+  }
+  return true;
 }
 
 void TopBarWidget::SetInFocusCycle(bool in_focus_cycle) {

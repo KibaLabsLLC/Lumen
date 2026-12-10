@@ -608,6 +608,22 @@ The brief asked to verify its class names. All of these were read here:
   - Every new source is listed in `ash/BUILD.gn`:
     `style/liquid_layer_animation.{cc,h}`, `style/liquid_window_motion.{cc,h}`,
     `style/liquid_corners.{cc,h}` and `frame/kibaos_frame_border.{cc,h}`.
+- **The top bar takes pane focus when the focus cycle reaches it.** `FocusCycler`
+  asks an `AccessiblePaneView` for the widgets it holds, and the bar's view was
+  a plain `views::WidgetDelegateView`, so the widget had no pane at all. The
+  cycle therefore activated the bar and stopped there: `RestoreFocusedView()`
+  found no stored view, the bar had no `SetPaneFocusAndFocusDefault()` hook, and
+  nothing was focused, so Tab did not land on a control and was not held inside
+  the bar. `TopBarView` is now `views::AccessiblePaneView` + `views::WidgetDelegate`,
+  the same pair `StatusAreaWidgetDelegate` uses, with `GetContentsView()`
+  returning the view itself and both `GetWidget()` overloads returning
+  `View::GetWidget()` because the two bases declare that name. `TopBarWidget`
+  overrides `OnNativeWidgetActivationChanged()` and calls
+  `SetPaneFocusAndFocusDefault()` when it becomes active, which is the hook
+  `StatusAreaWidget` and `ShelfNavigationWidget` already use. The cycle now
+  lands on the Control Center button and Tab stays inside the bar. Escape
+  removes pane focus and leaves the widget active, because the bar does not set
+  `set_allow_deactivate_on_esc(true)` the way the status area does.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

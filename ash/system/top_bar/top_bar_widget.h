@@ -53,6 +53,9 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   // SessionObserver:
   void OnSessionStateChanged(session_manager::SessionState state) override;
 
+  // views::Widget:
+  bool OnNativeWidgetActivationChanged(bool active) override;
+
  private:
   // Shows the bar in a user session, hides it outside one, and keeps the
   // work-area inset equal to what the bar covers.
