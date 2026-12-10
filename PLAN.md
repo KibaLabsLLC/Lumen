@@ -482,6 +482,17 @@ The brief asked to verify its class names. All of these were read here:
     `ash/system/status_area_widget`, `ash/wm`, `ash/screen_util`,
     `ash/system/media`, `ash/system/unified/power_button` and the two
     `media_item_ui_*` files, only call public members of the classes they reach.
+- **Callback types of the flag-on constructors.** `control_center_view.cc`
+  built the brightness controller with `base::DoNothing()`, which returns a
+  `DoNothingCallbackTag`, not the `views::Button::PressedCallback` the
+  constructor takes. It now passes `views::Button::PressedCallback(on_close_)`,
+  one of the three constructors of that class in `ui/views/controls/button/`
+  `button.h`; the slider's button closes the panel, as the audio settings button
+  already does, because the display detailed view is a later phase. A sweep of
+  every flag-on file for callback
+  arguments (`DoNothing`, `NullCallback`, `PressedCallback`, `RepeatingClosure`,
+  `SetCallback`) found no other mismatch. The file includes
+  `ui/views/controls/button/button.h` for the type it now names.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide

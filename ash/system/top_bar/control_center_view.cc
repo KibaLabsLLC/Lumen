@@ -15,7 +15,7 @@
 #include "ash/system/brightness/unified_brightness_slider_controller.h"
 #include "ash/system/unified/unified_slider_view.h"
 #include "ash/system/unified/unified_system_tray_model.h"
-#include "base/functional/callback_helpers.h"
+#include "base/functional/callback.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/scoped_refptr.h"
 #include "ui/base/l10n/l10n_util.h"
@@ -24,6 +24,7 @@
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/views/background.h"
+#include "ui/views/controls/button/button.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/layout/box_layout.h"
 
@@ -62,8 +63,11 @@ ControlCenterView::ControlCenterView(Shelf* shelf,
   // the panel needs a model of its own: the shelf's one belongs to the status
   // area, which phase 5 removes.
   model_ = base::MakeRefCounted<UnifiedSystemTrayModel>(shelf);
+  // The slider's button opens the display detailed view, which is part of a
+  // later phase, so like the audio settings button it closes the panel instead
+  // of leading nowhere.
   brightness_controller_ = std::make_unique<UnifiedBrightnessSliderController>(
-      model_, base::DoNothing());
+      model_, views::Button::PressedCallback(on_close_));
   AddChildView(brightness_controller_->CreateView());
 }
 
