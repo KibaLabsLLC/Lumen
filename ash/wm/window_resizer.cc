@@ -367,9 +367,9 @@ void WindowResizer::EndLiquidDrag() {
   // minimise and close animations use. The transform is copied first: the
   // scheduler moves the layer to its start value, and a reference into the
   // layer would change under it.
-  const gfx::Transform trailing =
-      window->layer()->transform();
-  liquid::ScheduleSpringTransform(window->layer(), trailing, gfx::Transform());
+  const gfx::Transform trailing_transform = window->layer()->transform();
+  liquid::ScheduleSpringTransform(window->layer(), trailing_transform,
+                                  gfx::Transform());
 }
 
 void WindowResizer::SetBoundsDuringResize(const gfx::Rect& bounds) {

@@ -493,6 +493,17 @@ The brief asked to verify its class names. All of these were read here:
   arguments (`DoNothing`, `NullCallback`, `PressedCallback`, `RepeatingClosure`,
   `SetCallback`) found no other mismatch. The file includes
   `ui/views/controls/button/button.h` for the type it now names.
+- **Same-scope name reuse in `window_resizer.cc`.** The fifth build stopped on
+  `ash/wm/window_resizer.cc` with `redefinition of 'trailing' with a different
+  type: 'const gfx::Transform' vs 'const bool'`. `EndLiquidDrag()` had a `bool`
+  `trailing` (is the frame still off its bounds?) and a `gfx::Transform`
+  `trailing` (the pose to spring back from). The transform is now
+  `trailing_transform`, so the spring call gets the transform it declares and
+  the early-out keeps its bool. The sweep for this error class read every
+  two-space local declaration in all twelve flag-on `.cc` files and kept a
+  scope stack over them: a name declared twice in one scope chain is an error.
+  The one hit was this pair; every other repeated name sits in its own function
+  or block, so it is allowed. No other same-scope reuse is left in the port.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
