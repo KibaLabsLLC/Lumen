@@ -504,6 +504,58 @@ The brief asked to verify its class names. All of these were read here:
   scope stack over them: a name declared twice in one scope chain is an error.
   The one hit was this pair; every other repeated name sits in its own function
   or block, so it is allowed. No other same-scope reuse is left in the port.
+- **Static pass over the three parts the build never reached: no hit.** The top
+  bar (`ash/system/top_bar/top_bar_widget.*`, `control_center_bubble.*`,
+  `control_center_view.*`) and the island
+  (`ash/system/dynamic_island/dynamic_island_{widget,model,controller}.*`) were
+  read call by call against the declaration in this tree. The result is no
+  mismatch, so this pass changes no code. What was checked, and what the tree
+  says:
+  - `views::Widget::InitParams` takes `(Ownership, Type)`; `parent` is
+    `gfx::NativeView`, which is `aura::Window*` here because `USE_AURA=1`, so
+    passing `container` is exact. `delegate` is a `raw_ptr<WidgetDelegate>`;
+    `name`, `opacity` (`WindowOpacity::kTranslucent`) and the rest of the fields
+    used exist. `Init(InitParams)`, `SetBounds`, `ShowInactive`, `Hide`,
+    `IsVisible`, `GetCompositor`, `GetNativeWindow`, `set_focus_on_creation` and
+    `Close` are all public.
+  - `SetOwnedByWidget()` is public in `WidgetDelegate`, but its
+    `OwnedByWidgetPassKey` constructor is private, and
+    `views::WidgetDelegateView`'s own constructor is private too. `TopBarView`
+    and `DynamicIslandView` are therefore in both friend lists of
+    `ui/views/widget/widget_delegate.h`, which is why the class has to sit at
+    namespace scope: a nested class would not inherit that access.
+  - `TrayBubbleView`: every `InitParams` field the bubble sets exists, including
+    `translucent`, `has_shadow` and `corner_radius`; `SetMaxHeight`,
+    `ResetDelegate`, `InitializeAndShowBubble` and the four `Delegate` overrides
+    match. `CreateBubble(TrayBubbleView*)` resolves to
+    `BubbleDialogDelegateView::CreateBubble` and returns `Widget*`, the same call
+    `unified_system_tray_bubble.cc` makes.
+  - `views::View::AddChildView(unique_ptr<T>)` returns `T*` and checks
+    `CHECK_CLASS_HAS_METADATA(T)`, so every type handed to it must have
+    metadata: `views::View`, `views::Label`, `views::LabelButton`,
+    `UnifiedSliderView` and `ControlCenterView` all do.
+    `SetLayoutManager()` returns the layout pointer in this tree, so the
+    `views::BoxLayout* layout = SetLayoutManager(...)` form is valid.
+  - `views::LabelButton` takes a `PressedCallback`, and the constructor from
+    `base::RepeatingClosure` is not explicit, so `base::BindRepeating` from the
+    bar button converts. `base::Unretained` accepts a `raw_ptr`, which is the
+    form the bar uses.
+  - The island's compositor observer implements both pure virtuals of
+    `ui::CompositorAnimationObserver`. `DynamicIslandController` is concrete,
+    because no `CrasAudioHandler::AudioObserver` method is pure.
+  - `WorkAreaInsets::ForWindow` / `SetTopBarHeight`, `Shelf::ForWindow` and the
+    public `status_area_widget()`, `StatusAreaWidget::unified_system_tray()`,
+    `UnifiedSystemTray::IsBubbleShown` / `ShowBubble` and
+    `TrayBackgroundView::CloseBubble`, `FocusCycler::AddWidget` /
+    `RemoveWidget`, `SessionControllerImpl::IsUserSessionBlocked`,
+    `Shell::Get` / `HasInstance` / `GetContainer` / `focus_cycler` are all public
+    and take the types passed.
+  - Generated names were traced to their source, because the headers are
+    written at build time: `IDS_ASH_LIQUID_CONTROL_CENTER` and
+    `IDS_ASH_LIQUID_ISLAND_VOLUME` are in `ash/ash_strings.grd` (the volume one
+    has the single `$1` that the one-argument `GetStringFUTF16` fills), and
+    `cros_tokens::kCrosSysOnSurface` is already used by more than a hundred
+    files that build today.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
