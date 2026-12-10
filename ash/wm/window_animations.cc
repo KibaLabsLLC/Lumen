@@ -473,11 +473,16 @@ void AnimateShowHideWindow_Liquid(aura::Window* window, bool show) {
     return;
   }
 
+  // The hide runs inside the hiding settings, the same way the stock hide in
+  // ui/wm does. They detach the window's layers, so the spring stays on screen
+  // after the layer is told to hide; without them the layer drops out of the
+  // tree at once and the spring is never seen.
+  ::wm::ScopedHidingAnimationSettings hiding_settings(window);
   liquid::ScheduleSpringOpacity(layer, kWindowAnimation_ShowOpacity,
                                 kWindowAnimation_HideOpacity);
   liquid::ScheduleSpringTransform(layer, gfx::Transform(), small);
-  // The layer keeps the small transform while it is hidden; the next show
-  // starts from it, so the stale value is never seen.
+  // The detached layer keeps the small transform; the next show sets its own
+  // start, so the stale value is never seen.
   layer->SetVisible(false);
 }
 

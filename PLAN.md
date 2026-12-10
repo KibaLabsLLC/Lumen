@@ -556,6 +556,58 @@ The brief asked to verify its class names. All of these were read here:
     has the single `$1` that the one-argument `GetStringFUTF16` fills), and
     `cros_tokens::kCrosSysOnSurface` is already used by more than a hundred
     files that build today.
+- **Static pass over the six flag-on files the build never reached: one hit, a
+  missing hiding scope.** `style/liquid_layer_animation.*`,
+  `wm/window_animations.*`, `frame/kibaos_frame_border.*`,
+  `shelf/home_button.*`, `shelf/shelf_widget.*` and
+  `app_list/views/app_list_bubble_view.*` were read call by call against the
+  declarations in this tree. One hit: the hide path of
+  `AnimateShowHideWindow_Liquid()` scheduled its springs and then told the layer
+  to hide with no `::wm::ScopedHidingAnimationSettings` around it. The stock
+  hide in `ui/wm/core/window_animations.cc` always takes that scope, because its
+  observer detaches the window's layers and so keeps the animation on screen
+  after the hide; without it the layer leaves the tree at once and the spring is
+  never seen. The hide branch now takes the same scope. What else was checked,
+  and what the tree says:
+  - `liquid::ScheduleSpringTransform` and `ScheduleSpringOpacity` take
+    `(ui::Layer*, const gfx::Transform&, const gfx::Transform&)` and
+    `(ui::Layer*, float, float)`, and `kWindowAnimation_HideOpacity` /
+    `kWindowAnimation_ShowOpacity` are `const float`, so both calls bind
+    exactly. `SpringCurve` comes from `ash/style/liquid_window_motion.h` and has
+    the `values` vector, `seconds` and `empty()` the sampler uses.
+  - `gfx::Tween::TransformValueBetween(double, const Transform&,
+    const Transform&)` returns `gfx::Transform`, and `CreateTransformElement`
+    and `CreateOpacityElement` both take `(value, base::TimeDelta)`.
+    `LayerAnimationSequence::AddElement` takes a `unique_ptr`, `set_tween_type`
+    is public, and `LayerAnimator::ScheduleAnimation(sequence)` is exact: a
+    sequence scheduled while the animator runs joins its queue, so the stock
+    tail of `AddLayerAnimationsForMinimize()` (the short fade and the identity
+    reset) runs after the spring, not over it.
+  - `WINDOW_VISIBILITY_ANIMATION_TYPE_STEP_END` is declared in
+    `ash/public/cpp/window_animation_types.h`, and `::wm::ANIMATE_SHOW` /
+    `ANIMATE_HIDE` in `ui/wm/core/window_properties.h`. The file includes both.
+  - `KibaosFrameBorder`: `ui::LayerTextured` has a public default constructor,
+    and `set_delegate`, `Layer::SetName`, `SchedulePaint`, `SetBounds`,
+    `SetVisible`, `Add`, `StackAtTop`, `Remove` and `parent()` are all public.
+    `ui::LayerDelegate::OnPaintLayer(const ui::PaintContext&)` and
+    `OnDeviceScaleFactorChanged(float, float)` are the virtuals it overrides.
+    `WindowState::GetWindowRoundedCorners()` is public,
+    `chromeos::CanPropertyEffectWindowRoundedCorners` and
+    `chromeos::kWindowStateTypeKey` are in the headers it includes, and the
+    four-argument `OnWindowBoundsChanged` is the shape `aura::WindowObserver`
+    declares here. `kibaos::kHairline` is an `inline constexpr SkColor` in
+    `ash/style/kibaos_theme.h`, and `CircleRoundedRectPath(RectF,
+    RoundedCornersF)` is declared in `ash/style/liquid_corners.h`.
+  - `liquid::CreateLiquidGlassBackground` has both the `(ui::ColorVariant,
+    const gfx::RoundedCornersF&)` and the `(ui::ColorVariant, float)` overload,
+    and `ui::ColorVariant` converts implicitly from `SkColor` and from
+    `ui::ColorId`. So the shelf and the launcher (`SkColor`), the home button
+    (`ui::ColorId`) and `ShelfConfig::control_border_radius()` (an `int` to
+    `float`, with `RoundedCornersF(float)` explicit) each pick one overload with
+    no ambiguity.
+  - Every new source is listed in `ash/BUILD.gn`:
+    `style/liquid_layer_animation.{cc,h}`, `style/liquid_window_motion.{cc,h}`,
+    `style/liquid_corners.{cc,h}` and `frame/kibaos_frame_border.{cc,h}`.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
