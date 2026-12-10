@@ -829,6 +829,54 @@ The brief asked to verify its class names. All of these were read here:
   the receiver form wrongly) and every `gfx::Rect` accessor in `lumen/` and the
   Liquid Shell files under `ash/` (the one remaining `rect.top()` in the tree,
   in `ash/style/rounded_rect_cutout_path_builder.cc`, is an `SkRect`).
+- **The shell delegate named eight base classes it never included.**
+  `lumen_shell_delegate.cc` defines delegates that derive from
+  `GameDashboardDelegate`, `AcceleratorPrefsDelegate`, `AccessibilityDelegate`,
+  `ClipboardHistoryControllerDelegate`, `FocusModeDelegate`,
+  `UserEducationDelegate`, `SavedDeskDelegate` and
+  `BackGestureContextualNudgeDelegate`, but `ash/shell_delegate.h` only forward
+  declares those types. A forward declaration is enough for the factory
+  signature and not for the definition, so each of the eight now includes the
+  header that defines it.
+- **The same file also held nine incomplete types by value.** A `nullptr` or an
+  empty body still instantiates the destructor, and a by-value parameter still
+  instantiates the copy, so the type must be complete wherever it is handed over.
+  The affected returns and parameters were `std::unique_ptr<
+  AccessibilityPrefsCustomAssociator>`, `std::unique_ptr<YouTubeMusicClient>`,
+  `std::unique_ptr<MediaItemUIDeviceSelector>`, `std::unique_ptr<MediaItemUIFooter>`,
+  `std::optional<gfx::ImageSkia>`, `std::unique_ptr<DeskTemplate>`,
+  `std::unique_ptr<app_restore::AppLaunchInfo>` (through the tasks and saved desk
+  callbacks) and `ui::ElementContext`. The headers that define them are now
+  included, so `is_complete`, `sizeof` and the deleters all see a real type.
+- **What the declaration check of `lumen/` found correct.** Every override in
+  `lumen_shell_delegate.cc` matches its interface, and every pure virtual of
+  `ash::ShellDelegate` is overridden or has a default. `google_apis::ApiErrorCode`
+  is an unscoped enum, so `OTHER_ERROR` converts to the `std::optional` the
+  tasks callbacks take. `dbus::Signal` and `dbus::Response` are defined in
+  `dbus/message.h`; there is no `dbus/signal.h` or `dbus/response.h` in this
+  tree, so the client keeps the includes it had. Ozone
+  (`InitParams::single_process`, `InitializeForUI/GPU`), GL
+  (`InitializeGLOneOff(gl::GpuPreference::kDefault)`), the IME initialisers,
+  `ui::TestContextFactories(bool, bool)`, `keyboard::TestKeyboardUIFactory(nullptr)`,
+  `ShellInitParams` fields, `Shell::CreateInstance/DeleteInstance/GetContainer`,
+  `PrefServiceFactory`, `PrefRegistrySimple`, `InMemoryPrefStore`,
+  `InitParams` enums (`CLIENT_OWNS_WIDGET`, `TYPE_WINDOW_FRAMELESS`,
+  `WindowOpacity::kTranslucent`, `ShadowType::kNone`, `Activatable::kNo`),
+  `views::CreateRoundedRectBackground(ui::ColorVariant, float)`,
+  `FontList::DeriveWithSizeDelta`, `base::TimeFormatTimeOfDay/ShortDate`,
+  `aura::ScreenOzone()`, `ViewsDelegate` (no pure virtuals),
+  `Environment::GetVar` (returns `std::optional<std::string>`) and
+  `PowerMonitor::Initialize(unique_ptr<PowerMonitorSource>)` are all present
+  with the shapes lumen uses.
+- **How far the check reaches.** No build ran: `gn`, `ninja` and `clang` are
+  absent and `out/fast/gen` does not exist, so `g++ -fsyntax-only` stops on the
+  generated flags headers (`base/tracing_buildflags.h`,
+  `build/chromeos_buildflags.h`). The includes that a script still cannot find
+  are exactly those generated files plus two mojom headers, which the build
+  emits. The two new dependency edges (`//ash` already covers the focus mode
+  client and the media item views) come through targets `lumen` already depends
+  on; `BUILD.gn` was left alone because a wrong label breaks `gn gen` harder
+  than a missing header breaks a compile.
 
 ## 4. Open risks
 

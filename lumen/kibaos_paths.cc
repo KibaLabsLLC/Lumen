@@ -4,6 +4,8 @@
 
 #include "lumen/kibaos_paths.h"
 
+#include <string_view>
+
 #include "base/environment.h"
 #include "base/files/file_path.h"
 #include "base/path_service.h"
