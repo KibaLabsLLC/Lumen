@@ -442,6 +442,46 @@ The brief asked to verify its class names. All of these were read here:
     are named in both friend lists there. The sweep for this error class read
     every `views::WidgetDelegateView` and `SetOwnedByWidget()` use in the port:
     these two files were the only ones.
+- **Access audit of the whole flag-on code (no build here).** After the two
+  widget delegate fixes, every base class, base member and constructor that the
+  flag-on code names was read against its declaration in this tree, to find the
+  same class of error: a member or constructor the tree refuses because it is
+  private or protected. Result: no further refusal, so this pass changed no
+  code. The method: for each class the port declares, list its bases and every
+  call it makes to a base, then read the access level of that member.
+  - `LiquidSlider` overrides private virtuals of `views::Slider` and
+    `QuickSettingsSlider` (legal) and never calls those qualified. Its five
+    qualified base calls, `UpdateAccessibleValue()`, `AnimationProgressed()`,
+    `AnimationEnded()`, `GetThumbColor()` and `GetTroughColor()`, all resolve to
+    the `protected:` block of `ui/views/controls/slider.h`. `SetValueForUser()`
+    and `OnSliderDragStarted()`/`OnSliderDragEnded()` are in that block too, and
+    `SetValueInternal()`, `MoveButtonTo()`, `PrepareForMove()`, `listener_` and
+    `SetHighlighted()` are never named by the port.
+  - `LiquidGlassBackground` uses `Background::set_color()` (protected, called
+    from a subclass, which is the only place it is allowed) and `color()`
+    (public). `Paint`, `OnViewThemeChanged` and `GetRoundedCornerRadii` are
+    public virtuals with the signatures the subclass repeats.
+  - `ControlCenterBubble`: all four `TrayBubbleView::Delegate` members it
+    overrides are public virtuals, `InitializeBubbleAnimations()` is a public
+    static on `TrayBackgroundView`, and `CreateBubble(TrayBubbleView*)` is the
+    public overload in this tree.
+  - `ControlCenterView`: `UnifiedVolumeSliderController::Delegate` declares
+    `OnAudioSettingsButtonClicked()` public pure virtual; both controllers it
+    builds have public constructors.
+  - `KibaosFrameBorder`: `ui::LayerDelegate::OnPaintLayer()` and
+    `OnDeviceScaleFactorChanged()` are public, and `ui::LayerTextured` has a
+    public default constructor. Every `ui::Layer` call it makes is public.
+  - `TopBarWidget` and `DynamicIslandWidget`: `SessionObserver`,
+    `ui::CompositorAnimationObserver`, `views::WidgetObserver` and
+    `CrasAudioHandler::AudioObserver` all declare their callbacks public. The
+    tray calls `IsBubbleShown()`, `ShowBubble()` and `CloseBubble()` are public
+    on `UnifiedSystemTray` and `TrayBackgroundView`, as are
+    `Shelf::status_area_widget()` and `StatusAreaWidget::unified_system_tray()`.
+  - `DynamicIslandView`: `views::WidgetDelegateView` and the pass key, fixed in
+    the commit above. The other edits of the port, in `ash/frame`, `ash/shelf`,
+    `ash/system/status_area_widget`, `ash/wm`, `ash/screen_util`,
+    `ash/system/media`, `ash/system/unified/power_button` and the two
+    `media_item_ui_*` files, only call public members of the classes they reach.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
