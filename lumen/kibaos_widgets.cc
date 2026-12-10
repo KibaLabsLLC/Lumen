@@ -87,8 +87,8 @@ class ClockView : public views::View {
     time_->SetText(base::TimeFormatTimeOfDay(now));
     date_->SetText(base::TimeFormatShortDate(now));
 
-    timer_.Start(FROM_HERE, base::Seconds(60 - now.ToTimeT() % 60 + 1),
-                 base::Unretained(this), &ClockView::Update);
+    timer_.Start(FROM_HERE, base::Seconds(60 - now.ToTimeT() % 60 + 1), this,
+                 &ClockView::Update);
   }
 
  private:
@@ -148,7 +148,7 @@ void KibaWidgets::PlaceClock() {
   const gfx::Size size(kClockWidthDip, kClockHeightDip);
   clock_widget_->SetBounds(
       gfx::Rect(gfx::Point(area.right() - size.width() - kClockMarginDip,
-                           area.top() + kClockMarginDip),
+                           area.y() + kClockMarginDip),
                 size));
 }
 

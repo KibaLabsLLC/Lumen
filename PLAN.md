@@ -815,11 +815,26 @@ The brief asked to verify its class names. All of these were read here:
   written into `UpdateWithMediaArtwork()` as a literal. That call still clips,
   but through `UpdateArtworkClipPath()`, so the setter and the first artwork
   cannot drift apart.
+- **The clock widget called two APIs that this tree does not have.** The first
+  real build stopped at `lumen/kibaos_widgets.cc`, before any Liquid Shell file.
+  `base::RepeatingTimer::Start()` has two shapes: a bound `RepeatingClosure`, and
+  `(location, delay, Receiver*, void (Receiver::*)())`. The clock passed
+  `base::Unretained(this)` in the receiver slot, which no overload accepts, so
+  it now passes `this`, as the timer's own comment and every other caller in
+  the tree do. `gfx::Rect` has `x()`, `y()`, `right()` and `bottom()`, but no
+  `top()`, so the placement uses `area.y()`. Neither line touches the flag: the
+  clock widget is not part of the port, and both spellings build the same way
+  whether `kLiquidShell` is on or off. The sweep for this class read every
+  `Start(` call on a `base::RepeatingTimer` in `lumen/` (no other caller uses
+  the receiver form wrongly) and every `gfx::Rect` accessor in `lumen/` and the
+  Liquid Shell files under `ash/` (the one remaining `rect.top()` in the tree,
+  in `ash/style/rounded_rect_cutout_path_builder.cc`, is an `SkRect`).
 
 ## 4. Open risks
 
-- No build here: phases 2–8 are written against headers read in this tree, but
-  the first real compile may find API mismatches.
+- No build here: phases 2–8 are written against headers read in this tree, and
+  the first real compile already found two API mismatches in the clock widget.
+  More may follow.
 - The goo filter is an offscreen pass; it must stop when the slider is calm, or
   it costs GPU time while idle.
 - Phase 5 touches shelf layout, which also feeds bubble anchoring and the
