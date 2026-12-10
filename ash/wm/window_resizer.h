@@ -117,7 +117,12 @@ class ASH_EXPORT WindowResizer {
   // without calling `OnDragCompleted()`, for example when a pinch replaces a
   // drag or when a test resets the handler. Safe to call after a completed
   // drag: the spring is already gone and a running settle is left alone.
-  void ResetLiquidDrag();
+  //
+  // The trail belongs to whichever resizer ran `SetBoundsDuringResize()`, so a
+  // decorator that forwards `Drag()` to a second resizer must override this and
+  // reset that one too. Otherwise the dropped drag leaves its translation on
+  // the window layer.
+  virtual void ResetLiquidDrag();
 
  protected:
   gfx::Rect CalculateBoundsForDrag(const gfx::PointF& location);

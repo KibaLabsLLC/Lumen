@@ -85,6 +85,14 @@ void DragWindowResizer::OnDragCompleted() {
   next_window_resizer_->OnDragCompleted();
 }
 
+void DragWindowResizer::ResetLiquidDrag() {
+  // `Drag()` runs on the inner resizer, so the Liquid Shell trail is kept
+  // there. A dropped drag never reaches `OnDragCompleted()` on either one, so
+  // the inner has to be told as well.
+  WindowResizer::ResetLiquidDrag();
+  next_window_resizer_->ResetLiquidDrag();
+}
+
 DragWindowResizer::DragWindowResizer(
     std::unique_ptr<WindowResizer> next_window_resizer,
     WindowState* window_state)

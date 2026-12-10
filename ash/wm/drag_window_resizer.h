@@ -38,6 +38,7 @@ class ASH_EXPORT DragWindowResizer : public WindowResizer {
   void FlingOrSwipe(ui::GestureEvent* event) override;
   void Pinch(const gfx::PointF& location, float scale) override;
   void OnDragCompleted() override;
+  void ResetLiquidDrag() override;
 
  private:
   FRIEND_TEST_ALL_PREFIXES(DragWindowResizerTest, DragWindowController);

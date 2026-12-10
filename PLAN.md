@@ -624,6 +624,19 @@ The brief asked to verify its class names. All of these were read here:
   lands on the Control Center button and Tab stays inside the bar. Escape
   removes pane focus and leaves the widget active, because the bar does not set
   `set_allow_deactivate_on_esc(true)` the way the status area does.
+- **The dropped-drag reset reaches the inner resizer.** `DragWindowResizer::Drag()`
+  forwards to `next_window_resizer_`, so `SetBoundsDuringResize()`, and with it
+  the Liquid Shell trailing spring, runs on the inner resizer. `ScopedWindowResizer`
+  holds the outer one, so the `ResetLiquidDrag()` added in phase 5 cleared nothing
+  on the three paths that drop a resizer without `OnDragCompleted()`: the pinch
+  reset at `toplevel_window_event_handler.cc:853`, the reinitialisation in
+  `PrepareForDrag()` at line 953, and `ResetWindowResizerForTesting()`. A window
+  could keep a translation of up to `DragSpring::kMaxTrail` (18 DIP).
+  `WindowResizer::ResetLiquidDrag()` is now virtual, and `DragWindowResizer`
+  overrides it to reset itself and then `next_window_resizer_`. The sweep for
+  this class read every `WindowResizer` member in this tree that holds a second
+  resizer: `DragWindowResizer::next_window_resizer_` is the only one, because
+  `TabletModeWindowResizer` holds a delegate and the rest are leaves.
 - **Phase 6: the island is a widget that resizes itself.** `DynamicIslandWidget`
   sits at the top centre, inside the 48 DIP bar (`kIslandTopMargin` 8, compact
   168x24, open 360x32). It changes its own bounds instead of drawing a wide
