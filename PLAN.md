@@ -1077,6 +1077,16 @@ The brief asked to verify its class names. All of these were read here:
   `icu_copy_icudata_to_root_build_dir` is true, which is its default), or a
   binary that starts from a directory other than the one the build wrote. No
   build was possible here.
+- **The unscaled packs are named targets, not directories.** GN reported
+  "Unresolved dependencies": `//ash/public/cpp/resources` and the other four
+  labels resolved to a target named `resources`, which those `BUILD.gn` files
+  do not declare. `grit()` declares a `source_set(target_name)`
+  (`tools/grit/grit_rule.gni:415`), so the names are the grit target names:
+  `ash_public_unscaled_resources`, `quick_insert_resources`,
+  `mahi_resources`, `vc_resources`, `coral_resources`. `lumen_resources_pak`
+  now lists those five labels. The pak paths were already right, because
+  `grit()` writes the pak named in the `.grd` to the target's gen directory,
+  as the existing `ash_resources` repack does. No build was possible here.
 
 ## 4. Open risks
 

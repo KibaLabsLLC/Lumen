@@ -175,11 +175,11 @@ repack("lumen_resources_pak") {
   ]
   output = "$root_out_dir/resources.pak"
   deps = [
-    "//ash/public/cpp/resources",
-    "//ash/quick_insert/resources",
-    "//ash/system/mahi/resources",
-    "//ash/system/video_conference/resources",
-    "//ash/wm/overview/birch/resources",
+    "//ash/public/cpp/resources:ash_public_unscaled_resources",
+    "//ash/quick_insert/resources:quick_insert_resources",
+    "//ash/system/mahi/resources:mahi_resources",
+    "//ash/system/video_conference/resources:vc_resources",
+    "//ash/wm/overview/birch/resources:coral_resources",
   ]
 }
 
