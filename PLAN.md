@@ -896,6 +896,33 @@ The brief asked to verify its class names. All of these were read here:
   the commit (it puts `LaunchRecordingService` on line 84, the committed file
   has it on line 100, the 16 added includes).
 
+- **Sweep of `lumen/` for by-value, `mojo::Remote` and base-class types that
+  are only forward-declared: no new hits.** Every file in `lumen/` was read. A
+  script matched each base class against the headers that define it; the two
+  matches were false positives (`SystemSoundsDelegate`, whose definition is in
+  the `chromeos/ash/components/audio` header the file includes, and the nested
+  `AssistantClient::Observer`, defined in the included
+  `kibaos_assistant_client.h`). `mojo::Remote` appears once, for
+  `recording::mojom::RecordingService`, fixed in `7e83bbef46`. The by-value
+  types come from headers the files include directly:
+  `VideoConferenceMediaUsageStatus` and `VideoConferenceMediaDevice`
+  (`video_conference_common.h`), the two capture-mode search enums
+  (`capture_mode_metrics.h`), `user_education::TutorialDescription`,
+  `ui::ElementContext`, `ScannerFeedbackInfo`, `aura::kibaos::SurfaceStyle`,
+  `dbus::Bus::Options`, `logging::LoggingSettings`, `ui::TestContextFactories`,
+  `PrefServiceFactory` and `views::Widget::InitParams`. `apps::LaunchSource` is
+  only an opaque `enum class` in `ash/user_education/user_education_delegate.h`,
+  but a scoped opaque enum has a known size and `g++ -std=c++20 -fsyntax-only`
+  accepts one as a by-value parameter and return, so it needs no include.
+  `mojo::PendingReceiver<T>` never reads `T` (checked in
+  `mojo/public/cpp/bindings/pending_receiver.h`), so the media stream factory,
+  video source provider and MultiDeviceSetup parameters stay as declarations.
+  A forward-declared `unique_ptr` or `scoped_refptr` member needs the full type
+  only where its destructor is written, and every owner here declares the
+  destructor in the header and defines it in the `.cc` that includes the type.
+  The build also compiled every other `lumen/` source before it stopped on
+  `lumen_shell_delegate.cc`.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and
