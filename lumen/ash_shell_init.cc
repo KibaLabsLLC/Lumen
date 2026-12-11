@@ -15,11 +15,13 @@
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/logging.h"
+#include "base/memory/scoped_refptr.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/prefs/pref_service.h"
+#include "dbus/bus.h"
 #include "lumen/kibaos_assistant.h"
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
@@ -50,6 +52,26 @@ void OnShutdownSignal(int signal_number) {
 // session manager stops the UI with SIGTERM, so shutdown latency matters more
 // than the (negligible) cost of two wakeups per second.
 constexpr base::TimeDelta kShutdownPollInterval = base::Milliseconds(250);
+
+// Connects to the system D-Bus, or returns null when no bus answers.
+//
+// The chromeos platform clients talk to system services (powerd, Hammerd,
+// typecd), so they need the system bus. A machine without one (a plain
+// desktop, a test VM) gets the fake clients instead, which is the only state
+// Ash can start in there. Connect() is a blocking socket connect to the local
+// daemon, so it returns a result before the shell exists.
+scoped_refptr<dbus::Bus> ConnectSystemBus() {
+  dbus::Bus::Options options;
+  options.bus_type = dbus::Bus::SYSTEM;
+  scoped_refptr<dbus::Bus> bus = base::MakeRefCounted<dbus::Bus>(options);
+  if (!bus->Connect()) {
+    LOG(WARNING) << "The system D-Bus is not reachable; the platform clients "
+                    "run as fakes.";
+    return nullptr;
+  }
+  LOG(INFO) << "Connected to the system D-Bus.";
+  return bus;
+}
 
 }  // namespace
 
@@ -125,10 +147,15 @@ bool AshShellInit::InitPlatform() {
   // controller a little later. Chrome's browser process created these clients;
   // Lumen is the embedder now and has to create them itself.
   //
-  // Lumen has no powerd yet, so PowerManagerClient runs as its fake. The fake
-  // is the state of a desktop machine that reports no battery, and it keeps
-  // every observer in Ash valid instead of leaving a null client behind.
-  chromeos::PowerManagerClient::InitializeFake();
+  // The clients are real when the system bus answers and fakes otherwise. The
+  // fake power manager reports no battery, and it keeps every observer in Ash
+  // valid instead of leaving a null client behind.
+  dbus_bus_ = ConnectSystemBus();
+  if (dbus_bus_) {
+    chromeos::PowerManagerClient::Initialize(dbus_bus_.get());
+  } else {
+    chromeos::PowerManagerClient::InitializeFake();
+  }
   chromeos::PowerPolicyController::Initialize(
       chromeos::PowerManagerClient::Get());
   dbus_clients_initialised_ = true;
@@ -151,6 +178,9 @@ bool AshShellInit::Init(ShellGlue* glue) {
   shell_init_params.context_factory = context_factories_->GetContextFactory();
   shell_init_params.local_state = local_state_.get();
   shell_init_params.keyboard_ui_factory = std::move(keyboard_ui_factory_);
+  // Ash creates its own Hammerd and Usbguard clients from this bus. A null bus
+  // makes them fakes, which is exactly the no-system-bus fallback.
+  shell_init_params.dbus_bus = dbus_bus_;
   // Leave native_display_delegate empty: ash::Shell falls back to
   // ui::OzonePlatform::CreateNativeDisplayDelegate(), which is the real
   // (X11/Wayland/DRM) display delegate for the configured platform. Passing a
@@ -279,6 +309,12 @@ void AshShellInit::Shutdown() {
     }
     chromeos::PowerManagerClient::Shutdown();
     dbus_clients_initialised_ = false;
+  }
+  if (dbus_bus_) {
+    // Last, because the client destructors above unregister their objects and
+    // match rules from this bus.
+    dbus_bus_->ShutdownAndBlock();
+    dbus_bus_.reset();
   }
 
   // Order matters: the screen, ViewsDelegate, prefs and the compositor must

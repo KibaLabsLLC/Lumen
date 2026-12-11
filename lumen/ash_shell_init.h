@@ -18,9 +18,14 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "base/memory/scoped_refptr.h"
 #include "base/timer/timer.h"
 
 class PrefService;
+
+namespace dbus {
+class Bus;
+}
 
 namespace aura {
 class ScreenOzone;
@@ -91,6 +96,9 @@ class AshShellInit {
   // The Gummi assistant card, live for as long as the shell is. Empty when
   // there is no session bus for org.kibaos.Kiba1.
   std::unique_ptr<KibaAssistant> assistant_;
+  // The system D-Bus connection the platform clients use. Null when no bus
+  // answered, in which case the clients run as fakes.
+  scoped_refptr<dbus::Bus> dbus_bus_;
   std::unique_ptr<PrefService> local_state_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;

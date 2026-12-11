@@ -963,6 +963,17 @@ The brief asked to verify its class names. All of these were read here:
   `gdb -batch -ex run -ex bt ./chrome --ozone-platform=x11`; the fix is checked
   against the headers only, no build was possible here.
 
+- **The platform clients follow the system D-Bus when one answers.**
+  `lumen/ash_shell_init.cc` now connects to the system bus before it creates
+  `ash::Shell` and also puts the bus in `ShellInitParams::dbus_bus`, so Ash's
+  own Hammerd and Usbguard clients are real too. When `Connect()` fails, it
+  logs one warning and the clients run as fakes, which is the only state a
+  machine without a system bus can start in. The bus is shut down after the
+  shell and the power clients, because their destructors unregister objects and
+  match rules from it. Checked in `dbus/bus.h`: `Connect()` is a blocking call
+  that also returns true when the bus is already connected, and the real power
+  client's `Init()` only needs a connected bus. No build was possible here.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and
