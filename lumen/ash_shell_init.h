@@ -81,6 +81,10 @@ class AshShellInit {
   void StopShutdownSignalHandling();
   void OnShutdownPoll();
 
+  // True while the chromeos D-Bus clients exist. Ash reads them during
+  // start-up, and they must outlive ash::Shell.
+  bool dbus_clients_initialised_ = false;
+
   // The desktop widgets on the wallpaper container, live for as long as the
   // shell is.
   std::unique_ptr<KibaWidgets> widgets_;

@@ -948,6 +948,21 @@ The brief asked to verify its class names. All of these were read here:
   already include. The earlier build compiled these sources before it stopped on
   `lumen_shell_delegate.cc`.
 
+- **Start-up crash: `PowerStatus` was created before any power client existed.**
+  The first run of the linked binary stopped with SIGSEGV in
+  `ash::PowerStatus::PowerStatus()`, reached from `ash::Shell::Shell()` through
+  `ash::Shell::CreateInstance()`. That constructor calls
+  `chromeos::PowerManagerClient::Get()->AddObserver(this)`, and `Get()` returned
+  null: Chrome's browser process used to create and initialise the chromeos
+  D-Bus clients, and Lumen never did. `lumen/ash_shell_init.cc` now creates
+  `PowerManagerClient` (its fake, because Lumen has no powerd) and
+  `PowerPolicyController` before `ash::Shell::CreateInstance()`, and destroys
+  them after `ash::Shell::DeleteInstance()`, because `PowerStatus::Shutdown()`
+  still removes its observer. The run that found this one had `kLiquidShell`
+  off, so the fault was in the Lumen start-up, not in the port. Found with
+  `gdb -batch -ex run -ex bt ./chrome --ozone-platform=x11`; the fix is checked
+  against the headers only, no build was possible here.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and

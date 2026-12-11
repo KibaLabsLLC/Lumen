@@ -17,6 +17,8 @@
 #include "base/logging.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
+#include "chromeos/dbus/power/power_manager_client.h"
+#include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/prefs/pref_service.h"
 #include "lumen/kibaos_assistant.h"
 #include "lumen/kibaos_prefs.h"
@@ -116,6 +118,20 @@ bool AshShellInit::InitPlatform() {
   // The input method thread-local state must exist before Ash creates its IME.
   ui::InitializeInputMethod();
   input_method_initialised_ = true;
+
+  // ash::Shell dereferences the chromeos D-Bus clients while it starts. The
+  // first is PowerStatus, whose constructor adds a power observer from
+  // ash::Shell's own constructor, and PowerPrefs needs the power policy
+  // controller a little later. Chrome's browser process created these clients;
+  // Lumen is the embedder now and has to create them itself.
+  //
+  // Lumen has no powerd yet, so PowerManagerClient runs as its fake. The fake
+  // is the state of a desktop machine that reports no battery, and it keeps
+  // every observer in Ash valid instead of leaving a null client behind.
+  chromeos::PowerManagerClient::InitializeFake();
+  chromeos::PowerPolicyController::Initialize(
+      chromeos::PowerManagerClient::Get());
+  dbus_clients_initialised_ = true;
 
   return true;
 }
@@ -252,6 +268,17 @@ void AshShellInit::Shutdown() {
 
     LOG(INFO) << "Shutting down Ash shell...";
     ash::Shell::DeleteInstance();
+  }
+
+  // The clients must outlive the shell: ash::Shell's destructor removes its
+  // power observers and calls PowerStatus::Shutdown(), which needs a live
+  // PowerManagerClient.
+  if (dbus_clients_initialised_) {
+    if (chromeos::PowerPolicyController::IsInitialized()) {
+      chromeos::PowerPolicyController::Shutdown();
+    }
+    chromeos::PowerManagerClient::Shutdown();
+    dbus_clients_initialised_ = false;
   }
 
   // Order matters: the screen, ViewsDelegate, prefs and the compositor must

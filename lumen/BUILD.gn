@@ -100,6 +100,7 @@ source_set("ash_shell_init") {
     "//ash",
     "//ash/keyboard/ui:test_support",
     "//base",
+    "//chromeos/dbus/power",
     "//components/prefs",
     "//dbus",
     "//ui/aura",
