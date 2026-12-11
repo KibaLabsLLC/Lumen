@@ -1029,6 +1029,22 @@ The brief asked to verify its class names. All of these were read here:
   `//chromeos/ash/components/dbus/session_manager` and
   `//mojo/public/cpp/bindings` are new deps of `ash_shell_init`. No build was
   possible here.
+- **The network stack comes up with the shill clients, gated on shill's own
+  name.** `NetworkHandler::Get()` checks before the network views can read
+  anything, so `ash::NetworkHandler` must exist before `Shell::CreateInstance()`.
+  It is built on the shill clients, so `ash_shell_init.cc` now calls
+  `ash::shill_clients::Initialize(bus)` and `ash::NetworkHandler::Initialize()`
+  only when `shill::kFlimflamServiceName` has an owner on the system bus; a
+  plain desktop gets `ash::shill_clients::InitializeFakes()` and
+  `ash::NetworkHandler::InitializeFake()`, whose fake state handler gives the
+  views empty network lists instead of a crash. `InitializePrefServices()` is
+  not called yet: it waits for a real profile `PrefService`, and Chrome calls
+  it after the profile loads too. `NetworkHandler::Shutdown()` runs before
+  `ash::shill_clients::Shutdown()`, because the handler observes the clients.
+  New deps: `//chromeos/ash/components/dbus/shill`,
+  `//chromeos/ash/components/network`; the service name comes from
+  `third_party/cros_system_api/dbus/shill/dbus-constants.h`. No build was
+  possible here.
 
 ## 4. Open risks
 

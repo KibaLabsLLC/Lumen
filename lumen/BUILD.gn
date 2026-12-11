@@ -105,6 +105,8 @@ source_set("ash_shell_init") {
     "//chromeos/ash/components/audio",
     "//chromeos/ash/components/dbus/audio",
     "//chromeos/ash/components/dbus/session_manager",
+    "//chromeos/ash/components/dbus/shill",
+    "//chromeos/ash/components/network",
     "//chromeos/dbus/power",
     "//components/prefs",
     "//dbus",

@@ -23,6 +23,8 @@
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/dbus/audio/cras_audio_client.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
+#include "chromeos/ash/components/dbus/shill/shill_clients.h"
+#include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/prefs/pref_service.h"
@@ -36,6 +38,7 @@
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
 #include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
@@ -208,6 +211,18 @@ bool AshShellInit::InitPlatform() {
   } else {
     ash::SessionManagerClient::InitializeFake();
   }
+
+  // The network stack: Ash calls NetworkHandler::Get() as soon as a network
+  // view exists, and NetworkHandler is built on the shill clients. The real
+  // clients only make sense when shill itself answers on the bus, so a plain
+  // desktop gets the fakes and the fake state handler the views can read.
+  if (HasService(dbus_bus_.get(), shill::kFlimflamServiceName)) {
+    ash::shill_clients::Initialize(dbus_bus_.get());
+    ash::NetworkHandler::Initialize();
+  } else {
+    ash::shill_clients::InitializeFakes();
+    ash::NetworkHandler::InitializeFake();
+  }
   dbus_clients_initialised_ = true;
 
   return true;
@@ -356,6 +371,9 @@ void AshShellInit::Shutdown() {
   // power observers and calls PowerStatus::Shutdown(), which needs a live
   // PowerManagerClient.
   if (dbus_clients_initialised_) {
+    // NetworkHandler observes the shill clients, so it goes before them.
+    ash::NetworkHandler::Shutdown();
+    ash::shill_clients::Shutdown();
     // The handler observes the audio client, so it goes first.
     ash::CrasAudioHandler::Shutdown();
     ash::CrasAudioClient::Shutdown();
