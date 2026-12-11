@@ -112,6 +112,11 @@ int main(int argc, char** argv) {
   logging_settings.logging_dest = logging::LOG_TO_STDERR;
   logging::InitLogging(logging_settings);
 
+  // First line of every run, so a log makes it clear which desktop started.
+  // The binary file is still called "chrome" (see lumen/BUILD.gn).
+  LOG(INFO) << "LDE (Lumen DE) start-up; version " << kibaos::GetVersionString()
+            << ".";
+
   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
 
   // The session manager and packaging tools probe the desktop entry point for

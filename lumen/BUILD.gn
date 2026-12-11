@@ -1,5 +1,7 @@
-# Lumen is the KibaDE desktop shell: it links against the ChromeOS Ash/Aura
-# stack, so it only builds for the linux-chromeos target.
+# LDE (Lumen DE) is the desktop this file builds. It links against the
+# ChromeOS Ash/Aura stack and the Chromium compositor, so it only builds for the
+# linux-chromeos target. See lde/PLAN.md for the phases that give LDE its own
+# session, its own names and a Wayland path.
 assert(is_chromeos)
 
 import("//tools/grit/repack.gni")
@@ -183,15 +185,20 @@ repack("lumen_resources_pak") {
   ]
 }
 
-# The KibaDE desktop entry point. The target (and therefore the resulting
-# binary) is named "chrome" because the KibaOS session starts it where Chrome's
-# binary used to be; it boots Ash and Aura directly instead of a browser.
+# The LDE desktop entry point. It boots Ash and Aura directly instead of a
+# browser, and renders through the Chromium compositor.
+#
+# The file it writes is still called "chrome": the KibaOS session starts the
+# desktop from that path and the paks are placed next to it, so the name of the
+# product and the name of the file are separate. Rename with `output_name` if a
+# later KibaOS release starts LDE from its own path instead.
 #
 # Marked testonly while AshShellInit depends on test compositor support.
 # TODO(b/123456789): Remove testonly once a production graphics transport is
 # wired up.
-executable("chrome") {
+executable("lde") {
   testonly = true
+  output_name = "chrome"
   sources = [ "main.cc" ]
   deps = [
     ":ash_shell_init",
@@ -212,4 +219,11 @@ executable("chrome") {
     ":lumen_resources_pak",
     "//third_party/icu:icudata",
   ]
+}
+
+# The old target name. //BUILD.gn, the infra compile target lists and existing
+# build commands still ask for //lumen:chrome, and they build the same binary.
+group("chrome") {
+  deps = [ ":lde" ]
+  data_deps = [ ":lde" ]
 }
