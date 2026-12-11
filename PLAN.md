@@ -1056,6 +1056,17 @@ The brief asked to verify its class names. All of these were read here:
   same shape: every other `MakeRefCounted<dbus::Bus>` call site, including
   `lumen/kibaos_assistant_client.cc`, already moves its options, so this was the
   only one. The real build is the check.
+- **`resources.pak` is built and loaded.** The session start-up stopped with
+  `no resources.pak`, and neither `lumen_common_pak` nor `lumen_locale_pak`
+  produced it. Chrome loads three packs, not two: the locale pack,
+  `chrome_100_percent.pak` for the scaled images, and `resources.pak` for the
+  unscaled ones, added with `ui::kScaleFactorNone`. `lumen/BUILD.gn` now has
+  `lumen_resources_pak`, a repack of Ash's unscaled packs
+  (`ash_public_unscaled_resources`, `quick_insert_resources`, `mahi_resources`,
+  `vc_resources`, `coral_resources`) into `$root_out_dir/resources.pak`, listed
+  in the executable's `data_deps`. `InitResourceBundle()` in `lumen/main.cc`
+  adds that file to the bundle after the common pack, and logs a warning when
+  it is missing so a build without it still starts. No build was possible here.
 
 ## 4. Open risks
 

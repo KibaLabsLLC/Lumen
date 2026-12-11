@@ -162,6 +162,27 @@ repack("lumen_locale_pak") {
   ]
 }
 
+# The density independent pack, called resources.pak like Chrome's. Ash looks
+# up the unscaled images and the per-feature resources there, and the session
+# start-up expects the file next to the binary.
+repack("lumen_resources_pak") {
+  sources = [
+    "$root_gen_dir/ash/public/cpp/resources/ash_public_unscaled_resources.pak",
+    "$root_gen_dir/ash/quick_insert/resources/quick_insert_resources.pak",
+    "$root_gen_dir/ash/system/mahi/resources/mahi_resources.pak",
+    "$root_gen_dir/ash/system/video_conference/resources/vc_resources.pak",
+    "$root_gen_dir/ash/wm/overview/birch/resources/coral_resources.pak",
+  ]
+  output = "$root_out_dir/resources.pak"
+  deps = [
+    "//ash/public/cpp/resources",
+    "//ash/quick_insert/resources",
+    "//ash/system/mahi/resources",
+    "//ash/system/video_conference/resources",
+    "//ash/wm/overview/birch/resources",
+  ]
+}
+
 # The KibaDE desktop entry point. The target (and therefore the resulting
 # binary) is named "chrome" because the KibaOS session starts it where Chrome's
 # binary used to be; it boots Ash and Aura directly instead of a browser.
@@ -184,10 +205,11 @@ executable("chrome") {
   ]
 
   # The runtime files the shell reads from its own directory: the ICU data and
-  # the two paks built above.
+  # the three paks built above.
   data_deps = [
     ":lumen_common_pak",
     ":lumen_locale_pak",
+    ":lumen_resources_pak",
     "//third_party/icu:icudata",
   ]
 }

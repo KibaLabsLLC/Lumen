@@ -30,6 +30,7 @@
 #include "lumen/kibaos_shell_glue.h"
 #include "mojo/core/embedder/embedder.h"
 #include "ui/base/resource/resource_bundle.h"
+#include "ui/base/resource/resource_scale_factor.h"
 #include "ui/base/ui_base_paths.h"
 
 namespace {
@@ -37,7 +38,7 @@ namespace {
 // Ash resolves its paks and the ICU data through base::DIR_ASSETS. Chrome's
 // browser process used to point that key at the installed resources; Lumen
 // points it at the directory of its own binary, which is where the build puts
-// icudtl.dat, chrome_100_percent.pak and locales/en-US.pak.
+// icudtl.dat, chrome_100_percent.pak, resources.pak and locales/en-US.pak.
 void SetAssetPath() {
   base::FilePath exe_path;
   if (!base::PathService::Get(base::FILE_EXE, &exe_path)) {
@@ -52,6 +53,11 @@ void SetAssetPath() {
 // the file cannot be loaded, so that path is taken only when the file is
 // there. Without the paks the shell starts with empty strings instead of
 // stopping, which keeps a build that has no paks usable for testing.
+//
+// Chrome loads three packs: the locale pack, chrome_100_percent.pak (the scaled
+// images) and resources.pak (everything unscaled), and Ash looks up unscaled
+// images through the bundle, so Lumen loads the same three from its own
+// directory.
 void InitResourceBundle() {
   base::FilePath assets;
   if (!base::PathService::Get(base::DIR_ASSETS, &assets)) {
@@ -61,6 +67,7 @@ void InitResourceBundle() {
 
   const base::FilePath common_pak =
       assets.AppendASCII("chrome_100_percent.pak");
+  const base::FilePath resources_pak = assets.AppendASCII("resources.pak");
   const base::FilePath locale_pak =
       assets.AppendASCII("locales").AppendASCII("en-US.pak");
 
@@ -71,17 +78,26 @@ void InitResourceBundle() {
       LOG(ERROR) << "Missing " << common_pak.value()
                  << "; the shell has no images or icons.";
     }
-    return;
+  } else {
+    LOG(WARNING) << "Missing " << locale_pak.value()
+                 << "; the shell runs with empty strings.";
+    // An empty buffer creates the shared instance without a locale pak. The
+    // common pak, when it is there, still gives Ash its images.
+    ui::ResourceBundle::InitSharedInstanceWithBuffer({}, ui::k100Percent);
+    if (base::PathExists(common_pak)) {
+      ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(
+          common_pak, ui::k100Percent);
+    }
   }
 
-  LOG(WARNING) << "Missing " << locale_pak.value()
-               << "; the shell runs with empty strings.";
-  // An empty buffer creates the shared instance without a locale pak. The
-  // common pak, when it is there, still gives Ash its images.
-  ui::ResourceBundle::InitSharedInstanceWithBuffer({}, ui::k100Percent);
-  if (base::PathExists(common_pak)) {
+  // The unscaled pack. Its resources are density independent, so the bundle
+  // has to be told they have no scale factor.
+  if (base::PathExists(resources_pak)) {
     ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(
-        common_pak, ui::k100Percent);
+        resources_pak, ui::kScaleFactorNone);
+  } else {
+    LOG(WARNING) << "Missing " << resources_pak.value()
+                 << "; the unscaled Ash images are not available.";
   }
 }
 
