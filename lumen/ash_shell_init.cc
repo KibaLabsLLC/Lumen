@@ -19,7 +19,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
-#include "chromeos/ash/components/audio/audio_devices_pref_handler_stub.h"
+#include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/dbus/audio/cras_audio_client.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
@@ -192,9 +192,9 @@ bool AshShellInit::InitPlatform() {
       chromeos::PowerManagerClient::Get());
 
   // The audio pair: Ash reads the volume, the mute state and the device list
-  // through CrasAudioHandler, which needs CrasAudioClient first. The stub pref
-  // handler keeps the volumes at their defaults, because Lumen has no per-user
-  // audio prefs yet.
+  // through CrasAudioHandler, which needs CrasAudioClient first. The prefs come
+  // from Lumen's local state, whose registry CreateLocalState() fills with the
+  // audio device prefs.
   if (HasService(dbus_bus_.get(), cras::kCrasServiceName)) {
     ash::CrasAudioClient::Initialize(dbus_bus_.get());
   } else {
@@ -202,7 +202,8 @@ bool AshShellInit::InitPlatform() {
   }
   ash::CrasAudioHandler::Initialize(
       mojo::NullRemote(),
-      base::MakeRefCounted<ash::AudioDevicesPrefHandlerStub>());
+      base::MakeRefCounted<ash::AudioDevicesPrefHandlerImpl>(
+          local_state_.get()));
 
   // The other half of the power pair: the session manager owns the lock screen
   // and the shutdown request.

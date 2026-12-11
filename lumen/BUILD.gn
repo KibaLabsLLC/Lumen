@@ -25,6 +25,7 @@ source_set("kibaos_glue") {
     "//ash/public/cpp",
     "//ash/system/kibaos:assistant_card",
     "//base",
+    "//chromeos/ash/components/audio",
     "//components/prefs",
     "//components/version_info",
     "//dbus",

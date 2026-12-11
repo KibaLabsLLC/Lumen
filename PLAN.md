@@ -1019,9 +1019,13 @@ The brief asked to verify its class names. All of these were read here:
   in the same place as the power clients, and asks the bus daemon who owns
   `cras::kCrasServiceName` and `login_manager::kSessionManagerServiceName`
   before it starts the real client, so a plain desktop gets the fakes. The
-  handler uses `AudioDevicesPrefHandlerStub` because Lumen has no per-user audio
-  prefs yet; `mojo::NullRemote()` stands in for the media session controller,
-  which is how the handler's own testing entry point creates it. Shutdown runs
+  handler uses `AudioDevicesPrefHandlerImpl` on Lumen's local state, so the
+  volume and mute values follow the same pref service as the rest of the shell.
+  `ash::RegisterLocalStatePrefs()` does not register the audio device prefs (I
+  checked Chromium's version of it), so `CreateLocalState()` now calls
+  `ash::AudioDevicesPrefHandlerImpl::RegisterPrefs()` on the same registry; `mojo::NullRemote()` stands in for the media session controller,
+  because Lumen has no media session service. A test stub is not used anywhere
+  in the shell start-up. Shutdown runs
   in reverse: handler, audio client, session manager, then the power clients.
   The service names come from the `dbus-constants.h` headers that the clients'
   own `.cc` files include; `//chromeos/ash/components/audio`,
