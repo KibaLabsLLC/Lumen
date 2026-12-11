@@ -923,6 +923,31 @@ The brief asked to verify its class names. All of these were read here:
   The build also compiled every other `lumen/` source before it stopped on
   `lumen_shell_delegate.cc`.
 
+- **Sweep of the Ash port for by-value, `mojo::Remote` and base-class types that
+  are only forward-declared: no hits.** The sweep covered the 50 `.cc`/`.h`
+  files the port touched. A script matched every base class to the header that
+  defines it and reported the ones the file does not include, directly or
+  through one included header. Its single match,
+  `media_message_center::MediaNotificationView`, was a false positive:
+  `media_item_ui_detailed_view.h` includes
+  `components/media_message_center/media_notification_view.h`, and the script's
+  class pattern does not match the `COMPONENT_EXPORT(...)` macro. `mojo::`
+  appears nowhere in the touched files. Every type a new header holds by value
+  is complete there (`gfx::RectF`, `gfx::RoundedCornersF`, `ui::ColorVariant`,
+  `SkColor`, `SkPath`, `GlassSettings`, `liquid::LiquidPhysics`,
+  `base::TimeTicks`, `base::RepeatingClosure`, `gfx::Point`). Every type held by
+  pointer or by `unique_ptr`/`scoped_refptr` with only a forward declaration
+  (`TopBarWidget`, `DynamicIslandController`, `KibaosFrameBorder`,
+  `UnifiedSystemTrayModel`, `UnifiedVolumeSliderController`,
+  `UnifiedBrightnessSliderController`, `ControlCenterBubble`,
+  `DynamicIslandWidget`, `views::Widget`, `ui::Layer`) gets its defining header
+  in the `.cc` that writes the destructor (`shelf.cc`, `control_center_view.cc`,
+  `top_bar_widget.cc`, `dynamic_island_controller.cc`, `frame_view_ash.cc`), and
+  `ash/wm/window_resizer.h` includes `ash/style/liquid_drag_spring.h` itself.
+  `gfx::Tween` and `cc::PaintFlags` are complete through headers the files
+  already include. The earlier build compiled these sources before it stopped on
+  `lumen_shell_delegate.cc`.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and
