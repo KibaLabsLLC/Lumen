@@ -38,6 +38,7 @@
 #include "chromeos/ash/components/audio/system_sounds_delegate.h"
 #include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 #include "chromeos/ash/services/nearby/public/mojom/nearby_share_settings.mojom.h"
+#include "chromeos/ash/services/recording/public/mojom/recording_service.mojom.h"
 #include "components/account_id/account_id.h"
 #include "components/app_restore/app_launch_info.h"
 #include "components/global_media_controls/public/views/media_item_ui_device_selector.h"

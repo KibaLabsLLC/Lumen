@@ -878,6 +878,24 @@ The brief asked to verify its class names. All of these were read here:
   on; `BUILD.gn` was left alone because a wrong label breaks `gn gen` harder
   than a missing header breaks a compile.
 
+- **The build's first real error: `mojo::Remote<recording::mojom::RecordingService>`
+  needs the mojom header.** `ash/public/cpp/capture_mode/capture_mode_delegate.h`
+  only forward-declares that interface, and `mojo::Remote<T>::get()` reads
+  `T::Proxy_`, so `lumen/lumen_shell_delegate.cc` now includes
+  `chromeos/ash/services/recording/public/mojom/recording_service.mojom.h`.
+  The `lumen_shell_delegate` target gained the matching dep,
+  `//chromeos/ash/services/recording/public/mojom`; that label is the
+  `mojom("mojom")` target in the directory's own BUILD.gn, so `gn gen` stays
+  valid. This was the only `mojo::Remote` in `lumen/`. The
+  `mojo::PendingReceiver` parameters (`media::mojom::AudioStreamFactory`,
+  `video_capture::mojom::VideoSourceProvider`,
+  `multidevice_setup::mojom::MultiDeviceSetup`) do not read the interface's
+  members, so they need no complete type. The four `base class has incomplete
+  type` errors for the clipboard, game dashboard, accelerator prefs and
+  accessibility delegates are already fixed in `189e4de4f7`; that log predates
+  the commit (it puts `LaunchRecordingService` on line 84, the committed file
+  has it on line 100, the 16 added includes).
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and

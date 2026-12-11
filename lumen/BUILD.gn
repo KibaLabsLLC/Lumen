@@ -63,6 +63,7 @@ source_set("lumen_shell_delegate") {
     "//chromeos/ash/components/audio",
     "//chromeos/ash/services/coral/public/mojom",
     "//chromeos/ash/services/nearby/public/mojom",
+    "//chromeos/ash/services/recording/public/mojom",
     "//components/account_id",
     "//components/user_education/common",
     "//mojo/public/cpp/bindings",
