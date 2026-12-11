@@ -974,6 +974,28 @@ The brief asked to verify its class names. All of these were read here:
   that also returns true when the bus is already connected, and the real power
   client's `Init()` only needs a connected bus. No build was possible here.
 
+- **The binary carries its ICU data and paks, and the shell creates the
+  ResourceBundle before Ash starts.** `base::i18n::InitializeICU()` failed with
+  "Invalid file descriptor to ICU data received" because `LazyInitIcuDataFile()`
+  reads `base::DIR_ASSETS` + `icudtl.dat` and nothing had set that key. `main.cc`
+  now points `DIR_ASSETS` at the directory of its own binary (from
+  `base::FILE_EXE`), stops with a clear error when `InitializeICU()` still
+  fails, registers `ui::RegisterPathProvider()` so `ui::DIR_LOCALES` resolves to
+  `<binary dir>/locales`, and creates the process-wide `ResourceBundle` there.
+  `lumen/BUILD.gn` builds two `repack()` targets into `$root_out_dir`:
+  `chrome_100_percent.pak` (ash, ui, views and ui/chromeos image paks) and
+  `locales/en-US.pak` (ui, ash, chromeos and ui/chromeos string paks), and puts
+  both plus `//third_party/icu:icudata` in the executable's `data_deps`. A
+  missing locale pak does not stop the process: the locale path is used only
+  when the file exists, because `ResourceBundle::LoadLocaleResources()`
+  `NOTREACHED()`s on a pak that exists but cannot be loaded; otherwise the
+  instance is created from an empty buffer and the common pak is added on its
+  own. The pak paths match `LoadChromeResources()` (which loads
+  `chrome_100_percent.pak` on Linux) and the repack source lists in
+  `ui/resources/BUILD.gn`; the ICU label comes from Chromium's
+  `chrome/BUILD.gn`, because `third_party/icu` is not in this checkout. No
+  build was possible here.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and

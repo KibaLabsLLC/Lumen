@@ -2,6 +2,8 @@
 # stack, so it only builds for the linux-chromeos target.
 assert(is_chromeos)
 
+import("//tools/grit/repack.gni")
+
 # KibaOS path, environment and preference glue.
 source_set("kibaos_glue") {
   sources = [
@@ -113,6 +115,46 @@ source_set("ash_shell_init") {
   ]
 }
 
+# The paks Ash reads at start-up. Chrome's browser process used to build and
+# ship these; the Lumen executable owns them now. ui::ResourceBundle loads one
+# common pack (chrome_100_percent.pak, the images and icons) from the asset
+# directory and one locale pack (locales/en-US.pak, every string), so the two
+# are repacked into exactly those two files next to the binary.
+repack("lumen_common_pak") {
+  sources = [
+    "$root_gen_dir/chromeos/ash/ash_resources.pak",
+    "$root_gen_dir/ui/chromeos/resources/ui_chromeos_resources_100_percent.pak",
+    "$root_gen_dir/ui/resources/ui_lottie_resources.pak",
+    "$root_gen_dir/ui/resources/ui_resources_100_percent.pak",
+    "$root_gen_dir/ui/views/resources/views_resources_100_percent.pak",
+  ]
+  output = "$root_out_dir/chrome_100_percent.pak"
+  deps = [
+    "//chromeos/ash/resources",
+    "//ui/chromeos/resources",
+    "//ui/resources",
+    "//ui/views/resources",
+  ]
+}
+
+repack("lumen_locale_pak") {
+  sources = [
+    "$root_gen_dir/ash/strings/ash_strings_en-US.pak",
+    "$root_gen_dir/chromeos/resources/chromeos_strings_en-US.pak",
+    "$root_gen_dir/ui/chromeos/strings/ui_chromeos_strings_en-US.pak",
+    "$root_gen_dir/ui/strings/app_locale_settings_en-US.pak",
+    "$root_gen_dir/ui/strings/ax_strings_en-US.pak",
+    "$root_gen_dir/ui/strings/ui_strings_en-US.pak",
+  ]
+  output = "$root_out_dir/locales/en-US.pak"
+  deps = [
+    "//ash/strings",
+    "//chromeos/resources:strings",
+    "//ui/chromeos/strings",
+    "//ui/strings",
+  ]
+}
+
 # The KibaDE desktop entry point. The target (and therefore the resulting
 # binary) is named "chrome" because the KibaOS session starts it where Chrome's
 # binary used to be; it boots Ash and Aura directly instead of a browser.
@@ -131,5 +173,14 @@ executable("chrome") {
     "//base:i18n",
     "//components/version_info",
     "//mojo/core/embedder",
+    "//ui/base",
+  ]
+
+  # The runtime files the shell reads from its own directory: the ICU data and
+  # the two paks built above.
+  data_deps = [
+    ":lumen_common_pak",
+    ":lumen_locale_pak",
+    "//third_party/icu:icudata",
   ]
 }

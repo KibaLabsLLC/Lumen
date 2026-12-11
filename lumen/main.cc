@@ -10,13 +10,17 @@
 #include <memory>
 
 #include "base/at_exit.h"
+#include "base/base_paths.h"
 #include "base/base_switches.h"
 #include "base/command_line.h"
 #include "base/feature_list.h"
+#include "base/files/file_path.h"
+#include "base/files/file_util.h"
 #include "base/i18n/icu_util.h"
 #include "base/logging.h"
 #include "base/logging/logging_settings.h"
 #include "base/message_loop/message_pump_type.h"
+#include "base/path_service.h"
 #include "base/power_monitor/power_monitor.h"
 #include "base/power_monitor/power_monitor_device_source.h"
 #include "base/task/single_thread_task_executor.h"
@@ -25,6 +29,63 @@
 #include "lumen/kibaos_environment.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "mojo/core/embedder/embedder.h"
+#include "ui/base/resource/resource_bundle.h"
+#include "ui/base/ui_base_paths.h"
+
+namespace {
+
+// Ash resolves its paks and the ICU data through base::DIR_ASSETS. Chrome's
+// browser process used to point that key at the installed resources; Lumen
+// points it at the directory of its own binary, which is where the build puts
+// icudtl.dat, chrome_100_percent.pak and locales/en-US.pak.
+void SetAssetPath() {
+  base::FilePath exe_path;
+  if (!base::PathService::Get(base::FILE_EXE, &exe_path)) {
+    LOG(ERROR) << "Cannot find the Lumen binary path.";
+    return;
+  }
+  base::PathService::Override(base::DIR_ASSETS, exe_path.DirName());
+}
+
+// Creates the process-wide ResourceBundle before Ash reads a string or an
+// image. ResourceBundle stops the process when the locale pak path exists but
+// the file cannot be loaded, so that path is taken only when the file is
+// there. Without the paks the shell starts with empty strings instead of
+// stopping, which keeps a build that has no paks usable for testing.
+void InitResourceBundle() {
+  base::FilePath assets;
+  if (!base::PathService::Get(base::DIR_ASSETS, &assets)) {
+    LOG(ERROR) << "No asset directory; the shell has no resources.";
+    return;
+  }
+
+  const base::FilePath common_pak =
+      assets.AppendASCII("chrome_100_percent.pak");
+  const base::FilePath locale_pak =
+      assets.AppendASCII("locales").AppendASCII("en-US.pak");
+
+  if (base::PathExists(locale_pak)) {
+    ui::ResourceBundle::InitSharedInstanceWithLocale(
+        "en-US", nullptr, ui::ResourceBundle::LOAD_COMMON_RESOURCES);
+    if (!base::PathExists(common_pak)) {
+      LOG(ERROR) << "Missing " << common_pak.value()
+                 << "; the shell has no images or icons.";
+    }
+    return;
+  }
+
+  LOG(WARNING) << "Missing " << locale_pak.value()
+               << "; the shell runs with empty strings.";
+  // An empty buffer creates the shared instance without a locale pak. The
+  // common pak, when it is there, still gives Ash its images.
+  ui::ResourceBundle::InitSharedInstanceWithBuffer({}, ui::k100Percent);
+  if (base::PathExists(common_pak)) {
+    ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(
+        common_pak, ui::k100Percent);
+  }
+}
+
+}  // namespace
 
 int main(int argc, char** argv) {
   // Required by base:: utilities (registers atexit handlers, etc.)
@@ -49,7 +110,18 @@ int main(int argc, char** argv) {
   // thread pool.
   base::ThreadPoolInstance::CreateAndStartWithDefaultParams("kibaos");
 
-  base::i18n::InitializeICU();
+  // The asset key must be set before ICU looks for its data file.
+  SetAssetPath();
+  if (!base::i18n::InitializeICU()) {
+    LOG(ERROR) << "Failed to load icudtl.dat from the directory of the Lumen "
+                  "binary. The build must copy it next to the binary.";
+    return 1;
+  }
+
+  // ui::DIR_LOCALES (base::DIR_ASSETS/locales) is a ui path key, not a base
+  // one, so its provider has to be registered before the bundle looks it up.
+  ui::RegisterPathProvider();
+  InitResourceBundle();
 
   // Honour --enable-features / --disable-features like Chrome does, so the
   // session can tune Ash from its command line.
