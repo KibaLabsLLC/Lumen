@@ -19,6 +19,10 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
+#include "chromeos/ash/components/audio/audio_devices_pref_handler_stub.h"
+#include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "chromeos/ash/components/dbus/audio/cras_audio_client.h"
+#include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/prefs/pref_service.h"
@@ -29,6 +33,9 @@
 #include "lumen/kibaos_widgets.h"
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_views_delegate.h"
+#include "mojo/public/cpp/bindings/pending_remote.h"
+#include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
+#include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
@@ -74,20 +81,21 @@ scoped_refptr<dbus::Bus> ConnectSystemBus() {
   return bus;
 }
 
-// True when a process owns powerd's name on the bus.
+// True when a process owns |service_name| on the bus.
 //
 // A plain desktop has a system bus, so the connect above succeeds there, but
-// no powerd answers on it. The real power client would then sit without a
-// battery state for ever; the fake client is the honest answer in that case.
-bool HasPowerManager(dbus::Bus* bus) {
+// none of the ChromeOS services answer on it. The real clients would then sit
+// without data for ever, so each of them is created only when its own service
+// has an owner, and the fake client stands in when it does not.
+bool HasService(dbus::Bus* bus, const char* service_name) {
   if (!bus) {
     return false;
   }
   // BLOCKING CALL, but only for one name-owner query to the local daemon.
   // SUPPRESS_ERRORS keeps a missing name out of the log as an error.
-  const std::string owner = bus->GetServiceOwnerAndBlock(
-      power_manager::kPowerManagerServiceName, dbus::Bus::SUPPRESS_ERRORS);
-  return !owner.empty();
+  return !bus->GetServiceOwnerAndBlock(service_name,
+                                       dbus::Bus::SUPPRESS_ERRORS)
+              .empty();
 }
 
 }  // namespace
@@ -168,7 +176,8 @@ bool AshShellInit::InitPlatform() {
   // bus. A bus that connects but has no powerd is a plain desktop, and its
   // real client would never report a battery; the fake one does.
   dbus_bus_ = ConnectSystemBus();
-  platform_clients_available_ = HasPowerManager(dbus_bus_.get());
+  platform_clients_available_ =
+      HasService(dbus_bus_.get(), power_manager::kPowerManagerServiceName);
   if (platform_clients_available_) {
     chromeos::PowerManagerClient::Initialize(dbus_bus_.get());
   } else {
@@ -178,6 +187,27 @@ bool AshShellInit::InitPlatform() {
   }
   chromeos::PowerPolicyController::Initialize(
       chromeos::PowerManagerClient::Get());
+
+  // The audio pair: Ash reads the volume, the mute state and the device list
+  // through CrasAudioHandler, which needs CrasAudioClient first. The stub pref
+  // handler keeps the volumes at their defaults, because Lumen has no per-user
+  // audio prefs yet.
+  if (HasService(dbus_bus_.get(), cras::kCrasServiceName)) {
+    ash::CrasAudioClient::Initialize(dbus_bus_.get());
+  } else {
+    ash::CrasAudioClient::InitializeFake();
+  }
+  ash::CrasAudioHandler::Initialize(
+      mojo::NullRemote(),
+      base::MakeRefCounted<ash::AudioDevicesPrefHandlerStub>());
+
+  // The other half of the power pair: the session manager owns the lock screen
+  // and the shutdown request.
+  if (HasService(dbus_bus_.get(), login_manager::kSessionManagerServiceName)) {
+    ash::SessionManagerClient::Initialize(dbus_bus_.get());
+  } else {
+    ash::SessionManagerClient::InitializeFake();
+  }
   dbus_clients_initialised_ = true;
 
   return true;
@@ -326,6 +356,10 @@ void AshShellInit::Shutdown() {
   // power observers and calls PowerStatus::Shutdown(), which needs a live
   // PowerManagerClient.
   if (dbus_clients_initialised_) {
+    // The handler observes the audio client, so it goes first.
+    ash::CrasAudioHandler::Shutdown();
+    ash::CrasAudioClient::Shutdown();
+    ash::SessionManagerClient::Shutdown();
     if (chromeos::PowerPolicyController::IsInitialized()) {
       chromeos::PowerPolicyController::Shutdown();
     }

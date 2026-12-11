@@ -1011,6 +1011,25 @@ The brief asked to verify its class names. All of these were read here:
   (the service name comes from the header the client already includes). No
   build was possible here.
 
+- **The audio pair and the session manager client start with the power
+  clients, each gated on its own service.** `CrasAudioHandler` is what Ash
+  reads the volume, the mute state and the device list through, and it needs
+  `CrasAudioClient` first; `SessionManagerClient` is the lock-screen and
+  shutdown client next to the power ones. `ash_shell_init.cc` now creates both
+  in the same place as the power clients, and asks the bus daemon who owns
+  `cras::kCrasServiceName` and `login_manager::kSessionManagerServiceName`
+  before it starts the real client, so a plain desktop gets the fakes. The
+  handler uses `AudioDevicesPrefHandlerStub` because Lumen has no per-user audio
+  prefs yet; `mojo::NullRemote()` stands in for the media session controller,
+  which is how the handler's own testing entry point creates it. Shutdown runs
+  in reverse: handler, audio client, session manager, then the power clients.
+  The service names come from the `dbus-constants.h` headers that the clients'
+  own `.cc` files include; `//chromeos/ash/components/audio`,
+  `//chromeos/ash/components/dbus/audio`,
+  `//chromeos/ash/components/dbus/session_manager` and
+  `//mojo/public/cpp/bindings` are new deps of `ash_shell_init`. No build was
+  possible here.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and
