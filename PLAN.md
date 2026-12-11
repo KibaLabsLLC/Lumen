@@ -996,6 +996,21 @@ The brief asked to verify its class names. All of these were read here:
   `chrome/BUILD.gn`, because `third_party/icu` is not in this checkout. No
   build was possible here.
 
+- **The real power client needs powerd, not just a system bus.** A plain
+  desktop has a system bus, so the previous `Connect()` check let the real
+  `PowerManagerClient` start where no powerd answers, and Ash then never got a
+  battery state. `ash_shell_init.cc` now asks the bus daemon for the owner of
+  `power_manager::kPowerManagerServiceName` with
+  `Bus::GetServiceOwnerAndBlock(..., SUPPRESS_ERRORS)` and starts the real
+  client only when the name has an owner; otherwise it starts the fake one. The
+  same answer decides `ShellInitParams::dbus_bus`, so Ash's own Hammerd and
+  Usbguard clients also stay fake on a bus without powerd, because such a bus
+  is not a ChromeOS platform bus. One extra blocking name-owner query runs
+  before the shell. Checked in `dbus/bus.h` (the query returns an empty string
+  when no process owns the name) and `chromeos/dbus/power/power_manager_client.cc`
+  (the service name comes from the header the client already includes). No
+  build was possible here.
+
 ## 4. Open risks
 
 - No build here: phases 2–8 are written against headers read in this tree, and

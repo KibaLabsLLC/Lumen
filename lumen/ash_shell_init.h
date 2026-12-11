@@ -89,6 +89,9 @@ class AshShellInit {
   // True while the chromeos D-Bus clients exist. Ash reads them during
   // start-up, and they must outlive ash::Shell.
   bool dbus_clients_initialised_ = false;
+  // True when powerd answered on the system bus. A bus without it is not a
+  // ChromeOS platform bus, so Ash's own clients stay fake there too.
+  bool platform_clients_available_ = false;
 
   // The desktop widgets on the wallpaper container, live for as long as the
   // shell is.

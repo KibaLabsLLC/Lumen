@@ -6,6 +6,7 @@
 
 #include <csignal>
 #include <memory>
+#include <string>
 #include <utility>
 
 #include "ash/keyboard/ui/test/test_keyboard_ui_factory.h"
@@ -71,6 +72,22 @@ scoped_refptr<dbus::Bus> ConnectSystemBus() {
   }
   LOG(INFO) << "Connected to the system D-Bus.";
   return bus;
+}
+
+// True when a process owns powerd's name on the bus.
+//
+// A plain desktop has a system bus, so the connect above succeeds there, but
+// no powerd answers on it. The real power client would then sit without a
+// battery state for ever; the fake client is the honest answer in that case.
+bool HasPowerManager(dbus::Bus* bus) {
+  if (!bus) {
+    return false;
+  }
+  // BLOCKING CALL, but only for one name-owner query to the local daemon.
+  // SUPPRESS_ERRORS keeps a missing name out of the log as an error.
+  const std::string owner = bus->GetServiceOwnerAndBlock(
+      power_manager::kPowerManagerServiceName, dbus::Bus::SUPPRESS_ERRORS);
+  return !owner.empty();
 }
 
 }  // namespace
@@ -147,13 +164,16 @@ bool AshShellInit::InitPlatform() {
   // controller a little later. Chrome's browser process created these clients;
   // Lumen is the embedder now and has to create them itself.
   //
-  // The clients are real when the system bus answers and fakes otherwise. The
-  // fake power manager reports no battery, and it keeps every observer in Ash
-  // valid instead of leaving a null client behind.
+  // The power client is real only when powerd itself answers on the system
+  // bus. A bus that connects but has no powerd is a plain desktop, and its
+  // real client would never report a battery; the fake one does.
   dbus_bus_ = ConnectSystemBus();
-  if (dbus_bus_) {
+  platform_clients_available_ = HasPowerManager(dbus_bus_.get());
+  if (platform_clients_available_) {
     chromeos::PowerManagerClient::Initialize(dbus_bus_.get());
   } else {
+    LOG(INFO) << "No power manager on the system bus; the power client runs "
+                 "as a fake.";
     chromeos::PowerManagerClient::InitializeFake();
   }
   chromeos::PowerPolicyController::Initialize(
@@ -178,9 +198,11 @@ bool AshShellInit::Init(ShellGlue* glue) {
   shell_init_params.context_factory = context_factories_->GetContextFactory();
   shell_init_params.local_state = local_state_.get();
   shell_init_params.keyboard_ui_factory = std::move(keyboard_ui_factory_);
-  // Ash creates its own Hammerd and Usbguard clients from this bus. A null bus
-  // makes them fakes, which is exactly the no-system-bus fallback.
-  shell_init_params.dbus_bus = dbus_bus_;
+  // Ash creates its own Hammerd and Usbguard clients from this bus. A bus
+  // without powerd is not a ChromeOS platform bus, so Ash's clients stay fake
+  // there as well, and a null bus is their fake path.
+  shell_init_params.dbus_bus =
+      platform_clients_available_ ? dbus_bus_ : nullptr;
   // Leave native_display_delegate empty: ash::Shell falls back to
   // ui::OzonePlatform::CreateNativeDisplayDelegate(), which is the real
   // (X11/Wayland/DRM) display delegate for the configured platform. Passing a
