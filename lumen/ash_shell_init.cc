@@ -74,7 +74,10 @@ constexpr base::TimeDelta kShutdownPollInterval = base::Milliseconds(250);
 scoped_refptr<dbus::Bus> ConnectSystemBus() {
   dbus::Bus::Options options;
   options.bus_type = dbus::Bus::SYSTEM;
-  scoped_refptr<dbus::Bus> bus = base::MakeRefCounted<dbus::Bus>(options);
+  // Bus takes Options by value, and Options is move-only, so pass it as an
+  // rvalue.
+  scoped_refptr<dbus::Bus> bus =
+      base::MakeRefCounted<dbus::Bus>(std::move(options));
   if (!bus->Connect()) {
     LOG(WARNING) << "The system D-Bus is not reachable; the platform clients "
                     "run as fakes.";

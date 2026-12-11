@@ -1049,6 +1049,13 @@ The brief asked to verify its class names. All of these were read here:
   `//chromeos/ash/components/network`; the service name comes from
   `third_party/cros_system_api/dbus/shill/dbus-constants.h`. No build was
   possible here.
+- **The system bus is created from a moved `Options`.** `dbus::Bus` takes its
+  `Options` by value, and `Options` has a deleted copy constructor (it is
+  move-only), so `base::MakeRefCounted<dbus::Bus>(options)` fails to compile.
+  `ConnectSystemBus()` now passes `std::move(options)`. I swept the tree for the
+  same shape: every other `MakeRefCounted<dbus::Bus>` call site, including
+  `lumen/kibaos_assistant_client.cc`, already moves its options, so this was the
+  only one. The real build is the check.
 
 ## 4. Open risks
 
