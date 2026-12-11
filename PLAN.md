@@ -1067,6 +1067,16 @@ The brief asked to verify its class names. All of these were read here:
   in the executable's `data_deps`. `InitResourceBundle()` in `lumen/main.cc`
   adds that file to the bundle after the common pack, and logs a warning when
   it is missing so a build without it still starts. No build was possible here.
+- **The ICU failure now names the file it tried.** The same
+  `Invalid file descriptor to ICU data received` came back after `DIR_ASSETS`
+  was pointed at the binary directory, and that message does not say where ICU
+  looked. `main.cc` now prints the full `icudtl.dat` path and whether the file
+  is there, because the two causes need different fixes: a build that does not
+  copy the data (`//third_party/icu:icudata` copies
+  `third_party/icu/chromeos/icudtl.dat` to `$root_out_dir/icudtl.dat` when
+  `icu_copy_icudata_to_root_build_dir` is true, which is its default), or a
+  binary that starts from a directory other than the one the build wrote. No
+  build was possible here.
 
 ## 4. Open risks
 

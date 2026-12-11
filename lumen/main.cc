@@ -129,8 +129,16 @@ int main(int argc, char** argv) {
   // The asset key must be set before ICU looks for its data file.
   SetAssetPath();
   if (!base::i18n::InitializeICU()) {
-    LOG(ERROR) << "Failed to load icudtl.dat from the directory of the Lumen "
-                  "binary. The build must copy it next to the binary.";
+    // Say which file was missing and whether it is there, because the two
+    // causes need different fixes: a build that does not copy the data, or a
+    // binary that runs from a directory other than the one it was built in.
+    base::FilePath assets;
+    base::PathService::Get(base::DIR_ASSETS, &assets);
+    const base::FilePath icu_data = assets.AppendASCII("icudtl.dat");
+    LOG(ERROR) << "Failed to load " << icu_data.value() << " ("
+               << (base::PathExists(icu_data) ? "the file is there"
+                                              : "no such file")
+               << "). The build must copy icudtl.dat next to the binary.";
     return 1;
   }
 
