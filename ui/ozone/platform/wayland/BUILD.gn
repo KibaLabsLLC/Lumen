@@ -295,7 +295,6 @@ source_set("wayland") {
     "//ui/base:buildflags",
     "//ui/base:data_exchange",
     "//ui/base:features",
-    "//ui/base/clipboard:clipboard_util_linux",
     "//ui/base/cursor",
     "//ui/base/cursor/mojom:cursor_type",
     "//ui/base/dragdrop:types",
@@ -327,7 +326,12 @@ source_set("wayland") {
     "//ui/platform_window/wm",
   ]
 
-  if (use_dbus) {
+  # The Mutter idle monitor talks to a GNOME-only D-Bus service through
+  # //components/dbus/thread_linux, which refuses to compile on ChromeOS.
+  # LDE's ChromeOS build gets idle time from ext_idle_notifier and
+  # org_kde_kwin_idle, and Ash owns the system idle state there, so this stays
+  # Linux-only.
+  if (is_linux && use_dbus) {
     sources += [
       "host/org_gnome_mutter_idle_monitor.cc",
       "host/org_gnome_mutter_idle_monitor.h",
@@ -335,6 +339,7 @@ source_set("wayland") {
     deps += [
       "//components/dbus",
       "//dbus",
+      "//ui/base/clipboard:clipboard_util_linux",
     ]
   }
 
@@ -649,7 +654,7 @@ source_set("wayland_unittests") {
     defines += [ "WAYLAND_GBM" ]
   }
 
-  if (use_dbus) {
+  if (is_linux && use_dbus) {
     sources += [ "host/org_gnome_mutter_idle_monitor_unittest.cc" ]
     deps += [ "//dbus:test_support" ]
   }

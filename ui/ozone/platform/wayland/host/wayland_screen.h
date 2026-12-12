@@ -15,6 +15,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
 #include "base/values.h"
+#include "build/build_config.h"
 #include "build/config/linux/dbus/buildflags.h"
 #include "ui/display/display_list.h"
 #include "ui/display/display_observer.h"
@@ -34,7 +35,7 @@ namespace ui {
 
 class WaylandConnection;
 
-#if BUILDFLAG(USE_DBUS)
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
 class OrgGnomeMutterIdleMonitor;
 #endif
 
@@ -139,7 +140,7 @@ class WaylandScreen : public PlatformScreen, public DeviceScaleFactorObserver {
   std::optional<viz::SharedImageFormat> image_format_no_alpha_;
   std::optional<viz::SharedImageFormat> image_format_hdr_;
 
-#if BUILDFLAG(USE_DBUS)
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
   mutable std::unique_ptr<OrgGnomeMutterIdleMonitor>
       org_gnome_mutter_idle_monitor_;
 #endif

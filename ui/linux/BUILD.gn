@@ -157,7 +157,10 @@ source_set("test_support") {
   ]
 }
 
-if (use_dbus) {
+# The portal code uses //components/dbus/thread_linux, which refuses to compile
+# on ChromeOS, so this stays Linux-only even though the rest of this file now
+# builds on ChromeOS (`lde_ozone_platform_wayland`).
+if (is_linux && use_dbus) {
   # Observes the system color scheme and accent color via the
   # org.freedesktop.portal.Settings D-Bus interface, applying them to
   # NativeTheme.

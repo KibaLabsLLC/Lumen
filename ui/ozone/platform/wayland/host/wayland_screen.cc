@@ -43,7 +43,7 @@
 #include "ui/ozone/platform/wayland/host/wayland_wp_color_management_output.h"
 #include "ui/ozone/platform/wayland/host/zwp_idle_inhibit_manager.h"
 
-#if BUILDFLAG(USE_DBUS)
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
 #include "ui/ozone/platform/wayland/host/org_gnome_mutter_idle_monitor.h"
 #endif
 
@@ -504,7 +504,7 @@ base::TimeDelta WaylandScreen::CalculateIdleTime() const {
       return *idle_time;
   }
 
-#if BUILDFLAG(USE_DBUS)
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
   // Try the org.gnome.Mutter.IdleMonitor D-Bus service (Mutter).
   if (!org_gnome_mutter_idle_monitor_)
     org_gnome_mutter_idle_monitor_ =
@@ -512,7 +512,7 @@ base::TimeDelta WaylandScreen::CalculateIdleTime() const {
   const auto idle_time = org_gnome_mutter_idle_monitor_->GetIdleTime();
   if (idle_time)
     return *idle_time;
-#endif  // BUILDFLAG(USE_DBUS)
+#endif  // BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
 
   NOTIMPLEMENTED_LOG_ONCE();
 

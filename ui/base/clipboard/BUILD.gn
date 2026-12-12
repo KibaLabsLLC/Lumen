@@ -65,9 +65,11 @@ component("clipboard_types") {
   }
 }
 
-# LDE builds the Wayland Ozone platform on ChromeOS
-# (`lde_ozone_platform_wayland`), and that platform depends on this target.
-if ((is_linux || is_chromeos) && use_dbus) {
+# Linux only: this target calls //components/dbus/xdg, which exists on Linux
+# alone. The Wayland Ozone platform that LDE also builds on ChromeOS
+# (`lde_ozone_platform_wayland`) leaves the portal path out, behind the
+# `IS_LINUX` guards in wayland_clipboard.cc.
+if (is_linux && use_dbus) {
   source_set("clipboard_util_linux") {
     sources = [
       "clipboard_util_linux.cc",

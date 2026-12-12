@@ -263,5 +263,52 @@ LDE its own product and give a Wayland path to test on.
   `third_party/dawn`). A real gn run is still the proof; this sweep removes the
   test-only class from that run.
 
+- **Wayland host on ChromeOS: the Linux-only D-Bus pieces are gated.** The
+  first Wayland compile in the LDE ChromeOS build stopped at
+  `obj/ui/ozone/platform/wayland/wayland/org_gnome_mutter_idle_monitor.o`:
+  `components/dbus/thread_linux/dbus_thread_linux.h:14` is
+  `#error On ChromeOS, use DBusThreadManager instead.` The platform was enabled
+  for ChromeOS at L1, but four pieces of it (and of what it pulls in) were
+  gated on `use_dbus`, which is true on both systems, instead of on the Linux
+  desktop they belong to.
+  - `ui/ozone/platform/wayland/BUILD.gn`: the Mutter idle monitor
+    (`host/org_gnome_mutter_idle_monitor.*`) and its unit test need
+    `is_linux && use_dbus`. The ChromeOS Wayland screen still reports idle
+    time through the `ext_idle_notifier` and `org_kde_kwin_idle` protocols, and
+    Ash owns the system idle state there, so no behaviour is lost.
+  - `host/wayland_screen.{h,cc}`: the three `#if BUILDFLAG(USE_DBUS)` blocks
+    that hold the monitor became `#if BUILDFLAG(IS_LINUX) &&
+    BUILDFLAG(USE_DBUS)`, so the declaration, the member and the call match the
+    sources that are built. The header now includes `build/build_config.h` for
+    `IS_LINUX`.
+  - `ui/linux/BUILD.gn`: `portal_settings` also uses
+    `//components/dbus/thread_linux`, and that file now builds on ChromeOS, so
+    it needs `is_linux && use_dbus` as well. Nothing in the LDE closure depends
+    on it; `ui/views` asks only for its test target, under `is_linux`.
+  - `ui/base/clipboard/BUILD.gn`: `clipboard_util_linux` had been widened to
+    `(is_linux || is_chromeos) && use_dbus` for the Wayland platform, but it
+    calls `dbus_xdg::FileTransferPortal`, and `//components/dbus` adds
+    `//components/dbus/xdg` on Linux only. So the widened target would compile
+    on ChromeOS and then fail to link. It is `is_linux && use_dbus` again, and
+    the Wayland target asks for it inside the Linux block, next to the Mutter
+    monitor. Every use in `host/wayland_clipboard.cc` was already behind
+    `IS_LINUX`.
+
+  **Class sweep:** all 20 files in the tree that include
+  `components/dbus/thread_linux/dbus_thread_linux.h` were read against their
+  build gate. The two fixed above, plus `services/device/{battery, wake_lock,
+  geolocation}`, `device/bluetooth`, `components/{os_crypt, power_monitor,
+  system_media_controls, printing, dbus/xdg}`,
+  `ui/base/{idle, accelerators/global_accelerator_listener}`,
+  `ui/shell_dialogs` and `headless`. Each one is behind `is_linux`, `is_linux &&
+  use_dbus`, or `use_mpris` (which is `is_linux && use_dbus`). `headless` is a
+  separate embedder and not part of `//lumen:lde`.
+
+  **Not checked:** still no `gn`, `ninja` or `clang` here. This is a read of the
+  build files and the sources, not a compile. The tree has ten `#error` headers
+  that name a platform, and only this one is reached from the Wayland sources;
+  if the next compile reaches another, the gate to use is the same (name the
+  system the code belongs to, not `use_*`).
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
