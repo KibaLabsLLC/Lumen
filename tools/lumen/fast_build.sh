@@ -254,6 +254,13 @@ else
   echo "fast_build: siso not on PATH - building with ninja (siso is faster)." >&2
 fi
 
+# Extra lines for args.gn, so a wrapper script can add one arg without copying
+# the block above (tools/lumen/build_wayland.sh does this). Unset is the normal
+# case, and then args.gn is exactly what it was before this hook existed.
+if [ -n "${GN_ARGS_EXTRA:-}" ]; then
+  printf '\n# Added by GN_ARGS_EXTRA.\n%s\n' "$GN_ARGS_EXTRA" >> "$out/args.gn"
+fi
+
 # gn re-reads every BUILD.gn on any change; --fail-on-unused-args catches an
 # arg this checkout no longer has instead of silently ignoring it. The exported
 # database is what --check reads, so it is written along with the build files.

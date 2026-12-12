@@ -113,16 +113,17 @@ LDE its own product and give a Wayland path to test on.
      place themselves for a compositor that owns the output. That is a run-time
      finding, not a build one.
 
-  Build and try it:
+  Build and try it with one command:
 
   ```
-  gn gen out/Ash --root-target="//lumen" \
-    --args='target_os="chromeos" is_component_build=false \
-      is_official_build=false is_chromeos_device=false \
-      lde_ozone_platform_wayland=true'
-  tools/lumen/fast_build.sh chrome
-  WAYLAND_DISPLAY=wayland-0 ./out/Ash/chrome --ozone-platform=wayland
+  tools/lumen/build_wayland.sh
+  WAYLAND_DISPLAY=wayland-0 out/wayland/chrome --ozone-platform=wayland
   ```
+
+  `build_wayland.sh` builds in `out/wayland`, so `out/fast` and `out/Ash` keep
+  the args they had. It calls `fast_build.sh` and passes the one extra arg
+  through `GN_ARGS_EXTRA`; that variable is empty on a plain run, so the default
+  `args.gn` is byte for byte the file it was before.
 
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
