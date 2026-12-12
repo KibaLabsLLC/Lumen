@@ -56,6 +56,13 @@ declare_args() {
   # Compile the 'wayland' platform.
   ozone_platform_wayland = false
 
+  # LDE only: compile the Wayland Ozone platform for the ChromeOS target, so
+  # LDE can start with --ozone-platform=wayland. The platform is a Linux
+  # desktop implementation (Wayland client libraries, LinuxUiDelegate), so it
+  # stays off by default: the default ChromeOS build compiles exactly the x11
+  # and drm platforms it compiled before.
+  lde_ozone_platform_wayland = false
+
   if (ozone_auto_platforms) {
     # Use headless as the default platform unless modified below.
     ozone_platform = "headless"
@@ -78,6 +85,11 @@ declare_args() {
       ozone_platform = "x11"
       ozone_platform_drm = true
       ozone_platform_x11 = true
+      if (lde_ozone_platform_wayland) {
+        # LDE: the session picks the platform at run time with
+        # --ozone-platform=wayland. The default platform stays x11.
+        ozone_platform_wayland = true
+      }
     } else if (is_linux) {
       ozone_platform = "x11"
       ozone_platform_wayland = true

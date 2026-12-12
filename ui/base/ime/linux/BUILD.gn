@@ -4,7 +4,10 @@
 
 import("//build/config/linux/pangocairo/pangocairo.gni")
 
-assert(is_linux)
+# The Wayland Ozone platform depends on this component, and LDE also builds
+# that platform on ChromeOS (`lde_ozone_platform_wayland`). The pango path
+# stays Linux-only through `use_pangocairo`, which is false there.
+assert(is_linux || is_chromeos)
 
 component("linux") {
   output_name = "ui_base_ime_linux"

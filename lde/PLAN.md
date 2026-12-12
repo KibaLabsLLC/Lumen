@@ -51,7 +51,7 @@ So LDE can be one of two things:
 | # | Deliverable | Size | Notes |
 | --- | --- | --- | --- |
 | L0 | The product is LDE: the GN target is `//lumen:lde`, the binary file stays `chrome`, the start-up log names LDE, same three paks | Small | Done. See 5. |
-| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` and let LDE run with `--ozone-platform=wayland` | Medium | Needs `ozone_platform_wayland = true` and the `is_linux` gate lifted in `ui/ozone/BUILD.gn`. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
+| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` behind `lde_ozone_platform_wayland`, and let LDE run with `--ozone-platform=wayland` | Medium | Done in the build files, not built yet. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
 | L2 | LDE owns the session: no ChromeOS D-Bus services required, own settings app, own lock screen, own launcher data | Medium | Most of `ash/` already runs with fake clients (`lumen/ash_shell_init.cc`). |
 | L3 | LDE is the compositor: `wayland_server` + GBM/EGL + Skia, `wl_compositor`, `xdg_shell`, `wl_seat`, `wl_shm`, dmabuf, and surface capture into cc | Large | This is the step that makes LDE Wayland native in the real sense. `ash` windows and other apps' surfaces then share one compositor. |
 | L4 | Replace Views with an LDE toolkit | Very large | The only path to "no Chromium code". Each widget class moves one at a time; the shell keeps building throughout. |
@@ -78,12 +78,51 @@ LDE its own product and give a Wayland path to test on.
   `lde`, `output_name = "chrome"` writes the same file, `group("chrome")`
   keeps `//lumen:chrome` and `ninja chrome` working, and the first log line
   names LDE and its version. No behaviour change.
-- **L1 not started, and it cannot be guessed.** `ui/ozone/platform/wayland/BUILD.gn`
-  starts with `assert(is_linux)`, and `build/config/BUILDCONFIG.gn:338` sets
-  `is_linux = current_os == "linux"`, so a `target_os = "chromeos"` build never
-  compiles the Wayland platform. Lifting that means changing the assert, the
-  `is_linux` gate in `ui/ozone/BUILD.gn:59`, and the Linux-only parts of the
-  platform (GTK, `//ui/linux`, libwayland-client from `pkg_config`). That needs
-  a build to land, and this workspace has no `gn`, `ninja` or `clang`.
+- **L1 wired, not built.** One new GN arg, `lde_ozone_platform_wayland`, in
+  `build/config/ozone.gni`. With it off, nothing changes: `ozone_platform`
+  stays `"x11"` and `ozone_platform_wayland` stays `false` on ChromeOS. With it
+  on, that file turns `ozone_platform_wayland = true` in the `is_chromeos`
+  branch, and these gates let the platform land:
+  - `ui/ozone/BUILD.gn`: adds `platform/wayland` when
+    `is_linux || (is_chromeos && lde_ozone_platform_wayland)`.
+  - `ui/ozone/platform/wayland/BUILD.gn`: `assert(is_linux || is_chromeos)`.
+  - `ui/linux/BUILD.gn`: `assert(is_linux || is_chromeos)`. Its GTK and Qt
+    parts stay off because `use_gtk` and `use_qt` are false on ChromeOS.
+  - `ui/base/ime/linux/BUILD.gn`: `assert(is_linux || is_chromeos)`. The pango
+    part stays off because `use_pangocairo` is false on ChromeOS.
+  - `ui/base/clipboard/BUILD.gn`: `clipboard_util_linux` now builds when
+    `(is_linux || is_chromeos) && use_dbus`.
+
+  No `is_linux` rewrite was needed: `build/config/BUILDCONFIG.gn:338` still says
+  `is_linux = current_os == "linux"`, and every new gate names `is_chromeos`
+  explicitly.
+
+  Wayland client libraries need no system package: `use_system_libwayland` is
+  `false` by default, so the sources come from `third_party/wayland/src` and
+  `third_party/wayland-protocols/src`, which DEPS fetches.
+
+  **Not checked:** this workspace has no `gn`, `ninja` or `clang`, so the files
+  were read, not generated. Unbuilt risks, in order:
+  1. `//ui/linux:linux_ui` and `//ui/base/ime/linux` may still pull a Linux
+     desktop header on ChromeOS. Both are small; a failed include shows the
+     exact line.
+  2. `ui/ozone/platform/wayland:ui_test_support` is generated for every build
+     even when it is not linked. If a test-only dependency is missing in this
+     pruned tree, `gn gen` stops on that label and not on LDE.
+  3. Ash on a Wayland client is not a full desktop: the shelf and windows may
+     place themselves for a compositor that owns the output. That is a run-time
+     finding, not a build one.
+
+  Build and try it:
+
+  ```
+  gn gen out/Ash --root-target="//lumen" \
+    --args='target_os="chromeos" is_component_build=false \
+      is_official_build=false is_chromeos_device=false \
+      lde_ozone_platform_wayland=true'
+  tools/lumen/fast_build.sh chrome
+  WAYLAND_DISPLAY=wayland-0 ./out/Ash/chrome --ozone-platform=wayland
+  ```
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

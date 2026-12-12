@@ -7,7 +7,11 @@ import("//build/config/linux/gtk/gtk.gni")
 import("//build/config/ui.gni")
 import("//ui/qt/qt.gni")
 
-assert(is_linux)
+# linux_ui and LinuxUiDelegate are used by the Wayland Ozone platform, which
+# LDE also builds on ChromeOS (`lde_ozone_platform_wayland`). The GTK and Qt
+# parts below stay Linux-only through `use_gtk` / `use_qt`, which are false
+# there.
+assert(is_linux || is_chromeos)
 
 config("linux_key_bindings_handler_config") {
   if (use_glib && use_gio) {

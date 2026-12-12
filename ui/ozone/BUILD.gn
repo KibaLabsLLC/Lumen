@@ -53,10 +53,13 @@ if (ozone_platform_cast) {
   ozone_platform_deps += [ "platform/cast" ]
 }
 
-# The Wayland Ozone platform is Linux-desktop only (its BUILD.gn asserts
-# is_linux). ChromeOS builds run on x11/drm and must not compile it, even if
-# ozone_platform_wayland is left true in args.
-if (ozone_platform_wayland && is_linux) {
+# The Wayland Ozone platform is a Linux desktop implementation. A ChromeOS
+# build compiles it only when LDE asks for it with `lde_ozone_platform_wayland`
+# (build/config/ozone.gni); the default ChromeOS build stays on x11 and drm. A
+# build that has it needs a Wayland session at run time and the
+# --ozone-platform=wayland switch.
+if (ozone_platform_wayland &&
+    (is_linux || (is_chromeos && lde_ozone_platform_wayland))) {
   ozone_platforms += [ "wayland" ]
   ozone_platform_deps += [ "platform/wayland" ]
   ozone_platform_test_deps += [ "platform/wayland:wayland_unittests" ]

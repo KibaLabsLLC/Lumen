@@ -9,7 +9,10 @@ import("//gpu/vulkan/features.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//ui/ozone/platform/wayland/wayland.gni")
 
-assert(is_linux)
+# Linux is the default home of this platform. LDE also builds it on ChromeOS
+# (see `lde_ozone_platform_wayland` in build/config/ozone.gni), where it runs as
+# a Wayland client.
+assert(is_linux || is_chromeos)
 
 source_set("common") {
   sources = [
