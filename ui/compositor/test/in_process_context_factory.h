@@ -11,7 +11,7 @@
 #include <unordered_map>
 
 #include "base/memory/raw_ptr.h"
-#include "cc/test/test_task_graph_runner.h"
+#include "cc/raster/single_thread_task_graph_runner.h"
 #include "components/viz/common/surfaces/frame_sink_id_allocator.h"
 #include "components/viz/common/surfaces/subtree_capture_id_allocator.h"
 #include "components/viz/service/display/display.h"
@@ -110,7 +110,7 @@ class InProcessContextFactory : public ContextFactory {
   gpu::SharedImageManager shared_image_manager_;
   gpu::SyncPointManager sync_point_manager_;
   std::unique_ptr<gpu::Scheduler> gpu_scheduler_;
-  cc::TestTaskGraphRunner task_graph_runner_;
+  cc::SingleThreadTaskGraphRunner task_graph_runner_;
   viz::FrameSinkIdAllocator frame_sink_id_allocator_;
   viz::SubtreeCaptureIdAllocator subtree_capture_id_allocator_;
   bool output_to_window_ = false;

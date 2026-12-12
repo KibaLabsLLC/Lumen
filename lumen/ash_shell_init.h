@@ -9,11 +9,12 @@
 // which is the KibaDE desktop entry point: the "chrome" binary that a KibaOS
 // session starts instead of Chrome. It brings up the platform pieces Ash
 // expects from its embedder (Ozone, GL, the display::Screen, a ViewsDelegate,
-// local-state prefs and a compositor ContextFactory), creates the shell, runs
-// the UI message loop and tears everything down again.
+// local-state prefs and LDE's own in-process compositor), creates the shell,
+// runs the UI message loop and tears everything down again.
 //
-// TODO(b/123456789): Replace the in-process test compositor with a production
-// KibaOS graphics/display transport.
+// The compositor and the virtual-keyboard factory are LDE's own classes
+// (lumen/lumen_context_factory.h, lumen/lumen_keyboard_ui_factory.h), so this
+// file needs no test support and the //lumen targets are production targets.
 
 #include <memory>
 
@@ -39,14 +40,11 @@ namespace keyboard {
 class KeyboardUIFactory;
 }
 
-namespace ui {
-class TestContextFactories;
-}
-
 namespace kibaos {
 
 class KibaAssistant;
 class KibaWidgets;
+class LumenContextFactory;
 class LumenViewsDelegate;
 class ShellGlue;
 
@@ -105,7 +103,7 @@ class AshShellInit {
   std::unique_ptr<PrefService> local_state_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;
-  std::unique_ptr<ui::TestContextFactories> context_factories_;
+  std::unique_ptr<LumenContextFactory> context_factory_;
   std::unique_ptr<keyboard::KeyboardUIFactory> keyboard_ui_factory_;
   std::unique_ptr<base::RunLoop> run_loop_;
   base::RepeatingTimer shutdown_poll_timer_;

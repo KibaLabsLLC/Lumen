@@ -4,7 +4,10 @@
 # session, its own names and a Wayland path.
 assert(is_chromeos)
 
+import("//gpu/vulkan/features.gni")
+import("//skia/features.gni")
 import("//tools/grit/repack.gni")
+import("//ui/gl/features.gni")
 
 # KibaOS path, environment and preference glue.
 source_set("kibaos_glue") {
@@ -81,29 +84,102 @@ source_set("lumen_shell_delegate") {
   ]
 }
 
+# LDE's compositor, in this process.
+#
+# Chrome ran the display compositor in a GPU process and the browser process
+# talked to it over Mojo. LDE has neither process, so the frame-sink managers,
+# the in-process command buffer and the display compositor are compiled here.
+# The sources are the ones Chromium uses for the same job in its tests; LDE
+# needs them as product code, which is why this target is not test-only:
+#   - components/viz/test/test_gpu_service_holder.cc runs the GPU service on
+#     its own thread. LUMEN_IN_PROCESS_COMPOSITOR leaves out its gtest-only
+#     reset listener.
+#   - components/viz/test/test_in_process_context_provider.cc wraps the GL and
+#     raster command buffers as the context providers the compositor asks for.
+#   - ui/compositor/test/in_process_context_factory.cc and
+#     direct_layer_tree_frame_sink.cc build the display and submit frames to it
+#     directly, without a Mojo hop.
+# Same code path as before: the desktop renders as it did, it only stops
+# depending on test-only targets.
+source_set("lde_in_process_compositor") {
+  sources = [
+    "//components/viz/test/test_gpu_service_holder.cc",
+    "//components/viz/test/test_gpu_service_holder.h",
+    "//components/viz/test/test_in_process_context_provider.cc",
+    "//components/viz/test/test_in_process_context_provider.h",
+    "//ui/compositor/test/direct_layer_tree_frame_sink.cc",
+    "//ui/compositor/test/direct_layer_tree_frame_sink.h",
+    "//ui/compositor/test/in_process_context_factory.cc",
+    "//ui/compositor/test/in_process_context_factory.h",
+  ]
+  defines = [ "LUMEN_IN_PROCESS_COMPOSITOR" ]
+  deps = [
+    "//base",
+    "//cc",
+    "//components/viz/common",
+    "//components/viz/host",
+    "//components/viz/service",
+    "//components/vrp_flags:buildflags",
+    "//gpu:raster",
+    "//gpu/command_buffer/client:gles2_implementation",
+    "//gpu/command_buffer/client:raster",
+    "//gpu/command_buffer/client:raster_interface",
+    "//gpu/command_buffer/common",
+    "//gpu/command_buffer/service",
+    "//gpu/command_buffer/service:gles2",
+    "//gpu/config",
+    "//gpu/ipc:gl_in_process_context",
+    "//gpu/ipc/client",
+    "//gpu/ipc/common",
+    "//gpu/ipc/host",
+    "//gpu/ipc/service",
+    "//media:media_buildflags",
+    "//mojo/public/cpp/bindings",
+    "//services/viz/privileged/mojom",
+    "//skia",
+    "//ui/base",
+    "//ui/base:ozone_buildflags",
+    "//ui/compositor",
+    "//ui/display",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//ui/gl",
+    "//ui/gl/init",
+    "//ui/ozone",
+  ]
+  if (enable_vulkan) {
+    deps += [ "//gpu/vulkan/init" ]
+  }
+  if (use_dawn || skia_use_dawn) {
+    deps += [
+      "//third_party/dawn/src/dawn:proc",
+      "//third_party/dawn/src/dawn/native",
+    ]
+  }
+}
+
 # AshShellInit brings up the embedder-owned platform pieces Ash requires
-# (Ozone, GL, display::Screen, ViewsDelegate, local-state prefs, and an
+# (Ozone, GL, display::Screen, ViewsDelegate, local-state prefs, and LDE's own
 # in-process compositor) and then creates ash::Shell.
 #
-# testonly because Lumen does not yet have a production compositor/display
-# transport, so it reuses Ash/Chromium test support utilities for the in-process
-# compositor and virtual keyboard factory.
-# TODO(b/123456789): Remove testonly once a production graphics transport is
-# wired up.
 source_set("ash_shell_init") {
-  testonly = true
   sources = [
     "ash_shell_init.cc",
     "ash_shell_init.h",
+    "lumen_context_factory.cc",
+    "lumen_context_factory.h",
+    "lumen_keyboard_ui_factory.cc",
+    "lumen_keyboard_ui_factory.h",
     "lumen_views_delegate.cc",
     "lumen_views_delegate.h",
   ]
   deps = [
     ":kibaos_glue",
     ":kibaos_widgets",
+    ":lde_in_process_compositor",
     ":lumen_shell_delegate",
     "//ash",
-    "//ash/keyboard/ui:test_support",
+    "//ash/keyboard/ui",
     "//base",
     "//chromeos/ash/components/audio",
     "//chromeos/ash/components/dbus/audio",
@@ -112,11 +188,15 @@ source_set("ash_shell_init") {
     "//chromeos/ash/components/network",
     "//chromeos/dbus/power",
     "//components/prefs",
+    "//components/viz/host",
+    "//components/viz/service",
     "//dbus",
     "//mojo/public/cpp/bindings",
     "//ui/aura",
     "//ui/base/ime/init",
-    "//ui/compositor:test_support",
+    "//ui/compositor",
+    "//ui/display",
+    "//ui/gfx/geometry",
     "//ui/gl",
     "//ui/gl/init",
     "//ui/ozone",
@@ -193,11 +273,7 @@ repack("lumen_resources_pak") {
 # product and the name of the file are separate. Rename with `output_name` if a
 # later KibaOS release starts LDE from its own path instead.
 #
-# Marked testonly while AshShellInit depends on test compositor support.
-# TODO(b/123456789): Remove testonly once a production graphics transport is
-# wired up.
 executable("lde") {
-  testonly = true
   output_name = "chrome"
   sources = [ "main.cc" ]
   deps = [
@@ -223,13 +299,7 @@ executable("lde") {
 
 # The old target name. //BUILD.gn, the infra compile target lists and existing
 # build commands still ask for //lumen:chrome, and they build the same binary.
-#
-# testonly because //lumen:lde is testonly, and gn refuses that edge from a
-# target that is not. The dependency is the LDE graph, not a test. Building
-# //lumen:chrome (or `ninja chrome`) directly is allowed whatever this flag
-# says; only a dependency edge would be refused.
 group("chrome") {
-  testonly = true
   deps = [ ":lde" ]
   data_deps = [ ":lde" ]
 }

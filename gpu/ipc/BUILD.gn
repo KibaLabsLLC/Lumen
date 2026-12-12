@@ -4,8 +4,10 @@
 
 import("//build/config/ui.gni")
 
+# LDE (Lumen DE) renders in its own process, so its compositor needs the
+# in-process command buffer that this component provides. That makes the
+# component production code: tests use it, and so does lumen/BUILD.gn.
 component("gl_in_process_context") {
-  testonly = true
 
   sources = [
     "gl_in_process_context.cc",

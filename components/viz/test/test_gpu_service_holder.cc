@@ -14,7 +14,6 @@
 #include "base/no_destructor.h"
 #include "base/synchronization/lock.h"
 #include "base/synchronization/waitable_event.h"
-#include "base/test/task_environment.h"
 #include "build/build_config.h"
 #include "components/viz/service/gl/gpu_service_impl.h"
 #include "gpu/command_buffer/service/gpu_task_priority.h"
@@ -26,7 +25,11 @@
 #include "gpu/config/gpu_preferences.h"
 #include "gpu/config/gpu_util.h"
 #include "gpu/ipc/service/gpu_watchdog_thread.h"
+// LDE (lumen/BUILD.gn) compiles this file into a production target, which does
+// not link gtest: the reset-on-test-end listener below is left out there.
+#if !defined(LUMEN_IN_PROCESS_COMPOSITOR)
 #include "testing/gtest/include/gtest/gtest.h"
+#endif
 #include "ui/gl/gl_bindings.h"
 #include "ui/gl/gl_utils.h"
 #include "ui/gl/init/gl_factory.h"
@@ -78,6 +81,14 @@ bool g_disallow_feature_list_overrides = true;
 bool g_should_register_listener = true;
 bool g_registered_listener = false;
 
+#if defined(LUMEN_IN_PROCESS_COMPOSITOR)
+
+// LDE keeps one holder for the life of the desktop and resets it at exit (see
+// GetInstance below); there is no test case boundary to reset it on.
+void RegisterTestListenerIfNeeded() {}
+
+#else
+
 class InstanceResetter
     : public testing::EmptyTestEventListener,
       public base::test::TaskEnvironment::DestructionObserver {
@@ -119,6 +130,19 @@ class InstanceResetter
   bool reset_by_task_env = false;
 };
 
+void RegisterTestListenerIfNeeded() {
+  if (g_registered_listener || !g_should_register_listener) {
+    return;
+  }
+  g_registered_listener = true;
+  testing::TestEventListeners& listeners =
+      testing::UnitTest::GetInstance()->listeners();
+  // |listeners| assumes ownership of InstanceResetter.
+  listeners.Append(new InstanceResetter);
+}
+
+#endif  // defined(LUMEN_IN_PROCESS_COMPOSITOR)
+
 }  // namespace
 
 // static
@@ -126,15 +150,9 @@ TestGpuServiceHolder* TestGpuServiceHolder::GetInstance() {
   base::AutoLock locked(GetLock());
 
   // Make sure the global TestGpuServiceHolder is delete after each test. The
-  // listener will always be registered with gtest even if gtest isn't
-  // otherwised used. This should do nothing in the non-gtest case.
-  if (!g_registered_listener && g_should_register_listener) {
-    g_registered_listener = true;
-    testing::TestEventListeners& listeners =
-        testing::UnitTest::GetInstance()->listeners();
-    // |listeners| assumes ownership of InstanceResetter.
-    listeners.Append(new InstanceResetter);
-  }
+  // listener is registered with gtest when one is compiled in, and does nothing
+  // otherwise (see the production build of this file in LDE).
+  RegisterTestListenerIfNeeded();
 
   // Make sure the global TestGpuServiceHolder is deleted at process exit.
   static bool registered_cleanup = false;

@@ -13,6 +13,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/memory/ptr_util.h"
 #include "base/memory/raw_ptr.h"
+#include "base/threading/simple_thread.h"
 #include "base/threading/thread.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
@@ -50,7 +51,6 @@
 #include "ui/gfx/presentation_feedback.h"
 #include "ui/gfx/switches.h"
 #include "ui/gl/gl_implementation.h"
-#include "ui/gl/test/gl_surface_test_support.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "ui/accelerated_widget_mac/ca_transaction_observer.h"
@@ -249,6 +249,8 @@ InProcessContextFactory::InProcessContextFactory(
           switches::kDisableVsyncForTests)),
       host_frame_sink_manager_(host_frame_sink_manager),
       frame_sink_manager_(frame_sink_manager) {
+  task_graph_runner_.Start("InProcessCompositor",
+                           base::SimpleThread::Options());
   CHECK(host_frame_sink_manager, base::NotFatalUntil::M163);
   DCHECK_NE(gl::GetGLImplementation(), gl::kGLImplementationNone)
       << "If running tests, ensure that main() is calling "
@@ -262,6 +264,7 @@ InProcessContextFactory::InProcessContextFactory(
 
 InProcessContextFactory::~InProcessContextFactory() {
   CHECK(per_compositor_data_.empty(), base::NotFatalUntil::M163);
+  task_graph_runner_.Shutdown();
 }
 
 void InProcessContextFactory::SetRefreshRateForTests(double refresh_rate) {

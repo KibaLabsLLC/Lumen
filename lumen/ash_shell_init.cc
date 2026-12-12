@@ -9,7 +9,6 @@
 #include <string>
 #include <utility>
 
-#include "ash/keyboard/ui/test/test_keyboard_ui_factory.h"
 #include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
@@ -33,6 +32,8 @@
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/kibaos_widgets.h"
+#include "lumen/lumen_context_factory.h"
+#include "lumen/lumen_keyboard_ui_factory.h"
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_views_delegate.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -42,7 +43,6 @@
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
-#include "ui/compositor/test/test_context_factories.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
 #include "ui/ozone/public/ozone_platform.h"
@@ -157,16 +157,16 @@ bool AshShellInit::InitPlatform() {
     return false;
   }
 
-  // In-process compositor. Pixel output and window output must both be enabled
-  // for the desktop to be visible; without window output the shell renders to
-  // nothing.
-  context_factories_ = std::make_unique<ui::TestContextFactories>(
-      /*enable_pixel_output=*/!headless, /*output_to_window=*/!headless);
+  // The compositor runs in this process, like the rest of the desktop. Window
+  // output is on unless the run is headless: a surface that is never shown
+  // renders nothing to the display server.
+  context_factory_ =
+      std::make_unique<LumenContextFactory>(/*output_to_window=*/!headless);
 
-  // Required by ash::Shell::Init(). The virtual keyboard is inert in Lumen (it
-  // is served by the browser's IME in Chrome), but the factory must be non-null.
+  // Required by ash::Shell::Init(). LDE's factory makes the keyboard window
+  // itself, where Chrome's browser process used to serve it.
   keyboard_ui_factory_ =
-      std::make_unique<keyboard::TestKeyboardUIFactory>(/*input_method=*/nullptr);
+      std::make_unique<LumenKeyboardUIFactory>(/*input_method=*/nullptr);
 
   // The input method thread-local state must exist before Ash creates its IME.
   ui::InitializeInputMethod();
@@ -244,7 +244,7 @@ bool AshShellInit::Init(ShellGlue* glue) {
 
   ash::ShellInitParams shell_init_params;
   shell_init_params.delegate = glue_->TakeShellDelegate();
-  shell_init_params.context_factory = context_factories_->GetContextFactory();
+  shell_init_params.context_factory = context_factory_->context_factory();
   shell_init_params.local_state = local_state_.get();
   shell_init_params.keyboard_ui_factory = std::move(keyboard_ui_factory_);
   // Ash creates its own Hammerd and Usbguard clients from this bus. A bus
@@ -400,7 +400,7 @@ void AshShellInit::Shutdown() {
   screen_.reset();
   views_delegate_.reset();
   local_state_.reset();
-  context_factories_.reset();
+  context_factory_.reset();
   keyboard_ui_factory_.reset();
 
   if (input_method_initialised_) {

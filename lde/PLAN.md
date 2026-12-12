@@ -190,5 +190,51 @@ LDE its own product and give a Wayland path to test on.
   Chrome keeps the last value of a switch, so the entry decides. The x11 entry
   (`chromiumos-ash.desktop`) is not touched.
 
+- **L3 done: LDE owns its compositor and its keyboard factory; no target is
+  test-only any more.** `//lumen:lde`, `//lumen:ash_shell_init` and
+  `//lumen:chrome` are production targets. Two LDE classes replace the test
+  support they used:
+  - `lumen/lumen_context_factory.{h,cc}` (`LumenContextFactory`) owns
+    `viz::FrameSinkManagerImpl`, `viz::HostFrameSinkManager` and the in-process
+    `ui::ContextFactory`, and connects the two halves directly instead of over
+    Mojo. Ash still gets the factory through the same `ShellInitParams` field,
+    so start-up order and appearance do not change.
+  - `lumen/lumen_keyboard_ui_factory.{h,cc}` (`LumenKeyboardUIFactory`) makes
+    the virtual keyboard window itself: an Aura window on the bottom third of
+    the primary display, with the load callback Ash waits for.
+
+  The compositor code is Chromium's in-process compositor, compiled for LDE
+  through `//lumen:lde_in_process_compositor` in `lumen/BUILD.gn`. Its sources
+  stay where they are (`components/viz/test`, `ui/compositor/test`), because
+  they are the same code path Chrome's tests exercise; copying them into
+  `lumen/` would drift. Three small edits make that possible:
+  - `gpu/ipc/BUILD.gn`: `gl_in_process_context` is no longer test-only. LDE's
+    compositor needs the in-process command buffer as product code.
+  - `components/viz/test/test_gpu_service_holder.cc`: the gtest reset listener
+    is left out when `LUMEN_IN_PROCESS_COMPOSITOR` is defined, so the file
+    compiles without gtest. The test build is unchanged.
+  - `ui/compositor/test/in_process_context_factory.{h,cc}`: the task graph
+    runner is `cc::SingleThreadTaskGraphRunner` (product code) instead of the
+    test subclass, started in the constructor and shut down in the destructor,
+    and a dead `ui/gl/test` include is gone.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so nothing was generated or
+  compiled. Unbuilt risks, in order: the dependency list of
+  `//lumen:lde_in_process_compositor` is copied from the two test targets that
+  built these sources and may miss one label; `//ash` itself must not pull a
+  test-only target, or `gn gen` stops on that edge with the exact label.
+
+- **Tiled-state notification widened for the Wayland client.** The first
+  Wayland compile after L1 stopped at
+  `ui/ozone/platform/wayland/host/wayland_toplevel_window.cc:859`:
+  `no member named 'OnWindowTiledStateChanged' in 'ui::PlatformWindowDelegate'`.
+  The delegate method was behind `#if BUILDFLAG(IS_LINUX)` in
+  `ui/platform_window/platform_window_delegate.{h,cc}`, but the Wayland client
+  calls it on every platform it builds for, and the platform now builds for
+  ChromeOS. The gate is `IS_LINUX || IS_CHROMEOS`, which matches the two other
+  Wayland-driven tiling sites (`platform_window_init_properties.h`) and keeps
+  the empty default implementation for delegates that ignore tiling. No other
+  Linux-only method of the delegate is called from the Wayland client.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
