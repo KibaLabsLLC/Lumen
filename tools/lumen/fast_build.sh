@@ -95,6 +95,15 @@ if [ ! -f build/config/BUILDCONFIG.gn ]; then
   exit 1
 fi
 
+# LDE builds the Wayland Ozone platform by default (lde_ozone_platform_wayland
+# in build/config/ozone.gni), and its sources come from DEPS. Say so here
+# instead of failing later in gn with a missing source path.
+if [ ! -d third_party/wayland/src/src ]; then
+  echo "fast_build: third_party/wayland/src is empty; run 'gclient sync'." >&2
+  echo "fast_build: the default build needs it for the Wayland platform." >&2
+  exit 1
+fi
+
 # Syntax-check one file with the flags gn recorded for it.
 syntax_check() {
   local src=$1
@@ -252,13 +261,6 @@ if command -v siso >/dev/null 2>&1; then
   echo "use_siso = true" >> "$out/args.gn"
 else
   echo "fast_build: siso not on PATH - building with ninja (siso is faster)." >&2
-fi
-
-# Extra lines for args.gn, so a wrapper script can add one arg without copying
-# the block above (tools/lumen/build_wayland.sh does this). Unset is the normal
-# case, and then args.gn is exactly what it was before this hook existed.
-if [ -n "${GN_ARGS_EXTRA:-}" ]; then
-  printf '\n# Added by GN_ARGS_EXTRA.\n%s\n' "$GN_ARGS_EXTRA" >> "$out/args.gn"
 fi
 
 # gn re-reads every BUILD.gn on any change; --fail-on-unused-args catches an

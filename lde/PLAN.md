@@ -51,7 +51,7 @@ So LDE can be one of two things:
 | # | Deliverable | Size | Notes |
 | --- | --- | --- | --- |
 | L0 | The product is LDE: the GN target is `//lumen:lde`, the binary file stays `chrome`, the start-up log names LDE, same three paks | Small | Done. See 5. |
-| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` behind `lde_ozone_platform_wayland`, and let LDE run with `--ozone-platform=wayland` | Medium | Done in the build files, not built yet. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
+| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` under `lde_ozone_platform_wayland`, and let LDE run with `--ozone-platform=wayland` | Medium | Done in the build files, on by default, not built yet. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
 | L2 | LDE owns the session: no ChromeOS D-Bus services required, own settings app, own lock screen, own launcher data | Medium | Most of `ash/` already runs with fake clients (`lumen/ash_shell_init.cc`). |
 | L3 | LDE is the compositor: `wayland_server` + GBM/EGL + Skia, `wl_compositor`, `xdg_shell`, `wl_seat`, `wl_shm`, dmabuf, and surface capture into cc | Large | This is the step that makes LDE Wayland native in the real sense. `ash` windows and other apps' surfaces then share one compositor. |
 | L4 | Replace Views with an LDE toolkit | Very large | The only path to "no Chromium code". Each widget class moves one at a time; the shell keeps building throughout. |
@@ -78,11 +78,14 @@ LDE its own product and give a Wayland path to test on.
   `lde`, `output_name = "chrome"` writes the same file, `group("chrome")`
   keeps `//lumen:chrome` and `ninja chrome` working, and the first log line
   names LDE and its version. No behaviour change.
-- **L1 wired, not built.** One new GN arg, `lde_ozone_platform_wayland`, in
-  `build/config/ozone.gni`. With it off, nothing changes: `ozone_platform`
-  stays `"x11"` and `ozone_platform_wayland` stays `false` on ChromeOS. With it
-  on, that file turns `ozone_platform_wayland = true` in the `is_chromeos`
-  branch, and these gates let the platform land:
+- **L1 wired, on by default, not built.** One new GN arg,
+  `lde_ozone_platform_wayland`, in `build/config/ozone.gni`. It defaults to
+  `true`, so every LDE build for the ChromeOS target compiles the Wayland
+  platform next to x11 and drm: that file turns
+  `ozone_platform_wayland = true` in the `is_chromeos` branch. Set
+  `lde_ozone_platform_wayland = false` in `args.gn` for the old pair. The
+  default `ozone_platform` stays `"x11"`; the session picks Wayland at run
+  time. These gates let the platform land:
   - `ui/ozone/BUILD.gn`: adds `platform/wayland` when
     `is_linux || (is_chromeos && lde_ozone_platform_wayland)`.
   - `ui/ozone/platform/wayland/BUILD.gn`: `assert(is_linux || is_chromeos)`.
@@ -99,7 +102,9 @@ LDE its own product and give a Wayland path to test on.
 
   Wayland client libraries need no system package: `use_system_libwayland` is
   `false` by default, so the sources come from `third_party/wayland/src` and
-  `third_party/wayland-protocols/src`, which DEPS fetches.
+  `third_party/wayland-protocols/src`, which DEPS fetches. The default build now
+  needs them, so `tools/lumen/fast_build.sh` stops with a `gclient sync` message
+  when they are not there.
 
   **Not checked:** this workspace has no `gn`, `ninja` or `clang`, so the files
   were read, not generated. Unbuilt risks, in order:
@@ -113,17 +118,16 @@ LDE its own product and give a Wayland path to test on.
      place themselves for a compositor that owns the output. That is a run-time
      finding, not a build one.
 
-  Build and try it with one command:
+  Build and try it with the normal build:
 
   ```
-  tools/lumen/build_wayland.sh
-  WAYLAND_DISPLAY=wayland-0 out/wayland/chrome --ozone-platform=wayland
+  tools/lumen/fast_build.sh
+  WAYLAND_DISPLAY=wayland-0 out/fast/chrome --ozone-platform=wayland
   ```
 
-  `build_wayland.sh` builds in `out/wayland`, so `out/fast` and `out/Ash` keep
-  the args they had. It calls `fast_build.sh` and passes the one extra arg
-  through `GN_ARGS_EXTRA`; that variable is empty on a plain run, so the default
-  `args.gn` is byte for byte the file it was before.
+  No extra flag is needed: the Wayland platform is in the default build. A
+  ChromeOS package build (`out/Ash`) gets it too, so a build with
+  `target_os="chromeos"` needs the DEPS Wayland sources synced.
 
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
