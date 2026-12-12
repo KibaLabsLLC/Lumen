@@ -51,7 +51,7 @@ So LDE can be one of two things:
 | # | Deliverable | Size | Notes |
 | --- | --- | --- | --- |
 | L0 | The product is LDE: the GN target is `//lumen:lde`, the binary file stays `chrome`, the start-up log names LDE, same three paks | Small | Done. See 5. |
-| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` under `lde_ozone_platform_wayland`, and let LDE run with `--ozone-platform=wayland` | Medium | Done in the build files, on by default, not built yet. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
+| L1 | Wayland client: build `ui/ozone/platform/wayland` for `is_chromeos` under `lde_ozone_platform_wayland`, and make it the default platform | Medium | Done in the build files, on by default, not built yet. LDE is then a Wayland app under another compositor — useful for testing, not yet a desktop. |
 | L2 | LDE owns the session: no ChromeOS D-Bus services required, own settings app, own lock screen, own launcher data | Medium | Most of `ash/` already runs with fake clients (`lumen/ash_shell_init.cc`). |
 | L3 | LDE is the compositor: `wayland_server` + GBM/EGL + Skia, `wl_compositor`, `xdg_shell`, `wl_seat`, `wl_shm`, dmabuf, and surface capture into cc | Large | This is the step that makes LDE Wayland native in the real sense. `ash` windows and other apps' surfaces then share one compositor. |
 | L4 | Replace Views with an LDE toolkit | Very large | The only path to "no Chromium code". Each widget class moves one at a time; the shell keeps building throughout. |
@@ -83,9 +83,11 @@ LDE its own product and give a Wayland path to test on.
   `true`, so every LDE build for the ChromeOS target compiles the Wayland
   platform next to x11 and drm: that file turns
   `ozone_platform_wayland = true` in the `is_chromeos` branch. Set
-  `lde_ozone_platform_wayland = false` in `args.gn` for the old pair. The
-  default `ozone_platform` stays `"x11"`; the session picks Wayland at run
-  time. The arg has its own `declare_args()` call, above the platform block:
+  `lde_ozone_platform_wayland = false` in `args.gn` for the old pair. With the
+  arg on, `ozone_platform` is `"wayland"`, so LDE starts as a Wayland client
+  unless the command line says `--ozone-platform=x11` or `=drm`. Both of those
+  platforms are still built. The arg has its own `declare_args()` call, above
+  the platform block:
   gn refuses to read an arg in the same call that declares it, and the first
   `gn gen` in the KibaOS package build failed on exactly that
   (`//build/config/ozone.gni:87`). These gates let the platform land:
@@ -122,12 +124,17 @@ LDE its own product and give a Wayland path to test on.
   3. Ash on a Wayland client is not a full desktop: the shelf and windows may
      place themselves for a compositor that owns the output. That is a run-time
      finding, not a build one.
+  4. `ui/gl/BUILD.gn` adds the `OZONE_PLATFORM_IS_X11` define only when
+     `ozone_platform == "x11"`, so it is absent now. Its only use,
+     `ui/gl/gl_switches.cc`, is inside `BUILDFLAG(IS_LINUX)`, which is false on
+     this target, so nothing changes there.
 
   Build and try it with the normal build:
 
   ```
   tools/lumen/fast_build.sh
-  WAYLAND_DISPLAY=wayland-0 out/fast/chrome --ozone-platform=wayland
+  WAYLAND_DISPLAY=wayland-0 out/fast/chrome
+  out/fast/chrome --ozone-platform=x11   # the other platform, still built
   ```
 
   No extra flag is needed: the Wayland platform is in the default build. A
@@ -143,6 +150,13 @@ LDE its own product and give a Wayland path to test on.
   ```
   Exec=/usr/bin/chromiumos-ash-session --ozone-platform=wayland
   ```
+
+  For Wayland to be the default of the whole session, the KibaOS defaults have
+  to change too, and they are also outside this tree:
+  `KIBAOS_USE_XWAYLAND` defaults to `1` in `chromiumos-ash-session.sh`, which
+  exports `KIBAOS_OZONE_PLATFORM=x11`, and `chromiumos-ash.sh` reads that into
+  `--ozone-platform`. Either set `KIBAOS_OZONE_PLATFORM=wayland` in the session
+  entry above, or default `KIBAOS_USE_XWAYLAND` to `0`.
 
   The argument reaches the browser unchanged: the wrapper passes `"$@"` to
   `chromiumos-ash-session-child`, which passes `"$@"` to `chromiumos-ash`,
