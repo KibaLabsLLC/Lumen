@@ -78,6 +78,15 @@ LDE its own product and give a Wayland path to test on.
   `lde`, `output_name = "chrome"` writes the same file, `group("chrome")`
   keeps `//lumen:chrome` and `ninja chrome` working, and the first log line
   names LDE and its version. No behaviour change.
+- **GN test-only edge fixed.** The second `gn gen` in the KibaOS package build
+  failed on `//lumen/BUILD.gn:232`: `group("chrome")` was not test-only but
+  depends on `//lumen:lde`, which is, and gn refuses that edge. The group now
+  sets `testonly = true`. Its parent `gn_all` in `//BUILD.gn` is already
+  test-only, so no other edge changes. Building `//lumen:chrome` or
+  `ninja chrome` directly is still allowed: gn checks dependency edges only.
+  The cause, `lumen/ash_shell_init.cc` using `ui::TestContextFactories` and
+  `keyboard::TestKeyboardUIFactory`, stays until LDE has a production
+  compositor and virtual-keyboard factory; that is the L3 work.
 - **L1 wired, on by default, not built.** One new GN arg,
   `lde_ozone_platform_wayland`, in `build/config/ozone.gni`. It defaults to
   `true`, so every LDE build for the ChromeOS target compiles the Wayland

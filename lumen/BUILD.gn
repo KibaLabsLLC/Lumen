@@ -223,7 +223,13 @@ executable("lde") {
 
 # The old target name. //BUILD.gn, the infra compile target lists and existing
 # build commands still ask for //lumen:chrome, and they build the same binary.
+#
+# testonly because //lumen:lde is testonly, and gn refuses that edge from a
+# target that is not. The dependency is the LDE graph, not a test. Building
+# //lumen:chrome (or `ninja chrome`) directly is allowed whatever this flag
+# says; only a dependency edge would be refused.
 group("chrome") {
+  testonly = true
   deps = [ ":lde" ]
   data_deps = [ ":lde" ]
 }
