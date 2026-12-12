@@ -134,5 +134,21 @@ LDE its own product and give a Wayland path to test on.
   ChromeOS package build (`out/Ash`) gets it too, so a build with
   `target_os="chromeos"` needs the DEPS Wayland sources synced.
 
+- **Session entry, outside this checkout.** The KibaOS Wayland session entry
+  is `chromiumos-ash/chromiumos-ash-wayland.desktop` in the KibaOS repository,
+  not in this tree. It needs the platform flag, because
+  `chromiumos-ash-session.sh` defaults `KIBAOS_OZONE_PLATFORM` to `x11` when
+  Xwayland is on, which it is by default:
+
+  ```
+  Exec=/usr/bin/chromiumos-ash-session --ozone-platform=wayland
+  ```
+
+  The argument reaches the browser unchanged: the wrapper passes `"$@"` to
+  `chromiumos-ash-session-child`, which passes `"$@"` to `chromiumos-ash`,
+  which appends its own arguments after its `--ozone-platform="${KIBAOS_OZONE_PLATFORM}"`.
+  Chrome keeps the last value of a switch, so the entry decides. The x11 entry
+  (`chromiumos-ash.desktop`) is not touched.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
