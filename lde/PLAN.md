@@ -103,8 +103,10 @@ LDE its own product and give a Wayland path to test on.
   Wayland client libraries need no system package: `use_system_libwayland` is
   `false` by default, so the sources come from `third_party/wayland/src` and
   `third_party/wayland-protocols/src`, which DEPS fetches. The default build now
-  needs them, so `tools/lumen/fast_build.sh` stops with a `gclient sync` message
-  when they are not there.
+  needs them, so `tools/lumen/fast_build.sh` prints a `gclient sync` warning
+  when they are not there. It is only a warning: a build with
+  `lde_ozone_platform_wayland = false` does not need them, and gn reports the
+  missing file itself when the platform is on.
 
   **Not checked:** this workspace has no `gn`, `ninja` or `clang`, so the files
   were read, not generated. Unbuilt risks, in order:

@@ -96,12 +96,12 @@ if [ ! -f build/config/BUILDCONFIG.gn ]; then
 fi
 
 # LDE builds the Wayland Ozone platform by default (lde_ozone_platform_wayland
-# in build/config/ozone.gni), and its sources come from DEPS. Say so here
-# instead of failing later in gn with a missing source path.
+# in build/config/ozone.gni), and its sources come from DEPS. Warn only: a
+# build with that arg off does not need them, and gn names the real missing
+# file when it is on.
 if [ ! -d third_party/wayland/src/src ]; then
   echo "fast_build: third_party/wayland/src is empty; run 'gclient sync'." >&2
-  echo "fast_build: the default build needs it for the Wayland platform." >&2
-  exit 1
+  echo "fast_build: lde_ozone_platform_wayland (on by default) needs it." >&2
 fi
 
 # Syntax-check one file with the flags gn recorded for it.
