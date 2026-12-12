@@ -236,5 +236,32 @@ LDE its own product and give a Wayland path to test on.
   the empty default implementation for delegates that ignore tiling. No other
   Linux-only method of the delegate is called from the Wayland client.
 
+- **Test-only sweep of the whole LDE closure: no edge to fix.** gn refuses a
+  `deps`, `public_deps` or `data_deps` edge from a target that is not test-only
+  to one that is (`CheckTestonly` in `target.cc` reads `DEPS_ALL`, which
+  includes data deps). The package build has no gn here, so
+  `tools/lumen/testonly_sweep.py` reads the BUILD.gn files itself: it parses
+  2,963 files into 14,163 targets, over-approximates every `if` branch as
+  taken, and walks the closure from `//lumen:lde`. Result: **2,048 targets and
+  no production-to-test-only edge.** The one real edge, `group("chrome")` to
+  `//lumen:lde`, is gone because neither target is test-only any more.
+  `//ui/ozone/BUILD.gn` adds the platform through the `ozone_platform_deps`
+  variable, so the script also starts from the three platforms LDE builds
+  (`wayland`, `x11`, `drm:gbm`); that puts the new Wayland client
+  (`//ui/ozone/platform/wayland:wayland`, 94 deps) in the walk, and it is
+  clean. LDE's own targets (`lde`, `ash_shell_init`,
+  `lde_in_process_compositor`, `kibaos_glue`, `kibaos_widgets`,
+  `lumen_shell_delegate`) depend only on production labels; their three
+  unresolved deps are `//third_party/icu:icudata` and the two
+  `//third_party/dawn` labels, which are a pruned checkout here and are used by
+  the rest of the tree at the same labels.
+
+  **Not checked:** this is a static read of the build files, not `gn gen`. It
+  cannot see a target whose name comes from a variable, and 172 labels stay
+  unresolved because a template generates them (`*_grit`, `*_shared`) or the
+  directory is pruned (`third_party/icu`, `third_party/angle`,
+  `third_party/dawn`). A real gn run is still the proof; this sweep removes the
+  test-only class from that run.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
