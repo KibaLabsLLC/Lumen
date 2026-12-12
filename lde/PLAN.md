@@ -87,6 +87,23 @@ LDE its own product and give a Wayland path to test on.
   The cause, `lumen/ash_shell_init.cc` using `ui::TestContextFactories` and
   `keyboard::TestKeyboardUIFactory`, stays until LDE has a production
   compositor and virtual-keyboard factory; that is the L3 work.
+- **Missing overlay-prioritizer protocol fixed.** The first Wayland compile
+  stopped at `ui/ozone/platform/wayland/common/wayland_object.cc:22`:
+  `'overlay-prioritizer-client-protocol.h' file not found`. The commit that
+  dropped exo (`1e52f27b73`) also removed `components/exo/wayland/protocol`,
+  which generated that header for the Wayland client and its test server. I
+  restored only that protocol at its upstream path and label:
+  `components/exo/wayland/protocol/overlay-prioritizer.xml` (from `53bc98e118`)
+  and a `BUILD.gn` with `wayland_protocol("overlay_prioritizer_protocol")`.
+  `ui/ozone/platform/wayland/BUILD.gn` now depends on that label in `:wayland`
+  and in `ui_test_support`. The other three exo protocols
+  (aura shell, aura output management, surface augmenter) are not referenced
+  anywhere in the tree, so they stay out. A sweep of every
+  `*-client-protocol.h` / `*-server-protocol.h` include in the tree against the
+  XML in each `wayland_protocol()` target now reports no gap.
+
+  **Not checked:** the same as above, no `gn` and no `ninja` here. The next
+  package build must confirm the header generates and the client compiles.
 - **L1 wired, on by default, not built.** One new GN arg,
   `lde_ozone_platform_wayland`, in `build/config/ozone.gni`. It defaults to
   `true`, so every LDE build for the ChromeOS target compiles the Wayland

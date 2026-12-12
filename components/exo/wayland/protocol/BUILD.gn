@@ -1,0 +1,13 @@
+# Copyright 2018 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+import("//third_party/wayland/wayland_protocol.gni")
+
+# KibaOS dropped components/exo, but the Wayland client in
+# ui/ozone/platform/wayland still speaks this protocol (host/overlay_prioritizer
+# and the test server support both include its generated headers). Keep the
+# Chromium-authored XML at its upstream path and label, so a later patch or a
+# future re-add of exo finds it where it expects it.
+wayland_protocol("overlay_prioritizer_protocol") {
+  sources = [ "overlay-prioritizer.xml" ]
+}
