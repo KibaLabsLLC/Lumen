@@ -85,7 +85,10 @@ LDE its own product and give a Wayland path to test on.
   `ozone_platform_wayland = true` in the `is_chromeos` branch. Set
   `lde_ozone_platform_wayland = false` in `args.gn` for the old pair. The
   default `ozone_platform` stays `"x11"`; the session picks Wayland at run
-  time. These gates let the platform land:
+  time. The arg has its own `declare_args()` call, above the platform block:
+  gn refuses to read an arg in the same call that declares it, and the first
+  `gn gen` in the KibaOS package build failed on exactly that
+  (`//build/config/ozone.gni:87`). These gates let the platform land:
   - `ui/ozone/BUILD.gn`: adds `platform/wayland` when
     `is_linux || (is_chromeos && lde_ozone_platform_wayland)`.
   - `ui/ozone/platform/wayland/BUILD.gn`: `assert(is_linux || is_chromeos)`.

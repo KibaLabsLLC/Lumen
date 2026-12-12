@@ -33,6 +33,17 @@ declare_args() {
   enable_opengl_apitrace = false
 }
 
+# LDE only: compile the Wayland Ozone platform for the ChromeOS target, so LDE
+# can start with --ozone-platform=wayland. It is on by default: Wayland is part
+# of the normal LDE build, next to x11 and drm. Set it to false in args.gn to
+# build the old pair (x11 and drm) only.
+#
+# This arg has its own declare_args() call because it is read in the block
+# below, and gn rejects a read of an arg declared in the same call.
+declare_args() {
+  lde_ozone_platform_wayland = true
+}
+
 declare_args() {
   # The platform that will used at runtime by default. This can be overridden
   # with the command line flag --ozone-platform=<platform>.
@@ -55,12 +66,6 @@ declare_args() {
 
   # Compile the 'wayland' platform.
   ozone_platform_wayland = false
-
-  # LDE only: compile the Wayland Ozone platform for the ChromeOS target, so
-  # LDE can start with --ozone-platform=wayland. It is on by default: Wayland
-  # is part of the normal LDE build, next to x11 and drm. Set it to false in
-  # args.gn to build the old pair (x11 and drm) only.
-  lde_ozone_platform_wayland = true
 
   if (ozone_auto_platforms) {
     # Use headless as the default platform unless modified below.
