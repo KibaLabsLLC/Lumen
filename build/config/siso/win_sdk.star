@@ -152,7 +152,6 @@ def __input_deps(ctx):
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/wtsapi32.h"),
             # third_party/dawn/include/dawn/native includes "DXGI1_4.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "shared/DXGI1_4.h"),
-            # v8/src/diagnostics includes "versionhelpers.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/versionhelpers.h"),
             # ui/gfx/ includes "DXGIType.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "shared/DXGIType.h"),
@@ -194,7 +193,6 @@ def __input_deps(ctx):
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/dhcpcsdk.h"),
             # third_party/dawn/third_party/glfw includes "xinput.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/xinput.h"),
-            # v8/tools/v8windbg includes "pathcch.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/pathcch.h"),
             # remoting/host includes "rpcproxy.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/rpcproxy.h"),

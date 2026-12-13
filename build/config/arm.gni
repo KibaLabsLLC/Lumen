@@ -74,15 +74,13 @@ if (current_cpu == "arm" || current_cpu_arch == "arm") {
     if ((is_android || is_linux) && target_cpu == "arm64") {
       # Enable PAC and BTI on AArch64 Linux/Android systems.
       # target_cpu == "arm64" filters out some cases (e.g. the ChromeOS x64
-      # MSAN build) where the target platform is x64, but V8 is configured to
-      # use the arm64 simulator.
+      # MSAN build) where the target platform is x64.
       arm_control_flow_integrity = "standard"
     }
 
     if (host_os == "mac" && host_cpu == "arm64") {
-      # Disable ARM integrity flow or build
-      # will fail because of this issue
-      # https://groups.google.com/g/v8-users/c/rykJ2F9RIcc/m/QKpWNoeJDgAJ
+      # Disable ARM control flow integrity on an arm64 Mac host, or the
+      # build fails to link.
       arm_control_flow_integrity = "none"
     }
   }

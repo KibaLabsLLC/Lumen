@@ -1618,10 +1618,9 @@ config("clang_warning_suppression") {
 # into C arrays. This aligns with libc++ hardening for
 # `std::array::operator[]`.
 #
-# This config appears to tip "ASan Debug (32-bit x86 with V8-ARM)" just
-# over the brink and prevent ASan from grabbing its necessary 512 MB of
-# address space. (N.B. the issue is not seen on its release counterpart,
-# and it might have been possible to mitigate with
+# This config can push a 32-bit ASan build over the address space it has and
+# keep ASan from grabbing its necessary 512 MB. (N.B. the issue is not seen on
+# its release counterpart, and it might have been possible to mitigate with
 # `is_component_build = false`.)
 #
 # See also: https://crbug.com/40891132#comment10

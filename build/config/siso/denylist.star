@@ -45,7 +45,6 @@ def __step_config(ctx, step_config):
         # Invokes dpkg-buildpackage which requires debhelper (dh) not present in
         # the RBE worker container image.
         "remoting/host/installer/linux/build_deb.py",
-        "testing/libfuzzer/fuzzers/generate_v8_inspector_fuzzer_corpus.py",
         "testing/scripts/rust/generate_script.py",
         # Dynamically walks and loads 160+ translated grd files (xtb) and requires
         # full grit python libraries. Too many dynamic dependencies to track.
@@ -97,17 +96,6 @@ def __step_config(ctx, step_config):
         "tools/polymer/css_to_wrapper.py",
         "tools/polymer/html_to_wrapper.py",
         "ui/webui/resources/tools/bundle_js.py",
-        "v8/third_party/inspector_protocol/code_generator.py",
-        # compare-checked-in-headers.py in --update mode
-        # (regen_checked_in_generated_headers) reads and writes checked-in
-        # files under v8/src/gen/ in the source tree without declaring them as
-        # action inputs or outputs, making it incompatible with RBE sandboxes.
-        "v8/tools/compare-checked-in-headers.py",
-        # metagen.py executes `gn desc` at action runtime to query compile flags,
-        # which requires `.gn` and repository build files. Additionally, it
-        # parses C++ headers via libclang without declaring them as action inputs
-        # (relying on depfiles instead), making it incompatible with RBE sandboxes.
-        "v8/tools/metagen/metagen.py",
     ]
 
     for py_file in python_scripts:
@@ -148,16 +136,7 @@ def __step_config(ctx, step_config):
             "remote": False,
         })
 
-    binary_files = [
-        "./v8_context_snapshot_generator",
-    ]
-
-    for binary_file in binary_files:
-        step_config["rules"].append({
-            "name": binary_file,
-            "command_prefix": platform.python_bin + " ../../build/gn_run_binary.py " + binary_file,
-            "remote": False,
-        })
+)
 
     if config.get(ctx, "default-remote"):
         step_config["rules"].extend([

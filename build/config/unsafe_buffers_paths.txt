@@ -31,7 +31,6 @@ $../../
 +third_party/ipcz/
 +third_party/liburlpattern/
 -tools/
--v8/
 
 # Support for ANGLE repository:
 # These directories are excluded

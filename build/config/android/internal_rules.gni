@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 # Do not add any imports to non-//build directories here.
-# Some projects (e.g. V8) do not have non-build directories DEPS'ed in.
+# Some projects do not have non-build directories DEPS'ed in.
 import("//build/config/android/channel.gni")
 import("//build/config/android/config.gni")
 import("//build/config/android/jdk.gni")

@@ -21,29 +21,14 @@
 #include "third_party/blink/public/platform/scheduler/test/renderer_scheduler_test_support.h"
 #include "third_party/blink/public/platform/scheduler/web_thread_scheduler.h"
 #include "third_party/blink/public/web/blink.h"
-#include "tools/v8_context_snapshot/buildflags.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/base/ui_base_paths.h"
-#include "v8/include/v8.h"
-
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-#include "gin/v8_initializer.h"
-#endif
 
 #if BUILDFLAG(ENABLE_PDF_INK2)
 #include "pdf/test/pdf_ink_test_helpers.h"
 #endif  // BUILDFLAG(ENABLE_PDF_INK2)
 
 namespace {
-
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-constexpr gin::V8SnapshotFileType kSnapshotType =
-#if BUILDFLAG(USE_V8_CONTEXT_SNAPSHOT)
-    gin::V8SnapshotFileType::kWithAdditionalContext;
-#else
-    gin::V8SnapshotFileType::kDefault;
-#endif  // BUILDFLAG(USE_V8_CONTEXT_SNAPSHOT)
-#endif  // defined(V8_USE_EXTERNAL_STARTUP_DATA)
 
 class BlinkPlatformForTesting : public blink::Platform {
  public:
@@ -89,23 +74,16 @@ class PdfTestSuite final : public base::TestSuite {
 
     mojo::core::Init();
 
-#if defined(V8_USE_EXTERNAL_STARTUP_DATA)
-    gin::V8Initializer::LoadV8Snapshot(kSnapshotType);
-#endif
-
     blink::Platform::InitializeBlink();
     platform_ = std::make_unique<BlinkPlatformForTesting>();
 
     mojo::BinderMap binders;
     blink::InitializeWithoutIsolateForTesting(
         platform_.get(), &binders, platform_->GetMainThreadScheduler());
-    v8::Isolate* isolate = blink::CreateMainThreadIsolate();
-    chrome_pdf::SetBlinkIsolate(isolate);
     InitializeResourceBundle();
   }
 
   void Shutdown() override {
-    chrome_pdf::SetBlinkIsolate(nullptr);
     platform_.reset();
     ui::ResourceBundle::CleanupSharedInstance();
     base::TestSuite::Shutdown();

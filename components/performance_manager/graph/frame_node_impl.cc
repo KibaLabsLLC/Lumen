@@ -17,7 +17,6 @@
 #include "components/performance_manager/graph/page_node_impl.h"
 #include "components/performance_manager/graph/process_node_impl.h"
 #include "components/performance_manager/graph/worker_node_impl.h"
-#include "components/performance_manager/public/v8_memory/web_memory.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_frame_host.h"
 #include "mojo/public/cpp/bindings/message.h"
@@ -243,9 +242,8 @@ void FrameNodeImpl::CrossProcessSubframeRenderProcessGone() {
 void FrameNodeImpl::OnWebMemoryMeasurementRequested(
     mojom::WebMemoryMeasurement::Mode mode,
     OnWebMemoryMeasurementRequestedCallback callback) {
-  v8_memory::WebMeasureMemory(
-      this, mode, v8_memory::WebMeasureMemorySecurityChecker::Create(),
-      std::move(callback), mojo::GetBadMessageCallback());
+  // This tree has no JavaScript engine, so there is no memory to measure.
+  std::move(callback).Run(mojom::WebMemoryMeasurement::New());
 }
 
 void FrameNodeImpl::OnFreezingOriginTrialOptOut() {

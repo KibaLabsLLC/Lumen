@@ -14,7 +14,6 @@ load("./devtools_frontend.star", "devtools_frontend")
 load("./nasm_linux.star", "nasm")
 load("./platform.star", "platform")
 load("./proto_linux.star", "proto")
-load("./v8.star", "v8")
 
 def __filegroups(ctx):
     fg = {}
@@ -66,7 +65,6 @@ def __step_config(ctx, step_config):
     step_config = devtools_frontend.step_config(ctx, step_config)
     step_config = nasm.step_config(ctx, step_config)
     step_config = proto.step_config(ctx, step_config)
-    step_config = v8.step_config(ctx, step_config)
 
     step_config["rules"].extend([
         {

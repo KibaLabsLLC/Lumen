@@ -445,7 +445,7 @@ EVENT_TYPE(BAD_PROXY_LIST_REPORTED)
 EVENT_TYPE(PROXY_LIST_FALLBACK)
 
 // ------------------------------------------------------------------------
-// ProxyResolverV8Tracing
+// PAC script resolver
 // ------------------------------------------------------------------------
 
 // This event is emitted when a javascript error has been triggered by a

@@ -20,7 +20,6 @@
 #include "components/performance_manager/graph/worker_node_impl.h"
 #include "components/performance_manager/public/execution_context/execution_context_registry.h"
 #include "components/performance_manager/scenarios/browser_performance_scenarios.h"
-#include "components/performance_manager/v8_memory/v8_context_tracker.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/tracing_support.h"
@@ -132,28 +131,18 @@ void ProcessNodeImpl::OnV8ContextCreated(
     mojom::IframeAttributionDataPtr iframe_attribution_data) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   DCHECK_EQ(process_type_, content::PROCESS_TYPE_RENDERER);
-  if (auto* tracker = v8_memory::V8ContextTracker::GetFromGraph(graph())) {
-    tracker->OnV8ContextCreated(PassKey(), this, *description,
-                                std::move(iframe_attribution_data));
-  }
 }
 
 void ProcessNodeImpl::OnV8ContextDetached(
     const blink::V8ContextToken& v8_context_token) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   DCHECK_EQ(process_type_, content::PROCESS_TYPE_RENDERER);
-  if (auto* tracker = v8_memory::V8ContextTracker::GetFromGraph(graph())) {
-    tracker->OnV8ContextDetached(PassKey(), this, v8_context_token);
-  }
 }
 
 void ProcessNodeImpl::OnV8ContextDestroyed(
     const blink::V8ContextToken& v8_context_token) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   DCHECK_EQ(process_type_, content::PROCESS_TYPE_RENDERER);
-  if (auto* tracker = v8_memory::V8ContextTracker::GetFromGraph(graph())) {
-    tracker->OnV8ContextDestroyed(PassKey(), this, v8_context_token);
-  }
 }
 
 void ProcessNodeImpl::OnRemoteIframeAttached(
@@ -181,18 +170,6 @@ void ProcessNodeImpl::OnRemoteIframeAttached(
   // TODO(crbug.com/40132061): Write an end-to-end browsertest that covers
   // this case once all parts of the measure memory API are hooked up.
 
-  if (auto* tracker = v8_memory::V8ContextTracker::GetFromGraph(graph())) {
-    auto* ec_registry =
-        execution_context::ExecutionContextRegistry::GetFromGraph(graph());
-    DCHECK(ec_registry);
-    auto* parent_frame_node =
-        ec_registry->GetFrameNodeByFrameToken(parent_frame_token);
-    if (parent_frame_node) {
-      tracker->OnRemoteIframeAttached(
-          PassKey(), FrameNodeImpl::FromNode(parent_frame_node),
-          remote_frame_token, std::move(iframe_attribution_data));
-    }
-  }
 }
 
 void ProcessNodeImpl::OnRemoteIframeDetached(
@@ -200,18 +177,6 @@ void ProcessNodeImpl::OnRemoteIframeDetached(
     const blink::RemoteFrameToken& remote_frame_token) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   DCHECK_EQ(process_type_, content::PROCESS_TYPE_RENDERER);
-  if (auto* tracker = v8_memory::V8ContextTracker::GetFromGraph(graph())) {
-    auto* ec_registry =
-        execution_context::ExecutionContextRegistry::GetFromGraph(graph());
-    DCHECK(ec_registry);
-    auto* parent_frame_node =
-        ec_registry->GetFrameNodeByFrameToken(parent_frame_token);
-    if (parent_frame_node) {
-      tracker->OnRemoteIframeDetached(
-          PassKey(), FrameNodeImpl::FromNode(parent_frame_node),
-          remote_frame_token);
-    }
-  }
 }
 
 void ProcessNodeImpl::InitializeChildProcessCoordination(

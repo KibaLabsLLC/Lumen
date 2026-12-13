@@ -111,8 +111,8 @@ config("hide_all_but_jni") {
 
 config("lld_branch_target_hardening") {
   # Config opts a shared library into BTI linker hardening. This
-  # is an opt-in config (rather than default-enabled) to avoid
-  # interfering with the V8 CFI bots (crbug.com/1334614).
+  # is an opt-in config (rather than default-enabled) so that only a
+  # library that asks for it gets it.
   if (current_cpu == "arm64" && use_lld) {
     if (arm_control_flow_integrity == "standard") {
       # Linking objects without GNU_PROPERTY_AARCH64_FEATURE_1_BTI

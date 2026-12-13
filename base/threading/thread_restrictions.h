@@ -403,9 +403,6 @@ class PrinterQuery;
 void DumpMetafileIfDebugEnabled(const std::u16string&, const MetafilePlayer*);
 base::FilePath GetAbsoluteSystemDestinationLocation(const base::FilePath&);
 }  // namespace printing
-namespace proxy_resolver {
-class ScopedAllowThreadJoinForProxyResolverV8Tracing;
-}
 namespace remote_cocoa {
 class DroppedScreenShotCopierMac;
 class SelectFileDialogBridge;
@@ -921,8 +918,6 @@ class BASE_EXPORT
       MultiThreadedProxyResolverScopedAllowJoinOnIO;  // http://crbug.com/69710
   friend class net::NetworkChangeNotifierApple;       // http://crbug.com/125097
   friend class net::internal::AddressTrackerLinux;    // http://crbug.com/125097
-  friend class proxy_resolver::
-      ScopedAllowThreadJoinForProxyResolverV8Tracing;  // http://crbug.com/69710
   friend class remoting::AutoThread;  // https://crbug.com/944316
   friend class remoting::protocol::
       ScopedAllowSyncPrimitivesForWebRtcDataStreamAdapter;  // http://b/233844893

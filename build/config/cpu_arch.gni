@@ -4,13 +4,10 @@
 
 # The architecture the build is for, as the architecture configs name it.
 #
-# This file used to be v8_target_cpu.gni, with the arguments v8_target_cpu and
-# v8_current_cpu. V8 can generate code for one architecture and run it on
-# another (arm code under an x86 simulator), so the build carried a second
-# architecture next to target_cpu, and the V8 toolchains set it per build.
-# LDE has no V8 and those toolchains are gone, so there is only one
-# architecture, and these arguments now hold target_cpu and current_cpu for
-# the files that read them.
+# The build used to carry a second architecture next to target_cpu, for code
+# generated for one CPU and run on another. That engine and the toolchains
+# that set it are gone, so there is one architecture now, and these arguments
+# hold target_cpu and current_cpu for the files that read them.
 
 declare_args() {
   # The architecture the target code runs on. Empty means target_cpu. It can

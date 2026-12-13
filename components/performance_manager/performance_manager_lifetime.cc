@@ -33,7 +33,6 @@
 #include "components/performance_manager/public/graph/graph.h"
 #include "components/performance_manager/public/priority/priority_voting_system.h"
 #include "components/performance_manager/public/user_tuning/prefs.h"
-#include "components/performance_manager/v8_memory/v8_context_tracker.h"
 #include "components/prefs/pref_service.h"
 
 #if BUILDFLAG(IS_MAC)

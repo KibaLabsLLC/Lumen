@@ -8,7 +8,6 @@
 #include "components/performance_manager/public/decorators/page_live_state_decorator.h"
 #include "components/performance_manager/public/execution_context/execution_context_registry.h"
 #include "components/performance_manager/test_support/graph_test_harness.h"
-#include "components/performance_manager/v8_memory/v8_context_tracker.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -23,16 +22,10 @@ class GraphFeaturesTest : public ::testing::Test {
 TEST_F(GraphFeaturesTest, ConfigureGraph) {
   GraphFeatures features;
 
-  EXPECT_FALSE(features.flags().v8_context_tracker);
-  features.EnableV8ContextTracker();
-  EXPECT_TRUE(features.flags().v8_context_tracker);
-
   TestGraphImpl graph;
   graph.SetUp();
 
-  EXPECT_FALSE(v8_memory::V8ContextTracker::GetFromGraph(&graph));
   features.ConfigureGraph(&graph);
-  EXPECT_TRUE(v8_memory::V8ContextTracker::GetFromGraph(&graph));
 
   graph.TearDown();
 }
@@ -49,7 +42,6 @@ TEST_F(GraphFeaturesTest, EnableDefault) {
   EXPECT_EQ(1u, graph.GraphRegisteredCountForTesting());
   EXPECT_EQ(0u, graph.GraphOwnedCountForTesting());
   EXPECT_EQ(0u, graph.NodeDataDescriberCountForTesting());
-  EXPECT_FALSE(v8_memory::V8ContextTracker::GetFromGraph(&graph));
 
   // An empty config should install nothing.
   features.ConfigureGraph(&graph);
@@ -58,7 +50,6 @@ TEST_F(GraphFeaturesTest, EnableDefault) {
   EXPECT_EQ(0u, graph.NodeDataDescriberCountForTesting());
   EXPECT_TRUE(
       execution_context::ExecutionContextRegistry::GetFromGraph(&graph));
-  EXPECT_FALSE(v8_memory::V8ContextTracker::GetFromGraph(&graph));
 
   // Validate that the default configuration works as expected.
   features.EnableDefault();
@@ -67,7 +58,6 @@ TEST_F(GraphFeaturesTest, EnableDefault) {
   // Ensure the GraphRegistered objects can be queried directly.
   EXPECT_TRUE(
       execution_context::ExecutionContextRegistry::GetFromGraph(&graph));
-  EXPECT_TRUE(v8_memory::V8ContextTracker::GetFromGraph(&graph));
 
   graph.TearDown();
 }

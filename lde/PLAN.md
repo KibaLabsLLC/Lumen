@@ -738,5 +738,54 @@ LDE its own product and give a Wayland path to test on.
   in `build/config`, `net/log`, `base/threading` and `services/data_decoder`.
   None of them names a V8 label, and none is needed by LDE.
 
+- **The V8 code and comments are out of the tree.**
+
+  - `components/performance_manager`: `v8_memory/` (21 files) and
+    `public/v8_memory/` (2 headers) are deleted, with their entries in
+    `BUILD.gn`. The code that reached into them went too: the
+    `v8_context_tracker` feature bit and `EnableV8ContextTracker()`, the
+    `Install<V8ContextTracker>` call in `graph_features.cc`, its checks in
+    `graph_features_unittest.cc`, five `V8ContextTracker` call sites in
+    `process_node_impl.cc`, and an include in
+    `performance_manager_lifetime.cc`. `EnableMinimal()` now enables nothing,
+    so `WithMinimal()` equals `WithNone()`.
+  - `FrameNodeImpl::OnWebMemoryMeasurementRequested` stays, because the mojo
+    interface declares it; it now answers with an empty
+    `mojom::WebMemoryMeasurement` instead of running a script in the frame.
+  - `//tools/v8_context_snapshot`: deleted. `pdf/BUILD.gn` no longer deps on
+    its `buildflags` target, `pdf/test/run_all_unittests.cc` no longer
+    includes that header, `v8/include/v8.h`, `gin/v8_initializer.h`, the
+    snapshot type or the isolate, and the include rules in `pdf/test/DEPS`
+    and `services/data_decoder/DEPS` are gone.
+  - Comments: `build/config` (android rules, android `BUILD.gn`, `rust.gni`,
+    `compiler/BUILD.gn`, `host_byteorder.gni`, `arm.gni` twice, and this
+    tree's own note in `cpu_arch.gni`), the `net/log` event list section
+    header, and a line in `base/threading/thread_local_storage.cc`.
+    `base/threading/thread_restrictions.h` also loses the forward declaration
+    and `friend` for `ScopedAllowThreadJoinForProxyResolverV8Tracing`, which
+    no code uses now.
+  - Build plumbing that pointed at V8 tools that are gone:
+    `build/config/siso/v8.star` (torque and mksnapshot rules) with its `load`
+    and call in `siso/linux.star`, three `denylist.star` entries for deleted
+    V8 scripts, two `win_sdk.star` comments, the `-v8/` path in
+    `unsafe_buffers_paths.txt`, one `warning_suppression.txt` entry, and
+    `produce_v8_compile_hints = false` in the Fuchsia cast args.
+
+  **Checked:** "v8" in `build/config`, `net/log`, `base/threading` and
+  `components/performance_manager` now matches only ARM ISA names
+  (`arm64-v8a`, `armv8-a`, `Armv8`). No file includes a deleted header or
+  names a deleted target. Braces balance in the edited C++ files, the edited
+  `DEPS` files still parse as Python, the three sweeps pass, and the closure is
+  still 2,051 targets.
+
+  **Not checked:** no `gn` and no compiler, so nothing was generated or built.
+  The empty measurement and the no-op V8-context callbacks are read, not run.
+  **Kept on purpose:** `performance_manager`'s V8-context mojo interface
+  (`public/mojom/v8_contexts.mojom` and the `OnV8Context*` overrides that
+  implement it) and `public/mojom/web_memory.mojom`, because they are the
+  interface, not the engine; and the stale `+gin` include rules in
+  `pdf/DEPS` and four renderer components, which checkdeps reads but which
+  name no label.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

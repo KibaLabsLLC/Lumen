@@ -56,7 +56,6 @@ class GraphFeatures {
       bool resource_attribution_scheduler : 1;
       bool site_data_recorder : 1;
       bool tab_page_decorator : 1;
-      bool v8_context_tracker : 1;
       bool tracing_observers : 1;
     };
   };
@@ -132,22 +131,14 @@ class GraphFeatures {
     return *this;
   }
 
-  constexpr GraphFeatures& EnableV8ContextTracker() {
-    flags_.v8_context_tracker = true;
-    return *this;
-  }
-
   constexpr GraphFeatures& EnableTracingObservers() {
     flags_.tracing_observers = true;
     return *this;
   }
 
-  // Helper to enable the minimal set of features required for a content_shell
-  // browser to work.
-  constexpr GraphFeatures& EnableMinimal() {
-    EnableV8ContextTracker();
-    return *this;
-  }
+  // Helper to enable the minimal set of features. Nothing is left in it, so
+  // it is the same as WithNone().
+  constexpr GraphFeatures& EnableMinimal() { return *this; }
 
   // Helper to enable the default set of features. This is only intended for use
   // from production code.
@@ -164,7 +155,6 @@ class GraphFeatures {
     EnableProcessHostedContentTypesAggregator();
     EnableResourceAttributionScheduler();
     EnableTabPageDecorator();
-    EnableV8ContextTracker();
     EnableTracingObservers();
 
     if (ui::GetDeviceFormFactor() == ui::DEVICE_FORM_FACTOR_DESKTOP) {

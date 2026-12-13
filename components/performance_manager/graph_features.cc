@@ -27,7 +27,6 @@
 #include "components/performance_manager/resource_attribution/query_scheduler.h"
 #include "components/performance_manager/scenarios/input_scenario_observer.h"
 #include "components/performance_manager/scenarios/loading_scenario_observer.h"
-#include "components/performance_manager/v8_memory/v8_context_tracker.h"
 
 namespace performance_manager {
 
@@ -88,10 +87,6 @@ void GraphFeatures::ConfigureGraph(Graph* graph) const {
 
   if (flags_.tab_page_decorator) {
     Install<TabPageDecorator>(graph);
-  }
-
-  if (flags_.v8_context_tracker) {
-    Install<v8_memory::V8ContextTracker>(graph);
   }
 
   if (flags_.tracing_observers) {

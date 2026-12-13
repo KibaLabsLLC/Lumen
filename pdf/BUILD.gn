@@ -510,7 +510,6 @@ if (enable_pdf) {
       "//testing/gmock",
       "//testing/gtest",
       "//third_party/pdfium",
-      "//tools/v8_context_snapshot:buildflags",
       "//ui/base",
       "//ui/base/cursor",
       "//ui/gfx:test_support",

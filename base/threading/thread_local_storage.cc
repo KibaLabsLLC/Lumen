@@ -225,7 +225,7 @@ TlsVectorState GetTlsVectorStateAndValue(PlatformThreadLocalStorage::TLSKey key,
   //
   // We could use _pthread_getspecific_direct(), but it is not
   // exported. However, on all macOS versions we support, the TLS array is at
-  // %gs. This is used in V8 and PartitionAlloc, and can also be seen by looking
+  // %gs. This is used in PartitionAlloc, and can also be seen by looking
   // at pthread_getspecific() disassembly:
   //
   // libsystem_pthread.dylib`pthread_getspecific:
