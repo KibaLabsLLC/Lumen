@@ -9,9 +9,9 @@
 #include <string>
 #include <utility>
 
-#include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
+#include "ash/wm/desks/desks_util.h"
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/functional/bind.h"
@@ -338,10 +338,12 @@ void AshShellInit::Quit(int exit_code) {
 }
 
 void AshShellInit::StartWaylandServer() {
+  // Client surfaces live on the active desk, next to the shell's own windows.
   aura::Window* container = ash::Shell::GetContainer(
-      ash::Shell::GetPrimaryRootWindow(), ash::kShellWindowId_DefaultContainer);
+      ash::Shell::GetPrimaryRootWindow(),
+      ash::desks_util::GetActiveDeskContainerId());
   if (!container) {
-    LOG(WARNING) << "No default window container; the Wayland server is off.";
+    LOG(WARNING) << "No desk window container; the Wayland server is off.";
     return;
   }
 

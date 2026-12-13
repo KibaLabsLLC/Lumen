@@ -27,9 +27,9 @@ namespace kibaos {
 // The desktop side of LDE's Wayland server: one Aura window per client surface.
 //
 // The server thread hands pixels to LdeWaylandWindows::OnSurfaceFrame on the UI
-// thread, and this class paints them. Windows are parented to the shell's
-// default container, so the shell's own window management moves, stacks and
-// closes them like any other window.
+// thread, and this class paints them. Windows are parented to the active desk
+// container, so the shell's own window management moves, stacks and closes
+// them like any other window.
 class LdeWaylandWindows {
  public:
   LdeWaylandWindows();
@@ -38,8 +38,9 @@ class LdeWaylandWindows {
   LdeWaylandWindows(const LdeWaylandWindows&) = delete;
   LdeWaylandWindows& operator=(const LdeWaylandWindows&) = delete;
 
-  // |container| is ash::kShellWindowId_DefaultContainer, whose window owns this
-  // class's windows. It must outlive this object.
+  // |container| is the active desk container window (see
+  // ash::desks_util::GetActiveDeskContainerId()), which owns this class's
+  // windows. It must outlive this object.
   void Start(aura::Window* container);
 
   // Shows a committed frame in the window of its surface, and makes that window

@@ -412,7 +412,7 @@ LDE its own product and give a Wayland path to test on.
     `Stop()` only sets a flag and libwayland is never used from two threads;
     the display is destroyed after the thread is joined.
   - `lumen/wayland/lde_wayland_windows.{h,cc}`: one Aura window per client
-    surface, parented to `ash::kShellWindowId_DefaultContainer` and painted
+    surface, parented to the active desk container and painted
     from the frame with a `views::ImageView` (the Wayland pixels are BGRA32,
     which is Skia's N32). The client owns its window size.
   - `lumen/ash_shell_init.{h,cc}`: starts the pair after `ash::Shell` exists,
@@ -812,6 +812,26 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn` here, so the next `gn gen` is still on your machine.
   AcroForm fields keep working; dynamic XFA forms do not, which is what a
   browser without JavaScript gets anyway.
+
+- **LDE's Wayland windows go on the active desk, not a default container.**
+
+  - `lumen/ash_shell_init.cc` named `ash::kShellWindowId_DefaultContainer`,
+    which this tree no longer has, so the compile stopped there. Ash keeps
+    windows on a desk: the container id comes from
+    `ash::desks_util::GetActiveDeskContainerId()`, and the header for it is
+    `ash/wm/desks/desks_util.h`.
+  - The include of `ash/public/cpp/shell_window_ids.h` left the file with the
+    last constant that needed it. `//ash` already covers `desks_util`.
+  - The comments in `lumen/wayland/lde_wayland_windows.h` and the Wayland note
+    above say "active desk container" now.
+
+  **Checked:** `kShellWindowId_DefaultContainer` matched one file in this tree
+  before the edit and matches none after it.
+  `ash::desks_util::GetActiveDeskContainerId()` is `ASH_EXPORT` and Ash calls
+  it in the same way for its own windows.
+
+  **Not checked:** no compiler here, so `ash_shell_init.o` was not rebuilt; the
+  next build is on your machine.
 
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
