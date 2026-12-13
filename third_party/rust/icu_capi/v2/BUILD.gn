@@ -115,7 +115,6 @@ cargo_crate("lib") {
   visibility += [ "//:*" ]
   visibility += [ "//base/i18n/*" ]
   visibility += [ "//third_party/rust/icu_capi/*" ]
-  visibility += [ "//v8/*" ]
 
   #####################################################################
   # Tweaking which GN `config`s apply to this target.

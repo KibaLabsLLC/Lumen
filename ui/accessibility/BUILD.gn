@@ -366,21 +366,8 @@ test("accessibility_unittests") {
     "//ui/gfx:test_support",
   ]
 
-  if (enable_extensions) {
-    sources += [
-      "platform/automation/automation_api_util_unittest.cc",
-      "platform/automation/automation_tree_manager_owner_unittest.cc",
-    ]
-    public_deps = [ "//gin" ]
-    configs += [ "//v8:external_startup_data" ]
-
-    if (is_fuchsia) {
-      additional_manifest_fragments = [
-        # TODO(crbug.com/40055105): Investigate removing the requirement
-        # for VmexResource.
-      ]
-    }
-  }
+  # The Automation API unit tests went with V8 and //gin: they test the
+  # JavaScript bridge to the accessibility tree, which LDE does not have.
 
   if (is_fuchsia) {
     sources += [

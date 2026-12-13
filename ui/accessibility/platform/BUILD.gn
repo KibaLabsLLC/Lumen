@@ -98,33 +98,11 @@ component("platform") {
     "//ui/display",
   ]
 
-  if (enable_extensions || is_fuchsia) {
-    sources += [
-      # Use by the Automation API and the Accessibility service.
-      # TODO(crbug.com/1357889): Rename to atp/ or javascript/?
-      "automation/automation_api_util.cc",
-      "automation/automation_api_util.h",
-      "automation/automation_ax_tree_wrapper.cc",
-      "automation/automation_ax_tree_wrapper.h",
-      "automation/automation_position.cc",
-      "automation/automation_position.h",
-      "automation/automation_tree_manager_owner.cc",
-      "automation/automation_tree_manager_owner.h",
-      "automation/automation_v8_bindings.cc",
-      "automation/automation_v8_bindings.h",
-      "automation/automation_v8_router.cc",
-      "automation/automation_v8_router.h",
-      "automation/v8_handler_function_wrapper.cc",
-      "automation/v8_handler_function_wrapper.h",
-    ]
-
-    deps += [
-      "//base:i18n",
-      "//components/crash/core/common:crash_key",
-      "//gin",
-      "//services/accessibility/public/mojom:automation",
-    ]
-  }
+  # This target used to build the Automation API here, which is the JavaScript
+  # bridge to the accessibility tree: automation_v8_bindings, automation_v8_router,
+  # v8_handler_function_wrapper and their callers, on //gin and //v8. LDE has no
+  # JavaScript engine, so the bridge is gone with V8. Ash's own accessibility
+  # (the ax_* sources above and below) does not use it.
 
   if (is_android || is_chromeos) {
     sources += [

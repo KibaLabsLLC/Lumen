@@ -50,7 +50,6 @@ template("assert_crate_name_allowed") {
                                                "//clank\b*",
                                                "//internal\b*",
                                                "//ios_internal\b*",
-                                               "//v8\b*",
                                              ]) != []
     assert(_is_third_party_or_deps && !_is_blink,
            get_label_info(":$target_name", "label_no_toolchain") +

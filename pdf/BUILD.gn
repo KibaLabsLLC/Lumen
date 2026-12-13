@@ -9,7 +9,6 @@ import("//testing/libfuzzer/fuzzer_test.gni")
 import("//testing/test.gni")
 import("//third_party/pdfium/pdfium.gni")
 import("//tools/grit/repack.gni")
-import("//v8/gni/v8.gni")
 
 if (is_ios) {
   import("//build/config/ios/bundle_data_from_filelist.gni")
@@ -197,10 +196,11 @@ if (enable_pdf) {
 
     configs += [ ":strict" ]
 
+    # No //v8: this tree has no JavaScript engine, so PDF scripting (AcroForm
+    # JavaScript) is off. LDE does not build this target.
     public_deps = [
       "//printing/mojom",
       "//skia",
-      "//v8",
     ]
 
     deps = [
@@ -215,7 +215,6 @@ if (enable_pdf) {
       "//base:i18n",
       "//build:chromeos_buildflags",
       "//components/strings",
-      "//gin",
       "//pdf/loader",
       "//printing",
       "//services/screen_ai/buildflags",
@@ -500,7 +499,6 @@ if (enable_pdf) {
       "//base/i18n:test_support",
       "//base/test:test_support",
       "//cc:test_support",
-      "//gin",
       "//mojo/core/embedder",
       "//mojo/public/cpp/bindings",
       "//net",
@@ -518,7 +516,6 @@ if (enable_pdf) {
       "//ui/gfx:test_support",
       "//ui/gfx/geometry",
       "//ui/gfx/range",
-      "//v8",
     ]
 
     data_deps = [
@@ -561,14 +558,6 @@ if (enable_pdf) {
         "pdfium/pdfium_on_demand_searchifier_unittest.cc",
         "pdfium/pdfium_searchify_unittest.cc",
       ]
-    }
-
-    if (v8_use_external_startup_data) {
-      deps += [
-        "//tools/v8_context_snapshot",
-        "//tools/v8_context_snapshot:buildflags",
-      ]
-      configs += [ "//v8:external_startup_data" ]
     }
 
     # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

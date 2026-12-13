@@ -330,10 +330,6 @@ vars = {
   # and whatever else without interference from each other.
   'skia_revision': 'e84ecd98d9f2273b6cc9a0c0c962fdcceda733b7',
   # Three lines of non-changing comments so that
-  # the commit queue can handle CLs rolling V8
-  # and whatever else without interference from each other.
-  'v8_revision': '0239d7c3d8e3c16f136fc238f4ff028dfa42f0eb',
-  # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling ANGLE
   # and whatever else without interference from each other.
   'angle_revision': 'a35430f259e8e277253c99cfcb5a0bf9226cdfe5',
@@ -1838,9 +1834,6 @@ deps = {
 
   'src/net/third_party/quiche/src':
     Var('quiche_git') + '/quiche.git' + '@' +  Var('quiche_revision'),
-
-  'src/testing/libfuzzer/fuzzers/wasm_corpus':
-    Var('chromium_git') + '/v8/fuzzer_wasm_corpus.git' + '@' +  '1df5e50a45db9518a56ebb42cb020a94a090258b',
 
   'src/tools/copybara': {
       'packages' : [
@@ -3382,9 +3375,6 @@ deps = {
       'condition': 'checkout_mac',
   },
 
-  'src/v8':
-    Var('chromium_git') + '/v8/v8.git' + '@' +  Var('v8_revision'),
-
 # See checkout_src_internal_infra declaration.
 # LINT.IfChange
   'src/internal': {
@@ -4198,7 +4188,6 @@ skip_child_includes = [
   'skia',
   'testing',
   'third_party/abseil-cpp',
-  'v8',
 ]
 
 
@@ -4773,22 +4762,6 @@ hooks = [
                 '--gs-url-base=chromium-optimization-profiles/pgo_profiles',
     ],
   },
-  {
-    'name': 'Fetch PGO profiles for V8 builtins',
-    'pattern': '.',
-    # Always download profiles on Android builds. The GN arg `is_official_build`
-    # is required to consider the profiles during build time.
-    'condition': 'checkout_pgo_profiles',
-    'action': [ 'python3',
-                'src/v8/tools/builtins-pgo/download_profiles.py',
-                'download',
-                '--depot-tools',
-                'src/third_party/depot_tools',
-                '--check-v8-revision',
-                '--quiet',
-    ],
-  },
-
   # Download Cast3p Binaries
   {
     'name': 'cast3p_binaries',

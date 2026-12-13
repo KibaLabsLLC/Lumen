@@ -439,5 +439,71 @@ LDE its own product and give a Wayland path to test on.
   server imports GPU buffers — `wl_shm` and software clients show normally.
   Input is not forwarded yet: the seat announces no capabilities.
 
+- **V8 is out of the build.** LDE has no JavaScript engine, but V8 was still in
+  its dependency graph, because `ui/accessibility/platform/BUILD.gn` added the
+  Automation API JavaScript bridge under `if (enable_extensions || is_fuchsia)`
+  and `enable_extensions` is `!is_android && !is_ios && !is_castos &&
+  !is_fuchsia` (`extensions/buildflags/buildflags.gni`), which is true on
+  ChromeOS. That bridge is `//gin` and `//v8`. It is gone, and with it the rest
+  of V8.
+
+  *The dependency graph.*
+  - `ui/accessibility/platform/BUILD.gn`: the `automation_*` sources and the
+    `//gin` dep left the target. The bridge had no reader: nothing outside
+    `ui/accessibility/platform/automation/` includes its headers, and Ash's own
+    accessibility uses the `ax_*` sources that stay.
+  - `ui/accessibility/BUILD.gn`: the unit tests of that bridge went with it, and
+    with them the file's `//gin` and `//v8:external_startup_data`.
+  - `gin/` (98 files) is deleted: it is the V8 binding layer and nothing in this
+    tree uses it any more.
+  - `ui/accessibility/platform/automation/` is deleted with the sources it held.
+  - `pdf/BUILD.gn`: no `//v8`, no `//gin`, and no
+    `v8_use_external_startup_data` block. PDF scripting is off; LDE builds only
+    `//pdf:buildflags`.
+
+  *The build glue that `gn gen` reads.*
+  - `BUILD.gn`: the `import("//v8/gni/v8.gni")` is gone, and so is the
+    `v8_target_cpu == "arm"` arm of the x86 assert.
+  - `.gn`: the two `v8_*` entries in `default_args` and the six V8 entries in
+    `no_check_targets` and `no_check_generated_targets` are gone.
+  - `tools/v8_context_snapshot/BUILD.gn`: the snapshot generator is gone. The
+    `buildflags` target stays, because sources include its header, with every
+    flag reporting that V8 is not there.
+  - `ui/webui/resources/tools/generate_code_cache.gni`: a code cache is a
+    serialized V8 compile result, so there is none. The template keeps its name
+    and writes an empty manifest
+    (`ui/webui/resources/tools/write_code_cache_manifest.py`), which is what
+    `generate_grd()` lists; the V8 snapshot toolchain is gone from it.
+  - `tools/code_cache_generator/` is deleted with the gni that used it.
+  - `third_party/llvm-libc/BUILD.gn`: the `headers` group existed for
+    `//v8:v8_libbase` only, so it is gone. `third_party/rust/icu_capi/v2`
+    dropped its `//v8/*` visibility entry.
+  - `build/circular_includes_untriaged.gni` and
+    `build/rust/gni_impl/rust_target.gni` no longer name `//v8`.
+
+  *The checkout.* `DEPS` no longer fetches V8: the `src/v8` entry, the
+  `v8_revision` variable, the `src/testing/libfuzzer/fuzzers/wasm_corpus`
+  entry, the `'v8'` entry in `skip_child_includes` and the "Fetch PGO profiles
+  for V8 builtins" hook are gone. A sync now has no V8 to fetch, and a build
+  has none to compile.
+
+  **Checked:** a new sweep, `tools/lumen/v8_sweep.py`, follows `import()` from
+  `.gn`, `//BUILD.gn` and every BUILD.gn of the LDE closure: it reads 1,156 gn
+  files and reports "no //v8 reference in the files an LDE build loads" (exit
+  0). `tools/lumen/testonly_sweep.py //lumen:lde` still prints 2,051 targets and
+  "no production -> test-only edge found in the closure". `DEPS` still parses
+  (`ast.parse`), the code cache script writes the manifest
+  (`{"base_dir": …, "files": []}`), and no gn file an LDE build loads names a
+  deleted directory.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so nothing was generated or
+  compiled. The sweep is a static read: it evaluates no `if` condition except
+  through the closure it computes, so a V8 label behind a condition outside the
+  LDE graph would not be seen. What is left on purpose: components LDE never
+  builds still carry V8 code and `//gin` labels (`headless/`, the rest of
+  `pdf/`, `services/proxy_resolver`, `ui/webui/examples`), and
+  `build/toolchain/cros/BUILD.gn` still defines the `v8_snapshot` toolchain. If
+  one of them is ever wanted, it has to be cut or removed first.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

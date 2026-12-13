@@ -38,14 +38,6 @@ script_executable = [
 # repo should define a flag that toggles on a behavior that implements the
 # additional logic required by Chrome to set the variables.
 default_args = {
-  # TODO(brettw) bug 684096: Chrome on iOS does not build v8, so "gn gen" prints
-  # a warning that "Build argument has no effect". When adding a v8 variable, it
-  # also needs to be defined to src/ios/BUILD.gn (respectively removed from both
-  # location when it is removed).
-
-  v8_enable_gdbjit = false
-  v8_imminent_deprecation_warnings = false
-
   # When building with Chromium, `webrtc::Location` is replaced by
   # `base::Location`. Since WebRTC doesn't use `public_deps` (webrtc:8603), it
   # would fail to propagate the dependency internally. Instead WebRTC let its
@@ -86,14 +78,7 @@ default_args = {
 # their includes checked for proper dependencies when you run "gn check",
 # "gn check --check-generated", or "gn gen --check". If only the generated files
 # in a target fail the check, add it to no_check_generated_targets instead.
-no_check_targets = [
-  "//v8/src/inspector:inspector",  # https://crbug.com/v8/7330
-  "//v8/test/cctest:cctest_sources",  # https://crbug.com/v8/7330
-  "//v8/test/unittests:inspector_unittests_sources",  # https://crbug.com/v8/7330
-  "//v8:cppgc_base",  # https://crbug.com/v8/7330
-  "//v8:v8_internal_headers",  # https://crbug.com/v8/7330
-  "//v8:v8_libplatform",  # https://crbug.com/v8/7330
-]
+no_check_targets = []
 
 # These are the targets to skip generated header checking by default. The
 # generated files in targets matching these patterns will not have their
@@ -369,8 +354,6 @@ no_check_generated_targets = [
   "//url:libgurl_robolectric__jni_registration_source_set",
   "//url:url_perftests__library__jni_registration_source_set",
   "//url:url_unittests__library__jni_registration_source_set",
-  "//v8/tools/debug_helper:v8_debug_helper_internal",
-  "//v8/tools/debug_helper:v8_debug_helper_shared",
 ]
 
 # These are the list of GN files that run exec_script. This allowlist exists
