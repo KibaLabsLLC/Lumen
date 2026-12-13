@@ -145,7 +145,6 @@ test("components_unittests") {
       "test/data/update_client/",
       "test/data/url_rewrite/",
       "test/data/value_store/",
-      "test/data/webapps/",
       "test/data/web_database/",
       "test/data/web_distiller/",
       "test/data/web_package/",
@@ -530,9 +529,6 @@ test("components_unittests") {
       "//components/web_distiller/content/browser:unit_tests",
       "//components/web_package:unit_tests",
       "//components/web_package/test_support:unit_tests",
-      "//components/webapps/browser:unit_tests",
-      "//components/webapps/common:unit_tests",
-      "//components/webapps/services/web_app_origin_association:unit_tests",
       "//components/webauthn/json:unit_tests",
       "//components/webrtc:unit_tests",
       "//components/webrtc_logging:unit_tests",
@@ -682,8 +678,6 @@ test("components_unittests") {
       "//components/variations/android:variations_java",
       "//components/visited_url_ranking/internal:internal_java",
       "//components/visited_url_ranking/internal:native_test_helper_java",
-      "//components/webapps/browser/android:java",
-      "//components/webapps/browser/android:unit_tests",
       "//components/webauthn/android:unit_tests",
       "//net",
       "//services/on_device_model/android:java",
@@ -761,7 +755,6 @@ test("components_unittests") {
       "//components/metrics/private_metrics:unit_tests",
       "//components/private_insights:unit_tests",
       "//components/stability_report:unit_tests",
-      "//components/webapps/isolated_web_apps:unit_tests",
     ]
   }
 
@@ -1353,7 +1346,6 @@ if (is_android) {
       "//components/ukm/android:ukm_junit_tests",
       "//components/variations/android:components_variations_junit_tests",
       "//components/webapk/android/libs/client:junit",
-      "//components/webapps/browser/android:junit",
       "//components/webauthn/android:junit",
     ]
     shared_libraries = [ "//components/robolectric:libcomponents_junit_tests($robolectric_toolchain)" ]

@@ -34,8 +34,6 @@ source_set("content") {
     "//components/tabs:public",
     "//components/user_prefs",
     "//components/variations",
-    "//components/webapps/browser:webapps_client",
-    "//components/webapps/common",
     "//url",
   ]
 

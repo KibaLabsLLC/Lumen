@@ -46,7 +46,6 @@
 #include "components/search/ntp_features.h"
 #include "components/supervised_user/core/common/buildflags.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
-#include "components/webapps/common/constants.h"
 #include "extensions/buildflags/buildflags.h"
 #include "services/data_decoder/public/cpp/test_support/in_process_data_decoder.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
@@ -522,13 +521,6 @@ class MostVisitedSitesTest : public ::testing::Test {
 #if BUILDFLAG(ENABLE_SUPERVISED_USERS)
     supervised_user::RegisterProfilePrefs(pref_service_.registry());
 #endif
-
-    // Updating list value in pref with default gmail URL for unit testing.
-    // Also adding migration feature to be enabled for unit test.
-    auto defaults =
-        base::ListValue().Append("pjkljhegncpnkpknbcohdijeoejaedia");
-    pref_service_.registry()->RegisterListPref(
-        webapps::kWebAppsMigratedPreinstalledApps, std::move(defaults));
 
     feature_list_.InitAndDisableFeature(
         kNtpMostLikelyFaviconsFromServerFeature);

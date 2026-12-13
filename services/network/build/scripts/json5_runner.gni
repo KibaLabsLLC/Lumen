@@ -1,0 +1,67 @@
+# Copyright 2014 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# The JSON5 runner for //services/network.
+#
+# These helpers lived in //third_party/blink/renderer/build/scripts while Blink
+# was in the tree. The renderer is gone, and the permissions policy generator is
+# the only user left, so it owns them now.
+
+import("//third_party/jinja2/jinja2.gni")
+
+# All paths in this file are absolute, so targets in any directory can use them
+# without worrying about the current directory.
+_json5_scripts_dir = "//services/network/build/scripts"
+
+# Everything the JSON5 generator imports, for targets that list it as an input.
+scripts_for_json5_files = jinja2_sources + [
+                            "//third_party/pyjson5/src/json5/__init__.py",
+                            "//third_party/pyjson5/src/json5/lib.py",
+                            "//third_party/pyjson5/src/json5/parser.py",
+                            "//third_party/pyjson5/src/json5/version.py",
+                            "$_json5_scripts_dir/blinkbuild/name_style_converter.py",
+                            "$_json5_scripts_dir/json5_generator.py",
+                            "$_json5_scripts_dir/template_expander.py",
+                          ]
+
+# A wrapper for python scripts. This adds the following paths to PYTHONPATH,
+# then runs invoker.script.
+#  - //services/network/build/scripts
+#  - //third_party
+#  - //third_party/pyjson5/src
+#  - //tools
+template("json5_python_runner") {
+  action(target_name) {
+    script = "$_json5_scripts_dir/run_with_pythonpath.py"
+    sources = [ invoker.script ]
+    if (defined(invoker.sources)) {
+      sources += invoker.sources
+    }
+    if (defined(invoker.inputs)) {
+      inputs = invoker.inputs
+    }
+    if (defined(invoker.data)) {
+      data = invoker.data
+    }
+    outputs = invoker.outputs
+    args = [
+             "-I",
+             rebase_path(_json5_scripts_dir, root_build_dir),
+             "-I",
+             rebase_path("//third_party", root_build_dir),
+             "-I",
+             rebase_path("//third_party/pyjson5/src", root_build_dir),
+             "-I",
+             rebase_path("//tools", root_build_dir),
+             rebase_path(invoker.script, root_build_dir),
+           ] + invoker.args
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+    if (defined(invoker.data_deps)) {
+      data_deps = invoker.data_deps
+    }
+    forward_variables_from(invoker, [ "visibility" ])
+  }
+}

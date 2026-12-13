@@ -1,0 +1,30 @@
+# Copyright 2024 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# The two Blink build arguments that outlive the engine.
+#
+# `third_party/blink/renderer/config.gni` declared these while the renderer was
+# in the tree. The renderer is gone, but the release infrastructure still passes
+# them on the command line, so they stay declared here and gn_logs.gni still
+# records them.
+
+declare_args() {
+  # Format the generated files to improve the code readability.  Apply clang-
+  # format, gn format, etc. to the generated files if possible.
+  blink_enable_generated_code_formatting = false
+
+  # How many symbols to include in the build of blink. This affects
+  # the performance of the build since the symbols are large and dealing with
+  # them is slow.
+  #   2 means regular build with symbols.
+  #   1 means medium symbols, usually enough for backtraces only. Symbols with
+  # internal linkage (static functions or those in anonymous namespaces) may not
+  # appear when using this level. On some platforms (including Windows)
+  # filenames and line numbers will be included. Information about types and
+  # locals is not included.
+  #   0 means minimal symbols, which on some platforms (including Windows) may
+  # include function names suitable for backtraces.
+  #   -1 means auto-set according to debug/release and platform.
+  blink_symbol_level = -1
+}

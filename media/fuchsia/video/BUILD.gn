@@ -9,7 +9,6 @@ source_set("video") {
     ":unittests",
     "//media/gpu/*",
     "//media/mojo/clients/*",
-    "//third_party/blink/renderer/modules/webcodecs/*",
   ]
   public = [
     "fuchsia_decoder_factory.h",

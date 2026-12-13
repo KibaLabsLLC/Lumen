@@ -875,5 +875,58 @@ LDE its own product and give a Wayland path to test on.
   deduction, implicit conversions and link-time symbols stay unproven until
   your build runs.
 
+- **The Blink renderer tree is gone, and Web Apps went with it.**
+
+  `third_party/blink/renderer` was down to six Python helpers and two `.gni`
+  files: the C++ engine had already left in earlier phases. It is deleted now,
+  so `third_party/blink` holds only `common/` and `public/`, the token types
+  that `cc`, `viz` and `services/network` share.
+  - The JSON5 runner was the one thing in the renderer that the tree still
+    used: `//services/network/public/cpp` builds its permissions policy list
+    with it. `json5_generator.py`, `template_expander.py`,
+    `run_with_pythonpath.py` and `blinkbuild/` moved to
+    `services/network/build/scripts/`, with them `json5_runner.gni`, which
+    holds `scripts_for_json5_files` and the `json5_python_runner` template
+    (`blink_python_runner` renamed). `make_permissions_policy_features.py`
+    imports its siblings directly now, so its path hack is gone.
+  - `third_party/blink/renderer/config.gni` declared `blink_symbol_level` and
+    `blink_enable_generated_code_formatting`. The release configuration still
+    passes both on the gn command line, so they moved to
+    `build/config/blink_args.gni` and `build/gn_logs.gni` imports that file.
+  - `build/config/siso/blink_all.star` only had rules for Blink generators that
+    no longer exist; the file is deleted and `main.star` no longer loads it.
+    Its two denylist entries and the renderer sweep hook in `DEPS` went too.
+  - Stale include rules and visibility lists that named the renderer were
+    cleaned: `third_party/libwebp/visibility.gni`, `third_party/libxslt`,
+    `media/fuchsia/video`, `services/webnn/public/mojom/DEPS`, and the two
+    orphan mojo traits headers that included `blink/renderer/platform/wtf`.
+
+  Web Apps is removed, because a web app has nothing to run without the
+  renderer:
+  - `components/webapps/` (499 files: browser, renderer, common, isolated web
+    apps, origin association), `chromeos/ash/components/browser_delegate/`,
+    `chromeos/ash/experiences/isolated_web_app/`,
+    `chromeos/ash/experiences/system_web_apps/`, `components/web_app_resources/`
+    and `components/test/data/webapps/` are deleted.
+  - `chromeos/ash/components/system_web_apps/` stays: `//ash` builds on its
+    `system_web_app_type.h`.
+  - The four components that referenced the deleted tree were cut where they
+    used it: the IWA key distribution installer policy, the IWA scheme check in
+    `webauthn_security_utils.cc`, the NTP preinstall web-app migration filter,
+    and the `webapps::WebappsClient` lookup in site engagement (its `AppId`
+    alias became `std::string`).
+
+  **Checked:** no BUILD.gn, `.gni`, `.star` or `DEPS` file in the tree names
+  `//components/webapps` or `//third_party/blink/renderer` any more, apart from
+  the release infrastructure in `infra/config` and two scripts under `tools/`
+  and `testing/libfuzzer/research` that are not part of a build. The edited
+  gn files keep balanced braces and parentheses, `DEPS` still parses as Python,
+  and the edited `.py` parses too.
+
+  **Not checked:** no `gn` and no compiler here, so nothing was generated or
+  built. The cut code paths are read, not run; `OriginAllowedToMakeWebAuthn
+  Requests` now rejects the `isolated-app:` scheme instead of allowing it, and
+  `RemoveInvalidPreinstallApps` returns its input.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

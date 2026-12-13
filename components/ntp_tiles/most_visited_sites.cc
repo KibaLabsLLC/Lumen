@@ -35,7 +35,6 @@
 #include "components/prefs/pref_service.h"
 #include "components/search/ntp_features.h"
 #include "components/supervised_user/core/common/buildflags.h"
-#include "components/webapps/common/constants.h"
 #include "extensions/buildflags/buildflags.h"
 #include "third_party/re2/src/re2/re2.h"
 
@@ -1033,23 +1032,10 @@ void MostVisitedSites::AddCustomLinksObserver(
                 callback);
 }
 
-// static
-bool MostVisitedSites::WasNtpAppMigratedToWebApp(PrefService* prefs, GURL url) {
-  const base::ListValue& migrated_apps =
-      prefs->GetList(webapps::kWebAppsMigratedPreinstalledApps);
-  for (const auto& val : migrated_apps) {
-    if (val.is_string() && val.GetString() == url.GetHost()) {
-      return true;
-    }
-  }
-  return false;
-}
-
 NTPTilesVector MostVisitedSites::RemoveInvalidPreinstallApps(
     NTPTilesVector new_tiles) {
-  std::erase_if(new_tiles, [this](const NTPTile& ntp_tile) {
-    return MostVisitedSites::WasNtpAppMigratedToWebApp(prefs_, ntp_tile.url);
-  });
+  // The Web App migration list this used to read went away with
+  // //components/webapps, so no preinstall app is filtered out any more.
   return new_tiles;
 }
 

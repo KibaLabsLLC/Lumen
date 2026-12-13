@@ -8,9 +8,9 @@ import("//build/rust/rust_static_library.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 import("//net/features.gni")
 import("//services/network/public/cpp/features.gni")
+import("//services/network/build/scripts/json5_runner.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//testing/test.gni")
-import("//third_party/blink/renderer/build/scripts/scripts.gni")  # TODO(crbug.com/397934758)
 
 _is_directory_transfer_required = is_fuchsia
 
@@ -23,9 +23,7 @@ buildflag_header("buildflags") {
   ]
 }
 
-# TODO(crbug.com/397934758): Move `blink_python_runner` out of Blink and update
-# this action.
-blink_python_runner("make_generated_permissions_policy_features") {
+json5_python_runner("make_generated_permissions_policy_features") {
   script =
       "//services/network/build/scripts/make_permissions_policy_features.py"
 

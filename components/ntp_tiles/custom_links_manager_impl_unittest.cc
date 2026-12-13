@@ -115,10 +115,6 @@ class CustomLinksManagerImplTest : public testing::Test {
  public:
   CustomLinksManagerImplTest() {
     CustomLinksManagerImpl::RegisterProfilePrefs(prefs_.registry());
-    auto defaults =
-        base::ListValue().Append("pjkljhegncpnkpknbcohdijeoejaedia");
-    prefs_.registry()->RegisterListPref(
-        webapps::kWebAppsMigratedPreinstalledApps, std::move(defaults));
   }
 
   CustomLinksManagerImplTest(const CustomLinksManagerImplTest&) = delete;

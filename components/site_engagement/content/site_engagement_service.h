@@ -6,6 +6,8 @@
 #define COMPONENTS_SITE_ENGAGEMENT_CONTENT_SITE_ENGAGEMENT_SERVICE_H_
 
 #include <memory>
+#include <optional>
+#include <string>
 #include <vector>
 
 #include "base/gtest_prod_util.h"
@@ -18,7 +20,6 @@
 #include "components/keyed_service/core/keyed_service.h"
 #include "components/site_engagement/core/mojom/site_engagement_details.mojom.h"
 #include "components/site_engagement/core/site_engagement_score_provider.h"
-#include "components/webapps/common/web_app_id.h"
 #include "third_party/blink/public/mojom/site_engagement/site_engagement.mojom.h"
 #include "ui/base/page_transition_types.h"
 
@@ -26,18 +27,10 @@ namespace base {
 class Clock;
 }
 
-namespace webapps {
-FORWARD_DECLARE_TEST(AppBannerManagerBrowserTest, WebAppBannerNeedsEngagement);
-}
-
 namespace content {
 class BrowserContext;
 class WebContents;
 }  // namespace content
-
-namespace web_app {
-class WebAppEngagementBrowserTest;
-}
 
 class GURL;
 class HostContentSettingsMap;
@@ -185,7 +178,7 @@ class SiteEngagementService : public KeyedService,
   // |web_contents|) to be clock_->Now().
   void SetLastShortcutLaunchTime(content::WebContents* web_contents,
 #if !BUILDFLAG(IS_ANDROID)
-                                 const webapps::AppId& app_id,
+                                 const std::string& app_id,
 #endif
                                  const GURL& url);
 
@@ -213,7 +206,6 @@ class SiteEngagementService : public KeyedService,
  private:
   friend class SiteEngagementObserver;
   friend class SiteEngagementServiceTest;
-  friend class web_app::WebAppEngagementBrowserTest;
   friend class ::SafetyHubHatsServiceTest;
   FRIEND_TEST_ALL_PREFIXES(SiteEngagementServiceTest, CheckHistograms);
   FRIEND_TEST_ALL_PREFIXES(SiteEngagementServiceTest, CleanupEngagementScores);
@@ -230,8 +222,6 @@ class SiteEngagementService : public KeyedService,
   FRIEND_TEST_ALL_PREFIXES(SiteEngagementServiceTest, LastEngagementTime);
   FRIEND_TEST_ALL_PREFIXES(SiteEngagementServiceTest,
                            IncognitoEngagementService);
-  FRIEND_TEST_ALL_PREFIXES(webapps::AppBannerManagerBrowserTest,
-                           WebAppBannerNeedsEngagement);
   FRIEND_TEST_ALL_PREFIXES(AppBannerSettingsHelperTest, SiteEngagementTrigger);
   FRIEND_TEST_ALL_PREFIXES(HostedAppPWAOnlyTest, EngagementHistogram);
 
@@ -308,7 +298,7 @@ class SiteEngagementService : public KeyedService,
       const GURL& url,
       EngagementType type,
       double old_score,
-      const std::optional<webapps::AppId>& app_id_override = std::nullopt);
+      const std::optional<std::string>& app_id_override = std::nullopt);
 
   // Returns true if the last engagement increasing event seen by the site
   // engagement service was sufficiently long ago that we need to reset all

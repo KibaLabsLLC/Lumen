@@ -34,7 +34,6 @@
 #include "components/ntp_tiles/tile_source.h"
 #include "components/ntp_tiles/tile_type.h"
 #include "components/supervised_user/core/common/buildflags.h"
-#include "components/webapps/common/constants.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(ENABLE_SUPERVISED_USERS)
@@ -350,9 +349,6 @@ class MostVisitedSites :
   // public method for ease of testing.
   static NTPTilesVector MergeTiles(NTPTilesVector personal_tiles,
                                    NTPTilesVector popular_tiles);
-
-  // Verifies if NTPTile App was migrated to a WebApp.
-  static bool WasNtpAppMigratedToWebApp(PrefService* prefs, GURL url);
 
   // Read-only helpers for code outside //components/ntp_tiles that needs to
   // react to custom links or enterprise shortcuts without owning a

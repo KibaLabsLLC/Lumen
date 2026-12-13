@@ -5,22 +5,10 @@
 import sys
 import os
 
-# TODO(crbug.com/397934758): Move `json5_generator` and `template_expander` out
-# of Blink and remove this hack.
+# json5_generator and template_expander live beside this script, so they are
+# importable without a path hack.
 current_dir = os.path.dirname(os.path.abspath(__file__))
-module_path = os.path.join(
-    current_dir,
-    os.pardir,
-    os.pardir,
-    os.pardir,
-    os.pardir,
-    'third_party',
-    'blink',
-    'renderer',
-    'build',
-    'scripts',
-)
-sys.path.append(module_path)
+sys.path.append(current_dir)
 
 import json5_generator  # noqa: E402
 import template_expander  # noqa: E402

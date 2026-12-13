@@ -10,7 +10,6 @@ load("@builtin//runtime.star", "runtime")
 load("@builtin//struct.star", "module")
 load("@builtin//time.star", "time")
 load("./backend_config/backend.star", "backend")
-load("./blink_all.star", "blink_all")
 load("./config.star", "config")
 load("./denylist.star", "denylist")
 load("./gn_logs.star", "gn_logs")
@@ -99,7 +98,6 @@ def init(ctx):
             "third_party/cpython3/linux-amd64/bin/python3",
         ],
     }
-    step_config = blink_all.step_config(ctx, step_config)
     step_config = grit.step_config(ctx, step_config)
     step_config = host.step_config(ctx, step_config)
     step_config = mojo.step_config(ctx, step_config)
@@ -114,7 +112,6 @@ def init(ctx):
     step_config = __unset_timeout(ctx, step_config)
 
     filegroups = {}
-    filegroups.update(blink_all.filegroups(ctx))
     filegroups.update(host.filegroups(ctx))
     filegroups.update(platform.filegroups(ctx))
     filegroups.update(rust.filegroups(ctx))
@@ -122,7 +119,6 @@ def init(ctx):
     filegroups.update(typescript_all.filegroups(ctx))
 
     handlers = {}
-    handlers.update(blink_all.handlers)
     handlers.update(host.handlers)
     handlers.update(rust.handlers)
     handlers.update(simple.handlers)

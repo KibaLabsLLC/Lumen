@@ -46,12 +46,6 @@ def __step_config(ctx, step_config):
         # the RBE worker container image.
         "remoting/host/installer/linux/build_deb.py",
         "testing/scripts/rust/generate_script.py",
-        # Dynamically walks and loads 160+ translated grd files (xtb) and requires
-        # full grit python libraries. Too many dynamic dependencies to track.
-        "third_party/blink/renderer/build/scripts/generate_permission_element_grd.py",
-        # Dynamically walks and reads multiple test image files under
-        # web_tests/images/resources/ directory, making input tracking too complex.
-        "third_party/blink/renderer/modules/webcodecs/fuzzer_seed_corpus/generate_image_corpus.py",
         "third_party/cast_core/public/src/build/chromium/cast_core_grpc_generator_wrapper.py",
         "third_party/catapult/tracing/bin/generate_about_tracing_contents",
         # Requires JDK to run. Additionally, it dynamically parses .js_library
