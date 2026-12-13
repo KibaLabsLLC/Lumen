@@ -310,5 +310,33 @@ LDE its own product and give a Wayland path to test on.
   if the next compile reaches another, the gate to use is the same (name the
   system the code belongs to, not `use_*`).
 
+- **LDE link: the raster in-process context is product code.** The link of
+  `//lumen:lde` stopped with eight undefined `gpu::RasterInProcessContext`
+  symbols, all referenced from
+  `obj/lumen/lde_in_process_compositor/test_in_process_context_provider.o`.
+  That source is Chromium's in-process context provider, which LDE compiles
+  for its software compositor; it creates a `gpu::RasterInProcessContext`, and
+  the class lived only in `//gpu:test_support`, so it compiled but was never
+  linked into LDE. This is the same class of problem as `gl_in_process_context`
+  above, and it gets the same fix:
+  - `gpu/ipc/BUILD.gn`: new production component
+    `//gpu/ipc:raster_in_process_context` holds
+    `ipc/raster_in_process_context.{cc,h}` and asks only for production
+    labels, next to the GL component.
+  - `gpu/BUILD.gn`: `//gpu:test_support` no longer lists those two sources and
+    gets them through a `public_deps` edge on the component, so Chromium's
+    tests build the same class as before.
+  - `lumen/BUILD.gn`: `//lumen:lde_in_process_compositor` depends on the
+    component, which defines the missing symbols.
+  - `ipc/raster_in_process_context.cc`: the file included gtest and reported an
+    unexpected lost context with `EXPECT_TRUE(false)`. A production target
+    cannot depend on `//testing/gtest` (testonly), so the include is gone and
+    the callback logs the error. Both forms continue after the report; the
+    test output now shows a log line instead of a gtest failure.
+
+  **Not checked:** no linker ran here. The dep list of the new component is
+  read from the file's includes and from what `//gpu:test_support` gave it. If
+  another symbol is missing at the next link, it belongs to the same target.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

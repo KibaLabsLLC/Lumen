@@ -133,6 +133,7 @@ source_set("lde_in_process_compositor") {
     "//gpu/ipc/common",
     "//gpu/ipc/host",
     "//gpu/ipc/service",
+    "//gpu/ipc:raster_in_process_context",
     "//media:media_buildflags",
     "//mojo/public/cpp/bindings",
     "//services/viz/privileged/mojom",

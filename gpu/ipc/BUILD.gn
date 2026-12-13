@@ -49,6 +49,33 @@ component("gl_in_process_context") {
   }
 }
 
+# LDE composes in its own process, so its software compositor needs a raster
+# command buffer in that process too. Chromium keeps those sources in
+# //gpu:test_support, which is test-only; LDE compiles them as product code, so
+# the class lives in this component next to the GL one. The file no longer
+# uses gtest (see lde/PLAN.md).
+component("raster_in_process_context") {
+  sources = [
+    "raster_in_process_context.cc",
+    "raster_in_process_context.h",
+  ]
+
+  deps = [
+    ":gl_in_process_context",
+    "//base",
+    "//gpu/command_buffer/client",
+    "//gpu/command_buffer/client:gles2_cmd_helper",
+    "//gpu/command_buffer/client:raster",
+    "//gpu/command_buffer/common",
+    "//gpu/command_buffer/service",
+    "//gpu/command_buffer/service:gles2",
+    "//gpu/config",
+    "//gpu/ipc/common",
+    "//gpu/ipc/common:surface_handle_type",
+    "//url",
+  ]
+}
+
 component("gpu_thread_holder") {
   testonly = true
 

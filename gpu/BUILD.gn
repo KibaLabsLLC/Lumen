@@ -97,8 +97,6 @@ static_library("test_support") {
     "command_buffer/service/shared_image/test_image_backing.h",
     "command_buffer/service/test_helper.cc",
     "command_buffer/service/test_helper.h",
-    "ipc/raster_in_process_context.cc",
-    "ipc/raster_in_process_context.h",
     "ipc/service/gpu_channel_test_common.cc",
     "ipc/service/gpu_channel_test_common.h",
     "ipc/webgpu_in_process_context.cc",
@@ -113,6 +111,7 @@ static_library("test_support") {
     "//gpu/command_buffer/client:webgpu_interface",
     "//gpu/command_buffer/service",
     "//gpu/ipc:gpu_thread_holder",
+    "//gpu/ipc:raster_in_process_context",
     "//third_party/dawn/include/dawn:cpp_headers",
     "//third_party/dawn/src/dawn:proc",
   ]

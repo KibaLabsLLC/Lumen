@@ -22,7 +22,6 @@
 #include "gpu/config/gpu_feature_info.h"
 #include "gpu/config/gpu_switches.h"
 #include "gpu/ipc/common/surface_handle.h"
-#include "testing/gtest/include/gtest/gtest.h"
 
 namespace gpu {
 
@@ -74,8 +73,11 @@ ContextResult RasterInProcessContext::Initialize(
       raster_helper.get(), transfer_buffer_.get(),
       /*lose_context_when_out_of_memory=*/true, command_buffer_.get());
   result = raster_implementation_->Initialize(memory_limits);
-  raster_implementation_->SetLostContextCallback(base::BindOnce(
-      []() { EXPECT_TRUE(false) << "Unexpected lost context."; }));
+  // LDE builds this file as product code, so gtest cannot be used here. A lost
+  // context at this point is unexpected in a test and in the desktop; the log
+  // line is the failure report.
+  raster_implementation_->SetLostContextCallback(
+      base::BindOnce([]() { LOG(ERROR) << "Unexpected lost context."; }));
   helper_ = std::move(raster_helper);
   return result;
 }
