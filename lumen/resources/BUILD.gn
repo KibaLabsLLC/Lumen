@@ -1,0 +1,20 @@
+# Copyright 2026 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//tools/grit/grit_rule.gni")
+
+assert(is_chromeos)
+
+# The two resource slots the KibaOS packaging fills with the Files window after
+# the link. The page is a resource rather than compiled code, so it reaches a
+# machine by rewriting resources.pak; ci/build-files-pak.sh finds a slot by the
+# text inside it and refuses to write unless it finds exactly one. This tree has
+# no Files app frontend, so LDE ships the slots with nothing in them.
+grit("files_page_slots") {
+  source = "files_page_slots.grd"
+  outputs = [
+    "grit/files_page_slots.h",
+    "files_page_slots.pak",
+  ]
+}

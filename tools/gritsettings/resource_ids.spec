@@ -1584,6 +1584,11 @@
     "includes": [10140],
   },
 
+  "lumen/resources/files_page_slots.grd": {
+    "META": {"sizes": {"includes": [10]}},
+    "includes": [10160],
+  },
+
   "<(SHARED_INTERMEDIATE_DIR)/THIS_IS_A_PLACEHOLDER.grd": {
     "META": {"sizes": {"includes": [800]}},
     "includes": [12000],

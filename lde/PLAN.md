@@ -338,5 +338,34 @@ LDE its own product and give a Wayland path to test on.
   read from the file's includes and from what `//gpu:test_support` gave it. If
   another symbol is missing at the next link, it belongs to the same target.
 
+- **LDE ships the two Files window slots the KibaOS packaging fills.** The ISO
+  build that runs after the link stops in `build()` with
+  `'chrome://file-manager/init_globals.js' is in 0 resource(s), and must be in
+  exactly one: []`. That text comes from the KibaOS repo's
+  `ci/pak-set-resources.py`, not from this tree: the packaging reads
+  `out/Ash/resources.pak` and replaces the resource that holds that URL with
+  the Files page it builds, then the one that holds `kibaOsExactTime` with the
+  page's script. This tree has no Files app frontend (`ui/file_manager` left in
+  `bd1bc371ec`), so neither slot was there and the step could not pass.
+
+  LDE now ships both slots, empty:
+  - `lumen/resources/files_page_slots.grd`: `files_page_slot.html` is the page
+    slot, and keeps the `chrome://file-manager/init_globals.js` tag the
+    packaging finds it by plus the `foreground/js/main.js` path the
+    replacement page asks for; `files_page_script_slot.js` is the script slot,
+    found by `kibaOsExactTime`.
+  - `lumen/resources/BUILD.gn`: `grit("files_page_slots")` builds the pak.
+  - `lumen/BUILD.gn`: `lumen_resources_pak` repacks it into `resources.pak`,
+    which is the file the packaging reads.
+  - `tools/gritsettings/resource_ids.spec`: resource ids from 10160.
+
+  **Checked:** grit builds `files_page_slots.pak`; `pak_util repack` with a
+  second pak keeps one copy of each slot; the KibaOS step
+  (`ci/build-files-pak.sh`) accepts a pak made from these files and places the
+  page and the script into it. **Not checked:** no `gn`, `ninja` or `clang`
+  here, so the real `resources.pak` was not built. No Files WebUI host is left
+  in this tree, so the placed page has nothing to serve it yet; the slots only
+  let the packaging finish.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

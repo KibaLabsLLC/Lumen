@@ -1,0 +1,20 @@
+<!DOCTYPE HTML>
+<!--
+The page slot for the Files window. The KibaOS packaging replaces the bytes of
+this resource with the Files page it builds, and finds the slot by the script
+tag below, so that tag must keep the path
+chrome://file-manager/init_globals.js.
+
+The second tag names the path the page's script is served at. The packaging
+refuses a replacement page that asks for a path the page it replaces never
+asked for, so both paths have to stay here. See lde/PLAN.md.
+-->
+<html>
+  <head>
+    <script src="chrome://file-manager/init_globals.js"></script>
+    <script type="module"
+            src="chrome://file-manager/foreground/js/main.js"></script>
+  </head>
+  <body>
+  </body>
+</html>

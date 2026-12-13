@@ -248,6 +248,10 @@ repack("lumen_locale_pak") {
 # The density independent pack, called resources.pak like Chrome's. Ash looks
 # up the unscaled images and the per-feature resources there, and the session
 # start-up expects the file next to the binary.
+#
+# It also carries the two empty Files window slots. The KibaOS packaging fills
+# them after the link, and it searches this pak for the slots by the text they
+# hold, so LDE has to ship them: this tree has no Files app frontend.
 repack("lumen_resources_pak") {
   sources = [
     "$root_gen_dir/ash/public/cpp/resources/ash_public_unscaled_resources.pak",
@@ -255,6 +259,7 @@ repack("lumen_resources_pak") {
     "$root_gen_dir/ash/system/mahi/resources/mahi_resources.pak",
     "$root_gen_dir/ash/system/video_conference/resources/vc_resources.pak",
     "$root_gen_dir/ash/wm/overview/birch/resources/coral_resources.pak",
+    "$root_gen_dir/lumen/resources/files_page_slots.pak",
   ]
   output = "$root_out_dir/resources.pak"
   deps = [
@@ -263,6 +268,7 @@ repack("lumen_resources_pak") {
     "//ash/system/mahi/resources:mahi_resources",
     "//ash/system/video_conference/resources:vc_resources",
     "//ash/wm/overview/birch/resources:coral_resources",
+    "//lumen/resources:files_page_slots",
   ]
 }
 
