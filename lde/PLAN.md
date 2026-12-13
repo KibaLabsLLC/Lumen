@@ -787,5 +787,31 @@ LDE its own product and give a Wayland path to test on.
   `pdf/DEPS` and four renderer components, which checkdeps reads but which
   name no label.
 
+- **PDF XFA forms are off, so `gn gen` gets past the PDFium fuzzer assert.**
+
+  - `gn gen` stopped at `//third_party/pdfium/testing/fuzzers/BUILD.gn:101`:
+    `assert(pdf_enable_v8)`, which sits inside `if (pdf_enable_xfa)`. XFA
+    forms run JavaScript, so they cannot work without the engine.
+    `build_overrides/pdfium.gni` now sets `pdf_enable_xfa_override = false` on
+    every platform, which is the setting Android and iOS already use.
+  - The two XFA fuzzer groups in `pdf/pdfium/fuzzers/BUILD.gn` now also test
+    `pdf_enable_v8`, so a build without the engine never names a PDFium XFA
+    target.
+  - Chromium's own PDF code already guards every XFA call with
+    `#if defined(PDF_ENABLE_XFA)` (`pdf/pdfium/pdfium_engine.cc`,
+    `pdfium_form_filler.cc`, `pdfium_page.cc`), so it needs no change.
+
+  **Checked:** this tree sets `pdf_enable_xfa` in one place now. A search of
+  this tree finds no `PDF_ENABLE_XFA`, `FPDF_LoadXFA` or `fpdfxfa` use outside
+  `pdf/pdfium/`. At the pinned PDFium revision, every other
+  `assert(pdf_enable_v8)` and every `//v8` label in `fxjs/BUILD.gn`,
+  `testing/BUILD.gn`, `testing/fuzzers/BUILD.gn` and `fpdfsdk/BUILD.gn` is
+  inside an `if (pdf_enable_v8)` or `if (pdf_enable_xfa)` block, and
+  `xfa/BUILD.gn` is loaded only when XFA is on.
+
+  **Not checked:** no `gn` here, so the next `gn gen` is still on your machine.
+  AcroForm fields keep working; dynamic XFA forms do not, which is what a
+  browser without JavaScript gets anyway.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

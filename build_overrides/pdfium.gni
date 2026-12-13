@@ -11,8 +11,9 @@ pdf_enable_brotli_override = true
 # scripting is off.
 pdf_enable_v8_override = false
 
-# Enable XFA forms in Chromium builds on a per-platform basis
-pdf_enable_xfa_override = is_chromeos || is_linux || is_mac || is_win
+# XFA forms need the JavaScript engine, which LDE does not have, so they are
+# off everywhere. PDFium asserts that XFA is never on without V8.
+pdf_enable_xfa_override = false
 
 # Build PDFium either using the bundled FreeType, or using a third-party
 # FreeType, configured by the embedder in //build/config/freetype.
