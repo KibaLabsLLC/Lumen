@@ -51,7 +51,6 @@ if (safe_browsing_mode != 0) {
       "//ui/gfx",
       "//ui/gfx/geometry",
       "//url",
-      "//v8",
     ]
   }
 

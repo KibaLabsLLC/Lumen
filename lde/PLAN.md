@@ -708,5 +708,35 @@ LDE its own product and give a Wayland path to test on.
   configs, not the LDE build; gn would reject the argument on those bots, so
   they need editing and regenerating together before those bots run again.
 
+- **The last `//v8` and `//gin` labels are gone.**
+
+  - `components/plugins/` is deleted. Its only subdirectory was `renderer`, a
+    set of plugin placeholders that include `content/public/renderer/…` and
+    `gin` and call `v8::`. The tree has no `content/` layer, so the code could
+    not compile, and nothing depends on it.
+  - `components/translate/content/renderer/` is deleted. Its translate agent
+    includes `content/public/renderer/…` and V8. Its only dependent was its own
+    `unit_tests` entry in `components/BUILD.gn`, which is removed.
+  - `components/safe_browsing/content/renderer/phishing_classifier/BUILD.gn`:
+    the `//v8` dep is removed. No source in that directory names V8; the label
+    was left over.
+  - `build/private_code_test/BUILD.gn`: the failure test linked `//v8` as its
+    sample private path and filtered `//DEPS` for `v8.git`. Both names are V8,
+    and no directory in `//DEPS` has a build target in this tree, so there is
+    no sample left: the block is removed and a comment says why. The
+    `private_paths` action, which the real check uses, stays.
+
+  **Checked:** no `.gn`, `.gni` or `DEPS` file in the tree has a `//v8` or
+  `//gin` label, and `v8.git` appears in none. Braces balance in the three
+  edited BUILD.gn files, the three sweeps pass, and the closure is still 2,051
+  targets.
+
+  **Not checked:** no `gn`, so nothing was generated or compiled. The tree is
+  not free of the *word* V8: 421 files still name it, in code and comments.
+  The code is `components/performance_manager`'s `v8_memory/` sources, the
+  `//tools/v8_context_snapshot` buildflags header (flags only), and comments
+  in `build/config`, `net/log`, `base/threading` and `services/data_decoder`.
+  None of them names a V8 label, and none is needed by LDE.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

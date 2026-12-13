@@ -35,33 +35,7 @@ action("private_paths") {
          ]
 }
 
-# --collect-inputs-only requires a source_set dep or !is_component_build.
-if (!is_component_build) {
-  action("private_code_test_gclient_deps") {
-    script = "list_gclient_deps.py"
-    inputs = _deps_files
-    outputs = [ "$target_gen_dir/test_private_paths.txt" ]
-    args = _deps_file_args + [
-             "--source-filter",
-             "v8.git",
-             "--output",
-             rebase_path(outputs[0], root_build_dir),
-           ]
-  }
-
-  shared_library("private_code_test_inputs") {
-    deps = [ "//v8" ]
-
-    # This is unnecessary, but used to make this test-only target
-    # lighter-weight.
-    ldflags = [ "--collect-inputs-only" ]
-  }
-
-  # Test that ensures the checker fails when it is supposed to.
-  private_code_test("private_code_failure_test") {
-    linker_inputs_dep = ":private_code_test_inputs"
-    private_paths_dep = ":private_code_test_gclient_deps"
-    private_paths_file = "$target_gen_dir/test_private_paths.txt"
-    expect_failure = true
-  }
-}
+# The failure test that used to live here linked //v8 as a sample private
+# path. This tree has no V8 and no directory in //DEPS with a build
+# target, so there is no sample left to test with. The checker still
+# runs through the private_paths action above.
