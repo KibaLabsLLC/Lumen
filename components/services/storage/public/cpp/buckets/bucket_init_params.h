@@ -9,8 +9,6 @@
 
 #include "base/time/time.h"
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
-#include "third_party/blink/public/mojom/quota/quota_types.mojom-forward.h"
 
 namespace storage {
 
@@ -19,12 +17,7 @@ namespace storage {
 // These attributes are used for creating the bucket in the database.
 struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketInitParams {
  public:
-  // Creates an object that represents the `default` bucket for the given
-  // storage key.
-  static BucketInitParams ForDefaultBucket(
-      const blink::StorageKey& storage_key);
-
-  BucketInitParams(blink::StorageKey storage_key, const std::string& name);
+  explicit BucketInitParams(const std::string& name);
   ~BucketInitParams();
 
   BucketInitParams(const BucketInitParams&);
@@ -32,7 +25,6 @@ struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketInitParams {
   BucketInitParams& operator=(const BucketInitParams&);
   BucketInitParams& operator=(BucketInitParams&&) noexcept;
 
-  blink::StorageKey storage_key;
   std::string name;
 
   // `is_null()` when not specified.
@@ -43,7 +35,6 @@ struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketInitParams {
 
   // nullopt when not specified.
   std::optional<bool> persistent;
-  std::optional<blink::mojom::BucketDurability> durability;
 };
 
 }  // namespace storage

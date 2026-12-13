@@ -193,11 +193,6 @@ void CrashMetricsReporter::ChildProcessExited(
                                 !info.renderer_shutdown_requested;
   const bool renderer_visible = info.renderer_has_visible_clients;
   const bool renderer_subframe = info.renderer_was_subframe;
-  const bool renderer_allocation_failed =
-      info.blink_oom_metrics.allocation_failed;
-  const base::ByteSize available_memory =
-      info.blink_oom_metrics.current_available_memory;
-  const base::ByteSize swap_free = info.blink_oom_metrics.current_swap_free;
 
   RecordSpareRendererAvailability(android_oom_kill, intentional_kill,
                                   info.is_spare_renderer,
@@ -212,18 +207,6 @@ void CrashMetricsReporter::ChildProcessExited(
     } else if (info.process_type == content::PROCESS_TYPE_UTILITY) {
       ReportCrashCount(ProcessedCrashCounts::kUtilityForegroundOom,
                        &reported_counts);
-    }
-  }
-
-  if (info.process_type == content::PROCESS_TYPE_RENDERER &&
-      !intentional_kill && !info.normal_termination &&
-      renderer_allocation_failed) {
-    ReportCrashCount(ProcessedCrashCounts::kRendererAllocationFailureAll,
-                     &reported_counts);
-    if (app_foreground && renderer_visible) {
-      ReportCrashCount(
-          ProcessedCrashCounts::kRendererForegroundVisibleAllocationFailure,
-          &reported_counts);
     }
   }
 
@@ -266,13 +249,6 @@ void CrashMetricsReporter::ChildProcessExited(
         base::UmaHistogramMemoryLargeMB(
             "Memory.Experimental.Renderer.AvailableMemoryAfterOOM",
             meminfo.available);
-        base::UmaHistogramMemoryLargeMB(
-            "Memory.Experimental.Renderer.SwapFreeAfterOOM", meminfo.swap_free);
-        base::UmaHistogramMemoryLargeMB(
-            "Memory.Experimental.Renderer.AvailableMemoryBeforeOOM",
-            available_memory);
-        base::UmaHistogramMemoryLargeMB(
-            "Memory.Experimental.Renderer.SwapFreeBeforeOOM", swap_free);
       }
     } else if (!crashed) {
       // Record stats when renderer is not visible, but the process has oom

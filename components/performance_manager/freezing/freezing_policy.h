@@ -240,9 +240,6 @@ class FreezingPolicy : public PageNodeObserver,
   void OnPageIsHoldingBlockingIndexedDBLockChanged(
       const PageNode* page_node) override;
   void OnPageUsesWebRTCChanged(const PageNode* page_node) override;
-  void OnPageNotificationPermissionStatusChange(
-      const PageNode* page_node,
-      std::optional<blink::mojom::PermissionStatus> previous_status) override;
   void OnMainFrameUrlChanged(const PageNode* page_node,
                              const GURL& previous_url) override;
   void OnLoadingStateChanged(const PageNode* page_node,

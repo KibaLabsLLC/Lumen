@@ -145,9 +145,6 @@ source_set("android") {
   sources = [
     "cred_man_support.h",
     "fido2api_native_android.cc",
-    "fido2credentialrequest_native_android.cc",
-    "internal_authenticator_android.cc",
-    "internal_authenticator_android.h",
     "webauthn_browser_bridge.cc",
     "webauthn_browser_bridge.h",
     "webauthn_client_android.cc",
@@ -166,7 +163,6 @@ source_set("android") {
     "//components/cbor",
     "//components/webauthn:features",
     "//components/webauthn/core/browser",
-    "//components/webauthn/json",
     "//device/fido",
     "//third_party/boringssl",
     "//url",

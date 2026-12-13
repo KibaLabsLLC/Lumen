@@ -85,7 +85,7 @@ void OverscrollRefresh::OnScrollEnd(const gfx::Vector2dF& scroll_velocity) {
 
 void OverscrollRefresh::OnOverscrolled(const cc::OverscrollBehavior& behavior,
                                        gfx::Vector2dF accumulated_overscroll,
-                                       blink::WebGestureDevice source_device) {
+                                       GestureDevice source_device) {
   // `accumulated_overscroll` is in the opposite direction of the scroll_deltas
   // sent to the renderer.
   MaybeDisableScrollConsumption(-accumulated_overscroll);
@@ -103,7 +103,7 @@ void OverscrollRefresh::OnOverscrolled(const cc::OverscrollBehavior& behavior,
     // only work on touchscreen overscrolls, in particular, not by touchpad or
     // mousewheel scrolls.
     if (!behavior.PropagatesYScroll() ||
-        source_device != blink::WebGestureDevice::kTouchscreen) {
+        source_device != GestureDevice::kTouchscreen) {
       Reset();
       return;
     }
@@ -122,7 +122,7 @@ void OverscrollRefresh::OnOverscrolled(const cc::OverscrollBehavior& behavior,
     bool scroll_from_edge = scroll_begin_x_ < edge_width_ ||
                             viewport_width_ - scroll_begin_x_ < edge_width_;
     bool touchpad_swipe_to_navigate =
-        (source_device == blink::WebGestureDevice::kTouchpad &&
+        (source_device == GestureDevice::kTouchpad &&
          touchpad_overscroll_history_navigation_enabled_ &&
          base::FeatureList::IsEnabled(
              ui::kAndroidTouchpadOverscrollHistoryNavigation));
@@ -265,7 +265,7 @@ OverscrollActivationStatus OverscrollRefresh::GetActivationStatus(
   const ActiveAction& active_action = scroll_state_.GetAction();
   switch (active_action.action) {
     case OverscrollAction::kHistoryNavigation: {
-      if (active_action.device == blink::WebGestureDevice::kTouchpad &&
+      if (active_action.device == GestureDevice::kTouchpad &&
           velocity_in_direction > kMinFlingVelocityForForceActivation) {
         return OverscrollActivationStatus::kForceActivation;
       }

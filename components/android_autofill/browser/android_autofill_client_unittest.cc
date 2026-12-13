@@ -13,17 +13,14 @@
 #include "components/autofill/content/browser/test_autofill_manager_injector.h"
 #include "components/autofill/core/browser/studies/autofill_ablation_study.h"
 #include "components/autofill/core/common/autofill_test_util.h"
-#include "components/credential_management/content_credential_manager.h"
 #include "components/security_state/content/android/security_state_client.h"
 #include "components/security_state/content/android/security_state_model_delegate.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/ssl_status.h"
 #include "content/public/test/navigation_simulator.h"
 #include "content/public/test/test_renderer_host.h"
-#include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/mojom/credentialmanagement/credential_manager.mojom.h"
 
 namespace android_autofill {
 namespace {
@@ -130,39 +127,6 @@ TEST_F(AndroidAutofillClientTest, TestAblationStudyReturnsDefault) {
             autofill::AblationGroup::kDefault);
 }
 
-// Verify that the credential manager binding is disconnected upon navigating
-// to a different page so that the binding is not stale.
-TEST_F(AndroidAutofillClientTest,
-       DisconnectsCredentialManagerBindingOnNavigation) {
-  content::NavigationSimulator::NavigateAndCommitFromDocument(
-      GURL("https://example.test"), main_rfh());
-
-  credential_management::ContentCredentialManager* credential_manager =
-      client()->GetContentCredentialManager();
-  ASSERT_TRUE(credential_manager);
-
-  mojo::Remote<blink::mojom::CredentialManager> remote;
-  // This test is only simulating what really happens so the binding is
-  // established manually. To really test this, we would need to create a
-  // browser test.
-  credential_manager->BindRequest(main_rfh(),
-                                  remote.BindNewPipeAndPassReceiver());
-  // Binding is established.
-  EXPECT_TRUE(credential_manager->HasBinding());
-
-  content::NavigationSimulator::NavigateAndCommitFromDocument(
-      GURL("https://other.test"), main_rfh());
-
-  // Binding is disconnected after navigation. This is the main purpose of this
-  // test.
-  EXPECT_FALSE(credential_manager->HasBinding());
-
-  // Binding is established again.
-  remote.reset();
-  credential_manager->BindRequest(main_rfh(),
-                                  remote.BindNewPipeAndPassReceiver());
-  EXPECT_TRUE(credential_manager->HasBinding());
-}
 
 // Verifies GetSecurityLevelForUmaHistograms uses the committed security level.
 TEST_F(AndroidAutofillClientTest, GetSecurityLevelForUmaHistograms) {

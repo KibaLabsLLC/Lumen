@@ -124,18 +124,6 @@ void SiteDataNodeData::OnTitleUpdated() {
       FeatureType::kTitleChange);
 }
 
-void SiteDataNodeData::OnFaviconUpdated(
-    blink::mojom::FaviconUpdateReason reason) {
-  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-  if (base::FeatureList::IsEnabled(features::kIgnoreMediaQueryFaviconUpdates) &&
-      reason == blink::mojom::FaviconUpdateReason::kMediaQueryChange) {
-    return;
-  }
-  MaybeNotifyBackgroundFeatureUsage(
-      &SiteDataWriter::NotifyUpdatesFaviconInBackground,
-      FeatureType::kFaviconChange);
-}
-
 void SiteDataNodeData::Reset() {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   if (writer_ && !loaded_idle_time_.is_null() &&

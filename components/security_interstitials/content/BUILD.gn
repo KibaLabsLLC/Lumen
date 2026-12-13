@@ -121,7 +121,6 @@ static_library("security_interstitial_page") {
   }
 
   if (enable_guest_view) {
-    deps += [ "//components/guest_view/browser" ]
   }
 }
 

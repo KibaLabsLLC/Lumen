@@ -204,10 +204,6 @@ class TrackedElementHandler
   // content::WebContentsObserver:
   void OnVisibilityChanged(content::Visibility new_visibility) override;
   void RenderFrameDeleted(content::RenderFrameHost* rfh) override;
-  void OnRemoteSubframeViewportIntersectionStateChanged(
-      content::RenderFrameHost* rfh,
-      const blink::mojom::ViewportIntersectionState&
-          viewport_intersection_state) override;
 
  private:
   FRIEND_TEST_ALL_PREFIXES(TrackedElementHandlerTest, Interaction);

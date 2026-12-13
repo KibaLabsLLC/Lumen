@@ -22,8 +22,6 @@ static_library("browser") {
     "integrators/actor/autofill_annotations_provider_impl.h",
     "integrators/custom_form_controls/custom_form_control_script_runner.cc",
     "integrators/custom_form_controls/custom_form_control_script_runner.h",
-    "integrators/email_verifier/email_verifier_delegate.cc",
-    "integrators/email_verifier/email_verifier_delegate.h",
     "renderer_data_validation.cc",
     "renderer_data_validation.h",
     "renderer_forms_from_browser_form.cc",

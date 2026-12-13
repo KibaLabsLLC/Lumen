@@ -8,9 +8,6 @@
 #include <optional>
 #include <string>
 
-#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
-#include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom.h"
-
 class GURL;
 
 namespace version_info {
@@ -34,19 +31,6 @@ bool IsVapidKey(const std::string& application_server_key);
 // passed through to the GCM Driver as-is, but NIST P-256 application server
 // keys have to be encoded using the URL-safe variant of the base64 encoding.
 std::string NormalizeSenderInfo(const std::string& sender_info);
-
-// Creates `PushSubscriptionOptions` with the given `sender_id` and
-// `user_visible_only` flag.
-blink::mojom::PushSubscriptionOptionsPtr MakeOptions(
-    const std::string& sender_id,
-    bool user_visible_only);
-
-// Inspects the |PushEventStatus| and returns if push was successful; when
-// returning false, if the std::optional<PushUnregistrationReason> is not
-// std::nullopt, it's expected to unregister the subscription.
-bool WasPushSuccessful(
-    blink::mojom::PushEventStatus status,
-    std::optional<blink::mojom::PushUnregistrationReason>& unsubscribe_reason);
 
 }  // namespace push_messaging
 

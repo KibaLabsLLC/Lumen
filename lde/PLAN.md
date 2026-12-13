@@ -973,3 +973,62 @@ LDE its own product and give a Wayland path to test on.
 
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
+
+- **Dangling `third_party/blink` include sweep** (this pass). The previous
+  sweep named 610 `#include`s in 380 files under `components/`, `pdf/`,
+  `storage/`, `device/`, `media/`, `ui/` and `services/` that point at
+  `third_party/blink/...` headers the renderer and `public/common` pruning
+  deleted. All 610 are gone. The rule per file: drop the include, delete the
+  members, parameters, overrides, functions and classes that cannot exist
+  without Blink, and delete the file plus its BUILD.gn `sources` entries when
+  the whole file only served Blink (renderer-process glue, `blink::mojom`
+  interface implementations, Blink typemaps, Blink-only tests). 742 files are
+  deleted, 227 edited.
+
+  Whole trees that only existed for Blink are gone: `components/guest_view`,
+  `components/cast_receiver`, `components/origin_trials`,
+  `components/custom_handlers`, `components/renderer_context_menu`,
+  `components/on_device_ai`, `components/content_extraction`,
+  `components/android_system_error_page`, `components/safe_browsing/content/
+  renderer`, `components/spellcheck/renderer`,
+  `components/embedder_support/{ios,origin_trials}`,
+  `components/web_cache/renderer`, `components/visitedlink/renderer`,
+  `components/network_hints/renderer`, `components/commerce/content/renderer`,
+  `components/record_replay/content/renderer`,
+  `components/language_detection/content/renderer`,
+  `components/printing/renderer`, `components/content_capture/renderer`, and
+  `testing/libfuzzer/renderer_fuzzing`. Four BUILD.gn files lost their
+  `//components/guest_view/browser` dep.
+
+  Small Blink types with a plain equivalent were replaced instead of deleted:
+  `components/zoom/page_zoom_constants.h` now holds the zoom factors, site
+  engagement a local `EngagementLevel`, `ui/android/overscroll_refresh.h` a
+  local `GestureDevice`, `device/fido/public/fido_constants.h` a local `Hint`,
+  `services/network/prefetch_matches_unittest.cc` the `Sec-Purpose` header
+  names, and `pdf/test/test_helpers` returns the new `PdfPrintParams`.
+
+  Reachability, measured with a GN parse of every BUILD.gn: of the 380 files,
+  exactly one (`third_party/blink/public/common/tokens/tokens_mojom_traits.h`)
+  is in a target reachable from `//lumen:lde`, and that one is correct — its
+  `tokens.mojom-shared.h` is generated from `third_party/blink/public/mojom/
+  tokens/tokens.mojom`, which still exists. The build graph does not reach
+  `storage/`, `pdf/`, or any of the deleted components.
+
+  **Checked:** a tree-wide scan of every `.cc/.h/.cpp/.mm/.inc/.hpp` file finds
+  no `#include` of a missing `third_party/blink` path, except two classes that
+  are correct as they are: the `tools/clang` plugin test fixtures, whose
+  `third_party/blink/...` includes resolve inside `tools/clang/*/tests/`, and
+  the generated `tokens.mojom-shared.h` above. `git diff --check` is clean.
+
+  **Not checked:** no `gn` and no compiler in this workspace, so nothing was
+  generated or built. Some files now name a deleted type without a dangling
+  include and need one more pass: `components/autofill/core/browser/payments/
+  credit_card_fido_authenticator.{h,cc}` and its tests (`blink::mojom::
+  Authenticator`), 14 files under `storage/` (`blink::StorageKey` by value),
+  `components/site_engagement/content/site_engagement_helper.{h,cc}`
+  (`blink::WebInputEvent`), `components/services/storage/dom_storage/**`
+  (session storage chain), `components/page_content_annotations/content/
+  page_context_fetcher.{h,cc}`, `pdf/preview_mode_client.cc`,
+  `pdf/loader/url_loader_wrapper_impl.*` and `pdf/loader/
+  document_loader_impl.cc`. A larger class is untouched by design: `content/`
+  is not in this tree, so every `content/public/...` include is dangling too.

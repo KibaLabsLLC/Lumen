@@ -14,7 +14,6 @@
 #include "components/zoom/zoom_controller.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/page_zoom.h"
-#include "third_party/blink/public/common/page/page_zoom.h"
 
 using base::UserMetricsAction;
 
@@ -31,12 +30,12 @@ std::vector<double> PresetZoomValues(PageZoomValueType value_type,
   // factors. The values in content::kPresetBrowserZoomFactors will already be
   // in sorted order.
   std::vector<double> zoom_values;
-  zoom_values.reserve(blink::kPresetBrowserZoomFactors.size());
+  zoom_values.reserve(zoom::kPresetBrowserZoomFactors.size());
   bool found_custom = false;
-  for (double zoom_value : blink::kPresetBrowserZoomFactors) {
+  for (double zoom_value : zoom::kPresetBrowserZoomFactors) {
     if (value_type == PAGE_ZOOM_VALUE_TYPE_LEVEL)
-      zoom_value = blink::ZoomFactorToZoomLevel(zoom_value);
-    if (blink::ZoomValuesEqual(zoom_value, custom_value)) {
+      zoom_value = zoom::ZoomFactorToZoomLevel(zoom_value);
+    if (zoom::ZoomValuesEqual(zoom_value, custom_value)) {
       found_custom = true;
     }
     zoom_values.push_back(zoom_value);
@@ -97,7 +96,7 @@ void PageZoom::Zoom(content::WebContents* web_contents,
     // If the next level is within epsilon of the current, keep going until
     // we're taking a meaningful step.
     while (next_lower != zoom_levels.rend() &&
-           blink::ZoomValuesEqual(*next_lower, current_zoom_level)) {
+           zoom::ZoomValuesEqual(*next_lower, current_zoom_level)) {
       ++next_lower;
     }
     if (next_lower == zoom_levels.rend()) {
@@ -114,7 +113,7 @@ void PageZoom::Zoom(content::WebContents* web_contents,
     // If the next level is within epsilon of the current, keep going until
     // we're taking a meaningful step.
     while (next_higher != zoom_levels.end() &&
-           blink::ZoomValuesEqual(*next_higher, current_zoom_level)) {
+           zoom::ZoomValuesEqual(*next_higher, current_zoom_level)) {
       ++next_higher;
     }
     if (next_higher == zoom_levels.end()) {

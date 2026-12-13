@@ -323,7 +323,6 @@ static_library("performance_manager") {
   ]
 
   if (enable_guest_view) {
-    deps += [ "//components/guest_view/browser" ]
   }
 
   if (is_chromeos) {

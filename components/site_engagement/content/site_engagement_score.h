@@ -14,8 +14,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "components/site_engagement/content/engagement_type.h"
 #include "components/site_engagement/core/mojom/site_engagement_details.mojom-forward.h"
-#include "third_party/blink/public/mojom/site_engagement/site_engagement.mojom-forward.h"
 #include "url/gurl.h"
 
 namespace base {
@@ -156,7 +156,7 @@ class SiteEngagementScore {
   void Commit();
 
   // Returns the discrete engagement level for this score.
-  blink::mojom::EngagementLevel GetEngagementLevel() const;
+  EngagementLevel GetEngagementLevel() const;
 
   // Returns true if the maximum number of points today has been added.
   bool MaxPointsPerDayAdded() const;

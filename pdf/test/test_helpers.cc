@@ -16,9 +16,9 @@
 #include "cc/test/pixel_comparator.h"
 #include "cc/test/pixel_test_utils.h"
 #include "pdf/pdfium/pdfium_engine_exports.h"
+#include "pdf/pdfium/pdfium_print.h"
 #include "printing/units.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "third_party/skia/include/core/SkCanvas.h"
 #include "third_party/skia/include/core/SkColor.h"
@@ -207,9 +207,9 @@ void SetBlinkIsolate(v8::Isolate* isolate) {
   g_isolate = isolate;
 }
 
-blink::WebPrintParams GetDefaultPrintParams() {
-  blink::WebPrintParams params;
-  params.default_page_description.size = kUSLetterSize;
+PdfPrintParams GetDefaultPrintParams() {
+  PdfPrintParams params;
+  params.paper_size = kUSLetterSize;
   params.printable_area_in_css_pixels = kUSLetterRect;
   params.print_scaling_option = printing::mojom::PrintScalingOption::kNone;
   return params;

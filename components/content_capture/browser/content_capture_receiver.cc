@@ -6,17 +6,13 @@
 
 #include <utility>
 
-#include "base/json/json_writer.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
-#include "base/values.h"
 #include "components/content_capture/browser/onscreen_content_provider.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
 
 namespace content_capture {
 
@@ -29,43 +25,7 @@ OnscreenContentProvider* GetOnscreenContentProvider(
   return nullptr;
 }
 
-std::string ToFaviconTypeString(blink::mojom::FaviconIconType type) {
-  if (type == blink::mojom::FaviconIconType::kFavicon)
-    return "favicon";
-  else if (type == blink::mojom::FaviconIconType::kTouchIcon)
-    return "touch icon";
-  else if (type == blink::mojom::FaviconIconType::kTouchPrecomposedIcon)
-    return "touch precomposed icon";
-  return "invalid";
-}
-
 }  // namespace
-
-// static
-std::string ContentCaptureReceiver::ToJSON(
-    const std::vector<blink::mojom::FaviconURLPtr>& candidates) {
-  if (candidates.empty())
-    return std::string();
-  base::ListValue favicon_array;
-  for (const auto& favicon_url : candidates) {
-    base::DictValue favicon;
-    favicon.Set("url", favicon_url->icon_url.spec());
-    favicon.Set("type", ToFaviconTypeString(favicon_url->icon_type));
-
-    if (!favicon_url->icon_sizes.empty()) {
-      base::ListValue sizes;
-      for (auto icon_size : favicon_url->icon_sizes) {
-        base::DictValue size;
-        size.Set("width", icon_size.width());
-        size.Set("height", icon_size.height());
-        sizes.Append(std::move(size));
-      }
-      favicon.Set("sizes", std::move(sizes));
-    }
-    favicon_array.Append(std::move(favicon));
-  }
-  return base::WriteJson(favicon_array).value_or("");
-}
 
 ContentCaptureReceiver::ContentCaptureReceiver(content::RenderFrameHost* rfh)
     : rfh_(rfh), id_(GetIdFrom(rfh)) {}
@@ -121,7 +81,6 @@ void ContentCaptureReceiver::DidCaptureContent(const ContentCaptureData& data,
     // Copies everything except id and children.
     frame_content_capture_data_.url = url;
     frame_content_capture_data_.bounds = data.bounds;
-    RetrieveFaviconURL();
 
     has_session_ = true;
   }
@@ -231,26 +190,6 @@ void ContentCaptureReceiver::SetTitle(const std::u16string& title) {
       exponential_delay_ < 256 ? exponential_delay_ * 2 : exponential_delay_;
 }
 
-void ContentCaptureReceiver::UpdateFaviconURL(
-    const std::vector<blink::mojom::FaviconURLPtr>& candidates) {
-  if (!has_session_)
-    return;
-  frame_content_capture_data_.favicon = ToJSON(candidates);
-  auto* provider = GetOnscreenContentProvider(rfh_);
-  if (!provider)
-    return;
-  provider->DidUpdateFavicon(this);
-}
-
-void ContentCaptureReceiver::RetrieveFaviconURL() {
-  if (!rfh()->IsActive() || !rfh()->IsInPrimaryMainFrame() ||
-      disable_get_favicon_from_web_contents_for_testing()) {
-    frame_content_capture_data_.favicon = std::string();
-  } else {
-    frame_content_capture_data_.favicon = ToJSON(rfh()->FaviconURLs());
-  }
-}
-
 void ContentCaptureReceiver::NotifyTitleUpdate() {
   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
@@ -285,25 +224,9 @@ const ContentCaptureFrame& ContentCaptureReceiver::GetContentCaptureFrame() {
   const std::optional<gfx::Size>& size = rfh_->GetFrameSize();
   if (size.has_value())
     frame_content_capture_data_.bounds = gfx::Rect(size.value());
-  RetrieveFaviconURL();
 
   has_session_ = true;
   return frame_content_capture_data_;
-}
-
-// static
-bool
-    ContentCaptureReceiver::disable_get_favicon_from_web_contents_for_testing_ =
-        false;
-
-void ContentCaptureReceiver::DisableGetFaviconFromWebContentsForTesting() {
-  disable_get_favicon_from_web_contents_for_testing_ = true;
-}
-
-// static
-bool ContentCaptureReceiver::
-    disable_get_favicon_from_web_contents_for_testing() {
-  return disable_get_favicon_from_web_contents_for_testing_;
 }
 
 }  // namespace content_capture

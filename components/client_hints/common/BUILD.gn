@@ -4,7 +4,6 @@
 
 source_set("common") {
   sources = [
-    "client_hints.cc",
     "client_hints.h",
     "switches.cc",
     "switches.h",

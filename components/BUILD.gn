@@ -467,10 +467,8 @@ test("components_unittests") {
       "//components/autofill/core/common/mojom:unit_tests",
       "//components/captive_portal/content:unit_tests",
       "//components/capture_mode:unit_tests",
-      "//components/cast_receiver:unit_tests",
       "//components/cast_streaming:unit_tests",
       "//components/certificate_transparency:unit_tests",
-      "//components/content_extraction/content/browser:unit_tests",
       "//components/content_relationship_verification:unit_tests",
       "//components/continuous_search/common:unit_tests",
       "//components/discardable_memory/client:unit_tests",
@@ -480,7 +478,6 @@ test("components_unittests") {
       "//components/drive:unit_tests",
       "//components/embedder_support:unit_tests",
       "//components/endpoint_fetcher:unit_tests",
-      "//components/facilitated_payments/content/renderer:unit_tests",
       "//components/facilitated_payments/core/browser:unit_tests",
       "//components/feed/core/v2:core_unit_tests",
       "//components/feed/core/v2:ios_shared_unit_tests",
@@ -497,12 +494,10 @@ test("components_unittests") {
       "//components/media_gallery_util:unit_tests",
       "//components/mirroring:mirroring_tests",
       "//components/no_state_prefetch/browser:unit_tests",
-      "//components/no_state_prefetch/common:unit_tests",
       "//components/offline_pages:unit_tests",
       "//components/optimization_guide/content/browser:unit_tests",
       "//components/optimization_guide/content/renderer:unit_tests",
       "//components/origin_matcher:unit_tests",
-      "//components/origin_trials:unit_tests",
       "//components/page_content_annotations/core:unit_tests",
       "//components/paint_preview/browser:unit_tests",
       "//components/paint_preview/common:unit_tests",
@@ -522,14 +517,12 @@ test("components_unittests") {
       "//components/touch_to_search/core/browser:unit_tests",
       "//components/tracing:unit_tests",
       "//components/translate/content/browser:unit_tests",
-      "//components/url_rewrite:unit_tests",
       "//components/user_education/common:unit_tests",
       "//components/value_store:unit_tests",
       "//components/visited_url_ranking/public:unit_tests",
       "//components/web_distiller/content/browser:unit_tests",
       "//components/web_package:unit_tests",
       "//components/web_package/test_support:unit_tests",
-      "//components/webauthn/json:unit_tests",
       "//components/webrtc:unit_tests",
       "//components/webrtc_logging:unit_tests",
       "//components/webrtc_logging/browser:unit_tests",
@@ -600,7 +593,6 @@ test("components_unittests") {
       "//components/services/quarantine:unit_tests",
       "//components/site_engagement/content:unit_tests",
       "//components/spellcheck/browser:unit_tests",
-      "//components/spellcheck/renderer:unit_tests",
       "//components/tabs:unit_tests",
       "//components/user_data_importer/content:unit_tests",
     ]
@@ -610,7 +602,6 @@ test("components_unittests") {
         "//components/crash/content/browser:unit_tests",
         "//components/crash/core/app:unit_tests",
         "//components/enterprise/content:unit_tests",
-        "//components/page_content_annotations/content:unit_tests",
       ]
     }
 
@@ -799,7 +790,6 @@ test("components_unittests") {
     deps += [
       "//components/safe_browsing/content/browser:unit_tests",
       "//components/safe_browsing/content/browser/download:unittests",
-      "//components/safe_browsing/content/browser/notification_content_detection:unittests",
       "//components/safe_browsing/content/common/file_type_policies:file_type_policies_unittest",
       "//components/safe_browsing/core/browser:referring_app_info_unittest",
       "//components/safe_browsing/core/browser:safe_browsing_hats_delegate_unittest",
@@ -830,8 +820,6 @@ test("components_unittests") {
 
   if (safe_browsing_mode == 1) {
     deps += [
-      "//components/safe_browsing/content/renderer:throttles_unittest",
-      "//components/safe_browsing/content/renderer/phishing_classifier:unit_tests",
       "//components/safe_browsing/core/browser:ping_manager_unittest",
       "//components/safe_browsing/core/browser:user_population_unittest",
       "//components/safe_browsing/core/browser:verdict_cache_manager_unittest",
@@ -858,11 +846,6 @@ test("components_unittests") {
 
   if (enable_compose) {
     deps += [ "//components/compose/core/browser:unit_tests" ]
-  }
-
-  # Only supported on cast-enabled platforms.
-  if (enable_cast_receiver) {
-    deps += [ "//components/cast_receiver:unit_tests" ]
   }
 
   if (is_mac) {
@@ -1032,16 +1015,6 @@ if (use_blink) {
 
     sources = [
       "browsing_data/content/browsing_data_helper_browsertest.h",
-      "content_settings/renderer/content_settings_agent_impl_browsertest.cc",
-      "continuous_search/renderer/search_result_extractor_browsertest.cc",
-      "optimization_guide/content/browser/page_content_image_extractor_browsertest.cc",
-      "optimization_guide/content/browser/page_content_metadata_observer_browsertest.cc",
-      "optimization_guide/content/browser/page_content_proto_provider_browsertest.cc",
-      "optimization_guide/content/renderer/page_text_agent_browsertest.cc",
-      "page_content_annotations/content/browser/page_settled_monitor_browsertest.cc",
-      "page_content_annotations/content/browser/script_tools_ready_waiter_browsertest.cc",
-      "page_content_annotations/content/renderer/paint_stability_monitor_browsertest.cc",
-      "paint_preview/renderer/paint_preview_recorder_browsertest.cc",
       "password_manager/content/browser/bad_message_browsertest.cc",
       "ukm/content/source_url_recorder_browsertest.cc",
       "url_rewrite/browser/url_request_rewrite_rules_manager_browsertest.cc",
@@ -1075,13 +1048,10 @@ if (use_blink) {
       "//components/browsing_data/content",
       "//components/content_settings/core/common",
       "//components/continuous_search/common/public/mojom",
-      "//components/continuous_search/renderer",
       "//components/metrics:content",
       "//components/network_session_configurator/common",
       "//components/optimization_guide/content/browser",
       "//components/optimization_guide/content/browser:test_support",
-      "//components/page_content_annotations/content",
-      "//components/page_content_annotations/content/mojom",
       "//components/page_content_annotations/core",
       "//components/page_content_annotations/core:features",
       "//components/paint_preview/renderer",
@@ -1180,15 +1150,6 @@ if (use_blink) {
       ]
     }
 
-
-    if (enable_printing) {
-      sources += [ "printing/test/print_render_frame_helper_browsertest.cc" ]
-      deps += [
-        "//components/printing/browser",
-        "//components/printing/common:mojo_interfaces",
-        "//components/printing/test:test_support",
-      ]
-    }
 
     # Only assert_no_deps on the extensions targets components may not use.
     assert_no_deps = disallowed_extension_deps_

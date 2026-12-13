@@ -19,10 +19,10 @@
 #include "pdf/test/test_helpers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/input/web_keyboard_event.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "third_party/skia/include/core/SkImageInfo.h"
 #include "third_party/skia/include/core/SkSurface.h"
+#include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/geometry/rect.h"
 
@@ -38,6 +38,13 @@ using ::testing::Return;
 using ::testing::StrictMock;
 
 constexpr char kCaretFirstVisibleHistogram[] = "PDF.Caret.FirstVisible";
+
+// The modifier that moves the caret by a word instead of by a char.
+#if BUILDFLAG(IS_MAC)
+constexpr int kWordBoundaryModifier = ui::EF_ALT_DOWN;
+#else
+constexpr int kWordBoundaryModifier = ui::EF_CONTROL_DOWN;
+#endif  // BUILDFLAG(IS_MAC)
 
 constexpr base::TimeDelta kOneMs = base::Milliseconds(1);
 
@@ -247,14 +254,6 @@ class PdfCaretTest : public testing::Test {
     SetUpChar(kTestPage1Char1, {kTestMultiPage1Char1ScreenRect});
     SetUpChar(kTestPage2Char0, {kTestMultiPage2NonTextScreenRect});
     SetUpChar(kTestPage3Char0, {kTestMultiPage3Char0ScreenRect});
-  }
-
-  blink::WebKeyboardEvent GenerateKeyboardEvent(ui::KeyboardCode key) {
-    blink::WebKeyboardEvent event(
-        blink::WebInputEvent::Type::kRawKeyDown, 0,
-        blink::WebInputEvent::GetStaticTimeStampForTests());
-    event.windows_key_code = key;
-    return event;
   }
 
  private:
@@ -841,24 +840,14 @@ class PdfCaretMoveTest : public PdfCaretTest {
         .WillRepeatedly(Return(unicode_char));
   }
 
-  blink::WebKeyboardEvent GenerateControlKeyboardEvent(ui::KeyboardCode key) {
-    blink::WebKeyboardEvent event = GenerateKeyboardEvent(key);
-#if BUILDFLAG(IS_MAC)
-    event.SetModifiers(blink::WebInputEvent::Modifiers::kAltKey);
-#else
-    event.SetModifiers(blink::WebInputEvent::Modifiers::kControlKey);
-#endif  // BUILDFLAG(IS_MAC)
-    return event;
-  }
-
   bool MoveLeftByWordWithKeyboard() {
     return caret().OnKeyDown(
-        GenerateControlKeyboardEvent(ui::KeyboardCode::VKEY_LEFT));
+        ui::KeyboardCode::VKEY_LEFT, kWordBoundaryModifier);
   }
 
   bool MoveRightByWordWithKeyboard() {
     return caret().OnKeyDown(
-        GenerateControlKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT));
+        ui::KeyboardCode::VKEY_RIGHT, kWordBoundaryModifier);
   }
 };
 
@@ -867,15 +856,15 @@ TEST_F(PdfCaretMoveTest, OnKeyDownNotEnabledNotVisible) {
   InitializeCaretAtChar(kTestChar0);
 
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_0)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_0, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
 }
 
 TEST_F(PdfCaretMoveTest, OnKeyDownNotEnabledVisible) {
@@ -885,15 +874,15 @@ TEST_F(PdfCaretMoveTest, OnKeyDownNotEnabledVisible) {
   caret().SetVisible(true);
 
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_0)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_0, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
 }
 
 TEST_F(PdfCaretMoveTest, OnKeyDownEnabledNotVisible) {
@@ -903,15 +892,15 @@ TEST_F(PdfCaretMoveTest, OnKeyDownEnabledNotVisible) {
   caret().SetEnabled(true);
 
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_0)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_0, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
 }
 
 TEST_F(PdfCaretMoveTest, OnKeyDownEnabledVisible) {
@@ -919,15 +908,15 @@ TEST_F(PdfCaretMoveTest, OnKeyDownEnabledVisible) {
   InitializeVisibleCaretAtChar(kTestChar0);
 
   EXPECT_FALSE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_0)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_0, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
 }
 
 TEST_F(PdfCaretMoveTest, MoveCharLeftRight) {
@@ -938,33 +927,33 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRight) {
 
   // Left of char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1Caret);
 
   // Right of char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1EndCaret);
 
   // Right of char 1.
   EXPECT_CALL(client(), IsSynthesizedNewline(kTestChar2)).Times(0);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1EndCaret);
 
   // Left of char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar1Caret);
 
   // Left of char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0Caret);
 
   // Left of char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -976,42 +965,42 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRightMultiPage) {
 
   // Right of page 0, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 
   // Left of page 1, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestMultiPage1Char0Caret);
 
   // Left of page 1, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestMultiPage1Char1Caret);
 
   // Right of page 1, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestMultiPage1Char1EndCaret);
 
   // Top-left of page 2. Page 2 does not have any chars.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestMultiPage2NonTextScreenRect);
 
   // Left of page 3, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestMultiPage3Char0Caret);
 
   // Top-left of page 2.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestMultiPage2NonTextScreenRect);
 
   // Right of page 1, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestMultiPage1Char1EndCaret);
 }
 
@@ -1030,17 +1019,17 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRightSkipNewlines) {
 
   // Right of page 0, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 
   // Left of page 0, char 3 'b', skipping one newline.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(gfx::Rect(10, 26, 1, 14));
 
   // Right of page 0, char 0, skipping one newline.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 }
 
@@ -1056,22 +1045,22 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRightStartEndNewlines) {
 
   // Left of page 0, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1Caret);
 
   // Right of page 0, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1EndCaret);
 
   // Left of page 0, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar1Caret);
 
   // Left of page 0, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -1093,22 +1082,22 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRightConsecutiveNewlines) {
   // Left of page 0, char 3 '\n', skipping one newline.
   constexpr gfx::Rect kTestChar3NewlineCaret{10, 26, 1, 14};
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar3NewlineCaret);
 
   // Left of page 0, char 4 'b'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(gfx::Rect(22, 26, 1, 14));
 
   // Left of page 0, char 3.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar3NewlineCaret);
 
   // Right of page 0, char 0, skipping one newline.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 }
 
@@ -1126,17 +1115,17 @@ TEST_F(PdfCaretMoveTest, MoveCharLeftRightSingleSyntheticNewline) {
 
   // Right of page 0, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 
   // Left of page 0, char 2 'b'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(gfx::Rect(10, 26, 1, 14));
 
   // Right of page 0, char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0EndCaret);
 }
 
@@ -1155,12 +1144,12 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDown) {
 
   // Left of char 3 'b'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(gfx::Rect(10, 24, 1, 14));
 
   // Left of char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -1170,11 +1159,11 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownNonTextPage) {
   InitializeVisibleCaretAtChar(kTestChar0);
 
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kDefaultCaret);
 
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kDefaultCaret);
 }
 
@@ -1186,22 +1175,22 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownSingleLine) {
 
   // Left of char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0Caret);
 
   // No change.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0Caret);
 
   // Right of char 1 'b'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestChar1EndCaret);
 
   // No change.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestChar1EndCaret);
 }
 
@@ -1214,22 +1203,22 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownMultiLine) {
   // Left of char 5 'd'.
   constexpr gfx::Rect kTestChar5Caret{21, 26, 1, 12};
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestChar5Caret);
 
   // Left of char 9 'f'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(gfx::Rect(24, 50, 1, 16));
 
   // Left of char 5.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar5Caret);
 
   // Left of char 1.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar1Caret);
 }
 
@@ -1252,7 +1241,7 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownStartOnNewline) {
 
   // Right of char 5 'd'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(gfx::Rect(34, 22, 1, 14));
 
   // Reset back to right of char 1.
@@ -1261,7 +1250,7 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownStartOnNewline) {
 
   // Left of char 0 'a'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -1273,32 +1262,32 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownMultiPage) {
 
   // Left of page 1, char 1 'c', which is closer than the right.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestMultiPage1Char1Caret);
 
   // Top-left of page 2. Page 2 does not have any chars.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestMultiPage2NonTextScreenRect);
 
   // Left of page 3, char 0 'd', which is closer than the right.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestMultiPage3Char0Caret);
 
   // Top-left of page 2.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestMultiPage2NonTextScreenRect);
 
   // Right of page 1, char 1, which is closer than the left.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestMultiPage1Char1EndCaret);
 
   // Right of page 0, char 0.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0EndCaret);
 }
 
@@ -1321,12 +1310,12 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownLongerFirstLine) {
 
   // Move down to char with closest screen rect. Right of char 5 'd'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(gfx::Rect(22, 22, 1, 14));
 
   // Move up to char with closest screen rect. Left of char 1 'b'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar1Caret);
 }
 
@@ -1349,12 +1338,12 @@ TEST_F(PdfCaretMoveTest, MoveCharUpDownLongerSecondLine) {
 
   // Right of char 0 'a'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0EndCaret);
 
   // Left of char 4 'c'.
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(gfx::Rect(22, 22, 1, 14));
 }
 
@@ -1366,20 +1355,20 @@ TEST_F(PdfCaretMoveTest, MoveCharScroll) {
 
   EXPECT_CALL(client(), ScrollToChar(kTestPage1Char0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
 
   EXPECT_CALL(client(), ScrollToChar(kTestPage1Char1));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
 
   // No-text page.
   EXPECT_CALL(client(), ScrollToChar(kTestPage2Char0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
 
   EXPECT_CALL(client(), ScrollToChar(kTestPage1Char1));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
 
   caret().SetCharAndDraw(kTestPage3Char0);
 
@@ -1387,7 +1376,7 @@ TEST_F(PdfCaretMoveTest, MoveCharScroll) {
   // with one.
   EXPECT_CALL(client(), ScrollToChar(kTestPage3Char0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
 }
 
 TEST_F(PdfCaretMoveTest, MoveWordLeftRightNoTextPage) {
@@ -1666,12 +1655,6 @@ class PdfCaretSelectionTest : public PdfCaretMoveTest {
     SetUpCharWithUnicode(kTestChar1, 'b', {kTestChar1ScreenRect});
   }
 
-  blink::WebKeyboardEvent GenerateShiftKeyboardEvent(ui::KeyboardCode key) {
-    blink::WebKeyboardEvent event = GenerateKeyboardEvent(key);
-    event.SetModifiers(blink::WebInputEvent::Modifiers::kShiftKey);
-    return event;
-  }
-
   void ExpectExtendAndInvalidateSelectionByChar(
       const PageCharacterIndex& index) {
     EXPECT_CALL(client(), ExtendAndInvalidateSelectionByChar(index))
@@ -1694,7 +1677,7 @@ TEST_F(PdfCaretSelectionTest, SelectRight) {
   EXPECT_CALL(client(), StartSelection(kTestChar0));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar1);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar1Caret);
 
@@ -1702,14 +1685,14 @@ TEST_F(PdfCaretSelectionTest, SelectRight) {
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar2);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar1EndCaret);
 
   // Move right without shift.
   EXPECT_CALL(client(), ClearTextSelection());
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT, 0));
   TestDrawCaret(kTestChar1EndCaret);
 }
 
@@ -1724,7 +1707,7 @@ TEST_F(PdfCaretSelectionTest, SelectLeft) {
   EXPECT_CALL(client(), StartSelection(kTestChar2));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar1);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      ui::KeyboardCode::VKEY_LEFT, ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar1Caret);
 
@@ -1732,14 +1715,14 @@ TEST_F(PdfCaretSelectionTest, SelectLeft) {
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar0);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      ui::KeyboardCode::VKEY_LEFT, ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar0Caret);
 
   // Move left without shift.
   EXPECT_CALL(client(), ClearTextSelection());
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -1754,19 +1737,19 @@ TEST_F(PdfCaretSelectionTest, SelectDown) {
   EXPECT_CALL(client(), StartSelection(kTestChar1));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(0, 5));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   // Move down. Select chars 5, 6, 7, 8.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(0, 9));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   // Move down. Select char 9 'f' (end of page).
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(0, 10));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   constexpr gfx::Rect kTestChar9EndCaret{38, 50, 1, 16};
   TestDrawCaretFails(kTestChar9EndCaret);
@@ -1774,7 +1757,7 @@ TEST_F(PdfCaretSelectionTest, SelectDown) {
   // Move down without shift.
   EXPECT_CALL(client(), ClearTextSelection());
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_DOWN, 0));
   TestDrawCaret(kTestChar9EndCaret);
 }
 
@@ -1790,26 +1773,26 @@ TEST_F(PdfCaretSelectionTest, SelectUp) {
   EXPECT_CALL(client(), StartSelection(kTestChar9));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(0, 5));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   // Move up. Select chars 4, 3, 2, 1.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar1);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   // Move up. Select char 0 'a' (start of page).
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar0);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar0Caret);
 
   // Move up without shift.
   EXPECT_CALL(client(), ClearTextSelection());
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, 0));
   TestDrawCaret(kTestChar0Caret);
 }
 
@@ -1823,11 +1806,8 @@ TEST_F(PdfCaretSelectionTest, SelectCtrlRight) {
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(false));
   EXPECT_CALL(client(), StartSelection(kTestChar0));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar2);
-  blink::WebKeyboardEvent event =
-      GenerateControlKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT);
-  event.SetModifiers(event.GetModifiers() |
-                     blink::WebInputEvent::Modifiers::kShiftKey);
-  EXPECT_TRUE(caret().OnKeyDown(event));
+  EXPECT_TRUE(caret().OnKeyDown(ui::KeyboardCode::VKEY_RIGHT,
+                                kWordBoundaryModifier | ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar1EndCaret);
 
@@ -1847,11 +1827,8 @@ TEST_F(PdfCaretSelectionTest, SelectCtrlLeft) {
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(false));
   EXPECT_CALL(client(), StartSelection(kTestChar2));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar0);
-  blink::WebKeyboardEvent event =
-      GenerateControlKeyboardEvent(ui::KeyboardCode::VKEY_LEFT);
-  event.SetModifiers(event.GetModifiers() |
-                     blink::WebInputEvent::Modifiers::kShiftKey);
-  EXPECT_TRUE(caret().OnKeyDown(event));
+  EXPECT_TRUE(caret().OnKeyDown(ui::KeyboardCode::VKEY_LEFT,
+                                kWordBoundaryModifier | ui::EF_SHIFT_DOWN));
 
   TestDrawCaretFails(kTestChar0Caret);
 
@@ -1876,11 +1853,11 @@ TEST_F(PdfCaretSelectionTest, SelectStartOnNonTextPageMoveToNonTextPage) {
 
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(false));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(false));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      ui::KeyboardCode::VKEY_LEFT, ui::EF_SHIFT_DOWN));
 }
 
 TEST_F(PdfCaretSelectionTest, SelectStartOnTextPageMoveToNonTextPages) {
@@ -1899,18 +1876,18 @@ TEST_F(PdfCaretSelectionTest, SelectStartOnTextPageMoveToNonTextPages) {
   EXPECT_CALL(client(), StartSelection(kTestChar0));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar1);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 
   // Moving to multiple no-text pages should not extend selection.
   EXPECT_CALL(client(), ExtendAndInvalidateSelectionByChar(_)).Times(0);
 
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
 }
 
 TEST_F(PdfCaretSelectionTest, SelectNonTextPage) {
@@ -1922,13 +1899,13 @@ TEST_F(PdfCaretSelectionTest, SelectNonTextPage) {
   EXPECT_CALL(client(), ExtendAndInvalidateSelectionByChar(_)).Times(0);
 
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_LEFT)));
+      ui::KeyboardCode::VKEY_LEFT, ui::EF_SHIFT_DOWN));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_RIGHT)));
+      ui::KeyboardCode::VKEY_RIGHT, ui::EF_SHIFT_DOWN));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 }
 
 TEST_F(PdfCaretSelectionTest, SelectStartingOnNonTextPage) {
@@ -1944,7 +1921,7 @@ TEST_F(PdfCaretSelectionTest, SelectStartingOnNonTextPage) {
   EXPECT_CALL(client(), StartSelection(kTestPage1Char1End));
   ExpectExtendAndInvalidateSelectionByChar(kTestPage1Char1End);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 }
 
 TEST_F(PdfCaretSelectionTest, MoveCaretWithShiftDownMultiPage) {
@@ -1958,25 +1935,25 @@ TEST_F(PdfCaretSelectionTest, MoveCaretWithShiftDownMultiPage) {
   EXPECT_CALL(client(), StartSelection(kTestChar1));
   ExpectExtendAndInvalidateSelectionByChar(kTestPage1Char1);
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   // Move down. Select page 1, char 1 'c'. Caret should be on the no-text page.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(1, 2));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   // Move down. The selection should extend past the no-text page.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(3, 0));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 
   // Move down. Select page 3, char 0 'd'.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(3, 1));
   EXPECT_TRUE(caret().OnKeyDown(
-      GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_DOWN)));
+      ui::KeyboardCode::VKEY_DOWN, ui::EF_SHIFT_DOWN));
 }
 
 TEST_F(PdfCaretSelectionTest, MoveCaretWithShiftUpMultiPage) {
@@ -1990,25 +1967,25 @@ TEST_F(PdfCaretSelectionTest, MoveCaretWithShiftUpMultiPage) {
   EXPECT_CALL(client(), StartSelection(PageCharacterIndex(3, 1)));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(3, 0));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   // Move up. The selection should extend past the no-text page.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(PageCharacterIndex(1, 2));
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   // Move up. Select page 1, char 1 'c' and page 1, char 0 'b'.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar1);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 
   // Move up. Select page 0, char 0 'a'.
   EXPECT_CALL(client(), IsSelecting()).WillOnce(Return(true));
   ExpectExtendAndInvalidateSelectionByChar(kTestChar0);
   EXPECT_TRUE(
-      caret().OnKeyDown(GenerateShiftKeyboardEvent(ui::KeyboardCode::VKEY_UP)));
+      caret().OnKeyDown(ui::KeyboardCode::VKEY_UP, ui::EF_SHIFT_DOWN));
 }
 
 class PdfCaretMoveWithTextDirectionTest : public PdfCaretMoveTest {
@@ -2022,7 +1999,7 @@ class PdfCaretMoveWithTextDirectionTest : public PdfCaretMoveTest {
   }
 
   void TestMove(ui::KeyboardCode key, const gfx::Rect& expected_caret) {
-    EXPECT_TRUE(caret().OnKeyDown(GenerateKeyboardEvent(key)));
+    EXPECT_TRUE(caret().OnKeyDown(key, 0));
     TestDrawCaret(expected_caret);
   }
 };

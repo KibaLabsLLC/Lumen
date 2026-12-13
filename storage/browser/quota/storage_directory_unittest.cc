@@ -15,8 +15,6 @@
 #include "storage/browser/quota/storage_directory.h"
 #include "storage/browser/quota/storage_directory_util.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
-#include "third_party/blink/public/mojom/quota/quota_types.mojom-shared.h"
 
 namespace storage {
 

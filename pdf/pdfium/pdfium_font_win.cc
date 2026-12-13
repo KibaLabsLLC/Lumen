@@ -24,9 +24,7 @@
 #include "base/trace_event/trace_event.h"
 #include "pdf/pdf_features.h"
 #include "pdf/pdfium/pdfium_engine.h"
-#include "pdf/pdfium/pdfium_font_helpers.h"
 #include "skia/ext/font_utils.h"
-#include "third_party/blink/public/platform/web_font_description.h"
 #include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 #include "third_party/re2/src/re2/re2.h"
 #include "third_party/skia/include/core/SkFontMgr.h"
@@ -187,16 +185,6 @@ class SkiaFontMapper {
     auto typeface = manager_->matchFamilyStyle(subst_face.c_str(), style);
     if (typeface) {
       return typeface;
-    }
-
-    // Try pdf->blink mappings, which does its own substitution.
-    std::optional<blink::WebFontDescription> desc =
-        PdfFontToBlinkFontMapping(weight, italic, pitch, face);
-    if (desc) {
-      typeface = manager_->matchFamilyStyle(desc->family.Utf8().c_str(), style);
-      if (typeface) {
-        return typeface;
-      }
     }
 
     // Nothing was found (e.g. an optional Windows font is not installed),

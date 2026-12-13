@@ -6,7 +6,6 @@
 
 #include "components/url_rewrite/browser/url_request_rewrite_rules_validation.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
 
 namespace url_rewrite {
 

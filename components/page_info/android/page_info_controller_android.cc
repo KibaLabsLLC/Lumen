@@ -35,7 +35,6 @@
 #include "media/base/media_switches.h"
 #include "net/base/features.h"
 #include "services/network/public/cpp/features.h"
-#include "third_party/blink/public/common/features.h"
 #include "third_party/jni_zero/jni_zero.h"
 #include "ui/events/event.h"
 #include "url/origin.h"
@@ -220,9 +219,7 @@ void PageInfoControllerAndroid::SetPermissionInfo(
   if (cmd->HasSwitch(switches::kEnableExperimentalWebPlatformFeatures)) {
     permissions_to_display.push_back(ContentSettingsType::BLUETOOTH_SCANNING);
   }
-  if (base::FeatureList::IsEnabled(blink::features::kWebHID)) {
-    permissions_to_display.push_back(ContentSettingsType::HID_GUARD);
-  }
+  permissions_to_display.push_back(ContentSettingsType::HID_GUARD);
   permissions_to_display.push_back(ContentSettingsType::VR);
   permissions_to_display.push_back(ContentSettingsType::AR);
 #if BUILDFLAG(ENABLE_VR)

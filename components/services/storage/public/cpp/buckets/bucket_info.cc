@@ -9,19 +9,15 @@
 namespace storage {
 
 BucketInfo::BucketInfo(BucketId bucket_id,
-                       blink::StorageKey storage_key,
                        std::string name,
                        base::Time expiration,
                        int64_t quota,
-                       bool persistent,
-                       blink::mojom::BucketDurability durability)
+                       bool persistent)
     : id(std::move(bucket_id)),
-      storage_key(std::move(storage_key)),
       name(std::move(name)),
       expiration(std::move(expiration)),
       quota(quota),
-      persistent(persistent),
-      durability(durability) {}
+      persistent(persistent) {}
 
 BucketInfo::BucketInfo() = default;
 BucketInfo::~BucketInfo() = default;

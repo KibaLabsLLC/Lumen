@@ -8,15 +8,16 @@
 #include <optional>
 #include <vector>
 
+#include <stdint.h>
+
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
+#include "components/printing/common/print.mojom.h"
+#include "ui/gfx/geometry/rect_f.h"
+#include "ui/gfx/geometry/size_f.h"
 #include "third_party/pdfium/public/cpp/fpdf_scopers.h"
 #include "third_party/pdfium/public/fpdfview.h"
-
-namespace blink {
-struct WebPrintParams;
-}  // namespace blink
 
 namespace gfx {
 class Rect;
@@ -27,6 +28,31 @@ namespace chrome_pdf {
 
 class PDFiumEngine;
 struct FlattenPdfResult;
+
+// The settings of one print job, in CSS pixels. This replaced the web print
+// settings type that came from the renderer.
+struct PdfPrintParams {
+  // Size of the paper.
+  gfx::SizeF paper_size;
+
+  // Area of the paper that can take ink.
+  gfx::RectF printable_area_in_css_pixels;
+
+  // How to fit the page content into the printable area.
+  printing::mojom::PrintScalingOption print_scaling_option = 0;
+
+  // Scale factor applied to the page content.
+  float scale_factor = 1.0f;
+
+  // Pages placed on one sheet.
+  uint32_t pages_per_sheet = 1;
+
+  // Dots per inch of the output printer.
+  int printer_dpi = 300;
+
+  // Render the pages to a bitmap instead of keeping the page objects.
+  bool rasterize_pdf = false;
+};
 
 class PDFiumPrint {
  public:
@@ -68,11 +94,11 @@ class PDFiumPrint {
 
   std::vector<uint8_t> PrintPagesAsPdf(
       base::span<const int> page_indices,
-      const blink::WebPrintParams& print_params);
+      const PdfPrintParams& print_params);
 
  private:
   ScopedFPDFDocument CreatePrintPdf(base::span<const int> page_indices,
-                                    const blink::WebPrintParams& print_params);
+                                    const PdfPrintParams& print_params);
 
   ScopedFPDFDocument CreateRasterPdf(ScopedFPDFDocument doc, int dpi);
 

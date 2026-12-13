@@ -16,7 +16,6 @@
 #include "components/visitedlink/browser/visitedlink_writer.h"
 #include "components/visitedlink/core/visited_link.h"
 #include "net/base/schemeful_site.h"
-#include "third_party/blink/public/common/features.h"
 #include "url/gurl.h"
 
 namespace history {
@@ -133,15 +132,8 @@ ContentVisitDelegate::ContentVisitDelegate(
   // construct and initialize one writer (partitioned or unpartitioned) at a
   // time. Callers of either `partitioned_writer_` or `visitedlink_writer_`
   // should ensure the pointer is not null before use.
-  if (base::FeatureList::IsEnabled(
-          blink::features::kPartitionVisitedLinkDatabaseWithSelfLinks)) {
-    partitioned_writer_ =
-        std::make_unique<visitedlink::PartitionedVisitedLinkWriter>(
-            browser_context, this);
-  } else {
-    visitedlink_writer_ = std::make_unique<visitedlink::VisitedLinkWriter>(
-        browser_context, this, true);
-  }
+  visitedlink_writer_ = std::make_unique<visitedlink::VisitedLinkWriter>(
+      browser_context, this, true);
 }
 
 ContentVisitDelegate::~ContentVisitDelegate() {
@@ -154,11 +146,6 @@ bool ContentVisitDelegate::Init(HistoryService* history_service) {
   // construct and initialize one writer (partitioned or unpartitioned) at a
   // time. Callers of either `partitioned_writer_` or `visitedlink_writer_`
   // should ensure the pointer is not null before use.
-  if (base::FeatureList::IsEnabled(
-          blink::features::kPartitionVisitedLinkDatabaseWithSelfLinks)) {
-    DCHECK(partitioned_writer_);
-    return partitioned_writer_->Init();
-  }
   DCHECK(visitedlink_writer_);
   return visitedlink_writer_->Init();
 }

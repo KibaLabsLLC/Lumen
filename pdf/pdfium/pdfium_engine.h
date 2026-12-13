@@ -35,7 +35,6 @@
 #include "pdf/document_layout.h"
 #include "pdf/document_metadata.h"
 #include "pdf/loader/document_loader.h"
-#include "pdf/pdf_annotation_agent.h"
 #include "pdf/pdf_caret.h"
 #include "pdf/pdf_caret_client.h"
 #include "pdf/pdf_rect.h"
@@ -148,7 +147,6 @@ using AddSearchResultCallback = base::RepeatingCallback<void(PDFiumRange)>;
 // Many methods in this class are virtual to facilitate testing.
 class PDFiumEngine : public DocumentLoader::Client,
                      public IFSDK_PAUSE,
-                     public PdfAnnotationAgent::Container,
                      public PdfCaretClient {
  public:
   // Maximum number of parameters a nameddest view can contain.
@@ -234,11 +232,10 @@ class PDFiumEngine : public DocumentLoader::Client,
                      std::vector<gfx::Rect>& ready,
                      std::vector<gfx::Rect>& pending);
   void PostPaint();
-  virtual bool HandleInputEvent(const blink::WebInputEvent& event);
   void PrintBegin();
   virtual std::vector<uint8_t> PrintPages(
       base::span<const int> page_indices,
-      const blink::WebPrintParams& print_params);
+      const PdfPrintParams& print_params);
   void PrintEnd();
   void StartFind(const std::u16string& text, bool case_sensitive);
   bool SelectFindResult(bool forward);
@@ -610,11 +607,12 @@ class PDFiumEngine : public DocumentLoader::Client,
   void ScrollToChar(const PageCharacterIndex& index) override;
   void StartSelection(const PageCharacterIndex& index) override;
 
-  // `PdfAnnotationAgent::Container`:
+  // Text fragment search. The annotation agent that used to call these is
+  // gone, so they are plain methods now.
   bool FindAndHighlightTextFragments(
-      base::span<const std::string_view> text_fragments) override;
-  void ScrollTextFragmentIntoView() override;
-  void RemoveTextFragments() override;
+      base::span<const std::string_view> text_fragments);
+  void ScrollTextFragmentIntoView();
+  void RemoveTextFragments();
 
 #if defined(PDF_ENABLE_XFA)
   void UpdatePageCount();
@@ -962,15 +960,6 @@ class PDFiumEngine : public DocumentLoader::Client,
                       int last_page_to_search,
                       AddSearchResultCallback add_result_callback);
 
-  // Input event handlers.
-  bool OnMouseDown(const blink::WebMouseEvent& event);
-  bool OnMouseUp(const blink::WebMouseEvent& event);
-  bool OnMouseMove(const blink::WebMouseEvent& event);
-  void OnMouseEnter(const blink::WebMouseEvent& event);
-  bool OnKeyDown(const blink::WebKeyboardEvent& event);
-  bool OnKeyUp(const blink::WebKeyboardEvent& event);
-  bool OnChar(const blink::WebKeyboardEvent& event);
-
   // Decide what cursor should be displayed.
   ui::mojom::CursorType DetermineCursorType(PDFiumPage::Area area,
                                             int form_type) const;
@@ -982,11 +971,11 @@ class PDFiumEngine : public DocumentLoader::Client,
 
   std::vector<uint8_t> PrintPagesAsRasterPdf(
       base::span<const int> page_indices,
-      const blink::WebPrintParams& print_params);
+      const PdfPrintParams& print_params);
 
   std::vector<uint8_t> PrintPagesAsPdf(
       base::span<const int> page_indices,
-      const blink::WebPrintParams& print_params);
+      const PdfPrintParams& print_params);
 
   // Checks if `page` has selected text in a form element. If so, sets that as
   // the plugin's text selection.
@@ -1006,10 +995,6 @@ class PDFiumEngine : public DocumentLoader::Client,
   // instead of a point.
   void OnTextOrLinkAreaClickInternal(const PointData& point_data,
                                      int click_count);
-
-  bool OnLeftMouseDown(const blink::WebMouseEvent& event);
-  bool OnMiddleMouseDown(const blink::WebMouseEvent& event);
-  bool OnRightMouseDown(const blink::WebMouseEvent& event);
 
   // Starts a progressive paint operation given a rectangle in screen
   // coordinates. Returns the index in `progressive_paints_`.
@@ -1138,10 +1123,7 @@ class PDFiumEngine : public DocumentLoader::Client,
   // Whether `index` is a valid selection boundary: a character index on an
   // existing page, or the index just past that page's last character.
   bool IsSelectionBoundaryInBounds(const PageCharacterIndex& index) const;
-
-  void ScheduleTouchTimer(const blink::WebTouchEvent& event);
   void KillTouchTimer();
-  void HandleLongPress(const blink::WebTouchEvent& event);
 
   // Returns a dictionary representing a bookmark, which in turn contains child
   // dictionaries representing the child bookmarks. If `bookmark` is null, then

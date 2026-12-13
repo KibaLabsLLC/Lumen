@@ -39,14 +39,6 @@ static_assert(BUILDFLAG(ENABLE_PDF_INK2), "ENABLE_PDF_INK2 not set to true");
 
 class SkCanvas;
 
-namespace blink {
-class WebKeyboardEvent;
-class WebInputEvent;
-class WebMouseEvent;
-class WebPointerProperties;
-class WebTouchEvent;
-}  // namespace blink
-
 namespace chrome_pdf {
 
 class PdfInkModuleClient;
@@ -72,9 +64,6 @@ class PdfInkModule {
   // highlighting state or in drawing stroke state with non-empty
   // `drawing_stroke_state().in_progress_strokes`.
   void Draw(SkCanvas& canvas);
-
-  // Returns whether the event was handled or not.
-  bool HandleInputEvent(const blink::WebInputEvent& event);
 
   // Returns whether the message was handled or not.
   bool OnMessage(const base::DictValue& message);
@@ -151,7 +140,7 @@ class PdfInkModule {
 
   struct EventDetails {
     // The event position.  Coordinates match the screen-based position that
-    // are provided during stroking from `blink::WebMouseEvent` positions.
+    // are provided during stroking from the positions of the input events.
     gfx::PointF position;
 
     // The event time.
@@ -295,39 +284,18 @@ class PdfInkModule {
     SkRect clip_rect;
   };
 
-  // Event handlers. Returns whether the event was handled or not.
-  bool OnKeyDown(const blink::WebKeyboardEvent& event);
-  bool OnMouseDown(const blink::WebMouseEvent& event);
-  bool OnMouseMove(const blink::WebMouseEvent& event);
-  bool OnMouseUp(const blink::WebMouseEvent& event);
-  bool OnTouchStart(const blink::WebTouchEvent& event);
-  bool OnTouchMove(const blink::WebTouchEvent& event);
-  bool OnTouchEnd(const blink::WebTouchEvent& event);
-
-  // Dedicated handlers for eraser tip events from stylus devices.
-  bool OnEraserTipTouchStart(const blink::WebTouchEvent& event);
-  bool OnEraserTipTouchMove(const blink::WebTouchEvent& event);
-  bool OnEraserTipTouchEnd(const blink::WebTouchEvent& event);
-
-  // Helper for event handlers above that deals with potentially missing events.
-  // Can only be called when is_drawing_stroke() returns true.
-  void MaybeFinishStrokeForMissingMouseUpEvent();
-
-  // Return values have the same semantics as On{Mouse,Touch}*() above.
+  // Returns whether the stroke was started, continued or finished.
   bool StartStroke(const gfx::PointF& position,
                    base::TimeTicks timestamp,
-                   ink::StrokeInput::ToolType tool_type,
-                   const blink::WebPointerProperties* properties);
+                   ink::StrokeInput::ToolType tool_type);
   bool ContinueStroke(const gfx::PointF& position,
                       base::TimeTicks timestamp,
-                      ink::StrokeInput::ToolType tool_type,
-                      const blink::WebPointerProperties* properties);
+                      ink::StrokeInput::ToolType tool_type);
   bool FinishStroke(const gfx::PointF& position,
                     base::TimeTicks timestamp,
-                    ink::StrokeInput::ToolType tool_type,
-                    const blink::WebPointerProperties* properties);
+                    ink::StrokeInput::ToolType tool_type);
 
-  // Return values have the same semantics as On{Mouse,Touch}*() above.
+  // Return values have the same semantics as StartStroke() above.
   bool StartEraseStroke(const gfx::PointF& position,
                         ink::StrokeInput::ToolType tool_type);
   bool ContinueEraseStroke(const gfx::PointF& position,
@@ -437,14 +405,12 @@ class PdfInkModule {
   gfx::Transform GetCanonicalToEventTransformForPage(int page_index);
 
   // Helper to convert `position` to a canonical position and record it into
-  // `current_tool_state_` for the indicated `timestamp`, `tool_type`, and
-  // optional `properties`.
+  // `current_tool_state_` for the indicated `timestamp` and `tool_type`.
   // Can only be called when drawing. Returns whether the operation succeeded or
   // not.
   bool RecordStrokePosition(const gfx::PointF& position,
                             base::TimeTicks timestamp,
-                            ink::StrokeInput::ToolType tool_type,
-                            const blink::WebPointerProperties* properties);
+                            ink::StrokeInput::ToolType tool_type);
 
   void ApplyUndoRedoCommands(const PdfInkUndoRedoModel::Commands& commands);
   void ApplyUndoRedoCommandsHelper(const PdfInkUndoRedoModel::IdSet& ids,

@@ -176,10 +176,6 @@ void ChildExitObserver::ProcessRenderProcessHostLifetimeEndEvent(
   info.app_state = base::android::APPLICATION_STATE_UNKNOWN;
   info.renderer_has_visible_clients = rph->VisibleClientCount() > 0;
   info.renderer_was_subframe = rph->GetFrameDepth() > 0u;
-  if (auto metrics = rph->GetCrashMemoryMetrics()) {
-    info.blink_oom_metrics = *metrics;
-  }
-
   if (content_info) {
     // RenderProcessHost is normally terminated by
     // RenderProcessHost::FastShutdownIfPossible() or

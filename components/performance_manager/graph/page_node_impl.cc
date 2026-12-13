@@ -28,7 +28,6 @@
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/common/features.h"
 #include "third_party/perfetto/include/perfetto/tracing/tracing.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
@@ -213,12 +212,6 @@ const std::string& PageNodeImpl::GetContentsMimeType() const {
   return contents_mime_type_;
 }
 
-std::optional<blink::mojom::PermissionStatus>
-PageNodeImpl::GetNotificationPermissionStatus() const {
-  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-  return notification_permission_status_.value();
-}
-
 base::TimeDelta PageNodeImpl::GetTimeSinceLastNavigation() const {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   if (navigation_committed_time_.is_null()) {
@@ -390,13 +383,6 @@ void PageNodeImpl::SetUkmSourceId(ukm::SourceId ukm_source_id) {
   ukm_source_id_.SetAndMaybeNotify(this, ukm_source_id);
 }
 
-void PageNodeImpl::OnFaviconUpdated(blink::mojom::FaviconUpdateReason reason) {
-  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-  for (auto& observer : GetObservers()) {
-    observer.OnFaviconUpdated(this, reason);
-  }
-}
-
 void PageNodeImpl::OnTitleUpdated() {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   for (auto& observer : GetObservers()) {
@@ -423,15 +409,11 @@ void PageNodeImpl::OnAboutToBeDiscarded(base::WeakPtr<PageNode> new_page_node) {
   }
 }
 
-void PageNodeImpl::SetMainFrameRestoredState(
-    const GURL& url,
-    blink::mojom::PermissionStatus notification_permission_status) {
+void PageNodeImpl::SetMainFrameRestoredState(const GURL& url) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   CHECK(main_frame_url_.value().is_empty());
   EmitMainFrameUrlChangedEvent(url);
   main_frame_url_.SetAndMaybeNotify(this, url);
-  notification_permission_status_.SetAndMaybeNotify(
-      this, notification_permission_status);
 }
 
 void PageNodeImpl::OnMainFrameNavigationCommitted(
@@ -439,9 +421,7 @@ void PageNodeImpl::OnMainFrameNavigationCommitted(
     base::TimeTicks navigation_committed_time,
     int64_t navigation_id,
     const GURL& url,
-    const std::string& contents_mime_type,
-    std::optional<blink::mojom::PermissionStatus>
-        notification_permission_status) {
+    const std::string& contents_mime_type) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   // This should never be invoked with a null navigation, nor should it be
   // called twice for the same navigation.
@@ -454,8 +434,6 @@ void PageNodeImpl::OnMainFrameNavigationCommitted(
     EmitMainFrameUrlChangedEvent(url, navigation_id);
   }
   main_frame_url_.SetAndMaybeNotify(this, url);
-  notification_permission_status_.SetAndMaybeNotify(
-      this, notification_permission_status);
 
   // No mainframe document change notification on same-document navigations.
   if (same_document) {
@@ -465,12 +443,6 @@ void PageNodeImpl::OnMainFrameNavigationCommitted(
   for (auto& observer : GetObservers()) {
     observer.OnMainFrameDocumentChanged(this);
   }
-}
-
-void PageNodeImpl::OnNotificationPermissionStatusChange(
-    blink::mojom::PermissionStatus permission_status) {
-  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-  notification_permission_status_.SetAndMaybeNotify(this, permission_status);
 }
 
 FrameNodeImpl* PageNodeImpl::opener_frame_node() const {
@@ -487,13 +459,10 @@ FrameNodeImpl* PageNodeImpl::primary_main_frame_node() const {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   for (FrameNodeImpl* frame : main_frame_nodes()) {
     if (frame->IsActive() && !frame->parent_or_outer_document()) {
-      if (frame->is_inner_frame_root()) {
-        // An inner frame root is never the primary main frame, even if it is
-        // currently detached from its outer document (see
-        // FrameNodeImpl::SetOuterDocumentForInnerFrameRoot()).
-        CHECK(base::FeatureList::IsEnabled(
-            blink::features::kPersistentWidgetAPI));
-      } else {
+      // An inner frame root is never the primary main frame, even if it is
+      // currently detached from its outer document (see
+      // FrameNodeImpl::SetOuterDocumentForInnerFrameRoot()).
+      if (!frame->is_inner_frame_root()) {
         return frame;
       }
     }

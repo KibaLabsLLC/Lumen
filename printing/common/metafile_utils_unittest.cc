@@ -12,7 +12,6 @@
 #include "skia/ext/font_utils.h"
 #include "skia/ext/skia_utils_base.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/features.h"
 #include "third_party/skia/include/core/SkData.h"
 #include "third_party/skia/include/core/SkFontStyle.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
@@ -22,76 +21,7 @@
 
 namespace printing {
 
-namespace {
-
-constexpr SkFourByteTag kFontationsFactoryId =
-    SkSetFourByteTag('f', 'n', 't', 'a');
-
-}  // namespace
-
-TEST(MetafileUtilsTest, DeserializeOopTypefaceWithFontationsEnabled) {
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndEnableFeature(blink::features::kFontationsPrinting);
-
-  sk_sp<SkTypeface> orig_typeface = skia::DefaultTypeface();
-  ASSERT_TRUE(orig_typeface);
-
-  TypefaceSerializationContext serialize_ctx;
-  SkSerialProcs serial_procs =
-      SerializationProcs(nullptr, &serialize_ctx, nullptr);
-  sk_sp<const SkData> data =
-      serial_procs.fTypefaceProc(orig_typeface.get(), &serialize_ctx);
-  ASSERT_TRUE(data);
-
-  TypefaceDeserializationContext deserialize_ctx;
-  SkDeserialProcs deserial_procs =
-      DeserializationProcs(nullptr, &deserialize_ctx, nullptr);
-  SkMemoryStream stream(data);
-  sk_sp<SkTypeface> deserialized_typeface =
-      deserial_procs.fTypefaceStreamProc(stream, &deserialize_ctx);
-  ASSERT_TRUE(deserialized_typeface);
-
-  EXPECT_EQ(skia::GetTypefaceFactoryIdForTesting(deserialized_typeface.get()),
-            kFontationsFactoryId);
-
-  // Deserializing a second time with data_included=false should reuse the
-  // cached typeface.
-  sk_sp<const SkData> second_data =
-      serial_procs.fTypefaceProc(orig_typeface.get(), &serialize_ctx);
-  ASSERT_TRUE(second_data);
-  SkMemoryStream second_stream(second_data);
-  sk_sp<SkTypeface> cached_typeface =
-      deserial_procs.fTypefaceStreamProc(second_stream, &deserialize_ctx);
-  EXPECT_EQ(cached_typeface, deserialized_typeface);
-}
-
-TEST(MetafileUtilsTest, DeserializeOopTypefaceWithFontationsDisabled) {
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndDisableFeature(blink::features::kFontationsPrinting);
-
-  sk_sp<SkTypeface> orig_typeface = skia::DefaultTypeface();
-  ASSERT_TRUE(orig_typeface);
-
-  TypefaceSerializationContext serialize_ctx;
-  SkSerialProcs serial_procs =
-      SerializationProcs(nullptr, &serialize_ctx, nullptr);
-  sk_sp<const SkData> data =
-      serial_procs.fTypefaceProc(orig_typeface.get(), &serialize_ctx);
-  ASSERT_TRUE(data);
-
-  TypefaceDeserializationContext deserialize_ctx;
-  SkDeserialProcs deserial_procs =
-      DeserializationProcs(nullptr, &deserialize_ctx, nullptr);
-  SkMemoryStream stream(data);
-  sk_sp<SkTypeface> deserialized_typeface =
-      deserial_procs.fTypefaceStreamProc(stream, &deserialize_ctx);
-  ASSERT_TRUE(deserialized_typeface);
-}
-
 TEST(MetafileUtilsTest, DeserializeOopTypefaceMalformedFontData) {
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndEnableFeature(blink::features::kFontationsPrinting);
-
   sk_sp<SkTypeface> orig_typeface = skia::DefaultTypeface();
   ASSERT_TRUE(orig_typeface);
 

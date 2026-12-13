@@ -27,7 +27,6 @@
 #include "components/services/storage/dom_storage/db_status.h"
 #include "components/services/storage/dom_storage/dom_storage_histogram_helper.h"
 #include "components/services/storage/dom_storage/dom_storage_rollout.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 
 namespace base {
 class FilePath;
@@ -100,15 +99,14 @@ class DomStorageDatabase {
   // Maps without sessions are not in use. They can be deleted.
   class MapLocator {
    public:
+    MapLocator();
+
     // Construct a map locator for the global session in local storage.
-    explicit MapLocator(blink::StorageKey storage_key);
-    MapLocator(blink::StorageKey storage_key, int64_t map_id);
+    explicit MapLocator(int64_t map_id);
 
     // Construct a map locator for a specific `session_id` in session storage.
-    MapLocator(std::string session_id, blink::StorageKey storage_key);
-    MapLocator(std::string session_id,
-               blink::StorageKey storage_key,
-               int64_t map_id);
+    explicit MapLocator(std::string session_id);
+    MapLocator(std::string session_id, int64_t map_id);
 
     ~MapLocator();
 
@@ -120,7 +118,6 @@ class DomStorageDatabase {
     MapLocator& operator=(const MapLocator&) = delete;
 
     const std::vector<std::string>& session_ids() const;
-    const blink::StorageKey& storage_key() const;
     std::optional<int64_t> map_id() const;
 
     void AddSession(std::string session_id);
@@ -134,10 +131,7 @@ class DomStorageDatabase {
     std::string ToDebugString() const;
 
    private:
-    MapLocator();
-
     std::vector<std::string> session_ids_;
-    blink::StorageKey storage_key_;
     std::optional<int64_t> map_id_;
   };
 
@@ -310,15 +304,6 @@ class DomStorageDatabase {
   // example, if `metadata.map_metadata` contains map X then `PutMetadata()`
   // will replace map X's metadata in the database.
   virtual DbStatus PutMetadata(Metadata metadata) = 0;
-
-  // In `session_id`, deletes the metadata and optionally the map for each
-  // provided storage key.  Use `maps_to_delete` to specify which map key/value
-  // pairs to remove.  Callers must not delete maps still in use by other
-  // cloned sessions.
-  virtual DbStatus DeleteStorageKeysFromSession(
-      std::string session_id,
-      std::vector<blink::StorageKey> metadata_to_delete,
-      std::vector<MapLocator> maps_to_delete) = 0;
 
   // Deletes the metadata for each storage key that belongs to a session in
   // `session_ids`. Optionally deletes map key/value pairs using

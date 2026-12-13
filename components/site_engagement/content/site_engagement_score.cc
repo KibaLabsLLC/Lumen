@@ -21,7 +21,6 @@
 #include "components/content_settings/core/common/content_settings_utils.h"
 #include "components/site_engagement/content/engagement_type.h"
 #include "components/site_engagement/content/site_engagement_metrics.h"
-#include "third_party/blink/public/mojom/site_engagement/site_engagement.mojom.h"
 
 namespace site_engagement {
 
@@ -281,26 +280,26 @@ void SiteEngagementScore::Commit() {
       base::Value(std::move(*score_dict_)));
 }
 
-blink::mojom::EngagementLevel SiteEngagementScore::GetEngagementLevel() const {
+EngagementLevel SiteEngagementScore::GetEngagementLevel() const {
   DCHECK_LT(GetMediumEngagementBoundary(), GetHighEngagementBoundary());
 
   double score = GetTotalScore();
   if (score == 0)
-    return blink::mojom::EngagementLevel::NONE;
+    return EngagementLevel::NONE;
 
   if (score < 1)
-    return blink::mojom::EngagementLevel::MINIMAL;
+    return EngagementLevel::MINIMAL;
 
   if (score < GetMediumEngagementBoundary())
-    return blink::mojom::EngagementLevel::LOW;
+    return EngagementLevel::LOW;
 
   if (score < GetHighEngagementBoundary())
-    return blink::mojom::EngagementLevel::MEDIUM;
+    return EngagementLevel::MEDIUM;
 
   if (score < SiteEngagementScore::kMaxPoints)
-    return blink::mojom::EngagementLevel::HIGH;
+    return EngagementLevel::HIGH;
 
-  return blink::mojom::EngagementLevel::MAX;
+  return EngagementLevel::MAX;
 }
 
 bool SiteEngagementScore::MaxPointsPerDayAdded() const {

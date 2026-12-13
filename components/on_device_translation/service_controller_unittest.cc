@@ -383,7 +383,7 @@ TEST_F(OnDeviceTranslationServiceControllerTest,
        CreateTranslatorRejectsPairExceedingMaxInstalledPacks) {
   base::test::ScopedFeatureList feature_list;
   feature_list.InitAndEnableFeatureWithParameters(
-      blink::features::kTranslationAPI,
+      kTranslationAPI,
       {{"TranslationAPIMaxInstalledLanguagePacks", "3"}});
 
   fake_installer_->InitNow(base::DoNothing());
@@ -441,7 +441,7 @@ TEST_F(OnDeviceTranslationServiceControllerTest,
        CreateTranslatorAllowsInstalledPacksAtOrAboveLimit) {
   base::test::ScopedFeatureList feature_list;
   feature_list.InitAndEnableFeatureWithParameters(
-      blink::features::kTranslationAPI,
+      kTranslationAPI,
       {{"TranslationAPIMaxInstalledLanguagePacks", "2"}});
 
   FakeOnDeviceTranslationService fake_service;
@@ -477,7 +477,7 @@ TEST_F(OnDeviceTranslationServiceControllerTest,
 
   base::test::ScopedFeatureList feature_list;
   feature_list.InitAndEnableFeatureWithParameters(
-      blink::features::kTranslationAPI,
+      kTranslationAPI,
       {{"TranslationAPIMaxInstalledLanguagePacks", "2"}});
 
   // Retrying the already-registered `en-ja` pack does not raise the count and

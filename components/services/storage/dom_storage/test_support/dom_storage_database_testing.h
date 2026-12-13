@@ -14,7 +14,6 @@
 #include "base/containers/span.h"
 #include "components/services/storage/dom_storage/async_dom_storage_database.h"
 #include "components/services/storage/dom_storage/dom_storage_database.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 
 namespace base {
 class FilePath;
@@ -85,14 +84,6 @@ void ReadAllMetadataSync(AsyncDomStorageDatabase& database,
 // `AsyncDomStorageDatabase::PutMetadata()`.  Asserts success.
 void PutMetadataSync(AsyncDomStorageDatabase& database,
                      DomStorageDatabase::Metadata metadata);
-
-// A synchronous wrapper for
-// `AsyncDomStorageDatabase::DeleteStorageKeysFromSession()`.  Expects success.
-void DeleteStorageKeysFromSessionSync(
-    AsyncDomStorageDatabase& database,
-    std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
-    std::vector<DomStorageDatabase::MapLocator> maps_to_delete);
 
 // A synchronous wrapper for
 // `AsyncDomStorageDatabase::DeleteSessions()`.  Expects success.

@@ -29,7 +29,6 @@ source_set("browser") {
 
   if (use_blink) {
     sources += [
-      "internal_authenticator.h",
       "rate_limiter_slide_window.cc",
       "rate_limiter_slide_window.h",
     ]
@@ -195,18 +194,6 @@ static_library("test_support") {
     "//url",
   ]
 
-  if (use_blink) {
-    sources += [
-      "mock_internal_authenticator.cc",
-      "mock_internal_authenticator.h",
-      "webauthn_test_utils.cc",
-      "webauthn_test_utils.h",
-    ]
-    deps += [
-      ":browser",
-      "//testing/gmock",
-    ]
-  }
   if (!is_android) {
     sources += [
       "test_passkey_model.cc",

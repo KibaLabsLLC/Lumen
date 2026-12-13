@@ -9,7 +9,6 @@
 #include <variant>
 
 #include "base/memory/raw_ptr.h"
-#include "third_party/blink/public/common/input/web_gesture_device.h"
 #include "ui/android/ui_android_export.h"
 #include "ui/events/back_gesture_event.h"
 #include "ui/gfx/geometry/size_f.h"
@@ -47,6 +46,9 @@ class PointF;
 
 namespace ui {
 
+// The input device that started a gesture.
+enum class GestureDevice { kTouchscreen, kTouchpad, kMouse };
+
 class OverscrollRefreshHandler;
 
 // Simple pull-to-refresh styled effect. Listens to scroll events, conditionally
@@ -83,7 +85,7 @@ class UI_ANDROID_EXPORT OverscrollRefresh {
   // This method is made virtual for mocking.
   virtual void OnOverscrolled(const cc::OverscrollBehavior& behavior,
                               gfx::Vector2dF accumulated_overscroll,
-                              blink::WebGestureDevice source_device);
+                              GestureDevice source_device);
 
   // Disables scroll consumption if the activation shouldn't have happened.
   void MaybeDisableScrollConsumption(const gfx::Vector2dF& scroll_delta);
@@ -152,7 +154,7 @@ class UI_ANDROID_EXPORT OverscrollRefresh {
   struct ActiveAction {
     OverscrollAction action = OverscrollAction::kNone;
     std::optional<BackGestureEventSwipeEdge> edge;
-    std::optional<blink::WebGestureDevice> device;
+    std::optional<GestureDevice> device;
   };
 
   float viewport_width_ = 0.f;

@@ -74,10 +74,6 @@ class OnscreenContentProvider
   void ReadyToCommitNavigation(
       content::NavigationHandle* navigation_handle) override;
   void TitleWasSet(content::NavigationEntry* entry) override;
-  void DidUpdateFaviconURL(
-      content::RenderFrameHost* render_frame_host,
-      const std::vector<blink::mojom::FaviconURLPtr>& candidates,
-      blink::mojom::FaviconUpdateReason reason) override;
   void DidFinishNavigation(
       content::NavigationHandle* navigation_handle) override;
 
@@ -85,12 +81,6 @@ class OnscreenContentProvider
 
   base::WeakPtr<OnscreenContentProvider> GetWeakPtr() {
     return weak_ptr_factory_.GetWeakPtr();
-  }
-
-  void NotifyFaviconURLUpdatedForTesting(
-      content::RenderFrameHost* render_frame_host,
-      const std::vector<blink::mojom::FaviconURLPtr>& candidates) {
-    NotifyFaviconURLUpdated(render_frame_host, candidates);
   }
 
 #ifdef UNIT_TEST
@@ -133,10 +123,6 @@ class OnscreenContentProvider
   bool BuildContentCaptureSessionForMainFrame(ContentCaptureSession* session);
 
   bool ShouldCapture(const GURL& url);
-
-  void NotifyFaviconURLUpdated(
-      content::RenderFrameHost* render_frame_host,
-      const std::vector<blink::mojom::FaviconURLPtr>& candidates);
 
   std::map<content::GlobalRenderFrameHostId,
            std::unique_ptr<ContentCaptureReceiver>>

@@ -38,7 +38,6 @@
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/mojom/url_response_head.mojom.h"
-#include "third_party/blink/public/mojom/frame/frame.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 
@@ -143,7 +142,7 @@ void ContextualSearchDelegateImpl::GatherAndSaveSurroundingText(
     content::WebContents* web_contents,
     SurroundingTextCallback callback) {
   DCHECK(web_contents);
-  blink::mojom::LocalFrame::GetTextSurroundingSelectionCallback
+  base::OnceCallback<void(const std::u16string&, uint32_t, uint32_t)>
       get_text_callback = base::BindOnce(
           &ContextualSearchDelegateImpl::OnTextSurroundingSelectionAvailable,
           weak_ptr_factory_.GetWeakPtr(), context, callback);

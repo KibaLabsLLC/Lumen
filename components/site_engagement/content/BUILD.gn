@@ -50,7 +50,6 @@ source_set("content") {
 source_set("unit_tests") {
   testonly = true
   sources = [
-    "site_engagement_helper_unittest.cc",
     "site_engagement_score_unittest.cc",
   ]
   deps = [

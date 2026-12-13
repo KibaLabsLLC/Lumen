@@ -35,7 +35,6 @@
 #include "gpu/command_buffer/client/shared_image_interface.h"
 #include "gpu/command_buffer/common/shared_image_usage.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
-#include "third_party/blink/public/common/features_generated.h"
 #include "third_party/openxr/src/include/openxr/openxr.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/geometry/point3_f.h"
@@ -763,8 +762,7 @@ XrResult OpenXrApiWrapper::InitSession(
   }
 
   if (OpenXrVisibilityMaskHandler::IsSupported(
-          *extension_helper.ExtensionEnumeration()) &&
-      base::FeatureList::IsEnabled(blink::features::kWebXRVisibilityMask)) {
+          *extension_helper.ExtensionEnumeration())) {
     visibility_mask_handler_ = std::make_unique<OpenXrVisibilityMaskHandler>(
         extension_helper, session_);
   }

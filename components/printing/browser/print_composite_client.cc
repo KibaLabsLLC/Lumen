@@ -25,7 +25,6 @@
 #include "printing/print_settings.h"
 #include "printing/printed_document.h"
 #include "printing/printing_utils.h"
-#include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
 
 #if BUILDFLAG(ENTERPRISE_WATERMARK)
 #include "components/enterprise/watermarking/content/watermark_text_container.h"  // nogncheck
@@ -40,35 +39,6 @@ uint64_t GenerateFrameGuid(content::RenderFrameHost* render_frame_host) {
   int process_id = render_frame_host->GetProcess()->GetDeprecatedID();
   int frame_id = render_frame_host->GetRoutingID();
   return static_cast<uint64_t>(process_id) << 32 | frame_id;
-}
-
-// Converts a ContentToProxyTokenMap to ContentToFrameMap.
-// ContentToProxyTokenMap maps content id to the frame token of its
-// corresponding render frame proxy. This is generated when the content holder
-// was created; ContentToFrameMap maps content id to its render frame's global
-// unique id. The global unique id has the render process id concatenated with
-// render frame routing id, which can uniquely identify a render frame.
-ContentToFrameMap ConvertContentInfoMap(
-    content::RenderFrameHost* render_frame_host,
-    const ContentToProxyTokenMap& content_proxy_map) {
-  ContentToFrameMap content_frame_map;
-  int process_id = render_frame_host->GetProcess()->GetDeprecatedID();
-  for (const auto& entry : content_proxy_map) {
-    auto content_id = entry.first;
-    auto proxy_token = entry.second;
-    // Find the RenderFrameHost that the proxy id corresponds to.
-    content::RenderFrameHost* rfh =
-        content::RenderFrameHost::FromPlaceholderToken(
-            process_id, blink::RemoteFrameToken(proxy_token));
-    if (!rfh) {
-      // If the corresponding RenderFrameHost cannot be found, just skip it.
-      continue;
-    }
-
-    // Store this frame's global unique id into the map.
-    content_frame_map[content_id] = GenerateFrameGuid(rfh);
-  }
-  return content_frame_map;
 }
 
 }  // namespace
@@ -159,7 +129,7 @@ void PrintCompositeClient::OnDidPrintFrameContent(
   auto region = params->metafile_data_region.Duplicate();
   compositor->AddSubframeContent(
       GenerateFrameGuid(render_frame_host), std::move(region),
-      ConvertContentInfoMap(render_frame_host, params->subframe_content_info));
+      ContentToFrameMap());
 
   // Update our internal states about this frame.
   pending_subframes_.erase(rfh_id);
@@ -231,7 +201,7 @@ void PrintCompositeClient::CompositePage(
   auto region = content.metafile_data_region.Duplicate();
   compositor->CompositePage(
       GenerateFrameGuid(render_frame_host), std::move(region),
-      ConvertContentInfoMap(render_frame_host, content.subframe_content_info),
+      ContentToFrameMap(),
       base::BindOnce(&PrintCompositeClient::OnDidCompositePage,
                      std::move(callback)));
 }
@@ -307,7 +277,7 @@ void PrintCompositeClient::CompositeDocument(
   // use unretained |this| pointer here.
   compositor->CompositeDocument(
       GenerateFrameGuid(&render_frame_host), std::move(region), is_pdf,
-      ConvertContentInfoMap(&render_frame_host, content.subframe_content_info),
+      ContentToFrameMap(),
       base::BindOnce(&PrintCompositeClient::OnDidCompositeDocument,
                      base::Unretained(this), document_cookie,
                      std::move(callback)));

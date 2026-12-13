@@ -83,8 +83,6 @@ source_set("browser") {
     "threat_details/threat_details_history.h",
     "url_checker/async_check_tracker.cc",
     "url_checker/async_check_tracker.h",
-    "url_checker/browser_url_loader_throttle.cc",
-    "url_checker/browser_url_loader_throttle.h",
     "url_checker/url_checker_holder.cc",
     "url_checker/url_checker_holder.h",
     "web_contents_key.cc",
@@ -187,7 +185,6 @@ source_set("unit_tests") {
   if (safe_browsing_mode > 0) {
     sources += [
       "interstitials/ui_manager_unittest.cc",
-      "url_checker/browser_url_loader_throttle_unittest.cc",
     ]
     deps += [
       ":client_side_detection_service",

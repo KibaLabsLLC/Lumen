@@ -6,8 +6,6 @@ import("//build/buildflag_header.gni")
 
 source_set("browser") {
   sources = [
-    "content_credential_manager.cc",
-    "content_credential_manager.h",
     "features.cc",
     "features.h",
   ]

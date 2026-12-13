@@ -5,11 +5,7 @@
 component("renderer") {
   defines = [ "IS_SURFACE_EMBED_RENDERER_IMPL" ]
 
-  sources = [
-    "create_plugin.h",
-    "surface_embed_paint_holding_helper.cc",
-    "surface_embed_paint_holding_helper.h",
-  ]
+  sources = [ "create_plugin.h" ]
 
   deps = [
     "//base",
@@ -18,20 +14,5 @@ component("renderer") {
     "//skia",
     "//ui/accessibility",
     "//ui/gfx/geometry",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "surface_embed_paint_holding_helper_unittest.cc" ]
-
-  deps = [
-    ":renderer",
-    "//base",
-    "//base/test:test_support",
-    "//cc",
-    "//components/viz/common",
-    "//testing/gtest",
   ]
 }

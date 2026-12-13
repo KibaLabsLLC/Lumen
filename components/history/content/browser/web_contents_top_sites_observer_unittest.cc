@@ -5,14 +5,12 @@
 #include "components/history/content/browser/web_contents_top_sites_observer.h"
 
 #include "base/task/cancelable_task_tracker.h"
-#include "base/test/scoped_feature_list.h"
 #include "components/history/core/browser/top_sites.h"
 #include "content/public/test/navigation_simulator.h"
 #include "content/public/test/test_renderer_host.h"
 #include "content/public/test/web_contents_tester.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/features.h"
 
 using testing::StrictMock;
 
@@ -49,11 +47,6 @@ class MockTopSites : public TopSites {
 class WebContentsTopSitesObserverTest
     : public content::RenderViewHostTestHarness {
  public:
-  WebContentsTopSitesObserverTest() {
-    scoped_feature_list_.InitAndEnableFeatureWithParameters(
-        blink::features::kFencedFrames, {{"implementation_type", "mparch"}});
-  }
-
   WebContentsTopSitesObserverTest(const WebContentsTopSitesObserverTest&) =
       delete;
   WebContentsTopSitesObserverTest& operator=(
@@ -72,7 +65,6 @@ class WebContentsTopSitesObserverTest
   MockTopSites* GetMockTopSites() { return mock_top_sites_.get(); }
 
  private:
-  base::test::ScopedFeatureList scoped_feature_list_;
   std::unique_ptr<WebContentsTopSitesObserver> observer_;
   scoped_refptr<StrictMock<MockTopSites>> mock_top_sites_ =
       base::MakeRefCounted<StrictMock<MockTopSites>>();

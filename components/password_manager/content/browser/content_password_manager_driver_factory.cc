@@ -15,7 +15,6 @@
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_view_host.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/common/features.h"
 
 namespace password_manager {
 
@@ -73,11 +72,6 @@ ContentPasswordManagerDriverFactory::GetDriverForFrame(
   // up.
   if (!render_frame_host->IsRenderFrameLive())
     return nullptr;
-
-  if (render_frame_host->IsNestedWithinFencedFrame() &&
-      !base::FeatureList::IsEnabled(blink::features::kFencedFramesAPIChanges)) {
-    return nullptr;
-  }
 
   // try_emplace() will return an iterator to the driver corresponding to
   // `render_frame_host`, creating a new one if `render_frame_host` is not

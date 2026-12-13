@@ -4,18 +4,9 @@
 
 #include "components/services/storage/public/cpp/buckets/bucket_init_params.h"
 
-#include "components/services/storage/public/cpp/buckets/constants.h"
-
 namespace storage {
 
-BucketInitParams BucketInitParams::ForDefaultBucket(
-    const blink::StorageKey& storage_key) {
-  return BucketInitParams(storage_key, kDefaultBucketName);
-}
-
-BucketInitParams::BucketInitParams(blink::StorageKey storage_key,
-                                   const std::string& name)
-    : storage_key(std::move(storage_key)), name(name) {}
+BucketInitParams::BucketInitParams(const std::string& name) : name(name) {}
 
 BucketInitParams::~BucketInitParams() = default;
 

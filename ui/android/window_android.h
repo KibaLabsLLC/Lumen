@@ -16,7 +16,6 @@
 #include "base/observer_list.h"
 #include "base/scoped_observation.h"
 #include "base/time/time.h"
-#include "third_party/blink/public/common/page/content_to_visible_time_reporter.h"
 #include "ui/android/progress_bar_config.h"
 #include "ui/android/ui_android_export.h"
 #include "ui/android/ui_android_jni_headers/WindowAndroid_shared_jni.h"
@@ -248,7 +247,6 @@ class UI_ANDROID_EXPORT WindowAndroid : public ViewAndroid,
   std::optional<ProgressBarConfig> progress_bar_config_for_testing_;
 
   base::ObserverList<WindowAndroidObserver>::Unchecked observer_list_;
-  blink::ContentToVisibleTimeReporter content_to_visible_time_recorder_;
 
   float mouse_wheel_scroll_factor_;
 

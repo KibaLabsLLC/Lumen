@@ -4,8 +4,6 @@
 
 source_set("browser") {
   sources = [
-    "web_message.cc",
-    "web_message.h",
     "web_message_host.h",
     "web_message_host_factory.h",
   ]

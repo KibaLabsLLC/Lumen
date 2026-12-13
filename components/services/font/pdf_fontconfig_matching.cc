@@ -18,7 +18,6 @@
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
 #include "base/strings/string_util.h"
-#include "third_party/blink/public/platform/web_font_description.h"
 #include "third_party/pdfium/public/fpdf_sysfontinfo.h"
 
 namespace {
@@ -114,36 +113,14 @@ int MatchFontFaceWithFallback(const std::string& face,
                               bool is_bold,
                               bool is_italic,
                               uint32_t charset,
-                              uint32_t fallback_family) {
+                              [[maybe_unused]] uint32_t fallback_family) {
   std::unique_ptr<FcLangSet, decltype(&FcLangSetDestroy)> langset(
       FcLangSetCreate(), &FcLangSetDestroy);
-  bool is_lgc = MSCharSetToFontconfig(langset.get(), charset);
+  MSCharSetToFontconfig(langset.get(), charset);
   std::unique_ptr<FcPattern, decltype(&FcPatternDestroy)> pattern(
       FcPatternCreate(), &FcPatternDestroy);
   FcPatternAddString(pattern.get(), FC_FAMILY,
                      reinterpret_cast<const FcChar8*>(face.c_str()));
-
-  // TODO(thestig) Check if we can access Chrome's per-script font preference
-  // here and select better default fonts for non-LGC case.
-  std::string generic_font_name;
-  if (is_lgc) {
-    switch (fallback_family) {
-      case blink::WebFontDescription::kGenericFamilySerif:
-        generic_font_name = "Times New Roman";
-        break;
-      case blink::WebFontDescription::kGenericFamilySansSerif:
-        generic_font_name = "Arial";
-        break;
-      case blink::WebFontDescription::kGenericFamilyMonospace:
-        generic_font_name = "Courier New";
-        break;
-    }
-  }
-  if (!generic_font_name.empty()) {
-    const FcChar8* fc_generic_font_name =
-        reinterpret_cast<const FcChar8*>(generic_font_name.c_str());
-    FcPatternAddString(pattern.get(), FC_FAMILY, fc_generic_font_name);
-  }
 
   if (is_bold)
     FcPatternAddInteger(pattern.get(), FC_WEIGHT, FC_WEIGHT_BOLD);

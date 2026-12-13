@@ -59,19 +59,11 @@ class LenientMockPageNodeObserver : public PageNodeObserver {
               (override));
   MOCK_METHOD(void, OnPageUsesWebRTCChanged, (const PageNode*), (override));
   MOCK_METHOD(void,
-              OnPageNotificationPermissionStatusChange,
-              (const PageNode*, std::optional<blink::mojom::PermissionStatus>),
-              (override));
-  MOCK_METHOD(void,
               OnMainFrameUrlChanged,
               (const PageNode*, const GURL&),
               (override));
   MOCK_METHOD(void, OnMainFrameDocumentChanged, (const PageNode*), (override));
   MOCK_METHOD(void, OnTitleUpdated, (const PageNode*), (override));
-  MOCK_METHOD(void,
-              OnFaviconUpdated,
-              (const PageNode*, blink::mojom::FaviconUpdateReason),
-              (override));
   MOCK_METHOD(void, OnHadFormInteractionChanged, (const PageNode*), (override));
   MOCK_METHOD(void, OnHadUserEditsChanged, (const PageNode*), (override));
   MOCK_METHOD(void,

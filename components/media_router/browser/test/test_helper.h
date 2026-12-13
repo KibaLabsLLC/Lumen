@@ -13,7 +13,6 @@
 #include "components/media_router/browser/media_sinks_observer.h"
 #include "components/media_router/common/mojom/logger.mojom.h"
 #include "testing/gmock/include/gmock/gmock.h"
-#include "third_party/blink/public/mojom/presentation/presentation.mojom.h"
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "components/media_router/browser/issue_manager.h"
@@ -60,24 +59,6 @@ class MockMediaRoutesObserver : public MediaRoutesObserver {
 
   MOCK_METHOD1(OnRoutesUpdated, void(const std::vector<MediaRoute>& routes));
 };
-
-class MockPresentationConnectionProxy
-    : public blink::mojom::PresentationConnection {
- public:
-  MockPresentationConnectionProxy();
-  ~MockPresentationConnectionProxy() override;
-  MOCK_METHOD1(OnMessage, void(blink::mojom::PresentationConnectionMessagePtr));
-  MOCK_METHOD1(DidChangeState,
-               void(blink::mojom::PresentationConnectionState state));
-  MOCK_METHOD1(DidClose, void(blink::mojom::PresentationConnectionCloseReason));
-};
-
-// Matcher for PresentationConnectionMessagePtr arguments.
-MATCHER_P(IsPresentationConnectionMessage, json, "") {
-  return arg->is_message() &&
-         testing::ExplainMatchResult(base::test::IsJson(json),
-                                     arg->get_message(), result_listener);
-}
 
 }  // namespace media_router
 

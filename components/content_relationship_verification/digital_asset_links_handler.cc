@@ -23,7 +23,6 @@
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/mojom/url_response_head.mojom.h"
-#include "third_party/blink/public/mojom/devtools/console_message.mojom.h"
 #include "url/origin.h"
 
 namespace {
@@ -181,13 +180,7 @@ bool StatementHasMatchingFingerprint(
 // Shows a warning message in the DevTools console.
 void AddMessageToConsole(content::WebContents* web_contents,
                          const std::string& message) {
-  if (web_contents) {
-    web_contents->GetPrimaryMainFrame()->AddMessageToConsole(
-        blink::mojom::ConsoleMessageLevel::kWarning, message);
-    return;
-  }
-
-  // Fallback to LOG.
+  // There is no renderer console without Blink, so log on this side.
   LOG(WARNING) << message;
 }
 

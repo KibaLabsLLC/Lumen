@@ -27,15 +27,6 @@ std::string DataKeyDebugStringVisitor::operator()<url::Origin>(
 }
 
 template <>
-std::string DataKeyDebugStringVisitor::operator()<blink::StorageKey>(
-    const blink::StorageKey& storage_key) {
-  std::stringstream debug_string;
-  debug_string << "blink::StorageKey: " << storage_key.GetDebugString();
-  return debug_string.str();
-}
-
-
-template <>
 std::string
 DataKeyDebugStringVisitor::operator()<net::SharedDictionaryIsolationKey>(
     const net::SharedDictionaryIsolationKey& shared_dictionary_isolation_key) {
@@ -47,19 +38,6 @@ DataKeyDebugStringVisitor::operator()<net::SharedDictionaryIsolationKey>(
   debug_string
       << shared_dictionary_isolation_key.top_frame_site().GetDebugString()
       << "}";
-  return debug_string.str();
-}
-
-template <>
-std::string
-DataKeyDebugStringVisitor::operator()<browsing_data::SharedWorkerInfo>(
-    const browsing_data::SharedWorkerInfo& shared_worker_info) {
-  std::stringstream debug_string;
-  debug_string << "SharedWorkerInfo: ";
-  debug_string << "{worker: " << shared_worker_info.worker;
-  debug_string << " name: " << shared_worker_info.name;
-  debug_string << " blink::StorageKey: ";
-  debug_string << shared_worker_info.storage_key.GetDebugString() << "}";
   return debug_string.str();
 }
 

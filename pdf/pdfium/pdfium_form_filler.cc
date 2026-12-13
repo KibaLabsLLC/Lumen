@@ -4,6 +4,8 @@
 
 #include "pdf/pdfium/pdfium_form_filler.h"
 
+#include <stdint.h>
+
 #include <algorithm>
 #include <memory>
 #include <string>
@@ -18,7 +20,6 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "pdf/pdfium/pdfium_engine.h"
-#include "third_party/blink/public/common/input/web_input_event.h"
 #include "third_party/pdfium/public/fpdf_annot.h"
 #include "ui/base/window_open_disposition_utils.h"
 #include "ui/gfx/geometry/rect.h"
@@ -27,6 +28,14 @@
 namespace chrome_pdf {
 
 namespace {
+
+// PDFium passes the modifier bits of the platform input event to `URIAction()`.
+// LDE has no Blink event type, so the bits are named here.
+constexpr uint32_t kAltKey = 1u << 0;
+constexpr uint32_t kMetaKey = 1u << 2;
+constexpr uint32_t kShiftKey = 1u << 3;
+constexpr uint32_t kControlKey = 1u << 4;
+constexpr uint32_t kMiddleButtonDown = 1u << 8;
 
 int g_last_timer_id = 0;
 
@@ -377,12 +386,11 @@ void PDFiumFormFiller::Form_DoURIActionWithKeyboardModifier(
     return;
   }
 
-  bool middle_button =
-      !!(modifiers & blink::WebInputEvent::Modifiers::kMiddleButtonDown);
-  bool alt_key = !!(modifiers & blink::WebInputEvent::Modifiers::kAltKey);
-  bool ctrl_key = !!(modifiers & blink::WebInputEvent::Modifiers::kControlKey);
-  bool meta_key = !!(modifiers & blink::WebInputEvent::Modifiers::kMetaKey);
-  bool shift_key = !!(modifiers & blink::WebInputEvent::Modifiers::kShiftKey);
+  bool middle_button = !!(modifiers & kMiddleButtonDown);
+  bool alt_key = !!(modifiers & kAltKey);
+  bool ctrl_key = !!(modifiers & kControlKey);
+  bool meta_key = !!(modifiers & kMetaKey);
+  bool shift_key = !!(modifiers & kShiftKey);
 
   WindowOpenDisposition disposition = ui::DispositionFromClick(
       middle_button, alt_key, ctrl_key, meta_key, shift_key);

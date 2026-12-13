@@ -22,7 +22,6 @@
 #include "device/fido/prf_input.h"
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/public_key_credential_descriptor.h"
-#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-shared.h"
 
 namespace cbor {
 class Value;
@@ -67,7 +66,7 @@ struct COMPONENT_EXPORT(DEVICE_FIDO) CtapGetAssertionOptions {
 
   // The set of hints passed by the relying party.
   // https://w3c.github.io/webauthn/#enum-hints.
-  std::vector<blink::mojom::Hint> hints;
+  std::vector<Hint> hints;
 };
 
 // Object that encapsulates request parameters for AuthenticatorGetAssertion as

@@ -38,7 +38,6 @@
 #include "gpu/command_buffer/client/shared_image_interface.h"
 #include "gpu/command_buffer/common/shared_image_usage.h"
 #include "gpu/command_buffer/common/sync_token.h"
-#include "third_party/blink/public/common/page/content_to_visible_time_request.h"
 #include "ui/android/browser_controls_offset_tag_constraints.h"
 #include "ui/android/browser_controls_offset_tag_definitions.h"
 #include "ui/android/ui_android_features.h"
@@ -419,15 +418,6 @@ void DelegatedFrameHostAndroid::AttachToCompositor(
   compositor->AddFrameSubmissionObserver(client_);
   compositor->AddChildFrameSink(frame_sink_id_);
   registered_parent_compositor_ = compositor;
-  if (content_to_visible_time_request_) {
-    // Only requests with saved frames should be sent to the DelegatedFrameHost.
-    CHECK(content_to_visible_time_request_
-              ->AllEventsAreTabSwitchesWithSavedFrame());
-    registered_parent_compositor_
-        ->PostRequestSuccessfulPresentationTimeForNextFrame(
-            content_to_visible_time_recorder_.TabWasShown(
-                std::move(*content_to_visible_time_request_)));
-  }
   // If we are visible and embedded, then update the surface keep alive for
   // the newly attached compositor.
   if (frame_evictor_->visible()) {
@@ -442,7 +432,6 @@ void DelegatedFrameHostAndroid::DetachFromCompositor() {
   registered_parent_compositor_->RemoveFrameSubmissionObserver(client_);
   registered_parent_compositor_->RemoveChildFrameSink(frame_sink_id_);
   registered_parent_compositor_ = nullptr;
-  content_to_visible_time_request_.reset();
 }
 
 bool DelegatedFrameHostAndroid::IsPrimarySurfaceEvicted() const {
@@ -468,13 +457,7 @@ void DelegatedFrameHostAndroid::OnRendererHidden() {
 void DelegatedFrameHostAndroid::WasShown(
     const viz::LocalSurfaceId& new_local_surface_id,
     const gfx::Size& new_size_in_pixels,
-    bool is_fullscreen,
-    std::optional<blink::RecordContentToVisibleTimeRequest>
-        content_to_visible_time_request) {
-  if (content_to_visible_time_request) {
-    PostRequestSuccessfulPresentationTimeForNextFrame(
-        std::move(*content_to_visible_time_request));
-  }
+    bool is_fullscreen) {
   frame_evictor_->SetVisible(true);
   renderer_visible_ = true;
 
@@ -652,17 +635,6 @@ void DelegatedFrameHostAndroid::FinishFullscreenResize(
   fullscreen_resize_target_ = viz::LocalSurfaceId();
 }
 
-void DelegatedFrameHostAndroid::RequestSuccessfulPresentationTimeForNextFrame(
-    blink::RecordContentToVisibleTimeRequest content_to_visible_time_request) {
-  PostRequestSuccessfulPresentationTimeForNextFrame(
-      std::move(content_to_visible_time_request));
-}
-
-void DelegatedFrameHostAndroid::CancelSuccessfulPresentationTimeRequest() {
-  content_to_visible_time_request_.reset();
-  content_to_visible_time_recorder_.TabWasHidden();
-}
-
 void DelegatedFrameHostAndroid::OnFirstSurfaceActivation(
     const viz::SurfaceInfo& surface_info) {
   NOTREACHED();
@@ -771,34 +743,6 @@ void DelegatedFrameHostAndroid::DidEnterBackForwardCache() {
 
 void DelegatedFrameHostAndroid::ActivatedOrEvictedFromBackForwardCache() {
   bfcache_fallback_ = viz::LocalSurfaceId();
-}
-
-void DelegatedFrameHostAndroid::
-    PostRequestSuccessfulPresentationTimeForNextFrame(
-        blink::RecordContentToVisibleTimeRequest
-            content_to_visible_time_request) {
-  // Only requests with saved frames should be sent to the DelegatedFrameHost.
-  CHECK(
-      content_to_visible_time_request.AllEventsAreTabSwitchesWithSavedFrame());
-
-  // Since we could receive multiple requests while awaiting
-  // `registered_parent_compositor_` we merge them.
-  if (content_to_visible_time_request_) {
-    base::Extend(content_to_visible_time_request.events,
-                 std::move(content_to_visible_time_request_->events));
-    content_to_visible_time_request_.reset();
-  }
-
-  if (!registered_parent_compositor_) {
-    content_to_visible_time_request_ =
-        std::move(content_to_visible_time_request);
-    return;
-  }
-
-  registered_parent_compositor_
-      ->PostRequestSuccessfulPresentationTimeForNextFrame(
-          content_to_visible_time_recorder_.TabWasShown(
-              std::move(content_to_visible_time_request)));
 }
 
 void DelegatedFrameHostAndroid::UpdateCaptureKeepAlive() {

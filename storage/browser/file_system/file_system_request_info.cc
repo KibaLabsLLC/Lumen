@@ -4,7 +4,6 @@
 
 #include "storage/browser/file_system/file_system_request_info.h"
 
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "url/gurl.h"
 
 namespace storage {

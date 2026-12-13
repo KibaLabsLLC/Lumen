@@ -37,8 +37,6 @@
 #include "net/base/net_errors.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/permissions/permission_utils.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
 
 namespace performance_manager {
 
@@ -223,16 +221,6 @@ void ExpectPageIsAudible(bool is_audible) {
   EXPECT_EQ(is_audible, page->IsAudible());
 }
 
-#if !BUILDFLAG(IS_ANDROID)
-void ExpectNotificationPermissionStatus(
-    std::optional<blink::mojom::PermissionStatus> status) {
-  auto* graph = PerformanceManager::GetGraph();
-  ASSERT_EQ(1u, graph->GetAllPageNodes().size());
-  auto* page = graph->GetAllPageNodes().AsVector()[0];
-  EXPECT_EQ(status, page->GetNotificationPermissionStatus());
-}
-#endif  // !BUILDFLAG(IS_ANDROID)
-
 }  // namespace
 
 TEST_F(PerformanceManagerTabHelperTest, PageIsAudible) {
@@ -246,102 +234,6 @@ TEST_F(PerformanceManagerTabHelperTest, PageIsAudible) {
 }
 
 #if !BUILDFLAG(IS_ANDROID)
-TEST_F(PerformanceManagerTabHelperTest, NotificationPermission) {
-  auto owned_permission_controller =
-      std::make_unique<testing::NiceMock<content::MockPermissionController>>();
-  auto* permission_controller = owned_permission_controller.get();
-  GetBrowserContext()->SetPermissionControllerForTesting(
-      std::move(owned_permission_controller));
-  content::PermissionController::SubscriptionId::Generator
-      subscription_id_generator;
-  const auto kFirstSubscriptionId = subscription_id_generator.GenerateNextId();
-  const auto kSecondSubscriptionId = subscription_id_generator.GenerateNextId();
-
-  SetContents(CreateTestWebContents());
-  ExpectNotificationPermissionStatus(std::nullopt);
-
-  // Navigate to an origin with `PermissionStatus::ASK`.
-  {
-    content::RenderFrameHost* rfh_arg = nullptr;
-    content::RenderFrameHost* rfh_arg_2 = nullptr;
-    blink::mojom::PermissionDescriptorPtr descriptor;
-
-    EXPECT_CALL(*permission_controller, GetPermissionStatusForCurrentDocument)
-        .WillOnce([&](const blink::mojom::PermissionDescriptorPtr&
-                          permission_descriptor,
-                      content::RenderFrameHost* render_frame_host) {
-          descriptor = permission_descriptor->Clone();
-          rfh_arg = render_frame_host;
-          return blink::mojom::PermissionStatus::ASK;
-        });
-    EXPECT_CALL(*permission_controller,
-                SubscribeToPermissionResultChange(
-                    PermissionDescriptorToPermissionTypeMatcher(
-                        blink::PermissionType::NOTIFICATIONS),
-                    testing::_, testing::_, testing::_, testing::_, testing::_))
-        .WillOnce(testing::DoAll(testing::SaveArg<2>(&rfh_arg_2),
-                                 testing::Return(testing::ByMove(
-                                     permission_controller->CreateSubscription(
-                                         kFirstSubscriptionId)))));
-
-    content::NavigationSimulator::NavigateAndCommitFromBrowser(
-        web_contents(), GURL(kParentUrl));
-    testing::Mock::VerifyAndClear(permission_controller);
-    EXPECT_EQ(blink::PermissionDescriptorToPermissionType(descriptor),
-              blink::PermissionType::NOTIFICATIONS);
-    EXPECT_EQ(rfh_arg, web_contents()->GetPrimaryMainFrame());
-    ExpectNotificationPermissionStatus(blink::mojom::PermissionStatus::ASK);
-  }
-
-  base::RepeatingCallback<void(content::PermissionResult)> callback_arg;
-
-  // Navigate to an origin with `PermissionStatus::GRANTED`.
-  {
-    content::RenderFrameHost* rfh_arg = nullptr;
-    content::RenderProcessHost* rph_arg = nullptr;
-    blink::mojom::PermissionDescriptorPtr descriptor;
-
-    EXPECT_CALL(*permission_controller, GetPermissionStatusForCurrentDocument)
-        .WillOnce([&](const blink::mojom::PermissionDescriptorPtr&
-                          permission_descriptor,
-                      content::RenderFrameHost* render_frame_host) {
-          descriptor = permission_descriptor->Clone();
-          rfh_arg = render_frame_host;
-          return blink::mojom::PermissionStatus::GRANTED;
-        });
-    EXPECT_CALL(*permission_controller,
-                UnsubscribeFromPermissionResultChange(kFirstSubscriptionId));
-    EXPECT_CALL(*permission_controller,
-                SubscribeToPermissionResultChange(
-                    PermissionDescriptorToPermissionTypeMatcher(
-                        blink::PermissionType::NOTIFICATIONS),
-                    testing::_, testing::_, testing::_, testing::_, testing::_))
-        .WillOnce(testing::DoAll(
-            testing::SaveArg<1>(&rph_arg), testing::SaveArg<5>(&callback_arg),
-            testing::Return(
-                testing::ByMove(permission_controller->CreateSubscription(
-                    kSecondSubscriptionId)))));
-
-    content::NavigationSimulator::NavigateAndCommitFromBrowser(
-        web_contents(), GURL(kCousinFreddyUrl));
-    testing::Mock::VerifyAndClear(permission_controller);
-    EXPECT_EQ(blink::PermissionDescriptorToPermissionType(descriptor),
-              blink::PermissionType::NOTIFICATIONS);
-    EXPECT_EQ(rfh_arg, web_contents()->GetPrimaryMainFrame());
-    ExpectNotificationPermissionStatus(blink::mojom::PermissionStatus::GRANTED);
-  }
-
-  // Simulate a change of permission status independent from navigation.
-  callback_arg.Run(
-      content::PermissionResult(blink::mojom::PermissionStatus::DENIED));
-  ExpectNotificationPermissionStatus(blink::mojom::PermissionStatus::DENIED);
-
-  // The last subscription is removed when the tab helper is deleted.
-  EXPECT_CALL(*permission_controller,
-              UnsubscribeFromPermissionResultChange(kSecondSubscriptionId));
-}
-#endif  // BUILDFLAG(IS_ANDROID)
-
 TEST_F(PerformanceManagerTabHelperTest, GetFrameNode) {
   SetContents(CreateTestWebContents());
 
@@ -365,86 +257,6 @@ TEST_F(PerformanceManagerTabHelperTest, GetFrameNode) {
   auto* new_frame_node = tab_helper->GetFrameNode(new_frame);
   EXPECT_TRUE(new_frame_node);
 }
-
-TEST_F(PerformanceManagerTabHelperTest,
-       NotificationsFromInactiveFrameTreeAreIgnored) {
-  // When this feature is enabled, PerformanceManagerTabHelper does not ignore
-  // the first favicon/title update.
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndEnableFeature(
-      features::kUseLoadingStateToDetectBackgroundTitleOrFaviconUpdate);
-
-  SetContents(CreateTestWebContents());
-
-  content::NavigationSimulator::NavigateAndCommitFromBrowser(web_contents(),
-                                                             GURL(kParentUrl));
-  auto* first_nav_main_rfh = web_contents()->GetPrimaryMainFrame();
-
-  content::LeaveInPendingDeletionState(first_nav_main_rfh);
-
-  content::NavigationSimulator::NavigateAndCommitFromBrowser(
-      web_contents(), GURL(kCousinFreddyUrl));
-  EXPECT_NE(web_contents()->GetPrimaryMainFrame(), first_nav_main_rfh);
-
-  // Mock observer.
-  Graph* graph = PerformanceManager::GetGraph();
-
-  MockPageNodeObserver observer;
-  graph->AddPageNodeObserver(&observer);
-
-  auto* tab_helper =
-      PerformanceManagerTabHelper::FromWebContents(web_contents());
-  ASSERT_TRUE(tab_helper);
-
-  tab_helper->DidUpdateFaviconURL(
-      first_nav_main_rfh, {},
-      blink::mojom::FaviconUpdateReason::kLinkElementChange);
-
-  // The observer shouldn't have been called at this point.
-  testing::Mock::VerifyAndClear(&observer);
-  // Set the expectation for the next check.
-  EXPECT_CALL(observer, OnFaviconUpdated(::testing::_, ::testing::_));
-
-  // Sanity check to ensure that notification sent to the active main frame are
-  // forwarded.
-  tab_helper->DidUpdateFaviconURL(
-      web_contents()->GetPrimaryMainFrame(), {},
-      blink::mojom::FaviconUpdateReason::kLinkElementChange);
-
-  testing::Mock::VerifyAndClear(&observer);
-  graph->RemovePageNodeObserver(&observer);
-}
-
-namespace {
-
-bool IsUserOrBrowserInitiatedLoad(content::WebContents* web_contents) {
-  base::WeakPtr<PageNode> page_node =
-      PerformanceManager::GetPrimaryPageNodeForWebContents(web_contents);
-  CHECK(page_node);
-  return page_node->IsUserOrBrowserInitiatedLoad();
-}
-
-// Longer than the window during which a renderer-initiated navigation is
-// treated as a client redirect of the current document.
-constexpr base::TimeDelta kLongerThanClientRedirectWindow = base::Seconds(11);
-
-// Shorter than that window.
-constexpr base::TimeDelta kShorterThanClientRedirectWindow = base::Seconds(5);
-
-class PerformanceManagerTabHelperUserOrBrowserInitiatedLoadTest
-    : public PerformanceManagerTabHelperTest {
- protected:
-  void SetUp() override {
-    PerformanceManagerTabHelperTest::SetUp();
-    SetContents(CreateTestWebContents());
-    PerformanceManagerTabHelper::FromWebContents(web_contents())
-        ->SetTickClockForTesting(&tick_clock_);
-  }
-
-  base::SimpleTestTickClock tick_clock_;
-};
-
-}  // namespace
 
 TEST_F(PerformanceManagerTabHelperUserOrBrowserInitiatedLoadTest,
        UserOrBrowserInitiatedLoad) {

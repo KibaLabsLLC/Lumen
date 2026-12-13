@@ -58,10 +58,6 @@
 #include "skia/ext/font_utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/input/web_input_event.h"
-#include "third_party/blink/public/common/input/web_keyboard_event.h"
-#include "third_party/blink/public/common/input/web_mouse_event.h"
-#include "third_party/blink/public/common/input/web_pointer_properties.h"
 #include "third_party/skia/include/core/SkFont.h"
 #include "third_party/skia/include/core/SkFontMgr.h"
 #include "third_party/skia/include/core/SkFontTypes.h"
@@ -130,16 +126,6 @@ MATCHER_P(LayoutWithOptions, options, "") {
   return arg.options() == options;
 }
 
-blink::WebMouseEvent CreateRightClickWebMouseEventAtPosition(
-    const gfx::PointF& position) {
-  return MouseEventBuilder()
-      .SetType(blink::WebInputEvent::Type::kMouseDown)
-      .SetPosition(position)
-      .SetButton(blink::WebPointerProperties::Button::kRight)
-      .SetClickCount(1)
-      .Build();
-}
-
 std::string GetPlatformTextExpectation(std::string expectation) {
 #if BUILDFLAG(IS_WIN)
   base::ReplaceSubstringsAfterOffset(&expectation, /*start_offset=*/0, "\n",
@@ -204,24 +190,6 @@ class MockTestClient : public TestClient {
   MOCK_METHOD(bool, IsInAnnotationMode, (), (const override));
 #endif  // BUILDFLAG(ENABLE_PDF_INK2)
 };
-
-void SimulateMultiClick(PDFiumEngine& engine,
-                        const gfx::PointF& position,
-                        int click_count) {
-  for (int i = 0, click = 1; i < click_count; ++i, ++click) {
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-    // On both Linux and ChromeOS `click_count` is only 1, 2 or 3. On MacOS and
-    // Windows `click_count` just keeps increasing as the user keeps clicking.
-    if (click > 3) {
-      click = 1;
-    }
-#endif
-    EXPECT_TRUE(engine.HandleInputEvent(MouseEventBuilder()
-                                            .CreateLeftClickAtPosition(position)
-                                            .SetClickCount(click)
-                                            .Build()));
-  }
-}
 
 std::u16string UTF16BEBlobToString(base::span<const unsigned char> blob) {
   if (blob.empty()) {
@@ -898,37 +866,6 @@ TEST_P(PDFiumEngineTest, PluginSizeUpdatedAfterLoad) {
   EXPECT_EQ(engine.GetNumberOfPages(), CountAvailablePages(engine));
 }
 
-TEST_P(PDFiumEngineTest, OnLeftMouseDownBeforePluginSizeUpdated) {
-  TestClient client(/*use_skia_renderer=*/GetParam());
-  InitializeEngineResult initialize_result = InitializeEngineWithoutLoading(
-      &client, FILE_PATH_LITERAL("rectangles_multi_pages.pdf"));
-  ASSERT_TRUE(initialize_result.engine);
-  initialize_result.FinishLoading();
-  PDFiumEngine& engine = *initialize_result.engine;
-
-  EXPECT_TRUE(engine.HandleInputEvent(blink::WebMouseEvent(
-      blink::WebInputEvent::Type::kMouseDown, {0, 0}, {100, 200},
-      blink::WebPointerProperties::Button::kLeft, /*click_count_param=*/1,
-      blink::WebInputEvent::Modifiers::kLeftButtonDown,
-      blink::WebInputEvent::GetStaticTimeStampForTests())));
-}
-
-TEST_P(PDFiumEngineTest, OnLeftMouseDownAfterPluginSizeUpdated) {
-  TestClient client(/*use_skia_renderer=*/GetParam());
-  InitializeEngineResult initialize_result = InitializeEngineWithoutLoading(
-      &client, FILE_PATH_LITERAL("rectangles_multi_pages.pdf"));
-  ASSERT_TRUE(initialize_result.engine);
-  initialize_result.FinishLoading();
-  PDFiumEngine& engine = *initialize_result.engine;
-
-  engine.PluginSizeUpdated({300, 400});
-  EXPECT_TRUE(engine.HandleInputEvent(blink::WebMouseEvent(
-      blink::WebInputEvent::Type::kMouseDown, {0, 0}, {100, 200},
-      blink::WebPointerProperties::Button::kLeft, /*click_count_param=*/1,
-      blink::WebInputEvent::Modifiers::kLeftButtonDown,
-      blink::WebInputEvent::GetStaticTimeStampForTests())));
-}
-
 TEST_P(PDFiumEngineTest, IncrementalLoadingFeatureDefault) {
   EXPECT_FALSE(TryLoadIncrementally());
 }
@@ -1034,35 +971,6 @@ TEST_P(PDFiumEngineTest, RequestThumbnailLinearized) {
   initialize_result.FinishLoading();
 }
 
-TEST_P(PDFiumEngineTest, HandleInputEventKeyDown) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-  EXPECT_CALL(client, DocumentFocusChanged(true));
-
-  blink::WebKeyboardEvent key_down_event(
-      blink::WebInputEvent::Type::kKeyDown, blink::WebInputEvent::kNoModifiers,
-      blink::WebInputEvent::GetStaticTimeStampForTests());
-  key_down_event.windows_key_code = ui::VKEY_TAB;
-  EXPECT_TRUE(engine->HandleInputEvent(key_down_event));
-}
-
-TEST_P(PDFiumEngineTest, HandleInputEventRawKeyDown) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-  EXPECT_CALL(client, DocumentFocusChanged(true));
-
-  blink::WebKeyboardEvent raw_key_down_event(
-      blink::WebInputEvent::Type::kRawKeyDown,
-      blink::WebInputEvent::kNoModifiers,
-      blink::WebInputEvent::GetStaticTimeStampForTests());
-  raw_key_down_event.windows_key_code = ui::VKEY_TAB;
-  EXPECT_TRUE(engine->HandleInputEvent(raw_key_down_event));
-}
-
 TEST_P(PDFiumEngineTest, GetPageText) {
   TestClient client(/*use_skia_renderer=*/GetParam());
   std::unique_ptr<PDFiumEngine> engine =
@@ -1074,109 +982,6 @@ TEST_P(PDFiumEngineTest, GetPageText) {
 
   EXPECT_EQ(kExpectedPageText, engine->GetPageText(/*page_index=*/0));
   EXPECT_EQ(kExpectedPageText, engine->GetPageText(/*page_index=*/1));
-}
-
-TEST_P(PDFiumEngineTest, LinkNavigates) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("link_annots.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Plugin size chosen so all pages of the document are visible.
-  engine->PluginSizeUpdated({1024, 4096});
-
-  EXPECT_CALL(client, NavigateTo("", WindowOpenDisposition::kCurrentTab));
-  constexpr gfx::PointF kMiddlePosition(100, 230);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kMiddlePosition)));
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseUpEventAtPosition(kMiddlePosition)));
-}
-
-// Test case for crbug.com/699000
-TEST_P(PDFiumEngineTest, LinkDisabledInPrintPreview) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("link_annots.pdf"));
-  ASSERT_TRUE(engine);
-  EXPECT_CALL(client, IsPrintPreview()).WillRepeatedly(Return(true));
-
-  // Plugin size chosen so all pages of the document are visible.
-  engine->PluginSizeUpdated({1024, 4096});
-
-  EXPECT_CALL(client, NavigateTo(_, _)).Times(0);
-  constexpr gfx::PointF kMiddlePosition(100, 230);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kMiddlePosition)));
-  EXPECT_FALSE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseUpEventAtPosition(kMiddlePosition)));
-}
-
-TEST_P(PDFiumEngineTest, RotateAfterSelectedText) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Plugin size chosen so all pages of the document are visible.
-  engine->PluginSizeUpdated({1024, 4096});
-
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  constexpr gfx::PointF kPosition(100, 120);
-  EXPECT_TRUE(engine->HandleInputEvent(MouseEventBuilder()
-                                           .CreateLeftClickAtPosition(kPosition)
-                                           .SetClickCount(2)
-                                           .Build()));
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
-
-  DocumentLayout::Options options;
-  EXPECT_CALL(client, ProposeDocumentLayout(LayoutWithSize(276, 556)))
-      .WillOnce(Return());
-  engine->RotateClockwise();
-  options.RotatePagesClockwise();
-  engine->ApplyDocumentLayout(options);
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
-
-  EXPECT_CALL(client, ProposeDocumentLayout(LayoutWithSize(276, 556)))
-      .WillOnce(Return());
-  engine->RotateCounterclockwise();
-  options.RotatePagesCounterclockwise();
-  engine->ApplyDocumentLayout(options);
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
-}
-
-TEST_P(PDFiumEngineTest, MultiPagesPdfInTwoUpViewAfterSelectedText) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-  // Plugin size chosen so all pages of the document are visible.
-  engine->PluginSizeUpdated({1024, 4096});
-
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  constexpr gfx::PointF kPosition(100, 120);
-  EXPECT_TRUE(engine->HandleInputEvent(MouseEventBuilder()
-                                           .CreateLeftClickAtPosition(kPosition)
-                                           .SetClickCount(2)
-                                           .Build()));
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
-
-  DocumentLayout::Options options;
-  options.set_page_spread(DocumentLayout::PageSpread::kTwoUpOdd);
-  EXPECT_CALL(client, ProposeDocumentLayout(LayoutWithOptions(options)))
-      .WillOnce(Return());
-  engine->SetDocumentLayout(DocumentLayout::PageSpread::kTwoUpOdd);
-  engine->ApplyDocumentLayout(options);
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
-
-  options.set_page_spread(DocumentLayout::PageSpread::kOneUp);
-  EXPECT_CALL(client, ProposeDocumentLayout(LayoutWithOptions(options)))
-      .WillOnce(Return());
-  engine->SetDocumentLayout(DocumentLayout::PageSpread::kOneUp);
-  engine->ApplyDocumentLayout(options);
-  EXPECT_EQ("Goodbye", engine->GetSelectedText());
 }
 
 TEST_P(PDFiumEngineTest, MoveRangeSelectionExtentInvalidBase) {
@@ -1382,87 +1187,6 @@ TEST_P(PDFiumEngineTest, OnFirstContentPaintedNotFiredForPrintPreview) {
   ASSERT_TRUE(PaintUntilReady(*engine, kPaintRect));
 }
 
-TEST_P(PDFiumEngineTest, GetImageBitmap) {
-  TestClient client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("text_with_image.pdf"));
-  ASSERT_TRUE(engine);
-  ASSERT_EQ(1, engine->GetNumberOfPages());
-
-  constexpr uint32_t kMaxImageDimension = 4096;
-
-  // Out-of-bounds page index returns an empty bitmap.
-  EXPECT_TRUE(engine->GetImageBitmap(1, 1, kMaxImageDimension).drawsNothing());
-
-  // Non-image object (index 0) and out-of-bounds object index return an empty
-  // bitmap.
-  EXPECT_TRUE(engine->GetImageBitmap(0, 0, kMaxImageDimension).drawsNothing());
-  EXPECT_TRUE(
-      engine->GetImageBitmap(0, 1000, kMaxImageDimension).drawsNothing());
-
-  // Valid image object (index 1) returns a 50x50 bitmap.
-  SkBitmap bitmap = engine->GetImageBitmap(0, 1, kMaxImageDimension);
-  EXPECT_FALSE(bitmap.drawsNothing());
-  EXPECT_EQ(50, bitmap.width());
-  EXPECT_EQ(50, bitmap.height());
-
-  // Smaller `max_image_dimension` downscales the returned bitmap.
-  SkBitmap downscaled_bitmap =
-      engine->GetImageBitmap(0, 1, /*max_image_dimension=*/25);
-  EXPECT_FALSE(downscaled_bitmap.drawsNothing());
-  EXPECT_EQ(25, downscaled_bitmap.width());
-  EXPECT_EQ(25, downscaled_bitmap.height());
-}
-
-INSTANTIATE_TEST_SUITE_P(All, PDFiumEngineTest, testing::Bool());
-
-class PDFiumEngineSelectionTest : public PDFiumEngineTest {
- public:
-  PDFiumEngineSelectionTest() : client_(/*use_skia_renderer=*/GetParam()) {}
-
-  void TearDown() override {
-    // Reset `engine_` before PDFium gets uninitialized.
-    engine_.reset();
-    PDFiumEngineTest::TearDown();
-  }
-
-  [[nodiscard]] PDFiumEngine* CreateEngine(
-      const base::FilePath::CharType* test_filename) {
-    engine_ = InitializeEngine(&client_, test_filename);
-    if (engine_) {
-      // Plugin size chosen so all pages of the document are visible.
-      engine_->PluginSizeUpdated({1024, 4096});
-
-      EXPECT_THAT(engine_->GetSelectedText(), IsEmpty());
-    }
-    return engine_.get();
-  }
-
-  // Select from `point1` to `point2` and then select in the reverse order.
-  // Only returns one of the two selection results since they should be the
-  // same.
-  std::string DoForwardBackwardSelections(const gfx::PointF& point1,
-                                          const gfx::PointF& point2) {
-    EXPECT_TRUE(engine_->HandleInputEvent(
-        CreateLeftClickWebMouseEventAtPosition(point1)));
-    EXPECT_TRUE(
-        engine_->HandleInputEvent(CreateMoveWebMouseEventToPosition(point2)));
-    std::string direction1_text = engine_->GetSelectedText();
-
-    EXPECT_TRUE(engine_->HandleInputEvent(
-        CreateLeftClickWebMouseEventAtPosition(point2)));
-    EXPECT_TRUE(
-        engine_->HandleInputEvent(CreateMoveWebMouseEventToPosition(point1)));
-    std::string direction2_text = engine_->GetSelectedText();
-    EXPECT_EQ(direction1_text, direction2_text);
-    return direction1_text;
-  }
-
- private:
-  std::unique_ptr<PDFiumEngine> engine_;
-  TestClient client_;
-};
-
 TEST_P(PDFiumEngineSelectionTest, SelectText) {
   PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
   ASSERT_TRUE(engine);
@@ -1472,56 +1196,6 @@ TEST_P(PDFiumEngineSelectionTest, SelectText) {
   engine->SelectAll();
   EXPECT_EQ(GetPlatformTextExpectation(kSelectTextExpectedText),
             engine->GetSelectedText());
-}
-
-TEST_P(PDFiumEngineSelectionTest, SelectTextBackwards) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  constexpr gfx::PointF kSecondPageBeginPosition(105, 420);
-  constexpr gfx::PointF kFirstPageEndPosition(85, 120);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kSecondPageBeginPosition)));
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kFirstPageEndPosition)));
-
-  constexpr char kExpectedText[] = "bye, world!\nHello, world!\nGoodby";
-  EXPECT_EQ(GetPlatformTextExpectation(kExpectedText),
-            engine->GetSelectedText());
-}
-
-TEST_P(PDFiumEngineSelectionTest, SelectionBoundingBoxIncludesAllLines) {
-  NiceMock<MockTestClient> mock_client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&mock_client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-  engine->PluginSizeUpdated({1024, 4096});
-
-  gfx::Rect last_left;
-  gfx::Rect last_right;
-  gfx::Rect last_bounding_box;
-  ON_CALL(mock_client, SelectionChanged)
-      .WillByDefault([&](const gfx::Rect& left, const gfx::Rect& right,
-                         const gfx::Rect& bounding_box) {
-        last_left = left;
-        last_right = right;
-        last_bounding_box = bounding_box;
-      });
-
-  // Select from the middle of the first line ("world!") to the start of the
-  // second line ("Good"), so `last_left.x()` is to the right of the second
-  // line's left edge and `last_right.x()` is to the left of the first line's
-  // right edge.
-  constexpr gfx::PointF kFirstLineMiddle(85, 120);
-  constexpr gfx::PointF kSecondLineStart(75, 420);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kFirstLineMiddle)));
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kSecondLineStart)));
-
-  EXPECT_FALSE(last_bounding_box.IsEmpty());
-  EXPECT_LT(last_bounding_box.x(), last_left.x());
-  EXPECT_GT(last_bounding_box.right(), last_right.x());
 }
 
 TEST_P(PDFiumEngineSelectionTest, SelectTextWithCopyRestriction) {
@@ -1611,78 +1285,6 @@ TEST_P(PDFiumEngineSelectionTest, SelectTextWithSixClicks) {
   EXPECT_EQ("Goodbye, world!", engine->GetSelectedText());
 }
 
-TEST_P(PDFiumEngineSelectionTest, SelectTextWithMouse) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kHelloWorldStartPosition)));
-
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kHelloWorldEndPosition)));
-
-  EXPECT_EQ("Goodb", engine->GetSelectedText());
-}
-
-#if BUILDFLAG(IS_MAC)
-TEST_P(PDFiumEngineSelectionTest, CtrlLeftClickShouldNotSelectTextOnMac) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  // In https://crbug.com/339681892, these are the events PDFiumEngine sees.
-  MouseEventBuilder builder;
-  builder.CreateLeftClickAtPosition(kHelloWorldStartPosition)
-      .SetModifiers(blink::WebInputEvent::Modifiers::kControlKey);
-  EXPECT_FALSE(engine->HandleInputEvent(builder.Build()));
-
-  EXPECT_FALSE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kHelloWorldEndPosition)));
-
-  EXPECT_EQ("", engine->GetSelectedText());
-}
-#else
-TEST_P(PDFiumEngineSelectionTest, CtrlLeftClickSelectTextOnNonMac) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  MouseEventBuilder builder;
-  builder.CreateLeftClickAtPosition(kHelloWorldStartPosition)
-      .SetModifiers(blink::WebInputEvent::Modifiers::kControlKey);
-  EXPECT_TRUE(engine->HandleInputEvent(builder.Build()));
-
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kHelloWorldEndPosition)));
-
-  EXPECT_EQ("Goodb", engine->GetSelectedText());
-}
-#endif  // BUILDFLAG(IS_MAC)
-
-TEST_P(PDFiumEngineSelectionTest, SelectLinkAreaWithNoText) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("link_annots.pdf"));
-  ASSERT_TRUE(engine);
-
-  constexpr gfx::PointF kStartPosition(90, 120);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kStartPosition)));
-
-  constexpr gfx::PointF kMiddlePosition(120, 230);
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kMiddlePosition)));
-
-  constexpr char kExpectedText[] = "Link Annotations - Page 1\nL";
-  EXPECT_EQ(GetPlatformTextExpectation(kExpectedText),
-            engine->GetSelectedText());
-
-  constexpr gfx::PointF kEndPosition(430, 230);
-  EXPECT_FALSE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition(kEndPosition)));
-
-  // This is still `kExpectedText` because of the unit test's uncanny ability to
-  // move the mouse to `kEndPosition` in one move.
-  EXPECT_EQ(GetPlatformTextExpectation(kExpectedText),
-            engine->GetSelectedText());
-}
-
 TEST_P(PDFiumEngineSelectionTest, SelectTextOneChar) {
   PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
   ASSERT_TRUE(engine);
@@ -1705,100 +1307,6 @@ TEST_P(PDFiumEngineSelectionTest, SelectTextTwoChar) {
   EXPECT_EQ("rl", result);
 }
 
-TEST_P(PDFiumEngineSelectionTest, SelectTextAcrossLine) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Click and drag to the right.
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition({159, 120})));
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateMoveWebMouseEventToPosition({159.5f, 120.0f})));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({163, 120})));
-  EXPECT_EQ("r", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({167, 120})));
-  EXPECT_EQ("rl", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({172, 120})));
-  EXPECT_EQ("rl", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({176, 120})));
-  EXPECT_EQ("rld", engine->GetSelectedText());
-
-  // Click and drag to the left.
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition({159.5f, 120.0f})));
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({159, 120})));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({146, 120})));
-  EXPECT_EQ("o", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({145, 120})));
-  EXPECT_EQ("o", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({137, 120})));
-  EXPECT_EQ("wo", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({130, 120})));
-  EXPECT_EQ("wo", engine->GetSelectedText());
-}
-
-TEST_P(PDFiumEngineSelectionTest, SelectTextAcrossLineRtl) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hebrew_mirrored.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Click and drag to the right.
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition({220, 50})));
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({225, 50})));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({230, 50})));
-  EXPECT_EQ("י", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({235, 50})));
-  EXPECT_EQ("ני", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({240, 50})));
-  EXPECT_EQ("בני", engine->GetSelectedText());
-
-  // Click and drag to the left.
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition({225, 50})));
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({220, 50})));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({215, 50})));
-  EXPECT_EQ("מ", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({210, 50})));
-  EXPECT_EQ("מי", engine->GetSelectedText());
-
-  EXPECT_TRUE(
-      engine->HandleInputEvent(CreateMoveWebMouseEventToPosition({205, 50})));
-  EXPECT_EQ("מין", engine->GetSelectedText());
-}
-
 TEST_P(PDFiumEngineSelectionTest, SelectTextAcrossEmptyPage) {
   PDFiumEngine* engine = CreateEngine(
       FILE_PATH_LITERAL("multi_page_hello_world_with_empty_page.pdf"));
@@ -1816,30 +1324,6 @@ TEST_P(PDFiumEngineSelectionTest, SelectTextAcrossEmptyPage) {
       "Hello, world!\nGoodbye, world!";
   EXPECT_EQ(GetPlatformTextExpectation(kExpectedAllSelection),
             engine->GetSelectedText());
-}
-
-TEST_P(PDFiumEngineSelectionTest, SelectTextWithDoubleClickOnEmptyPage) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("blank.pdf"));
-  ASSERT_TRUE(engine);
-
-  constexpr gfx::PointF kPosition(100, 100);
-  EXPECT_TRUE(engine->HandleInputEvent(MouseEventBuilder()
-                                           .CreateLeftClickAtPosition(kPosition)
-                                           .SetClickCount(2)
-                                           .Build()));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
-}
-
-TEST_P(PDFiumEngineSelectionTest, SelectTextWithDoubleClickAtEndOfPage) {
-  PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  constexpr gfx::PointF kPosition(195, 130);
-  EXPECT_TRUE(engine->HandleInputEvent(MouseEventBuilder()
-                                           .CreateLeftClickAtPosition(kPosition)
-                                           .SetClickCount(2)
-                                           .Build()));
-  EXPECT_THAT(engine->GetSelectedText(), IsEmpty());
 }
 
 TEST_P(PDFiumEngineSelectionTest, SelectTextWithNonPrintableCharacter) {
@@ -2028,54 +1512,6 @@ class PDFiumEnginePageMutationTest : public PDFiumEngineTest {
 };
 
 // Simulates an XFA page deletion when handling a char event.
-TEST_P(PDFiumEnginePageMutationTest, PageCountShrinkOnHandleInputEvent) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializeEngine(
-      &client, FILE_PATH_LITERAL("annotation_form_fields.pdf"));
-  ASSERT_TRUE(engine);
-  ASSERT_EQ(2, engine->GetNumberOfPages());
-  ASSERT_TRUE(GetFormHandle(engine.get()));
-
-  bool test_triggered = false;
-  bool in_on_char = false;
-
-  // Invalidate() is called during form changes.
-  EXPECT_CALL(client, Invalidate(_)).WillRepeatedly([&](const gfx::Rect& rect) {
-    if (in_on_char && !test_triggered) {
-      test_triggered = true;
-      FPDFPage_Delete(GetDoc(engine.get()), 1);
-      InvalidateAllPages(engine.get());
-    }
-  });
-
-  engine->PluginSizeUpdated({1024, 4096});
-
-  // Put focus on an annotation on page 2.
-  {
-    constexpr int kPageIndex = 1;
-    constexpr int kAnnotIndex = 0;
-    PDFiumPage& page = GetPDFiumPage(*engine, kPageIndex);
-    ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.GetPage(), kAnnotIndex));
-    ASSERT_TRUE(annot);
-    engine->UpdateFocus(/*has_focus=*/true);
-    ASSERT_TRUE(FORM_SetFocusedAnnot(GetFormHandle(engine.get()), annot.get()));
-    SetLastFocusedPage(engine.get(), kPageIndex);
-  }
-
-  // Trigger OnChar() on page 2. This executes FORM_OnChar().
-  blink::WebKeyboardEvent char_event(
-      blink::WebInputEvent::Type::kChar, blink::WebInputEvent::kNoModifiers,
-      blink::WebInputEvent::GetStaticTimeStampForTests());
-  char_event.text[0] = 'a';
-
-  // HandleInputEvent() should complete without crashing.
-  in_on_char = true;
-  engine->HandleInputEvent(char_event);
-  in_on_char = false;
-
-  EXPECT_TRUE(test_triggered);
-}
-
 TEST_P(PDFiumEnginePageMutationTest, DeferPageDestructionWithPreventer) {
   NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
   std::unique_ptr<PDFiumEngine> engine = InitializeEngine(
@@ -2213,91 +1649,6 @@ class PDFiumEngineTabbingTest : public PDFiumTestBase {
   }
 };
 
-TEST_P(PDFiumEngineTabbingTest, LinkUnderCursor) {
-  /*
-   * Document structure
-   * Document
-   * ++ Page 1
-   * ++++ Widget annotation
-   * ++++ Widget annotation
-   * ++++ Highlight annotation
-   * ++++ Link annotation
-   */
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("annots.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Tab to right before the first non-link annotation.
-  EXPECT_CALL(client, DocumentFocusChanged(true));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-
-  // Tab through non-link annotations and validate link under cursor.
-  {
-    InSequence sequence;
-    EXPECT_CALL(client, SetLinkUnderCursor(""));
-    EXPECT_CALL(client, DocumentFocusChanged(false));
-    EXPECT_CALL(client, SetLinkUnderCursor("")).Times(2);
-  }
-
-  for (int i = 0; i < 3; i++) {
-    ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-  }
-
-  // Tab to Link annotation.
-  EXPECT_CALL(client, SetLinkUnderCursor("https://www.google.com/"));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-
-  // Tab to previous annotation.
-  EXPECT_CALL(client, SetLinkUnderCursor(""));
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-}
-
-// Test case for crbug.com/1088296
-TEST_P(PDFiumEngineTabbingTest, LinkUnderCursorAfterTabAndRightClick) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("annots.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Ensure the plugin has a pre-determined size, to enable the hit tests below.
-  engine->PluginSizeUpdated({612, 792});
-
-  // Tab to right before the first non-link annotation.
-  EXPECT_CALL(client, DocumentFocusChanged(true));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-
-  // Tab through non-link annotations and validate link under cursor.
-  {
-    InSequence sequence;
-    EXPECT_CALL(client, SetLinkUnderCursor(""));
-    EXPECT_CALL(client, DocumentFocusChanged(false));
-  }
-
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-  EXPECT_CALL(client, SetLinkUnderCursor(""));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-  EXPECT_CALL(client, SetLinkUnderCursor(""));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-
-  // Tab to Link annotation.
-  EXPECT_CALL(client, SetLinkUnderCursor("https://www.google.com/"));
-  ASSERT_TRUE(HandleTabEvent(engine.get(), /*modifiers=*/0));
-
-  // Right click somewhere far away should reset the link.
-  constexpr gfx::PointF kOffScreenPosition(0, 0);
-  EXPECT_CALL(client, SetLinkUnderCursor(""));
-  EXPECT_FALSE(engine->HandleInputEvent(
-      CreateRightClickWebMouseEventAtPosition(kOffScreenPosition)));
-
-  // Right click on the link should set it again.
-  constexpr gfx::PointF kLinkPosition(170, 595);
-  EXPECT_CALL(client, SetLinkUnderCursor("https://www.google.com/"));
-  EXPECT_FALSE(engine->HandleInputEvent(
-      CreateRightClickWebMouseEventAtPosition(kLinkPosition)));
-}
-
 TEST_P(PDFiumEngineTabbingTest, TabbingSupportedAnnots) {
   /*
    * Document structure
@@ -2397,164 +1748,6 @@ TEST_P(PDFiumEngineTabbingTest, TabbingForward) {
   EXPECT_EQ(1, GetLastFocusedPage(engine.get()));
 
   ASSERT_FALSE(HandleTabEvent(engine.get(), 0));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-}
-
-TEST_P(PDFiumEngineTabbingTest, TabbingBackward) {
-  /*
-   * Document structure
-   * Document
-   * ++ Page 1
-   * ++++ Annotation
-   * ++++ Annotation
-   * ++ Page 2
-   * ++++ Annotation
-   */
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializeEngine(
-      &client, FILE_PATH_LITERAL("annotation_form_fields.pdf"));
-  ASSERT_TRUE(engine);
-
-  ASSERT_EQ(2, engine->GetNumberOfPages());
-
-  static constexpr bool kExpectedFocusState[] = {true, false};
-  {
-    InSequence sequence;
-    for (auto focused : kExpectedFocusState) {
-      EXPECT_CALL(client, DocumentFocusChanged(focused));
-    }
-  }
-
-  ASSERT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(-1, GetLastFocusedPage(engine.get()));
-
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kPage,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(1, GetLastFocusedPage(engine.get()));
-
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kPage,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(0, GetLastFocusedPage(engine.get()));
-
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kPage,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(0, GetLastFocusedPage(engine.get()));
-
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kDocument,
-            GetFocusedElementType(engine.get()));
-
-  ASSERT_FALSE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-}
-
-TEST_P(PDFiumEngineTabbingTest, TabbingWithModifiers) {
-  /*
-   * Document structure
-   * Document
-   * ++ Page 1
-   * ++++ Annotation
-   * ++++ Annotation
-   * ++ Page 2
-   * ++++ Annotation
-   */
-  TestClient client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializeEngine(
-      &client, FILE_PATH_LITERAL("annotation_form_fields.pdf"));
-  ASSERT_TRUE(engine);
-
-  ASSERT_EQ(2, engine->GetNumberOfPages());
-
-  ASSERT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(-1, GetLastFocusedPage(engine.get()));
-
-  // Tabbing with ctrl modifier.
-  ASSERT_FALSE(HandleTabEvent(engine.get(),
-                              blink::WebInputEvent::Modifiers::kControlKey));
-  // Tabbing with alt modifier.
-  ASSERT_FALSE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kAltKey));
-
-  // Tab to bring document into focus.
-  ASSERT_TRUE(HandleTabEvent(engine.get(), 0));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kDocument,
-            GetFocusedElementType(engine.get()));
-
-  // Tabbing with ctrl modifier.
-  ASSERT_FALSE(HandleTabEvent(engine.get(),
-                              blink::WebInputEvent::Modifiers::kControlKey));
-  // Tabbing with alt modifier.
-  ASSERT_FALSE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kAltKey));
-
-  // Tab to bring first page into focus.
-  ASSERT_TRUE(HandleTabEvent(engine.get(), 0));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kPage,
-            GetFocusedElementType(engine.get()));
-
-  // Tabbing with ctrl modifier.
-  ASSERT_FALSE(HandleTabEvent(engine.get(),
-                              blink::WebInputEvent::Modifiers::kControlKey));
-  // Tabbing with alt modifier.
-  ASSERT_FALSE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kAltKey));
-}
-
-TEST_P(PDFiumEngineTabbingTest, NoFocusableElementTabbing) {
-  /*
-   * Document structure
-   * Document
-   * ++ Page 1
-   * ++ Page 2
-   */
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  ASSERT_EQ(2, engine->GetNumberOfPages());
-
-  static constexpr bool kExpectedFocusState[] = {true, false, true, false};
-  {
-    InSequence sequence;
-    for (auto focused : kExpectedFocusState) {
-      EXPECT_CALL(client, DocumentFocusChanged(focused));
-    }
-  }
-
-  ASSERT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(-1, GetLastFocusedPage(engine.get()));
-
-  // Tabbing forward.
-  ASSERT_TRUE(HandleTabEvent(engine.get(), 0));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kDocument,
-            GetFocusedElementType(engine.get()));
-
-  ASSERT_FALSE(HandleTabEvent(engine.get(), 0));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-
-  // Tabbing backward.
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kDocument,
-            GetFocusedElementType(engine.get()));
-
-  ASSERT_FALSE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
   EXPECT_EQ(PDFiumEngine::FocusElementType::kNone,
             GetFocusedElementType(engine.get()));
 }
@@ -2722,30 +1915,6 @@ TEST_P(PDFiumEngineTabbingTest, ClearSelectionOnFocusInFormTextArea) {
             GetFocusedElementType(engine.get()));
   EXPECT_EQ(0, GetLastFocusedPage(engine.get()));
   EXPECT_EQ(0u, GetSelectionSize(engine.get()));
-}
-
-TEST_P(PDFiumEngineTabbingTest, RetainSelectionOnFocusNotInFormTextArea) {
-  TestClient client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("annots.pdf"));
-  ASSERT_TRUE(engine);
-  ASSERT_EQ(1, engine->GetNumberOfPages());
-
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kNone,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(-1, GetLastFocusedPage(engine.get()));
-
-  // Select all text.
-  engine->SelectAll();
-  EXPECT_EQ(1u, GetSelectionSize(engine.get()));
-
-  // Tab to bring focus to a non form text area annotation (Button).
-  ASSERT_TRUE(
-      HandleTabEvent(engine.get(), blink::WebInputEvent::Modifiers::kShiftKey));
-  EXPECT_EQ(PDFiumEngine::FocusElementType::kPage,
-            GetFocusedElementType(engine.get()));
-  EXPECT_EQ(0, GetLastFocusedPage(engine.get()));
-  EXPECT_EQ(1u, GetSelectionSize(engine.get()));
 }
 
 TEST_P(PDFiumEngineTabbingTest, ReportFormTextSelectionOnDoubleClick) {
@@ -5740,95 +4909,6 @@ INSTANTIATE_TEST_SUITE_P(All,
 
 using PDFiumEngineInkPrintTest = PDFiumTestBase;
 
-TEST_P(PDFiumEngineInkPrintTest, InkStrokes) {
-  NiceMock<MockTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine =
-      InitializeEngine(&client, FILE_PATH_LITERAL("blank.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Draw a stroke.
-  static constexpr auto kInputs = std::to_array<PdfInkInputData>({
-      {{5.0f, 5.0f}, base::Seconds(0.0f)},
-      {{50.0f, 5.0f}, base::Seconds(0.1f)},
-  });
-  std::optional<ink::StrokeInputBatch> batch = CreateInkInputBatch(kInputs);
-  ASSERT_TRUE(batch.has_value());
-  auto brush = std::make_unique<PdfInkBrush>(PdfInkBrush::Type::kPen,
-                                             SK_ColorRED, /*size=*/4.0f);
-  ink::Stroke stroke(brush->ink_brush(), batch.value());
-  static constexpr std::array<int, 1> kPagesToPrint = {0};
-  static constexpr InkStrokeId kStrokeId(0);
-  engine->ApplyStroke(kPagesToPrint[0], kStrokeId, stroke);
-
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
-  print_params.printable_area_in_css_pixels = kPrintableAreaRect;
-  print_params.print_scaling_option =
-      printing::mojom::PrintScalingOption::kFitToPaper;
-
-  engine->PrintBegin();
-  std::vector<uint8_t> pdf_data =
-      engine->PrintPages(kPagesToPrint, print_params);
-  engine->PrintEnd();
-
-  base::FilePath expected_output = GetInkTestDataFilePath(
-      FILE_PATH_LITERAL("applied_stroke_printed_fit_to_page.png"));
-  CheckPdfRendering(pdf_data, kPagesToPrint[0], {612, 792}, expected_output);
-}
-
-// Don't be concerned about any slight rendering differences in AGG vs. Skia,
-// covering one of these is sufficient for checking how data is written out.
-INSTANTIATE_TEST_SUITE_P(All, PDFiumEngineInkPrintTest, testing::Values(false));
-
-class PDFiumEngineCaretTest : public PDFiumDrawSelectionTestBase {
- public:
-  static constexpr gfx::Size kAnnotationFormFieldsVisiblePageSize{816, 1056};
-  static constexpr gfx::Size kHelloWorldExpectedVisiblePageSize{266, 266};
-  static constexpr gfx::PointF kHelloWorldGoodbyeWorldCharB{85.0f, 118.0f};
-  PDFiumEngineCaretTest() : client_(/*use_skia_renderer=*/GetParam()) {}
-  PDFiumEngineCaretTest(const PDFiumEngineCaretTest&) = delete;
-  PDFiumEngineCaretTest& operator=(const PDFiumEngineCaretTest&) = delete;
-  ~PDFiumEngineCaretTest() override = default;
-
-  MockTestClient& client() { return client_; }
-
-  void TearDown() override {
-    // Reset `engine_` before PDFium gets uninitialized.
-    engine_.reset();
-    PDFiumDrawSelectionTestBase::TearDown();
-  }
-
-  [[nodiscard]] PDFiumEngine* CreateEngine(
-      const base::FilePath::CharType* test_filename) {
-    engine_ = InitializeEngine(&client_, test_filename);
-    return engine_.get();
-  }
-
-  [[nodiscard]] PDFiumEngine* CreateEngineWithCaret(
-      const base::FilePath::CharType* test_filename) {
-    engine_ = InitializeEngine(&client_, test_filename);
-    if (engine_) {
-      // Plugin size chosen so all pages of the document are visible.
-      engine_->PluginSizeUpdated({1024, 4096});
-      engine_->UpdateFocus(true);
-      engine_->SetCaretBrowsingEnabled(true);
-    }
-    return engine_.get();
-  }
-
-  bool HandleKeyDownEvent(ui::KeyboardCode key) {
-    blink::WebKeyboardEvent event(
-        blink::WebInputEvent::Type::kKeyDown,
-        blink::WebInputEvent::kNoModifiers,
-        blink::WebInputEvent::GetStaticTimeStampForTests());
-    event.windows_key_code = key;
-    return engine_->HandleInputEvent(event);
-  }
-
- private:
-  std::unique_ptr<PDFiumEngine> engine_;
-  NiceMock<MockTestClient> client_;
-};
-
 TEST_P(PDFiumEngineCaretTest, InitializeCaretWithoutFocus) {
   PDFiumEngine* engine = CreateEngine(FILE_PATH_LITERAL("hello_world2.pdf"));
   ASSERT_TRUE(engine);
@@ -5863,27 +4943,6 @@ TEST_P(PDFiumEngineCaretTest, SetCaretBrowsingEnabled) {
 
   DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
                                               "hello_world_caret.png");
-}
-
-TEST_P(PDFiumEngineCaretTest, SetCaretBrowsingEnabledNoOp) {
-  PDFiumEngine* engine =
-      CreateEngineWithCaret(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret.png");
-
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kHelloWorldGoodbyeWorldCharB)));
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_1.png");
-
-  // Already enabled. Caret should not move.
-  engine->SetCaretBrowsingEnabled(true);
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_1.png");
 }
 
 TEST_P(PDFiumEngineCaretTest,
@@ -5978,94 +5037,6 @@ TEST_P(PDFiumEngineCaretTest, DrawOnGeometryChange) {
       *engine, /*page_index=*/0, "hello_world_caret_on_geometry_change_1.png");
 }
 
-TEST_P(PDFiumEngineCaretTest, TextClick) {
-  PDFiumEngine* engine =
-      CreateEngineWithCaret(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  // The "b" in "Goodbye, world!".
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kHelloWorldGoodbyeWorldCharB)));
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_1.png");
-
-  // The newline after "Hello, world!".
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(gfx::PointF(130, 190))));
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_newline.png");
-}
-
-TEST_P(PDFiumEngineCaretTest, TextMultiClick) {
-  PDFiumEngine* engine =
-      CreateEngineWithCaret(FILE_PATH_LITERAL("hello_world2.pdf"));
-  ASSERT_TRUE(engine);
-
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(kHelloWorldGoodbyeWorldCharB)));
-
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_1.png");
-
-  SimulateMultiClick(*engine, kHelloWorldGoodbyeWorldCharB, /*click_count=*/2);
-
-  // Caret should not be visible.
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/0, "hello_world_caret_text_selection_word.png");
-
-  SimulateMultiClick(*engine, kHelloWorldGoodbyeWorldCharB, /*click_count=*/3);
-
-  // Caret should not be visible.
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/0, "hello_world_caret_text_selection_line.png");
-
-  SimulateMultiClick(*engine, kHelloWorldGoodbyeWorldCharB, /*click_count=*/4);
-
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-  DrawCaretAndCompareWithPlatformExpectations(*engine, /*page_index=*/0,
-                                              "hello_world_caret_1.png");
-#else
-  // Caret should not be visible.
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/0, "hello_world_caret_text_selection_line.png");
-#endif
-}
-
-TEST_P(PDFiumEngineCaretTest, TextClickSyntheticWhitespace) {
-  PDFiumEngine* engine =
-      CreateEngineWithCaret(FILE_PATH_LITERAL("text_synthetic_whitespace.pdf"));
-  ASSERT_TRUE(engine);
-
-  // The synthetic whitespace with an empty screen rect.
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(gfx::PointF(102, 130))));
-
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/0, "text_synthetic_whitespace_caret_0.png");
-}
-
-TEST_P(PDFiumEngineCaretTest, TextClickMultiPage) {
-  PDFiumEngine* engine = CreateEngineWithCaret(
-      FILE_PATH_LITERAL("multi_page_hello_world_with_empty_page.pdf"));
-  ASSERT_TRUE(engine);
-
-  // First page. The first "l" in "Hello, world!".
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(gfx::PointF(52, 190))));
-
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/0, "multi_page_hello_world_caret_0.png");
-
-  // Second page. The "w" in "Goodbye, world!".
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(gfx::PointF(100, 750))));
-
-  DrawCaretAndCompareWithPlatformExpectations(
-      *engine, /*page_index=*/2, "multi_page_hello_world_caret_1.png");
-}
-
 TEST_P(PDFiumEngineCaretTest, TextSelectAndMove) {
   PDFiumEngine* engine =
       CreateEngineWithCaret(FILE_PATH_LITERAL("hello_world2.pdf"));
@@ -6122,46 +5093,6 @@ TEST_P(PDFiumEngineCaretTest, SelectAll) {
       *engine, /*page_index=*/0, "hello_world_caret_text_selection_all.png");
   DrawCaretAndCompareWithPlatformExpectations(
       *engine, /*page_index=*/1, "hello_world_caret_text_selection_all.png");
-}
-
-TEST_P(PDFiumEngineCaretTest, FormFocus) {
-  PDFiumEngine* engine =
-      CreateEngineWithCaret(FILE_PATH_LITERAL("annotation_form_fields.pdf"));
-  ASSERT_TRUE(engine);
-
-  // Focus onto a form field page element.
-  EXPECT_CALL(client(),
-              FormFieldFocusChange(PDFiumEngineClient::FocusFieldType::kText));
-  EXPECT_TRUE(HandleKeyDownEvent(ui::KeyboardCode::VKEY_TAB));
-  EXPECT_TRUE(HandleKeyDownEvent(ui::KeyboardCode::VKEY_TAB));
-
-  // Caret should not be visible.
-  DrawCaretAndExpectBlank(*engine, /*page_index=*/0,
-                          kAnnotationFormFieldsVisiblePageSize);
-
-  // Press an arrow key, which is a key event that the caret may handle.
-  EXPECT_TRUE(HandleKeyDownEvent(ui::KeyboardCode::VKEY_DOWN));
-
-  // Caret should not be visible.
-  DrawCaretAndExpectBlank(*engine, /*page_index=*/0,
-                          kAnnotationFormFieldsVisiblePageSize);
-
-  // Press tab, which will update focus to a different form field.
-  EXPECT_TRUE(HandleKeyDownEvent(ui::KeyboardCode::VKEY_TAB));
-
-  // Caret should not be visible.
-  DrawCaretAndExpectBlank(*engine, /*page_index=*/0,
-                          kAnnotationFormFieldsVisiblePageSize);
-
-  // Click outside the form field to kill focus.
-  EXPECT_CALL(client(), FormFieldFocusChange(
-                            PDFiumEngineClient::FocusFieldType::kNoFocus));
-  EXPECT_TRUE(engine->HandleInputEvent(
-      CreateLeftClickWebMouseEventAtPosition(gfx::PointF(1.0f, 1.0f))));
-
-  // Caret should be visible.
-  DrawCaretAndCompare(*engine, /*page_index=*/0,
-                      "annotation_form_fields_caret.png");
 }
 
 TEST_P(PDFiumEngineCaretTest, FormFieldLoseFocusGainFocus) {

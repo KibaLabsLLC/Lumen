@@ -18,53 +18,6 @@ component("features") {
   deps = [ "//base" ]
 }
 
-if (use_blink) {
-  component("media_capture_dispatcher") {
-    output_name = "components_webrtc_media_capture_dispatcher"
-    sources = [
-      "media_capture_dispatcher.cc",
-      "media_capture_dispatcher.h",
-      "media_capture_indicator.cc",
-      "media_capture_indicator.h",
-    ]
-    defines = [ "IS_COMPONENTS_WEBRTC_MEDIA_CAPTURE_DISPATCHER_IMPL" ]
-    public_deps = [
-      "//base",
-    ]
-  }
-
-  source_set("media_stream_device_enumerator") {
-    sources = [
-      "media_stream_device_enumerator.h",
-      "media_stream_device_enumerator_impl.cc",
-      "media_stream_device_enumerator_impl.h",
-      "media_stream_devices_util.cc",
-      "media_stream_devices_util.h",
-    ]
-
-    deps = [
-      "//base",
-    ]
-  }
-
-  source_set("webrtc") {
-    sources = [
-      "media_stream_devices_controller.cc",
-      "media_stream_devices_controller.h",
-    ]
-
-    public_deps = [ ":media_stream_device_enumerator" ]
-
-    deps = [
-      "//base",
-      "//components/content_settings/core/common",
-    ]
-    if (is_android) {
-      deps += [ "//ui/android" ]
-    }
-  }
-}
-
 source_set("fake_ssl_socket") {
   visibility = [
     ":*",
@@ -122,21 +75,4 @@ source_set("unit_tests") {
     "//third_party/webrtc_overrides:metronome_like_task_queue_test",
     "//third_party/webrtc/api/task_queue:task_queue_test",
   ]
-
-  # Only include this test on blink platforms because its test support
-  # requires it.
-  if (use_blink) {
-    sources += [
-      "media_stream_devices_controller_unittest.cc",
-      "media_stream_devices_util_unittest.cc",
-    ]
-
-    deps += [
-      ":webrtc",
-    ]
-
-    if (is_android) {
-      deps += [ "//ui/android" ]
-    }
-  }
 }

@@ -308,22 +308,22 @@ base::FilePath StringToFilePath(const std::string& file_path_string) {
 }
 
 bool GetFileSystemPublicType(const std::string& type_string,
-                             blink::WebFileSystemType* type) {
+                             FileSystemType* type) {
   DCHECK(type);
   if (type_string == "Temporary") {
-    *type = blink::kWebFileSystemTypeTemporary;
+    *type = kFileSystemTypeTemporary;
     return true;
   }
   if (type_string == "Persistent") {
-    *type = blink::kWebFileSystemTypePersistent;
+    *type = kFileSystemTypePersistent;
     return true;
   }
   if (type_string == "Isolated") {
-    *type = blink::kWebFileSystemTypeIsolated;
+    *type = kFileSystemTypeIsolated;
     return true;
   }
   if (type_string == "External") {
-    *type = blink::kWebFileSystemTypeExternal;
+    *type = kFileSystemTypeExternal;
     return true;
   }
   NOTREACHED();

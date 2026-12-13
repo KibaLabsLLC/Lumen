@@ -30,9 +30,6 @@ using PageNodeImplTest = GraphTestHarness;
 
 const std::string kHtmlMimeType = "text/html";
 const std::string kPdfMimeType = "application/pdf";
-const blink::mojom::PermissionStatus kAskNotificationPermission =
-    blink::mojom::PermissionStatus::ASK;
-
 const PageNode* ToPublic(PageNodeImpl* page_node) {
   return page_node;
 }
@@ -99,8 +96,7 @@ TEST_F(PageNodeImplTest, GetTimeSinceLastNavigation) {
   // 1st navigation.
   GURL url("http://www.example.org");
   mock_graph.page->OnMainFrameNavigationCommitted(false, base::TimeTicks::Now(),
-                                                  10u, url, kHtmlMimeType,
-                                                  kAskNotificationPermission);
+                                                  10u, url, kHtmlMimeType);
   EXPECT_EQ(url, mock_graph.page->GetMainFrameUrl());
   EXPECT_EQ(10u, mock_graph.page->GetNavigationID());
   EXPECT_EQ(kHtmlMimeType, mock_graph.page->GetContentsMimeType());
@@ -110,8 +106,7 @@ TEST_F(PageNodeImplTest, GetTimeSinceLastNavigation) {
   // 2nd navigation.
   url = GURL("http://www.example.org/bobcat");
   mock_graph.page->OnMainFrameNavigationCommitted(false, base::TimeTicks::Now(),
-                                                  20u, url, kHtmlMimeType,
-                                                  kAskNotificationPermission);
+                                                  20u, url, kHtmlMimeType);
   EXPECT_EQ(url, mock_graph.page->GetMainFrameUrl());
   EXPECT_EQ(20u, mock_graph.page->GetNavigationID());
   EXPECT_EQ(kHtmlMimeType, mock_graph.page->GetContentsMimeType());
@@ -121,8 +116,7 @@ TEST_F(PageNodeImplTest, GetTimeSinceLastNavigation) {
   // Test a same-document navigation.
   url = GURL("http://www.example.org/bobcat#fun");
   mock_graph.page->OnMainFrameNavigationCommitted(true, base::TimeTicks::Now(),
-                                                  30u, url, kHtmlMimeType,
-                                                  kAskNotificationPermission);
+                                                  30u, url, kHtmlMimeType);
   EXPECT_EQ(url, mock_graph.page->GetMainFrameUrl());
   EXPECT_EQ(30u, mock_graph.page->GetNavigationID());
   EXPECT_EQ(kHtmlMimeType, mock_graph.page->GetContentsMimeType());
@@ -132,8 +126,7 @@ TEST_F(PageNodeImplTest, GetTimeSinceLastNavigation) {
   // Test a navigation to a page with a different MIME type.
   url = GURL("http://www.example.org/document.pdf");
   mock_graph.page->OnMainFrameNavigationCommitted(false, base::TimeTicks::Now(),
-                                                  40u, url, kPdfMimeType,
-                                                  kAskNotificationPermission);
+                                                  40u, url, kPdfMimeType);
   EXPECT_EQ(url, mock_graph.page->GetMainFrameUrl());
   EXPECT_EQ(40u, mock_graph.page->GetNavigationID());
   EXPECT_EQ(kPdfMimeType, mock_graph.page->GetContentsMimeType());
@@ -380,47 +373,25 @@ TEST_F(PageNodeImplTest, ObserverWorks) {
   page_node->SetLifecycleStateForTesting(PageNodeImpl::LifecycleState::kFrozen);
   EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
 
-  EXPECT_CALL(obs, OnPageNotificationPermissionStatusChange(
-                       _, std::optional<blink::mojom::PermissionStatus>()))
-      .WillOnce(testing::WithArg<0>(
-          Invoke(&obs, &MockObserver::SetNotifiedPageNode)));
-  page_node->OnNotificationPermissionStatusChange(
-      blink::mojom::PermissionStatus::GRANTED);
-  EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
-
   const GURL kTestUrl = GURL("https://foo.com/");
   int64_t navigation_id = 0x1234;
   EXPECT_CALL(obs, OnMainFrameUrlChanged(_, _))
       .WillOnce(testing::WithArg<0>(
           Invoke(&obs, &MockObserver::SetNotifiedPageNode)));
-  EXPECT_CALL(
-      obs, OnPageNotificationPermissionStatusChange(
-               _, std::make_optional(blink::mojom::PermissionStatus::GRANTED)));
   // Expect no OnMainFrameDocumentChanged for same-document navigation
   page_node->OnMainFrameNavigationCommitted(
-      true, base::TimeTicks::Now(), ++navigation_id, kTestUrl, kHtmlMimeType,
-      kAskNotificationPermission);
+      true, base::TimeTicks::Now(), ++navigation_id, kTestUrl, kHtmlMimeType);
   EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
 
   EXPECT_CALL(obs, OnMainFrameDocumentChanged(_))
       .WillOnce(Invoke(&obs, &MockObserver::SetNotifiedPageNode));
   page_node->OnMainFrameNavigationCommitted(
-      false, base::TimeTicks::Now(), ++navigation_id, kTestUrl, kHtmlMimeType,
-      kAskNotificationPermission);
+      false, base::TimeTicks::Now(), ++navigation_id, kTestUrl, kHtmlMimeType);
   EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
 
   EXPECT_CALL(obs, OnTitleUpdated(_))
       .WillOnce(Invoke(&obs, &MockObserver::SetNotifiedPageNode));
   page_node->OnTitleUpdated();
-  EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
-
-  EXPECT_CALL(obs, OnFaviconUpdated(_, _))
-      .WillOnce(
-          [&obs](const PageNode* node, blink::mojom::FaviconUpdateReason) {
-            obs.SetNotifiedPageNode(node);
-          });
-  page_node->OnFaviconUpdated(
-      blink::mojom::FaviconUpdateReason::kLinkElementChange);
   EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
 
   // Re-entrant iteration should work.
@@ -446,23 +417,16 @@ TEST_F(PageNodeImplTest, SetMainFrameRestoredState) {
   const GURL kUrl("http://www.example.org");
   auto page = CreateNode<PageNodeImpl>();
   const PageNode* raw_page_node = page.get();
-  EXPECT_EQ(page->GetNotificationPermissionStatus(), std::nullopt);
 
   MockObserver obs(graph());
 
   EXPECT_CALL(obs, OnMainFrameUrlChanged(_, _))
       .WillOnce(testing::WithArg<0>(
           Invoke(&obs, &MockObserver::SetNotifiedPageNode)));
-  EXPECT_CALL(obs, OnPageNotificationPermissionStatusChange(
-                       _, std::optional<blink::mojom::PermissionStatus>()));
-  page->SetMainFrameRestoredState(kUrl,
-                                  /* notification_permission_status=*/blink::
-                                      mojom::PermissionStatus::GRANTED);
+  page->SetMainFrameRestoredState(kUrl);
   EXPECT_EQ(raw_page_node, obs.TakeNotifiedPageNode());
 
   EXPECT_EQ(page->GetMainFrameUrl(), kUrl);
-  EXPECT_EQ(page->GetNotificationPermissionStatus(),
-            blink::mojom::PermissionStatus::GRANTED);
 }
 
 TEST_F(PageNodeImplTest, PublicInterface) {

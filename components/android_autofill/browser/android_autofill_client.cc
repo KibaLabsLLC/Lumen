@@ -55,32 +55,16 @@ void AndroidAutofillClient::CreateForWebContents(
 
 AndroidAutofillClient::AndroidAutofillClient(content::WebContents* web_contents)
     : autofill::ContentAutofillClient(web_contents),
-      content::WebContentsObserver(web_contents),
-      content_credential_manager_(
-          std::make_unique<
-              credential_management::ThirdPartyCredentialManagerImpl>(
-              web_contents)) {}
+      content::WebContentsObserver(web_contents) {}
 
 AndroidAutofillClient::~AndroidAutofillClient() {
   HideSuggestions(autofill::SuggestionHidingReason::kTabGone,
                   /*product=*/std::nullopt);
 }
 
-// From this point on, the ContentCredentialManager will service API calls
-// in the context of the new WebContents::GetLastCommittedURL, which may
-// very well be cross-origin. Disconnect existing client, and drop pending
-// requests.
-void AndroidAutofillClient::PrimaryPageChanged(content::Page& page) {
-  content_credential_manager_.DisconnectBinding();
-}
+void AndroidAutofillClient::PrimaryPageChanged(content::Page& page) {}
 
-void AndroidAutofillClient::WebContentsDestroyed() {
-  // TODO(crbug.com/40133549): Drop the connection before the
-  // WebContentsObserver destructors are invoked. Other classes may contain
-  // callbacks to the Mojo methods. Those callbacks don't like to be destroyed
-  // earlier than the pipe itself.
-  content_credential_manager_.DisconnectBinding();
-}
+void AndroidAutofillClient::WebContentsDestroyed() {}
 
 base::WeakPtr<autofill::AutofillClient> AndroidAutofillClient::GetWeakPtr() {
   return weak_ptr_factory_.GetWeakPtr();
@@ -332,16 +316,6 @@ std::unique_ptr<autofill::AutofillManager> AndroidAutofillClient::CreateManager(
     base::PassKey<autofill::ContentAutofillDriver> pass_key,
     autofill::ContentAutofillDriver& driver) {
   return base::WrapUnique(new autofill::AndroidAutofillManager(&driver));
-}
-
-credential_management::ContentCredentialManager*
-AndroidAutofillClient::GetContentCredentialManager() {
-  if (base::FeatureList::IsEnabled(
-          credential_management::features::
-              kCredentialManagementThirdPartyWebApiRequestForwarding)) {
-    return &content_credential_manager_;
-  }
-  return nullptr;
 }
 
 }  // namespace android_autofill

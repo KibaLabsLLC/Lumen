@@ -14,18 +14,12 @@ static_library("browser") {
     "autofill_annotations_provider.h",
     "media_transcript_provider.cc",
     "media_transcript_provider.h",
-    "page_content_image_extractor.cc",
-    "page_content_image_extractor.h",
-    "page_content_metadata_observer.cc",
-    "page_content_metadata_observer.h",
     "page_content_proto_provider.cc",
     "page_content_proto_provider.h",
     "page_content_proto_util.cc",
     "page_content_proto_util.h",
     "page_text_dump_result.cc",
     "page_text_dump_result.h",
-    "page_text_observer.cc",
-    "page_text_observer.h",
   ]
 
   public_deps = [
@@ -40,11 +34,6 @@ static_library("browser") {
     "//services/metrics/public/cpp:ukm_builders",
     "//services/network/public/cpp",
   ]
-
-  if (is_android) {
-    sources += [ "page_content_proto_provider_bridge.cc" ]
-    public_deps += [ "android:jni_headers" ]
-  }
 }
 
 source_set("page_context_eligibility_api") {
@@ -53,14 +42,8 @@ source_set("page_context_eligibility_api") {
 }
 
 static_library("page_context_eligibility") {
-  public = [
-    "page_context_eligibility.h",
-    "page_context_eligibility_observer.h",
-  ]
-  sources = [
-    "page_context_eligibility.cc",
-    "page_context_eligibility_observer.cc",
-  ]
+  public = [ "page_context_eligibility.h" ]
+  sources = [ "page_context_eligibility.cc" ]
 
   public_deps = [
     ":browser",
@@ -86,8 +69,6 @@ source_set("test_support") {
     "mock_autofill_annotations_provider.h",
     "mock_media_transcript_provider.cc",
     "mock_media_transcript_provider.h",
-    "no_response_ai_page_content_agent.cc",
-    "no_response_ai_page_content_agent.h",
     "page_content_test_utils.cc",
     "page_content_test_utils.h",
   ]
@@ -107,11 +88,8 @@ source_set("unit_tests") {
   testonly = true
   sources = [
     "media_transcript_provider_unittest.cc",
-    "page_content_proto_util_unittest.cc",
-    "page_context_eligibility_observer_unittest.cc",
     "page_context_eligibility_unittest.cc",
     "page_text_dump_result_unittest.cc",
-    "page_text_observer_unittest.cc",
   ]
 
   deps = [

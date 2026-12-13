@@ -23,7 +23,6 @@
 #include "skia/ext/codec_utils.h"
 #include "skia/ext/font_utils.h"
 #include "skia/ext/skia_utils_base.h"
-#include "third_party/blink/public/common/features.h"
 #include "third_party/skia/include/core/SkCanvas.h"
 #include "third_party/skia/include/core/SkFontMgr.h"
 #include "third_party/skia/include/core/SkImage.h"
@@ -525,12 +524,8 @@ sk_sp<SkTypeface> DeserializeOopTypeface(SkStream& stream, void* ctx) {
 
   // Typeface not encountered before, expect it to be present in the stream.
   CHECK(data_included);
-  sk_sp<SkTypeface> typeface;
-  if (base::FeatureList::IsEnabled(blink::features::kFontationsPrinting)) {
-    typeface = skia::MakeTypefaceWithFontations(&stream);
-  } else {
-    typeface = SkTypeface::MakeDeserialize(&stream, skia::DefaultFontMgr());
-  }
+  sk_sp<SkTypeface> typeface =
+      SkTypeface::MakeDeserialize(&stream, skia::DefaultFontMgr());
 
   context->emplace(typeface_id, typeface);
   return typeface;

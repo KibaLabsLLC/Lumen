@@ -19,7 +19,6 @@
 #include "components/spellcheck/common/spelling_marker.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/render_process_host.h"
-#include "third_party/blink/public/common/features.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
@@ -60,17 +59,13 @@ void SpellCheckerSessionBridge::RequestTextCheck(
   // rather than in response to DisconnectSessionBridge so that the existing
   // text will be spellchecked immediately.
   //
-  // AndroidSpellcheckFullApiBlink gives input methods inside Android enough
-  // info to render a custom suggestion menu. We should only allow hiding the
-  // suggestion menu from the Clank side when we are sure that the Android
-  // input methods have enough information to render an alternative menu.
+  // Only a renderer that can draw its own suggestion menu may hide the Android
+  // one. There is no such renderer here, so the menu is never hidden.
   if (java_object_.is_null()) {
     java_object_.Reset(Java_SpellCheckerSessionBridge_create(
         base::android::AttachCurrentThread(), jni_zero::MakeRaw(this),
         base::FeatureList::IsEnabled(spellcheck::kAndroidGrammarCheck),
-        /* allowHideSuggestionMenuAttribute= */
-        base::FeatureList::IsEnabled(
-            blink::features::kAndroidSpellcheckFullApiBlink)));
+        /* allowHideSuggestionMenuAttribute= */ false));
     if (java_object_.is_null()) {
       java_object_initialization_failed_ = true;
       return;

@@ -7,15 +7,11 @@
 #include "base/run_loop.h"
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
-#include "components/cast/message_port/blink_message_port_adapter.h"
-#include "components/cast/message_port/cast/message_port_cast.h"
 #include "components/cast/message_port/cast_core/create_message_port_core.h"
 #include "components/cast/message_port/message_port.h"
-#include "components/cast/message_port/message_port_buildflags.h"
 #include "components/cast/message_port/platform_message_port.h"
 #include "components/cast/message_port/test_message_port_receiver.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/messaging/web_message_port.h"
 
 #if BUILDFLAG(IS_FUCHSIA)
 #include "components/cast/message_port/fuchsia/message_port_fuchsia.h"
@@ -29,25 +25,6 @@ namespace cast_api_bindings {
 
 using CreatePairFunction = void (*)(std::unique_ptr<MessagePort>*,
                                     std::unique_ptr<MessagePort>*);
-
-// Creates a PlatformMessagePort |client | talking to MessagePortCast |server|
-static void CreatePlatformToBlinkPair(std::unique_ptr<MessagePort>* client,
-                                      std::unique_ptr<MessagePort>* server) {
-  std::unique_ptr<MessagePort> server_adapter;
-  MessagePortCast::CreatePair(&server_adapter, server);
-  *client = BlinkMessagePortAdapter::ToClientPlatformMessagePort(
-      MessagePortCast::FromMessagePort(server_adapter.get())->TakePort());
-}
-
-// Creates a MessagePortCast |client | talking to PlatformMessagePort |server|
-static void CreateBlinkToPlatformPair(std::unique_ptr<MessagePort>* client,
-                                      std::unique_ptr<MessagePort>* server) {
-  std::unique_ptr<MessagePort> server_adapter;
-  CreatePlatformMessagePortPair(&server_adapter, server);
-  *client = std::make_unique<MessagePortCast>(
-      BlinkMessagePortAdapter::FromServerPlatformMessagePort(
-          std::move(server_adapter)));
-}
 
 class MessagePortTest : public ::testing::Test {
  public:
@@ -120,17 +97,13 @@ class MessagePortTest : public ::testing::Test {
 
 TEST_F(MessagePortTest, WrapPlatformPort) {
   // Initialize ports from the platform type instead of agnostic CreatePair
-#if BUILDFLAG(USE_MESSAGE_PORT_CORE)
-  cast_api_bindings::CreateMessagePortCorePair(&client_, &server_);
-#elif BUILDFLAG(IS_FUCHSIA)
+#if BUILDFLAG(IS_FUCHSIA)
   fidl::InterfaceHandle<fuchsia::web::MessagePort> port0;
   fidl::InterfaceRequest<fuchsia::web::MessagePort> port1 = port0.NewRequest();
   client_ = MessagePortFuchsia::Create(std::move(port0));
   server_ = MessagePortFuchsia::Create(std::move(port1));
 #else
-  auto pair = blink::WebMessagePort::CreatePair();
-  client_ = MessagePortCast::Create(std::move(pair.first));
-  server_ = MessagePortCast::Create(std::move(pair.second));
+  cast_api_bindings::CreateMessagePortCorePair(&client_, &server_);
 #endif  // BUILDFLAG(IS_FUCHSIA)
 
   TestPostMessage();
@@ -141,21 +114,16 @@ TEST_F(MessagePortTest, UnwrapPlatformPort) {
   // Workaround for parameterized tests which would create the
   // wrong port type
   CreatePlatformMessagePortPair(&client_, &server_);
-#if BUILDFLAG(USE_MESSAGE_PORT_CORE)
-  client_.reset(
-      cast_api_bindings::MessagePortCore::FromMessagePort(client_.release()));
-  server_.reset(
-      cast_api_bindings::MessagePortCore::FromMessagePort(server_.release()));
-#elif BUILDFLAG(IS_FUCHSIA)
+#if BUILDFLAG(IS_FUCHSIA)
   client_ = MessagePortFuchsia::Create(
       MessagePortFuchsia::FromMessagePort(client_.get())->TakeClientHandle());
   server_ = MessagePortFuchsia::Create(
       MessagePortFuchsia::FromMessagePort(server_.get())->TakeServiceRequest());
 #else
-  client_ = MessagePortCast::Create(
-      MessagePortCast::FromMessagePort(client_.get())->TakePort());
-  server_ = MessagePortCast::Create(
-      MessagePortCast::FromMessagePort(server_.get())->TakePort());
+  client_.reset(
+      cast_api_bindings::MessagePortCore::FromMessagePort(client_.release()));
+  server_.reset(
+      cast_api_bindings::MessagePortCore::FromMessagePort(server_.release()));
 #endif  // BUILDFLAG(IS_FUCHSIA)
 
   TestPostMessage();
@@ -163,11 +131,8 @@ TEST_F(MessagePortTest, UnwrapPlatformPort) {
 
 enum MessagePortTestType {
   PLATFORM,
-  PLATFORM_TO_BLINK,
-  BLINK_TO_PLATFORM,
   FUCHSIA,
   CORE,
-  CAST
 };
 
 struct MessagePortTestParam {
@@ -177,13 +142,10 @@ struct MessagePortTestParam {
 
 const MessagePortTestParam MessagePortTestParams[] = {
     {MessagePortTestType::PLATFORM, &CreatePlatformMessagePortPair},
-    {MessagePortTestType::PLATFORM_TO_BLINK, &CreatePlatformToBlinkPair},
-    {MessagePortTestType::BLINK_TO_PLATFORM, &CreateBlinkToPlatformPair},
 #if BUILDFLAG(IS_FUCHSIA)
     {MessagePortTestType::FUCHSIA, &MessagePortFuchsia::CreatePair},
 #endif  // BUILDFLAG(IS_FUCHSIA)
-    {MessagePortTestType::CORE, &CreateMessagePortCorePair},
-    {MessagePortTestType::CAST, &MessagePortCast::CreatePair}};
+    {MessagePortTestType::CORE, &CreateMessagePortCorePair}};
 
 class ParameterizedMessagePortTest
     : public MessagePortTest,
@@ -219,7 +181,6 @@ TEST_P(ParameterizedMessagePortTest, OnError) {
   client_->PostMessage("");
 
 #if BUILDFLAG(IS_FUCHSIA)
-  // blink::WebMessagePort reports failure when PostMessage returns false, but
   // fuchsia::web::MessagePort will not report the error until the port closes
   server_receiver_.RunUntilMessageCountEqual(1);
   server_.reset();
@@ -250,16 +211,9 @@ TEST_P(ParameterizedMessagePortTest, PostMessageWithTransferables) {
   TestMessagePortReceiver port0_receiver;
   TestMessagePortReceiver port1_receiver;
 
-  // For the adapter tests, the ports being passed are inverted:
-  // - CreateBlinkToPlatformPair gives a client blink and server platform port,
-  //   but port0 needs to be server blink and port1 client platform
-  // - CreatePlatformToBlinkPair gives a client platform and server blink port,
-  //   but port0 needs to be server platform and port1 client blink
   MessagePortTestType t = GetParam().type;
-  if (t == MessagePortTestType::BLINK_TO_PLATFORM) {
-    CreatePlatformToBlinkPair(&port1, &port0);
-  } else if (t == MessagePortTestType::PLATFORM_TO_BLINK) {
-    CreateBlinkToPlatformPair(&port1, &port0);
+  if (t == MessagePortTestType::PLATFORM) {
+    CreatePlatformMessagePortPair(&port1, &port0);
   } else {
     CreatePair(&port1, &port0);
   }

@@ -21,7 +21,6 @@
 #include "printing/nup_parameters.h"
 #include "printing/page_setup.h"
 #include "printing/units.h"
-#include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/pdfium/public/fpdf_flatten.h"
 #include "third_party/pdfium/public/fpdf_ppo.h"
 #include "third_party/pdfium/public/fpdf_transformpage.h"
@@ -355,7 +354,7 @@ void PDFiumPrint::FitContentsToPrintableArea(FPDF_DOCUMENT doc,
 
 std::vector<uint8_t> PDFiumPrint::PrintPagesAsPdf(
     base::span<const int> page_indices,
-    const blink::WebPrintParams& print_params) {
+    const PdfPrintParams& print_params) {
   ScopedFPDFDocument output_doc = CreatePrintPdf(page_indices, print_params);
   if (print_params.rasterize_pdf) {
     output_doc =
@@ -368,7 +367,7 @@ std::vector<uint8_t> PDFiumPrint::PrintPagesAsPdf(
 
 ScopedFPDFDocument PDFiumPrint::CreatePrintPdf(
     base::span<const int> page_indices,
-    const blink::WebPrintParams& print_params) {
+    const PdfPrintParams& print_params) {
   ScopedFPDFDocument output_doc(FPDF_CreateNewDocument());
   DCHECK(output_doc);
   FPDF_CopyViewerPreferences(output_doc.get(), engine_->doc());
@@ -379,8 +378,8 @@ ScopedFPDFDocument PDFiumPrint::CreatePrintPdf(
     return nullptr;
   }
 
-  gfx::Size int_paper_size = ToFlooredSize(
-      CSSPixelsToPoints(print_params.default_page_description.size));
+  gfx::Size int_paper_size =
+      ToFlooredSize(CSSPixelsToPoints(print_params.paper_size));
   gfx::Rect int_printable_area = ToEnclosedRect(
       CSSPixelsToPoints(print_params.printable_area_in_css_pixels));
 

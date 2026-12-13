@@ -15,8 +15,6 @@
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
 #include "components/services/storage/public/cpp/buckets/bucket_locator.h"
 #include "components/services/storage/public/cpp/buckets/constants.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
-#include "third_party/blink/public/mojom/quota/quota_types.mojom-shared.h"
 
 namespace storage {
 
@@ -27,12 +25,10 @@ namespace storage {
 // database is the source of truth.
 struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketInfo {
   BucketInfo(BucketId bucket_id,
-             blink::StorageKey storage_key,
              std::string name,
              base::Time expiration,
              int64_t quota,
-             bool persistent,
-             blink::mojom::BucketDurability durability);
+             bool persistent);
 
   BucketInfo();
   ~BucketInfo();
@@ -49,20 +45,17 @@ struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketInfo {
   friend bool operator<(const BucketInfo& lhs, const BucketInfo& rhs);
 
   BucketLocator ToBucketLocator() const {
-    return BucketLocator(id, storage_key, name == kDefaultBucketName);
+    return BucketLocator(id, name == kDefaultBucketName);
   }
 
   bool is_default() const { return name == kDefaultBucketName; }
   bool is_null() const { return !id; }
 
   BucketId id;
-  blink::StorageKey storage_key;
   std::string name;
   base::Time expiration;
   int64_t quota = 0;
   bool persistent = false;
-  blink::mojom::BucketDurability durability =
-      blink::mojom::BucketDurability::kRelaxed;
 };
 
 std::set<BucketLocator> COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT)

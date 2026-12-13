@@ -20,8 +20,6 @@
 #include "components/performance_manager/public/graph/node_set_view.h"
 #include "components/performance_manager/public/mojom/lifecycle.mojom.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
-#include "third_party/blink/public/common/permissions/permission_utils.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom-forward.h"
 
 class GURL;
 
@@ -204,11 +202,6 @@ class PageNode : public TypedNode<PageNode> {
   // Returns the MIME type for the last committed main frame navigation.
   virtual const std::string& GetContentsMimeType() const = 0;
 
-  // Returns the notification permission status for the last committed main
-  // frame navigation (nullopt if it wasn't retrieved).
-  virtual std::optional<blink::mojom::PermissionStatus>
-  GetNotificationPermissionStatus() const = 0;
-
   // Returns "zero" if no navigation has happened, otherwise returns the time
   // since the last navigation commit.
   virtual base::TimeDelta GetTimeSinceLastNavigation() const = 0;
@@ -378,11 +371,6 @@ class PageNodeObserver : public base::CheckedObserver {
   // Invoked when the UsesWebRTC property changes.
   virtual void OnPageUsesWebRTCChanged(const PageNode* page_node) {}
 
-  // Invoked when the GetNotificationPermissionStatus property changes.
-  virtual void OnPageNotificationPermissionStatusChange(
-      const PageNode* page_node,
-      std::optional<blink::mojom::PermissionStatus> previous_status) {}
-
   // Invoked when the MainFrameUrl property changes.
   virtual void OnMainFrameUrlChanged(const PageNode* page_node,
                                      const GURL& previous_url) {}
@@ -403,11 +391,6 @@ class PageNodeObserver : public base::CheckedObserver {
   // Fired when the tab title associated with a page changes. This property is
   // not directly reflected on the node.
   virtual void OnTitleUpdated(const PageNode* page_node) {}
-
-  // Fired when the favicon associated with a page is updated. This property is
-  // not directly reflected on the node.
-  virtual void OnFaviconUpdated(const PageNode* page_node,
-                                blink::mojom::FaviconUpdateReason reason) {}
 
   // Fired after `new_page_node` is created but before `page_node` is deleted
   // from being discarded. See the equivalent function on `WebContentsObserver`

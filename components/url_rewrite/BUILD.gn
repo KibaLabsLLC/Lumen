@@ -6,6 +6,5 @@ source_set("unit_tests") {
   testonly = true
   deps = [
     "//components/url_rewrite/browser:unit_tests",
-    "//components/url_rewrite/common:unit_tests",
   ]
 }

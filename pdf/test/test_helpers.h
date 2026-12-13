@@ -9,8 +9,8 @@
 
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
+#include "pdf/pdfium/pdfium_print.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
 #include "ui/gfx/geometry/rect_f.h"
@@ -31,7 +31,7 @@ class Size;
 
 namespace chrome_pdf {
 
-// blink::WebPrintParams takes values in CSS pixels, not points.
+// PdfPrintParams takes values in CSS pixels, not points.
 inline constexpr gfx::SizeF kUSLetterSize = {816, 1056};
 inline constexpr gfx::RectF kUSLetterRect = {{0, 0}, kUSLetterSize};
 inline constexpr gfx::RectF kPrintableAreaRect = {{24, 24}, {768, 977.33333}};
@@ -100,7 +100,7 @@ v8::Isolate* GetBlinkIsolate();
 void SetBlinkIsolate(v8::Isolate* isolate);
 
 // Get print parameters for general use in tests.
-blink::WebPrintParams GetDefaultPrintParams();
+PdfPrintParams GetDefaultPrintParams();
 
 // Sets the global PDF test task environment.
 void SetPdfTestTaskEnvironment(base::test::TaskEnvironment* task_environment);

@@ -49,8 +49,6 @@ source_set("on_device_translation") {
     "service_controller_manager.h",
     "translation_manager_util.cc",
     "translation_manager_util.h",
-    "translator.cc",
-    "translator.h",
   ]
   public_deps = [
     ":features",
@@ -96,7 +94,6 @@ source_set("unit_tests") {
     "public/language_pack_unittest.cc",
     "service_controller_unittest.cc",
     "translation_manager_util_unittest.cc",
-    "translator_unittest.cc",
   ]
   deps = [
     ":on_device_translation",

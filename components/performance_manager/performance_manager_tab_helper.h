@@ -18,12 +18,9 @@
 #include "base/time/time.h"
 #include "components/performance_manager/graph/page_node_impl.h"
 #include "components/performance_manager/public/mojom/coordination_unit.mojom-forward.h"
-#include "content/public/browser/permission_controller.h"
-#include "content/public/browser/permission_result.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom-forward.h"
 
 namespace performance_manager {
 
@@ -82,13 +79,6 @@ class PerformanceManagerTabHelper
   void OnAudioStateChanged(bool audible) override;
   void OnFrameAudioStateChanged(content::RenderFrameHost* render_frame_host,
                                 bool is_audible) override;
-  void OnRemoteSubframeViewportIntersectionStateChanged(
-      content::RenderFrameHost* render_frame_host,
-      const blink::mojom::ViewportIntersectionState&
-          viewport_intersection_state) override;
-  void OnFrameVisibilityChanged(
-      content::RenderFrameHost* render_frame_host,
-      blink::mojom::FrameVisibility visibility) override;
   void OnFrameIsCapturingMediaStreamChanged(
       content::RenderFrameHost* render_frame_host,
       bool is_capturing_media_stream) override;
@@ -108,10 +98,6 @@ class PerformanceManagerTabHelper
   void SurfaceEmbedChildWebContentsDetached(
       content::WebContents* inner_web_contents) override;
   void WebContentsDestroyed() override;
-  void DidUpdateFaviconURL(
-      content::RenderFrameHost* render_frame_host,
-      const std::vector<blink::mojom::FaviconURLPtr>& candidates,
-      blink::mojom::FaviconUpdateReason reason) override;
   void MediaPictureInPictureChanged(bool is_picture_in_picture) override;
   void OnWebContentsFocused(
       content::RenderWidgetHost* render_widget_host) override;
@@ -168,16 +154,6 @@ class PerformanceManagerTabHelper
   // document if no navigation is pending.
   void UpdateIsUserOrBrowserInitiatedLoad();
 
-  // Returns the notification permission status for the current main frame and
-  // subscribes to changes.
-  std::optional<blink::mojom::PermissionStatus>
-  GetNotificationPermissionStatusAndObserveChanges();
-
-  // Callback invoked when the current main frame's notification permission
-  // status changes.
-  void OnNotificationPermissionResultChange(
-      content::PermissionResult permission_result);
-
   // Returns the FrameNodeImpl* associated with `render_frame_host`. This
   // CHECKs that it exists.
   FrameNodeImpl* GetExistingFrameNode(
@@ -219,17 +195,12 @@ class PerformanceManagerTabHelper
   //
   // TODO(crbug.com/497577319): Remove these fields when
   // `kUseLoadingStateToDetectBackgroundTitleOrFaviconUpdate` is removed.
-  bool first_time_favicon_set_ = false;
   bool first_time_title_set_ = false;
 
   // Maps from RenderFrameHost to the associated PM node. This is a single
   // map across all pages associated with this WebContents.
   std::map<content::RenderFrameHost*, std::unique_ptr<FrameNodeImpl>> frames_;
 
-  // Subscription to current main frame's notification permission status. May be
-  // null.
-  std::unique_ptr<content::PermissionController::PermissionSubscription>
-      permission_controller_subscription_;
 
   raw_ptr<DestructionObserver> destruction_observer_ = nullptr;
   base::ObserverList<Observer,

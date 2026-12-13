@@ -33,9 +33,6 @@ bool CompareMapMetadata(const DomStorageDatabase::MapMetadata& left,
   if (left.map_locator.map_id() != right.map_locator.map_id()) {
     return left.map_locator.map_id() < right.map_locator.map_id();
   }
-  if (left.map_locator.storage_key() != right.map_locator.storage_key()) {
-    return left.map_locator.storage_key() < right.map_locator.storage_key();
-  }
   return std::lexicographical_compare(left.map_locator.session_ids().begin(),
                                       left.map_locator.session_ids().end(),
                                       right.map_locator.session_ids().begin(),
@@ -48,7 +45,6 @@ void ExpectEqualsMapLocator(const DomStorageDatabase::MapLocator& left,
                             const DomStorageDatabase::MapLocator& right) {
   EXPECT_THAT(left.session_ids(),
               testing::UnorderedElementsAreArray(right.session_ids()));
-  EXPECT_EQ(left.storage_key(), right.storage_key());
   EXPECT_EQ(left.map_id(), right.map_id());
 }
 
@@ -83,12 +79,10 @@ void ExpectEqualsMapMetadataSpan(
 DomStorageDatabase::MapMetadata CloneMapMetadata(
     const DomStorageDatabase::MapMetadata& source) {
   DomStorageDatabase::MapMetadata clone{
-      .map_locator =
-          source.map_locator.map_id().has_value()
-              ? DomStorageDatabase::MapLocator(source.map_locator.storage_key(),
-                                               *source.map_locator.map_id())
-              : DomStorageDatabase::MapLocator(
-                    source.map_locator.storage_key()),
+      .map_locator = source.map_locator.map_id().has_value()
+                         ? DomStorageDatabase::MapLocator(
+                               *source.map_locator.map_id())
+                         : DomStorageDatabase::MapLocator(),
       .last_accessed{source.last_accessed},
       .last_modified{source.last_modified},
       .total_size{source.total_size},
@@ -275,20 +269,6 @@ void PutMetadataSync(AsyncDomStorageDatabase& database,
 
   // `SessionStorageNamespaceImplTest` requires `kNestableTasksAllowed`.
   ASSERT_TRUE(status_future.Wait(base::RunLoop::Type::kNestableTasksAllowed));
-
-  const DbStatus& status = status_future.Get();
-  EXPECT_TRUE(status.ok()) << status.ToString();
-}
-
-void DeleteStorageKeysFromSessionSync(
-    AsyncDomStorageDatabase& database,
-    std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
-    std::vector<DomStorageDatabase::MapLocator> maps_to_delete) {
-  base::test::TestFuture<DbStatus> status_future;
-  database.DeleteStorageKeysFromSession(
-      std::move(session_id), std::move(metadata_to_delete),
-      std::move(maps_to_delete), status_future.GetCallback());
 
   const DbStatus& status = status_future.Get();
   EXPECT_TRUE(status.ok()) << status.ToString();

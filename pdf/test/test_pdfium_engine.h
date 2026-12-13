@@ -55,14 +55,9 @@ class TestPDFiumEngine : public PDFiumEngine {
                std::vector<gfx::Rect>&),
               (override));
 
-  MOCK_METHOD(bool,
-              HandleInputEvent,
-              (const blink::WebInputEvent&),
-              (override));
-
   MOCK_METHOD(std::vector<uint8_t>,
               PrintPages,
-              (base::span<const int>, const blink::WebPrintParams&),
+              (base::span<const int>, const PdfPrintParams&),
               (override));
 
   MOCK_METHOD(void, ZoomUpdated, (double), (override));
@@ -216,8 +211,7 @@ class TestPDFiumEngine : public PDFiumEngine {
 
   MOCK_METHOD(bool,
               FindAndHighlightTextFragments,
-              (base::span<const std::string_view>),
-              (override));
+              (base::span<const std::string_view>));
 
   MOCK_METHOD(void, ScrollToFirstTextFragment, (bool), (override));
 

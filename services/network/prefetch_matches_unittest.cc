@@ -10,11 +10,14 @@
 #include "base/unguessable_token.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "testing/gtest/include/gtest/gtest.h"
-#include "third_party/blink/public/common/navigation/preloading_headers.h"
 
 namespace network {
 
 namespace {
+
+// The request header a prefetch sends, from the "prefetch" link relation.
+constexpr char kSecPurposeHeaderName[] = "Sec-Purpose";
+constexpr char kSecPurposePrefetchHeaderValue[] = "prefetch";
 
 TEST(PrefetchMatchesTest, EmptyMatchesEmpty) {
   EXPECT_TRUE(PrefetchMatches(ResourceRequest(), ResourceRequest()));
@@ -85,8 +88,8 @@ TEST(PrefetchMatchesTest, HeadersSecPurposeDiffers) {
                              "Mozilla/1.0");
   prefetch.headers.SetHeader(net::HttpRequestHeaders::kReferer,
                              "https://www.example.com/");
-  prefetch.headers.SetHeader(blink::kSecPurposeHeaderName,
-                             blink::kSecPurposePrefetchHeaderValue);
+  prefetch.headers.SetHeader(kSecPurposeHeaderName,
+                             kSecPurposePrefetchHeaderValue);
   real.headers.SetHeader(net::HttpRequestHeaders::kUserAgent, "Mozilla/1.0");
   real.headers.SetHeader(net::HttpRequestHeaders::kReferer,
                          "https://www.example.com/");
@@ -100,8 +103,8 @@ TEST(PrefetchMatchesTest, HeadersOrderDoesntMatter) {
                              "Mozilla/1.0");
   prefetch.headers.SetHeader(net::HttpRequestHeaders::kReferer,
                              "https://www.example.com/");
-  prefetch.headers.SetHeader(blink::kSecPurposeHeaderName,
-                             blink::kSecPurposePrefetchHeaderValue);
+  prefetch.headers.SetHeader(kSecPurposeHeaderName,
+                             kSecPurposePrefetchHeaderValue);
   real.headers.SetHeader(net::HttpRequestHeaders::kReferer,
                          "https://www.example.com/");
   real.headers.SetHeader(net::HttpRequestHeaders::kUserAgent, "Mozilla/1.0");
@@ -154,8 +157,8 @@ TEST(PrefetchMatchesTest, CorsExemptHeadersSecPurposeDiffers) {
                                          "Mozilla/1.0");
   prefetch.cors_exempt_headers.SetHeader(net::HttpRequestHeaders::kReferer,
                                          "https://www.example.com/");
-  prefetch.cors_exempt_headers.SetHeader(blink::kSecPurposeHeaderName,
-                                         blink::kSecPurposePrefetchHeaderValue);
+  prefetch.cors_exempt_headers.SetHeader(kSecPurposeHeaderName,
+                                         kSecPurposePrefetchHeaderValue);
   real.cors_exempt_headers.SetHeader(net::HttpRequestHeaders::kUserAgent,
                                      "Mozilla/1.0");
   real.cors_exempt_headers.SetHeader(net::HttpRequestHeaders::kReferer,

@@ -6,7 +6,6 @@
 #define COMPONENTS_SERVICES_STORAGE_PUBLIC_CPP_BUCKETS_BUCKET_LOCATOR_H_
 
 #include "components/services/storage/public/cpp/buckets/bucket_id.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 
 namespace storage {
 
@@ -17,13 +16,9 @@ namespace storage {
 struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketLocator {
   // Creates null locator.
   BucketLocator();
-  BucketLocator(BucketId bucket_id,
-                blink::StorageKey storage_key,
-                bool is_default);
+  BucketLocator(BucketId bucket_id, bool is_default);
 
   ~BucketLocator();
-
-  static BucketLocator ForDefaultBucket(blink::StorageKey storage_key);
 
   BucketLocator(const BucketLocator&);
   BucketLocator(BucketLocator&&) noexcept;
@@ -44,7 +39,6 @@ struct COMPONENT_EXPORT(STORAGE_SERVICE_BUCKETS_SUPPORT) BucketLocator {
   // Only positive IDs are valid. A default bucket without a specified bucket ID
   // can be represented by this struct when `id` is zero.
   BucketId id = BucketId::FromUnsafeValue(0);
-  blink::StorageKey storage_key = blink::StorageKey();
   bool is_default = false;
 };
 

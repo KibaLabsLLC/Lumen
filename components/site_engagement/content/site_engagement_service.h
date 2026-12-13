@@ -18,9 +18,9 @@
 #include "build/build_config.h"
 #include "components/browsing_data/core/browsing_data_utils.h"
 #include "components/keyed_service/core/keyed_service.h"
+#include "components/site_engagement/content/engagement_type.h"
 #include "components/site_engagement/core/mojom/site_engagement_details.mojom.h"
 #include "components/site_engagement/core/site_engagement_score_provider.h"
-#include "third_party/blink/public/mojom/site_engagement/site_engagement.mojom.h"
 #include "ui/base/page_transition_types.h"
 
 namespace base {
@@ -134,12 +134,12 @@ class SiteEngagementService : public KeyedService,
       base::Time now,
       scoped_refptr<HostContentSettingsMap> map,
       URLSets::Type url_set = URLSets::HTTP,
-      blink::mojom::EngagementLevel minimum_engagement =
-          blink::mojom::EngagementLevel::NONE);
+      EngagementLevel minimum_engagement =
+          EngagementLevel::NONE);
 
   // Returns whether |score| is at least the given |level| of engagement.
   static bool IsEngagementAtLeast(double score,
-                                  blink::mojom::EngagementLevel level);
+                                  EngagementLevel level);
 
   explicit SiteEngagementService(content::BrowserContext* browser_context);
 
@@ -149,7 +149,7 @@ class SiteEngagementService : public KeyedService,
   ~SiteEngagementService() override;
 
   // Returns the engagement level of |url|.
-  blink::mojom::EngagementLevel GetEngagementLevel(const GURL& url) const;
+  EngagementLevel GetEngagementLevel(const GURL& url) const;
 
   // Returns an array of engagement score details for all origins that are
   // in `url_set` and have a score. A origin can have a score due to

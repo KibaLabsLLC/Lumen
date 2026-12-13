@@ -27,7 +27,6 @@
 #include "services/device/public/cpp/usb/usb_utils.h"
 #include "services/device/usb/usb_descriptors.h"
 #include "services/device/usb/usb_device.h"
-#include "third_party/blink/public/common/features.h"
 
 namespace device {
 
@@ -850,11 +849,6 @@ void DeviceImpl::OnClientConnectionError() {
 
 bool DeviceImpl::ShouldRejectUsbTransferLengthAndReportBadMessage(
     size_t length) {
-  if (!base::FeatureList::IsEnabled(
-          blink::features::kWebUSBTransferSizeLimit)) {
-    return false;
-  }
-
   if (length <= kUsbTransferLengthLimit) {
     return false;
   }

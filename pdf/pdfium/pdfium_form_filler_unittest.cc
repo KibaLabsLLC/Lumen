@@ -14,7 +14,6 @@
 #include "pdf/test/test_client.h"
 #include "pdf/test/test_helpers.h"
 #include "testing/gmock/include/gmock/gmock.h"
-#include "third_party/blink/public/common/input/web_input_event.h"
 #include "third_party/pdfium/public/fpdf_annot.h"
 #include "third_party/pdfium/public/fpdf_formfill.h"
 #include "ui/gfx/geometry/point.h"
@@ -24,6 +23,14 @@
 namespace chrome_pdf {
 
 namespace {
+
+// PDFium passes the modifier bits of the platform input event to `URIAction()`.
+// LDE has no Blink event type, so the bits are named here.
+constexpr int kAltKey = 1 << 0;
+constexpr int kMetaKey = 1 << 2;
+constexpr int kShiftKey = 1 << 3;
+constexpr int kControlKey = 1 << 4;
+constexpr int kMiddleButtonDown = 1 << 8;
 
 using ::testing::Contains;
 using ::testing::InSequence;
@@ -109,26 +116,26 @@ TEST_P(FormFillerTest, DoURIActionWithKeyboardModifier) {
                 NavigateTo(kUri, WindowOpenDisposition::kNewForegroundTab));
   }
 
-  constexpr blink::WebInputEvent::Modifiers kModifierKey =
+  constexpr int kModifierKey =
 #if BUILDFLAG(IS_MAC)
-      blink::WebInputEvent::Modifiers::kMetaKey;
+      kMetaKey;
 #else
-      blink::WebInputEvent::Modifiers::kControlKey;
+      kControlKey;
 #endif
 
   int modifiers = 0;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
-  modifiers = blink::WebInputEvent::Modifiers::kAltKey;
+  modifiers = kAltKey;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
   modifiers = kModifierKey;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
-  modifiers = blink::WebInputEvent::Modifiers::kShiftKey;
+  modifiers = kShiftKey;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
   modifiers |= kModifierKey;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
-  modifiers = blink::WebInputEvent::Modifiers::kMiddleButtonDown;
+  modifiers = kMiddleButtonDown;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
-  modifiers |= blink::WebInputEvent::Modifiers::kShiftKey;
+  modifiers |= kShiftKey;
   TriggerDoURIActionWithKeyboardModifier(engine.get(), kUri, modifiers);
 }
 

@@ -20,7 +20,6 @@
 #include "printing/pdf_render_settings.h"
 #include "printing/units.h"
 #include "testing/gmock/include/gmock/gmock.h"
-#include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "third_party/skia/include/core/SkImage.h"
 #include "third_party/skia/include/core/SkImageInfo.h"
@@ -106,8 +105,8 @@ TEST_P(PDFiumPrintTest, Basic) {
 
   PDFiumPrint print(engine.get());
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
-  blink::WebPrintParams print_params_raster = print_params;
+  PdfPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params_raster = print_params;
   print_params_raster.rasterize_pdf = true;
 
   {
@@ -157,7 +156,7 @@ TEST_P(PDFiumPrintTest, AlterScalingDefault) {
   const ExpectedDimensions kExpectedDimensions = {{612.0, 792.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   std::vector<uint8_t> pdf_data =
       print.PrintPagesAsPdf(kPageIndices, print_params);
@@ -186,7 +185,7 @@ TEST_P(PDFiumPrintTest, AlterScalingFitPaper) {
   const ExpectedDimensions kExpectedDimensions = {{612.0, 792.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   print_params.print_scaling_option =
       printing::mojom::PrintScalingOption::kFitToPaper;
@@ -217,7 +216,7 @@ TEST_P(PDFiumPrintTest, AlterScalingFitPrintable) {
   const ExpectedDimensions kExpectedDimensions = {{612.0, 792.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   print_params.print_scaling_option =
       printing::mojom::PrintScalingOption::kFitToPrintableArea;
@@ -248,7 +247,7 @@ TEST_P(PDFiumPrintTest, CenterPositionCenterShrinkToFitPaper) {
   const ExpectedDimensions kExpectedDimensions = {{612.0, 792.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   print_params.print_scaling_option =
       printing::mojom::PrintScalingOption::kCenterShrinkToFitPaper;
@@ -280,7 +279,7 @@ TEST_P(PDFiumPrintTest, CenterPositionRotatedCenterShrinkToFitPaper) {
   const ExpectedDimensions kExpectedDimensions = {{792.0, 612.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   print_params.print_scaling_option =
       printing::mojom::PrintScalingOption::kCenterShrinkToFitPaper;
@@ -312,7 +311,7 @@ TEST_P(PDFiumPrintTest, AlterScalingCenterShrinkToFitPaper) {
   const ExpectedDimensions kExpectedDimensions = {{612.0, 792.0}};
   static constexpr std::array<int, 1> kPageIndices = {0};
 
-  blink::WebPrintParams print_params = GetDefaultPrintParams();
+  PdfPrintParams print_params = GetDefaultPrintParams();
   print_params.printable_area_in_css_pixels = kPrintableAreaRect;
   print_params.print_scaling_option =
       printing::mojom::PrintScalingOption::kCenterShrinkToFitPaper;

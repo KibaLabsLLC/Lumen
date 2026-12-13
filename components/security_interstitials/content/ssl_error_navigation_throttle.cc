@@ -7,14 +7,12 @@
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "build/buildflag.h"
-#include "components/guest_view/buildflags/buildflags.h"
 #include "components/security_interstitials/content/security_interstitial_page.h"
 #include "components/security_interstitials/content/security_interstitial_tab_helper.h"
 #include "content/public/browser/navigation_handle.h"
 #include "net/cert/cert_status_flags.h"
 
 #if BUILDFLAG(ENABLE_GUEST_VIEW)
-#include "components/guest_view/browser/guest_view_base.h"
 #endif
 
 namespace {
@@ -23,23 +21,9 @@ namespace {
 // that uses SSL interstitials. Returns false if a plain error page should be
 // used instead.
 bool WebContentsUsesInterstitials(content::NavigationHandle* handle) {
-#if !BUILDFLAG(ENABLE_GUEST_VIEW)
-  // Guests are the only remaining use of inner WebContents, so without them
-  // `handle`'s WebContents is always the outermost one, and should use
-  // interstitials.
+  // Guests were the only remaining use of inner WebContents, so `handle`'s
+  // WebContents is always the outermost one, and should use interstitials.
   return true;
-#else
-  guest_view::GuestViewBase* guest =
-      guest_view::GuestViewBase::FromNavigationHandle(handle);
-  if (!guest) {
-    // GuestViews are the only remaining inner WebContents, so show an
-    // interstitial if this isn't a guest.
-    return true;
-  }
-
-  // Some guest view types still show SSL interstitials.
-  return guest->RequiresSslInterstitials();
-#endif
 }
 
 }  // namespace

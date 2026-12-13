@@ -12,12 +12,9 @@
 #include "base/timer/timer.h"
 #include "pdf/page_character_index.h"
 #include "pdf/pdf_caret_client.h"
+#include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/geometry/rect.h"
-
-namespace blink {
-class WebKeyboardEvent;
-}
 
 namespace chrome_pdf {
 
@@ -87,14 +84,15 @@ class PdfCaret {
   // viewport geometry changes.
   void OnGeometryChanged();
 
-  // Returns whether `OnKeyDown()` will handle `event`. Only arrow key events
-  // are handled. Events are not handled if the caret is disabled.
-  bool WillHandleKeyDownEvent(const blink::WebKeyboardEvent& event);
+  // Returns whether `OnKeyDown()` will handle `key`. Only arrow keys are
+  // handled. Keys are not handled if the caret is disabled.
+  bool WillHandleKeyDownEvent(ui::KeyboardCode key) const;
 
-  // Handles key events that move the caret. See `WillHandleKeyDownEvent()` for
-  // what key events are handled. Returns true when the key event is handled,
-  // false otherwise. Virtual to support testing.
-  virtual bool OnKeyDown(const blink::WebKeyboardEvent& event);
+  // Handles the arrow `key` that moves the caret. `modifiers` holds
+  // `ui::EventFlags` bits. See `WillHandleKeyDownEvent()` for what keys are
+  // handled. Returns true when the key is handled, false otherwise. Virtual to
+  // support testing.
+  virtual bool OnKeyDown(ui::KeyboardCode key, int modifiers);
 
  private:
   // Return result of `GetScreenRectForCaret()`.

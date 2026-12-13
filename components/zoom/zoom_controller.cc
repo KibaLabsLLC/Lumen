@@ -10,6 +10,7 @@
 #include "base/memory/ptr_util.h"
 #include "base/memory/weak_ptr.h"
 #include "base/observer_list.h"
+#include "components/zoom/page_zoom_constants.h"
 #include "components/zoom/zoom_event_manager.h"
 #include "components/zoom/zoom_observer.h"
 #include "content/public/browser/browser_context.h"
@@ -24,7 +25,6 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/page_type.h"
 #include "net/base/url_util.h"
-#include "third_party/blink/public/common/page/page_zoom.h"
 
 using content::BrowserThread;
 
@@ -157,14 +157,14 @@ content::RenderFrameHost* ZoomController::GetRenderFrameHost() const {
 
 bool ZoomController::IsAtDefaultZoom() const {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
-  return blink::ZoomValuesEqual(GetZoomLevel(), GetDefaultZoomLevel());
+  return zoom::ZoomValuesEqual(GetZoomLevel(), GetDefaultZoomLevel());
 }
 
 ZoomController::RelativeZoom ZoomController::GetZoomRelativeToDefault() const {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
   double current_level = GetZoomLevel();
   double default_level = GetDefaultZoomLevel();
-  if (blink::ZoomValuesEqual(current_level, default_level)) {
+  if (zoom::ZoomValuesEqual(current_level, default_level)) {
     return ZOOM_AT_DEFAULT_ZOOM;
   }
   if (current_level > default_level)
@@ -193,7 +193,7 @@ double ZoomController::GetZoomLevel() const {
 
 int ZoomController::GetZoomPercent() const {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
-  double zoom_factor = blink::ZoomLevelToZoomFactor(GetZoomLevel());
+  double zoom_factor = zoom::ZoomLevelToZoomFactor(GetZoomLevel());
   // Round double for return.
   return static_cast<int>(zoom_factor * 100 + 0.5);
 }
@@ -224,7 +224,7 @@ bool ZoomController::SetZoomLevelByClient(
   // Do not actually rescale the page in manual mode.
   if (zoom_mode_ == ZOOM_MODE_MANUAL) {
     // If the zoom level hasn't changed, early out to avoid sending an event.
-    if (blink::ZoomValuesEqual(zoom_level_, zoom_level)) {
+    if (zoom::ZoomValuesEqual(zoom_level_, zoom_level)) {
       return true;
     }
 

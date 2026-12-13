@@ -5,8 +5,6 @@
 #ifndef STORAGE_COMMON_FILE_SYSTEM_FILE_SYSTEM_TYPES_H_
 #define STORAGE_COMMON_FILE_SYSTEM_FILE_SYSTEM_TYPES_H_
 
-#include "third_party/blink/public/platform/web_file_system_type.h"
-
 namespace storage {
 
 // See also GetFileSystemTypeString in file_system_util.h to convert the
@@ -31,11 +29,11 @@ enum FileSystemType {
   // They are sandboxed filesystems; all the files in the filesystems are
   // placed under the profile directory with path obfuscation and quota
   // enforcement.
-  kFileSystemTypeTemporary = blink::kWebFileSystemTypeTemporary,
-  kFileSystemTypePersistent = blink::kWebFileSystemTypePersistent,
+  kFileSystemTypeTemporary = 0,
+  kFileSystemTypePersistent = 1,
 
   // Indicates non-sandboxed isolated filesystem.
-  kFileSystemTypeIsolated = blink::kWebFileSystemTypeIsolated,
+  kFileSystemTypeIsolated = 2,
 
   // Indicates filesystems that are mounted externally via
   // ExternalMountPoints with a well-known mount name.  The mounted
@@ -43,7 +41,7 @@ enum FileSystemType {
   // non-sandboxed removable media folder with a name 'removable', while
   // chrome.syncFileSystem mounts a sandboxed filesystem with a name
   // 'syncfs'.)
-  kFileSystemTypeExternal = blink::kWebFileSystemTypeExternal,
+  kFileSystemTypeExternal = 3,
 
   // ------------------------------------------------------------------------
   // Marks the beginning of internal type enum. (This is not the actual fs type)

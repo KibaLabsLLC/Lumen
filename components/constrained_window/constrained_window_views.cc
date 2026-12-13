@@ -14,7 +14,6 @@
 #include "base/scoped_observation.h"
 #include "build/build_config.h"
 #include "components/constrained_window/constrained_window_views_client.h"
-#include "components/guest_view/browser/guest_view_base.h"
 #include "components/web_modal/web_contents_modal_dialog_host.h"
 #include "components/web_modal/web_contents_modal_dialog_manager.h"
 #include "components/web_modal/web_contents_modal_dialog_manager_delegate.h"
@@ -242,25 +241,10 @@ void UpdateWidgetModalDialogPosition(views::Widget* widget,
                             widget->GetRootView()->GetPreferredSize({}));
 }
 
-content::WebContents* GetTopLevelWebContents(
-    content::WebContents* initiator_web_contents) {
-  // TODO(mcnee): While calling both `GetResponsibleWebContents` and
-  // `GetTopLevelWebContents` appears redundant, there appears to still be cases
-  // where users of guest view are not initializing the guest WebContents
-  // properly, causing GetResponsibleWebContents to break. See
-  // https://crbug.com/1325850
-  // The order of composing these methods is arbitrary.
-  return guest_view::GuestViewBase::GetTopLevelWebContents(
-      initiator_web_contents->GetResponsibleWebContents());
-}
-
 views::Widget* ShowWebModalDialogViews(
     views::WidgetDelegate* dialog,
     content::WebContents* initiator_web_contents) {
-  // For embedded WebContents, use the embedder's WebContents for constrained
-  // window.
-  content::WebContents* web_contents =
-      GetTopLevelWebContents(initiator_web_contents);
+  content::WebContents* web_contents = initiator_web_contents;
   views::Widget* widget = CreateWebModalDialogViews(dialog, web_contents);
 
   // The widget should not be destroyed during the process of being shown.

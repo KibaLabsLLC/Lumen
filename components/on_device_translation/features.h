@@ -17,6 +17,10 @@ namespace on_device_translation {
 
 // The Translation API will fail the version check if the loaded library version
 // is lower than the specified minimum version.
+// Owns the parameters below. Blink's `features::kTranslationAPI`, which used
+// to own them, went away with the rest of Blink.
+BASE_DECLARE_FEATURE(kTranslationAPI);
+
 extern const base::FeatureParam<std::string>
     kTranslationAPILibraryMinimumVersion;
 

@@ -21,7 +21,6 @@
 #include "pdf/pdf_caret_client.h"
 #include "pdf/pdf_utils/text_util.h"
 #include "pdf/region_data.h"
-#include "third_party/blink/public/common/input/web_keyboard_event.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/geometry/rect.h"
@@ -88,9 +87,9 @@ ui::KeyboardCode GetLogicalKey(int key,
 
 bool ContainsMoveByWordBoundaryModifier(int modifiers) {
 #if BUILDFLAG(IS_MAC)
-  return !!(modifiers & blink::WebInputEvent::Modifiers::kAltKey);
+  return !!(modifiers & ui::EF_ALT_DOWN);
 #else
-  return !!(modifiers & blink::WebInputEvent::Modifiers::kControlKey);
+  return !!(modifiers & ui::EF_CONTROL_DOWN);
 #endif  // BUILDFLAG(IS_MAC)
 }
 
@@ -181,27 +180,25 @@ void PdfCaret::OnGeometryChanged() {
   }
 }
 
-bool PdfCaret::WillHandleKeyDownEvent(const blink::WebKeyboardEvent& event) {
-  // The caret is not visible during text selection, so key events should still
-  // be handled when not visible.
-  return enabled_ && (event.windows_key_code == ui::KeyboardCode::VKEY_LEFT ||
-                      event.windows_key_code == ui::KeyboardCode::VKEY_RIGHT ||
-                      event.windows_key_code == ui::KeyboardCode::VKEY_UP ||
-                      event.windows_key_code == ui::KeyboardCode::VKEY_DOWN);
+bool PdfCaret::WillHandleKeyDownEvent(ui::KeyboardCode key) const {
+  // The caret is not visible during text selection, so keys should still be
+  // handled when not visible.
+  return enabled_ && (key == ui::KeyboardCode::VKEY_LEFT ||
+                      key == ui::KeyboardCode::VKEY_RIGHT ||
+                      key == ui::KeyboardCode::VKEY_UP ||
+                      key == ui::KeyboardCode::VKEY_DOWN);
 }
 
-bool PdfCaret::OnKeyDown(const blink::WebKeyboardEvent& event) {
-  if (!WillHandleKeyDownEvent(event)) {
+bool PdfCaret::OnKeyDown(ui::KeyboardCode event_key, int modifiers) {
+  if (!WillHandleKeyDownEvent(event_key)) {
     return false;
   }
 
-  ui::KeyboardCode key = GetLogicalKeyAfterTextDirection(
-      static_cast<ui::KeyboardCode>(event.windows_key_code));
-  bool should_select =
-      !!(event.GetModifiers() & blink::WebInputEvent::Modifiers::kShiftKey);
+  ui::KeyboardCode key = GetLogicalKeyAfterTextDirection(event_key);
+  bool should_select = !!(modifiers & ui::EF_SHIFT_DOWN);
   bool move_right = key == ui::KeyboardCode::VKEY_RIGHT;
   if (move_right || key == ui::KeyboardCode::VKEY_LEFT) {
-    if (ContainsMoveByWordBoundaryModifier(event.GetModifiers())) {
+    if (ContainsMoveByWordBoundaryModifier(modifiers)) {
       MoveHorizontallyToNextWordBoundary(move_right, should_select);
     } else {
       MoveHorizontallyToNextChar(move_right, should_select);

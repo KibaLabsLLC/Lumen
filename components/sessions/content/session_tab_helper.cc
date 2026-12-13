@@ -5,9 +5,7 @@
 #include "components/sessions/content/session_tab_helper.h"
 
 #include "base/memory/ptr_util.h"
-#include "components/sessions/content/content_serialized_navigation_builder.h"
 #include "components/sessions/content/session_tab_helper_delegate.h"
-#include "components/sessions/core/serialized_navigation_entry.h"
 #include "components/sessions/core/serialized_user_agent_override.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_details.h"
@@ -75,11 +73,6 @@ void SessionTabHelper::NavigationEntryCommitted(
       web_contents()->GetController().GetCurrentEntryIndex();
   delegate->SetSelectedNavigationIndex(window_id(), session_id(),
                                        current_entry_index);
-  const SerializedNavigationEntry navigation =
-      ContentSerializedNavigationBuilder::FromNavigationEntry(
-          current_entry_index,
-          web_contents()->GetController().GetEntryAtIndex(current_entry_index));
-  delegate->UpdateTabNavigation(window_id(), session_id(), navigation);
 }
 
 void SessionTabHelper::NavigationListPruned(
@@ -106,10 +99,6 @@ void SessionTabHelper::NavigationEntryChanged(
   if (!delegate)
     return;
 
-  const SerializedNavigationEntry navigation =
-      ContentSerializedNavigationBuilder::FromNavigationEntry(
-          change_details.index, change_details.changed_entry);
-  delegate->UpdateTabNavigation(window_id(), session_id(), navigation);
 }
 
 SessionTabHelperDelegate* SessionTabHelper::GetDelegate() {

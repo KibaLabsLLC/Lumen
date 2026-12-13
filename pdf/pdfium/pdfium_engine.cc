@@ -49,7 +49,6 @@
 #include "pdf/buildflags.h"
 #include "pdf/draw_utils/coordinates.h"
 #include "pdf/draw_utils/shadow.h"
-#include "pdf/input_utils.h"
 #include "pdf/loader/document_loader_impl.h"
 #include "pdf/loader/url_loader.h"
 #include "pdf/loader/url_loader_wrapper_impl.h"
@@ -73,13 +72,6 @@
 #include "pdf/region_data.h"
 #include "printing/mojom/print.mojom-shared.h"
 #include "printing/units.h"
-#include "third_party/blink/public/common/input/web_input_event.h"
-#include "third_party/blink/public/common/input/web_keyboard_event.h"
-#include "third_party/blink/public/common/input/web_mouse_event.h"
-#include "third_party/blink/public/common/input/web_pointer_properties.h"
-#include "third_party/blink/public/common/input/web_touch_event.h"
-#include "third_party/blink/public/common/input/web_touch_point.h"
-#include "third_party/blink/public/web/web_print_params.h"
 #include "third_party/pdfium/public/cpp/fpdf_scopers.h"
 #include "third_party/pdfium/public/fpdf_annot.h"
 #include "third_party/pdfium/public/fpdf_attachment.h"
@@ -156,6 +148,12 @@ using FocusFieldType = PDFiumEngineClient::FocusFieldType;
 
 namespace {
 
+// Modifier bits that the platform reports with a link action. Blink named them
+// before; LDE keeps the same values.
+constexpr int kAltKey = 1 << 0;
+constexpr int kShiftKey = 1 << 3;
+constexpr int kControlKey = 1 << 4;
+
 constexpr SkColor kHighlightColor = SkColorSetRGB(153, 193, 218);
 
 constexpr uint32_t kPendingPageColor = 0xFFEEEEEE;
@@ -164,8 +162,6 @@ constexpr uint32_t kFormHighlightColor = 0xFFE4DD;
 constexpr int32_t kFormHighlightAlpha = 100;
 
 constexpr int kMaxPasswordTries = 3;
-
-constexpr base::TimeDelta kTouchLongPressTimeout = base::Milliseconds(300);
 
 constexpr size_t kMinCharsForMeaningfulText = 100;
 
@@ -1170,7 +1166,7 @@ void PDFiumEngine::PluginSizeUpdated(const gfx::Size& size) {
   }
 
   if (document_pending_) {
-    // This method may be called in a `blink::ScriptForbiddenScope` context,
+    // This method may be called in a script-forbidden context,
     // which imposes certain restrictions on clients. Complete the work
     // asynchronously to avoid observable differences between this path and the
     // normal loading path.
@@ -1816,59 +1812,6 @@ void PDFiumEngine::ContinueFind(bool case_sensitive) {
   StartFind(current_find_text_, case_sensitive);
 }
 
-bool PDFiumEngine::HandleInputEvent(const blink::WebInputEvent& event) {
-  base::ScopedClosureRunner unload_preventer = CreateScopedDeferredPageUnload();
-  bool rv = false;
-  switch (event.GetType()) {
-    case blink::WebInputEvent::Type::kMouseDown:
-      rv = OnMouseDown(static_cast<const blink::WebMouseEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kMouseUp:
-      rv = OnMouseUp(static_cast<const blink::WebMouseEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kMouseMove:
-      rv = OnMouseMove(static_cast<const blink::WebMouseEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kMouseEnter:
-      OnMouseEnter(static_cast<const blink::WebMouseEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kKeyDown:
-      // Blink mostly sends `kRawKeyDown`, but sometimes generates `kKeyDown`,
-      // such as when tabbing between frames. Pepper treats them equivalently
-      // (see content/renderer/pepper/event_conversion.cc), so we will, too.
-    case blink::WebInputEvent::Type::kRawKeyDown:
-      rv = OnKeyDown(static_cast<const blink::WebKeyboardEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kKeyUp:
-      rv = OnKeyUp(static_cast<const blink::WebKeyboardEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kChar:
-      rv = OnChar(static_cast<const blink::WebKeyboardEvent&>(event));
-      break;
-    case blink::WebInputEvent::Type::kTouchStart: {
-      KillTouchTimer();
-
-      const auto& touch_event = static_cast<const blink::WebTouchEvent&>(event);
-      if (touch_event.touches_length == 1) {
-        ScheduleTouchTimer(touch_event);
-      }
-      break;
-    }
-    case blink::WebInputEvent::Type::kTouchEnd:
-      KillTouchTimer();
-      break;
-    case blink::WebInputEvent::Type::kTouchMove:
-      // TODO(dsinclair): This should allow a little bit of movement (up to the
-      // touch radii) to account for finger jiggle.
-      KillTouchTimer();
-      break;
-    default:
-      break;
-  }
-
-  return rv;
-}
-
 void PDFiumEngine::PrintBegin() {
   FORM_DoDocumentAAction(form(), FPDFDOC_AACTION_WP);
 #if BUILDFLAG(ENABLE_PDF_INK2)
@@ -1878,7 +1821,7 @@ void PDFiumEngine::PrintBegin() {
 
 std::vector<uint8_t> PDFiumEngine::PrintPages(
     base::span<const int> page_indices,
-    const blink::WebPrintParams& print_params) {
+    const PdfPrintParams& print_params) {
   if (page_indices.empty()) {
     return std::vector<uint8_t>();
   }
@@ -1890,7 +1833,7 @@ std::vector<uint8_t> PDFiumEngine::PrintPages(
 
 std::vector<uint8_t> PDFiumEngine::PrintPagesAsRasterPdf(
     base::span<const int> page_indices,
-    const blink::WebPrintParams& print_params) {
+    const PdfPrintParams& print_params) {
   DCHECK(HasPermission(DocumentPermission::kPrintLowQuality));
 
   // If document is not downloaded yet, disable printing.
@@ -1905,7 +1848,7 @@ std::vector<uint8_t> PDFiumEngine::PrintPagesAsRasterPdf(
 
 std::vector<uint8_t> PDFiumEngine::PrintPagesAsPdf(
     base::span<const int> page_indices,
-    const blink::WebPrintParams& print_params) {
+    const PdfPrintParams& print_params) {
   DCHECK(HasPermission(DocumentPermission::kPrintHighQuality));
   DCHECK(doc());
 
@@ -2087,20 +2030,6 @@ int PDFiumEngine::GetCharIndexBasedOnPointData(const PointData& point_data) {
   return point_data.char_index + 1;
 }
 
-bool PDFiumEngine::OnMouseDown(const blink::WebMouseEvent& event) {
-  blink::WebMouseEvent normalized_event = NormalizeMouseEvent(event);
-  switch (normalized_event.button) {
-    case blink::WebPointerProperties::Button::kLeft:
-      return OnLeftMouseDown(normalized_event);
-    case blink::WebPointerProperties::Button::kMiddle:
-      return OnMiddleMouseDown(normalized_event);
-    case blink::WebPointerProperties::Button::kRight:
-      return OnRightMouseDown(normalized_event);
-    default:
-      return false;
-  }
-}
-
 void PDFiumEngine::OnSingleClick(int page_index, int char_index) {
   selection_.push_back(PDFiumRange(pages_[page_index].get(), char_index, 0));
 }
@@ -2167,165 +2096,6 @@ void PDFiumEngine::OnTextOrLinkAreaClickInternal(const PointData& point_data,
   }
 }
 
-bool PDFiumEngine::OnLeftMouseDown(const blink::WebMouseEvent& event) {
-  DCHECK_EQ(blink::WebPointerProperties::Button::kLeft, event.button);
-
-  SetMouseLeftButtonDown(true);
-
-  auto selection_invalidator =
-      std::make_unique<SelectionChangeInvalidator>(this);
-  selection_.clear();
-
-  const gfx::PointF& point = event.PositionInWidget();
-  PointData point_data = GetPointData(point);
-  DCHECK_GE(point_data.form_type, FPDF_FORMFIELD_UNKNOWN);
-  mouse_down_state_.Set(point_data.area, point_data.target);
-
-  // Decide whether to open link or not based on user action in mouse up and
-  // mouse move events.
-  if (IsLinkArea(point_data.area)) {
-    return true;
-  }
-
-  int click_count = event.ClickCount();
-  if (point_data.page_index != -1) {
-    UpdateFocusElementType(FocusElementType::kPage);
-    last_focused_page_ = point_data.page_index;
-
-    if (point_data.form_type != FPDF_FORMFIELD_UNKNOWN) {
-      // FORM_OnLButton*() will trigger a callback to
-      // OnFocusedAnnotationUpdated(), which will call SetFieldFocus().
-      // Destroy SelectionChangeInvalidator object before SetFieldFocus()
-      // changes plugin's focus to be `FocusFieldType::kText`. This way, regular
-      // text selection can be cleared when a user clicks into a form text area
-      // because the pp::PDF::SetSelectedText() call in
-      // ~SelectionChangeInvalidator() still goes to the Mimehandler
-      // (not the Renderer).
-      selection_invalidator.reset();
-    }
-
-    FPDF_PAGE page = pages_[point_data.page_index]->GetPage();
-
-    if (click_count == 1) {
-      FORM_OnLButtonDown(form(), page, event.GetModifiers(),
-                         point_data.pdf_point.x(), point_data.pdf_point.y());
-    } else if (click_count == 2) {
-      FORM_OnLButtonDoubleClick(form(), page, event.GetModifiers(),
-                                point_data.pdf_point.x(),
-                                point_data.pdf_point.y());
-      if (point_data.area == PDFiumPage::FORM_TEXT_AREA) {
-        SetFormSelectedText(form(), page);
-      }
-    }
-    if (point_data.form_type != FPDF_FORMFIELD_UNKNOWN) {
-      return true;  // Return now before we get into the selection code.
-    }
-  }
-  SetFieldFocus(FocusFieldType::kNoFocus);
-
-#if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
-  client_->MaybeShowSearchifyInProgress();
-#endif
-
-  if (point_data.area != PDFiumPage::TEXT_AREA) {
-    return true;  // Return true so WebKit doesn't do its own highlighting.
-  }
-
-  if (click_count == 1) {
-    SetSelecting(true);
-  }
-
-  OnTextOrLinkAreaClickInternal(point_data, click_count);
-  return true;
-}
-
-bool PDFiumEngine::OnMiddleMouseDown(const blink::WebMouseEvent& event) {
-  DCHECK_EQ(blink::WebPointerProperties::Button::kMiddle, event.button);
-
-  SetMouseLeftButtonDown(false);
-  mouse_middle_button_last_position_ = event.PositionInWidget();
-
-  ClearTextSelection();
-
-  PointData point_data =
-      GetPointData(mouse_middle_button_last_position_.value());
-  mouse_down_state_.Set(point_data.area, point_data.target);
-
-  // Decide whether to open link or not based on user action in mouse up and
-  // mouse move events.
-  if (IsLinkArea(point_data.area)) {
-    return true;
-  }
-
-  if (kViewerImplementedPanning) {
-    // Switch to hand cursor when panning.
-    client_->UpdateCursor(ui::mojom::CursorType::kHand);
-  }
-
-  // Prevent middle mouse button from selecting texts.
-  return false;
-}
-
-bool PDFiumEngine::OnRightMouseDown(const blink::WebMouseEvent& event) {
-  DCHECK_EQ(blink::WebPointerProperties::Button::kRight, event.button);
-
-  const gfx::PointF& point = event.PositionInWidget();
-  PointData point_data = GetPointData(point);
-  DCHECK_GE(point_data.form_type, FPDF_FORMFIELD_UNKNOWN);
-
-  bool is_form_text_area =
-      IsFormTextArea(point_data.area, point_data.form_type);
-
-  FPDF_PAGE page = nullptr;
-  if (is_form_text_area) {
-    DCHECK_NE(point_data.page_index, -1);
-
-    page = pages_[point_data.page_index]->GetPage();
-  }
-
-  // Handle the case when focus starts inside a form text area.
-  if (focus_field_type_ == FocusFieldType::kText) {
-    if (is_form_text_area) {
-      FORM_OnFocus(form(), page, 0, point_data.pdf_point.x(),
-                   point_data.pdf_point.y());
-    } else {
-      // Transition out of a form text area.
-      KillFormFocus();
-    }
-    return true;
-  }
-
-  // Handle the case when focus starts outside a form text area and transitions
-  // into a form text area.
-  if (is_form_text_area) {
-    FORM_OnFocus(form(), page, 0, point_data.pdf_point.x(),
-                 point_data.pdf_point.y());
-    return true;
-  }
-
-  // Before examining the selection, first refresh the link. Due to keyboard
-  // events and possibly other events, the saved link info may be stale.
-  UpdateLinkUnderCursor(GetLinkAtPosition(point));
-
-  // Handle the case when focus starts outside a form text area and stays
-  // outside.
-  if (selection_.empty()) {
-    return false;
-  }
-
-  std::vector<gfx::Rect> selection_rect_vector =
-      GetAllScreenRectsUnion(selection_, GetVisibleRect().origin());
-  const gfx::Point rounded_point = gfx::ToRoundedPoint(point);
-  for (const gfx::Rect& rect : selection_rect_vector) {
-    if (rect.Contains(rounded_point)) {
-      return false;
-    }
-  }
-
-  ClearTextSelection();
-  return true;
-}
-
 bool PDFiumEngine::NavigateToLinkDestination(
     PDFiumPage::Area area,
     const PDFiumPage::LinkTarget& target,
@@ -2358,130 +2128,6 @@ bool PDFiumEngine::NavigateToLinkDestination(
     return true;
   }
   return false;
-}
-
-bool PDFiumEngine::OnMouseUp(const blink::WebMouseEvent& event) {
-  if (event.button != blink::WebPointerProperties::Button::kLeft &&
-      event.button != blink::WebPointerProperties::Button::kMiddle) {
-    return false;
-  }
-
-  if (event.button == blink::WebPointerProperties::Button::kLeft) {
-    SetMouseLeftButtonDown(false);
-  } else if (event.button == blink::WebPointerProperties::Button::kMiddle) {
-    mouse_middle_button_last_position_.reset();
-  }
-
-  const gfx::PointF& point = event.PositionInWidget();
-  PointData point_data = GetPointData(point);
-
-  // Open link on mouse up for same link for which mouse down happened earlier.
-  if (mouse_down_state_.Matches(point_data.area, point_data.target)) {
-    int modifiers = event.GetModifiers();
-    bool middle_button =
-        !!(modifiers & blink::WebInputEvent::Modifiers::kMiddleButtonDown);
-    bool alt_key = !!(modifiers & blink::WebInputEvent::Modifiers::kAltKey);
-    bool ctrl_key =
-        !!(modifiers & blink::WebInputEvent::Modifiers::kControlKey);
-    bool meta_key = !!(modifiers & blink::WebInputEvent::Modifiers::kMetaKey);
-    bool shift_key = !!(modifiers & blink::WebInputEvent::Modifiers::kShiftKey);
-
-    WindowOpenDisposition disposition = ui::DispositionFromClick(
-        middle_button, alt_key, ctrl_key, meta_key, shift_key);
-
-    if (NavigateToLinkDestination(point_data.area, point_data.target,
-                                  disposition)) {
-      return true;
-    }
-  }
-
-  if (event.button == blink::WebPointerProperties::Button::kMiddle) {
-    if (kViewerImplementedPanning) {
-      // Update the cursor when panning stops.
-      client_->UpdateCursor(
-          DetermineCursorType(point_data.area, point_data.form_type));
-    }
-
-    // Prevent middle mouse button from selecting texts.
-    return false;
-  }
-
-  if (point_data.page_index != -1) {
-    FORM_OnLButtonUp(form(), pages_[point_data.page_index]->GetPage(),
-                     event.GetModifiers(), point_data.pdf_point.x(),
-                     point_data.pdf_point.y());
-  }
-
-  if (!selecting_) {
-    return false;
-  }
-
-  SetSelecting(false);
-  return true;
-}
-
-bool PDFiumEngine::OnMouseMove(const blink::WebMouseEvent& event) {
-  const gfx::PointF& point = event.PositionInWidget();
-  PointData point_data = GetPointData(point);
-
-  // Clear `mouse_down_state_` if mouse moves away from where the mouse down
-  // happened.
-  if (!mouse_down_state_.Matches(point_data.area, point_data.target)) {
-    mouse_down_state_.Reset();
-  }
-
-  if (!selecting_) {
-    client_->UpdateCursor(
-        DetermineCursorType(point_data.area, point_data.form_type));
-
-    if (point_data.page_index != -1) {
-      FORM_OnMouseMove(form(), pages_[point_data.page_index]->GetPage(), 0,
-                       point_data.pdf_point.x(), point_data.pdf_point.y());
-    }
-
-    UpdateLinkUnderCursor(GetLinkAtPosition(point));
-
-    // If in form text area while left mouse button is held down, check if form
-    // text selection needs to be updated.
-    if (mouse_left_button_down_ &&
-        point_data.area == PDFiumPage::FORM_TEXT_AREA &&
-        PageIndexInBounds(last_focused_page_)) {
-      SetFormSelectedText(form(), pages_[last_focused_page_]->GetPage());
-    }
-
-    if (kViewerImplementedPanning &&
-        mouse_middle_button_last_position_.has_value()) {
-      // Subtract (origin - destination) so delta is already the delta for
-      // moving the page, rather than the delta the mouse moved.
-      // `event.movement_x` and `event.movement_y` do not work here, as small
-      // mouse movements are considered zero.
-      gfx::Vector2d page_position_delta = gfx::ToRoundedVector2d(
-          mouse_middle_button_last_position_.value() - point);
-      if (page_position_delta.x() != 0 || page_position_delta.y() != 0) {
-        client_->ScrollBy(page_position_delta);
-        mouse_middle_button_last_position_ = point;
-      }
-    }
-
-    // No need to swallow the event, since this might interfere with the
-    // scrollbars if the user is dragging them.
-    return false;
-  }
-
-  // We're selecting but right now we're not over text, so don't change the
-  // current selection.
-  if (!PageIndexInBounds(point_data.page_index) || point_data.char_index < 0) {
-    return false;
-  }
-
-  // Similarly, do not select if `area` is not a selectable type. This can occur
-  // even if there is text in the area. e.g. When print previewing.
-  if (!IsSelectableArea(point_data.area)) {
-    return false;
-  }
-
-  SelectionChangeInvalidator selection_invalidator(this);
-  return ExtendSelection(point_data);
 }
 
 ui::mojom::CursorType PDFiumEngine::DetermineCursorType(PDFiumPage::Area area,
@@ -2523,17 +2169,6 @@ ui::mojom::CursorType PDFiumEngine::DetermineCursorType(PDFiumPage::Area area,
         default:
           return ui::mojom::CursorType::kPointer;
       }
-  }
-}
-
-void PDFiumEngine::OnMouseEnter(const blink::WebMouseEvent& event) {
-  if (event.GetModifiers() &
-      blink::WebInputEvent::Modifiers::kMiddleButtonDown) {
-    if (!mouse_middle_button_last_position_.has_value()) {
-      mouse_middle_button_last_position_ = event.PositionInWidget();
-    }
-  } else {
-    mouse_middle_button_last_position_.reset();
   }
 }
 
@@ -2627,88 +2262,9 @@ bool PDFiumEngine::ExtendSelectionByChar(const PageCharacterIndex& index) {
   return true;
 }
 
-bool PDFiumEngine::OnKeyDown(const blink::WebKeyboardEvent& event) {
-  // Handle tab events first as we might need to transition focus to an
-  // annotation in PDF.
-  if (event.windows_key_code == FWL_VKEY_Tab) {
-    return HandleTabEvent(event.GetModifiers());
-  }
-  if (focus_field_type_ == FocusFieldType::kNoFocus && caret_ &&
-      caret_->OnKeyDown(event)) {
-    return true;
-  }
-
-  if (!PageIndexInBounds(last_focused_page_)) {
-    return false;
-  }
-
-  bool rv = !!FORM_OnKeyDown(form(), pages_[last_focused_page_]->GetPage(),
-                             event.windows_key_code, event.GetModifiers());
-
-  if (!event.IsCharacterKey()) {
-    // Blink does not send char events for backspace or escape keys, see
-    // `blink::WebKeyboardEvent::IsCharacterKey()` and b/961192 for more
-    // information. So just fake one since PDFium uses it.
-    blink::WebKeyboardEvent synthesized(blink::WebInputEvent::Type::kChar,
-                                        event.GetModifiers(),
-                                        event.TimeStamp());
-    synthesized.windows_key_code = event.windows_key_code;
-    synthesized.text[0] = synthesized.windows_key_code;
-    synthesized.text[1] = L'\0';
-    OnChar(synthesized);
-  }
-
-#if !BUILDFLAG(IS_MAC)
-  // macOS doesn't have keyboard-triggered context menus.
-  // Scroll focused annotation into view when context menu is invoked through
-  // keyboard <Shift-F10>.
-  if (event.windows_key_code == FWL_VKEY_F10 &&
-      (event.GetModifiers() & blink::WebInputEvent::Modifiers::kShiftKey)) {
-    DCHECK(!rv);
-    ScrollFocusedAnnotationIntoView();
-  }
-#endif
-
-  return rv;
-}
-
-bool PDFiumEngine::OnKeyUp(const blink::WebKeyboardEvent& event) {
-  if (!PageIndexInBounds(last_focused_page_)) {
-    return false;
-  }
-
-  // Check if form text selection needs to be updated.
-  FPDF_PAGE page = pages_[last_focused_page_]->GetPage();
-  if (focus_field_type_ == FocusFieldType::kText) {
-    SetFormSelectedText(form(), page);
-  }
-
-  return !!FORM_OnKeyUp(form(), page, event.windows_key_code,
-                        event.GetModifiers());
-}
-
-bool PDFiumEngine::OnChar(const blink::WebKeyboardEvent& event) {
-  if (!PageIndexInBounds(last_focused_page_)) {
-    return false;
-  }
-
-  bool rv = !!FORM_OnChar(form(), pages_[last_focused_page_]->GetPage(),
-                          event.text[0], event.GetModifiers());
-
-  // Scroll editable form text into view on char events. We should not scroll
-  // focused annotation on escape char event since escape char is used to
-  // dismiss focus from form controls.
-  if (rv && editable_form_text_area_ &&
-      event.windows_key_code != ui::VKEY_ESCAPE) {
-    ScrollFocusedAnnotationIntoView();
-  }
-
-  return rv;
-}
-
 void PDFiumEngine::StartFind(const std::u16string& text, bool case_sensitive) {
   // If the caller asks StartFind() to search for no text, then this is an
-  // error on the part of the caller. The `blink::FindInPage` code guarantees it
+  // error on the part of the caller. The find-in-page code guarantees it
   // is not empty, so this should never happen.
   DCHECK(!text.empty());
 
@@ -3490,22 +3046,6 @@ gfx::Rect PDFiumEngine::GetPageContentsRect(int page_index) {
 
 void PDFiumEngine::SetGrayscale(bool grayscale) {
   render_grayscale_ = grayscale;
-}
-
-void PDFiumEngine::HandleLongPress(const blink::WebTouchEvent& event) {
-  base::AutoReset<bool> handling_long_press_guard(&handling_long_press_, true);
-
-  // Only consider the first touch point.
-  DCHECK_GT(event.touches_length, 0u);
-
-  // Send a fake mouse down to trigger the multi-click selection code.
-  blink::WebMouseEvent mouse_event(blink::WebInputEvent::Type::kMouseDown,
-                                   event.GetModifiers(), event.TimeStamp());
-  mouse_event.button = blink::WebPointerProperties::Button::kLeft;
-  mouse_event.click_count = 2;
-  mouse_event.SetPositionInWidget(event.touches[0].PositionInWidget());
-
-  OnMouseDown(mouse_event);
 }
 
 bool PDFiumEngine::GetPrintScaling() {
@@ -5012,12 +4552,6 @@ bool PDFiumEngine::IsAnnotationAnEditableFormTextArea(FPDF_ANNOTATION annot,
   return CheckIfEditableFormTextArea(flags, form_type);
 }
 
-void PDFiumEngine::ScheduleTouchTimer(const blink::WebTouchEvent& event) {
-  touch_timer_.Start(FROM_HERE, kTouchLongPressTimeout,
-                     base::BindOnce(&PDFiumEngine::HandleLongPress,
-                                    base::Unretained(this), event));
-}
-
 void PDFiumEngine::KillTouchTimer() {
   touch_timer_.Stop();
 }
@@ -5315,13 +4849,13 @@ void PDFiumEngine::LoadDocumentMetadata() {
 }
 
 bool PDFiumEngine::HandleTabEvent(int modifiers) {
-  bool alt_key = !!(modifiers & blink::WebInputEvent::Modifiers::kAltKey);
-  bool ctrl_key = !!(modifiers & blink::WebInputEvent::Modifiers::kControlKey);
+  bool alt_key = !!(modifiers & kAltKey);
+  bool ctrl_key = !!(modifiers & kControlKey);
   if (alt_key || ctrl_key) {
     return HandleTabEventWithModifiers(modifiers);
   }
 
-  bool shift_key = !!(modifiers & blink::WebInputEvent::Modifiers::kShiftKey);
+  bool shift_key = !!(modifiers & kShiftKey);
   return shift_key ? HandleTabBackward(modifiers) : HandleTabForward(modifiers);
 }
 

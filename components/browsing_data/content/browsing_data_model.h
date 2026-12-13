@@ -14,15 +14,12 @@
 #include "base/memory/raw_ref.h"
 #include "base/memory/sanitized_object.h"
 #include "base/memory/weak_ptr.h"
-#include "components/browsing_data/content/browsing_data_quota_helper.h"
-#include "components/browsing_data/content/shared_worker_info.h"
 #include "components/webid/federated_identity_data_model.h"
 #include "content/public/browser/cdm_storage_data_model.h"
 #include "content/public/browser/session_storage_usage_info.h"
 #include "net/cookies/canonical_cookie.h"
 #include "net/device_bound_sessions/session_key.h"
 #include "net/shared_dictionary/shared_dictionary_isolation_key.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 #include "url/origin.h"
 
 namespace content {
@@ -71,11 +68,9 @@ class BrowsingDataModel {
   // The information which uniquely identifies this browsing data. The set of
   // data an entry represents can be pulled from the relevant storage backends
   // using this information.
-  typedef std::variant<url::Origin,        // Single origin, e.g. Trust Tokens
-                       blink::StorageKey,  // Partitioned JS storage
+  typedef std::variant<url::Origin,  // Single origin, e.g. Trust Tokens
                        content::SessionStorageUsageInfo,
                        net::SharedDictionaryIsolationKey,
-                       browsing_data::SharedWorkerInfo,
                        net::CanonicalCookie,
                        webid::FederatedIdentityDataModel::DataKey,
                        net::device_bound_sessions::SessionKey
@@ -347,9 +342,6 @@ class BrowsingDataModel {
   // TODO(crbug.com/40205603): More backends to come, they should all be broken
   // out from the browser context at the appropriate level.
   raw_ptr<content::StoragePartition, DanglingUntriaged> storage_partition_;
-
-  // Used to handle quota managed data on IO thread.
-  scoped_refptr<BrowsingDataQuotaHelper> quota_helper_;
 
   // Owning pointer to the delegate responsible for non components/ data
   // retrieval and removal.

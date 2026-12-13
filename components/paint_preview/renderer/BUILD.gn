@@ -9,8 +9,6 @@ assert(use_blink, "Paint Previews are only supported for blink.")
 
 source_set("renderer") {
   sources = [
-    "paint_preview_recorder_impl.cc",
-    "paint_preview_recorder_impl.h",
     "paint_preview_recorder_utils.cc",
     "paint_preview_recorder_utils.h",
   ]

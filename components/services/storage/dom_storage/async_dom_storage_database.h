@@ -22,7 +22,6 @@
 #include "components/services/storage/dom_storage/dom_storage_database.h"
 #include "components/services/storage/dom_storage/dom_storage_histogram_helper.h"
 #include "components/services/storage/public/cpp/inactivity_timer.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 
 namespace storage {
 class FilesystemProxy;
@@ -103,11 +102,6 @@ class AsyncDomStorageDatabase {
 
   void PutMetadata(DomStorageDatabase::Metadata metadata,
                    StatusCallback callback);
-  void DeleteStorageKeysFromSession(
-      std::string session_id,
-      std::vector<blink::StorageKey> metadata_to_delete,
-      std::vector<DomStorageDatabase::MapLocator> maps_to_delete,
-      StatusCallback callback);
   void DeleteSessions(
       std::vector<std::string> session_ids,
       std::vector<DomStorageDatabase::MapLocator> maps_to_delete,

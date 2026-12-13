@@ -6,10 +6,6 @@ static_library("media_device_salt") {
   sources = [
     "media_device_id_salt.cc",
     "media_device_id_salt.h",
-    "media_device_salt_database.cc",
-    "media_device_salt_database.h",
-    "media_device_salt_service.cc",
-    "media_device_salt_service.h",
   ]
 
   deps = [

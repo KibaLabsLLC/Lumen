@@ -42,7 +42,6 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/url_constants.h"
 #include "mojo/public/cpp/bindings/message.h"
-#include "third_party/blink/public/common/associated_interfaces/associated_interface_provider.h"
 
 using autofill::mojom::FocusedFieldType;
 

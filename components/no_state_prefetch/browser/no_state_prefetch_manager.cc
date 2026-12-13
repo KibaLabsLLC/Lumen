@@ -200,20 +200,11 @@ NoStatePrefetchManager::StartPrefetchingFromLinkRelPrerender(
     int process_id,
     int route_id,
     const GURL& url,
-    blink::mojom::PrerenderTriggerType trigger_type,
     const content::Referrer& referrer,
     const url::Origin& initiator_origin,
     scoped_refptr<content::InitiatorNavigationState> initiator_navigation_state,
     const gfx::Size& size) {
   Origin origin = ORIGIN_LINK_REL_PRERENDER_CROSSDOMAIN;
-  switch (trigger_type) {
-    case blink::mojom::PrerenderTriggerType::kLinkRelPrerender:
-      origin = ORIGIN_LINK_REL_PRERENDER_CROSSDOMAIN;
-      break;
-    case blink::mojom::PrerenderTriggerType::kLinkRelNext:
-      origin = ORIGIN_LINK_REL_NEXT;
-      break;
-  }
 
   SessionStorageNamespaceHandle* session_storage_namespace = nullptr;
   PreloadingAttempt* attempt = nullptr;

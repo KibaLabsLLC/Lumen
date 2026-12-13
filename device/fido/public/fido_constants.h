@@ -80,6 +80,10 @@ inline constexpr uint32_t kDefaultMaxTemplateFriendlyName = 64;
 
 // CTAP protocol device response code, as specified in
 // https://fidoalliance.org/specs/fido-v2.0-rd-20170927/fido-client-to-authenticator-protocol-v2.0-rd-20170927.html#authenticator-api
+// The hints a relying party can send with a WebAuthn request.
+// https://w3c.github.io/webauthn/#enum-hints
+enum class Hint { kSecurityKey, kClientDevice, kHybrid };
+
 enum class CtapDeviceResponseCode : uint8_t {
   kSuccess = 0x00,
   kCtap1ErrInvalidCommand = 0x01,

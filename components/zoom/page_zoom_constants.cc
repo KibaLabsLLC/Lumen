@@ -6,13 +6,12 @@
 
 #include "base/json/json_writer.h"
 #include "base/values.h"
-#include "third_party/blink/public/common/page/page_zoom.h"
 
 namespace zoom {
 
 std::string GetPresetZoomFactorsAsJSON() {
   base::ListValue zoom_factors;
-  for (double zoom_value : blink::kPresetBrowserZoomFactors) {
+  for (double zoom_value : kPresetBrowserZoomFactors) {
     zoom_factors.Append(zoom_value);
   }
   std::string zoom_factors_json;

@@ -27,16 +27,18 @@ base::FilePath GetPathFromCommandLine(const char* switch_name) {
 
 }  // namespace
 
+BASE_FEATURE(kTranslationAPI, base::FEATURE_ENABLED_BY_DEFAULT);
+
 const base::FeatureParam<std::string> kTranslationAPILibraryMinimumVersion{
-    &blink::features::kTranslationAPI, "TranslationAPILibraryMinimumVersion",
+    &kTranslationAPI, "TranslationAPILibraryMinimumVersion",
     "2025.1.10.0"};
 
 const base::FeatureParam<base::TimeDelta> kTranslationAPIServiceIdleTimeout{
-    &blink::features::kTranslationAPI, "TranslationAPIServiceIdleTimeout",
+    &kTranslationAPI, "TranslationAPIServiceIdleTimeout",
     base::Minutes(1)};
 
 const base::FeatureParam<size_t> kTranslationAPIMaxServiceCount{
-    &blink::features::kTranslationAPI, "TranslationAPIMaxServiceCount",
+    &kTranslationAPI, "TranslationAPIMaxServiceCount",
 #if BUILDFLAG(IS_ANDROID)
     // Each service is a separate sandboxed process that holds about 79 to 84
     // MiB per loaded language pair.
@@ -49,11 +51,11 @@ const base::FeatureParam<size_t> kTranslationAPIMaxServiceCount{
 // Require 5 GiB of free disk space by default before starting a new language
 // pack download across all platforms.
 const base::FeatureParam<size_t> kTranslationAPILanguagePackMinFreeDiskSpaceMB{
-    &blink::features::kTranslationAPI,
+    &kTranslationAPI,
     "TranslationAPILanguagePackMinFreeDiskSpaceMB", 5120};
 
 const base::FeatureParam<base::TimeDelta> kTranslationAPIModelIdleUnloadTimeout{
-    &blink::features::kTranslationAPI, "TranslationAPIModelIdleUnloadTimeout",
+    &kTranslationAPI, "TranslationAPIModelIdleUnloadTimeout",
 #if BUILDFLAG(IS_ANDROID)
     // A page can keep a translator for its whole lifetime, holding about 79 to
     // 84 MiB per loaded language pair in the service process. Unload idle
@@ -65,7 +67,7 @@ const base::FeatureParam<base::TimeDelta> kTranslationAPIModelIdleUnloadTimeout{
 };
 
 const base::FeatureParam<int> kTranslationAPIMaxInputSizeBytes{
-    &blink::features::kTranslationAPI, "TranslationAPIMaxInputSizeBytes",
+    &kTranslationAPI, "TranslationAPIMaxInputSizeBytes",
 #if BUILDFLAG(IS_ANDROID)
     // The engine translates the whole input of one call at once, in a process
     // that phones may run short of memory for. 256 KiB is about 40,000
@@ -77,7 +79,7 @@ const base::FeatureParam<int> kTranslationAPIMaxInputSizeBytes{
 };
 
 const base::FeatureParam<size_t> kTranslationAPIMinPhysicalMemoryMB{
-    &blink::features::kTranslationAPI, "TranslationAPIMinPhysicalMemoryMB",
+    &kTranslationAPI, "TranslationAPIMinPhysicalMemoryMB",
 #if BUILDFLAG(IS_ANDROID)
     // Leaves out devices with 2 GB of RAM or less, which report less than
     // 2048 MB. That includes Android Go devices.
@@ -88,7 +90,7 @@ const base::FeatureParam<size_t> kTranslationAPIMinPhysicalMemoryMB{
 };
 
 const base::FeatureParam<int> kTranslationAPIMaxInstalledLanguagePacks{
-    &blink::features::kTranslationAPI,
+    &kTranslationAPI,
     "TranslationAPIMaxInstalledLanguagePacks",
 #if BUILDFLAG(IS_ANDROID)
     // Each unpacked language pack uses about 80 MiB on disk.

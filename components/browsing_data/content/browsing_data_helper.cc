@@ -22,7 +22,7 @@
 #include "content/public/browser/browsing_data_remover.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "services/network/public/mojom/network_context.mojom.h"
-#include "third_party/blink/public/public_buildflags.h"
+#include "build/build_config.h"
 #include "url/gurl.h"
 #include "url/url_util.h"
 
@@ -193,12 +193,6 @@ void RemoveSiteSettingsData(const base::Time& delete_begin,
       ContentSettingsType::WEBAUTHN_AMBIENT_SIGNIN_DATA, delete_begin,
       delete_end, HostContentSettingsMap::PatternSourcePredicate());
 #endif  // !BUILDFLAG(IS_ANDROID)
-
-#if BUILDFLAG(ENABLE_SMART_CARD)
-  host_content_settings_map->ClearSettingsForOneTypeWithPredicate(
-      ContentSettingsType::SMART_CARD_DATA, delete_begin, delete_end,
-      HostContentSettingsMap::PatternSourcePredicate());
-#endif  // BUILDFLAG(ENABLE_SMART_CARD)
 
   host_content_settings_map->ClearSettingsForOneTypeWithPredicate(
       ContentSettingsType::ON_DEVICE_SPEECH_RECOGNITION_LANGUAGES_DOWNLOADED,

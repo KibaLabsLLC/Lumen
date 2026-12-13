@@ -834,27 +834,6 @@ void PageLiveStateDecorator::OnTitleUpdated(const PageNode* page_node) {
       ->set_updated_title_or_favicon_in_background(true);
 }
 
-void PageLiveStateDecorator::OnFaviconUpdated(
-    const PageNode* page_node,
-    blink::mojom::FaviconUpdateReason reason) {
-  if (base::FeatureList::IsEnabled(features::kIgnoreMediaQueryFaviconUpdates) &&
-      reason == blink::mojom::FaviconUpdateReason::kMediaQueryChange) {
-    return;
-  }
-  if (page_node->IsVisible()) {
-    return;
-  }
-  // Favicon updates are common during load. Only treat background favicon
-  // updates as activity once the page is fully loaded and quiescent.
-  if (base::FeatureList::IsEnabled(
-          features::kUseLoadingStateToDetectBackgroundTitleOrFaviconUpdate) &&
-      page_node->GetLoadingState() != PageNode::LoadingState::kLoadedIdle) {
-    return;
-  }
-  PageLiveStateDataImpl::GetOrCreate(PageNodeImpl::FromNode(page_node))
-      ->set_updated_title_or_favicon_in_background(true);
-}
-
 void PageLiveStateDecorator::OnAboutToBeDiscarded(
     const PageNode* page_node,
     const PageNode* new_page_node) {

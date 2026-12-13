@@ -18,7 +18,6 @@
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/fido_transport_protocol.h"
 #include "device/fido/public/fido_types.h"
-#include "third_party/blink/public/mojom/webauthn/authenticator.mojom-shared.h"
 #include "third_party/microsoft_webauthn/src/webauthn.h"
 
 namespace device {
@@ -92,7 +91,7 @@ uint32_t ToWinTransportsMask(FidoTransportProtocolSet transports);
 
 COMPONENT_EXPORT(DEVICE_FIDO)
 std::vector<const wchar_t*> ToWinCredentialHints(
-    base::span<const blink::mojom::Hint> hints);
+    base::span<const Hint> hints);
 
 // Utility functions for converting various structures to spans.
 COMPONENT_EXPORT(DEVICE_FIDO)

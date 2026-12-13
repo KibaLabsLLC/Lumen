@@ -20,7 +20,6 @@ static_library("constrained_window") {
 
   deps = [
     "//base",
-    "//components/guest_view/browser",
     "//components/web_modal",
     "//ui/base/mojom",
     "//ui/display",

@@ -6,24 +6,18 @@
 #define COMPONENTS_OPTIMIZATION_GUIDE_CONTENT_BROWSER_PAGE_CONTENT_PROTO_UTIL_H_
 
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <string_view>
-#include <variant>
 
-#include "base/containers/flat_map.h"
-#include "base/containers/flat_set.h"
 #include "base/feature_list.h"
-#include "base/functional/callback.h"
+#include "base/functional/function_ref.h"
+#include "base/memory/raw_ptr.h"
 #include "base/supports_user_data.h"
-#include "base/types/expected.h"
-#include "components/optimization_guide/content/browser/page_content_proto_provider.h"
 #include "components/optimization_guide/proto/common_types.pb.h"
-#include "components/optimization_guide/proto/features/model_prototyping.pb.h"
-#include "content/public/browser/global_routing_id.h"
-#include "third_party/blink/public/common/tokens/tokens.h"
-#include "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom-forward.h"
+#include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 #include "ui/gfx/geometry/point.h"
-#include "ui/gfx/geometry/rect.h"
+#include "url/gurl.h"
 #include "url/origin.h"
 
 namespace content {
@@ -32,8 +26,6 @@ class WebContents;
 }  // namespace content
 
 namespace optimization_guide {
-
-inline constexpr char kHasMediaTranscripts[] = "has_media_transcripts";
 
 // The maximum limit for computing the metrics. These should not be changed
 // without versioning metrics.
@@ -62,60 +54,13 @@ class ContentNode;
 bool IsAutofillRedactionReasonEnabled(
     AutofillFieldRedactionReason redaction_reason);
 
-struct RenderFrameInfo {
- public:
-  RenderFrameInfo();
-  RenderFrameInfo(const RenderFrameInfo& other);
-  ~RenderFrameInfo();
-
-  content::GlobalRenderFrameHostToken global_frame_token;
-  url::Origin source_origin;
-  GURL url;
-  std::string serialized_server_token;
-  std::optional<optimization_guide::proto::MediaData> media_data;
-
-  // Whether the browser process has verified that this frame (or its process)
-  // has an active popup widget. This is used for defense-in-depth against
-  // compromised renderers spoofing popups.
-  bool has_active_popup = false;
-
-  // The trusted screen bounds of the active popup widget in DIPs.
-  gfx::Rect popup_bounds_in_dips;
-
-  // Whether the browser process has verified that this frame is allowed to
-  // expose WebMCP script tools (i.e., the WebMCP feature is enabled and the
-  // frame's Permissions-Policy allows the `tools` feature). This ensures a
-  // compromised renderer in a frame where `Permissions-Policy: tools` is
-  // disabled (such as a cross-origin iframe without `allow="tools"`) cannot
-  // trick the browser into advertising or registering tools with the actor
-  // stack.
-  bool script_tools_are_allowed = false;
-};
-
 struct TargetNodeInfo {
   optimization_guide::proto::DocumentIdentifier document_identifier;
   raw_ptr<const optimization_guide::proto::ContentNode> node = nullptr;
 };
 
-using AIPageContentMap =
-    base::flat_map<content::GlobalRenderFrameHostToken,
-                   std::variant<blink::mojom::AIPageContentPtr,
-                                blink::mojom::RedactedFrameMetadataPtr>>;
-
-// A set of frame tokens that have been seen during conversion.
-using FrameTokenSet = base::flat_set<content::GlobalRenderFrameHostToken>;
-
-using FrameOrRedaction =
-    std::variant<const blink::mojom::AIPageContentFrameData*,
-                 const blink::mojom::RedactedFrameMetadata*>;
-
-// A callback to get the RenderFrameInfo for a given frame token.
-using GetRenderFrameInfo =
-    base::RepeatingCallback<std::optional<RenderFrameInfo>(int child_process_id,
-                                                           blink::FrameToken)>;
-
-// Struct to provide session state across multiple nodes in a
-// ConvertAIPageContentToProto conversion;
+// Struct to provide session state across multiple nodes in a page content
+// conversion.
 class ConvertAIPageContentToProtoSession : public base::SupportsUserData {
  public:
   ConvertAIPageContentToProtoSession();
@@ -132,17 +77,6 @@ struct ContentNodeMetrics {
 void ComputeContentNodeMetrics(
     const optimization_guide::proto::ContentNode& content_node,
     ContentNodeMetrics* metrics);
-
-// Converts the mojom data structure for AIPageContent to its equivalent proto
-// mapping. If conversion fails, the returned base::expected contains the
-// extraction status and a descriptive error message.
-base::expected<void, AIPageContentError> ConvertAIPageContentToProto(
-    blink::mojom::AIPageContentOptionsPtr main_frame_options,
-    content::GlobalRenderFrameHostToken main_frame_token,
-    const AIPageContentMap& page_content_map,
-    GetRenderFrameInfo get_render_frame_info,
-    FrameTokenSet& frame_token_set,
-    optimization_guide::AIPageContentResult& page_content);
 
 // Performs a hit test at `coordinate` against the provided
 // AnnotatedPageContent geometry and
@@ -181,12 +115,6 @@ std::optional<optimization_guide::TargetNodeInfo> FindNodeWithID(
 content::RenderFrameHost* GetRenderFrameForDocumentIdentifier(
     content::WebContents& web_contents,
     std::string_view target_document_token);
-
-// Returns the RenderFrameHost for the given renderer process id and frame
-// token, or nullptr if the render frame host is not found.
-content::RenderFrameHost* GetRenderFrameHostForToken(
-    int renderer_process_id,
-    blink::FrameToken frame_token);
 
 // Returns the URL to use for frame metadata given the Document's
 // `committed_url` and `committed_origin`. The `committed_url` may not be a

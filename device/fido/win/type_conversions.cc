@@ -415,19 +415,18 @@ WinCredentialDetailsListToCredentialMetadata(
   return result;
 }
 
-std::vector<const wchar_t*> ToWinCredentialHints(
-    base::span<const blink::mojom::Hint> hints) {
+std::vector<const wchar_t*> ToWinCredentialHints(base::span<const Hint> hints) {
   std::vector<const wchar_t*> ret;
   ret.reserve(hints.size());
-  for (const blink::mojom::Hint& hint : hints) {
+  for (const Hint& hint : hints) {
     switch (hint) {
-      case blink::mojom::Hint::SECURITY_KEY:
+      case Hint::kSecurityKey:
         ret.emplace_back(WEBAUTHN_CREDENTIAL_HINT_SECURITY_KEY);
         break;
-      case blink::mojom::Hint::CLIENT_DEVICE:
+      case Hint::kClientDevice:
         ret.emplace_back(WEBAUTHN_CREDENTIAL_HINT_CLIENT_DEVICE);
         break;
-      case blink::mojom::Hint::HYBRID:
+      case Hint::kHybrid:
         ret.emplace_back(WEBAUTHN_CREDENTIAL_HINT_HYBRID);
         break;
     }

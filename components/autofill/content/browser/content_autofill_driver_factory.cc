@@ -22,7 +22,6 @@
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_process_host.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/common/features.h"
 
 namespace autofill {
 
@@ -110,8 +109,7 @@ ContentAutofillDriver* ContentAutofillDriverFactory::DriverForFrame(
     // (crbug.com/578225392).
     return nullptr;
   }
-  if (render_frame_host->IsNestedWithinFencedFrame() &&
-      !base::FeatureList::IsEnabled(blink::features::kFencedFramesAPIChanges)) {
+  if (render_frame_host->IsNestedWithinFencedFrame()) {
     // Within fenced frames and their descendants, Password Manager should for
     // now be disabled (crbug.com/1294378).
     return nullptr;

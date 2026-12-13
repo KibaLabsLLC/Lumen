@@ -132,12 +132,12 @@ std::vector<mojom::SiteEngagementDetails> GetAllDetailsImpl(
     base::Clock* clock,
     HostContentSettingsMap* map,
     SiteEngagementService::URLSets::Type url_set,
-    blink::mojom::EngagementLevel minimum_engagement_level) {
+    EngagementLevel minimum_engagement_level) {
   std::set<GURL> origins = GetEngagementOriginsFromContentSettings(map);
 
   std::vector<mojom::SiteEngagementDetails> details;
   if (url_set & SiteEngagementService::URLSets::HTTP &&
-      minimum_engagement_level == blink::mojom::EngagementLevel::NONE) {
+      minimum_engagement_level == EngagementLevel::NONE) {
     details.reserve(origins.size());
   }
   for (const GURL& origin : origins) {
@@ -232,7 +232,7 @@ SiteEngagementService::GetAllDetailsInBackground(
     base::Time now,
     scoped_refptr<HostContentSettingsMap> map,
     URLSets::Type url_set,
-    blink::mojom::EngagementLevel minimum_engagement) {
+    EngagementLevel minimum_engagement) {
   StoppedClock clock(now);
   base::AssertLongCPUWorkAllowed();
   return GetAllDetailsImpl(&clock, map.get(), url_set, minimum_engagement);
@@ -241,21 +241,21 @@ SiteEngagementService::GetAllDetailsInBackground(
 // static
 bool SiteEngagementService::IsEngagementAtLeast(
     double score,
-    blink::mojom::EngagementLevel level) {
+    EngagementLevel level) {
   DCHECK_LT(SiteEngagementScore::GetMediumEngagementBoundary(),
             SiteEngagementScore::GetHighEngagementBoundary());
   switch (level) {
-    case blink::mojom::EngagementLevel::NONE:
+    case EngagementLevel::NONE:
       return true;
-    case blink::mojom::EngagementLevel::MINIMAL:
+    case EngagementLevel::MINIMAL:
       return score > 0;
-    case blink::mojom::EngagementLevel::LOW:
+    case EngagementLevel::LOW:
       return score >= 1;
-    case blink::mojom::EngagementLevel::MEDIUM:
+    case EngagementLevel::MEDIUM:
       return score >= SiteEngagementScore::GetMediumEngagementBoundary();
-    case blink::mojom::EngagementLevel::HIGH:
+    case EngagementLevel::HIGH:
       return score >= SiteEngagementScore::GetHighEngagementBoundary();
-    case blink::mojom::EngagementLevel::MAX:
+    case EngagementLevel::MAX:
       return score == SiteEngagementScore::kMaxPoints;
   }
   NOTREACHED();
@@ -280,7 +280,7 @@ SiteEngagementService::~SiteEngagementService() {
     observer.Observe(nullptr);
 }
 
-blink::mojom::EngagementLevel SiteEngagementService::GetEngagementLevel(
+EngagementLevel SiteEngagementService::GetEngagementLevel(
     const GURL& url) const {
   if (IsLastEngagementStale())
     CleanupEngagementScores(true);
@@ -295,7 +295,7 @@ std::vector<mojom::SiteEngagementDetails> SiteEngagementService::GetAllDetails(
   return GetAllDetailsImpl(
       clock_,
       permissions::PermissionsClient::Get()->GetSettingsMap(browser_context_),
-      url_set, blink::mojom::EngagementLevel::NONE);
+      url_set, EngagementLevel::NONE);
 }
 
 void SiteEngagementService::HandleNotificationInteraction(const GURL& url) {
@@ -530,7 +530,7 @@ void SiteEngagementService::MaybeRecordMetrics() {
                      base::WrapRefCounted(
                          permissions::PermissionsClient::Get()->GetSettingsMap(
                              browser_context_)),
-                     URLSets::HTTP, blink::mojom::EngagementLevel::NONE),
+                     URLSets::HTTP, EngagementLevel::NONE),
       base::BindOnce(&SiteEngagementService::RecordMetrics,
                      weak_factory_.GetWeakPtr()));
 }

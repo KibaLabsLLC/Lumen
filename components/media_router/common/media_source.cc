@@ -21,7 +21,6 @@
 #include "media/base/media_switches.h"
 #include "media/base/video_codecs.h"
 #include "net/base/url_util.h"
-#include "third_party/blink/public/platform/modules/remoteplayback/remote_playback_source.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 
@@ -42,11 +41,15 @@ constexpr std::string_view kUnchosenDesktopMediaUrn =
     "urn:x-org.chromium.media:source:desktop";
 constexpr std::string_view kUnchosenDesktopWithAudioMediaUrn =
     "urn:x-org.chromium.media:source:desktop:?with_audio=true";
+// The URL of a remote playback source, built from a video codec, an audio
+// codec and a tab ID.
+constexpr char kRemotePlaybackDesktopUrlFormat[] =
+    "remote-playback:media-session?video_codec=%s&audio_codec=%s&tab_id=%d";
 
 // List of non-http(s) schemes that are allowed in a Presentation URL.
 constexpr std::array<const char* const, 5> kAllowedSchemes{
     {kCastPresentationUrlScheme, kCastDialPresentationUrlScheme,
-     kDialPresentationUrlScheme, blink::kRemotePlaybackPresentationUrlScheme,
+     kDialPresentationUrlScheme, kRemotePlaybackPresentationUrlScheme,
      "test"}};
 
 bool IsSchemeAllowed(const GURL& url) {
@@ -168,7 +171,7 @@ MediaSource MediaSource::ForRemotePlayback(int tab_id,
                                            media::VideoCodec video_codec,
                                            media::AudioCodec audio_codec) {
   return MediaSource(
-      base::StringPrintf(blink::kRemotePlaybackDesktopUrlFormat,
+      base::StringPrintf(kRemotePlaybackDesktopUrlFormat,
                          media::GetCodecName(video_codec).c_str(),
                          media::GetCodecName(audio_codec).c_str(), tab_id));
 }

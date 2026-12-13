@@ -109,8 +109,6 @@ if (enable_pdf) {
       "draw_utils/coordinates.h",
       "draw_utils/shadow.cc",
       "draw_utils/shadow.h",
-      "input_utils.cc",
-      "input_utils.h",
       "message_util.cc",
       "message_util.h",
       "metrics_handler.cc",
@@ -128,8 +126,6 @@ if (enable_pdf) {
       "paint_ready_rect.h",
       "parsed_params.cc",
       "parsed_params.h",
-      "pdf_annotation_agent.cc",
-      "pdf_annotation_agent.h",
       "pdf_caret.cc",
       "pdf_caret.h",
       "pdf_caret_client.h",
@@ -231,8 +227,6 @@ if (enable_pdf) {
 
     if (is_linux || is_chromeos) {
       sources += [
-        "pdfium/pdfium_font_helpers.cc",
-        "pdfium/pdfium_font_helpers.h",
         "pdfium/pdfium_font_linux.cc",
         "pdfium/pdfium_font_linux.h",
       ]
@@ -242,8 +236,6 @@ if (enable_pdf) {
 
     if (is_win) {
       sources += [
-        "pdfium/pdfium_font_helpers.cc",
-        "pdfium/pdfium_font_helpers.h",
         "pdfium/pdfium_font_win.cc",
         "pdfium/pdfium_font_win.h",
       ]
@@ -342,22 +334,6 @@ if (enable_pdf) {
     ]
   }
 
-  source_set("assert_enums") {
-    visibility = [ ":*" ]
-
-    testonly = true
-
-    sources = [ "pdfium/pdfium_assert_matching_enums.cc" ]
-
-    deps = [
-      ":accessibility",
-      ":content_restriction",
-      ":internal",
-      ":pdf",
-      "//third_party/pdfium",
-      "//ui/base",
-    ]
-  }
 
   source_set("content_restriction") {
     # Exists separately to expose this header for testing.
@@ -400,16 +376,8 @@ if (enable_pdf) {
     testonly = true
 
     sources = [
-      "test/fake_annotation_agent_host.cc",
-      "test/fake_annotation_agent_host.h",
-      "test/input_event_util.cc",
-      "test/input_event_util.h",
       "test/mock_pdf_caret_client.cc",
       "test/mock_pdf_caret_client.h",
-      "test/mock_web_associated_url_loader.cc",
-      "test/mock_web_associated_url_loader.h",
-      "test/mouse_event_builder.cc",
-      "test/mouse_event_builder.h",
       "test/test_client.cc",
       "test/test_client.h",
       "test/test_document_loader.cc",
@@ -443,13 +411,10 @@ if (enable_pdf) {
     sources = [
       "document_layout_unittest.cc",
       "draw_utils/coordinates_unittest.cc",
-      "input_utils_unittest.cc",
       "message_util_unittest.cc",
       "page_orientation_unittest.cc",
       "paint_manager_simd_unittest.cc",
       "paint_manager_unittest.cc",
-      "parsed_params_unittest.cc",
-      "pdf_annotation_agent_unittest.cc",
       "pdf_caret_unittest.cc",
       "pdf_rect_unittest.cc",
       "pdf_transform_unittest.cc",
@@ -470,7 +435,6 @@ if (enable_pdf) {
       "pdfium/pdfium_test_helpers.cc",
       "pdfium/pdfium_test_helpers.h",
       "pdfium/pdfium_text_fragment_finder_unittest.cc",
-      "test/run_all_unittests.cc",
       "ui/document_properties_unittest.cc",
       "ui/file_name_unittest.cc",
       "ui/thumbnail_unittest.cc",
@@ -484,7 +448,6 @@ if (enable_pdf) {
 
     deps = [
       ":accessibility",
-      ":assert_enums",
       ":buildflags",
       ":content_restriction",
       ":features",

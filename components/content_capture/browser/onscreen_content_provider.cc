@@ -17,7 +17,6 @@
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/web_contents.h"
 #include "mojo/public/cpp/bindings/pending_associated_receiver.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
 
 namespace content_capture {
 
@@ -229,26 +228,6 @@ void OnscreenContentProvider::DidUpdateTitle(
 
   for (content_capture::ContentCaptureConsumer* consumer : consumers_) {
     consumer->DidUpdateTitle(*session.begin());
-  }
-}
-
-void OnscreenContentProvider::DidUpdateFaviconURL(
-    content::RenderFrameHost* render_frame_host,
-    const std::vector<blink::mojom::FaviconURLPtr>& candidates,
-    blink::mojom::FaviconUpdateReason reason) {
-  if (ContentCaptureReceiver::
-          disable_get_favicon_from_web_contents_for_testing()) {
-    return;
-  }
-  NotifyFaviconURLUpdated(render_frame_host, candidates);
-}
-
-void OnscreenContentProvider::NotifyFaviconURLUpdated(
-    content::RenderFrameHost* render_frame_host,
-    const std::vector<blink::mojom::FaviconURLPtr>& candidates) {
-  DCHECK(render_frame_host->IsInPrimaryMainFrame());
-  if (auto* receiver = ContentCaptureReceiverForFrame(render_frame_host)) {
-    receiver->UpdateFaviconURL(candidates);
   }
 }
 

@@ -100,8 +100,6 @@ source_set("clients") {
     sources += [
       "mojo_codec_factory_fuchsia.cc",
       "mojo_codec_factory_fuchsia.h",
-      "mojo_fuchsia_cdm_provider.cc",
-      "mojo_fuchsia_cdm_provider.h",
     ]
 
     deps += [

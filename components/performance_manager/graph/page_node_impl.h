@@ -29,7 +29,6 @@
 #include "components/performance_manager/resource_attribution/cpu_measurement_data.h"
 #include "components/performance_manager/scenarios/loading_scenario_data.h"
 #include "content/public/browser/web_contents.h"
-#include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "url/gurl.h"
 
@@ -101,8 +100,6 @@ class PageNodeImpl
   bool UsesWebRTC() const override;
   int64_t GetNavigationID() const override;
   const std::string& GetContentsMimeType() const override;
-  std::optional<blink::mojom::PermissionStatus>
-  GetNotificationPermissionStatus() const override;
   base::TimeDelta GetTimeSinceLastNavigation() const override;
   const GURL& GetMainFrameUrl() const override;
   base::ByteSize EstimateMainFramePrivateFootprintSize() const override;
@@ -130,28 +127,18 @@ class PageNodeImpl
   void SetLoadingState(LoadingState loading_state);
   void SetIsUserOrBrowserInitiatedLoad(bool is_user_or_browser_initiated_load);
   void SetUkmSourceId(ukm::SourceId ukm_source_id);
-  void OnFaviconUpdated(blink::mojom::FaviconUpdateReason reason);
   void OnTitleUpdated();
   void OnAboutToBeDiscarded(base::WeakPtr<PageNode> new_page_node);
   // Set main frame information of a restored page before the first navigation
   // is committed.
-  void SetMainFrameRestoredState(
-      const GURL& url,
-      blink::mojom::PermissionStatus notification_permission_status);
+  void SetMainFrameRestoredState(const GURL& url);
   // Invoked when a main frame navigation is committed.
   void OnMainFrameNavigationCommitted(
       bool same_document,
       base::TimeTicks navigation_committed_time,
       int64_t navigation_id,
       const GURL& url,
-      const std::string& contents_mime_type,
-      std::optional<blink::mojom::PermissionStatus>
-          notification_permission_status);
-  // While notification permission status is most often updated on main frame
-  // navigation, it can also be updated independently from main frame navigation
-  // when the user grants/revokes the permission.
-  void OnNotificationPermissionStatusChange(
-      blink::mojom::PermissionStatus permission_status);
+      const std::string& contents_mime_type);
 
   // Accessors.
   FrameNodeImpl* opener_frame_node() const;
@@ -314,13 +301,6 @@ class PageNodeImpl
   // event for the main frame of this page or an empty string if the page has
   // never committed a navigation
   std::string contents_mime_type_ GUARDED_BY_CONTEXT(sequence_checker_);
-
-  // The notification permission status for the last committed main frame
-  // navigation.
-  ObservedProperty::NotifiesOnlyOnChangesWithPreviousValue<
-      std::optional<blink::mojom::PermissionStatus>,
-      &PageNodeObserver::OnPageNotificationPermissionStatusChange>
-      notification_permission_status_ GUARDED_BY_CONTEXT(sequence_checker_);
 
   // The unique ID of the browser context that this page belongs to.
   const base::UnguessableToken browser_context_id_;

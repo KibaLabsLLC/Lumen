@@ -56,14 +56,6 @@ class CrashMetricsReporterTest : public testing::Test {
   ~CrashMetricsReporterTest() override {}
 
  protected:
-  blink::OomInterventionMetrics InterventionMetrics(bool allocation_failed) {
-    blink::OomInterventionMetrics metrics;
-    metrics.allocation_failed = allocation_failed;
-    metrics.current_available_memory = base::KiB(100);
-    metrics.current_swap_free = base::KiB(0);
-    return metrics;
-  }
-
   void TestOomCrashProcessing(
       const ChildExitObserver::TerminationInfo& termination_info,
       CrashMetricsReporter::ReportedCrashTypeSet expected_crash_types,
@@ -159,7 +151,6 @@ TEST_F(CrashMetricsReporterTest, NormalTerminationIsNotOOM) {
   termination_info.binding_state = base::android::ChildBindingState::STRONG;
   termination_info.was_killed_intentionally_by_browser = false;
   termination_info.renderer_has_visible_clients = true;
-  termination_info.blink_oom_metrics = InterventionMetrics(false);
   TestOomCrashProcessing(termination_info,
                          {CrashMetricsReporter::ProcessedCrashCounts::
                               kRendererForegroundVisibleNormalTermNoMinidump},

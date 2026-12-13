@@ -14,7 +14,6 @@
 #include "base/trace_event/memory_allocator_dump_guid.h"
 #include "base/types/pass_key.h"
 #include "components/services/storage/dom_storage/dom_storage_database.h"
-#include "third_party/blink/public/common/storage_key/storage_key.h"
 
 namespace storage {
 class DomStorageBatchOperationLevelDB;
@@ -103,21 +102,6 @@ class LocalStorageLevelDB : public DomStorageDatabase {
   //     accessed time.
   DbStatus PutMetadata(Metadata metadata) override;
 
-  // Removes the following for each storage key:
-  //
-  // (1) The "META:<storage key>" entry, containing the map's last modified time
-  //     and total size.
-  //
-  // (2) The "METAACCESS:<storage key>" entry, containing the map's last
-  //     accessed time.
-  //
-  // Also removes the following for each `map_to_delete`:
-  //
-  // (1) All of the map's key/value pairs using the prefix "_<storage key>\x00".
-  DbStatus DeleteStorageKeysFromSession(
-      std::string session_id,
-      std::vector<blink::StorageKey> metadata_to_delete,
-      std::vector<MapLocator> maps_to_delete) override;
   DbStatus DeleteSessions(std::vector<std::string> session_ids,
                           std::vector<MapLocator> maps_to_delete) override;
   DbStatus PurgeOrigins(std::set<url::Origin> origins) override;
@@ -132,21 +116,6 @@ class LocalStorageLevelDB : public DomStorageDatabase {
   DomStorageDatabaseLevelDB& GetLevelDBForTesting();
 
  private:
-  // Adds the "METAACCESS:<storage key>" entry to `batch` when
-  // `last_accessed` exists.
-  //
-  // Adds the "META:<storage key>" entry to `batch` when `last_modified` and
-  // `total_size` exist.
-  void PutMapUsageMetadata(DomStorageBatchOperationLevelDB& batch,
-                           const blink::StorageKey& map_storage_key,
-                           std::optional<base::Time> last_accessed,
-                           std::optional<base::Time> last_modified,
-                           std::optional<base::ByteSize> total_size);
-
-  // Delete the "METAACCESS:" and "META:" entries for `map_storage_key`.
-  void DeleteMapUsageMetadata(DomStorageBatchOperationLevelDB& batch,
-                              const blink::StorageKey& map_storage_key);
-
   std::unique_ptr<DomStorageDatabaseLevelDB> leveldb_;
   bool write_exp_tag_ = false;
 };

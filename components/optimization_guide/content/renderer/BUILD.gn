@@ -4,7 +4,7 @@
 
 source_set("unit_tests") {
   testonly = true
-  sources = [ "page_text_agent_unittest.cc" ]
+  sources = []
   deps = [
     "//testing/gmock",
     "//testing/gtest",

@@ -11,7 +11,6 @@
 #include "base/trace_event/memory_dump_manager.h"
 #include "base/types/expected_macros.h"
 #include "components/services/storage/dom_storage/dom_storage_histogram_helper.h"
-#include "components/services/storage/dom_storage/session_storage_metadata.h"
 #include "components/services/storage/dom_storage/sqlite/map_entries_table.h"
 #include "components/services/storage/dom_storage/sqlite/sqlite_database_macros.h"
 #include "components/services/storage/dom_storage/sqlite/sqlite_database_utils.h"

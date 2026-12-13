@@ -13,8 +13,6 @@
 #include "base/files/file_path.h"
 #include "storage/common/file_system/file_system_info.h"
 #include "storage/common/file_system/file_system_types.h"
-#include "third_party/blink/public/mojom/quota/quota_types.mojom.h"
-#include "third_party/blink/public/platform/web_file_system_type.h"
 
 class GURL;
 
@@ -108,7 +106,7 @@ std::string GetFileSystemTypeString(FileSystemType type);
 // Returns false if the |type_string| is invalid.
 COMPONENT_EXPORT(STORAGE_COMMON)
 bool GetFileSystemPublicType(const std::string& type_string,
-                             blink::WebFileSystemType* type);
+                             FileSystemType* type);
 
 // Encodes |file_path| to a string.
 // Following conditions should be held:

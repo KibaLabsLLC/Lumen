@@ -26,7 +26,4 @@ MockMediaRoutesObserver::MockMediaRoutesObserver(MediaRouter* router)
     : MediaRoutesObserver(router) {}
 MockMediaRoutesObserver::~MockMediaRoutesObserver() = default;
 
-MockPresentationConnectionProxy::MockPresentationConnectionProxy() = default;
-MockPresentationConnectionProxy::~MockPresentationConnectionProxy() = default;
-
 }  // namespace media_router
