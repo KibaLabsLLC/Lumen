@@ -367,5 +367,77 @@ LDE its own product and give a Wayland path to test on.
   in this tree, so the placed page has nothing to serve it yet; the slots only
   let the packaging finish.
 
+- **No more `icudtl.dat`, and LDE is a Wayland server.** Two changes that make
+  LDE a desktop in its own right rather than a client that a session starts.
+
+  *ICU data is in the binary.* The desktop stopped with
+  `Failed to load …/icudtl.dat (no such file)` when the data file was not next
+  to the binary, because `base::i18n::InitializeICU()` maps that file. LDE now
+  carries the tables itself:
+  - `lumen/BUILD.gn`: `action("icu_data_asm")` runs
+    `lumen/tools/gen_icu_data_asm.py`, which writes one assembler `.incbin`
+    over `lde_icu_data_file` (default `//third_party/icu/chromeos/icudtl.dat`,
+    the path the KibaOS packaging used), and `source_set("icu_data")`
+    compiles it. `//lumen:lde` depends on it, and
+    `"//third_party/icu:icudata"` left `data_deps`, so no `icudtl.dat` is
+    produced or needed.
+  - `base/i18n/icu_util.{h,cc}`: one new entry point,
+    `InitializeICUFromStaticData(base::span<const uint8_t>)`. It calls
+    `udata_setCommonData()` with the linked buffer, disables ICU's file
+    lookup, and runs the same `DoCommonInitialization()` as the file path, so
+    the en-US default locale check and the time zone setup are unchanged.
+  - `lumen/icu_data.{h,cc}`: the two symbols the `.S` writes
+    (`lde_icu_data`, `lde_icu_data_end`); `EmbeddedIcuData()` returns the span
+    between them.
+  - `lumen/main.cc`: loads the embedded data, and falls back to
+    `base::i18n::InitializeICU()` when the blob is empty, so a build that
+    found no data file behaves as before and says so in the log.
+
+  The data file is deliberately not an action input: a build without it still
+  builds, links an empty blob and falls back. The script also searches
+  `third_party/icu/*/icudtl.dat` when the given path is absent, because the
+  data directory is `chromeos`, `linux` or `android` depending on the target.
+
+  *LDE as a Wayland server.* L1 made LDE a Wayland client (Ozone Wayland).
+  `--lde-wayland-server` now also makes the session the Wayland server for
+  other apps:
+  - `lumen/wayland/lde_wayland_server.{h,cc}`: one `wl_display` and its own
+    thread (`//third_party/wayland:wayland_server`). It publishes
+    `wl_compositor` v4, `wl_subcompositor`, `wl_shm`, `wl_output` v2,
+    `wl_seat` v3 and `xdg_wm_base` v3, and listens on a socket in
+    `XDG_RUNTIME_DIR` (`--lde-wayland-socket` picks the name; empty asks
+    libwayland for the next free one). A committed `wl_shm` buffer is copied
+    at attach time and posted to the UI thread, so no buffer resource is kept
+    alive between requests. The loop dispatches with a 50 ms timeout, so
+    `Stop()` only sets a flag and libwayland is never used from two threads;
+    the display is destroyed after the thread is joined.
+  - `lumen/wayland/lde_wayland_windows.{h,cc}`: one Aura window per client
+    surface, parented to `ash::kShellWindowId_DefaultContainer` and painted
+    from the frame with a `views::ImageView` (the Wayland pixels are BGRA32,
+    which is Skia's N32). The client owns its window size.
+  - `lumen/ash_shell_init.{h,cc}`: starts the pair after `ash::Shell` exists,
+    reports the socket name, and stops the server before the windows and
+    before `ash::Shell::DeleteInstance()`.
+
+  The two roles are separate switches of one binary: run `out/fast/chrome
+  --lde-wayland-server`, then start any app with `WAYLAND_DISPLAY=<name>` and
+  it appears as a window. LDE is still the Wayland client of whatever session
+  started it, and an LDE client of an LDE server needs nothing new.
+
+  **Checked:** the generator writes the `.S` from a real file and an empty blob
+  without one, both read back; `tools/lumen/testonly_sweep.py //lumen:lde` still
+  finds no production-to-test-only edge in the new closure. **Not checked:** no
+  `gn`, `ninja` or `clang` in this workspace, so nothing here was generated,
+  compiled or run, and no client ever connected to the server. The largest
+  unbuilt risks, in order: the designated initializers in
+  `lde_wayland_server.cc` must match the generated protocol headers field for
+  field (a wrong name fails the compile at that line); the assembler must
+  accept `.incbin` of an absolute path (it is the same directive
+  `third_party/icu` uses for `icudtl_dat.S`); `views::Widget::InitParams`
+  spelling for a client window in this tree; and a dmabuf client (any GL
+  client, including a nested LDE) connects but shows an empty window until the
+  server imports GPU buffers — `wl_shm` and software clients show normally.
+  Input is not forwarded yet: the seat announces no capabilities.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

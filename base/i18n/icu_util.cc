@@ -453,6 +453,39 @@ bool InitializeICU() {
   return DoCommonInitialization();
 }
 
+bool InitializeICUFromStaticData(base::span<const uint8_t> data) {
+#if DCHECK_IS_ON()
+  DCHECK(!g_check_called_once || !g_icu_initialized);
+#endif  // DCHECK_IS_ON()
+  g_icu_initialized = true;
+
+  if (data.empty()) {
+    LOG(ERROR) << "No ICU data was supplied.";
+    return false;
+  }
+
+  // The same sequence as InitializeICUFromDataFile(), with the data that the
+  // binary already holds instead of a memory-mapped file. ICU keeps the pointer
+  // for the life of the process, which is why the caller passes static data.
+  UErrorCode status = U_ZERO_ERROR;
+  udata_setCommonData(data.data(), &status);
+  if (U_FAILURE(status)) {
+    LOG(ERROR) << "Failed to set the ICU data: " << u_errorName(status);
+    return false;
+  }
+
+  // Never fall back to a data file, so a missing icudtl.dat cannot change how
+  // the process behaves.
+  udata_setFileAccess(UDATA_ONLY_PACKAGES, &status);
+  if (U_FAILURE(status)) {
+    LOG(ERROR) << "Failed to stop ICU from loading data files: "
+               << u_errorName(status);
+    return false;
+  }
+
+  return DoCommonInitialization();
+}
+
 void PreReadIcuData() {
 #if (ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_FILE) && BUILDFLAG(IS_WIN)
   if (!g_icudtl_mapped_file || !g_icudtl_mapped_file->IsValid()) {

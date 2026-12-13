@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "base/files/memory_mapped_file.h"
 #include "base/i18n/base_i18n_export.h"
 #include "build/build_config.h"
@@ -19,6 +20,16 @@ namespace base::i18n {
 // Call this function to load ICU's data tables for the current process.  This
 // function should be called before ICU is used.
 BASE_I18N_EXPORT bool InitializeICU();
+
+// Same as InitializeICU(), for a build that links the ICU data into its own
+// binary instead of shipping an icudtl.dat file next to it. |data| must stay
+// valid and unchanged for the life of the process, so it is a static buffer,
+// not a copy. Returns false when |data| is empty or ICU rejects it.
+//
+// LDE uses this so that the desktop needs no data file: see lumen/icu_data.h
+// and lumen/tools/gen_icu_data_asm.py.
+BASE_I18N_EXPORT bool InitializeICUFromStaticData(
+    base::span<const uint8_t> data);
 
 // Pre-reads the memory-mapped ICU data file from disk into memory on the
 // ThreadPool so that subsequent ICU lookups do not incur hard page faults.

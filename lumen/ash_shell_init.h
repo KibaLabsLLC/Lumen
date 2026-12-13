@@ -44,6 +44,8 @@ namespace kibaos {
 
 class KibaAssistant;
 class KibaWidgets;
+class LdeWaylandServer;
+class LdeWaylandWindows;
 class LumenContextFactory;
 class LumenViewsDelegate;
 class ShellGlue;
@@ -84,6 +86,10 @@ class AshShellInit {
   void StopShutdownSignalHandling();
   void OnShutdownPoll();
 
+  // Starts LDE's Wayland server, so the session is the Wayland server for other
+  // apps as well as their client. Called from Init() with --lde-wayland-server.
+  void StartWaylandServer();
+
   // True while the chromeos D-Bus clients exist. Ash reads them during
   // start-up, and they must outlive ash::Shell.
   bool dbus_clients_initialised_ = false;
@@ -97,6 +103,12 @@ class AshShellInit {
   // The Gummi assistant card, live for as long as the shell is. Empty when
   // there is no session bus for org.kibaos.Kiba1.
   std::unique_ptr<KibaAssistant> assistant_;
+  // LDE's Wayland server and the windows it draws into. They exist only with
+  // --lde-wayland-server. The server goes before the windows, and both go
+  // before ash::Shell::DeleteInstance(): their windows live in a shell
+  // container.
+  std::unique_ptr<LdeWaylandServer> wayland_server_;
+  std::unique_ptr<LdeWaylandWindows> wayland_windows_;
   // The system D-Bus connection the platform clients use. Null when no bus
   // answered, in which case the clients run as fakes.
   scoped_refptr<dbus::Bus> dbus_bus_;

@@ -9,6 +9,46 @@ import("//skia/features.gni")
 import("//tools/grit/repack.gni")
 import("//ui/gl/features.gni")
 
+declare_args() {
+  # The ICU data file that LDE links into its own binary, so that a session
+  # needs no icudtl.dat. The path is from the source root and is used at build
+  # time only: the data becomes part of the binary.
+  lde_icu_data_file = "//third_party/icu/chromeos/icudtl.dat"
+}
+
+# The ICU data tables, linked into the LDE binary.
+#
+# Chrome reads its tables from icudtl.dat next to the binary. LDE carries them
+# itself: this action turns the data file into one assembler .incbin, and the
+# linker merges it into the executable, so there is no data file to ship, to
+# install or to find at run time. lumen/main.cc loads it with
+# base::i18n::InitializeICUFromStaticData().
+#
+# The data file is not an input of the action on purpose. A build without it is
+# still a valid build: the action then writes an empty blob and LDE falls back
+# to loading icudtl.dat, which is the behaviour Chrome has.
+action("icu_data_asm") {
+  script = "tools/gen_icu_data_asm.py"
+  outputs = [ "$target_gen_dir/icu_data.S" ]
+  args = [
+    "--data",
+    rebase_path(lde_icu_data_file, root_build_dir),
+    "--src-root",
+    rebase_path("//", root_build_dir),
+    "--output",
+    rebase_path(outputs[0], root_build_dir),
+  ]
+}
+
+source_set("icu_data") {
+  sources = get_target_outputs(":icu_data_asm")
+  deps = [ ":icu_data_asm" ]
+
+  # An assembly file: no C++ checks apply to it.
+  configs -= [ "//build/config/compiler:chromium_code" ]
+  configs += [ "//build/config/compiler:no_chromium_code" ]
+}
+
 # KibaOS path, environment and preference glue.
 source_set("kibaos_glue") {
   sources = [
@@ -159,6 +199,36 @@ source_set("lde_in_process_compositor") {
   }
 }
 
+# LDE as a Wayland server.
+#
+# The Ozone Wayland platform (L1 in lde/PLAN.md) makes LDE a Wayland *client*.
+# This target is the other half: it owns a wl_display and speaks xdg-shell, so
+# the session can publish its own socket and show the apps that connect as
+# windows on the desktop. The protocol side runs on its own thread; the frames
+# it copies out of client shared memory are painted by LdeWaylandWindows on the
+# UI thread. Start it with --lde-wayland-server.
+source_set("lde_wayland_server") {
+  sources = [
+    "wayland/lde_wayland_server.cc",
+    "wayland/lde_wayland_server.h",
+    "wayland/lde_wayland_windows.cc",
+    "wayland/lde_wayland_windows.h",
+  ]
+  deps = [
+    "//ash",
+    "//ash/public/cpp",
+    "//base",
+    "//skia",
+    "//third_party/wayland:wayland_server",
+    "//third_party/wayland-protocols:xdg_shell_protocol",
+    "//ui/aura",
+    "//ui/base",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+}
+
 # AshShellInit brings up the embedder-owned platform pieces Ash requires
 # (Ozone, GL, display::Screen, ViewsDelegate, local-state prefs, and LDE's own
 # in-process compositor) and then creates ash::Shell.
@@ -178,6 +248,7 @@ source_set("ash_shell_init") {
     ":kibaos_glue",
     ":kibaos_widgets",
     ":lde_in_process_compositor",
+    ":lde_wayland_server",
     ":lumen_shell_delegate",
     "//ash",
     "//ash/keyboard/ui",
@@ -285,6 +356,7 @@ executable("lde") {
   sources = [ "main.cc" ]
   deps = [
     ":ash_shell_init",
+    ":icu_data",
     ":kibaos_glue",
     ":lumen_shell_delegate",
     "//base",
@@ -294,13 +366,14 @@ executable("lde") {
     "//ui/base",
   ]
 
-  # The runtime files the shell reads from its own directory: the ICU data and
-  # the three paks built above.
+  # The runtime files the shell reads from its own directory: the three paks
+  # built above. The ICU data is not here: it is linked into this binary
+  # (:icu_data), so the session needs no icudtl.dat. Put
+  # "//third_party/icu:icudata" back in this list to ship the file as well.
   data_deps = [
     ":lumen_common_pak",
     ":lumen_locale_pak",
     ":lumen_resources_pak",
-    "//third_party/icu:icudata",
   ]
 }
 

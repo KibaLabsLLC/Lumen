@@ -14,6 +14,7 @@
 #include "ash/shell_init_params.h"
 #include "base/check.h"
 #include "base/command_line.h"
+#include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/run_loop.h"
@@ -33,6 +34,8 @@
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/kibaos_widgets.h"
 #include "lumen/lumen_context_factory.h"
+#include "lumen/wayland/lde_wayland_server.h"
+#include "lumen/wayland/lde_wayland_windows.h"
 #include "lumen/lumen_keyboard_ui_factory.h"
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_views_delegate.h"
@@ -43,6 +46,9 @@
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
+#include "ui/display/display.h"
+#include "ui/display/screen.h"
+#include "ui/gfx/geometry/size.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
 #include "ui/ozone/public/ozone_platform.h"
@@ -63,6 +69,15 @@ void OnShutdownSignal(int signal_number) {
 // session manager stops the UI with SIGTERM, so shutdown latency matters more
 // than the (negligible) cost of two wakeups per second.
 constexpr base::TimeDelta kShutdownPollInterval = base::Milliseconds(250);
+
+// LDE as a Wayland server. With this switch the session publishes a Wayland
+// socket and shows every client toplevel as a window of its own, which is the
+// compositor role of a desktop. The next app that starts with
+// WAYLAND_DISPLAY=<socket name> (the server logs it) is then an LDE client.
+constexpr char kLdeWaylandServerSwitch[] = "lde-wayland-server";
+// The socket name to ask for. Empty asks libwayland for the next free name
+// (wayland-0, wayland-1, ...).
+constexpr char kLdeWaylandSocketSwitch[] = "lde-wayland-socket";
 
 // Connects to the system D-Bus, or returns null when no bus answers.
 //
@@ -280,6 +295,13 @@ bool AshShellInit::Init(ShellGlue* glue) {
     assistant_.reset();
   }
 
+  // The Wayland server needs the shell's containers for the windows it shows,
+  // so it starts here and not in InitPlatform().
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          kLdeWaylandServerSwitch)) {
+    StartWaylandServer();
+  }
+
   initialised_ = true;
   LOG(INFO) << "Ash shell created and initialised.";
   return true;
@@ -313,6 +335,52 @@ void AshShellInit::Quit(int exit_code) {
   } else {
     quit_requested_ = true;
   }
+}
+
+void AshShellInit::StartWaylandServer() {
+  aura::Window* container = ash::Shell::GetContainer(
+      ash::Shell::GetPrimaryRootWindow(), ash::kShellWindowId_DefaultContainer);
+  if (!container) {
+    LOG(WARNING) << "No default window container; the Wayland server is off.";
+    return;
+  }
+
+  wayland_windows_ = std::make_unique<LdeWaylandWindows>();
+  wayland_windows_->Start(container);
+
+  // The callbacks run on this thread and reach the windows through an unowned
+  // pointer, which is safe because Shutdown() stops the server before the
+  // windows go away.
+  wayland_server_ = std::make_unique<LdeWaylandServer>(
+      base::BindRepeating(&LdeWaylandWindows::OnSurfaceFrame,
+                          base::Unretained(wayland_windows_.get())),
+      base::BindRepeating(&LdeWaylandWindows::OnSurfaceClosed,
+                          base::Unretained(wayland_windows_.get())));
+
+  const std::string socket_name =
+      base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
+          kLdeWaylandSocketSwitch);
+
+  // The wl_output global reports the primary display, so a client sizes its
+  // surface the same way a window on this desktop is sized.
+  gfx::Size output_size;
+  if (display::Screen* screen = display::Screen::Get()) {
+    output_size = screen->GetPrimaryDisplay().bounds().size();
+  }
+
+  if (!wayland_server_->Start(socket_name, output_size)) {
+    LOG(ERROR) << "LDE could not start its Wayland server; the session has no "
+                  "Wayland socket.";
+    wayland_server_.reset();
+    wayland_windows_.reset();
+    return;
+  }
+
+  LOG(INFO) << "LDE Wayland server is listening on "
+            << wayland_server_->socket_name()
+            << ". Start another app with WAYLAND_DISPLAY="
+            << wayland_server_->socket_name()
+            << " and it becomes a window on this desktop.";
 }
 
 void AshShellInit::StartShutdownSignalHandling() {
@@ -359,7 +427,11 @@ void AshShellInit::Shutdown() {
 
   if (ash::Shell::HasInstance()) {
     // The card is parented to the root window and the widgets to a shell
-    // container, so they have to go before the shell destroys its windows.
+    // container, so they have to go before the shell destroys its windows. The
+    // Wayland server goes before the windows it draws into, and joins its own
+    // thread, so no frame arrives after the windows are gone.
+    wayland_server_.reset();
+    wayland_windows_.reset();
     widgets_.reset();
     assistant_.reset();
 

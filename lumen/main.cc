@@ -11,6 +11,7 @@
 
 #include "base/at_exit.h"
 #include "base/base_paths.h"
+#include "base/containers/span.h"
 #include "base/base_switches.h"
 #include "base/command_line.h"
 #include "base/feature_list.h"
@@ -26,6 +27,7 @@
 #include "base/task/single_thread_task_executor.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "lumen/ash_shell_init.h"
+#include "lumen/icu_data.h"
 #include "lumen/kibaos_environment.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "mojo/core/embedder/embedder.h"
@@ -35,10 +37,11 @@
 
 namespace {
 
-// Ash resolves its paks and the ICU data through base::DIR_ASSETS. Chrome's
-// browser process used to point that key at the installed resources; Lumen
-// points it at the directory of its own binary, which is where the build puts
-// icudtl.dat, chrome_100_percent.pak, resources.pak and locales/en-US.pak.
+// Ash resolves its paks and, when the binary has no ICU data of its own, the
+// ICU data file through base::DIR_ASSETS. Chrome's browser process used to
+// point that key at the installed resources; Lumen points it at the directory
+// of its own binary, which is where the build puts chrome_100_percent.pak,
+// resources.pak and locales/en-US.pak.
 void SetAssetPath() {
   base::FilePath exe_path;
   if (!base::PathService::Get(base::FILE_EXE, &exe_path)) {
@@ -133,17 +136,28 @@ int main(int argc, char** argv) {
 
   // The asset key must be set before ICU looks for its data file.
   SetAssetPath();
-  if (!base::i18n::InitializeICU()) {
-    // Say which file was missing and whether it is there, because the two
-    // causes need different fixes: a build that does not copy the data, or a
-    // binary that runs from a directory other than the one it was built in.
+
+  // LDE carries the ICU tables in its own binary (lumen/icu_data.h), so a
+  // session needs no icudtl.dat: the build links the data in
+  // (lumen/BUILD.gn, lde_icu_data_file). A build that found no data file links
+  // an empty blob, and this falls back to the file, the way Chrome does.
+  const base::span<const uint8_t> icu_data = kibaos::EmbeddedIcuData();
+  const bool icu_loaded =
+      icu_data.empty() ? base::i18n::InitializeICU()
+                       : base::i18n::InitializeICUFromStaticData(icu_data);
+  if (!icu_loaded) {
+    // Say how much data the binary holds and whether the file is there,
+    // because the two causes need different fixes: a build that linked no data,
+    // or a binary that runs from a directory other than its build directory.
     base::FilePath assets;
     base::PathService::Get(base::DIR_ASSETS, &assets);
-    const base::FilePath icu_data = assets.AppendASCII("icudtl.dat");
-    LOG(ERROR) << "Failed to load " << icu_data.value() << " ("
-               << (base::PathExists(icu_data) ? "the file is there"
-                                              : "no such file")
-               << "). The build must copy icudtl.dat next to the binary.";
+    const base::FilePath icu_file = assets.AppendASCII("icudtl.dat");
+    LOG(ERROR) << "Failed to load the ICU data. The binary holds "
+               << icu_data.size() << " bytes of it, and " << icu_file.value()
+               << " is "
+               << (base::PathExists(icu_file) ? "there" : "not there")
+               << ". The build must link the data (lumen/BUILD.gn: "
+                  "lde_icu_data_file) or put icudtl.dat next to the binary.";
     return 1;
   }
 
