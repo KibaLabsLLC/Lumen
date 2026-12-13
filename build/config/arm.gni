@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/config/v8_target_cpu.gni")
+import("//build/config/cpu_arch.gni")
 
 # TODO(thakis): Remove all uses of these, then remove the variables.
 arm_fpu = "neon"
@@ -13,7 +13,7 @@ arm_optionally_use_neon = false
 # ARM code is being compiled.  But they can also be relevant in the
 # other contexts when the code will change its behavior based on the
 # cpu it wants to generate code for.
-if (current_cpu == "arm" || v8_current_cpu == "arm") {
+if (current_cpu == "arm" || current_cpu_arch == "arm") {
   declare_args() {
     # Version of the ARM processor when compiling on ARM. Ignored on non-ARM
     # platforms.
@@ -49,12 +49,7 @@ if (current_cpu == "arm" || v8_current_cpu == "arm") {
     }
 
     if (arm_float_abi == "") {
-      if (current_os == "linux" && target_cpu != v8_target_cpu) {
-        # Default to the same as Android for V8 simulator builds.
-        arm_float_abi = "softfp"
-      } else {
-        arm_float_abi = "hard"
-      }
+      arm_float_abi = "hard"
     }
   } else if (arm_version == 8) {
     if (arm_arch == "") {
@@ -64,8 +59,8 @@ if (current_cpu == "arm" || v8_current_cpu == "arm") {
       arm_float_abi = "hard"
     }
   }
-} else if (current_cpu == "arm64" || v8_current_cpu == "arm64" ||
-           current_cpu == "arm64e" || v8_current_cpu == "arm64e") {
+} else if (current_cpu == "arm64" || current_cpu_arch == "arm64" ||
+           current_cpu == "arm64e" || current_cpu_arch == "arm64e") {
   # arm64 supports only "hard".
   arm_float_abi = "hard"
 

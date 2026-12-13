@@ -1,0 +1,30 @@
+# Copyright 2016 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# The architecture the build is for, as the architecture configs name it.
+#
+# This file used to be v8_target_cpu.gni, with the arguments v8_target_cpu and
+# v8_current_cpu. V8 can generate code for one architecture and run it on
+# another (arm code under an x86 simulator), so the build carried a second
+# architecture next to target_cpu, and the V8 toolchains set it per build.
+# LDE has no V8 and those toolchains are gone, so there is only one
+# architecture, and these arguments now hold target_cpu and current_cpu for
+# the files that read them.
+
+declare_args() {
+  # The architecture the target code runs on. Empty means target_cpu. It can
+  # be set on its own for a cross build that needs the configs of another
+  # architecture.
+  target_cpu_arch = ""
+}
+
+if (target_cpu_arch == "") {
+  target_cpu_arch = target_cpu
+}
+
+declare_args() {
+  # The architecture of the code the current toolchain compiles. Toolchains
+  # set it in toolchain_args; by default it is the target architecture.
+  current_cpu_arch = target_cpu_arch
+}

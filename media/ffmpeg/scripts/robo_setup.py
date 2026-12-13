@@ -123,10 +123,7 @@ def Ensurex86ChromeOutputDir(robo_configuration):
       robo_configuration: current RoboConfiguration.
     """
 
-    opts = CreateDefaultGnArgs() + (
-        "target_cpu=\"x86\"",
-        "v8_target_cpu=\"arm\"",
-    )
+    opts = CreateDefaultGnArgs() + ("target_cpu=\"x86\"",)
     CreateAndInitOutputDirectory(
         robo_configuration, robo_configuration.relative_x86_directory(), opts
     )

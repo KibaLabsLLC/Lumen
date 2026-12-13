@@ -9,7 +9,7 @@ import("//build/config/cronet/config.gni")
 import("//build/config/rust.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("//build/config/sysroot.gni")
-import("//build/config/v8_target_cpu.gni")
+import("//build/config/cpu_arch.gni")
 import("//build/toolchain/cc_wrapper.gni")
 import("//build/toolchain/rbe.gni")
 import("//build/toolchain/toolchain.gni")
@@ -133,8 +133,8 @@ template("single_gcc_toolchain") {
       # set on those toolchains.
       host_toolchain = host_toolchain
 
-      if (!defined(invoker_toolchain_args.v8_current_cpu)) {
-        v8_current_cpu = invoker_toolchain_args.current_cpu
+      if (!defined(invoker_toolchain_args.current_cpu_arch)) {
+        current_cpu_arch = invoker_toolchain_args.current_cpu
       }
 
       # These are set for some non-host toolchain e.g. system_allocator which

@@ -664,5 +664,49 @@ LDE its own product and give a Wayland path to test on.
   read, not generated, and no `build_webui`, lit, polymer or mojo target was
   built. A `gn gen` on the package tree is the real test.
 
+- **The architecture arguments are renamed.** `build/config/v8_target_cpu.gni`
+  is now `build/config/cpu_arch.gni`, `v8_target_cpu` is `target_cpu_arch`,
+  and `v8_current_cpu` is `current_cpu_arch`.
+
+  The file existed so that V8 could generate code for one architecture and run
+  it on another. Its branches named the four Linux `clang_*_v8_*` toolchains
+  (deleted) and had an `is_msan` case that forced `arm64` so V8's simulator
+  code got sanitizer coverage. LDE has no V8, so there is one architecture:
+  `target_cpu_arch` defaults to `target_cpu`, and `current_cpu_arch` to
+  `target_cpu_arch`. `build/toolchain/gcc_toolchain.gni` still fills
+  `current_cpu_arch` from each toolchain's `current_cpu`, so a cross toolchain
+  keeps its own architecture.
+
+  Readers updated: `build/config/arm.gni`, `build/config/mips.gni`,
+  `build/config/riscv.gni` and `build/toolchain/gcc_toolchain.gni`.
+  `build/config/loongarch64.gni` imported the file but read neither argument,
+  so its import is gone.
+
+  Two V8-only branches went with the rename: `arm.gni`'s
+  `if (current_os == "linux" && target_cpu != v8_target_cpu)` float-ABI choice
+  (always false now, it was for V8 simulator builds), and
+  `media/ffmpeg/scripts/robo_setup.py` passed `v8_target_cpu="arm"` as a gn
+  arg.
+
+  The names are `target_cpu_arch` and `current_cpu_arch`, not `target_arch`
+  and `current_arch`, because
+  `components/safe_browsing/content/resources/download_file_types/BUILD.gn`
+  already has a local `target_arch` that holds an OS name.
+
+  **Checked:** no `.gn`, `.gni` or `DEPS` file has `v8_target_cpu`,
+  `v8_current_cpu` or an import of `v8_target_cpu.gni` (only the comment in
+  the new file names them). Every file that reads the new names imports
+  `//build/config/cpu_arch.gni`. Braces balance in all six files,
+  `robo_setup.py` compiles, `v8_args_sweep.py` and `v8_sweep.py` still pass,
+  and `testonly_sweep.py //lumen:lde` still prints 2,051 targets with no edge.
+
+  **Not checked:** no `gn`, so nothing was generated or compiled. The old
+  argument is still set in `infra/config/gn_args/gn_args.star` (three
+  places), in the generated builder files under
+  `infra/config/generated/builders/` and in
+  `third_party/pyjson5/src/benchmarks/mb_config.json`. Those are V8-ARM CI bot
+  configs, not the LDE build; gn would reject the argument on those bots, so
+  they need editing and regenerating together before those bots run again.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
