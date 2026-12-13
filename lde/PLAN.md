@@ -575,5 +575,47 @@ LDE its own product and give a Wayland path to test on.
   mention V8 (`net/log/net_log_event_type_list.h`, `base/threading`, the
   proxy resolver mojom).
 
+- **V8 build arguments: no read is left unbound.** `//v8/gni/v8.gni`
+  declared the `v8_*` arguments. Any gn file that reads one now stops with
+  "Undefined identifier". New checker: `tools/lumen/v8_args_sweep.py`. It
+  reads the same 1,156 gn files as `v8_sweep.py` (`.gn`, `//BUILD.gn`, the
+  BUILD.gn files of the LDE closure and everything they import) and reports
+  each read of `v8_*`, `use_v8_context_snapshot`, `include_both_v8_snapshots`
+  or `v8_context_snapshot_filename` that no loaded file defines.
+
+  Result: none. The only V8 names the LDE build reads are `v8_target_cpu` and
+  `v8_current_cpu`. `build/config/v8_target_cpu.gni` still defines both, and
+  every file that reads them imports it: `build/config/arm.gni`,
+  `mips.gni`, `riscv.gni`, `loongarch64.gni` and
+  `build/toolchain/gcc_toolchain.gni`.
+
+  One file outside the LDE build read a removed argument and imported the
+  deleted `//v8/gni/v8.gni`: `testing/libfuzzer/fuzzers/BUILD.gn`. It read
+  `v8_enable_webassembly`. Its V8 fuzzers are gone with it: the `v8_fuzzer`
+  template, the 15 fuzzers that used it, the two JavaScript parser fuzzers,
+  `v8_fully_instrumented_fuzzer`, the inspector corpus action, and the sources
+  and wasm corpus only they used. `testing/libfuzzer/fuzzilli/` (the V8
+  coverage driver) is deleted, and its branch is out of
+  `testing/libfuzzer/BUILD.gn`.
+
+  **Checked:** `tools/lumen/v8_args_sweep.py` prints "read 1,156 gn files"
+  and "no unbound v8_* identifier in the files an LDE build loads" (exit 0).
+  `tools/lumen/v8_sweep.py` still passes, `testonly_sweep.py //lumen:lde`
+  still prints 2,051 targets with no production -> test-only edge, and both
+  edited BUILD.gn files keep balanced braces.
+
+  **Not checked:** no `gn`, so the sweep's reading is static: it sees the
+  files the LDE closure loads, not every file a `gn gen` of another target
+  would load. The sweep also cannot resolve two `import()`s with a variable
+  name (crashpad's sysroot and `build_overrides/wayland.gni`); neither concerns
+  V8.
+
+  **Correction to the pass above:** its tree-wide claim used ripgrep, which
+  skips some paths in this checkout. `grep -rn` still finds `//v8` or `//gin`
+  in `components/translate/content/renderer`, `components/plugins/renderer`,
+  `components/safe_browsing/content/renderer/phishing_classifier` and
+  `build/private_code_test`. All four are renderer or test code that LDE never
+  builds and gn never loads for it; nothing in the LDE graph names them.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
