@@ -5,8 +5,6 @@
 source_set("content") {
   sources = [
     "engagement_type.h",
-    "site_engagement_helper.cc",
-    "site_engagement_helper.h",
     "site_engagement_metrics.cc",
     "site_engagement_metrics.h",
     "site_engagement_observer.cc",

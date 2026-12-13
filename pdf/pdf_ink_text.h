@@ -163,8 +163,8 @@ struct InkTextLine {
   InkTextLine& operator=(InkTextLine&&) noexcept;
   ~InkTextLine();
 
-  // Convert <textarea> metrics from blink::WebFormControlElement::GetTextInfo()
-  // into `InkTextLine` objects, each containing one or more `InkTextInfo`s for
+  // Convert <textarea> metrics from a form control element's text info into
+  // `InkTextLine` objects, each containing one or more `InkTextInfo`s for
   // the glyphs of each text FPDF_PAGEOBJECT. Runs without glyphs/typeface runs
   // are skipped.
   //

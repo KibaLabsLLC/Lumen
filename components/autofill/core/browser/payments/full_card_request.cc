@@ -53,8 +53,6 @@ void FullCardRequest::GetFullCard(
     std::optional<std::string> context_token) {
   DCHECK(ui_delegate);
   GetFullCardImpl(std::move(card), reason, result_delegate, ui_delegate,
-                  /*fido_assertion_info=*/std::nullopt,
-                  /*fido_authenticator_response=*/std::nullopt,
                   /*last_committed_primary_main_frame_origin=*/std::nullopt,
                   /*context_token=*/std::move(context_token),
                   /*selected_challenge_option=*/std::nullopt);
@@ -73,43 +71,9 @@ void FullCardRequest::GetFullVirtualCardViaCVC(
   DCHECK(!vcn_context_token.empty());
   DCHECK(selected_challenge_option.type == CardUnmaskChallengeOptionType::kCvc);
   GetFullCardImpl(std::move(card), reason, result_delegate, ui_delegate,
-                  /*fido_assertion_info=*/std::nullopt,
-                  /*fido_authenticator_response=*/std::nullopt,
                   std::move(last_committed_primary_main_frame_origin),
                   std::move(vcn_context_token),
                   std::move(selected_challenge_option));
-}
-
-void FullCardRequest::GetFullCardViaFIDO(
-    CreditCard card,
-    PaymentsAutofillClient::UnmaskCardReason reason,
-    base::WeakPtr<ResultDelegate> result_delegate,
-    base::DictValue fido_assertion_info,
-    std::optional<GURL> last_committed_primary_main_frame_origin,
-    std::optional<std::string> context_token) {
-  GetFullCardImpl(std::move(card), reason, result_delegate, nullptr,
-                  std::move(fido_assertion_info),
-                  /*fido_authenticator_response=*/std::nullopt,
-                  std::move(last_committed_primary_main_frame_origin),
-                  std::move(context_token),
-                  /*selected_challenge_option=*/std::nullopt);
-}
-
-void FullCardRequest::GetFullCardViaFidoEnrollment(
-    CreditCard card,
-    PaymentsAutofillClient::UnmaskCardReason reason,
-    base::WeakPtr<ResultDelegate> result_delegate,
-    base::DictValue fido_authenticator_response) {
-  // The server does not support enrolling into FIDO authentication while
-  // unmasking a virtual card.
-  DCHECK_NE(card.record_type(), CreditCard::RecordType::kVirtualCard);
-  GetFullCardImpl(std::move(card), reason, result_delegate,
-                  /*ui_delegate=*/nullptr,
-                  /*fido_assertion_info=*/std::nullopt,
-                  std::move(fido_authenticator_response),
-                  /*last_committed_primary_main_frame_origin=*/std::nullopt,
-                  /*context_token=*/std::nullopt,
-                  /*selected_challenge_option=*/std::nullopt);
 }
 
 void FullCardRequest::GetFullCardImpl(
@@ -117,18 +81,12 @@ void FullCardRequest::GetFullCardImpl(
     PaymentsAutofillClient::UnmaskCardReason reason,
     base::WeakPtr<ResultDelegate> result_delegate,
     base::WeakPtr<UIDelegate> ui_delegate,
-    std::optional<base::DictValue> fido_assertion_info,
-    std::optional<base::DictValue> fido_authenticator_response,
     std::optional<GURL> last_committed_primary_main_frame_origin,
     std::optional<std::string> context_token,
     std::optional<CardUnmaskChallengeOption> selected_challenge_option) {
-  // Retrieval of card information should happen via exactly one of CVC auth,
-  // FIDO auth, or FIDO enrollment. Use `ui_delegate`'s existence as evidence of
-  // doing CVC auth, `fido_assertion_info` as evidence of doing FIDO auth, and
-  // `fido_authenticator_response` as evidence of doing FIDO enrollment.
-  DCHECK_EQ(!!ui_delegate + fido_assertion_info.has_value() +
-                fido_authenticator_response.has_value(),
-            1);
+  // Retrieval of card information happens via CVC auth, so a UI delegate is
+  // required.
+  DCHECK(ui_delegate);
   DCHECK(result_delegate);
 
   // Only masked server cards and virtual cards are unmasked through
@@ -166,10 +124,6 @@ void FullCardRequest::GetFullCardImpl(
   request_->billing_customer_number =
       GetBillingCustomerId(GetPaymentsDataManager());
 
-  request_->fido_assertion_info = std::move(fido_assertion_info);
-  request_->fido_authenticator_response =
-      std::move(fido_authenticator_response);
-
   // Add appropriate ClientBehaviorConstants to the request based on the
   // user experience.
   if (ShouldShowCardMetadata(request_->card)) {
@@ -181,15 +135,10 @@ void FullCardRequest::GetFullCardImpl(
         ClientBehaviorConstants::kShowingCardBenefits);
   }
 
-  // If there is a UI delegate, then perform a CVC check.
-  // Otherwise, continue and use `fido_assertion_info` or
-  // `fido_authenticator_response` to unmask.
-  if (ui_delegate_) {
-    ui_delegate_->ShowUnmaskPrompt(
-        request_->card,
-        CardUnmaskPromptOptions(request_->selected_challenge_option, reason),
-        weak_ptr_factory_.GetWeakPtr());
-  }
+  ui_delegate_->ShowUnmaskPrompt(
+      request_->card,
+      CardUnmaskPromptOptions(request_->selected_challenge_option, reason),
+      weak_ptr_factory_.GetWeakPtr());
 
   autofill_client_->GetPaymentsAutofillClient()->LoadRiskData(
       base::BindOnce(&FullCardRequest::OnDidGetUnmaskRiskData,
@@ -242,9 +191,7 @@ bool FullCardRequest::ShouldOfferFidoAuth() const {
 
 void FullCardRequest::OnDidGetUnmaskRiskData(const std::string& risk_data) {
   request_->risk_data = risk_data;
-  if (!request_->user_response.cvc.empty() ||
-      request_->fido_assertion_info.has_value() ||
-      request_->fido_authenticator_response.has_value()) {
+  if (!request_->user_response.cvc.empty()) {
     SendUnmaskCardRequest();
   }
 }
@@ -385,10 +332,6 @@ void FullCardRequest::OnDidGetRealPan(
     case PaymentsRpcResult::kNone:
       NOTREACHED();
   }
-}
-
-void FullCardRequest::OnFIDOVerificationCancelled() {
-  Reset();
 }
 
 void FullCardRequest::Reset() {

@@ -198,38 +198,6 @@ void AsyncDomStorageDatabase::PutMetadata(DomStorageDatabase::Metadata metadata,
       std::move(callback));
 }
 
-void AsyncDomStorageDatabase::DeleteStorageKeysFromSession(
-    std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
-    std::vector<DomStorageDatabase::MapLocator> maps_to_delete,
-    StatusCallback callback) {
-  CHECK(is_database_opened_);
-
-  if (migration_state_ == MigrationState::kMigrating) {
-    tasks_blocked_on_migration_.push_back(
-        base::BindOnce(&AsyncDomStorageDatabase::DeleteStorageKeysFromSession,
-                       weak_ptr_factory_.GetWeakPtr(), std::move(session_id),
-                       std::move(metadata_to_delete), std::move(maps_to_delete),
-                       std::move(callback)));
-    return;
-  }
-
-  RunTaskOnDbSequenceAndRecordHistograms(
-      "DeleteStorageKeysFromSession",
-      base::BindOnce(
-          [](std::string session_id,
-             std::vector<blink::StorageKey> metadata_to_delete,
-             std::vector<DomStorageDatabase::MapLocator> maps_to_delete,
-             DomStorageDatabase* database) {
-            return database->DeleteStorageKeysFromSession(
-                std::move(session_id), std::move(metadata_to_delete),
-                std::move(maps_to_delete));
-          },
-          std::move(session_id), std::move(metadata_to_delete),
-          std::move(maps_to_delete)),
-      std::move(callback));
-}
-
 void AsyncDomStorageDatabase::DeleteSessions(
     std::vector<std::string> session_ids,
     std::vector<DomStorageDatabase::MapLocator> maps_to_delete,

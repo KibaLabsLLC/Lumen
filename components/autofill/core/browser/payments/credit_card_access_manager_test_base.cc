@@ -31,9 +31,7 @@
 #include "testing/gmock/include/gmock/gmock.h"
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-#include "components/autofill/core/browser/payments/test_credit_card_fido_authenticator.h"
 #include "components/autofill/core/browser/payments/test_internal_authenticator.h"
-#include "components/autofill/core/browser/strike_databases/payments/fido_authentication_strike_database.h"
 #endif
 
 namespace autofill {
@@ -105,11 +103,6 @@ void CreditCardAccessManagerTestBase::SetUp() {
 
   CreateAutofillDriver();
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  test_api(credit_card_access_manager())
-      .set_fido_authenticator(std::make_unique<TestCreditCardFidoAuthenticator>(
-          &autofill_driver(), &autofill_client()));
-#endif
   payments_autofill_client().set_otp_authenticator(
       std::make_unique<TestCreditCardOtpAuthenticator>(&autofill_client()));
 
@@ -131,7 +124,6 @@ void CreditCardAccessManagerTestBase::ResetFetchCreditCard() {
   test_api(credit_card_access_manager()).set_can_fetch_unmask_details(true);
   test_api(credit_card_access_manager())
       .set_unmask_details_request_in_progress(false);
-  test_api(credit_card_access_manager()).set_is_user_verifiable(std::nullopt);
 }
 
 void CreditCardAccessManagerTestBase::ClearCards() {
@@ -230,27 +222,6 @@ bool CreditCardAccessManagerTestBase::GetRealPanForCVCAuth(
 }
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-void CreditCardAccessManagerTestBase::AddMaxStrikes() {
-  auto* strike_database =
-      GetFIDOAuthenticator()->GetOrCreateFidoAuthenticationStrikeDatabase();
-  CHECK(strike_database);
-  strike_database->AddStrikes(strike_database->GetMaxStrikesLimit());
-}
-
-void CreditCardAccessManagerTestBase::ClearStrikes() {
-  auto* strike_database =
-      GetFIDOAuthenticator()->GetOrCreateFidoAuthenticationStrikeDatabase();
-  CHECK(strike_database);
-  strike_database->ClearAllStrikes();
-}
-
-int CreditCardAccessManagerTestBase::GetStrikes() {
-  auto* strike_database =
-      GetFIDOAuthenticator()->GetOrCreateFidoAuthenticationStrikeDatabase();
-  CHECK(strike_database);
-  return strike_database->GetStrikes();
-}
-
 base::DictValue CreditCardAccessManagerTestBase::GetTestRequestOptions(
     bool return_invalid_request_options) {
   base::DictValue request_options;
@@ -275,54 +246,6 @@ base::DictValue CreditCardAccessManagerTestBase::GetTestCreationOptions() {
   creation_options.Set("challenge", base::Value(kTestChallenge));
   creation_options.Set("relying_party_id", base::Value(kGooglePaymentsRpid));
   return creation_options;
-}
-
-bool CreditCardAccessManagerTestBase::GetRealPanForFIDOAuth(
-    PaymentsRpcResult result,
-    const std::string& real_pan,
-    const std::string& dcvv,
-    bool is_virtual_card) {
-  payments::FullCardRequest* full_card_request =
-      GetFIDOAuthenticator()->full_card_request_.get();
-
-  if (!full_card_request) {
-    return false;
-  }
-
-  payments::UnmaskResponseDetails response;
-  response.card_type = is_virtual_card ? PaymentsRpcCardType::kVirtualCard
-                                       : PaymentsRpcCardType::kServerCard;
-  full_card_request->OnDidGetRealPan(
-      result, response.with_real_pan(real_pan).with_dcvv(dcvv));
-  return true;
-}
-
-void CreditCardAccessManagerTestBase::OptChange(PaymentsRpcResult result,
-                                                bool user_is_opted_in,
-                                                bool include_creation_options,
-                                                bool include_request_options) {
-  payments::OptChangeResponseDetails response;
-  response.user_is_opted_in = user_is_opted_in;
-  if (include_creation_options) {
-    response.fido_creation_options = GetTestCreationOptions();
-  }
-  if (include_request_options) {
-    response.fido_request_options = GetTestRequestOptions();
-  }
-  GetFIDOAuthenticator()->OnDidGetOptChangeResult(result, response);
-}
-
-TestCreditCardFidoAuthenticator*
-CreditCardAccessManagerTestBase::GetFIDOAuthenticator() {
-  return static_cast<TestCreditCardFidoAuthenticator*>(
-      credit_card_access_manager().GetOrCreateFidoAuthenticator());
-}
-#endif
-
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
-void CreditCardAccessManagerTestBase::AcceptWebauthnOfferDialog(
-    bool did_accept) {
-  GetFIDOAuthenticator()->OnWebauthnOfferDialogUserResponse(did_accept);
 }
 #endif
 
@@ -358,8 +281,6 @@ UnmaskAuthFlowType CreditCardAccessManagerTestBase::GetUnmaskAuthFlowType() {
 
 void CreditCardAccessManagerTestBase::
     MockCardUnmaskFlowUpToAuthenticationSelectionDialogAccepted(
-        bool fido_authenticator_is_user_opted_in,
-        bool is_user_verifiable,
         const std::vector<CardUnmaskChallengeOption>& challenge_options,
         int selected_index,
         CreditCard::RecordType record_type,
@@ -369,16 +290,6 @@ void CreditCardAccessManagerTestBase::
   const CreditCard* card =
       personal_data().payments_data_manager().GetCreditCardByGUID(kTestGUID);
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  fido_authenticator().set_is_user_opted_in(
-      fido_authenticator_is_user_opted_in);
-#endif
-
-  // TODO(crbug.com/40197696): Switch to SetUserVerifiable after moving all
-  // |is_user_verifiable_| related logic from CreditCardAccessManager to
-  // CreditCardFidoAuthenticator.
-  test_api(credit_card_access_manager())
-      .set_is_user_verifiable(is_user_verifiable);
   credit_card_access_manager().FetchCreditCard(
       card, /*require_user_confirmation=*/false,
       base::BindOnce(&TestAccessor::OnCreditCardFetched,
@@ -393,34 +304,9 @@ void CreditCardAccessManagerTestBase::
       RiskBasedAuthenticationResponse::Result::kAuthenticationRequired;
   response.context_token = "fake_context_token";
   response.card_unmask_challenge_options = challenge_options;
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  if (fido_authenticator_is_user_opted_in) {
-    response.fido_request_options = GetTestRequestOptions();
-  }
-#endif
   credit_card_access_manager().OnRiskBasedAuthenticationResponseReceived(
       response);
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  // This if-statement ensures that fido-related flows run correctly.
-  if (fido_authenticator_is_user_opted_in) {
-    // Expect the CreditCardAccessManager invokes the FIDO authenticator
-    // first.
-    ASSERT_TRUE(fido_authenticator().authenticate_invoked());
-    EXPECT_EQ(fido_authenticator().card().number(),
-              base::UTF8ToUTF16(std::string(kTestNumber)));
-    EXPECT_EQ(fido_authenticator().card().record_type(),
-              CreditCard::RecordType::kVirtualCard);
-    ASSERT_TRUE(fido_authenticator().context_token().has_value());
-    EXPECT_EQ(fido_authenticator().context_token().value(),
-              "fake_context_token");
-
-    CreditCardFidoAuthenticator::FidoAuthenticationResponse fido_response{
-        .did_succeed = false};
-    test_api(credit_card_access_manager())
-        .OnFIDOAuthenticationComplete(fido_response);
-  }
-#endif
 
   const CardUnmaskChallengeOption& challenge_option =
       challenge_options[selected_index];
@@ -501,14 +387,6 @@ void CreditCardAccessManagerTestBase::VerifyOnSelectChallengeOptionInvoked() {
   EXPECT_EQ(otp_authenticator().context_token(), "fake_context_token");
 }
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-TestCreditCardFidoAuthenticator&
-CreditCardAccessManagerTestBase::fido_authenticator() {
-  return static_cast<TestCreditCardFidoAuthenticator&>(
-      *credit_card_access_manager().GetOrCreateFidoAuthenticator());
-}
-#endif
-
 payments::TestPaymentsNetworkInterface&
 CreditCardAccessManagerTestBase::payments_network_interface() {
   return static_cast<payments::TestPaymentsNetworkInterface&>(
@@ -518,18 +396,6 @@ CreditCardAccessManagerTestBase::payments_network_interface() {
 TestPersonalDataManager& CreditCardAccessManagerTestBase::personal_data() {
   return autofill_client().GetPersonalDataManager();
 }
-
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-void CreditCardAccessManagerTestBase::OptUserInToFido() {
-  std::string other_server_id = "00000000-0000-0000-0000-000000000034";
-  // Add a random FIDO eligible card, it will return RequestOptions in unmask
-  // details.
-  payments_network_interface().AddFidoEligibleCard(
-      other_server_id, kCredentialId, kGooglePaymentsRpid);
-  GetFIDOAuthenticator()->SetUserVerifiable(true);
-  SetCreditCardFIDOAuthEnabled(true);
-}
-#endif
 
 void CreditCardAccessManagerTestBase::
     PrepareToFetchCreditCardAndWaitForCallbacks() {

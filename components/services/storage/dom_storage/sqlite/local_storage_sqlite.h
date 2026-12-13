@@ -61,7 +61,7 @@ class LocalStorageSqlite : public DomStorageDatabase,
   DbStatus PutMetadata(Metadata metadata) override;
   DbStatus DeleteStorageKeysFromSession(
       std::string session_id,
-      std::vector<blink::StorageKey> metadata_to_delete,
+      std::vector<url::Origin> metadata_to_delete,
       std::vector<MapLocator> maps_to_delete) override;
   DbStatus DeleteSessions(std::vector<std::string> session_ids,
                           std::vector<MapLocator> maps_to_delete) override;
@@ -78,14 +78,14 @@ class LocalStorageSqlite : public DomStorageDatabase,
   // given `storage_key`. Returns `std::nullopt` if no map exists for
   // `storage_key`.
   StatusOr<std::optional<int64_t>> FindMapId(
-      const blink::StorageKey& storage_key);
+      const url::Origin& storage_key);
 
   // Inserts or updates the metadata for the map identified by `storage_key` in
   // the `maps` table. If a row for `storage_key` already exists, only non-null
   // parameters are updated (existing values are preserved for null parameters).
   // If no row exists, a new row is inserted with all provided values.  The
   // caller must begin a database transaction before calling this function.
-  DbStatus PutMapMetadata(const blink::StorageKey& storage_key,
+  DbStatus PutMapMetadata(const url::Origin& storage_key,
                           std::optional<base::Time> last_accessed,
                           std::optional<base::Time> last_modified,
                           std::optional<base::ByteSize> total_size);
@@ -94,7 +94,7 @@ class LocalStorageSqlite : public DomStorageDatabase,
   // `metadata_to_delete`. The caller must begin a database transaction before
   // calling this function.
   DbStatus DeleteMapMetadata(
-      const std::vector<blink::StorageKey>& metadata_to_delete);
+      const std::vector<url::Origin>& metadata_to_delete);
 
   // base::trace_event::MemoryDumpProvider implementation:
   bool OnMemoryDump(const base::trace_event::MemoryDumpArgs& args,

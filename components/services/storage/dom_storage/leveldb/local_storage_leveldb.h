@@ -102,6 +102,11 @@ class LocalStorageLevelDB : public DomStorageDatabase {
   //     accessed time.
   DbStatus PutMetadata(Metadata metadata) override;
 
+  DbStatus DeleteStorageKeysFromSession(
+      std::string session_id,
+      std::vector<url::Origin> metadata_to_delete,
+      std::vector<MapLocator> maps_to_delete) override;
+
   DbStatus DeleteSessions(std::vector<std::string> session_ids,
                           std::vector<MapLocator> maps_to_delete) override;
   DbStatus PurgeOrigins(std::set<url::Origin> origins) override;
@@ -116,6 +121,17 @@ class LocalStorageLevelDB : public DomStorageDatabase {
   DomStorageDatabaseLevelDB& GetLevelDBForTesting();
 
  private:
+  // Writes the "META:" and "METAACCESS:" entries for `map_storage_key`.
+  void PutMapUsageMetadata(DomStorageBatchOperationLevelDB& batch,
+                           const url::Origin& map_storage_key,
+                           std::optional<base::Time> last_accessed,
+                           std::optional<base::Time> last_modified,
+                           std::optional<base::ByteSize> total_size);
+
+  // Deletes the "META:" and "METAACCESS:" entries for `map_storage_key`.
+  void DeleteMapUsageMetadata(DomStorageBatchOperationLevelDB& batch,
+                              const url::Origin& map_storage_key);
+
   std::unique_ptr<DomStorageDatabaseLevelDB> leveldb_;
   bool write_exp_tag_ = false;
 };

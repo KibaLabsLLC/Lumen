@@ -44,7 +44,7 @@ FileSystemURL CrackStagedFile(const InMemoryFileRegistry::ScopedFile& file) {
                      GURL(kOrigin), file.filesystem_id(), std::string())
                      .append(file.register_name()));
   return IsolatedContext::GetInstance()->CrackURL(
-      url, blink::StorageKey::CreateFromStringForTesting(kOrigin));
+      url, url::Origin::Create(GURL(kOrigin)));
 }
 
 // Reads the whole stream, which the in-memory reader always satisfies

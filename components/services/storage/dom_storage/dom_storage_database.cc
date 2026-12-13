@@ -5,6 +5,7 @@
 #include "components/services/storage/dom_storage/dom_storage_database.h"
 
 #include <algorithm>
+#include <functional>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -175,7 +176,7 @@ DbStatus VerifyLocalStorageMigration(
     DomStorageDatabase& dest,
     std::vector<DomStorageDatabase::MapMetadata> source_maps,
     std::vector<DomStorageDatabase::MapMetadata> dest_maps) {
-  absl::flat_hash_map<std::reference_wrapper<const blink::StorageKey>,
+  absl::flat_hash_map<url::Origin,
                       std::reference_wrapper<DomStorageDatabase::MapMetadata>>
       dest_map_lookup;
 
@@ -287,23 +288,36 @@ bool DomStorageDatabase::KeyValuePair::operator==(
   return std::tie(key, value) == std::tie(rhs.key, rhs.value);
 }
 
-DomStorageDatabase::MapLocator::MapLocator(blink::StorageKey storage_key)
+DomStorageDatabase::MapLocator::MapLocator(url::Origin storage_key)
     : storage_key_(storage_key) {}
 
-DomStorageDatabase::MapLocator::MapLocator(blink::StorageKey storage_key,
+DomStorageDatabase::MapLocator::MapLocator(url::Origin storage_key,
                                            int64_t map_id)
     : storage_key_(storage_key), map_id_(map_id) {}
 
+DomStorageDatabase::MapLocator::MapLocator(int64_t map_id)
+    : map_id_(map_id) {}
+
 DomStorageDatabase::MapLocator::MapLocator(std::string session_id,
-                                           blink::StorageKey storage_key)
+                                           url::Origin storage_key)
     : storage_key_(storage_key) {
   session_ids_.push_back(std::move(session_id));
 }
 
 DomStorageDatabase::MapLocator::MapLocator(std::string session_id,
-                                           blink::StorageKey storage_key,
+                                           url::Origin storage_key,
                                            int64_t map_id)
     : storage_key_(storage_key), map_id_(map_id) {
+  session_ids_.push_back(std::move(session_id));
+}
+
+DomStorageDatabase::MapLocator::MapLocator(std::string session_id) {
+  session_ids_.push_back(std::move(session_id));
+}
+
+DomStorageDatabase::MapLocator::MapLocator(std::string session_id,
+                                           int64_t map_id)
+    : map_id_(map_id) {
   session_ids_.push_back(std::move(session_id));
 }
 
@@ -314,7 +328,7 @@ DomStorageDatabase::MapLocator::MapLocator(MapLocator&&) = default;
 DomStorageDatabase::MapLocator& DomStorageDatabase::MapLocator::operator=(
     MapLocator&&) = default;
 
-const blink::StorageKey& DomStorageDatabase::MapLocator::storage_key() const {
+const url::Origin& DomStorageDatabase::MapLocator::storage_key() const {
   return storage_key_;
 }
 
@@ -349,7 +363,7 @@ std::string DomStorageDatabase::MapLocator::ToDebugString() const {
   std::string map_id = map_id_ ? base::NumberToString(*map_id_) : "null";
 
   return base::StringPrintf("sessions_ids:%s, storage_key:%s, map_id:%s",
-                            sessions, storage_key_.GetDebugString(), map_id);
+                            sessions, storage_key_.Serialize(), map_id);
 }
 
 DomStorageDatabase::MapLocator::MapLocator() = default;
@@ -1008,7 +1022,7 @@ DbStatus PurgeOrigins(DomStorageDatabase& database,
   ASSIGN_OR_RETURN(DomStorageDatabase::Metadata all_metadata,
                    database.ReadAllMetadata());
 
-  std::vector<blink::StorageKey> metadata_to_delete;
+  std::vector<url::Origin> metadata_to_delete;
   std::vector<DomStorageDatabase::MapLocator> maps_to_delete;
 
   for (const DomStorageDatabase::MapMetadata& metadata :
@@ -1026,12 +1040,10 @@ DbStatus PurgeOrigins(DomStorageDatabase& database,
                                      kLocalStorageStaleBucketCutoffInDays, 100);
     }
 
-    const blink::StorageKey& storage_key = metadata.map_locator.storage_key();
+    const url::Origin& storage_key = metadata.map_locator.storage_key();
 
     for (const url::Origin& origin : origins) {
-      if (storage_key.origin() == origin ||
-          (storage_key.IsThirdPartyContext() &&
-           storage_key.top_level_site().IsSameSiteWith(origin))) {
+      if (storage_key == origin) {
         metadata_to_delete.push_back(storage_key);
         maps_to_delete.emplace_back(storage_key);
         break;

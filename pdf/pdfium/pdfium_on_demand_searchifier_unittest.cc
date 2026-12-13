@@ -787,7 +787,7 @@ TEST_P(PDFiumOnDemandSearchifierTest, Bug405433817) {
   PDFiumPrint print(engine);
 
   static constexpr std::array<int, 1> kPageIndices = {0};
-  const blink::WebPrintParams print_params = GetDefaultPrintParams();
+  const PdfPrintParams print_params = GetDefaultPrintParams();
   std::vector<uint8_t> pdf_data =
       print.PrintPagesAsPdf(kPageIndices, print_params);
   CheckFuzzyPdfRendering(pdf_data, 0, /*size_in_points=*/{200, 300},
@@ -821,7 +821,7 @@ TEST_P(PDFiumOnDemandSearchifierTest, Bug406530484) {
   PDFiumPrint print(engine);
 
   static constexpr std::array<int, 1> kPageIndices = {0};
-  const blink::WebPrintParams print_params = GetDefaultPrintParams();
+  const PdfPrintParams print_params = GetDefaultPrintParams();
   std::vector<uint8_t> pdf_data =
       print.PrintPagesAsPdf(kPageIndices, print_params);
   CheckPdfRendering(pdf_data, 0, /*size_in_points=*/{200, 300},

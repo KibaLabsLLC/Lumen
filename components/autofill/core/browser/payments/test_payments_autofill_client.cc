@@ -40,7 +40,6 @@
 
 #if !BUILDFLAG(IS_IOS)
 #include "components/autofill/core/browser/payments/test_internal_authenticator.h"
-#include "components/webauthn/core/browser/internal_authenticator.h"
 #endif  // !BUILDFLAG(IS_IOS)
 
 #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
@@ -436,14 +435,6 @@ void TestPaymentsAutofillClient::SetTouchToFillVisible(bool visible) {}
 PaymentsDataManager& TestPaymentsAutofillClient::GetPaymentsDataManager() {
   return client_->GetPersonalDataManager().payments_data_manager();
 }
-
-#if !BUILDFLAG(IS_IOS)
-std::unique_ptr<webauthn::InternalAuthenticator>
-TestPaymentsAutofillClient::CreateCreditCardInternalAuthenticator(
-    AutofillDriver* driver) {
-  return std::make_unique<TestInternalAuthenticator>();
-}
-#endif
 
 MockMandatoryReauthManager*
 TestPaymentsAutofillClient::GetOrCreatePaymentsMandatoryReauthManager() {

@@ -86,7 +86,6 @@ TEST_F(StorageDirectoryTest, ClearDoomedMultiple) {
 TEST_F(StorageDirectoryTest, CreateBucketDirectory) {
   BucketLocator example_bucket(
       BucketId(123),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
 
   base::FilePath bucket_path =
@@ -104,11 +103,9 @@ TEST_F(StorageDirectoryTest, CreateBucketDirectory) {
 TEST_F(StorageDirectoryTest, DoomAndClearBucketDirectory) {
   BucketLocator bucket1(
       BucketId(1),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
   BucketLocator bucket2(
       BucketId(2),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
 
   // Create directories for buckets.
@@ -145,11 +142,9 @@ TEST_F(StorageDirectoryTest, DoomAndClearBucketDirectory) {
 TEST_F(StorageDirectoryTest, ClearMultipleDoomedBuckets) {
   BucketLocator bucket1(
       BucketId(1),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
   BucketLocator bucket2(
       BucketId(2),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
 
   ASSERT_TRUE(storage_directory_->CreateBucket(bucket1));
@@ -179,7 +174,6 @@ TEST_F(StorageDirectoryTest, DoomAndClearBucketSymlinkDoesNotFollowTarget) {
 
   BucketLocator bucket(
       BucketId(1),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
   base::FilePath bucket_path =
       CreateBucketPath(storage_directory_->path().DirName(), bucket);
@@ -216,11 +210,9 @@ TEST_F(StorageDirectoryTest, DoomAndClearBucketFileAndBrokenSymlinks) {
 
   BucketLocator bucket1(
       BucketId(1),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
   BucketLocator bucket2(
       BucketId(2),
-      blink::StorageKey::CreateFromStringForTesting("http://example/"),
       /*is_default=*/false);
 
   base::FilePath bucket1_path =

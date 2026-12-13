@@ -1032,3 +1032,49 @@ LDE its own product and give a Wayland path to test on.
   `pdf/loader/url_loader_wrapper_impl.*` and `pdf/loader/
   document_loader_impl.cc`. A larger class is untouched by design: `content/`
   is not in this tree, so every `content/public/...` include is dangling too.
+
+- **The names that outlived their include are gone too.** The previous pass cut
+  610 includes. This pass removed the 41 files that still named a deleted Blink
+  type, with no include left to warn about:
+
+  `blink::StorageKey` became `url::Origin` in the whole `storage/` tree (18
+  files: `file_system_url`, the two `MountPoints` subclasses, `file_system_request_info`,
+  `file_system_quota_util`, `padding_key`, `quota_callbacks` and five
+  unittests) and in `components/services/storage/dom_storage/` (13 files, the
+  local/session storage chain). `FileSystemURL::storage_key()` keeps its name
+  and returns the origin; `GetBucket()` now returns a null `BucketLocator`,
+  because `BucketLocator::ForDefaultBucket()` does not exist any more.
+
+  The WebAuthn card-unmask path is deleted, because its Blink mojoms and
+  `webauthn::InternalAuthenticator` are deleted: `credit_card_fido_authenticator`
+  (implementation, fake, test authenticator, unittest),
+  `credit_card_access_manager_better_auth_log_unittest.cc`, and the FIDO
+  members and 66 FIDO test cases that fed them. Card unmasking is CVC, OTP or
+  3DS only.
+
+  `components/site_engagement/content/site_engagement_helper.{h,cc}` is deleted:
+  it derived from `content::WebContentsObserver`, and `content/` is not in this
+  tree. `blink::WebInputEvent` was its last Blink name. The `EngagementLevel`
+  comment no longer names the old mojom enum. In `pdf/`, two comments stopped
+  naming `blink::WebMouseEvent` and `blink::WebFormControlElement`, and the
+  on-demand searchifier unittest uses `PdfPrintParams`. `page_context_fetcher`,
+  `pdf/preview_mode_client.cc` and `pdf/loader/**` were already clean when this
+  pass started, because the earlier pass deleted or rewrote them.
+
+  **Checked:** `grep -rn "blink::"` finds nothing in `storage/`, `pdf/`,
+  `components/site_engagement/`, `components/services/storage/` or
+  `components/services/storage/dom_storage/`. Every symbol this pass deleted
+  has no reference left in the tree. Each of the four `DomStorageDatabase`
+  subclasses defines `DeleteStorageKeysFromSession()` again, now with
+  `url::Origin`. The edited `.gn` files keep balanced braces, and
+  `git diff --check` is clean.
+
+  **Not checked:** no `gn` and no compiler here, so nothing was built or run.
+  Six files still name `blink::StorageKey` outside this pass: the two
+  `friend class blink::StorageKey;` lines in `url/origin.h` and
+  `net/base/schemeful_site.h`, `components/content_settings/browser/page_specific_content_settings.h`,
+  `components/performance_manager/test_support/performance_manager_test_harness.cc`,
+  a string in `components/browsing_data/content/browsing_data_model_test_util.cc`
+  and a comment in `components/browsing_data/core/features.h`.
+  `components/browser_ui/site_settings/android/storage_info_fetcher.h` still
+  names `blink::mojom::QuotaStatusCode`.

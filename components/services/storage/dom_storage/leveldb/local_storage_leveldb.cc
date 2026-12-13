@@ -16,6 +16,7 @@
 #include "components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb_utils.h"
 #include "components/services/storage/dom_storage/leveldb/local_storage_database.pb.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "url/gurl.h"
 
 namespace storage {
 
@@ -27,30 +28,34 @@ std::vector<uint8_t> ToBytes(std::string source) {
 // Returns "<prefix><serialized `storage_key`>".
 DomStorageDatabase::Key CreatePrefixedStorageKey(
     const DomStorageDatabase::KeyView& prefix,
-    const blink::StorageKey& storage_key) {
-  const std::string serialized_storage_key =
-      storage_key.SerializeForLocalStorage();
+    const url::Origin& storage_key) {
+  const std::string serialized_storage_key = storage_key.Serialize();
   return CreatePrefixedKey(prefix, base::as_byte_span(serialized_storage_key));
 }
 
 // Removes a prefix like "META:" or "METAACCESS:" from `key` and then attempts
-// to deserialize a `StorageKey` using the resulting substring.
-std::optional<blink::StorageKey> TryExtractStorageKeyFromPrefixedKey(
+// to parse an origin using the resulting substring.
+std::optional<url::Origin> TryExtractStorageKeyFromPrefixedKey(
     const DomStorageDatabase::Key& key,
     const DomStorageDatabase::KeyView& prefix) {
   if (key.size() < prefix.size()) {
     return std::nullopt;
   }
-  return blink::StorageKey::DeserializeForLocalStorage(
-      base::as_string_view(key).substr(prefix.size()));
+  const std::string serialized_origin =
+      std::string(base::as_string_view(key).substr(prefix.size()));
+  GURL url(serialized_origin);
+  if (!url.is_valid()) {
+    return std::nullopt;
+  }
+  return url::Origin::Create(url);
 }
 
-// Parses a `StorageKey` using the key from `leveldb_meta_entry`. Parses a
+// Parses an origin using the key from `leveldb_meta_entry`. Parses a
 // `LocalStorageAreaWriteMetaData` protobuf using the value from
 // `leveldb_meta_entry`. Returns std::nullopt when parsing fails.
 std::optional<DomStorageDatabase::MapMetadata> TryParseWriteMetadata(
     const DomStorageDatabase::KeyValuePair& leveldb_meta_entry) {
-  std::optional<blink::StorageKey> storage_key =
+  std::optional<url::Origin> storage_key =
       TryExtractStorageKeyFromPrefixedKey(leveldb_meta_entry.key,
                                           kWriteMetaPrefix);
   if (!storage_key) {
@@ -78,7 +83,7 @@ std::optional<DomStorageDatabase::MapMetadata> TryParseWriteMetadata(
 // `leveldb_meta_entry`.
 std::optional<DomStorageDatabase::MapMetadata> TryParseAccessMetadata(
     const DomStorageDatabase::KeyValuePair& leveldb_meta_access_entry) {
-  std::optional<blink::StorageKey> storage_key =
+  std::optional<url::Origin> storage_key =
       TryExtractStorageKeyFromPrefixedKey(leveldb_meta_access_entry.key,
                                           kAccessMetaPrefix);
   if (!storage_key) {
@@ -102,13 +107,13 @@ std::optional<DomStorageDatabase::MapMetadata> TryParseAccessMetadata(
 
 // Returns "METAACCESS:<serialized `storage_key`>".
 DomStorageDatabase::Key CreateAccessMetaDataKey(
-    const blink::StorageKey& storage_key) {
+    const url::Origin& storage_key) {
   return CreatePrefixedStorageKey(kAccessMetaPrefix, storage_key);
 }
 
 // Returns "META:<serialized `storage_key`>".
 DomStorageDatabase::Key CreateWriteMetaDataKey(
-    const blink::StorageKey& storage_key) {
+    const url::Origin& storage_key) {
   return CreatePrefixedStorageKey(kWriteMetaPrefix, storage_key);
 }
 
@@ -132,9 +137,8 @@ DomStorageDatabase::Value CreateWriteMetaDataValue(base::Time last_modified,
 
 // Returns "_<storage key>\x00", which matches all of the map key/value pairs
 // for `storage_key`.
-DomStorageDatabase::Key GetMapPrefix(const blink::StorageKey& storage_key) {
-  const std::string serialized_storage_key =
-      storage_key.SerializeForLocalStorage();
+DomStorageDatabase::Key GetMapPrefix(const url::Origin& storage_key) {
+  const std::string serialized_storage_key = storage_key.Serialize();
 
   constexpr char kMapPrefixStart[] = {'_'};
 
@@ -225,9 +229,9 @@ StatusOr<DomStorageDatabase::Metadata> LocalStorageLevelDB::ReadAllMetadata() {
       leveldb_->GetPrefixed(kMetaPrefix));
 
   // Each map may have up to two LevelDB metadata entries for a single
-  // `StorageKey`: one for "META:" and one for "METAACCESS:". Collapse both of
+  // origin: one for "META:" and one for "METAACCESS:". Collapse both of
   // the map's entries into a single `MapMetadata`.
-  absl::flat_hash_map<blink::StorageKey, DomStorageDatabase::MapMetadata>
+  absl::flat_hash_map<url::Origin, DomStorageDatabase::MapMetadata>
       storage_key_metadata_map;
 
   for (const DomStorageDatabase::KeyValuePair& leveldb_metadata_entry :
@@ -247,8 +251,7 @@ StatusOr<DomStorageDatabase::Metadata> LocalStorageLevelDB::ReadAllMetadata() {
 
     // Add `parsed_metadata` to `storage_key_metadata_map`, combining "META:"
     // and "METAACCESS:" for the same storage key.
-    const blink::StorageKey& storage_key =
-        parsed_metadata->map_locator.storage_key();
+    const url::Origin& storage_key = parsed_metadata->map_locator.storage_key();
 
     auto it = storage_key_metadata_map.find(storage_key);
     if (it == storage_key_metadata_map.end()) {
@@ -280,7 +283,7 @@ StatusOr<DomStorageDatabase::Metadata> LocalStorageLevelDB::ReadAllMetadata() {
   std::vector<DomStorageDatabase::MapMetadata> results;
   results.reserve(storage_key_metadata_map.size());
 
-  for (std::pair<const blink::StorageKey, DomStorageDatabase::MapMetadata>&
+  for (std::pair<const url::Origin, DomStorageDatabase::MapMetadata>&
            storage_key_metadata : storage_key_metadata_map) {
     results.emplace_back(std::move(storage_key_metadata.second));
   }
@@ -303,7 +306,7 @@ DbStatus LocalStorageLevelDB::PutMetadata(Metadata metadata) {
 
 DbStatus LocalStorageLevelDB::DeleteStorageKeysFromSession(
     std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
+    std::vector<url::Origin> metadata_to_delete,
     std::vector<MapLocator> maps_to_delete) {
   // Local storage uses a single global session without clones.  To avoid
   // orphaned maps, each deleted storage key must also delete its map.
@@ -313,7 +316,7 @@ DbStatus LocalStorageLevelDB::DeleteStorageKeysFromSession(
   std::unique_ptr<DomStorageBatchOperationLevelDB> batch =
       leveldb_->CreateBatchOperation();
 
-  for (const blink::StorageKey& storage_key : metadata_to_delete) {
+  for (const url::Origin& storage_key : metadata_to_delete) {
     DeleteMapUsageMetadata(*batch, storage_key);
   }
 
@@ -372,7 +375,7 @@ DomStorageDatabaseLevelDB& LocalStorageLevelDB::GetLevelDBForTesting() {
 
 void LocalStorageLevelDB::PutMapUsageMetadata(
     DomStorageBatchOperationLevelDB& batch,
-    const blink::StorageKey& map_storage_key,
+    const url::Origin& map_storage_key,
     std::optional<base::Time> last_accessed,
     std::optional<base::Time> last_modified,
     std::optional<base::ByteSize> total_size) {
@@ -397,7 +400,7 @@ void LocalStorageLevelDB::PutMapUsageMetadata(
 
 void LocalStorageLevelDB::DeleteMapUsageMetadata(
     DomStorageBatchOperationLevelDB& batch,
-    const blink::StorageKey& map_storage_key) {
+    const url::Origin& map_storage_key) {
   // Erase the "METAACCESS:" entry.
   batch.Delete(CreateAccessMetaDataKey(map_storage_key));
 

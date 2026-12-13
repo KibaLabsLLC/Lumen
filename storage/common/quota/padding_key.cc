@@ -19,6 +19,7 @@
 #include "net/http/http_request_headers.h"
 #include "services/network/public/mojom/url_response_head.mojom-shared.h"
 #include "url/gurl.h"
+#include "url/origin.h"
 
 namespace storage {
 
@@ -41,7 +42,7 @@ int64_t ComputeRandomResponsePadding() {
   return raw_random % kPaddingRange;
 }
 
-int64_t ComputeStableResponsePadding(const blink::StorageKey& storage_key,
+int64_t ComputeStableResponsePadding(const url::Origin& origin,
                                      const std::string& response_url,
                                      const base::Time& response_time,
                                      const std::string& request_method,
@@ -69,7 +70,7 @@ int64_t ComputeStableResponsePadding(const blink::StorageKey& storage_key,
   const GURL simplified_url = net::SimplifyUrlForRequest(url);
   DCHECK(simplified_url.is_valid());
 
-  net::SchemefulSite site(storage_key.origin());
+  net::SchemefulSite site(origin);
   int64_t microseconds =
       (response_time - base::Time::UnixEpoch()).InMicroseconds();
 

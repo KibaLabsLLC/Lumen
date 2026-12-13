@@ -146,7 +146,6 @@ class AutofillMetricsBaseTest : public WithTestAutofillClientDriverManager<
 
   // If set to true, then user is capable of using FIDO authentication for
   // card unmasking.
-  void SetFidoEligibility(bool is_verifiable);
 
   // Mocks a RPC response from Payments and runs the post-fill bookkeeping of
   // the resulting fill.

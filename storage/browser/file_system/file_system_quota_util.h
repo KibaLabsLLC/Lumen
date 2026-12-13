@@ -13,10 +13,7 @@
 #include "base/files/file.h"
 #include "base/memory/scoped_refptr.h"
 #include "storage/common/file_system/file_system_types.h"
-
-namespace blink {
-class StorageKey;
-}  // namespace blink
+#include "url/origin.h"
 
 namespace storage {
 
@@ -33,10 +30,9 @@ class COMPONENT_EXPORT(STORAGE_BROWSER) FileSystemQuotaUtil {
  public:
   virtual ~FileSystemQuotaUtil() = default;
 
-  // Deletes the cached default bucket for `storage_key`. Called when the
+  // Deletes the cached default bucket for `origin`. Called when the
   // default bucket is deleted from Quota service.
-  virtual void DeleteCachedDefaultBucket(
-      const blink::StorageKey& storage_key) = 0;
+  virtual void DeleteCachedDefaultBucket(const url::Origin& origin) = 0;
 
   // Deletes the data on the bucket and reports the amount of deleted data
   // to the quota manager via |proxy|.
@@ -50,7 +46,7 @@ class COMPONENT_EXPORT(STORAGE_BROWSER) FileSystemQuotaUtil {
                                                      QuotaManagerProxy* proxy,
                                                      FileSystemType type) = 0;
 
-  virtual std::vector<blink::StorageKey> GetDefaultStorageKeysOnFileTaskRunner(
+  virtual std::vector<url::Origin> GetDefaultStorageKeysOnFileTaskRunner(
       FileSystemType type) = 0;
 
   // Returns the amount of data used for the `bucket_locator` for usage
@@ -60,9 +56,9 @@ class COMPONENT_EXPORT(STORAGE_BROWSER) FileSystemQuotaUtil {
       const BucketLocator& bucket_locator,
       FileSystemType type) = 0;
 
-  // Creates new reservation object for the `storage_key` and the `type`.
+  // Creates new reservation object for the `origin` and the `type`.
   virtual scoped_refptr<QuotaReservation>
-  CreateQuotaReservationOnFileTaskRunner(const blink::StorageKey& storage_key,
+  CreateQuotaReservationOnFileTaskRunner(const url::Origin& origin,
                                          FileSystemType type) = 0;
 };
 

@@ -46,10 +46,8 @@ std::string NormalizedUTF8Path(const base::FilePath& path) {
 }
 
 BucketLocator CreateNonDefaultBucket() {
-  return BucketLocator(
-      BucketId::FromUnsafeValue(kBucketId),
-      blink::StorageKey::CreateFromStringForTesting("http://www.example.com/"),
-      /*is_default=*/false);
+  return BucketLocator(BucketId::FromUnsafeValue(kBucketId),
+                       /*is_default=*/false);
 }
 
 }  // namespace
@@ -176,8 +174,7 @@ TEST(FileSystemURLTest, CreateSibling) {
         base::FilePath(path_pair[0]).NormalizePathSeparators();
 
     // Non-interesting CreateForTest arguments, independent of path_pair.
-    const blink::StorageKey storage_key =
-        blink::StorageKey::CreateFromStringForTesting("http://foo");
+    const url::Origin origin = url::Origin::Create(GURL("http://foo"));
     const FileSystemType mount_type = kFileSystemTypeExternal;
     const std::string mount_filesystem_id = "";
     const FileSystemType cracked_type = kFileSystemTypeTest;
@@ -187,8 +184,8 @@ TEST(FileSystemURLTest, CreateSibling) {
     SCOPED_TRACE(testing::Message() << "cracked_path=" << cracked_path);
 
     FileSystemURL original = FileSystemURL::CreateForTest(
-        storage_key, mount_type, virtual_path, mount_filesystem_id,
-        cracked_type, cracked_path, filesystem_id, mount_option);
+        origin, mount_type, virtual_path, mount_filesystem_id, cracked_type,
+        cracked_path, filesystem_id, mount_option);
     FileSystemURL sibling = original.CreateSibling(sibling_name);
 
     // Expected values.
@@ -224,7 +221,7 @@ TEST(FileSystemURLTest, CreateSiblingPreservesBuckets) {
 // Android content-URIs do not support siblings.
 TEST(FileSystemURLTest, CreateSiblingNotSupportedForContentUri) {
   FileSystemURL url = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary,
       base::FilePath::FromUTF8Unsafe("content://provider/a"));
   FileSystemURL sibling = url.CreateSibling(*base::SafeBaseName::Create("b"));
@@ -390,20 +387,20 @@ TEST(FileSystemURLTest, DebugString) {
   const base::FilePath kPath(FPL("dir/file"));
 
   const FileSystemURL kURL1 = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://example.com"),
+      url::Origin::Create(GURL("http://example.com")),
       kFileSystemTypeTemporary, kPath);
   EXPECT_EQ("{ uri: filesystem:http://example.com/temporary/" +
                 NormalizedUTF8Path(kPath) +
                 ", storage key: " + kURL1.storage_key().GetDebugString() + " }",
             kURL1.DebugString());
   const FileSystemURL kURL2 = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://example.com"),
+      url::Origin::Create(GURL("http://example.com")),
       kFileSystemTypeLocal, kPath);
   EXPECT_EQ("{ path: " + NormalizedUTF8Path(kPath) +
                 ", storage key: " + kURL1.storage_key().GetDebugString() + " }",
             kURL2.DebugString());
   FileSystemURL kURL3 = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://example.com"),
+      url::Origin::Create(GURL("http://example.com")),
       kFileSystemTypeTemporary, kPath);
   kURL3.SetBucket(CreateNonDefaultBucket());
   EXPECT_EQ("{ uri: filesystem:http://example.com/temporary/" +
@@ -415,25 +412,25 @@ TEST(FileSystemURLTest, DebugString) {
 
 TEST(FileSystemURLTest, IsInSameFileSystem) {
   FileSystemURL url_foo_temp_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_foo_temp_b = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("b"));
   FileSystemURL url_foo_perm_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypePersistent, base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_bar_temp_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://bar"),
+      url::Origin::Create(GURL("http://bar")),
       kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_bar_perm_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://bar"),
+      url::Origin::Create(GURL("http://bar")),
       kFileSystemTypePersistent, base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_opaque_a =
-      FileSystemURL::CreateForTest(blink::StorageKey(), kFileSystemTypeLocal,
+      FileSystemURL::CreateForTest(url::Origin(), kFileSystemTypeLocal,
                                    base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_opaque_b =
-      FileSystemURL::CreateForTest(blink::StorageKey(), kFileSystemTypeLocal,
+      FileSystemURL::CreateForTest(url::Origin(), kFileSystemTypeLocal,
                                    base::FilePath::FromUTF8Unsafe("b"));
   FileSystemURL url_invalid_a;
   FileSystemURL url_invalid_b = url_invalid_a;
@@ -456,7 +453,7 @@ TEST(FileSystemURLTest, IsInSameFileSystem) {
   EXPECT_TRUE(url_foo_temp_a.IsInSameFileSystem(url_foo_temp_b));
   // url_foo_temp_c is identical to url_foo_temp_a but without a bucket value.
   FileSystemURL url_foo_temp_c = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
   EXPECT_FALSE(url_foo_temp_a.IsInSameFileSystem(url_foo_temp_c));
 
@@ -473,14 +470,14 @@ TEST(FileSystemURLTest, IsInSameFileSystem) {
 #if BUILDFLAG(IS_ANDROID)
   // Android content-URIs are never considered same-file-system.
   url_foo_temp_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
   FileSystemURL url_foo_temp_cu_a = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary,
       base::FilePath::FromUTF8Unsafe("content://provider/a"));
   FileSystemURL url_foo_temp_cu_b = FileSystemURL::CreateForTest(
-      blink::StorageKey::CreateFromStringForTesting("http://foo"),
+      url::Origin::Create(GURL("http://foo")),
       kFileSystemTypeTemporary,
       base::FilePath::FromUTF8Unsafe("content://provider/b"));
   EXPECT_FALSE(url_foo_temp_cu_a.IsInSameFileSystem(url_foo_temp_cu_a));
@@ -493,7 +490,7 @@ TEST(FileSystemURLTest, ValidAfterMoves) {
   // Move constructor.
   {
     FileSystemURL original = FileSystemURL::CreateForTest(
-        blink::StorageKey::CreateFromStringForTesting("http://foo"),
+        url::Origin::Create(GURL("http://foo")),
         kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
     EXPECT_TRUE(original.is_valid());
     FileSystemURL new_url(std::move(original));
@@ -504,7 +501,7 @@ TEST(FileSystemURLTest, ValidAfterMoves) {
   // Move operator.
   {
     FileSystemURL original = FileSystemURL::CreateForTest(
-        blink::StorageKey::CreateFromStringForTesting("http://foo"),
+        url::Origin::Create(GURL("http://foo")),
         kFileSystemTypeTemporary, base::FilePath::FromUTF8Unsafe("a"));
     EXPECT_TRUE(original.is_valid());
     FileSystemURL new_url;

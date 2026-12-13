@@ -139,43 +139,9 @@ class FullCardRequest final : public CardUnmaskDelegate {
       std::string vcn_context_token,
       CardUnmaskChallengeOption selected_challenge_option);
 
-  // Retrieves the pan for `card` through a FIDO assertion and invokes
-  // Delegate::OnFullCardRequestSucceeded() or
-  // Delegate::OnFullCardRequestFailed(). Only one request should be active at a
-  // time. `last_committed_primary_main_frame_origin` is the full origin of the
-  // primary main frame where the card retrieval happens. `context_token` is
-  // used for providing context of the request to the server to link related
-  // requests. `last_committed_primary_main_frame_origin` and `context_token`
-  // are populated if the full card request is for a virtual card.
-  void GetFullCardViaFIDO(
-      CreditCard card,
-      PaymentsAutofillClient::UnmaskCardReason reason,
-      base::WeakPtr<ResultDelegate> result_delegate,
-      base::DictValue fido_assertion_info,
-      std::optional<GURL> last_committed_primary_main_frame_origin =
-          std::nullopt,
-      std::optional<std::string> context_token = std::nullopt);
-
-  // Retrieves the pan for `card` while enrolling this device into FIDO
-  // authentication, and invokes Delegate::OnFullCardRequestSucceeded() or
-  // Delegate::OnFullCardRequestFailed(). Only one request should be active at a
-  // time. `fido_authenticator_response` is the WebAuthn response to the
-  // challenge the server issued for the enrollment: either the attestation of
-  // a newly created credential or an assertion signed with an existing one.
-  // Only supported for masked server cards.
-  void GetFullCardViaFidoEnrollment(
-      CreditCard card,
-      PaymentsAutofillClient::UnmaskCardReason reason,
-      base::WeakPtr<ResultDelegate> result_delegate,
-      base::DictValue fido_authenticator_response);
-
   // Called by the PaymentsNetworkInterface when a card has been unmasked.
   void OnDidGetRealPan(PaymentsAutofillClient::PaymentsRpcResult result,
                        const UnmaskResponseDetails& response_details);
-
-  // Called when verification is cancelled. This is used only by
-  // CreditCardFidoAuthenticator to cancel the flow for opted-in users.
-  void OnFIDOVerificationCancelled();
 
   const UnmaskResponseDetails& unmask_response_details() const {
     return unmask_response_details_;
@@ -197,10 +163,7 @@ class FullCardRequest final : public CardUnmaskDelegate {
   // `Delegate::OnFullCardRequestFailed()`. Only one request should be active at
   // a time.
   //
-  // If `ui_delegate` is set, then the user is queried for CVC.
-  // Else if `fido_assertion_info` is a dictionary, FIDO verification is used.
-  // Else if `fido_authenticator_response` is a dictionary, the device is
-  // enrolled into FIDO authentication by the request that unmasks the card.
+  // The user is queried for CVC through `ui_delegate`.
   // `last_committed_primary_main_frame_origin` is the full origin of the
   // primary main frame on which the card is unmasked. `context_token` is used
   // for providing context of the request to the server to link related
@@ -214,8 +177,6 @@ class FullCardRequest final : public CardUnmaskDelegate {
       PaymentsAutofillClient::UnmaskCardReason reason,
       base::WeakPtr<ResultDelegate> result_delegate,
       base::WeakPtr<UIDelegate> ui_delegate,
-      std::optional<base::DictValue> fido_assertion_info,
-      std::optional<base::DictValue> fido_authenticator_response,
       std::optional<GURL> last_committed_primary_main_frame_origin,
       std::optional<std::string> context_token,
       std::optional<CardUnmaskChallengeOption> selected_challenge_option);

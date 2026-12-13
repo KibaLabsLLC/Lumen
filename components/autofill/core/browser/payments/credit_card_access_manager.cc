@@ -58,18 +58,12 @@
 #include "components/autofill/core/browser/payments/payments_window_manager.h"
 #include "components/autofill/core/browser/payments/virtual_card_enrollment_flow.h"
 #include "components/autofill/core/browser/payments/virtual_card_enrollment_manager.h"
-#include "components/autofill/core/browser/payments/webauthn_callback_types.h"
 #include "components/autofill/core/browser/suggestions/payments/payments_suggestion_generator_util.h"
 #include "components/autofill/core/browser/ui/payments/autofill_progress_ui_type.h"
 #include "components/autofill/core/common/autofill_clock.h"
 #include "components/autofill/core/common/autofill_payments_features.h"
 #include "components/strings/grit/components_strings.h"
 #include "ui/base/l10n/l10n_util.h"
-
-#if !BUILDFLAG(IS_IOS)
-#include "components/autofill/core/browser/payments/credit_card_fido_authenticator.h"
-#include "components/autofill/core/browser/strike_databases/payments/fido_authentication_strike_database.h"
-#endif
 
 namespace autofill {
 namespace {
@@ -243,31 +237,12 @@ void CreditCardAccessManager::PrepareToFetchCreditCard() {
   // Reset in case a late response was ignored.
   ready_to_start_authentication_.Reset();
 
-  // If `is_user_verifiable_` is set, then directly call
-  // `GetUnmaskDetailsIfUserIsVerifiable()`, otherwise fetch value for
-  // `is_user_verifiable_`.
-  if (is_user_verifiable_.has_value()) {
-    GetUnmaskDetailsIfUserIsVerifiable(is_user_verifiable_.value());
-  } else {
-    is_user_verifiable_called_timestamp_ = base::TimeTicks::Now();
-
-    GetOrCreateFidoAuthenticator()->IsUserVerifiable(base::BindOnce(
-        &CreditCardAccessManager::GetUnmaskDetailsIfUserIsVerifiable,
-        GetWeakPtr()));
-  }
+  GetUnmaskDetails();
 #endif
 }
 
-void CreditCardAccessManager::GetUnmaskDetailsIfUserIsVerifiable(
-    bool is_user_verifiable) {
+void CreditCardAccessManager::GetUnmaskDetails() {
 #if !BUILDFLAG(IS_IOS)
-  is_user_verifiable_ = is_user_verifiable;
-
-  if (is_user_verifiable_called_timestamp_.has_value()) {
-    autofill_metrics::LogUserVerifiabilityCheckDuration(
-        base::TimeTicks::Now() - is_user_verifiable_called_timestamp_.value());
-  }
-
   // If there is already an unmask details request in progress, do not initiate
   // another one and return early.
   if (unmask_details_request_in_progress_) {
@@ -277,19 +252,13 @@ void CreditCardAccessManager::GetUnmaskDetailsIfUserIsVerifiable(
   // Log that we are initiating the card unmask preflight flow.
   autofill_metrics::LogCardUnmaskPreflightInitiated();
 
-  // If user is verifiable, then make preflight call to payments to fetch unmask
-  // details, otherwise the only option is to perform CVC Auth, which does not
-  // require any.
-  if (is_user_verifiable_.value_or(false)) {
-    unmask_details_request_in_progress_ = true;
-    preflight_call_timestamp_ = base::TimeTicks::Now();
-    payments_autofill_client().GetPaymentsNetworkInterface()->GetUnmaskDetails(
-        base::BindOnce(&CreditCardAccessManager::OnDidGetUnmaskDetails,
-                       GetWeakPtr()),
-        payments_data_manager().app_locale());
-    autofill_metrics::LogCardUnmaskPreflightCalled(
-        GetOrCreateFidoAuthenticator()->IsUserOptedIn());
-  }
+  unmask_details_request_in_progress_ = true;
+  preflight_call_timestamp_ = base::TimeTicks::Now();
+  payments_autofill_client().GetPaymentsNetworkInterface()->GetUnmaskDetails(
+      base::BindOnce(&CreditCardAccessManager::OnDidGetUnmaskDetails,
+                     GetWeakPtr()),
+      payments_data_manager().app_locale());
+  autofill_metrics::LogCardUnmaskPreflightCalled(/*is_user_opted_in=*/false);
 #endif
 }
 
@@ -366,10 +335,6 @@ void CreditCardAccessManager::OnDidGetUnmaskDetails(
     }
   }
 
-#if !BUILDFLAG(IS_IOS)
-  opt_in_intention_ =
-      GetOrCreateFidoAuthenticator()->GetUserOptInIntention(unmask_details);
-#endif
   ready_to_start_authentication_.Signal();
 
   // Use the weak_ptr here so that the delayed task won't be executed if the
@@ -534,42 +499,6 @@ bool CreditCardAccessManager::IsMaskedServerCardRiskBasedAuthAvailable() const {
           is_card_info_retrieval_enrolled);
 }
 
-void CreditCardAccessManager::FIDOAuthOptChange(bool opt_in) {
-#if BUILDFLAG(IS_IOS)
-  return;
-#else
-  if (opt_in) {
-    ShowWebauthnOfferDialog(/*card_authorization_token=*/std::string());
-  } else {
-    // We should not offer to update any user preferences when the user is off
-    // the record. This also protects against a possible crash when attempting
-    // to add the maximum amount of strikes to the FIDO auth strike database, as
-    // strike databases are not present in incognito mode and should not be
-    // used.
-    if (autofill_client().IsOffTheRecord()) {
-      return;
-    }
-
-    GetOrCreateFidoAuthenticator()->OptOut();
-    if (auto* strike_database =
-            GetOrCreateFidoAuthenticator()
-                ->GetOrCreateFidoAuthenticationStrikeDatabase()) {
-      strike_database->AddStrikes(
-          FidoAuthenticationStrikeDatabase::kStrikesToAddWhenUserOptsOut);
-    }
-  }
-#endif
-}
-
-void CreditCardAccessManager::OnSettingsPageFIDOAuthToggled(bool opt_in) {
-#if BUILDFLAG(IS_IOS)
-  return;
-#else
-  // TODO(crbug.com/40621544): Add a rate limiter to counter spam clicking.
-  FIDOAuthOptChange(opt_in);
-#endif
-}
-
 void CreditCardAccessManager::SignalCanFetchUnmaskDetails() {
   can_fetch_unmask_details_ = true;
 }
@@ -586,29 +515,17 @@ void CreditCardAccessManager::CacheUnmaskedCardInfo(const CreditCard& card,
   unmasked_card_cache_[identifier] = card_info;
 }
 
-void CreditCardAccessManager::StartAuthenticationFlow(bool fido_auth_enabled) {
+void CreditCardAccessManager::StartAuthenticationFlow() {
   if (card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-    StartAuthenticationFlowForVirtualCard(fido_auth_enabled);
+    StartAuthenticationFlowForVirtualCard();
   } else {
-    StartAuthenticationFlowForMaskedServerCard(fido_auth_enabled);
+    StartAuthenticationFlowForMaskedServerCard();
   }
 }
 
-void CreditCardAccessManager::StartAuthenticationFlowForVirtualCard(
-    bool fido_auth_enabled) {
-  // TODO(crbug.com/40195445): Currently if the card is a virtual card and FIDO
-  // auth was provided by issuer, we prefer FIDO auth. Remove FIDO preference
-  // and allow user selections later.
-  if (fido_auth_enabled) {
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-    ShowVerifyPendingDialog();
-#endif
-    Authenticate(UnmaskAuthFlowType::kFido);
-    return;
-  }
-
-  // Otherwise, we first check if other options are provided. If not, end the
-  // session and display an error dialog.
+void CreditCardAccessManager::StartAuthenticationFlowForVirtualCard() {
+  // We first check if other options are provided. If not, end the session and
+  // display an error dialog.
   std::vector<CardUnmaskChallengeOption>& challenge_options =
       risk_based_authentication_response_.card_unmask_challenge_options;
   if (challenge_options.empty()) {
@@ -647,8 +564,7 @@ void CreditCardAccessManager::StartAuthenticationFlowForVirtualCard(
   ShowUnmaskAuthenticatorSelectionDialog();
 }
 
-void CreditCardAccessManager::StartAuthenticationFlowForMaskedServerCard(
-    bool fido_auth_enabled) {
+void CreditCardAccessManager::StartAuthenticationFlowForMaskedServerCard() {
   // We check if the card is enrolled in runtime retrieval and only SMS OTP
   // challenge options are present, then render the challenge option selection
   // dialog. Currently the selection dialog box is only supported for SMS OTP
@@ -660,32 +576,9 @@ void CreditCardAccessManager::StartAuthenticationFlowForMaskedServerCard(
     return;
   }
 
-  UnmaskAuthFlowType flow_type;
-#if BUILDFLAG(IS_IOS)
-  // On iOS only the CVC auth is available for masked server card.
-  flow_type = UnmaskAuthFlowType::kCvc;
-#else
-  // If not enrolled in runtime retrieval then currently only FIDO and CVC auth
-  // are available for masked server card.
-  if (!fido_auth_enabled) {
-    // If FIDO auth is not enabled we offer CVC auth.
-    flow_type = UnmaskAuthFlowType::kCvc;
-  } else if (!IsSelectedCardFidoAuthorized()) {
-    // If FIDO auth is enabled but the card has not been authorized for FIDO, we
-    // offer CVC auth followed with a FIDO authorization.
-    flow_type = UnmaskAuthFlowType::kCvcThenFido;
-  } else if (!card_->IsExpired(AutofillClock::Now())) {
-    // If the FIDO auth is enabled and card has been authorized and card is not
-    // expired, we offer FIDO auth.
-    flow_type = UnmaskAuthFlowType::kFido;
-  } else {
-    // For other cases we offer CVC auth as well. E.g. A card that has been
-    // authorized but is expired.
-    flow_type = UnmaskAuthFlowType::kCvc;
-  }
-#endif
-
-  Authenticate(flow_type);
+  // CVC auth is the only interactive authentication available for a masked
+  // server card.
+  Authenticate(UnmaskAuthFlowType::kCvc);
 }
 
 void CreditCardAccessManager::Authenticate(
@@ -699,70 +592,13 @@ void CreditCardAccessManager::Authenticate(
   form_event_logger().LogCardUnmaskAuthenticationPromptShown(
       unmask_auth_flow_type_);
 
-  // If FIDO auth was suggested, log which authentication method was
-  // actually used.
   switch (unmask_auth_flow_type_) {
-    case UnmaskAuthFlowType::kFido: {
-      autofill_metrics::LogCardUnmaskTypeDecision(
-          autofill_metrics::CardUnmaskTypeDecisionMetric::kFidoOnly);
-#if BUILDFLAG(IS_IOS)
-      NOTREACHED();
-#else
-      // If |is_authentication_in_progress_| is false, it means the process has
-      // been cancelled via the verification pending dialog. Do not run
-      // CreditCardFidoAuthenticator::Authenticate() in this case (should not
-      // fall back to CVC auth either).
-      if (!is_authentication_in_progress_) {
-        Reset();
-        return;
-      }
-
-      // For virtual cards and masked server cards, the `fido_request_options`
-      // come from the risk based authentication response. But for masked server
-      // cards if the risk based auth is not available, `fido_request_options`
-      // comes from the UnmaskDetails.
-      base::DictValue fido_request_options;
-      std::optional<std::string> context_token;
-      if (card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-        context_token = risk_based_authentication_response_.context_token;
-        fido_request_options =
-            std::move(risk_based_authentication_response_.fido_request_options);
-      } else {
-        CHECK_EQ(card_->record_type(),
-                 CreditCard::RecordType::kMaskedServerCard);
-        if (IsMaskedServerCardRiskBasedAuthAvailable()) {
-          // If risk-based authentication is available, `context_token` is
-          // needed for further authentication. `fido_request_options` is
-          // returned within the risk-based authentication response.
-          CHECK(!risk_based_authentication_response_.context_token.empty());
-          context_token = risk_based_authentication_response_.context_token;
-          fido_request_options = std::move(
-              risk_based_authentication_response_.fido_request_options);
-        } else {
-          // If risk-based authentication is not available, the response of
-          // UnmaskDetails preflight call will be used as the resource of
-          // `fido_request_options`.
-          fido_request_options =
-              std::move(unmask_details_.fido_request_options);
-        }
-      }
-      GetOrCreateFidoAuthenticator()->Authenticate(
-          *card_, GetWeakPtr(), std::move(fido_request_options), context_token);
-      break;
-#endif
-    }
+    // The WebAuthn flows are no longer reachable; keep their enum values so
+    // that they fall back to CVC authentication if they are ever set.
+    case UnmaskAuthFlowType::kFido:
     case UnmaskAuthFlowType::kCvcThenFido:
-      autofill_metrics::LogCardUnmaskTypeDecision(
-          autofill_metrics::CardUnmaskTypeDecisionMetric::kCvcThenFido);
-      [[fallthrough]];
     case UnmaskAuthFlowType::kCvc:
     case UnmaskAuthFlowType::kCvcFallbackFromFido: {
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-      // Close the Webauthn verify pending dialog if it enters CVC
-      // authentication flow since the card unmask prompt will pop up.
-      payments_autofill_client().CloseWebauthnDialog();
-#endif
-
       // Delegate the task to CreditCardCvcAuthenticator.
       // If we are in the virtual card CVC auth case, we must also pass in
       // the vcn context token and the selected challenge option.
@@ -827,17 +663,6 @@ void CreditCardAccessManager::Authenticate(
   }
 }
 
-#if !BUILDFLAG(IS_IOS)
-CreditCardFidoAuthenticator*
-CreditCardAccessManager::GetOrCreateFidoAuthenticator() {
-  if (!fido_authenticator_) {
-    fido_authenticator_ = std::make_unique<CreditCardFidoAuthenticator>(
-        &manager_->driver(), &autofill_client());
-  }
-  return fido_authenticator_.get();
-}
-#endif
-
 void CreditCardAccessManager::OnCvcAuthenticationComplete(
     const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response) {
   is_authentication_in_progress_ = false;
@@ -845,9 +670,7 @@ void CreditCardAccessManager::OnCvcAuthenticationComplete(
 
   // Save credit card for caching purpose. CVC is also saved if response
   // contains CVC. `response.card` can be nullptr in the case of an error in the
-  // response. If the response has an error, the `ShouldRespondImmediately()`
-  // call below will return true and we will safely pass nullptr and that it is
-  // an error into the `OnCreditCardFetchedCallback`, and end the flow.
+  // response, and the flow ends below.
   if (response.card) {
     // TODO(crbug.com/40929439): Deprecate `response.cvc` and
     // `response.card.cvc`.
@@ -855,167 +678,25 @@ void CreditCardAccessManager::OnCvcAuthenticationComplete(
     card_->set_cvc(response.cvc);
   }
 
-  // Log completed CVC authentication if auth was successful. Do not log for
-  // kCvcThenFido flow since that is yet to be completed.
-  // TODO(crbug.com/40280410): Refactor log into the new
-  // LogMetricsAndFillFormForServerUnmaskFlows().
-  if (response.did_succeed &&
-      unmask_auth_flow_type_ != UnmaskAuthFlowType::kCvcThenFido) {
+  if (response.did_succeed) {
     form_event_logger().LogCardUnmaskAuthenticationPromptCompleted(
         unmask_auth_flow_type_);
-  }
-
-  bool should_register_card_with_fido = ShouldRegisterCardWithFido(response);
-  if (ShouldRespondImmediately(response)) {
-    DCHECK(!should_register_card_with_fido);
-    if (response.did_succeed) {
-      OnCreditCardFetched(*card_, /*card_was_fetched_from_cache=*/false);
-    }
+    OnCreditCardFetched(*card_, /*card_was_fetched_from_cache=*/false);
     unmask_auth_flow_type_ = UnmaskAuthFlowType::kNone;
-  } else if (should_register_card_with_fido) {
-#if !BUILDFLAG(IS_IOS)
-    base::DictValue request_options;
-    if (!unmask_details_.fido_request_options.empty()) {
-      // For opted-in user (CVC then FIDO case), request options are returned in
-      // unmask detail response.
-      request_options = unmask_details_.fido_request_options.Clone();
-    } else if (!response.request_options.empty()) {
-      // For Android users, request_options are provided from GetRealPan if the
-      // user has chosen to opt-in.
-      request_options = response.request_options.Clone();
-    }
-
-    // Additionally authorizes the card with FIDO. It also delays the form
-    // filling.
-    GetOrCreateFidoAuthenticator()->Authorize(GetWeakPtr(),
-                                              response.card_authorization_token,
-                                              std::move(request_options));
-#endif
-  }
-  if (ShouldOfferFidoOptInDialog(response)) {
-    // CreditCardFidoAuthenticator will handle enrollment completely.
-    ShowWebauthnOfferDialog(response.card_authorization_token);
-  }
-
-  HandleFidoOptInStatusChange();
-  // TODO(crbug.com/40197696): The result of ShouldOfferFidoOptInDialog() and
-  // `opt_in_intention_` are to some extent duplicate. We should be able to
-  // combine them into one function.
-  if (!response.did_succeed) {
+  } else {
     Reset();
   }
 }
 
-#if BUILDFLAG(IS_ANDROID)
 bool CreditCardAccessManager::ShouldOfferFidoAuth() const {
-  if (!unmask_details_.server_denotes_fido_eligible_but_not_opted_in &&
-      !unmask_details_.fido_request_options.empty()) {
-    // Server instructed the client to not offer FIDO because the client is
-    // already opted in. This can be verified with the presence of request
-    // options in the server response.
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::kAlreadyOptedIn);
-    return false;
-  }
-
-  if (!unmask_details_.server_denotes_fido_eligible_but_not_opted_in) {
-    // If the server thinks FIDO opt-in is not required for this user, then we
-    // won't offer the FIDO opt-in checkbox on the card unmask dialog. Since the
-    // client is not opted-in and device is eligible, this could mean that the
-    // server does not have a valid key for this device or the server is in a
-    // bad state.
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::
-            kUnmaskDetailsOfferFidoOptInFalse);
-    return false;
-  }
-
-  if (opt_in_intention_ == UserOptInIntention::kIntentToOptIn) {
-    // If the user opted-in through the settings page, do not show checkbox.
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::
-            kOptedInFromSettings);
-    return false;
-  }
-
-  if (card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-    // We should not offer FIDO opt-in for virtual cards.
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::kVirtualCard);
-    return false;
-  }
-
-  // No situations were found where we should not show the checkbox, so we
-  // should return true to indicate that we should display the checkbox to the
-  // user.
-  return true;
+  // There is no WebAuthn support, so card unmasking never offers FIDO opt-in.
+  return false;
 }
 
 bool CreditCardAccessManager::UserOptedInToFidoFromSettingsPageOnMobile()
     const {
-  return opt_in_intention_ == UserOptInIntention::kIntentToOptIn;
+  return false;
 }
-#endif
-
-#if !BUILDFLAG(IS_IOS)
-void CreditCardAccessManager::OnFIDOAuthenticationComplete(
-    const CreditCardFidoAuthenticator::FidoAuthenticationResponse& response) {
-#if !BUILDFLAG(IS_ANDROID)
-  // Close the Webauthn verify pending dialog. If FIDO authentication succeeded,
-  // card is filled to the form, otherwise fall back to CVC authentication which
-  // does not need the verify pending dialog either.
-  payments_autofill_client().CloseWebauthnDialog();
-#endif
-
-  using FailureType =
-      CreditCardFidoAuthenticator::FidoAuthenticationResponse::FailureType;
-  if (response.did_succeed) {
-    // Save credit card for caching purpose.
-    if (response.card) {
-      card_ = std::make_unique<CreditCard>(*response.card);
-    }
-    LogMetricsAndFillFormForServerUnmaskFlows(unmask_auth_flow_type_);
-    Reset();
-  } else if (response.failure_type ==
-                 FailureType::kVirtualCardRetrievalTransientFailure ||
-             response.failure_type ==
-                 FailureType::kVirtualCardRetrievalPermanentFailure) {
-    // If it is an virtual card retrieval error, we don't want to invoke the CVC
-    // authentication afterwards. Instead reset all states and invoke the error
-    // dialog.
-    payments_autofill_client().ShowAutofillErrorDialog(
-        AutofillErrorDialogContext::WithVirtualCardPermanentOrTemporaryError(
-            /*is_permanent_error=*/response.failure_type ==
-            FailureType::kVirtualCardRetrievalPermanentFailure));
-
-    if (card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-      autofill_metrics::LogServerCardUnmaskResult(
-          ServerCardUnmaskResult::kVirtualCardRetrievalError,
-          PaymentsRpcCardType::kVirtualCard,
-          ServerCardUnmaskFlowType::kFidoOnly);
-    }
-    Reset();
-  } else {
-    // If it is an authentication error, start the CVC authentication process
-    // for masked server cards or the virtual card authentication process for
-    // virtual cards.
-    if (card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-      StartAuthenticationFlowForVirtualCard(/*fido_auth_enabled=*/false);
-    } else {
-      Authenticate(UnmaskAuthFlowType::kCvcFallbackFromFido);
-    }
-  }
-}
-
-void CreditCardAccessManager::OnFidoAuthorizationComplete(bool did_succeed) {
-  if (did_succeed) {
-    OnCreditCardFetched(*card_, /*card_was_fetched_from_cache=*/false);
-    form_event_logger().LogCardUnmaskAuthenticationPromptCompleted(
-        unmask_auth_flow_type_);
-  }
-  Reset();
-}
-#endif
 
 void CreditCardAccessManager::OnOtpAuthenticationComplete(
     const OtpAuthenticationResponse& response) {
@@ -1081,220 +762,8 @@ void CreditCardAccessManager::OnOtpAuthenticationComplete(
     }
   }
 
-  HandleFidoOptInStatusChange();
   Reset();
 }
-
-bool CreditCardAccessManager::IsUserOptedInToFidoAuth() {
-#if BUILDFLAG(IS_IOS)
-  return false;
-#else
-  return is_user_verifiable_.value_or(false) &&
-         GetOrCreateFidoAuthenticator()->IsUserOptedIn();
-#endif
-}
-
-bool CreditCardAccessManager::IsFidoAuthEnabled(bool fido_auth_offered) {
-  // FIDO auth is enabled if payments offers FIDO auth, and local pref
-  // indicates that the user is opted-in.
-  return fido_auth_offered && IsUserOptedInToFidoAuth();
-}
-
-bool CreditCardAccessManager::IsSelectedCardFidoAuthorized() {
-  // The selected card is not FIDO authorized if the user has not opted in to
-  // FIDO auth.
-  if (!IsUserOptedInToFidoAuth()) {
-    return false;
-  }
-  // If risk-based authentication is available, `fido_request_options` returned
-  // by the risk-based authentication call will be used as the indicator about
-  // whether the selected card is FIDO authorized.
-  if (IsMaskedServerCardRiskBasedAuthAvailable()) {
-    return !risk_based_authentication_response_.fido_request_options.empty();
-  }
-  DCHECK_NE(unmask_details_.unmask_auth_method,
-            payments::PaymentsAutofillClient::UnmaskAuthMethod::kUnknown);
-  return unmask_details_.fido_eligible_card_ids.find(card_->server_id()) !=
-         unmask_details_.fido_eligible_card_ids.end();
-}
-
-bool CreditCardAccessManager::ShouldRespondImmediately(
-    const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response) {
-#if BUILDFLAG(IS_ANDROID)
-  // GetRealPan did not return valid RequestOptions (user did not specify intent
-  // to opt-in or the server returned invalid RequestOptions) AND flow is not
-  // registering a new card, so fill the form directly.
-  if (!GetOrCreateFidoAuthenticator()->IsValidRequestOptions(
-          response.request_options) &&
-      unmask_auth_flow_type_ != UnmaskAuthFlowType::kCvcThenFido) {
-    return true;
-  }
-#else
-  if (unmask_auth_flow_type_ != UnmaskAuthFlowType::kCvcThenFido) {
-    return true;
-  }
-#endif  // BUILDFLAG(IS_ANDROID)
-
-#if !BUILDFLAG(IS_IOS)
-  // If the current flow is `kCvcThenFido` and there are no valid FIDO request
-  // options present, fill the form immediately, as FIDO registration is not
-  // possible.
-  if (unmask_auth_flow_type_ == UnmaskAuthFlowType::kCvcThenFido &&
-      !GetOrCreateFidoAuthenticator()->IsValidRequestOptions(
-          unmask_details_.fido_request_options)) {
-    return true;
-  }
-#endif  // !BUILDFLAG(IS_IOS)
-
-  // If the response did not succeed, report the error immediately. If
-  // GetRealPan did not return a card authorization token (we can't call any
-  // FIDO-related flows, either opt-in or register new card, without the token),
-  // fill the form immediately.
-  return !response.did_succeed || response.card_authorization_token.empty();
-}
-
-bool CreditCardAccessManager::ShouldRegisterCardWithFido(
-    const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response) {
-  // Card authorization token is required in order to call
-  // CreditCardFidoAuthenticator::Authorize(), so if we do not have a card
-  // authorization token populated we immediately return false.
-  if (response.card_authorization_token.empty()) {
-    return false;
-  }
-
-#if !BUILDFLAG(IS_IOS)
-  // `unmask_auth_flow_type_` is kCvcThenFido, and there are valid FIDO request
-  // options present, so the user is already opted-in and the new card must
-  // additionally be authorized through WebAuthn.
-  if (unmask_auth_flow_type_ == UnmaskAuthFlowType::kCvcThenFido &&
-      GetOrCreateFidoAuthenticator()->IsValidRequestOptions(
-          unmask_details_.fido_request_options)) {
-    return true;
-  }
-#endif
-
-#if BUILDFLAG(IS_ANDROID)
-  // For Android, we will delay the form filling for both intent-to-opt-in user
-  // opting in and opted-in user registering a new card (kCvcThenFido). So we
-  // check one more scenario for Android here. If the GetRealPan response
-  // includes valid `request_options`, that means the user showed intention to
-  // opt-in while unmasking and must complete the challenge before successfully
-  // opting-in and filling the form.
-  if (GetOrCreateFidoAuthenticator()->IsValidRequestOptions(
-          response.request_options)) {
-    return true;
-  }
-#endif
-
-  // No conditions to offer FIDO registration are met, so we return false.
-  return false;
-}
-
-bool CreditCardAccessManager::ShouldOfferFidoOptInDialog(
-    const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response) {
-#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID)
-  // We should not offer FIDO opt-in dialog on mobile.
-  return false;
-#else
-  if (!unmask_details_.server_denotes_fido_eligible_but_not_opted_in &&
-      !unmask_details_.fido_request_options.empty()) {
-    // Server instructed the client to not offer FIDO because the client is
-    // already opted in. This can be verified with the presence of request
-    // options in the server response.
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::kAlreadyOptedIn);
-    return false;
-  }
-
-  // If this card is not eligible for offering FIDO opt-in, we should not offer
-  // the FIDO opt-in dialog. Since the client is not opted-in and device is
-  // eligible, this could mean that the server does not have a valid key for
-  // this device or the server is in a bad state.
-  if (!unmask_details_.server_denotes_fido_eligible_but_not_opted_in) {
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::
-            kUnmaskDetailsOfferFidoOptInFalse);
-    return false;
-  }
-
-  // A card authorization token is required for FIDO opt-in, so if we did not
-  // receive one from the server we should not offer the FIDO opt-in dialog.
-  if (response.card_authorization_token.empty()) {
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::
-            kCardAuthorizationTokenEmpty);
-    return false;
-  }
-
-  if (auto* strike_database =
-          GetOrCreateFidoAuthenticator()
-              ->GetOrCreateFidoAuthenticationStrikeDatabase();
-      strike_database && strike_database->ShouldBlockFeature()) {
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::
-            kBlockedByStrikeDatabase);
-    return false;
-  }
-
-  // We should not offer FIDO opt-in for virtual cards.
-  if (!card_ || card_->record_type() == CreditCard::RecordType::kVirtualCard) {
-    autofill_metrics::LogWebauthnOptInPromoNotOfferedReason(
-        autofill_metrics::WebauthnOptInPromoNotOfferedReason::kVirtualCard);
-    return false;
-  }
-
-  // None of the cases where we should not offer the FIDO opt-in dialog were
-  // true, so we should offer it.
-  return true;
-#endif
-}
-
-void CreditCardAccessManager::ShowWebauthnOfferDialog(
-    std::string card_authorization_token) {
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-  GetOrCreateFidoAuthenticator()->OnWebauthnOfferDialogRequested(
-      card_authorization_token);
-  payments_autofill_client().ShowWebauthnOfferDialog(base::BindRepeating(
-      &CreditCardAccessManager::HandleDialogUserResponse, GetWeakPtr()));
-#endif
-}
-
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-void CreditCardAccessManager::ShowVerifyPendingDialog() {
-  payments_autofill_client().ShowWebauthnVerifyPendingDialog(
-      base::BindRepeating(&CreditCardAccessManager::HandleDialogUserResponse,
-                          GetWeakPtr()));
-}
-
-void CreditCardAccessManager::HandleDialogUserResponse(
-    WebauthnDialogCallbackType type) {
-  switch (type) {
-    case WebauthnDialogCallbackType::kOfferAccepted:
-      GetOrCreateFidoAuthenticator()->OnWebauthnOfferDialogUserResponse(
-          /*did_accept=*/true);
-      break;
-    case WebauthnDialogCallbackType::kOfferCancelled:
-      GetOrCreateFidoAuthenticator()->OnWebauthnOfferDialogUserResponse(
-          /*did_accept=*/false);
-      break;
-    case WebauthnDialogCallbackType::kVerificationCancelled:
-      // TODO(crbug.com/40621544): Add tests and logging for canceling verify
-      // pending dialog.
-      payments_autofill_client().GetPaymentsNetworkInterface()->CancelRequest();
-      SignalCanFetchUnmaskDetails();
-      ready_to_start_authentication_.Reset();
-      unmask_details_request_in_progress_ = false;
-      GetOrCreateFidoAuthenticator()->CancelVerification();
-
-      // Indicate that FIDO authentication was canceled, resulting in falling
-      // back to CVC auth.
-      CreditCardFidoAuthenticator::FidoAuthenticationResponse response{
-          .did_succeed = false};
-      OnFIDOAuthenticationComplete(response);
-      break;
-  }
-}
-#endif
 
 std::string CreditCardAccessManager::GetKeyForUnmaskedCardsCache(
     const CreditCard& card) const {
@@ -1314,8 +783,7 @@ bool CreditCardAccessManager::ShouldWaitForPreflightCallResponse(
   }
 
   if (!risk_based_auth_available) {
-    // The unmask details are only needed by the FIDO flow.
-    return IsUserOptedInToFidoAuth();
+    return false;
   }
 
   // The risk-based authentication only blocks on the unmask details once
@@ -1326,32 +794,15 @@ bool CreditCardAccessManager::ShouldWaitForPreflightCallResponse(
   }
 
   // Card-on-device verification requires the unmask details before any
-  // authentication starts, but a response can only arrive if
-  // GetUnmaskDetailsIfUserIsVerifiable() issued a call, or is about to once the
-  // CreditCardFidoAuthenticator::IsUserVerifiable() call that precedes it
-  // resolves. Otherwise waiting could only ever end in a timeout.
-  const bool is_user_verifiable_call_in_progress =
-      !is_user_verifiable_.has_value() &&
-      is_user_verifiable_called_timestamp_.has_value();
-  return unmask_details_request_in_progress_ ||
-         is_user_verifiable_call_in_progress;
+  // authentication starts, and a response can only arrive if a preflight call
+  // was issued. Otherwise waiting could only ever end in a timeout.
+  return unmask_details_request_in_progress_;
 }
 
 std::optional<autofill_metrics::CardVerificationStatus>
 CreditCardAccessManager::GetCardVerificationStatus(
     bool get_unmask_details_returned) const {
   if (!IsCardOnDeviceVerificationEnforced()) {
-    return std::nullopt;
-  }
-
-  // Client-side CVC enforcement only applies when a preflight call was (or was
-  // about to be) issued (`is_user_verifiable_` is true, or `IsUserVerifiable()`
-  // was still pending when the wait timed out). For non-verifiable devices, no
-  // preflight call is issued and CVC enforcement is handled server-side in the
-  // risk-based authentication call.
-  const bool is_user_verifiable_or_pending = is_user_verifiable_.value_or(
-      is_user_verifiable_called_timestamp_.has_value());
-  if (!is_user_verifiable_or_pending) {
     return std::nullopt;
   }
 
@@ -1385,17 +836,15 @@ void CreditCardAccessManager::FetchMaskedServerCard() {
 
   // These metrics describe the state of the preflight call at the time the card
   // was chosen, so they are logged before the wait rather than after it.
-  // Preflight call metrics should only be logged if the user is verifiable.
 #if !BUILDFLAG(IS_IOS)
-  if (is_user_verifiable_.value_or(false)) {
+  {
     const autofill_metrics::PreflightCallEvent preflight_call_event =
         get_unmask_details_returned
             ? autofill_metrics::PreflightCallEvent::
                   kPreflightCallReturnedBeforeCardChosen
             : autofill_metrics::PreflightCallEvent::
                   kCardChosenBeforePreflightCallReturned;
-    const bool is_user_opted_in =
-        GetOrCreateFidoAuthenticator()->IsUserOptedIn();
+    const bool is_user_opted_in = false;
 
     if (risk_based_auth_available) {
       autofill_metrics::LogPreflightCallResponseReceivedOnCardSelection(
@@ -1447,15 +896,6 @@ void CreditCardAccessManager::FetchMaskedServerCard() {
                         .GetRiskBasedAuthenticator()
                         ->AsWeakPtr()));
     }
-  } else {
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-    // On desktop, show the verify pending dialog for opted-in user, unless it
-    // is already known that selected card requires CVC.
-    if (IsUserOptedInToFidoAuth() &&
-        (!get_unmask_details_returned || IsSelectedCardFidoAuthorized())) {
-      ShowVerifyPendingDialog();
-    }
-#endif
   }
 
   if (should_wait_for_preflight) {
@@ -1503,10 +943,7 @@ void CreditCardAccessManager::AuthenticateForMaskedServerCard(
     return;
   }
 
-  StartAuthenticationFlow(IsFidoAuthEnabled(
-      get_unmask_details_returned &&
-      unmask_details_.unmask_auth_method ==
-          payments::PaymentsAutofillClient::UnmaskAuthMethod::kFido));
+  StartAuthenticationFlow();
 }
 
 void CreditCardAccessManager::FetchVirtualCard() {
@@ -1523,12 +960,9 @@ void CreditCardAccessManager::FetchLocalCard() {
   CHECK_EQ(card_->record_type(), CreditCard::RecordType::kLocalCard);
 
 #if !BUILDFLAG(IS_IOS)
-  // Latency metrics should only be logged if the user is verifiable.
-  if (is_user_verifiable_.value_or(false)) {
-    autofill_metrics::LogUserPerceivedLatencyOnCardSelection(
-        autofill_metrics::PreflightCallEvent::kDidNotChooseMaskedCard,
-        GetOrCreateFidoAuthenticator()->IsUserOptedIn());
-  }
+  autofill_metrics::LogUserPerceivedLatencyOnCardSelection(
+      autofill_metrics::PreflightCallEvent::kDidNotChooseMaskedCard,
+      /*is_user_opted_in=*/false);
 #endif
 
   // Check if we need to authenticate the user before filling the local card.
@@ -1601,18 +1035,7 @@ void CreditCardAccessManager::OnRiskBasedAuthenticationResponseReceived(
           /*no_interactive_authentication_callback=*/base::OnceClosure());
       CHECK(!response.context_token.empty());
       risk_based_authentication_response_ = response;
-      // If `fido_request_options` is present, FIDO auth is offered to the card
-      // being retrieved. Otherwise, we need to check the returned value of
-      // GetUnmaskDetails to determine whether the card can be enrolled into
-      // FIDO.
-      StartAuthenticationFlow(IsFidoAuthEnabled(
-          /*fido_auth_offered=*/!response.fido_request_options.empty() ||
-          // FIDO enrollment is not supported for virtual cards, so skip
-          // checking `unmask_details_.unmask_auth_method`, which is used for
-          // FIDO enrollment, in the virtual card case.
-          (card_->record_type() != CreditCard::RecordType::kVirtualCard &&
-           unmask_details_.unmask_auth_method ==
-               payments::PaymentsAutofillClient::UnmaskAuthMethod::kFido)));
+      StartAuthenticationFlow();
       break;
     case Result::kAuthenticationCancelled:
       autofill_metrics::LogServerCardUnmaskResult(
@@ -1803,10 +1226,7 @@ void CreditCardAccessManager::OnUserAcceptedAuthenticationSelectionDialog(
       break;
     case CardUnmaskChallengeOptionType::kSmsOtp:
     case CardUnmaskChallengeOptionType::kEmailOtp:
-      selected_authentication_type =
-          unmask_auth_flow_type_ == UnmaskAuthFlowType::kFido
-              ? UnmaskAuthFlowType::kOtpFallbackFromFido
-              : UnmaskAuthFlowType::kOtp;
+      selected_authentication_type = UnmaskAuthFlowType::kOtp;
       break;
     case CardUnmaskChallengeOptionType::kThreeDomainSecure:
       selected_authentication_type =
@@ -1867,10 +1287,6 @@ void CreditCardAccessManager::Reset() {
   is_authentication_in_progress_ = false;
   preflight_call_timestamp_ = std::nullopt;
   card_selected_without_unmask_details_timestamp_ = std::nullopt;
-  is_user_verifiable_called_timestamp_ = std::nullopt;
-#if !BUILDFLAG(IS_IOS)
-  opt_in_intention_ = UserOptInIntention::kUnspecified;
-#endif
   unmask_details_ = payments::UnmaskDetails();
   selected_challenge_option_ = nullptr;
   risk_based_authentication_response_ = {};
@@ -1885,18 +1301,6 @@ void CreditCardAccessManager::Reset() {
     NotifyObservers(&Observer::OnCreditCardFetchFailed, card_.get());
   }
   card_.reset();
-}
-
-void CreditCardAccessManager::HandleFidoOptInStatusChange() {
-#if !BUILDFLAG(IS_IOS)
-  // If user intended to opt out, we will opt user out after CVC/OTP auth
-  // completes (no matter it succeeded or failed).
-  if (opt_in_intention_ == UserOptInIntention::kIntentToOptOut) {
-    FIDOAuthOptChange(/*opt_in=*/false);
-  }
-  // Reset |opt_in_intention_| after the authentication completes.
-  opt_in_intention_ = UserOptInIntention::kUnspecified;
-#endif
 }
 
 void CreditCardAccessManager::ShowUnmaskAuthenticatorSelectionDialog() {

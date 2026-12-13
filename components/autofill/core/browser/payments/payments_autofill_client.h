@@ -27,12 +27,6 @@
 #include "components/autofill/core/browser/ui/autofill_suggestion_delegate.h"
 #include "url/origin.h"
 
-#if !BUILDFLAG(IS_IOS)
-namespace webauthn {
-class InternalAuthenticator;
-}
-#endif
-
 class AccountInfo;
 
 namespace autofill {
@@ -770,14 +764,6 @@ class PaymentsAutofillClient : public RiskDataLoader {
 
   // Gets a const version of the PaymentsDataManager.
   const PaymentsDataManager& GetPaymentsDataManager() const;
-
-#if !BUILDFLAG(IS_IOS)
-  // Creates the appropriate implementation of InternalAuthenticator. May be
-  // null for platforms that don't support this, in which case standard CVC
-  // authentication will be used instead.
-  virtual std::unique_ptr<webauthn::InternalAuthenticator>
-  CreateCreditCardInternalAuthenticator(AutofillDriver* driver) = 0;
-#endif
 
   // Gets or creates a payments autofill mandatory re-auth manager. This will be
   // used to handle payments mandatory re-auth related flows.

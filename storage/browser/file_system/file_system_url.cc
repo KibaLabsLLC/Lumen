@@ -22,19 +22,17 @@ namespace storage {
 
 namespace {
 
-bool AreSameStorageKey(const FileSystemURL& a, const FileSystemURL& b) {
-  // TODO(crbug.com/40249324): Make the `storage_key_` member optional.
-  // This class improperly uses a StorageKey with an opaque origin to indicate a
-  // lack of origin for FileSystemURLs corresponding to non-sandboxed file
-  // systems. This leads to unexpected behavior when comparing two non-sandboxed
-  // FileSystemURLs which differ only in the nonce of their default-constructed
-  // StorageKey.
-  return a.storage_key() == b.storage_key() ||
+bool AreSameOrigin(const FileSystemURL& a, const FileSystemURL& b) {
+  // TODO(crbug.com/40249324): Make the `origin_` member optional.
+  // This class improperly uses an opaque origin to indicate a lack of origin
+  // for FileSystemURLs corresponding to non-sandboxed file systems. This leads
+  // to unexpected behavior when comparing two non-sandboxed FileSystemURLs
+  // which differ only in the nonce of their default-constructed origin.
+  return a.origin() == b.origin() ||
          (a.type() == b.type() &&
           (a.type() == storage::kFileSystemTypeExternal ||
            a.type() == storage::kFileSystemTypeLocal) &&
-          a.storage_key().origin().opaque() &&
-          b.storage_key().origin().opaque());
+          a.origin().opaque() && b.origin().opaque());
 }
 
 }  // namespace
@@ -85,20 +83,19 @@ FileSystemURL FileSystemURL::CreateSibling(
 
 // static
 FileSystemURL FileSystemURL::CreateForTest(const GURL& url) {
-  return FileSystemURL(
-      url, blink::StorageKey::CreateFirstParty(url::Origin::Create(url)));
+  return FileSystemURL(url, url::Origin::Create(url));
 }
 
 // static
-FileSystemURL FileSystemURL::CreateForTest(const blink::StorageKey& storage_key,
+FileSystemURL FileSystemURL::CreateForTest(const url::Origin& origin,
                                            FileSystemType mount_type,
                                            const base::FilePath& virtual_path) {
-  return FileSystemURL(storage_key, mount_type, virtual_path);
+  return FileSystemURL(origin, mount_type, virtual_path);
 }
 
 // static
 FileSystemURL FileSystemURL::CreateForTest(
-    const blink::StorageKey& storage_key,
+    const url::Origin& origin,
     FileSystemType mount_type,
     const base::FilePath& virtual_path,
     const std::string& mount_filesystem_id,
@@ -106,9 +103,9 @@ FileSystemURL FileSystemURL::CreateForTest(
     const base::FilePath& cracked_path,
     const std::string& filesystem_id,
     const FileSystemMountOption& mount_option) {
-  return FileSystemURL(storage_key, mount_type, virtual_path,
-                       mount_filesystem_id, cracked_type, cracked_path,
-                       filesystem_id, mount_option);
+  return FileSystemURL(origin, mount_type, virtual_path, mount_filesystem_id,
+                       cracked_type, cracked_path, filesystem_id,
+                       mount_option);
 }
 
 // static
@@ -155,36 +152,35 @@ bool FileSystemURL::TypeImpliesPathIsReal(FileSystemType type) {
   return false;
 }
 
-FileSystemURL::FileSystemURL(const GURL& url,
-                             const blink::StorageKey& storage_key)
+FileSystemURL::FileSystemURL(const GURL& url, const url::Origin& origin)
     : is_null_(false),
       mount_type_(kFileSystemTypeUnknown),
       type_(kFileSystemTypeUnknown),
       mount_option_(FlushPolicy::NO_FLUSH_ON_COMPLETION) {
   GURL origin_url;
-  // URL should be able to be parsed and the parsed origin should match the
-  // StorageKey's origin member.
+  // URL should be able to be parsed and the parsed origin should match
+  // `origin`.
   is_valid_ = ParseFileSystemSchemeURL(url, &origin_url, &mount_type_,
                                        &virtual_path_) &&
-              storage_key.origin().IsSameOriginWith(origin_url);
-  storage_key_ = storage_key;
+              origin.IsSameOriginWith(origin_url);
+  origin_ = origin;
   path_ = virtual_path_;
   type_ = mount_type_;
 }
 
-FileSystemURL::FileSystemURL(const blink::StorageKey& storage_key,
+FileSystemURL::FileSystemURL(const url::Origin& origin,
                              FileSystemType mount_type,
                              const base::FilePath& virtual_path)
     : is_null_(false),
       is_valid_(true),
-      storage_key_(storage_key),
+      origin_(origin),
       mount_type_(mount_type),
       virtual_path_(virtual_path.NormalizePathSeparators()),
       type_(mount_type),
       path_(virtual_path.NormalizePathSeparators()),
       mount_option_(FlushPolicy::NO_FLUSH_ON_COMPLETION) {}
 
-FileSystemURL::FileSystemURL(const blink::StorageKey& storage_key,
+FileSystemURL::FileSystemURL(const url::Origin& origin,
                              FileSystemType mount_type,
                              const base::FilePath& virtual_path,
                              const std::string& mount_filesystem_id,
@@ -194,7 +190,7 @@ FileSystemURL::FileSystemURL(const blink::StorageKey& storage_key,
                              const FileSystemMountOption& mount_option)
     : is_null_(false),
       is_valid_(true),
-      storage_key_(storage_key),
+      origin_(origin),
       mount_type_(mount_type),
       virtual_path_(virtual_path.NormalizePathSeparators()),
       mount_filesystem_id_(mount_filesystem_id),
@@ -208,7 +204,7 @@ GURL FileSystemURL::ToGURL() const {
     return GURL();
   }
 
-  GURL url = GetFileSystemRootURI(storage_key_.origin().GetURL(), mount_type_);
+  GURL url = GetFileSystemRootURI(origin_.GetURL(), mount_type_);
   if (!url.is_valid()) {
     return GURL();
   }
@@ -241,7 +237,7 @@ std::string FileSystemURL::DebugString() const {
     case kFileSystemTypeIsolated:
     case kFileSystemTypeTest:
       ss << "{ uri: ";
-      ss << GetFileSystemRootURI(storage_key_.origin().GetURL(), mount_type_);
+      ss << GetFileSystemRootURI(origin_.GetURL(), mount_type_);
       break;
     // Otherwise list the origin and path separately.
     default:
@@ -258,7 +254,7 @@ std::string FileSystemURL::DebugString() const {
   } else {
     ss << path_.value();
   }
-  ss << ", storage key: " << storage_key_.GetDebugString();
+  ss << ", storage key: " << origin_.GetDebugString();
   if (bucket_.has_value()) {
     ss << ", bucket id: " << bucket_->id;
   }
@@ -271,8 +267,7 @@ BucketLocator FileSystemURL::GetBucket() const {
     return *bucket_;
   }
 
-  auto bucket = storage::BucketLocator::ForDefaultBucket(storage_key());
-  return bucket;
+  return BucketLocator();
 }
 
 bool FileSystemURL::IsParent(const FileSystemURL& child) const {
@@ -284,7 +279,7 @@ bool FileSystemURL::IsParent(const FileSystemURL& child) const {
 
 bool FileSystemURL::IsInSameFileSystem(const FileSystemURL& other) const {
   // Invalid FileSystemURLs should never be considered of the same file system.
-  return AreSameStorageKey(*this, other) && is_valid() && other.is_valid() &&
+  return AreSameOrigin(*this, other) && is_valid() && other.is_valid() &&
          type() == other.type() && filesystem_id() == other.filesystem_id() &&
          bucket() == other.bucket()
 #if BUILDFLAG(IS_ANDROID)
@@ -299,7 +294,7 @@ bool FileSystemURL::operator==(const FileSystemURL& that) const {
     return true;
   }
 
-  return AreSameStorageKey(*this, that) && type_ == that.type_ &&
+  return AreSameOrigin(*this, that) && type_ == that.type_ &&
          path_ == that.path_ && filesystem_id_ == that.filesystem_id_ &&
          is_valid_ == that.is_valid_ && bucket_ == that.bucket_;
 }
@@ -309,9 +304,9 @@ std::weak_ordering FileSystemURL::operator<=>(const FileSystemURL& that) const {
     return std::weak_ordering::equivalent;
   }
 
-  if (!AreSameStorageKey(*this, that)) {
-    return storage_key_ < that.storage_key_ ? std::weak_ordering::less
-                                            : std::weak_ordering::greater;
+  if (!AreSameOrigin(*this, that)) {
+    return origin_ < that.origin_ ? std::weak_ordering::less
+                                  : std::weak_ordering::greater;
   }
 
   return std::tie(type_, path_, filesystem_id_, is_valid_, bucket_) <=>
@@ -322,8 +317,8 @@ std::weak_ordering FileSystemURL::operator<=>(const FileSystemURL& that) const {
 bool FileSystemURL::Comparator::operator()(const FileSystemURL& lhs,
                                            const FileSystemURL& rhs) const {
   DCHECK(lhs.is_valid_ && rhs.is_valid_);
-  if (!AreSameStorageKey(lhs, rhs)) {
-    return lhs.storage_key() < rhs.storage_key();
+  if (!AreSameOrigin(lhs, rhs)) {
+    return lhs.origin() < rhs.origin();
   }
   if (lhs.type_ != rhs.type_) {
     return lhs.type_ < rhs.type_;

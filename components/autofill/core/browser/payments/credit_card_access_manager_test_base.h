@@ -31,7 +31,6 @@ class TestPersonalDataManager;
 struct CardUnmaskChallengeOption;
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-class TestCreditCardFidoAuthenticator;
 #endif
 
 // A base class for unittests for CreditCardAccessManager, containing logic and
@@ -137,33 +136,9 @@ class CreditCardAccessManagerTestBase
           TestFidoRequestOptionsType::kNotPresent);
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  void AddMaxStrikes();
-  void ClearStrikes();
-  int GetStrikes();
-
   base::DictValue GetTestRequestOptions(
       bool return_invalid_request_options = false);
   base::DictValue GetTestCreationOptions();
-
-  // Returns true if full card request was sent from FIDO auth.
-  bool GetRealPanForFIDOAuth(
-      payments::PaymentsAutofillClient::PaymentsRpcResult result,
-      const std::string& real_pan,
-      const std::string& dcvv = std::string(),
-      bool is_virtual_card = false);
-
-  // Mocks an OptChange response from the PaymentsNetworkInterface.
-  void OptChange(payments::PaymentsAutofillClient::PaymentsRpcResult result,
-                 bool user_is_opted_in,
-                 bool include_creation_options = false,
-                 bool include_request_options = false);
-
-  TestCreditCardFidoAuthenticator* GetFIDOAuthenticator();
-#endif
-
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
-  // Mocks user response for the offer dialog.
-  void AcceptWebauthnOfferDialog(bool did_accept);
 #endif
 
   void InvokeDelayedGetUnmaskDetailsResponse();
@@ -182,8 +157,6 @@ class CreditCardAccessManagerTestBase
   UnmaskAuthFlowType GetUnmaskAuthFlowType();
 
   void MockCardUnmaskFlowUpToAuthenticationSelectionDialogAccepted(
-      bool fido_authenticator_is_user_opted_in,
-      bool is_user_verifiable,
       const std::vector<CardUnmaskChallengeOption>& challenge_options,
       int selected_index,
       CreditCard::RecordType record_type,
@@ -198,10 +171,6 @@ class CreditCardAccessManagerTestBase
     return *autofill_manager().GetCreditCardAccessManager();
   }
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  TestCreditCardFidoAuthenticator& fido_authenticator();
-#endif
-
   TestCreditCardOtpAuthenticator& otp_authenticator() {
     return static_cast<TestCreditCardOtpAuthenticator&>(
         *payments_autofill_client().GetOtpAuthenticator());
@@ -210,10 +179,6 @@ class CreditCardAccessManagerTestBase
   payments::TestPaymentsNetworkInterface& payments_network_interface();
 
   TestPersonalDataManager& personal_data();
-
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_ANDROID)
-  void OptUserInToFido();
-#endif
 
   void PrepareToFetchCreditCardAndWaitForCallbacks();
 

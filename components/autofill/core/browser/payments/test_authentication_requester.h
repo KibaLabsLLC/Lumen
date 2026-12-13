@@ -14,26 +14,14 @@
 #include "components/autofill/core/browser/payments/payments_autofill_client.h"
 #include "components/autofill/core/browser/payments/payments_request_details.h"
 
-#if !BUILDFLAG(IS_IOS)
-#include "components/autofill/core/browser/payments/credit_card_fido_authenticator.h"
-#endif
-
 namespace autofill {
 
-// Test class for requesting authentication from CreditCardCvcAuthenticator or
-// CreditCardFidoAuthenticator.
-#if BUILDFLAG(IS_IOS)
+// Test class for requesting authentication from CreditCardCvcAuthenticator,
+// CreditCardOtpAuthenticator or CreditCardRiskBasedAuthenticator.
 class TestAuthenticationRequester
     : public CreditCardCvcAuthenticator::Requester,
       public CreditCardOtpAuthenticator::Requester,
       public CreditCardRiskBasedAuthenticator::Requester {
-#else
-class TestAuthenticationRequester
-    : public CreditCardCvcAuthenticator::Requester,
-      public CreditCardFidoAuthenticator::Requester,
-      public CreditCardOtpAuthenticator::Requester,
-      public CreditCardRiskBasedAuthenticator::Requester {
-#endif
  public:
   TestAuthenticationRequester();
   ~TestAuthenticationRequester() override;
@@ -45,16 +33,6 @@ class TestAuthenticationRequester
 #if BUILDFLAG(IS_ANDROID)
   bool ShouldOfferFidoAuth() const override;
   bool UserOptedInToFidoFromSettingsPageOnMobile() const override;
-#endif
-
-#if !BUILDFLAG(IS_IOS)
-  // CreditCardFidoAuthenticator::Requester:
-  void OnFIDOAuthenticationComplete(
-      const CreditCardFidoAuthenticator::FidoAuthenticationResponse& response)
-      override;
-  void OnFidoAuthorizationComplete(bool did_succeed) override;
-
-  void IsUserVerifiableCallback(bool is_user_verifiable);
 #endif
 
   // CreditCardOtpAuthenticator::Requester:
@@ -69,8 +47,6 @@ class TestAuthenticationRequester
 
   base::WeakPtr<TestAuthenticationRequester> GetWeakPtr();
 
-  std::optional<bool> is_user_verifiable() { return is_user_verifiable_; }
-
   std::optional<bool> did_succeed() { return did_succeed_; }
 
   std::u16string number() { return number_; }
@@ -82,27 +58,9 @@ class TestAuthenticationRequester
     return risk_based_authentication_response_;
   }
 
-#if !BUILDFLAG(IS_IOS)
-  CreditCardFidoAuthenticator::FidoAuthenticationResponse::FailureType
-  failure_type() const {
-    return failure_type_;
-  }
-#endif
-
  private:
-  // Set when CreditCardFidoAuthenticator invokes IsUserVerifiableCallback().
-  std::optional<bool> is_user_verifiable_;
-
   // Is set to true if authentication was successful.
   std::optional<bool> did_succeed_;
-
-#if !BUILDFLAG(IS_IOS)
-  // The failure type of the FIDO authentication. Set when the request is
-  // finished.
-  CreditCardFidoAuthenticator::FidoAuthenticationResponse::FailureType
-      failure_type_ = CreditCardFidoAuthenticator::FidoAuthenticationResponse::
-          FailureType::kUnknown;
-#endif
 
   // The card number returned from On*AuthenticationComplete().
   std::u16string number_;

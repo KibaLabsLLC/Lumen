@@ -16,10 +16,7 @@
 
 #include "base/functional/callback.h"
 #include "components/services/storage/public/cpp/buckets/bucket_locator.h"
-
-namespace blink {
-class StorageKey;
-}
+#include "url/origin.h"
 
 namespace storage {
 
@@ -29,17 +26,10 @@ using UsageInfoEntries = std::vector<UsageInfo>;
 // Common callback types that are used throughout in the quota module.
 using UsageCallback =
     base::OnceCallback<void(int64_t usage, int64_t unlimited_usage)>;
-using QuotaCallback =
-    base::OnceCallback<void(blink::mojom::QuotaStatusCode status,
-                            int64_t quota)>;
-using UsageWithBreakdownCallback =
-    base::OnceCallback<void(int64_t usage,
-                            blink::mojom::UsageBreakdownPtr usage_breakdown)>;
-using StatusCallback = base::OnceCallback<void(blink::mojom::QuotaStatusCode)>;
 using GetBucketsCallback =
     base::OnceCallback<void(const std::set<BucketLocator>& buckets)>;
 using GetStorageKeysCallback =
-    base::OnceCallback<void(const std::set<blink::StorageKey>& storage_keys)>;
+    base::OnceCallback<void(const std::set<url::Origin>& storage_keys)>;
 using GetUsageInfoCallback = base::OnceCallback<void(UsageInfoEntries)>;
 using GetBucketCallback =
     base::OnceCallback<void(const std::optional<BucketLocator>& bucket_info)>;

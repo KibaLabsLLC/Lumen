@@ -23,11 +23,6 @@ class CreditCardAccessManagerTestApi {
       const CreditCardAccessManagerTestApi&) = delete;
   ~CreditCardAccessManagerTestApi() = default;
 
-  bool ShouldOfferFidoOptInDialog(
-      const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response) {
-    return credit_card_access_manager_->ShouldOfferFidoOptInDialog(response);
-  }
-
 #if BUILDFLAG(IS_ANDROID)
   bool ShouldOfferFidoAuth() {
     return credit_card_access_manager_->ShouldOfferFidoAuth();
@@ -44,15 +39,6 @@ class CreditCardAccessManagerTestApi {
     return credit_card_access_manager_->UnmaskedCardCacheIsEmpty();
   }
 
-  void set_is_user_verifiable(std::optional<bool> is_user_verifiable) {
-    credit_card_access_manager_->is_user_verifiable_ =
-        std::move(is_user_verifiable);
-  }
-
-  std::optional<bool> is_user_verifiable() {
-    return credit_card_access_manager_->is_user_verifiable_;
-  }
-
   void set_can_fetch_unmask_details(bool can_fetch_unmask_details) {
     credit_card_access_manager_->can_fetch_unmask_details_ =
         can_fetch_unmask_details;
@@ -60,18 +46,6 @@ class CreditCardAccessManagerTestApi {
   bool can_fetch_unmask_details() {
     return credit_card_access_manager_->can_fetch_unmask_details_;
   }
-
-#if !BUILDFLAG(IS_IOS)
-  void OnFIDOAuthenticationComplete(
-      const CreditCardFidoAuthenticator::FidoAuthenticationResponse& response) {
-    credit_card_access_manager_->OnFIDOAuthenticationComplete(response);
-  }
-  void set_fido_authenticator(
-      std::unique_ptr<CreditCardFidoAuthenticator> fido_authenticator) {
-    credit_card_access_manager_->fido_authenticator_ =
-        std::move(fido_authenticator);
-  }
-#endif  // !BUILDFLAG(IS_IOS)
 
   void OnVirtualCardUnmaskCancelled() {
     credit_card_access_manager_->OnVirtualCardUnmaskCancelled();

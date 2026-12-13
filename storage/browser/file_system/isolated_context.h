@@ -20,9 +20,9 @@
 
 class GURL;
 
-namespace blink {
-class StorageKey;
-}  // namespace blink
+namespace url {
+class Origin;
+}  // namespace url
 
 namespace storage {
 
@@ -180,9 +180,9 @@ class COMPONENT_EXPORT(STORAGE_BROWSER) IsolatedContext : public MountPoints {
                         base::FilePath* path,
                         FileSystemMountOption* mount_option) const override;
   FileSystemURL CrackURL(const GURL& url,
-                         const blink::StorageKey& storage_key) const override;
+                         const url::Origin& origin) const override;
   FileSystemURL CreateCrackedFileSystemURL(
-      const blink::StorageKey& storage_key,
+      const url::Origin& origin,
       FileSystemType type,
       const base::FilePath& virtual_path) const override;
 

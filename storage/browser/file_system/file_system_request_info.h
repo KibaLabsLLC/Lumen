@@ -7,10 +7,7 @@
 
 #include "base/component_export.h"
 #include "url/gurl.h"
-
-namespace blink {
-class StorageKey;
-}  // namespace blink
+#include "url/origin.h"
 
 namespace storage {
 
@@ -28,13 +25,13 @@ struct COMPONENT_EXPORT(STORAGE_BROWSER) FileSystemRequestInfo {
   // This is used to smuggle a FrameTreeNodeId from content/ to chrome/ in
   // violation of layering practices.
   int content_id = 0;
-  // The original request blink::StorageKey (always set).
-  blink::StorageKey storage_key;
+  // The original request origin (always set).
+  url::Origin storage_key;
 
   FileSystemRequestInfo(const GURL& url,
                         const std::string& storage_domain,
                         int content_id,
-                        const blink::StorageKey& storage_key);
+                        const url::Origin& storage_key);
 };
 
 }  // namespace storage

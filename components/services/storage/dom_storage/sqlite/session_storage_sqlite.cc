@@ -18,6 +18,7 @@
 #include "sql/statement.h"
 #include "sql/transaction.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "url/gurl.h"
 
 namespace storage {
 namespace {
@@ -51,10 +52,11 @@ DbStatus CreateSchema(sql::Database& database) {
 // `storage_key` cannot be deserialized.
 StatusOr<DomStorageDatabase::MapMetadata> ParseMapMetadata(
     sql::Statement& statement) {
-  ASSIGN_OR_RETURN(
-      blink::StorageKey storage_key,
-      blink::StorageKey::Deserialize(statement.ColumnBlobAsString(1)),
-      []() { return DbStatus::Corruption("invalid storage key"); });
+  GURL serialized_origin_gurl(statement.ColumnBlobAsString(1));
+  if (!serialized_origin_gurl.is_valid()) {
+    return base::unexpected(DbStatus::Corruption("invalid storage key"));
+  }
+  url::Origin storage_key = url::Origin::Create(serialized_origin_gurl);
 
   std::string session_id = statement.ColumnString(0);
   if (!IsNamespaceIdValid(session_id)) {
@@ -200,7 +202,7 @@ DbStatus SessionStorageSqlite::PutMetadata(Metadata metadata) {
 
 DbStatus SessionStorageSqlite::DeleteStorageKeysFromSession(
     std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
+    std::vector<url::Origin> metadata_to_delete,
     std::vector<MapLocator> maps_to_delete) {
   sql::Transaction transaction(database_.get());
   RETURN_STATUS_ON_ERROR(transaction.Begin());
@@ -212,7 +214,7 @@ DbStatus SessionStorageSqlite::DeleteStorageKeysFromSession(
   sql::Statement delete_metadata_statement(
       database_->GetCachedStatement(SQL_FROM_HERE, kDeleteSessionMetadata));
 
-  for (const blink::StorageKey& storage_key : metadata_to_delete) {
+  for (const url::Origin& storage_key : metadata_to_delete) {
     delete_metadata_statement.BindString(0, session_id);
     delete_metadata_statement.BindBlob(1, storage_key.Serialize());
     RETURN_STATUS_ON_ERROR(delete_metadata_statement.Run());

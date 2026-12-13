@@ -120,7 +120,7 @@ class PdfInkModuleClient {
 
   // Notifies the client to invalidate the `rect`.  Coordinates are
   // screen-based, based on the same viewport origin that was used to specify
-  // the `blink::WebMouseEvent` positions during stroking.
+  // the mouse event positions during stroking.
   virtual void Invalidate(const gfx::Rect& rect) {}
 
   // Returns whether `point` is within a selectable text area or a link area.

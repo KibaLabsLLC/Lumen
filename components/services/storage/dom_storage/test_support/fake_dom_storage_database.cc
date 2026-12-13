@@ -67,7 +67,7 @@ DbStatus FakeDomStorageDatabase::PutMetadata(Metadata metadata) {
 
 DbStatus FakeDomStorageDatabase::DeleteStorageKeysFromSession(
     std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
+    std::vector<url::Origin> metadata_to_delete,
     std::vector<MapLocator> maps_to_delete) {
   return DbStatus::OK();
 }

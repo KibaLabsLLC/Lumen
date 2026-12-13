@@ -36,12 +36,6 @@
 #include "components/autofill/core/browser/ui/payments/bnpl_ui_delegate.h"
 #include "components/autofill/core/common/autofill_prefs.h"
 
-#if !BUILDFLAG(IS_IOS)
-namespace webauthn {
-class InternalAuthenticator;
-}
-#endif  // !BUILDFLAG(IS_IOS)
-
 namespace autofill {
 
 class AutofillClient;
@@ -220,10 +214,6 @@ class TestPaymentsAutofillClient : public PaymentsAutofillClient {
   void HideTouchToFillPaymentMethod() override;
   void SetTouchToFillVisible(bool visible) override;
   PaymentsDataManager& GetPaymentsDataManager() final;
-#if !BUILDFLAG(IS_IOS)
-  std::unique_ptr<webauthn::InternalAuthenticator>
-  CreateCreditCardInternalAuthenticator(AutofillDriver* driver) override;
-#endif
   MockMandatoryReauthManager* GetOrCreatePaymentsMandatoryReauthManager()
       override;
   MockSaveAndFillManager* GetSaveAndFillManager() override;

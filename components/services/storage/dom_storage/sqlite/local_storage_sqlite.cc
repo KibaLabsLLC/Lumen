@@ -19,6 +19,7 @@
 #include "sql/meta_table.h"
 #include "sql/statement.h"
 #include "sql/transaction.h"
+#include "url/gurl.h"
 
 namespace storage {
 namespace {
@@ -181,7 +182,7 @@ DbStatus LocalStorageSqlite::UpdateMaps(
     const MapLocator& map_locator = map_update.map_locator;
     CHECK_EQ(map_locator.session_ids().size(), 0u);
 
-    const blink::StorageKey& storage_key = map_locator.storage_key();
+    const url::Origin& storage_key = map_locator.storage_key();
     const std::optional<MapBatchUpdate::Usage>& map_usage =
         map_update.map_usage;
 
@@ -248,10 +249,11 @@ StatusOr<DomStorageDatabase::Metadata> LocalStorageSqlite::ReadAllMetadata() {
 
   std::vector<MapMetadata> map_metadata;
   while (statement.Step()) {
-    ASSIGN_OR_RETURN(
-        blink::StorageKey storage_key,
-        blink::StorageKey::Deserialize(statement.ColumnBlobAsString(0)),
-        []() { return DbStatus::Corruption("invalid storage key"); });
+    GURL serialized_origin_gurl(statement.ColumnBlobAsString(0));
+    if (!serialized_origin_gurl.is_valid()) {
+      return base::unexpected(DbStatus::Corruption("invalid storage key"));
+    }
+    url::Origin storage_key = url::Origin::Create(serialized_origin_gurl);
 
     ASSIGN_OR_RETURN(std::optional<base::ByteSize> total_size,
                      ColumnOptionalByteSize(statement, 4));
@@ -291,7 +293,7 @@ DbStatus LocalStorageSqlite::PutMetadata(Metadata metadata) {
 
 DbStatus LocalStorageSqlite::DeleteStorageKeysFromSession(
     std::string session_id,
-    std::vector<blink::StorageKey> metadata_to_delete,
+    std::vector<url::Origin> metadata_to_delete,
     std::vector<MapLocator> maps_to_delete) {
   // Local storage uses a single global session without clones.  To avoid
   // orphaned maps, each deleted storage key must also delete its map.
@@ -370,7 +372,7 @@ DbStatus LocalStorageSqlite::PutVersionForTesting(int64_t version) {
 }
 
 StatusOr<std::optional<int64_t>> LocalStorageSqlite::FindMapId(
-    const blink::StorageKey& storage_key) {
+    const url::Origin& storage_key) {
   constexpr const char kSelectMapId[] =
       "SELECT row_id FROM maps WHERE storage_key = ?";
 
@@ -388,7 +390,7 @@ StatusOr<std::optional<int64_t>> LocalStorageSqlite::FindMapId(
 }
 
 DbStatus LocalStorageSqlite::PutMapMetadata(
-    const blink::StorageKey& storage_key,
+    const url::Origin& storage_key,
     std::optional<base::Time> last_accessed,
     std::optional<base::Time> last_modified,
     std::optional<base::ByteSize> total_size) {
@@ -438,7 +440,7 @@ DbStatus LocalStorageSqlite::PutMapMetadata(
 }
 
 DbStatus LocalStorageSqlite::DeleteMapMetadata(
-    const std::vector<blink::StorageKey>& metadata_to_delete) {
+    const std::vector<url::Origin>& metadata_to_delete) {
   CHECK(database_->HasActiveTransactions());
 
   // Delete each storage key's metadata from the `maps` table.
@@ -448,7 +450,7 @@ DbStatus LocalStorageSqlite::DeleteMapMetadata(
   sql::Statement delete_statement(
       database_->GetCachedStatement(SQL_FROM_HERE, kDeleteMapMetadata));
 
-  for (const blink::StorageKey& storage_key : metadata_to_delete) {
+  for (const url::Origin& storage_key : metadata_to_delete) {
     delete_statement.BindBlob(0, storage_key.Serialize());
     RETURN_STATUS_ON_ERROR(delete_statement.Run());
     delete_statement.Reset(/*clear_bound_vars=*/true);

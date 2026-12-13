@@ -12,7 +12,7 @@ FileSystemRequestInfo::FileSystemRequestInfo(
     const GURL& url,
     const std::string& storage_domain,
     int content_id,
-    const blink::StorageKey& storage_key)
+    const url::Origin& storage_key)
     : url(url),
       storage_domain(storage_domain),
       content_id(content_id),

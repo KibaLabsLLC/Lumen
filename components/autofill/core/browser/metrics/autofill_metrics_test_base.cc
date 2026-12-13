@@ -38,7 +38,6 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 
 #if !BUILDFLAG(IS_IOS)
-#include "components/autofill/core/browser/payments/test_credit_card_fido_authenticator.h"
 #endif
 
 
@@ -174,12 +173,6 @@ void AutofillMetricsBaseTest::SetUpHelper() {
   CreateAndActivateAutofillDriver();
   autofill_driver().set_frame_token(test::MakeLocalFrameToken());
 
-#if !BUILDFLAG(IS_IOS)
-  test_api(*autofill_manager().GetCreditCardAccessManager())
-      .set_fido_authenticator(std::make_unique<TestCreditCardFidoAuthenticator>(
-          &autofill_driver(), &autofill_client()));
-#endif
-
   // Initialize the TestPersonalDataManager with some default data.
   CreateTestAutofillProfiles();
 
@@ -231,22 +224,6 @@ void AutofillMetricsBaseTest::RecreateProfile() {
   AutofillProfile profile(i18n_model_definition::kLegacyHierarchyCountryCode);
   SetProfileTestData(&profile);
   personal_data().address_data_manager().AddProfile(profile);
-}
-
-void AutofillMetricsBaseTest::SetFidoEligibility(bool is_verifiable) {
-  CreditCardAccessManager& access_manager =
-      *autofill_manager().GetCreditCardAccessManager();
-#if !BUILDFLAG(IS_IOS)
-  static_cast<TestCreditCardFidoAuthenticator*>(
-      access_manager.GetOrCreateFidoAuthenticator())
-      ->SetUserVerifiable(is_verifiable);
-#endif
-  static_cast<payments::TestPaymentsNetworkInterface*>(
-      payments_autofill_client().GetPaymentsNetworkInterface())
-      ->AllowFidoRegistration(true);
-  test_api(access_manager).set_is_authentication_in_progress(false);
-  test_api(access_manager).set_can_fetch_unmask_details(true);
-  test_api(access_manager).set_is_user_verifiable(std::nullopt);
 }
 
 void AutofillMetricsBaseTest::OnDidGetRealPan(

@@ -285,7 +285,7 @@ TEST_F(IsolatedContextTest, CrackURLWithRelativePaths) {
                                         .Append(relatives[j].path);
 
       FileSystemURL cracked = isolated_context()->CreateCrackedFileSystemURL(
-          blink::StorageKey::CreateFromStringForTesting("http://chromium.org"),
+          url::Origin::Create(GURL("http://chromium.org")),
           kFileSystemTypeIsolated, virtual_path);
 
       ASSERT_EQ(relatives[j].valid, cracked.is_valid());

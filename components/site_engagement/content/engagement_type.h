@@ -26,8 +26,7 @@ enum class EngagementType {
   kLast,
 };
 
-// The engagement level of an origin. This used to be the Blink mojom enum
-// blink::mojom::EngagementLevel.
+// The engagement level of an origin.
 enum class EngagementLevel {
   NONE = 0,
   MINIMAL = 1,

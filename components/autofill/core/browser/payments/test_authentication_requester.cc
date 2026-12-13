@@ -42,29 +42,6 @@ bool TestAuthenticationRequester::UserOptedInToFidoFromSettingsPageOnMobile()
 }
 #endif
 
-#if !BUILDFLAG(IS_IOS)
-void TestAuthenticationRequester::OnFIDOAuthenticationComplete(
-    const CreditCardFidoAuthenticator::FidoAuthenticationResponse& response) {
-  did_succeed_ = response.did_succeed;
-  if (*did_succeed_) {
-    DCHECK(response.card);
-    number_ = response.card->number();
-    record_type_ = response.card->record_type();
-  }
-  failure_type_ = response.failure_type;
-}
-
-void TestAuthenticationRequester::OnFidoAuthorizationComplete(
-    bool did_succeed) {
-  did_succeed_ = did_succeed;
-}
-
-void TestAuthenticationRequester::IsUserVerifiableCallback(
-    bool is_user_verifiable) {
-  is_user_verifiable_ = is_user_verifiable;
-}
-#endif
-
 void TestAuthenticationRequester::OnOtpAuthenticationComplete(
     const CreditCardOtpAuthenticator::OtpAuthenticationResponse& response) {
   did_succeed_ =

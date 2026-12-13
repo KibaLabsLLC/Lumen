@@ -403,18 +403,18 @@ bool IsolatedContext::CrackVirtualPath(
 
 FileSystemURL IsolatedContext::CrackURL(
     const GURL& url,
-    const blink::StorageKey& storage_key) const {
-  FileSystemURL filesystem_url = FileSystemURL(url, storage_key);
+    const url::Origin& origin) const {
+  FileSystemURL filesystem_url = FileSystemURL(url, origin);
   if (!filesystem_url.is_valid())
     return FileSystemURL();
   return CrackFileSystemURL(filesystem_url);
 }
 
 FileSystemURL IsolatedContext::CreateCrackedFileSystemURL(
-    const blink::StorageKey& storage_key,
+    const url::Origin& origin,
     FileSystemType type,
     const base::FilePath& virtual_path) const {
-  return CrackFileSystemURL(FileSystemURL(storage_key, type, virtual_path));
+  return CrackFileSystemURL(FileSystemURL(origin, type, virtual_path));
 }
 
 void IsolatedContext::RevokeFileSystemByPath(const base::FilePath& path_in) {

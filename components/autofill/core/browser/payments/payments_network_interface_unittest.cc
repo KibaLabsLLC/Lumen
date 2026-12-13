@@ -662,26 +662,6 @@ TEST_F(PaymentsNetworkInterfaceTest, UnmaskSuccessViaFIDO) {
 // Ensures the WebAuthn response that enrolls the device into FIDO
 // authentication is sent as `fido_authenticator_response`, without any other
 // authentication payload and without asking for a FIDO opt-in.
-TEST_F(PaymentsNetworkInterfaceTest, UnmaskSuccessViaFidoEnrollment) {
-  StartUnmasking(CardUnmaskOptions().with_fido_enrollment());
-  IssueOAuthToken();
-  ReturnResponse(payments_network_interface_.get(), net::HTTP_OK,
-                 "{ \"pan\": \"1234\" }");
-
-  const std::string request = base::UnescapeBinaryURLComponent(GetUploadData());
-  EXPECT_THAT(request,
-              HasSubstr(R"("fido_authenticator_response":{)"
-                        R"("fido_attestation_info":{)"
-                        R"("attestation_object":"fake_attestation"}})"));
-  EXPECT_THAT(request, HasSubstr(R"("opt_in_fido_auth":false)"));
-  AssertNotIncludedInRequest("fido_assertion_info");
-  AssertNotIncludedInRequest("context_token");
-  AssertCvcNotIncludedInRequest();
-  AssertOtpNotIncludedInRequest();
-  EXPECT_EQ(result_, PaymentsRpcResult::kSuccess);
-  EXPECT_EQ(unmask_response_details()->real_pan, "1234");
-}
-
 struct FidoPayloadRetryTestCase {
   // The options of the unmask request.
   CardUnmaskOptions options;

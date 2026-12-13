@@ -35,14 +35,9 @@
 #include "components/autofill/core/browser/payments/unmask_auth_flow_type.h"
 #include "components/autofill/core/browser/payments/wait_for_signal_or_timeout.h"
 
-#if !BUILDFLAG(IS_IOS)
-#include "components/autofill/core/browser/payments/credit_card_fido_authenticator.h"
-#endif
-
 namespace autofill {
 
 class AutofillClient;
-enum class WebauthnDialogCallbackType;
 
 namespace autofill_metrics {
 enum class CardVerificationStatus;
@@ -64,9 +59,6 @@ struct CachedServerCardInfo {
 // with Google Payments. Owned by BrowserAutofillManager.
 class CreditCardAccessManager
     : public CreditCardCvcAuthenticator::Requester,
-#if !BUILDFLAG(IS_IOS)
-      public CreditCardFidoAuthenticator::Requester,
-#endif
       public CreditCardOtpAuthenticator::Requester,
       public CreditCardRiskBasedAuthenticator::Requester {
  public:
@@ -156,15 +148,6 @@ class CreditCardAccessManager
   // card retrieval.
   bool IsMaskedServerCardRiskBasedAuthAvailable() const;
 
-  // If |opt_in| = true, opts the user into using FIDO authentication for card
-  // unmasking. Otherwise, opts the user out. If |creation_options| is set,
-  // WebAuthn registration prompt will be invoked to create a new credential.
-  void FIDOAuthOptChange(bool opt_in);
-
-  // Makes a call to FIDOAuthOptChange() with |opt_in|.
-  // TODO(crbug.com/40621544): Add a rate limiter to counter spam clicking.
-  void OnSettingsPageFIDOAuthToggled(bool opt_in);
-
   // Resets the rate limiter for fetching unmask deatils. Used with
   // PostTaskWithDelay() with a timeout.
   void SignalCanFetchUnmaskDetails();
@@ -180,10 +163,6 @@ class CreditCardAccessManager
 
   // Returns true if a |unmasked_cards_cache| contains an entry for the card.
   bool IsCardPresentInUnmaskedCache(const CreditCard& card) const;
-
-#if !BUILDFLAG(IS_IOS)
-  CreditCardFidoAuthenticator* GetOrCreateFidoAuthenticator();
-#endif
 
   // CreditCardCvcAuthenticator::Requester:
   void OnCvcAuthenticationComplete(
@@ -231,12 +210,9 @@ class CreditCardAccessManager
   // testing.
   bool UnmaskedCardCacheIsEmpty();
 
-  // Invoked from CreditCardFidoAuthenticator::IsUserVerifiable().
-  // |is_user_verifiable| is set to true only if user has a verifying platform
-  // authenticator. e.g. Touch/Face ID, Windows Hello, Android fingerprint,
-  // etc., is available and enabled. If set to true, then an Unmask Details
-  // request will be sent to Google Payments.
-  void GetUnmaskDetailsIfUserIsVerifiable(bool is_user_verifiable);
+  // Sends the Unmask Details preflight request to Google Payments, unless one
+  // is already in progress.
+  void GetUnmaskDetails();
 
   // Log success metrics based on `unmask_auth_flow_type` if user passed
   // authentication, as well as fill the form.
@@ -249,81 +225,23 @@ class CreditCardAccessManager
       payments::PaymentsAutofillClient::PaymentsRpcResult result,
       payments::UnmaskDetails& unmask_details);
 
-  // Determines what type of authentication is required. `fido_auth_enabled`
-  // suggests whether the server has offered FIDO auth as an option.
-  void StartAuthenticationFlow(bool fido_auth_enabled);
-  void StartAuthenticationFlowForVirtualCard(bool fido_auth_enabled);
-  void StartAuthenticationFlowForMaskedServerCard(bool fido_auth_enabled);
+  // Determines what type of authentication is required.
+  void StartAuthenticationFlow();
+  void StartAuthenticationFlowForVirtualCard();
+  void StartAuthenticationFlowForMaskedServerCard();
 
   // Starts the authentication process and delegates the task to authenticators
   // based on the `unmask_auth_flow_type`. Also logs authentication type if
   // FIDO auth was suggested.
   void Authenticate(UnmaskAuthFlowType unmask_auth_flow_type);
 
-#if BUILDFLAG(IS_ANDROID)
+  // CreditCardCvcAuthenticator::Requester:
   bool ShouldOfferFidoAuth() const override;
   bool UserOptedInToFidoFromSettingsPageOnMobile() const override;
-#endif
-
-#if !BUILDFLAG(IS_IOS)
-  // CreditCardFidoAuthenticator::Requester:
-  void OnFIDOAuthenticationComplete(
-      const CreditCardFidoAuthenticator::FidoAuthenticationResponse& response)
-      override;
-  void OnFidoAuthorizationComplete(bool did_succeed) override;
-#endif
 
   bool is_authentication_in_progress() {
     return is_authentication_in_progress_;
   }
-
-  // Returns whether the user has opted in to FIDO auth.
-  bool IsUserOptedInToFidoAuth();
-
-  // Returns whether FIDO auth is enabled. |fido_auth_offered| indicates whether
-  // Payments server has offered FIDO auth as an option.
-  bool IsFidoAuthEnabled(bool fido_auth_offered);
-
-  // Returns true if |unmask_details_| is set and the card selected is listed as
-  // FIDO eligible.
-  bool IsSelectedCardFidoAuthorized();
-
-  // Returns true if there should be an immediate response after a CVC
-  // Authentication. The cases where we would have an immediate response is if
-  // there is no need for FIDO authentication after a successful CVC
-  // authentication, or the CVC authentication was unsuccessful. The result of
-  // this function and ShouldRegisterCardWithFido() are mutually exclusive (can
-  // not both be true).
-  bool ShouldRespondImmediately(
-      const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response);
-
-  // Returns true if FIDO registration should occur. The result of this function
-  // and ShouldRespondImmediately() are mutually exclusive (can not both be
-  // true).
-  bool ShouldRegisterCardWithFido(
-      const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response);
-
-  // Returns true if the we can offer FIDO opt-in for the user. In the
-  // downstream flow, after we offer FIDO opt-in, if the user accepts we might
-  // also offer FIDO authentication for the downstreamed card so that the FIDO
-  // registration flow is complete.
-  bool ShouldOfferFidoOptInDialog(
-      const CreditCardCvcAuthenticator::CvcAuthenticationResponse& response);
-
-  // TODO(crbug.com/40639086): Move this function under the build flags after
-  // the refactoring is done. Offer the option to use WebAuthn for
-  // authenticating future card unmasking.
-  void ShowWebauthnOfferDialog(std::string card_authorization_token);
-
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-  // After card verification starts, shows the verify pending dialog if WebAuthn
-  // is enabled, indicating some verification steps are in progress.
-  void ShowVerifyPendingDialog();
-
-  // Invokes the corresponding callback on different user's responses on either
-  // the Webauthn offer dialog or verify pending dialog.
-  void HandleDialogUserResponse(WebauthnDialogCallbackType type);
-#endif
 
   // Returns the key for the given card to be used for inserting or querying the
   // `unmasked_card_cache_`.
@@ -392,9 +310,6 @@ class CreditCardAccessManager
 
   // Reset all the member variables of |this| and restore initial states.
   void Reset();
-
-  // Handles the FIDO opt-in status change.
-  void HandleFidoOptInStatusChange();
 
   // Shows the authenticator selection dialog for users to confirm their choice
   // of authentication method.
@@ -475,16 +390,6 @@ class CreditCardAccessManager
   std::optional<base::TimeTicks>
       card_selected_without_unmask_details_timestamp_;
 
-  // Timestamp for when fido_authenticator_->IsUserVerifiable() is called.
-  std::optional<base::TimeTicks> is_user_verifiable_called_timestamp_;
-
-#if !BUILDFLAG(IS_IOS)
-  std::unique_ptr<CreditCardFidoAuthenticator> fido_authenticator_;
-
-  // User opt in/out intention when local pref and payments mismatch.
-  UserOptInIntention opt_in_intention_ = UserOptInIntention::kUnspecified;
-#endif
-
   // Struct to store necessary information to start an authentication. It is
   // populated before an authentication is offered. It includes suggested
   // authentication methods and other information to facilitate card unmasking.
@@ -503,7 +408,7 @@ class CreditCardAccessManager
   // when preflight unmask details calls should be made. Initial state is true,
   // and is set to false when PrepareToFetchCreditCard() is called. Reset to
   // true after an authentication is complete or after a timeout.
-  // GetUnmaskDetailsIfUserIsVerifiable() is not called unless this is true.
+  // GetUnmaskDetails() is not called unless this is true.
   bool can_fetch_unmask_details_ = true;
 
   // The credit card being accessed.
@@ -512,11 +417,6 @@ class CreditCardAccessManager
   // After FIDO, CVC, OTP authentication, it will be override by a new card
   // constructed by the server response.
   std::unique_ptr<CreditCard> card_;
-
-  // Set to true only if user has a verifying platform authenticator.
-  // e.g. Touch/Face ID, Windows Hello, Android fingerprint, etc., is available
-  // and enabled.
-  std::optional<bool> is_user_verifiable_;
 
   // True only if currently waiting on unmask details. This avoids making
   // unnecessary calls to payments.

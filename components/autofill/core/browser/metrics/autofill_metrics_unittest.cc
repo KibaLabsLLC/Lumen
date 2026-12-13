@@ -104,7 +104,6 @@
 #endif
 
 #if !BUILDFLAG(IS_IOS)
-#include "components/autofill/core/browser/payments/test_credit_card_fido_authenticator.h"
 #endif
 
 namespace autofill::autofill_metrics {
