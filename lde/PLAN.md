@@ -833,5 +833,47 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no compiler here, so `ash_shell_init.o` was not rebuilt; the
   next build is on your machine.
 
+- **Every Ash and Views name that `lumen/` uses exists in this tree.**
+
+  A pass over all 4,407 lines of `lumen/` before the next build, to find the
+  next missing name here instead of in your build log. No name was missing, so
+  this pass changed no code.
+  - Every qualified name (`ash::`, `views::`, `ui::`, `aura::`,
+    `chromeos::`) that `lumen/` calls has a declaration under `ash/`, `ui/`, or
+    `chromeos/`. The one that did not is `ash::LumenShellDelegate`, which
+    `lumen/lumen_shell_delegate.h` defines itself.
+  - Every `#include` of this tree resolves, apart from generated headers
+    (`build/chromeos_buildflags.h`, the `.mojom.h` files, the xdg-shell
+    server protocol header) and files of dependencies this workspace has not
+    fetched (`third_party/cros_system_api`, `third_party/skia`).
+  - The 20 base classes `lumen/` derives from were compared declaration by
+    declaration: `ShellDelegate`, `KeyboardUIFactory`, `ViewsDelegate`, and the
+    seventeen sub-delegates (`CaptureModeDelegate` alone has 37 pure virtuals).
+    Every pure virtual has an override, and every override has the same
+    parameter types, const qualification and return type as its base. The
+    three `MediaNotificationProvider` methods that `lumen/` does not override
+    have empty bodies in the base.
+  - The Views calls in `lumen/kibaos_widgets.cc`,
+    `lumen/wayland/lde_wayland_windows.cc` and
+    `lumen/lumen_keyboard_ui_factory.cc` match the headers: the
+    `views::Widget::InitParams` constructor and its `name`, `opacity`,
+    `shadow_type`, `activatable` and `remove_standard_frame` fields;
+    `CreateRoundedRectBackground(ui::ColorVariant, float, int)`;
+    `Label::SetText(std::u16string_view)`; `ImageView::SetImage`;
+    `aura::Window::Init(ui::LayerType)`. The compositor calls in
+    `lumen/lumen_context_factory.cc` match `FrameSinkManagerImpl::InitParams`,
+    `SetLocalClient`, `HostFrameSinkManager::SetLocalManager` and the
+    three-argument `InProcessContextFactory`.
+  - Every `//` label in `lumen/BUILD.gn` names a target or a file that this
+    tree has, so `gn gen` has nothing to fail on there.
+
+  **Checked:** the lists above came from `grep` over the whole tree, and each
+  overload was compared with `sed` on the header, not from memory.
+
+  **Not checked:** there is no compiler here, so this pass shows that the names
+  exist and the signatures match, not that the code compiles. Template
+  deduction, implicit conversions and link-time symbols stay unproven until
+  your build runs.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.
