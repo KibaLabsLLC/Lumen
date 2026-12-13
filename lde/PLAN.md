@@ -928,5 +928,48 @@ LDE its own product and give a Wayland path to test on.
   Requests` now rejects the `isolated-app:` scheme instead of allowing it, and
   `RemoveInvalidPreinstallApps` returns its input.
 
+- **The includes that pointed into the deleted trees are gone.**
+
+  A sweep of every `#include` in the tree, after the renderer and Web Apps
+  removal, found these sites:
+  - `services/webnn/public/mojom/operand_id_mojom_traits.h` included
+    `third_party/blink/renderer/modules/ml/webnn/operand_id_hash_traits.h`.
+    That include is removed. The file itself stays in its BUILD.gn, because it
+    holds the `StructTraits<webnn::mojom::OperandIdDataView, webnn::OperandId>`
+    that the typemap in the same BUILD.gn (`mojom = webnn.mojom.OperandId`,
+    `cpp = ::webnn::OperandId`) needs; without it the generated traits do not
+    compile. Nothing used the hash traits it pulled in.
+  - `mojo/public/cpp/bindings/lib/string_traits_wtf.cc` included the deleted
+    `string_traits_wtf.h`. The file is deleted: it is in no BUILD.gn, and it
+    only defined `StringTraits<blink::String>`.
+  - `testing/perf/confidence/ratio_bootstrap_estimator.h` included
+    `third_party/blink/renderer/core/core_export.h` and never used it; the
+    include is gone.
+  - `testing/libfuzzer/research/fuzzilli_idl_fuzzing` imported
+    `//third_party/blink/renderer/bindings/bindings.gni`. That fuzzer needs the
+    renderer, so the directory and its entry in
+    `testing/libfuzzer/research/BUILD.gn` are deleted.
+  - `PRESUBMIT.py` listed seven `.pydeps` files under the deleted renderer and
+    fuzzer paths; those entries are gone.
+
+  The same sweep reports a large set of other missing includes, none of them
+  from this pass: 185 distinct `third_party/blink/...` paths in about 600 files
+  under `components/`, `pdf/` and `storage/`, which the earlier pruning of
+  `third_party/blink/public/common` left behind. Inside the directories LDE
+  builds, the rest are generated headers (grit `*_resources.h`,
+  `*_strings.h`, `*vector_icons.h`, protobuf `*.pb.h`, `*buildflags.h`,
+  `mojom-test-utils.h`), X11 protocol headers under `ui/gfx/x`, or sources of
+  dependencies this workspace has not fetched (`third_party/skia`,
+  `webrtc`, `zstd`, `ukey2`).
+
+  **Checked:** no `#include` in the tree names a path deleted in this pass.
+  `PRESUBMIT.py` still parses, and the edited BUILD.gn files keep balanced
+  braces.
+
+  **Not checked:** no compiler and no `gn` here, so the webnn typemap and the
+  two edited test headers were not built. The pre-existing `blink/public`
+  includes are in files outside `//lumen:chrome`; they are left for a later
+  pass.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

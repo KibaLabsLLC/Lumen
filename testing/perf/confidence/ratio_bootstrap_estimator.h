@@ -88,8 +88,6 @@
 #include <random>
 #include <vector>
 
-#include "third_party/blink/renderer/core/core_export.h"
-
 class RatioBootstrapEstimator {
  public:
   explicit RatioBootstrapEstimator(uint64_t seed) : gen_(seed) {}

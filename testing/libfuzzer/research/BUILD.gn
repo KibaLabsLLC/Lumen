@@ -7,6 +7,5 @@ group("research") {
   testonly = true
   deps = [
     "domatolpm:research",
-    "fuzzilli_idl_fuzzing:research",
   ]
 }
