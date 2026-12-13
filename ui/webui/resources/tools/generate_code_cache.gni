@@ -7,8 +7,13 @@
 # A code cache is a serialized V8 compile result that the browser loads instead
 # of compiling a script again. LDE has no V8, so there is nothing to compile and
 # no engine to read a cache: this template keeps its name and its output for its
-# callers (build_webui.gni, lit, polymer, mojo/public/js), and writes an empty
+# callers (build_webui.gni, mojo/public/js, lit, polymer), and writes an empty
 # manifest, which is what generate_grd() lists.
+#
+# An empty manifest is safe for both tools:
+#   - generate_grd.py writes a .grd or .grdp with no <include> rows in it.
+#   - grit builds that file: it writes the resource headers and an empty .pak
+#     (18 bytes, zero resources). Checked with the commands in lde/PLAN.md.
 #
 # The old version ran //tools/code_cache_generator in the V8 snapshot
 # toolchain, which needed //v8 and //gin. Both are gone from this tree.
@@ -17,16 +22,27 @@ template("generate_code_cache") {
   action(target_name) {
     script = "//ui/webui/resources/tools/write_code_cache_manifest.py"
 
-    forward_variables_from(invoker, [ "visibility" ])
+    forward_variables_from(invoker, [ "visibility", "testonly" ])
 
-    _out_manifest = invoker.out_manifest
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+    if (defined(invoker.public_deps)) {
+      public_deps = invoker.public_deps
+    }
+
+    # The callers pass the files they would hand to a real code cache
+    # generator. This one reads none of them, but gn stops on a variable a
+    # template never reads, so consume them here.
+    not_needed(invoker, [ "in_folder", "in_files", "out_folder" ])
+
     inputs = []
-    outputs = [ _out_manifest ]
+    outputs = [ invoker.out_manifest ]
     args = [
       "--out_folder",
       rebase_path(invoker.out_folder, root_build_dir),
       "--out_manifest",
-      rebase_path(_out_manifest, root_build_dir),
+      rebase_path(invoker.out_manifest, root_build_dir),
     ]
   }
 }

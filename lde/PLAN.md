@@ -617,5 +617,52 @@ LDE its own product and give a Wayland path to test on.
   `build/private_code_test`. All four are renderer or test code that LDE never
   builds and gn never loads for it; nothing in the LDE graph names them.
 
+- **The empty code cache manifest: both tools accept it.** The four callers
+  (`build_webui.gni`, `mojo/public/js`, `third_party/lit/v3_0`,
+  `third_party/polymer/v3_0`) run the same chain: `generate_code_cache()`
+  writes a manifest, `generate_grd()` lists the manifest,
+  `ui/webui/resources/tools/generate_grd.py` turns the manifest into a `.grd`
+  or `.grdp`, and grit builds that file.
+
+  I ran that chain by hand, with paths relative to the working directory the
+  way gn runs an action:
+  - `write_code_cache_manifest.py` writes
+    `{"base_dir": "gen/code_cache", "files": []}`.
+  - `generate_grd.py --out-grd …gr dp --manifest-files …json` writes a
+    `<grit-part>` with no rows, and a `.grd` with an empty `<includes>`. It
+    reads `files` with a loop, so an empty list is not an error.
+  - `tools/grit/grit.py build` on the empty `.grd` exits 0. It writes the
+    `rc_header`, the `resource_map_header` and the `resource_file_map_source`
+    files, and an 18-byte `.pak`. `tools/grit/pak_util.py print` reads that pak
+    as `num_resources: 0`.
+  - A parent `.grd` that pulls the empty `.grdp` in with `<part file=…>` builds
+    the same way: exit 0, empty valid pak.
+
+  So grit and `generate_grd` both accept an empty manifest, and nothing in the
+  four callers needs a guard.
+
+  What was **not** safe was the gn template itself. `generate_code_cache`
+  forwarded only `visibility`, but every caller also sets `in_folder`,
+  `in_files`, `out_folder` and `deps`. gn stops on a template variable it never
+  reads ("Assignment had no effect"). Fixed: the template forwards `deps`,
+  `public_deps`, `testonly` and `visibility`, and calls
+  `not_needed(invoker, [ "in_folder", "in_files", "out_folder" ])` for the
+  three it no longer reads.
+
+  Also deleted the old generator path that could not run: `generate_code_cache.py`
+  (it ran `tools/code_cache_generator`, which is deleted), its test
+  `generate_code_cache_test.py` (it imports `code_cache_generator_test_util.py`,
+  which is not in the tree), the two fixtures only that test used, and the siso
+  `denylist.star` entry that named the script.
+
+  **Checked:** the chain above, end to end, twice (relative and absolute
+  paths); `write_code_cache_manifest.py` compiles; no reference to
+  `code_cache_generator` or the deleted test is left in a gn, gni, py or star
+  file.
+
+  **Not checked:** there is no `gn`, so the template's variable handling is
+  read, not generated, and no `build_webui`, lit, polymer or mojo target was
+  built. A `gn gen` on the package tree is the real test.
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

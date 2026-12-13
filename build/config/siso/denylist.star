@@ -97,7 +97,6 @@ def __step_config(ctx, step_config):
         "tools/polymer/css_to_wrapper.py",
         "tools/polymer/html_to_wrapper.py",
         "ui/webui/resources/tools/bundle_js.py",
-        "ui/webui/resources/tools/generate_code_cache.py",
         "v8/third_party/inspector_protocol/code_generator.py",
         # compare-checked-in-headers.py in --update mode
         # (regen_checked_in_generated_headers) reads and writes checked-in

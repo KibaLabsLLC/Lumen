@@ -7,7 +7,7 @@
 LDE has no V8, so a WebUI bundle has no code cache: the cache is a serialized
 V8 compile result, and there is no engine to read it. The manifest still has to
 exist, because generate_grd() lists it as an input, so this script writes the
-same shape generate_code_cache.py wrote, with no files in it.
+same shape the old generator wrote, with no files in it.
 """
 
 import argparse
