@@ -667,19 +667,6 @@ source_set("tests") {
     deps += [ "//components/certificate_transparency" ]
   }
 
-  if (use_blink) {
-    sources += [
-      "proxy_resolver_factory_mojo_unittest.cc",
-      "proxy_service_mojo_unittest.cc",
-      "test_mojo_proxy_resolver_factory.cc",
-      "test_mojo_proxy_resolver_factory.h",
-      "url_request_context_builder_mojo_unittest.cc",
-    ]
-    deps += [
-      "//services/proxy_resolver:lib",
-    ]
-  }
-
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
   # enable the diagnostic by removing this line.
   configs += [ "//build/config/compiler:no_exit_time_destructors" ]

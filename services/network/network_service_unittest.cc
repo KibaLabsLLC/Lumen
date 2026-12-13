@@ -97,10 +97,6 @@
 #include "services/network/mock_mojo_dhcp_wpad_url_client.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
-#if BUILDFLAG(USE_BLINK)
-#include "services/network/test_mojo_proxy_resolver_factory.h"
-#endif  // BUILDFLAG(USE_BLINK)
-
 namespace network {
 
 namespace {
@@ -2589,42 +2585,6 @@ TEST_F(NetworkServiceNetworkDelegateTest, NetworkAnnotationMonitor) {
       TRAFFIC_ANNOTATION_FOR_TESTS.unique_id_hash_code};
   EXPECT_EQ(expected_hash_codes, monitor.reported_hash_codes());
 }
-
-#if BUILDFLAG(USE_BLINK)
-// Verify that network requests without a loader are reported to Network
-// Annotation Monitor. This test uses a PAC fetch as an example of such request.
-TEST_F(NetworkServiceNetworkDelegateTest,
-       NetworkAnnotationMonitorWithoutLoader) {
-  net::NetworkTrafficAnnotationTag kTestPacFetchAnnotation =
-      net::DefineNetworkTrafficAnnotation("test_pac_fetch", "");
-  TestNetworkAnnotationMonitor monitor(
-      kTestPacFetchAnnotation.unique_id_hash_code);
-  service()->SetNetworkAnnotationMonitor(monitor.GetClient());
-
-  // Setup NetworkContext with proxy config. This will enable PAC fetch.
-  mojom::NetworkContextParamsPtr context_params =
-      CreateNetworkContextParamsForTesting();
-  TestMojoProxyResolverFactory proxy_resolver_factory;
-  context_params->proxy_resolver_factory =
-      proxy_resolver_factory.CreateFactoryRemote();
-  context_params->initial_proxy_config =
-      net::ProxyConfigWithAnnotation(net::ProxyConfig::CreateFromCustomPacURL(
-                                         GURL("https://not.a.real.proxy.test")),
-                                     kTestPacFetchAnnotation);
-#if BUILDFLAG(IS_CHROMEOS)
-  context_params->dhcp_wpad_url_client =
-      network::MockMojoDhcpWpadUrlClient::CreateWithSelfOwnedReceiver(
-          std::string());
-#endif  // BUILDFLAG(IS_CHROMEOS)
-  CreateNetworkContext(std::move(context_params));
-
-  // Load an arbitrary URL. This should trigger the PAC fetch.
-  LoadURL(https_server()->GetURL("/foo"));
-
-  // Verify PAC fetch annotation was reported.
-  monitor.WaitForHashCode();
-}
-#endif  // BUILDFLAG(USE_BLINK)
 
 class NetworkServiceTestWithSystemDnsResolver
     : public NetworkServiceTestWithService {

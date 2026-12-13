@@ -7,8 +7,9 @@ import("//base/allocator/partition_allocator/partition_alloc.gni")
 # Enable usage of the /BrotliDecode filter in PDFs.
 pdf_enable_brotli_override = true
 
-# Enable use of Javascript in PDFs.
-pdf_enable_v8_override = true
+# Enable use of Javascript in PDFs. LDE has no JavaScript engine, so PDF
+# scripting is off.
+pdf_enable_v8_override = false
 
 # Enable XFA forms in Chromium builds on a per-platform basis
 pdf_enable_xfa_override = is_chromeos || is_linux || is_mac || is_win

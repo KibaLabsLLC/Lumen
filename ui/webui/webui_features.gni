@@ -27,10 +27,9 @@ declare_args() {
   # and build) with the runtime --load-webui-from-disk command line switch.
   load_webui_from_disk = false
 
-  # Enable generation of compiled JS bytecode for opted-in WebUI scripts for
-  # compatible build configurations (see comment for the
-  # `enable_webui_generate_code_cache` update below).
-  enable_webui_generate_code_cache = true
+  # A WebUI code cache holds compiled JavaScript, which is a V8 feature. This
+  # tree has no V8, so the build never generates one.
+  enable_webui_generate_code_cache = false
 
   # Enable the native TypeScript compiler (tsgo) instead of the JS-based one.
   # TODO(crbug.com/423789047): Remove this flag once fully committed to v7.
@@ -72,45 +71,8 @@ if (enable_cast_receiver || is_cast_android || is_castos) {
   }
 }
 
-# Build-time WebUI code caching is only used in optimize_webui builds. When the
-# host and current toolchains are the same there are issues instrumenting the
-# code_cache_generator msan binaries, see crbug.com/40055221#comment17.
-# Mac builds on Mac hosts generate the cache for either target CPU, including
-# the x64 half of a universal build cross-compiled on an arm64 host. The
-# generator runs from the V8 snapshot toolchain, which already builds Blink
-# for v8_context_snapshot_generator there, and loads the target's snapshot.
-# Mac builds on Linux hosts stay off: they skip the context snapshot to avoid
-# building Blink twice (see v8_context_snapshot.gni), and the generator would
-# bring that cost back. 64-bit ChromeOS device builds generate the cache from
-# cros:v8_snapshot using the target's snapshot_blob.bin. See
-# //tools/code_cache_generator/README.md.
-# TODO(crbug.com/399764218): Enable this build-step on 32-bit ChromeOS device
-# builds and other cross-compiled builds.
-if (enable_webui_generate_code_cache) {
-  enable_webui_generate_code_cache =
-      optimize_webui && !is_msan &&
-      ((host_toolchain == current_toolchain &&
-        (is_linux || is_chromeos || is_win)) ||
-       (is_chromeos && is_chromeos_device &&
-        current_toolchain == default_toolchain &&
-        (current_cpu == "x64" || current_cpu == "arm64")) ||
-       (is_mac && host_os == "mac" && current_toolchain == default_toolchain))
-}
-
-# The generated code cache is only valid for the V8 snapshot of the target
-# architecture. Universal Mac builds merge x64 and arm64 builds into one bundle
-# that shares a single resources.pak, so on Mac the cache ships in its own
-# per-architecture pak, named like v8_context_snapshot.<arch>.bin.
+# There is no code cache to name, because there is no V8.
 webui_code_cache_pak_filename = ""
-if (is_mac && enable_webui_generate_code_cache) {
-  if (current_cpu == "x64") {
-    webui_code_cache_pak_filename = "webui_code_cache.x86_64.pak"
-  } else if (current_cpu == "arm64") {
-    webui_code_cache_pak_filename = "webui_code_cache.arm64.pak"
-  } else {
-    assert(false, "Unsupported Mac CPU for the WebUI code cache pak")
-  }
-}
 
 if (load_webui_from_disk) {
   assert(is_linux || is_mac || is_win || is_chromeos,

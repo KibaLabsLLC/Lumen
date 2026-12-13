@@ -146,8 +146,6 @@ test("services_unittests") {
       # Some tests make network requests.
       "//net/android:net_java",
 
-      # Some tests need to initialize V8.
-      "//gin:v8_snapshot_assets",
     ]
 
     if (enable_chrome_android_internal) {

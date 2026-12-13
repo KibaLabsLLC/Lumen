@@ -35,10 +35,6 @@ include_rules = [
 ]
 
 specific_include_rules = {
-  # Some tests use a real proxy_resolver::ProxyResolverImpl.
-  "test_mojo_proxy_resolver_factory\\.h": [
-    "+services/proxy_resolver/proxy_resolver_factory_impl.h",
-  ],
   "prefetch_matches_unittest\\.cc": [
     "+third_party/blink/public/common/navigation/preloading_headers.h",
   ],

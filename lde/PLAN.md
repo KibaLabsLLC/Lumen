@@ -505,5 +505,75 @@ LDE its own product and give a Wayland path to test on.
   `build/toolchain/cros/BUILD.gn` still defines the `v8_snapshot` toolchain. If
   one of them is ever wanted, it has to be cut or removed first.
 
+- **The rest of V8 is out too.** The first pass cut V8 from the graph an LDE
+  build loads. This pass cuts the code LDE never builds but that still named
+  V8, so no frame in the tree asks for it.
+
+  - `headless/` is deleted. It was a second embedder: its own browser main,
+    its own renderer client that linked `//gin` and `//v8`, and CDP bindings
+    served from inside the process. LDE replaces it: same Ash shell, real Aura
+    windows, and the Wayland server. `build/args/headless.gn` (the GN args
+    template for that shell) and the `//headless:backend_cdp_bindings` entry in
+    `.gn` went with it.
+  - `ui/webui/examples/` is deleted. It was a sample WebUI application, built
+    with `//gin` and `//v8:v8_headers` for its renderer client. Its `.gn` entry
+    is gone.
+  - `services/proxy_resolver`: a PAC (proxy auto-config) script is JavaScript,
+    so this service ran V8. Deleted: the implementation (`proxy_resolver_v8*`,
+    `proxy_resolver_impl*`, `proxy_resolver_factory_impl*`,
+    `host_resolver_mojo*`, `pac_js_library.h`, the tracing bindings), its `lib`
+    and `tests` targets, its tests, its test data and its `DEPS`.
+    **Kept:** `public/mojom` and `public/cpp`. The network service talks to a
+    proxy resolver over those mojom interfaces, and that compiles without an
+    implementation. A PAC script now fails to resolve, as it must: LDE has no
+    JavaScript engine. System proxy settings still work, through
+    `SystemProxyResolver`.
+  - `services/network`: the test factory that drove the real PAC resolver
+    (`test_mojo_proxy_resolver_factory.*`) and its 5 tests are deleted, with
+    the matching `if (use_blink)` block in `BUILD.gn`, the include in
+    `network_context_unittest.cc` and `network_service_unittest.cc`, and the
+    `specific_include_rules` entry in `DEPS`.
+  - `pdf`: `pdf_enable_v8_override = false` in `build_overrides/pdfium.gni`, so
+    PDFium builds without JavaScript. The pdfium fuzzers keep their
+    `if (pdf_enable_v8)` blocks, which are now always false.
+  - The WebUI code cache is off: `enable_webui_generate_code_cache = false` in
+    `ui/webui/webui_features.gni`, with the build-step condition and the Mac
+    per-architecture pak naming removed. `webui_code_cache_pak_filename` stays
+    defined as `""`, because pak lists read it.
+  - `//gin:v8_snapshot_assets` is out of `services/BUILD.gn` and four blocks of
+    `components/BUILD.gn`, and the last `//gin` entry is out of `.gn`.
+  - Toolchains: these existed only to build the V8 snapshot and the code-cache
+    generators for the build host.
+    - `build/toolchain/cros/BUILD.gn`: the `v8_snapshot` clang toolchain.
+    - `build/toolchain/cros_toolchain.gni`: the five `cros_v8_snapshot_*`
+      args that only it read.
+    - `build/toolchain/linux/BUILD.gn`: the `clang_v8_toolchain` template and
+      its eight cross toolchains (`clang_x86_v8_arm` … `clang_x64_v8_loong64`).
+    - `build/toolchain/mac/BUILD.gn`: the four `*_v8_*` toolchains, and the
+      `v8_target_cpu.gni` import that only they needed.
+    - `build/toolchain/toolchain.gni`: the `toolchain_for_v8_snapshot` arg, and
+      `is_a_target_toolchain` is now `(current_toolchain != host_toolchain ||
+      current_toolchain == default_toolchain) && current_os == target_os`.
+
+  **Checked:** no `.gn`, `.gni` or `DEPS` file in the tree has a `//v8` or
+  `//gin` label. No file has `//headless`, `//ui/webui/examples`, a
+  `//services/proxy_resolver` target, `test_mojo_proxy_resolver_factory`, a
+  `headless/lib` include or `build/args/headless.gn`. No `v8_snapshot`,
+  `cros_v8_snapshot` or `toolchain_for_v8_snapshot` name is left.
+  `tools/lumen/v8_sweep.py` still reports no `//v8` reference, and
+  `tools/lumen/testonly_sweep.py //lumen:lde` still prints 2,051 targets and no
+  production -> test-only edge.
+
+  **Not checked:** there is still no `gn`, `ninja` or `clang` here, so nothing
+  was generated or compiled. The two `services/network` test files lost tests
+  and the `services/proxy_resolver` directory lost its build files; both need
+  a real `gn gen` before they are trusted. Still named V8, on purpose:
+  `build/config/v8_target_cpu.gni` and the `v8_current_cpu` aliases it sets,
+  which `arm.gni`, `mips.gni`, `riscv.gni` and `loongarch64.gni` read to pick
+  an architecture (they hold no V8 code), the `//tools/v8_context_snapshot`
+  `buildflags` target (flags only, all off), and comments and log names that
+  mention V8 (`net/log/net_log_event_type_list.h`, `base/threading`, the
+  proxy resolver mojom).
+
 - `lde/PLAN.md` is the only file in `lde/` so far. The code lives in `lumen/`
   until a phase moves a whole area.

@@ -686,7 +686,6 @@ test("components_unittests") {
       "//components/webapps/browser/android:java",
       "//components/webapps/browser/android:unit_tests",
       "//components/webauthn/android:unit_tests",
-      "//gin:v8_snapshot_assets",
       "//net",
       "//services/on_device_model/android:java",
       "//services/on_device_model/android:native_java_unittests_java",
@@ -997,7 +996,6 @@ if (is_android) {
     ]
     deps = [
       ":components_tests_pak",
-      "//gin:v8_snapshot_assets",
       "//third_party/icu:icu_assets",
     ]
   }
@@ -1273,7 +1271,6 @@ if (use_blink) {
     if (is_android) {
       deps += [
         "//components/signin/public/android:signin_java_test_support",
-        "//gin:v8_snapshot_assets",
         "//ui/android:ui_java",
       ]
     }
