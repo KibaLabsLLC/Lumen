@@ -10,9 +10,6 @@ assert(enable_platform_apps,
        "Cannot depend on platform apps because enable_platform_apps=false.")
 
 static_library("apps") {
-  sources = []
-
-  sources += [
     "app_lifetime_monitor.cc",
     "app_lifetime_monitor.h",
     "app_lifetime_monitor_factory.cc",
@@ -29,21 +26,15 @@ static_library("apps") {
     "saved_files_service.h",
     "saved_files_service_factory.cc",
     "saved_files_service_factory.h",
+  sources = [
     "switches.cc",
     "switches.h",
   ]
 
-  deps = [
     "//base",
-    "//components/keyed_service/content",
-  ]
-
-  if (is_chromeos) {
-    deps += [
       "//components/app_restore",
       "//components/user_manager",
-    ]
-  }
+  deps = [ "//base" ]
 }
 
 static_library("test_support") {
@@ -53,18 +44,7 @@ static_library("test_support") {
     "test/app_window_waiter.h",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "saved_files_service_unittest.cc" ]
-
-  # NOTE: Some tests have //chrome dependencies, which are temporarily allowed
-  # by DEPS.
-  deps = [
     ":apps",
     "//base",
     "//base/test:test_support",
     "//testing/gtest",
-  ]
-}

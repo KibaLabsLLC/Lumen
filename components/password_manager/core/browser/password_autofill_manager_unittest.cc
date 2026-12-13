@@ -92,10 +92,6 @@
 #include "ui/gfx/image/image_unittest_util.h"
 #include "url/gurl.h"
 
-#if BUILDFLAG(IS_ANDROID)
-#include "components/webauthn/android/cred_man_support.h"
-#include "components/webauthn/android/webauthn_cred_man_delegate.h"
-#endif
 
 namespace password_manager {
 
@@ -1734,10 +1730,6 @@ INSTANTIATE_FEATURE_OVERRIDE_TEST_SUITE(PasswordAutofillManagerReauthTest);
 
 TEST_F(PasswordAutofillManagerTest,
        ShowsWebAuthnSuggestionsWhenUsePasskeyOnAnotherDeviceInAutofill) {
-#if BUILDFLAG(IS_ANDROID)
-  webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-      webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
   TestPasswordManagerClient client;
   NiceMock<MockAutofillClient> autofill_client;
   InitializePasswordAutofillManager(&client, &autofill_client);
@@ -1823,10 +1815,6 @@ TEST_F(PasswordAutofillManagerTest,
 }
 
 TEST_F(PasswordAutofillManagerTest, ShowsWebAuthnSuggestions) {
-#if BUILDFLAG(IS_ANDROID)
-  webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-      webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
   TestPasswordManagerClient client;
   NiceMock<MockAutofillClient> autofill_client;
   InitializePasswordAutofillManager(&client, &autofill_client);
@@ -2737,10 +2725,6 @@ TEST_F(PasswordAutofillManagerTest,
 TEST_F(PasswordAutofillManagerTest, WaitForPasskeysWithAutofocusTrigger) {
   base::test::ScopedFeatureList wait_for_passkey_feature_list_(
       features::kDelaySuggestionsOnAutofocusWaitingForPasskeys);
-#if BUILDFLAG(IS_ANDROID)
-  webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-      webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
   TestPasswordManagerClient client;
   NiceMock<MockAutofillClient> autofill_client;
   InitializePasswordAutofillManager(&client, &autofill_client);
@@ -2789,10 +2773,6 @@ TEST_F(PasswordAutofillManagerTest,
        WaitForPasskeysOverriddenByNonAutofocusTrigger) {
   base::test::ScopedFeatureList wait_for_passkey_feature_list_(
       features::kDelaySuggestionsOnAutofocusWaitingForPasskeys);
-#if BUILDFLAG(IS_ANDROID)
-  webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-      webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
   TestPasswordManagerClient client;
   NiceMock<MockAutofillClient> autofill_client;
   InitializePasswordAutofillManager(&client, &autofill_client);
@@ -2836,10 +2816,6 @@ TEST_F(PasswordAutofillManagerTest,
        WaitForPasskeysIgnoredWhenWebAuthnRequestAborted) {
   base::test::ScopedFeatureList wait_for_passkey_feature_list_(
       features::kDelaySuggestionsOnAutofocusWaitingForPasskeys);
-#if BUILDFLAG(IS_ANDROID)
-  webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-      webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
   TestPasswordManagerClient client;
   NiceMock<MockAutofillClient> autofill_client;
   InitializePasswordAutofillManager(&client, &autofill_client);

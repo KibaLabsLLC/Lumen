@@ -18,12 +18,10 @@
 #include "components/spellcheck/common/spellcheck_common.h"
 #include "components/spellcheck/common/spellcheck_decoration.h"
 #include "components/spellcheck/common/spellcheck_result.h"
-#include "content/public/browser/browser_thread.h"
 
 class PlatformSpellChecker;
 
 using base::TimeTicks;
-using content::BrowserThread;
 
 namespace {
 // The number of characters in the first part of the language code.

@@ -16,7 +16,7 @@
 #include "base/test/task_environment.h"
 #include "chromeos/components/quick_answers/test/quick_answers_test_base.h"
 #include "chromeos/constants/chromeos_features.h"
-#include "content/public/test/test_utils.h"
+#include "base/run_loop.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -254,7 +254,7 @@ TEST_F(SpellCheckerTest, ShouldUseQuickAnswersDictionaryDirectory) {
   fake_quick_answers_state()->SetPreferredLanguages("en,es,it");
 
   // Wait for the dictionary directory to be created.
-  content::RunAllTasksUntilIdle();
+  base::RunLoop().RunUntilIdle();
 
   EXPECT_TRUE(base::PathExists(quick_answers_dict_dir));
 }

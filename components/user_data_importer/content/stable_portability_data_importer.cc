@@ -17,7 +17,6 @@
 #include "components/user_data_importer/utility/bookmark_util.h"
 #include "components/user_data_importer/utility/history_callback_from_rust.h"
 #include "components/user_data_importer/utility/parsing_ffi/lib.rs.h"
-#include "content/public/browser/browser_thread.h"
 #include "ui/base/l10n/l10n_util.h"
 
 namespace user_data_importer {
@@ -122,7 +121,6 @@ StablePortabilityDataImporter::StablePortabilityDataImporter(
       background_task_runner_(base::ThreadPool::CreateSequencedTaskRunner(
           {base::MayBlock(), base::TaskPriority::USER_VISIBLE})),
       background_worker_(background_task_runner_, std::move(bookmark_parser)) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 }
 
 StablePortabilityDataImporter::~StablePortabilityDataImporter() = default;
@@ -130,7 +128,6 @@ StablePortabilityDataImporter::~StablePortabilityDataImporter() = default;
 void StablePortabilityDataImporter::ImportBookmarks(
     base::File file,
     ImportCallback bookmarks_callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   metrics_recorder_.bookmark_metrics().OnPreparationStarted();
 
@@ -160,7 +157,6 @@ void StablePortabilityDataImporter::ImportBookmarks(
 void StablePortabilityDataImporter::ImportReadingList(
     base::File file,
     ImportCallback reading_list_callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   metrics_recorder_.reading_list_metrics().OnPreparationStarted();
 
@@ -192,7 +188,6 @@ void StablePortabilityDataImporter::ImportHistory(
     base::File file,
     ImportCallback history_callback,
     const size_t import_batch_size) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   metrics_recorder_.history_metrics().OnImportStarted();
 
@@ -235,7 +230,6 @@ void StablePortabilityDataImporter::ImportHistory(
 
 void StablePortabilityDataImporter::TransferHistoryEntries(
     std::vector<StablePortabilityHistoryEntry> history_entries) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   CHECK(history_service_);
 
@@ -275,7 +269,6 @@ void StablePortabilityDataImporter::OnHistoryImportCompleted(
 void StablePortabilityDataImporter::OnBookmarksParsed(
     ImportCallback bookmarks_callback,
     BookmarkParser::BookmarkParsingResult result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 
   if (!bookmark_model_) {
@@ -316,7 +309,6 @@ void StablePortabilityDataImporter::OnBookmarksParsingError(
 void StablePortabilityDataImporter::OnReadingListParsed(
     ImportCallback reading_list_callback,
     BookmarkParser::BookmarkParsingResult result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 
   if (!reading_list_model_) {

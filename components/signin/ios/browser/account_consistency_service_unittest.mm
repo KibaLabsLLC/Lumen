@@ -41,11 +41,6 @@
 #include "third_party/ocmock/OCMock/OCMock.h"
 #include "third_party/ocmock/gtest_support.h"
 
-#if BUILDFLAG(USE_BLINK)
-#include "content/public/test/browser_task_environment.h"
-#else
-#endif
-
 using testing::NiceMock;
 
 namespace {
@@ -347,11 +342,7 @@ class AccountConsistencyServiceTest : public PlatformTest {
   }
 
   // Properties available for tests.
-#if BUILDFLAG(USE_BLINK)
-  content::BrowserTaskEnvironment task_environment_{
-#else
   web::WebTaskEnvironment task_environment_{
-#endif
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
   web::FakeBrowserState browser_state_;
   sync_preferences::TestingPrefServiceSyncable prefs_;

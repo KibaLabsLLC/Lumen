@@ -5,8 +5,11 @@
 #ifndef COMPONENTS_USER_DATA_IMPORTER_CONTENT_CONTENT_BOOKMARK_PARSER_H_
 #define COMPONENTS_USER_DATA_IMPORTER_CONTENT_CONTENT_BOOKMARK_PARSER_H_
 
+#include <memory>
+
 #include "base/sequence_checker.h"
 #include "components/user_data_importer/common/importer_data_types.h"
+#include "components/user_data_importer/content/content_bookmark_parser_in_utility_process.h"
 #include "components/user_data_importer/mojom/bookmark_html_parser.mojom.h"
 #include "components/user_data_importer/utility/bookmark_parser.h"
 #include "mojo/public/cpp/bindings/remote.h"
@@ -53,7 +56,8 @@ class ContentBookmarkParser : public BookmarkParser {
       BookmarkParser::BookmarkParsingCallback callback,
       user_data_importer::BookmarkParser::ParsedBookmarks parsed_bookmarks);
 
-  // The utility process host used to run the parser.
+  // The parser host, bound to `html_parser_remote_` in this process.
+  std::unique_ptr<ContentBookmarkParserInUtilityProcess> html_parser_impl_;
   mojo::Remote<mojom::BookmarkHtmlParser> html_parser_remote_;
 
   // HTML parser to use for testing. If set, `html_parser_remote_` will be bound

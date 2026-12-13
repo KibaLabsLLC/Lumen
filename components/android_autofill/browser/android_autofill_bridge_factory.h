@@ -10,7 +10,6 @@
 
 #include "base/functional/callback.h"
 #include "base/no_destructor.h"
-#include "components/android_autofill/browser/android_autofill_provider_bridge.h"
 
 namespace autofill {
 
@@ -23,27 +22,12 @@ class AndroidAutofillBridgeFactory {
  public:
   static AndroidAutofillBridgeFactory& GetInstance();
 
-  // Creates and returns a `AndroidAutofillProviderBridge`.
-  std::unique_ptr<AndroidAutofillProviderBridge>
-  CreateAndroidAutofillProviderBridge(
-      AndroidAutofillProviderBridge::Delegate* delegate);
-
   // Creates and returns a `FormDataAndroidBridge`.
   std::unique_ptr<FormDataAndroidBridge> CreateFormDataAndroidBridge();
 
   // Creates and returns a `FormFieldDataAndroidBridge`.
   std::unique_ptr<FormFieldDataAndroidBridge>
   CreateFormFieldDataAndroidBridge();
-
-  // Sets a testing factory for `AndroidAutofillProviderBridge`s. If set, the
-  // testing factory is used in the factory method.
-  using AndroidAutofillProviderBridgeTestingFactory =
-      base::RepeatingCallback<std::unique_ptr<AndroidAutofillProviderBridge>(
-          AndroidAutofillProviderBridge::Delegate* delegate)>;
-  void SetAndroidAutofillProviderTestingFactory(
-      AndroidAutofillProviderBridgeTestingFactory factory) {
-    autofill_provider_android_bridge_testing_factory_ = std::move(factory);
-  }
 
   // Sets a testing factory for `FormDataAndroidBridge`s. If set, the
   // testing factory is used in the factory method.
@@ -69,8 +53,6 @@ class AndroidAutofillBridgeFactory {
   AndroidAutofillBridgeFactory();
   ~AndroidAutofillBridgeFactory();
 
-  AndroidAutofillProviderBridgeTestingFactory
-      autofill_provider_android_bridge_testing_factory_;
   FormDataAndroidBridgeTestingFactory form_data_android_bridge_testing_factory_;
   FormFieldDataAndroidBridgeTestingFactory
       form_field_data_android_bridge_testing_factory_;

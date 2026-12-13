@@ -2003,8 +2003,6 @@ static_library("test_support") {
   ]
 
   if (use_blink) {
-    public_deps += [ "//components/autofill/content/browser" ]
-
     deps += [
       "//components/webauthn/core/browser",
     ]

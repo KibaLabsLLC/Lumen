@@ -19,7 +19,6 @@
 #include "third_party/metrics_proto/trace_log.pb.h"
 
 #if BUILDFLAG(USE_BLINK)
-#include "components/metrics/content/gpu_metrics_provider.h"
 #endif
 
 namespace tracing {

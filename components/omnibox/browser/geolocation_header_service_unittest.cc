@@ -24,7 +24,7 @@
 #include "components/search_engines/template_url_data.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #if BUILDFLAG(IS_ANDROID)
 #include "components/location/android/mock_location_settings.h"
 #endif
@@ -162,7 +162,7 @@ class GeolocationHeaderServiceTest : public testing::Test {
   }
 
  protected:
-  content::BrowserTaskEnvironment task_environment_{
+  base::test::TaskEnvironment task_environment_{
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
   scoped_refptr<HostContentSettingsMap> settings_map_;
   permissions::TestPermissionsClient permissions_client_;

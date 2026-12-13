@@ -12,7 +12,7 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "components/webrtc_logging/browser/text_log_list.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if BUILDFLAG(IS_POSIX)
@@ -102,7 +102,7 @@ class WebRtcLogCleanupTest : public testing::Test {
     EXPECT_EQ(expected_files, file_counter);
   }
 
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   base::ScopedTempDir dir_;
 };
 

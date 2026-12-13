@@ -9,7 +9,7 @@
 #include "base/time/time.h"
 #include "base/unguessable_token.h"
 #include "components/services/app_service/public/cpp/instance.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {
@@ -132,8 +132,7 @@ class InstanceUpdateTest : public testing::Test {
   base::Time expect_last_updated_time_;
   bool expect_last_updated_time_changed_;
 
-  content::BrowserTaskEnvironment task_environment_;
-  TestingProfile profile_;
+  base::test::TaskEnvironment task_environment_;
 };
 
 TEST_F(InstanceUpdateTest, StateIsNonNull) {
@@ -217,26 +216,6 @@ TEST_F(InstanceUpdateTest, BothLaunchAndStateIsUpdated) {
   EXPECT_FALSE(apps::InstanceUpdate::Equals(state.get(), delta.get()));
 }
 
-TEST_F(InstanceUpdateTest, BrowserContextIsUpdated) {
-  aura::Window window(nullptr);
-  window.Init(ui::LAYER_NOT_DRAWN);
-  base::UnguessableToken instance_id = base::UnguessableToken::Create();
-  auto state = std::make_unique<apps::Instance>(app_id, instance_id, &window);
-  auto delta = std::make_unique<apps::Instance>(app_id, instance_id, &window);
-  delta->SetBrowserContext(&profile_);
-  EXPECT_FALSE(apps::InstanceUpdate::Equals(state.get(), delta.get()));
-}
-
-TEST_F(InstanceUpdateTest, BrowserContextIsNotUpdated) {
-  aura::Window window(nullptr);
-  window.Init(ui::LAYER_NOT_DRAWN);
-  base::UnguessableToken instance_id = base::UnguessableToken::Create();
-  auto state = std::make_unique<apps::Instance>(app_id, instance_id, &window);
-  state->SetBrowserContext(&profile_);
-  auto delta = std::make_unique<apps::Instance>(app_id, instance_id, &window);
-  EXPECT_TRUE(apps::InstanceUpdate::Equals(state.get(), delta.get()));
-}
-
 TEST_F(InstanceUpdateTest, WindowIsUpdated) {
   aura::Window window1(nullptr);
   window1.Init(ui::LAYER_NOT_DRAWN);
@@ -244,7 +223,6 @@ TEST_F(InstanceUpdateTest, WindowIsUpdated) {
   window2.Init(ui::LAYER_NOT_DRAWN);
   base::UnguessableToken instance_id = base::UnguessableToken::Create();
   auto state = std::make_unique<apps::Instance>(app_id, instance_id, &window1);
-  state->SetBrowserContext(&profile_);
   auto delta = std::make_unique<apps::Instance>(app_id, instance_id, &window2);
   EXPECT_FALSE(apps::InstanceUpdate::Equals(state.get(), delta.get()));
   apps::InstanceUpdate::Merge(state.get(), delta.get());

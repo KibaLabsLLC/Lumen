@@ -28,7 +28,6 @@
 #include "components/crash/core/app/crash_reporter_client.h"
 #include "components/crash/core/app/crash_switches.h"
 #include "components/crash/core/app/shared_memory_user_stream_args.h"
-#include "content/public/common/content_descriptors.h"
 #include "sandbox/linux/services/namespace_sandbox.h"
 #include "third_party/crashpad/crashpad/client/crashpad_client.h"
 #include "third_party/crashpad/crashpad/client/crashpad_info.h"
@@ -49,6 +48,10 @@
 namespace crash_reporter {
 
 namespace {
+
+// File descriptor key under which the crash handler receives its socket. See
+// breakpad_linux.cc: no content layer defines this key any more.
+constexpr int kCrashDumpSignal = 100;
 
 // TODO(jperaza): This is the first chance handler type used by Breakpad and v8.
 // The Crashpad FirstChanceHandler type explicitly declares the third parameter

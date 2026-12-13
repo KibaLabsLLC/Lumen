@@ -15,8 +15,7 @@
 #include "components/storage_monitor/media_storage_util.h"
 #include "components/storage_monitor/removable_device_constants.h"
 #include "components/storage_monitor/storage_monitor.h"
-#include "components/storage_monitor/test_storage_monitor.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace storage_monitor {
@@ -54,20 +53,16 @@ class MediaStorageUtilTest : public testing::Test {
   }
 
   void SetUp() override {
-    monitor_ = TestStorageMonitor::CreateAndInstall();
     ASSERT_TRUE(scoped_temp_dir_.CreateUniqueTempDir());
   }
 
   void TearDown() override {
-    monitor_ = nullptr;  // Destroyed by Destroy() below.
-    TestStorageMonitor::Destroy();
   }
 
   void RunUntilIdle() { task_environment_.RunUntilIdle(); }
 
  private:
-  content::BrowserTaskEnvironment task_environment_;
-  raw_ptr<TestStorageMonitor> monitor_;
+  base::test::TaskEnvironment task_environment_;
   base::ScopedTempDir scoped_temp_dir_;
 };
 

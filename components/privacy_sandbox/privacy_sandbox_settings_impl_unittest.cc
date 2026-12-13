@@ -30,8 +30,7 @@
 #include "components/privacy_sandbox/privacy_sandbox_settings.h"
 #include "components/privacy_sandbox/privacy_sandbox_test_util.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
-#include "content/public/common/content_features.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/origin.h"
 
@@ -102,7 +101,7 @@ class PrivacySandboxSettingsTest : public testing::Test {
   PrivacySandboxSettingsImpl* privacy_sandbox_settings_impl() {
     return privacy_sandbox_settings_.get();
   }
-  content::BrowserTaskEnvironment* task_environment() {
+  base::test::TaskEnvironment* task_environment() {
     return &browser_task_environment_;
   }
 
@@ -111,7 +110,7 @@ class PrivacySandboxSettingsTest : public testing::Test {
   base::test::ScopedFeatureList disabled_topics_feature_list_;
 
  private:
-  content::BrowserTaskEnvironment browser_task_environment_;
+  base::test::TaskEnvironment browser_task_environment_;
   sync_preferences::TestingPrefServiceSyncable prefs_;
   scoped_refptr<HostContentSettingsMap> host_content_settings_map_;
   scoped_refptr<content_settings::CookieSettings> cookie_settings_;

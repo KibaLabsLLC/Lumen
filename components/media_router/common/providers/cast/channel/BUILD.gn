@@ -46,7 +46,6 @@ static_library("channel") {
   deps = [
     ":capability",
     "//base",
-    "//components/keyed_service/content",
     "//components/keyed_service/core",
     "//components/media_router/common/providers/cast/certificate",
     "//components/media_router/common/providers/cast/certificate:openscreen_certificate_verifier",

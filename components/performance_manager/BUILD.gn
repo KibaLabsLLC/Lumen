@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//components/guest_view/buildflags/buildflags.gni")
 import("//third_party/protobuf/proto_library.gni")
 
 proto_library("site_data_proto") {
@@ -322,8 +321,6 @@ static_library("performance_manager") {
     "//url",
   ]
 
-  if (enable_guest_view) {
-  }
 
   if (is_chromeos) {
     deps += [

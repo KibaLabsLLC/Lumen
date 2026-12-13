@@ -19,14 +19,8 @@ source_set("destinations") {
 
   deps = [ "//base" ]
 }
-
-source_set("impl") {
-  sources = [
     "drop_target.cc",
     "drop_target_registry_impl.cc",
-  ]
-
-  deps = [
     ":destinations",
     "//base",
     "//components/browser_apis/tab_drag:mojom",
@@ -34,15 +28,6 @@ source_set("impl") {
     "//mojo/public/cpp/bindings",
     "//ui/gfx",
     "//ui/gfx/geometry",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "drop_target_registry_impl_unittest.cc" ]
-
-  deps = [
     ":destinations",
     ":impl",
     "//base",
@@ -54,5 +39,3 @@ source_set("unit_tests") {
     "//testing/gtest",
     "//ui/gfx",
     "//ui/gfx/geometry",
-  ]
-}

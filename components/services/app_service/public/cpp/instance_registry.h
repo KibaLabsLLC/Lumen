@@ -39,7 +39,6 @@ struct InstanceParams {
   raw_ptr<aura::Window> window;
   std::optional<std::string> launch_id;
   std::optional<std::pair<InstanceState, base::Time>> state;
-  std::optional<content::BrowserContext*> browser_context;
 };
 
 // An in-memory store of all the Instances (i.e. running apps) seen by

@@ -16,7 +16,6 @@
 #include "components/cross_device/logging/logging.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
-#include "content/public/browser/network_service_instance.h"
 
 namespace {
 
@@ -43,7 +42,6 @@ NearbySchedulerBase::NearbySchedulerBase(bool retry_failures,
                                          const base::Clock* clock)
     : NearbyScheduler(std::move(callback)),
       retry_failures_(retry_failures),
-      require_connectivity_(require_connectivity),
       pref_name_(pref_name),
       pref_service_(pref_service),
       logging_feature_(logging_feature),
@@ -51,18 +49,9 @@ NearbySchedulerBase::NearbySchedulerBase(bool retry_failures,
   DCHECK(pref_service_);
 
   InitializePersistedRequest();
-
-  if (require_connectivity_) {
-    content::GetNetworkConnectionTracker()->AddNetworkConnectionObserver(this);
-  }
 }
 
-NearbySchedulerBase::~NearbySchedulerBase() {
-  if (require_connectivity_) {
-    content::GetNetworkConnectionTracker()->RemoveNetworkConnectionObserver(
-        this);
-  }
-}
+NearbySchedulerBase::~NearbySchedulerBase() = default;
 
 void NearbySchedulerBase::MakeImmediateRequest() {
   timer_.Stop();
@@ -168,10 +157,6 @@ void NearbySchedulerBase::OnStop() {
 
 void NearbySchedulerBase::OnConnectionChanged(
     net::NetworkChangeNotifier::ConnectionType type) {
-  if (content::GetNetworkConnectionTracker()->IsOffline()) {
-    return;
-  }
-
   Reschedule();
 }
 
@@ -245,11 +230,6 @@ std::optional<base::TimeDelta> NearbySchedulerBase::TimeUntilRetry(
 
 void NearbySchedulerBase::OnTimerFired() {
   DCHECK(is_running());
-  if (require_connectivity_ &&
-      content::GetNetworkConnectionTracker()->IsOffline()) {
-    return;
-  }
-
   SetIsWaitingForResult(true);
   SetHasPendingImmediateRequest(false);
   NotifyOfRequest();

@@ -8,11 +8,6 @@
 #include "base/rand_util.h"
 #include "base/system/system_monitor.h"
 #include "components/prefs/pref_service.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/media_device_id.h"
-
-using content::BrowserThread;
-
 namespace media_device_salt {
 
 namespace prefs {
@@ -20,7 +15,6 @@ const char kMediaDeviceIdSalt[] = "media.device_id_salt";
 }
 
 MediaDeviceIDSalt::MediaDeviceIDSalt(PrefService* pref_service) {
-  DCHECK_CURRENTLY_ON(BrowserThread::UI);
 
   media_device_id_salt_.Init(prefs::kMediaDeviceIdSalt, pref_service);
   if (media_device_id_salt_.GetValue().empty()) {
@@ -31,7 +25,6 @@ MediaDeviceIDSalt::MediaDeviceIDSalt(PrefService* pref_service) {
 MediaDeviceIDSalt::~MediaDeviceIDSalt() = default;
 
 std::string MediaDeviceIDSalt::GetSalt() const {
-  DCHECK_CURRENTLY_ON(BrowserThread::UI);
   return media_device_id_salt_.GetValue();
 }
 

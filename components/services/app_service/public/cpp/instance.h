@@ -12,7 +12,6 @@
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "base/unguessable_token.h"
-#include "content/public/browser/browser_context.h"
 #include "ui/aura/window.h"
 
 namespace apps {
@@ -47,9 +46,6 @@ class Instance {
 
   void SetLaunchId(const std::string& launch_id) { launch_id_ = launch_id; }
   void UpdateState(InstanceState state, const base::Time& last_updated_time);
-  void SetBrowserContext(content::BrowserContext* browser_context) {
-    browser_context_ = browser_context;
-  }
   void SetWindow(aura::Window* window) { window_ = window; }
 
   const std::string& AppId() const { return app_id_; }
@@ -58,7 +54,6 @@ class Instance {
   const std::string& LaunchId() const { return launch_id_; }
   InstanceState State() const { return state_; }
   const base::Time& LastUpdatedTime() const { return last_updated_time_; }
-  content::BrowserContext* BrowserContext() const { return browser_context_; }
 
  private:
   friend class InstanceRegistry;
@@ -74,7 +69,6 @@ class Instance {
   std::string launch_id_;
   InstanceState state_ = InstanceState::kUnknown;
   base::Time last_updated_time_;
-  raw_ptr<content::BrowserContext> browser_context_ = nullptr;
 };
 
 }  // namespace apps

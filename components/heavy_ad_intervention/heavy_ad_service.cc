@@ -14,8 +14,6 @@
 #include "components/blocklist/opt_out_blocklist/sql/opt_out_store_sql.h"
 #include "components/heavy_ad_intervention/heavy_ad_blocklist.h"
 #include "components/heavy_ad_intervention/heavy_ad_features.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
 
 namespace heavy_ad_intervention {
 
@@ -33,15 +31,12 @@ bool HeavyAdOptOutStoreDisabled() {
 }
 
 HeavyAdService::HeavyAdService() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 }
 
 HeavyAdService::~HeavyAdService() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 }
 
 void HeavyAdService::Initialize(const base::FilePath& profile_path) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   DCHECK(!profile_path.empty());
 
   if (!base::FeatureList::IsEnabled(features::kHeavyAdPrivacyMitigations))
@@ -55,7 +50,7 @@ void HeavyAdService::Initialize(const base::FilePath& profile_path) {
             {base::MayBlock(), base::TaskPriority::BEST_EFFORT});
 
     opt_out_store = std::make_unique<blocklist::OptOutStoreSQL>(
-        content::GetUIThreadTaskRunner({}), background_task_runner,
+        base::SequencedTaskRunner::GetCurrentDefault(), background_task_runner,
         profile_path.Append(kHeavyAdInterventionOptOutDBFilename));
   }
 
@@ -64,7 +59,6 @@ void HeavyAdService::Initialize(const base::FilePath& profile_path) {
 }
 
 void HeavyAdService::InitializeOffTheRecord() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!base::FeatureList::IsEnabled(features::kHeavyAdPrivacyMitigations))
     return;

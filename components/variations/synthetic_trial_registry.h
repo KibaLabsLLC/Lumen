@@ -105,7 +105,6 @@ class COMPONENT_EXPORT(VARIATIONS) SyntheticTrialRegistry {
   friend class FieldTrialsProvider;
   friend class FieldTrialsProviderTest;
   friend class SyntheticTrialRegistryTest;
-  friend class content::SyntheticTrialSyncer;
   FRIEND_TEST_ALL_PREFIXES(SyntheticTrialRegistryTest, RegisterSyntheticTrial);
   FRIEND_TEST_ALL_PREFIXES(SyntheticTrialRegistryTest,
                            GetSyntheticFieldTrialsOlderThanSuffix);

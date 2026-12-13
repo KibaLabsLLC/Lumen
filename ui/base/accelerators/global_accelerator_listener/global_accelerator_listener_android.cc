@@ -6,16 +6,12 @@
 
 #include "base/memory/ptr_util.h"
 #include "base/no_destructor.h"
-#include "content/public/browser/browser_thread.h"
 #include "ui/base/accelerators/accelerator.h"
-
-using content::BrowserThread;
 
 namespace ui {
 
 // static
 GlobalAcceleratorListener* GlobalAcceleratorListener::GetInstance() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   static const base::NoDestructor<std::unique_ptr<GlobalAcceleratorListener>>
       instance(GlobalAcceleratorListenerAndroid::Create());
   return instance->get();
@@ -29,9 +25,7 @@ GlobalAcceleratorListenerAndroid::Create() {
 }
 
 GlobalAcceleratorListenerAndroid::GlobalAcceleratorListenerAndroid(
-    base::PassKey<GlobalAcceleratorListenerAndroid>) {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
-}
+    base::PassKey<GlobalAcceleratorListenerAndroid>) {}
 
 GlobalAcceleratorListenerAndroid::~GlobalAcceleratorListenerAndroid() = default;
 

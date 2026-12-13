@@ -14,8 +14,6 @@
 #include "base/task/thread_pool.h"
 #include "base/threading/scoped_blocking_call.h"
 #include "components/spellcheck/common/spellcheck_common.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/service_process_host.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
@@ -160,13 +158,8 @@ void SpellCheckLanguage::CheckSpelling(const std::string& word,
 }
 
 void SpellCheckLanguage::InitializeSpellCheckService() {
-  if (!service_) {
-    service_ = content::ServiceProcessHost::Launch<mojom::SpellCheckService>(
-        content::ServiceProcessHost::Options()
-            .WithDisplayName("Quick answers spell check service")
-            .Pass());
-  }
-
+  // There is no service process host without content/, so `service_` stays
+  // unbound and no dictionary can be created.
   task_runner_->PostTaskAndReplyWithResult(
       FROM_HERE, base::BindOnce(&OpenDictionaryFile, dictionary_file_path_),
       base::BindOnce(&SpellCheckLanguage::OnOpenDictionaryFileComplete,

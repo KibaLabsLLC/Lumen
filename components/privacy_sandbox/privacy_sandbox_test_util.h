@@ -16,7 +16,7 @@
 #include "components/privacy_sandbox/privacy_sandbox_prefs.h"
 #include "components/privacy_sandbox/privacy_sandbox_settings.h"
 #include "components/privacy_sandbox/privacy_sandbox_settings_impl.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "url/origin.h"
 
@@ -150,7 +150,7 @@ struct CookieContentSettingException {
 
 // Setup and run the provided test case.
 void RunTestCase(
-    content::BrowserTaskEnvironment* task_environment,
+    base::test::TaskEnvironment* task_environment,
     sync_preferences::TestingPrefServiceSyncable* testing_pref_service,
     HostContentSettingsMap* host_content_settings_map,
     privacy_sandbox::PrivacySandboxSettings* privacy_sandbox_settings,
@@ -165,7 +165,7 @@ void RunTestCase(
 void ApplyTestState(
     StateKey key,
     const TestCaseItemValue& value,
-    content::BrowserTaskEnvironment* task_environment,
+    base::test::TaskEnvironment* task_environment,
     sync_preferences::TestingPrefServiceSyncable* testing_pref_service,
     HostContentSettingsMap* map,
     PrivacySandboxServiceTestInterface* privacy_sandbox_service,

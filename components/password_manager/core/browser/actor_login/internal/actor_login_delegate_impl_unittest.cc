@@ -44,10 +44,6 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
-#if BUILDFLAG(IS_ANDROID)
-#include "components/webauthn/android/cred_man_support.h"
-#include "components/webauthn/android/webauthn_cred_man_delegate.h"
-#endif
 
 // TODO(crbug.com/519172533): Write integration tests to check the interaction
 // between the delegate, the `ActorLoginSiwgController`, the
@@ -190,8 +186,6 @@ class ActorLoginDelegateImplTest : public testing::Test {
 #if BUILDFLAG(IS_ANDROID)
     prefs_.registry()->RegisterBooleanPref(
         autofill::prefs::kAutofillUsingPlatformAutofill, false);
-    webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-        webauthn::CredManSupport::DISABLED);
 #endif
 
     mock_cleaning_service_ =

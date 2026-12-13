@@ -12,20 +12,19 @@
 
 #include "components/on_device_translation/public/language_pack.h"
 #include "components/prefs/pref_service.h"
-#include "content/public/browser/browser_context.h"
 
 namespace on_device_translation {
 
-// Returns the Accept Languages for a given Profile.
+// Returns the Accept Languages for the given profile prefs.
 const std::vector<std::string_view> GetAcceptLanguages(
-    content::BrowserContext* browser_context);
+    PrefService* profile_pref);
 
 // Determines if a given language is in the Accept languages.
 bool IsInAcceptLanguage(const std::vector<std::string_view>& accept_languages,
                         const std::string_view lang);
 
 // Determines if the Translator API is enabled.
-bool IsTranslatorAllowed(content::BrowserContext* browser_context);
+bool IsTranslatorAllowed(PrefService* profile_pref);
 
 // Implementation of LookupMatchingLocaleByBestFit
 // (https://tc39.es/ecma402/#sec-lookupmatchinglocalebybestfit) as

@@ -9,8 +9,7 @@
 #include "base/functional/bind.h"
 #include "base/memory/ptr_util.h"
 #include "base/metrics/histogram_functions.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
+#include "base/task/sequenced_task_runner.h"
 
 // Must come after all headers that specialize FromJniType() / ToJniType().
 #include "components/one_time_tokens/android/backend/sms/jni_headers/AndroidSmsOtpFetchReceiverBridge_jni.h"
@@ -78,7 +77,7 @@ void AndroidSmsOtpFetchReceiverBridge::OnOtpValueRetrieved(
     const base::android::JavaRef<jstring>& otp_value) {
   std::string otp_str = base::android::ConvertJavaStringToUTF8(env, otp_value);
 
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(
           &AndroidSmsOtpFetchReceiverBridge::OnOtpValueRetrievedInternal,
@@ -98,7 +97,7 @@ void AndroidSmsOtpFetchReceiverBridge::OnOtpValueRetrievedInternal(
 void AndroidSmsOtpFetchReceiverBridge::OnOtpValueRetrievalError(
     JNIEnv* env,
     int32_t api_error_code) {
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(
           &AndroidSmsOtpFetchReceiverBridge::OnOtpValueRetrievalErrorInternal,

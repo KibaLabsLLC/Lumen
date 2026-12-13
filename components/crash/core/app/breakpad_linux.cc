@@ -47,7 +47,6 @@
 #include "components/crash/core/app/breakpad_linux_impl.h"
 #include "components/crash/core/app/crash_reporter_client.h"
 #include "components/crash/core/common/crash_keys.h"
-#include "content/public/common/content_descriptors.h"
 #include "partition_alloc/oom.h"
 #include "third_party/breakpad/breakpad/src/client/linux/crash_generation/crash_generation_client.h"
 #include "third_party/breakpad/breakpad/src/client/linux/handler/exception_handler.h"
@@ -76,6 +75,11 @@ using google_breakpad::MinidumpDescriptor;
 namespace breakpad {
 
 namespace {
+
+// File descriptor key under which the crash handler receives its socket. The
+// content layer that used to define this key is not in this tree, so the value
+// lives here. Nothing sets it, so the lookups below return an invalid fd.
+constexpr int kCrashDumpSignal = 100;
 
 char* g_upload_url = nullptr;
 void SetUploadURL(const std::string& url) {

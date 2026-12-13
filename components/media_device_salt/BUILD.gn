@@ -9,7 +9,6 @@ static_library("media_device_salt") {
   ]
 
   deps = [
-    "//components/keyed_service/content",
     "//components/pref_registry",
     "//components/prefs",
     "//components/user_prefs",

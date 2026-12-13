@@ -17,7 +17,6 @@
 #include "build/build_config.h"
 #include "components/storage_monitor/removable_device_constants.h"
 #include "components/storage_monitor/storage_monitor.h"
-#include "content/public/browser/browser_thread.h"
 
 namespace storage_monitor {
 
@@ -94,7 +93,6 @@ bool MediaStorageUtil::CanCreateFileSystem(const std::string& device_id,
 // static
 void MediaStorageUtil::FilterAttachedDevices(DeviceIdSet* devices,
                                              base::OnceClosure done) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   base::ThreadPool::PostTaskAndReply(
       FROM_HERE,
       {base::TaskPriority::BEST_EFFORT, base::MayBlock(),

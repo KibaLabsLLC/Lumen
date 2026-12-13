@@ -6,7 +6,7 @@
 
 #include <utility>
 
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace apps {
@@ -41,10 +41,9 @@ class InstanceTest : public testing::Test {
     EXPECT_EQ(window, instance->Window());
     EXPECT_TRUE(instance->LaunchId().empty());
     EXPECT_EQ(InstanceState::kUnknown, instance->State());
-    EXPECT_FALSE(instance->BrowserContext());
   }
 
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
 };
 
 TEST_F(InstanceTest, CreateInstanceWithInstanceId) {
@@ -85,8 +84,6 @@ TEST_F(InstanceTest, AllFields) {
   instance1->SetLaunchId(kLaunchId);
   base::Time current_time = base::Time::Now();
   instance1->UpdateState(InstanceState::kActive, current_time);
-  TestingProfile profile;
-  instance1->SetBrowserContext(&profile);
 
   std::unique_ptr<Instance> instance2 = instance1->Clone();
 
@@ -96,7 +93,6 @@ TEST_F(InstanceTest, AllFields) {
   EXPECT_EQ(kLaunchId, instance2->LaunchId());
   EXPECT_EQ(InstanceState::kActive, instance2->State());
   EXPECT_EQ(current_time, instance2->LastUpdatedTime());
-  EXPECT_EQ(&profile, instance2->BrowserContext());
 }
 
 }  // namespace apps

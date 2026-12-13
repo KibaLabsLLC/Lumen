@@ -7,12 +7,6 @@
 
 #include <vector>
 
-#include "content/public/common/page_zoom.h"
-
-namespace content {
-class WebContents;
-}
-
 namespace zoom {
 
 // This class provides a means of zooming pages according to a predetermined
@@ -33,9 +27,6 @@ class PageZoom {
   // values along with a custom value (if the custom value is not already
   // represented.)
   static std::vector<double> PresetZoomLevels(double custom_level);
-
-  // Adjusts the zoom level of |web_contents|.
-  static void Zoom(content::WebContents* web_contents, content::PageZoom zoom);
 
  private:
   // We don't expect (currently) to create instances of this class.

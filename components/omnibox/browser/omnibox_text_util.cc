@@ -17,7 +17,6 @@
 #include "components/strings/grit/components_strings.h"
 #include "components/web_distiller/core/url_constants.h"
 #include "components/web_distiller/core/url_utils.h"
-#include "content/public/common/url_constants.h"
 #include "third_party/metrics_proto/omnibox_event.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"

@@ -8,8 +8,6 @@
 
 #include "build/build_config.h"
 #include "components/grit/components_resources.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/web_contents.h"
 #include "net/base/hash_value.h"
 #include "net/cert/x509_certificate.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl_lite.h"
@@ -200,7 +198,6 @@ SSLErrorAssistant::~SSLErrorAssistant() = default;
 
 bool SSLErrorAssistant::IsKnownCaptivePortalCertificate(
     const net::SSLInfo& ssl_info) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   EnsureInitialized();
   CHECK(error_assistant_proto_);
 
@@ -217,7 +214,6 @@ SSLErrorAssistant::MatchDynamicInterstitial(const net::SSLInfo& ssl_info,
                                             bool is_overridable) {
   // Load the dynamic interstitial data from SSL error assistant proto if it's
   // not already loaded.
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   EnsureInitialized();
   CHECK(error_assistant_proto_);
 
@@ -273,7 +269,6 @@ const std::string SSLErrorAssistant::MatchKnownMITMSoftware(
   CHECK(error_assistant_proto_);
 
   // Load MITM software data from the SSL error assistant proto.
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (!mitm_software_list_) {
     DCHECK(error_assistant_proto_);
     mitm_software_list_ = LoadMITMSoftwareList(*error_assistant_proto_);
@@ -335,7 +330,6 @@ SSLErrorAssistant::GetErrorAssistantProtoFromResourceBundle() {
 
 void SSLErrorAssistant::SetErrorAssistantProto(
     std::unique_ptr<chrome_browser_ssl::SSLErrorAssistantConfig> proto) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   CHECK(proto);
 
   // Ignore versions that are not new. INT_MAX is used by tests, so always allow

@@ -16,13 +16,10 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "chromeos/ash/components/dbus/cdm_factory_daemon/cdm_factory_daemon_client.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
 #include "mojo/core/configuration.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "mojo/public/cpp/platform/platform_channel.h"
 #include "mojo/public/cpp/system/invitation.h"
-#include "ui/display/manager/display_manager.h"
 
 namespace chromeos {
 
@@ -359,7 +356,7 @@ void CdmFactoryDaemonProxyAsh::EstablishDaemonConnection(
                      base::Unretained(this)));
 
   // We need to invoke this call on the D-Bus (UI) thread.
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE, base::BindOnce(&CdmFactoryDaemonProxyAsh::SendDBusRequest,
                                 base::Unretained(this), std::move(fd),
                                 std::move(callback)));

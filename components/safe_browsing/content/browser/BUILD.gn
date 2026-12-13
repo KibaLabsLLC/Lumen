@@ -4,35 +4,12 @@
 
 import("//components/safe_browsing/buildflags.gni")
 
-# NOTE: This target is separated from :browser as
-# //components/safe_browsing/content/browser/web_ui, which :browser depends on,
-# depends on this.
-# TODO(crbug.com/40770425): Consider folding all of three these together into
-# :browser, along with the other browser process code in
-# //components/safe_browsing/content.
-source_set("safe_browsing_service") {
-  sources = [
     "safe_browsing_service_interface.cc",
     "safe_browsing_service_interface.h",
-  ]
-
-  deps = [
     "//base",
     "//components/safe_browsing/core/browser:referring_app_info",
     "//components/safe_browsing/core/browser/db:database_manager",
     "//components/safe_browsing/core/common/proto:csd_proto",
-  ]
-}
-
-# NOTE: This target is separated from :browser as
-# //components/safe_browsing/content/browser/triggers, which this depends on,
-# depends on :browser.
-# TODO(crbug.com/40770425): Consider folding all of three these together into
-# :browser, along with the other browser process code in
-# //components/safe_browsing/content.
-if (safe_browsing_mode > 0) {
-  source_set("safe_browsing_blocking_page") {
-    sources = [
       "interstitials/safe_browsing_blocking_page.cc",
       "interstitials/safe_browsing_blocking_page.h",
       "interstitials/safe_browsing_blocking_page_factory.h",
@@ -40,12 +17,8 @@ if (safe_browsing_mode > 0) {
       "interstitials/ui_manager.h",
       "url_checker/safe_browsing_navigation_throttle.cc",
       "url_checker/safe_browsing_navigation_throttle.h",
-    ]
-
-    deps = [
       ":browser",
       "//base",
-      "//components/no_state_prefetch/browser",
       "//components/prefs",
       "//components/safe_browsing/core/browser",
       "//components/safe_browsing/core/browser:safe_browsing_metrics_collector",
@@ -57,10 +30,8 @@ if (safe_browsing_mode > 0) {
       "//components/security_interstitials/core",
       "//components/security_interstitials/core:unsafe_resource",
       "//services/metrics/public/cpp:ukm_builders",
-    ]
-  }
-}
-
+# NOTE: this target holds the browser-process pieces of Safe Browsing that do
+# not need a WebContents.
 source_set("browser") {
   sources = [
     "interstitials/base_blocking_page.cc",
@@ -87,6 +58,8 @@ source_set("browser") {
     "url_checker/url_checker_holder.h",
     "web_contents_key.cc",
     "web_contents_key.h",
+    "navigation_observer/safe_browsing_navigation_observer_manager_util.cc",
+    "navigation_observer/safe_browsing_navigation_observer_manager_util.h",
   ]
 
   deps = [
@@ -124,16 +97,14 @@ source_set("browser") {
     "//net:extras",
     "//services/network/public/mojom",
   ]
-  if (safe_browsing_mode > 0) {
-    sources += [
       "navigation_observer/safe_browsing_navigation_observer.cc",
       "navigation_observer/safe_browsing_navigation_observer.h",
       "navigation_observer/safe_browsing_navigation_observer_manager.cc",
       "navigation_observer/safe_browsing_navigation_observer_manager.h",
       "navigation_observer/safe_browsing_navigation_observer_manager_util.cc",
       "navigation_observer/safe_browsing_navigation_observer_manager_util.h",
-    ]
 
+  if (safe_browsing_mode > 0) {
     deps += [
       ":safe_browsing_service",
       "//components/content_settings/core/browser",
@@ -144,12 +115,11 @@ source_set("browser") {
 
 source_set("unit_tests") {
   testonly = true
-  sources = [
     "client_side_detection/client_side_detection_feature_cache_unittest.cc",
     "safe_browsing_network_context_unittest.cc",
     "threat_details/client_report_util_unittest.cc",
     "url_checker/async_check_tracker_unittest.cc",
-  ]
+  sources = [ "navigation_observer/safe_browsing_navigation_observer_manager_util_unittest.cc" ]
 
   deps = [
     "//base",
@@ -182,11 +152,7 @@ source_set("unit_tests") {
     "//testing/gtest",
   ]
 
-  if (safe_browsing_mode > 0) {
-    sources += [
       "interstitials/ui_manager_unittest.cc",
-    ]
-    deps += [
       ":client_side_detection_service",
       "//components/prefs",
       "//components/prefs:test_support",
@@ -195,32 +161,16 @@ source_set("unit_tests") {
       "//components/safe_browsing/core/common/hashprefix_realtime:hash_realtime_utils",
       "//components/security_interstitials/content:security_interstitial_page",
       "//components/security_interstitials/core",
-    ]
-  }
-
-  # TODO(sgurun): enable tests for safe_browsing==2.
-  if (safe_browsing_mode == 1) {
-    sources += [
       "navigation_observer/safe_browsing_navigation_observer_manager_util_unittest.cc",
       "navigation_observer/safe_browsing_navigation_observer_unittest.cc",
-    ]
-  }
-
   deps += [
     "//components/content_settings/core/browser",
     "//components/sessions",
     "//components/sync_preferences:test_support",
   ]
 }
-
-if (safe_browsing_mode != 0) {
-  source_set("client_side_detection_service") {
-    sources = [
       "client_side_detection/client_side_detection_service.cc",
       "client_side_detection/client_side_detection_service.h",
-    ]
-
-    deps = [
       "//components/optimization_guide/core",
       "//components/optimization_guide/proto:optimization_guide_proto",
       "//components/prefs",
@@ -237,27 +187,14 @@ if (safe_browsing_mode != 0) {
       "//services/network/public/cpp",
       "//third_party/zlib/google:compression_utils",
       "//url",
-    ]
-  }
-
-  source_set("client_side_detection") {
-    sources = [
       "client_side_detection/client_side_detection_host.cc",
       "client_side_detection/client_side_detection_host.h",
       "safe_browsing_tab_observer.cc",
       "safe_browsing_tab_observer.h",
-    ]
-
-    public_deps = [
       "//base",
       "//components/prefs",
-      "//components/tabs:public",
       "//ui/base/unowned_user_data",
-    ]
-
-    deps = [
       ":client_side_detection_service",
-      "//components/autofill/content/browser",
       "//components/optimization_guide/proto:optimization_guide_proto",
       "//components/safe_browsing:buildflags",
       "//components/safe_browsing/content/browser",
@@ -278,7 +215,6 @@ if (safe_browsing_mode != 0) {
       "//components/safe_browsing/core/common/proto:csd_proto",
       "//components/security_interstitials/content:security_interstitial_page",
       "//components/security_interstitials/core:unsafe_resource",
-      "//components/site_engagement/content",
       "//components/variations",
       "//components/viz/common",
       "//components/zoom",
@@ -287,13 +223,5 @@ if (safe_browsing_mode != 0) {
       "//ui/gfx",
       "//ui/gfx/codec",
       "//ui/gfx/geometry",
-    ]
-
-    if (is_android) {
-      deps += [
         "//components/safe_browsing/core/browser:referring_app_info",
         "//ui/android",
-      ]
-    }
-  }
-}

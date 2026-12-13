@@ -34,10 +34,13 @@
 #include "components/search_engines/template_url.h"
 #include "components/strings/grit/components_strings.h"
 #include "components/url_formatter/url_formatter.h"
-#include "content/public/common/url_constants.h"
 #include "third_party/omnibox_proto/groups.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
+
+namespace {
+constexpr char kChromeUIScheme[] = "chrome";
+}  // namespace
 
 namespace {
 std::pair<int, std::u16string> Score(
@@ -69,7 +72,7 @@ std::pair<int, std::u16string> Score(
         for (auto& saved_tab : group.saved_tabs()) {
 #if BUILDFLAG(IS_ANDROID)
           if (saved_tab.url().SchemeIs(browser_ui::kChromeUINativeScheme) ||
-              saved_tab.url().SchemeIs(content::kChromeUIScheme)) {
+              saved_tab.url().SchemeIs(kChromeUIScheme)) {
             continue;
           }
 #endif
@@ -181,7 +184,7 @@ AutocompleteMatch TabGroupProvider::CreateTabGroupMatch(
 #if BUILDFLAG(IS_ANDROID)
     // Skip showing chrome-prefixed tabs.
     if (saved_tab.url().SchemeIs(browser_ui::kChromeUINativeScheme) ||
-        saved_tab.url().SchemeIs(content::kChromeUIScheme)) {
+        saved_tab.url().SchemeIs(kChromeUIScheme)) {
       continue;
     }
 #endif

@@ -29,12 +29,15 @@
 #include "components/sessions/core/serialized_navigation_entry.h"
 #include "components/sessions/core/tab_restore_types.h"
 #include "components/url_formatter/url_formatter.h"
-#include "content/public/common/url_constants.h"
 #include "third_party/omnibox_proto/groups.pb.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "components/browser_ui/util/android/url_constants.h"
+
+namespace {
+constexpr char kChromeUIScheme[] = "chrome";
+}  // namespace
 #endif
 
 namespace {
@@ -55,7 +58,7 @@ bool ShouldSkipUrl(const GURL& url) {
   }
 #if BUILDFLAG(IS_ANDROID)
   if (url.SchemeIs(browser_ui::kChromeUINativeScheme) ||
-      url.SchemeIs(content::kChromeUIScheme)) {
+      url.SchemeIs(kChromeUIScheme)) {
     return true;
   }
 #endif

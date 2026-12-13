@@ -1941,14 +1941,6 @@ targets.binaries.windowed_test_launcher(
 )
 
 targets.binaries.generated_script(
-    name = "paint_preview_junit_tests",
-    label = "//components/paint_preview/player/android:paint_preview_junit_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.generated_script(
     name = "password_manager_junit_tests",
     label = "//chrome/browser/password_manager/android:password_manager_junit_tests",
     # All references have been moved to starlark

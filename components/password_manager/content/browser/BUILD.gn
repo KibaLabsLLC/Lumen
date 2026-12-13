@@ -23,20 +23,17 @@ static_library("browser") {
   ]
 
   if (is_android) {
-    sources += [
       "keyboard_replacing_surface_visibility_controller.h",
       "keyboard_replacing_surface_visibility_controller_impl.cc",
       "keyboard_replacing_surface_visibility_controller_impl.h",
-    ]
+    sources += [ "keyboard_replacing_surface_visibility_controller.h" ]
   }
 
   public_deps = [ "//components/autofill/content/common/mojom" ]
 
   deps = [
     "//base",
-    "//components/autofill/content/browser",
     "//components/autofill/core/common",
-    "//components/keyed_service/content",
     "//components/password_manager/core/browser",
     "//components/password_manager/core/browser/features:password_features",
     "//components/password_manager/core/common",
@@ -51,13 +48,11 @@ source_set("test_support") {
   testonly = true
   deps = [ "//base" ]
   public_deps = [ ":browser" ]
-  sources = [
     "content_password_manager_driver_factory_test_api.cc",
     "content_password_manager_driver_factory_test_api.h",
-  ]
 
   if (is_android) {
-    sources += [
+    sources = [
       "mock_keyboard_replacing_surface_visibility_controller.cc",
       "mock_keyboard_replacing_surface_visibility_controller.h",
     ]

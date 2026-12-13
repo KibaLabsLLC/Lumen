@@ -67,11 +67,11 @@ bool VariationsHeaderKey::operator<(const VariationsHeaderKey& other) const {
 // There are three cases:
 // 1. Subresources request in renderer, it is implemented by
 // URLLoader::Context::Start() by adding a VariationsURLLoaderThrottle to a
-// content::URLLoaderThrottle vector.
+// URLLoaderThrottle vector.
 // 2. Navigations/Downloads request in browser, it is implemented in
 // ChromeContentBrowserClient::CreateURLLoaderThrottles() which calls
 // CreateContentBrowserURLLoaderThrottles which also adds a
-// VariationsURLLoaderThrottle to a content::URLLoaderThrottle vector.
+// VariationsURLLoaderThrottle to a URLLoaderThrottle vector.
 // 3. SimpleURLLoader in browser, it is implemented in a SimpleURLLoader wrapper
 // function variations::CreateSimpleURLLoaderWithVariationsHeader().
 

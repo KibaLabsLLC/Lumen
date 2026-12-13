@@ -1078,3 +1078,55 @@ LDE its own product and give a Wayland path to test on.
   and a comment in `components/browsing_data/core/features.h`.
   `components/browser_ui/site_settings/android/storage_info_fetcher.h` still
   names `blink::mojom::QuotaStatusCode`.
+
+- **Every `content/` include is gone.** `content/` is not in this tree, so all
+  427 `#include "content/..."` lines that were left pointed at nothing. The
+  sweep went by file class, the same way as the Blink passes:
+
+  **Deleted, because the file existed only to hold a `WebContents`, a
+  `RenderFrameHost` or a `BrowserContext`:** `components/tabs/` (and with it
+  `components/browser_apis/tab_strip/` and `tab_drag/`), the content layer of
+  autofill, android_autofill, webauthn/android, facilitated_payments, page_info,
+  password_manager, browsing_data, sessions, history, metrics, crash,
+  optimization_guide, translate, web_distiller, media_router, cdm,
+  paint_preview, printing, spellcheck, captive_portal, javascript_dialogs,
+  no_state_prefetch, web_modal, content_settings, omnibox, zoom,
+  storage_monitor, policy, enterprise, infobars, embedder_support,
+  privacy_sandbox, download, eye_dropper, find_in_page, guest_contents, gapis,
+  mirroring, multistep_filter, navigation_interception, network_hints,
+  on_load_script_injector, origin_gating, record_replay, security_state,
+  sensitive_content, subresource_filter, thin_webview, ukm, url_rewrite,
+  visitedlink, wallet, web_cache, webxr, ui_devtools, user_education/webui,
+  content_capture, safe_browsing, security_interstitials,
+  performance_manager, plus `components/keyed_service/content/`,
+  `constrained_window/`, and `ui/webui/` (`mojo_web_ui_controller`,
+  `tracked_element/`, `untrusted_web_ui_*`, `webui_allowlist`, `webui_util`,
+  `color_change_listener`), `apps/`, `tools/accessibility/inspect/`.
+
+  **Kept and cut:** the part of each file that named a `content::` type is
+  gone, the rest stays. Plain swaps where the code survives:
+  `content::BrowserTaskEnvironment` -> `base::test::TaskEnvironment`;
+  `content::GetUIThreadTaskRunner({})` -> `base::SequencedTaskRunner::
+  GetCurrentDefault()`; `content::kChromeUIScheme` -> `"chrome"`;
+  `DCHECK_CURRENTLY_ON(content::BrowserThread::*)` -> deleted;
+  `content::ServiceProcessHost::Launch()` -> no launch, the remote stays empty.
+  `kcer` (177 checks), `cdm_factory_daemon`, `cros_healthd`, `nearby`,
+  `local_search_service`, `trash_service`, `quick_answers`, `mojo_service_manager`
+  and the global accelerator listeners are the files that kept their code.
+
+  **Checked:** a script that collects every path deleted in this pass and then
+  greps every `.cc/.h/.cpp/.mm/.inc/.hpp/.ipp` file for an include of one of
+  them prints `0`. `grep '#include "content/'` is `0`, `grep '"//content'` in
+  every `.gn`/`.gni` is `0`, no `.gn`/`.gni` references a deleted directory,
+  every edited `.gn` keeps balanced braces and parens, `.star` files still
+  balance, and `git diff --check` is clean.
+
+  **Not checked:** no `gn` and no compiler in this workspace, so nothing was
+  built or run. Behaviour that is gone: browser tabs, tab strip and tab drag,
+  `BrowserContext`-keyed service factories, constrained-window dialogs, web UI
+  pages and their Mojo controllers, the WebAuthn card-unmask and Android
+  CredMan passkey path, captive-portal and interstitial metrics, media gallery
+  parsing, the eye dropper and surface embed, camera upload cancel dialog, and
+  the NSS token work now runs on the calling thread. 232 files still name a
+  `content::` type with no include left; they are the next pass, the same way
+  the Blink names were after the include sweep.

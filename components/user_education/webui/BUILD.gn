@@ -38,7 +38,6 @@ source_set("webui") {
     "//ui/base/interaction",
     "//ui/webui/resources/cr_components/help_bubble:mojo_bindings",
     "//ui/webui/resources/js/tracked_element:mojo_bindings",
-    "//ui/webui/tracked_element",
   ]
   if (!is_android) {
     deps += [

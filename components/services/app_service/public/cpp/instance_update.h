@@ -77,8 +77,6 @@ class InstanceUpdate {
   base::Time LastUpdatedTime() const;
   bool LastUpdatedTimeChanged() const;
 
-  content::BrowserContext* BrowserContext() const;
-  bool BrowserContextChanged() const;
 
  private:
   raw_ptr<const Instance> state_;

@@ -8,7 +8,6 @@
 
 #include "base/no_destructor.h"
 #include "chromeos/ash/components/trash_service/public/mojom/trash_service.mojom.h"
-#include "content/public/browser/service_process_host.h"
 
 namespace ash::trash_service {
 
@@ -26,13 +25,8 @@ mojo::PendingRemote<mojom::TrashService> LaunchTrashService() {
   if (launcher)
     return launcher.Run();
 
-  mojo::PendingRemote<mojom::TrashService> remote;
-  content::ServiceProcessHost::Launch<mojom::TrashService>(
-      remote.InitWithNewPipeAndPassReceiver(),
-      content::ServiceProcessHost::Options()
-          .WithDisplayName("ChromeOS Trash Service")
-          .Pass());
-  return remote;
+  // There is no service process host without content/.
+  return mojo::PendingRemote<mojom::TrashService>();
 }
 
 void SetTrashServiceLaunchOverrideForTesting(LaunchCallback callback) {

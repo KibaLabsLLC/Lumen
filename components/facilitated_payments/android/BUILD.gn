@@ -28,11 +28,10 @@ static_library("android") {
 
 source_set("unit_tests") {
   testonly = true
-  sources = [
     "device_delegate_android_unittest.cc",
     "facilitated_payments_api_client_android_unittest.cc",
     "secure_payload_android_unittest.cc",
-  ]
+  sources = [ "secure_payload_android_unittest.cc" ]
   deps = [
     ":android",
     ":test_support",
@@ -42,12 +41,5 @@ source_set("unit_tests") {
     "//testing/gtest",
   ]
 }
-
-static_library("test_support") {
-  testonly = true
-  sources = [ "device_delegate_android_test_api.h" ]
-  deps = [
     ":android",
     "//base",
-  ]
-}

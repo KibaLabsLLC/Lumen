@@ -110,7 +110,7 @@ class MediaSource {
                                        media::AudioCodec audio_codec);
 
   // Creates a media source for a specific desktop.
-  // `desktop_media_id` is the string representing content::DesktopMediaID.
+  // `desktop_media_id` is the string representing desktop media ID.
   static MediaSource ForDesktop(const std::string& desktop_media_id,
                                 bool with_audio);
 
@@ -144,7 +144,7 @@ class MediaSource {
   std::optional<int> TabIdFromRemotePlaybackSource() const;
 
   // When this source was created by ForDesktop(), returns the string
-  // representing content::DesktopMediaID. Otherwise, returns std::nullopt.
+  // representing desktop media ID. Otherwise, returns std::nullopt.
   std::optional<std::string> DesktopStreamId() const;
 
   // Returns true if this source represents desktop capture that also provides

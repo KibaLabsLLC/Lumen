@@ -7,15 +7,9 @@
 #include <stddef.h>
 
 #include <algorithm>
-#include <functional>
+#include <vector>
 
-#include "base/metrics/user_metrics.h"
 #include "components/zoom/page_zoom_constants.h"
-#include "components/zoom/zoom_controller.h"
-#include "content/public/browser/web_contents.h"
-#include "content/public/common/page_zoom.h"
-
-using base::UserMetricsAction;
 
 namespace {
 
@@ -27,7 +21,7 @@ enum PageZoomValueType {
 std::vector<double> PresetZoomValues(PageZoomValueType value_type,
                                      double custom_value) {
   // Generate a vector of zoom values from an array of known preset
-  // factors. The values in content::kPresetBrowserZoomFactors will already be
+  // factors. The values in zoom::kPresetBrowserZoomFactors will already be
   // in sorted order.
   std::vector<double> zoom_values;
   zoom_values.reserve(zoom::kPresetBrowserZoomFactors.size());
@@ -64,65 +58,6 @@ std::vector<double> PageZoom::PresetZoomFactors(double custom_factor) {
 // static
 std::vector<double> PageZoom::PresetZoomLevels(double custom_level) {
   return PresetZoomValues(PAGE_ZOOM_VALUE_TYPE_LEVEL, custom_level);
-}
-
-// static
-void PageZoom::Zoom(content::WebContents* web_contents,
-                    content::PageZoom zoom) {
-  zoom::ZoomController* zoom_controller =
-      zoom::ZoomController::FromWebContents(web_contents);
-  if (!zoom_controller)
-    return;
-
-  double current_zoom_level = zoom_controller->GetZoomLevel();
-  double default_zoom_level = zoom_controller->GetDefaultZoomLevel();
-
-  if (zoom == content::PAGE_ZOOM_RESET) {
-    zoom_controller->SetZoomLevel(default_zoom_level);
-    web_contents->SetPageScale(1.f);
-    base::RecordAction(UserMetricsAction("ZoomNormal"));
-    return;
-  }
-
-  // Generate a vector of zoom levels from an array of known presets along with
-  // the default level added if necessary.
-  std::vector<double> zoom_levels = PresetZoomLevels(default_zoom_level);
-
-  if (zoom == content::PAGE_ZOOM_OUT) {
-    // Find the zoom level that is next lower than the current level for this
-    // page.
-    auto next_lower = std::upper_bound(zoom_levels.rbegin(), zoom_levels.rend(),
-                                       current_zoom_level, std::greater<>());
-    // If the next level is within epsilon of the current, keep going until
-    // we're taking a meaningful step.
-    while (next_lower != zoom_levels.rend() &&
-           zoom::ZoomValuesEqual(*next_lower, current_zoom_level)) {
-      ++next_lower;
-    }
-    if (next_lower == zoom_levels.rend()) {
-      base::RecordAction(UserMetricsAction("ZoomMinus_AtMinimum"));
-    } else {
-      zoom_controller->SetZoomLevel(*next_lower);
-      base::RecordAction(UserMetricsAction("ZoomMinus"));
-    }
-  } else {
-    // Find the zoom level that is next higher than the current level for this
-    // page.
-    auto next_higher = std::upper_bound(zoom_levels.begin(), zoom_levels.end(),
-                                        current_zoom_level);
-    // If the next level is within epsilon of the current, keep going until
-    // we're taking a meaningful step.
-    while (next_higher != zoom_levels.end() &&
-           zoom::ZoomValuesEqual(*next_higher, current_zoom_level)) {
-      ++next_higher;
-    }
-    if (next_higher == zoom_levels.end()) {
-      base::RecordAction(UserMetricsAction("ZoomPlus_AtMaximum"));
-    } else {
-      zoom_controller->SetZoomLevel(*next_higher);
-      base::RecordAction(UserMetricsAction("ZoomPlus"));
-    }
-  }
 }
 
 }  // namespace zoom

@@ -16,11 +16,8 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/components/mojo_service_manager/connection.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
 #include "third_party/cros_system_api/mojo/service_constants.h"
 #include "ui/events/devices/device_data_manager.h"
-#include "ui/events/ozone/evdev/event_device_info.h"
 
 namespace ash::cros_healthd::internal {
 
@@ -117,7 +114,6 @@ mojom::InputDevice::ConnectionType GetInputDeviceConnectionType(
 void GetTouchscreenDevicesOnUIThread(
     scoped_refptr<base::SequencedTaskRunner> task_runner,
     DataCollector::GetTouchscreenDevicesCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   const std::vector<ui::TouchscreenDevice>& devices =
       ui::DeviceDataManager::GetInstance()->GetTouchscreenDevices();
@@ -164,7 +160,7 @@ DataCollector::BindNewPipeAndPassRemote() {
 
 void DataCollector::GetTouchscreenDevices(
     GetTouchscreenDevicesCallback callback) {
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE, base::BindOnce(&GetTouchscreenDevicesOnUIThread,
                                 base::SequencedTaskRunner::GetCurrentDefault(),
                                 std::move(callback)));

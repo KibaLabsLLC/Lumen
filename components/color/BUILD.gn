@@ -28,7 +28,4 @@ static_library("color") {
     configs += [ "//ui/views:flags" ]
   }
 
-  if (use_aura) {
-    deps += [ "//components/eye_dropper:color_mixer" ]
-  }
 }

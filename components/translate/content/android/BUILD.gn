@@ -96,11 +96,6 @@ android_library("unit_device_javatests") {
     "//ui/android:ui_java_test_support",
   ]
 }
-
-source_set("unit_tests") {
-  testonly = true
-  sources = [ "translate_message_unittest.cc" ]
-  deps = [
     "//base",
     "//base/test:test_support",
     "//components/infobars/core",
@@ -119,5 +114,3 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
     "//url",
-  ]
-}

@@ -119,7 +119,6 @@ static_library("android") {
   deps = [
     ":features",
     ":jni_headers",
-    "//components/autofill/content/browser",
     "//components/credential_management:browser",
     "//components/credential_management/android:features",
     "//components/device_reauth",
@@ -150,7 +149,6 @@ static_library("browser") {
   deps = [
     ":features",
     "//base",
-    "//components/autofill/content/browser",
     "//components/autofill/core/common:credit_card_number_validation",
     "//components/password_manager/core/browser/form_parsing",
     "//url",
@@ -173,7 +171,6 @@ source_set("unit_tests") {
     ":features",
     ":test_support",
     "//base/test:test_support",
-    "//components/autofill/content/browser:test_support",
     "//components/credential_management/android:features",
     "//components/security_state/content/android",
     "//components/webauthn/android",

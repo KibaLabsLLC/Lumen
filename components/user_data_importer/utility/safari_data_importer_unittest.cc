@@ -58,10 +58,7 @@
 #include "components/user_data_importer/mojom/bookmark_html_parser.mojom.h"
 #endif  // !BUILDFLAG(IS_IOS)
 
-#if BUILDFLAG(USE_BLINK)
-#include "content/public/test/browser_task_environment.h"  // nogncheck
-#else
-#endif  // BUILDFLAG(USE_BLINK)
+#include "base/test/task_environment.h"
 
 using bookmarks::test::IsFolder;
 using bookmarks::test::IsUrlBookmark;
@@ -136,13 +133,8 @@ class SafariDataImporterTest : public testing::Test {
   TestingPrefServiceSimple pref_service_;
 
  protected:
-#if BUILDFLAG(USE_BLINK)
-  content::BrowserTaskEnvironment task_environment_{
+  base::test::TaskEnvironment task_environment_{
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
-#else
-  web::WebTaskEnvironment task_environment_{
-      base::test::TaskEnvironment::TimeSource::MOCK_TIME};
-#endif  // BUILDFLAG(USE_BLINK)
 
   void SetUp() override {
     CHECK(history_dir_.CreateUniqueTempDir());

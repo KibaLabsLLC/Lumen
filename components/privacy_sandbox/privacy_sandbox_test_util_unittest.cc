@@ -90,7 +90,7 @@ class PrivacySandboxTestUtilTest {
   }
 
   sync_preferences::TestingPrefServiceSyncable* prefs() { return &prefs_; }
-  content::BrowserTaskEnvironment* task_environment() {
+  base::test::TaskEnvironment* task_environment() {
     return &browser_task_environment_;
   }
   HostContentSettingsMap* host_content_settings_map() {
@@ -111,7 +111,7 @@ class PrivacySandboxTestUtilTest {
   }
 
  private:
-  content::BrowserTaskEnvironment browser_task_environment_;
+  base::test::TaskEnvironment browser_task_environment_;
   sync_preferences::TestingPrefServiceSyncable prefs_;
   scoped_refptr<HostContentSettingsMap> host_content_settings_map_;
   scoped_refptr<content_settings::CookieSettings> cookie_settings_;

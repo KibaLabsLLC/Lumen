@@ -20,9 +20,7 @@
 #include "components/tracing/common/pref_names.h"
 #include "components/tracing/common/tracing_scenarios_config.h"
 #include "components/tracing/common/tracing_switches.h"
-#include "content/public/browser/tracing_delegate.h"
-#include "content/public/test/background_tracing.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "services/tracing/public/cpp/background_tracing/background_tracing_manager.h"
 #include "services/tracing/public/cpp/trace_startup_config.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -32,11 +30,10 @@ namespace {
 
 class BackgroundTracingUtilsTest : public testing::Test {
   tracing::TraceStartupConfig startup_config_;
-  content::BrowserTaskEnvironment task_environment{
+  base::test::TaskEnvironment task_environment{
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
-  std::unique_ptr<tracing::BackgroundTracingManager>
-      background_tracing_manager =
-          content::CreateBackgroundTracingManagerForTesting();
+  tracing::BackgroundTracingManager* background_tracing_manager =
+      &tracing::BackgroundTracingManager::GetInstance();
 };
 
 const char kInvalidTracingConfig[] = "{][}";

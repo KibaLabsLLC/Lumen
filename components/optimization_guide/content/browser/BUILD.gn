@@ -9,7 +9,6 @@ import("//components/optimization_guide/features.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 
 static_library("browser") {
-  sources = [
     "autofill_annotations_provider.cc",
     "autofill_annotations_provider.h",
     "media_transcript_provider.cc",
@@ -20,7 +19,10 @@ static_library("browser") {
     "page_content_proto_util.h",
     "page_text_dump_result.cc",
     "page_text_dump_result.h",
-  ]
+  # The page-content glue lived here. It needed the content layer, which this
+  # tree does not have, so it is deleted. The target stays because
+  # `page_context_eligibility` still depends on its include paths.
+  sources = []
 
   public_deps = [
     "//base",
@@ -64,14 +66,13 @@ static_library("page_context_eligibility") {
 
 source_set("test_support") {
   testonly = true
-  sources = [
     "mock_autofill_annotations_provider.cc",
     "mock_autofill_annotations_provider.h",
     "mock_media_transcript_provider.cc",
     "mock_media_transcript_provider.h",
     "page_content_test_utils.cc",
     "page_content_test_utils.h",
-  ]
+  sources = []
   public_deps = [
     ":browser",
     "//base",

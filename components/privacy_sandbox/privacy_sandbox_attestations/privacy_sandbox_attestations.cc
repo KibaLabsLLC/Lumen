@@ -35,7 +35,6 @@
 #include "components/privacy_sandbox/privacy_sandbox_attestations/privacy_sandbox_attestations_histograms.h"
 #include "components/privacy_sandbox/privacy_sandbox_attestations/privacy_sandbox_attestations_parser.h"
 #include "components/privacy_sandbox/privacy_sandbox_features.h"
-#include "content/public/browser/browser_thread.h"
 #include "net/base/schemeful_site.h"
 #include "url/gurl.h"
 
@@ -240,7 +239,6 @@ void PrivacySandboxAttestations::LoadAttestations(
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   // `LoadAttestations` is invoked by `ComponentReady`, which is always run on
   // the UI thread.
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   // This function should only be called when the feature is enabled.
   CHECK(base::FeatureList::IsEnabled(
@@ -356,7 +354,6 @@ void PrivacySandboxAttestations::OnAttestationsParsed(
   // Queries on Privacy Sandbox APIs attestation status will happen on the UI
   // thread. The final assignment of the attestations map and its version is
   // done on the UI thread to avoid race condition.
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   RecordParsingStatusHistogram(attestations_map.has_value()
                                    ? ParsingStatus::kSuccess

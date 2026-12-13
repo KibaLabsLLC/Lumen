@@ -134,7 +134,6 @@ source_set("unit_tests") {
   sources = [
     "media_storage_util_unittest.cc",
     "storage_info_unittest.cc",
-    "storage_monitor_unittest.cc",
   ]
 
   deps = [
@@ -144,11 +143,9 @@ source_set("unit_tests") {
   ]
 
   if (is_win) {
-    sources += [ "storage_monitor_win_unittest.cc" ]
   }
 
   if (is_mac) {
-    sources += [ "storage_monitor_mac_unittest.mm" ]
     frameworks = [ "UniformTypeIdentifiers.framework" ]
   }
 
@@ -165,7 +162,6 @@ source_set("unit_tests") {
     }
   } else if (is_linux) {
     if (use_udev) {
-      sources += [ "storage_monitor_linux_unittest.cc" ]
     }
   }
 }

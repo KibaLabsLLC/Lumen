@@ -20,7 +20,6 @@
 #include "base/strings/string_split.h"
 #include "base/values.h"
 #include "base/version.h"
-#include "content/public/common/cdm_info.h"
 #include "media/base/cdm_capability.h"
 #include "media/base/content_decryption_module.h"
 #include "media/base/decrypt_config.h"

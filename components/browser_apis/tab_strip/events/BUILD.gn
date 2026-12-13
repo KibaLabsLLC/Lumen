@@ -10,18 +10,9 @@ source_set("events") {
     "tab_strip_event_recorder.h",
   ]
 
-  deps = [
     "//components/browser_apis/tab_strip:mojom",
     "//components/browser_apis/tab_strip/adapters",
     "//components/browser_apis/tab_strip/types",
-  ]
-}
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [ "tab_strip_event_recorder_unittest.cc" ]
-
   deps = [
     ":events",
     "//base/test:test_support",

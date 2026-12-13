@@ -95,14 +95,6 @@ static_library("security_interstitial_page") {
     "//third_party/re2",
   ]
 
-  if (enable_captive_portal_detection) {
-    sources += [
-      "captive_portal_metrics_recorder.cc",
-      "captive_portal_metrics_recorder.h",
-    ]
-    deps += [ "//components/captive_portal/content" ]
-  }
-
   if (is_win || is_mac || is_fuchsia) {
     deps += [ "//components/wifi" ]
   }
@@ -112,15 +104,10 @@ static_library("security_interstitial_page") {
   }
 
   if (is_android) {
-    sources += [
       "captive_portal_helper_android.cc",
       "captive_portal_helper_android.h",
-    ]
     deps +=
         [ "//components/security_interstitials/content/android:jni_headers" ]
-  }
-
-  if (enable_guest_view) {
   }
 }
 

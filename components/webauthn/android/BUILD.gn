@@ -106,22 +106,14 @@ android_library("java") {
   resources_package = "org.chromium.components.webauthn"
 }
 
-static_library("test_support") {
-  testonly = true
-  sources = [
     "mock_webauthn_cred_man_delegate.cc",
     "mock_webauthn_cred_man_delegate.h",
     "stub_webauthn_client_android.cc",
     "stub_webauthn_client_android.h",
     "webauthn_cred_man_delegate_factory_test_api.h",
-  ]
-  deps = [
     ":android",
     "//base",
     "//testing/gmock",
-  ]
-}
-
 android_library("test_support_java") {
   testonly = true
   sources =
@@ -169,21 +161,13 @@ source_set("android") {
   ]
 }
 
-source_set("unit_tests") {
-  testonly = true
-  sources = [
     "webauthn_cred_man_delegate_factory_unittest.cc",
     "webauthn_cred_man_delegate_unittest.cc",
-  ]
-  deps = [
     ":android",
     ":test_support",
     "//base/test:test_support",
     "//testing/gmock",
     "//testing/gtest",
-  ]
-}
-
 robolectric_library("junit") {
   sources = [
     "junit/src/org/chromium/components/webauthn/AuthenticatorImplPasswordOnlyTest.java",

@@ -6,7 +6,6 @@ import("//build/config/android/rules.gni")
 import("//third_party/jni_zero/jni_zero.gni")
 
 static_library("android") {
-  sources = [
     "certificate_chain_helper.cc",
     "certificate_viewer_android.cc",
     "connection_info_view_android.cc",
@@ -17,7 +16,7 @@ static_library("android") {
     "page_info_client.h",
     "page_info_controller_android.cc",
     "page_info_controller_android.h",
-  ]
+  sources = [ "certificate_viewer_android.cc" ]
   deps = [
     "//base",
     "//components/content_settings/core/browser",

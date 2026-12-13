@@ -17,8 +17,8 @@
 #include "base/task/single_thread_task_runner.h"
 #include "components/drive/drive.pb.h"
 #include "components/drive/file_system_core_util.h"
-#include "content/public/test/browser_task_environment.h"
-#include "content/public/test/test_utils.h"
+#include "base/run_loop.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/src/include/leveldb/db.h"
 #include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
@@ -36,7 +36,7 @@ struct DestroyHelperForTests {
   void operator()(T* object) const {
     if (object) {
       object->Destroy();
-      content::RunAllTasksUntilIdle();  // Finish destruction.
+      base::RunLoop().RunUntilIdle();  // Finish destruction.
     }
   }
 };
@@ -98,7 +98,7 @@ class ResourceMetadataStorageTest : public testing::Test {
     return ResourceMetadataStorage::UpgradeOldDB(temp_dir_.GetPath());
   }
 
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   base::ScopedTempDir temp_dir_;
   std::unique_ptr<ResourceMetadataStorage, DestroyHelperForTests> storage_;
 };

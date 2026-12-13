@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "base/functional/callback_helpers.h"
 #include "base/logging.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/components/kcer/attributes.pb.h"
 #include "chromeos/ash/components/kcer/chaps/high_level_chaps_client.h"
@@ -24,7 +25,6 @@
 #include "chromeos/ash/components/kcer/kcer_token_utils.h"
 #include "chromeos/ash/components/kcer/kcer_utils.h"
 #include "chromeos/constants/pkcs11_definitions.h"
-#include "content/public/browser/browser_thread.h"
 #include "crypto/keypair.h"
 #include "crypto/openssl_util.h"
 #include "net/cert/asn1_util.h"
@@ -35,7 +35,6 @@
 #include "third_party/boringssl/src/include/openssl/evp.h"
 #include "third_party/boringssl/src/include/openssl/rsa.h"
 #include "third_party/boringssl/src/include/openssl/x509.h"
-#include "third_party/cros_system_api/dbus/chaps/dbus-constants.h"
 
 using AttributeId = kcer::HighLevelChapsClient::AttributeId;
 
@@ -315,7 +314,6 @@ void KcerTokenImpl::InitializeWithoutNss(
 }
 
 void KcerTokenImpl::OnClientCertStoreChanged() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   cache_state_ = CacheState::kOutdated;
 
   // If task queue is not blocked, trigger cache update immediately.
@@ -340,7 +338,6 @@ KcerTokenImpl::GenerateRsaKeyTask::~GenerateRsaKeyTask() = default;
 void KcerTokenImpl::GenerateRsaKey(RsaModulusLength modulus_length_bits,
                                    bool hardware_backed,
                                    Kcer::GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -356,7 +353,6 @@ void KcerTokenImpl::GenerateRsaKey(RsaModulusLength modulus_length_bits,
 
 // Generates a new key pair.
 void KcerTokenImpl::GenerateRsaKeyImpl(GenerateRsaKeyTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -411,7 +407,6 @@ void KcerTokenImpl::DidGenerateRsaKey(GenerateRsaKeyTask task,
                                       ObjectHandle public_key_id,
                                       ObjectHandle private_key_id,
                                       uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateRsaKeyImpl(std::move(task));
@@ -436,7 +431,6 @@ void KcerTokenImpl::DidGetRsaPublicKey(
     ObjectHandle private_key_id,
     chaps::AttributeList public_key_attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateRsaKeyImpl(std::move(task));
@@ -478,7 +472,6 @@ void KcerTokenImpl::DidAssignRsaKeyId(GenerateRsaKeyTask task,
                                       ObjectHandle private_key_id,
                                       PublicKey kcer_public_key,
                                       uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateRsaKeyImpl(std::move(task));
@@ -508,7 +501,6 @@ KcerTokenImpl::GenerateEcKeyTask::~GenerateEcKeyTask() = default;
 void KcerTokenImpl::GenerateEcKey(EllipticCurve curve,
                                   bool hardware_backed,
                                   Kcer::GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -524,7 +516,6 @@ void KcerTokenImpl::GenerateEcKey(EllipticCurve curve,
 
 // Generates an EC key pair.
 void KcerTokenImpl::GenerateEcKeyImpl(GenerateEcKeyTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -583,7 +574,6 @@ void KcerTokenImpl::DidGenerateEcKey(GenerateEcKeyTask task,
                                      ObjectHandle public_key_id,
                                      ObjectHandle private_key_id,
                                      uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateEcKeyImpl(std::move(task));
@@ -607,7 +597,6 @@ void KcerTokenImpl::DidGetEcPublicKey(
     ObjectHandle private_key_id,
     chaps::AttributeList public_key_attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateEcKeyImpl(std::move(task));
@@ -658,7 +647,6 @@ void KcerTokenImpl::DidAssignEcKeyId(GenerateEcKeyTask task,
                                      ObjectHandle private_key_id,
                                      PublicKey kcer_public_key,
                                      uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GenerateEcKeyImpl(std::move(task));
@@ -675,7 +663,6 @@ void KcerTokenImpl::DidAssignEcKeyId(GenerateEcKeyTask task,
 
 void KcerTokenImpl::ImportKey(Pkcs8PrivateKeyInfoDer pkcs8_private_key_info_der,
                               Kcer::ImportKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -725,7 +712,6 @@ KcerTokenImpl::ImportCertFromBytesTask::~ImportCertFromBytesTask() = default;
 
 void KcerTokenImpl::ImportCertFromBytes(CertDer cert_der,
                                         Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
         &KcerTokenImpl::ImportCertFromBytes, weak_factory_.GetWeakPtr(),
@@ -739,7 +725,6 @@ void KcerTokenImpl::ImportCertFromBytes(CertDer cert_der,
 }
 
 void KcerTokenImpl::ImportCertFromBytesImpl(ImportCertFromBytesTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -762,7 +747,6 @@ void KcerTokenImpl::ImportCertFromBytesWithExistingCerts(
     ImportCertFromBytesTask task,
     std::vector<ObjectHandle> existing_certs,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportCertFromBytesImpl(std::move(task));
@@ -806,7 +790,6 @@ void KcerTokenImpl::ImportCertFromBytesWithKeyHandle(
     Pkcs11Id pkcs11_id,
     std::vector<ObjectHandle> key_handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportCertFromBytesImpl(std::move(task));
@@ -862,7 +845,6 @@ void KcerTokenImpl::DidImportCertFromBytes(ImportCertFromBytesTask task,
                                            std::optional<Error> kcer_error,
                                            ObjectHandle cert_handle,
                                            uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (kcer_error.has_value()) {
     return std::move(task.callback).Run(base::unexpected(kcer_error.value()));
@@ -884,7 +866,6 @@ void KcerTokenImpl::ImportPkcs12Cert(Pkcs12Blob pkcs12_blob,
                                      bool hardware_backed,
                                      bool mark_as_migrated,
                                      Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
         &KcerTokenImpl::ImportPkcs12Cert, weak_factory_.GetWeakPtr(),
@@ -940,7 +921,6 @@ void KcerTokenImpl::DidImportPkcs12Cert(
     Kcer::StatusCallback callback,
     bool did_modify,
     base::expected<void, Error> import_result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (did_modify) {
     return NotifyCertsChanged(
@@ -969,7 +949,6 @@ KcerTokenImpl::RemoveKeyAndCertsTask::~RemoveKeyAndCertsTask() = default;
 
 void KcerTokenImpl::RemoveKeyAndCerts(PrivateKeyHandle key,
                                       Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -990,7 +969,6 @@ void KcerTokenImpl::RemoveKeyAndCerts(PrivateKeyHandle key,
 
 // Finds all objects related to the `task.key` by PKCS#11 id.
 void KcerTokenImpl::RemoveKeyAndCertsImpl(RemoveKeyAndCertsTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1013,7 +991,6 @@ void KcerTokenImpl::RemoveKeyAndCertsWithObjectHandles(
     RemoveKeyAndCertsTask task,
     std::vector<ObjectHandle> handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return RemoveKeyAndCertsImpl(std::move(task));
@@ -1035,7 +1012,6 @@ void KcerTokenImpl::RemoveKeyAndCertsWithObjectHandles(
 // Checks the result and notifies that some certs were changed.
 void KcerTokenImpl::DidRemoveKeyAndCerts(RemoveKeyAndCertsTask task,
                                          uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   base::expected<void, Error> result;
   if (SessionChapsClient::IsSessionError(result_code)) {
@@ -1060,7 +1036,6 @@ KcerTokenImpl::RemoveCertTask::~RemoveCertTask() = default;
 
 void KcerTokenImpl::RemoveCert(scoped_refptr<const Cert> cert,
                                Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(
@@ -1076,7 +1051,6 @@ void KcerTokenImpl::RemoveCert(scoped_refptr<const Cert> cert,
 
 // Searches for objects in Chaps containing the provided cert.
 void KcerTokenImpl::RemoveCertImpl(RemoveCertTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1110,7 +1084,6 @@ void KcerTokenImpl::RemoveCertImpl(RemoveCertTask task) {
 void KcerTokenImpl::RemoveCertWithHandles(RemoveCertTask task,
                                           std::vector<ObjectHandle> handles,
                                           uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return RemoveCertImpl(std::move(task));
@@ -1131,7 +1104,6 @@ void KcerTokenImpl::RemoveCertWithHandles(RemoveCertTask task,
 }
 
 void KcerTokenImpl::DidRemoveCert(RemoveCertTask task, uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   base::expected<void, Error> result;
   if (SessionChapsClient::IsSessionError(result_code)) {
@@ -1154,7 +1126,6 @@ KcerTokenImpl::ListKeysTask::ListKeysTask(ListKeysTask&& other) = default;
 KcerTokenImpl::ListKeysTask::~ListKeysTask() = default;
 
 void KcerTokenImpl::ListKeys(TokenListKeysCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(&KcerTokenImpl::ListKeys,
@@ -1169,7 +1140,6 @@ void KcerTokenImpl::ListKeys(TokenListKeysCallback callback) {
 
 // Starts by finding RSA key objects.
 void KcerTokenImpl::ListKeysImpl(ListKeysTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1194,7 +1164,6 @@ void KcerTokenImpl::ListKeysImpl(ListKeysTask task) {
 void KcerTokenImpl::ListKeysWithRsaHandles(ListKeysTask task,
                                            std::vector<ObjectHandle> handles,
                                            uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ListKeysImpl(std::move(task));
@@ -1212,7 +1181,6 @@ void KcerTokenImpl::ListKeysWithRsaHandles(ListKeysTask task,
 void KcerTokenImpl::ListKeysGetOneRsaKey(ListKeysTask task,
                                          std::vector<ObjectHandle> handles,
                                          std::vector<PublicKey> result_keys) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (handles.empty()) {
     // All RSA keys are handled, now search for EC keys.
@@ -1238,7 +1206,6 @@ void KcerTokenImpl::ListKeysDidGetOneRsaKey(ListKeysTask task,
                                             std::vector<PublicKey> result_keys,
                                             chaps::AttributeList attributes,
                                             uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ListKeysImpl(std::move(task));
@@ -1277,7 +1244,6 @@ void KcerTokenImpl::ListKeysDidGetOneRsaKey(ListKeysTask task,
 // Finds EC key objects.
 void KcerTokenImpl::ListKeysFindEcKeys(ListKeysTask task,
                                        std::vector<PublicKey> result_keys) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   // For EC keys the required attributes are stored in the public key objects.
   chromeos::PKCS11_CK_OBJECT_CLASS obj_class = chromeos::PKCS11_CKO_PUBLIC_KEY;
@@ -1298,7 +1264,6 @@ void KcerTokenImpl::ListKeysWithEcHandles(ListKeysTask task,
                                           std::vector<PublicKey> result_keys,
                                           std::vector<ObjectHandle> handles,
                                           uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ListKeysImpl(std::move(task));
@@ -1316,7 +1281,6 @@ void KcerTokenImpl::ListKeysWithEcHandles(ListKeysTask task,
 void KcerTokenImpl::ListKeysGetOneEcKey(ListKeysTask task,
                                         std::vector<ObjectHandle> handles,
                                         std::vector<PublicKey> result_keys) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (handles.empty()) {
     // All RSA and EC keys are handled, return the final result.
@@ -1341,7 +1305,6 @@ void KcerTokenImpl::ListKeysDidGetOneEcKey(ListKeysTask task,
                                            std::vector<PublicKey> result_keys,
                                            chaps::AttributeList attributes,
                                            uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ListKeysImpl(std::move(task));
@@ -1412,7 +1375,6 @@ void KcerTokenImpl::ListKeysDidFindEcPrivateKey(
     PublicKey current_public_key,
     std::vector<ObjectHandle> private_key_handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!private_key_handles.empty()) {
     result_keys.push_back(std::move(current_public_key));
@@ -1425,7 +1387,6 @@ void KcerTokenImpl::ListKeysDidFindEcPrivateKey(
 //==============================================================================
 
 void KcerTokenImpl::ListCerts(TokenListCertsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(&KcerTokenImpl::ListCerts,
@@ -1453,7 +1414,6 @@ KcerTokenImpl::DoesPrivateKeyExistTask::~DoesPrivateKeyExistTask() = default;
 
 void KcerTokenImpl::DoesPrivateKeyExist(PrivateKeyHandle key,
                                         Kcer::DoesKeyExistCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -1474,7 +1434,6 @@ void KcerTokenImpl::DoesPrivateKeyExist(PrivateKeyHandle key,
 
 // Searches for the Chaps handle for `task.key`.
 void KcerTokenImpl::DoesPrivateKeyExistImpl(DoesPrivateKeyExistTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1500,7 +1459,6 @@ void KcerTokenImpl::DidDoesPrivateKeyExist(
     DoesPrivateKeyExistTask task,
     std::vector<ObjectHandle> object_list,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return DoesPrivateKeyExistImpl(std::move(task));
@@ -1530,7 +1488,6 @@ void KcerTokenImpl::Sign(PrivateKeyHandle key,
                          SigningScheme signing_scheme,
                          DataToSign data,
                          Kcer::SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -1551,7 +1508,6 @@ void KcerTokenImpl::Sign(PrivateKeyHandle key,
 
 // Finds the key.
 void KcerTokenImpl::SignImpl(SignTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1570,7 +1526,6 @@ void KcerTokenImpl::SignImpl(SignTask task) {
 void KcerTokenImpl::SignWithKeyHandle(SignTask task,
                                       std::vector<ObjectHandle> key_handles,
                                       uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SignImpl(std::move(task));
@@ -1621,7 +1576,6 @@ void KcerTokenImpl::SignWithKeyHandleAndDigest(
 void KcerTokenImpl::DidSign(SignTask task,
                             std::vector<uint8_t> signature,
                             uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SignImpl(std::move(task));
@@ -1661,7 +1615,6 @@ KcerTokenImpl::SignRsaPkcs1RawTask::~SignRsaPkcs1RawTask() = default;
 void KcerTokenImpl::SignRsaPkcs1Raw(PrivateKeyHandle key,
                                     DigestWithPrefix digest_with_prefix,
                                     Kcer::SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -1683,7 +1636,6 @@ void KcerTokenImpl::SignRsaPkcs1Raw(PrivateKeyHandle key,
 
 // Finds the key.
 void KcerTokenImpl::SignRsaPkcs1RawImpl(SignRsaPkcs1RawTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1703,7 +1655,6 @@ void KcerTokenImpl::SignRsaPkcs1RawWithKeyHandle(
     SignRsaPkcs1RawTask task,
     std::vector<ObjectHandle> key_handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SignRsaPkcs1RawImpl(std::move(task));
@@ -1731,7 +1682,6 @@ void KcerTokenImpl::SignRsaPkcs1RawWithKeyHandle(
 void KcerTokenImpl::DidSignRsaPkcs1Raw(SignRsaPkcs1RawTask task,
                                        std::vector<uint8_t> signature,
                                        uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SignRsaPkcs1RawImpl(std::move(task));
@@ -1746,7 +1696,6 @@ void KcerTokenImpl::DidSignRsaPkcs1Raw(SignRsaPkcs1RawTask task,
 //==============================================================================
 
 void KcerTokenImpl::GetTokenInfo(Kcer::GetTokenInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(&KcerTokenImpl::GetTokenInfo,
@@ -1769,7 +1718,7 @@ void KcerTokenImpl::GetTokenInfo(Kcer::GetTokenInfoCallback callback) {
       break;
   }
 
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(std::move(unblocking_callback), std::move(result)));
 }
@@ -1780,7 +1729,6 @@ void KcerTokenImpl::GetKeyAttributes(
     PrivateKeyHandle key,
     std::vector<HighLevelChapsClient::AttributeId> attribute_ids,
     GetKeyAttributesCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   kcer_utils_.FindPrivateKey(
       key.GetPkcs11IdInternal(),
       base::BindOnce(&KcerTokenImpl::GetKeyAttributesWithKeyHandle,
@@ -1793,7 +1741,6 @@ void KcerTokenImpl::GetKeyAttributesWithKeyHandle(
     GetKeyAttributesCallback callback,
     std::vector<ObjectHandle> private_key_handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return std::move(callback).Run(/*kcer_error=*/std::nullopt,
@@ -1825,7 +1772,6 @@ KcerTokenImpl::GetKeyInfoTask::~GetKeyInfoTask() = default;
 
 void KcerTokenImpl::GetKeyInfo(PrivateKeyHandle key,
                                Kcer::GetKeyInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(
@@ -1847,7 +1793,6 @@ void KcerTokenImpl::GetKeyInfo(PrivateKeyHandle key,
 // If PSS support for the token is not known yet - query it, all keys implicitly
 // inherit it. Otherwise proceed to retrieving actual key info.
 void KcerTokenImpl::GetKeyInfoImpl(GetKeyInfoTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1870,7 +1815,6 @@ void KcerTokenImpl::GetKeyInfoWithMechanismList(
     GetKeyInfoTask task,
     const std::vector<uint64_t>& mechanism_list,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return GetKeyInfoImpl(std::move(task));
@@ -1894,7 +1838,6 @@ void KcerTokenImpl::GetKeyInfoWithMechanismList(
 }
 
 void KcerTokenImpl::GetKeyInfoGetAttributes(GetKeyInfoTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   PrivateKeyHandle key = task.key;
   GetKeyAttributes(
@@ -1909,7 +1852,6 @@ void KcerTokenImpl::GetKeyInfoWithAttributes(GetKeyInfoTask task,
                                              std::optional<Error> kcer_error,
                                              chaps::AttributeList attributes,
                                              uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (kcer_error.has_value()) {
     return std::move(task.callback).Run(base::unexpected(kcer_error.value()));
   }
@@ -1958,7 +1900,6 @@ KcerTokenImpl::GetKeyPermissionsTask::~GetKeyPermissionsTask() = default;
 void KcerTokenImpl::GetKeyPermissions(
     PrivateKeyHandle key,
     Kcer::GetKeyPermissionsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -1978,7 +1919,6 @@ void KcerTokenImpl::GetKeyPermissions(
 }
 
 void KcerTokenImpl::GetKeyPermissionsImpl(GetKeyPermissionsTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -1998,7 +1938,6 @@ void KcerTokenImpl::GetKeyPermissionsWithAttributes(
     std::optional<Error> kcer_error,
     chaps::AttributeList attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (kcer_error.has_value()) {
     return std::move(task.callback).Run(base::unexpected(kcer_error.value()));
@@ -2048,7 +1987,6 @@ KcerTokenImpl::GetCertProvisioningIdTask::~GetCertProvisioningIdTask() =
 void KcerTokenImpl::GetCertProvisioningProfileId(
     PrivateKeyHandle key,
     Kcer::GetCertProvisioningProfileIdCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -2068,7 +2006,6 @@ void KcerTokenImpl::GetCertProvisioningProfileId(
 }
 
 void KcerTokenImpl::GetCertProvisioningIdImpl(GetCertProvisioningIdTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -2088,7 +2025,6 @@ void KcerTokenImpl::GetCertProvisioningIdWithAttributes(
     std::optional<Error> kcer_error,
     chaps::AttributeList attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (kcer_error.has_value()) {
     return std::move(task.callback).Run(base::unexpected(kcer_error.value()));
@@ -2134,7 +2070,6 @@ KcerTokenImpl::GetBrowserEnterpriseClientCertTagTask::
 void KcerTokenImpl::GetBrowserEnterpriseClientCertTag(
     PrivateKeyHandle key,
     Kcer::GetBrowserEnterpriseClientCertTagCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -2155,7 +2090,6 @@ void KcerTokenImpl::GetBrowserEnterpriseClientCertTag(
 
 void KcerTokenImpl::GetBrowserEnterpriseClientCertTagImpl(
     GetBrowserEnterpriseClientCertTagTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attempts_left--;
   if (task.attempts_left < 0) {
@@ -2176,7 +2110,6 @@ void KcerTokenImpl::GetBrowserEnterpriseClientCertTagWithAttributes(
     std::optional<Error> kcer_error,
     chaps::AttributeList attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (kcer_error.has_value()) {
     return std::move(task.callback).Run(base::unexpected(kcer_error.value()));
@@ -2227,7 +2160,6 @@ void KcerTokenImpl::SetKeyAttribute(
     HighLevelChapsClient::AttributeId attribute_id,
     std::vector<uint8_t> attribute_value,
     Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!EnsurePkcs11IdIsSet(key)) {
     return std::move(callback).Run(
@@ -2241,7 +2173,6 @@ void KcerTokenImpl::SetKeyAttribute(
 
 // Finds the private key that will store the attribute.
 void KcerTokenImpl::SetKeyAttributeImpl(SetKeyAttributeTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -2266,7 +2197,6 @@ void KcerTokenImpl::SetKeyAttributeWithHandle(
     SetKeyAttributeTask task,
     std::vector<ObjectHandle> private_key_handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SetKeyAttributeImpl(std::move(task));
@@ -2292,7 +2222,6 @@ void KcerTokenImpl::SetKeyAttributeWithHandle(
 
 void KcerTokenImpl::SetKeyAttributeDidSetAttribute(SetKeyAttributeTask task,
                                                    uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return SetKeyAttributeImpl(std::move(task));
@@ -2309,7 +2238,6 @@ void KcerTokenImpl::SetKeyAttributeDidSetAttribute(SetKeyAttributeTask task,
 void KcerTokenImpl::SetKeyNickname(PrivateKeyHandle key,
                                    std::string nickname,
                                    Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -2330,7 +2258,6 @@ void KcerTokenImpl::SetKeyNickname(PrivateKeyHandle key,
 void KcerTokenImpl::SetKeyPermissions(PrivateKeyHandle key,
                                       chaps::KeyPermissions key_permissions,
                                       Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -2356,7 +2283,6 @@ void KcerTokenImpl::SetCertProvisioningProfileId(
     PrivateKeyHandle key,
     std::string profile_id,
     Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(
@@ -2378,7 +2304,6 @@ void KcerTokenImpl::SetCertProvisioningProfileId(
 void KcerTokenImpl::SetBrowserEnterpriseClientCertTag(
     PrivateKeyHandle key,
     Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(
@@ -2404,7 +2329,6 @@ KcerTokenImpl::UpdateCacheTask::UpdateCacheTask(UpdateCacheTask&& other) =
 KcerTokenImpl::UpdateCacheTask::~UpdateCacheTask() = default;
 
 void KcerTokenImpl::UpdateCache() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (is_blocked_) {
     return task_queue_.push_back(base::BindOnce(&KcerTokenImpl::UpdateCache,
@@ -2419,7 +2343,6 @@ void KcerTokenImpl::UpdateCache() {
 
 // Finds all certificate objects in Chaps.
 void KcerTokenImpl::UpdateCacheImpl(UpdateCacheTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -2444,7 +2367,6 @@ void KcerTokenImpl::UpdateCacheWithCertHandles(
     UpdateCacheTask task,
     std::vector<ObjectHandle> handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (cache_state_ == CacheState::kOutdated) {
     // If the status switched from kUpdating, then a new update happened since
@@ -2470,7 +2392,6 @@ void KcerTokenImpl::UpdateCacheGetOneCert(
     UpdateCacheTask task,
     std::vector<ObjectHandle> handles,
     std::vector<scoped_refptr<const Cert>> certs) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (handles.empty()) {
     return UpdateCacheWithCerts(std::move(task), std::move(certs));
@@ -2494,7 +2415,6 @@ void KcerTokenImpl::UpdateCacheDidGetOneCert(
     std::vector<scoped_refptr<const Cert>> certs,
     chaps::AttributeList attributes,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (cache_state_ == CacheState::kOutdated) {
     // If the status switched from kUpdating, then new update happened since
@@ -2551,7 +2471,6 @@ void KcerTokenImpl::UpdateCacheDidGetOneCert(
 void KcerTokenImpl::UpdateCacheWithCerts(
     UpdateCacheTask task,
     base::expected<std::vector<scoped_refptr<const Cert>>, Error> certs) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (certs.has_value()) {
     cert_cache_ = CertCache(certs.value());
@@ -2569,7 +2488,6 @@ void KcerTokenImpl::UpdateCacheWithCerts(
 //==============================================================================
 
 void KcerTokenImpl::NotifyCertsChanged(base::OnceClosure callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   net::CertDatabase::GetInstance()->NotifyObserversClientCertStoreChanged();
   // The Notify... above will post a task to invalidate the cache. Calling the
@@ -2577,7 +2495,7 @@ void KcerTokenImpl::NotifyCertsChanged(base::OnceClosure callback) {
   // and executing the next request. Post a task with the original callback
   // (instead of calling it synchronously), so the cache update and the next
   // request happen after the notification.
-  content::GetUIThreadTaskRunner({})->PostTask(FROM_HERE, std::move(callback));
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(FROM_HERE, std::move(callback));
 }
 
 template <typename... Args>
@@ -2591,7 +2509,6 @@ void RunUnblockerAndCallback(base::ScopedClosureRunner unblocker,
 template <typename... Args>
 base::OnceCallback<void(Args...)> KcerTokenImpl::BlockQueueGetUnblocker(
     base::OnceCallback<void(Args...)> callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   CHECK(!is_blocked_);
   is_blocked_ = true;
@@ -2604,7 +2521,6 @@ base::OnceCallback<void(Args...)> KcerTokenImpl::BlockQueueGetUnblocker(
 }
 
 void KcerTokenImpl::UnblockQueueProcessNextTask() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   is_blocked_ = false;
 

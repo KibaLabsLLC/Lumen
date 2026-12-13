@@ -12,12 +12,10 @@
 #include "base/memory/raw_ptr.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/metrics/histogram_macros.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
+#include "base/task/sequenced_task_runner.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
 #include "ui/display/manager/display_configurator.h"
 #include "ui/display/manager/display_manager.h"
-#include "ui/display/types/display_constants.h"
 
 namespace chromeos {
 namespace {
@@ -148,8 +146,8 @@ void OutputProtectionImpl::Create(
     std::unique_ptr<DisplaySystemDelegate> delegate) {
   // This needs to run on the UI thread for its interactions with the display
   // system.
-  if (!content::GetUIThreadTaskRunner({})->RunsTasksInCurrentSequence()) {
-    content::GetUIThreadTaskRunner({})->PostTask(
+  if (!base::SequencedTaskRunner::GetCurrentDefault()->RunsTasksInCurrentSequence()) {
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
         FROM_HERE, base::BindOnce(&OutputProtectionImpl::Create,
                                   std::move(receiver), std::move(delegate)));
     return;
@@ -168,13 +166,11 @@ OutputProtectionImpl::OutputProtectionImpl(
 }
 
 OutputProtectionImpl::~OutputProtectionImpl() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (client_id_)
     delegate_->UnregisterClient(client_id_);
 }
 
 void OutputProtectionImpl::QueryStatus(QueryStatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (!client_id_)
     Initialize();
   if (display_id_list_.empty()) {
@@ -201,7 +197,6 @@ void OutputProtectionImpl::QueryStatus(QueryStatusCallback callback) {
 
 void OutputProtectionImpl::EnableProtection(ProtectionType desired_protection,
                                             EnableProtectionCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   if (!client_id_)
     Initialize();
 
@@ -249,7 +244,6 @@ void OutputProtectionImpl::EnableProtectionCallbackAggregator(
     EnableProtectionCallback callback,
     bool aggregate_success,
     bool success) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   aggregate_success &= success;
   if (remaining_displays.empty()) {
     std::move(callback).Run(aggregate_success);
@@ -274,7 +268,6 @@ void OutputProtectionImpl::QueryStatusCallbackAggregator(
     bool success,
     uint32_t link_mask,
     uint32_t protection_mask) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   aggregate_success &= success;
   aggregate_link_mask |= link_mask;
   if (link_mask & kUnprotectableConnectionTypes) {
@@ -307,7 +300,6 @@ void OutputProtectionImpl::QueryStatusCallbackAggregator(
 }
 
 void OutputProtectionImpl::HandleDisplayChange() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   display_id_list_ = GetDisplayIdsFromSnapshots(delegate_->cached_displays());
   if (desired_protection_mask_) {
     // We always reapply content protection on display changes since we affect

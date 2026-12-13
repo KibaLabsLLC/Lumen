@@ -69,8 +69,7 @@ class COMPONENT_EXPORT(METRICS) HistogramController {
   // Clean up the internal connection to the child process associated with
   // `process_id`. Every `HistogramChildProcess` that previously called
   // `SetHistogramMemory()` should call this method when its associated process
-  // is dead. `process_id` must be an integer representation of
-  // `content::ChildProcessId`.
+  // is dead. `process_id` must be an integer child process id.
   void NotifyChildDied(uint64_t process_id);
 
  private:
@@ -110,7 +109,7 @@ class COMPONENT_EXPORT(METRICS) HistogramController {
       const std::vector<std::string>& pickled_histograms);
 
   struct ChildHistogramFetcher;
-  // Map of `content::ChildProcessId` to their fetchers.
+  // Map of child process ids to their fetchers.
   using ChildHistogramFetcherMap = std::map<uint64_t, ChildHistogramFetcher>;
   ChildHistogramFetcherMap child_histogram_fetchers_;
 

@@ -11,8 +11,6 @@
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "components/strings/grit/components_strings.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/service_process_host.h"
 
 namespace user_data_importer {
 
@@ -38,7 +36,6 @@ void ContentBookmarkParser::SetServiceForTesting(
 void ContentBookmarkParser::Parse(
     const base::FilePath& file_path,
     BookmarkParser::BookmarkParsingCallback callback) {
-  CHECK(!content::BrowserThread::CurrentlyOn(content::BrowserThread::UI));
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 
   std::string raw_html;
@@ -53,7 +50,6 @@ void ContentBookmarkParser::Parse(
 
 void ContentBookmarkParser::Parse(base::File file,
                                   BookmarkParsingCallback callback) {
-  CHECK(!content::BrowserThread::CurrentlyOn(content::BrowserThread::UI));
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 
   std::string raw_html;
@@ -81,11 +77,10 @@ void ContentBookmarkParser::ParseImpl(
     if (html_parser_for_testing_) {
       html_parser_remote_.Bind(std::move(html_parser_for_testing_));
     } else {
-      html_parser_remote_ = content::ServiceProcessHost::Launch<
-          user_data_importer::mojom::BookmarkHtmlParser>(
-          content::ServiceProcessHost::Options()
-              .WithDisplayName(IDS_CONTENT_BOOKMARK_PARSER_SERVICE_DISPLAY_NAME)
-              .Pass());
+      // The parser now runs in this process. There is no utility process to
+      // host it, because content/ is not part of this tree.
+      html_parser_impl_ = std::make_unique<ContentBookmarkParserInUtilityProcess>(
+          html_parser_remote_.BindNewPipeAndPassReceiver());
     }
     html_parser_remote_.reset_on_disconnect();
   }

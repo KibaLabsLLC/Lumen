@@ -34,7 +34,7 @@
 #include "components/safe_browsing/android/safe_browsing_api_handler_bridge.h"
 #include "components/safe_browsing/android/safe_browsing_api_handler_util.h"
 #include "components/version_info/version_info.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -77,7 +77,7 @@ namespace device_signals {
 class AndroidSignalsCollectorTest : public GenericOsSignalsCollectorTestBase {
  protected:
   void SetUp() override {
-    task_environment_ = std::make_unique<content::BrowserTaskEnvironment>();
+    task_environment_ = std::make_unique<base::test::TaskEnvironment>();
     GenericOsSignalsCollectorTestBase::SetUp();
     auto mock_os_security_info_provider =
         std::make_unique<NiceMock<MockOsSecurityInfoProvider>>();

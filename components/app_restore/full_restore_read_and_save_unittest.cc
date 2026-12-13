@@ -26,7 +26,7 @@
 #include "components/services/app_service/public/cpp/app_launch_util.h"
 #include "components/services/app_service/public/cpp/intent.h"
 #include "components/services/app_service/public/cpp/intent_util.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/aura/client/aura_constants.h"
@@ -312,12 +312,12 @@ class FullRestoreReadAndSaveTest : public testing::Test {
     EXPECT_THAT(data->window_info.activation_index, testing::Optional(index));
   }
 
-  content::BrowserTaskEnvironment& task_environment() {
+  base::test::TaskEnvironment& task_environment() {
     return task_environment_;
   }
 
  private:
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
 
   base::ScopedTempDir tmp_dir_;
 

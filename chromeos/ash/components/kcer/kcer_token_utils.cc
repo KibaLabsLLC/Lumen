@@ -7,7 +7,6 @@
 #include "base/containers/span.h"
 #include "base/functional/callback_helpers.h"
 #include "chromeos/ash/components/kcer/helpers/key_helper.h"
-#include "content/public/browser/browser_thread.h"
 #include "crypto/evp.h"
 #include "crypto/keypair.h"
 #include "crypto/obsolete/sha1.h"
@@ -116,7 +115,6 @@ void KcerTokenUtils::Initialize(SessionChapsClient::SlotId pkcs_11_slot_id) {
 void KcerTokenUtils::FindPrivateKey(
     Pkcs11Id id,
     base::OnceCallback<void(std::vector<ObjectHandle>, uint32_t)> callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   const chromeos::PKCS11_CK_OBJECT_CLASS kPrivKeyClass =
       chromeos::PKCS11_CKO_PRIVATE_KEY;
@@ -141,7 +139,6 @@ void KcerTokenUtils::ImportCert(
     base::OnceCallback<void(std::optional<Error> kcer_error,
                             ObjectHandle cert_handle,
                             uint32_t result_code)> callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   Pkcs12Reader reader;
 
@@ -229,7 +226,6 @@ KcerTokenUtils::ImportKeyTask::ImportKeyTask(ImportKeyTask&& other) = default;
 KcerTokenUtils::ImportKeyTask::~ImportKeyTask() = default;
 
 void KcerTokenUtils::ImportKey(ImportKeyTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -247,7 +243,6 @@ void KcerTokenUtils::ImportKey(ImportKeyTask task) {
 }
 
 void KcerTokenUtils::ImportRsaKey(ImportKeyTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   bssl::UniquePtr<RSA> rsa_key(EVP_PKEY_get1_RSA(task.key_data.key.get()));
   if (!rsa_key) {
@@ -283,7 +278,6 @@ void KcerTokenUtils::ImportRsaKeyWithExistingKey(
     PublicKey kcer_public_key,
     std::vector<ObjectHandle> handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportKey(std::move(task));
@@ -380,7 +374,6 @@ void KcerTokenUtils::DidImportRsaPrivateKey(
     std::vector<uint8_t> public_exponent_bytes,
     ObjectHandle priv_key_handle,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportKey(std::move(task));
@@ -422,7 +415,6 @@ void KcerTokenUtils::DidImportRsaPrivateKey(
 }
 
 void KcerTokenUtils::ImportEcKey(ImportKeyTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   bssl::UniquePtr<EC_KEY> ec_key(EVP_PKEY_get1_EC_KEY(task.key_data.key.get()));
   if (!ec_key) {
@@ -454,7 +446,6 @@ void KcerTokenUtils::ImportEcKeyWithExistingKey(
     std::vector<uint8_t> ec_point_oct,
     std::vector<ObjectHandle> handles,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportKey(std::move(task));
@@ -521,7 +512,6 @@ void KcerTokenUtils::DidImportEcPrivateKey(ImportKeyTask task,
                                            std::vector<uint8_t> ec_params_der,
                                            ObjectHandle priv_key_handle,
                                            uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportKey(std::move(task));
@@ -565,7 +555,6 @@ void KcerTokenUtils::DidImportKey(ImportKeyTask task,
                                   ObjectHandle priv_key_handle,
                                   ObjectHandle pub_key_handle,
                                   uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     return ImportKey(std::move(task));
@@ -585,7 +574,6 @@ void KcerTokenUtils::ImportPkcs12(KeyData key_data,
                                   bool hardware_backed,
                                   bool mark_as_migrated,
                                   ImportPkcs12Callback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!IsKeyRsaType(key_data.key) && !IsKeyEcType(key_data.key)) {
     LOG(ERROR) << "Unexpected key type";
@@ -609,7 +597,6 @@ void KcerTokenUtils::ImportPkc12DidImportKey(
     bool mark_as_migrated,
     ImportPkcs12Callback callback,
     base::expected<PublicKey, Error> imported_key) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!imported_key.has_value()) {
     return std::move(callback).Run(/*did_modify=*/false,
@@ -639,7 +626,6 @@ KcerTokenUtils::ImportAllCertsTask::ImportAllCertsTask(
 KcerTokenUtils::ImportAllCertsTask::~ImportAllCertsTask() = default;
 
 void KcerTokenUtils::ImportAllCerts(ImportAllCertsTask task) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   task.attemps_left--;
   if (task.attemps_left < 0) {
@@ -665,7 +651,6 @@ void KcerTokenUtils::ImportAllCerts(ImportAllCertsTask task) {
 void KcerTokenUtils::ImportAllCertsImpl(ImportAllCertsTask task,
                                         std::vector<const CertData*> certs_data,
                                         int imports_failed) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (certs_data.empty()) {
     base::expected<void, Error> result;
@@ -699,7 +684,6 @@ void KcerTokenUtils::ImportAllCertsDidImportOneCert(
     std::optional<Error> kcer_error,
     SessionChapsClient::ObjectHandle cert_handle,
     uint32_t result_code) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (SessionChapsClient::IsSessionError(result_code)) {
     // Try again from the beginning. If some keys or certs were imported before

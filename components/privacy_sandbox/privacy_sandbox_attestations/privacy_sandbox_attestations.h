@@ -82,7 +82,7 @@ class PrivacySandboxAttestations {
   // to set up the test instance first.
   // Note: `PrivacySandboxAttestations` requires that tests have a properly set
   // up task environment. For unit-tests, ensure
-  // `content::BrowserTaskEnvironment` is initialized. This is required because
+  // the test task environment is initialized. This is required because
   // the final move assignment of the attestations map is done using the UI
   // thread. For browser tests, wait until the main thread is initialized before
   // calling `CreateForTesting()`.

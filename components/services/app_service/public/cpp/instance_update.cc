@@ -33,9 +33,6 @@ void InstanceUpdate::Merge(Instance* state, const Instance* delta) {
   if (delta->State() != InstanceState::kUnknown) {
     state->UpdateState(delta->State(), delta->LastUpdatedTime());
   }
-  if (delta->BrowserContext()) {
-    state->SetBrowserContext(delta->BrowserContext());
-  }
   if (delta->Window()) {
     state->SetWindow(delta->Window());
   }
@@ -75,10 +72,6 @@ bool InstanceUpdate::Equals(const Instance* state, const Instance* delta) {
   if (delta->State() != InstanceState::kUnknown &&
       (delta->State() != state->State() ||
        delta->LastUpdatedTime() != state->LastUpdatedTime())) {
-    return false;
-  }
-  if (delta->BrowserContext() &&
-      delta->BrowserContext() != state->BrowserContext()) {
     return false;
   }
   return true;
@@ -148,14 +141,6 @@ base::Time InstanceUpdate::LastUpdatedTime() const {
 
 bool InstanceUpdate::LastUpdatedTimeChanged() const {
   IS_VALUE_CHANGED_WITH_CHECK(LastUpdatedTime(), is_null);
-}
-
-content::BrowserContext* InstanceUpdate::BrowserContext() const {
-  GET_VALUE(BrowserContext);
-}
-
-bool InstanceUpdate::BrowserContextChanged() const {
-  IS_VALUE_CHANGED(BrowserContext);
 }
 
 }  // namespace apps

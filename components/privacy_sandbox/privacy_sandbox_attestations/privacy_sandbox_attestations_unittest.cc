@@ -20,7 +20,7 @@
 #include "components/privacy_sandbox/privacy_sandbox_attestations/scoped_privacy_sandbox_attestations.h"
 #include "components/privacy_sandbox/privacy_sandbox_features.h"
 #include "components/privacy_sandbox/privacy_sandbox_test_util.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "net/base/schemeful_site.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
@@ -106,7 +106,7 @@ class PrivacySandboxAttestationsTestBase : public testing::Test {
   // worker threads start and destroyed after `browser_task_environment_` joins
   // them.
   base::test::ScopedFeatureList scoped_feature_list_;
-  content::BrowserTaskEnvironment browser_task_environment_;
+  base::test::TaskEnvironment browser_task_environment_;
   ScopedPrivacySandboxAttestations scoped_attestations_;
   base::ScopedTempDir scoped_temp_dir_;
   base::HistogramTester histogram_tester_;

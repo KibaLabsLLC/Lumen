@@ -23,6 +23,7 @@
 #include "base/functional/callback_helpers.h"
 #include "base/memory/weak_ptr.h"
 #include "base/task/bind_post_task.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/components/chaps_util/chaps_util.h"
 #include "chromeos/ash/components/kcer/cert_cache.h"
@@ -32,8 +33,6 @@
 #include "chromeos/ash/components/kcer/kcer_token.h"
 #include "chromeos/ash/components/kcer/kcer_utils.h"
 #include "chromeos/ash/components/kcer/key_permissions.pb.h"
-#include "content/public/browser/browser_task_traits.h"
-#include "content/public/browser/browser_thread.h"
 #include "crypto/chaps_support.h"
 #include "crypto/nss_key_util.h"
 #include "crypto/scoped_nss_types.h"
@@ -42,7 +41,6 @@
 #include "net/cert/scoped_nss_types.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util_nss.h"
-#include "third_party/cros_system_api/constants/pkcs11_custom_attributes.h"
 
 // General pattern for implementing KcerToken methods:
 // * The received callbacks for the results must already be bound to correct
@@ -1018,14 +1016,12 @@ KcerTokenImplNss::KcerTokenImplNss(Token token,
       kcer_utils_(std::make_unique<KcerTokenUtils>(token, chaps_client)) {}
 
 KcerTokenImplNss::~KcerTokenImplNss() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
   net::CertDatabase::GetInstance()->RemoveObserver(this);
-  content::GetUIThreadTaskRunner({})->DeleteSoon(FROM_HERE,
+  base::SequencedTaskRunner::GetCurrentDefault()->DeleteSoon(FROM_HERE,
                                                  std::move(kcer_utils_));
 }
 
 void KcerTokenImplNss::InitializeForNss(crypto::ScopedPK11Slot nss_slot) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (nss_slot) {
     kcer_utils_->Initialize(
@@ -1057,7 +1053,6 @@ void KcerTokenImplNss::OnClientCertStoreChanged() {
 void KcerTokenImplNss::GenerateRsaKey(RsaModulusLength modulus_length_bits,
                                       bool hardware_backed,
                                       Kcer::GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1083,7 +1078,6 @@ void KcerTokenImplNss::GenerateRsaKey(RsaModulusLength modulus_length_bits,
 void KcerTokenImplNss::GenerateEcKey(EllipticCurve curve,
                                      bool hardware_backed,
                                      Kcer::GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1107,7 +1101,6 @@ void KcerTokenImplNss::GenerateEcKey(EllipticCurve curve,
 void KcerTokenImplNss::ImportKey(
     Pkcs8PrivateKeyInfoDer pkcs8_private_key_info_der,
     Kcer::ImportKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1131,7 +1124,6 @@ void KcerTokenImplNss::ImportKey(
 
 void KcerTokenImplNss::ImportCertFromBytes(CertDer cert_der,
                                            Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1145,7 +1137,7 @@ void KcerTokenImplNss::ImportCertFromBytes(CertDer cert_der,
   // Block task queue, attach queue unblocking and notification sending to the
   // callback.
   auto wrapped_callback = base::BindPostTask(
-      content::GetIOThreadTaskRunner({}),
+      base::SequencedTaskRunner::GetCurrentDefault(),
       base::BindOnce(&KcerTokenImplNss::OnCertsModified,
                      weak_factory_.GetWeakPtr(),
                      std::move(callback).Then(BlockQueueGetUnblocker())));
@@ -1165,7 +1157,6 @@ void KcerTokenImplNss::ImportPkcs12Cert(Pkcs12Blob pkcs12_blob,
                                         bool hardware_backed,
                                         bool mark_as_migrated,
                                         Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1180,7 +1171,7 @@ void KcerTokenImplNss::ImportPkcs12Cert(Pkcs12Blob pkcs12_blob,
   // Block task queue, attach queue unblocking and notification sending to the
   // callback.
   auto wrapped_callback = base::BindPostTask(
-      content::GetIOThreadTaskRunner({}),
+      base::SequencedTaskRunner::GetCurrentDefault(),
       base::BindOnce(&KcerTokenImplNss::OnCertsModified,
                      weak_factory_.GetWeakPtr(),
                      std::move(callback).Then(BlockQueueGetUnblocker())));
@@ -1219,7 +1210,7 @@ void KcerTokenImplNss::ImportPkcs12Cert(Pkcs12Blob pkcs12_blob,
         .Run(/*did_modify=*/false, base::unexpected(Error::kInvalidPkcs12));
   }
 
-  content::GetUIThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(&KcerTokenUtils::ImportPkcs12,
                      base::Unretained(kcer_utils_.get()), std::move(key_data),
@@ -1231,13 +1222,11 @@ void KcerTokenImplNss::ImportPkcs12Cert(Pkcs12Blob pkcs12_blob,
 
 void KcerTokenImplNss::ExportPkcs12Cert(scoped_refptr<const Cert> cert,
                                         Kcer::ExportPkcs12Callback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
   // TODO(244408716): Implement.
 }
 
 void KcerTokenImplNss::RemoveKeyAndCerts(PrivateKeyHandle key,
                                          Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1251,7 +1240,7 @@ void KcerTokenImplNss::RemoveKeyAndCerts(PrivateKeyHandle key,
   // Block task queue, attach queue unblocking and notification sending to the
   // callback.
   auto wrapped_callback = base::BindPostTask(
-      content::GetIOThreadTaskRunner({}),
+      base::SequencedTaskRunner::GetCurrentDefault(),
       base::BindOnce(&KcerTokenImplNss::OnCertsModified,
                      weak_factory_.GetWeakPtr(),
                      std::move(callback).Then(BlockQueueGetUnblocker())));
@@ -1266,7 +1255,6 @@ void KcerTokenImplNss::RemoveKeyAndCerts(PrivateKeyHandle key,
 
 void KcerTokenImplNss::RemoveCert(scoped_refptr<const Cert> cert,
                                   Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1279,7 +1267,7 @@ void KcerTokenImplNss::RemoveCert(scoped_refptr<const Cert> cert,
   // Block task queue, attach queue unblocking and notification sending to the
   // callback.
   auto wrapped_callback = base::BindPostTask(
-      content::GetIOThreadTaskRunner({}),
+      base::SequencedTaskRunner::GetCurrentDefault(),
       base::BindOnce(&KcerTokenImplNss::OnCertsModified,
                      weak_factory_.GetWeakPtr(),
                      std::move(callback).Then(BlockQueueGetUnblocker())));
@@ -1293,7 +1281,6 @@ void KcerTokenImplNss::RemoveCert(scoped_refptr<const Cert> cert,
 }
 
 void KcerTokenImplNss::ListKeys(TokenListKeysCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1315,7 +1302,6 @@ void KcerTokenImplNss::ListKeys(TokenListKeysCallback callback) {
 }
 
 void KcerTokenImplNss::ListCerts(TokenListCertsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1333,7 +1319,6 @@ void KcerTokenImplNss::ListCerts(TokenListCertsCallback callback) {
 void KcerTokenImplNss::DoesPrivateKeyExist(
     PrivateKeyHandle key,
     Kcer::DoesKeyExistCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1358,7 +1343,6 @@ void KcerTokenImplNss::Sign(PrivateKeyHandle key,
                             SigningScheme signing_scheme,
                             DataToSign data,
                             Kcer::SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1384,7 +1368,6 @@ void KcerTokenImplNss::Sign(PrivateKeyHandle key,
 void KcerTokenImplNss::SignRsaPkcs1Raw(PrivateKeyHandle key,
                                        DigestWithPrefix digest_with_prefix,
                                        Kcer::SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1408,7 +1391,6 @@ void KcerTokenImplNss::SignRsaPkcs1Raw(PrivateKeyHandle key,
 }
 
 void KcerTokenImplNss::GetTokenInfo(Kcer::GetTokenInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1432,7 +1414,6 @@ void KcerTokenImplNss::GetTokenInfo(Kcer::GetTokenInfoCallback callback) {
 
 void KcerTokenImplNss::GetKeyInfo(PrivateKeyHandle key,
                                   Kcer::GetKeyInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1456,7 +1437,6 @@ void KcerTokenImplNss::GetKeyInfo(PrivateKeyHandle key,
 void KcerTokenImplNss::GetKeyPermissions(
     PrivateKeyHandle key,
     Kcer::GetKeyPermissionsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1481,7 +1461,6 @@ void KcerTokenImplNss::GetKeyPermissions(
 void KcerTokenImplNss::GetCertProvisioningProfileId(
     PrivateKeyHandle key,
     Kcer::GetCertProvisioningProfileIdCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1506,7 +1485,6 @@ void KcerTokenImplNss::GetCertProvisioningProfileId(
 void KcerTokenImplNss::GetBrowserEnterpriseClientCertTag(
     PrivateKeyHandle key,
     Kcer::GetBrowserEnterpriseClientCertTagCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1531,7 +1509,6 @@ void KcerTokenImplNss::GetBrowserEnterpriseClientCertTag(
 void KcerTokenImplNss::SetKeyNickname(PrivateKeyHandle key,
                                       std::string nickname,
                                       Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1556,7 +1533,6 @@ void KcerTokenImplNss::SetKeyNickname(PrivateKeyHandle key,
 void KcerTokenImplNss::SetKeyPermissions(PrivateKeyHandle key,
                                          chaps::KeyPermissions key_permissions,
                                          Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1583,7 +1559,6 @@ void KcerTokenImplNss::SetCertProvisioningProfileId(
     PrivateKeyHandle key,
     std::string profile_id,
     Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1610,7 +1585,6 @@ void KcerTokenImplNss::SetCertProvisioningProfileId(
 void KcerTokenImplNss::SetBrowserEnterpriseClientCertTag(
     PrivateKeyHandle key,
     Kcer::StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kInitializationFailed) [[unlikely]] {
     return HandleInitializationFailed(std::move(callback));
@@ -1637,7 +1611,6 @@ void KcerTokenImplNss::SetBrowserEnterpriseClientCertTag(
 void KcerTokenImplNss::OnCertsModified(Kcer::StatusCallback callback,
                                        bool did_modify,
                                        base::expected<void, Error> result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (did_modify) {
     net::CertDatabase::GetInstance()->NotifyObserversClientCertStoreChanged();
@@ -1647,18 +1620,17 @@ void KcerTokenImplNss::OnCertsModified(Kcer::StatusCallback callback,
   // and executing the next request. Post a task with the original callback
   // (instead of calling it synchronously), so the cache update and the next
   // request happen after the notification.
-  content::GetIOThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE, base::BindOnce(std::move(callback), std::move(result)));
 }
 
 base::OnceClosure KcerTokenImplNss::BlockQueueGetUnblocker() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   CHECK(!is_blocked_);
   is_blocked_ = true;
 
   auto unblock_on_io = base::BindPostTask(
-      content::GetIOThreadTaskRunner({}),
+      base::SequencedTaskRunner::GetCurrentDefault(),
       base::BindOnce(&KcerTokenImplNss::UnblockQueueProcessNextTask,
                      weak_factory_.GetWeakPtr()));
 
@@ -1669,7 +1641,6 @@ base::OnceClosure KcerTokenImplNss::BlockQueueGetUnblocker() {
 }
 
 void KcerTokenImplNss::UnblockQueueProcessNextTask() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   is_blocked_ = false;
 
@@ -1687,11 +1658,10 @@ void KcerTokenImplNss::UnblockQueueProcessNextTask() {
 }
 
 void KcerTokenImplNss::UpdateCache() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   // Block task queue, create callback for the current sequence.
   auto callback =
-      base::BindPostTask(content::GetIOThreadTaskRunner({}),
+      base::BindPostTask(base::SequencedTaskRunner::GetCurrentDefault(),
                          base::BindOnce(&KcerTokenImplNss::UpdateCacheWithCerts,
                                         weak_factory_.GetWeakPtr())
                              .Then(BlockQueueGetUnblocker()));
@@ -1708,7 +1678,6 @@ void KcerTokenImplNss::UpdateCache() {
 
 void KcerTokenImplNss::UpdateCacheWithCerts(
     net::ScopedCERTCertificateList new_certs) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
 
   if (state_ == State::kCacheOutdated) {
     // If the status switched from kUpdating, then new update happened since
@@ -1741,12 +1710,11 @@ void KcerTokenImplNss::UpdateCacheWithCerts(
 template <typename T>
 void KcerTokenImplNss::HandleInitializationFailed(
     base::OnceCallback<void(base::expected<T, Error>)> callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::IO);
   std::move(callback).Run(base::unexpected(Error::kTokenInitializationFailed));
   // Multiple tasks might be handled in a row, schedule the next task
   // asynchronously to not overload the stack and not occupy the thread for
   // too long.
-  content::GetIOThreadTaskRunner({})->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE, base::BindOnce(&KcerTokenImplNss::UnblockQueueProcessNextTask,
                                 weak_factory_.GetWeakPtr()));
 }

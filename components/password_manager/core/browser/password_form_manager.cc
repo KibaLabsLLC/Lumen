@@ -70,7 +70,6 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "base/containers/enum_set.h"
-#include "components/webauthn/android/webauthn_cred_man_delegate.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
 using autofill::FieldDataManager;
@@ -86,7 +85,6 @@ using password_manager_util::IsSingleUsernameType;
 using signin::GaiaIdHash;
 
 #if BUILDFLAG(IS_ANDROID)
-using webauthn::WebAuthnCredManDelegate;
 #endif  // BUILDFLAG(IS_ANDROID)
 
 using Logger = autofill::SavePasswordProgressLogger;
@@ -1021,27 +1019,7 @@ bool PasswordFormManager::WebAuthnCredentialsAvailable() const {
     return delegate && delegate->GetPasskeys().has_value();
 #endif
   };
-#if BUILDFLAG(IS_ANDROID)
-  auto check_cred_man_delegate = [=, this]() {
-    WebAuthnCredManDelegate* delegate =
-        client_->GetWebAuthnCredManDelegateForDriver(driver_.get());
-    return delegate &&
-           delegate->HasPasskeys() == WebAuthnCredManDelegate::kHasPasskeys;
-  };
-  switch (WebAuthnCredManDelegate::CredManMode()) {
-    case webauthn::WebAuthnCredManDelegate::kNotEnabled:
-      return check_credentials_delegate();
-    case webauthn::WebAuthnCredManDelegate::kAllCredMan:
-      return check_cred_man_delegate();
-    case webauthn::WebAuthnCredManDelegate::kNonGpmPasskeys:
-      // In this mode, passkeys can exist in WebAuthnCredentialsDelegate or
-      // WebAuthnCredManDelegate.
-      return check_cred_man_delegate() || check_credentials_delegate();
-  }
-#else
-
   return check_credentials_delegate();
-#endif  // BUILDFLAG(IS_ANDROID)
 }
 
 void PasswordFormManager::CreatePendingCredentials() {

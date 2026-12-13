@@ -14,8 +14,8 @@ config("implementation") {
 }
 
 if (use_blink && !(is_ios && target_platform == "iphoneos")) {
+  # The content/ integration layer of this component is gone with content/.
   component("sessions") {
-    sources = [
       "content/content_platform_specific_tab_data.cc",
       "content/content_platform_specific_tab_data.h",
       "content/content_record_password_state.cc",
@@ -26,8 +26,6 @@ if (use_blink && !(is_ios && target_platform == "iphoneos")) {
       "content/session_tab_helper.cc",
       "content/session_tab_helper.h",
       "content/session_tab_helper_delegate.h",
-    ]
-
     configs += [ ":implementation" ]
 
     public_deps = [
@@ -192,11 +190,8 @@ source_set("unit_tests") {
     "core/tab_restore_service_helper_unittest.cc",
   ]
 
-  if (use_blink && !(is_ios && target_platform == "iphoneos")) {
-    sources += [
       "content/navigation_task_id_unittest.cc",
-    ]
-  } else {
+  if (!use_blink || (is_ios && target_platform == "iphoneos")) {
     sources += [
       "ios/ios_serialized_navigation_builder_unittest.mm",
       "ios/ios_serialized_navigation_driver_unittest.cc",

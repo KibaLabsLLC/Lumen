@@ -61,9 +61,6 @@ void InstanceRegistry::CreateOrUpdateInstance(InstanceParams&& params) {
                           params.state.value().second);
   }
 
-  if (params.browser_context.has_value()) {
-    instance->SetBrowserContext(params.browser_context.value());
-  }
   OnInstance(std::move(instance));
 }
 

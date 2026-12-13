@@ -5,7 +5,6 @@
 #include "chromeos/ash/components/local_search_service/oop_local_search_service_provider.h"
 
 #include "chromeos/ash/components/local_search_service/public/mojom/local_search_service.mojom.h"
-#include "content/public/browser/service_process_host.h"
 
 namespace ash::local_search_service {
 
@@ -19,10 +18,8 @@ OopLocalSearchServiceProvider::~OopLocalSearchServiceProvider() {
 
 void OopLocalSearchServiceProvider::BindLocalSearchService(
     mojo::PendingReceiver<mojom::LocalSearchService> receiver) {
-  content::ServiceProcessHost::Launch(
-      std::move(receiver), content::ServiceProcessHost::Options()
-                               .WithDisplayName("Local Search Service")
-                               .Pass());
+  // There is no service process host without content/. Closing the receiver
+  // disconnects the caller.
 }
 
 }  // namespace ash::local_search_service

@@ -27,7 +27,7 @@
 #include "components/dbus/utils/variant.h"
 #include "components/dbus/utils/write_value.h"
 #include "components/dbus/xdg/portal.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "crypto/sha2.h"
 #include "dbus/message.h"
 #include "dbus/mock_bus.h"
@@ -115,7 +115,7 @@ TEST(GlobalAcceleratorListenerLinuxTest, OnCommandsChanged) {
 
   // A UI environment is required since GlobalShortcutListener (base class of
   // GlobalAcceleratorListenerLinux) CHECKs that it's running on a UI thread.
-  content::BrowserTaskEnvironment task_environment;
+  base::test::TaskEnvironment task_environment;
 
   auto mock_bus = base::MakeRefCounted<dbus::MockBus>(dbus::Bus::Options());
 
@@ -468,7 +468,7 @@ TEST(GlobalAcceleratorListenerLinuxTest, PruneStaleCommands) {
     dbus_xdg::SetPortalStateForTesting(dbus_xdg::PortalRegistrarState::kIdle);
   }));
 
-  content::BrowserTaskEnvironment task_environment;
+  base::test::TaskEnvironment task_environment;
 
   auto mock_bus = base::MakeRefCounted<dbus::MockBus>(dbus::Bus::Options());
   auto mock_dbus_proxy = base::MakeRefCounted<dbus::MockObjectProxy>(
@@ -563,7 +563,7 @@ TEST(GlobalAcceleratorListenerLinuxTest, BindsCommandAddedAfterUpToDateList) {
     dbus_xdg::SetPortalStateForTesting(dbus_xdg::PortalRegistrarState::kIdle);
   }));
 
-  content::BrowserTaskEnvironment task_environment;
+  base::test::TaskEnvironment task_environment;
 
   auto mock_bus = base::MakeRefCounted<dbus::MockBus>(dbus::Bus::Options());
   auto mock_dbus_proxy = base::MakeRefCounted<dbus::MockObjectProxy>(
@@ -975,7 +975,7 @@ class GlobalAcceleratorListenerLinuxBindTest : public testing::Test {
 
   base::test::ScopedFeatureList feature_list_{
       features::kGlobalShortcutsPortalPreferredTrigger};
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   scoped_refptr<dbus::MockBus> mock_bus_;
   scoped_refptr<dbus::MockObjectProxy> global_shortcuts_proxy_;
   std::unique_ptr<GlobalAcceleratorListenerLinux> listener_;

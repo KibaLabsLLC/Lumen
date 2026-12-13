@@ -22,7 +22,7 @@
 #include "components/privacy_sandbox/privacy_sandbox_features.h"
 #include "components/privacy_sandbox/privacy_sandbox_prefs.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"
@@ -77,7 +77,7 @@ V GetItemValueForKey(K key, std::map<K, TestCaseItemValue> test_components) {
 void ApplyTestState(
     StateKey key,
     const TestCaseItemValue& value,
-    content::BrowserTaskEnvironment* task_environment,
+    base::test::TaskEnvironment* task_environment,
     sync_preferences::TestingPrefServiceSyncable* testing_pref_service,
     HostContentSettingsMap* map,
     PrivacySandboxServiceTestInterface* privacy_sandbox_service,
@@ -240,7 +240,7 @@ void CheckOutput(
 }
 
 void RunTestCase(
-    content::BrowserTaskEnvironment* task_environment,
+    base::test::TaskEnvironment* task_environment,
     sync_preferences::TestingPrefServiceSyncable* testing_pref_service,
     HostContentSettingsMap* host_content_settings_map,
     privacy_sandbox::PrivacySandboxSettings* privacy_sandbox_settings,

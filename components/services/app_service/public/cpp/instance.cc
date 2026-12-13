@@ -22,7 +22,6 @@ std::unique_ptr<Instance> Instance::Clone() {
 
   instance->SetLaunchId(this->LaunchId());
   instance->UpdateState(this->State(), this->LastUpdatedTime());
-  instance->SetBrowserContext(this->BrowserContext());
   return instance;
 }
 

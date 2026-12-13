@@ -57,6 +57,5 @@ if (is_android) {
   }
 
   java_cpp_enum("enums_srcjar") {
-    sources = [ "digital_asset_links_handler.h" ]
   }
 }

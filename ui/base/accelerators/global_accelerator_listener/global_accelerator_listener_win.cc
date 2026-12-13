@@ -9,15 +9,12 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/win/win_util.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/media_keys_listener_manager.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/events/event_constants.h"
 #include "ui/events/keycodes/keyboard_code_conversion_win.h"
 #include "ui/gfx/win/singleton_hwnd.h"
 #include "ui/gfx/win/singleton_hwnd_hot_key_observer.h"
 
-using content::BrowserThread;
 
 namespace ui {
 
@@ -83,21 +80,6 @@ bool GlobalAcceleratorListenerWin::StartListeningForAccelerator(
   CHECK(hotkeys_.find(accelerator) == hotkeys_.end(),
         base::NotFatalUntil::M163);
 
-  // TODO(crbug.com/40622191): We should be using
-  // `media_keys_listener_manager->StartWatchingMediaKey(...)` here, but that
-  // currently breaks the GlobalCommandsApiTest.GlobalDuplicatedMediaKey test.
-  // Instead, we'll just disable the MediaKeysListenerManager handling here, and
-  // listen using the fallback RegisterHotKey method.
-  if (content::MediaKeysListenerManager::IsMediaKeysListenerManagerEnabled() &&
-      accelerator.IsMediaKey()) {
-    content::MediaKeysListenerManager* media_keys_listener_manager =
-        content::MediaKeysListenerManager::GetInstance();
-    CHECK(media_keys_listener_manager, base::NotFatalUntil::M163);
-
-    registered_media_keys_++;
-    media_keys_listener_manager->DisableInternalMediaKeyHandling();
-  }
-
   // Convert Accelerator modifiers to OS modifiers.
   int modifiers = 0;
   modifiers |= accelerator.IsShiftDown() ? MOD_SHIFT : 0;
@@ -124,21 +106,6 @@ void GlobalAcceleratorListenerWin::StopListeningForAccelerator(
     const ui::Accelerator& accelerator) {
   HotKeyMap::iterator it = hotkeys_.find(accelerator);
   CHECK(it != hotkeys_.end());
-
-  // TODO(crbug.com/40622191): We should be using
-  // `media_keys_listener_manager->StopWatchingMediaKey(...)` here.
-  if (content::MediaKeysListenerManager::IsMediaKeysListenerManagerEnabled() &&
-      accelerator.IsMediaKey()) {
-    registered_media_keys_--;
-    CHECK_GE(registered_media_keys_, 0, base::NotFatalUntil::M163);
-    if (registered_media_keys_ == 0) {
-      content::MediaKeysListenerManager* media_keys_listener_manager =
-          content::MediaKeysListenerManager::GetInstance();
-      CHECK(media_keys_listener_manager, base::NotFatalUntil::M163);
-
-      media_keys_listener_manager->EnableInternalMediaKeyHandling();
-    }
-  }
 
   hotkeys_.erase(it);
 }

@@ -38,10 +38,6 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
-#if BUILDFLAG(IS_ANDROID)
-#include "components/webauthn/android/cred_man_support.h"
-#include "components/webauthn/android/webauthn_cred_man_delegate.h"
-#endif  // BUILDFLAG(IS_ANDROID)
 
 namespace password_manager {
 namespace {
@@ -78,10 +74,6 @@ class MockPasswordManagerDriver : public StubPasswordManagerDriver {
 class ChangePasswordFillingHelperTest : public testing::Test {
  public:
   void SetUp() override {
-#if BUILDFLAG(IS_ANDROID)
-    webauthn::WebAuthnCredManDelegate::override_cred_man_support_for_testing(
-        webauthn::CredManSupport::DISABLED);
-#endif  // BUILDFLAG(IS_ANDROID)
 
     driver() = std::make_unique<NiceMock<MockPasswordManagerDriver>>();
     other_driver() = std::make_unique<NiceMock<MockPasswordManagerDriver>>();

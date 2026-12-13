@@ -410,9 +410,6 @@ if (!is_cronet_build) {
     ]
   }
 
-  if (use_blink) {
-    static_library("content") {
-      sources = [
         "content/content_stability_metrics_provider.cc",
         "content/content_stability_metrics_provider.h",
         "content/extensions_helper.h",
@@ -424,22 +421,11 @@ if (!is_cronet_build) {
         "content/rendering_perf_metrics_provider.h",
         "content/subprocess_metrics_provider.cc",
         "content/subprocess_metrics_provider.h",
-      ]
-      configs += [ "//build/config/compiler:wglobal_constructors" ]
-      public_deps = [ ":metrics" ]
-      deps = [
         "//base",
         "//components/metrics/mapping",
         "//components/metrics/private_metrics",
         "//extensions/buildflags",
         "//gpu/config",
-      ]
-      if (is_android) {
-        deps += [ "//components/crash/content/browser" ]
-      }
-    }
-  }
-
   static_library("net") {
     sources = [
       "net/cellular_logic_helper.cc",

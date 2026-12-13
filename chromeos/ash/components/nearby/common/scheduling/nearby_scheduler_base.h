@@ -111,7 +111,6 @@ class NearbySchedulerBase
   void PrintSchedulerState() const;
 
   bool retry_failures_;
-  bool require_connectivity_;
   std::string pref_name_;
   raw_ptr<PrefService> pref_service_ = nullptr;
   Feature logging_feature_;

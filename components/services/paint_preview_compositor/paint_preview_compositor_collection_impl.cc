@@ -14,17 +14,11 @@
 #include "base/task/thread_pool.h"
 #include "build/build_config.h"
 #include "components/crash/core/common/crash_key.h"
-#include "content/public/utility/utility_thread.h"
 #include "skia/ext/font_utils.h"
 #include "third_party/skia/include/core/SkFontMgr.h"
 #include "third_party/skia/include/core/SkGraphics.h"
 #include "third_party/skia/include/ports/SkFontConfigInterface.h"
 
-#if BUILDFLAG(IS_WIN)
-#include "content/public/child/font_integration_init.h"
-#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-#include "components/services/font/public/cpp/font_loader.h"
-#endif
 
 namespace paint_preview {
 
@@ -58,7 +52,7 @@ PaintPreviewCompositorCollectionImpl::PaintPreviewCompositorCollectionImpl(
   if (receiver)
     receiver_.Bind(std::move(receiver));
 
-  // Adapted from content::InitializeSkia().
+  // Adapted from the Skia initialization used by the utility process.
   // TODO(crbug.com/40178027): Tune these limits.
   constexpr int kMB = 1024 * 1024;
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_CHROMEOS)
@@ -76,16 +70,6 @@ PaintPreviewCompositorCollectionImpl::PaintPreviewCompositorCollectionImpl(
   if (!initialize_environment_)
     return;
 
-    // Initialize font access for Skia.
-#if BUILDFLAG(IS_WIN)
-  content::InitializeFontIntegration();
-#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-  mojo::PendingRemote<font_service::mojom::FontService> font_service;
-  content::UtilityThread::Get()->BindHostReceiver(
-      font_service.InitWithNewPipeAndPassReceiver());
-  SkFontConfigInterface::SetGlobal(
-      sk_make_sp<font_service::FontLoader>(std::move(font_service)));
-#endif
   // TODO(crbug.com/40106998): Determine if EnsureBlinkInitialized*() does any
   // other initialization we require. Possibly for other platforms (e.g. MacOS,
   // Android). In theory, WebSandboxSupport isn't required since we subset and
@@ -99,9 +83,6 @@ PaintPreviewCompositorCollectionImpl::PaintPreviewCompositorCollectionImpl(
 
 PaintPreviewCompositorCollectionImpl::~PaintPreviewCompositorCollectionImpl() {
   g_in_shutdown_key.Set("true");
-#if BUILDFLAG(IS_WIN)
-  content::UninitializeFontIntegration();
-#endif
 }
 
 void PaintPreviewCompositorCollectionImpl::SetDiscardableSharedMemoryManager(

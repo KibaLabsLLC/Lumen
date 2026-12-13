@@ -15,7 +15,6 @@
 #include "base/notimplemented.h"
 #include "base/task/thread_pool.h"
 #include "chromeos/ash/experiences/camera/camera_upload_notification.h"
-#include "chromeos/ash/experiences/camera/cancel_camera_upload_dialog.h"
 #include "chromeos/ash/experiences/camera/upload_done_notification.h"
 #include "chromeos/ash/experiences/camera/upload_error_notification.h"
 #include "ui/gfx/image/image.h"
@@ -212,19 +211,7 @@ void CameraSaveHandler::UpdateProgressNotification() {
 }
 
 void CameraSaveHandler::ShowCancelDialog() {
-  cancel_dialog_ = std::make_unique<CancelCameraUploadDialog>(
-      base::BindRepeating(&CameraSaveHandler::OnCancelDialogClicked,
-                          weak_ptr_factory_.GetWeakPtr()));
-}
-
-void CameraSaveHandler::OnCancelDialogClicked(bool cancel,
-                                              bool skip_dialog_next_time) {
-  if (cancel) {
-    CancelUploads();
-  }
-  if (skip_dialog_next_time) {
-    ash::camera_app_prefs::SetSkipCancelUploadDialog();
-  }
+  CancelUploads();
 }
 
 void CameraSaveHandler::CancelUploads() {

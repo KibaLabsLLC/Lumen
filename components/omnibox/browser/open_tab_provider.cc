@@ -28,10 +28,14 @@
 #include "components/search_engines/template_url.h"
 #include "components/strings/grit/components_strings.h"
 #include "components/url_formatter/url_formatter.h"
-#include "content/public/common/url_constants.h"
 #include "third_party/omnibox_proto/groups.pb.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
+
+namespace {
+constexpr char kChromeUIScheme[] = "chrome";
+constexpr char kChromeNativeScheme[] = "chrome-native";
+}  // namespace
 
 namespace {
 
@@ -41,8 +45,8 @@ constexpr bool is_android = !!BUILDFLAG(IS_ANDROID);
 constexpr char kChromeUINewTabHost[] = "newtab";
 // Returns true if the given `tab` is a chrome newtab page.
 bool IsNewTabPage(const TabMatcher::TabWrapper& tab) {
-  if (tab.url.scheme() != content::kChromeUIScheme &&
-      tab.url.scheme() != content::kChromeNativeScheme) {
+  if (tab.url.scheme() != kChromeUIScheme &&
+      tab.url.scheme() != kChromeNativeScheme) {
     return false;
   }
   return tab.url.host() == kChromeUINewTabHost;

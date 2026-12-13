@@ -494,7 +494,6 @@ static_library("browser") {
   if (!is_ios) {
     deps += [ "//ui/base/clipboard" ]
     public_deps += [
-      "//components/keyed_service/content",
       "//services/device/public/mojom",
     ]
     sources += [

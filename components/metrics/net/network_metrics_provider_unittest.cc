@@ -18,10 +18,9 @@
 #include "chromeos/ash/components/network/network_handler_test_helper.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
-#if BUILDFLAG(IS_IOS)
-#else  // !BUILDFLAG(IS_IOS)
-#include "content/public/test/browser_task_environment.h"
-#endif  // BUILDFLAG(IS_IOS)
+#if !BUILDFLAG(IS_IOS)
+#include "base/test/task_environment.h"
+#endif  // !BUILDFLAG(IS_IOS)
 
 namespace metrics {
 
@@ -40,8 +39,8 @@ class NetworkMetricsProviderTest : public testing::Test {
   web::WebTaskEnvironment task_environment_{
       web::WebTaskEnvironment::MainThreadType::IO};
 #else
-  content::BrowserTaskEnvironment task_environment_{
-      content::BrowserTaskEnvironment::IO_MAINLOOP};
+  base::test::TaskEnvironment task_environment_{
+      base::test::TaskEnvironment::MainThreadType::IO};
 #endif
 #if BUILDFLAG(IS_CHROMEOS)
   ash::NetworkHandlerTestHelper network_handler_test_helper_;

@@ -12,13 +12,10 @@
 
 #import "base/apple/foundation_util.h"
 #include "base/feature_list.h"
-#include "content/public/browser/browser_thread.h"
-#include "content/public/browser/media_keys_listener_manager.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/events/event.h"
 #import "ui/events/keycodes/keyboard_code_conversion_mac.h"
 
-using content::BrowserThread;
 using ui::GlobalAcceleratorListenerMac;
 
 BASE_FEATURE(kLayoutAwareGlobalHotkeys, base::FEATURE_ENABLED_BY_DEFAULT);
@@ -27,21 +24,16 @@ namespace ui {
 
 // static
 GlobalAcceleratorListener* GlobalAcceleratorListener::GetInstance() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   static GlobalAcceleratorListenerMac* instance =
       new GlobalAcceleratorListenerMac();
   return instance;
 }
 
 GlobalAcceleratorListenerMac::GlobalAcceleratorListenerMac() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
-  // If the MediaKeysListenerManager is not enabled, we need to create our own
-  // global MediaKeysListener to receive media keys.
-  if (!content::MediaKeysListenerManager::IsMediaKeysListenerManagerEnabled()) {
-    media_keys_listener_ = ui::MediaKeysListener::Create(
-        this, ui::MediaKeysListener::Scope::kGlobal);
-    CHECK(media_keys_listener_, base::NotFatalUntil::M163);
-  }
+  // Create our own global MediaKeysListener to receive media keys.
+  media_keys_listener_ = ui::MediaKeysListener::Create(
+      this, ui::MediaKeysListener::Scope::kGlobal);
+  CHECK(media_keys_listener_, base::NotFatalUntil::M163);
   if (base::FeatureList::IsEnabled(kLayoutAwareGlobalHotkeys)) {
     layout_change_listener_ = [NSNotificationCenter.defaultCenter
         addObserverForName:
@@ -60,7 +52,6 @@ GlobalAcceleratorListenerMac::GlobalAcceleratorListenerMac() {
 }
 
 GlobalAcceleratorListenerMac::~GlobalAcceleratorListenerMac() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   // By this point, UnregisterAccelerator should have been called for all
   // keyboard accelerators. Still we should clean up.
   if (is_listening_) {
@@ -75,7 +66,6 @@ GlobalAcceleratorListenerMac::~GlobalAcceleratorListenerMac() {
 }
 
 void GlobalAcceleratorListenerMac::ReregisterAllHotKeys() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
 
   for (const auto& pair : accelerator_ids_) {
     const ui::Accelerator& accelerator = pair.first;
@@ -94,7 +84,6 @@ void GlobalAcceleratorListenerMac::ReregisterAllHotKeys() {
 }
 
 void GlobalAcceleratorListenerMac::StartListening() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   CHECK(!accelerator_ids_.empty(), base::NotFatalUntil::M163);
   CHECK(!id_accelerators_.empty(), base::NotFatalUntil::M163);
   CHECK(!is_listening_, base::NotFatalUntil::M163);
@@ -103,7 +92,6 @@ void GlobalAcceleratorListenerMac::StartListening() {
 }
 
 void GlobalAcceleratorListenerMac::StopListening() {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   CHECK(accelerator_ids_.empty(),
         base::NotFatalUntil::M163);  // Make sure the set is clean.
   CHECK(id_accelerators_.empty(), base::NotFatalUntil::M163);
@@ -113,7 +101,6 @@ void GlobalAcceleratorListenerMac::StopListening() {
 }
 
 void GlobalAcceleratorListenerMac::OnHotKeyEvent(EventHotKeyID hot_key_id) {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   // This hot key should be registered.
   CHECK(id_accelerators_.find(hot_key_id.id) != id_accelerators_.end(),
         base::NotFatalUntil::M163);
@@ -124,28 +111,12 @@ void GlobalAcceleratorListenerMac::OnHotKeyEvent(EventHotKeyID hot_key_id) {
 
 bool GlobalAcceleratorListenerMac::StartListeningForAccelerator(
     const ui::Accelerator& accelerator) {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   CHECK(accelerator_ids_.find(accelerator) == accelerator_ids_.end(),
         base::NotFatalUntil::M163);
 
   if (accelerator.IsMediaKey()) {
-    // We should listen for media key presses through a MediaKeysListener. If
-    // the MediaKeysListenerManager is enabled, we should listen through it,
-    // which will tell the manager to send us the media key presses and prevent
-    // the browser from using them.
-    if (content::MediaKeysListenerManager::
-            IsMediaKeysListenerManagerEnabled()) {
-      content::MediaKeysListenerManager* media_keys_listener_manager =
-          content::MediaKeysListenerManager::GetInstance();
-      CHECK(media_keys_listener_manager, base::NotFatalUntil::M163);
-
-      if (!media_keys_listener_manager->StartWatchingMediaKey(
-              accelerator.key_code(), this)) {
-        return false;
-      }
-    } else {
-      media_keys_listener_->StartWatchingMediaKey(accelerator.key_code());
-    }
+    // We should listen for media key presses through a MediaKeysListener.
+    media_keys_listener_->StartWatchingMediaKey(accelerator.key_code());
   } else {
     // Register hot_key if they are non-media keyboard accelerators.
     if (!RegisterHotKey(accelerator, hot_key_id_)) {
@@ -166,7 +137,6 @@ bool GlobalAcceleratorListenerMac::StartListeningForAccelerator(
 
 void GlobalAcceleratorListenerMac::StopListeningForAccelerator(
     const ui::Accelerator& accelerator) {
-  CHECK(BrowserThread::CurrentlyOn(BrowserThread::UI));
   CHECK(accelerator_ids_.find(accelerator) != accelerator_ids_.end(),
         base::NotFatalUntil::M163);
 
@@ -181,19 +151,7 @@ void GlobalAcceleratorListenerMac::StopListeningForAccelerator(
   accelerator_ids_.erase(accelerator);
 
   if (accelerator.IsMediaKey()) {
-    // If we're listening to media keys through the MediaKeysListenerManager,
-    // then inform the manager that we're no longer listening for the given key.
-    if (content::MediaKeysListenerManager::
-            IsMediaKeysListenerManagerEnabled()) {
-      content::MediaKeysListenerManager* media_keys_listener_manager =
-          content::MediaKeysListenerManager::GetInstance();
-      CHECK(media_keys_listener_manager, base::NotFatalUntil::M163);
-
-      media_keys_listener_manager->StopWatchingMediaKey(accelerator.key_code(),
-                                                        this);
-    } else {
-      media_keys_listener_->StopWatchingMediaKey(accelerator.key_code());
-    }
+    media_keys_listener_->StopWatchingMediaKey(accelerator.key_code());
   } else {
     // If we unregistered a hot key, and no more hot keys are registered, remove
     // the hot key handler.

@@ -12,7 +12,7 @@
 #include "components/global_media_controls/public/mojom/device_service.mojom.h"
 #include "components/global_media_controls/public/test/mock_device_service.h"
 #include "components/global_media_controls/public/test/mock_media_item_manager.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -42,7 +42,7 @@ class SupplementalDevicePickerProducerTest : public testing::Test {
     return observer;
   }
 
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   global_media_controls::test::MockMediaItemManager item_manager_;
   SupplementalDevicePickerProducer notification_producer_{&item_manager_};
   mojo::Remote<global_media_controls::mojom::DevicePickerProvider>

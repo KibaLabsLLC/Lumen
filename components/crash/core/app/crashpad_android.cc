@@ -47,7 +47,6 @@
 #include "build/build_config.h"
 #include "components/crash/core/app/crash_reporter_client.h"
 #include "components/crash/core/app/shared_memory_user_stream_args.h"
-#include "content/public/common/content_descriptors.h"
 #include "partition_alloc/buildflags.h"
 #include "partition_alloc/tagging.h"
 #include "sandbox/linux/services/syscall_wrappers.h"
@@ -69,6 +68,10 @@
 
 namespace crashpad {
 namespace {
+
+// File descriptor key under which the crash handler receives its socket. See
+// breakpad_linux.cc: no content layer defines this key any more.
+constexpr int kCrashDumpSignal = 100;
 
 class AllowedMemoryRanges {
  public:

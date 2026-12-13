@@ -52,7 +52,6 @@ class GlobalAcceleratorListenerWin : public GlobalAcceleratorListener,
   bool is_listening_;
 
   // The number of media keys currently registered.
-  int registered_media_keys_ = 0;
 
   // A map of registered accelerators and their registration ids. The value is
   // null for media keys if kHardwareMediaKeyHandling is true.

@@ -16,14 +16,13 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/task/bind_post_task.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/task/task_runner.h"
 #include "base/types/expected.h"
 #include "chromeos/ash/components/kcer/kcer.h"
 #include "chromeos/ash/components/kcer/kcer_token.h"
 #include "chromeos/ash/components/kcer/token_key_finder.h"
 #include "chromeos/ash/components/kcer/token_results_merger.h"
-#include "content/public/browser/browser_thread.h"
-#include "net/cert/x509_certificate.h"
 
 namespace kcer::internal {
 
@@ -34,7 +33,6 @@ KcerImpl::~KcerImpl() = default;
 void KcerImpl::Initialize(scoped_refptr<base::TaskRunner> token_task_runner,
                           base::WeakPtr<KcerToken> user_token,
                           base::WeakPtr<KcerToken> device_token) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   CHECK(init_queue_) << "Initialize can only be called once";
 
   token_task_runner_ = std::move(token_task_runner);
@@ -53,13 +51,11 @@ void KcerImpl::Initialize(scoped_refptr<base::TaskRunner> token_task_runner,
 }
 
 base::WeakPtr<KcerImpl> KcerImpl::GetWeakPtr() {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   return weak_factory_.GetWeakPtr();
 }
 
 base::CallbackListSubscription KcerImpl::AddObserver(
     base::RepeatingClosure callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   return notifier_.AddObserver(std::move(callback));
 }
 
@@ -67,7 +63,6 @@ void KcerImpl::GenerateRsaKey(Token token,
                               RsaModulusLength modulus_length_bits,
                               bool hardware_backed,
                               GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -91,7 +86,6 @@ void KcerImpl::GenerateEcKey(Token token,
                              EllipticCurve curve,
                              bool hardware_backed,
                              GenerateKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -114,7 +108,6 @@ void KcerImpl::GenerateEcKey(Token token,
 void KcerImpl::ImportKey(Token token,
                          Pkcs8PrivateKeyInfoDer pkcs8_private_key_info_der,
                          ImportKeyCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -137,7 +130,6 @@ void KcerImpl::ImportKey(Token token,
 void KcerImpl::ImportCertFromBytes(Token token,
                                    CertDer cert_der,
                                    StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -160,7 +152,6 @@ void KcerImpl::ImportCertFromBytes(Token token,
 void KcerImpl::ImportX509Cert(Token token,
                               scoped_refptr<net::X509Certificate> cert,
                               StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -187,7 +178,6 @@ void KcerImpl::ImportPkcs12Cert(Token token,
                                 bool hardware_backed,
                                 bool mark_as_migrated,
                                 StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -211,13 +201,11 @@ void KcerImpl::ImportPkcs12Cert(Token token,
 
 void KcerImpl::ExportPkcs12Cert(scoped_refptr<const Cert> cert,
                                 ExportPkcs12Callback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   // TODO(244408716): Implement.
 }
 
 void KcerImpl::RemoveKeyAndCerts(PrivateKeyHandle key,
                                  StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -238,7 +226,6 @@ void KcerImpl::RemoveKeyAndCerts(PrivateKeyHandle key,
 void KcerImpl::RemoveKeyAndCertsWithToken(
     StatusCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -259,7 +246,6 @@ void KcerImpl::RemoveKeyAndCertsWithToken(
 
 void KcerImpl::RemoveCert(scoped_refptr<const Cert> cert,
                           StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -285,7 +271,6 @@ void KcerImpl::RemoveCert(scoped_refptr<const Cert> cert,
 
 void KcerImpl::ListKeys(base::flat_set<Token> tokens,
                         ListKeysCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -317,7 +302,6 @@ void KcerImpl::ListKeys(base::flat_set<Token> tokens,
 
 void KcerImpl::ListCerts(base::flat_set<Token> tokens,
                          ListCertsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -349,7 +333,6 @@ void KcerImpl::ListCerts(base::flat_set<Token> tokens,
 
 void KcerImpl::DoesPrivateKeyExist(PrivateKeyHandle key,
                                    DoesKeyExistCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -382,7 +365,6 @@ void KcerImpl::DoesPrivateKeyExist(PrivateKeyHandle key,
 void KcerImpl::DoesPrivateKeyExistWithToken(
     DoesKeyExistCallback callback,
     base::expected<std::optional<Token>, Error> find_key_result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!find_key_result.has_value()) {
     return std::move(callback).Run(base::unexpected(find_key_result.error()));
@@ -395,7 +377,6 @@ void KcerImpl::Sign(PrivateKeyHandle key,
                     SigningScheme signing_scheme,
                     DataToSign data,
                     SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -419,7 +400,6 @@ void KcerImpl::SignWithToken(
     DataToSign data,
     SignCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -442,7 +422,6 @@ void KcerImpl::SignWithToken(
 void KcerImpl::SignRsaPkcs1Raw(PrivateKeyHandle key,
                                DigestWithPrefix digest_with_prefix,
                                SignCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -465,7 +444,6 @@ void KcerImpl::SignRsaPkcs1RawWithToken(
     DigestWithPrefix digest_with_prefix,
     SignCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -486,19 +464,17 @@ void KcerImpl::SignRsaPkcs1RawWithToken(
 }
 
 void KcerImpl::GetAvailableTokens(GetAvailableTokensCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(&KcerImpl::GetAvailableTokens,
                                                  weak_factory_.GetWeakPtr(),
                                                  std::move(callback)));
   }
-  content::GetUIThreadTaskRunner()->PostTask(
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE, base::BindOnce(std::move(callback), GetCurrentTokens()));
 }
 
 base::flat_set<Token> KcerImpl::GetCurrentTokens() const {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   base::flat_set<Token> result;
   if (user_token_.MaybeValid()) {
@@ -511,7 +487,6 @@ base::flat_set<Token> KcerImpl::GetCurrentTokens() const {
 }
 
 void KcerImpl::GetTokenInfo(Token token, GetTokenInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(&KcerImpl::GetTokenInfo,
@@ -531,7 +506,6 @@ void KcerImpl::GetTokenInfo(Token token, GetTokenInfoCallback callback) {
 }
 
 void KcerImpl::GetKeyInfo(PrivateKeyHandle key, GetKeyInfoCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -552,7 +526,6 @@ void KcerImpl::GetKeyInfo(PrivateKeyHandle key, GetKeyInfoCallback callback) {
 void KcerImpl::GetKeyInfoWithToken(
     GetKeyInfoCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -573,7 +546,6 @@ void KcerImpl::GetKeyInfoWithToken(
 
 void KcerImpl::GetKeyPermissions(PrivateKeyHandle key,
                                  GetKeyPermissionsCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(
@@ -594,7 +566,6 @@ void KcerImpl::GetKeyPermissions(PrivateKeyHandle key,
 void KcerImpl::GetKeyPermissionsWithToken(
     GetKeyPermissionsCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -616,7 +587,6 @@ void KcerImpl::GetKeyPermissionsWithToken(
 void KcerImpl::GetCertProvisioningProfileId(
     PrivateKeyHandle key,
     GetCertProvisioningProfileIdCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -638,7 +608,6 @@ void KcerImpl::GetCertProvisioningProfileId(
 void KcerImpl::GetCertProvisioningProfileIdWithToken(
     GetCertProvisioningProfileIdCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -661,7 +630,6 @@ void KcerImpl::GetCertProvisioningProfileIdWithToken(
 void KcerImpl::GetBrowserEnterpriseClientCertTag(
     PrivateKeyHandle key,
     GetBrowserEnterpriseClientCertTagCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -683,7 +651,6 @@ void KcerImpl::GetBrowserEnterpriseClientCertTag(
 void KcerImpl::GetBrowserEnterpriseClientCertTagWithToken(
     GetBrowserEnterpriseClientCertTagCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -706,7 +673,6 @@ void KcerImpl::GetBrowserEnterpriseClientCertTagWithToken(
 void KcerImpl::SetKeyNickname(PrivateKeyHandle key,
                               std::string nickname,
                               StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -729,7 +695,6 @@ void KcerImpl::SetKeyNicknameWithToken(
     std::string nickname,
     StatusCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -752,7 +717,6 @@ void KcerImpl::SetKeyNicknameWithToken(
 void KcerImpl::SetKeyPermissions(PrivateKeyHandle key,
                                  chaps::KeyPermissions key_permissions,
                                  StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -775,7 +739,6 @@ void KcerImpl::SetKeyPermissionsWithToken(
     chaps::KeyPermissions key_permissions,
     StatusCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -798,7 +761,6 @@ void KcerImpl::SetKeyPermissionsWithToken(
 void KcerImpl::SetCertProvisioningProfileId(PrivateKeyHandle key,
                                             std::string profile_id,
                                             StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -821,7 +783,6 @@ void KcerImpl::SetCertProvisioningProfileIdWithToken(
     std::string profile_id,
     StatusCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -843,7 +804,6 @@ void KcerImpl::SetCertProvisioningProfileIdWithToken(
 
 void KcerImpl::SetBrowserEnterpriseClientCertTag(PrivateKeyHandle key,
                                                  StatusCallback callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (init_queue_) {
     return init_queue_->push_back(base::BindOnce(
@@ -865,7 +825,6 @@ void KcerImpl::SetBrowserEnterpriseClientCertTag(PrivateKeyHandle key,
 void KcerImpl::SetBrowserEnterpriseClientCertTagWithToken(
     StatusCallback callback,
     base::expected<PrivateKeyHandle, Error> key_or_error) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!key_or_error.has_value()) {
     return std::move(callback).Run(base::unexpected(key_or_error.error()));
@@ -886,7 +845,6 @@ void KcerImpl::SetBrowserEnterpriseClientCertTagWithToken(
 }
 
 base::WeakPtr<internal::KcerToken>& KcerImpl::GetToken(Token token) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
   switch (token) {
     case Token::kUser:
       return user_token_;
@@ -900,7 +858,6 @@ void KcerImpl::FindKeyToken(
     PrivateKeyHandle key,
     base::OnceCallback<void(base::expected<std::optional<Token>, Error>)>
         callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   base::flat_set<Token> tokens = GetCurrentTokens();
 
@@ -929,7 +886,6 @@ void KcerImpl::PopulateTokenForKey(
     PrivateKeyHandle key,
     base::OnceCallback<void(base::expected<PrivateKeyHandle, Error>)>
         callback) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   auto on_find_key_done =
       base::BindOnce(&KcerImpl::PopulateTokenForKeyWithToken,
@@ -942,7 +898,6 @@ void KcerImpl::PopulateTokenForKeyWithToken(
     PrivateKeyHandle key,
     base::OnceCallback<void(base::expected<PrivateKeyHandle, Error>)> callback,
     base::expected<std::optional<Token>, Error> find_key_result) {
-  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
   if (!find_key_result.has_value()) {
     return std::move(callback).Run(base::unexpected(find_key_result.error()));

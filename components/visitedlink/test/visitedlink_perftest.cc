@@ -14,8 +14,8 @@
 #include "base/timer/elapsed_timer.h"
 #include "build/build_config.h"
 #include "components/visitedlink/browser/visitedlink_writer.h"
-#include "content/public/test/browser_task_environment.h"
-#include "content/public/test/test_utils.h"
+#include "base/run_loop.h"
+#include "base/test/task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/perf/perf_result_reporter.h"
 #include "url/gurl.h"
@@ -145,7 +145,7 @@ class VisitedLinkPerfTest : public testing::Test {
   void TearDown() override { base::DeleteFile(db_path_); }
 
  private:
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
 };
 
 } // namespace
@@ -160,7 +160,7 @@ TEST_F(VisitedLinkPerfTest, TestAddAndQuery) {
   VisitedLinkWriter writer(new DummyVisitedLinkEventListener(), nullptr, true,
                            true, db_path_, 0);
   ASSERT_TRUE(writer.Init());
-  content::RunAllTasksUntilIdle();
+  base::RunLoop().RunUntilIdle();
 
   TimeLogger timer(kMetricAddAndQueryMs);
 
@@ -202,7 +202,7 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
     // time init with empty table
     TimeLogger initTimer(kMetricLinkInitMs);
     bool success = writer->Init();
-    content::RunAllTasksUntilIdle();
+    base::RunLoop().RunUntilIdle();
     initTimer.Done();
     ASSERT_TRUE(success);
 
@@ -211,13 +211,13 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
     // many time and this is the actual bottleneck of this test. The file should
     // only get written that the end of the FillTable call, not 4169(!) times.
     FillTable(*writer, kAddedPrefix, 0, kLoadTestInitialCount);
-    content::RunAllTasksUntilIdle();
+    base::RunLoop().RunUntilIdle();
 
     // time writing the file out out
     TimeLogger flushTimer(kMetricDatabaseFlushMs);
     writer->RewriteFile();
     writer.reset();  // Will post a task to fclose() the file and thus flush it.
-    content::RunAllTasksUntilIdle();
+    base::RunLoop().RunUntilIdle();
     flushTimer.Done();
 
     table_initialization_timer.Done();
@@ -234,7 +234,7 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
     VisitedLinkWriter writer(new DummyVisitedLinkEventListener(), nullptr, true,
                              true, db_path_, 0);
     bool success = writer.Init();
-    content::RunAllTasksUntilIdle();
+    base::RunLoop().RunUntilIdle();
 
     cold_load_timer.Done();
     ASSERT_TRUE(success);
@@ -246,7 +246,7 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
   VisitedLinkWriter writer(new DummyVisitedLinkEventListener(), nullptr, true,
                            true, db_path_, 0);
   bool success = writer.Init();
-  content::RunAllTasksUntilIdle();
+  base::RunLoop().RunUntilIdle();
 
   hot_load_timer.Done();
   ASSERT_TRUE(success);
@@ -255,7 +255,7 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
   TimeLogger add_url_timer(kMetricAddURLTimeMs);
   FillTable(writer, kAddedPrefix, writer.GetUsedCount(),
             writer.GetUsedCount() + kAddCount);
-  content::RunAllTasksUntilIdle();
+  base::RunLoop().RunUntilIdle();
   add_url_timer.Done();
 
   TimeLogger add_urls_timer(kMetricAddURLsTimeMs);
@@ -267,7 +267,7 @@ TEST_F(VisitedLinkPerfTest, MAYBE_TestBigTable) {
   batch_size = kAddCount;
   FillTable(writer, kAddedPrefix, writer.GetUsedCount(),
             writer.GetUsedCount() + kAddCount, batch_size);
-  content::RunAllTasksUntilIdle();
+  base::RunLoop().RunUntilIdle();
   add_urls_timer.Done();
 }
 

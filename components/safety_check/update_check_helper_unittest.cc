@@ -7,7 +7,7 @@
 #include <memory>
 
 #include "components/safety_check/url_constants.h"
-#include "content/public/test/browser_task_environment.h"
+#include "base/test/task_environment.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
 #include "services/network/test/test_url_loader_factory.h"
@@ -40,7 +40,7 @@ class UpdateCheckHelperTest : public testing::Test {
   void ResetCallbackInvoked() { callback_invoked_ = false; }
 
  protected:
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   std::unique_ptr<UpdateCheckHelper> update_helper_;
   network::TestURLLoaderFactory test_url_loader_factory_;
   scoped_refptr<network::SharedURLLoaderFactory> shared_url_loader_factory_;

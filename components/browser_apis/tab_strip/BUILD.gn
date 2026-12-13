@@ -50,7 +50,6 @@ mojom("mojom") {
 
   public_deps = [
     "//components/tab_groups/public/mojom:mojo_bindings",
-    "//components/tabs/public/mojom",
     "//mojo/public/mojom/base",
     "//url/mojom:url_mojom_gurl",
   ]
@@ -121,7 +120,6 @@ mojom("mojom") {
       traits_public_deps = [
         "types",
         "//base",
-        "//components/tabs/public/mojom",
         "//mojo/public/cpp/base:shared_typemap_traits",
         "//net",
         "//ui/gfx",
@@ -160,7 +158,6 @@ source_set("service") {
     "observation",
     "types",
     "//base",
-    "//components/tabs:public",
     "//third_party/abseil-cpp:absl",
   ]
 
@@ -174,16 +171,8 @@ source_set("service") {
     deps += [ ":mojom_experiment" ]
   }
 }
-
-source_set("unit_tests") {
-  testonly = true
-
-  sources = [
     "tab_strip_service_impl_unittest.cc",
     "tab_strip_service_view_unittest.cc",
-  ]
-
-  deps = [
     ":service",
     "adapters",
     "events:unit_tests",
@@ -192,12 +181,4 @@ source_set("unit_tests") {
     "types:unit_tests",
     "utilities:unit_tests",
     "//base/test:test_support",
-    "//components/tabs:public",
     "//testing/gtest",
-  ]
-
-  if (!is_android) {
-    sources += [ "tab_strip_experiment_service_unittest.cc" ]
-    deps += [ "//components/browser_apis/tab_strip:mojom_experiment" ]
-  }
-}

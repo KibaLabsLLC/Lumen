@@ -29,7 +29,6 @@
 
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
-#include "content/public/browser/device_service.h"
 #include "services/device/public/mojom/geolocation_client_id.mojom.h"
 
 namespace {
@@ -497,22 +496,9 @@ bool GeolocationHeaderService::HasDeviceLocationPermission(
 bool GeolocationHeaderService::EnsureGeolocationServiceConnection(
     const GURL& requesting_url,
     bool use_cache_only) {
-  if (!geolocation_context_.is_bound()) {
-    content::GetDeviceService().BindGeolocationContext(
-        geolocation_context_.BindNewPipeAndPassReceiver());
-    geolocation_context_.set_disconnect_handler(base::BindOnce(
-        [](base::WeakPtr<GeolocationHeaderService> service) {
-          if (service) {
-            service->geolocation_context_.reset();
-            service->is_querying_cached_position_ = false;
-          }
-        },
-        weak_factory_.GetWeakPtr()));
-  }
-
-  if (!geolocation_context_.is_bound()) {
-    return false;
-  }
+  // This build has no device service, so no geolocation context can be bound
+  // and no location is ever available.
+  return false;
 
   if (use_cache_only) {
     return true;

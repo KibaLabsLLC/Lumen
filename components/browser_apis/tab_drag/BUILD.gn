@@ -16,7 +16,6 @@ mojom("mojom") {
 }
 
 source_set("types") {
-  sources = [ "tab_drag_types.h" ]
 
   public_deps = [
     "//components/browser_apis/tab_drag/adapters",

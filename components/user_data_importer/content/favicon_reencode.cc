@@ -6,7 +6,6 @@
 
 #include <utility>
 
-#include "content/public/child/image_decoder_utils.h"
 #include "skia/ext/image_operations.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/codec/png_codec.h"
@@ -17,9 +16,9 @@ namespace importer {
 
 std::optional<std::vector<uint8_t>> ReencodeFavicon(
     base::span<const uint8_t> src) {
-  // Decode the favicon using WebKit's image decoder.
-  SkBitmap decoded = content::DecodeImage(
-      src, gfx::Size(gfx::kFaviconSize, gfx::kFaviconSize));
+  // Decode the favicon. Only PNG data decodes here, because the image decoder
+  // of the renderer is not part of this tree.
+  SkBitmap decoded = gfx::PNGCodec::Decode(src);
   if (decoded.empty()) {
     return std::nullopt;  // Unable to decode.
   }

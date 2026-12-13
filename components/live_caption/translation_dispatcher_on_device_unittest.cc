@@ -12,8 +12,7 @@
 #include "components/on_device_translation/test/fake_installer.h"
 #include "components/on_device_translation/test/fake_translator.h"
 #include "components/prefs/testing_pref_service.h"
-#include "content/public/test/browser_task_environment.h"
-#include "content/public/test/test_browser_context.h"
+#include "base/test/task_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -63,7 +62,7 @@ class TranslationDispatcherOnDeviceTest : public testing::Test {
   }
 
  protected:
-  content::BrowserTaskEnvironment task_environment_;
+  base::test::TaskEnvironment task_environment_;
   TestingPrefServiceSimple local_state_;
   std::string translated_text_;
   std::unique_ptr<on_device_translation::FakeTranslator> fake_translator_;
