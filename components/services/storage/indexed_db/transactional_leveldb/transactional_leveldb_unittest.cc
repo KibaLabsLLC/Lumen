@@ -27,7 +27,7 @@
 #include "third_party/leveldatabase/env_chromium.h"
 #include "third_party/leveldatabase/leveldb_chrome.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 namespace {
 
 static const size_t kDefaultMaxOpenIteratorsPerDatabase = 50;
@@ -147,4 +147,4 @@ TEST(LevelDB, Locking) {
 }
 
 }  // namespace
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

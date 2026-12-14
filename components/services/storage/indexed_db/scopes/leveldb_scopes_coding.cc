@@ -16,7 +16,7 @@
 #include "base/strings/string_view_util.h"
 #include "components/services/storage/indexed_db/scopes/varint_coding.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 namespace {
 
 void EncodeBigEndianFixed64(uint64_t number, std::string* output) {
@@ -207,4 +207,4 @@ leveldb::Slice ScopesEncoder::CleanupTaskKey(
   return leveldb::Slice(key_buffer_);
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

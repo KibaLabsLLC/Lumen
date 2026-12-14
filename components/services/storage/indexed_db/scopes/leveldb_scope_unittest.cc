@@ -21,7 +21,7 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/src/include/leveldb/slice.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 namespace {
 
 class LevelDBScopeTest : public LevelDBScopesTestBase {
@@ -496,4 +496,4 @@ TEST_F(LevelDBScopeTest, DeleteNonExistentRangeDoesNotWrite) {
 }
 
 }  // namespace
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

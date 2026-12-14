@@ -7,7 +7,7 @@
 #include <iomanip>
 #include <ostream>
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 std::ostream& operator<<(std::ostream& out, const PartitionedLockId& lock_id) {
   out << "<PartitionedLockId>{id: 0x";
@@ -20,4 +20,4 @@ std::ostream& operator<<(std::ostream& out, const PartitionedLockId& lock_id) {
   return out;
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

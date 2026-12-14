@@ -18,7 +18,7 @@
 #include "third_party/leveldatabase/src/include/leveldb/db.h"
 #include "third_party/leveldatabase/src/include/leveldb/iterator.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 namespace {
 
 // Calling CompactRange() as part of a cleanup task ensures that disk space
@@ -338,4 +338,4 @@ leveldb::Status RevertScopeTask::Run() {
   return s;
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

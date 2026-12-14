@@ -39,10 +39,6 @@
 
 using testing::ReturnRef;
 
-namespace content {
-class WebContents;
-}  // namespace content
-
 class AimEligibilityServiceFriend {
  public:
   static void UpdateMostRecentResponse(

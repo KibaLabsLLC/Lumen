@@ -21,10 +21,6 @@ class MetricsServiceAccessor;
 class MetricsReportingChoiceService;
 }  // namespace metrics
 
-namespace content {
-class SyntheticTrialSyncer;
-}  // namespace content
-
 class UmaSessionStatsExternalExperimentRegistrar;
 
 namespace android_webview {

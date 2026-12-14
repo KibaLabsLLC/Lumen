@@ -48,6 +48,6 @@ struct MemoryAllocation {
   }
 };
 
-}  // namespace content
+}  // namespace gpu
 
 #endif  // GPU_COMMAND_BUFFER_COMMON_GPU_MEMORY_ALLOCATION_H_

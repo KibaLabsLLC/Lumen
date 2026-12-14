@@ -8,7 +8,7 @@
 #include <iosfwd>
 #include <string>
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 struct PartitionedLockId {
   int partition;
@@ -23,6 +23,6 @@ struct PartitionedLockId {
 // Logging support.
 std::ostream& operator<<(std::ostream& out, const PartitionedLockId& range);
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db
 
 #endif  // COMPONENTS_SERVICES_STORAGE_INDEXED_DB_LOCKS_PARTITIONED_LOCK_ID_H_

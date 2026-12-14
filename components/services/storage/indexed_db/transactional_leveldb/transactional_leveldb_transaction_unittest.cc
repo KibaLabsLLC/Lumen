@@ -33,7 +33,7 @@
 #include "third_party/leveldatabase/env_chromium.h"
 #include "third_party/leveldatabase/src/include/leveldb/comparator.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 namespace {
 const size_t kTestingMaxOpenCursors = 3;
@@ -1147,4 +1147,4 @@ TEST_F(TransactionalLevelDBTransactionMemoryConsumerTest,
 }
 
 }  // namespace
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

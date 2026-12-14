@@ -8,7 +8,7 @@
 
 #include "base/check_op.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 void EncodeVarInt(int64_t from, std::string* into) {
   CHECK_GE(from, 0);
@@ -65,4 +65,4 @@ bool DecodeVarInt(std::string_view* from, int64_t* into) {
   return true;
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

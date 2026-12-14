@@ -9,7 +9,7 @@
 
 #include "testing/gtest/include/gtest/gtest.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 namespace {
 
 static std::string WrappedEncodeVarInt(int64_t value) {
@@ -96,4 +96,4 @@ TEST(VarIntCoding, JunkBitsInTopByte) {
 }
 
 }  // namespace
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

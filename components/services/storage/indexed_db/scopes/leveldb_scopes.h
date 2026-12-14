@@ -22,7 +22,7 @@
 #include "components/services/storage/indexed_db/locks/partitioned_lock.h"
 #include "third_party/leveldatabase/src/include/leveldb/status.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 class LevelDBScope;
 class LevelDBState;
 class PartitionedLockManager;
@@ -106,6 +106,6 @@ class LevelDBScopes {
   base::WeakPtrFactory<LevelDBScopes> weak_factory_{this};
 };
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db
 
 #endif  // COMPONENTS_SERVICES_STORAGE_INDEXED_DB_SCOPES_LEVELDB_SCOPES_H_

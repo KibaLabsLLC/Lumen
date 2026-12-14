@@ -40,7 +40,7 @@
 
 using leveldb_env::DBTracker;
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 namespace {
 
@@ -318,4 +318,4 @@ void TransactionalLevelDBDatabase::OnIteratorDestroyed(
   iterator_lru_.Erase(lru_iterator);
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

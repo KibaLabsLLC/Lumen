@@ -32,7 +32,7 @@
 #include "third_party/leveldatabase/src/include/leveldb/iterator.h"
 #include "third_party/leveldatabase/src/include/leveldb/slice.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 namespace {
 
@@ -352,4 +352,4 @@ void LevelDBScopes::OnCleanupTaskResult(leveldb::Status result) {
   }
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

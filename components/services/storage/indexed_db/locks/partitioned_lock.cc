@@ -6,7 +6,7 @@
 
 #include <ostream>
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 PartitionedLock::PartitionedLock() = default;
 
@@ -52,4 +52,4 @@ bool operator==(const PartitionedLock& x, const PartitionedLock& y) {
   return x.lock_id() == y.lock_id();
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

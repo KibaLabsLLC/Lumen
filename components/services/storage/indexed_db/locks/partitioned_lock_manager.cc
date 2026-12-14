@@ -25,7 +25,7 @@
 #include "base/values.h"
 #include "components/services/storage/indexed_db/locks/partitioned_lock_id.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 PartitionedLockHolder::PartitionedLockHolder() = default;
 PartitionedLockHolder::~PartitionedLockHolder() = default;
@@ -310,4 +310,4 @@ bool operator!=(const PartitionedLockManager::PartitionedLockRequest& x,
   return !(x == y);
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

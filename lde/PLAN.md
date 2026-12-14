@@ -1249,3 +1249,33 @@ LDE its own product and give a Wayland path to test on.
   previous brace count. The removed APIs have no caller left in the tree.
 
   **Not checked:** no `gn` and no compiler here, so nothing was built or run.
+
+- **The `content` namespace is gone.** All 40 files under
+  `components/services/storage/indexed_db/` now open and close
+  `namespace storage::indexed_db` instead of `namespace content::indexed_db`
+  (40 open lines, 40 close comments). Nothing outside those files named the old
+  namespace, and the tree has no `storage::base` or other member of `storage`
+  that an unqualified name in this code could now resolve to.
+
+  Same pass, four leftovers that declared `content` classes without writing
+  `content::`:
+  `components/variations/synthetic_trial_registry.h` (unused
+  `content::SyntheticTrialSyncer` forward declaration),
+  `components/omnibox/browser/aim_eligibility_service_unittest.cc` (unused
+  `content::WebContents`), `components/safe_browsing/core/browser/url_checker/
+  safe_browsing_url_checker_impl.h` (unused `content::WebContents`), and
+  `gpu/command_buffer/common/gpu_memory_allocation.h` (a closing brace labelled
+  `// namespace content` for a `namespace gpu` block). The test in
+  `storage/common/file_system/file_system_util_unittest.cc` moved from
+  `namespace content` to `namespace storage`.
+
+  **Checked:** a scan of every `.cc/.h/.cpp/.mm` outside `third_party/` and
+  `tools/` finds no `content::` name on a code line; the only rows are
+  `namespace sensitive_content::features`. No `namespace content` block and no
+  `using namespace content` is left. `git diff --check` is clean and every
+  edited file keeps its brace count. `leveldb_scopes_coding.cc` was already
+  one brace short before this pass.
+
+  **Not checked:** nothing compiled or run. 110 comment lines still mention a
+  `content::` class in prose or in an example stack trace. They are not names
+  the compiler sees.

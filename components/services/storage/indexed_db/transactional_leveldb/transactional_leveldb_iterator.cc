@@ -17,7 +17,7 @@
 #include "third_party/leveldatabase/src/include/leveldb/db.h"
 #include "third_party/leveldatabase/src/include/leveldb/iterator.h"
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 TransactionalLevelDBIterator::TransactionalLevelDBIterator(
     std::unique_ptr<leveldb::Iterator> it,
@@ -273,4 +273,4 @@ void TransactionalLevelDBIterator::CheckState() const {
 #endif
 }
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db

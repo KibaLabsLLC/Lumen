@@ -25,10 +25,6 @@
 #include "net/http/http_request_headers.h"
 #include "url/gurl.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace safe_browsing {
 
 class RealTimeUrlLookupServiceBase;

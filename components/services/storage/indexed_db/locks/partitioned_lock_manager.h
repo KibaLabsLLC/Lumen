@@ -28,7 +28,7 @@ namespace base {
 class Value;
 }
 
-namespace content::indexed_db {
+namespace storage::indexed_db {
 
 // Used to receive and hold locks from a PartitionedLockManager. This struct
 // enables the PartitionedLock objects to always live in the destination of the
@@ -192,6 +192,6 @@ bool operator==(const PartitionedLockManager::PartitionedLockRequest& x,
 bool operator!=(const PartitionedLockManager::PartitionedLockRequest& x,
                 const PartitionedLockManager::PartitionedLockRequest& y);
 
-}  // namespace content::indexed_db
+}  // namespace storage::indexed_db
 
 #endif  // COMPONENTS_SERVICES_STORAGE_INDEXED_DB_LOCKS_PARTITIONED_LOCK_MANAGER_H_

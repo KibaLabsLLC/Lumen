@@ -21,7 +21,7 @@ using storage::GetIsolatedFileSystemRootURIString;
 using storage::ValidateIsolatedFileSystemId;
 using storage::VirtualPath;
 
-namespace content {
+namespace storage {
 namespace {
 
 class FileSystemUtilTest : public testing::Test {};
@@ -350,4 +350,4 @@ TEST_F(FileSystemUtilTest, FileErrorToNetErrorAndBackAgain) {
 }
 
 }  // namespace
-}  // namespace content
+}  // namespace storage
