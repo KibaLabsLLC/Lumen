@@ -13,6 +13,13 @@ source_set("aggregation") {
 
   deps = [ "//components/browser_apis/tab_strip/observation" ]
 }
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [  ]
+
+  deps = [
     ":aggregation",
     "//base/test:test_support",
     "//components/browser_apis/tab_strip:mojom",
@@ -22,3 +29,5 @@ source_set("aggregation") {
     "//components/browser_apis/tab_strip/observation",
     "//components/browser_apis/tab_strip/testing",
     "//testing/gtest",
+  ]
+}

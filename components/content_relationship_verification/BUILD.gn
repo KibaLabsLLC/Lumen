@@ -4,8 +4,6 @@
 
 source_set("content_relationship_verification") {
   sources = [
-    "digital_asset_links_handler.cc",
-    "digital_asset_links_handler.h",
     "response_header_verifier.cc",
     "response_header_verifier.h",
   ]
@@ -18,8 +16,6 @@ source_set("content_relationship_verification") {
   ]
   if (is_android) {
     sources += [
-      "origin_verifier.cc",
-      "origin_verifier.h",
     ]
     deps +=
         [ "//components/content_relationship_verification/android:jni_headers" ]
@@ -30,7 +26,6 @@ source_set("unit_tests") {
   testonly = true
 
   sources = [
-    "digital_asset_links_handler_unittest.cc",
     "response_header_verifier_unittest.cc",
   ]
 

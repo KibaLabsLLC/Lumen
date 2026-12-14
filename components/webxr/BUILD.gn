@@ -10,7 +10,6 @@ if (is_android) {
   source_set("webxr") {
     defines = []
     sources = [
-      "mailbox_to_surface_bridge_impl.cc",
       "mailbox_to_surface_bridge_impl.h",
     ]
 

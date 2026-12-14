@@ -6,10 +6,6 @@ source_set("utilities") {
   sources = [
     "event_filters.cc",
     "event_filters.h",
-    "tab_id_utils.cc",
-    "tab_id_utils.h",
-    "tab_strip_api_utilities.cc",
-    "tab_strip_api_utilities.h",
   ]
 
   public_deps = [
@@ -21,12 +17,19 @@ source_set("utilities") {
   ]
   deps = [ "//components/browser_apis/tab_strip/adapters" ]
 }
-    "event_filters_unittest.cc",
-    "tab_id_utils_unittest.cc",
-    "tab_strip_api_utilities_unittest.cc",
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [
+  ]
+
+  deps = [
     ":utilities",
     "//components/browser_apis/tab_strip:mojom",
     "//components/browser_apis/tab_strip/adapters",
     "//components/browser_apis/tab_strip/testing",
     "//components/browser_apis/tab_strip/types",
     "//testing/gtest",
+  ]
+}

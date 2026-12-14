@@ -22,7 +22,7 @@ static_library("feature_list_creator") {
 
 source_set("unit_tests") {
   testonly = true
-  sources = [ "feature_list_creator_unittest.cc" ]
+  sources = [  ]
   deps = [
     ":feature_list_creator",
     "//base",

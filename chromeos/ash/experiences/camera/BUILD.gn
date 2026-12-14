@@ -23,8 +23,6 @@ source_set("camera_save_handler") {
     "camera_save_handler.h",
     "camera_upload_notification.cc",
     "camera_upload_notification.h",
-    "cancel_camera_upload_dialog.cc",
-    "cancel_camera_upload_dialog.h",
     "upload_done_notification.cc",
     "upload_done_notification.h",
     "upload_error_notification.cc",

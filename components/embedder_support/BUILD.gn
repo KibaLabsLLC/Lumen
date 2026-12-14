@@ -14,8 +14,6 @@ static_library("embedder_support") {
 
 static_library("permissions") {
   sources = [
-    "permission_context_utils.cc",
-    "permission_context_utils.h",
   ]
 
   deps = [

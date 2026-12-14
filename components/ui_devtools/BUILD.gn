@@ -66,8 +66,6 @@ component("ui_devtools") {
     "devtools_client.cc",
     "devtools_client.h",
     "devtools_export.h",
-    "devtools_process_observer.cc",
-    "devtools_process_observer.h",
     "devtools_server.cc",
     "devtools_server.h",
     "dom_agent.cc",

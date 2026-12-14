@@ -12,8 +12,6 @@ source_set("browser") {
   sources = [
     "platform_spell_checker.h",
     "pref_names.h",
-    "spell_check_host_impl.cc",
-    "spell_check_host_impl.h",
     "spellcheck_dictionary.h",
     "spellcheck_host_metrics.cc",
     "spellcheck_host_metrics.h",
@@ -22,8 +20,6 @@ source_set("browser") {
 
   if (enable_spelling_service) {
     sources += [
-      "spelling_service_client.cc",
-      "spelling_service_client.h",
     ]
   }
 
@@ -56,8 +52,6 @@ source_set("browser") {
   if (is_android) {
     sources += [
       "spellcheck_platform_android.cc",
-      "spellchecker_session_bridge_android.cc",
-      "spellchecker_session_bridge_android.h",
     ]
     deps += [ "android:jni_headers" ]
   }

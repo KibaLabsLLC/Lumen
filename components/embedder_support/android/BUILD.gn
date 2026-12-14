@@ -56,8 +56,6 @@ static_library("util") {
     sources += [
       "util/android_stream_reader_url_loader.cc",
       "util/android_stream_reader_url_loader.h",
-      "util/cdn_utils.cc",
-      "util/cdn_utils.h",
       "util/response_delegate_impl.cc",
       "util/response_delegate_impl.h",
     ]

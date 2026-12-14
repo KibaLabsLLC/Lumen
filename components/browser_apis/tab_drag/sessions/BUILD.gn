@@ -4,12 +4,7 @@
 
 source_set("sessions") {
   sources = [
-    "tab_drag_event_router.h",
-    "tab_drag_session.h",
     "tab_drag_session_injector.h",
-    "tab_drag_session_listener.h",
-    "tab_drag_session_manager.h",
-    "tab_drag_window_registry.h",
   ]
 
   public_deps = [
@@ -28,10 +23,12 @@ source_set("sessions") {
     "//mojo/public/mojom/base",
   ]
 }
-    "tab_drag_event_router.cc",
-    "tab_drag_session.cc",
-    "tab_drag_session_manager.cc",
-    "tab_drag_window_registry.cc",
+
+source_set("impl") {
+  sources = [
+  ]
+
+  deps = [
     ":sessions",
     "//base",
     "//components/browser_apis/tab_drag:mojom",
@@ -40,8 +37,16 @@ source_set("sessions") {
     "//mojo/public/cpp/bindings",
     "//ui/gfx",
     "//ui/gfx/geometry",
-    "tab_drag_event_router_unittest.cc",
-    "tab_drag_session_unittest.cc",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [
+  ]
+
+  deps = [
     ":impl",
     ":sessions",
     "//base",
@@ -54,3 +59,5 @@ source_set("sessions") {
     "//testing/gtest",
     "//ui/gfx",
     "//ui/gfx/geometry",
+  ]
+}

@@ -104,9 +104,6 @@ mojom("mojom") {
         "types/tab_mojom_traits.h",
         "types/tab_group_visual_data_mojom_traits.h",
         "types/split_tab_visual_data_mojom_traits.h",
-        "//components/tab_groups/tab_group_visual_data.h",
-        "//ui/gfx/image/image_skia.h",
-        "//components/split_tabs/split_tab_visual_data.h",
       ]
       traits_sources = [
         "types/image_mojom_traits.cc",
@@ -147,10 +144,6 @@ source_set("service") {
     "event_broadcaster.cc",
     "event_broadcaster.h",
     "tab_strip_service.h",
-    "tab_strip_service_impl.cc",
-    "tab_strip_service_impl.h",
-    "tab_strip_service_view.cc",
-    "tab_strip_service_view.h",
   ]
 
   public_deps = [
@@ -171,8 +164,14 @@ source_set("service") {
     deps += [ ":mojom_experiment" ]
   }
 }
-    "tab_strip_service_impl_unittest.cc",
-    "tab_strip_service_view_unittest.cc",
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [
+  ]
+
+  deps = [
     ":service",
     "adapters",
     "events:unit_tests",
@@ -182,3 +181,10 @@ source_set("service") {
     "utilities:unit_tests",
     "//base/test:test_support",
     "//testing/gtest",
+  ]
+
+  if (!is_android) {
+    sources += [  ]
+    deps += [ "//components/browser_apis/tab_strip:mojom_experiment" ]
+  }
+}

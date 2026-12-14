@@ -10,8 +10,6 @@ static_library("gapis") {
     "features.h",
     "gapis_manager.cc",
     "gapis_manager.h",
-    "gapis_service.cc",
-    "gapis_service.h",
     "token_downloader.cc",
     "token_downloader.h",
   ]

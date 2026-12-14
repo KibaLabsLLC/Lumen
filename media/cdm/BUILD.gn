@@ -6,7 +6,7 @@ import("//media/media_options.gni")
 import("//testing/test.gni")
 
 source_set("cdm_api") {
-  sources = [ "api/content_decryption_module.h" ]
+  sources = [  ]
 }
 
 source_set("cdm_type_conversion") {

@@ -10,31 +10,19 @@ assert(enable_platform_apps,
        "Cannot depend on platform apps because enable_platform_apps=false.")
 
 static_library("apps") {
-    "app_lifetime_monitor.cc",
-    "app_lifetime_monitor.h",
-    "app_lifetime_monitor_factory.cc",
-    "app_lifetime_monitor_factory.h",
-    "app_restore_service.cc",
-    "app_restore_service.h",
-    "app_restore_service_factory.cc",
-    "app_restore_service_factory.h",
-    "browser_context_keyed_service_factories.cc",
-    "browser_context_keyed_service_factories.h",
-    "launcher.cc",
-    "launcher.h",
-    "saved_files_service.cc",
-    "saved_files_service.h",
-    "saved_files_service_factory.cc",
-    "saved_files_service_factory.h",
   sources = [
     "switches.cc",
     "switches.h",
   ]
 
-    "//base",
+  deps = [ "//base" ]
+
+  if (is_chromeos) {
+    deps += [
       "//components/app_restore",
       "//components/user_manager",
-  deps = [ "//base" ]
+    ]
+  }
 }
 
 static_library("test_support") {
@@ -43,8 +31,29 @@ static_library("test_support") {
     "test/app_window_waiter.cc",
     "test/app_window_waiter.h",
   ]
+
+  public_deps = [ "//base" ]
 }
+
+source_set("unit_tests") {
+  testonly = true
+
+  deps = [
     ":apps",
     "//base",
     "//base/test:test_support",
     "//testing/gtest",
+  ]
+}
+
+source_set("browser_tests") {
+  testonly = true
+
+  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
+
+  deps = [
+    ":apps",
+    "//base",
+    "//extensions/common",
+  ]
+}

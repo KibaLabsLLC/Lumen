@@ -36,4 +36,3 @@ if (!is_castos) {
     outputs = [ "${chromevox_test_data_dir}/{{source_file_part}}" ]
   }
 }
-      "//base",

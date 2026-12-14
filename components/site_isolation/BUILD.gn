@@ -15,10 +15,6 @@ source_set("site_isolation") {
     "features.h",
     "pref_names.cc",
     "pref_names.h",
-    "preloaded_isolated_origins.cc",
-    "preloaded_isolated_origins.h",
-    "site_isolation_policy.cc",
-    "site_isolation_policy.h",
   ]
 
   deps = [

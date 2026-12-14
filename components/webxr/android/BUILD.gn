@@ -145,7 +145,7 @@ generate_jni("xr_jni_headers") {
 
 if (enable_arcore) {
   java_cpp_enum("webxr_ar_android_enums") {
-    sources = [ "arcore_install_helper.h" ]
+    sources = [  ]
   }
 }
 

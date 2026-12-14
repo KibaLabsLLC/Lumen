@@ -7,22 +7,8 @@ source_set("testing") {
 
   sources = [
     "event_matchers.h",
-    "injector.cc",
-    "injector.h",
-    "toy_tab_context_menu_adapter.cc",
-    "toy_tab_context_menu_adapter.h",
-    "toy_tab_strip.cc",
-    "toy_tab_strip.h",
-    "toy_tab_strip_browser_adapter.cc",
-    "toy_tab_strip_browser_adapter.h",
-    "toy_tab_strip_event_bridge.cc",
-    "toy_tab_strip_event_bridge.h",
-    "toy_tab_strip_model_adapter.cc",
-    "toy_tab_strip_model_adapter.h",
     "toy_tab_strip_service_tracker.cc",
     "toy_tab_strip_service_tracker.h",
-    "toy_tab_strip_translation_adapter.cc",
-    "toy_tab_strip_translation_adapter.h",
   ]
 
   deps = [

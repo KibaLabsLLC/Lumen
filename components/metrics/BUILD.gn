@@ -408,22 +408,6 @@ if (!is_cronet_build) {
     ]
   }
 
-        "content/content_stability_metrics_provider.cc",
-        "content/content_stability_metrics_provider.h",
-        "content/extensions_helper.h",
-        "content/gpu_metrics_provider.cc",
-        "content/gpu_metrics_provider.h",
-        "content/metrics_services_web_contents_observer.cc",
-        "content/metrics_services_web_contents_observer.h",
-        "content/rendering_perf_metrics_provider.cc",
-        "content/rendering_perf_metrics_provider.h",
-        "content/subprocess_metrics_provider.cc",
-        "content/subprocess_metrics_provider.h",
-        "//base",
-        "//components/metrics/mapping",
-        "//components/metrics/private_metrics",
-        "//extensions/buildflags",
-        "//gpu/config",
   static_library("net") {
     sources = [
       "net/cellular_logic_helper.cc",
@@ -700,9 +684,6 @@ if (!is_cronet_build) {
       deps += [ "//ios/web/public/test" ]
     } else {
       sources += [
-        "content/content_stability_metrics_provider_unittest.cc",
-        "content/gpu_metrics_provider_unittest.cc",
-        "content/subprocess_metrics_provider_unittest.cc",
       ]
       deps += [ "//extensions/buildflags" ]
     }

@@ -12,15 +12,9 @@ mojom("mojo_bindings") {
 
 source_set("webui") {
   sources = [
-    "help_bubble_handler.cc",
-    "help_bubble_handler.h",
-    "help_bubble_webui.cc",
-    "help_bubble_webui.h",
   ]
   if (!is_android) {
     sources += [
-      "floating_webui_help_bubble_factory.cc",
-      "floating_webui_help_bubble_factory.h",
       "whats_new_registry.cc",
       "whats_new_registry.h",
       "whats_new_storage_service.h",

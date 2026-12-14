@@ -26,7 +26,6 @@ source_set("types") {
 
 source_set("tab_drag") {
   sources = [
-    "tab_drag_service_impl.cc",
     "tab_drag_service_impl.h",
   ]
 

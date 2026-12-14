@@ -30,15 +30,9 @@ component("storage_monitor") {
 
   if (is_win) {
     sources += [
-      "storage_monitor_win.cc",
-      "storage_monitor_win.h",
-      "volume_mount_watcher_win.cc",
-      "volume_mount_watcher_win.h",
     ]
   } else if (is_mac) {
     sources += [
-      "storage_monitor_mac.h",
-      "storage_monitor_mac.mm",
     ]
     frameworks = [
       "DiskArbitration.framework",
@@ -47,8 +41,6 @@ component("storage_monitor") {
     ]
   } else if (is_chromeos) {
     sources += [
-      "storage_monitor_chromeos.cc",
-      "storage_monitor_chromeos.h",
     ]
     deps += [
       "//chromeos/ash/components/dbus/cros_disks",
@@ -57,8 +49,6 @@ component("storage_monitor") {
 
     if (use_dbus) {
       sources += [
-        "mtp_manager_client_chromeos.cc",
-        "mtp_manager_client_chromeos.h",
         "storage_info_utils.cc",
         "storage_info_utils.h",
       ]
@@ -97,8 +87,6 @@ static_library("test_support") {
   sources = [
     "mock_removable_storage_observer.cc",
     "mock_removable_storage_observer.h",
-    "test_storage_monitor.cc",
-    "test_storage_monitor.h",
   ]
 
   public_deps = [
@@ -110,8 +98,6 @@ static_library("test_support") {
 
   if (is_chromeos) {
     sources += [
-      "test_media_transfer_protocol_manager_chromeos.cc",
-      "test_media_transfer_protocol_manager_chromeos.h",
     ]
     if (use_dbus) {
       deps += [ "//services/device/public/mojom" ]
@@ -120,10 +106,6 @@ static_library("test_support") {
 
   if (is_win) {
     sources += [
-      "test_storage_monitor_win.cc",
-      "test_storage_monitor_win.h",
-      "test_volume_mount_watcher_win.cc",
-      "test_volume_mount_watcher_win.h",
     ]
     deps += [ "//testing/gtest" ]
   }
@@ -156,8 +138,6 @@ source_set("unit_tests") {
         "//testing/gmock",
       ]
       sources += [
-        "mtp_manager_client_chromeos_unittest.cc",
-        "storage_monitor_chromeos_unittest.cc",
       ]
     }
   } else if (is_linux) {

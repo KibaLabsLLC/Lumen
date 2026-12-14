@@ -13,7 +13,6 @@ static_library("browser") {
   sources = [
     "geo_language_model.cc",
     "geo_language_model.h",
-    "geo_language_provider.cc",
     "geo_language_provider.h",
     "language_code_locator_provider.cc",
     "language_code_locator_provider.h",

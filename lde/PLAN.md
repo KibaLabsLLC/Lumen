@@ -1401,3 +1401,41 @@ LDE its own product and give a Wayland path to test on.
   `data` entries in `printing/BUILD.gn` that name `../pdf/test/data/` stay, but
   `pdf/test/data` is not on disk; GN does not check `data` paths, and the entry
   is `is_mac` only.
+- Every build file parses again, and no `sources` list names a gone file.
+
+  `gn gen` stopped at `components/metrics/BUILD.gn:411`: the body of the
+  deleted `content` target was left in place with no head. The class is the
+  same in 40 other build files: `f9c2ff8c33` cut the `sources` entries of the
+  deleted content files, and some cuts also took the target head, the `sources
+  = [` line or the closing `}`. Two lists of fixes:
+
+  - The six broken targets: `apps/BUILD.gn`,
+    `components/browser_apis/tab_drag/{destinations,sessions}/BUILD.gn`,
+    `components/browser_apis/tab_strip/{BUILD.gn,aggregation,types,utilities}/BUILD.gn`
+    and the tail of `third_party/liblouis/BUILD.gn`. The browser_apis files came
+    back from `a8657a52ce` and then lost their gone entries. `apps/BUILD.gn` is
+    now only `switches.cc`, `switches.h` and `test/app_window_waiter`, so the
+    `//content/*`, `//extensions/browser` and `//components/keyed_service/content`
+    deps are gone. `//components/tabs` deps are gone from `tab_strip`.
+  - 487 `sources`/`public`/`inputs` entries in 40 build files named a file that
+    is not on disk. A script cut them, and nothing else: `ash/BUILD.gn` (23
+    `scanner/*` entries), `components/performance_manager/BUILD.gn` (289),
+    `components/performance_manager/test_support/BUILD.gn` (28),
+    `components/storage_monitor/BUILD.gn` (20), `components/BUILD.gn` (17),
+    `media/cdm/BUILD.gn` (the `cdm_api` header), `device/BUILD.gn` (the `fido`
+    enclave tests) and the rest.
+
+  **Checked:** a structural scan of every `.gn`/`.gni` in the tree finds no
+  string outside a list, no unmatched bracket and no unclosed block. A second
+  scan over the tree finds no `sources`/`public`/`inputs` entry of a file that
+  is not on disk, apart from `gpu/webgpu/BUILD.gn` (`dawn_commit_hash.h`, a
+  generated header) and the `third_party/` trees that are not checked out here.
+  No `//content` or `//components/tabs` label is left in the tree. Braces,
+  parens and brackets balance in every changed build file. `git diff --check`
+  is clean.
+
+  **Not checked:** no `gn` in this workspace, so `gn gen` has not run again. The
+  targets now hold empty `sources` lists where every file was deleted. A label
+  is checked by directory only, not by target name, so a `:target` in a live
+  directory can still be wrong. `.icon` entries and `gpu/webgpu` are left alone:
+  they are relative to a template argument or a generated file.

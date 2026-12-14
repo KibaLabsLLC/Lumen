@@ -16,7 +16,6 @@ source_set("android") {
   sources = [
     "font_size_prefs_android.cc",
     "font_size_prefs_android.h",
-    "page_zoom_metrics.cc",
     "page_zoom_metrics.h",
   ]
   deps = [

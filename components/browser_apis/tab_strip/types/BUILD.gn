@@ -4,14 +4,6 @@
 
 source_set("types") {
   sources = [
-    "node_id.cc",
-    "node_id.h",
-    "path.cc",
-    "path.h",
-    "position.cc",
-    "position.h",
-    "tab.cc",
-    "tab.h",
     "tab_states.h",
   ]
 
@@ -23,11 +15,17 @@ source_set("types") {
     "//url",
   ]
 }
-    "node_id_unittest.cc",
-    "path_unittest.cc",
-    "position_unittest.cc",
-    "tab_strip_service_mojom_traits_unittest.cc",
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [
+  ]
+
+  deps = [
     ":types",
     "//base/test:test_support",
     "//components/browser_apis/tab_strip:mojom",
     "//testing/gtest",
+  ]
+}

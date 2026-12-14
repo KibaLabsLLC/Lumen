@@ -6,8 +6,6 @@ source_set("events") {
   sources = [
     "event.h",
     "event_observer.h",
-    "tab_strip_event_recorder.cc",
-    "tab_strip_event_recorder.h",
   ]
 
     "//components/browser_apis/tab_strip:mojom",
