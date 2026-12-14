@@ -20,10 +20,6 @@
 class PrefChangeRegistrar;
 class PrefService;
 
-namespace content {
-class RenderFrameHost;
-}  // namespace content
-
 namespace captions {
 
 class CaptionBubbleContext;
@@ -62,30 +58,22 @@ class CaptionControllerBase : public ui::NativeThemeObserver {
    public:
     virtual ~Listener() = default;
 
-    // Returns whether transcription is allowed for audio that originated in
-    // the RFH.
-    virtual bool IsTranscriptionAllowed(content::RenderFrameHost* rfh);
+    // Returns whether transcription is allowed.
+    virtual bool IsTranscriptionAllowed();
 
-    // Called when a transcription is received from the service for audio that
-    // originated in the RFH.  This may be null if the audio was not associated
-    // with any particulat RFH.
+    // Called when a transcription is received from the service.
     //
     // Transcriptions will halt if this returns false.
     virtual bool OnTranscription(
-        content::RenderFrameHost*,
         CaptionBubbleContext*,
         const media::SpeechRecognitionResult& result) = 0;
 
-    // Called when the audio stream has ended for audio from the
-    // RenderFrameHost, which may be null.
+    // Called when the audio stream has ended.
     virtual void OnAudioStreamEnd(
-        content::RenderFrameHost*,
         CaptionBubbleContext* caption_bubble_context) = 0;
 
-    // Called when the language is identified for audio from the
-    // RenderFrameHost, which may be null.
+    // Called when the language is identified.
     virtual void OnLanguageIdentificationEvent(
-        content::RenderFrameHost*,
         CaptionBubbleContext* caption_bubble_context,
         const media::mojom::LanguageIdentificationEventPtr& event) = 0;
 
@@ -106,9 +94,8 @@ class CaptionControllerBase : public ui::NativeThemeObserver {
   // to avoid issues if called during listener iteration.
   void RemoveSoon(Listener*);
 
-  // Returns whether at least one listener allows transcription for audio from
-  // `rfh`.
-  bool IsTranscriptionAllowed(content::RenderFrameHost* rfh);
+  // Returns whether at least one listener allows transcription.
+  bool IsTranscriptionAllowed();
 
   // Routes a transcription to all listeners.  Returns whether the transcription
   // was routed successfully, which currently means that at least one listener
@@ -117,17 +104,14 @@ class CaptionControllerBase : public ui::NativeThemeObserver {
   // there's at most one listener anyway.
   //
   // Transcriptions will halt if this returns false.
-  bool DispatchTranscription(content::RenderFrameHost* rfh,
-                             CaptionBubbleContext* caption_bubble_context,
+  bool DispatchTranscription(CaptionBubbleContext* caption_bubble_context,
                              const media::SpeechRecognitionResult& result);
 
   // Alerts all listeners that the audio stream has ended.
-  void OnAudioStreamEnd(content::RenderFrameHost* rfh,
-                        CaptionBubbleContext* caption_bubble_context);
+  void OnAudioStreamEnd(CaptionBubbleContext* caption_bubble_context);
 
   // Notifies all listeners about a language identification event.
   void OnLanguageIdentificationEvent(
-      content::RenderFrameHost* rfh,
       CaptionBubbleContext* caption_bubble_context,
       const media::mojom::LanguageIdentificationEventPtr& event);
 

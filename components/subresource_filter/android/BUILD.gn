@@ -50,8 +50,6 @@ robolectric_library("junit") {
 
 source_set("android") {
   sources = [
-    "ads_blocked_dialog.cc",
-    "ads_blocked_dialog.h",
     "subresource_filter_feature_map.cc",
   ]
   deps = [

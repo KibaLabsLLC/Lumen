@@ -75,7 +75,6 @@ class OfflinePageModelTaskified : public OfflinePageModel,
   void RemoveObserver(Observer* observer) override;
   void SavePage(const SavePageParams& save_page_params,
                 std::unique_ptr<OfflinePageArchiver> archiver,
-                content::WebContents* web_contents,
                 SavePageCallback callback) override;
   void AddPage(const OfflinePageItem& page, AddPageCallback callback) override;
   void MarkPageAccessed(int64_t offline_id) override;

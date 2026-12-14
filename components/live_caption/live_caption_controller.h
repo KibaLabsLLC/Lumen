@@ -20,10 +20,6 @@
 #include "ui/native_theme/caption_style.h"
 #include "ui/native_theme/native_theme_observer.h"
 
-namespace content {
-class BrowserContext;
-}
-
 namespace user_prefs {
 class PrefRegistrySyncable;
 }
@@ -51,7 +47,6 @@ class LiveCaptionController : public KeyedService,
       PrefService* profile_prefs,
       PrefService* global_prefs,
       const std::string& application_locale,
-      content::BrowserContext* browser_context,
       std::unique_ptr<CaptionControllerBase::Delegate> delegate = nullptr);
   ~LiveCaptionController() override;
   LiveCaptionController(const LiveCaptionController&) = delete;
@@ -102,7 +97,6 @@ class LiveCaptionController : public KeyedService,
   void MaybeSetLiveCaptionLanguage();
 
   raw_ptr<PrefService> global_prefs_ = nullptr;
-  raw_ptr<content::BrowserContext> browser_context_ = nullptr;
   const std::unique_ptr<LiveCaptionBubbleSettings> caption_bubble_settings_;
 
   // Whether Live Caption is enabled.

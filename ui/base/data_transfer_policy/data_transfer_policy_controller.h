@@ -16,10 +16,6 @@
 #include "base/types/optional_ref.h"
 #include "ui/base/data_transfer_policy/data_transfer_endpoint.h"
 
-namespace content {
-class RenderFrameHost;
-}
-
 namespace ui {
 
 struct FileInfo;
@@ -56,8 +52,6 @@ class COMPONENT_EXPORT(UI_BASE_DATA_TRANSFER_POLICY)
   // data is set to be in warning mode, this function will show a notification
   // to the user. If clipboard read is allowed, `callback` will be invoked with
   // true. Otherwise `callback` will be invoked with false.
-  // If the WebContents of `rfh` got destroyed before `callback` is invoked, the
-  // notification will get closed.
   // When pasting files, `pasted_content` contains a vector of the associated
   // pasted files. Otherwise, `pasted_content` contains the size of the pasted
   // data (text, image, etc...).
@@ -65,7 +59,6 @@ class COMPONENT_EXPORT(UI_BASE_DATA_TRANSFER_POLICY)
       base::optional_ref<const DataTransferEndpoint> data_src,
       base::optional_ref<const DataTransferEndpoint> data_dst,
       std::variant<size_t, std::vector<base::FilePath>> pasted_content,
-      content::RenderFrameHost* rfh,
       base::OnceCallback<void(bool)> paste_cb) = 0;
 
   // nullopt can be passed instead of `data_dst` and `data_src`. If dropping

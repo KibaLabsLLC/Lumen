@@ -16,13 +16,12 @@
 namespace remoting {
 
 std::unique_ptr<extensions::NativeMessageHost>
-CreateIt2MeNativeMessagingHostForChromeOS(
-    content::BrowserContext* browser_context) {
+CreateIt2MeNativeMessagingHostForChromeOS() {
   auto browser_interop = base::MakeRefCounted<BrowserInterop>();
 
   return std::make_unique<It2MeNativeMessagingHost>(
       /*needs_elevation=*/false, browser_interop->CreatePolicyWatcher(),
-      browser_interop->CreateChromotingHostContext(browser_context),
+      browser_interop->CreateChromotingHostContext(),
       std::make_unique<It2MeHostFactory>());
 }
 

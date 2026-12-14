@@ -36,16 +36,6 @@ namespace metrics {
 class UkmRecorderInterface;
 }  // namespace metrics
 
-namespace content {
-class BtmNavigationHandle;
-class BtmServiceImpl;
-namespace webid {
-class Metrics;
-}  // namespace webid
-class PaymentAppProviderUtil;
-class RenderFrameHostImpl;
-}  // namespace content
-
 namespace extensions {
 class ManifestV2Handler;
 class ExtensionContextMenuModel;
@@ -122,30 +112,9 @@ class METRICS_EXPORT UkmRecorder {
   // session.
   static SourceId GetNewSourceID();
 
-  // Gets new source Id for PAYMENT_APP_ID type and updates the source URL to
-  // the scope of the app. This method should only be called by
-  // PaymentAppProviderUtil class when the payment app window is opened.
-  static SourceId GetSourceIdForPaymentAppFromScope(
-      base::PassKey<content::PaymentAppProviderUtil>,
-      const GURL& payment_app_from_scope_url);
-
-  // Gets a new SourceId for WEB_IDENTITY_ID type and updates the source URL
-  // from the identity provider. This method should only be called in the
-  // FedCmMetrics class.
-  static SourceId GetSourceIdForWebIdentityFromScope(
-      base::PassKey<content::webid::Metrics>,
-      const GURL& provider_url);
-
   static SourceId GetSourceIdForWebIdentityFromScope(
       base::PassKey<login_detection::IdentityProviderMetrics>,
       const GURL& provider_url);
-
-  // Gets a new SourceId of REDIRECT_ID type and updates the source URL
-  // from the redirect chain. This method should only be called in the
-  // BtmNavigationHandle class.
-  static SourceId GetSourceIdForRedirectUrl(
-      base::PassKey<content::BtmNavigationHandle>,
-      const GURL& redirect_url);
 
   static SourceId GetSourceIdForRedirectUrl(
       base::PassKey<extensions::declarative_net_request::RulesetManager>,
@@ -178,12 +147,6 @@ class METRICS_EXPORT UkmRecorder {
   static SourceId GetSourceIdForExtensionUrl(
       base::PassKey<extensions::TabHelper>,
       const GURL& extension_url);
-
-  // Gets a new SourceId of REDIRECT_ID type and updates the source URL to the
-  // given domain. This method should only be called in the BtmServiceImpl
-  // class for sites in the BTM database. `site` must be a registrable domain.
-  static SourceId GetSourceIdForBtmSite(base::PassKey<content::BtmServiceImpl>,
-                                        const std::string& site);
 
   // Gets a new SourceId of CHROMEOS_WEBSITE_ID type. This should be only
   // used for recording ChromeOS website stats.
@@ -276,7 +239,6 @@ class METRICS_EXPORT UkmRecorder {
   friend UkmBackgroundRecorderService;
   friend metrics::UkmRecorderInterface;
   friend PermissionUmaUtil;
-  friend content::RenderFrameHostImpl;
 
   // Associates the SourceId with a URL. Most UKM recording code should prefer
   // to use a shared SourceId that is already associated with a URL, rather

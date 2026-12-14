@@ -14,12 +14,6 @@ class Clock;
 class TickClock;
 }  // namespace base
 
-namespace content {
-class BrowserContext;
-class StoragePartition;
-class StoragePartitionConfig;
-}  // namespace content
-
 namespace ash::graduation {
 
 // A checked observer which receives notification of changes to the
@@ -45,12 +39,6 @@ class ASH_PUBLIC_EXPORT GraduationManager {
   // Returns the language tag of the device's current locale, adjusted to the
   // form expected by Google web properties.
   virtual base::i18n::LanguageTag GetLanguageCode() const = 0;
-
-  //  Returns storage partition for a given `context` and
-  //  `storage_partition_config`.
-  virtual content::StoragePartition* GetStoragePartition(
-      content::BrowserContext* context,
-      const content::StoragePartitionConfig& storage_partition_config) = 0;
 
   // Adds the specified observer to be notified of updates to the Graduation
   // app.

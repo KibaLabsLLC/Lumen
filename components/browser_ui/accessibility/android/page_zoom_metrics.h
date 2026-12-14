@@ -8,10 +8,6 @@
 #include "services/metrics/public/cpp/ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace browser_ui {
 
 /*
@@ -21,10 +17,6 @@ class PageZoomMetrics {
  public:
   PageZoomMetrics();
   ~PageZoomMetrics();
-
-  // Logs UKM with the current zoom level for the specified WebContents.
-  void LogZoomLevelUKM(content::WebContents* web_contents,
-                       double new_zoom_level);
 
   // Helper function for UKM logging
   static void LogZoomLevelUKMHelper(ukm::SourceId ukm_source_id,

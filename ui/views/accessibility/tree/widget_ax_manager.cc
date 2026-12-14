@@ -610,11 +610,6 @@ bool WidgetAXManager::ShouldSuppressAXLoadComplete() {
   return true;
 }
 
-content::WebContentsAccessibility*
-WidgetAXManager::AccessibilityGetWebContentsAccessibility() {
-  return nullptr;
-}
-
 bool WidgetAXManager::AccessibilityIsWebContentSource() {
   return false;
 }

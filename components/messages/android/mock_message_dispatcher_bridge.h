@@ -18,7 +18,6 @@ class MockMessageDispatcherBridge : public MessageDispatcherBridge {
   MOCK_METHOD(bool,
               EnqueueMessage,
               (MessageWrapper * message,
-               content::WebContents* web_contents,
                MessageScopeType scope_type,
                MessagePriority priority),
               (override));

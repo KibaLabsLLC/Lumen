@@ -90,8 +90,6 @@ class SafeBrowsingUrlCheckerImpl : public mojom::SafeBrowsingUrlChecker {
       int load_flags,
       bool has_user_gesture,
       scoped_refptr<UrlCheckerDelegate> url_checker_delegate,
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter,
       base::WeakPtr<web::WebState> weak_web_state,
       security_interstitials::UnsafeResource::RenderProcessId render_process_id,
       const security_interstitials::UnsafeResource::RenderFrameToken&
@@ -272,12 +270,11 @@ class SafeBrowsingUrlCheckerImpl : public mojom::SafeBrowsingUrlChecker {
   const int load_flags_;
   const bool has_user_gesture_;
   // TODO(https://crbug.com/40683815): |weak_web_state_| is only used on iOS,
-  // and |web_contents_getter_|, |render_process_id_|, |render_frame_token_|,
-  // and |frame_tree_node_id_| are used on all other platforms.  This class
-  // should be refactored to use only the common functionality can be shared
-  // across platforms. Note that this blocks the refactoring of
-  // components/security_interstitials, https://crbug.com/40686246.
-  base::RepeatingCallback<content::WebContents*()> web_contents_getter_;
+  // and |render_process_id_|, |render_frame_token_|, and |frame_tree_node_id_|
+  // are used on all other platforms.  This class should be refactored to use
+  // only the common functionality can be shared across platforms. Note that
+  // this blocks the refactoring of components/security_interstitials,
+  // https://crbug.com/40686246.
   const security_interstitials::UnsafeResource::RenderProcessId
       render_process_id_ =
           security_interstitials::UnsafeResource::kNoRenderProcessId;

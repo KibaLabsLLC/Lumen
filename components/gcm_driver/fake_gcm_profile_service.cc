@@ -200,19 +200,6 @@ void FakeGCMProfileService::CustomFakeGCMDriver::DeleteToken(
       app_id, authorized_entity, scope, std::move(callback));
 }
 
-// static
-std::unique_ptr<KeyedService> FakeGCMProfileService::Build(
-    content::BrowserContext* context) {
-  auto custom_driver = std::make_unique<CustomFakeGCMDriver>();
-  CustomFakeGCMDriver* custom_driver_ptr = custom_driver.get();
-
-  std::unique_ptr<FakeGCMProfileService> service =
-      std::make_unique<FakeGCMProfileService>(std::move(custom_driver));
-
-  custom_driver_ptr->SetService(service.get());
-  return service;
-}
-
 FakeGCMProfileService::FakeGCMProfileService(
     std::unique_ptr<instance_id::FakeGCMDriverForInstanceID> fake_gcm_driver)
     : GCMProfileService(std::move(fake_gcm_driver)) {}

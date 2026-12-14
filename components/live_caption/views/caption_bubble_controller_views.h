@@ -62,8 +62,7 @@ class CaptionBubbleControllerViews
   // Called when a transcription is received from the service. Returns whether
   // the transcription result was set on the caption bubble successfully.
   // Transcriptions will halt if this returns false.
-  bool OnTranscription(content::RenderFrameHost* rfh,
-                       CaptionBubbleContext* caption_bubble_context,
+  bool OnTranscription(CaptionBubbleContext* caption_bubble_context,
                        const media::SpeechRecognitionResult& result) override;
 
   // Called when the speech service has an error.
@@ -74,8 +73,7 @@ class CaptionBubbleControllerViews
       OnDoNotShowAgainClickedCallback error_silenced_callback) override;
 
   // Called when the audio stream has ended.
-  void OnAudioStreamEnd(content::RenderFrameHost* rfh,
-                        CaptionBubbleContext* caption_bubble_context) override;
+  void OnAudioStreamEnd(CaptionBubbleContext* caption_bubble_context) override;
 
   // Called when the caption style changes.
   void UpdateCaptionStyle(
@@ -85,7 +83,6 @@ class CaptionBubbleControllerViews
   bool IsGenericErrorMessageVisibleForTesting() override;
   std::string GetBubbleLabelTextForTesting() override;
   void OnLanguageIdentificationEvent(
-      content::RenderFrameHost* rfh,
       CaptionBubbleContext* caption_bubble_context,
       const media::mojom::LanguageIdentificationEventPtr& event) override;
   void CloseActiveModelForTesting() override;

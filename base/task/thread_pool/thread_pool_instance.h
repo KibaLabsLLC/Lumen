@@ -18,12 +18,6 @@ namespace gin {
 class V8Platform;
 }
 
-namespace content {
-// Can't use the FRIEND_TEST_ALL_PREFIXES macro because the test is in a
-// different namespace.
-class BrowserMainLoopTest_CreateThreadsInSingleProcess_Test;
-}  // namespace content
-
 namespace base {
 
 class ThreadPoolTestHelpers;
@@ -249,7 +243,6 @@ class BASE_EXPORT ThreadPoolInstance {
   friend class ScopedThreadPoolExecutionFence;
   friend class ThreadPoolTestHelpers;
   friend class gin::V8Platform;
-  friend class content::BrowserMainLoopTest_CreateThreadsInSingleProcess_Test;
 
   // Returns the maximum number of non-single-threaded tasks that can run
   // concurrently in the foreground thread group.

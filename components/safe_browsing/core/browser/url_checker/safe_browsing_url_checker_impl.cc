@@ -138,7 +138,6 @@ SafeBrowsingUrlCheckerImpl::SafeBrowsingUrlCheckerImpl(
     int load_flags,
     bool has_user_gesture,
     scoped_refptr<UrlCheckerDelegate> url_checker_delegate,
-    const base::RepeatingCallback<content::WebContents*()>& web_contents_getter,
     base::WeakPtr<web::WebState> weak_web_state,
     UnsafeResource::RenderProcessId render_process_id,
     const UnsafeResource::RenderFrameToken& render_frame_token,
@@ -160,7 +159,6 @@ SafeBrowsingUrlCheckerImpl::SafeBrowsingUrlCheckerImpl(
     : headers_(headers),
       load_flags_(load_flags),
       has_user_gesture_(has_user_gesture),
-      web_contents_getter_(web_contents_getter),
       render_process_id_(render_process_id),
       render_frame_token_(render_frame_token),
       frame_tree_node_id_(frame_tree_node_id),
@@ -315,17 +313,12 @@ void SafeBrowsingUrlCheckerImpl::OnUrlResultInternalAndMaybeDeleteSelf(
       threat_type == SB_THREAT_TYPE_WARNABLE_SUSPICIOUS_SITE) {
     state_ = STATE_NONE;
 
-    if (threat_type == SB_THREAT_TYPE_SUSPICIOUS_SITE) {
-      url_checker_delegate_->NotifySuspiciousSiteDetected(web_contents_getter_);
-    }
-
     if (threat_type == SB_THREAT_TYPE_WARNABLE_SUSPICIOUS_SITE &&
         (navigation_id_.has_value() || weak_web_state_)) {
       UnsafeResource resource =
           MakeUnsafeResource(url, threat_type, threat_source.value(),
                              std::move(rt_lookup_response), performed_check);
-      url_checker_delegate_->ShowSuspiciousSiteWarning(resource,
-                                                       web_contents_getter_);
+      url_checker_delegate_->ShowSuspiciousSiteWarning(resource);
     }
 
     if (!RunNextCallbackAndMaybeDeleteSelf(
@@ -340,10 +333,6 @@ void SafeBrowsingUrlCheckerImpl::OnUrlResultInternalAndMaybeDeleteSelf(
   }
 
   if (is_prefetch) {
-    // Destroy the prefetch with FINAL_STATUS_SAFE_BROWSING.
-    url_checker_delegate_->MaybeDestroyNoStatePrefetchContents(
-        web_contents_getter_);
-
     BlockAndProcessUrlsAndMaybeDeleteSelf(
         /*showed_interstitial=*/false,
         /*has_post_commit_interstitial_skipped=*/false, performed_check);
@@ -509,8 +498,7 @@ SafeBrowsingUrlCheckerImpl::KickOffLookupMechanism(const GURL& url) {
         url, url_checker_delegate_->GetThreatTypes(), database_manager_,
         can_check_db_, can_check_high_confidence_allowlist_,
         url_lookup_service_metric_suffix_, ui_task_runner_,
-        url_lookup_service_on_ui_, url_checker_delegate_, web_contents_getter_,
-        tab_id_,
+        url_lookup_service_on_ui_, url_checker_delegate_, tab_id_,
         should_run_background_hprt_check
             ? GetHashRealTimeLookupMechanism(
                   url, can_use_hash_real_time_service_background_only,

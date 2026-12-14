@@ -13,10 +13,6 @@
 #include "device/vr/openxr/openxr_platform.h"
 #include "device/vr/openxr/openxr_platform_helper.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace webxr {
 
 // Android specific implementation of the OpenXrPlatformHelper.
@@ -34,7 +30,7 @@ class OpenXrPlatformHelperAndroid : public device::OpenXrPlatformHelper {
   // Queries whether or not the hardware can currently support an OpenXR session
   // and updates a few internal values about the kinds of sessions that can be
   // supported. Returns false if the device cannot support OpenXR.
-  bool CheckHardwareSupport(content::WebContents* web_contents);
+  bool CheckHardwareSupport();
 
   // OpenXrPlatformHelper
   std::unique_ptr<device::OpenXrGraphicsBinding> GetGraphicsBinding() override;
@@ -53,8 +49,7 @@ class OpenXrPlatformHelperAndroid : public device::OpenXrPlatformHelper {
  private:
   // Creates a temporary XrInstance that's only used for querying information
   // about the OpenXR system, and not able to present session content.
-  XrResult CreateTemporaryInstance(XrInstance* instance,
-                                   content::WebContents* web_contents);
+  XrResult CreateTemporaryInstance(XrInstance* instance);
 
   void OnInstanceCreateFailure() override;
 

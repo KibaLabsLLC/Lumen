@@ -228,38 +228,6 @@ int NumberOfPhysicalCores();
 namespace component_updater {
 class ScopedAllowWaitForProductComponentInstallExit;
 }  // namespace component_updater
-namespace content {
-class BrowserGpuChannelHostFactory;
-class BrowserMainLoop;
-class BrowserProcessIOThread;
-class BrowserTestBase;
-#if BUILDFLAG(IS_IOS)
-class ContentMainRunnerImpl;
-#endif  // BUILDFLAG(IS_IOS)
-class DesktopCaptureDevice;
-class DWriteFontCollectionProxy;
-class DWriteFontProxyImpl;
-class InProcessUtilityThread;
-class NestedMessagePumpAndroid;
-class NetworkServiceInstancePrivate;
-class PepperPrintSettingsManagerImpl;
-class RenderProcessHostImpl;
-class RenderProcessHost;
-class RenderWidgetHostViewMac;
-class RendererBlinkPlatformImpl;
-class SandboxHostLinux;
-class ScopedAllowWaitForDebugURL;
-class ServiceWorkerContextClient;
-class ShellPathProvider;
-class SlowWebPreferenceCache;
-class SynchronousCompositor;
-class SynchronousCompositorHost;
-class SynchronousCompositorSyncCallBridge;
-class ScopedAllowBlockingForViewAura;
-class TextInputClientMac;
-class WebContentsViewMac;
-base::File CreateFileForDrop(base::FilePath*);
-}  // namespace content
 namespace cronet {
 class CronetPrefsManager;
 class CronetContext;
@@ -353,9 +321,6 @@ class V4L2DevicePoller;  // TODO(crbug.com/41486289): remove this.
 }  // namespace media
 namespace memory_instrumentation {
 class OSMetrics;
-}
-namespace content {
-class UserLevelMemoryPressureSignalGenerator;
 }
 namespace metrics {
 class CleanExitBeacon;
@@ -621,17 +586,6 @@ class BASE_EXPORT ScopedAllowBlocking {
   friend class base::win::ScopedAllowBlockingForUser32AndGdi32;
   friend class base::win::ScopedAllowBlockingForUserAccountControl;
   friend class chromecast::CrashUtil;
-  friend class content::BrowserProcessIOThread;
-  friend class content::DWriteFontProxyImpl;
-  friend class content::NetworkServiceInstancePrivate;
-  friend class content::PepperPrintSettingsManagerImpl;
-  friend class content::RenderProcessHostImpl;
-  friend class content::RenderWidgetHostViewMac;  // http://crbug.com/121917
-  friend class content::
-      ScopedAllowBlockingForViewAura;  // http://crbug.com/332579
-  friend class content::ShellPathProvider;
-  friend class content::UserLevelMemoryPressureSignalGenerator;
-  friend class content::WebContentsViewMac;
   friend class cronet::CronetContext;
   friend class cronet::CronetPrefsManager;
   friend class crypto::ScopedAllowBlockingForNSS;  // http://crbug.com/59847
@@ -667,7 +621,6 @@ class BASE_EXPORT ScopedAllowBlocking {
 #endif
 #if BUILDFLAG(IS_WIN)
   friend class base::win::OSInfo;
-  friend class content::SlowWebPreferenceCache;  // http://crbug.com/1262162
   friend class media::GpuMojoMediaClientWin;     // https://crbug.com/360642944
   friend class gfx::WUCBackdrop;
 #endif
@@ -695,8 +648,6 @@ class BASE_EXPORT ScopedAllowBlocking {
   friend void chrome::SessionEnding();
   friend bool chromeos::system::IsCoreSchedulingAvailable();
   friend int chromeos::system::NumberOfPhysicalCores();
-  friend base::File content::CreateFileForDrop(
-      base::FilePath* file_path);  // http://crbug.com/110709
   friend bool disk_cache::CleanupDirectorySync(const base::FilePath&);
   friend bool gl::init::InitializeStaticGLBindings(gl::GLImplementationParts);
   friend void printing::DumpMetafileIfDebugEnabled(
@@ -769,11 +720,6 @@ class BASE_EXPORT ScopedAllowBaseSyncPrimitives {
   friend class base::internal::GetAppOutputScopedAllowBaseSyncPrimitives;
   friend class cc::CategorizedWorkerPoolJob;
   friend class component_updater::ScopedAllowWaitForProductComponentInstallExit;
-  friend class content::BrowserMainLoop;
-  friend class content::BrowserProcessIOThread;
-  friend class content::DWriteFontCollectionProxy;
-  friend class content::RendererBlinkPlatformImpl;
-  friend class content::ServiceWorkerContextClient;
   friend class device::UsbContext;
   friend class enterprise_connectors::LinuxKeyRotationCommand;
   friend class gpu::GpuPersistentCache;
@@ -867,14 +813,6 @@ class BASE_EXPORT
   friend class cc::CategorizedWorkerPoolJob;
   friend class cc::CategorizedWorkerPool;
   friend class cc::TileTaskManagerImpl;
-  friend class content::DesktopCaptureDevice;
-  friend class content::InProcessUtilityThread;
-  friend class content::RenderProcessHost;
-  friend class content::SandboxHostLinux;
-  friend class content::ScopedAllowWaitForDebugURL;
-  friend class content::SynchronousCompositor;
-  friend class content::SynchronousCompositorHost;
-  friend class content::SynchronousCompositorSyncCallBridge;
   friend class gpu::MappableBufferAHB;
   friend class gpu::MappableBufferDXGI;
   friend class media::AudioInputDevice;
@@ -894,9 +832,6 @@ class BASE_EXPORT
   friend class ::chromeos::BlockingMethodCaller;  // http://crbug.com/125360
   friend class base::Thread;                      // http://crbug.com/918039
   friend class cc::CompletionEvent;               // http://crbug.com/902653
-  friend class content::
-      BrowserGpuChannelHostFactory;           // http://crbug.com/125248
-  friend class content::TextInputClientMac;   // http://crbug.com/121917
   friend class dbus::Bus;                     // http://crbug.com/125222
   friend class dbus_xdg::FileTransferPortal;  // https://crbug.com/40398800
   friend class discardable_memory::
@@ -1020,11 +955,6 @@ class BASE_EXPORT PermanentThreadAllowance {
  private:
   // Sorted by class name (with namespace)
   friend class base::TestCustomDisallow;
-  friend class content::BrowserMainLoop;
-  friend class content::BrowserTestBase;
-#if BUILDFLAG(IS_IOS)
-  friend class content::ContentMainRunnerImpl;
-#endif  // BUILDFLAG(IS_IOS)
   friend class web::WebMainLoop;
 
   static void AllowBlocking();

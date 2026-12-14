@@ -28,13 +28,6 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
-namespace content {
-// `RenderFrameHostImpl` is a `//content`-internal type, but it's okay, because:
-// * This forward-declaration only leaks the name of the type
-// * This is needed for `PassKey`-based visibility delegation/restriction below
-class RenderFrameHostImpl;
-}  // namespace content
-
 namespace network {
 class PendingSharedURLLoaderFactory;
 }  // namespace network
@@ -89,16 +82,6 @@ class COMPONENTS_DOWNLOAD_EXPORT DownloadUrlParameters {
   // non-privileged frame.
   DownloadUrlParameters(
       const GURL& url,
-      const net::NetworkTrafficAnnotationTag& traffic_annotation);
-
-  // `base::PassKey` to shepherd potential callers to instead go through
-  // `content::RenderFrameHost::CreateDownloadUrlParameters`.
-  DownloadUrlParameters(
-      base::PassKey<content::RenderFrameHostImpl>,
-      const GURL& url,
-      std::optional<url::Origin> initiator,
-      int render_process_host_id,
-      int render_frame_host_routing_id,
       const net::NetworkTrafficAnnotationTag& traffic_annotation);
 
   DownloadUrlParameters(const DownloadUrlParameters&) = delete;

@@ -28,8 +28,7 @@ class CardboardDeviceProvider : public device::VRDeviceProvider {
   CardboardDeviceProvider(const CardboardDeviceProvider&) = delete;
   CardboardDeviceProvider& operator=(const CardboardDeviceProvider&) = delete;
 
-  void Initialize(device::VRDeviceProviderClient* client,
-                  content::WebContents* initializing_web_contents) override;
+  void Initialize(device::VRDeviceProviderClient* client) override;
   bool Initialized() override;
 
  private:

@@ -42,7 +42,7 @@ class TestCaptionControllerBase : public CaptionControllerBase {
 class MockListener : public CaptionControllerBase::Listener {
  public:
   explicit MockListener(bool* free_flag = nullptr) : free_flag_(free_flag) {
-    ON_CALL(*this, IsTranscriptionAllowed(_)).WillByDefault(Return(true));
+    ON_CALL(*this, IsTranscriptionAllowed()).WillByDefault(Return(true));
   }
   ~MockListener() override {
     if (free_flag_) {
@@ -52,23 +52,21 @@ class MockListener : public CaptionControllerBase::Listener {
 
   MOCK_METHOD(bool,
               OnTranscription,
-              (content::RenderFrameHost*,
-               CaptionBubbleContext*,
+              (CaptionBubbleContext*,
                const media::SpeechRecognitionResult&),
               (override));
   MOCK_METHOD(void,
               OnAudioStreamEnd,
-              (content::RenderFrameHost*, CaptionBubbleContext*),
+              (CaptionBubbleContext*),
               (override));
   MOCK_METHOD(void,
               OnLanguageIdentificationEvent,
-              (content::RenderFrameHost*,
-               CaptionBubbleContext*,
+              (CaptionBubbleContext*,
                const media::mojom::LanguageIdentificationEventPtr&),
               (override));
   MOCK_METHOD(bool,
               IsTranscriptionAllowed,
-              (content::RenderFrameHost*),
+              (),
               (override));
 
  private:
@@ -103,18 +101,16 @@ class MockCaptionBubbleController : public CaptionBubbleController {
   // CaptionControllerBase::Listener
   MOCK_METHOD(bool,
               OnTranscription,
-              (content::RenderFrameHost*,
-               CaptionBubbleContext*,
+              (CaptionBubbleContext*,
                const media::SpeechRecognitionResult&),
               (override));
   MOCK_METHOD(void,
               OnAudioStreamEnd,
-              (content::RenderFrameHost*, CaptionBubbleContext*),
+              (CaptionBubbleContext*),
               (override));
   MOCK_METHOD(void,
               OnLanguageIdentificationEvent,
-              (content::RenderFrameHost*,
-               CaptionBubbleContext*,
+              (CaptionBubbleContext*,
                const media::mojom::LanguageIdentificationEventPtr&),
               (override));
 
@@ -221,8 +217,8 @@ TEST_F(CaptionControllerBaseTest, CaptionBubbleControllerReceivesCallbacks) {
       CreateController(std::make_unique<MockCaptionControllerDelegate>(
           std::move(mock_bubble_controller)));
   controller_under_test->create_ui_for_testing();
-  EXPECT_CALL(*mock_bubble_controller_raw, OnAudioStreamEnd(nullptr, nullptr));
-  controller_under_test->OnAudioStreamEnd(nullptr, nullptr);
+  EXPECT_CALL(*mock_bubble_controller_raw, OnAudioStreamEnd(nullptr));
+  controller_under_test->OnAudioStreamEnd(nullptr);
 }
 
 TEST_F(CaptionControllerBaseTest, CaptionBubbleAliasIsAddedAndRemoved) {
@@ -247,13 +243,11 @@ TEST_F(CaptionControllerBaseTest, ListenersReceiveTranscription) {
   MockCaptionBubbleContext context;
 
   auto listener = std::make_unique<MockListener>();
-  content::RenderFrameHost* rfh =
-      reinterpret_cast<content::RenderFrameHost*>(listener.get());
-  EXPECT_CALL(*listener, OnAudioStreamEnd(rfh, &context));
+  EXPECT_CALL(*listener, OnAudioStreamEnd(&context));
 
   auto controller_under_test = CreateController();
   controller_under_test->AddListener(std::move(listener));
-  controller_under_test->OnAudioStreamEnd(rfh, &context);
+  controller_under_test->OnAudioStreamEnd(&context);
 }
 
 TEST_F(CaptionControllerBaseTest, TranscriptionStopsIfNoListeners) {
@@ -261,8 +255,7 @@ TEST_F(CaptionControllerBaseTest, TranscriptionStopsIfNoListeners) {
   media::SpeechRecognitionResult result;
 
   auto controller_under_test = CreateController();
-  EXPECT_FALSE(controller_under_test->DispatchTranscription(
-      /*rfh=*/nullptr, &context, result));
+  EXPECT_FALSE(controller_under_test->DispatchTranscription(&context, result));
 }
 
 TEST_F(CaptionControllerBaseTest, ListenersReceiveAudioEnd) {
@@ -270,13 +263,11 @@ TEST_F(CaptionControllerBaseTest, ListenersReceiveAudioEnd) {
   media::SpeechRecognitionResult result;
 
   auto listener = std::make_unique<MockListener>();
-  content::RenderFrameHost* rfh =
-      reinterpret_cast<content::RenderFrameHost*>(listener.get());
-  EXPECT_CALL(*listener, OnTranscription(rfh, &context, result));
+  EXPECT_CALL(*listener, OnTranscription(&context, result));
 
   auto controller_under_test = CreateController();
   controller_under_test->AddListener(std::move(listener));
-  controller_under_test->DispatchTranscription(rfh, &context, result);
+  controller_under_test->DispatchTranscription(&context, result);
 }
 
 TEST_F(CaptionControllerBaseTest, IsTranscriptionAllowedChecksListeners) {
@@ -286,27 +277,27 @@ TEST_F(CaptionControllerBaseTest, IsTranscriptionAllowedChecksListeners) {
           std::move(mock_bubble_controller)));
 
   // No listeners -> false.
-  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed(/*rfh=*/nullptr));
+  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed());
 
   // Creating the UI adds `CaptionBubbleController`, which uses the default
   // `Listener::IsTranscriptionAllowed` implementation -> still false.
   controller_under_test->create_ui_for_testing();
-  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed(/*rfh=*/nullptr));
+  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed());
 
   // Listener disallowing transcription -> false even with bubble listener
   // present.
   auto listener1 = std::make_unique<MockListener>();
-  EXPECT_CALL(*listener1, IsTranscriptionAllowed(/*rfh=*/nullptr))
+  EXPECT_CALL(*listener1, IsTranscriptionAllowed())
       .WillRepeatedly(Return(false));
   controller_under_test->AddListener(std::move(listener1));
-  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed(/*rfh=*/nullptr));
+  EXPECT_FALSE(controller_under_test->IsTranscriptionAllowed());
 
   // Second listener allowing transcription -> true.
   auto listener2 = std::make_unique<MockListener>();
-  EXPECT_CALL(*listener2, IsTranscriptionAllowed(/*rfh=*/nullptr))
+  EXPECT_CALL(*listener2, IsTranscriptionAllowed())
       .WillRepeatedly(Return(true));
   controller_under_test->AddListener(std::move(listener2));
-  EXPECT_TRUE(controller_under_test->IsTranscriptionAllowed(/*rfh=*/nullptr));
+  EXPECT_TRUE(controller_under_test->IsTranscriptionAllowed());
 }
 
 class CaptionControllerBaseListenerTest : public CaptionControllerBaseTest {

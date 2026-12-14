@@ -161,10 +161,6 @@ namespace constrained_window {
 class BrowserModalHelper;
 }
 
-namespace content {
-class ShellPlatformDelegate;
-}
-
 namespace crostini {
 class AppRestartDialog;
 }
@@ -417,7 +413,6 @@ class VIEWS_EXPORT WidgetDelegate {
     friend class ::ash::VirtualTrackpadView;
     friend class ::ash::hud_display::HUDDisplayView;
     friend class ::constrained_window::BrowserModalHelper;
-    friend class ::content::ShellPlatformDelegate;
     friend class ::crostini::AppRestartDialog;
     friend class ::extensions::WebFileHandlersPermissionHandler;
     friend class ::javascript_dialogs::AppModalDialogViewViews;

@@ -14,10 +14,6 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 
-namespace content {
-class BrowserContext;
-}
-
 namespace notebooks {
 
 class NotebooksInternalsPageHandler
@@ -27,7 +23,6 @@ class NotebooksInternalsPageHandler
   NotebooksInternalsPageHandler(
       mojo::PendingReceiver<notebooks_internals::mojom::PageHandler> receiver,
       mojo::PendingRemote<notebooks_internals::mojom::Page> page,
-      content::BrowserContext* browser_context,
       NotebooksEligibilityService* notebooks_eligibility_service);
   ~NotebooksInternalsPageHandler() override;
 
@@ -45,7 +40,6 @@ class NotebooksInternalsPageHandler
  private:
   mojo::Receiver<notebooks_internals::mojom::PageHandler> receiver_;
   mojo::Remote<notebooks_internals::mojom::Page> page_;
-  raw_ptr<content::BrowserContext> browser_context_;
   raw_ptr<NotebooksEligibilityService> notebooks_eligibility_service_;
   base::ScopedObservation<NotebooksEligibilityService,
                           NotebooksEligibilityService::Observer>

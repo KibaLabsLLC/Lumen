@@ -72,7 +72,7 @@ void TabSessionSource::Process(const proto::CustomInput& input,
     AddTabInfo(tab.session_tab, inputs);
     AddTabRanks(session_tag, tab.session_tab, inputs);
   }
-  if (tab.webcontents || tab.tab_android) {
+  if (tab.tab_android) {
     AddLocalTabInfo(tab, feature_processor_state, inputs);
   }
 

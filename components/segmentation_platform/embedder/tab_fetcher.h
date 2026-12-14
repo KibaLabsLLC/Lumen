@@ -14,9 +14,6 @@
 #include "components/sync_sessions/session_sync_service.h"
 #include "url/gurl.h"
 
-namespace content {
-class WebContents;
-}
 class TabAndroid;
 
 namespace segmentation_platform {
@@ -29,9 +26,7 @@ class TabFetcher {
     // For tabs from sync session.
     TabEntry(SessionID tab_id, const std::string& session_tag);
     // For tabs from local tab model.
-    TabEntry(SessionID tab_id,
-             content::WebContents* webcontents,
-             TabAndroid* tab_android);
+    TabEntry(SessionID tab_id, TabAndroid* tab_android);
 
     // Session tag that identifies the session across all devices. Only
     // available for synced tabs.
@@ -40,17 +35,14 @@ class TabFetcher {
     // A tab ID for the tab within the session.
     SessionID tab_id;
 
-    // An ID for local tab derived from web contents or tab pointer. Do not use
-    // the webcontents or tab by casting this pointer. Use the FindTab to fetch
-    // the pointer, since the tab or webcontents could have been destroyed.
-    raw_ptr<void, DanglingUntriaged> web_contents_data;
+    // An ID for local tab derived from the tab pointer. Do not use the tab by
+    // casting this pointer. Use the FindTab to fetch the pointer, since the tab
+    // could have been destroyed.
     raw_ptr<void> tab_android_data;
   };
 
   // Represents a local or foreign tab.
   struct Tab {
-    // Local tab's webcontents.
-    raw_ptr<content::WebContents, DanglingUntriaged> webcontents = nullptr;
     // Local tab's pointer, only available on Android.
     raw_ptr<TabAndroid> tab_android = nullptr;
     // Foreign tab's session data.

@@ -145,8 +145,7 @@ TEST_F(ComponentExtensionIMEManagerTest, LoadComponentExtensionIMETest) {
       const std::string input_method_id =
           extension_ime_util::GetComponentInputMethodID(
               ime_list_[i].id, ime_list_[i].engines[j].engine_id);
-      component_ext_mgr_->LoadComponentExtensionIME(nullptr /* profile */,
-                                                    input_method_id);
+      component_ext_mgr_->LoadComponentExtensionIME(input_method_id);
       EXPECT_EQ(ime_list_[i].id, mock_delegate_->last_loaded_extension_id());
     }
   }

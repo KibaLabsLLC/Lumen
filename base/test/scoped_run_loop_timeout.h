@@ -15,10 +15,6 @@
 #include "base/run_loop.h"
 #include "base/time/time.h"
 
-namespace content {
-FORWARD_DECLARE_TEST(ContentBrowserTest, RunTimeoutInstalled);
-}
-
 namespace base::test {
 
 FORWARD_DECLARE_TEST(TaskEnvironmentTest, SetsDefaultRunTimeout);
@@ -112,7 +108,6 @@ class ScopedRunLoopTimeout {
   FRIEND_TEST_ALL_PREFIXES(ScopedRunLoopRunTimeoutTest, TimesOut);
   FRIEND_TEST_ALL_PREFIXES(ScopedRunLoopRunTimeoutTest, RunTasksUntilTimeout);
   FRIEND_TEST_ALL_PREFIXES(TaskEnvironmentTest, SetsDefaultRunTimeout);
-  FRIEND_TEST_ALL_PREFIXES(content::ContentBrowserTest, RunTimeoutInstalled);
 
   // Exposes the RunLoopTimeout to the friend tests (see above).
   static const RunLoop::RunLoopTimeout* GetTimeoutForCurrentThread();

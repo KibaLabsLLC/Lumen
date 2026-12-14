@@ -31,13 +31,11 @@ LiveCaptionController::LiveCaptionController(
     PrefService* profile_prefs,
     PrefService* global_prefs,
     const std::string& application_locale,
-    content::BrowserContext* browser_context,
     std::unique_ptr<CaptionControllerBase::Delegate> delegate)
     : CaptionControllerBase(profile_prefs,
                             application_locale,
                             std::move(delegate)),
       global_prefs_(global_prefs),
-      browser_context_(browser_context),
       caption_bubble_settings_(
           std::make_unique<LiveCaptionBubbleSettings>(profile_prefs)) {
   base::UmaHistogramBoolean("Accessibility.LiveCaption.FeatureEnabled2",

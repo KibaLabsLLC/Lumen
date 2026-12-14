@@ -51,11 +51,6 @@ class AwMainDelegate;
 void InitIcuAndResourceBundleBrowserSide();
 }
 
-namespace content {
-struct MainFunctionParams;
-int RendererMain(MainFunctionParams);
-}  // namespace content
-
 namespace l10n_util {
 COMPONENT_EXPORT(UI_BASE)
 std::string GetApplicationLocale(std::string_view, bool);
@@ -83,7 +78,6 @@ class BASE_I18N_EXPORT DefaultIcuLocaleSetterKey {
   friend class ::WebEngineMainDelegate;
   friend class ::WebEngineBrowserMainParts;
   friend class ::ChromeMainDelegate;
-  friend int(::content::RendererMain)(::content::MainFunctionParams);
   friend std::string(::l10n_util::GetApplicationLocale)(std::string_view, bool);
 
   DefaultIcuLocaleSetterKey() = default;

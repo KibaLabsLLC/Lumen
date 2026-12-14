@@ -146,7 +146,6 @@ void OfflinePageModelTaskified::OnTaskQueueIsIdle() {}
 void OfflinePageModelTaskified::SavePage(
     const SavePageParams& save_page_params,
     std::unique_ptr<OfflinePageArchiver> archiver,
-    content::WebContents* web_contents,
     SavePageCallback callback) {
   // Skip saving the page that is not intended to be saved, like local file
   // page.
@@ -156,7 +155,7 @@ void OfflinePageModelTaskified::SavePage(
     return;
   }
 
-  // The web contents is not available if archiver is not created and passed.
+  // The page content is not available if archiver is not created and passed.
   if (!archiver) {
     InformSavePageDone(std::move(callback), SavePageResult::CONTENT_UNAVAILABLE,
                        save_page_params.client_id, kInvalidOfflineId);
@@ -187,7 +186,7 @@ void OfflinePageModelTaskified::SavePage(
   // coming from it takes place.
   OfflinePageArchiver* raw_archiver = archiver.get();
   raw_archiver->CreateArchive(
-      save_file_dir, create_archive_params, web_contents,
+      save_file_dir, create_archive_params,
       base::BindOnce(&OfflinePageModelTaskified::OnCreateArchiveDone,
                      weak_ptr_factory_.GetWeakPtr(), save_page_params,
                      offline_id, OfflineTimeNow(), std::move(archiver),

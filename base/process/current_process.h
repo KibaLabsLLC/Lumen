@@ -16,10 +16,6 @@
 #include "base/tracing/protos/chrome_enums.pbzero.h"
 #include "build/buildflag.h"
 
-namespace content::internal {
-class ProcessCpuTimeMetrics;
-}
-
 namespace tracing {
 class TraceEventDataSource;
 class CustomEventRecorder;
@@ -86,7 +82,6 @@ class BASE_EXPORT CurrentProcess {
    private:
     TypeKey() = default;
     friend class ::base::test::CurrentProcessForTest;
-    friend class ::content::internal::ProcessCpuTimeMetrics;
     friend class ::tracing::TraceEventDataSource;
     friend class ::tracing::CustomEventRecorder;
     friend class ::tracing::TrackNameRecorder;

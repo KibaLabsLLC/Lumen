@@ -9,10 +9,6 @@
 #include "components/background_task_scheduler/task_parameters.h"
 #include "components/keyed_service/core/simple_factory_key.h"
 
-namespace content {
-class BrowserContext;
-}  // namespace content
-
 namespace background_task {
 
 // Boolean parameter indicates whether the task needs to be rescheduled.
@@ -34,22 +30,11 @@ class BackgroundTask {
   // the following methods are invoked.
 
   // Callback invoked when chrome is running in service manager only mode. User
-  // can start executing the task here or save the params and wait till full
-  // browser is started and OnFullBrowserLoaded is invoked.
+  // can start executing the task here or save the params and wait till the
+  // browser is started.
   virtual void OnStartTaskInReducedMode(const TaskParameters& task_params,
                                         TaskFinishedCallback callback,
                                         SimpleFactoryKey* key) {}
-
-  // Callback invoked when Chrome is running in full browser mode. This is
-  // invoked only if the chrome was started in full browser mode.
-  virtual void OnStartTaskWithFullBrowser(
-      const TaskParameters& task_params,
-      TaskFinishedCallback callback,
-      content::BrowserContext* browser_context) {}
-
-  // Callback invoked whenever the full browser starts after starting first in
-  // service manager only mode.
-  virtual void OnFullBrowserLoaded(content::BrowserContext* browser_context) {}
 
   // Callback from BackgroundTaskScheduler when the system has determined that
   // the execution of the task must stop immediately, even before the

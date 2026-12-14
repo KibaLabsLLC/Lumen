@@ -1180,3 +1180,72 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn` and no compiler in this workspace, so nothing was
   built or run. Removing a `friend` cannot change behaviour; the 27 gesture
   enum swaps are read, not compiled.
+
+- **No code names a `content::` type.** The tree has no `content/` directory and
+  no `content` header, so every `content::Foo` in code was a dangling name. This
+  pass swept 136 files: 25 deleted, 111 edited.
+
+  - Deleted, because the file existed only to carry the type: the `content::`
+    observers and stubs `components/background_fetch/download_client.h`,
+    `components/ukm/content/source_url_recorder.h`,
+    `components/background_sync/background_sync_permission_context.{h,cc}`,
+    `components/download/content/public/context_menu_download.h`,
+    `components/accessibility/penguin/penguin_client.h`,
+    `components/credential_management/android/third_party_credential_manager_bridge.h`,
+    `components/browser_ui/client_certificate/android/ssl_client_certificate_request.h`,
+    `components/security_state/content/content_utils.h`,
+    `components/continuous_search/browser/search_result_extractor_client.h`,
+    `components/thin_webview/thin_webview_initializer.h` (header only),
+    `components/guest_contents/renderer/swap_render_frame.h`,
+    `components/record_replay/content/browser/content_record_replay_driver.h`,
+    `components/url_rewrite/renderer/url_request_rules_receiver.h`,
+    `components/webauthn/content/browser/immediate_request_rate_limiter.h`,
+    `components/on_load_script_injector/browser/on_load_script_injector_host.h`,
+    `components/subresource_filter/android/ads_blocked_dialog.h`,
+    `components/sensitive_content/sensitive_content_manager.h`,
+    `components/webxr/android/webxr_utils.h`,
+    `components/keyed_service/core/simple_key_map.{h,cc}` (a context-to-key map),
+    `device/gamepad/gamepad_monitor.{h,cc}` and
+    `device/gamepad/gamepad_haptics_manager.{h,cc}`, and
+    `ui/chromeos/strings/network/network_element_localized_strings_provider.h`.
+  - Friend declarations and forward declarations removed:
+    `base/threading/thread_restrictions.h` (26 friends),
+    `base/task/current_thread.h`, `base/task/thread_pool/thread_pool_instance.h`,
+    `base/process/current_process.h`, `base/files/file_util.h`,
+    `base/metrics/field_trial_list_including_low_anonymity.h`,
+    `base/test/scoped_run_loop_timeout.h`, `base/test/test_reg_util_win.h`,
+    `base/i18n/icubridge/default_icu_locale.h`,
+    `base/allocator/partition_allocator/.../raw_ptr.h`,
+    `mojo/public/cpp/bindings/sync_call_restrictions.h`,
+    `crypto/obsolete/md5.h`, `crypto/obsolete/sha1.h`,
+    `storage/browser/blob/blob_memory_controller.h`,
+    `ui/views/widget/widget_delegate.h`, `ui/accessibility/platform/*` test
+    friends.
+  - Cut methods and parameters: `url/origin.h` lost the `CreateWithNonce`
+    pass-key constructor; `services/metrics/public/cpp/ukm_recorder.*` lost four
+    source-id overloads; safe browsing lost the tab to show a warning and the
+    prefetch cancel hooks; offline pages lost the `WebContents` argument of
+    `CreateArchive`/`SavePage`; `device/vr` providers, `components/webxr/android`
+    and `components/live_caption` lost their `WebContents`/`RenderFrameHost`
+    arguments; `remoting/host` interop lost `BrowserContext`; `ui/base`
+    data-transfer policy and the ash IME manager lost theirs;
+    `ui/accessibility/platform` lost `AccessibilityGetWebContentsAccessibility`
+    and its override.
+  - Stale `BUILD.gn` entries removed for every deleted file, plus two files that
+    did not exist: `ukm/content/source_url_recorder_browsertest.cc` and
+    `security_state/content/android/security_state_model_android.cc`, and
+    `components/BUILD.gn` no longer lists the deleted client-certificate
+    browsertest.
+
+  **Not swept:** `components/services/storage/indexed_db/**` (40 files) writes
+  `namespace content::indexed_db`. That is a namespace the tree still defines,
+  not a type with no include. Renaming it is a separate rename pass.
+
+  **Checked:** a scan of every `.cc/.h/.cpp/.mm` outside `third_party/` and
+  `tools/` for `content::Name` on a non-comment line prints only the four
+  `namespace sensitive_content::features` lines. No file includes `content/`.
+  No `BUILD.gn` lists a deleted file. `git diff --check` is clean. Every edited
+  `.gn` file keeps balanced braces, and every edited source file keeps its
+  previous brace count. The removed APIs have no caller left in the tree.
+
+  **Not checked:** no `gn` and no compiler here, so nothing was built or run.

@@ -9,11 +9,6 @@
 #include "components/sessions/core/session_id.h"
 #include "url/gurl.h"
 
-namespace content {
-class RenderFrameHost;
-struct GlobalRenderFrameHostId;
-}
-
 namespace safe_browsing {
 using ReferrerChain =
     google::protobuf::RepeatedPtrField<safe_browsing::ReferrerChainEntry>;
@@ -34,15 +29,9 @@ class ReferrerChainProvider {
     ATTRIBUTION_FAILURE_TYPE_MAX
   };
 
-  virtual AttributionResult IdentifyReferrerChainByRenderFrameHost(
-      content::RenderFrameHost* render_frame_host,
-      int user_gesture_count_limit,
-      ReferrerChain* out_referrer_chain) = 0;
-
   virtual AttributionResult IdentifyReferrerChainByEventURL(
       const GURL& event_url,
       SessionID event_tab_id,
-      const content::GlobalRenderFrameHostId& event_outermost_main_frame_id,
       int user_gesture_count_limit,
       ReferrerChain* out_referrer_chain) = 0;
 

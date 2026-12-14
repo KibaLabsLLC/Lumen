@@ -15,9 +15,6 @@
 #include "components/offline_pages/core/background/request_queue_store.h"
 #include "components/offline_pages/core/background/scheduler.h"
 
-namespace content {
-class BrowserContext;
-}
 namespace network {
 class NetworkQualityTracker;
 }
@@ -61,9 +58,7 @@ class RequestCoordinatorStubTaco {
 
   // A factory function that can be used with
   // RequestCoordinatorFactory::SetTestingFactoryAndUse.
-  base::RepeatingCallback<
-      std::unique_ptr<KeyedService>(content::BrowserContext*)>
-  FactoryFunction();
+  base::RepeatingCallback<std::unique_ptr<KeyedService>()> FactoryFunction();
 
  private:
   base::WeakPtr<RequestCoordinatorStubTaco> GetWeakPtr() {
@@ -71,8 +66,7 @@ class RequestCoordinatorStubTaco {
   }
 
   static std::unique_ptr<KeyedService> InternalFactoryFunction(
-      base::WeakPtr<RequestCoordinatorStubTaco> taco,
-      content::BrowserContext*);
+      base::WeakPtr<RequestCoordinatorStubTaco> taco);
 
   bool store_overridden_ = false;
   bool queue_overridden_ = false;

@@ -23,13 +23,6 @@ namespace chromeos {
 class ChromeOsCdmFactory;
 }  // namespace chromeos
 
-namespace content {
-class AndroidOverlaySyncHelper;
-#if BUILDFLAG(IS_WIN)
-class DCOMPTextureFactory;
-#endif
-}  // namespace content
-
 namespace gpu {
 class CommandBufferProxyImpl;
 class GpuChannelHost;
@@ -103,8 +96,6 @@ class COMPONENT_EXPORT(MOJO_CPP_BINDINGS) SyncCallRestrictions {
  private:
   // DO NOT ADD ANY OTHER FRIEND STATEMENTS, talk to mojo/OWNERS first.
   // BEGIN ALLOWED USAGE.
-  // SynchronousCompositorHost is used for Android webview.
-  friend class content::SynchronousCompositorHost;
   friend class mojo::ScopedAllowSyncCallForTesting;
   friend class viz::GpuHostImpl;
   // For destroying the GL context/surface that draw to a platform window before
@@ -119,16 +110,10 @@ class COMPONENT_EXPORT(MOJO_CPP_BINDINGS) SyncCallRestrictions {
   // TODO(159346933) Remove once the origin isolation logic is moved outside of
   // cast media service.
   friend class chromecast::CastCdmOriginProvider;
-  // Android requires synchronous processing when overlay surfaces are
-  // destroyed, else behavior is undefined.
-  friend class content::AndroidOverlaySyncHelper;
   // GPU client code uses a few sync IPCs, grandfathered in from legacy IPC.
   friend class gpu::GpuChannelHost;
   friend class gpu::CommandBufferProxyImpl;
   friend class gpu::SharedImageInterfaceProxy;
-#if BUILDFLAG(IS_WIN)
-  friend class content::DCOMPTextureFactory;
-#endif
 #if BUILDFLAG(IS_MAC)
   friend class web_app::WebAppShortcutCopierSyncCallHelper;
 #endif

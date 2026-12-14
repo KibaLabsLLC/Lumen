@@ -51,7 +51,6 @@ class OfflinePageTestArchiver : public OfflinePageArchiver {
   // OfflinePageArchiver implementation:
   void CreateArchive(const base::FilePath& archives_dir,
                      const CreateArchiveParams& create_archive_params,
-                     content::WebContents* web_contents,
                      CreateArchiveCallback callback) override;
 
   // Completes the creation of archive. Should be used with |set_delayed| set to

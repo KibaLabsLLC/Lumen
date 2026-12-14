@@ -7,19 +7,15 @@
 
 #include "base/observer_list_types.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace find_in_page {
 
 class FindTabHelper;
 
 class FindResultObserver : public base::CheckedObserver {
  public:
-  virtual void OnFindResultAvailable(content::WebContents* web_contents) = 0;
+  virtual void OnFindResultAvailable() = 0;
 
-  virtual void OnFindEmptyText(content::WebContents* web_contents) {}
+  virtual void OnFindEmptyText() {}
   virtual void OnFindTabHelperDestroyed(FindTabHelper* helper) {}
 };
 

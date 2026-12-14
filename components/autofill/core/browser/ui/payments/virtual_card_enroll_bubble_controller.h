@@ -31,12 +31,6 @@ class VirtualCardEnrollBubbleController {
       const VirtualCardEnrollBubbleController&) = delete;
   virtual ~VirtualCardEnrollBubbleController() = default;
 
-  // Returns a reference to the VirtualCardEnrollBubbleController associated
-  // with the given |web_contents|. If controller does not exist, this will
-  // create the controller from the |web_contents| then return the reference.
-  static VirtualCardEnrollBubbleController* GetOrCreate(
-      content::WebContents* web_contents);
-
   // Returns the UI assets needed to display the virtual card enrollment view.
   virtual const VirtualCardEnrollUiModel& GetUiModel() const = 0;
 

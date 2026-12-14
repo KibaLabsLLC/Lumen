@@ -9,7 +9,6 @@ static_library("android") {
   sources = [
     "security_state_client.cc",
     "security_state_client.h",
-    "security_state_model_android.cc",
     "security_state_model_delegate.h",
   ]
 

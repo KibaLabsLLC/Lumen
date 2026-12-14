@@ -14,11 +14,6 @@ class TestAXPlatformTreeManagerDelegate : public AXPlatformTreeManagerDelegate {
  public:
   TestAXPlatformTreeManagerDelegate();
 
-  void SetWebContentsAccessibility(
-      content::WebContentsAccessibility* web_contents_accessibility) {
-    web_contents_accessibility_ = web_contents_accessibility;
-  }
-
   void AccessibilityPerformAction(const AXActionData& data) override;
   bool AccessibilityViewHasFocus() override;
   void AccessibilityViewSetFocus() override;
@@ -39,8 +34,6 @@ class TestAXPlatformTreeManagerDelegate : public AXPlatformTreeManagerDelegate {
   bool CanFireAccessibilityEvents() const override;
   bool AccessibilityIsRootFrame() const override;
   bool ShouldSuppressAXLoadComplete() override;
-  content::WebContentsAccessibility*
-    AccessibilityGetWebContentsAccessibility() override;
   bool AccessibilityIsWebContentSource() override;
   ui::AXMode GetScopedAccessibilityMode() const override;
   void SetScopedAccessibilityMode(ui::AXMode mode);
@@ -53,8 +46,6 @@ class TestAXPlatformTreeManagerDelegate : public AXPlatformTreeManagerDelegate {
   gfx::Rect view_bounds_;
   ui::AXMode ax_mode_;
   gfx::AcceleratedWidget accelerated_widget_;
-  raw_ptr<content::WebContentsAccessibility> web_contents_accessibility_ =
-      nullptr;
 };
 
 }  // namespace ui

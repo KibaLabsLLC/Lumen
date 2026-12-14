@@ -11,10 +11,6 @@
 
 class AndroidFieldTrialListLogActiveTrialsFriendHelper;
 
-namespace content {
-class FieldTrialSynchronizer;
-}
-
 namespace variations {
 class ChildProcessFieldTrialSyncer;
 class EntropyProviders;
@@ -58,7 +54,6 @@ class BASE_EXPORT FieldTrialListIncludingLowAnonymity {
   // processes.
   // Access to these trials within each of these is then allowed only to the
   // other friend classes / methods listed here.
-  friend class content::FieldTrialSynchronizer;
   friend class variations::ChildProcessFieldTrialSyncer;
 
   friend class variations::StickyActivationManager;

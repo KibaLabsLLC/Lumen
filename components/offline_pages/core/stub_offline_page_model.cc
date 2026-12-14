@@ -21,7 +21,6 @@ void StubOfflinePageModel::RemoveObserver(Observer* observer) {}
 void StubOfflinePageModel::SavePage(
     const SavePageParams& save_page_params,
     std::unique_ptr<OfflinePageArchiver> archiver,
-    content::WebContents* web_contents,
     SavePageCallback callback) {}
 void StubOfflinePageModel::AddPage(const OfflinePageItem& page,
                                    AddPageCallback callback) {}

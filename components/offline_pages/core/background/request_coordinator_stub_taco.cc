@@ -100,7 +100,7 @@ RequestCoordinator* RequestCoordinatorStubTaco::request_coordinator() {
   return request_coordinator_;
 }
 
-base::RepeatingCallback<std::unique_ptr<KeyedService>(content::BrowserContext*)>
+base::RepeatingCallback<std::unique_ptr<KeyedService>()>
 RequestCoordinatorStubTaco::FactoryFunction() {
   return base::BindRepeating(
       &RequestCoordinatorStubTaco::InternalFactoryFunction, GetWeakPtr());
@@ -109,8 +109,7 @@ RequestCoordinatorStubTaco::FactoryFunction() {
 // static
 std::unique_ptr<KeyedService>
 RequestCoordinatorStubTaco::InternalFactoryFunction(
-    base::WeakPtr<RequestCoordinatorStubTaco> taco,
-    content::BrowserContext* context) {
+    base::WeakPtr<RequestCoordinatorStubTaco> taco) {
   if (!taco)
     return nullptr;
   // Call CreateRequestCoordinator if it hasn't already been called.

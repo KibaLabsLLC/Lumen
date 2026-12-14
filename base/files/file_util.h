@@ -38,10 +38,6 @@
 #include "base/posix/eintr_wrapper.h"
 #endif
 
-namespace content::internal {
-class ChildProcessLauncherHelper;
-}  // namespace content::internal
-
 namespace base {
 
 class Environment;
@@ -55,8 +51,6 @@ class PreventExecuteMappingClasses {
  private:
   static PassKey GetPassKey() { return PassKey(); }
 
-  // Allowed to open log files in arbitrary locations.
-  friend class content::internal::ChildProcessLauncherHelper;
 };
 #endif
 

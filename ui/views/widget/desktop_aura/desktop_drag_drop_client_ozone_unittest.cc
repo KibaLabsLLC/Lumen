@@ -292,12 +292,11 @@ class MockDataTransferPolicyController
                bool(base::optional_ref<const ui::DataTransferEndpoint> data_src,
                     base::optional_ref<const ui::DataTransferEndpoint> data_dst,
                     const std::optional<size_t> size));
-  MOCK_METHOD5(
+  MOCK_METHOD4(
       PasteIfAllowed,
       void(base::optional_ref<const ui::DataTransferEndpoint> data_src,
            base::optional_ref<const ui::DataTransferEndpoint> data_dst,
            std::variant<size_t, std::vector<base::FilePath>> pasted_content,
-           content::RenderFrameHost* rfh,
            base::OnceCallback<void(bool)> callback));
   MOCK_METHOD4(DropIfAllowed,
                void(std::optional<ui::DataTransferEndpoint> data_src,

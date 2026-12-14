@@ -47,14 +47,6 @@ namespace ui {
 class AXNodeIdDelegate;
 }
 
-namespace content {
-FORWARD_DECLARE_TEST(BrowserAccessibilityManagerTest,
-                     TestShouldFireEventForNode);
-FORWARD_DECLARE_TEST(BrowserAccessibilityManagerTest,
-                     TestShouldFireEventForAlertEventWithEmptyName);
-FORWARD_DECLARE_TEST(BrowserAccessibilityManagerTest,
-                     TestShouldFireEventForAlertEventWithNonEmptyName);
-}
 namespace ui {
 
 // Required by the several platform specific
@@ -546,9 +538,6 @@ class COMPONENT_EXPORT(AX_PLATFORM) BrowserAccessibilityManager
   virtual BrowserAccessibility* GetAccessibilityFocus() const;
 
  protected:
-  FRIEND_TEST_ALL_PREFIXES(content::BrowserAccessibilityManagerTest,
-                           TestShouldFireEventForNode);
-
   explicit BrowserAccessibilityManager(AXNodeIdDelegate& node_id_delegate,
                                        AXPlatformTreeManagerDelegate* delegate);
 

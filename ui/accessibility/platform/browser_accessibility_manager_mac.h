@@ -21,10 +21,6 @@ namespace ui {
 class AXPlatformTreeManagerDelegate;
 }
 
-namespace content {
-class BrowserAccessibilityCocoaBrowserTest;
-}
-
 namespace ui {
 
 class COMPONENT_EXPORT(AX_PLATFORM) BrowserAccessibilityManagerMac
@@ -101,8 +97,6 @@ class COMPONENT_EXPORT(AX_PLATFORM) BrowserAccessibilityManagerMac
   // This gives BrowserAccessibilityManager::Create access to the class
   // constructor.
   friend class BrowserAccessibilityManager;
-
-  friend class content::BrowserAccessibilityCocoaBrowserTest;
 
   friend class BrowserAccessibilityMacTest;
 };

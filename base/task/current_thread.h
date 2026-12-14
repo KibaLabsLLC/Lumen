@@ -25,10 +25,6 @@ namespace autofill {
 class NextIdleBarrier;
 }
 
-namespace content {
-class BrowserMainLoop;
-}
-
 namespace web {
 class WebTaskEnvironment;
 }
@@ -153,7 +149,6 @@ class BASE_EXPORT CurrentThread {
     RegisterOnNextIdleCallbackPasskey() = default;
 
     friend autofill::NextIdleBarrier;
-    friend content::BrowserMainLoop;
     friend responsiveness::Watcher;
     friend bool test::RunUntil(FunctionRef<bool(void)>);
     friend void test::TestPredicateOrRegisterOnNextIdleCallback(

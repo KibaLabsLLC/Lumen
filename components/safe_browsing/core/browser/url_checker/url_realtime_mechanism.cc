@@ -68,7 +68,6 @@ UrlRealTimeMechanism::UrlRealTimeMechanism(
     scoped_refptr<base::SequencedTaskRunner> ui_task_runner,
     base::WeakPtr<RealTimeUrlLookupServiceBase> url_lookup_service_on_ui,
     scoped_refptr<UrlCheckerDelegate> url_checker_delegate,
-    const base::RepeatingCallback<content::WebContents*()>& web_contents_getter,
     SessionID tab_id,
     std::unique_ptr<SafeBrowsingLookupMechanism> hash_realtime_lookup_mechanism,
     std::optional<internal::ReferringAppInfo> referring_app_info,
@@ -81,7 +80,6 @@ UrlRealTimeMechanism::UrlRealTimeMechanism(
       ui_task_runner_(ui_task_runner),
       url_lookup_service_on_ui_(url_lookup_service_on_ui),
       url_checker_delegate_(url_checker_delegate),
-      web_contents_getter_(web_contents_getter),
       tab_id_(tab_id),
       hash_realtime_lookup_mechanism_(
           std::move(hash_realtime_lookup_mechanism)),
@@ -348,7 +346,7 @@ void UrlRealTimeMechanism::LogBackgroundHprtLookupResults(
             hash_realtime_lookup_result_threat_type_.value()));
 
     url_checker_delegate_->SendUrlRealTimeAndHashRealTimeDiscrepancyReport(
-        std::move(report), web_contents_getter_);
+        std::move(report));
   }
 }
 
@@ -428,9 +426,8 @@ void UrlRealTimeMechanism::OnHashDatabaseCompleteCheckResultInternal(
 
 void UrlRealTimeMechanism::MaybePerformSuspiciousSiteDetection(
     RTLookupResponse::ThreatInfo::VerdictType rt_verdict_type) {
-  if (rt_verdict_type == RTLookupResponse::ThreatInfo::SUSPICIOUS) {
-    url_checker_delegate_->NotifySuspiciousSiteDetected(web_contents_getter_);
-  }
+  // Suspicious site detection needs a tab, which this tree does not have.
+  (void)rt_verdict_type;
 }
 
 }  // namespace safe_browsing

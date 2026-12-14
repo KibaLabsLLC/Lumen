@@ -14,10 +14,6 @@
 #include "components/touch_to_search/core/browser/contextual_search_context.h"
 #include "components/touch_to_search/core/browser/resolved_search_term.h"
 
-namespace content {
-class WebContents;
-}
-
 class ContextualSearchDelegate {
  public:
   // Provides text surrounding the selection to Java.
@@ -34,7 +30,6 @@ class ContextualSearchDelegate {
   // callback will be run when the surrounding text becomes available.
   virtual void GatherAndSaveSurroundingText(
       base::WeakPtr<ContextualSearchContext> contextual_search_context,
-      content::WebContents* web_contents,
       SurroundingTextCallback callback) = 0;
 
   // Starts an asynchronous search term resolution request.
@@ -43,7 +38,6 @@ class ContextualSearchDelegate {
   // When the response is available the given callback will be run.
   virtual void StartSearchTermResolutionRequest(
       base::WeakPtr<ContextualSearchContext> contextual_search_context,
-      content::WebContents* web_contents,
       SearchTermResolutionCallback callback) = 0;
 };
 

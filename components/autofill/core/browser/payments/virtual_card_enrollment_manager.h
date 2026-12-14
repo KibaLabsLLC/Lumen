@@ -27,10 +27,6 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/image/image.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace autofill {
 
 class CreditCard;
@@ -119,7 +115,6 @@ class VirtualCardEnrollmentManager {
       uint64_t obfuscated_gaia_id,
       PrefService* user_prefs,
       base::OnceCallback<void(const std::string&)> callback,
-      content::WebContents* web_contents,
       gfx::Rect window_bounds)>;
 
   using VirtualCardEnrollmentFieldsLoadedCallback = base::OnceCallback<void(

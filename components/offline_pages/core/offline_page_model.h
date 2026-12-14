@@ -133,7 +133,6 @@ class OfflinePageModel :
   // take ownership of OfflinePageArchiver.
   virtual void SavePage(const SavePageParams& save_page_params,
                         std::unique_ptr<OfflinePageArchiver> archiver,
-                        content::WebContents* web_contents,
                         SavePageCallback callback) = 0;
 
   // Adds a page entry to the metadata store.

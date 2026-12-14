@@ -37,10 +37,6 @@ namespace base {
 class TaskRunner;
 }
 
-namespace content {
-class ChromeBlobStorageContext;
-}
-
 namespace storage {
 class ShareableBlobDataItem;
 class ShareableFileReference;
@@ -234,9 +230,6 @@ class COMPONENT_EXPORT(STORAGE_BROWSER) BlobMemoryController
  private:
   class FileQuotaAllocationTask;
   class MemoryQuotaAllocationTask;
-
-  // So this (and only this) class can call CalculateBlobStorageLimits().
-  friend class content::ChromeBlobStorageContext;
 
   // Schedules a task on the file runner to calculate blob storage quota limits.
   // This should only be called once per storage partition initialization as we

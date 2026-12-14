@@ -12,10 +12,6 @@
 #include "base/functional/callback.h"
 #include "device/vr/android/xr_activity_state_handler.h"
 
-namespace content {
-struct GlobalRenderFrameHostId;
-}  // namespace content
-
 namespace webxr {
 
 // This is the native equivalent of XrActivityListener.java. Creating this class
@@ -26,7 +22,8 @@ namespace webxr {
 // class and not to have multiple listeners.
 class XrActivityListener : public device::XrActivityStateHandler {
  public:
-  explicit XrActivityListener(const content::GlobalRenderFrameHostId& frame_id);
+  explicit XrActivityListener(network::RendererProcessId render_process_id,
+                              int render_frame_id);
   ~XrActivityListener() override;
 
   // XrActivityStateHandler

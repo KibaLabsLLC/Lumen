@@ -34,11 +34,6 @@
 
 class GURL;
 
-namespace content {
-class SiteInfo;
-class SandboxedOpaqueOriginCreator;
-}  // namespace content
-
 namespace IPC {
 template <class P>
 struct ParamTraits;
@@ -162,8 +157,7 @@ class CRUBIT_UNSAFE_BITWISE_RELOCATABLE COMPONENT_EXPORT(URL) Origin {
   //    origin, when an opaque one is needed; see also
   //    https://www.html5rocks.com/en/tutorials/security/sandboxed-iframes/)
   // 3) Wrong `url` is used - e.g. in some navigations `base_url_for_data_url`
-  //    might need to be used instead of relying on
-  //    `content::NavigationHandle::GetURL`.
+  //    might need to be used instead of relying on the navigated frame's URL.
   //
   // WARNING: The returned Origin may have a different scheme and host from
   // `url` (e.g. in case of blob URLs - see OriginTest.ConstructFromGURL).
@@ -185,16 +179,6 @@ class CRUBIT_UNSAFE_BITWISE_RELOCATABLE COMPONENT_EXPORT(URL) Origin {
   // (or precursor tuple) of `base_origin`, but will not be same origin
   // with `base_origin`, even if `base_origin` is already opaque.
   static Origin Resolve(const GURL& url, const Origin& base_origin);
-
-  // Creates an origin with the given nonce and tuple. This method can only be
-  // called by SandboxedOpaqueOriginCreator to ensure proper access
-  // control for nonce-based origins.
-  static Origin CreateWithNonce(
-      base::PassKey<content::SandboxedOpaqueOriginCreator>,
-      const base::UnguessableToken& nonce,
-      SchemeHostPort tuple) {
-    return Origin(Nonce(nonce), std::move(tuple));
-  }
 
   // Copyable and movable.
   Origin(const Origin&);
@@ -366,9 +350,6 @@ class CRUBIT_UNSAFE_BITWISE_RELOCATABLE COMPONENT_EXPORT(URL) Origin {
       uint16_t port,
       const base::UnguessableToken& nonce_token);
 #endif
-  // SiteInfo needs the nonce to compute the site URL for some opaque origins,
-  // like data: URLs.
-  friend class content::SiteInfo;
   // SchemefulSite needs access to the serialization/deserialization logic which
   // includes the nonce.
   friend class net::SchemefulSite;

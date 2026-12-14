@@ -14,10 +14,6 @@
 #include "components/offline_pages/core/offline_page_types.h"
 #include "url/gurl.h"
 
-namespace content {
-class WebContents;
-}  // namespace content
-
 namespace offline_pages {
 
 // Interface of a class responsible for creation of the archive for offline use.
@@ -88,7 +84,6 @@ class OfflinePageArchiver {
   // with the result and additional information.
   virtual void CreateArchive(const base::FilePath& archives_dir,
                              const CreateArchiveParams& create_archive_params,
-                             content::WebContents* web_contents,
                              CreateArchiveCallback callback) = 0;
 
 };

@@ -7,10 +7,6 @@
 
 #include "base/memory/weak_ptr.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace web {
 class WebState;
 }
@@ -31,9 +27,6 @@ class CancelableRequest {
 // An object that cancels a request when it is no longer valid.
 class RequestCanceler {
  public:
-  static std::unique_ptr<RequestCanceler> CreateRequestCanceler(
-      base::WeakPtr<CancelableRequest> request,
-      content::WebContents* web_contents);
   static std::unique_ptr<RequestCanceler> CreateRequestCanceler(
       base::WeakPtr<CancelableRequest> request,
       web::WebState* web_state);

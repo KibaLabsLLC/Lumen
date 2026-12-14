@@ -7,16 +7,11 @@
 
 #include <string>
 
-#include "base/functional/callback.h"
 #include "base/memory/ref_counted.h"
 #include "base/types/optional_ref.h"
 #include "base/unguessable_token.h"
 #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
 #include "components/safe_browsing/core/common/proto/csd.pb.h"
-
-namespace content {
-class WebContents;
-}
 
 namespace net {
 class HttpRequestHeaders;
@@ -40,11 +35,6 @@ class SafeBrowsingDatabaseManager;
 class UrlCheckerDelegate
     : public base::RefCountedThreadSafe<UrlCheckerDelegate> {
  public:
-  // Destroys NoStatePrefetch contents if necessary. The parameter is a
-  // WebContents::OnceGetter, but that type is not visible from here.
-  virtual void MaybeDestroyNoStatePrefetchContents(
-      base::OnceCallback<content::WebContents*()> web_contents_getter) = 0;
-
   // Starts displaying the SafeBrowsing interstitial page.
   virtual void StartDisplayingBlockingPageHelper(
       const security_interstitials::UnsafeResource& resource,
@@ -84,38 +74,23 @@ class UrlCheckerDelegate
       base::optional_ref<const base::UnguessableToken> render_frame_token,
       bool originated_from_service_worker) = 0;
 
-  // Notifies the SafeBrowsing Trigger Manager that a suspicious site has been
-  // detected. |web_contents_getter| is used to determine which tab the site
-  // was detected on.
-  virtual void NotifySuspiciousSiteDetected(
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter) = 0;
-
   // Displays the suspicious site warning and lets the user decide to continue
   // or not.
   virtual void ShowSuspiciousSiteWarning(
-      const security_interstitials::UnsafeResource& resource,
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter) = 0;
+      const security_interstitials::UnsafeResource& resource) = 0;
 
   // Send a CSBRR through UI manager to report the discrepancy info from URL
   // real-time and hash real-time lookups.
   virtual void SendUrlRealTimeAndHashRealTimeDiscrepancyReport(
-      std::unique_ptr<ClientSafeBrowsingReportRequest> report,
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter) = 0;
+      std::unique_ptr<ClientSafeBrowsingReportRequest> report) = 0;
 
   // Returns if the user has enhanced protection enabled to help determine if
   // suspicious site warnings should be shown.
-  virtual bool AreSuspiciousSiteWarningsAllowed(
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter) = 0;
+  virtual bool AreSuspiciousSiteWarningsAllowed() = 0;
 
   // Returns if the user has enhanced protection enabled to help determine if
   // the background HPRT lookups can be sent.
-  virtual bool AreBackgroundHashRealTimeSampleLookupsAllowed(
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter) = 0;
+  virtual bool AreBackgroundHashRealTimeSampleLookupsAllowed() = 0;
 
   virtual const SBThreatTypeSet& GetThreatTypes() = 0;
   virtual SafeBrowsingDatabaseManager* GetDatabaseManager() = 0;

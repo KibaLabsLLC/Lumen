@@ -33,14 +33,10 @@ void FillTabsFromSessionsAfterTime(
 }  // namespace
 
 TabFetcher::TabEntry::TabEntry(SessionID tab_id, const std::string& session_tag)
-    : session_tag(session_tag), tab_id(tab_id), web_contents_data(nullptr) {}
+    : session_tag(session_tag), tab_id(tab_id) {}
 
-TabFetcher::TabEntry::TabEntry(SessionID tab_id,
-                               content::WebContents* webcontents,
-                               TabAndroid* tab_android)
-    : tab_id(tab_id),
-      web_contents_data(webcontents),
-      tab_android_data(tab_android) {}
+TabFetcher::TabEntry::TabEntry(SessionID tab_id, TabAndroid* tab_android)
+    : tab_id(tab_id), tab_android_data(tab_android) {}
 
 TabFetcher::TabFetcher(sync_sessions::SessionSyncService* session_sync_service)
     : session_sync_service_(session_sync_service) {}

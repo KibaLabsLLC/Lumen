@@ -190,8 +190,7 @@ void CaptionControllerBase::RemoveListener(Listener* listener) {
   NOTREACHED();
 }
 
-bool CaptionControllerBase::Listener::IsTranscriptionAllowed(
-    content::RenderFrameHost* rfh) {
+bool CaptionControllerBase::Listener::IsTranscriptionAllowed() {
   // Fail closed so listeners like `CaptionBubbleController` don't allow
   // transcription in headless mode.
   return false;
@@ -203,10 +202,9 @@ void CaptionControllerBase::RemoveSoon(Listener* listener) {
                                 weak_ptr_factory_.GetWeakPtr(), listener));
 }
 
-bool CaptionControllerBase::IsTranscriptionAllowed(
-    content::RenderFrameHost* rfh) {
+bool CaptionControllerBase::IsTranscriptionAllowed() {
   for (auto& listener : listeners_) {
-    if (listener->IsTranscriptionAllowed(rfh)) {
+    if (listener->IsTranscriptionAllowed()) {
       return true;
     }
   }
@@ -215,7 +213,6 @@ bool CaptionControllerBase::IsTranscriptionAllowed(
 }
 
 bool CaptionControllerBase::DispatchTranscription(
-    content::RenderFrameHost* rfh,
     CaptionBubbleContext* caption_bubble_context,
     const media::SpeechRecognitionResult& result) {
   bool success = false;
@@ -223,27 +220,25 @@ bool CaptionControllerBase::DispatchTranscription(
   // Consider deleting the listener if it returns false.  It's unclear if
   // `caption_bubble_controller_` would allow this, but maybe.
   for (auto& listener : listeners_) {
-    success |= listener->OnTranscription(rfh, caption_bubble_context, result);
+    success |= listener->OnTranscription(caption_bubble_context, result);
   }
 
   return success;
 }
 
 void CaptionControllerBase::OnAudioStreamEnd(
-    content::RenderFrameHost* rfh,
     CaptionBubbleContext* caption_bubble_context) {
   for (auto& listener : listeners_) {
-    listener->OnAudioStreamEnd(rfh, caption_bubble_context);
+    listener->OnAudioStreamEnd(caption_bubble_context);
   }
 }
 
 void CaptionControllerBase::OnLanguageIdentificationEvent(
-    content::RenderFrameHost* rfh,
     CaptionBubbleContext* caption_bubble_context,
     const media::mojom::LanguageIdentificationEventPtr& event) {
   // TODO(crbug.com/40167928): Implement the UI for language identification.
   for (auto& listener : listeners_) {
-    listener->OnLanguageIdentificationEvent(rfh, caption_bubble_context, event);
+    listener->OnLanguageIdentificationEvent(caption_bubble_context, event);
   }
 }
 

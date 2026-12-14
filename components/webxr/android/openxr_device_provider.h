@@ -25,8 +25,7 @@ class OpenXrDeviceProvider : public device::VRDeviceProvider {
   OpenXrDeviceProvider(const OpenXrDeviceProvider&) = delete;
   OpenXrDeviceProvider& operator=(const OpenXrDeviceProvider&) = delete;
 
-  void Initialize(device::VRDeviceProviderClient* client,
-                  content::WebContents* initializing_web_contents) override;
+  void Initialize(device::VRDeviceProviderClient* client) override;
   bool Initialized() override;
 
  private:

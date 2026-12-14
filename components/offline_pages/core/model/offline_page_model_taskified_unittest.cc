@@ -309,7 +309,7 @@ void OfflinePageModelTaskifiedTest::SavePageWithCallback(
   save_page_params.request_origin = request_origin;
   save_page_params.is_background = false;
 
-  model()->SavePage(save_page_params, std::move(archiver), nullptr,
+  model()->SavePage(save_page_params, std::move(archiver),
                     std::move(callback));
   PumpLoop();
 }
@@ -584,7 +584,7 @@ TEST_F(OfflinePageModelTaskifiedTest, SavePageOnBackground) {
 
   base::MockCallback<SavePageCallback> callback;
   EXPECT_CALL(callback, Run(Eq(SavePageResult::SUCCESS), A<int64_t>()));
-  model()->SavePage(save_page_params, std::move(archiver), nullptr,
+  model()->SavePage(save_page_params, std::move(archiver),
                     callback.Get());
   EXPECT_TRUE(archiver_ptr->create_archive_called());
   // |remove_popup_overlay| should be turned on on background mode.

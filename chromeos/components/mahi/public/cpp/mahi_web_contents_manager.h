@@ -10,12 +10,6 @@
 
 #include "base/component_export.h"
 #include "chromeos/components/mahi/public/cpp/mahi_util.h"
-namespace content {
-
-class WebContents;
-
-}  // namespace content
-
 namespace chromeos {
 
 // `MahiWebContentsManager` is the central class for mahi web contents in the
@@ -33,20 +27,11 @@ class COMPONENT_EXPORT(MAHI_PUBLIC_CPP) MahiWebContentsManager {
 
   static MahiWebContentsManager* Get();
 
-  // Called when the focused tab finish loading.
-  // Virtual so we can override in tests.
-  virtual void OnFocusedPageLoadComplete(
-      content::WebContents* web_contents) = 0;
-
   // Clears the focused web content state, and notifies mahi manager.
   // Passes the `top_level_window` downstream if it is set. This may suppress
   // the notification if it is a media app window that is observed by media app
   // content manager.
   virtual void ClearFocusedWebContentState() = 0;
-
-  // Clears the focused web content and its state if the focused content is
-  // destroyed.
-  virtual void WebContentsDestroyed(content::WebContents* web_contents) = 0;
 
   // Called when the browser context menu has been clicked by the user.
   // `question` is used only if `ButtonType` is kQA.

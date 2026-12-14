@@ -26,9 +26,6 @@
 #if BUILDFLAG(IS_MAC) && __OBJC__
 @class BrowserAccessibilityCocoa;
 #endif
-namespace content {
-class DumpAccessibilityTestBase;
-}
 namespace ui {
 class AXPlatformNode;
 class BrowserAccessibilityManager;
@@ -507,10 +504,6 @@ class COMPONENT_EXPORT(AX_PLATFORM) BrowserAccessibility
   // The UIA tree formatter needs access to GetUniqueId() to identify the
   // starting point for tree dumps.
   friend class AccessibilityTreeFormatterUia;
-
-  // DumpAccessibilityTestBase needs to be able to set
-  // ignore_hovered_state_for_testing_ to avoid flaky tests.
-  friend class content::DumpAccessibilityTestBase;
 
  private:
   // Return the bounds after converting from this node's coordinate system

@@ -22,8 +22,8 @@ void SetLargeIconServiceGetter(const LargeIconServiceGetter& getter) {
 }
 
 // static
-LargeIconService* GetLargeIconService(content::BrowserContext* context) {
-  return GetGetter()->Run(context);
+LargeIconService* GetLargeIconService() {
+  return GetGetter()->Run();
 }
 
 }  // namespace favicon

@@ -14,10 +14,6 @@
 #include "components/gcm_driver/gcm_client.h"
 #include "components/gcm_driver/gcm_profile_service.h"
 
-namespace content {
-class BrowserContext;
-}  // namespace content
-
 namespace instance_id {
 class FakeGCMDriverForInstanceID;
 }  // namespace instance_id
@@ -27,9 +23,6 @@ namespace gcm {
 // Acts as a bridge between GCM API and GCM Client layer for testing purposes.
 class FakeGCMProfileService : public GCMProfileService {
  public:
-  // Helper function to be used with KeyedServiceFactory::SetTestingFactory().
-  static std::unique_ptr<KeyedService> Build(content::BrowserContext* context);
-
   explicit FakeGCMProfileService(
       std::unique_ptr<instance_id::FakeGCMDriverForInstanceID> fake_gcm_driver);
 

@@ -20,10 +20,6 @@
 #include "components/touch_to_search/core/browser/contextual_search_delegate.h"
 #include "components/touch_to_search/core/browser/resolved_search_term.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace network {
 class SharedURLLoaderFactory;
 class SimpleURLLoader;
@@ -52,7 +48,6 @@ class ContextualSearchDelegateImpl final : public ContextualSearchDelegate {
   // callback will be run when the surrounding text becomes available.
   void GatherAndSaveSurroundingText(
       base::WeakPtr<ContextualSearchContext> contextual_search_context,
-      content::WebContents* web_contents,
       SurroundingTextCallback callback) override;
 
   // Starts an asynchronous search term resolution request.
@@ -61,7 +56,6 @@ class ContextualSearchDelegateImpl final : public ContextualSearchDelegate {
   // When the response is available the given callback will be run.
   void StartSearchTermResolutionRequest(
       base::WeakPtr<ContextualSearchContext> contextual_search_context,
-      content::WebContents* web_contents,
       SearchTermResolutionCallback callback) override;
 
  private:

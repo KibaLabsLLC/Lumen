@@ -13,10 +13,6 @@
 #include "base/time/time.h"
 #include "base/win/registry.h"
 
-namespace content {
-class BrowserTestBase;
-}
-
 namespace registry_util {
 
 // Allows a test to easily override registry hives so that it can start from a
@@ -56,7 +52,6 @@ class RegistryOverrideManager {
 
  private:
   friend class RegistryOverrideManagerTest;
-  friend class content::BrowserTestBase;
 
   // Keeps track of one override.
   class ScopedRegistryKeyOverride {

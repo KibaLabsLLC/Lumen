@@ -7,7 +7,6 @@
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "build/build_config.h"
-#include "net/base/url_util.h"
 #include "services/metrics/public/cpp/delegating_ukm_recorder.h"
 #include "services/metrics/public/cpp/ukm_entry_builder.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
@@ -36,35 +35,11 @@ ukm::SourceId UkmRecorder::GetNewSourceID() {
 }
 
 // static
-ukm::SourceId UkmRecorder::GetSourceIdForPaymentAppFromScope(
-    base::PassKey<content::PaymentAppProviderUtil>,
-    const GURL& service_worker_scope) {
-  return UkmRecorder::GetSourceIdFromScopeImpl(service_worker_scope,
-                                               SourceIdType::PAYMENT_APP_ID);
-}
-
-// static
-ukm::SourceId UkmRecorder::GetSourceIdForWebIdentityFromScope(
-    base::PassKey<content::webid::Metrics>,
-    const GURL& provider_url) {
-  return UkmRecorder::GetSourceIdFromScopeImpl(provider_url,
-                                               SourceIdType::WEB_IDENTITY_ID);
-}
-
-// static
 ukm::SourceId UkmRecorder::GetSourceIdForWebIdentityFromScope(
     base::PassKey<login_detection::IdentityProviderMetrics>,
     const GURL& provider_url) {
   return UkmRecorder::GetSourceIdFromScopeImpl(provider_url,
                                                SourceIdType::WEB_IDENTITY_ID);
-}
-
-// static
-ukm::SourceId UkmRecorder::GetSourceIdForRedirectUrl(
-    base::PassKey<content::BtmNavigationHandle>,
-    const GURL& redirect_url) {
-  return UkmRecorder::GetSourceIdFromScopeImpl(redirect_url,
-                                               SourceIdType::REDIRECT_ID);
 }
 
 // static
@@ -80,19 +55,6 @@ ukm::SourceId UkmRecorder::GetSourceIdForRedirectUrl(
     base::PassKey<extensions::TabsUpdateFunction>,
     const GURL& redirect_url) {
   return UkmRecorder::GetSourceIdFromScopeImpl(redirect_url,
-                                               SourceIdType::REDIRECT_ID);
-}
-
-// static
-ukm::SourceId UkmRecorder::GetSourceIdForBtmSite(
-    base::PassKey<content::BtmServiceImpl>,
-    const std::string& site) {
-  // Use REDIRECT_ID because BTM sites are bounce trackers that redirected the
-  // user (see go/btm-dd). This method is used for background reporting of such
-  // sites, so there's no RenderFrameHost to get a SourceId from, or even a full
-  // URL to report on -- only the eTLD+1 stored by the BTM Service.
-  DCHECK(net::IsCanonicalizedHostCompliant(site)) << "Invalid site: " << site;
-  return UkmRecorder::GetSourceIdFromScopeImpl(GURL("http://" + site),
                                                SourceIdType::REDIRECT_ID);
 }
 

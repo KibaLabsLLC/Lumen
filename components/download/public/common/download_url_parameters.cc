@@ -6,27 +6,12 @@
 
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 
-#include "base/types/pass_key.h"
-
 namespace download {
 
 DownloadUrlParameters::DownloadUrlParameters(
     const GURL& url,
     const net::NetworkTrafficAnnotationTag& traffic_annotation)
     : DownloadUrlParameters(url, std::nullopt, -1, -1, traffic_annotation) {}
-
-DownloadUrlParameters::DownloadUrlParameters(
-    base::PassKey<content::RenderFrameHostImpl>,
-    const GURL& url,
-    std::optional<url::Origin> initiator,
-    int render_process_host_id,
-    int render_frame_host_routing_id,
-    const net::NetworkTrafficAnnotationTag& traffic_annotation)
-    : DownloadUrlParameters(url,
-                            initiator,
-                            render_process_host_id,
-                            render_frame_host_routing_id,
-                            traffic_annotation) {}
 
 DownloadUrlParameters::DownloadUrlParameters(
     const GURL& url,

@@ -68,11 +68,6 @@ bool TestAXPlatformTreeManagerDelegate::ShouldSuppressAXLoadComplete() {
   return false;
 }
 
-content::WebContentsAccessibility*
-TestAXPlatformTreeManagerDelegate::AccessibilityGetWebContentsAccessibility() {
-  return web_contents_accessibility_;
-}
-
 bool TestAXPlatformTreeManagerDelegate::AccessibilityIsWebContentSource() {
   return is_web_content_source_;
 }

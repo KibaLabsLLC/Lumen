@@ -157,7 +157,7 @@ TEST_F(LiveCaptionControllerTest, StartsLiveCaptionOnCtorIfEnabled) {
   EXPECT_CALL(*mock_delegate_ptr, CreateCaptionBubbleController).Times(1);
   LiveCaptionController controller_under_test = LiveCaptionController(
       &testing_pref_service_, &testing_pref_service_, speech::kUsEnglishLocale,
-      /*browser_context=*/nullptr, std::move(mock_delegate));
+      std::move(mock_delegate));
 }
 
 // Tests that the LiveCaptionController starts live caption
@@ -177,7 +177,7 @@ TEST_F(LiveCaptionControllerTest,
   EXPECT_CALL(*mock_delegate_ptr, CreateCaptionBubbleController).Times(1);
   LiveCaptionController controller_under_test = LiveCaptionController(
       &testing_pref_service_, &testing_pref_service_, speech::kUsEnglishLocale,
-      /*browser_context=*/nullptr, std::move(mock_delegate));
+      std::move(mock_delegate));
 
   speech::SodaInstaller::GetInstance()->NotifySodaInstalledForTesting(
       speech::GetLanguageCode(speech::kUsEnglishLocale));
@@ -203,8 +203,7 @@ TEST_F(LiveCaptionControllerTest,
   {
     LiveCaptionController controller_under_test(
         &testing_pref_service_, &testing_pref_service_,
-        speech::kUsEnglishLocale, /*browser_context=*/nullptr,
-        std::move(mock_delegate));
+        speech::kUsEnglishLocale, std::move(mock_delegate));
 
     // Triggering progress or error notifications before destruction must not
     // crash.

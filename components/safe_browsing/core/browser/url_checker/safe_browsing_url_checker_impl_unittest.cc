@@ -244,8 +244,6 @@ class MockUrlCheckerDelegate : public UrlCheckerDelegate {
         });
   }
 
-  MOCK_METHOD1(MaybeDestroyNoStatePrefetchContents,
-               void(base::OnceCallback<content::WebContents*()>));
   MOCK_METHOD4(StartDisplayingBlockingPageHelper,
                void(const security_interstitials::UnsafeResource&,
                     const std::string&,
@@ -259,15 +257,11 @@ class MockUrlCheckerDelegate : public UrlCheckerDelegate {
                     int,
                     base::optional_ref<const base::UnguessableToken>,
                     bool));
-  MOCK_METHOD1(NotifySuspiciousSiteDetected,
-               void(const base::RepeatingCallback<content::WebContents*()>&));
-  MOCK_METHOD2(ShowSuspiciousSiteWarning,
-               void(const security_interstitials::UnsafeResource&,
-                    const base::RepeatingCallback<content::WebContents*()>&));
+  MOCK_METHOD1(ShowSuspiciousSiteWarning,
+               void(const security_interstitials::UnsafeResource&));
   MOCK_METHOD0(GetUIManager, BaseUIManager*());
-  MOCK_METHOD2(SendUrlRealTimeAndHashRealTimeDiscrepancyReport,
-               void(std::unique_ptr<ClientSafeBrowsingReportRequest>,
-                    const base::RepeatingCallback<content::WebContents*()>&));
+  MOCK_METHOD1(SendUrlRealTimeAndHashRealTimeDiscrepancyReport,
+               void(std::unique_ptr<ClientSafeBrowsingReportRequest>));
 
   bool IsUrlAllowlisted(const GURL& url) override {
     return url.spec() == kAllowlistedUrl;
@@ -279,13 +273,11 @@ class MockUrlCheckerDelegate : public UrlCheckerDelegate {
     return database_manager_;
   }
 
-  bool AreBackgroundHashRealTimeSampleLookupsAllowed(
-      const base::RepeatingCallback<content::WebContents*()>&) override {
+  bool AreBackgroundHashRealTimeSampleLookupsAllowed() override {
     return are_background_hprt_lookups_allowed_;
   }
 
-  bool AreSuspiciousSiteWarningsAllowed(
-      const base::RepeatingCallback<content::WebContents*()>&) override {
+  bool AreSuspiciousSiteWarningsAllowed() override {
     return false;
   }
 
@@ -534,14 +526,12 @@ class SafeBrowsingUrlCheckerTest : public PlatformTest {
       hash_realtime_utils::HashRealTimeSelection hash_real_time_selection,
       CreateSafeBrowsingUrlCheckerOptionalArgs optional_args =
           CreateSafeBrowsingUrlCheckerOptionalArgs()) {
-    base::MockCallback<base::RepeatingCallback<content::WebContents*()>>
-        mock_web_contents_getter;
     return std::make_unique<SafeBrowsingUrlCheckerImpl>(
         net::HttpRequestHeaders(), /*load_flags=*/0,
         /*has_user_gesture=*/false,
         optional_args.url_checker_delegate ? optional_args.url_checker_delegate
                                            : url_checker_delegate_,
-        mock_web_contents_getter.Get(), optional_args.weak_web_state,
+        optional_args.weak_web_state,
         UnsafeResource::kNoRenderProcessId, std::nullopt,
         UnsafeResource::kNoFrameTreeNodeId, optional_args.navigation_id,
         url_real_time_lookup_enabled, can_check_safe_browsing_db,
@@ -1080,8 +1070,6 @@ TEST_F(SafeBrowsingUrlCheckerTest,
           /*has_post_commit_interstitial_skipped=*/false,
           SafeBrowsingUrlCheckerImpl::PerformedCheck::kUrlRealTimeCheck))
       .Times(1);
-  // Suspicious site detection should happen for URL real time lookups.
-  EXPECT_CALL(*url_checker_delegate_, NotifySuspiciousSiteDetected(_)).Times(1);
   EXPECT_CALL(*url_checker_delegate_,
               StartDisplayingBlockingPageHelper(_, _, _, _))
       .Times(0);
@@ -1136,10 +1124,8 @@ TEST_F(SafeBrowsingUrlCheckerTest,
                   SB_THREAT_TYPE_WARNABLE_SUSPICIOUS_SITE),
               ::testing::Field(
                   &security_interstitials::UnsafeResource::navigation_id,
-                  std::optional<int64_t>(123))),
-          _))
+                  std::optional<int64_t>(123)))))
       .Times(1);
-  EXPECT_CALL(*url_checker_delegate_, NotifySuspiciousSiteDetected(_)).Times(0);
   EXPECT_CALL(*url_checker_delegate_,
               StartDisplayingBlockingPageHelper(_, _, _, _))
       .Times(0);
@@ -1185,8 +1171,7 @@ TEST_F(
           SafeBrowsingUrlCheckerImpl::PerformedCheck::kUrlRealTimeCheck))
       .Times(1);
   // ShowSuspiciousSiteWarning should NOT be called.
-  EXPECT_CALL(*url_checker_delegate_, ShowSuspiciousSiteWarning(_, _)).Times(0);
-  EXPECT_CALL(*url_checker_delegate_, NotifySuspiciousSiteDetected(_)).Times(0);
+  EXPECT_CALL(*url_checker_delegate_, ShowSuspiciousSiteWarning(_)).Times(0);
   EXPECT_CALL(*url_checker_delegate_,
               StartDisplayingBlockingPageHelper(_, _, _, _))
       .Times(0);
@@ -1256,10 +1241,8 @@ TEST_F(
                   std::optional<int64_t>(std::nullopt)),
               ::testing::Field(
                   &security_interstitials::UnsafeResource::weak_web_state,
-                  web_state_factory.GetWeakPtr().get())),
-          _))
+                  web_state_factory.GetWeakPtr().get()))))
       .Times(1);
-  EXPECT_CALL(*url_checker_delegate_, NotifySuspiciousSiteDetected(_)).Times(0);
   EXPECT_CALL(*url_checker_delegate_,
               StartDisplayingBlockingPageHelper(_, _, _, _))
       .Times(0);
@@ -1306,8 +1289,7 @@ TEST_F(
           /*has_post_commit_interstitial_skipped=*/false,
           SafeBrowsingUrlCheckerImpl::PerformedCheck::kUrlRealTimeCheck))
       .Times(1);
-  EXPECT_CALL(*url_checker_delegate_, ShowSuspiciousSiteWarning(_, _)).Times(0);
-  EXPECT_CALL(*url_checker_delegate_, NotifySuspiciousSiteDetected(_)).Times(0);
+  EXPECT_CALL(*url_checker_delegate_, ShowSuspiciousSiteWarning(_)).Times(0);
   EXPECT_CALL(*url_checker_delegate_,
               StartDisplayingBlockingPageHelper(_, _, _, _))
       .Times(0);
@@ -2017,7 +1999,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // The SendUrlRealTimeAndHashRealTimeDiscrepancyReport method should not be
   // called because the sample rate is zero.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
 
   url_checker_delegate_->WaitForStartDisplayingBlockingPageHelper();
@@ -2064,7 +2046,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // The SendUrlRealTimeAndHashRealTimeDiscrepancyReport method should not be
   // called because hash_real_time_selection is none.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
 
   url_checker_delegate_->WaitForStartDisplayingBlockingPageHelper();
@@ -2123,8 +2105,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
               ClientSafeBrowsingReportRequest::
                   UrlRealTimeAndHashRealTimeDiscrepancyInfo::SAFE_OR_OTHER,
               ClientSafeBrowsingReportRequest::
-                  UrlRealTimeAndHashRealTimeDiscrepancyInfo::PHISHING),
-          _))
+                  UrlRealTimeAndHashRealTimeDiscrepancyInfo::PHISHING)))
       .Times(1);
   safe_browsing_url_checker->CheckUrl(url, "GET", callback.Get());
 
@@ -2189,8 +2170,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
               ClientSafeBrowsingReportRequest::
                   UrlRealTimeAndHashRealTimeDiscrepancyInfo::PHISHING,
               ClientSafeBrowsingReportRequest::
-                  UrlRealTimeAndHashRealTimeDiscrepancyInfo::SAFE_OR_OTHER),
-          _))
+                  UrlRealTimeAndHashRealTimeDiscrepancyInfo::SAFE_OR_OTHER)))
       .Times(1);
   safe_browsing_url_checker->CheckUrl(url, "GET", callback.Get());
 
@@ -2241,7 +2221,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // The SendUrlRealTimeAndHashRealTimeDiscrepancyReport method should not be
   // called because there is no verdict discrepancy.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
 
   url_checker_delegate_->WaitForStartDisplayingBlockingPageHelper();
@@ -2250,7 +2230,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // called because there is no discrepancy in the verdicts from URL real-time
   // lookup and hash real-time lookup.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
   safe_browsing_url_checker->CheckUrl(url, "GET", callback.Get());
 
@@ -2307,7 +2287,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // called because the hash real-time lookup result hasn't come back when URL
   // real-time lookup completes.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
   safe_browsing_url_checker->CheckUrl(url, "GET", callback.Get());
 
@@ -2357,7 +2337,7 @@ TEST_F(SafeBrowsingUrlCheckerTest,
   // The SendUrlRealTimeAndHashRealTimeDiscrepancyReport method should not be
   // called because the user has enhanced protection off.
   EXPECT_CALL(*url_checker_delegate_,
-              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_, _))
+              SendUrlRealTimeAndHashRealTimeDiscrepancyReport(_))
       .Times(0);
 
   callback.Wait();

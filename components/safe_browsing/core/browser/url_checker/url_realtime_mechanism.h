@@ -39,8 +39,6 @@ class UrlRealTimeMechanism : public SafeBrowsingLookupMechanism {
       scoped_refptr<base::SequencedTaskRunner> ui_task_runner,
       base::WeakPtr<RealTimeUrlLookupServiceBase> url_lookup_service_on_ui,
       scoped_refptr<UrlCheckerDelegate> url_checker_delegate,
-      const base::RepeatingCallback<content::WebContents*()>&
-          web_contents_getter,
       SessionID tab_id,
       std::unique_ptr<SafeBrowsingLookupMechanism>
           hash_realtime_lookup_mechanism,
@@ -149,10 +147,6 @@ class UrlRealTimeMechanism : public SafeBrowsingLookupMechanism {
   // This object is used to call the |NotifySusiciousSiteDetected| method on
   // URLs with suspicious verdicts.
   scoped_refptr<UrlCheckerDelegate> url_checker_delegate_;
-
-  // This stores the callback method that will be used to obtain WebContents,
-  // which is needed to call the |NotifySusiciousSiteDetected| trigger.
-  base::RepeatingCallback<content::WebContents*()> web_contents_getter_;
 
   // If the URL is classified as safe in cache manager during real time
   // lookup.

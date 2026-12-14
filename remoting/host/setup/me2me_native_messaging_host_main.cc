@@ -300,8 +300,7 @@ int Me2MeNativeMessagingHostMain(int argc, char** argv) {
       ChromotingHostContext::Create(new remoting::AutoThreadTaskRunner(
           main_task_executor.task_runner(), run_loop.QuitClosure()));
 #else   // !BUILDFLAG(IS_CHROMEOS)
-      base::MakeRefCounted<BrowserInterop>()->CreateChromotingHostContext(
-          nullptr);
+      base::MakeRefCounted<BrowserInterop>()->CreateChromotingHostContext();
 #endif  // !BUILDFLAG(IS_CHROMEOS)
 
   // Create the native messaging host.

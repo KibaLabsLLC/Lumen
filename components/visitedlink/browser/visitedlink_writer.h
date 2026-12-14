@@ -39,10 +39,6 @@
 
 class GURL;
 
-namespace content {
-class BrowserContext;
-}
-
 namespace visitedlink {
 
 class VisitedLinkDelegate;
@@ -77,10 +73,6 @@ class VisitedLinkWriter : public VisitedLinkCommon {
     // all cached visitedlink hashes need to be recalculated.
     virtual void Reset(bool invalidate_hashes) = 0;
   };
-
-  VisitedLinkWriter(content::BrowserContext* browser_context,
-                    VisitedLinkDelegate* delegate,
-                    bool persist_to_disk);
 
   // In unit test mode, we allow the caller to optionally specify the database
   // filename so that it can be run from a unit test. The directory where this
@@ -366,10 +358,6 @@ class VisitedLinkWriter : public VisitedLinkCommon {
   // table.
   static base::span<Fingerprint> GetHashTableFromMapping(
       base::WritableSharedMemoryMapping& hash_table_mapping);
-
-  // Reference to the browser context that this object belongs to
-  // (it knows the path to where the data is stored)
-  raw_ptr<content::BrowserContext> browser_context_ = nullptr;
 
   // Client owns the delegate and is responsible for it being valid through
   // the lifetime this VisitedLinkWriter.

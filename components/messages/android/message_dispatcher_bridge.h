@@ -9,10 +9,6 @@
 #include "components/messages/android/message_wrapper.h"
 #include "ui/android/window_android.h"
 
-namespace content {
-class WebContents;
-}
-
 namespace messages {
 
 // C++ counterpart to MessageDispatcherBridge.java. Enables C++ feature code to
@@ -28,7 +24,6 @@ class MessageDispatcherBridge {
   MessageDispatcherBridge();
 
   virtual bool EnqueueMessage(MessageWrapper* message,
-                              content::WebContents* web_contents,
                               MessageScopeType scope_type,
                               MessagePriority priority);
   virtual bool EnqueueWindowScopedMessage(MessageWrapper* message,

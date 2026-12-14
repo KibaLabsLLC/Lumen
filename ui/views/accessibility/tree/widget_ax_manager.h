@@ -167,8 +167,6 @@ class VIEWS_EXPORT WidgetAXManager : public ui::AXModeObserver,
   bool CanFireAccessibilityEvents() const override;
   bool AccessibilityIsRootFrame() const override;
   bool ShouldSuppressAXLoadComplete() override;
-  content::WebContentsAccessibility* AccessibilityGetWebContentsAccessibility()
-      override;
   bool AccessibilityIsWebContentSource() override;
 
   // FocusChangeListener:

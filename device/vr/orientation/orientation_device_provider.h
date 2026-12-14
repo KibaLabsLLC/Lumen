@@ -30,8 +30,7 @@ class COMPONENT_EXPORT(VR_ORIENTATION) VROrientationDeviceProvider
 
   ~VROrientationDeviceProvider() override;
 
-  void Initialize(VRDeviceProviderClient* client,
-                  content::WebContents* initializing_web_contents) override;
+  void Initialize(VRDeviceProviderClient* client) override;
 
   bool Initialized() override;
 
