@@ -14,10 +14,4 @@ mojom("mojom") {
     "//ui/accessibility/mojom",
     "//url/mojom:url_mojom_gurl",
   ]
-
-  enabled_features = []
-  if (enterprise_watermark) {
-
-    enabled_features += [ "enterprise_watermark" ]
-  }
 }

@@ -37,16 +37,9 @@ group("resources") {
     ":components_resources",
     ":components_scaled_resources",
     ":dev_ui_components_resources",
-    "../autofill/core/browser:autofill_address_rewriter_resources",
-    "../autofill/core/browser:autofill_alternative_state_name_map_resources",
-    "../autofill/core/browser/autofill_and_password_manager_internals:resources",
     "../crash/core/browser/resources",
-    "../gcm_driver/resources",
     "../metrics:server_urls_grd",
     "../net_log/resources",
-    "../signin/core/browser/resources",
-    "../translate/translate_internals:resources",
-    "../webui:resources",
   ]
 
   if (is_ios) {
@@ -77,9 +70,6 @@ grit("components_resources") {
     "enable_printing=$enable_printing",
     "enable_print_preview=$enable_print_preview",
     "enable_private_insights=true",
-    "enable_supervised_users=$enable_supervised_users",
-    "safe_browsing_mode=$safe_browsing_mode",
-    "safe_browsing_use_internal_notifications_global_cache_origins=$safe_browsing_use_internal_notifications_global_cache_origins",
     "is_fuchsia=$is_fuchsia",
     "optimize_webui=$optimize_webui",
     "use_blink=$use_blink",
@@ -92,17 +82,8 @@ grit("components_resources") {
     "//components/private_insights/endorsement_options:contextual_cues_endorsement_options_binpb",
   ]
 
-  if (enable_supervised_users) {
-  }
-
   if (use_blink) {
     deps += [ "//components/resources/ssl/ssl_error_assistant:make_ssl_error_assistant_protobuf" ]
-  }
-
-  if (safe_browsing_mode > 0) {
-  }
-
-  if (is_android && safe_browsing_mode == 2) {
   }
 }
 

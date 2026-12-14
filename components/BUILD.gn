@@ -265,11 +265,6 @@ test("components_unittests") {
     deps += [ "//components/activity_reporter:unit_tests" ]
   }
 
-  if (enable_supervised_users) {
-    deps += [
-    ]
-  }
-
   if (is_linux || is_mac) {
     deps += [ "//components/gapis:unit_tests" ]
   }
@@ -303,8 +298,6 @@ test("components_unittests") {
     deps += [
       "//components/update_client:unit_tests",
     ]
-    if (enterprise_cloud_content_analysis || is_android) {
-    }
   }
 
   if (use_blink) {
@@ -499,9 +492,6 @@ test("components_unittests") {
     deps += [ "//components/winhttp:unit_tests" ]
   }
 
-  if (enterprise_watermark) {
-  }
-
   if (enable_printing) {
     deps += [
       "//components/services/print_compositor:unit_tests",
@@ -510,26 +500,6 @@ test("components_unittests") {
 
   if (enable_print_preview) {
     deps += [ "//components/pwg_encoder:unit_tests" ]
-  }
-
-  if (safe_browsing_mode != 0) {
-    deps += [
-    ]
-  }
-
-  if (safe_browsing_mode != 0 && !is_ios) {
-    deps += [
-      # TODO(chromium: 1169835) components / reporting / storage / resources:
-      # unit_tests can't be run on iOS until they are updated.
-    ]
-  }
-
-  if (safe_browsing_mode == 1) {
-    deps += [
-    ]
-  } else if (safe_browsing_mode == 2) {
-    deps += [
-    ]
   }
 
   if (use_dbus) {
@@ -861,13 +831,6 @@ if (use_blink) {
     if (is_android) {
       deps += [
         "//ui/android:ui_java",
-      ]
-    }
-
-    if (safe_browsing_mode == 1 || is_ios) {
-      sources += [ "safe_browsing/core/browser/db/v4_store_perftest.cc" ]
-      deps += [
-        "//crypto",
       ]
     }
 

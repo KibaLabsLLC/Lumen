@@ -1364,3 +1364,40 @@ LDE its own product and give a Wayland path to test on.
   inside them were not read. The `//components/optimization_guide/internal/*`
   visibility patterns in `third_party/{abseil-cpp,nlohmann_json,tflite}` stay:
   a visibility pattern may name a folder that does not exist.
+- The build files no longer read an arg or a label that died with the browser
+  layer.
+
+  `gn gen` stopped at `ui/webui/resources/BUILD.gn:139`: `enable_dice_support`
+  had no value, because the deleted `components/signin/features.gni` declared
+  it. Same pass, the whole class: every arg that the 20 deleted `.gni` files
+  declared, and every label that named a deleted directory. The other lost args
+  are `enable_supervised_users`, `safe_browsing_mode`,
+  `safe_browsing_use_internal_notifications_global_cache_origins` and
+  `enterprise_watermark`. They had uses in `components/BUILD.gn`,
+  `components/resources/BUILD.gn` and
+  `components/services/print_compositor/public/mojom/BUILD.gn`. The
+  `components_resources` grit target no longer passes the matching `defines`.
+  The three `.grdp` files that only served those features are gone, with their
+  `<part>` lines: `safe_browsing_resources.grdp`,
+  `notifications_global_cache_list.grdp`, `supervised_user_resources.grdp`. No
+  C++ or TS file read their `IDR_*` names. `enable_dice_support` also had uses
+  in `ui/webui/resources/BUILD.gn` and `ui/webui/resources/js/BUILD.gn`; the
+  DICE-only `ui/webui/resources/cr_components/signin` and
+  `ui/webui/resources/js/batch_upload_promo` trees are gone. Dangling relative
+  labels are gone from `components/resources/BUILD.gn` (autofill,
+  gcm_driver, signin, translate, webui), `components/neterror/resources/BUILD.gn`
+  (security_interstitials) and the absolute labels in
+  `third_party/lit/v3_0/BUILD.gn` and `ui/webui/BUILD.gn` (history_clusters).
+
+  **Checked:** a scan of every `.gn`/`.gni` in the tree finds no arg that is
+  read but never assigned, apart from GN builtins and files under
+  `third_party/` that are not checked out here. A second scan finds no relative
+  label and no `//` label that points at a directory without `BUILD.gn`, apart
+  from the same unchecked `third_party/` trees. The edited build files keep
+  balanced braces. `git diff --check` is clean. Every `../*_strings.grdp` part
+  in `components/strings/BUILD.gn` still exists.
+
+  **Not checked:** no `gn` in this workspace, so `gn gen` has not run again. The
+  `data` entries in `printing/BUILD.gn` that name `../pdf/test/data/` stay, but
+  `pdf/test/data` is not on disk; GN does not check `data` paths, and the entry
+  is `is_mac` only.

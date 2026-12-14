@@ -104,7 +104,6 @@ bundle_js("bundle_js_internal") {
   external_paths = [ "chrome://interstitials/|$shared_interstitials_path" ]
   deps = [
     ":build_ts",
-    "../../security_interstitials/core/common/resources:preprocess",
     "//third_party/lit/v3_0:build_min_js",
   ]
 }
