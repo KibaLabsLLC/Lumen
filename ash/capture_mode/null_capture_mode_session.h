@@ -58,13 +58,6 @@ class ASH_EXPORT NullCaptureModeSession : public BaseCaptureModeSession {
                                     const gfx::VectorIcon* icon,
                                     ActionButtonRank rank,
                                     ActionButtonViewID id) override;
-  void AddSmartActionsButton() override;
-  void MaybeShowScannerDisclaimer(
-      ScannerEntryPoint entry_point,
-      base::RepeatingClosure accept_callback,
-      base::RepeatingClosure decline_callback) override;
-  void OnScannerActionsFetched(
-      ScannerSession::FetchActionsResponse actions_response) override;
   void ShowActionContainerError(const std::u16string& error_message) override;
   void OnSearchResultsPanelCreated(views::Widget* panel_widget) override;
   bool TakeFocusForSearchResultsPanel(bool reverse) override;

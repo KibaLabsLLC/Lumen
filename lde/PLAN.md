@@ -1567,3 +1567,63 @@ LDE its own product and give a Wayland path to test on.
   `components/ntp_tiles/tile_source.mojom` and
   `tab_strip_api_data_model.mojom` reads `components/tabs/public/mojom/
   tabs.mojom`. That fails at the mojom step, not at `gn gen`.
+- Code that named a deleted thing is cut, or its file is gone.
+
+  This pass takes the class "a file includes a header that no longer exists".
+  A scan compares every `#include` with the set of paths deleted since the
+  first commit `a8657a52ce`. It found 78 includes in 38 files.
+
+  Cut, by area:
+  - `pdf/`: `post_message_receiver.*` and `v8_value_converter.h` go (both
+    only served `//gin`). `pdfium_text_fragment_finder.*` and its test go
+    (`//components/shared_highlighting`). `pdfium_engine.cc` loses its V8
+    isolate setup and the text fragment search. The rest is trimmed.
+  - `services/accessibility/android/`: the whole C++ layer goes. It only
+    bridged AX events to the deleted `extensions::AutomationEventRouter`.
+    `public/mojom` and `OWNERS` stay.
+  - `apps/`: `app_window_waiter.*` and the `test_support` target go.
+    `app_window_frame_view` loses its `extensions::NativeAppWindow*`.
+  - `tools/json_schema_compiler/test`: `features_generation_unittest.cc` and
+    its target go, and `.gn` loses the label.
+  - `google_apis/common/request_sender.cc` now includes
+    `auth_service_interface.h`, which still exists.
+    `components/drive/service/drive_api_service.*` goes: it was the only
+    user of the deleted `AuthService`.
+  - `chromeos/ash/components/network/network_handler_test_helper.h` goes with
+    the base it inherited. Three tests included it and go with it.
+  - `ui/views/widget/widget_delegate.h` loses its `ash::DisclaimerView`
+    forward declaration and friend line.
+
+  The scanner cut, same pass:
+  - `ash/capture_mode/sunfish_scanner_feature_watcher.*` goes. The scanner
+    consent dialog `ash/capture_mode/disclaimer_view.*` goes with it.
+    `ScannerFeatureUserState` and its histogram go from the metrics XML.
+  - Sunfish still needs a state source, so a Sunfish-only
+    `ash/capture_mode/sunfish_feature_watcher.*` replaces it, with no scanner
+    state and no scanner prefs.
+  - `ash/shell.*` loses `ScannerController`, `scanner_controller()` and the
+    watcher's old name. `ash/shell_delegate.h` loses `CreateScannerDelegate`,
+    and `lumen/lumen_shell_delegate.*` loses `LumenScannerDelegate`.
+  - `ash/app_list`, `ash/shelf`, `ash/capture_mode`, `ash/accelerators` and
+    `ash/wm/coral` lose every scanner branch, handler and metric call.
+  - `ash/shelf/home_button.h` and `capture_region_overlay_controller` lose
+    the scanner-only fields.
+
+  **Checked:** a scan against the deleted set now finds no dead include,
+  except in `chromeos/ash/services/device_sync` and `remoting/host`, which
+  this pass does not cut (see below). A tree-wide search finds no
+  `ScannerController`, `SunfishScannerFeatureWatcher`, `ScannerDelegate`,
+  `ScannerFeatureUserState` or deleted file name. Braces, brackets and
+  parens match the state before the pass in every changed file, and
+  `git diff --check` is clean.
+
+  **Not checked:** there is no `gn` and no compiler here, so nothing was
+  built. Two areas stay open:
+  - `chromeos/ash/services/device_sync`: 5 files include deleted `signin` and
+    `gcm_driver` headers. The classes are built on those types, so a cut
+    removes the account and GCM plumbing of the whole service. No BUILD.gn
+    in the tree names a `//chromeos/ash/services/device_sync:` label any
+    more, so nothing builds it.
+  - `remoting/host`: 17 files include deleted `//extensions` browser and
+    `//components/policy` headers. `enable_remoting_host` is false on a
+    Wayland Linux build, so nothing there compiles.

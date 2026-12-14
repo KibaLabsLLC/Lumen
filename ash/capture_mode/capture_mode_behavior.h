@@ -114,7 +114,6 @@ class CaptureModeBehavior {
   // Returns true if a disclaimer dialog needs to be shown when a capture mode
   // session is initialized with this behavior.
   virtual bool NeedsDisclaimerOnInit() const;
-  virtual bool ShouldAnnounceCaptureModeUIOnDisclaimerDismissed() const;
   // Returns the full path for the capture file. If the creation of the path
   // failed, the path provided will be empty.
   using OnCaptureFolderCreatedCallback =

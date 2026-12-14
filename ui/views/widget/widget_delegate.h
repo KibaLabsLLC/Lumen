@@ -84,7 +84,6 @@ class ClientControlledStateTestWidgetDelegate;
 class ConnectionErrorDialogDelegateView;
 class DeferredUpdateDialog;
 class DeskButtonWidgetDelegateView;
-class DisclaimerView;
 class DockedMagnifierTest;
 class DropSenderView;
 class DropTargetView;
@@ -390,7 +389,6 @@ class VIEWS_EXPORT WidgetDelegate {
     friend class ::ash::BootingAnimationController;
     friend class ::ash::CaptureModeSessionFocusCycler;
     friend class ::ash::DeferredUpdateDialog;
-    friend class ::ash::DisclaimerView;
     friend class ::ash::DynamicIslandView;
     friend class ::ash::InSessionAuthDialog;
     friend class ::ash::InSessionAuthDialogControllerImpl;

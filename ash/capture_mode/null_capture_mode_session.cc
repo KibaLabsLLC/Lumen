@@ -134,16 +134,6 @@ ActionButtonView* NullCaptureModeSession::AddActionButton(
   return nullptr;
 }
 
-void NullCaptureModeSession::AddSmartActionsButton() {}
-
-void NullCaptureModeSession::MaybeShowScannerDisclaimer(
-    ScannerEntryPoint entry_point,
-    base::RepeatingClosure accept_callback,
-    base::RepeatingClosure decline_callback) {}
-
-void NullCaptureModeSession::OnScannerActionsFetched(
-    ScannerSession::FetchActionsResponse actions_response) {}
-
 void NullCaptureModeSession::ShowActionContainerError(
     const std::u16string& error_message) {}
 

@@ -6,8 +6,6 @@
 #define ASH_CAPTURE_MODE_CAPTURE_REGION_OVERLAY_CONTROLLER_H_
 
 #include <memory>
-#include <optional>
-#include <string>
 
 #include "ash/ash_export.h"
 #include "ui/gfx/animation/throb_animation.h"
@@ -25,8 +23,8 @@ class ColorProvider;
 
 namespace ash {
 
-// Controls the overlay shown on the capture region to indicate detected text,
-// translations, a glow animation while processing, etc.
+// Controls the overlay shown on the capture region, such as the glow animation
+// shown while processing.
 class ASH_EXPORT CaptureRegionOverlayController {
  public:
   CaptureRegionOverlayController();
@@ -35,24 +33,6 @@ class ASH_EXPORT CaptureRegionOverlayController {
   CaptureRegionOverlayController& operator=(
       const CaptureRegionOverlayController&) = delete;
   ~CaptureRegionOverlayController();
-
-  // Notifies the controller of text detected on the capture region. The
-  // controller will track `detected_text`, e.g. to paint later if needed.
-  // TODO(b/367548979): This method is currently only used in tests. It should
-  // be called from backend services once the backend implementation is ready.
-  void OnTextDetected(std::optional<ScannerText> detected_text);
-
-  // Notifies the controller of translated text to show on the overlay. The
-  // controller will track `translated_text`, e.g. to paint later if needed.
-  // TODO(b/367549273): This method is currently only used in tests. It should
-  // be called from backend services once the backend implementation is ready.
-  void OnTranslatedTextFetched(std::optional<ScannerText> translated_text);
-
-  // Paints the capture region overlay onto `canvas`. `region_bounds_in_canvas`
-  // specifies the coordinates of `canvas` to paint the overlay.
-  void PaintCaptureRegionOverlay(
-      gfx::Canvas& canvas,
-      const gfx::Rect& region_bounds_in_canvas) const;
 
   // Starts a glow animation to be shown around the capture region.
   void StartGlowAnimation(gfx::AnimationDelegate* animation_delegate);
@@ -79,20 +59,6 @@ class ASH_EXPORT CaptureRegionOverlayController {
   }
 
  private:
-  // Paints detected text regions in the overlay. `region_bounds_in_canvas`
-  // specifies the coordinates of `canvas` which should contain the overlay.
-  void PaintDetectedTextRegions(gfx::Canvas& canvas,
-                                const gfx::Rect& region_bounds_in_canvas) const;
-
-  // Paints translated text onto the overlay. `region_bounds_in_canvas`
-  // specifies the coordinates of `canvas` which should contain the overlay.
-  void PaintTranslatedText(gfx::Canvas& canvas,
-                           const gfx::Rect& region_bounds_in_canvas) const;
-
-  std::optional<ScannerText> detected_text_;
-
-  std::optional<ScannerText> translated_text_;
-
   // Used to animate a pulsating glow around the capture region.
   std::unique_ptr<gfx::ThrobAnimation> glow_animation_;
 };

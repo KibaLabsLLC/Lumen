@@ -69,8 +69,4 @@ bool CanShowSunfishUi() {
   return controller && controller->IsSearchAllowedByPolicy();
 }
 
-bool CanShowSunfishOrScannerUi() {
-  return CanShowSunfishUi() || ScannerController::CanShowUiForShell();
-}
-
 }  // namespace ash

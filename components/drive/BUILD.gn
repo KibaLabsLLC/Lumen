@@ -21,8 +21,6 @@ component("drive") {
     "file_system_core_util.h",
     "resource_metadata_storage.cc",
     "resource_metadata_storage.h",
-    "service/drive_api_service.cc",
-    "service/drive_api_service.h",
     "service/drive_service_interface.cc",
     "service/drive_service_interface.h",
   ]
@@ -90,7 +88,6 @@ source_set("unit_tests") {
     "drive_uploader_unittest.cc",
     "event_logger_unittest.cc",
     "resource_metadata_storage_unittest.cc",
-    "service/drive_api_service_unittest.cc",
     "service/fake_drive_service_unittest.cc",
   ]
 

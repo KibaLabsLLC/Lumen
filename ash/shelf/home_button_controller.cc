@@ -38,8 +38,7 @@ HomeButtonController::HomeButtonController(HomeButton* button)
   DCHECK(tap_overlay_);
 
   Shell* shell = Shell::Get();
-  sunfish_scanner_feature_observation_.Observe(
-      shell->sunfish_scanner_feature_watcher());
+  sunfish_feature_observation_.Observe(shell->sunfish_feature_watcher());
   shell->app_list_controller()->AddObserver(this);
 }
 
@@ -56,9 +55,9 @@ bool HomeButtonController::MaybeHandleGestureEvent(ui::GestureEvent* event) {
   switch (event->type()) {
     case ui::EventType::kGestureTap:
     case ui::EventType::kGestureTapCancel:
-      // Unconditionally stop the animation, even if Sunfish/Scanner
-      // is not currently available - because the animation could have been
-      // started when they _were_ available.
+      // Unconditionally stop the animation, even if Sunfish is not currently
+      // available - because the animation could have been started when it
+      // _was_ available.
       // These are no-ops if the animation did not start.
       tap_overlay_->EndAnimation();
       tap_animation_delay_timer_->Stop();
@@ -66,7 +65,7 @@ bool HomeButtonController::MaybeHandleGestureEvent(ui::GestureEvent* event) {
       // After animating the ripple, let the button handle the event.
       return false;
     case ui::EventType::kGestureTapDown:
-      if (IsSunfishOrScannerAvailable()) {
+      if (IsSunfishAvailable()) {
         tap_animation_delay_timer_->Start(
             FROM_HERE, kAssistantAnimationDelay,
             base::BindOnce(&HomeButtonController::StartAssistantAnimation,
@@ -74,25 +73,21 @@ bool HomeButtonController::MaybeHandleGestureEvent(ui::GestureEvent* event) {
       }
       return false;
     case ui::EventType::kGestureLongPress:
-      // Only consume the long press event if Assistant / Sunfish/Scanner is
-      // available.
+      // Only consume the long press event if Assistant / Sunfish is available.
       //
-      // Update Sunfish/Scanner feature state in case it is stale.
-      sunfish_scanner_feature_observation_.GetSource()->UpdateFeatureStates();
-      if (IsSunfishOrScannerAvailable()) {
+      // Update Sunfish feature state in case it is stale.
+      sunfish_feature_observation_.GetSource()->UpdateFeatureStates();
+      if (IsSunfishAvailable()) {
         tap_overlay_->BurstAnimation();
         event->SetHandled();
-        RecordScannerFeatureUserState(
-            ScannerFeatureUserState::
-                kSunfishSessionStartedFromHomeButtonLongPress);
         CaptureModeController::Get()->StartSunfishSession();
         return true;
       }
 
       return false;
     case ui::EventType::kGestureLongTap:
-      // Only consume the long tap event if Sunfish/Scanner is available.
-      if (!IsSunfishOrScannerAvailable()) {
+      // Only consume the long tap event if Sunfish is available.
+      if (!IsSunfishAvailable()) {
         return false;
       }
 
@@ -106,12 +101,11 @@ bool HomeButtonController::MaybeHandleGestureEvent(ui::GestureEvent* event) {
 }
 
 bool HomeButtonController::IsLongPressActionAvailable() {
-  return IsSunfishOrScannerAvailable();
+  return IsSunfishAvailable();
 }
 
-bool HomeButtonController::IsSunfishOrScannerAvailable() const {
-  return sunfish_scanner_feature_observation_.GetSource()
-      ->CanShowSunfishOrScannerUi();
+bool HomeButtonController::IsSunfishAvailable() const {
+  return sunfish_feature_observation_.GetSource()->CanShowSunfishUi();
 }
 
 void HomeButtonController::OnAppListVisibilityWillChange(bool shown,
@@ -131,8 +125,8 @@ void HomeButtonController::OnDisplayTabletStateChanged(
   }
 }
 
-void HomeButtonController::OnSunfishScannerFeatureStatesChanged(
-    SunfishScannerFeatureWatcher& source) {
+void HomeButtonController::OnSunfishFeatureStatesChanged(
+    SunfishFeatureWatcher& source) {
   button_->OnIconUpdated();
 }
 

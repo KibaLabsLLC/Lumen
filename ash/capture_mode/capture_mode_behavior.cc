@@ -92,16 +92,12 @@ class DefaultBehavior : public CaptureModeBehavior {
     // source and type may have been set before the session was started and
     // initialized.
   }
-  void DetachFromSession() override {
-    if (auto* scanner_controller = Shell::Get()->scanner_controller()) {
-      scanner_controller->OnSessionUIClosed();
-    }
-  }
+  void DetachFromSession() override {}
   bool ShouldRegionOverlayBeAllowed() const override {
     // TODO(crbug.com/376103983): Verify `CaptureRegionOverlayController` works
     // correctly. It is always created in Sunfish session to paint the region
-    // selection UI, but should only support text overlay if Scanner is enabled.
-    return CanShowSunfishOrScannerUi();
+    // selection UI.
+    return CanShowSunfishUi();
   }
   bool CanPaintRegionOverlay() const override {
     auto* controller = CaptureModeController::Get();
@@ -110,8 +106,7 @@ class DefaultBehavior : public CaptureModeBehavior {
   }
   bool ShouldShowGlowWhileProcessingCaptureType(
       PerformCaptureType capture_type) const override {
-    return CanPaintRegionOverlay() && Shell::Get()->scanner_controller() &&
-           capture_type == PerformCaptureType::kScanner;
+    return false;
   }
   bool ShouldEndSessionOnShowingSearchResults() const override { return true; }
   bool CanShowActionButtons() const override { return true; }
@@ -119,17 +114,10 @@ class DefaultBehavior : public CaptureModeBehavior {
     CHECK(ShouldShowDefaultActionButtonsInActionContainer());
     auto* capture_mode_controller = CaptureModeController::Get();
     if (features::IsCaptureModeOnDeviceOcrEnabled()) {
-      // Perform text detection to determine whether the copy text and smart
-      // actions buttons should be shown.
+      // Perform text detection to determine whether the copy text button should
+      // be shown.
       capture_mode_controller->PerformCapture(
           PerformCaptureType::kTextDetection);
-    } else {
-      // Show the smart actions button regardless of whether there is text
-      // in the selected area or not.
-      BaseCaptureModeSession* session =
-          capture_mode_controller->capture_mode_session();
-      CHECK(session);
-      session->AddSmartActionsButton();
     }
   }
 };
@@ -272,16 +260,11 @@ class SunfishBehavior : public CaptureModeBehavior {
   ~SunfishBehavior() override = default;
 
   // CaptureModeBehavior:
-  // The Scanner session is started from
-  // `CaptureModeController::MaybeShowScannerDisclaimerOnSunfishStartup`.
   void DetachFromSession() override {
     CaptureModeBehavior::DetachFromSession();
-    if (auto* scanner_controller = Shell::Get()->scanner_controller()) {
-      scanner_controller->OnSessionUIClosed();
-    }
   }
   bool ShouldRegionOverlayBeAllowed() const override {
-    return CanShowSunfishOrScannerUi();
+    return CanShowSunfishUi();
   }
   bool CanPaintRegionOverlay() const override { return true; }
   bool ShouldShowGlowWhileProcessingCaptureType(
@@ -294,9 +277,9 @@ class SunfishBehavior : public CaptureModeBehavior {
     return true;
   }
   bool ShouldShowDefaultActionButtonsInActionContainer() const override {
-    // We show action buttons in Sunfish mode for individual Scanner actions,
-    // which is a different set of buttons to the default action buttons shown
-    // in normal capture mode (search, copy text, smart actions button).
+    // We show action buttons in Sunfish mode for individual actions, which is a
+    // different set of buttons to the default action buttons shown in normal
+    // capture mode (search, copy text).
     return false;
   }
   bool ShouldShowCaptureButtonAfterRegionSelected() const override {
@@ -305,18 +288,7 @@ class SunfishBehavior : public CaptureModeBehavior {
   bool ShouldPaintSunfishCaptureRegion() const override { return true; }
   bool CanShowActionButtons() const override { return true; }
   bool ShouldEndSessionOnSearchResultClicked() const override { return true; }
-  bool NeedsDisclaimerOnInit() const override {
-    // Return true if Scanner is enabled and any type of disclaimer should be
-    // shown at the start of a Sunfish-session.
-    return ScannerController::CanShowUiForShell() &&
-           GetScannerDisclaimerType(
-               *capture_mode_util::GetActiveUserPrefService(),
-               ScannerEntryPoint::kSunfishSession) !=
-               ScannerDisclaimerType::kNone;
-  }
-  bool ShouldAnnounceCaptureModeUIOnDisclaimerDismissed() const override {
-    return true;
-  }
+  bool NeedsDisclaimerOnInit() const override { return false; }
   const std::u16string GetCaptureLabelRegionText() const override {
     return l10n_util::GetStringUTF16(
         IDS_ASH_SUNFISH_CAPTURE_LABEL_KEYBOARD_NAVIGATION);
@@ -518,11 +490,6 @@ bool CaptureModeBehavior::ShouldEndSessionOnSearchResultClicked() const {
 }
 
 bool CaptureModeBehavior::NeedsDisclaimerOnInit() const {
-  return false;
-}
-
-bool CaptureModeBehavior::ShouldAnnounceCaptureModeUIOnDisclaimerDismissed()
-    const {
   return false;
 }
 

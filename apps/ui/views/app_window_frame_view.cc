@@ -9,7 +9,6 @@
 
 #include "build/build_config.h"
 #include "cc/paint/paint_flags.h"
-#include "extensions/browser/app_window/native_app_window.h"
 #include "third_party/skia/include/core/SkPath.h"
 #include "third_party/skia/include/core/SkRRect.h"
 #include "third_party/skia/include/core/SkRegion.h"
@@ -40,12 +39,10 @@ const int kCaptionHeight = 25;
 namespace apps {
 
 AppWindowFrameView::AppWindowFrameView(views::Widget* widget,
-                                       extensions::NativeAppWindow* window,
                                        bool draw_frame,
                                        const SkColor& active_frame_color,
                                        const SkColor& inactive_frame_color)
     : widget_(widget),
-      window_(window),
       draw_frame_(draw_frame),
       active_frame_color_(active_frame_color),
       inactive_frame_color_(inactive_frame_color) {}

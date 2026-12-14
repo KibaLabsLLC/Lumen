@@ -29,7 +29,6 @@
 #include "ash/capture_mode/capture_mode_util.h"
 #include "ash/capture_mode/capture_region_overlay_controller.h"
 #include "ash/capture_mode/capture_window_observer.h"
-#include "ash/capture_mode/disclaimer_view.h"
 #include "ash/capture_mode/folder_selection_dialog_controller.h"
 #include "ash/capture_mode/normal_capture_bar_view.h"
 #include "ash/capture_mode/recording_type_menu_view.h"
@@ -242,10 +241,6 @@ constexpr int kSunfishRegionRoundedCornerOffsetDp =
 constexpr int kSunfishRegionDamageOutsetDp =
     kSunfishModeCaptureRegionBorderWidthDp +
     kSunfishRegionCornerFocusRingRadiusDp;
-
-// The animation duration for fading in Scanner action buttons.
-constexpr base::TimeDelta kScannerActionButtonFadeInDuration =
-    base::Milliseconds(100);
 
 // The delay before sending out an image search request after a capture region
 // is adjusted using keyboard events. This is to prevent too many requests if
@@ -1483,13 +1478,10 @@ void CaptureModeSession::OnPerformCaptureForSearchEnded(
     CHECK(capture_region_overlay_controller_);
     capture_region_overlay_controller_->StartGlowAnimation(
         /*animation_delegate=*/this);
-    // TODO(crbug.com/400798746): If Scanner is not enabled, the glow animation
-    // should continue until OCR has completed. For now, just immediately pause
-    // the animation in order to avoid the animation continuing indefinitely.
-    ScannerController* scanner_controller = Shell::Get()->scanner_controller();
-    if (!scanner_controller || !scanner_controller->CanStartSession()) {
-      capture_region_overlay_controller_->PauseGlowAnimation();
-    }
+    // TODO(crbug.com/400798746): The glow animation should continue until OCR
+    // has completed. For now, just immediately pause the animation in order to
+    // avoid the animation continuing indefinitely.
+    capture_region_overlay_controller_->PauseGlowAnimation();
   }
 }
 
@@ -1530,126 +1522,6 @@ ActionButtonView* CaptureModeSession::AddActionButton(
   return action_button;
 }
 
-void CaptureModeSession::AddSmartActionsButton() {
-  // This should only be called from the default behavior.
-  // This method is only called from `DefaultBehavior::OnRegionSelected…` and
-  // `CaptureModeController::OnTextDetectionComplete`, which should only be
-  // called by the default behavior, and early returns if the session changes
-  // via `image_search_token`.
-  CHECK_EQ(active_behavior_->behavior_type(), BehaviorType::kDefault);
-
-  if (!ScannerController::CanShowUiForShell()) {
-    RecordScannerFeatureUserState(
-        ScannerFeatureUserState::
-            kSmartActionsButtonNotShownDueToCanShowUiFalse);
-    return;
-  }
-
-  if (controller_->IsNetworkConnectionOffline()) {
-    RecordScannerFeatureUserState(
-        ScannerFeatureUserState::kSmartActionsButtonNotShownDueToOffline);
-    return;
-  }
-
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kScreenCaptureModeScannerButtonShown);
-  AddActionButton(
-      base::BindRepeating(&CaptureModeSession::OnSmartActionsButtonPressed,
-                          weak_ptr_factory_.GetWeakPtr()),
-      l10n_util::GetStringUTF16(IDS_ASH_SCANNER_SMART_ACTIONS_BUTTON_LABEL),
-      /*icon=*/nullptr,
-      ActionButtonRank{ActionButtonType::kScanner, /*weight=*/0},
-      ActionButtonViewID::kSmartActionsButton);
-}
-
-void CaptureModeSession::MaybeShowScannerDisclaimer(
-    ScannerEntryPoint entry_point,
-    base::RepeatingClosure accept_callback,
-    base::RepeatingClosure decline_callback) {
-  bool is_reminder;
-  switch (GetScannerDisclaimerType(
-      *capture_mode_util::GetActiveUserPrefService(), entry_point)) {
-    case ScannerDisclaimerType::kNone:
-      if (accept_callback) {
-        std::move(accept_callback).Run();
-      }
-      return;
-
-    case ScannerDisclaimerType::kReminder:
-      is_reminder = true;
-      break;
-
-    case ScannerDisclaimerType::kFull:
-      is_reminder = false;
-      break;
-  }
-
-  disclaimer_ = DisclaimerView::CreateWidget(
-      capture_mode_util::GetPreferredRootWindow(), is_reminder,
-      base::BindRepeating(&CaptureModeSession::OnDisclaimerAccepted,
-                          weak_ptr_factory_.GetWeakPtr(), entry_point,
-                          std::move(accept_callback)),
-      base::BindRepeating(&CaptureModeSession::OnDisclaimerDeclined,
-                          weak_ptr_factory_.GetWeakPtr(),
-                          std::move(decline_callback)),
-      base::BindRepeating(&CaptureModeSession::OnDisclaimerLinkPressed,
-                          weak_ptr_factory_.GetWeakPtr(),
-                          ash::external_urls::kGooglePrivacyPolicyUrl),
-      base::BindRepeating(&CaptureModeSession::OnDisclaimerLinkPressed,
-                          weak_ptr_factory_.GetWeakPtr(),
-                          ash::external_urls::kScannerLearnMoreUrl));
-  disclaimer_->Show();
-  focus_cycler_->OnDisclaimerWidgetOpened(disclaimer_.get());
-}
-
-void CaptureModeSession::OnScannerActionsFetched(
-    ScannerSession::FetchActionsResponse actions_response) {
-  CHECK(capture_region_overlay_controller_);
-  capture_region_overlay_controller_->PauseGlowAnimation();
-
-  // Create the action container widget if needed.
-  UpdateActionContainerWidget();
-  if (!action_container_widget_) {
-    return;
-  }
-
-  if (!actions_response.has_value()) {
-    if (actions_response.error().can_try_again) {
-      action_container_view_->ShowErrorView(
-          actions_response.error().error_message,
-          base::BindRepeating(&CaptureModeSession::OnScannerTryAgainPressed,
-                              weak_ptr_factory_.GetWeakPtr()));
-    } else {
-      action_container_view_->ShowErrorView(
-          actions_response.error().error_message);
-    }
-    UpdateActionContainerWidget();
-    return;
-  }
-
-  // This is inefficient, as we repeatedly sort, insert and recalculate the
-  // bounds for buttons one-by-one. However, this is ok since there can only be
-  // a small number of action buttons.
-  int size = static_cast<int>(actions_response->size());
-  for (int i = 0; i < size; ++i) {
-    ScannerActionViewModel& action = actions_response.value()[i];
-    std::u16string text = action.GetText();
-    const gfx::VectorIcon& icon = action.GetIcon();
-    base::RepeatingClosure pressed_callback =
-        base::BindRepeating(&CaptureModeSession::OnScannerActionButtonPressed,
-                            weak_ptr_factory_.GetWeakPtr(), std::move(action));
-
-    if (ActionButtonView* action_button =
-            AddActionButton(std::move(pressed_callback), std::move(text), &icon,
-                            ActionButtonRank{ActionButtonType::kScanner, i},
-                            ActionButtonViewID::kScannerButton)) {
-      action_button->PerformFadeInAnimation(kScannerActionButtonFadeInDuration);
-    }
-  }
-
-  focus_cycler_->OnScannerActionsFetched();
-}
-
 void CaptureModeSession::ShowActionContainerError(
     const std::u16string& error_message) {
   if (!action_container_widget_) {
@@ -1658,107 +1530,6 @@ void CaptureModeSession::ShowActionContainerError(
   CHECK(action_container_view_);
   action_container_view_->ShowErrorView(error_message);
   UpdateActionContainerWidget();
-}
-
-void CaptureModeSession::OnDisclaimerDeclined(base::RepeatingClosure callback) {
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kConsentDisclaimerRejected);
-  capture_mode_util::GetActiveUserPrefService()->SetBoolean(
-      prefs::kScannerEnabled, false);
-
-  disclaimer_.reset();
-
-  if (active_behavior_->ShouldAnnounceCaptureModeUIOnDisclaimerDismissed()) {
-    capture_mode_util::TriggerAccessibilityAlert(
-        active_behavior_->GetCaptureModeOpenAnnouncement());
-    // Create the capture label widget and announce it if needed.
-    UpdateCaptureLabelWidget(CaptureLabelAnimation::kNone);
-  }
-
-  focus_cycler_->OnDisclaimerWidgetClosed();
-  if (callback) {
-    std::move(callback).Run();
-  }
-}
-
-void CaptureModeSession::OnDisclaimerAccepted(ScannerEntryPoint entry_point,
-                                              base::RepeatingClosure callback) {
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kConsentDisclaimerAccepted);
-  SetScannerDisclaimerAcked(*capture_mode_util::GetActiveUserPrefService(),
-                            entry_point);
-
-  disclaimer_.reset();
-
-  if (active_behavior_->ShouldAnnounceCaptureModeUIOnDisclaimerDismissed()) {
-    capture_mode_util::TriggerAccessibilityAlert(
-        active_behavior_->GetCaptureModeOpenAnnouncement());
-    // Create the capture label widget and announce it if needed.
-    UpdateCaptureLabelWidget(CaptureLabelAnimation::kNone);
-  }
-
-  focus_cycler_->OnDisclaimerWidgetClosed();
-  if (callback) {
-    std::move(callback).Run();
-  }
-}
-
-void CaptureModeSession::OnDisclaimerLinkPressed(const char* url) {
-  NewWindowDelegate::GetInstance()->OpenUrl(
-      GURL(url), NewWindowDelegate::OpenUrlFrom::kUserInteraction,
-      NewWindowDelegate::Disposition::kNewForegroundTab);
-
-  // End the session. `this` is destroyed here.
-  controller_->Stop();
-}
-
-  void CaptureModeSession::OnSmartActionsButtonPressed() {
-    MaybeShowScannerDisclaimer(
-        ScannerEntryPoint::kSmartActionsButton,
-        /*accept_callback=*/
-        base::BindRepeating(
-            &CaptureModeSession::OnSmartActionsButtonDisclaimerCheckSuccess,
-            weak_ptr_factory_.GetWeakPtr()),
-        /*decline_callback=*/
-        base::BindRepeating(
-            &CaptureModeSession::OnSmartActionsButtonDisclaimerDeclined,
-            weak_ptr_factory_.GetWeakPtr()));
-}
-
-void CaptureModeSession::OnSmartActionsButtonDisclaimerCheckSuccess() {
-  if (controller_->IsNetworkConnectionOffline()) {
-    ShowActionContainerError(l10n_util::GetStringUTF16(
-        IDS_ASH_SCREEN_CAPTURE_ACTION_ATTEMPTED_OFFLINE_ERROR));
-    return;
-  }
-
-  CHECK(action_container_view_);
-  action_container_view_->StartSmartActionsButtonTransition();
-
-  // Fetch Scanner actions.
-  auto* scanner_controller = Shell::Get()->scanner_controller();
-  CHECK(scanner_controller);
-  scanner_controller->StartNewSession();
-  controller_->PerformCapture(PerformCaptureType::kScanner);
-}
-
-void CaptureModeSession::OnSmartActionsButtonDisclaimerDeclined() {
-  action_container_view_->RemoveSmartActionsButton();
-}
-
-void CaptureModeSession::OnScannerActionButtonPressed(
-    const ScannerActionViewModel& scanner_action) {
-  Shell::Get()->scanner_controller()->ExecuteAction(scanner_action);
-  controller_->CloseSearchResultsPanel();
-  // End the session. `this` is destroyed here.
-  controller_->Stop();
-}
-
-void CaptureModeSession::OnScannerTryAgainPressed() {
-  CHECK(action_container_view_);
-  action_container_view_->HideErrorView();
-  UpdateActionContainerWidget();
-  controller_->PerformCapture(PerformCaptureType::kScanner);
 }
 
 void CaptureModeSession::OnPaintLayer(const ui::PaintContext& context) {
@@ -1778,8 +1549,6 @@ void CaptureModeSession::OnPaintLayer(const ui::PaintContext& context) {
           capture_mode::kDimmingShieldColor));
 
   PaintCaptureRegion(recorder.canvas());
-
-  MaybePaintCaptureRegionOverlay(*recorder.canvas());
 }
 
 void CaptureModeSession::OnKeyEvent(ui::KeyEvent* event) {
@@ -1795,11 +1564,6 @@ void CaptureModeSession::OnKeyEvent(ui::KeyEvent* event) {
     if (folder_selection_dialog_controller_->ShouldConsumeEvent(event)) {
       event->StopPropagation();
     }
-    return;
-  }
-
-  // If the consent disclaimer is visible, let it handle key events.
-  if (disclaimer_) {
     return;
   }
 
@@ -2103,10 +1867,6 @@ std::vector<views::Widget*> CaptureModeSession::GetAvailableWidgets() {
   if (action_container_widget_) {
     result.push_back(action_container_widget_.get());
   }
-  if (disclaimer_) {
-    result.push_back(disclaimer_.get());
-  }
-
   return result;
 }
 
@@ -2537,15 +2297,6 @@ void CaptureModeSession::PaintSunfishCaptureRegion(gfx::Canvas* canvas) {
   }
 }
 
-void CaptureModeSession::MaybePaintCaptureRegionOverlay(
-    gfx::Canvas& canvas) const {
-  if (capture_region_overlay_controller_ &&
-      active_behavior_->CanPaintRegionOverlay()) {
-    capture_region_overlay_controller_->PaintCaptureRegionOverlay(
-        canvas, /*region_bounds_in_canvas=*/controller_->user_capture_region());
-  }
-}
-
 void CaptureModeSession::OnLocatedEvent(ui::LocatedEvent* event,
                                         bool is_touch) {
   if (folder_selection_dialog_controller_) {
@@ -2559,16 +2310,6 @@ void CaptureModeSession::OnLocatedEvent(ui::LocatedEvent* event,
   // prevent other event handlers from handling this event.
   if (IsInCountDownAnimation()) {
     event->StopPropagation();
-    return;
-  }
-
-  // If disclaimer dialog is visible, block all actions.
-  if (disclaimer_) {
-    // TODO(b/367882127): See if we can never create a cursor_setter_ instead of
-    // having to reset it.
-    if (cursor_setter_) {
-      cursor_setter_->ResetCursor();
-    }
     return;
   }
 
@@ -3725,22 +3466,11 @@ CaptureModeSession::ShowDefaultActionButtonsOrPerformSearch() {
     return false;
   }
 
-  // Separate out the feature checks so metrics can be captured.
-  if (!CanShowSunfishOrScannerUi()) {
-    if (active_behavior_->behavior_type() == BehaviorType::kDefault) {
-      RecordScannerFeatureUserState(
-          ScannerFeatureUserState::
-              kSmartActionsButtonNotShownDueToFeatureChecks);
-    }
+  if (!CanShowSunfishUi()) {
     return false;
   }
 
-  // `CanShowSunfishOrScannerUi()` checks if *either* Scanner or Sunfish is
-  // enabled. Check again if Sunfish specifically is enabled to show the Search
-  // button.
-  // TODO: crbug.com/397521940 - Replace this with a more precise Sunfish check.
-  if (active_behavior_->ShouldShowDefaultActionButtonsInActionContainer() &&
-      CanShowSunfishUi()) {
+  if (active_behavior_->ShouldShowDefaultActionButtonsInActionContainer()) {
     if (controller_->IsNetworkConnectionOffline()) {
       ShowActionContainerError(l10n_util::GetStringUTF16(
           IDS_ASH_SCREEN_CAPTURE_MORE_ACTIONS_UNAVAILABLE_OFFLINE_ERROR));
@@ -3793,7 +3523,7 @@ bool CaptureModeSession::ShouldShowActionContainerWidgetWithoutFeatureChecks()
 
 bool CaptureModeSession::ShouldShowActionContainerWidget() const {
   return ShouldShowActionContainerWidgetWithoutFeatureChecks() &&
-         CanShowSunfishOrScannerUi();
+         CanShowSunfishUi();
 }
 
 void CaptureModeSession::MaybeRemoveGlowAnimation() {

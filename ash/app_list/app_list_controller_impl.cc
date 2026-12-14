@@ -33,7 +33,7 @@
 #include "ash/app_list/views/contents_view.h"
 #include "ash/app_list/views/search_box_view.h"
 #include "ash/capture_mode/capture_mode_constants.h"
-#include "ash/capture_mode/sunfish_scanner_feature_watcher.h"
+#include "ash/capture_mode/sunfish_feature_watcher.h"
 #include "ash/constants/ash_pref_names.h"
 #include "ash/constants/ash_switches.h"
 #include "ash/constants/web_app_id_constants.h"
@@ -273,13 +273,9 @@ void MaybeLogWelcomeTourInteraction(AppListShowSource show_source) {
 }
 
 SearchBoxModel::SunfishButtonVisibility GetSunfishButtonVisibility(
-    const SunfishScannerFeatureWatcher& feature_watcher) {
+    const SunfishFeatureWatcher& feature_watcher) {
   if (feature_watcher.CanShowSunfishUi()) {
     return SearchBoxModel::SunfishButtonVisibility::kShownWithSunfishIcon;
-  }
-
-  if (feature_watcher.CanShowScannerUi()) {
-    return SearchBoxModel::SunfishButtonVisibility::kShownWithScannerIcon;
   }
 
   return SearchBoxModel::SunfishButtonVisibility::kHidden;
@@ -302,11 +298,9 @@ AppListControllerImpl::AppListControllerImpl()
   OnSessionStateChanged(session_controller->GetSessionState());
 
   Shell* shell = Shell::Get();
-  sunfish_scanner_feature_observation_.Observe(
-      shell->sunfish_scanner_feature_watcher());
+  sunfish_feature_observation_.Observe(shell->sunfish_feature_watcher());
   // Get the initial Sunfish-session button state.
-  OnSunfishScannerFeatureStatesChanged(
-      *sunfish_scanner_feature_observation_.GetSource());
+  OnSunfishFeatureStatesChanged(*sunfish_feature_observation_.GetSource());
   WallpaperController::Get()->AddObserver(this);
   shell->AddShellObserver(this);
   shell->overview_controller()->AddObserver(this);
@@ -498,8 +492,8 @@ void AppListControllerImpl::OnUserSessionAdded(const AccountId& account_id) {
                                          IsInTabletMode());
 }
 
-void AppListControllerImpl::OnSunfishScannerFeatureStatesChanged(
-    SunfishScannerFeatureWatcher& source) {
+void AppListControllerImpl::OnSunfishFeatureStatesChanged(
+    SunfishFeatureWatcher& source) {
   GetSearchModel()->search_box()->SetSunfishButtonVisibility(
       GetSunfishButtonVisibility(source));
 }
@@ -1576,7 +1570,7 @@ void AppListControllerImpl::OnVisibilityWillChange(bool visible,
       // Recalculate the Sunfish-session button visibility every time the
       // launcher will be shown, as there are too many variables that can
       // control it and not all of them can be observed for changes.
-      sunfish_scanner_feature_observation_.GetSource()->UpdateFeatureStates();
+      sunfish_feature_observation_.GetSource()->UpdateFeatureStates();
     }
   }
 }
@@ -1593,8 +1587,7 @@ SearchModel* AppListControllerImpl::GetSearchModel() {
 }
 
 void AppListControllerImpl::UpdateSearchBoxUiVisibilities() {
-  OnSunfishScannerFeatureStatesChanged(
-      *sunfish_scanner_feature_observation_.GetSource());
+  OnSunfishFeatureStatesChanged(*sunfish_feature_observation_.GetSource());
 }
 
 int64_t AppListControllerImpl::GetDisplayIdToShowAppListOn() {
@@ -1875,7 +1868,7 @@ void AppListControllerImpl::MaybeShowSunfishLauncherNudge(
     return;
   }
 
-  if (!CanShowSunfishOrScannerUi()) {
+  if (!CanShowSunfishUi()) {
     return;
   }
 

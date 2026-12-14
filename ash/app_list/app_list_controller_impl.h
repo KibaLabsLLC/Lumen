@@ -18,7 +18,7 @@
 #include "ash/app_list/model/search/search_model.h"
 #include "ash/app_list/quick_app_access_model.h"
 #include "ash/ash_export.h"
-#include "ash/capture_mode/sunfish_scanner_feature_watcher.h"
+#include "ash/capture_mode/sunfish_feature_watcher.h"
 #include "ash/public/cpp/app_list/app_list_client.h"
 #include "ash/public/cpp/app_list/app_list_controller.h"
 #include "ash/public/cpp/app_list/app_list_model_delegate.h"
@@ -83,7 +83,7 @@ class ASH_EXPORT AppListControllerImpl
       public display::DisplayManagerObserver,
       public aura::WindowObserver,
       public FeatureDiscoveryDurationReporter::ReporterObserver,
-      public SunfishScannerFeatureWatcher::Observer {
+      public SunfishFeatureWatcher::Observer {
  public:
   AppListControllerImpl();
   AppListControllerImpl(const AppListControllerImpl&) = delete;
@@ -128,9 +128,8 @@ class ASH_EXPORT AppListControllerImpl
   void OnSessionStateChanged(session_manager::SessionState state) override;
   void OnUserSessionAdded(const AccountId& account_id) override;
 
-  // SunfishScannerFeatureWatcher::Observer:
-  void OnSunfishScannerFeatureStatesChanged(
-      SunfishScannerFeatureWatcher& source) override;
+  // SunfishFeatureWatcher::Observer:
+  void OnSunfishFeatureStatesChanged(SunfishFeatureWatcher& source) override;
 
   // Methods used in ash:
   bool GetTargetVisibility(const std::optional<int64_t>& display_id) const;
@@ -535,10 +534,9 @@ class ASH_EXPORT AppListControllerImpl
   base::ScopedObservation<SplitViewController, SplitViewObserver>
       split_view_observation_{this};
 
-  // Observes changes in Sunfish and Scanner feature states.
-  base::ScopedObservation<SunfishScannerFeatureWatcher,
-                          SunfishScannerFeatureWatcher::Observer>
-      sunfish_scanner_feature_observation_{this};
+  // Observes changes in Sunfish feature states.
+  base::ScopedObservation<SunfishFeatureWatcher, SunfishFeatureWatcher::Observer>
+      sunfish_feature_observation_{this};
 
   base::WeakPtrFactory<AppListControllerImpl> weak_ptr_factory_{this};
 };

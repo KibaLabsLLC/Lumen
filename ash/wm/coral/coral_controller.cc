@@ -301,10 +301,7 @@ void CoralController::CreateSavedDeskFromGroup(const std::string& template_name,
 }
 
 void CoralController::OpenFeedbackDialog(const std::string& group_description) {
-  Shell::Get()->coral_delegate()->OpenFeedbackDialog(
-      group_description,
-      base::BindOnce(&CoralController::OnFeedbackSendButtonClicked,
-                     weak_factory_.GetWeakPtr()));
+  Shell::Get()->coral_delegate()->OpenFeedbackDialog(group_description);
 }
 
 CoralController::CoralProcessor* CoralController::EnsureCoralProcessor(
@@ -448,19 +445,6 @@ void CoralController::ShowSavedDeskLibrary(
                                            /*saved_desk_name=*/u"",
                                            root_window);
   }
-}
-
-void CoralController::OnFeedbackSendButtonClicked(
-    ScannerFeedbackInfo feedback_info,
-    const std::string& user_description) {
-  // Combine the group info from action details with the user description.
-  std::string description =
-      base::StrCat({"group items:  ", feedback_info.action_details,
-                    "\nuser_description:  ", user_description, "\n"});
-  Shell::Get()->shell_delegate()->SendSpecializedFeatureFeedback(
-      Shell::Get()->session_controller()->GetActiveAccountId(),
-      feedback::kCoralFeedbackProductId, std::move(description),
-      /*image=*/std::nullopt, /*image_mime_type=*/std::nullopt);
 }
 
 }  // namespace ash

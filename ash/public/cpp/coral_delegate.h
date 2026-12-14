@@ -33,10 +33,7 @@ class ASH_PUBLIC_EXPORT CoralDelegate {
   // lets us get the correct Id in ash/.
   virtual int GetChromeDefaultRestoreId() = 0;
 
-  // We are using the feedback flow of `ScannerFeedbackDialog`.
-  virtual void OpenFeedbackDialog(
-      const std::string& group_description,
-      ScannerDelegate::SendFeedbackCallback send_feedback_callback) = 0;
+  virtual void OpenFeedbackDialog(const std::string& group_description) = 0;
 
   // Checks whether the current profile is not under location restriction for
   // Generative AI. It is not guaranteed that calling this multiple times in the

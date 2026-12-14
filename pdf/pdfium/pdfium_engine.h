@@ -607,11 +607,7 @@ class PDFiumEngine : public DocumentLoader::Client,
   void ScrollToChar(const PageCharacterIndex& index) override;
   void StartSelection(const PageCharacterIndex& index) override;
 
-  // Text fragment search. The annotation agent that used to call these is
-  // gone, so they are plain methods now.
-  bool FindAndHighlightTextFragments(
-      base::span<const std::string_view> text_fragments);
-  void ScrollTextFragmentIntoView();
+  // Clears the highlight ranges kept in `text_fragment_highlights_`.
   void RemoveTextFragments();
 
 #if defined(PDF_ENABLE_XFA)
@@ -669,12 +665,6 @@ class PDFiumEngine : public DocumentLoader::Client,
 
   // Sets whether form highlight should be enabled or cleared.
   virtual void SetFormHighlight(bool enable_form);
-
-  // Scrolls to and highlights the first entry in `text_fragment_highlights_`.
-  // Only valid if `text_fragment_highlights_` is non-empty (gated by a CHECK).
-  // `force_smooth_scroll` forces smooth scrolling regardless of the current
-  // animation settings.
-  virtual void ScrollToFirstTextFragment(bool force_smooth_scroll);
 
   // Searches for a text fragment within the text of the PDF.
   void SearchForFragment(const std::u16string& term,

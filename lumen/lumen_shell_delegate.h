@@ -71,7 +71,6 @@ class LumenShellDelegate : public ShellDelegate {
   std::unique_ptr<FocusModeDelegate> CreateFocusModeDelegate() const override;
   std::unique_ptr<UserEducationDelegate> CreateUserEducationDelegate()
       const override;
-  std::unique_ptr<ScannerDelegate> CreateScannerDelegate() const override;
 
   scoped_refptr<network::SharedURLLoaderFactory>
   GetBrowserProcessUrlLoaderFactory() override;

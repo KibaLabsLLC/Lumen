@@ -594,17 +594,9 @@ class ASH_EXPORT CaptureModeController
   // clipboard, show a notification, and close the capture session.
   void OnCopyTextButtonClicked(const std::u16string& text);
 
-  // Shows scanner discliamer if necessary, which has an option to accept or
-  // decline consent for scanner.
-  // If only scanner is enabled, then stops the session if declined since there
-  // is nothing you can do in the session.
-  void MaybeShowScannerDisclaimerOnSunfishStartup(bool startup_success);
-
-  // Called back when the Scanner feature has processed a captured image to
-  // suggest available Scanner actions.
-  void OnScannerActionsFetched(
-      base::WeakPtr<BaseCaptureModeSession> image_search_token,
-      ScannerSession::FetchActionsResponse actions_response);
+  // Called back when the Sunfish session startup finishes. Stops the session if
+  // it cannot show any Sunfish UI.
+  void OnSunfishSessionStartupComplete(bool startup_success);
 
   // Called back when an attempt to save the image file has been completed, with
   // `file_saved_path` indicating whether the attempt succeeded or failed. If

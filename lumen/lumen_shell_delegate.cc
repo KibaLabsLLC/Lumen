@@ -234,9 +234,7 @@ class LumenCoralDelegate : public CoralDelegate {
   void MoveTabsInGroupToNewDesk(const std::vector<coral::mojom::Tab>& tabs,
                                 size_t src_desk_index) override {}
   int GetChromeDefaultRestoreId() override { return 0; }
-  void OpenFeedbackDialog(
-      const std::string& group_description,
-      ScannerDelegate::SendFeedbackCallback send_feedback_callback) override {}
+  void OpenFeedbackDialog(const std::string& group_description) override {}
   bool GetGenAILocationAvailability() override { return false; }
   std::string GetSystemLanguage() override { return "en"; }
 };
@@ -565,24 +563,6 @@ class LumenUserEducationDelegate : public UserEducationDelegate {
   std::optional<bool> new_user_;
 };
 
-// ---------------------------------------------------------------------------
-// Scanner.
-// ---------------------------------------------------------------------------
-
-class LumenScannerDelegate : public ScannerDelegate {
- public:
-  LumenScannerDelegate() = default;
-  ~LumenScannerDelegate() override = default;
-
-  ScannerProfileScopedDelegate* GetProfileScopedDelegate() override {
-    return nullptr;
-  }
-  void OpenFeedbackDialog(
-      const AccountId& account_id,
-      ScannerFeedbackInfo feedback_info,
-      SendFeedbackCallback send_feedback_callback) override {}
-};
-
 }  // namespace
 
 // ---------------------------------------------------------------------------
@@ -671,11 +651,6 @@ std::unique_ptr<FocusModeDelegate> LumenShellDelegate::CreateFocusModeDelegate()
 std::unique_ptr<UserEducationDelegate>
 LumenShellDelegate::CreateUserEducationDelegate() const {
   return std::make_unique<LumenUserEducationDelegate>();
-}
-
-std::unique_ptr<ScannerDelegate> LumenShellDelegate::CreateScannerDelegate()
-    const {
-  return std::make_unique<LumenScannerDelegate>();
 }
 
 scoped_refptr<network::SharedURLLoaderFactory>

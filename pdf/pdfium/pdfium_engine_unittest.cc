@@ -48,8 +48,6 @@
 #include "pdf/pdfium/pdfium_page.h"
 #include "pdf/pdfium/pdfium_test_base.h"
 #include "pdf/pdfium/pdfium_test_helpers.h"
-#include "pdf/test/input_event_util.h"
-#include "pdf/test/mouse_event_builder.h"
 #include "pdf/test/test_client.h"
 #include "pdf/test/test_document_loader.h"
 #include "pdf/test/test_helpers.h"
@@ -5172,7 +5170,7 @@ class SearchStringTestClient : public TestClient {
   MOCK_METHOD(void, OnNewTextFragmentsSearchStarted, (), (override));
 };
 
-class PDFiumEngineHighlightTextFragmentTest
+class PDFiumEngineHighlightSearchTermsTest
     : public PDFiumEngineDrawSelectionTest {
  public:
   static constexpr gfx::Size kSpannerExpectedVisiblePageSize{816, 1056};
@@ -5185,209 +5183,7 @@ class PDFiumEngineHighlightTextFragmentTest
     engine->PluginSizeUpdated({821, 1059});
     return engine;
   }
-};
 
-TEST_P(PDFiumEngineHighlightTextFragmentTest, OnlyTextStart) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-  engine->FindAndHighlightTextFragments({"Spanner"});
-
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextStartAndEnd) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"spanner,database"});
-
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_end_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextStartAndTextSuffix) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"how,-many"});
-
-  DrawHighlightsAndCompare(*engine, 0,
-                           "spanner_text_start_suffix_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextStartEndAndSuffix) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"this,api,-and"});
-
-  DrawHighlightsAndCompare(*engine, 0,
-                           "spanner_text_start_end_suffix_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextPrefixAndTextStart) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"is-,Google"});
-
-  DrawHighlightsAndCompare(*engine, 0,
-                           "spanner_text_prefix_start_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextPrefixStartAndSuffix) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"of-,Google,-'s"});
-
-  DrawHighlightsAndCompare(*engine, 0,
-                           "spanner_text_prefix_start_suffix_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, TextPrefixStartEndAndSuffix) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"and-,applications,old,-timestamps"});
-
-  DrawHighlightsAndCompare(
-      *engine, 0, "spanner_text_prefix_start_end_suffix_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, MultipleTextFragments) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"Google", "is-,Google",
-                                         "of-,Google,-'s",
-                                         "and-,applications,old,-timestamps"});
-
-  DrawHighlightsAndCompare(*engine, 0,
-                           "spanner_multiple_fragments_highlight.png");
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, FragmentNotInPDF) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"apples"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"of-,Google,-random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"of-,Google,random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"and-,applications,old,-random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"apples-,Google"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"Google,-random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"applications,random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-
-  engine->FindAndHighlightTextFragments({"applications,old,-random"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-}
-
-// Assert that the second highlight should clear the existing highlight.
-TEST_P(PDFiumEngineHighlightTextFragmentTest, ConsecutiveHighlights) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"Spanner"});
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_highlight.png");
-
-  engine->FindAndHighlightTextFragments({"spanner,database"});
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_end_highlight.png");
-}
-
-// Assert that a failed text fragment search should also clear the existing
-// highlight.
-TEST_P(PDFiumEngineHighlightTextFragmentTest,
-       ClearExistingHighlightOnFailedFind) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"Spanner"});
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_highlight.png");
-
-  engine->FindAndHighlightTextFragments({"does_not_exist"});
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, RemoveTextFragments) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  engine->FindAndHighlightTextFragments({"Spanner"});
-  DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_highlight.png");
-
-  engine->RemoveTextFragments();
-  DrawAndExpectBlank(*engine, 0, kSpannerExpectedVisiblePageSize);
-}
-
-TEST_P(PDFiumEngineHighlightTextFragmentTest, ScrollToFirstTextFragment) {
-  NiceMock<SearchStringTestClient> client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-  engine->PluginSizeUpdated({200, 400});
-
-  EXPECT_CALL(client, ScrollToX(424, /*force_smooth_scroll=*/true));
-  EXPECT_CALL(client, ScrollToY(750, /*force_smooth_scroll=*/true));
-
-  engine->FindAndHighlightTextFragments({"difficult to implement"});
-  engine->ScrollToFirstTextFragment(/*force_smooth_scroll=*/true);
-}
-
-// Assert that OnNewTextFragmentsSearchStarted() is called for any text
-// fragment search.
-TEST_P(PDFiumEngineHighlightTextFragmentTest, OnNewTextFragmentsSearchStarted) {
-  SearchStringTestClient client(/*use_skia_renderer=*/GetParam());
-  std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
-  ASSERT_TRUE(engine);
-
-  {
-    EXPECT_CALL(client, OnNewTextFragmentsSearchStarted);
-    engine->FindAndHighlightTextFragments({});
-  }
-  {
-    EXPECT_CALL(client, OnNewTextFragmentsSearchStarted);
-    engine->FindAndHighlightTextFragments({"not_found"});
-  }
-  {
-    EXPECT_CALL(client, OnNewTextFragmentsSearchStarted);
-    engine->FindAndHighlightTextFragments({"Google"});
-  }
-}
-
-INSTANTIATE_TEST_SUITE_P(All,
-                         PDFiumEngineHighlightTextFragmentTest,
-                         testing::Bool());
-
-class PDFiumEngineHighlightSearchTermsTest
-    : public PDFiumEngineHighlightTextFragmentTest {
- public:
   std::unique_ptr<PDFiumEngine> InitializeMultiPagesPdfEngine(
       TestClient& client) {
     return InitializeEngine(&client,
@@ -5452,8 +5248,7 @@ TEST_P(PDFiumEngineHighlightSearchTermsTest, DrawAndClearHighlights) {
   std::unique_ptr<PDFiumEngine> engine = InitializePdfEngine(client);
   ASSERT_TRUE(engine);
 
-  engine->FindAndHighlightTextFragments({"Spanner"});
-  EXPECT_CALL(client, OnNewTextFragmentsSearchStarted).Times(2);
+  EXPECT_CALL(client, OnNewTextFragmentsSearchStarted);
   EXPECT_TRUE(engine->FindAndHighlightSearchTerms(
       {"Spanner: Google's Globally-Distributed Database"}));
   DrawHighlightsAndCompare(*engine, 0, "spanner_text_start_end_highlight.png");

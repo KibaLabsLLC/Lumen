@@ -224,7 +224,6 @@ class SavedDeskDelegate;
 class TabClusterUIController;
 class TabStripDelegate;
 class UsbPeripheralNotificationController;
-class ScannerController;
 class ScreenLayoutObserver;
 class ScreenOrientationController;
 class ScreenPinningController;
@@ -244,7 +243,7 @@ class SmsObserver;
 class SnapGroupController;
 class SnoopingProtectionController;
 class StickyKeysController;
-class SunfishScannerFeatureWatcher;
+class SunfishFeatureWatcher;
 class SystemGestureEventFilter;
 class SystemModalContainerEventFilter;
 class SystemNotificationController;
@@ -707,10 +706,9 @@ class ASH_EXPORT Shell : public SessionObserver,
   ResolutionNotificationController* resolution_notification_controller() {
     return resolution_notification_controller_.get();
   }
-  SunfishScannerFeatureWatcher* sunfish_scanner_feature_watcher() {
-    return sunfish_scanner_feature_watcher_.get();
+  SunfishFeatureWatcher* sunfish_feature_watcher() {
+    return sunfish_feature_watcher_.get();
   }
-  ScannerController* scanner_controller() { return scanner_controller_.get(); }
   ScreenLayoutObserver* screen_layout_observer() {
     return screen_layout_observer_.get();
   }
@@ -1092,8 +1090,7 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<ResizeShadowController> resize_shadow_controller_;
   std::unique_ptr<SessionControllerImpl> session_controller_;
   // Must be after `session_controller_`.
-  std::unique_ptr<SunfishScannerFeatureWatcher>
-      sunfish_scanner_feature_watcher_;
+  std::unique_ptr<SunfishFeatureWatcher> sunfish_feature_watcher_;
   std::unique_ptr<FeatureDiscoveryDurationReporterImpl>
       feature_discover_reporter_;
   std::unique_ptr<NightLightControllerImpl> night_light_controller_;
@@ -1181,8 +1178,6 @@ class ASH_EXPORT Shell : public SessionObserver,
   std::unique_ptr<DisplayConfigurationObserver> display_configuration_observer_;
 
   std::unique_ptr<ScreenPinningController> screen_pinning_controller_;
-  // Must be after `session_controller_` and `screen_pinning_controller_`.
-  std::unique_ptr<ScannerController> scanner_controller_;
 
   std::unique_ptr<PeripheralBatteryListener> peripheral_battery_listener_;
   std::unique_ptr<PeripheralBatteryNotifier> peripheral_battery_notifier_;

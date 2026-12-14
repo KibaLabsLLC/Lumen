@@ -258,7 +258,6 @@ source_set("tests") {
   if (is_chromeos) {
     sources += [
       "fingerprint/fingerprint_chromeos_unittest.cc",
-      "geolocation/wifi_data_provider_chromeos_unittest.cc",
     ]
     deps += [
       "//chromeos/ash/components/dbus/shill",

@@ -120,14 +120,14 @@ enum class PerformCaptureType {
   // Captured when the "search" button is pressed from normal capture mode. The
   // captured image will be sent to a search service.
   kSearch,
-  // Captured when the "smart actions" button is pressed from normal capture
-  // mode. The captured image will be sent to the Scanner service.
+  // Captured when Scanner actions were requested from normal capture mode.
+  // Scanner is gone, so nothing starts a capture with this type now.
   kScanner,
   // Captured when a region is selected from normal capture mode. The captured
   // image will be processed by on-device OCR to detect text.
   kTextDetection,
   // Captured when a region is selected from Sunfish mode. The captured image
-  // will be sent to a search service and the Scanner service.
+  // will be sent to a search service.
   kSunfish,
 };
 

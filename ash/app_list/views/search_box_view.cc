@@ -23,7 +23,7 @@
 #include "ash/ash_element_identifiers.h"
 #include "ash/capture_mode/capture_mode_constants.h"
 #include "ash/capture_mode/capture_mode_controller.h"
-#include "ash/capture_mode/sunfish_scanner_feature_watcher.h"
+#include "ash/public/cpp/capture_mode/capture_mode_api.h"
 #include "ash/constants/web_app_id_constants.h"
 #include "ash/keyboard/ui/keyboard_ui_controller.h"
 #include "ash/public/cpp/app_list/app_list_config.h"
@@ -1140,16 +1140,9 @@ void SearchBoxView::SunfishButtonPressed() {
     }
   }
 
-  SunfishScannerFeatureWatcher* feature_watcher =
-      Shell::Get()->sunfish_scanner_feature_watcher();
-  feature_watcher->UpdateFeatureStates();
-
-  if (!feature_watcher->CanShowSunfishOrScannerUi()) {
+  if (!CanShowSunfishUi()) {
     // The Sunfish-session allowed state changed between when the launcher was
     // shown and when the the button was clicked.
-    // No need to manually hide the Sunfish button here -
-    // `AppListControllerImpl` should have hidden the icon already from the
-    // `UpdateFeatureStates()` call.
     return;
   }
 
@@ -1157,8 +1150,6 @@ void SearchBoxView::SunfishButtonPressed() {
   // so set the pref to its limit.
   SetSunfishLauncherNudgeShownCount(capture_mode::kSunfishNudgeMaxShownCount);
 
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kSunfishSessionStartedFromLauncherButton);
   CaptureModeController::Get()->StartSunfishSession();
 }
 
@@ -1600,18 +1591,12 @@ void SearchBoxView::SunfishButtonVisibilityChanged() {
   SetShowSunfishButton(shown);
 
   if (shown) {
-    bool is_sunfish_icon =
-        visibility ==
-        SearchBoxModel::SunfishButtonVisibility::kShownWithSunfishIcon;
     sunfish_button()->SetImageModel(
         views::ImageButton::STATE_NORMAL,
-        ui::ImageModel::FromVectorIcon(
-            is_sunfish_icon ? kLensColorIcon : kScannerIcon,
-            kColorAshButtonIconColor,
-            is_sunfish_icon ? kLensColorIconSize : GetSearchBoxIconSize()));
-    std::u16string sunfish_button_label(l10n_util::GetStringUTF16(
-        is_sunfish_icon ? IDS_ASH_SUNFISH_SEARCH_BOX_BUTTON
-                        : IDS_ASH_SUNFISH_SEARCH_BOX_BUTTON_NON_GOOGLE));
+        ui::ImageModel::FromVectorIcon(kLensColorIcon, kColorAshButtonIconColor,
+                                       kLensColorIconSize));
+    std::u16string sunfish_button_label(
+        l10n_util::GetStringUTF16(IDS_ASH_SUNFISH_SEARCH_BOX_BUTTON));
     sunfish_button()->GetViewAccessibility().SetName(sunfish_button_label);
     sunfish_button()->SetTooltipText(sunfish_button_label);
   }

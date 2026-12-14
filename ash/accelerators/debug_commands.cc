@@ -345,10 +345,8 @@ void HandleShowSystemNudge() {
 }
 
 void HandleStartSunfishSession() {
-  if (CanShowSunfishOrScannerUi() &&
+  if (CanShowSunfishUi() &&
       !Shell::Get()->session_controller()->IsUserSessionBlocked()) {
-    RecordScannerFeatureUserState(
-        ScannerFeatureUserState::kSunfishSessionStartedFromDebugShortcut);
     CaptureModeController::Get()->StartSunfishSession();
   }
 }

@@ -651,7 +651,7 @@ bool CanStopScreenRecording() {
 }
 
 bool CanStartSunfishSession() {
-  return CanShowSunfishOrScannerUi() &&
+  return CanShowSunfishUi() &&
          !Shell::Get()->session_controller()->IsUserSessionBlocked();
 }
 
@@ -1235,8 +1235,6 @@ void ShowTaskManager() {
 }
 
 void StartSunfishSession() {
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kSunfishSessionStartedFromKeyboardShortcut);
   CaptureModeController::Get()->StartSunfishSession();
 }
 

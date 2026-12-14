@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 import("//extensions/buildflags/buildflags.gni")
-import("//tools/json_schema_compiler/json_features.gni")
 import("//tools/json_schema_compiler/json_schema_api.gni")
 
 assert(enable_extensions_core)
@@ -49,15 +48,6 @@ generated_json_strings("generated_api_json_strings") {
   root_namespace = "test::api::%(namespace)s"
 }
 
-json_features("features_compiler_test") {
-  feature_type = "APIFeature"
-  method_name = "CompilerTestGetFeaturesMethod"
-  sources = [
-    "features_test.json",
-    "features_test2.json",
-  ]
-}
-
 source_set("unit_tests") {
   testonly = true
   sources = [
@@ -69,7 +59,6 @@ source_set("unit_tests") {
     "crossref_unittest.cc",
     "enums_unittest.cc",
     "error_generation_unittest.cc",
-    "features_generation_unittest.cc",
     "functions_as_parameters_unittest.cc",
     "functions_on_types_unittest.cc",
     "generated_schemas_unittest.cc",
@@ -81,8 +70,6 @@ source_set("unit_tests") {
     "test_util.cc",
     "test_util.h",
   ]
-
-  public_deps = [ ":features_compiler_test" ]
 
   deps = [
     ":generated_api_json_strings",

@@ -19,7 +19,6 @@ class APP_LIST_MODEL_EXPORT SearchBoxModel {
   // How the Sunfish-session button should appear in the search box.
   enum class SunfishButtonVisibility {
     kHidden = 0,
-    kShownWithScannerIcon = 1,
     kShownWithSunfishIcon = 2,
   };
 

@@ -210,12 +210,6 @@ class TestPDFiumEngine : public PDFiumEngine {
   MOCK_METHOD(void, SetFormHighlight, (bool), (override));
 
   MOCK_METHOD(bool,
-              FindAndHighlightTextFragments,
-              (base::span<const std::string_view>));
-
-  MOCK_METHOD(void, ScrollToFirstTextFragment, (bool), (override));
-
-  MOCK_METHOD(bool,
               FindAndHighlightSearchTerms,
               (base::span<const std::string_view>),
               (override));

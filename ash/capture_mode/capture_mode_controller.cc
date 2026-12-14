@@ -23,7 +23,6 @@
 #include "ash/capture_mode/capture_mode_util.h"
 #include "ash/capture_mode/null_capture_mode_session.h"
 #include "ash/capture_mode/search_results_panel.h"
-#include "ash/capture_mode/sunfish_scanner_feature_watcher.h"
 #include "ash/constants/ash_features.h"
 #include "ash/constants/ash_pref_names.h"
 #include "ash/constants/notifier_catalogs.h"
@@ -526,7 +525,7 @@ BehaviorType ToBehaviorType(CaptureModeEntryType entry_type) {
     case CaptureModeEntryType::kGameDashboard:
       return BehaviorType::kGameDashboard;
     case CaptureModeEntryType::kSunfish:
-      DCHECK(CanShowSunfishOrScannerUi());
+      DCHECK(CanShowSunfishUi());
       return BehaviorType::kSunfish;
     default:
       return BehaviorType::kDefault;
@@ -538,15 +537,6 @@ BehaviorType ToBehaviorType(CaptureModeEntryType entry_type) {
 bool ShouldPerformTextDetection(PerformCaptureType capture_type) {
   return features::IsCaptureModeOnDeviceOcrEnabled() &&
          capture_type == PerformCaptureType::kTextDetection;
-}
-
-// Returns true if Scanner actions should be fetched for a captured image with
-// the given `capture_type`.
-// This will return true even if Scanner is disabled so the appropriate metrics
-// can be emitted.
-bool ShouldFetchScannerActions(PerformCaptureType capture_type) {
-  return capture_type == PerformCaptureType::kSunfish ||
-         capture_type == PerformCaptureType::kScanner;
 }
 
 bool CaptureTypeIsImageSearch(PerformCaptureType capture_type) {
@@ -738,8 +728,6 @@ void CaptureModeController::RegisterProfilePrefs(PrefRegistrySimple* registry) {
   // TODO: crbug.com/388287849 - Clear this pref.
   registry->RegisterBooleanPref(kCanShowDemoToolsNudge,
                                 /*default_value=*/true);
-  registry->RegisterBooleanPref(prefs::kScannerConsentDisclaimerAccepted,
-                                /*default_value=*/false);
   registry->RegisterBooleanPref(kCanShowSunfishRegionNudge,
                                 /*default_value=*/true);
 }
@@ -1000,15 +988,13 @@ void CaptureModeController::StartRecordingInstantlyForGameDashboard(
 }
 
 void CaptureModeController::StartSunfishSession() {
-  RecordScannerFeatureUserState(
-      ScannerFeatureUserState::kSunfishScreenEnteredViaShortcut);
-  CHECK(CanShowSunfishOrScannerUi());
+  CHECK(CanShowSunfishUi());
   // Close the launcher nudge if it is still visible.
   AnchoredNudgeManager::Get()->Cancel(capture_mode::kSunfishLauncherNudgeId);
   StartInternal(
       SessionType::kReal, CaptureModeEntryType::kSunfish,
       base::BindOnce(
-          &CaptureModeController::MaybeShowScannerDisclaimerOnSunfishStartup,
+          &CaptureModeController::OnSunfishSessionStartupComplete,
           weak_ptr_factory_.GetWeakPtr()));
 }
 
@@ -1039,9 +1025,9 @@ void CaptureModeController::SetUserCaptureRegion(const gfx::Rect& region,
 }
 
 bool CaptureModeController::CanShowSunfishRegionNudge() const {
-  // The nudge applies to both Sunfish and Scanner, if neither can be shown then
+  // The nudge applies to Sunfish, if it cannot be shown then
   // we don't want to show the nudge either.
-  if (!CanShowSunfishOrScannerUi()) {
+  if (!CanShowSunfishUi()) {
     return false;
   }
 
@@ -2069,40 +2055,6 @@ void CaptureModeController::OnImageCapturedForSearch(
                                image_search_token, base::TimeTicks::Now()));
   }
 
-  if (ShouldFetchScannerActions(capture_type)) {
-    bool actions_fetched = false;
-    if (ScannerController* scanner_controller =
-            Shell::Get()->scanner_controller()) {
-      // Note that `OnScannerActionsFetched` is always called, even if
-      // `actions_fetched` is false. This is intentional, as
-      // `OnScannerActionsFetched` stops the glow started by
-      // `ShouldShowGlowWhileProcessingCaptureType` in `DefaultBehavior`
-      // (guarded on whether `scanner_controller()` is non-null on `Shell`), and
-      // in `SunfishBehavior` (always true).
-      actions_fetched = scanner_controller->FetchActionsForImage(
-          jpeg_bytes,
-          base::BindOnce(&CaptureModeController::OnScannerActionsFetched,
-                         weak_ptr_factory_.GetWeakPtr(), image_search_token));
-    }
-
-    if (capture_type == PerformCaptureType::kSunfish) {
-      RecordScannerFeatureUserState(
-          actions_fetched
-              ? ScannerFeatureUserState::
-                    kSunfishSessionImageCapturedAndActionsFetchStarted
-              : ScannerFeatureUserState::
-                    kSunfishSessionImageCapturedAndActionsNotFetched);
-    }
-    if (capture_type == PerformCaptureType::kScanner) {
-      RecordScannerFeatureUserState(
-          actions_fetched
-              ? ScannerFeatureUserState::
-                    kSmartActionsButtonImageCapturedAndActionsFetchStarted
-              : ScannerFeatureUserState::
-                    kSmartActionsButtonImageCapturedAndActionsNotFetched);
-    }
-  }
-
   if (!ShouldSendRegionSearch(capture_type)) {
     return;
   }
@@ -2145,21 +2097,14 @@ void CaptureModeController::OnTextDetectionComplete(
     std::optional<std::string> detected_text) {
   RecordOnDeviceOcrTimerCompleted(ocr_attempt_start_time);
   if (!image_search_token || !detected_text.has_value()) {
-    RecordScannerFeatureUserState(
-        ScannerFeatureUserState::
-            kSmartActionsButtonNotShownDueToTextDetectionCancelled);
     return;
   }
 
   if (detected_text->empty()) {
-    RecordScannerFeatureUserState(
-        ScannerFeatureUserState::
-            kSmartActionsButtonNotShownDueToNoTextDetected);
     return;
   }
 
   AddCopyTextButton(*detected_text);
-  capture_mode_session_->AddSmartActionsButton();
 }
 
 void CaptureModeController::OnLensTextDetectionComplete(
@@ -2209,51 +2154,12 @@ void CaptureModeController::OnCopyTextButtonClicked(
   Stop();
 }
 
-void CaptureModeController::MaybeShowScannerDisclaimerOnSunfishStartup(
+void CaptureModeController::OnSunfishSessionStartupComplete(
     bool startup_success) {
-  if (!startup_success ||
-      // Below conditions imply scanner is disabled in some way.
-      // Hence we should skip showing the disclaimer.
-      !ScannerController::CanShowUiForShell()) {
-    if (!CanShowSunfishUi() && IsActive()) {
-      // Should stop because if both scanner and sunfish are disabled, then
-      // there is nothing you can do in the session.
-      Stop();
-    }
-    return;
+  if (!startup_success && !CanShowSunfishUi() && IsActive()) {
+    // The session has nothing to offer, so stop it.
+    Stop();
   }
-  // Since this is at the end of startup internal, the capture_mode_session
-  // should exist.
-  CHECK(capture_mode_session_);
-
-  // If declined, we should completely stop the sunfish session if only scanner
-  // is enabled. If both scanner consent is declined and sunfish is disabled,
-  // then there is nothing you can do in the session.
-  // Otherwise, allow the session to continue (DoNothing) since sunfish can run
-  // without scanner.
-  base::RepeatingClosure decline_callback =
-      CanShowSunfishUi() ? base::DoNothing()
-                         : base::BindRepeating(&CaptureModeController::Stop,
-                                               weak_ptr_factory_.GetWeakPtr());
-  capture_mode_session_->MaybeShowScannerDisclaimer(
-      ScannerEntryPoint::kSunfishSession,
-      /*accept_callback=*/base::BindRepeating([]() {
-        // Start a session after the disclaimer to ensure that it is started
-        // correctly if the user has just consented.
-        if (auto* scanner_controller = Shell::Get()->scanner_controller()) {
-          scanner_controller->StartNewSession();
-        }
-      }),
-      decline_callback);
-}
-
-void CaptureModeController::OnScannerActionsFetched(
-    base::WeakPtr<BaseCaptureModeSession> image_search_token,
-    ScannerSession::FetchActionsResponse actions_response) {
-  if (!image_search_token) {
-    return;
-  }
-  capture_mode_session_->OnScannerActionsFetched(std::move(actions_response));
 }
 
 void CaptureModeController::OnSearchUrlFetched(const gfx::Rect& captured_region,

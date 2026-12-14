@@ -25,16 +25,6 @@ static_library("apps") {
   }
 }
 
-static_library("test_support") {
-  testonly = true
-  sources = [
-    "test/app_window_waiter.cc",
-    "test/app_window_waiter.h",
-  ]
-
-  public_deps = [ "//base" ]
-}
-
 source_set("unit_tests") {
   testonly = true
 

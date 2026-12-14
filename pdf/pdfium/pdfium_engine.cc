@@ -40,11 +40,6 @@
 #include "base/time/time.h"
 #include "base/types/optional_util.h"
 #include "build/build_config.h"
-#include "components/shared_highlighting/core/common/fragment_directives_constants.h"
-#include "gin/array_buffer.h"
-#include "gin/public/gin_embedders.h"
-#include "gin/public/isolate_holder.h"
-#include "gin/public/v8_platform.h"
 #include "pdf/accessibility_structs.h"
 #include "pdf/buildflags.h"
 #include "pdf/draw_utils/coordinates.h"
@@ -67,7 +62,6 @@
 #include "pdf/pdfium/pdfium_mem_buffer_file_write.h"
 #include "pdf/pdfium/pdfium_page.h"
 #include "pdf/pdfium/pdfium_permissions.h"
-#include "pdf/pdfium/pdfium_text_fragment_finder.h"
 #include "pdf/pdfium/pdfium_unsupported_features.h"
 #include "pdf/region_data.h"
 #include "printing/mojom/print.mojom-shared.h"
@@ -99,11 +93,6 @@
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/geometry/vector2d_conversions.h"
-#include "v8/include/v8.h"
-
-#if defined(PDF_ENABLE_XFA)
-#include "gin/public/cppgc.h"
-#endif
 
 #if BUILDFLAG(ENABLE_PDF_INK2)
 #include "base/debug/crash_logging.h"
@@ -592,46 +581,6 @@ bool FindMultipleClickBoundary(bool is_double_click, uint32_t ch) {
   return is_double_click ? IsWordBoundary(ch) : ch == '\n';
 }
 
-#if defined(PDF_ENABLE_V8)
-gin::IsolateHolder* g_isolate_holder = nullptr;
-
-bool IsV8Initialized() {
-  return !!g_isolate_holder;
-}
-
-void SetUpV8() {
-#if defined(PDF_ENABLE_XFA)
-  gin::InitializeCppgcFromV8Platform();
-#endif
-  if (!gin::IsolateHolder::Initialized()) {
-    // TODO(crbug.com/40142415): V8 flags for the PDF Viewer need to be set up
-    // as soon as the renderer process is created in the constructor of
-    // `content::RenderProcessImpl`.
-    const char* recommended = FPDF_GetRecommendedV8Flags();
-    v8::V8::SetFlagsFromString(recommended, strlen(recommended));
-
-    // The isolate holder is already initialized in the renderer process.
-    gin::IsolateHolder::Initialize(gin::IsolateHolder::kNonStrictMode,
-                                   gin::ArrayBufferAllocator::SharedInstance());
-  }
-
-  DCHECK(!g_isolate_holder);
-  g_isolate_holder =
-      new gin::IsolateHolder(base::SingleThreadTaskRunner::GetCurrentDefault(),
-                             gin::IsolateHolder::kSingleThread,
-                             gin::IsolateHolder::IsolateType::kUtility);
-}
-
-void TearDownV8() {
-#if defined(PDF_ENABLE_XFA)
-  gin::MaybeShutdownCppgc();
-#endif
-
-  delete g_isolate_holder;
-  g_isolate_holder = nullptr;
-}
-#endif  // defined(PDF_ENABLE_V8)
-
 // Returns true if the given `area` and `form_type` combination from
 // PDFiumEngine::GetPointData() indicates it is a form text area.
 bool IsFormTextArea(PDFiumPage::Area area, int form_type) {
@@ -1036,21 +985,9 @@ void InitializeSDK(bool enable_v8,
                    FontMappingMode font_mapping_mode) {
   CHECK(enable_v8 || !enable_xfa);
 
-  void* isolate = nullptr;
-  void* platform = nullptr;
-#if defined(PDF_ENABLE_V8)
-  if (enable_v8) {
-    SetUpV8();
-    isolate = g_isolate_holder->isolate();
-    // NOTE: static_cast<> prior to assigning to (void*) is safer since it
-    // will manipulate the pointer value should gin::V8Platform someday have
-    // multiple base classes.
-    platform = static_cast<v8::Platform*>(gin::V8Platform::Get());
-  }
-#endif  // defined(PDF_ENABLE_V8)
-
-  InitLibraryWithConfig(use_skia, /*user_font_paths=*/nullptr, isolate,
-                        gin::kEmbedderPDFium, platform);
+  InitLibraryWithConfig(use_skia, /*user_font_paths=*/nullptr,
+                        /*isolate=*/nullptr, /*v8_embedder_slot=*/0,
+                        /*platform=*/nullptr);
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
   g_font_mapping_mode = font_mapping_mode;
@@ -1074,11 +1011,6 @@ void InitializeSDKForTesting(bool use_skia, const char** user_font_paths) {
 
 void ShutdownSDK() {
   FPDF_DestroyLibrary();
-#if defined(PDF_ENABLE_V8)
-  if (IsV8Initialized()) {
-    TearDownV8();
-  }
-#endif  // defined(PDF_ENABLE_V8)
 }
 
 PDFiumEngine::PDFiumEngine(PDFiumEngineClient* client,
@@ -1089,12 +1021,6 @@ PDFiumEngine::PDFiumEngine(PDFiumEngineClient* client,
                         PDFiumPage::LinkTarget()),
       engine_creation_time_(base::TimeTicks::Now()),
       print_(this) {
-#if defined(PDF_ENABLE_V8)
-  if (script_option != PDFiumFormFiller::ScriptOption::kNoJavaScript) {
-    DCHECK(IsV8Initialized());
-  }
-#endif  // defined(PDF_ENABLE_V8)
-
   IFSDK_PAUSE::version = 1;
   IFSDK_PAUSE::user = nullptr;
   IFSDK_PAUSE::NeedToPauseNow = Pause_NeedToPauseNow;
@@ -1671,26 +1597,6 @@ void PDFiumEngine::SetFormHighlight(bool enable_form) {
   // Hide form highlights.
   FPDF_SetFormFieldHighlightAlpha(form(), /*alpha=*/0);
   KillFormFocus();
-}
-
-bool PDFiumEngine::FindAndHighlightTextFragments(
-    base::span<const std::string_view> text_fragments) {
-  HighlightChangeInvalidator invalidator(this);
-  PDFiumTextFragmentFinder text_fragment_finder(this);
-  client_->OnNewTextFragmentsSearchStarted();
-  // Caches results.
-  text_fragment_highlights_ =
-      text_fragment_finder.FindTextFragments(text_fragments);
-  return !text_fragment_highlights_.empty();
-}
-
-void PDFiumEngine::ScrollTextFragmentIntoView() {
-  ScrollToFirstTextFragment(/*force_smooth_scroll=*/true);
-}
-
-void PDFiumEngine::ScrollToFirstTextFragment(bool force_smooth_scroll) {
-  CHECK(!text_fragment_highlights_.empty());
-  ScrollToBoundingRects(text_fragment_highlights_[0], force_smooth_scroll);
 }
 
 void PDFiumEngine::RemoveTextFragments() {
@@ -3929,8 +3835,7 @@ void PDFiumEngine::DrawSelections(size_t progressive_index,
     }
 
     DrawHighlightOnPage(range, dirty_in_screen, visible_rect, region.value(),
-                        shared_highlighting::kFragmentTextBackgroundColorARGB,
-                        highlighted_rects);
+                        kHighlightColor, highlighted_rects);
   }
 
   for (const gfx::Rect& highlight : form_highlights_) {

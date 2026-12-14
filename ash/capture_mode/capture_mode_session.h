@@ -52,8 +52,6 @@ class CaptureRegionOverlayController;
 class CaptureWindowObserver;
 class CursorSetter;
 class RecordingTypeMenuView;
-class ScannerActionViewModel;
-enum class ScannerEntryPoint;
 class UserNudgeController;
 class WindowDimmer;
 
@@ -99,7 +97,6 @@ class ASH_EXPORT CaptureModeSession
   views::Widget* action_container_widget() {
     return action_container_widget_.get();
   }
-  views::Widget* disclaimer_widget() { return disclaimer_.get(); }
   bool is_selecting_region() const { return is_selecting_region_; }
   CaptureModeToastController* capture_toast_controller() {
     return &capture_toast_controller_;
@@ -190,13 +187,6 @@ class ASH_EXPORT CaptureModeSession
                                     const gfx::VectorIcon* icon,
                                     ActionButtonRank rank,
                                     ActionButtonViewID id) override;
-  void AddSmartActionsButton() override;
-  void MaybeShowScannerDisclaimer(
-      ScannerEntryPoint entry_point,
-      base::RepeatingClosure accept_callback,
-      base::RepeatingClosure decline_callback) override;
-  void OnScannerActionsFetched(
-      ScannerSession::FetchActionsResponse actions_response) override;
   void ShowActionContainerError(const std::u16string& error_message) override;
   void OnSearchResultsPanelCreated(views::Widget* panel_widget) override;
   bool TakeFocusForSearchResultsPanel(bool reverse) override;
@@ -270,7 +260,7 @@ class ASH_EXPORT CaptureModeSession
   bool CanShowWidget(views::Widget* widget) const;
 
   // If possible, this recreates and shows the nudge that alerts the user about
-  // to sunfish or scanner features in a regular capture mode region screenshot
+  // to sunfish features in a regular capture mode region screenshot
   // session. The nudge will be created on top of the the region mode button on
   // the capture mode bar.
   void MaybeCreateSunfishRegionNudge();
@@ -301,7 +291,6 @@ class ASH_EXPORT CaptureModeSession
 
   // Paints the capture region overlay onto `canvas` if supported by the
   // behavior, otherwise does nothing.
-  void MaybePaintCaptureRegionOverlay(gfx::Canvas& canvas) const;
 
   // Helper to unify mouse/touch events. Forwards events to the three below
   // functions and they are located on |capture_button_widget_|. Blocks events
@@ -450,38 +439,8 @@ class ASH_EXPORT CaptureModeSession
   // case returns true if `this` was deleted.
   [[nodiscard]] bool ShowDefaultActionButtonsOrPerformSearch();
 
-  // Called by the consent disclaimer on accept.
-  void OnDisclaimerAccepted(ScannerEntryPoint entry_point,
-                            base::RepeatingClosure callback);
-
-  // Called by the consent disclaimer on decline.
-  void OnDisclaimerDeclined(base::RepeatingClosure callback);
-
-  // Called by the consent disclaimer when a user clicks a link.
-  void OnDisclaimerLinkPressed(const char* url);
-
-  // Called back when the smart actions button is pressed.
-  void OnSmartActionsButtonPressed();
-
-  // Called back when the smart actions button is pressed and disclaimer check
-  // was successful. This will trigger a request to fetch and show Scanner
-  // actions.
-  void OnSmartActionsButtonDisclaimerCheckSuccess();
-
-  // Called back when the smart actions button is pressed and disclaimer was
-  // declined. This will remove the smart actions button.
-  void OnSmartActionsButtonDisclaimerDeclined();
-
-  // Called back when a Scanner action button is pressed.
-  void OnScannerActionButtonPressed(
-      const ScannerActionViewModel& scanner_action);
-
-  // Called back when the user clicks a link to try fetching Scanner actions
-  // again after a previous attempt failed.
-  void OnScannerTryAgainPressed();
-
   // Returns true if the action container should be shown, excluding a check for
-  // whether Sunfish-related UI or Scanner-related UI can be shown. This checks:
+  // whether Sunfish-related UI can be shown. This checks:
   // - a drag is not in progress,
   // - the selection is a non-empty image region, and
   // - the active behavior can show action buttons (i.e. it is either the
@@ -490,8 +449,7 @@ class ASH_EXPORT CaptureModeSession
 
   // Returns true if the action container should be shown. This checks all of
   // the checks in `ShouldShowActionContainerWidgetWithoutFeatureChecks`, and
-  // also includes a check for whether Sunfish-related UI or Scanner-related UI
-  // can be shown.
+  // also includes a check for whether Sunfish-related UI can be shown.
   bool ShouldShowActionContainerWidget() const;
 
   // Removes the glow animation if there is one.
@@ -546,9 +504,6 @@ class ASH_EXPORT CaptureModeSession
   views::UniqueWidgetPtr recording_type_menu_widget_;
   raw_ptr<RecordingTypeMenuView, DanglingUntriaged> recording_type_menu_view_ =
       nullptr;
-
-  // Widget that shows a consent disclaimer for Sunfish and Scanner features.
-  views::UniqueWidgetPtr disclaimer_;
 
   // Magnifier glass used during a region capture session.
   MagnifierGlass magnifier_glass_;

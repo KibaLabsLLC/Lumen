@@ -286,7 +286,6 @@ no_check_generated_targets = [
   "//third_party/shell-encryption:coefficient_polynomial_proto",
   "//third_party/shell-encryption:serialization_proto",
   "//third_party/zlib:zlib_unittests__library__jni_registration_source_set",
-  "//tools/json_schema_compiler/test:features_compiler_test",
   "//ui/accessibility:accessibility_perftests__library__jni_registration_source_set",
   "//ui/accessibility:accessibility_unittests__library__jni_registration_source_set",
   "//ui/android:ui_android_unittests__library__jni_registration_source_set",

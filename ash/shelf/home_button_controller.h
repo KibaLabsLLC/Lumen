@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#include "ash/capture_mode/sunfish_scanner_feature_watcher.h"
+#include "ash/capture_mode/sunfish_feature_watcher.h"
 #include "ash/public/cpp/app_list/app_list_controller_observer.h"
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"
@@ -31,7 +31,7 @@ class HomeButton;
 // Behavior is tested indirectly in HomeButtonTest and ShelfViewInkDropTest.
 class HomeButtonController : public AppListControllerObserver,
                              public display::DisplayObserver,
-                             public SunfishScannerFeatureWatcher::Observer {
+                             public SunfishFeatureWatcher::Observer {
  public:
   explicit HomeButtonController(HomeButton* button);
 
@@ -50,8 +50,8 @@ class HomeButtonController : public AppListControllerObserver,
   bool IsLongPressActionAvailable();
 
  private:
-  // Whether Sunfish or Scanner's UI can be shown.
-  bool IsSunfishOrScannerAvailable() const;
+  // Whether Sunfish's UI can be shown.
+  bool IsSunfishAvailable() const;
 
   // AppListControllerObserver:
   void OnAppListVisibilityWillChange(bool shown, int64_t display_id) override;
@@ -59,9 +59,8 @@ class HomeButtonController : public AppListControllerObserver,
   // display::DisplayObserver:
   void OnDisplayTabletStateChanged(display::TabletState state) override;
 
-  // SunfishScannerFeatureWatcher::Observer:
-  void OnSunfishScannerFeatureStatesChanged(
-      SunfishScannerFeatureWatcher& source) override;
+  // SunfishFeatureWatcher::Observer:
+  void OnSunfishFeatureStatesChanged(SunfishFeatureWatcher& source) override;
 
   void OnAppListShown();
   void OnAppListDismissed();
@@ -78,10 +77,9 @@ class HomeButtonController : public AppListControllerObserver,
   raw_ptr<HomeButtonTapOverlay> tap_overlay_ = nullptr;
   std::unique_ptr<base::OneShotTimer> tap_animation_delay_timer_;
 
-  // Observes changes in Sunfish and Scanner feature states.
-  base::ScopedObservation<SunfishScannerFeatureWatcher,
-                          SunfishScannerFeatureWatcher::Observer>
-      sunfish_scanner_feature_observation_{this};
+  // Observes changes in Sunfish feature states.
+  base::ScopedObservation<SunfishFeatureWatcher, SunfishFeatureWatcher::Observer>
+      sunfish_feature_observation_{this};
 
   display::ScopedDisplayObserver display_observer_{this};
 };

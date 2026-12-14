@@ -8,7 +8,6 @@
 
 #include "base/task/single_thread_task_runner.h"
 #include "build/build_config.h"
-#include "gin/public/isolate_holder.h"
 #include "pdf/pdfium/pdfium_engine.h"
 #include "pdf/pdfium/pdfium_test_base.h"
 #include "pdf/test/test_client.h"
@@ -210,32 +209,6 @@ class FormFillerJavaScriptTest : public FormFillerTest {
     ShutdownSDK();
   }
 };
-
-TEST_P(FormFillerJavaScriptTest, IsolateScoping) {
-  // Enter the embedder's isolate so it can be captured when the
-  // `PDFiumFormFiller` is created.
-  v8::Isolate* embedder_isolate = GetBlinkIsolate();
-  v8::Isolate::Scope embedder_isolate_scope(embedder_isolate);
-
-  FormFillerTestClient client(/*use_skia_renderer=*/GetParam());
-  PDFiumEngine engine(&client, PDFiumFormFiller::ScriptOption::kJavaScript);
-
-  gin::IsolateHolder pdfium_test_isolate_holder(
-      base::SingleThreadTaskRunner::GetCurrentDefault(),
-      gin::IsolateHolder::IsolateType::kTest);
-  v8::Isolate* pdfium_test_isolate = pdfium_test_isolate_holder.isolate();
-
-  // Enter PDFium's isolate and then trigger a beep callback. The embedder's
-  // isolate should be entered during the callback's execution.
-  v8::Isolate::Scope pdfium_test_isolate_scope(pdfium_test_isolate);
-  EXPECT_CALL(client, Beep).WillOnce([&embedder_isolate]() {
-    EXPECT_EQ(v8::Isolate::TryGetCurrent(), embedder_isolate);
-  });
-  TriggerBeep(&engine);
-
-  // PDFium's isolate should be entered again after the callback completes.
-  EXPECT_EQ(v8::Isolate::TryGetCurrent(), pdfium_test_isolate);
-}
 
 TEST_P(FormFillerJavaScriptTest, GetFilePath) {
   constexpr char kTestPath[] = "https://www.example.com/path/to/the.pdf";

@@ -12,10 +12,6 @@
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/window/frame_view.h"
 
-namespace extensions {
-class NativeAppWindow;
-}
-
 namespace gfx {
 class Canvas;
 class Point;
@@ -40,7 +36,6 @@ class AppWindowFrameView : public views::FrameView {
   // controls, using `active_frame_color`/`inactive_frame_color`. Otherwise, no
   // frame is drawn.
   AppWindowFrameView(views::Widget* widget,
-                     extensions::NativeAppWindow* window,
                      bool draw_frame,
                      const SkColor& active_frame_color,
                      const SkColor& inactive_frame_color);
@@ -83,7 +78,6 @@ class AppWindowFrameView : public views::FrameView {
   SkColor CurrentFrameColor();
 
   raw_ptr<views::Widget, DanglingUntriaged> widget_;
-  raw_ptr<extensions::NativeAppWindow, DanglingUntriaged> window_;
   bool draw_frame_;
   SkColor active_frame_color_;
   SkColor inactive_frame_color_;
