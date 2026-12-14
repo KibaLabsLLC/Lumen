@@ -34,7 +34,6 @@
 #include "remoting/base/registry_util_win.h"
 #include "remoting/base/version.h"
 #include "remoting/host/installer/win/setup/installer_constants.h"
-#include "remoting/host/installer/win/setup/native_messaging_entries.h"
 #include "remoting/host/installer/win/setup/registry_util.h"
 #include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/core_resource.h"
@@ -50,20 +49,6 @@ inline constexpr wchar_t kSecurityKeyRegistryKeyPath[] =
     L"SOFTWARE\\Google\\SecurityKey";
 inline constexpr wchar_t kRegisteredApplicationsKeyPath[] =
     L"SOFTWARE\\RegisteredApplications";
-
-void AddNativeMessagingWorkItems(const base::FilePath& install_dir,
-                                 WorkItemList* list) {
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    std::wstring manifest_path =
-        install_dir.Append(entry.manifest_file_name).value();
-    for (REGSAM view : kBothRegistryViews) {
-      AddCreateKeyAndSetDefaultValueWorkItems(list, HKEY_LOCAL_MACHINE,
-                                              key_path, manifest_path, view);
-    }
-  }
-}
 
 void AddEventLogWorkItems(const base::FilePath& install_dir,
                           WorkItemList* list) {
@@ -341,7 +326,6 @@ bool AddHostRegistryWorkItems(const base::FilePath& install_dir,
                               WorkItemList* list) {
   CHECK(list);
 
-  AddNativeMessagingWorkItems(install_dir, list);
   AddEventLogWorkItems(install_dir, list);
   AddRemoteSecurityKeyWorkItems(install_dir, list);
   AddUrlForwarderWorkItems(install_dir, list);
@@ -359,14 +343,6 @@ bool AddHostRegistryWorkItems(const base::FilePath& install_dir,
 
 void AddUnregisterHostRegistryWorkItems(WorkItemList* list) {
   CHECK(list);
-
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      list->AddDeleteRegKeyWorkItem(HKEY_LOCAL_MACHINE, key_path, view);
-    }
-  }
 
   std::wstring event_log_key =
       base::StrCat({kEventLogApplicationKeyPath, L"\\", kEventSourceName});

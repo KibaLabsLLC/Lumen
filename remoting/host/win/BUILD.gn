@@ -281,7 +281,6 @@ source_set("unit_tests") {
     "//remoting/host/base",
     "//remoting/host/it2me:common",
     "//remoting/host/mojom",
-    "//remoting/host/native_messaging",
     "//remoting/host/security_key:unit_tests",
     "//remoting/host/setup:common",
     "//remoting/proto",
@@ -508,7 +507,6 @@ shared_library("remoting_core") {
     "//remoting/host/base",
     "//remoting/host/it2me:common",
     "//remoting/host/mojom",
-    "//remoting/host/native_messaging",
     "//remoting/host/setup",
     "//remoting/protocol",
     "//sandbox/win:sandbox",  # Should always use Windows version
@@ -570,23 +568,6 @@ executable("remoting_desktop") {
       # "/NODEFAULTLIB",
     ]
   }
-}
-
-executable("remoting_native_messaging_host") {
-  defines =
-      host_predefines + [ "REMOTING_HOST_BINARY=BINARY_NATIVE_MESSAGING_HOST" ]
-
-  deps = [
-    ":remoting_core",
-    ":remoting_windows_resources",
-    "//build/win:default_exe_manifest",
-    "//remoting/host/setup:native_messaging_host_main_headers",
-  ]
-
-  sources = [
-    "$root_gen_dir/remoting/version.rc",
-    "../setup/me2me_native_messaging_host_entry_point.cc",
-  ]
 }
 
 remoting_localize("remoting_windows_resources") {

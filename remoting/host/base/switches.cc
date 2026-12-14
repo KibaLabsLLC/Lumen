@@ -58,7 +58,6 @@ const char kUsePeerConnectionProcessSwitch[] = "use-peer-connection-process";
 #endif  // BUILDFLAG(IS_WIN)
 
 #if BUILDFLAG(IS_APPLE)
-const char kCheckPermissionSwitchName[] = "check-permission";
 const char kCheckAccessibilityPermissionSwitchName[] =
     "check-accessibility-permission";
 const char kCheckScreenRecordingPermissionSwitchName[] =

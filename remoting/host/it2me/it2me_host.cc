@@ -11,7 +11,6 @@
 #include <string>
 #include <tuple>
 #include <utility>
-#include <vector>
 
 #include "base/check.h"
 #include "base/check_op.h"
@@ -22,12 +21,9 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/notreached.h"
-#include "base/strings/string_util.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/time.h"
-#include "base/values.h"
 #include "build/build_config.h"
-#include "components/policy/policy_constants.h"
 #include "components/webrtc/thread_wrapper.h"
 #include "google_apis/gaia/gaia_auth_util.h"
 #include "remoting/base/auto_thread_task_runner.h"
@@ -54,7 +50,6 @@
 #include "remoting/host/it2me_desktop_environment.h"
 #include "remoting/host/passthrough_register_support_host_request.h"
 #include "remoting/host/peer_session_impl.h"
-#include "remoting/host/session_policies_from_dict.h"
 #include "remoting/proto/ftl/v1/chromoting_message.pb.h"
 #include "remoting/protocol/auth_util.h"
 #include "remoting/protocol/chromium_port_allocator_factory.h"
@@ -98,15 +93,6 @@ typedef ValidatingAuthenticator::ResultCallback ValidationResultCallback;
 // the network, such as the signal strategy. This delay ensures there is time
 // for messages (such as session-terminate) to be sent.
 constexpr base::TimeDelta kDestroyMessagingObjectDelay = base::Seconds(2);
-
-#if BUILDFLAG(IS_CHROMEOS)
-// Enabled value for ClassManagementEnabled when host belongs to a student and
-// their screen can be viewed by a teacher.
-constexpr char kClassManagementStudent[] = "student";
-// Enabled value for ClassManagementEnabled when host belongs to a teacher and
-// they would like to access their host via another device.
-constexpr char kClassManagementTeacher[] = "teacher";
-#endif  // BUILDFLAG(IS_CHROMEOS)
 
 // STL containers do not have a defined destruction orders for their elements.
 // Post(Delayed)Task relies on these containers so the destruction order is also
@@ -223,7 +209,6 @@ void It2MeHost::SendReconnectSessionMessage() const {
 
 void It2MeHost::Connect(
     std::unique_ptr<ChromotingHostContext> host_context,
-    base::DictValue policies,
     std::unique_ptr<It2MeConfirmationDialogFactory> dialog_factory,
     base::WeakPtr<It2MeHost::Observer> observer,
     CreateDeferredConnectContext create_context,
@@ -243,7 +228,9 @@ void It2MeHost::Connect(
     local_session_policies_provider_->send_policy_change_notifications(false);
   }
 
-  OnPolicyUpdate(std::move(policies));
+  host_context_->network_task_runner()->PostTask(
+      FROM_HERE,
+      base::BindOnce(&It2MeHost::UpdateLocalSessionPolicies, this));
 
   desktop_environment_factory_ =
       std::make_unique<It2MeDesktopEnvironmentFactory>(
@@ -280,11 +267,6 @@ void It2MeHost::ConnectOnNetworkThread(
   // This thread is used as a network thread in WebRTC.
   webrtc::ThreadWrapper::EnsureForCurrentMessageLoop();
 
-  if (!remote_support_connections_allowed_) {
-    SetState(It2MeHostState::kError, ErrorCode::DISALLOWED_BY_POLICY);
-    return;
-  }
-
   SetState(It2MeHostState::kStarting, ErrorCode::OK);
 
 #if BUILDFLAG(IS_LINUX)
@@ -308,25 +290,6 @@ void It2MeHost::ConnectOnNetworkThread(
       signal_strategy_.get(), base::DoNothing());
   ftl_signaling_connector_->Start();
   ftl_device_id_ = connection_context->ftl_device_id;
-
-  // Check the host domain policy.
-  // Skip this check for enterprise sessions, as they use the device specific
-  // robot account as host, and we should not expect the customers to add this
-  // internal account to their host domain list.
-  if (!required_host_domain_list_.empty() && !is_enterprise_session()) {
-    bool matched = false;
-    for (const auto& domain : required_host_domain_list_) {
-      if (base::EndsWith(username, std::string("@") + domain,
-                         base::CompareCase::INSENSITIVE_ASCII)) {
-        matched = true;
-        break;
-      }
-    }
-    if (!matched) {
-      SetState(It2MeHostState::kInvalidDomainError, ErrorCode::OK);
-      return;
-    }
-  }
 
   if (connection_context->is_corp_user) {
     use_corp_session_authz_ = true;
@@ -514,60 +477,6 @@ void It2MeHost::SetHostEventReporterFactoryForTesting(
 }
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
-void It2MeHost::OnPolicyUpdate(base::DictValue policies) {
-  // The policy watcher runs on the |ui_task_runner|.
-  if (!host_context_->network_task_runner()->BelongsToCurrentThread()) {
-    host_context_->network_task_runner()->PostTask(
-        FROM_HERE,
-        base::BindOnce(&It2MeHost::OnPolicyUpdate, this, std::move(policies)));
-    return;
-  }
-
-  if (is_enterprise_session() && IsRunning()) {
-    // Don't notify on policy changes for Admin sessions as the policies can
-    // change as they log into different sessions and this should not cause
-    // them to be disconnected: See crbug.com/380421478.
-    HOST_LOG << "Dropping policy update during enterprise connection.";
-    return;
-  }
-
-  // Retrieve the policy value on whether to allow connections but don't apply
-  // it until after we've finished reading the rest of the policies and started
-  // the connection process.
-  remote_support_connections_allowed_ =
-      RemoteSupportConnectionsAllowed(policies);
-
-  const base::ListValue* host_domain_list =
-      policies.FindList(policy::key::kRemoteAccessHostDomainList);
-  if (host_domain_list) {
-    std::vector<std::string> host_domain_list_vector;
-    for (const auto& value : *host_domain_list) {
-      host_domain_list_vector.push_back(value.GetString());
-    }
-    UpdateHostDomainListPolicy(std::move(host_domain_list_vector));
-  }
-
-  const base::ListValue* client_domain_list =
-      policies.FindList(policy::key::kRemoteAccessHostClientDomainList);
-  if (client_domain_list) {
-    std::vector<std::string> client_domain_list_vector;
-    for (const auto& value : *client_domain_list) {
-      client_domain_list_vector.push_back(value.GetString());
-    }
-    UpdateClientDomainListPolicy(std::move(client_domain_list_vector));
-  }
-
-  UpdateLocalSessionPolicies(policies);
-
-  // If |session_policies_finalized_| is true, then local policy changes will
-  // either disconnect the session, or have no effects if the effective policies
-  // come from the authenticator. In either case, we do not need to report the
-  // local NAT policies.
-  if (local_session_policies_provider_ && !session_policies_finalized_) {
-    ReportNatPolicies(local_session_policies_provider_->get_local_policies());
-  }
-}
-
 std::optional<ErrorCode> It2MeHost::OnEffectiveSessionPoliciesReceived(
     const SessionPolicies& session_policies) {
   DCHECK(host_context_->network_task_runner()->BelongsToCurrentThread());
@@ -605,94 +514,59 @@ void It2MeHost::ReportNatPolicies(const SessionPolicies& session_policies) {
   }
 }
 
-void It2MeHost::UpdateHostDomainListPolicy(
-    std::vector<std::string> host_domain_list) {
-  DCHECK(host_context_->network_task_runner()->BelongsToCurrentThread());
-
-  VLOG(2) << "UpdateHostDomainListPolicy: "
-          << base::JoinString(host_domain_list, ", ");
-
-  // When setting a host domain policy, force disconnect any existing session.
-  if (!host_domain_list.empty() && IsRunning()) {
-    DisconnectOnNetworkThread();
-  }
-
-  required_host_domain_list_ = std::move(host_domain_list);
-}
-
-void It2MeHost::UpdateClientDomainListPolicy(
-    std::vector<std::string> client_domain_list) {
-  DCHECK(host_context_->network_task_runner()->BelongsToCurrentThread());
-
-  VLOG(2) << "UpdateClientDomainPolicy: "
-          << base::JoinString(client_domain_list, ", ");
-
-  // When setting a client domain policy, disconnect any existing session.
-  if (!client_domain_list.empty() && IsRunning()) {
-    DisconnectOnNetworkThread();
-  }
-
-  required_client_domain_list_ = std::move(client_domain_list);
-}
-
-void It2MeHost::UpdateLocalSessionPolicies(
-    const base::DictValue& platform_policies) {
+void It2MeHost::UpdateLocalSessionPolicies() {
   // |local_session_policies_provider_| is null if there is no active
-  // connection. Connect() calls OnPolicyUpdate() with the platform policies, so
-  // we don't need to track session policies when there is no active connection.
+  // connection. Connect() posts this method with the default local session
+  // policies, so we don't need to track session policies when there is no
+  // active connection.
   if (!local_session_policies_provider_) {
     return;
   }
 
-  std::optional<SessionPolicies> local_session_policies =
-      SessionPoliciesFromDict(platform_policies);
-  if (!local_session_policies.has_value()) {
-    LOG(FATAL) << "Failed to parse local session policies.";
-  }
+  SessionPolicies local_session_policies;
 
   // These are currently disallowed for IT2ME connections by default.
   // TODO: yuweih - Figure out what should be done when we add SessionAuthz
   // policies support for IT2ME. Given the current logic, these features can be
   // enabled by SessionAuthz policies, which is not possible by local Chrome
   // policies.
-  local_session_policies->allow_file_transfer = false;
-  local_session_policies->allow_uri_forwarding = false;
-  local_session_policies->allow_terminal_mode = false;
+  local_session_policies.allow_file_transfer = false;
+  local_session_policies.allow_uri_forwarding = false;
+  local_session_policies.allow_terminal_mode = false;
 
-  local_session_policies->allow_remote_input = true;
+  local_session_policies.allow_remote_input = true;
 
 #if BUILDFLAG(IS_CHROMEOS) || !defined(NDEBUG)
   if (is_enterprise_session()) {
-    local_session_policies->curtain_required =
+    local_session_policies.curtain_required =
         chrome_os_enterprise_params_->curtain_local_user_session;
 
-    local_session_policies->allow_remote_input =
+    local_session_policies.allow_remote_input =
         chrome_os_enterprise_params_->allow_remote_input;
 
     if (!chrome_os_enterprise_params_->allow_clipboard_sync) {
-      local_session_policies->clipboard_size_bytes = 0;
+      local_session_policies.clipboard_size_bytes = 0;
     }
 
     if (!chrome_os_enterprise_params_->maximum_session_duration.is_zero()) {
-      local_session_policies->maximum_session_duration =
+      local_session_policies.maximum_session_duration =
           chrome_os_enterprise_params_->maximum_session_duration;
     }
 
-#if BUILDFLAG(IS_CHROMEOS)
-    bool enterprise_file_transfer_allowed =
-        platform_policies
-            .FindBool(policy::key::kRemoteAccessHostAllowEnterpriseFileTransfer)
-            .value_or(false);
-#else
-    bool enterprise_file_transfer_allowed = false;
-#endif
-    local_session_policies->allow_file_transfer =
-        chrome_os_enterprise_params_->allow_file_transfer &&
-        enterprise_file_transfer_allowed;
+    local_session_policies.allow_file_transfer =
+        chrome_os_enterprise_params_->allow_file_transfer;
   }
 #endif
 
-  local_session_policies_provider_->set_local_policies(*local_session_policies);
+  local_session_policies_provider_->set_local_policies(local_session_policies);
+
+  // If |session_policies_finalized_| is true, then local policy changes will
+  // either disconnect the session, or have no effects if the effective policies
+  // come from the authenticator. In either case, we do not need to report the
+  // local NAT policies.
+  if (!session_policies_finalized_) {
+    ReportNatPolicies(local_session_policies_provider_->get_local_policies());
+  }
 }
 
 void It2MeHost::SetState(It2MeHostState state, ErrorCode error_code) {
@@ -750,13 +624,6 @@ void It2MeHost::SetState(It2MeHostState state, ErrorCode error_code) {
   host_context_->ui_task_runner()->PostTask(
       FROM_HERE, base::BindOnce(&It2MeHost::Observer::OnStateChanged, observer_,
                                 state, error_code));
-}
-
-bool It2MeHost::IsRunning() const {
-  return state_ == It2MeHostState::kRequestedAccessCode ||
-         state_ == It2MeHostState::kReceivedAccessCode ||
-         state_ == It2MeHostState::kConnected ||
-         state_ == It2MeHostState::kConnecting;
 }
 
 void It2MeHost::OnReceivedSupportID(const std::string& support_id,
@@ -890,28 +757,6 @@ void It2MeHost::ValidateConnectionDetails(
     return;
   }
 
-  // Check the client domain policy.
-  // Skip this check for class management sessions, as they use the device
-  // specific robot account as client, and we should not expect the customers to
-  // add this internal account to their client domain list.
-  if (!required_client_domain_list_.empty() && !is_class_management_session()) {
-    bool matched = false;
-    for (const auto& domain : required_client_domain_list_) {
-      if (base::EndsWith(client_username, std::string("@") + domain,
-                         base::CompareCase::INSENSITIVE_ASCII)) {
-        matched = true;
-        break;
-      }
-    }
-    if (!matched) {
-      LOG(ERROR) << "Rejecting incoming connection from " << remote_jid
-                 << ": Domain not allowed.";
-      std::move(result_callback).Run(ValidationResult::ERROR_INVALID_ACCOUNT);
-      DisconnectOnNetworkThread();
-      return;
-    }
-  }
-
   if (is_class_management_session() && authorized_helper_.empty()) {
     LOG(ERROR) << "Rejecting class management connection request from ("
                << client_username << "as an authorized_helper was not provided";
@@ -980,43 +825,6 @@ void It2MeHost::OnConfirmationResult(ValidationResultCallback result_callback,
       DisconnectOnNetworkThread(ErrorCode::SESSION_REJECTED);
       break;
   }
-}
-
-bool It2MeHost::RemoteSupportConnectionsAllowed(
-    const base::DictValue& policies) {
-#if BUILDFLAG(IS_CHROMEOS)
-  // The policy to disallow remote support connections
-  // (RemoteAccessHostAllowRemoteSupportConnections) does not apply to support
-  // sessions initiated by the enterprise admin via a RemoteCommand or by Class
-  // tools. These two cases are handled specifically by the policy to disallow
-  // enterprise remote support connections
-  // (RemoteAccessHostAllowEnterpriseRemoteSupportConnections) and the policy
-  // to disallow teachers from viewing student screens
-  // (ClassManagementEnabled).
-  if (is_enterprise_session()) {
-    switch (chrome_os_enterprise_params_->request_origin) {
-      case remoting::ChromeOsEnterpriseRequestOrigin::kClassManagement:
-        if (const std::string* class_management_enabled_value =
-                policies.FindString(policy::key::kClassManagementEnabled)) {
-          return *class_management_enabled_value == kClassManagementStudent ||
-                 *class_management_enabled_value == kClassManagementTeacher;
-        }
-        return false;
-      case remoting::ChromeOsEnterpriseRequestOrigin::kEnterpriseAdmin:
-        return policies
-            .FindBool(
-                policy::key::
-                    kRemoteAccessHostAllowEnterpriseRemoteSupportConnections)
-            .value_or(true);
-      case remoting::ChromeOsEnterpriseRequestOrigin::kUnknown:
-        NOTREACHED() << "RequestOrigin is validated to be known when "
-                        "enterprise parameters are set";
-    }
-  }
-#endif
-  return policies
-      .FindBool(policy::key::kRemoteAccessHostAllowRemoteSupportConnections)
-      .value_or(true);
 }
 
 It2MeHostFactory::It2MeHostFactory() = default;

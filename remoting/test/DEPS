@@ -1,6 +1,5 @@
 include_rules = [
   "+components/webrtc",
-  "+extensions/browser/api/messaging",
   "+google_apis",
   "+mojo/core/embedder",
   "+net",

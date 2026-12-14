@@ -12,7 +12,6 @@
 namespace remoting {
 
 class ChromotingHostContext;
-class PolicyWatcher;
 
 // This class provides a set of helper functions which rely on the browser
 // process. They are broken out into this file in order to prevent cyclical
@@ -25,9 +24,6 @@ class BrowserInterop : public base::RefCounted<BrowserInterop> {
 
   // Must be called on the main/UI sequence.
   virtual std::unique_ptr<ChromotingHostContext> CreateChromotingHostContext();
-
-  // Can be called on any sequence.
-  virtual std::unique_ptr<PolicyWatcher> CreatePolicyWatcher();
 
  protected:
   friend class RefCounted<BrowserInterop>;

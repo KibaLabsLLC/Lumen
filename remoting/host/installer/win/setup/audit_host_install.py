@@ -85,41 +85,26 @@ SAFE_RIGHTS_BY_TYPE: dict[str, tuple[frozenset[str], int]] = {
 }
 
 EXPECTED_PAYLOAD_FILES = (
-  'remote_assistance_host.exe',
-  'remote_assistance_host_uiaccess.exe',
   'remote_open_url.exe',
   'remote_security_key.exe',
-  'remote_webauthn.exe',
   'remoting_core.dll',
   'remoting_crashpad_handler.exe',
   'remoting_curtain.exe',
   'remoting_desktop.exe',
   'remoting_host.exe',
-  'remoting_native_messaging_host.exe',
   'remoting_network.exe',
   'remoting_peer_connection.exe',
   'remoting_start_host.exe',
   'CREDITS.txt',
   'chromoting.ico',
   'icudtl.dat',
-  'com.google.chrome.remote_assistance.json',
-  'com.google.chrome.remote_assistance-firefox.json',
-  'com.google.chrome.remote_desktop.json',
-  'com.google.chrome.remote_desktop-firefox.json',
-  'com.google.chrome.remote_webauthn.json',
 )
 
 EXPECTED_PAYLOAD_LOWER = frozenset(f.lower() for f in EXPECTED_PAYLOAD_FILES)
 
-_CHROME_NMH = r'SOFTWARE\Google\chrome\NativeMessagingHosts'
-_MOZ_NMH = r'SOFTWARE\Mozilla\NativeMessagingHosts'
-NATIVE_MESSAGING_HOSTS = (
-  rf'{_CHROME_NMH}\com.google.chrome.remote_assistance',
-  rf'{_MOZ_NMH}\com.google.chrome.remote_assistance',
-  rf'{_CHROME_NMH}\com.google.chrome.remote_desktop',
-  rf'{_MOZ_NMH}\com.google.chrome.remote_desktop',
-  rf'{_CHROME_NMH}\com.google.chrome.remote_webauthn',
-)
+# The host installs no native messaging host, so no browser registry key is
+# written or audited.
+NATIVE_MESSAGING_HOSTS = ()
 
 VERSION_DIR_RE = re.compile(r'^\d+\.\d+\.\d+\.\d+$')
 UNQUOTED_CMD_EXE_RE = re.compile(

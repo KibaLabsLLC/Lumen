@@ -19,8 +19,6 @@ static_library("common") {
   sources = [
     "daemon_controller.cc",
     "daemon_controller.h",
-    "me2me_native_messaging_host.cc",
-    "me2me_native_messaging_host.h",
     "pin_validator.cc",
     "pin_validator.h",
     "test_util.cc",
@@ -36,9 +34,7 @@ static_library("common") {
     "//remoting/base",
     "//remoting/base:authorization",
     "//remoting/host:common",
-    "//remoting/host:elevated_native_messaging_host",
     "//remoting/host:resources",
-    "//remoting/host/native_messaging",
     "//remoting/protocol",
     "//services/network/public/cpp",
     "//services/network/public/mojom",
@@ -170,37 +166,4 @@ source_set("start_host_main") {
     "//remoting/build/config:host_implementation",
     "//remoting/build/config:version",
   ]
-}
-
-source_set("native_messaging_host_main_headers") {
-  sources = [ "me2me_native_messaging_host_main.h" ]
-  deps = [ "//remoting/host:host_main_headers" ]
-}
-
-source_set("native_messaging_host_main") {
-  configs += [
-    "//remoting/build/config:host_implementation",
-    "//remoting/build/config:version",
-  ]
-
-  sources = [ "me2me_native_messaging_host_main.cc" ]
-
-  deps = [
-    ":native_messaging_host_main_headers",
-    "//base",
-    "//mojo/core/embedder",
-    "//net",
-    "//remoting/base",
-    "//remoting/base:authorization",
-    "//remoting/base/crash",
-    "//remoting/host",
-    "//remoting/host:common",
-    "//remoting/host/base",
-    "//remoting/host/native_messaging",
-    "//remoting/host/setup",
-    "//services/network:network_service",
-    "//services/network/public/cpp",
-    "//services/network/public/mojom",
-  ]
-
 }

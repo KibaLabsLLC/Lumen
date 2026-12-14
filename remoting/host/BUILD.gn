@@ -33,11 +33,7 @@ group("all") {
 
   if (!is_chromeos && !is_android && !is_ios) {
     deps += [
-      "//remoting/host:remoting_native_messaging_host",
-      "//remoting/host:remoting_native_messaging_manifests",
       "//remoting/host:remoting_start_host",
-      "//remoting/host/it2me:remote_assistance_host",
-      "//remoting/host/webauthn:remote_webauthn",
     ]
 
     if (is_linux || is_win) {
@@ -86,20 +82,15 @@ source_set("host") {
 source_set("host_main_headers") {
   visibility = [
     ":*",
-    "//remoting/host/it2me:main_headers",
     "//remoting/host/linux:login_session_reporter_main_headers",
     "//remoting/host/linux:remote_session_info_main_headers",
     "//remoting/host/linux:remoting_migrate_host_main_headers",
     "//remoting/host/linux:remoting_migrate_host_main_impl",
     "//remoting/host/mac:agent_process_broker_main_headers",
     "//remoting/host/mac:host_service_main_headers",
-    "//remoting/host/mac:remoting_native_messaging_host",
-    "//remoting/host/mac:remoting_native_messaging_host_executable",
     "//remoting/host/remote_open_url:remote_open_url_main_headers",
     "//remoting/host/security_key:remote_security_key_main_headers",
-    "//remoting/host/setup:native_messaging_host_main_headers",
     "//remoting/host/setup:start_host_main_headers",
-    "//remoting/host/webauthn:remote_webauthn_main_headers",
     "//remoting/host/win:remoting_core",
     "//remoting/host/win:remoting_curtain",
     "//remoting/host/win:remoting_desktop",
@@ -172,32 +163,6 @@ source_set("ipc_constants") {
     "//remoting/base",
     "//remoting/host/base",
   ]
-}
-
-source_set("elevated_native_messaging_host") {
-  sources = [
-    "elevated_native_messaging_host.cc",
-    "elevated_native_messaging_host.h",
-    "launch_native_messaging_host_process.h",
-  ]
-
-  deps = [
-    "//base",
-    "//remoting/host/base",
-    "//remoting/host/native_messaging",
-  ]
-
-  if (is_win) {
-    sources += [ "launch_native_messaging_host_process_win.cc" ]
-    deps += [
-      "//ipc",
-      "//remoting/host/win:security_descriptor",
-    ]
-  } else if (is_linux) {
-    sources += [ "launch_native_messaging_host_process_linux.cc" ]
-  } else {
-    sources += [ "launch_native_messaging_host_process_failing.cc" ]
-  }
 }
 
 source_set("chromoting_host_services_client") {
@@ -491,8 +456,6 @@ static_library("common") {
     "persistent_display_layout_manager.cc",
     "pin_hash.cc",
     "pin_hash.h",
-    "policy_watcher.cc",
-    "policy_watcher.h",
     "polling_desktop_display_info_monitor.cc",
     "register_support_host_request.h",
     "register_support_host_request_base.cc",
@@ -503,8 +466,6 @@ static_library("common") {
     "remoting_register_support_host_request.h",
     "resizing_host_observer.cc",
     "resizing_host_observer.h",
-    "session_policies_from_dict.cc",
-    "session_policies_from_dict.h",
     "shutdown_watchdog.cc",
     "shutdown_watchdog.h",
     "terminal_data_channel_manager.cc",
@@ -923,22 +884,16 @@ source_set("unit_tests") {
     "input_monitor/local_input_monitor_unittest.cc",
     "it2me/it2me_confirmation_dialog_proxy_unittest.cc",
     "it2me/it2me_host_unittest.cc",
-    "it2me/it2me_native_messaging_host_unittest.cc",
     "mouse_cursor_monitor_proxy_unittest.cc",
     "mouse_shape_pump_unittest.cc",
-    "native_messaging/native_messaging_reader_unittest.cc",
-    "native_messaging/native_messaging_writer_unittest.cc",
     "peer_session_impl_unittest.cc",
     "pin_hash_unittest.cc",
-    "policy_watcher_unittest.cc",
     "register_support_host_request_base_unittest.cc",
     "remote_input_filter_unittest.cc",
     "remoting_register_support_host_request_unittest.cc",
     "resizing_host_observer_unittest.cc",
     "resources_unittest.cc",
-    "session_policies_from_dict_unittest.cc",
     "setup/host_starter_oauth_helper_unittest.cc",
-    "setup/me2me_native_messaging_host_unittest.cc",
     "setup/pin_validator_unittest.cc",
     "terminal_data_channel_manager_unittest.cc",
     "terminal_error_unittest.cc",
@@ -996,7 +951,6 @@ source_set("unit_tests") {
     "//remoting/host/it2me:common",
     "//remoting/host/it2me:constants",
     "//remoting/host/mojom",
-    "//remoting/host/native_messaging",
     "//remoting/host/remote_open_url:common",
     "//remoting/host/remote_open_url:test_support",
     "//remoting/host/remote_open_url:unit_tests",
@@ -1206,92 +1160,11 @@ if (enable_me2me_host) {
     }
   }
 
-  action_foreach_with_pydeps("remoting_native_messaging_manifests") {
-    if (is_mac) {
-      me2me_host_path = "/Library/PrivilegedHelperTools/$me2me_host_bundle_name/Contents/MacOS/$native_messaging_host_bundle_name/Contents/MacOS/native_messaging_host"
-      it2me_host_path = "/Library/PrivilegedHelperTools/$me2me_host_bundle_name/Contents/MacOS/$remote_assistance_host_bundle_name/Contents/MacOS/remote_assistance_host"
-      remote_webauthn_path = "/Library/PrivilegedHelperTools/$me2me_host_bundle_name/Contents/MacOS/remote_webauthn"
-    } else if (is_win) {
-      me2me_host_path = "remoting_native_messaging_host.exe"
-      it2me_host_path = "remote_assistance_host.exe"
-      remote_webauthn_path = "remote_webauthn.exe"
-    } else {
-      me2me_host_path =
-          "/opt/google/chrome-remote-desktop/native-messaging-host"
-      it2me_host_path =
-          "/opt/google/chrome-remote-desktop/remote-assistance-host"
-      remote_webauthn_path = "/opt/google/chrome-remote-desktop/remote-webauthn"
-    }
-
-    # LINT.IfChange(extension_ids)
-    if (is_debug) {
-      companion_extension_ids = [
-        "inomeogfingihgjfjlpeplalcfajhgai",  # prod
-        "pbnaomcgbfiofkfobmlhmdobjchjkphi",  # dev
-      ]
-      security_key_extension_ids = [
-        "djjmngfglakhkhmgcfdmjalogilepkhd",  # prod
-        "kbapnajlciffffomeaphfpckfdcfopef",  # dev
-      ]
-    } else {
-      companion_extension_ids = [
-        "inomeogfingihgjfjlpeplalcfajhgai",  # prod
-      ]
-      security_key_extension_ids = [
-        "djjmngfglakhkhmgcfdmjalogilepkhd",  # prod
-      ]
-    }
-
-    # LINT.ThenChange(/remoting/host/it2me/it2me_native_messaging_host_allowed_origins.h:it2me_origins,
-    # /remoting/host/webauthn/remote_webauthn_constants.cc:extension_ids,
-    # /remoting/tools/register_local_nm_hosts.sh:extension_ids)
-
-    companion_extension_ids_joined = string_join(",", companion_extension_ids)
-    security_key_extension_ids_joined =
-        string_join(",", security_key_extension_ids)
-
-    script = "../tools/build/remoting_localize.py"
-
-    sources = [
-      "it2me/com.google.chrome.remote_assistance-firefox.json.jinja2",
-      "it2me/com.google.chrome.remote_assistance.json.jinja2",
-      "setup/com.google.chrome.remote_desktop-firefox.json.jinja2",
-      "setup/com.google.chrome.remote_desktop.json.jinja2",
-      "setup/com.google.chrome.remote_webauthn.json.jinja2",
-    ]
-
-    inputs = [ branding_path ]
-
-    outputs = [ "$root_build_dir/remoting/{{source_name_part}}" ]
-
-    args = [
-      "--define",
-      "ME2ME_HOST_PATH=$me2me_host_path",
-      "--define",
-      "IT2ME_HOST_PATH=$it2me_host_path",
-      "--define",
-      "REMOTE_WEBAUTHN_PATH=$remote_webauthn_path",
-      "--define_list",
-      "COMPANION_EXTENSION_IDS=$companion_extension_ids_joined",
-      "--define_list",
-      "SECURITY_KEY_EXTENSION_IDS=$security_key_extension_ids_joined",
-      "--variables",
-      rebase_path(branding_path, root_build_dir),
-      "--template",
-      "{{source}}",
-      "--output",
-      "remoting/{{source_name_part}}",
-      "en",
-    ]
-  }
-
   if (is_mac) {
     action_foreach_with_pydeps("remoting_infoplist_strings") {
       sources = [
         "installer/mac/uninstaller/remoting_uninstaller-InfoPlist.strings.jinja2",
-        "it2me/remote_assistance_host-InfoPlist.strings.jinja2",
         "remoting_me2me_host-InfoPlist.strings.jinja2",
-        "setup/native_messaging_host-InfoPlist.strings.jinja2",
       ]
 
       inputs = [ branding_path ]
@@ -1442,10 +1315,7 @@ if (enable_me2me_host) {
     # Dependencies here will be compiled into the remoting_core shared lib.
     deps = [
       ":main",
-      "//remoting/host/it2me:main",
-      "//remoting/host/setup:native_messaging_host_main",
       "//remoting/host/setup:start_host_main",
-      "//remoting/host/webauthn:main",
     ]
     if (is_linux) {
       deps += [ "//remoting/host/linux:remoting_migrate_host_main_impl" ]
@@ -1496,17 +1366,9 @@ if (enable_me2me_host) {
     group("remoting_me2me_host") {
       deps = [ "//remoting/host/win:remoting_me2me_host" ]
     }
-
-    group("remoting_native_messaging_host") {
-      deps = [ "//remoting/host/win:remoting_native_messaging_host" ]
-    }
   } else if (is_mac) {
     group("remoting_me2me_host") {
       deps = [ "//remoting/host/mac:remoting_me2me_host" ]
-    }
-
-    group("remoting_native_messaging_host") {
-      deps = [ "//remoting/host/mac:remoting_native_messaging_host" ]
     }
   } else {
     executable("remoting_me2me_host") {
@@ -1514,10 +1376,6 @@ if (enable_me2me_host) {
 
       # https://crbug.com/1198747
       assert_no_deps = [ "//ui/gtk" ]
-    }
-
-    group("remoting_native_messaging_host") {
-      public_deps = [ "//remoting/host/linux:remoting_native_messaging_host" ]
     }
   }
   if (is_chrome_branded && enable_me2me_host && is_linux) {

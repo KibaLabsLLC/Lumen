@@ -7,7 +7,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 #include <utility>
 
 #include "base/functional/bind.h"
@@ -25,7 +24,6 @@
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
-#include "components/policy/policy_constants.h"
 #include "net/base/network_change_notifier.h"
 #include "remoting/base/auto_thread_task_runner.h"
 #include "remoting/base/oauth_token_getter.h"
@@ -39,7 +37,6 @@
 #include "remoting/host/host_event_reporter.h"
 #include "remoting/host/it2me/it2me_confirmation_dialog.h"
 #include "remoting/host/it2me/it2me_constants.h"
-#include "remoting/host/policy_watcher.h"
 #include "remoting/host/register_support_host_request.h"
 #include "remoting/protocol/errors.h"
 #include "remoting/protocol/transport_context.h"
@@ -69,12 +66,6 @@ const char kTestClientJid2[] = "ficticious_user_2@gmail.com/jid_resource";
 const char kTestClientUsernameNoJid[] = "completely_ficticious_user@gmail.com";
 const char kTestClientJidWithSlash[] = "fake/user@gmail.com/jid_resource";
 const char kResourceOnly[] = "/jid_resource";
-const char kMatchingDomain[] = "gmail.com";
-const char kMismatchedDomain1[] = "similar_to_gmail.com";
-const char kMismatchedDomain2[] = "gmail_at_the_beginning.com";
-const char kMismatchedDomain3[] = "not_even_close.com";
-// Note that this is intentionally different from the default port range.
-const char kPortRange[] = "12401-12408";
 
 class HostEventReporterStub : public HostEventReporter {
  public:
@@ -107,13 +98,6 @@ ChromeOsEnterpriseParams GetDefaultEnterpriseParamsForEnterpriseAdmin() {
   ChromeOsEnterpriseParams params;
   params.request_origin = ChromeOsEnterpriseRequestOrigin::kEnterpriseAdmin;
   params.audio_playback = ChromeOsEnterpriseAudioPlayback::kLocalOnly;
-  return params;
-}
-
-ChromeOsEnterpriseParams GetDefaultEnterpriseParamsForClassManagement() {
-  ChromeOsEnterpriseParams params;
-  params.request_origin = ChromeOsEnterpriseRequestOrigin::kClassManagement;
-  params.audio_playback = ChromeOsEnterpriseAudioPlayback::kRemoteOnly;
   return params;
 }
 #endif  // BUILDFLAG(IS_CHROMEOS)
@@ -247,25 +231,13 @@ class It2MeHostTest : public testing::Test, public It2MeHost::Observer {
                             bool relay_connections_allowed) override;
   void OnStateChanged(It2MeHostState state, ErrorCode error_code) override;
 
-  void SetPolicies(
-      std::initializer_list<std::pair<std::string_view, const base::Value&>>
-          policies);
-
   void RunUntilStateChanged(It2MeHostState expected_state);
-
-  // Posts a task to the network thread, which posts a task back to the current
-  // thread to unblock. Useful when waiting for a side effect in the network
-  // thread to take place.
-  void RunNetworkThreadPendingTasks();
 
   void RunValidationCallback(const std::string& remote_jid);
 
   void StartHost();
   void StartHost(std::optional<ChromeOsEnterpriseParams> enterprise_params);
   void ShutdownHost();
-  void SimulateEffectiveSessionPoliciesReceived();
-
-  static base::Value MakeList(std::initializer_list<std::string_view> values);
 
   const ChromotingHost* GetHost() const { return it2me_host_->host_.get(); }
 
@@ -287,12 +259,6 @@ class It2MeHostTest : public testing::Test, public It2MeHost::Observer {
   std::optional<ChromeOsEnterpriseParams> enterprise_params_;
   std::optional<std::string> authorized_helper_;
 
-  // Stores the last nat traversal policy value received.
-  bool last_nat_traversal_enabled_value_ = false;
-
-  // Stores the last relay enabled policy value received.
-  bool last_relay_connections_allowed_value_ = false;
-
   ValidationResult validation_result_ = ValidationResult::SUCCESS;
 
   base::OnceClosure state_change_callback_;
@@ -303,8 +269,6 @@ class It2MeHostTest : public testing::Test, public It2MeHost::Observer {
   // Used to set ConfirmationDialog behavior.
   raw_ptr<FakeIt2MeDialogFactory, AcrossTasksDanglingUntriaged>
       dialog_factory_ = nullptr;
-
-  std::optional<base::DictValue> policies_;
 
   scoped_refptr<It2MeHost> it2me_host_;
 
@@ -377,18 +341,6 @@ void It2MeHostTest::OnValidationComplete(base::OnceClosure resume_callback,
   ui_task_runner_->PostTask(FROM_HERE, std::move(resume_callback));
 }
 
-void It2MeHostTest::SetPolicies(
-    std::initializer_list<std::pair<std::string_view, const base::Value&>>
-        policies) {
-  policies_.emplace();
-  for (const auto& policy : policies) {
-    policies_->Set(policy.first, policy.second.Clone());
-  }
-  if (it2me_host_) {
-    it2me_host_->OnPolicyUpdate(std::move(*policies_));
-  }
-}
-
 void It2MeHostTest::StartupHostStateHelper(
     const base::RepeatingClosure& quit_closure) {
   if (last_host_state_ != It2MeHostState::kStarting &&
@@ -402,10 +354,6 @@ void It2MeHostTest::StartupHostStateHelper(
 }
 
 void It2MeHostTest::StartHost() {
-  if (!policies_) {
-    policies_ = PolicyWatcher::GetDefaultPolicies();
-  }
-
   std::unique_ptr<FakeIt2MeDialogFactory> dialog_factory(
       new FakeIt2MeDialogFactory());
   dialog_factory_ = dialog_factory.get();
@@ -445,8 +393,8 @@ void It2MeHostTest::StartHost() {
       },
       std::move(fake_signal_strategy), token_getter_.GetWeakPtr(),
       is_corp_user_);
-  it2me_host_->Connect(host_context_->Copy(), policies_->Clone(),
-                       std::move(dialog_factory), weak_factory_.GetWeakPtr(),
+  it2me_host_->Connect(host_context_->Copy(), std::move(dialog_factory),
+                       weak_factory_.GetWeakPtr(),
                        std::move(create_connection_context), kTestHostUsername);
 
   base::RunLoop run_loop;
@@ -472,13 +420,6 @@ void It2MeHostTest::RunUntilStateChanged(It2MeHostState expected_state) {
   state_change_callback_ = run_loop.QuitClosure();
   run_loop.Run();
 }
-void It2MeHostTest::RunNetworkThreadPendingTasks() {
-  base::RunLoop run_loop;
-  network_task_runner_->PostTaskAndReply(FROM_HERE, base::DoNothing(),
-                                         run_loop.QuitClosure());
-  run_loop.Run();
-}
-
 void It2MeHostTest::RunValidationCallback(const std::string& remote_jid) {
   base::RunLoop run_loop;
 
@@ -500,10 +441,7 @@ void It2MeHostTest::OnStoreAccessCode(const std::string& access_code,
 }
 
 void It2MeHostTest::OnNatPoliciesChanged(bool nat_traversal_enabled,
-                                         bool relay_connections_allowed) {
-  last_nat_traversal_enabled_value_ = nat_traversal_enabled;
-  last_relay_connections_allowed_value_ = relay_connections_allowed;
-}
+                                         bool relay_connections_allowed) {}
 
 void It2MeHostTest::OnStateChanged(It2MeHostState state, ErrorCode error_code) {
   last_host_state_ = state;
@@ -522,27 +460,6 @@ void It2MeHostTest::ShutdownHost() {
   }
 }
 
-void It2MeHostTest::SimulateEffectiveSessionPoliciesReceived() {
-  base::RunLoop run_loop;
-  network_task_runner_->PostTaskAndReply(
-      FROM_HERE,
-      base::BindOnce(
-          base::IgnoreResult(&It2MeHost::OnEffectiveSessionPoliciesReceived),
-          it2me_host_, SessionPolicies{}),
-      run_loop.QuitClosure());
-  run_loop.Run();
-}
-
-base::Value It2MeHostTest::MakeList(
-    std::initializer_list<std::string_view> values) {
-  base::ListValue result;
-  for (const auto& value : values) {
-    result.Append(value);
-  }
-  return base::Value(std::move(result));
-}
-
-
 TEST_F(It2MeHostTest, StartAndStop) {
   StartHost();
   ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
@@ -552,170 +469,6 @@ TEST_F(It2MeHostTest, StartAndStop) {
   ShutdownHost();
   ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
   ASSERT_EQ(last_error_code_, ErrorCode::OK);
-}
-
-TEST_F(It2MeHostTest, LocalNatTraversalPolicyEnabled) {
-  SetPolicies(
-      {{policy::key::kRemoteAccessHostFirewallTraversal, base::Value(true)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_TRUE(last_nat_traversal_enabled_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, LocalNatTraversalPolicyDisabled) {
-  SetPolicies(
-      {{policy::key::kRemoteAccessHostFirewallTraversal, base::Value(false)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_FALSE(last_nat_traversal_enabled_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, LocalRelayPolicyEnabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRelayedConnection,
-                base::Value(true)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_TRUE(last_relay_connections_allowed_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, LocalRelayPolicyDisabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRelayedConnection,
-                base::Value(false)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_FALSE(last_relay_connections_allowed_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(
-    It2MeHostTest,
-    LocalNatPoliciesChangedBeforeEffectivePoliciesAreReceived_ReportedToObserver) {
-  SetPolicies({
-      {policy::key::kRemoteAccessHostFirewallTraversal, base::Value(true)},
-      {policy::key::kRemoteAccessHostAllowRelayedConnection, base::Value(true)},
-  });
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_TRUE(last_nat_traversal_enabled_value_);
-  EXPECT_TRUE(last_relay_connections_allowed_value_);
-
-  SetPolicies({
-      {policy::key::kRemoteAccessHostFirewallTraversal, base::Value(false)},
-      {policy::key::kRemoteAccessHostAllowRelayedConnection,
-       base::Value(false)},
-  });
-  RunNetworkThreadPendingTasks();
-
-  EXPECT_FALSE(last_nat_traversal_enabled_value_);
-  EXPECT_FALSE(last_relay_connections_allowed_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(
-    It2MeHostTest,
-    LocalNatPoliciesChangedAfterEffectivePoliciesAreReceived_NotReportedToObserver) {
-  SetPolicies({
-      {policy::key::kRemoteAccessHostFirewallTraversal, base::Value(true)},
-      {policy::key::kRemoteAccessHostAllowRelayedConnection, base::Value(true)},
-  });
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  EXPECT_TRUE(last_nat_traversal_enabled_value_);
-  EXPECT_TRUE(last_relay_connections_allowed_value_);
-
-  SimulateEffectiveSessionPoliciesReceived();
-  SetPolicies({
-      {policy::key::kRemoteAccessHostFirewallTraversal, base::Value(false)},
-      {policy::key::kRemoteAccessHostAllowRelayedConnection,
-       base::Value(false)},
-  });
-  RunNetworkThreadPendingTasks();
-
-  EXPECT_TRUE(last_nat_traversal_enabled_value_);
-  EXPECT_TRUE(last_relay_connections_allowed_value_);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyMatchingDomain) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMatchingDomain})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyMatchStart) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMismatchedDomain2})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kInvalidDomainError);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyMatchEnd) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMismatchedDomain1})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kInvalidDomainError);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyMatchFirst) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMatchingDomain, kMismatchedDomain1})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyMatchSecond) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMismatchedDomain1, kMatchingDomain})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostValidationHostDomainListPolicyNoMatch) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({kMismatchedDomain1, kMismatchedDomain2,
-                          kMismatchedDomain3})}});
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kInvalidDomainError);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
 }
 
 TEST_F(It2MeHostTest, ConnectionValidationNoClientDomainListPolicyValidJid) {
@@ -755,92 +508,6 @@ TEST_F(It2MeHostTest,
   ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
 }
 
-TEST_F(It2MeHostTest,
-       ConnectionValidationClientDomainListPolicyMatchingDomain) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMatchingDomain})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::SUCCESS);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kConnecting);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest,
-       ConnectionValidationClientDomainListPolicyInvalidUserName) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMatchingDomain})}});
-  StartHost();
-  RunValidationCallback(kTestClientJidWithSlash);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_INVALID_ACCOUNT);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationClientDomainListPolicyNoJid) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMatchingDomain})}});
-  StartHost();
-  RunValidationCallback(kTestClientUsernameNoJid);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_INVALID_ACCOUNT);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationWrongClientDomainMatchStart) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMismatchedDomain2})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_INVALID_ACCOUNT);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationWrongClientDomainMatchEnd) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMismatchedDomain1})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_INVALID_ACCOUNT);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationClientDomainListPolicyMatchFirst) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMatchingDomain, kMismatchedDomain1})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::SUCCESS);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kConnecting);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationClientDomainListPolicyMatchSecond) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMismatchedDomain1, kMatchingDomain})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::SUCCESS);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kConnecting);
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, ConnectionValidationClientDomainListPolicyNoMatch) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({kMismatchedDomain1, kMismatchedDomain2,
-                          kMismatchedDomain3})}});
-  StartHost();
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_INVALID_ACCOUNT);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
 TEST_F(It2MeHostTest, AuthorizedHelperCanConnect) {
   authorized_helper_ = kTestClientUsername;
   StartHost();
@@ -858,17 +525,6 @@ TEST_F(It2MeHostTest, UnauthorizedHelperIsRejected) {
   ASSERT_EQ(validation_result_, ValidationResult::ERROR_UNAUTHORIZED_ACCOUNT);
   RunUntilStateChanged(It2MeHostState::kDisconnected);
   ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, HostUdpPortRangePolicyValidRange) {
-  auto port_range_actual = PortRange::Parse(kPortRange);
-  ASSERT_TRUE(port_range_actual.has_value());
-  SetPolicies(
-      {{policy::key::kRemoteAccessHostUdpPortRange, base::Value(kPortRange)}});
-  StartHost();
-  PortRange port_range = get_local_session_policies().host_udp_port_range;
-  ASSERT_EQ(port_range_actual->min_port(), port_range.min_port());
-  ASSERT_EQ(port_range_actual->max_port(), port_range.max_port());
 }
 
 TEST_F(It2MeHostTest, HostUdpPortRangePolicyNoRange) {
@@ -907,26 +563,6 @@ TEST_F(It2MeHostTest, MultipleConnectionsTriggerDisconnect) {
   ASSERT_EQ(validation_result_, ValidationResult::ERROR_TOO_MANY_CONNECTIONS);
   RunUntilStateChanged(It2MeHostState::kDisconnected);
   ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, AllowSupportHostConnectionsPolicyEnabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRemoteSupportConnections,
-                base::Value(true)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
-
-TEST_F(It2MeHostTest, AllowSupportHostConnectionsPolicyDisabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRemoteSupportConnections,
-                base::Value(false)}});
-
-  StartHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kError);
-  ASSERT_EQ(last_error_code_, ErrorCode::DISALLOWED_BY_POLICY);
 }
 
 TEST_F(It2MeHostTest, FileTransferDisallowedByDefault) {
@@ -1054,51 +690,6 @@ TEST_F(It2MeHostTest, EnableCurtainingDefaultsToFalse) {
   EXPECT_FALSE(get_local_session_policies().curtain_required.has_value());
 }
 
-TEST_F(It2MeHostTest, AllowEnterpriseFileTransferWithPolicyEnabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowEnterpriseFileTransfer,
-                base::Value(true)}});
-
-  ChromeOsEnterpriseParams params(
-      GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  params.allow_file_transfer = true;
-  StartHost(std::move(params));
-
-  EXPECT_TRUE(*get_local_session_policies().allow_file_transfer);
-}
-
-TEST_F(It2MeHostTest, AllowEnterpriseFileTransferWithPolicyDisabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowEnterpriseFileTransfer,
-                base::Value(false)}});
-
-  ChromeOsEnterpriseParams params(
-      GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  params.allow_file_transfer = true;
-  StartHost(std::move(params));
-
-  EXPECT_FALSE(*get_local_session_policies().allow_file_transfer);
-}
-
-TEST_F(It2MeHostTest,
-       AllowEnterpriseFileTransferWithPolicyEnabledForNonEnterpriseSession) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowEnterpriseFileTransfer,
-                base::Value(true)}});
-
-  StartHost(/*enterprise_params=*/std::nullopt);
-
-  EXPECT_FALSE(*get_local_session_policies().allow_file_transfer);
-}
-
-TEST_F(It2MeHostTest, AllowEnterpriseFileTransferWithPolicyNotSet) {
-  SetPolicies({});
-
-  ChromeOsEnterpriseParams params(
-      GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  params.allow_file_transfer = true;
-  StartHost(std::move(params));
-
-  EXPECT_FALSE(*get_local_session_policies().allow_file_transfer);
-}
-
 TEST_F(It2MeHostTest, EnableFileTransferDefaultsToFalse) {
   StartHost(/*enterprise_params=*/std::nullopt);
 
@@ -1124,146 +715,6 @@ TEST_F(It2MeHostTest, ConnectRespectsAudioPlaybackParameter) {
       AudioPlaybackMode::kRemoteOnly);
 }
 
-TEST_F(It2MeHostTest,
-       EnterpriseSessionsSucceedWhenRemoteSupportConnectionsPolicyDisabled) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRemoteSupportConnections,
-                base::Value(false)}});
-
-  StartHost(GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_error_code_, ErrorCode::OK);
-}
-
-TEST_F(It2MeHostTest, EnterpriseSessionsShouldNotCheckHostDomain) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({"other-domain.com"})}});
-
-  StartHost(GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_error_code_, ErrorCode::OK);
-}
-
-TEST_F(
-    It2MeHostTest,
-    EnterpriseSessionsFailWhenEnterpriseRemoteSupportConnectionsPolicyDisabled) {
-  SetPolicies(
-      {{policy::key::kRemoteAccessHostAllowEnterpriseRemoteSupportConnections,
-        base::Value(false)}});
-
-  StartHost(GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kError);
-  ASSERT_EQ(last_error_code_, ErrorCode::DISALLOWED_BY_POLICY);
-}
-
-TEST_F(
-    It2MeHostTest,
-    RemoteSupportSessionsSucceedWhenEnterpriseRemoteSupportConnectionsPolicyDisabled) {
-  SetPolicies(
-      {{policy::key::kRemoteAccessHostAllowEnterpriseRemoteSupportConnections,
-        base::Value(false)}});
-
-  StartHost(/*enterprise_params=*/std::nullopt);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-}
-
-TEST_F(It2MeHostTest, EnterpriseSessionsShouldNotDisconnectOnPolicyChange) {
-  StartHost(GetDefaultEnterpriseParamsForEnterpriseAdmin());
-  const It2MeHostState initial_state = last_host_state_;
-  ASSERT_EQ(initial_state, It2MeHostState::kReceivedAccessCode);
-
-  SetPolicies({{policy::key::kRemoteAccessHostFirewallTraversal,
-                base::Value(!last_nat_traversal_enabled_value_)}});
-
-  // Using RunUntilIdle is frowned upon, but there is no other way to check a
-  // change does *not* happen.
-  base::RunLoop().RunUntilIdle();
-  ASSERT_EQ(last_host_state_, initial_state);
-}
-
-TEST_F(It2MeHostTest, EnterpriseClassManagementSessionsSucceedAsAStudent) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRemoteSupportConnections,
-                base::Value(false)},
-               {policy::key::kClassManagementEnabled, base::Value("student")}});
-
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-}
-
-TEST_F(It2MeHostTest, EnterpriseClassManagementSessionsSucceedAsATeacher) {
-  SetPolicies({{policy::key::kRemoteAccessHostAllowRemoteSupportConnections,
-                base::Value(false)},
-               {policy::key::kClassManagementEnabled, base::Value("teacher")}});
-
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-}
-
-TEST_F(
-    It2MeHostTest,
-    EnterpriseClassManagementSessionsFailsWhenClassManagementPolicyDisabled) {
-  SetPolicies(
-      {{policy::key::kClassManagementEnabled, base::Value("disabled")}});
-
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kError);
-  ASSERT_EQ(last_error_code_, ErrorCode::DISALLOWED_BY_POLICY);
-}
-
-TEST_F(It2MeHostTest,
-       EnterpriseClassManagementSessionsFailsWhenClassManagementPolicyUnset) {
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kError);
-  ASSERT_EQ(last_error_code_, ErrorCode::DISALLOWED_BY_POLICY);
-}
-
-TEST_F(It2MeHostTest,
-       EnterpriseClassManagementSessionsShouldNotCheckHostDomain) {
-  SetPolicies({{policy::key::kRemoteAccessHostDomainList,
-                MakeList({"other-domain.com"})},
-               {policy::key::kClassManagementEnabled, base::Value("student")}});
-
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_error_code_, ErrorCode::OK);
-}
-
-TEST_F(It2MeHostTest,
-       EnterpriseClassManagementSessionsShouldNotCheckClientDomain) {
-  SetPolicies({{policy::key::kRemoteAccessHostClientDomainList,
-                MakeList({"other-domain.com"})},
-               {policy::key::kClassManagementEnabled, base::Value("student")}});
-
-  authorized_helper_ = kTestClientUsername;
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  ASSERT_EQ(last_host_state_, It2MeHostState::kReceivedAccessCode);
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::SUCCESS);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kConnecting);
-
-  ShutdownHost();
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_error_code_, ErrorCode::OK);
-}
-
-TEST_F(It2MeHostTest,
-       EnterpriseClassManagementSessionsFailWithoutAuthorizedUser) {
-  SetPolicies({{policy::key::kClassManagementEnabled, base::Value("student")}});
-
-  StartHost(GetDefaultEnterpriseParamsForClassManagement());
-  RunValidationCallback(kTestClientJid);
-  ASSERT_EQ(validation_result_, ValidationResult::ERROR_UNAUTHORIZED_ACCOUNT);
-  RunUntilStateChanged(It2MeHostState::kDisconnected);
-  ASSERT_EQ(last_host_state_, It2MeHostState::kDisconnected);
-}
 #endif
 
 }  // namespace remoting

@@ -303,10 +303,6 @@ ChromotingHostContext::video_capture_task_runner() const {
   return video_capture_task_runner_;
 }
 
-policy::ManagementService* ChromotingHostContext::management_service() {
-  return policy::PlatformManagementService::GetInstance();
-}
-
 scoped_refptr<base::SequencedTaskRunner>
 ChromotingHostContext::client_cert_store_task_runner() const {
   return nullptr;

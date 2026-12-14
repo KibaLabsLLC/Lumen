@@ -70,29 +70,6 @@ static_library("test_support") {
 }
 
 if (enable_remoting_host && !is_android && !is_chromeos) {
-  if (!is_win) {
-    # A binary for starting an IT2ME host from command line.
-    executable("it2me_cli_host") {
-      testonly = true
-      sources = [
-        "it2me_cli_host.cc",
-        "it2me_cli_host.h",
-        "it2me_cli_host_main.cc",
-      ]
-      deps = [
-        ":test_support",
-        "//mojo/core/embedder",
-        "//remoting/base",
-        "//remoting/base:authorization",
-        "//remoting/base:logging",
-        "//remoting/host",
-        "//remoting/host:resources",
-        "//remoting/host/it2me:common",
-        "//remoting/host/native_messaging",
-      ]
-    }
-  }
-
   # A binary with a specific version of EvaluateCapabilityLocally() for test
   # purpose only.
   executable("capability_test_stub") {

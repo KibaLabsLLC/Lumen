@@ -25,16 +25,7 @@ group("remoting_all") {
     deps += [ "//remoting/host" ]
 
     if (!is_chromeos && !is_android) {
-      deps += [
-        "//remoting/host:remoting_native_messaging_manifests",
-        "//remoting/host:remoting_start_host",
-      ]
-
-      # it2me.
-      deps += [ "//remoting/host/it2me:remote_assistance_host" ]
-      if (is_win) {
-        deps += [ "//remoting/host/it2me:remote_assistance_host_uiaccess" ]
-      }
+      deps += [ "//remoting/host:remoting_start_host" ]
     }
 
     if (is_linux) {

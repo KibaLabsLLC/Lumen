@@ -92,7 +92,6 @@ extern const char kUsePeerConnectionProcessSwitch[];
 #if BUILDFLAG(IS_APPLE)
 // NativeMessagingHost switch to check for required OS permissions and request
 // them if necessary.
-extern const char kCheckPermissionSwitchName[];
 
 // Command line switch to check for Accessibility permission.
 extern const char kCheckAccessibilityPermissionSwitchName[];

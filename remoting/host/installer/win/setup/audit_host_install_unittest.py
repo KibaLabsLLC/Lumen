@@ -248,27 +248,6 @@ def _populate_complete_native_install(
     probe.set_reg_value(omaha, 'pv', version, view=view)
     probe.set_reg_value(omaha, 'name', 'Chrome Remote Desktop Host', view=view)
 
-  manifest_map = {
-    'com.google.chrome.remote_assistance': (
-      'com.google.chrome.remote_assistance.json',
-      'com.google.chrome.remote_assistance-firefox.json',
-    ),
-    'com.google.chrome.remote_desktop': (
-      'com.google.chrome.remote_desktop.json',
-      'com.google.chrome.remote_desktop-firefox.json',
-    ),
-    'com.google.chrome.remote_webauthn': (
-      'com.google.chrome.remote_webauthn.json',
-      '',
-    ),
-  }
-  for subkey in audit_host_install.NATIVE_MESSAGING_HOSTS:
-    host_name = subkey.rsplit('\\', 1)[1]
-    is_moz = 'Mozilla' in subkey
-    manifest = manifest_map[host_name][1 if is_moz else 0]
-    for view in (64, 32):
-      probe.set_reg_value(subkey, '', rf'{install_dir}\{manifest}', view=view)
-
   ev_key = r'SYSTEM\CurrentControlSet\Services\EventLog\Application\chromoting'
   probe.set_reg_value(
     ev_key, 'EventMessageFile', rf'{install_dir}\remoting_core.dll', view=64
@@ -613,13 +592,13 @@ class AuditHostInstallTest(unittest.TestCase):
       report.issue_count, 0, msg=audit_host_install.format_report(report)
     )
     self.assertEqual(report.acl_invalid_count, 0)
-    # 44 OK ACLs = 4 filesystem/ProgramData (install_dir, config_dir, host.json,
-    # host_unprivileged.json) + 2 service (SCM + Services\chromoting) + 22
-    # non-COM registry (2 Omaha, 10 NMH, EventLog, 2 SecurityKey, UrlForwarder
+    # 34 OK ACLs = 4 filesystem/ProgramData (install_dir, config_dir, host.json,
+    # host_unprivileged.json) + 2 service (SCM + Services\chromoting) + 12
+    # non-COM registry (2 Omaha, EventLog, 2 SecurityKey, UrlForwarder
     # cmd, RegisteredApplications, root + 4 branding subkeys) + 16 COM (AppId,
     # AccessPermission, LaunchPermission, CLSID, LocalServer32, 2 ProxyStub
     # CLSIDs, 2 InprocServer32s, 4 Interfaces, TypeLib 1.0, win32, win64).
-    self.assertEqual(report.acl_ok_count, 44)
+    self.assertEqual(report.acl_ok_count, 34)
     with mock.patch('sys.stdout', new_callable=io.StringIO):
       self.assertEqual(audit_host_install.main([], probe=probe), 0)
 

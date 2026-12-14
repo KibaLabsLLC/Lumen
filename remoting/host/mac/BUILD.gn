@@ -202,12 +202,6 @@ bundle_data("remoting_core_bundle_data") {
   public_deps = [ "//remoting/host:remoting_core" ]
 }
 
-bundle_data("remote_webauthn_bundle_data") {
-  sources = [ "$root_out_dir/remote_webauthn" ]
-  outputs = [ "{{bundle_executable_dir}}/{{source_file_part}}" ]
-  public_deps = [ "//remoting/host/webauthn:remote_webauthn" ]
-}
-
 # remoting_me2me_host-InfoPlist.strings
 foreach(locale, remoting_locales_with_underscores) {
   bundle_data("remoting_me2me_host_strings_${locale}_bundle_data") {
@@ -256,7 +250,6 @@ target("mac_app_bundle", "remoting_me2me_host") {
     ]
   }
   deps += [
-    ":remote_webauthn_bundle_data",
     ":remoting_agent_process_broker_bundle_data",
     ":remoting_core_bundle_data",
     ":remoting_host_resources",
@@ -279,65 +272,6 @@ foreach(locale, remoting_locales_with_underscores) {
     sources = [ "$root_build_dir/remoting/resources/$locale.lproj/locale.pak" ]
     outputs = [ "{{bundle_resources_dir}}/$locale.lproj/{{source_file_part}}" ]
     deps = [ "//remoting/resources:copy_locales" ]
-  }
-}
-
-# native_messaging_host-InfoPlist.strings
-foreach(locale, remoting_locales_with_underscores) {
-  bundle_data("native_messaging_host_strings_${locale}_bundle_data") {
-    sources = [ "$root_gen_dir/remoting/host/native_messaging_host-InfoPlist.strings/$locale.lproj/InfoPlist.strings" ]
-    outputs = [ "{{bundle_resources_dir}}/$locale.lproj/{{source_file_part}}" ]
-    deps = [ "//remoting/host:remoting_infoplist_strings" ]
-  }
-}
-
-bundle_data("remoting_native_messaging_host_resources") {
-  sources = [
-    "remoting_host.icns",
-
-    # This image is used to badge the lock icon in the authentication dialogs,
-    # used for elevating privileges to set up the host. The exact filename is
-    # required by base::mac::GetAuthorizationRightsWithPrompt().
-    # It needs to exist as a file on disk and not just something in a
-    # resource bundle because that's the interface that Authorization Services
-    # uses. Also, Authorization Services can't deal with .icns files.
-    "//remoting/resources/product_logo_32.png",
-  ]
-  outputs = [ "{{bundle_resources_dir}}/{{source_file_part}}" ]
-
-  if (icu_use_data_file) {
-    deps = [ ":icu_data" ]
-  }
-}
-
-target("mac_app_bundle", "remoting_native_messaging_host") {
-  output_name = "native_messaging_host"
-  info_plist = "../setup/native_messaging_host-Info.plist"
-  extra_substitutions = [
-    "BUNDLE_ID=$native_messaging_host_bundle_id",
-    "VERSION_FULL=$remoting_version_full",
-    "VERSION_SHORT=$remoting_version_short",
-    "MACOSX_DEPLOYMENT_TARGET=10.15",
-    "HOST_NAME=$host_name",
-  ]
-
-  sources = [ "../setup/me2me_native_messaging_host_entry_point.cc" ]
-
-  deps = [
-    ":remoting_native_messaging_host_resources",
-    "//remoting/host:remoting_core",
-    "//remoting/host:remoting_infoplist_strings",
-    "//remoting/host/setup:native_messaging_host_main_headers",
-  ]
-  foreach(locale, remoting_locales_with_underscores) {
-    deps += [
-      ":native_messaging_host_strings_${locale}_bundle_data",
-      "//remoting/host/mac:remoting_host_locale_${locale}_bundle_data",
-    ]
-  }
-  deps += [ "//remoting/resources:copy_locales" ]
-  if (!is_official_build) {
-    deps += [ ":remoting_core_bundle_data" ]
   }
 }
 

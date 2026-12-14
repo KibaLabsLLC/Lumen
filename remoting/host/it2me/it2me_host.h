@@ -8,13 +8,11 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <vector>
 
 #include "base/functional/callback_forward.h"
 #include "base/memory/ref_counted.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
-#include "base/values.h"
 #include "remoting/base/errors.h"
 #include "remoting/base/local_session_policies_provider.h"
 #include "remoting/base/session_policies.h"
@@ -134,7 +132,6 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
   // Creates It2Me host structures and starts the host.
   virtual void Connect(
       std::unique_ptr<ChromotingHostContext> context,
-      base::DictValue policies,
       std::unique_ptr<It2MeConfirmationDialogFactory> dialog_factory,
       base::WeakPtr<It2MeHost::Observer> observer,
       CreateDeferredConnectContext create_context,
@@ -162,12 +159,8 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
   void SetHostEventReporterFactoryForTesting(HostEventReporterFactory factory);
 #endif
 
-  // Called when initial policies are read and when they change.
-  void OnPolicyUpdate(base::DictValue policies);
-
  protected:
   friend class base::RefCountedThreadSafe<It2MeHost>;
-  friend class It2MeNativeMessagingHostTest;
 
   ~It2MeHost() override;
 
@@ -180,9 +173,6 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
 
   // Updates state of the host. Can be called only on the network thread.
   void SetState(It2MeHostState state, protocol::ErrorCode error_code);
-
-  // Returns true if the host is in a post-starting, non-error state.
-  bool IsRunning() const;
 
   // Processes the result of the confirmation dialog.
   void OnConfirmationResult(
@@ -205,11 +195,7 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
   // have been reported, and will not report if the policies have not changed.
   void ReportNatPolicies(const SessionPolicies& session_policies);
 
-  // Handlers for domain policies.
-  void UpdateHostDomainListPolicy(std::vector<std::string> host_domain_list);
-  void UpdateClientDomainListPolicy(
-      std::vector<std::string> client_domain_list);
-  void UpdateLocalSessionPolicies(const base::DictValue& platform_policies);
+  void UpdateLocalSessionPolicies();
 
   void DisconnectOnNetworkThread(
       protocol::ErrorCode error_code = protocol::ErrorCode::OK);
@@ -219,9 +205,6 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
   void ValidateConnectionDetails(
       const std::string& remote_jid,
       protocol::ValidatingAuthenticator::ResultCallback result_callback);
-
-  // Determines if remote support connections are allowed by policy.
-  bool RemoteSupportConnectionsAllowed(const base::DictValue& policies);
 
   // Indicates whether the session allows a ChromeOS admin to reconnect.
   bool SessionSupportsReconnections() const;
@@ -290,13 +273,6 @@ class It2MeHost : public base::RefCountedThreadSafe<It2MeHost>,
   // to this host instance, if set. Note: setting this value does not override
   // any applicable Enterprise policies or other constraints.
   std::string authorized_helper_;
-
-  // The client and host domain policy setting.
-  std::vector<std::string> required_client_domain_list_;
-  std::vector<std::string> required_host_domain_list_;
-
-  // Stores the remote support connections allowed policy value.
-  bool remote_support_connections_allowed_ = true;
 
   // Tracks the JID of the remote user when in a connecting state.
   std::string connecting_jid_;

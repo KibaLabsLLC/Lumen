@@ -23,13 +23,6 @@ architecture.
 
 ## Key Components
 
-*   **Remoting Service:**
-    *   `remoting/host/chromeos/remoting_service.cc`
-    *   This is the central service that manages remote desktop connections
-        on ChromeOS.
-*   **Remote Support (Ash):**
-    *   `remoting/host/chromeos/remote_support_host_ash.cc`
-    *   Implements host logic specifically for the Ash environment.
 *   **Aura Integration:**
     *   `mouse_cursor_monitor_aura.cc`, `clipboard_aura.cc`
     *   Uses Aura primitives for capturing input and handling the clipboard.
@@ -37,9 +30,6 @@ architecture.
     *   `ash_mojom_video_consumer.cc` and `frame_sink_desktop_capturer.cc`
     *   Integrates with the Ash video consumer and frame sink interfaces to
         capture the screen.
-*   **Session Storage:**
-    *   `file_session_storage.cc`
-    *   Handles persistent storage for remoting sessions on ChromeOS.
 
 ## Landmines & Warnings
 

@@ -26,7 +26,6 @@
 #include "remoting/base/registry_test_helper_win.h"
 #include "remoting/base/version.h"
 #include "remoting/host/installer/win/setup/installer_constants.h"
-#include "remoting/host/installer/win/setup/native_messaging_entries.h"
 #include "remoting/host/installer/win/setup/registry_util.h"
 #include "remoting/host/win/chromoting_lib.h"
 #include "remoting/host/win/core_resource.h"
@@ -68,38 +67,6 @@ class RegistryWorkItemsTest : public testing::Test {
   base::ScopedTempDir temp_dir_;
   base::FilePath install_dir_;
 };
-
-TEST_F(RegistryWorkItemsTest, RegisterNativeMessagingHosts) {
-  ASSERT_TRUE(RegisterHostEntries());
-
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    std::wstring expected_manifest =
-        install_dir_.Append(entry.manifest_file_name).value();
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(key_path, nullptr, view),
-                expected_manifest)
-          << "Mismatch for key: " << key_path << " (view=" << view << ")";
-    }
-  }
-}
-
-TEST_F(RegistryWorkItemsTest, UnregisterNativeMessagingHosts) {
-  ASSERT_TRUE(RegisterHostEntries());
-
-  UnregisterHostEntries();
-
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_FALSE(RegistryTestHelperWin::KeyExists(key_path, view))
-          << "Key was not unregistered: " << key_path << " (view=" << view
-          << ")";
-    }
-  }
-}
 
 TEST_F(RegistryWorkItemsTest, RegisterEventLogSource) {
   ASSERT_TRUE(RegisterHostEntries());
@@ -511,24 +478,10 @@ TEST_F(RegistryWorkItemsTest, HostRegistryWorkItem_SuccessAndRollback) {
   std::wstring chromoting_key =
       base::StrCat({L"SOFTWARE\\", kChromotingKeyPath});
   EXPECT_TRUE(RegistryTestHelperWin::KeyExists(chromoting_key));
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_TRUE(RegistryTestHelperWin::KeyExists(key_path, view));
-    }
-  }
 
   item.Rollback();
 
   EXPECT_FALSE(RegistryTestHelperWin::KeyExists(chromoting_key));
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_FALSE(RegistryTestHelperWin::KeyExists(key_path, view));
-    }
-  }
   for (REGSAM view : kBothRegistryViews) {
     EXPECT_FALSE(RegistryTestHelperWin::KeyExists(kSecurityKeyPath, view));
   }
@@ -563,31 +516,10 @@ TEST_F(
   HostRegistryWorkItem update_item(v2_dir);
   EXPECT_TRUE(update_item.Do());
 
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    std::wstring expected_v2_manifest =
-        v2_dir.Append(entry.manifest_file_name).value();
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(key_path, nullptr, view),
-                expected_v2_manifest);
-    }
-  }
-
   update_item.Rollback();
 
   // All registry paths must be restored to `v1_dir`, and paired client data
   // must remain intact.
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    std::wstring expected_v1_manifest =
-        v1_dir.Append(entry.manifest_file_name).value();
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(key_path, nullptr, view),
-                expected_v1_manifest);
-    }
-  }
   EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(clients_path, L"client_1"),
             L"Client One");
   EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(secrets_path, L"client_1"),
@@ -614,13 +546,6 @@ TEST_F(RegistryWorkItemsTest,
   EXPECT_TRUE(RegistryTestHelperWin::KeyExists(clients_path));
   EXPECT_EQ(RegistryTestHelperWin::ReadStringValue(clients_path, L"client_id"),
             L"paired_value");
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_FALSE(RegistryTestHelperWin::KeyExists(key_path, view));
-    }
-  }
 }
 
 TEST_F(RegistryWorkItemsTest, UnregisterRegistryWorkItem_RemovesEntries) {
@@ -631,14 +556,6 @@ TEST_F(RegistryWorkItemsTest, UnregisterRegistryWorkItem_RemovesEntries) {
   EXPECT_TRUE(unregister_item.best_effort());
   EXPECT_FALSE(unregister_item.rollback_enabled());
   EXPECT_TRUE(unregister_item.Do());
-
-  for (const auto& entry : kNativeMessagingEntries) {
-    std::wstring key_path =
-        base::StrCat({entry.registry_parent_path, L"\\", entry.host_name});
-    for (REGSAM view : kBothRegistryViews) {
-      EXPECT_FALSE(RegistryTestHelperWin::KeyExists(key_path, view));
-    }
-  }
 }
 
 }  // namespace remoting::installer

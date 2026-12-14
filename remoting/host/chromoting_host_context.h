@@ -10,7 +10,6 @@
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
 #include "build/build_config.h"
-#include "components/policy/core/common/management/platform_management_service.h"
 
 namespace base {
 class SequencedTaskRunner;
@@ -106,8 +105,6 @@ class ChromotingHostContext {
   // Task runner for the thread used by the ScreenRecorder to capture
   // the screen.
   scoped_refptr<AutoThreadTaskRunner> video_capture_task_runner() const;
-
-  policy::ManagementService* management_service();
 
  protected:
   ChromotingHostContext(

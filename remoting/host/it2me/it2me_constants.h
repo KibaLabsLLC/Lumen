@@ -5,8 +5,6 @@
 #ifndef REMOTING_HOST_IT2ME_IT2ME_CONSTANTS_H_
 #define REMOTING_HOST_IT2ME_IT2ME_CONSTANTS_H_
 
-#include "remoting/host/native_messaging/native_messaging_constants.h"
-
 namespace remoting {
 
 // These state values are defined in the website client as well.  Remember to

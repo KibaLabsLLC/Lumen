@@ -1679,3 +1679,78 @@ LDE its own product and give a Wayland path to test on.
   without an include shows at link time; and `ash/` may still start the
   service through a D-Bus client name, which would find no handler at run
   time.
+
+- **The remoting host is cut: no native messaging, no machine policy.** The
+  pass above left `remoting/host` open: 17 files include deleted
+  `//extensions` browser and `//components/policy` headers. They are gone.
+
+  *The native messaging layer.*
+  - `remoting/host/native_messaging/` (15 files, the pipe, the reader and the
+    writer, the constants, the helpers, the log handler and their tests) is
+    deleted. Its two entry files include the deleted
+    `extensions/browser/api/messaging` headers.
+  - `elevated_native_messaging_host.*` and
+    `launch_native_messaging_host_process*` are deleted with it.
+  - The me2me host: `setup/me2me_native_messaging_host*` (6 files), its
+    manifests and its Info.plist strings are deleted, with the
+    `native_messaging_host_main` and `native_messaging_host_main_headers`
+    targets. `setup:common` keeps the daemon controller, the pin validator and
+    the host starters.
+  - The it2me host: `it2me_native_messaging_host*` (8 files), its manifests and
+    the remote-assistance Info.plist are deleted, with the `chrome_os_host`,
+    `main`, `main_headers`, `remote_assistance_host` and
+    `remote_assistance_host_uiaccess` targets. `it2me_host.*`, the constants,
+    the helpers, the confirmation dialogs and the reconnect parameters stay.
+  - The webauthn host: `remote_webauthn_native_messaging_host*`,
+    `remote_webauthn_main.*`, `remote_webauthn_entry_point.cc` and the
+    `remote_webauthn` executable are deleted. The rest of the `webauthn`
+    library stays, because `peer_session_impl.cc` and the desktop environment
+    include it.
+  - Windows, Linux and Mac lose their native messaging host executables;
+    `remoting_native_messaging_manifests`, `remoting_native_messaging_host`,
+    `it2me:remote_assistance_host` and `webauthn:remote_webauthn` leave
+    `remoting/BUILD.gn` and the installer payload lists; the four
+    `BINARY_*` ids of those binaries leave `predefines_win.gni`.
+  - `remoting/test/it2me_cli_host.*` and its target are deleted, and so is the
+    `check-permission` switch the deleted me2me host answered. The Mac host
+    service no longer launches a native messaging host to check permissions;
+    that method, its member and its constant are gone.
+
+  *The policy layer.*
+  - `policy_watcher.{h,cc}` and `session_policies_from_dict.{h,cc}` are
+    deleted with their tests; the second one read `policy::key`.
+  - The me2me host (`remoting_me2me_host.cc`) loses the watcher, the policy
+    state machine, the policy error restart, the host and client domain
+    allowlists, the pairing, PIN, user-interface and remote-access policy
+    overrides, and every `policy::key` read. The local session policies are a
+    default `SessionPolicies`.
+  - The it2me host loses `OnPolicyUpdate`, the two domain-list setters, the
+    remote-support-connections check and the `policies` argument of
+    `Connect()`; its local session policies start from a default
+    `SessionPolicies` and keep the IT2ME overrides and the ChromeOS enterprise
+    parameters.
+  - `ChromotingHostContext::management_service()` and
+    `BrowserInterop::CreatePolicyWatcher()` are deleted.
+  - The ChromeOS `remoting_service` target and `remote_support_host_ash.*` are
+    deleted: the first served the browser, the second was built on the
+    deleted it2me native messaging host. `file_session_storage.*`,
+    `session_id.h` and `session_storage.h` went with them.
+  - `remoting/DEPS` and `remoting/host/DEPS` lose their `components/policy`
+    and `extensions/browser/api/messaging` rules.
+
+  **Checked:** no file in `remoting/` includes a deleted header, and no `.gn`
+  or `.gni` file in the tree names a target this pass deleted. No
+  `components/policy` or `extensions/browser` string is left under
+  `remoting/`. Every source path a `remoting/` build file names exists,
+  except five generated ones (`buildflags.h` twice, the two library-loader
+  files, one grit header). Braces and parens balance in all 16 edited gn
+  files, and `git diff --check` is clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so nothing was
+  generated, compiled or packaged, and no installer was built. Unbuilt risks,
+  in order: the me2me host now starts when its config is parsed, so a machine
+  policy can no longer delay or stop the start; the it2me host has no product
+  binary left, only its unit test; `remoting/host/chromeos:chromeos` still
+  builds and no longer offers a remoting service, so the browser-side user of
+  `RemotingService` must not exist (it does not, the browser is deleted); and
+  the Mac `NATIVE_MESSAGING_HOST_BUNDLE_NAME` define is now unused.

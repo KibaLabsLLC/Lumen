@@ -4,14 +4,12 @@
 //
 // This file implements a standalone host process for Me2Me.
 
-#include <algorithm>
 #include <memory>
 #include <optional>
 #include <set>
 #include <string>
 #include <string_view>
 #include <utility>
-#include <vector>
 
 #include "base/check.h"
 #include "base/check_op.h"
@@ -41,7 +39,6 @@
 #include "base/types/expected_macros.h"
 #include "base/values.h"
 #include "build/build_config.h"
-#include "components/policy/policy_constants.h"
 #include "components/webrtc/thread_wrapper.h"
 #include "ipc/ipc_channel.h"
 #include "ipc/ipc_channel_proxy.h"
@@ -116,9 +113,7 @@
 #endif
 #include "remoting/host/peer_session_impl.h"
 #include "remoting/host/pin_hash.h"
-#include "remoting/host/policy_watcher.h"
 #include "remoting/host/security_key/security_key_auth_handler.h"
-#include "remoting/host/session_policies_from_dict.h"
 #include "remoting/host/shutdown_watchdog.h"
 #include "remoting/host/usage_stats_consent.h"
 #include "remoting/host/zombie_host_detector.h"
@@ -282,25 +277,12 @@ const int kHostOfflineReasonTimeoutSeconds = 10;
 
 // Host offline reasons not associated with shutting down the host process
 // and therefore not expressible through HostExitCodes enum.
-const char kHostOfflineReasonPolicyReadError[] = "POLICY_READ_ERROR";
-const char kHostOfflineReasonPolicyChangeRequiresRestart[] =
-    "POLICY_CHANGE_REQUIRES_RESTART";
 const char kHostOfflineReasonZombieStateDetected[] = "ZOMBIE_STATE_DETECTED";
 const char kHostOfflineReasonSuspended[] = "SUSPENDED";
 
 // File to write webrtc trace events to. If not specified, webrtc trace events
 // will not be enabled.
 const char kWebRtcTraceEventFile[] = "webrtc-trace-event-file";
-
-// Helper to check if a string value is in a Policy allowlist.
-bool IsInAllowlist(std::string_view value,
-                   const std::vector<std::string>& allowlist) {
-  return std::find_if(allowlist.begin(), allowlist.end(),
-                      [&value](const std::string& allowed_value) {
-                        return base::EqualsCaseInsensitiveASCII(value,
-                                                                allowed_value);
-                      }) != allowlist.end();
-}
 
 }  // namespace remoting
 
@@ -356,9 +338,9 @@ class HostProcess : public ConfigWatcher::Delegate,
  private:
   // See SetState method for a list of allowed state transitions.
   enum HostState {
-    // Waiting for valid config and policies to be read from the disk.
-    // Either the host process has just been started, or it is trying to start
-    // again after temporarily going offline due to policy change or error.
+    // Waiting for a valid config to be read from the disk. Either the host
+    // process has just been started, or it is trying to start again after
+    // temporarily going offline.
     HOST_STARTING,
 
     // Host is started and running.
@@ -377,21 +359,6 @@ class HostProcess : public ConfigWatcher::Delegate,
     // signaling. In this state, it may either resume (transition to
     // HOST_STARTING) or shut down (transition to HOST_GOING_OFFLINE_TO_STOP).
     HOST_SUSPENDED,
-  };
-
-  enum PolicyState {
-    // Cannot start the host, because a valid policy has not been read yet.
-    POLICY_INITIALIZING,
-
-    // Policy was loaded successfully.
-    POLICY_LOADED,
-
-    // Policy error was detected, and we haven't yet sent out a
-    // host-offline-reason (i.e. because we haven't yet read the config).
-    POLICY_ERROR_REPORT_PENDING,
-
-    // Policy error was detected, and we have sent out a host-offline-reason.
-    POLICY_ERROR_REPORTED,
   };
 
   friend class base::RefCountedThreadSafe<HostProcess>;
@@ -420,7 +387,7 @@ class HostProcess : public ConfigWatcher::Delegate,
   void StartWatchingConfigChanges();
 
   // Indicates whether |user_email| is allowed to access this machine based on
-  // |host_owner_emails_| and the client domain policies that are set.
+  // |host_owner_emails_|.
   // Provided as a Callback to Me2MeHostAuthenticatorFactory and is called for
   // every connection attempt.
   bool CheckAccessPermission(std::string_view user_email);
@@ -441,19 +408,6 @@ class HostProcess : public ConfigWatcher::Delegate,
 
   // Applies the host config, returning true if successful.
   bool ApplyConfig(const base::DictValue& config);
-
-  // Handles policy updates, by calling On*PolicyUpdate methods.
-  void OnPolicyUpdate(base::DictValue policies);
-  void OnPolicyError();
-  void ReportPolicyErrorAndRestartHost();
-  void ApplyHostDomainListPolicy();
-  void ApplyAllowRemoteAccessConnections();
-  bool OnClientDomainListPolicyUpdate(const base::DictValue& policies);
-  bool OnHostDomainListPolicyUpdate(const base::DictValue& policies);
-  bool OnPairingPolicyUpdate(const base::DictValue& policies);
-  bool OnEnableUserInterfacePolicyUpdate(const base::DictValue& policies);
-  bool OnAllowRemoteAccessConnections(const base::DictValue& policies);
-  bool OnAllowPinAuthenticationUpdate(const base::DictValue& policies);
 
   std::optional<ErrorCode> OnSessionPoliciesReceived(
       const SessionPolicies& session_policies);
@@ -548,14 +502,6 @@ class HostProcess : public ConfigWatcher::Delegate,
   std::set<std::string> host_owner_emails_;
   std::string current_host_owner_email_;
 
-  std::unique_ptr<PolicyWatcher> policy_watcher_;
-  PolicyState policy_state_ = POLICY_INITIALIZING;
-  std::vector<std::string> client_domain_list_;
-  std::vector<std::string> host_domain_list_;
-  bool allow_pairing_ = true;
-  bool enable_user_interface_ = true;
-  bool allow_remote_access_connections_ = true;
-  std::optional<bool> allow_pin_auth_;
   bool is_cloud_host_ = false;
   bool is_corp_host_ = false;
   bool require_session_authorization_ = false;
@@ -797,11 +743,6 @@ void HostProcess::OnConfigParsed(base::DictValue config) {
   if (state_ == HOST_STARTING) {
     StartHostIfReady();
   } else if (state_ == HOST_STARTED) {
-    // Reapply policies that could be affected by a new config.
-    DCHECK_EQ(policy_state_, POLICY_LOADED);
-    ApplyHostDomainListPolicy();
-    ApplyAllowRemoteAccessConnections();
-
     // TODO(sergeyu): Here we assume that PIN is the only part of the config
     // that may change while the service is running. Change ApplyConfig() to
     // detect other changes in the config and restart host if necessary here.
@@ -815,7 +756,7 @@ void HostProcess::OnConfigWatcherError() {
 }
 
 // Allowed state transitions (enforced via DCHECKs in SetState method):
-//   STARTING->STARTED (once we have valid config + policy)
+//   STARTING->STARTED (once we have a valid config)
 //   STARTING->SUSPENDED (on Mac where host processes need to be brokered)
 //   STARTING->GOING_OFFLINE_TO_STOP
 //   STARTING->GOING_OFFLINE_TO_RESTART
@@ -951,8 +892,8 @@ bool HostProcess::CheckAccessPermission(std::string_view user_email_view) {
 
   auto [username, domain] = *email_parts;
   if (domain == kCorpSignalingDomain) {
-    // Corp signaling does not rely on enterprise policies for authz and does
-    // not use real email addresses anyway so skip the policy checks.
+    // Corp signaling does not use real email addresses, so skip the owner email
+    // check.
     LOG(INFO) << "Corp signaling user detected: " << username;
     return true;
   }
@@ -962,15 +903,7 @@ bool HostProcess::CheckAccessPermission(std::string_view user_email_view) {
     return false;
   }
 
-  // Verify the remote user is not disallowed based on the client domain policy.
-  if (client_domain_list_.empty()) {
-    return true;
-  }
-
-  bool allowed_by_policy = IsInAllowlist(domain, client_domain_list_);
-  LOG_IF(ERROR, !allowed_by_policy) << canonical_email << " has a domain which "
-                                    << "is not in the client domain allowlist.";
-  return allowed_by_policy;
+  return true;
 }
 
 void HostProcess::CreateAuthenticatorFactory() {
@@ -989,7 +922,7 @@ void HostProcess::CreateAuthenticatorFactory() {
 
   if (peer_session_factory_) {
     // `CreateAuthenticatorFactory()` is called dynamically upon configuration
-    // or policy changes (such as when the user updates their PIN in
+    // changes (such as when the user updates their PIN in
     // `OnConfigParsed()`). We clear the pairing callback here before re-wiring
     // authentication to ensure we do not retain a stale or invalid callback if
     // pairing is no longer enabled under the new configuration.
@@ -1008,8 +941,7 @@ void HostProcess::CreateAuthenticatorFactory() {
         base::MakeRefCounted<CloudSessionAuthzServiceClientFactory>(
             oauth_token_getter_.get(), instance_identity_token_getter_.get(),
             context_->url_loader_factory()));
-  } else if (require_session_authorization_ ||
-             (is_corp_host_ && !allow_pin_auth_.value_or(false))) {
+  } else if (require_session_authorization_ || is_corp_host_) {
     auth_config->AddSessionAuthzAuth(
         base::MakeRefCounted<CorpSessionAuthzServiceClientFactory>(
             context_->url_loader_factory(), service_account_email_,
@@ -1027,27 +959,25 @@ void HostProcess::CreateAuthenticatorFactory() {
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
   } else {
     scoped_refptr<PairingRegistry> pairing_registry;
-    if (allow_pairing_) {
-      // On Windows |pairing_registry_| is initialized in
-      // InitializePairingRegistry().
+    // On Windows |pairing_registry_| is initialized in
+    // InitializePairingRegistry().
 #if !BUILDFLAG(IS_WIN)
-      if (!pairing_registry_) {
-        std::unique_ptr<PairingRegistry::Delegate> delegate =
-            CreatePairingRegistryDelegate();
+    if (!pairing_registry_) {
+      std::unique_ptr<PairingRegistry::Delegate> delegate =
+          CreatePairingRegistryDelegate();
 
-        if (delegate) {
-          pairing_registry_ = new PairingRegistry(context_->file_task_runner(),
-                                                  std::move(delegate));
-        }
+      if (delegate) {
+        pairing_registry_ = new PairingRegistry(context_->file_task_runner(),
+                                                std::move(delegate));
       }
+    }
 #endif  // BUILDFLAG(IS_WIN)
 
-      pairing_registry = pairing_registry_;
-    }
+    pairing_registry = pairing_registry_;
 
     auth_config->AddPairingAuth(pairing_registry);
     auth_config->AddSharedSecretAuth(pin_hash_);
-    if (peer_session_factory_ && allow_pairing_) {
+    if (peer_session_factory_) {
       peer_session_factory_->set_request_pairing_callback(base::BindRepeating(
           &HostProcess::RequestPairing, base::Unretained(this)));
     }
@@ -1076,7 +1006,7 @@ void HostProcess::RequestPairing(
     const std::string& client_name,
     PeerSessionFactory::RequestPairingResponseCallback response_cb) {
   DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-  if (!allow_pairing_ || !pairing_registry_ || client_name.empty() ||
+  if (!pairing_registry_ || client_name.empty() ||
       client_name.size() > PeerSessionImpl::kMaxClientNameLength ||
       !base::IsStringUTF8(client_name)) {
     std::move(response_cb).Run(std::nullopt);
@@ -1175,12 +1105,6 @@ void HostProcess::StartOnUiThread() {
 
   HostSettings::Initialize();
 
-  policy_watcher_ = PolicyWatcher::CreateWithTaskRunner(
-      context_->file_task_runner(), context_->management_service());
-  policy_watcher_->StartWatching(
-      base::BindRepeating(&HostProcess::OnPolicyUpdate, base::Unretained(this)),
-      base::BindRepeating(&HostProcess::OnPolicyError, base::Unretained(this)));
-
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
   // For multi-process hosts, `PulseAudioCapturer` will be initialized by the
   // desktop process.
@@ -1237,7 +1161,6 @@ void HostProcess::ShutdownOnUiThread() {
 
   // Tear down resources that need to be torn down on the UI thread.
   desktop_environment_factory_.reset();
-  policy_watcher_.reset();
   daemon_channel_.reset();
 
   // Release the remotes after the daemon channel has been closed.
@@ -1297,8 +1220,6 @@ void HostProcess::OnUpdateHostOwner(const std::string& owner_email) {
   LOG(INFO) << "Adding '" << current_host_owner_email_
             << "' to host owner emails.";
   host_owner_emails_.emplace(current_host_owner_email_);
-
-  ApplyHostDomainListPolicy();
 }
 
 void HostProcess::OnUpdateRequireSessionAuthorization(bool require) {
@@ -1577,248 +1498,6 @@ bool HostProcess::ApplyConfig(const base::DictValue& config) {
   return true;
 }
 
-void HostProcess::OnPolicyUpdate(base::DictValue policies) {
-  if (!context_->network_task_runner()->BelongsToCurrentThread()) {
-    context_->network_task_runner()->PostTask(
-        FROM_HERE, base::BindOnce(&HostProcess::OnPolicyUpdate, this,
-                                  std::move(policies)));
-    return;
-  }
-
-  // Update the local policies held by `local_session_policies_provider_`. This
-  // will notify any active client sessions of the updated local session
-  // policies. Those sessions will terminate themselves if their effective
-  // session policies come from `local_session_policies_provider_`.
-  // Use the platform policies instead of `policies`, since the latter only has
-  // incremental changes.
-  std::optional<SessionPolicies> local_session_policies =
-      SessionPoliciesFromDict(policy_watcher_->GetPlatformPolicies());
-  if (!local_session_policies) {
-    LOG(ERROR) << "Invalid local session policies.";
-    OnPolicyError();
-    return;
-  }
-  local_session_policies_provider_.set_local_policies(*local_session_policies);
-
-  bool restart_required = false;
-  restart_required |= OnClientDomainListPolicyUpdate(policies);
-  restart_required |= OnHostDomainListPolicyUpdate(policies);
-  restart_required |= OnPairingPolicyUpdate(policies);
-  restart_required |= OnEnableUserInterfacePolicyUpdate(policies);
-  restart_required |= OnAllowRemoteAccessConnections(policies);
-  restart_required |= OnAllowPinAuthenticationUpdate(policies);
-
-  policy_state_ = POLICY_LOADED;
-
-  if (state_ == HOST_STARTING) {
-    DCHECK(!host_);
-    StartHostIfReady();
-  } else if (state_ == HOST_STARTED) {
-    if (restart_required) {
-      RestartHost(kHostOfflineReasonPolicyChangeRequiresRestart);
-    }
-  }
-}
-
-void HostProcess::OnPolicyError() {
-  if (!context_->network_task_runner()->BelongsToCurrentThread()) {
-    context_->network_task_runner()->PostTask(
-        FROM_HERE, base::BindOnce(&HostProcess::OnPolicyError, this));
-    return;
-  }
-
-  if (policy_state_ != POLICY_ERROR_REPORTED) {
-    policy_state_ = POLICY_ERROR_REPORT_PENDING;
-    if ((state_ == HOST_STARTED) ||
-        (state_ == HOST_STARTING && !config_.empty())) {
-      ReportPolicyErrorAndRestartHost();
-    }
-  }
-}
-
-void HostProcess::ReportPolicyErrorAndRestartHost() {
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-  DCHECK(!config_.empty());
-
-  DCHECK_EQ(policy_state_, POLICY_ERROR_REPORT_PENDING);
-  policy_state_ = POLICY_ERROR_REPORTED;
-
-  HOST_LOG << "Restarting the host due to policy errors.";
-  RestartHost(kHostOfflineReasonPolicyReadError);
-}
-
-void HostProcess::ApplyHostDomainListPolicy() {
-  if (state_ != HOST_STARTED) {
-    return;
-  }
-
-  HOST_LOG << "Policy sets host domains: "
-           << base::JoinString(host_domain_list_, ", ");
-  if (host_domain_list_.empty()) {
-    return;
-  }
-
-  std::set<std::string> allowed_emails;
-  for (const std::string& owner_email : host_owner_emails_) {
-    auto email_parts = base::SplitStringOnce(owner_email, '@');
-    if (!email_parts.has_value()) {
-      LOG(WARNING) << owner_email << " is not a valid email address";
-      continue;
-    }
-    auto domain = email_parts->second;
-    bool allowed_by_policy = IsInAllowlist(domain, host_domain_list_);
-    if (allowed_by_policy) {
-      allowed_emails.emplace(owner_email);
-    } else {
-      LOG(WARNING) << owner_email << " is not allowed by host domain policy";
-    }
-  }
-  host_owner_emails_.swap(allowed_emails);
-  if (host_owner_emails_.empty()) {
-    LOG(ERROR) << "No owner emails are allowed based on host domain policy.";
-    ShutdownHost(kInvalidHostDomainExitCode);
-  }
-}
-
-void HostProcess::ApplyAllowRemoteAccessConnections() {
-  if (state_ != HOST_STARTED) {
-    return;
-  }
-
-  HOST_LOG << "Policy allows remote access connections: "
-           << allow_remote_access_connections_;
-
-  if (!allow_remote_access_connections_) {
-    ShutdownHost(kRemoteAccessDisallowedExitCode);
-  }
-}
-
-bool HostProcess::OnHostDomainListPolicyUpdate(
-    const base::DictValue& policies) {
-  // Returns false: never restart the host after this policy update.
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-
-  const base::ListValue* list =
-      policies.FindList(policy::key::kRemoteAccessHostDomainList);
-  if (!list) {
-    return false;
-  }
-
-  host_domain_list_.clear();
-  for (const auto& value : *list) {
-    host_domain_list_.push_back(value.GetString());
-  }
-
-  ApplyHostDomainListPolicy();
-  return false;
-}
-
-bool HostProcess::OnClientDomainListPolicyUpdate(
-    const base::DictValue& policies) {
-  // Returns true if the host has to be restarted after this policy update.
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-  const base::ListValue* list =
-      policies.FindList(policy::key::kRemoteAccessHostClientDomainList);
-  if (!list) {
-    return false;
-  }
-
-  client_domain_list_.clear();
-  for (const auto& value : *list) {
-    client_domain_list_.push_back(value.GetString());
-  }
-
-  return true;
-}
-
-bool HostProcess::OnPairingPolicyUpdate(const base::DictValue& policies) {
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-
-  std::optional<bool> allow_pairing =
-      policies.FindBool(policy::key::kRemoteAccessHostAllowClientPairing);
-  if (!allow_pairing.has_value()) {
-    return false;
-  }
-
-  allow_pairing_ = *allow_pairing;
-  if (allow_pairing_) {
-    HOST_LOG << "Policy enables client pairing.";
-  } else {
-    HOST_LOG << "Policy disables client pairing.";
-  }
-  return true;
-}
-
-
-bool HostProcess::OnAllowPinAuthenticationUpdate(
-    const base::DictValue& policies) {
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-
-  const base::Value* allow_pin_auth =
-      policies.Find(policy::key::kRemoteAccessHostAllowPinAuthentication);
-  if (!allow_pin_auth) {
-    return false;
-  }
-
-  // Save the value until we have parsed the host config since the default
-  // behavior depends on whether the user is a googler.
-  if (allow_pin_auth->is_none()) {
-    // The policy has been unset.
-    allow_pin_auth_.reset();
-  } else {
-    allow_pin_auth_ = allow_pin_auth->GetIfBool();
-    DCHECK(allow_pin_auth_.has_value());
-    if (*allow_pin_auth_) {
-      HOST_LOG << "Policy allows PIN and pairing authentication methods.";
-    } else {
-      HOST_LOG << "Policy disallows PIN or pairing authentication methods.";
-    }
-  }
-
-  // Restart required.
-  return true;
-}
-
-bool HostProcess::OnEnableUserInterfacePolicyUpdate(
-    const base::DictValue& policies) {
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-
-  std::optional<bool> enable_user_interface =
-      policies.FindBool(policy::key::kRemoteAccessHostEnableUserInterface);
-  if (!enable_user_interface) {
-    return false;
-  }
-
-  // Save the value until we have parsed the host config since we only want the
-  // policy to be applied to machines owned by a Googler.
-  enable_user_interface_ = *enable_user_interface;
-  if (enable_user_interface_) {
-    HOST_LOG << "Policy enables user interface for non-curtained sessions.";
-  } else {
-    HOST_LOG << "Policy disables user interface for non-curtained sessions.";
-  }
-
-  // Restart required.
-  return true;
-}
-
-bool HostProcess::OnAllowRemoteAccessConnections(
-    const base::DictValue& policies) {
-  // Returns false: never restart the host after this policy update.
-  DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
-
-  std::optional<bool> allow_remote_access_connections = policies.FindBool(
-      policy::key::kRemoteAccessHostAllowRemoteAccessConnections);
-  if (!allow_remote_access_connections.has_value()) {
-    return false;
-  }
-
-  // Update the value if the policy was set and retrieval was successful.
-  allow_remote_access_connections_ = *allow_remote_access_connections;
-  ApplyAllowRemoteAccessConnections();
-  return false;
-}
-
 std::optional<ErrorCode> HostProcess::OnSessionPoliciesReceived(
     const SessionPolicies& session_policies) {
   DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
@@ -1959,15 +1638,13 @@ void HostProcess::StartHostIfReady() {
   DCHECK(context_->network_task_runner()->BelongsToCurrentThread());
   DCHECK_EQ(state_, HOST_STARTING);
 
-  // Start the host if both the config and the policies are loaded.
+  // Start the host if the config is loaded.
   if (!config_.empty()) {
     if (!report_offline_reason_.empty()) {
       SetState(HOST_GOING_OFFLINE_TO_STOP);
       GoOffline(report_offline_reason_);
-    } else if (policy_state_ == POLICY_LOADED) {
+    } else {
       StartHost();
-    } else if (policy_state_ == POLICY_ERROR_REPORT_PENDING) {
-      ReportPolicyErrorAndRestartHost();
     }
   }
 }
@@ -2067,13 +1744,6 @@ void HostProcess::StartHost() {
   }
 
   if (is_corp_host_) {
-    // Enabling this policy means that a local user sitting at a host would not
-    // see any UI or indication that a remote user was connected.  We do have a
-    // few use cases for this internally where we know for a fact that there
-    // will not be a local user.  Since that isn't something we can control
-    // externally, we don't want to apply this policy for non-Corp machines.
-    desktop_environment_options_.set_enable_user_interface(
-        enable_user_interface_);
     corp_host_status_logger_ = CorpHostStatusLogger::CreateForRemoteAccess(
         context_->url_loader_factory(), &local_session_policies_provider_,
         service_account_email_, oauth_refresh_token_);
@@ -2170,6 +1840,10 @@ void HostProcess::StartHost() {
     peer_session_factory = std::move(session_factory);
   }
 
+  // The host reads no machine policies, so local session policies are the
+  // empty set.
+  local_session_policies_provider_.set_local_policies(SessionPolicies());
+
   host_ = std::make_unique<ChromotingHost>(
       std::move(peer_session_factory), std::move(session_manager),
       std::move(corp_session_manager), desktop_environment_options_,
@@ -2234,9 +1908,6 @@ void HostProcess::StartHost() {
 #endif
 
   CreateAuthenticatorFactory();
-
-  ApplyHostDomainListPolicy();
-  ApplyAllowRemoteAccessConnections();
 }
 
 void HostProcess::OnAuthFailed() {

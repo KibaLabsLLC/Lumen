@@ -32,20 +32,12 @@ setup() {
   HOST_BUNDLE_NAME=$(read_property "HOST_BUNDLE_NAME")
   HOST_PKG=$(read_property "HOST_PKG")
   HOST_UNINSTALLER_NAME=$(read_property "HOST_UNINSTALLER_NAME")
-  NATIVE_MESSAGING_HOST_BUNDLE_NAME=$(read_property\
-    "NATIVE_MESSAGING_HOST_BUNDLE_NAME")
-  REMOTE_ASSISTANCE_HOST_BUNDLE_NAME=$(read_property\
-    "REMOTE_ASSISTANCE_HOST_BUNDLE_NAME")
-
   # Binaries/bundles to sign.
   ME2ME_HOST="PrivilegedHelperTools/${HOST_BUNDLE_NAME}"
   ME2ME_EXE_DIR="${ME2ME_HOST}/Contents/MacOS/"
   REMOTING_CORE="${ME2ME_EXE_DIR}/libremoting_core.dylib"
-  REMOTE_WEBAUTHN="${ME2ME_EXE_DIR}/remote_webauthn"
   ME2ME_AGENT_PROCESS_BROKER="${ME2ME_EXE_DIR}/remoting_agent_process_broker"
   ME2ME_LAUNCHD_SERVICE="${ME2ME_EXE_DIR}/remoting_me2me_host_service"
-  ME2ME_NM_HOST="${ME2ME_EXE_DIR}/${NATIVE_MESSAGING_HOST_BUNDLE_NAME}/"
-  IT2ME_NM_HOST="${ME2ME_EXE_DIR}/${REMOTE_ASSISTANCE_HOST_BUNDLE_NAME}/"
   UNINSTALLER="Applications/${HOST_UNINSTALLER_NAME}.app"
 
   # The Chromoting Host installer is a meta-package that consists of 3
@@ -156,11 +148,8 @@ sign_binaries() {
 
   local binaries=(\
     "${REMOTING_CORE}" \
-    "${REMOTE_WEBAUTHN}" \
     "${ME2ME_AGENT_PROCESS_BROKER}" \
     "${ME2ME_LAUNCHD_SERVICE}" \
-    "${ME2ME_NM_HOST}" \
-    "${IT2ME_NM_HOST}" \
     "${ME2ME_HOST}" \
     "${UNINSTALLER}" \
   )

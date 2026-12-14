@@ -57,7 +57,6 @@
 #include "remoting/host/base/switches.h"
 #include "remoting/host/evaluate_capability.h"
 #include "remoting/host/resources.h"
-#include "remoting/host/setup/me2me_native_messaging_host.h"
 #include "remoting/host/usage_stats_consent.h"
 
 #if BUILDFLAG(IS_APPLE)
