@@ -85,10 +85,6 @@ source_set("openscreen_platform_using_net_sockets") {
 # Implementation of //third_party/openscreen/src/platform:api with the exception
 # of network sockets, which are provided by one of the other targets.
 source_set("openscreen_platform_without_sockets") {
-  # The private target below must directly depend on this target for reasons
-  # described at its definition.
-  visibility +=
-
   public = [
     "event_trace_logging_platform.h",
     "network_util.h",

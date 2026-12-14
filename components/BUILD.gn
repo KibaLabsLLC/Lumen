@@ -45,20 +45,6 @@ if (is_ios) {
     }
     outputs = [ "{{bundle_resources_dir}}/{{source_file_part}}" ]
   }
-
-  if (use_blink) {
-    bundle_data("components_tests_distiller_bundle_data") {
-      testonly = true
-      public_deps =
-      sources = [
-        "$root_gen_dir/components/web_distiller/core/javascript/web_distiller_viewer.js",
-        "//third_party/node/node_modules/chai/index.js",
-        "//third_party/node/node_modules/mocha/mocha.js",
-      ]
-      outputs = [ "{{bundle_resources_dir}}/" +
-                  "{{source_root_relative_dir}}/{{source_file_part}}" ]
-    }
-  }
 }
 
 disallowed_extension_deps_ = [

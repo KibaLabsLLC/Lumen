@@ -1465,3 +1465,28 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** there is no `gn` here, so `gn gen` has not run. A dep is
   checked by directory only, not by target name.
+- The build files no longer keep an assignment whose value was cut.
+
+  `gn gen` stopped at `ui/webui/resources/cr_components/commerce/BUILD.gn:13:19`
+  with `Operator requires a rvalue` on `mojo_files_deps =`. The value list of
+  that assignment is gone, so the next line starts a new assignment. A scan for
+  the whole class looks for a line that ends with `=`, `+=` or `-=` where the
+  next code line starts a new assignment, a target, a block or a closing
+  bracket. It found three hits. `components/BUILD.gn` lost the `public_deps`
+  of `components_tests_distiller_bundle_data`; that target is iOS-only and
+  bundles `components/web_distiller`, which is deleted, so the whole target
+  goes. `components/openscreen_platform/BUILD.gn` lost the value of
+  `visibility +=`; it named `//components/cast_streaming/test`, which is
+  deleted, and nothing outside the file uses the target, so the line and its
+  comment go. The commerce `build_webui` target reads mojo files from
+  `components/commerce/core/mojom`, which is deleted, so the folder
+  `ui/webui/resources/cr_components/commerce/` goes with its four labels in
+  `ui/webui/resources/BUILD.gn`.
+
+  **Checked:** the scan now finds no such line in any `.gn`/`.gni` of the
+  tree. A line that ends with `=` and continues with a condition or a list on
+  the next line is legal in GN and stays. Braces, parens and brackets balance
+  in the three changed files. `git diff --check` is clean.
+
+  **Not checked:** there is no `gn` here, so `gn gen` has not run. A dep is
+  checked by directory only, not by target name.
