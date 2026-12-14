@@ -6,7 +6,6 @@ module tabs_api.mojom;
 
 import "components/browser_apis/tab_strip/tab_strip_api_types.mojom";
 import "components/tab_groups/public/mojom/tab_group_types.mojom";
-import "components/tabs/public/mojom/tabs.mojom";
 import "mojo/public/mojom/base/time.mojom";
 import "url/mojom/url.mojom";
 
@@ -21,9 +20,6 @@ struct Tab {
   url.mojom.Url url;
 
   Image favicon;
-
-  array<tabs.mojom.TabAlertState> alert_states;
-  tabs.mojom.TabNetworkState network_state;
 
   // The current tab is active.
   bool is_active;

@@ -1805,3 +1805,32 @@ LDE its own product and give a Wayland path to test on.
   strings in `ash/ash_strings.grd` and the `scanner*.icon` resources, and the
   `IDS_ASH_SCANNER_ERROR_TRY_AGAIN_LINK_TEXT` label the live action-button
   error view uses.
+
+- **Every mojom import names a file that exists.** The `composebox` mojom step
+  stopped first: it imported `components/omnibox/browser/searchbox.mojom`, and
+  the browser cut deleted that tree. A scan of every `import "..."` line in
+  every `.mojom` file found five such imports. Three belonged to browser-only
+  WebUI parts: `cr_components/composebox`, `cr_components/searchbox` and
+  `cr_components/most_visited`. Each one served only the browser search box or
+  the new tab page, and nothing in the tree imports them, so the three folders
+  are deleted with their `build_grdp` entries in `ui/webui/resources/BUILD.gn`
+  and their `build_ts` entries in the `third_party/lit` visibility list. The
+  other two are cut, not deleted: `tab_strip_api_data_model.mojom` loses the
+  `tabs.mojom` import and the two `Tab` fields that used it
+  (`alert_states`, `network_state`), and the two toolbar mojoms lose an import
+  of `content_settings_types.mojom` that no type in them named.
+  `components/digital_goods/mojom/digital_goods.mojom` imported the deleted
+  payments mojom for `PaymentCurrencyAmount`. That one struct is put back into
+  the file with the same fields and comments it had, because the ARC digital
+  goods mojom still names `ItemDetails` and `PurchaseReference`.
+
+  **Checked:** the same scan now finds zero `.mojom` import that points at a
+  missing file. No `.gn`, `.gni`, `.ts` or `.grd` file names the three deleted
+  components. No C++ or TypeScript file uses `TabAlertState`,
+  `TabNetworkState` or the two `Tab` fields, and no mojom uses a
+  `content_settings.mojom` type. Braces balance in the three edited build
+  files, and `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so the mojom step was not
+  run and nothing was compiled. The scan reads files only; it cannot see an
+  import that resolves to a file whose GN target is not a declared dep.
