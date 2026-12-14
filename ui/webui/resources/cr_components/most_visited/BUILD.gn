@@ -39,7 +39,6 @@ build_webui("build") {
     ":mojom_ts__generator",
   ]
   mojo_files = [
-    "$root_gen_dir/components/ntp_tiles/tile_source.mojom-webui.ts",
     "$target_gen_dir/most_visited.mojom-webui.ts",
   ]
 

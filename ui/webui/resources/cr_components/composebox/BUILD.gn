@@ -96,7 +96,6 @@ build_webui("build") {
     ":mojo_bindings_ts__generator",
   ]
   mojo_files = [
-    "$root_gen_dir/components/omnibox/composebox/composebox_query.mojom-webui.ts",
     "$root_gen_dir/ui/webui/resources/cr_components/composebox/composebox.mojom-webui.ts",
   ]
 
