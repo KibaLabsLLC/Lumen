@@ -1834,3 +1834,26 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn`, `ninja` or `clang` here, so the mojom step was not
   run and nothing was compiled. The scan reads files only; it cannot see an
   import that resolves to a file whose GN target is not a declared dep.
+
+- **Every deleted friend declaration had a dead user.** The `cc/paint` build
+  stopped with `'GetSkImage' is a private member of 'cc::PaintImage'` at
+  `cc/paint/paint_shader.cc:626`. The cause was the pass that removed the last
+  Blink type names: it cut `friend class PaintShader;` from `paint_image.h`
+  together with the `blink::VideoFrame` friends. `PaintShader` is not a Blink
+  class, and it still calls `image_.GetSkImage()` in
+  `PaintShader::ResolveSkObjects`. The line is put back, in its old place under
+  the same "remove these once `GetSkImage()` is fully removed" comment.
+
+  **Checked:** two places call `GetSkImage()`, `PaintShader::ResolveSkObjects`
+  and `ImagePaintFilter` in `paint_filter.cc`, and that one kept its friend
+  line, so the pair is closed again. No other friend line cut from a header
+  that still exists names a class that still exists: the rest say `blink::` or
+  `content::`, and neither tree is in this checkout. The two headers deleted in
+  the same pass,
+  `media/capture/content/screen_enumerator.h` and
+  `components/browser_ui/site_settings/android/storage_info_fetcher.h`, are
+  included nowhere else. Braces balance in the edited header and
+  `git diff --check` is clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so `cc/paint` was
+  not rebuilt and no link was tried.
