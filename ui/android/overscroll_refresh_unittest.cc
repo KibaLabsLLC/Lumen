@@ -101,7 +101,7 @@ class OverscrollRefreshTest : public OverscrollRefreshHandler,
     EXPECT_FALSE(effect_.IsActive());
     EXPECT_TRUE(effect_.IsAwaitingScrollUpdateAck());
     effect_.OnOverscrolled(ob, -scroll_delta,
-                           blink::WebGestureDevice::kTouchscreen);
+                           GestureDevice::kTouchscreen);
     EXPECT_EQ(started, GetAndResetPullStarted());
     EXPECT_EQ(!started, GetAndResetPullReset());
   }
@@ -135,7 +135,7 @@ TEST_F(OverscrollRefreshTest, TriggerPullToRefreshWithTouchscreen) {
 
   // The unconsumed, overscrolling scroll will trigger the effect.
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_up,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_TRUE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_TRUE(GetAndResetPullStarted());
@@ -178,7 +178,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredWithTouchpad) {
   // The unconsumed, overscrolling scroll from a touchpad will not trigger the
   // effect.
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_up,
-                         blink::WebGestureDevice::kTouchpad);
+                         GestureDevice::kTouchpad);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(GetAndResetPullStarted());
@@ -205,7 +205,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfInitialYOffsetIsNotZero) {
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
@@ -225,7 +225,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfOverflowYHidden) {
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
@@ -245,7 +245,7 @@ TEST_F(OverscrollRefreshTest,
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_TRUE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
@@ -265,7 +265,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfInitialScrollDownward) {
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
 
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
@@ -284,12 +284,12 @@ TEST_F(OverscrollRefreshTest,
   // activation.
   effect_.Reset();
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, 500)));
@@ -304,7 +304,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfFlungDownward) {
   ASSERT_FALSE(effect_.WillHandleScrollUpdate(scroll_delta));
   ASSERT_TRUE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -321,7 +321,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfReleasedWithoutActivation) {
   ASSERT_FALSE(effect_.WillHandleScrollUpdate(scroll_delta));
   ASSERT_TRUE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -339,7 +339,7 @@ TEST_F(OverscrollRefreshTest, RefreshNotTriggeredIfReset) {
   ASSERT_FALSE(effect_.WillHandleScrollUpdate(scroll_delta));
   ASSERT_TRUE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -371,7 +371,7 @@ TEST_F(OverscrollRefreshTest, TriggerPullFromBottomEdge) {
 
   // The unconsumed, overscrolling scroll will trigger the effect.
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_down,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_TRUE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_TRUE(GetAndResetPullStarted());
@@ -412,7 +412,7 @@ TEST_F(OverscrollRefreshTest, NotTriggeredIfInitialScrollNotFromBottom) {
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, -500)));
@@ -434,7 +434,7 @@ TEST_F(OverscrollRefreshTest, NotTriggeredIfContentSizeEqualsToViewport) {
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_delta,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(0, -500)));
@@ -455,7 +455,7 @@ TEST_F(OverscrollRefreshTest,
   effect_.OnScrollBegin(start);
   gfx::Vector2dF scroll_down(0, -10);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_down,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -480,7 +480,7 @@ TEST_F(OverscrollRefreshTest, PullFromBottomEdgeNotTriggeredIfFlungDownward) {
   effect_.OnScrollBegin(start);
   gfx::Vector2dF scroll_down(0, -10);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_down,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -526,7 +526,7 @@ TEST_F(OverscrollRefreshTest, TriggerSwipeToNavigate) {
 
   // The unconsumed, overscrolling scroll will trigger the effect.
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_right,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_TRUE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_TRUE(GetAndResetPullStarted());
@@ -560,7 +560,7 @@ TEST_F(OverscrollRefreshTest,
 
   gfx::Vector2dF scroll_right = gfx::Vector2dF(10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), scroll_right,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(500, 0)));
@@ -574,7 +574,7 @@ TEST_F(OverscrollRefreshTest,
   effect_.OnScrollBegin(gfx::PointF(2.f, 50.f));  // Near LEFT edge
   gfx::Vector2dF scroll_right(10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_right,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -592,7 +592,7 @@ TEST_F(OverscrollRefreshTest,
       gfx::PointF(98.f, 50.f));  // Near RIGHT edge (viewport=100)
   gfx::Vector2dF scroll_left(-10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_left,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -624,7 +624,7 @@ TEST_F(OverscrollRefreshTest,
 
   // The unconsumed, overscrolling scroll will trigger the effect.
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_right,
-                         blink::WebGestureDevice::kTouchpad);
+                         GestureDevice::kTouchpad);
   EXPECT_TRUE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_TRUE(GetAndResetPullStarted());
@@ -659,7 +659,7 @@ TEST_F(OverscrollRefreshTest,
 
   gfx::Vector2dF scroll_right = gfx::Vector2dF(10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), scroll_right,
-                         blink::WebGestureDevice::kTouchpad);
+                         GestureDevice::kTouchpad);
   EXPECT_FALSE(effect_.IsActive());
   EXPECT_FALSE(effect_.IsAwaitingScrollUpdateAck());
   EXPECT_FALSE(effect_.WillHandleScrollUpdate(gfx::Vector2dF(500, 0)));
@@ -689,7 +689,7 @@ TEST_F(OverscrollRefreshTest, LeftEdgeHistoryNavigationFlingToStart) {
   effect_.OnScrollBegin(gfx::PointF(2.f, 50.f));
   gfx::Vector2dF scroll_right(10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_right,
-                         blink::WebGestureDevice::kTouchpad);
+                         GestureDevice::kTouchpad);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -705,7 +705,7 @@ TEST_F(OverscrollRefreshTest, RightEdgeHistoryNavigationFlingToStart) {
   effect_.OnScrollBegin(gfx::PointF(98.f, 50.f));
   gfx::Vector2dF scroll_left(-10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -scroll_left,
-                         blink::WebGestureDevice::kTouchpad);
+                         GestureDevice::kTouchpad);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
@@ -724,14 +724,14 @@ TEST_F(OverscrollRefreshTest, MultidimensionalOverscroll) {
   // First overscroll event: pure horizontal overscroll starts History Nav
   gfx::Vector2dF horizontal_scroll(10, 0);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -horizontal_scroll,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   ASSERT_TRUE(effect_.IsActive());
   EXPECT_TRUE(GetAndResetPullStarted());
 
   // Second overscroll event: vertical overscroll > horizontal
   gfx::Vector2dF vertical_scroll(10, 20);
   effect_.OnOverscrolled(cc::OverscrollBehavior(), -vertical_scroll,
-                         blink::WebGestureDevice::kTouchscreen);
+                         GestureDevice::kTouchscreen);
   EXPECT_TRUE(effect_.IsActive());
 
   // Scroll ends -> cleanly releases without crashing!

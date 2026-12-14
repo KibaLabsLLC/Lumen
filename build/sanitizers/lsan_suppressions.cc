@@ -76,10 +76,6 @@ char kLSanDefaultSuppressions[] =
     // impossible, i.e. when enabling leak detection for the first time for a
     // test target with pre-existing leaks.
 
-    // v8 leaks caused by weak ref not call
-    "leak:blink::DOMWrapperWorld::Create\n"
-    "leak:blink::ScriptStateImpl::ScriptStateImpl\n"
-
     // Crash keys are intentionally leaked.
     "leak:crash_reporter::(anonymous "
     "namespace)::CrashKeyBaseSupport::Allocate\n"

@@ -34,13 +34,6 @@
 
 class GURL;
 
-namespace blink {
-class SecurityOrigin;
-class SecurityOriginTest;
-class StorageKey;
-class StorageKeyTest;
-}  // namespace blink
-
 namespace content {
 class SiteInfo;
 class SandboxedOpaqueOriginCreator;
@@ -373,9 +366,6 @@ class CRUBIT_UNSAFE_BITWISE_RELOCATABLE COMPONENT_EXPORT(URL) Origin {
       uint16_t port,
       const base::UnguessableToken& nonce_token);
 #endif
-  friend class blink::SecurityOrigin;
-  friend class blink::SecurityOriginTest;
-  friend class blink::StorageKey;
   // SiteInfo needs the nonce to compute the site URL for some opaque origins,
   // like data: URLs.
   friend class content::SiteInfo;
@@ -388,7 +378,6 @@ class CRUBIT_UNSAFE_BITWISE_RELOCATABLE COMPONENT_EXPORT(URL) Origin {
   friend IPC::ParamTraits<url::Origin>;
   friend COMPONENT_EXPORT(URL) std::ostream& operator<<(std::ostream& out,
                                                         const Origin& origin);
-  friend class blink::StorageKeyTest;
   friend class optimization_guide::SecurityOriginSerializer;
 
   // Origin::Nonce is a wrapper around base::UnguessableToken that generates

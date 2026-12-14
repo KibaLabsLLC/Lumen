@@ -14,10 +14,6 @@
 #include "base/memory/raw_ptr.h"
 #include "base/task/sequenced_task_runner.h"
 
-namespace blink::scheduler {
-class MainThreadSchedulerImpl;
-}  // namespace blink::scheduler
-
 namespace base::sequence_manager::internal {
 class CurrentDefaultHandleOverrideForRunOrPostTask;
 class ThreadControllerWithMessagePumpImpl;
@@ -111,7 +107,6 @@ class BASE_EXPORT SingleThreadTaskRunner : public SequencedTaskRunner {
     // friends to require //base/OWNERS review. Use
     // SingleThreadTaskRunner::CurrentHandleOverrideForTesting in unit tests to
     // avoid the friend requirement.
-    friend class blink::scheduler::MainThreadSchedulerImpl;
     friend class CurrentHandleOverrideForTesting;
     friend class sequence_manager::internal::
         CurrentDefaultHandleOverrideForRunOrPostTask;

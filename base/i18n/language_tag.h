@@ -27,14 +27,6 @@ namespace mojo {
 struct DefaultConstruct;
 }  // namespace mojo
 
-// Forward declaration of Blink's hash traits, see the
-// `LanguageTag(base::PassKey<blink::HashTraits<LanguageTag>>, ...)` constructor
-// below.
-namespace blink {
-template <typename T>
-struct HashTraits;
-}  // namespace blink
-
 namespace base::i18n {
 
 class LanguageTagConverter;
@@ -80,19 +72,6 @@ class COMPONENT_EXPORT(LANGUAGE_TAG) LanguageTag {
   template <typename T = ::mojo::DefaultConstruct>
     requires std::same_as<T, ::mojo::DefaultConstruct>
   explicit LanguageTag(typename T::Tag);
-
-  // Constructor restricted to `blink::HashTraits<LanguageTag>`, which needs to
-  // build the empty and deleted sentinel values of Blink hash tables. `tag` is
-  // stored verbatim, without any validation or canonicalization, so callers are
-  // responsible for picking values that never collide with real tags.
-  //
-  // `blink::HashTraits` is forward-declared above as `base` cannot depend on
-  // Blink.
-  // The constructor is declared as consteval to only allow compile-time strings
-  // to be passed here.
-  consteval LanguageTag(base::PassKey<::blink::HashTraits<LanguageTag>>,
-                        std::string_view tag)
-      : LanguageTag(base::span<const std::string_view>({tag})) {}
 
   constexpr friend bool operator==(const LanguageTag& lhs,
                                    const LanguageTag& rhs) {

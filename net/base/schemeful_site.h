@@ -18,11 +18,6 @@
 
 class GURL;
 
-namespace blink {
-class BlinkSchemefulSite;
-class StorageKey;
-}  // namespace blink
-
 namespace IPC {
 template <class P>
 struct ParamTraits;
@@ -173,8 +168,6 @@ class NET_EXPORT SchemefulSite {
                                    SchemefulSite>;
   friend struct IPC::ParamTraits<net::SchemefulSite>;
 
-  friend class blink::BlinkSchemefulSite;
-
   // Create SiteForCookies from SchemefulSite needs to access internal origin,
   // and SiteForCookies needs to access private method SchemelesslyEqual.
   friend class SiteForCookies;
@@ -186,9 +179,6 @@ class NET_EXPORT SchemefulSite {
 
   // Needed to create a bogus origin from a site.
   friend class URLRequest;
-
-  // Needed for access to nonce for serialization.
-  friend class blink::StorageKey;
 
   FRIEND_TEST_ALL_PREFIXES(SchemefulSiteTest, OpaqueSerialization);
   FRIEND_TEST_ALL_PREFIXES(SchemefulSiteTest, InternalValue);

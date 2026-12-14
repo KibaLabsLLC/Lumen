@@ -74,10 +74,6 @@ class Calculator;
 namespace v8 {
 class JobTask;
 }
-namespace blink::scheduler {
-class MainThreadTaskQueue;
-class NonMainThreadTaskQueue;
-}  // namespace blink::scheduler
 namespace base::sequence_manager::internal {
 class TaskQueueImpl;
 }
@@ -248,8 +244,6 @@ struct IsSupportedType {
           // crbug.com/335556942
           base::internal::JobTaskSource,
           base::sequence_manager::internal::TaskQueueImpl,
-          blink::scheduler::MainThreadTaskQueue,
-          blink::scheduler::NonMainThreadTaskQueue,
           mojo::Connector,
           v8::JobTask,
 

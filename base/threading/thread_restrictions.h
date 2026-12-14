@@ -620,7 +620,6 @@ class BASE_EXPORT ScopedAllowBlocking {
   friend class base::subtle::PlatformSharedMemoryRegion;
   friend class base::win::ScopedAllowBlockingForUser32AndGdi32;
   friend class base::win::ScopedAllowBlockingForUserAccountControl;
-  friend class blink::DiskDataAllocator;
   friend class chromecast::CrashUtil;
   friend class content::BrowserProcessIOThread;
   friend class content::DWriteFontProxyImpl;
@@ -768,10 +767,6 @@ class BASE_EXPORT ScopedAllowBaseSyncPrimitives {
   friend class ::tracing::FuchsiaPerfettoProducerConnector;
   friend class base::SimpleThread;
   friend class base::internal::GetAppOutputScopedAllowBaseSyncPrimitives;
-  friend class blink::SourceStream;
-  friend class blink::VideoTrackRecorderImplContextProvider;
-  friend class blink::WorkerThread;
-  friend class blink::scheduler::NonMainThreadImpl;
   friend class cc::CategorizedWorkerPoolJob;
   friend class component_updater::ScopedAllowWaitForProductComponentInstallExit;
   friend class content::BrowserMainLoop;
@@ -818,7 +813,6 @@ class BASE_EXPORT ScopedAllowBaseSyncPrimitives {
   friend class ::NativeBackendKWallet;  // http://crbug.com/125331
   friend class android_webview::
       OverlayProcessorWebView;                     // http://crbug.com/341151462
-  friend class blink::VideoFrameResourceProvider;  // http://crbug.com/878070
   friend class viz::
       DisplayCompositorMemoryAndTaskController;    // http://crbug.com/341151462
   friend class viz::SkiaOutputSurfaceImpl;         // http://crbug.com/341151462
@@ -870,10 +864,6 @@ class BASE_EXPORT
   friend class base::sequence_manager::internal::TaskQueueImpl;
   friend class base::sequence_manager::internal::WorkTracker;
   friend class base::win::ObjectWatcher;
-  friend class blink::AudioDestination;
-  friend class blink::RTCVideoDecoderAdapter;
-  friend class blink::RTCVideoEncoder;
-  friend class blink::WebRtcVideoFrameAdapter;
   friend class cc::CategorizedWorkerPoolJob;
   friend class cc::CategorizedWorkerPool;
   friend class cc::TileTaskManagerImpl;

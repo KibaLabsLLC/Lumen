@@ -51,10 +51,6 @@ class AwMainDelegate;
 void InitIcuAndResourceBundleBrowserSide();
 }
 
-namespace blink {
-class LocaleController;
-}
-
 namespace content {
 struct MainFunctionParams;
 int RendererMain(MainFunctionParams);
@@ -82,7 +78,6 @@ class BASE_I18N_EXPORT DefaultIcuLocaleSetterKey {
 
  private:
   friend class ScopedDefaultIcuLocale;
-  friend class ::blink::LocaleController;
   friend class ::android_webview::AwMainDelegate;
   friend void ::android_webview::InitIcuAndResourceBundleBrowserSide();
   friend class ::WebEngineMainDelegate;

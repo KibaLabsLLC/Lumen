@@ -33,10 +33,6 @@ class SkBitmap;
 class SkColorSpace;
 struct SkISize;
 
-namespace blink {
-class VideoFrame;
-}
-
 namespace cc {
 
 struct FrameMetadata;
@@ -432,8 +428,6 @@ class CC_PAINT_EXPORT PaintImage {
   // TODO(crbug.com/40110279): Remove these once GetSkImage()
   // is fully removed.
   friend class ImagePaintFilter;
-  friend class PaintShader;
-  friend class blink::VideoFrame;
 
   bool DecodeFromSkImage(SkPixmap pixmap,
                          size_t frame_index,

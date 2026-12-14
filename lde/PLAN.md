@@ -1130,3 +1130,53 @@ LDE its own product and give a Wayland path to test on.
   the NSS token work now runs on the calling thread. 232 files still name a
   `content::` type with no include left; they are the next pass, the same way
   the Blink names were after the include sweep.
+
+- **No code names a deleted Blink type any more.** The five groups you named
+  were already gone in `fb1dc381d7`: `credit_card_fido_authenticator.*` and its
+  fake and test authenticator are deleted, `site_engagement_helper.*` is
+  deleted, `page_context_fetcher.*` is deleted, `storage/` holds `url::Origin`
+  instead of `blink::StorageKey`, and `pdf/loader/**` and
+  `pdf/preview_mode_client.cc` do not name a Blink type. This pass swept what
+  was left in the rest of the tree:
+
+  - `base/task/single_thread_task_runner.h`, `base/task/sequenced_task_runner.h`,
+    `base/threading/thread_restrictions.h`: the `friend class blink::...` lines
+    (and the `blink::scheduler` forward declaration) are gone.
+  - `base/allocator/partition_allocator/.../raw_ptr.h`: dropped
+    `blink::scheduler::MainThreadTaskQueue` and `NonMainThreadTaskQueue` from
+    the performance-sensitive traits list.
+  - `base/i18n/language_tag.h`: the `blink::HashTraits` forward declaration and
+    the `base::PassKey<::blink::HashTraits<LanguageTag>>` constructor are gone;
+    nothing in the tree specialised that trait.
+  - `base/i18n/icubridge/default_icu_locale.h`, `net/base/schemeful_site.h`,
+    `cc/paint/paint_image.h`, `mojo/public/cpp/bindings/direct_receiver.h`,
+    `url/origin.h`, `crypto/obsolete/md5.h`,
+    `services/network/public/cpp/resource_request_body.h`: the friends and
+    forward declarations that named `blink::` types are gone.
+  - `build/sanitizers/lsan_suppressions.cc`: two suppression strings for Blink
+    symbols are gone.
+  - `ui/android/overscroll_refresh_unittest.cc`: 27 `blink::WebGestureDevice`
+    uses became the local `GestureDevice`.
+  - `media/capture/content/screen_enumerator.h` is deleted (its only users were
+    `blink::mojom::StreamDevicesSet` and `MediaStreamRequestResult`, which do
+    not exist), with its `media/capture/BUILD.gn` entry.
+    `components/browser_ui/site_settings/android/storage_info_fetcher.h` is
+    deleted too: it named `blink::mojom::QuotaStatusCode`, and no `.cc`, no
+    `BUILD.gn` entry and no includer were left.
+
+  Left alone on purpose: `components/webrtc/thread_wrapper*`,
+  `third_party/webrtc_overrides/**` and the `blink::` names there are real
+  code, not dangling: `blink::TimerBasedTickProvider`, `blink::CoalescedTasks`
+  and `blink::MetronomeLikeTaskQueue*` live in `third_party/webrtc_overrides/`,
+  which is still in the tree. The `tools/clang` fixtures use `blink::Foo`-style
+  names as test input. The rest of the `blink::` mentions are comments.
+
+  **Checked:** a scan of every `.cc/.h/.cpp/.mm` file outside `third_party/` and
+  `tools/` that lists each `blink::Name` use not defined by the surviving
+  `common/tokens` or `third_party/webrtc_overrides` headers prints `0` real code
+  hits. `git diff --check` is clean. The edited `.gn` file keeps its braces
+  balanced.
+
+  **Not checked:** no `gn` and no compiler in this workspace, so nothing was
+  built or run. Removing a `friend` cannot change behaviour; the 27 gesture
+  enum swaps are read, not compiled.

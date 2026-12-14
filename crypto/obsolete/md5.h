@@ -38,10 +38,6 @@ std::array<uint8_t, crypto::obsolete::kMd5Size> Md5ForWinInspectionResultsCache(
     base::span<const uint8_t> payload);
 }
 
-namespace blink {
-uint32_t MD5Hash32ForBackgroundTracingHelper(std::string_view str);
-}
-
 namespace bookmarks {
 class BookmarkCodec;
 }  // namespace bookmarks
@@ -182,8 +178,6 @@ class CRYPTO_EXPORT Md5 {
   // The friends listed here are the areas required to continue using MD5 for
   // compatibility with existing specs, on-disk data, or similar.
   friend Md5 android_tools::MakeMd5HasherForMd5sumTool();
-  friend uint32_t blink::MD5Hash32ForBackgroundTracingHelper(
-      std::string_view str);
   friend Md5 cachetool::MakeMd5HasherForCachetools();
   friend std::string content::Md5AsHexForWebTestPixels(
       base::span<const uint8_t> pixels);
