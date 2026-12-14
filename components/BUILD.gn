@@ -501,12 +501,6 @@ test("components_unittests") {
     ]
   }
 
-  assert_no_deps = []
-
-  if (is_ios) {
-    assert_no_deps += ios_assert_no_deps
-    assert_no_deps += [ "//ios/chrome/*" ]
-  }
   fuzztests = [
     "AndroidAppDescriptionToolsFuzzTest.MaintainsSingleActivityInvariant",
     "Base32ParityTest.EncodeParity",
@@ -712,8 +706,6 @@ if (use_blink) {
         "//testing/gtest",
       ]
     }
-
-    assert_no_deps = []
 
     if (is_fuchsia) {
       additional_manifest_fragments = []

@@ -1529,3 +1529,17 @@ LDE its own product and give a Wayland path to test on.
   clean.
 
   **Not checked:** there is no `gn` here, so `gn gen` has not run.
+- The last read of `ios_assert_no_deps` is gone too.
+
+  `components/BUILD.gn` read `ios_assert_no_deps` in `components_unittests`
+  inside `if (is_ios)`, and nothing in the tree defines that name now. The
+  block goes, with the `//ios/chrome/*` entry next to it. The two
+  `assert_no_deps = []` lines that only fed it go as well, so the file keeps
+  no empty rule.
+
+  **Checked:** a search of every `.gn`/`.gni` finds no use of
+  `ios_assert_no_deps`, and no `assert_no_deps` in `components/BUILD.gn`.
+  Braces, brackets and parens balance in the file, and `git diff --check` is
+  clean.
+
+  **Not checked:** there is no `gn` here, so `gn gen` has not run.
