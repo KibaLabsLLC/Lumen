@@ -210,7 +210,6 @@ test("device_unittests") {
     ]
 
     deps += [
-      "//components/sync/protocol",
       "//device/fido:cablev2_test_util",
       "//device/fido:mocks",
       "//services/data_decoder/public/cpp:test_support",
@@ -234,7 +233,6 @@ test("device_unittests") {
       "fido/mac/util_unittest.cc",
     ]
     deps += [
-      "//components/trusted_vault",
       "//device/fido:icloud_keychain_test_support",
     ]
   }

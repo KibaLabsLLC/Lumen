@@ -4,7 +4,6 @@
 
 import("//build/config/android/config.gni")
 import("//build/config/android/rules.gni")
-import("//components/cronet/android/cronet_test_templates.gni")
 import("//third_party/jni_zero/jni_zero.gni")
 
 android_library("net_java") {
@@ -34,7 +33,6 @@ android_library("net_java") {
     "java/src/org/chromium/net/X509Util.java",
   ]
   if (is_cronet_for_aosp_build) {
-    sources += [ "//components/cronet/android/platform-only/org/chromium/net/ConnectivityManagerShim.java" ]
   } else {
     sources += [ "java/src/org/chromium/net/ConnectivityManagerShim.java" ]
   }

@@ -13,7 +13,6 @@ if (!is_fuchsia) {
     ]
 
     deps = [
-      "//components/optimization_guide/core/inference:op_resolver",
       "//third_party/tensorflow-text:shimed_bert_model_ops",
       "//third_party/tflite",
     ]
@@ -32,7 +31,6 @@ if (!is_fuchsia) {
       ":bert_safety_op_resolver",
       ":safety_util",
       "//base",
-      "//components/translate/core/language_detection",
     ]
 
     public_deps = [
@@ -69,7 +67,6 @@ source_set("safety_util") {
 
   deps = [
     "//base",
-    "//components/translate/core/language_detection",
     "//services/on_device_model/public/cpp",
   ]
 }

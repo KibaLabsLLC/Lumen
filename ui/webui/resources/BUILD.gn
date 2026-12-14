@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//components/signin/features.gni")
 import("//crypto/features.gni")
 import("//tools/grit/grit_rule.gni")
 import("//ui/webui/resources/tools/generate_grd.gni")
@@ -69,18 +68,14 @@ generate_grd("build_grd") {
   if ((!is_android && !is_ios) || is_desktop_android) {
     public_deps += [
       "cr_components/customize_color_scheme_mode:build_grdp",
-      "cr_components/history_clusters:build_grdp",
       "cr_components/managed_dialog:build_grdp",
       "cr_components/most_visited:build_grdp",
-      "cr_components/page_image_service:build_grdp",
       "cr_components/theme_color_picker:build_grdp",
       "//third_party/d3:build_grdp",
     ]
     grdp_files += [
       "$root_gen_dir/third_party/d3/d3_resources.grdp",
-      "$root_gen_dir/ui/webui/resources/cr_components/page_image_service/resources.grdp",
       "$target_gen_dir/cr_components/customize_color_scheme_mode/resources.grdp",
-      "$target_gen_dir/cr_components/history_clusters/resources.grdp",
       "$target_gen_dir/cr_components/managed_dialog/resources.grdp",
       "$target_gen_dir/cr_components/most_visited/resources.grdp",
       "$target_gen_dir/cr_components/theme_color_picker/resources.grdp",

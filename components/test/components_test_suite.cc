@@ -16,9 +16,6 @@
 #include "base/test/test_suite.h"
 #include "build/build_config.h"
 #include "build/buildflag.h"
-#include "components/breadcrumbs/core/breadcrumb_manager.h"
-#include "components/breadcrumbs/core/crash_reporter_breadcrumb_observer.h"
-#include "components/content_settings/core/common/content_settings_pattern.h"
 #include "components/test/test_switches.h"
 #include "mojo/core/embedder/embedder.h"
 #include "services/network/public/cpp/features.h"
@@ -30,12 +27,6 @@
 #include "components/test/ios_components_test_initializer.h"
 
 namespace {
-
-// Not using kExtensionScheme and kChromeSearchScheme to avoid the dependency
-// to extensions and chrome/common.
-const char* const kNonWildcardDomainNonPortSchemes[] = {
-    "chrome-extension", "chrome-search", "chrome",
-    "chrome-untrusted", "devtools",      "isolated-app"};
 
 class ComponentsTestSuite : public base::TestSuite {
  public:
@@ -49,10 +40,6 @@ class ComponentsTestSuite : public base::TestSuite {
 
     EnsureScreenTimeReady();
 
-    // These schemes need to be added globally to pass tests of
-    // autocomplete_input_unittest.cc and content_settings_pattern*
-    // TODO(crbug.com/40116981): Move this scheme initialization into the
-    //    individual tests that need these schemes.
     url::AddStandardScheme("chrome-extension", url::SCHEME_WITH_HOST);
     url::AddStandardScheme("chrome-search", url::SCHEME_WITH_HOST);
     url::AddStandardScheme("chrome-distiller", url::SCHEME_WITH_HOST);
@@ -78,9 +65,6 @@ class ComponentsTestSuite : public base::TestSuite {
     ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(
         pak_path.AppendASCII("components_tests_resources.pak"),
         ui::kScaleFactorNone);
-
-    ContentSettingsPattern::SetNonWildcardDomainNonPortSchemes(
-        kNonWildcardDomainNonPortSchemes);
   }
 
   void Shutdown() override {
@@ -103,7 +87,6 @@ class ComponentsUnitTestEventListener : public testing::EmptyTestEventListener {
   }
 
   void OnTestEnd(const testing::TestInfo& test_info) override {
-    breadcrumbs::BreadcrumbManager::GetInstance().ResetForTesting();
     ios_initializer_.reset();
   }
 

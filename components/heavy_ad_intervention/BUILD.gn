@@ -18,7 +18,6 @@ source_set("heavy_ad_intervention") {
     "//components/blocklist/opt_out_blocklist",
     "//components/blocklist/opt_out_blocklist/sql:opt_out_blocklist_sql",
     "//components/resources:components_resources_grit",
-    "//components/security_interstitials/core",
     "//components/strings:components_strings_grit",
     "//third_party/zlib/google:compression_utils",
     "//ui/base",

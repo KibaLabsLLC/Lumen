@@ -15,11 +15,6 @@ namespace base {
 class CommandLine;
 }  // namespace base
 
-namespace flags_ui {
-class FlagsState;
-class FlagsStorage;
-}  // namespace flags_ui
-
 namespace metrics_services_manager {
 class MetricsServicesManager;
 }  // namespace metrics_services_manager
@@ -33,15 +28,6 @@ class PlatformFieldTrials;
 class FeatureListCreatorClient {
  public:
   virtual ~FeatureListCreatorClient();
-
-  // Returns the `flags_ui::FlagsState` for `about:flags` entries.
-  virtual flags_ui::FlagsState& GetFlagsState() = 0;
-
-  // Creates the `flags_ui::FlagsStorage` that reads active `about:flags`
-  // entries. Local State exists when `CreateFeatureList()` calls
-  // `CreateFlagsStorage()`. Implementations must return a non-null
-  // `FlagsStorage` instance.
-  virtual std::unique_ptr<flags_ui::FlagsStorage> CreateFlagsStorage() = 0;
 
   // Returns the switch filter for `crash_keys::SetSwitchesFromCommandLine()`.
   // Returns `&crash_keys::IsDefaultBoringSwitch` by default.

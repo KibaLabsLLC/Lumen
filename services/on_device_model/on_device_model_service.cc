@@ -14,7 +14,7 @@
 #include "base/trace_event/trace_event.h"
 #include "base/types/expected_macros.h"
 #include "base/uuid.h"
-#include "components/optimization_guide/core/optimization_guide_features.h"
+#include "services/on_device_model/public/cpp/features.h"
 #include "services/on_device_model/backend.h"
 #include "services/on_device_model/decision/decision_model.h"
 #include "services/on_device_model/fake/on_device_model_fake.h"
@@ -29,7 +29,7 @@ namespace on_device_model {
 namespace {
 
 const base::FeatureParam<bool> kForceFastestInference{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_force_fastest_inference", false};
 
 scoped_refptr<Backend> DefaultImpl() {

@@ -39,7 +39,6 @@ component("gpu") {
     ":*",
     "//chromeos/ash/experiences/arc/mojom:media",
     "//chromeos/ash/experiences/arc/mojom:media_mojolpm",
-    "//components/mirroring/service:mirroring_service",
     "//components/viz/service/main",
     "//media/audio:unit_tests",
     "//media/parsers:unit_tests",

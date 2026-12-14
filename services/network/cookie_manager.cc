@@ -15,8 +15,6 @@
 #include "base/process/process.h"
 #include "base/threading/platform_thread.h"
 #include "build/build_config.h"
-#include "components/content_settings/core/common/content_settings_pattern.h"
-#include "components/content_settings/core/common/content_settings_types.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "net/cookies/canonical_cookie.h"
 #include "net/cookies/cookie_constants.h"
@@ -171,17 +169,6 @@ void CookieManager::DeleteCanonicalCookie(
       cookie, base::BindOnce([](uint32_t num_deleted) {
                 return num_deleted > 0;
               }).Then(std::move(callback)));
-}
-
-void CookieManager::SetContentSettings(
-    ContentSettingsType content_settings_type,
-    const ContentSettingsForOneType& settings,
-    SetContentSettingsCallback callback) {
-  OnSettingsWillChange();
-  cookie_settings_.set_content_settings(content_settings_type, settings);
-  if (callback) {
-    std::move(callback).Run();
-  }
 }
 
 void CookieManager::DeleteCookies(mojom::CookieDeletionFilterPtr filter,
@@ -399,9 +386,6 @@ void CookieManager::ConfigureCookieSettings(
       params.matching_scheme_cookies_allowed_schemes);
   out->set_third_party_cookies_allowed_schemes(
       params.third_party_cookies_allowed_schemes);
-  for (const auto& [type, settings] : params.content_settings) {
-    out->set_content_settings(type, settings);
-  }
 }
 
 void CookieManager::CrashOnGetCookieList() {

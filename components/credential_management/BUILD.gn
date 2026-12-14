@@ -12,7 +12,5 @@ source_set("browser") {
 
   deps = [
     "//base",
-    "//components/password_manager/core/browser",
-    "//components/password_manager/core/common",
   ]
 }

@@ -7,7 +7,6 @@ import("//ios/web/public/js_messaging/optimize_ts.gni")
 source_set("browser") {
   sources = [
     "ios_language_detection_tab_helper.h",
-    "ios_language_detection_tab_helper.mm",
     "ios_language_detection_tab_helper_observer_bridge.h",
     "ios_language_detection_tab_helper_observer_bridge.mm",
     "language_detection_java_script_feature.h",
@@ -21,9 +20,6 @@ source_set("browser") {
     "//base",
     "//components/language/core/browser",
     "//components/prefs",
-    "//components/translate/core/browser:translate_pref_names",
-    "//components/translate/core/common",
-    "//components/translate/core/language_detection",
     "//net",
   ]
 }
@@ -40,7 +36,6 @@ optimize_ts("language_detection_js") {
 source_set("unit_tests") {
   testonly = true
   sources = [
-    "ios_language_detection_tab_helper_observer_bridge_unittest.mm",
     "ios_language_detection_tab_helper_unittest.mm",
     "language_detection_javascript_unittest.mm",
     "string_clipping_util_unittest.cc",
@@ -48,12 +43,8 @@ source_set("unit_tests") {
   deps = [
     ":browser",
     "//base/test:test_support",
-    "//components/language_detection/core",
     "//components/prefs",
     "//components/prefs:test_support",
-    "//components/translate/core/browser:translate_pref_names",
-    "//components/translate/core/common",
-    "//components/translate/core/language_detection",
     "//testing/gtest",
   ]
 }

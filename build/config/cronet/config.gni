@@ -5,7 +5,6 @@
 # Cronet can be built within:
 # 1) Chromium. By setting `is_cronet_build` to true and using GN directly.
 # 2) Android. By bypassing GN and instead running
-#    //components/cronet/gn2bp/run_gn2bp.py.
 #
 # Note: in both cases Cronet is always built *for* Android. What is changing is
 # the underlying repository and build infrastructure.
@@ -15,7 +14,6 @@ declare_args() {
   #
   # Note: attempting to build directly with GN, while this arg is set to true,
   # is wrong and will not work. Instead, this arg is used internally by the
-  # scripts within //components/cronet/android/gn2bp to generate Soong build
   # rules to build within the Android repository.
   is_cronet_for_aosp_build = false
 }

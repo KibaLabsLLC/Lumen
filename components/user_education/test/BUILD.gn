@@ -9,8 +9,6 @@ source_set("test") {
   testonly = true
 
   sources = [
-    "feature_promo_controller_test_base.cc",
-    "feature_promo_controller_test_base.h",
     "mock_anchor_element_provider.cc",
     "mock_anchor_element_provider.h",
     "mock_feature_promo_controller.cc",
@@ -36,8 +34,6 @@ source_set("test") {
   deps = [
     "//base",
     "//base/test:test_support",
-    "//components/feature_engagement/public",
-    "//components/feature_engagement/test:test_support",
     "//components/user_education/common",
     "//components/user_education/product_messaging",
     "//skia",

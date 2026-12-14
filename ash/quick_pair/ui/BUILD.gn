@@ -32,8 +32,6 @@ source_set("ui") {
     "//chromeos/ash/components/signin:identity_manager_provider",
     "//components/cross_device/logging",
     "//components/session_manager/core",
-    "//components/signin/public/base",
-    "//components/signin/public/identity_manager",
     "//third_party/protobuf:protobuf_lite",
     "//ui/base",
     "//ui/gfx",

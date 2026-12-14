@@ -614,7 +614,6 @@ template("rust_target") {
         }
         if (_rust_aliased_deps != {
             }) {
-          # Used by `//components/cronet/gn2bp` to translate GN `aliased_deps`
           # into Soong `aliases`, as `gn desc --format=json` does not serialize
           # `aliased_deps` directly.
           rust_aliased_deps = [ _rust_aliased_deps ]

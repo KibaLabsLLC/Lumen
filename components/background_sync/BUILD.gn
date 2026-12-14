@@ -7,8 +7,6 @@ static_library("background_sync") {
   ]
 
   deps = [
-    "//components/content_settings/core/browser",
-    "//components/content_settings/core/common",
     "//components/variations",
     "//services/metrics/public/cpp:ukm_builders",
   ]

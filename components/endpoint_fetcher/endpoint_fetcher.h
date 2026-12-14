@@ -12,8 +12,6 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
-#include "components/signin/public/base/consent_level.h"
-#include "components/signin/public/identity_manager/primary_account_access_token_fetcher.h"
 #include "net/http/http_response_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/mojom/fetch_api.mojom-forward.h"
@@ -28,16 +26,9 @@ class SimpleURLLoader;
 class SharedURLLoaderFactory;
 }  // namespace network
 
-namespace signin {
-struct AccessTokenInfo;
-class IdentityManager;
-}  // namespace signin
-
 namespace version_info {
 enum class Channel;
 }
-
-class GoogleServiceAuthError;
 
 namespace endpoint_fetcher {
 
@@ -65,8 +56,6 @@ enum class HttpMethod {
 enum AuthType {
   // Unique identifier to access various server-side APIs Chrome uses.
   CHROME_API_KEY,
-  // Authorization protocol to access an API based on account permissions.
-  OAUTH,
   // No authentication used.
   NO_AUTH
 };
@@ -159,8 +148,6 @@ class EndpointFetcher {
     std::optional<UploadProgressCallback> upload_progress_callback;
 
     // Authentication-specific parameters
-    std::optional<signin::OAuthConsumerId> oauth_consumer_id;
-    std::optional<signin::ConsentLevel> consent_level;
     std::optional<version_info::Channel> channel;
 
     class Builder final {
@@ -268,17 +255,6 @@ class EndpointFetcher {
         return *this;
       }
 
-      // Authentication-specific builder methods
-      Builder& SetOAuthConsumerId(signin::OAuthConsumerId id) {
-        request_params_->oauth_consumer_id = id;
-        return *this;
-      }
-
-      Builder& SetConsentLevel(signin::ConsentLevel level) {
-        request_params_->consent_level = level;
-        return *this;
-      }
-
       Builder& SetChannel(version_info::Channel channel_val) {
         request_params_->channel = channel_val;
         return *this;
@@ -301,16 +277,8 @@ class EndpointFetcher {
     net::NetworkTrafficAnnotationTag annotation_tag_;
   };
 
-  // OAUTH authentication is used for this constructor.
-  //
-  // Note: When using signin::ConsentLevel::kSignin, please also make sure that
-  // your `scopes` are correctly set in AccessTokenRestrictions, otherwise
-  // AccessTokenFetcher will assume the `scopes` requires full access and crash
-  // if user doesn't have full access (e.g. sign in but not sync).
-  // TODO(crbug.com/382343700): Add a DCHECK to enforce this in EndPointFetcher.
   EndpointFetcher(
       const scoped_refptr<network::SharedURLLoaderFactory>& url_loader_factory,
-      signin::IdentityManager* identity_manager,
       RequestParams request_params);
 
   EndpointFetcher(const EndpointFetcher& endpoint_fetcher) = delete;
@@ -334,10 +302,6 @@ class EndpointFetcher {
  private:
   friend class EndpointFetcherTest;
 
-  void OnAuthTokenFetched(EndpointFetcherCallback callback,
-                          GoogleServiceAuthError error,
-                          signin::AccessTokenInfo access_token_info);
-
   // Private helper, replaces PerformRequest.
   void PerformHttpRequest(const char* auth_token_key,
                           EndpointFetcherCallback endpoint_fetcher_callback);
@@ -352,20 +316,12 @@ class EndpointFetcher {
 
   // Members set in constructor
   const scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory_;
-  // `identity_manager_` can be null if it is not needed for authentication (in
-  // this case, callers should invoke `PerformRequest` directly).
-  // Dangling when executing the following on Windows:
-  // SingleClientSharedTabGroupDataSyncTest.ShouldReloadDataOnBrowserRestart/kSyncTransportOnly
-  // SingleClientSharedTabGroupVersioningSyncTest.ShouldShowVersioningMessagesAfterRestart/kSyncTransportOnly
-  const raw_ptr<signin::IdentityManager, DanglingUntriaged> identity_manager_;
 
   // The complete definition of the specific network request to be performed.
   // Contains authentication details and response handling preferences.
   const RequestParams request_params_;
 
   // Members set in Fetch
-  std::unique_ptr<const signin::PrimaryAccountAccessTokenFetcher>
-      access_token_fetcher_;
   std::unique_ptr<network::SimpleURLLoader> simple_url_loader_;
 
   base::WeakPtrFactory<EndpointFetcher> weak_ptr_factory_{this};

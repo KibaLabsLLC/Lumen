@@ -27,13 +27,9 @@
 #include "base/functional/callback.h"
 #include "base/functional/callback_helpers.h"
 #include "base/strings/utf_string_conversions.h"
-#include "chromeos/ash/components/signin/identity_manager_provider.h"
 #include "components/cross_device/logging/logging.h"
 #include "components/session_manager/core/session.h"
 #include "components/session_manager/core/session_manager.h"
-#include "components/signin/public/base/consent_level.h"
-#include "components/signin/public/identity_manager/account_info.h"
-#include "components/signin/public/identity_manager/identity_manager.h"
 #include "ui/message_center/message_center.h"
 
 namespace {
@@ -134,12 +130,7 @@ void FastPairPresenterImpl::OnDiscoveryMetadataRetrieved(
   // ash's session_manager migration (see its doc comment); revisit its use.
   const session_manager::Session* active_session =
       session_manager::SessionManager::Get()->GetActiveSession();
-  signin::IdentityManager* identity_manager =
-      active_session
-          ? IdentityManagerProvider::Get().Find(active_session->account_id())
-          : nullptr;
-  if (!identity_manager ||
-      !ShouldShowUserEmail(
+  if (!ShouldShowUserEmail(
           Shell::Get()->session_controller()->login_status())) {
     CD_LOG(VERBOSE, Feature::FP)
         << __func__ << ": in guest mode, showing guest notification";
@@ -174,22 +165,9 @@ void FastPairPresenterImpl::ShowSubsequentDiscoveryNotification(
   // ash's session_manager migration (see its doc comment); revisit its use.
   const session_manager::Session* active_session =
       session_manager::SessionManager::Get()->GetActiveSession();
-  signin::IdentityManager* identity_manager =
-      active_session
-          ? IdentityManagerProvider::Get().Find(active_session->account_id())
-          : nullptr;
-  DCHECK(identity_manager);
-
-  // TODO(crbug.com/546860700): This only needs the signed-in user's email,
-  // which active_session->account_id().GetUserEmail() already carries -- and
-  // since the IdentityManager above is used for nothing else, that lookup
-  // could be dropped along with it. Do that once the two are verified to
-  // agree here: AccountId's email is the canonicalized login address,
-  // whereas GetPrimaryAccountInfo().email comes from the Gaia account info,
-  // and they can differ (e.g. capitalization, or a changed primary email).
-  const std::string& email =
-      identity_manager->GetPrimaryAccountInfo(signin::ConsentLevel::kSignin)
-          .email;
+  const std::string email =
+      active_session ? active_session->account_id().GetUserEmail()
+                     : std::string();
   notification_controller_->ShowSubsequentDiscoveryNotification(
       base::UTF8ToUTF16(device->display_name().value()),
       base::ASCIIToUTF16(email), device_metadata->image(),
@@ -228,22 +206,9 @@ void FastPairPresenterImpl::ShowUserDiscoveryNotification(
   // ash's session_manager migration (see its doc comment); revisit its use.
   const session_manager::Session* active_session =
       session_manager::SessionManager::Get()->GetActiveSession();
-  signin::IdentityManager* identity_manager =
-      active_session
-          ? IdentityManagerProvider::Get().Find(active_session->account_id())
-          : nullptr;
-  DCHECK(identity_manager);
-
-  // TODO(crbug.com/546860700): This only needs the signed-in user's email,
-  // which active_session->account_id().GetUserEmail() already carries -- and
-  // since the IdentityManager above is used for nothing else, that lookup
-  // could be dropped along with it. Do that once the two are verified to
-  // agree here: AccountId's email is the canonicalized login address,
-  // whereas GetPrimaryAccountInfo().email comes from the Gaia account info,
-  // and they can differ (e.g. capitalization, or a changed primary email).
-  const std::string& email =
-      identity_manager->GetPrimaryAccountInfo(signin::ConsentLevel::kSignin)
-          .email;
+  const std::string email =
+      active_session ? active_session->account_id().GetUserEmail()
+                     : std::string();
   notification_controller_->ShowUserDiscoveryNotification(
       base::ASCIIToUTF16(device_metadata->GetDetails().name()),
       base::ASCIIToUTF16(email), device_metadata->image(),
@@ -409,11 +374,7 @@ void FastPairPresenterImpl::OnAssociateAccountMetadataRetrieved(
   // a changed primary email).
   const session_manager::Session* active_session =
       session_manager::SessionManager::Get()->GetActiveSession();
-  signin::IdentityManager* identity_manager =
-      active_session
-          ? IdentityManagerProvider::Get().Find(active_session->account_id())
-          : nullptr;
-  if (!identity_manager) {
+  if (!active_session) {
     CD_LOG(ERROR, Feature::FP)
         << __func__
         << ": IdentityManager is not available for Associate Account "
@@ -421,9 +382,7 @@ void FastPairPresenterImpl::OnAssociateAccountMetadataRetrieved(
     return;
   }
 
-  const std::string email =
-      identity_manager->GetPrimaryAccountInfo(signin::ConsentLevel::kSignin)
-          .email;
+  const std::string email = active_session->account_id().GetUserEmail();
   std::u16string device_name;
   // If the name of the device has been set by the user, use that name,
   // otherwise use the OEM default name.

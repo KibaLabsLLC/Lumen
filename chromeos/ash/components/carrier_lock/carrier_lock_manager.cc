@@ -16,7 +16,6 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/task/task_runner.h"
 #include "chromeos/ash/components/carrier_lock/carrier_lock.pb.h"
-#include "chromeos/ash/components/carrier_lock/fcm_topic_subscriber_impl.h"
 #include "chromeos/ash/components/carrier_lock/metrics.h"
 #include "chromeos/ash/components/carrier_lock/provisioning_config_fetcher_impl.h"
 #include "chromeos/ash/components/carrier_lock/psm_claim_verifier_impl.h"
@@ -39,8 +38,6 @@ namespace {
 CarrierLockManager* g_instance = nullptr;
 
 // const values
-const char kFcmAppId[] = "com.google.chromeos.carrier_lock";
-const char kFcmSenderId[] = "727210445342";
 constexpr base::TimeDelta kFcmTimeout = base::Days(30);
 const char kCarrierLockType[] = "network-pin";
 const char kFirmwareVariantPath[] =
@@ -191,7 +188,6 @@ constexpr Result CarrierLockResultToResult(CarrierLockResult result) {
 // static
 std::unique_ptr<CarrierLockManager> CarrierLockManager::Create(
     PrefService* local_state,
-    gcm::GCMDriver* gcm_driver,
     scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory) {
   DCHECK(local_state);
   std::unique_ptr<CarrierLockManager> manager =
@@ -205,8 +201,7 @@ std::unique_ptr<CarrierLockManager> CarrierLockManager::Create(
   manager->config_ =
       std::make_unique<ProvisioningConfigFetcherImpl>(url_loader_factory);
   manager->psm_ = std::make_unique<PsmClaimVerifierImpl>(url_loader_factory);
-  manager->fcm_ = std::make_unique<FcmTopicSubscriberImpl>(
-      gcm_driver, kFcmAppId, kFcmSenderId, url_loader_factory);
+  // No FCM subscriber: the shell has no push messaging.
 
   manager->Initialize();
 

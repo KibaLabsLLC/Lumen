@@ -34,7 +34,6 @@ source_set("util") {
     "//ash/constants",
     "//base",
     "//chromeos/ash/components/settings",
-    "//components/policy/proto",
     "//components/prefs",
     "//components/user_manager",
   ]

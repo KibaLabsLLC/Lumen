@@ -16,11 +16,8 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #include "url/origin.h"
 
-namespace content_settings {
-class CookieSettingsBase;
-}
-
 namespace network {
+class CookieSettings;
 struct ResourceRequest;
 
 // This class is attached to NetworkContext and is responsible for determining
@@ -32,8 +29,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) SharedResourceChecker {
   class PatternEntry;
 
   ~SharedResourceChecker();
-  SharedResourceChecker(
-      const content_settings::CookieSettingsBase& cookie_settings);
+  explicit SharedResourceChecker(const CookieSettings& cookie_settings);
   SharedResourceChecker(const SharedResourceChecker&) = delete;
   SharedResourceChecker& operator=(const SharedResourceChecker&) = delete;
 
@@ -76,7 +72,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) SharedResourceChecker {
   bool HadRecentGestureOrNavigation(
       const std::optional<url::Origin>& top_frame_origin) const;
 
-  const raw_ref<const content_settings::CookieSettingsBase> cookie_settings_;
+  const raw_ref<const CookieSettings> cookie_settings_;
   bool enabled_ = false;
   bool loaded_ = false;
 

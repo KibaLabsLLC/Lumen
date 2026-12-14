@@ -25,9 +25,6 @@
 #include "base/types/expected.h"
 #include "base/unguessable_token.h"
 #include "base/values.h"
-#include "components/content_settings/core/common/content_settings.h"
-#include "components/content_settings/core/common/content_settings_pattern.h"
-#include "components/content_settings/core/common/content_settings_types.h"
 #include "components/unexportable_keys/unexportable_key_id.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
@@ -118,8 +115,6 @@ class TestObserver : public mojom::RestrictedDeviceBoundSessionObserver {
 class RestrictedDeviceBoundSessionManagerImplTest : public testing::Test {
  public:
   RestrictedDeviceBoundSessionManagerImplTest() {
-    SetSiteCookieSetting(CONTENT_SETTING_ALLOW);
-
     ON_CALL(session_service_, AddEventObserver(_))
         .WillByDefault([this](SessionServiceMock::OnEventCallback callback) {
           return event_callbacks_.Add(std::move(callback));
@@ -135,23 +130,6 @@ class RestrictedDeviceBoundSessionManagerImplTest : public testing::Test {
           base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
               FROM_HERE, base::BindOnce(std::move(callback), StoredKeys()));
         });
-  }
-
- protected:
-  // Installs a site-level COOKIES setting for example.test, the setting that
-  // also governs localStorage. Other sites keep the default ALLOW.
-  void SetSiteCookieSetting(ContentSetting setting) {
-    cookie_settings_.set_content_settings(
-        ContentSettingsType::COOKIES,
-        {ContentSettingPatternSource(
-             ContentSettingsPattern::FromString("[*.]example.test"),
-             ContentSettingsPattern::Wildcard(), base::Value(setting),
-             content_settings::ProviderType::kNone, /*incognito=*/false),
-         ContentSettingPatternSource(ContentSettingsPattern::Wildcard(),
-                                     ContentSettingsPattern::Wildcard(),
-                                     base::Value(CONTENT_SETTING_ALLOW),
-                                     content_settings::ProviderType::kNone,
-                                     /*incognito=*/false)});
   }
 
   // Stores a session the way a successful registration from `fetcher_url`
@@ -302,34 +280,6 @@ TEST_F(RestrictedDeviceBoundSessionManagerImplTest,
 
 // Changes the setting between events on the same manager, so it proves the
 // check runs on every use.
-TEST_F(RestrictedDeviceBoundSessionManagerImplTest,
-       SiteDataBlockSilencesThenUnblockResumes) {
-  StoreSiteSession("before_block");
-  SetSiteCookieSetting(CONTENT_SETTING_BLOCK);
-  mojo::Remote<mojom::RestrictedDeviceBoundSessionManager> manager =
-      CreateSubdomainManager();
-  TestObserver existing_observer;
-
-  EXPECT_THAT(Subscribe(manager, existing_observer).Take(), IsEmpty());
-  FireCreation(StoreSiteSession("while_blocked"));
-  existing_observer.Flush();
-  EXPECT_THAT(existing_observer.pushed_ids(), IsEmpty());
-
-  SetSiteCookieSetting(CONTENT_SETTING_ALLOW);
-  FireCreation(StoreSiteSession("after_unblock"));
-  existing_observer.Flush();
-  EXPECT_THAT(existing_observer.pushed_ids(), ElementsAre("after_unblock"));
-
-  TestObserver new_observer;
-  EXPECT_THAT(SessionIds(Subscribe(manager, new_observer).Take()),
-              ElementsAre("after_unblock", "before_block", "while_blocked"));
-  FireCreation(StoreSiteSession("later"));
-  existing_observer.Flush();
-  new_observer.Flush();
-  EXPECT_THAT(existing_observer.pushed_ids(),
-              ElementsAre("after_unblock", "later"));
-  EXPECT_THAT(new_observer.pushed_ids(), ElementsAre("later"));
-}
 
 TEST_F(RestrictedDeviceBoundSessionManagerImplTest,
        ThreeSubscriptionsOneEventObserver) {

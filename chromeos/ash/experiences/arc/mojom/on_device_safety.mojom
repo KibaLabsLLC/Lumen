@@ -6,7 +6,6 @@
 
 module arc.mojom;
 
-import "chromeos/ash/services/cros_safety/public/mojom/cros_safety.mojom";
 import "mojo/public/mojom/base/big_buffer.mojom";
 
 // This enum type identifies the result of initializing the arc safety service.

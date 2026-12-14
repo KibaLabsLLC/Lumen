@@ -5,7 +5,6 @@
 #ifndef COMPONENTS_CLIENT_HINTS_COMMON_CLIENT_HINTS_H_
 #define COMPONENTS_CLIENT_HINTS_COMMON_CLIENT_HINTS_H_
 
-#include "components/content_settings/core/common/content_settings.h"
 
 namespace client_hints {
 

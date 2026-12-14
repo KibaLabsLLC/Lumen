@@ -20,7 +20,6 @@
 #include "base/logging/logging_settings.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
-#include "components/optimization_guide/core/tflite_op_resolver.h"
 #include "media/audio/audio_debug_file_writer.h"
 #include "media/audio/wav_audio_handler.h"
 #include "media/base/audio_bus.h"

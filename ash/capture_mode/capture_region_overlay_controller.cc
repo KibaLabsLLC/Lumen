@@ -11,7 +11,6 @@
 #include "ash/capture_mode/capture_mode_constants.h"
 #include "ash/constants/ash_features.h"
 #include "ash/public/cpp/capture_mode/capture_mode_api.h"
-#include "ash/scanner/scanner_text.h"
 #include "base/time/time.h"
 #include "cc/paint/filter_operation.h"
 #include "cc/paint/filter_operations.h"

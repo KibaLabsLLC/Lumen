@@ -13,7 +13,7 @@
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
 #include "build/build_config.h"
-#include "components/printing/common/print.mojom.h"
+#include "printing/mojom/print.mojom.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size_f.h"
 #include "third_party/pdfium/public/cpp/fpdf_scopers.h"

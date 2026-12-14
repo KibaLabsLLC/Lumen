@@ -36,7 +36,6 @@
 #include "base/task/thread_pool.h"
 #include "base/values.h"
 #include "chromeos/ash/components/install_attributes/install_attributes.h"
-#include "chromeos/ash/components/policy/device_local_account/device_local_account_type.h"
 #include "chromeos/ash/components/settings/user_login_permission_tracker.h"
 #include "components/crash/core/common/crash_key.h"
 #include "components/prefs/pref_service.h"

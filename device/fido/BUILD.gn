@@ -63,7 +63,6 @@ component("fido") {
 
     deps += [
       "//components/apdu",
-      "//components/trusted_vault",
       "//device/base",
       "//device/fido/strings",
       "//services/data_decoder/public/cpp",
@@ -126,25 +125,6 @@ component("fido") {
         "device_operation.h",
         "device_response_converter.cc",
         "device_response_converter.h",
-        "enclave/attestation.cc",
-        "enclave/attestation.h",
-        "enclave/attestation_report.h",
-        "enclave/constants.cc",
-        "enclave/constants.h",
-        "enclave/enclave_authenticator.cc",
-        "enclave/enclave_authenticator.h",
-        "enclave/enclave_discovery.cc",
-        "enclave/enclave_discovery.h",
-        "enclave/enclave_protocol_utils.cc",
-        "enclave/enclave_protocol_utils.h",
-        "enclave/enclave_websocket_client.cc",
-        "enclave/enclave_websocket_client.h",
-        "enclave/metrics.cc",
-        "enclave/metrics.h",
-        "enclave/transact.cc",
-        "enclave/transact.h",
-        "enclave/types.cc",
-        "enclave/types.h",
         "fido_authenticator.cc",
         "fido_authenticator.h",
         "fido_device.cc",
@@ -209,8 +189,6 @@ component("fido") {
       ]
 
       deps += [
-        "//components/sync/protocol",
-        "//device/fido/enclave/proto",
         "//services/device/public/cpp/hid",
         "//services/device/public/cpp/usb",
         "//services/device/public/mojom",
@@ -296,168 +274,6 @@ component("fido") {
   }
 }
 
-if (use_blink) {
-  static_library("cablev2_registration") {
-    sources = [
-      "cable/v2_registration.cc",
-      "cable/v2_registration.h",
-    ]
-    deps = [
-      ":fido",
-      "//base",
-      "//components/cbor",
-      "//components/device_event_log",
-      "//components/gcm_driver",
-      "//components/gcm_driver/instance_id",
-      "//third_party/boringssl",
-    ]
-  }
-
-  static_library("cablev2_authenticator") {
-    testonly = true
-    sources = [
-      "cable/v2_authenticator.cc",
-      "cable/v2_authenticator.h",
-    ]
-    deps = [
-      ":fido",
-      "//components/cbor",
-      "//components/device_event_log",
-      "//services/network/public/cpp",
-      "//services/network/public/mojom",
-    ]
-  }
-
-  static_library("cablev2_test_util") {
-    testonly = true
-    sources = [
-      "cable/v2_test_util.cc",
-      "cable/v2_test_util.h",
-    ]
-    deps = [
-      ":cablev2_authenticator",
-      ":fido",
-      ":mocks",
-      "//components/cbor",
-      "//crypto",
-      "//net/traffic_annotation:test_support",
-      "//services/network:test_support",
-      "//services/network/public/mojom",
-      "//testing/gmock",
-      "//testing/gtest",
-    ]
-  }
-
-  source_set("mocks") {
-    testonly = true
-
-    sources = [
-      "cable/cable_mock_bluetooth_adapter.cc",
-      "cable/cable_mock_bluetooth_adapter.h",
-      "mock_fido_device.cc",
-      "mock_fido_device.h",
-      "mock_fido_discovery_observer.cc",
-      "mock_fido_discovery_observer.h",
-    ]
-
-    deps = [
-      ":fido",
-      "//base",
-      "//components/apdu",
-      "//components/cbor",
-      "//device/bluetooth:mocks",
-      "//testing/gmock",
-    ]
-  }
-
-  # Android implementation of FIDO is delegated to GMSCore.
-  if (!is_android) {
-    fuzzer_test("fido_hid_message_fuzzer") {
-      sources = [ "hid/fido_hid_message_fuzzer.cc" ]
-      deps = [
-        ":fido",
-        "//base",
-        "//testing/libfuzzer:libfuzzer_base_wrappers",
-      ]
-      libfuzzer_options = [ "max_len=2048" ]
-    }
-
-    fuzzer_test("ctap_response_fuzzer") {
-      sources = [ "ctap_response_fuzzer.cc" ]
-      deps = [
-        ":fido",
-        "//base",
-        "//base:i18n",
-        "//components/cbor",
-        "//components/device_event_log",
-      ]
-      seed_corpus = "response_data_fuzzer_corpus/"
-      libfuzzer_options = [ "max_len=65537" ]
-    }
-  }
-
-  fuzzer_test("v2_handshake_fuzzer") {
-    sources = [ "cable/v2_handshake_fuzzer.cc" ]
-    deps = [
-      ":fido",
-      "//base",
-      "//base/test:test_support",
-      "//device/bluetooth:mocks",
-      "//testing/gmock",
-      "//testing/gtest",
-      "//testing/libfuzzer:libfuzzer_base_wrappers",
-    ]
-    libfuzzer_options = [ "max_len=2048" ]
-  }
-
-  is_linux_without_udev = (is_linux || is_chromeos) && !use_udev
-
-  source_set("test_support") {
-    testonly = true
-    sources = []
-    deps = [
-      "//base",
-      "//components/apdu",
-      "//device/fido",
-      "//mojo/public/cpp/bindings",
-      "//services/device/public/mojom",
-      "//testing/gmock",
-      "//testing/gtest",
-    ]
-
-    # Android doesn't compile. Linux requires udev.
-    if (!is_linux_without_udev && !is_android) {
-      sources += [
-        "fake_fido_discovery.cc",
-        "fake_fido_discovery.h",
-        "hid/fake_hid_impl_for_testing.cc",
-        "hid/fake_hid_impl_for_testing.h",
-      ]
-      deps += [ "//services/device/public/cpp/hid" ]
-    }
-
-    if (!is_android) {
-      sources += [
-        "multiple_virtual_fido_device_factory.cc",
-        "multiple_virtual_fido_device_factory.h",
-        "virtual_fido_device_discovery.cc",
-        "virtual_fido_device_discovery.h",
-        "virtual_fido_device_factory.cc",
-        "virtual_fido_device_factory.h",
-      ]
-    }
-
-    if (is_mac) {
-      sources += [
-        "mac/fake_touch_id_context.h",
-        "mac/fake_touch_id_context.mm",
-        "mac/scoped_touch_id_test_environment.h",
-        "mac/scoped_touch_id_test_environment.mm",
-      ]
-      deps += [ "//crypto:test_support" ]
-    }
-  }
-}
 
 # This is split from `test_support` because it requires the
 # AuthenticationServices framework to be linked in, and that can't just be done

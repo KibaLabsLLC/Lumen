@@ -434,7 +434,6 @@ component("cpp") {
     "//chromeos/components/security_token_pin",
     "//chromeos/services/network_config/public/mojom",
     "//components/app_restore",
-    "//components/manta/proto",
     "//components/session_manager:base",
     "//components/user_manager",
     "//components/version_info:channel",

@@ -32,7 +32,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
-#include "components/optimization_guide/core/optimization_guide_features.h"
+#include "services/on_device_model/public/cpp/features.h"
 #include "services/on_device_model/ml/chrome_ml.h"
 #include "services/on_device_model/ml/chrome_ml_api.h"
 #include "services/on_device_model/ml/gpu_blocklist.h"
@@ -60,23 +60,23 @@ using odmm::LoadModelResult;
 constexpr uint32_t kReserveTokensForSafety = 2;
 
 const base::FeatureParam<bool> kPreferTextureWeights{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_prefer_texture_weights", true};
 
 const base::FeatureParam<bool> kEnableHostMappedPointer{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_enable_host_mapped_pointer", true};
 
 const base::FeatureParam<bool> kUseLowPower{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_use_low_power", false};
 
 const base::FeatureParam<bool> kAllowFp16{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_allow_fp16", true};
 
 const base::FeatureParam<bool> kUseGpuIrModel{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_use_gpu_ir_model", false};
 
 // Returns the audio encoder CPU thread count to pass to ChromeML, or 0 to keep

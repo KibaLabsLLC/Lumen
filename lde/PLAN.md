@@ -1279,3 +1279,59 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** nothing compiled or run. 110 comment lines still mention a
   `content::` class in prose or in an example stack trace. They are not names
   the compiler sees.
+
+- **The browser-only `components/` tree is deleted.** Started from the 57
+  folders listed for the user (`autofill` 2,342 files, `policy` 3,453,
+  `password_manager`, `omnibox`, `safe_browsing`, `offline_pages`, `signin`,
+  `sync*`, `enterprise`, ...). Removing them removed the account, sync,
+  policy, autofill, history and bookmark layers that sat on top of them, so the
+  cascade went further: about 18,800 deleted files and 255 edited in total.
+  `components/` went from 392 folders to 361. Kept: `viz`, `prefs`, `metrics`,
+  `variations`, `version_info`, `account_id`, `user_education` (the shell uses
+  `user_education/common`), `strings`, `vector_icons` and the rest of the
+  platform layer.
+
+  Cascade folders deleted whole because every file in them was built on a
+  deleted component: `saved_tab_groups`, `sharing_message`, `sync_device_info`,
+  `sync_tab_context`, `sync_user_events`, `send_tab_to_self`, `webdata_services`,
+  `page_content_annotations`, `skills`, `manta`, `personal_context`,
+  `stream_transport`, `webauthn`, `wallet`, `themes`, `touch_to_search`,
+  `user_data_importer`, `account_settings`, `android_autofill`,
+  `browser_apis/{bookmarks,ui_controllers/bookmark_bar}`, `browser_sync`,
+  `consent_auditor`, `notebooks`, `compose`, `device_signals`, `lens`,
+  `lookalikes`, `multistep_filter`, `page_image_service`, `language_detection`,
+  `power_bookmarks`, `search_provider_logos`, `site_token_provider`,
+  `invalidation`, `unified_consent`, `universal_optout`, `search`,
+  `navigation_metrics`, `safety_check`, `regional_capabilities`,
+  `offline_items_collection`, `strike_database`, `shared_highlighting`,
+  `desktop_to_mobile_promos`, `subscription_eligibility`, `ttc`,
+  `record_replay`, `privacy_sandbox`, `passage_embeddings`, `web_distiller`,
+  `actor`, `breadcrumbs`, `critical_actions`, `ownership`, `browser_actuator`,
+  `services/paint_preview_compositor`, and in `chromeos/ash`:
+  `auto_sign_out`, `cros_safety`, `growth`, `sync_wifi`, `policy`, `drivefs`,
+  plus `ash/scanner`.
+
+  Also deleted: the `services/image_annotation` service, `device/fido/enclave`,
+  `services/on_device_model/android`, the `google_apis/common/auth_service`
+  OAuth service, the `pdf`/`webui`/`page_image_service` TS components, and the
+  browser halves of files that stayed. `services/network` no longer keeps a
+  content-settings cookie policy; it allows cookies unless the third-party
+  block flag is set. `components/endpoint_fetcher` lost its OAuth mode.
+  `components/proxy_config` lost the policy tracker. `user_education` lost the
+  `feature_engagement` promo tracker. Every `BUILD.gn` dep on a deleted folder
+  is gone, and so are the six stale source entries that named files which did
+  not exist.
+
+  **Checked:** a scan of every `.cc/.h/.cpp/.mm` outside `third_party/` finds no
+  `#include` of a file this change deleted, except the 15 files listed below. A
+  scan of every `.gn`/`.gni` finds no `//components/<name>` dep whose folder is
+  gone. `git diff --check` is clean and every edited `.gn` file keeps balanced
+  braces. Nothing was compiled: this workspace has no `gn` and no compiler.
+
+  **Not done, needs a product decision** (15 files, 34 includes): the
+  `chromeos/ash/services/device_sync` OAuth/FCM clients (removing them removes
+  Phone Hub, Smart Lock and Nearby Share, about 1,000 files), the
+  `remoting/host` policy watcher and its 12 callers, the `pdf/pdfium` text
+  fragment feature and `google_apis/common/auth_service.h` in `RequestSender`
+  and `DriveApiService`. `components/services`' `CookieSettings` rewrite and
+  the `proxy_config` signature change have no compiled proof.

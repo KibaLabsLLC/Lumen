@@ -101,7 +101,6 @@ source_set("unit_tests") {
     ":views",
     "//base",
     "//base/test:test_support",
-    "//components/feature_engagement/public",
     "//components/strings",
     "//components/user_education/common",
     "//components/user_education/common:events",

@@ -35,7 +35,6 @@ component("webrtc") {
   ]
 
   if (!is_fuchsia) {
-    deps += [ "//components/optimization_guide/core/inference:op_resolver" ]
   }
 
   public_deps = [ "//third_party/tflite" ]

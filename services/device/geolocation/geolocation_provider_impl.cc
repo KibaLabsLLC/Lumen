@@ -21,7 +21,6 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/time/default_tick_clock.h"
 #include "build/build_config.h"
-#include "components/content_settings/core/common/features.h"
 #include "components/device_event_log/device_event_log.h"
 #include "net/base/network_change_notifier.h"
 #include "services/device/geolocation/location_provider_manager.h"
@@ -122,40 +121,28 @@ GeolocationProviderImpl::AddLocationUpdateCallback(
   }
 
   OnClientsChanged();
-  if (base::FeatureList::IsEnabled(
-          content_settings::features::kApproximateGeolocationPermission)) {
-    if (enable_high_accuracy) {
-      // If high accuracy is requested, we prefer to return a cached
-      // high-accuracy result. If one is not available, we fall back to a
-      // cached low-accuracy result.
-      if (high_accuracy_result_) {
-        callback.Run(*high_accuracy_result_);
-      } else if (low_accuracy_result_) {
-        callback.Run(*low_accuracy_result_);
-      }
+  if (enable_high_accuracy) {
+    // If high accuracy is requested, we prefer to return a cached high-accuracy
+    // result. If one is not available, we fall back to a cached low-accuracy
+    // result.
+    if (high_accuracy_result_) {
+      callback.Run(*high_accuracy_result_);
     } else if (low_accuracy_result_) {
       callback.Run(*low_accuracy_result_);
     }
-  } else {
-    if (result_) {
-      callback.Run(*result_);
-    }
+  } else if (low_accuracy_result_) {
+    callback.Run(*low_accuracy_result_);
   }
   return subscription;
 }
 
 mojom::GeopositionResultPtr GeolocationProviderImpl::GetCachedPosition() {
   DCHECK(main_task_runner_->BelongsToCurrentThread());
-  if (base::FeatureList::IsEnabled(
-          content_settings::features::kApproximateGeolocationPermission)) {
-    if (low_accuracy_result_) {
-      return low_accuracy_result_.Clone();
-    }
-    if (high_accuracy_result_) {
-      return high_accuracy_result_.Clone();
-    }
-  } else if (result_) {
-    return result_.Clone();
+  if (low_accuracy_result_) {
+    return low_accuracy_result_.Clone();
+  }
+  if (high_accuracy_result_) {
+    return high_accuracy_result_.Clone();
   }
   return nullptr;
 }
@@ -324,12 +311,7 @@ void GeolocationProviderImpl::OnClientsChanged() {
     // precise location to an approximate location client is not acceptable,
     // whereas returning an approximate location to a precise location client
     // is permissible (e.g., in concurrent mode).
-    if (base::FeatureList::IsEnabled(
-            content_settings::features::kApproximateGeolocationPermission)) {
-      is_running_precise_ = low_accuracy_callbacks_.empty();
-    } else {
-      is_running_precise_ = !high_accuracy_callbacks_.empty();
-    }
+    is_running_precise_ = low_accuracy_callbacks_.empty();
     DoStartProvidersOnGeolocationThread();
   }
 }
@@ -431,10 +413,8 @@ void GeolocationProviderImpl::NotifyClients(
     if (!ValidateGeoposition(*result->get_position())) {
       return;
     }
-    if (base::FeatureList::IsEnabled(
-            content_settings::features::kApproximateGeolocationPermission)) {
-      // When the `kApproximateGeolocationPermission` feature is enabled,
-      // location updates are dispatched to the appropriate callbacks based on
+    {
+      // Location updates are dispatched to the appropriate callbacks based on
       // the `is_precise` flag.
       bool is_precise = result->get_position()->is_precise;
       if (is_precise) {
@@ -460,10 +440,6 @@ void GeolocationProviderImpl::NotifyClients(
           }
         }
       }
-    } else {
-      result_ = std::move(result);
-      high_accuracy_callbacks_.Notify(*result_);
-      low_accuracy_callbacks_.Notify(*result_);
     }
   } else {
     // Errors are broadcast to all clients, regardless of their accuracy

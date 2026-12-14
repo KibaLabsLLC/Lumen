@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//components/enterprise/buildflags/buildflags.gni")
 import("//printing/buildflags/buildflags.gni")
 
 if (enable_printing) {
@@ -14,28 +13,10 @@ if (enable_printing) {
       "//base/test:test_support",
       "//cc:test_support",
       "//components/crash/core/common:crash_key",
-      "//components/enterprise/buildflags",
       "//components/services/print_compositor/public/cpp",
       "//testing/gmock",
       "//testing/gtest",
     ]
 
-    if (enterprise_watermark) {
-      sources += [ "print_watermark_unittest.cc" ]
-
-      data = [
-        "//components/test/data/enterprise/a4_page.pdf",
-        "//components/test/data/enterprise/watermark_pdf_overlay.png",
-        "//components/test/data/enterprise/watermark_pdf_overlay_mac.png",
-        "//components/test/data/enterprise/watermark_pdf_overlay_win.png",
-      ]
-
-      deps += [
-        "//components/enterprise/watermarking",
-        "//components/enterprise/watermarking:watermark_test_utils",
-        "//pdf",
-        "//pdf:pdf_watermark_overlayer",
-      ]
-    }
   }
 }

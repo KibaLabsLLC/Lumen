@@ -121,10 +121,6 @@ namespace net::device_bound_sessions {
 struct CookieAccessCheckParams;
 }  // namespace net::device_bound_sessions
 
-namespace certificate_transparency {
-class ChromeRequireCTDelegate;
-}  // namespace certificate_transparency
-
 namespace domain_reliability {
 class DomainReliabilityMonitor;
 }  // namespace domain_reliability
@@ -1231,9 +1227,6 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
   raw_ptr<net::StaticHttpUserAgentSettings> user_agent_settings_ = nullptr;
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
-  scoped_refptr<certificate_transparency::ChromeRequireCTDelegate>
-      require_ct_delegate_;
-
   std::unique_ptr<SCTAuditingHandler> sct_auditing_handler_;
 #endif  // BUILDFLAG(IS_CT_SUPPORTED)
 

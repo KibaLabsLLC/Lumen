@@ -7,9 +7,6 @@ import("//build/config/chrome_build.gni")
 # Mojo targets whose TypeScript bindings are compiled into
 # //ui/webui/resources/mojo:build_ts and served from chrome://resources/mojo/.
 shared_mojo_targets = [
-  "//components/ntp_tiles:mojo_bindings",
-  "//components/omnibox/browser:mojo_bindings",
-  "//components/omnibox/composebox:mojo_bindings",
   "//mojo/public/mojom/base:base",
   "//mojo/public/mojom/base:protobuf_support",
   "//skia/public/mojom:mojom",
@@ -26,8 +23,6 @@ shared_mojo_targets = [
 
 if (!is_ios) {
   shared_mojo_targets += [
-    "//components/omnibox/browser:fusebox_action_mojo_bindings",
-    "//components/omnibox/browser:suggest_template_info_mojo_bindings",
   ]
 }
 

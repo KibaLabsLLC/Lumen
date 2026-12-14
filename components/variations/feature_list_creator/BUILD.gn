@@ -17,8 +17,6 @@ static_library("feature_list_creator") {
     "//components/metrics_services_manager",
     "//components/variations",
     "//components/variations/service",
-    "//components/webui/flags",
-    "//components/webui/flags:switches",
   ]
 }
 
@@ -38,8 +36,6 @@ source_set("unit_tests") {
     "//components/variations",
     "//components/variations:test_support",
     "//components/variations/service",
-    "//components/webui/flags",
-    "//components/webui/flags:switches",
     "//services/network/public/cpp",
     "//testing/gmock",
     "//testing/gtest",

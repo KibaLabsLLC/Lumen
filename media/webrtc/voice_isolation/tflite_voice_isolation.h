@@ -62,7 +62,7 @@ class COMPONENT_EXPORT(MEDIA_WEBRTC) TfLiteVoiceIsolation
   //
   // Model requirements. MaybeCreate() rejects a model that violates any of
   // them, and the audio service then stops using the model:
-  // - All ops are supported by optimization_guide::TFLiteOpResolver
+  // - All ops are supported by tflite::ops::builtin::BuiltinOpResolver
   //   (kInterpreterCreationFailed).
   // - One float32 input with 640 elements (two 16 kHz DFTs, see
   //   ProcessAudio()) and one float32 output with 1280 elements (per bin:

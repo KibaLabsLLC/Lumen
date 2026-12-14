@@ -93,8 +93,6 @@ test("services_unittests") {
       "//services/audio:tests",
       "//services/data_decoder:tests",
       "//services/device:tests",
-      "//services/image_annotation:tests",
-      "//services/image_annotation/public/cpp:tests",
       "//services/media_session:tests",
       "//services/media_session/public/cpp:tests",
       "//services/on_device_model:tests",
@@ -138,7 +136,6 @@ test("services_unittests") {
 
   if (is_android) {
     deps += [
-      "//components/signin/public/android:java",
       "//services/device:java",
       "//services/media_session/public/cpp/android:media_session_java",
       "//services/tracing:tracing_test_helper_java",
@@ -183,7 +180,6 @@ if (!is_ios) {
     ]
 
     if (is_android) {
-      deps += [ "//components/signin/public/android:java" ]
     }
   }
 }

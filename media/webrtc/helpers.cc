@@ -25,7 +25,7 @@
 #include "third_party/webrtc_overrides/environment.h"
 
 #if !BUILDFLAG(IS_FUCHSIA)
-#include "components/optimization_guide/core/tflite_op_resolver.h"  // nogncheck
+#include "third_party/tflite/src/tensorflow/lite/kernels/builtin_op_resolver.h"
 #endif
 
 namespace media {
@@ -175,9 +175,9 @@ CreateWebRtcAudioProcessingModule(
           env,
           webrtc::make_ref_counted<ChromeTfliteModelHandle>(
               std::move(residual_echo_estimator_model)),
-          std::make_unique<optimization_guide::TFLiteOpResolver>());
+          std::make_unique<tflite::ops::builtin::BuiltinOpResolver>());
     } else {
-      optimization_guide::TFLiteOpResolver op_resolver;
+      tflite::ops::builtin::BuiltinOpResolver op_resolver;
       echo_estimator = webrtc::CreateNeuralResidualEchoEstimator(
           &residual_echo_estimator_model->Get(), &op_resolver);
     }

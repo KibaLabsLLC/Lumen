@@ -4,8 +4,6 @@
 
 module network.mojom;
 
-import "components/content_settings/core/common/content_settings.mojom";
-import "components/content_settings/core/common/content_settings_types.mojom";
 import "mojo/public/mojom/base/time.mojom";
 import "sandbox/policy/mojom/context.mojom";
 import "services/network/public/mojom/cookie_partition_key.mojom";
@@ -17,10 +15,6 @@ import "url/mojom/url.mojom";
 struct CookieManagerParams {
   // Whether or not third party cookies should be blocked.
   bool block_third_party_cookies = false;
-
-  // Content settings for CookieManager.
-  map<content_settings.mojom.ContentSettingsType,
-    array<content_settings.mojom.ContentSettingPatternSource>> content_settings;
 
   // Schemes that unconditionally allow cookies from secure origins.
   // Note: ContentBrowserClient::ShouldTreatURLSchemeAsFirstPartyWhenTopLevel()
@@ -515,13 +509,6 @@ interface CookieManager {
   // the first use of the backing store, otherwise this will have no effect on
   // the CookieManager, returning false to indicate so.
   AllowFileSchemeCookies(bool allow) => (bool success);
-
-  // Sets content settings for cookies. These are used to determine cookie
-  // access and cookie deletion behavior. Will
-  // ack the caller with a callback when settings have been updated.
-  SetContentSettings(
-      content_settings.mojom.ContentSettingsType content_settings_type,
-      array<content_settings.mojom.ContentSettingPatternSource> settings) => ();
 
   // Instructs the cookie store to not discard session only cookies on shutdown.
   SetForceKeepSessionState();

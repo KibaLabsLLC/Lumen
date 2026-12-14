@@ -19,7 +19,6 @@
 #include "ash/capture_mode/video_recording_watcher.h"
 #include "ash/public/cpp/capture_mode/capture_mode_delegate.h"
 #include "ash/public/cpp/session/session_observer.h"
-#include "ash/scanner/scanner_session.h"
 #include "ash/shell.h"
 #include "ash/shell_observer.h"
 #include "ash/system/video_conference/video_conference_common.h"

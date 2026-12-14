@@ -11,7 +11,6 @@ mojom("mojom") {
 
 
   public_deps = [
-    "//components/payments/mojom",
     "//url/mojom:url_mojom_gurl",
   ]
 }

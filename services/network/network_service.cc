@@ -110,10 +110,6 @@
 #include "net/android/http_auth_negotiate_android.h"
 #endif
 
-#if BUILDFLAG(IS_MAC)
-#include "components/enterprise/platform_auth/url_session_url_loader_bridge.h"
-#endif
-
 #if BUILDFLAG(IS_CT_SUPPORTED)
 #include "net/http/transport_security_state.h"
 #include "services/network/sct_auditing/sct_auditing_cache.h"

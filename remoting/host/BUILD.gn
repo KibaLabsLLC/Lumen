@@ -591,7 +591,6 @@ static_library("common") {
     "//base:i18n",
     "//build:branding_buildflags",
     "//components/named_mojo_ipc_server",
-    "//components/policy/core/common",
     "//components/webrtc:thread_wrapper",
     "//crypto",
     "//google_apis",
@@ -652,12 +651,10 @@ static_library("common") {
     deps += [ ":signal_handler" ]
 
     if (!is_android) {
-      deps += [ "//components/policy/core/common:policy_path_constants" ]
     }
   }
 
   if (!is_ios) {
-    deps += [ "//components/policy:generated" ]
   }
 
   if (is_linux) {
@@ -1147,7 +1144,6 @@ source_set("unit_tests") {
   }
 
   if (!is_ios) {
-    deps += [ "//components/policy/core/browser:test_support" ]
   }
 
   if (enable_me2me_host) {
@@ -1347,7 +1343,6 @@ if (enable_me2me_host) {
       ":settings",
       "//base",
       "//base:i18n",
-      "//components/policy/core/common",
       "//components/webrtc:thread_wrapper",
       "//ipc",
       "//mojo/core/embedder",
@@ -1387,7 +1382,6 @@ if (enable_me2me_host) {
     }
 
     if (!is_ios) {
-      deps += [ "//components/policy:generated" ]
     }
 
     if (is_linux) {

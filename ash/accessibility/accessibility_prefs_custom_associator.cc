@@ -17,7 +17,6 @@
 #include "base/notreached.h"
 #include "components/live_caption/pref_names.h"
 #include "components/prefs/pref_service.h"
-#include "components/sync_preferences/pref_service_syncable.h"
 
 namespace ash {
 
@@ -33,7 +32,7 @@ bool PrefNeedsResolution(const AccessibilityPrefBatchEntry& entry) {
 }  // namespace
 
 AccessibilityPrefsCustomAssociator::AccessibilityPrefsCustomAssociator(
-    sync_preferences::PrefServiceSyncable* prefs)
+    PrefService* prefs)
     : enabled_sync_prefs_(GetAccessibilityPrefBatchesWithSyncEnabled()),
       prefs_(prefs) {
   CHECK(g_accessibility_prefs_custom_associator == nullptr);
@@ -44,11 +43,6 @@ AccessibilityPrefsCustomAssociator::AccessibilityPrefsCustomAssociator(
     return;
   }
 
-  for (auto& enabled_sync_pref : enabled_sync_prefs_) {
-    if (PrefNeedsResolution(enabled_sync_pref)) {
-      prefs_->AddSyncedPrefObserver(enabled_sync_pref.pref_name, this);
-    }
-  }
 }
 
 AccessibilityPrefsCustomAssociator::~AccessibilityPrefsCustomAssociator() {
@@ -59,11 +53,6 @@ AccessibilityPrefsCustomAssociator::~AccessibilityPrefsCustomAssociator() {
     return;
   }
 
-  for (auto& enabled_sync_pref : enabled_sync_prefs_) {
-    if (PrefNeedsResolution(enabled_sync_pref)) {
-      prefs_->RemoveSyncedPrefObserver(enabled_sync_pref.pref_name, this);
-    }
-  }
 }
 
 // static
@@ -161,14 +150,6 @@ AccessibilityPrefsCustomAssociator::GetLockedAndAccountStorePrefs() const {
 void AccessibilityPrefsCustomAssociator::ToString() const {
   VLOG(1) << " locked_prefs_: " << locked_prefs_;
   VLOG(1) << " account_store_prefs_: " << account_store_prefs_;
-}
-
-void AccessibilityPrefsCustomAssociator::OnStartedSyncing(
-    std::string_view pref_name,
-    const base::Value& sync_value) {
-  if (!sync_value.is_none()) {
-    TrySetAccountStorePref(pref_name, sync_value);
-  }
 }
 
 }  // namespace ash

@@ -368,10 +368,8 @@ component("network_service") {
     "//base",
     "//base:build_time",
     "//build:chromecast_buildflags",
-    "//components/content_settings/core/common",
     "//components/cookie_config",
     "//components/domain_reliability",
-    "//components/enterprise/buildflags",
     "//components/network_session_configurator/browser",
     "//components/network_session_configurator/common",
     "//components/os_crypt/common",
@@ -424,7 +422,6 @@ component("network_service") {
       "sct_auditing/sct_auditing_reporter.h",
     ]
     deps += [
-      "//components/certificate_transparency",
       "//components/version_info",
     ]
   }
@@ -441,7 +438,6 @@ component("network_service") {
   }
 
   if (is_mac) {
-    deps += [ "//components/enterprise/platform_auth:enterprise_platform_auth" ]
   }
 
   if (enable_vrp_flags) {
@@ -474,7 +470,6 @@ source_set("tests") {
     "chunked_data_pipe_upload_data_stream_unittest.cc",
     "connection_change_observer_unittest.cc",
     "cookie_manager_unittest.cc",
-    "cookie_settings_unittest.cc",
     "cors/cors_url_loader_factory_unittest.cc",
     "cors/cors_url_loader_shared_dictionary_unittest.cc",
     "cors/cors_url_loader_tao_unittest.cc",
@@ -623,7 +618,6 @@ source_set("tests") {
     ":test_support",
     "//base",
     "//base/test:test_support",
-    "//components/enterprise/buildflags",
     "//components/network_session_configurator/browser",
     "//components/os_crypt/browser:test_support",
     "//components/prefs:test_support",
@@ -664,7 +658,6 @@ source_set("tests") {
       "sct_auditing/sct_auditing_handler_unittest.cc",
       "sct_auditing/sct_auditing_reporter_unittest.cc",
     ]
-    deps += [ "//components/certificate_transparency" ]
   }
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

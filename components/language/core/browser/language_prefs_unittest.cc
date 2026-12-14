@@ -19,7 +19,7 @@
 #include "components/language/core/browser/language_prefs_test_util.h"
 #include "components/language/core/browser/pref_names.h"
 #include "components/prefs/scoped_user_pref_update.h"
-#include "components/sync_preferences/testing_pref_service_syncable.h"
+#include "components/prefs/testing_pref_service.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -33,7 +33,7 @@ namespace language {
 class LanguagePrefsTest : public testing::Test {
  protected:
   LanguagePrefsTest()
-      : prefs_(new sync_preferences::TestingPrefServiceSyncable()) {
+      : prefs_(new TestingPrefServiceSimple()) {
     LanguagePrefs::RegisterProfilePrefs(prefs_->registry());
     language_prefs_ = std::make_unique<language::LanguagePrefs>(prefs_.get());
   }
@@ -45,7 +45,7 @@ class LanguagePrefsTest : public testing::Test {
 #endif
   }
 
-  std::unique_ptr<sync_preferences::TestingPrefServiceSyncable> prefs_;
+  std::unique_ptr<TestingPrefServiceSimple> prefs_;
   std::unique_ptr<language::LanguagePrefs> language_prefs_;
 };
 

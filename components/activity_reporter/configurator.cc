@@ -25,7 +25,6 @@
 #include "base/version_info/version_info.h"
 #include "build/branding_buildflags.h"
 #include "components/activity_reporter/constants.h"
-#include "components/policy/core/common/management/platform_management_service.h"
 #include "components/update_client/activity_data_service.h"
 #include "components/update_client/crx_cache.h"
 #include "components/update_client/network.h"
@@ -230,16 +229,8 @@ ActivityReporterConfigurator::GetProtocolHandlerFactory() const {
 std::optional<bool> ActivityReporterConfigurator::IsMachineExternallyManaged()
     const {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-  policy::PlatformManagementService* service =
-      policy::PlatformManagementService::GetInstance();
-  // Use GetManagementAuthorityTrustworthinessForPolicyLoading() instead of
-  // GetManagementAuthorityTrustworthiness(): on Windows, the latter counts
-  // per-user Azure AD workplace joins (personal devices with a linked
-  // work/school account), whereas this reports machine-level management
-  // (device-level join). >= TRUSTED also excludes LOW-trust local policies.
-  return service &&
-         service->GetManagementAuthorityTrustworthinessForPolicyLoading() >=
-             policy::ManagementAuthorityTrustworthiness::TRUSTED;
+  // No policy engine is present, so machine management is unknown.
+  return std::nullopt;
 }
 
 update_client::UpdaterStateProvider

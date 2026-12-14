@@ -289,11 +289,6 @@ const std::string& UserContext::GetReauthProofToken() const {
   return reauth_proof_token_;
 }
 
-const std::optional<password_manager::PasswordHashData>&
-UserContext::GetSyncPasswordData() const {
-  return sync_password_data_;
-}
-
 const std::optional<SamlPasswordAttributes>&
 UserContext::GetSamlPasswordAttributes() const {
   return saml_password_attributes_;
@@ -442,11 +437,6 @@ void UserContext::SetGAPSCookie(const std::string& gaps_cookie) {
 
 void UserContext::SetReauthProofToken(const std::string& reauth_proof_token) {
   reauth_proof_token_ = reauth_proof_token;
-}
-
-void UserContext::SetSyncPasswordData(
-    const password_manager::PasswordHashData& sync_password_data) {
-  sync_password_data_ = {sync_password_data};
 }
 
 void UserContext::SetSamlPasswordAttributes(

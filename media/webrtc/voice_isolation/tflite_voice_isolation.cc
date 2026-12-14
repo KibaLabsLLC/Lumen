@@ -24,7 +24,7 @@
 #include "base/timer/elapsed_timer.h"
 #include "base/trace_event/trace_event.h"
 #include "base/types/expected.h"
-#include "components/optimization_guide/core/tflite_op_resolver.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/builtin_op_resolver.h"
 #include "media/webrtc/voice_isolation/voice_isolation_component.h"
 #include "third_party/tflite/buildflags.h"
 
@@ -348,7 +348,7 @@ base::expected<std::unique_ptr<TfLiteVoiceIsolation>,
                VoiceIsolationCreationResult>
 TfLiteVoiceIsolation::MaybeCreate(const tflite::FlatBufferModel* model) {
   CHECK(model);
-  optimization_guide::TFLiteOpResolver op_resolver;
+  tflite::ops::builtin::BuiltinOpResolver op_resolver;
 
   std::unique_ptr<tflite::Interpreter> interpreter;
   auto builder = tflite::InterpreterBuilder(*model, op_resolver);

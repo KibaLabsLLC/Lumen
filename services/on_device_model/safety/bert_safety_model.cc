@@ -6,7 +6,6 @@
 
 #include "base/metrics/histogram_functions.h"
 #include "base/timer/elapsed_timer.h"
-#include "components/translate/core/language_detection/language_detection_model.h"
 #include "services/on_device_model/public/mojom/on_device_model.mojom.h"
 #include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
 #include "services/on_device_model/safety/bert_safety_op_resolver.h"
@@ -23,12 +22,8 @@ std::unique_ptr<BertSafetyModel> BertSafetyModel::Create(
     mojom::TextSafetyModelParamsPtr params) {
   auto bs_model = base::WrapUnique(new BertSafetyModel());
   bool has_model = false;
-  if (params->language_model.IsValid()) {
-    if (!bs_model->InitLanguageDetection(std::move(params->language_model))) {
-      return nullptr;
-    }
-    has_model = true;
-  }
+  // Language detection needs the translate component, which the desktop shell
+  // does not have. Only the text safety model is supported.
   if (params->safety_model.IsValid()) {
     if (!bs_model->InitTextSafetyModel(std::move(params->safety_model))) {
       return nullptr;
@@ -68,16 +63,6 @@ bool BertSafetyModel::InitTextSafetyModel(base::File model) {
 
   return static_cast<bool>(loaded_bert_model_);
 }
-bool BertSafetyModel::InitLanguageDetection(base::File model) {
-  auto tflite_model =
-      std::make_unique<language_detection::LanguageDetectionModel>();
-  tflite_model->UpdateWithFile(std::move(model));
-
-  language_detector_ = std::make_unique<translate::LanguageDetectionModel>(
-      std::move(tflite_model));
-  return language_detector_->IsAvailable();
-}
-
 void BertSafetyModel::StartSession(
     mojo::PendingReceiver<mojom::TextSafetySession> session) {
   sessions_.Add(this, std::move(session));
@@ -120,21 +105,13 @@ mojom::SafetyInfoPtr BertSafetyModel::ClassifyTextSafety(
     safety_info->class_scores.push_back(category.score);
   }
 
-  if (language_detector_) {
-    safety_info->language = DetectLanguage(text);
-  }
   return safety_info;
 }
 
 mojom::LanguageDetectionResultPtr BertSafetyModel::DetectLanguage(
     std::string_view text) {
-  if (!language_detector_) {
-    return nullptr;
-  }
-  language_detection::Prediction prediction =
-      PredictLanguage(language_detector_->tflite_model(), text);
-  return mojom::LanguageDetectionResult::New(prediction.language,
-                                             prediction.score);
+  // Language detection is not available without the translate component.
+  return nullptr;
 }
 
 }  // namespace on_device_model

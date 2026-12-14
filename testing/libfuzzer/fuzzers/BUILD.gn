@@ -68,22 +68,6 @@ fuzzer_test("snappy_uncompress_fuzzer") {
   seed_corpus = "//third_party/snappy/src/testdata"
 }
 
-fuzzer_test("template_url_parser_fuzzer") {
-  sources = [ "template_url_parser_fuzzer.cc" ]
-  deps = [
-    "//base",
-    "//base:i18n",
-    "//components/search_engines",
-    "//mojo/core/embedder",
-    "//services/data_decoder/public/cpp",
-    "//services/data_decoder/public/cpp:test_support",
-    "//testing/libfuzzer:libfuzzer_base_wrappers",
-    "//third_party/libxml",
-  ]
-  dict = "//third_party/libxml/fuzz/xml.dict"
-  libfuzzer_options = [ "max_len=4096" ]
-}
-
 fuzzer_test("url_parse_proto_fuzzer") {
   sources = [ "url_parse_proto_fuzzer.cc" ]
   deps = [

@@ -20,9 +20,6 @@
 #include "components/variations/feature_list_creator/feature_list_creator_client.h"
 #include "components/variations/platform_field_trials.h"
 #include "components/variations/service/variations_service.h"
-#include "components/webui/flags/flags_state.h"
-#include "components/webui/flags/flags_storage.h"
-#include "components/webui/flags/flags_ui_switches.h"
 
 namespace variations {
 
@@ -30,21 +27,7 @@ void CreateFeatureList(FeatureListCreatorClient& client) {
   CHECK(!base::FeatureList::GetInstance());
 
   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
-  const bool no_experiments =
-      command_line->HasSwitch(::switches::kNoExperiments);
-  std::unique_ptr<flags_ui::FlagsStorage> flags_storage;
-  flags_ui::FlagsState* flags_state = nullptr;
-  if (!no_experiments) {
-    TRACE_EVENT0("startup", "variations::CreateFeatureList::ConvertFlags");
-    flags_storage = client.CreateFlagsStorage();
-    CHECK(flags_storage);
-    flags_state = &client.GetFlagsState();
-    flags_state->ConvertFlagsToSwitches(
-        flags_storage.get(), command_line, flags_ui::kAddSentinels,
-        ::switches::kEnableFeatures, ::switches::kDisableFeatures);
-  }
 
-  // Update command-line crash keys after `about:flags` switch conversion.
   crash_keys::SetFeaturesFromCommandLine(*command_line);
   crash_keys::SetSwitchesFromCommandLine(*command_line,
                                          client.GetSwitchFilter());
@@ -58,10 +41,6 @@ void CreateFeatureList(FeatureListCreatorClient& client) {
 
   auto feature_list = std::make_unique<base::FeatureList>();
   std::vector<std::string> variation_ids;
-  if (!no_experiments) {
-    variation_ids = flags_state->RegisterAllFeatureVariationParameters(
-        flags_storage.get(), feature_list.get());
-  }
   client.WillSetUpFieldTrials(*feature_list);
 
   VariationsService& variations_service =

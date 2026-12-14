@@ -9,7 +9,6 @@ source_set("common") {
     "switches.h",
   ]
   deps = [
-    "//components/content_settings/core/common",
     "//url",
   ]
 }

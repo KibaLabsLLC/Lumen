@@ -4,18 +4,12 @@
 
 source_set("policy") {
   sources = [
-    "headless_mode_policy.cc",
-    "headless_mode_policy.h",
-    "headless_mode_policy_handler.cc",
-    "headless_mode_policy_handler.h",
     "headless_mode_prefs.cc",
     "headless_mode_prefs.h",
   ]
 
   deps = [
     "//base",
-    "//components/policy:generated",
-    "//components/policy/core/browser",
     "//components/prefs",
   ]
 }

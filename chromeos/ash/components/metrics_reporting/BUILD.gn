@@ -49,7 +49,6 @@ component("metrics_reporting") {
   ]
 
   deps = [
-    "//components/content_settings/core/common",
     "//components/pref_registry",
     "//components/reporting/util:status",
   ]

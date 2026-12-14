@@ -10,7 +10,6 @@ source_set("clients") {
     ":test_support",
 
     # Mirroring Service needs the video accelerated encoder mojom interfaces.
-    "//components/mirroring/service:mirroring_service",
 
     # TODO(xhwang): Only allow //media/mojo/services:unit_tests
     "//media/mojo:test_support",

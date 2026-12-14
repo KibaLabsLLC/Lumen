@@ -16,7 +16,7 @@
 #include "base/time/time.h"
 #include "base/timer/elapsed_timer.h"
 #include "base/trace_event/trace_event.h"
-#include "components/optimization_guide/core/optimization_guide_features.h"
+#include "services/on_device_model/public/cpp/features.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "services/on_device_model/backend.h"
@@ -31,7 +31,7 @@ constexpr char kIdleDisconnectReason[] = "Disconnected due to idle timeout.";
 
 // The amount of time a session can remain inactive before the model unloads.
 const base::FeatureParam<base::TimeDelta> kModelIdleTimeout{
-    &optimization_guide::features::kOptimizationGuideModelExecution,
+    &features::kOnDeviceModelExecution,
     "on_device_model_active_session_idle_timeout", kDefaultModelIdleTimeout};
 
 constexpr base::TimeDelta kAsrIdleTimerUpdateInterval = base::Seconds(10);

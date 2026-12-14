@@ -10,7 +10,6 @@
 #include "chromeos/ash/components/carrier_lock/common.h"
 #include "chromeos/ash/components/network/network_3gpp_handler.h"
 #include "chromeos/ash/components/network/network_state_handler_observer.h"
-#include "components/gcm_driver/gcm_driver.h"
 #include "components/session_manager/core/session_manager_observer.h"
 #include "net/base/backoff_entry.h"
 
@@ -90,7 +89,6 @@ class COMPONENT_EXPORT(CHROMEOS_ASH_COMPONENTS_CARRIER_LOCK) CarrierLockManager
   // For testing, use CreateForTesting()
   static std::unique_ptr<CarrierLockManager> Create(
       PrefService*,
-      gcm::GCMDriver*,
       scoped_refptr<network::SharedURLLoaderFactory>);
 
   // Register local preferences to keep configuration state between reboots

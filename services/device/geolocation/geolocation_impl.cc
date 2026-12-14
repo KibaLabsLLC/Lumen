@@ -11,7 +11,6 @@
 #include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
-#include "components/content_settings/core/common/features.h"
 #include "services/device/geolocation/geolocation_context.h"
 #include "services/device/public/mojom/geoposition.mojom.h"
 
@@ -173,9 +172,7 @@ void GeolocationImpl::OnLocationUpdate(const mojom::GeopositionResult& result) {
   }
 
   current_result_ = result.Clone();
-  if (position_override_ && current_result_->is_position() &&
-      base::FeatureList::IsEnabled(
-          content_settings::features::kApproximateGeolocationPermission)) {
+  if (position_override_ && current_result_->is_position()) {
     // Normal provider updates already have `is_precise` set by
     // GeolocationProviderImpl based on the subscription accuracy. When a
     // position override is active (e.g. via DevTools/BiDi emulation), the

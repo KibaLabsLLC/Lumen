@@ -142,7 +142,6 @@ source_set("unit_tests") {
     ":features",
     ":remoting_service",
     "//base/test:test_support",
-    "//components/policy/core/common:test_support",
     "//components/viz/service",
     "//media:test_support",
     "//remoting/host:common",

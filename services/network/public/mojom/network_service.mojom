@@ -4,7 +4,6 @@
 
 module network.mojom;
 
-import "components/content_settings/core/common/content_settings.mojom";
 import "mojo/public/mojom/base/big_buffer.mojom";
 import "mojo/public/mojom/base/byte_string.mojom";
 import "mojo/public/mojom/base/file.mojom";

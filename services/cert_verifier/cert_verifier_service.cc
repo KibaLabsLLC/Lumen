@@ -22,7 +22,6 @@
 #include "services/network/public/mojom/cert_verifier_service.mojom.h"
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
-#include "components/certificate_transparency/chrome_require_ct_delegate.h"
 #include "services/network/public/mojom/network_context.mojom.h"
 #endif  // BUILDFLAG(IS_CT_SUPPORTED)
 
@@ -171,14 +170,7 @@ void CertVerifierServiceImpl::WaitUntilNextUpdateForTesting(
 #if BUILDFLAG(IS_CT_SUPPORTED)
 void CertVerifierServiceImpl::SetCTPolicy(
     network::mojom::CTPolicyPtr ct_policy) {
-  scoped_refptr<certificate_transparency::ChromeRequireCTDelegate>
-      require_ct_delegate = base::MakeRefCounted<
-          certificate_transparency::ChromeRequireCTDelegate>();
-  require_ct_delegate->UpdateCTPolicies(ct_policy->excluded_hosts,
-                                        ct_policy->excluded_spkis);
-  instance_params_.require_ct_delegate = std::move(require_ct_delegate);
-  CHECK(service_factory_impl_);
-  UpdateVerifierData(service_factory_impl_->get_impl_params());
+  // The desktop shell has no enterprise certificate transparency policy.
 }
 #endif
 

@@ -104,7 +104,6 @@ group("perf_without_chrome") {
 
   # Runs a script which generates the ad tagging ruleset.
   if (!is_ios) {
-    data_deps += [ "//components/subresource_filter/tools:index_ruleset" ]
   }
 }
 

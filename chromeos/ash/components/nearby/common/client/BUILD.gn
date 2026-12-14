@@ -15,7 +15,6 @@ source_set("client") {
 
   deps = [
     "//base",
-    "//components/signin/public/identity_manager",
     "//net",
     "//net/traffic_annotation",
     "//services/network/public/cpp",

@@ -83,7 +83,6 @@ static_library("common") {
 
   deps += [
     "//base:i18n",
-    "//components/policy:policy_code_generate",
     "//components/webrtc:thread_wrapper",
     "//google_apis",
     "//mojo/core/embedder",

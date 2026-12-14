@@ -79,7 +79,6 @@ component("global_media_controls") {
   ]
 
   deps += [
-    "//components/favicon/core",
     "//components/global_media_controls/public/mojom:device_service",
   ]
 

@@ -13,7 +13,6 @@ python_binary("grit") {
   pydeps_file = "grit.pydeps"
   if (build_with_chromium) {
     # Imported dynamically when gathering policy_template_metafile nodes
-    # (//components/policy/resources/policy_templates.py).
     inputs = [
       "//third_party/pyyaml/__init__.py",
       "//third_party/pyyaml/composer.py",

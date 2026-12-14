@@ -36,7 +36,6 @@
 #include "base/version.h"
 #include "build/branding_buildflags.h"
 #include "build/build_config.h"
-#include "components/enterprise/browser/groups/groups_prefs.h"
 #include "components/language/core/browser/locale_util.h"
 #include "components/metrics/field_trials_provider.h"
 #include "components/metrics/metrics_features.h"
@@ -655,24 +654,8 @@ bool VariationsFieldTrialCreator::IsSeedForFutureMilestone(bool is_safe_seed) {
 
 base::flat_set<std::string>
 VariationsFieldTrialCreator::GetEnterpriseGroupsFromPrefs() {
-  base::flat_set<std::string> groups;
-  if (!client_->IsChromeEnterpriseCoreSupported()) {
-    return groups;
-  }
-
-  RemovePrefsForDeletedProfiles(
-      enterprise_groups::kEnterpriseGroupsProfilePref);
-
-  AddGroupsFromList(
-      local_state()->GetList(enterprise_groups::kEnterpriseGroupsBrowserPref),
-      groups);
-
-  const base::DictValue& profiles_dict =
-      local_state()->GetDict(enterprise_groups::kEnterpriseGroupsProfilePref);
-  for (const auto profile : profiles_dict) {
-    AddGroupsFromList(profile.second.GetList(), groups);
-  }
-  return groups;
+  // Enterprise browser groups are gone from this tree.
+  return base::flat_set<std::string>();
 }
 
 base::flat_set<uint64_t>

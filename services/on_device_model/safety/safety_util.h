@@ -5,7 +5,6 @@
 #ifndef SERVICES_ON_DEVICE_MODEL_SAFETY_SAFETY_UTIL_H_
 #define SERVICES_ON_DEVICE_MODEL_SAFETY_SAFETY_UTIL_H_
 
-#include "components/translate/core/language_detection/language_detection_model.h"
 
 namespace on_device_model {
 

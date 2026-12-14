@@ -6,7 +6,6 @@
 #define ASH_PUBLIC_CPP_CORAL_DELEGATE_H_
 
 #include "ash/public/cpp/ash_public_export.h"
-#include "ash/public/cpp/scanner/scanner_delegate.h"
 #include "base/i18n/language_tag.h"
 #include "chromeos/ash/services/coral/public/mojom/coral_service.mojom.h"
 

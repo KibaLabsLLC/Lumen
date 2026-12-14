@@ -23,7 +23,6 @@ source_set("passage_embeddings") {
     "passage_embeddings_service.h",
   ]
   public_deps = [
-    "//components/optimization_guide/core/inference:op_resolver",
     "//mojo/public/cpp/bindings",
     "//services/passage_embeddings/public/mojom",
     "//third_party/sentencepiece",

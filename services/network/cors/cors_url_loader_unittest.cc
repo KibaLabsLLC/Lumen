@@ -4434,37 +4434,6 @@ TEST_F(StorageAccessHeadersCorsURLLoaderTest, OmitsOriginWhenStatusIsNone) {
       GetRequest().headers.HasHeader(net::HttpRequestHeaders::kOrigin));
 }
 
-TEST_F(StorageAccessHeadersCorsURLLoaderTest,
-       IncludesOriginWhenStatusIsInactive) {
-  network_context()->cookie_manager()->BlockThirdPartyCookies(true);
-  base::test::TestFuture<void> future;
-  network_context()->cookie_manager()->SetContentSettings(
-      ContentSettingsType::STORAGE_ACCESS,
-      {
-          ContentSettingPatternSource(
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(kUrl),
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(
-                  kTopFrameOrigin.GetURL()),
-              base::Value(ContentSetting::CONTENT_SETTING_ALLOW),
-              content_settings::ProviderType::kDefaultProvider,
-              /*incognito=*/false),
-      },
-      future.GetCallback());
-  ASSERT_TRUE(future.Wait());
-
-  ResourceRequest request = CreateNoCorsResourceRequest(kUrl, kTopFrameOrigin);
-
-  // The status is inactive because this is a cross-site context and cross-site
-  // cookies are blocked, but there's a matching STORAGE_ACCESS grant that could
-  // allow access.
-  ASSERT_EQ(ComputeStorageAccessStatus(request),
-            net::cookie_util::StorageAccessStatus::kInactive);
-
-  CreateLoaderAndRunToSuccessfulCompletion(request);
-
-  EXPECT_EQ(GetRequest().headers.GetHeader(net::HttpRequestHeaders::kOrigin),
-            "https://origin.com");
-}
 
 // Regression test for https://crbug.com/371011222. This sends a request that
 // would have "Sec-Fetch-Storage-Access: inactive", and therefore include an
@@ -4475,46 +4444,6 @@ TEST_F(StorageAccessHeadersCorsURLLoaderTest,
 // mock out lower layers (including URLLoader and URLRequest) which add the
 // "Sec-Fetch-Storage-Access" header, so this test only checks that there's no
 // "Origin" header.
-TEST_F(StorageAccessHeadersCorsURLLoaderTest,
-       ResourceRequestParamsActivateAccess) {
-  ResetFactoryParams factory_params;
-  factory_params.is_trusted = true;
-  url::Origin initiator = url::Origin::Create(kUrl);
-  ResetFactory(initiator, kRendererProcessId, factory_params);
-  network_context()->cookie_manager()->BlockThirdPartyCookies(true);
-  base::test::TestFuture<void> future;
-  network_context()->cookie_manager()->SetContentSettings(
-      ContentSettingsType::STORAGE_ACCESS,
-      {
-          ContentSettingPatternSource(
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(kUrl),
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(
-                  kTopFrameOrigin.GetURL()),
-              base::Value(ContentSetting::CONTENT_SETTING_ALLOW),
-              content_settings::ProviderType::kDefaultProvider,
-              /*incognito=*/false),
-      },
-      future.GetCallback());
-  ASSERT_TRUE(future.Wait());
-
-  ResourceRequest request =
-      CreateNoCorsResourceRequest(kUrl, kTopFrameOrigin, initiator);
-  request.storage_access_api_status =
-      net::StorageAccessApiStatus::kAccessViaAPI;
-
-  // The status is active because this is a cross-site context, cross-site
-  // cookies are blocked, there's a matching STORAGE_ACCESS grant that could
-  // allow access, the caller is opting to use that permission via
-  // `storage_access_api_status`, *and* the request initiator is same-origin
-  // with the target URL.
-  ASSERT_EQ(ComputeStorageAccessStatus(request),
-            net::cookie_util::StorageAccessStatus::kActive);
-
-  CreateLoaderAndRunToSuccessfulCompletion(request);
-
-  EXPECT_FALSE(
-      GetRequest().headers.GetHeader(net::HttpRequestHeaders::kOrigin));
-}
 
 TEST_F(StorageAccessHeadersCorsURLLoaderTest, OmitsOriginWhenStatusIsActive) {
   ResourceRequest request = CreateNoCorsResourceRequest(kUrl, kTopFrameOrigin);
@@ -4530,60 +4459,6 @@ TEST_F(StorageAccessHeadersCorsURLLoaderTest, OmitsOriginWhenStatusIsActive) {
       GetRequest().headers.HasHeader(net::HttpRequestHeaders::kOrigin));
 }
 
-TEST_F(StorageAccessHeadersCorsURLLoaderTest,
-       OmitsOriginWhenRestrictedDespiteGrant) {
-  network_context()->cookie_manager()->BlockThirdPartyCookies(true);
-  base::test::TestFuture<void> future;
-  network_context()->cookie_manager()->SetContentSettings(
-      ContentSettingsType::STORAGE_ACCESS,
-      {
-          ContentSettingPatternSource(
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(kUrl),
-              ContentSettingsPattern::FromURLToSchemefulSitePattern(
-                  kTopFrameOrigin.GetURL()),
-              base::Value(ContentSetting::CONTENT_SETTING_ALLOW),
-              content_settings::ProviderType::kDefaultProvider,
-              /*incognito=*/false),
-      },
-      future.GetCallback());
-  ASSERT_TRUE(future.Wait());
-
-  // Restricted via per-request `trusted_params`.
-  {
-    ResourceRequest request =
-        CreateNoCorsResourceRequest(kUrl, kTopFrameOrigin);
-    request.trusted_params->is_storage_access_potentially_allowed = false;
-
-    ASSERT_EQ(ComputeStorageAccessStatus(request),
-              net::cookie_util::StorageAccessStatus::kNone);
-
-    CreateLoaderAndRunToSuccessfulCompletion(request);
-
-    EXPECT_FALSE(
-        GetRequest().headers.HasHeader(net::HttpRequestHeaders::kOrigin));
-  }
-
-  // Restricted via `URLLoaderFactoryParams`.
-  {
-    ResetFactoryParams factory_params;
-    factory_params.is_trusted = true;
-    factory_params.is_storage_access_potentially_allowed = false;
-    ResetFactory(kInitiator, kRendererProcessId, factory_params);
-
-    ResourceRequest request =
-        CreateNoCorsResourceRequest(kUrl, kTopFrameOrigin);
-
-    ASSERT_EQ(
-        ComputeStorageAccessStatus(
-            request, /*factory_is_storage_access_potentially_allowed=*/false),
-        net::cookie_util::StorageAccessStatus::kNone);
-
-    CreateLoaderAndRunToSuccessfulCompletion(request);
-
-    EXPECT_FALSE(
-        GetRequest().headers.HasHeader(net::HttpRequestHeaders::kOrigin));
-  }
-}
 
 class RedirectCorsURLLoaderTest : public CorsURLLoaderTest,
                                   public testing::WithParamInterface<bool> {

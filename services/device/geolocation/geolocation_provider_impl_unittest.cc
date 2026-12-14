@@ -24,7 +24,6 @@
 #include "base/test/with_feature_override.h"
 #include "base/threading/thread_checker.h"
 #include "base/time/time.h"
-#include "components/content_settings/core/common/features.h"
 #include "services/device/geolocation/fake_location_provider.h"
 #include "services/device/public/cpp/device_features.h"
 #include "services/device/public/cpp/geolocation/location_system_permission_status.h"
@@ -144,11 +143,6 @@ class GeolocationProviderTest : public testing::Test {
 class GeolocationProviderApproxGeoTest : public GeolocationProviderTest {
  protected:
   GeolocationProviderApproxGeoTest() {
-    feature_list_.InitWithFeatures(
-        /*enabled_features=*/{content_settings::features::
-                                  kApproximateGeolocationPermission},
-        /*disabled_features=*/{});
-
     // Create a precise position result.
     precise_position_result_ =
         mojom::GeopositionResult::NewPosition(mojom::Geoposition::New());
@@ -237,19 +231,7 @@ TEST_F(GeolocationProviderTest, StartStop) {
   EXPECT_TRUE(provider()->IsRunning());
 }
 
-class GeolocationProviderTestWithApproxLocation
-    : public base::test::WithFeatureOverride,
-      public GeolocationProviderTest {
- public:
-  GeolocationProviderTestWithApproxLocation()
-      : base::test::WithFeatureOverride(
-            content_settings::features::kApproximateGeolocationPermission) {}
-};
-
-INSTANTIATE_FEATURE_OVERRIDE_TEST_SUITE(
-    GeolocationProviderTestWithApproxLocation);
-
-TEST_P(GeolocationProviderTestWithApproxLocation, StalePositionNotSent) {
+TEST_F(GeolocationProviderTest, StalePositionNotSent) {
   SetFakeLocationProviderManager();
   SetSystemPermission(LocationSystemPermissionStatus::kAllowed);
 

@@ -31,7 +31,6 @@ if (!is_android && !is_ios) {
       "//components/prefs",
       "//components/soda",
       "//components/soda:constants",
-      "//components/sync_preferences",
       "//media",
       "//media/mojo/mojom",
       "//mojo/public/cpp/bindings",
@@ -49,7 +48,6 @@ if (!is_android && !is_ios) {
         "views/format_constants.h",
         "views/translation_view_wrapper.cc",
         "views/translation_view_wrapper.h",
-        "views/translation_view_wrapper_base.cc",
         "views/translation_view_wrapper_base.h",
       ]
 
@@ -59,7 +57,6 @@ if (!is_android && !is_ios) {
         "//components/language/core/common",
         "//components/on_device_translation/buildflags",
         "//components/strings",
-        "//components/translate/core/browser",
         "//components/vector_icons",
         "//third_party/re2",
         "//ui/accessibility",
@@ -85,8 +82,6 @@ if (!is_android && !is_ios) {
       "google_api_translation_dispatcher.h",
       "greedy_text_stabilizer.cc",
       "greedy_text_stabilizer.h",
-      "live_translate_controller.cc",
-      "live_translate_controller.h",
       "translation_dispatcher.h",
     ]
 
@@ -101,7 +96,6 @@ if (!is_android && !is_ios) {
       "//components/prefs",
       "//components/soda",
       "//components/soda:constants",
-      "//components/sync_preferences",
       "//google_apis",
       "//media",
       "//media/mojo/mojom",
@@ -135,7 +129,6 @@ if (!is_android && !is_ios) {
       "google_api_translation_dispatcher_unittest.cc",
       "greedy_text_stabilizer_unittest.cc",
       "live_caption_bubble_settings_unittest.cc",
-      "live_translate_controller_unittest.cc",
       "translation_util_unittest.cc",
     ]
 
@@ -148,7 +141,6 @@ if (!is_android && !is_ios) {
       "//components/live_caption:constants",
       "//components/prefs",
       "//components/prefs:test_support",
-      "//components/sync_preferences:test_support",
       "//media",
       "//media/mojo/mojom:speech_recognition",
       "//mojo/public/cpp/bindings",

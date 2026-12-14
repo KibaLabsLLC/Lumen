@@ -24,8 +24,6 @@
 #include "ash/public/cpp/desk_template.h"
 #include "ash/public/cpp/nearby_share_delegate.h"
 #include "ash/public/cpp/saved_desk_delegate.h"
-#include "ash/public/cpp/scanner/scanner_delegate.h"
-#include "ash/public/cpp/scanner/scanner_feedback_info.h"
 #include "ash/public/cpp/tab_strip_delegate.h"
 #include "ash/system/focus_mode/focus_mode_delegate.h"
 #include "ash/system/focus_mode/sounds/youtube_music/youtube_music_client.h"

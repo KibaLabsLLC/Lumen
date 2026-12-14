@@ -46,8 +46,6 @@
 #endif  // BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
-#include "components/certificate_transparency/chrome_ct_policy_enforcer.h"
-#include "components/certificate_transparency/chrome_require_ct_delegate.h"
 #include "services/network/public/mojom/ct_log_info.mojom.h"
 #endif
 
@@ -102,18 +100,6 @@ internal::CertVerifierServiceImpl* GetNewCertVerifierImpl(
     UpdateCertVerifierInstanceParams(
         creation_params->initial_additional_certificates, &instance_params);
   }
-#if BUILDFLAG(IS_CT_SUPPORTED)
-  scoped_refptr<certificate_transparency::ChromeRequireCTDelegate>
-      require_ct_delegate = base::MakeRefCounted<
-          certificate_transparency::ChromeRequireCTDelegate>();
-  if (creation_params->ct_policy) {
-    require_ct_delegate->UpdateCTPolicies(
-        creation_params->ct_policy->excluded_hosts,
-        creation_params->ct_policy->excluded_spkis);
-  }
-  instance_params.require_ct_delegate = std::move(require_ct_delegate);
-#endif
-
   std::unique_ptr<net::CertVerifierWithUpdatableProc> cert_verifier =
       CreateCertVerifier(cert_net_fetcher, impl_params, instance_params);
 
@@ -228,37 +214,6 @@ scoped_refptr<net::CRLSet> ParseCRLSet(mojo_base::BigBuffer crl_set) {
   return result;
 }
 
-#if BUILDFLAG(IS_CT_SUPPORTED)
-// Filters `log_list` for disqualified logs, returning them as sorted vectors
-// in `disqualified_logs`. Stores the operator history and log type of all logs
-// in `log_info`, suitable for use with a `CTPolicyEnforcer`.
-void ComputeCTLogInfo(
-    const std::vector<network::mojom::CTLogInfoPtr>& log_list,
-    std::vector<std::pair<std::string, base::Time>>* disqualified_logs,
-    std::map<std::string, certificate_transparency::LogInfo>* log_info) {
-  for (const auto& log : log_list) {
-    std::string log_id(
-        base::as_string_view(crypto::hash::Sha256(log->public_key)));
-    if (log->disqualified_at) {
-      disqualified_logs->emplace_back(log_id, log->disqualified_at.value());
-    }
-    certificate_transparency::OperatorHistoryEntry entry;
-    entry.current_operator = log->current_operator;
-    for (const auto& previous_operator : log->previous_operators) {
-      entry.previous_operators.emplace_back(previous_operator->name,
-                                            previous_operator->end_time);
-    }
-    certificate_transparency::LogInfo info;
-    info.operator_history = entry;
-    info.log_type = log->log_type;
-    (*log_info)[log_id] = info;
-  }
-
-  std::sort(std::begin(*disqualified_logs), std::end(*disqualified_logs));
-}
-
-#endif
-
 }  // namespace
 
 CertVerifierServiceFactoryImpl::CertVerifierServiceFactoryImpl(
@@ -360,15 +315,10 @@ void CertVerifierServiceFactoryImpl::UpdateCtLogListImpl(
 
   proc_params_.ct_logs = std::move(ct_logs);
 
-  std::vector<std::pair<std::string, base::Time>> disqualified_logs;
-  std::map<std::string, certificate_transparency::LogInfo> log_info;
-  ComputeCTLogInfo(log_list, &disqualified_logs, &log_info);
-
+  // There is no Chrome certificate transparency policy in the desktop shell, so
+  // use the default enforcer.
   proc_params_.ct_policy_enforcer =
-      base::MakeRefCounted<certificate_transparency::ChromeCTPolicyEnforcer>(
-          update_time, std::move(disqualified_logs), std::move(log_info),
-          base::FeatureList::IsEnabled(
-              net::features::kEnforceOneRfc6962CtPolicy));
+      base::MakeRefCounted<net::DefaultCTPolicyEnforcer>();
 }
 #endif  // BUILDFLAG(IS_CT_SUPPORTED)
 

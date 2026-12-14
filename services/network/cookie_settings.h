@@ -10,17 +10,11 @@
 #include <vector>
 
 #include "base/component_export.h"
-#include "base/containers/flat_map.h"
-#include "base/memory/raw_ptr.h"
 #include "base/types/optional_ref.h"
-#include "components/content_settings/core/common/content_settings.h"
-#include "components/content_settings/core/common/content_settings_pattern.h"
-#include "components/content_settings/core/common/content_settings_types.h"
-#include "components/content_settings/core/common/content_settings_utils.h"
-#include "components/content_settings/core/common/cookie_settings_base.h"
-#include "components/content_settings/core/common/host_indexed_content_settings.h"
 #include "net/base/network_delegate.h"
 #include "net/cookies/canonical_cookie.h"
+#include "net/cookies/cookie_constants.h"
+#include "net/cookies/cookie_partition_key.h"
 #include "net/cookies/cookie_setting_override.h"
 #include "net/cookies/cookie_util.h"
 #include "services/network/public/cpp/session_cookie_delete_predicate.h"
@@ -40,15 +34,19 @@ class Origin;
 namespace network {
 
 // Handles cookie access and deletion logic for the network service.
-class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
-    : public content_settings::CookieSettingsBase {
+//
+// The desktop shell has no per-site content settings: there is no browser and
+// no settings page. Cookies are therefore allowed by default. A caller can
+// still block third-party cookies, and the scheme lists below exempt schemes
+// from that block.
+class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings {
  public:
   CookieSettings();
 
   CookieSettings(const CookieSettings&) = delete;
   CookieSettings& operator=(const CookieSettings&) = delete;
 
-  ~CookieSettings() override;
+  ~CookieSettings();
 
   void set_block_third_party_cookies(bool block_third_party_cookies) {
     block_third_party_cookies_ = block_third_party_cookies;
@@ -83,35 +81,28 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
         third_party_cookies_allowed_schemes.end());
   }
 
-  void set_content_settings(ContentSettingsType type,
-                            const ContentSettingsForOneType& settings);
-
   // Returns a predicate that takes the domain of a cookie and a bool whether
   // the cookie is secure and returns true if the cookie should be deleted on
-  // exit.
+  // exit. There are no session-only origins without content settings, so the
+  // predicate is empty.
   DeleteCookiePredicate CreateDeleteCookieOnExitPredicate() const;
 
-  // content_settings::CookieSettingsBase:
   bool ShouldIgnoreSameSiteRestrictions(
       const GURL& url,
       const net::SiteForCookies& site_for_cookies,
-      const url::Origin& top_level_origin) const override;
+      const url::Origin& top_level_origin) const;
 
-  // Returns kStateDisallowed iff the given |url| has to be requested over
-  // connection that is not tracked by the server. Usually is kStateAllowed,
-  // unless user privacy settings block cookies from being get or set.
-  // It may be set to kPartitionedStateAllowedOnly if the request allows
-  // partitioned state to be sent over the connection, but unpartitioned
-  // state should be blocked.
+  // Returns kStateDisallowed iff the given `url` has to be requested over a
+  // connection that is not tracked by the server, because third-party cookies
+  // are blocked for the request.
   net::NetworkDelegate::PrivacySetting IsPrivacyModeEnabled(
       const GURL& url,
       const net::SiteForCookies& site_for_cookies,
       base::optional_ref<const url::Origin> top_frame_origin,
       net::CookieSettingOverrides overrides) const;
 
-  // Returns true and maybe update `cookie_inclusion_status` to include reason
-  // to warn about the given cookie if it is accessible according to user
-  // cookie-blocking settings.
+  // Returns true and maybe update `cookie_inclusion_status` with a reason when
+  // the cookie is blocked.
   bool IsCookieAccessible(
       const net::CanonicalCookie& cookie,
       const GURL& url,
@@ -120,13 +111,10 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
       net::CookieSettingOverrides overrides,
       net::CookieInclusionStatus* cookie_inclusion_status) const;
 
-  // Annotates `maybe_included_cookies` and `excluded_cookies` with
-  // ExclusionReasons if needed, per user's cookie blocking settings, and
-  // ensures that all excluded cookies from `maybe_included_cookies` are moved
-  // to `excluded_cookies`.  Returns false if the CookieSettings blocks access
-  // to all cookies; true otherwise. Does not change the relative ordering of
-  // the cookies in `maybe_included_cookies`, since this order is important when
-  // building the cookie line.
+  // Annotates `maybe_included_cookies` and `excluded_cookies` with exclusion
+  // reasons if needed, and moves the blocked cookies from
+  // `maybe_included_cookies` to `excluded_cookies`. Keeps the relative order of
+  // the cookies that stay. Returns false if all cookies are blocked.
   bool AnnotateAndMoveUserBlockedCookies(
       const GURL& url,
       const net::SiteForCookies& site_for_cookies,
@@ -135,14 +123,10 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
       net::CookieAccessResultList& maybe_included_cookies,
       net::CookieAccessResultList& excluded_cookies) const;
 
-  // Check content settings to decide whether to allow PST operations from a
-  // given top level site. PST for specific origins can be disabled through
-  // content settings.
+  // Private state tokens have no per-site setting in the desktop shell, so they
+  // are always allowed.
   bool ArePrivateStateTokensAllowed(const GURL& primary_url) const {
-    ContentSetting setting =
-        GetContentSetting(primary_url, primary_url,
-                          ContentSettingsType::COOKIES, /*info=*/nullptr);
-    return (setting == CONTENT_SETTING_ALLOW);
+    return true;
   }
 
   bool ShouldAlwaysAllowCookiesForTesting(
@@ -151,76 +135,49 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
       net::CookieSettingOverrides overrides =
           net::CookieSettingOverrides()) const;
 
- private:
-  // content_settings::CookieSettingsBase:
-  bool ShouldAlwaysAllowCookies(
-      const GURL& url,
-      const GURL& first_party_url,
-      net::CookieSettingOverrides overrides) const override;
-  ContentSetting GetContentSetting(
-      const GURL& primary_url,
-      const GURL& secondary_url,
-      ContentSettingsType content_type,
-      content_settings::SettingInfo* info) const override;
-  bool IsThirdPartyCookiesAllowedScheme(std::string_view scheme) const override;
-  bool ShouldBlockThirdPartyCookies(
-      base::optional_ref<const url::Origin> top_frame_origin,
-      net::CookieSettingOverrides overrides) const override;
+  // Returns the access semantics to apply to cookies of `domain`. There are no
+  // per-site settings, so the legacy semantics apply.
+  net::CookieAccessSemantics GetCookieAccessSemanticsForDomain(
+      const std::string& domain) const;
 
-  // Returns true iff any of the ways of enabling third-party cookies
-  // restrictions are enabled.
-  bool IsThirdPartyPhaseoutEnabled(
-      base::optional_ref<const url::Origin> top_frame_origin,
-      net::CookieSettingOverrides overrides) const;
+  // Returns the cookie scope semantics to apply to `domain`. The desktop shell
+  // does not change the legacy scope.
+  net::CookieScopeSemantics GetCookieScopeSemanticsForDomain(
+      std::string_view domain) const;
 
-  // Returns a vector of host-indexed content settings associated with the input
-  // `type`. Each element of the vector corresponds to a Provider from
-  // HostContentSettingsMap with the highest priority Provider first.
-  const std::vector<content_settings::HostIndexedContentSettings>&
-  GetHostIndexedContentSettings(ContentSettingsType type) const;
-
-  // Returns whether the given cookie should be allowed to be sent, according
-  // to the user's settings. Assumes that the `cookie.access_result` has been
-  // correctly filled in by the cookie store. Note that the cookie may be
-  // "excluded" for other reasons, even if this method returns true.
-  static bool IsCookieAllowed(const net::CanonicalCookie& cookie,
-                              const CookieSettingWithMetadata& setting);
-
-  // Computes the PrivacySetting that should be used in this context.
-  static net::NetworkDelegate::PrivacySetting PrivacySetting(
-      const CookieSettingWithMetadata& setting);
-
-  // Returns the cookie setting for the given request, along with metadata
-  // associated with the lookup. Namely, whether the setting is due to
-  // third-party cookie blocking settings or not.
-  CookieSettingWithMetadata GetCookieSettingWithMetadata(
+  // Returns true if every cookie may be sent for `url`, including partitioned
+  // ones. `cookie_partition_key` does not change the answer: a partitioned
+  // cookie is always allowed inside its partition.
+  bool IsFullCookieAccessAllowed(
       const GURL& url,
       const net::SiteForCookies& site_for_cookies,
       base::optional_ref<const url::Origin> top_frame_origin,
-      net::CookieSettingOverrides overrides) const;
-
-  // Forwards to FirstPartyURL in most cases, except when the top-level
-  // document is sandboxed (such as due to Content-Security-Policy). We do this
-  // to allow searching for explicit content settings which may re-enable
-  // SameSite=None cookies on those pages.
-  static GURL FirstPartyURLForMetadata(
-      const net::SiteForCookies& site_for_cookies,
-      base::optional_ref<const url::Origin> top_frame_origin);
-
-  // Adds exclusion reasons, warnings, etc. as appropriate to `out_status` for
-  // the given cookie in the given context.
-  void AugmentInclusionStatus(
-      const net::CanonicalCookie& cookie,
-      base::optional_ref<const url::Origin> top_frame_origin,
-      const CookieSettings::CookieSettingWithMetadata& setting_with_metadata,
       net::CookieSettingOverrides overrides,
-      net::CookieInclusionStatus& out_status) const;
+      const net::CookiePartitionKey& cookie_partition_key) const;
 
-  // Returns true if at least one content settings is session only.
-  bool HasSessionOnlyOrigins() const;
+ private:
+  // Returns true if the cookie for `url` must be blocked because it is a
+  // third-party cookie and third-party cookies are blocked.
+  bool ShouldBlockCookies(
+      const GURL& url,
+      const net::SiteForCookies& site_for_cookies,
+      base::optional_ref<const url::Origin> top_frame_origin,
+      net::CookieSettingOverrides overrides) const;
+
+  // Returns true when the cookie must be allowed regardless of the
+  // third-party settings, based on the schemes of the two URLs.
+  bool ShouldAlwaysAllowCookies(const GURL& url,
+                                const GURL& first_party_url,
+                                net::CookieSettingOverrides overrides) const;
 
   bool HasSecureOriginException(const url::Origin& first_party_origin,
                                 const GURL& url) const;
+
+  // Returns the first-party URL for a request, which is the top-level frame
+  // origin when it is present and not opaque.
+  static GURL FirstPartyURL(
+      const net::SiteForCookies& site_for_cookies,
+      base::optional_ref<const url::Origin> top_frame_origin);
 
   // Returns true if user blocks 3PC or 3PCD is on.
   bool block_third_party_cookies_ =
@@ -231,15 +188,6 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) CookieSettings
       secure_origin_cookies_allowed_origins_;
   std::set<std::string, std::less<>> matching_scheme_cookies_allowed_schemes_;
   std::set<std::string, std::less<>> third_party_cookies_allowed_schemes_;
-
-  typedef base::flat_map<ContentSettingsType, ContentSettingsForOneType>
-      EntryMap;
-  typedef base::flat_map<
-      ContentSettingsType,
-      std::vector<content_settings::HostIndexedContentSettings>>
-      EntryIndex;
-
-  EntryIndex content_settings_;
 };
 
 }  // namespace network

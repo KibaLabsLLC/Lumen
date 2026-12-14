@@ -67,8 +67,6 @@
 #include "base/memory/raw_ptr.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/task/single_thread_task_runner.h"
-#include "chromeos/ash/components/growth/campaigns_constants.h"
-#include "chromeos/ash/components/growth/campaigns_manager.h"
 #include "chromeos/constants/chromeos_features.h"
 #include "chromeos/ui/base/window_pin_type.h"
 #include "components/prefs/pref_service.h"
@@ -342,15 +340,6 @@ aura::Window* GetWindowForDragToHomeOrOverview(
 bool IsInImmersiveFullscreen() {
   WindowState* active_window = WindowState::ForActiveWindow();
   return active_window && active_window->IsInImmersiveFullscreen();
-}
-
-void RecordGrowthCampaignsHoverEvent() {
-  auto* campaigns_manager = growth::CampaignsManager::Get();
-  // Campaigns manager may be null in tests.
-  if (campaigns_manager) {
-    campaigns_manager->RecordEvent(growth::kGrowthCampaignsEventHotseatHover,
-                                   /*trigger_campaigns=*/true);
-  }
 }
 
 // Forwards gesture events to ShelfLayoutManager to hide the hotseat
@@ -1661,7 +1650,6 @@ void ShelfLayoutManager::SetState(ShelfVisibilityState visibility_state,
     // hovering over the shelf, since there's no hover on a
     // touch-only device.
     if (hotseat_state() == HotseatState::kShownHomeLauncher) {
-      RecordGrowthCampaignsHoverEvent();
     }
     if (hotseat_state() == HotseatState::kExtended)
       hotseat_event_handler_ = std::make_unique<HotseatEventHandler>(this);

@@ -7,7 +7,6 @@
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/capture_mode/capture_mode_controller.h"
 #include "ash/root_window_controller.h"
-#include "ash/scanner/scanner_metrics.h"
 #include "ash/shelf/home_button.h"
 #include "ash/shelf/home_button_tap_overlay.h"
 #include "ash/shelf/shelf_button.h"

@@ -4,7 +4,6 @@
 
 module network.mojom;
 
-import "components/content_settings/core/common/content_settings.mojom";
 import "components/unexportable_keys/mojom/unexportable_key_service.mojom";
 import "components/variations/variations.mojom";
 import "mojo/public/mojom/base/big_buffer.mojom";

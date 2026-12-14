@@ -17,7 +17,6 @@ source_set("dns") {
 
   # Internals only intended for use inside network stack (and tests).
   friend = [
-    "//components/certificate_transparency:unit_tests",
   ]
 
   public = []
@@ -292,7 +291,6 @@ source_set("host_resolver_manager") {
     # URLRequestContext creation for chromecast.
 
     # Tests and test support.
-    "//components/cronet:cronet_common_unittests",
 
     # Network stack/service.
   ]

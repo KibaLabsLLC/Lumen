@@ -13,7 +13,6 @@
 #include "base/strings/stringprintf.h"
 #include "base/time/clock.h"
 #include "base/time/time.h"
-#include "chromeos/ash/components/policy/weekly_time/time_utils.h"
 #include "chromeos/ash/components/system/statistics_provider.h"
 #include "third_party/icu/source/i18n/unicode/timezone.h"
 
@@ -33,17 +32,12 @@ base::Time ConvertGmtToPt(base::Clock* clock) {
   DCHECK(gmt_ts != base::Time::UnixEpoch() && gmt_ts != base::Time())
       << "Invalid timestamp ts  = " << gmt_ts;
 
-  int pt_offset;
-  bool offset_success = policy::weekly_time_utils::GetOffsetFromTimezoneToGmt(
-      "America/Los_Angeles", clock, &pt_offset);
-
-  if (!offset_success) {
-    LOG(ERROR) << "Failed to get offset for Pacific Time. "
-               << "Returning UTC-8 timezone as default.";
-    return gmt_ts - base::Hours(8);
-  }
-
-  return gmt_ts - base::Milliseconds(pt_offset);
+  const base::TimeZone pacific =
+      base::TimeZone::FromString("America/Los_Angeles");
+  base::TimeDelta raw_offset;
+  base::TimeDelta dst_offset;
+  pacific.GetOffset(gmt_ts, /*is_local=*/false, raw_offset, dst_offset);
+  return gmt_ts + raw_offset + dst_offset;
 }
 
 std::optional<base::Time> GetPreviousMonth(base::Time ts) {

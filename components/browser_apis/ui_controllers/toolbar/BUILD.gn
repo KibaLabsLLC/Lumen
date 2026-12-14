@@ -49,7 +49,6 @@ mojom("mojom_data_model") {
     ":extensions_bar_data_model_mojom",
     ":icon_handle_mojom",
     "//components/browser_apis/browser_controls:mojom_data_model",
-    "//components/content_settings/core/common:content_settings_types",
     "//mojo/public/mojom/base",
     "//ui/gfx/geometry/mojom",
     "//ui/gfx/range/mojom",

@@ -17,6 +17,9 @@ namespace on_device_model::features {
 COMPONENT_EXPORT(ON_DEVICE_MODEL_CPP)
 BASE_DECLARE_FEATURE(kUseFakeChromeML);
 
+// Owns the tuning parameters read by the on-device model backend.
+BASE_DECLARE_FEATURE(kOnDeviceModelExecution);
+
 // Whether the on-device model should be limited to running only on the CPU.
 COMPONENT_EXPORT(ON_DEVICE_MODEL_CPP)
 BASE_DECLARE_FEATURE(kOnDeviceModelForceCpuBackend);

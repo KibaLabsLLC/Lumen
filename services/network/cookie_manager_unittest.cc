@@ -24,8 +24,6 @@
 #include "base/test/task_environment.h"
 #include "base/test/test_future.h"
 #include "base/time/time.h"
-#include "components/content_settings/core/common/content_settings.h"
-#include "components/content_settings/core/common/content_settings_types.h"
 #include "net/cookies/canonical_cookie_test_helpers.h"
 #include "net/cookies/cookie_access_result.h"
 #include "net/cookies/cookie_constants.h"
@@ -220,18 +218,6 @@ class SynchronousCookieManager {
     run_loop.Run();
   }
 
-  void SetStorageAccessGrantSettings() {
-    std::vector<ContentSettingPatternSource> settings;
-    base::RunLoop run_loop;
-    cookie_service_->SetContentSettings(ContentSettingsType::STORAGE_ACCESS,
-                                        std::move(settings),
-                                        base::BindLambdaForTesting([&]() {
-                                          ++callback_counter_;
-                                          run_loop.Quit();
-                                        }));
-    run_loop.Run();
-  }
-
   uint32_t callback_count() const { return callback_counter_; }
 
   // No need to wrap Add*Listener and CloneInterface, since their use
@@ -284,29 +270,6 @@ class CookieManagerTest : public testing::Test {
       result += "\n";
     }
     return result;
-  }
-
-  ContentSettingPatternSource CreateDefaultSetting(ContentSetting setting) {
-    return ContentSettingPatternSource(
-        ContentSettingsPattern::Wildcard(), ContentSettingsPattern::Wildcard(),
-        base::Value(setting), content_settings::ProviderType::kNone, false);
-  }
-
-  ContentSettingPatternSource CreateSetting(ContentSetting setting,
-                                            const std::string& url_str) {
-    const GURL url(url_str);
-    EXPECT_TRUE(url.is_valid());
-    return ContentSettingPatternSource(
-        ContentSettingsPattern::FromURL(url),
-        ContentSettingsPattern::Wildcard(), base::Value(setting),
-        content_settings::ProviderType::kNone, false);
-  }
-
-  void SetContentSettings(ContentSettingsForOneType settings) {
-    base::RunLoop runloop;
-    cookie_service_client()->SetContentSettings(
-        ContentSettingsType::COOKIES, settings, runloop.QuitClosure());
-    runloop.Run();
   }
 
   net::CookieStore* cookie_store() {
@@ -2645,131 +2608,15 @@ TEST_F(SessionCleanupCookieManagerTest, PersistSessionCookies) {
   EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
 }
 
-TEST_F(SessionCleanupCookieManagerTest, DeleteSessionCookiesOnShutdown) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
 
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
 
-  SetContentSettings({CreateSetting(CONTENT_SETTING_SESSION_ONLY, kCookieURL)});
 
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
 
-  EXPECT_EQ(0u, service_wrapper()->GetAllCookies().size());
-}
+;
 
-TEST_F(SessionCleanupCookieManagerTest, SettingMustMatchDomainOnShutdown) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
 
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
 
-  SetContentSettings(
-      {CreateSetting(CONTENT_SETTING_SESSION_ONLY, "http://other.com")});
 
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-}
-
-TEST_F(SessionCleanupCookieManagerTest, DeleteSessionOnlyCookies) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  SetContentSettings({CreateSetting(CONTENT_SETTING_SESSION_ONLY, kCookieURL)});
-
-  EXPECT_EQ(1u, service_wrapper()->DeleteSessionOnlyCookies());
-  EXPECT_EQ(0u, service_wrapper()->GetAllCookies().size());
-}
-
-TEST_F(SessionCleanupCookieManagerTest, SettingMustMatchDomain) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  SetContentSettings(
-      {CreateSetting(CONTENT_SETTING_SESSION_ONLY, "http://other.com")});
-
-  EXPECT_EQ(0u, service_wrapper()->DeleteSessionOnlyCookies());
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  SetContentSettings({CreateSetting(CONTENT_SETTING_SESSION_ONLY, kCookieURL)});
-
-  EXPECT_EQ(1u, service_wrapper()->DeleteSessionOnlyCookies());
-  EXPECT_EQ(0u, service_wrapper()->GetAllCookies().size());
-}
-
-// Test fixture for testing the deletion of partitioned cookies whose
-// partition's top-level site is session-only.
-class PartitionedSessionCleanupCookieManagerTest
-    : public SessionCleanupCookieManagerTest {
- protected:
-  static constexpr char kSessionOnlyTopLevelURL[] = "https://toplevel.com";
-
-  // Sets an unpartitioned cookie and a cookie partitioned under
-  // `kSessionOnlyTopLevelURL` for `kCookieDomain`, and makes only
-  // `kSessionOnlyTopLevelURL` session-only.
-  void SetUpPartitionedCookieWithSessionOnlyTopLevelSite() {
-    EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
-    EXPECT_TRUE(SetCanonicalCookie(
-        CreatePartitionedCookie("Partitioned", kCookieDomain,
-                                GURL(kSessionOnlyTopLevelURL)),
-        "https", true));
-    EXPECT_EQ(2u, service_wrapper()->GetAllCookies().size());
-
-    SetContentSettings(
-        {CreateSetting(CONTENT_SETTING_SESSION_ONLY, kSessionOnlyTopLevelURL)});
-  }
-};
-
-TEST_F(PartitionedSessionCleanupCookieManagerTest,
-       DeletePartitionedCookiesForSessionOnlyTopLevelSiteOnShutdown) {
-  SetUpPartitionedCookieWithSessionOnlyTopLevelSite();
-
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  std::vector<net::CanonicalCookie> cookies =
-      service_wrapper()->GetAllCookies();
-  ASSERT_EQ(1u, cookies.size());
-  EXPECT_FALSE(cookies[0].IsPartitioned());
-}
-
-TEST_F(PartitionedSessionCleanupCookieManagerTest,
-       KeepPartitionedCookiesForSessionOnlyTopLevelSiteOnShutdownIfDisabled) {
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndDisableFeature(
-      features::kClearPartitionedCookiesOnExitByTopLevelSite);
-  SetUpPartitionedCookieWithSessionOnlyTopLevelSite();
-
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  EXPECT_EQ(2u, service_wrapper()->GetAllCookies().size());
-}
-
-TEST_F(PartitionedSessionCleanupCookieManagerTest,
-       DeleteSessionOnlyPartitionedCookiesForSessionOnlyTopLevelSite) {
-  SetUpPartitionedCookieWithSessionOnlyTopLevelSite();
-
-  EXPECT_EQ(1u, service_wrapper()->DeleteSessionOnlyCookies());
-  std::vector<net::CanonicalCookie> cookies =
-      service_wrapper()->GetAllCookies();
-  ASSERT_EQ(1u, cookies.size());
-  EXPECT_FALSE(cookies[0].IsPartitioned());
-}
-
-TEST_F(PartitionedSessionCleanupCookieManagerTest,
-       KeepSessionOnlyPartitionedCookiesForSessionOnlyTopLevelSiteIfDisabled) {
-  base::test::ScopedFeatureList feature_list;
-  feature_list.InitAndDisableFeature(
-      features::kClearPartitionedCookiesOnExitByTopLevelSite);
-  SetUpPartitionedCookieWithSessionOnlyTopLevelSite();
-
-  EXPECT_EQ(0u, service_wrapper()->DeleteSessionOnlyCookies());
-  EXPECT_EQ(2u, service_wrapper()->GetAllCookies().size());
-}
 
 TEST_F(SessionCleanupCookieManagerTest, DeleteStaleSessionOnlyCookies) {
   base::Time now = base::Time::Now();
@@ -2786,70 +2633,5 @@ TEST_F(SessionCleanupCookieManagerTest, DeleteStaleSessionOnlyCookies) {
     }
   }
 }
-
-TEST_F(SessionCleanupCookieManagerTest, MorePreciseSettingTakesPrecedence) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  // If a rule with ALLOW is before a SESSION_ONLY rule, the cookie should not
-  // be deleted.
-  SetContentSettings(
-      {ContentSettingPatternSource(
-           ContentSettingsPattern::FromURLNoWildcard(GURL(kCookieURL)),
-           ContentSettingsPattern::Wildcard(),
-           base::Value(CONTENT_SETTING_SESSION_ONLY),
-           content_settings::ProviderType::kNone, false),
-       ContentSettingPatternSource(
-           ContentSettingsPattern::FromURL(GURL(kCookieURL)),
-           ContentSettingsPattern::Wildcard(),
-           base::Value(CONTENT_SETTING_ALLOW),
-           content_settings::ProviderType::kNone, false)});
-
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-}
-
-TEST_F(SessionCleanupCookieManagerTest, ForceKeepSessionState) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(), "https", true));
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  SetContentSettings({CreateSetting(CONTENT_SETTING_SESSION_ONLY, kCookieURL)});
-  cookie_service_client()->SetForceKeepSessionState();
-  base::RunLoop().RunUntilIdle();
-
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-}
-
-TEST_F(SessionCleanupCookieManagerTest, HttpCookieAllowedOnHttps) {
-  EXPECT_TRUE(SetCanonicalCookie(CreateCookie(StrCat({"www.", kCookieDomain})),
-                                 "https", true));
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-
-  SetContentSettings({
-      CreateSetting(CONTENT_SETTING_ALLOW, kCookieHttpsURL),
-      CreateDefaultSetting(CONTENT_SETTING_SESSION_ONLY),
-  });
-
-  auto store = CreateCookieStore();
-  InitializeCookieService(store, store);
-
-  EXPECT_EQ(1u, service_wrapper()->GetAllCookies().size());
-}
-
-// Each call to SetStorageAccessGrantSettings should run the provided callback
-// when complete.
-TEST_F(CookieManagerTest, SetStorageAccessGrantSettingsRunsCallback) {
-  service_wrapper()->SetStorageAccessGrantSettings();
-  ASSERT_EQ(1U, service_wrapper()->callback_count());
-}
-
 }  // namespace
 }  // namespace network

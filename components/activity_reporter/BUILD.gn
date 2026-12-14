@@ -75,7 +75,6 @@ source_set("impl") {
     ":buildflags",
     "//base",
     "//base/version_info",
-    "//components/policy/core/common",
     "//components/prefs",
     "//components/update_client",
     "//ui/base",

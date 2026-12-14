@@ -13,9 +13,6 @@ import("//ui/webui/webui_features.gni")
 tsc_folder = "$root_gen_dir/ui/webui/resources/tsc/mojo"
 
 mojo_ts_files = [
-  "components/ntp_tiles/tile_source.mojom-webui.ts",
-  "components/ntp_tiles/tile_type.mojom-webui.ts",
-  "components/omnibox/browser/omnibox.mojom-webui.ts",
   "mojo/public/mojom/base/absl_status.mojom-webui.ts",
   "mojo/public/mojom/base/big_buffer.mojom-webui.ts",
   "mojo/public/mojom/base/big_string.mojom-webui.ts",
@@ -69,10 +66,6 @@ if (is_ios) {
 
 if (!is_ios) {
   mojo_ts_files += [
-    "components/omnibox/browser/fusebox_action.mojom-webui.ts",
-    "components/omnibox/browser/searchbox.mojom-webui.ts",
-    "components/omnibox/browser/suggest_template_info.mojom-webui.ts",
-    "components/omnibox/composebox/composebox_query.mojom-webui.ts",
   ]
 }
 

@@ -5,11 +5,11 @@
 #ifndef SERVICES_PASSAGE_EMBEDDINGS_PASSAGE_EMBEDDINGS_OP_RESOLVER_H_
 #define SERVICES_PASSAGE_EMBEDDINGS_PASSAGE_EMBEDDINGS_OP_RESOLVER_H_
 
-#include "components/optimization_guide/core/tflite_op_resolver.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/builtin_op_resolver.h"
 
 namespace passage_embeddings {
 
-class HistoryOpResolver : public optimization_guide::TFLiteOpResolver {
+class HistoryOpResolver : public tflite::ops::builtin::BuiltinOpResolver {
  public:
   explicit HistoryOpResolver(bool allow_gpu_execution);
   HistoryOpResolver(const HistoryOpResolver&) = delete;
@@ -18,7 +18,7 @@ class HistoryOpResolver : public optimization_guide::TFLiteOpResolver {
   ~HistoryOpResolver() override = default;
 };
 
-class GemmaOpResolver : public optimization_guide::TFLiteOpResolver {
+class GemmaOpResolver : public tflite::ops::builtin::BuiltinOpResolver {
  public:
   GemmaOpResolver();
   GemmaOpResolver(const GemmaOpResolver&) = delete;

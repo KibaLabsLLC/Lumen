@@ -9,8 +9,6 @@ component("specialized_features") {
   defines = [ "IS_CHROMEOS_ASH_COMPONENTS_SPECIALIZED_FEATURES_IMPL" ]
 
   sources = [
-    "feature_access_checker.cc",
-    "feature_access_checker.h",
     "feedback.cc",
     "feedback.h",
   ]
@@ -23,7 +21,6 @@ component("specialized_features") {
     "//components/feedback",
     "//components/feedback/redaction_tool",
     "//components/prefs",
-    "//components/signin/public/identity_manager",
     "//components/variations/service",
   ]
 }

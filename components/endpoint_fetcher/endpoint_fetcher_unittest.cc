@@ -13,7 +13,6 @@
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
 #include "base/version_info/channel.h"
-#include "components/signin/public/identity_manager/identity_test_environment.h"
 #include "google_apis/common/api_key_request_util.h"
 #include "net/http/http_response_headers.h"
 #include "net/http/http_util.h"
@@ -33,13 +32,10 @@ using MockEndpointFetcherCallback = base::MockCallback<EndpointFetcherCallback>;
 
 namespace {
 const char kContentType[] = "mock_content_type";
-const char kEmail[] = "mock_email@gmail.com";
 const char kEndpoint[] = "https://my-endpoint.com";
 const char kEmptyResponse[] = "";
 const char kExpectedResponse[] = "{}";
-const char kExpectedAuthError[] = "There was an authentication error";
 const char kExpectedResponseError[] = "There was a response error";
-const char kExpectedPrimaryAccountError[] = "No primary accounts found";
 const char kLocationResponseHeader[] =
     "HTTP/1.1 200 OK\nContent-type: application/json\n\nLOCATION: "
     "http://www.google.com\n\n";
@@ -69,25 +65,16 @@ class EndpointFetcherTest : public testing::Test {
         base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
             &test_url_loader_factory_);
     endpoint_fetcher_ = std::make_unique<EndpointFetcher>(
-        test_url_loader_factory, identity_test_env_.identity_manager(),
+        test_url_loader_factory,
         EndpointFetcher::RequestParams::Builder(HttpMethod::kPost,
                                                 TRAFFIC_ANNOTATION_FOR_TESTS)
-            .SetAuthType(OAUTH)
-            .SetOAuthConsumerId(signin::OAuthConsumerId::kSync)
             .SetUrl(GURL(kEndpoint))
             .SetContentType(kContentType)
             .SetTimeout(kMockTimeout)
             .SetPostData(kMockPostData)
-            .SetConsentLevel(signin::ConsentLevel::kSignin)
             .Build());
     in_process_data_decoder_ =
         std::make_unique<data_decoder::test::InProcessDataDecoder>();
-  }
-
-  void SignIn() {
-    identity_test_env_.MakePrimaryAccountAvailable(
-        kEmail, signin::ConsentLevel::kSignin);
-    identity_test_env_.SetAutomaticIssueOfAccessTokens(true);
   }
 
   MockEndpointFetcherCallback& endpoint_fetcher_callback() {
@@ -98,10 +85,6 @@ class EndpointFetcherTest : public testing::Test {
 
   network::TestURLLoaderFactory* test_url_loader_factory() {
     return &test_url_loader_factory_;
-  }
-
-  signin::IdentityTestEnvironment& identity_test_env() {
-    return identity_test_env_;
   }
 
   void SetMockResponse(
@@ -129,12 +112,12 @@ class EndpointFetcherTest : public testing::Test {
                                          response_data, status);
   }
 
-  EndpointFetcher GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher GetEndpointFetcherWithParams(
       const EndpointFetcher::RequestParams& request_params) {
     scoped_refptr<network::SharedURLLoaderFactory> loader_factory =
         base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
             test_url_loader_factory());
-    return EndpointFetcher(loader_factory, nullptr, request_params);
+    return EndpointFetcher(loader_factory, request_params);
   }
 
   network::mojom::CredentialsMode GetCredentialsMode(
@@ -152,7 +135,6 @@ class EndpointFetcherTest : public testing::Test {
 
  private:
   base::test::TaskEnvironment task_environment_;
-  signin::IdentityTestEnvironment identity_test_env_;
   MockEndpointFetcherCallback mock_callback_;
   network::TestURLLoaderFactory test_url_loader_factory_;
   std::unique_ptr<EndpointFetcher> endpoint_fetcher_;
@@ -161,7 +143,6 @@ class EndpointFetcherTest : public testing::Test {
 };
 
 TEST_F(EndpointFetcherTest, FetchResponse) {
-  SignIn();
   SetMockResponse(GURL(kEndpoint), kExpectedResponse, kJsonMimeType,
                   net::HTTP_OK, net::OK);
 
@@ -181,7 +162,6 @@ TEST_F(EndpointFetcherTest, FetchResponse) {
 }
 
 TEST_F(EndpointFetcherTest, FetchEndpointResponseError) {
-  SignIn();
   SetMockResponse(GURL(kEndpoint), kExpectedResponse, kJsonMimeType,
                   net::HTTP_BAD_REQUEST, net::ERR_FAILED);
 
@@ -202,7 +182,6 @@ TEST_F(EndpointFetcherTest, FetchEndpointResponseError) {
 }
 
 TEST_F(EndpointFetcherTest, FetchRedirectionResponse) {
-  SignIn();
   SetMockResponse(GURL(kEndpoint), kExpectedResponse, kJsonMimeType,
                   net::HTTP_FOUND, net::OK);
 
@@ -221,66 +200,7 @@ TEST_F(EndpointFetcherTest, FetchRedirectionResponse) {
   run_loop.Run();
 }
 
-TEST_F(EndpointFetcherTest, FetchOAuthError) {
-  SignIn();
-  identity_test_env().SetAutomaticIssueOfAccessTokens(false);
-
-  base::RunLoop run_loop;
-  EXPECT_CALL(
-      endpoint_fetcher_callback(),
-      Run(Pointee(AllOf(
-          Field(&EndpointResponse::response, kExpectedAuthError),
-          Field(&EndpointResponse::http_status_code, -1),
-          Field(&EndpointResponse::error_type, FetchErrorType::kAuthError),
-          // No network request was made, so there is no net error code.
-          Field(&EndpointResponse::net_error_code, std::nullopt)))))
-      .WillOnce([&run_loop](std::unique_ptr<EndpointResponse> ignored) {
-        run_loop.Quit();
-      });
-  endpoint_fetcher()->Fetch(endpoint_fetcher_callback().Get());
-  identity_test_env().WaitForAccessTokenRequestIfNecessaryAndRespondWithError(
-      GoogleServiceAuthError::FromServiceUnavailable(""));
-  run_loop.Run();
-}
-
-TEST_F(EndpointFetcherTest, FetchOAuthNoPrimaryAccount) {
-  base::RunLoop run_loop;
-  EXPECT_CALL(
-      endpoint_fetcher_callback(),
-      Run(Pointee(AllOf(
-          Field(&EndpointResponse::response, kExpectedPrimaryAccountError),
-          Field(&EndpointResponse::http_status_code, -1),
-          Field(&EndpointResponse::error_type, FetchErrorType::kAuthError),
-          // No network request was made, so there is no net error code.
-          Field(&EndpointResponse::net_error_code, std::nullopt)))))
-      .WillOnce([&run_loop](std::unique_ptr<EndpointResponse> ignored) {
-        run_loop.Quit();
-      });
-  endpoint_fetcher()->Fetch(endpoint_fetcher_callback().Get());
-  run_loop.Run();
-}
-
-TEST_F(EndpointFetcherTest, PerformRequestAuthError) {
-  SetMockResponse(GURL(kEndpoint), kEmptyResponse, kJsonMimeType,
-                  net::HTTP_UNAUTHORIZED, net::OK);
-  base::RunLoop run_loop;
-  EXPECT_CALL(
-      endpoint_fetcher_callback(),
-      Run(Pointee(AllOf(
-          Field(&EndpointResponse::response, kEmptyResponse),
-          Field(&EndpointResponse::http_status_code, net::HTTP_UNAUTHORIZED),
-          Field(&EndpointResponse::error_type, FetchErrorType::kAuthError)))))
-      .WillOnce([&run_loop](std::unique_ptr<EndpointResponse> ignored) {
-        run_loop.Quit();
-      });
-
-  endpoint_fetcher()->PerformRequest(endpoint_fetcher_callback().Get(),
-                                     kApiKey);
-  run_loop.Run();
-}
-
 TEST_F(EndpointFetcherTest, FetchNonJsonResponse) {
-  SignIn();
   SetMockResponse(GURL(kEndpoint), kMalformedResponse, "application/x-protobuf",
                   net::HTTP_OK, net::OK);
 
@@ -298,11 +218,10 @@ TEST_F(EndpointFetcherTest, FetchNonJsonResponse) {
 }
 
 TEST_F(EndpointFetcherTest, FetchPutResponse) {
-  SignIn();
   SetMockResponse(GURL(kEndpoint), kExpectedResponse, kJsonMimeType,
                   net::HTTP_OK, net::OK);
 
-  auto fetcher = GetNonOAuthEndpointFetcherWithParams(
+  auto fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kPut,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetUrl(GURL(kEndpoint))
@@ -323,7 +242,7 @@ TEST_F(EndpointFetcherTest, FetchPutResponse) {
 }
 
 TEST_F(EndpointFetcherTest, TestCredentialsModeUnspecified) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetChannel(version_info::Channel::CANARY)
@@ -333,7 +252,7 @@ TEST_F(EndpointFetcherTest, TestCredentialsModeUnspecified) {
 }
 
 TEST_F(EndpointFetcherTest, TestOmitCredentialsMode) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetCredentialsMode(CredentialsMode::kOmit)
@@ -344,7 +263,7 @@ TEST_F(EndpointFetcherTest, TestOmitCredentialsMode) {
 }
 
 TEST_F(EndpointFetcherTest, TestIncludeCredentialsMode) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetCredentialsMode(CredentialsMode::kInclude)
@@ -355,7 +274,7 @@ TEST_F(EndpointFetcherTest, TestIncludeCredentialsMode) {
 }
 
 TEST_F(EndpointFetcherTest, TestMaxRetriesUnspecified) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetChannel(version_info::Channel::CANARY)
@@ -364,7 +283,7 @@ TEST_F(EndpointFetcherTest, TestMaxRetriesUnspecified) {
 }
 
 TEST_F(EndpointFetcherTest, TestMaxRetries) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetMaxRetries(42)
@@ -374,7 +293,7 @@ TEST_F(EndpointFetcherTest, TestMaxRetries) {
 }
 
 TEST_F(EndpointFetcherTest, TestSetSiteForCookiesUnspecified) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetChannel(version_info::Channel::CANARY)
@@ -383,7 +302,7 @@ TEST_F(EndpointFetcherTest, TestSetSiteForCookiesUnspecified) {
 }
 
 TEST_F(EndpointFetcherTest, TestSetSiteForCookies) {
-  EndpointFetcher fetcher = GetNonOAuthEndpointFetcherWithParams(
+  EndpointFetcher fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetSetSiteForCookies(true)
@@ -398,7 +317,7 @@ TEST_F(EndpointFetcherTest, ChromeApiKeyAuthFetchWithParams) {
       base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
           test_url_loader_factory());
 
-  auto fetcher = GetNonOAuthEndpointFetcherWithParams(
+  auto fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kPost,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetUrl(kUrl)
@@ -430,7 +349,7 @@ TEST_F(EndpointFetcherTest, ChromeApiKeyAuthFetchWithParams) {
 
 TEST_F(EndpointFetcherTest, NoAuthFetchWithParams) {
   const GURL kUrl(kEndpoint);
-  auto fetcher = GetNonOAuthEndpointFetcherWithParams(
+  auto fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kGet,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetUrl(kUrl)
@@ -463,7 +382,7 @@ TEST_F(EndpointFetcherTest, NoAuthFetchWithParams) {
 
 TEST_F(EndpointFetcherTest, CustomHeadersAreAdded) {
   const GURL kUrl(kEndpoint);
-  auto fetcher = GetNonOAuthEndpointFetcherWithParams(
+  auto fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kGet,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetUrl(kUrl)
@@ -499,7 +418,7 @@ TEST_F(EndpointFetcherTest, CustomHeadersAreAdded) {
 
 TEST_F(EndpointFetcherTest, RedirectModeIsAppliedToResourceRequest) {
   const GURL kUrl(kEndpoint);
-  auto fetcher = GetNonOAuthEndpointFetcherWithParams(
+  auto fetcher = GetEndpointFetcherWithParams(
       EndpointFetcher::RequestParams::Builder(HttpMethod::kPost,
                                               TRAFFIC_ANNOTATION_FOR_TESTS)
           .SetUrl(kUrl)
@@ -526,7 +445,6 @@ TEST_F(EndpointFetcherTest, RedirectModeIsAppliedToResourceRequest) {
 }
 
 TEST_F(EndpointFetcherTest, ResponseHeadersAreSet) {
-  SignIn();
   std::string header_string(kLocationResponseHeader);
   auto headers = base::MakeRefCounted<net::HttpResponseHeaders>(
       net::HttpUtil::AssembleRawHeaders(header_string));
@@ -554,17 +472,5 @@ TEST_F(EndpointFetcherTest, ResponseHeadersAreSet) {
   endpoint_fetcher()->Fetch(endpoint_fetcher_callback().Get());
   run_loop.Run();
 }
-
-#if DCHECK_IS_ON() && GTEST_HAS_DEATH_TEST
-TEST_F(EndpointFetcherTest, OAuthDcheckMissingParams) {
-  EXPECT_DEATH(EndpointFetcher::RequestParams::Builder(
-                   HttpMethod::kGet, TRAFFIC_ANNOTATION_FOR_TESTS)
-                   .SetAuthType(AuthType::OAUTH)
-                   // Missing consumer id
-                   .SetConsentLevel(signin::ConsentLevel::kSignin)
-                   .Build(),
-               "OAUTH requests require oauth_consumer_id");
-}
-#endif  // DCHECK_IS_ON() && GTEST_HAS_DEATH_TEST
 
 }  // namespace endpoint_fetcher

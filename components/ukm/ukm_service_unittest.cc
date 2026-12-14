@@ -40,7 +40,6 @@
 #include "components/metrics/ukm_demographic_metrics_provider.h"
 #include "components/metrics/unsent_log_store.h"
 #include "components/prefs/testing_pref_service.h"
-#include "components/ukm/observers/ukm_consent_state_observer.h"
 #include "components/ukm/test_ukm_recorder.h"
 #include "components/ukm/ukm_pref_names.h"
 #include "components/ukm/ukm_recorder_impl.h"

@@ -12,7 +12,6 @@ component("identity_manager_provider") {
 
   deps = [
     "//base",
-    "//components/signin/public/identity_manager",
   ]
 }
 

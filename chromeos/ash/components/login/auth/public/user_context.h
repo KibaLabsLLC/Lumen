@@ -20,7 +20,6 @@
 #include "chromeos/ash/components/login/auth/public/session_auth_factors.h"
 #include "chromeos/ash/components/login/auth/public/sync_trusted_vault_keys.h"
 #include "components/account_id/account_id.h"
-#include "components/password_manager/core/browser/password_hash_data.h"
 #include "components/user_manager/user_type.h"
 
 class AccountId;
@@ -170,8 +169,6 @@ class COMPONENT_EXPORT(CHROMEOS_ASH_COMPONENTS_LOGIN_AUTH_PUBLIC) UserContext {
   const std::string& GetDeviceId() const;
   const std::string& GetGAPSCookie() const;
   const std::string& GetReauthProofToken() const;
-  const std::optional<password_manager::PasswordHashData>& GetSyncPasswordData()
-      const;
   const std::optional<SamlPasswordAttributes>& GetSamlPasswordAttributes()
       const;
   const std::optional<SyncTrustedVaultKeys>& GetSyncTrustedVaultKeys() const;
@@ -242,8 +239,6 @@ class COMPONENT_EXPORT(CHROMEOS_ASH_COMPONENTS_LOGIN_AUTH_PUBLIC) UserContext {
   void SetDeviceId(const std::string& device_id);
   void SetGAPSCookie(const std::string& gaps_cookie);
   void SetReauthProofToken(const std::string& reauth_proof_token);
-  void SetSyncPasswordData(
-      const password_manager::PasswordHashData& sync_password_data);
   void SetSamlPasswordAttributes(
       const SamlPasswordAttributes& saml_password_attributes);
   void SetSyncTrustedVaultKeys(
@@ -316,9 +311,6 @@ class COMPONENT_EXPORT(CHROMEOS_ASH_COMPONENTS_LOGIN_AUTH_PUBLIC) UserContext {
   std::vector<std::string> scraped_saml_passwords_;
 
   CryptohomeContext cryptohome_;
-
-  // For password reuse detection use.
-  std::optional<password_manager::PasswordHashData> sync_password_data_;
 
   // Info about the user's SAML password, such as when it will expire.
   std::optional<SamlPasswordAttributes> saml_password_attributes_;

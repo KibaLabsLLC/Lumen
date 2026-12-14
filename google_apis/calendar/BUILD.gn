@@ -16,7 +16,6 @@ static_library("calendar") {
 
   deps = [
     "//base",
-    "//components/signin/public/identity_manager",
     "//crypto",
     "//google_apis",
     "//google_apis/common",

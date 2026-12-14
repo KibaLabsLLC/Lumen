@@ -214,7 +214,6 @@ source_set("win") {
   deps = [
     ":rdp_window",
     "//base:i18n",
-    "//components/policy/core/common",
     "//crypto",
     "//ipc",
     "//remoting/base",
@@ -238,7 +237,6 @@ source_set("win") {
   ]
 
   if (!is_ios) {
-    deps += [ "//components/policy:generated" ]
   }
   libs = [
     "shcore.lib",

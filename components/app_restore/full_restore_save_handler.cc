@@ -22,13 +22,17 @@
 #include "components/app_restore/window_properties.h"
 #include "components/services/app_service/public/cpp/app_registry_cache.h"
 #include "components/services/app_service/public/cpp/app_types.h"
-#include "components/sessions/core/session_id.h"
 #include "ui/aura/client/aura_constants.h"
 #include "ui/aura/env.h"
 
 namespace full_restore {
 
 namespace {
+
+// Session ids are positive integers; an id of zero or less is not valid.
+bool IsValidSessionValue(int32_t value) {
+  return value > 0;
+}
 
 // Delay between when an update is received, and when we save it to the
 // full restore file.
@@ -106,7 +110,7 @@ void FullRestoreSaveHandler::OnWindowInitialized(aura::Window* window) {
   }
 
   const int32_t window_id = window->GetProperty(app_restore::kWindowIdKey);
-  if (!SessionID::IsValidValue(window_id)) {
+  if (!IsValidSessionValue(window_id)) {
     return;
   }
 
@@ -187,7 +191,7 @@ void FullRestoreSaveHandler::OnWindowDestroyed(aura::Window* window) {
   }
 
   int32_t window_id = window->GetProperty(app_restore::kWindowIdKey);
-  DCHECK(SessionID::IsValidValue(window_id));
+  DCHECK(IsValidSessionValue(window_id));
 
   RemoveAppRestoreData(window_id);
 }
@@ -320,7 +324,7 @@ void FullRestoreSaveHandler::SaveWindowInfo(
   int32_t window_id =
       window_info.window->GetProperty(app_restore::kWindowIdKey);
 
-  if (!SessionID::IsValidValue(window_id))
+  if (!IsValidSessionValue(window_id))
     return;
 
   ModifyWindowInfo(window_id, window_info);

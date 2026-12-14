@@ -33,7 +33,6 @@ source_set("lib") {
   ]
 
   if (is_ct_supported) {
-    deps += [ "//components/certificate_transparency" ]
   }
 }
 
@@ -68,6 +67,5 @@ source_set("tests") {
   ]
 
   if (is_ct_supported) {
-    deps += [ "//components/certificate_transparency" ]
   }
 }

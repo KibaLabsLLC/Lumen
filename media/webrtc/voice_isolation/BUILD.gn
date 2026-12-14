@@ -37,7 +37,6 @@ source_set("voice_isolation") {
 
   public_deps = [
     "//base",
-    "//components/optimization_guide/core/inference:op_resolver",
     "//media",
     "//third_party/pffft",
     "//third_party/tflite",
@@ -118,7 +117,6 @@ if (chrome_wide_echo_cancellation_supported) {
     sources = [ "voice_isolation_wav_tool.cc" ]
     deps = [
       "//base",
-      "//components/optimization_guide/core/inference:op_resolver",
       "//media/webrtc",
     ]
   }

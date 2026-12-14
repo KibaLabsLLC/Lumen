@@ -5,9 +5,7 @@
 import("//build/buildflag_header.gni")
 import("//build/config/android/config.gni")
 import("//build/config/features.gni")
-import("//components/safe_browsing/buildflags.gni")
 import("//components/site_isolation/site_isolation.gni")
-import("//components/supervised_user/buildflags.gni")
 import("//pdf/features.gni")
 import("//printing/buildflags/buildflags.gni")
 import("//tools/grit/grit_rule.gni")
@@ -92,13 +90,9 @@ grit("components_resources") {
     ":about_credits",
     "//components/neterror/resources:bundle_js",
     "//components/private_insights/endorsement_options:contextual_cues_endorsement_options_binpb",
-    "//components/security_interstitials/content/resources:build_ts",
-    "//components/security_interstitials/core/browser/resources:bundle_js",
-    "//components/web_distiller/core:web_distiller_viewer_js",
   ]
 
   if (enable_supervised_users) {
-    deps += [ "//components/supervised_user/core/browser/resources:bundle_js" ]
   }
 
   if (use_blink) {
@@ -106,11 +100,9 @@ grit("components_resources") {
   }
 
   if (safe_browsing_mode > 0) {
-    deps += [ "//components/safe_browsing/content/resources/download_file_types:make_file_types_protobuf" ]
   }
 
   if (is_android && safe_browsing_mode == 2) {
-    deps += [ "//components/safe_browsing/content/resources/real_time_url_checks_allowlist:make_real_time_url_allowlist_protobuf" ]
   }
 }
 

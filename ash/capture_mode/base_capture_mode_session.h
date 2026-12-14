@@ -12,7 +12,6 @@
 #include "ash/capture_mode/capture_mode_behavior.h"
 #include "ash/capture_mode/capture_mode_controller.h"
 #include "ash/capture_mode/capture_mode_types.h"
-#include "ash/scanner/scanner_action_view_model.h"
 #include "ash/shell_observer.h"
 #include "base/memory/weak_ptr.h"
 #include "ui/compositor/layer_owner.h"

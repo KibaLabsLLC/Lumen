@@ -19,7 +19,6 @@
 #include "chromeos/ash/components/osauth/public/auth_policy_connector.h"
 #include "chromeos/ash/components/osauth/public/auth_session_storage.h"
 #include "chromeos/ash/components/osauth/public/common_types.h"
-#include "chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.h"
 #include "chromeos/ash/services/auth_factor_config/auth_factor_config.h"
 #include "chromeos/ash/services/auth_factor_config/auth_factor_config_utils.h"
 #include "chromeos/ash/services/auth_factor_config/chrome_browser_delegates.h"
@@ -32,31 +31,15 @@ namespace ash::auth {
 
 namespace {
 
-using policy::local_auth_factors::CheckPasswordComplexity;
-using policy::local_auth_factors::PasswordComplexityResult;
-
 const std::size_t kLocalPasswordMinimumLength = 8;
 
 // The synchronous implementation of `CheckLocalPasswordComplexity`. The
 // provided `password` string must be valid UTF-8.
 // Note: Mojo strings are valid UTF-8.
 mojom::PasswordComplexity CheckLocalPasswordComplexityImpl(
-    const AccountId& account_id,
+    const AccountId& /*account_id*/,
     const std::string& password) {
-  std::optional<LocalAuthFactorsComplexity> policy;
-  if (account_id != EmptyAccountId()) {
-    policy = AuthParts::Get()
-                 ->GetAuthPolicyConnector()
-                 ->GetLocalAuthFactorsComplexity(account_id);
-  }
-
-  if (policy.has_value()) {
-    // LocalAuthFactorsComplexity policy is set, perform the new check.
-    PasswordComplexityResult result =
-        CheckPasswordComplexity(password, policy.value());
-    return static_cast<mojom::PasswordComplexity>(result);
-  }
-
+  // There is no policy engine any more, so only the length rule applies.
   // We're counting unicode points here because we already have a function for
   // that, but graphemes might be closer to the user's understanding of what
   // the length of a string is.

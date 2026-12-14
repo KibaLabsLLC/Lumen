@@ -10,7 +10,6 @@
 #include "base/values.h"
 #include "chromeos/ash/components/metrics_reporting/metric_default_utils.h"
 #include "chromeos/ash/components/metrics_reporting/reporting_settings.h"
-#include "components/content_settings/core/common/content_settings_pattern.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "url/gurl.h"
 

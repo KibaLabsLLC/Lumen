@@ -300,8 +300,6 @@ static_library("performance_manager") {
   ]
 
   deps = [
-    "//components/content_settings/core/common",
-    "//components/guest_view/buildflags",
     "//components/memory_pressure",
     "//components/metrics",
     "//components/performance_manager/scenario_api",

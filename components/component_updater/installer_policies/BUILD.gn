@@ -16,27 +16,17 @@ group("installer_policies") {
 # Prefer adding installer policies here.
 static_library("installer_policies_no_content_deps") {
   sources = [
-    "actor_safety_lists_component_installer.cc",
-    "actor_safety_lists_component_installer.h",
-    "amount_extraction_heuristic_regexes_component_installer.cc",
-    "amount_extraction_heuristic_regexes_component_installer.h",
     "origin_trials_component_installer.cc",
     "origin_trials_component_installer.h",
     "private_verification_tokens_installer_policy.cc",
     "private_verification_tokens_installer_policy.h",
-    "safety_tips_component_installer.cc",
-    "safety_tips_component_installer.h",
     "trust_token_key_commitments_component_installer_policy.cc",
     "trust_token_key_commitments_component_installer_policy.h",
   ]
 
   deps = [
     "//base",
-    "//components/actor/core",
-    "//components/autofill/core/browser",
     "//components/component_updater",
-    "//components/lookalikes/core:proto",
-    "//components/lookalikes/core:safety_tips",
     "//components/prefs",
     "//components/private_verification_tokens/common:private_verification_tokens_issuer_config",
     "//components/update_client",
@@ -49,21 +39,11 @@ static_library("installer_policies_no_content_deps") {
 
 static_library("installer_policies_with_content_deps") {
   sources = [
-    "on_device_head_suggest_component_installer.cc",
-    "on_device_head_suggest_component_installer.h",
-    "optimization_hints_component_installer.cc",
-    "optimization_hints_component_installer.h",
-    "prediction_model_component_installer.cc",
-    "prediction_model_component_installer.h",
   ]
 
   deps = [
     "//base",
     "//components/component_updater",
-    "//components/omnibox/browser",
-    "//components/omnibox/common",
-    "//components/optimization_guide/core",
-    "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/update_client",
     "//third_party/zlib/google:zip",
   ]
@@ -72,10 +52,6 @@ static_library("installer_policies_with_content_deps") {
 source_set("unit_tests") {
   testonly = true
   sources = [
-    "actor_safety_lists_component_installer_policy_unittest.cc",
-    "amount_extraction_heuristic_regexes_component_installer_unittest.cc",
-    "optimization_hints_component_installer_unittest.cc",
-    "prediction_model_component_installer_unittest.cc",
     "private_verification_tokens_installer_policy_unittest.cc",
     "trust_token_key_commitments_component_installer_policy_unittest.cc",
   ]
@@ -84,11 +60,7 @@ source_set("unit_tests") {
     ":installer_policies",
     "//base",
     "//base/test:test_support",
-    "//components/autofill/core/browser:amount_extraction_heuristic_regexes_proto",
-    "//components/autofill/core/browser:test_support",
     "//components/component_updater:test_support",
-    "//components/optimization_guide/core",
-    "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/private_verification_tokens/common:private_verification_tokens_issuer_config",
     "//components/private_verification_tokens/common:test_support",
     "//mojo/public/cpp/base:protobuf_support",

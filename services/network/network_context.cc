@@ -209,7 +209,6 @@
 // gn check does not account for BUILDFLAG(). So, for iOS builds, it will
 // complain about a missing dependency on the target exposing this header. Add a
 // nogncheck to stop it from yelling.
-#include "components/certificate_transparency/chrome_require_ct_delegate.h"  // nogncheck
 #include "services/network/sct_auditing/sct_auditing_cache.h"
 #include "services/network/sct_auditing/sct_auditing_handler.h"
 #endif  // BUILDFLAG(IS_CT_SUPPORTED)
@@ -1120,15 +1119,6 @@ NetworkContext::~NetworkContext() {
   // shutdown would be unnecessary as the reports would be thrown out.
   domain_reliability_monitor_.reset();
 
-  if (url_request_context_ &&
-      url_request_context_->transport_security_state()) {
-#if BUILDFLAG(IS_CT_SUPPORTED)
-    if (require_ct_delegate_) {
-      url_request_context_->transport_security_state()->SetRequireCTDelegate(
-          nullptr);
-    }
-#endif  // BUILDFLAG(IS_CT_SUPPORTED)
-  }
 
 #if BUILDFLAG(ENABLE_REPORTING)
   if (is_observing_reporting_service_) {
@@ -2508,12 +2498,8 @@ void NetworkContext::SetEnableReferrers(bool enable_referrers) {
 
 #if BUILDFLAG(IS_CT_SUPPORTED)
 void NetworkContext::SetCTPolicy(mojom::CTPolicyPtr ct_policy) {
-  if (!require_ct_delegate_) {
-    return;
-  }
-
-  require_ct_delegate_->UpdateCTPolicies(ct_policy->excluded_hosts,
-                                         ct_policy->excluded_spkis);
+  // The desktop shell has no enterprise certificate transparency policy, so
+  // there is no delegate to update.
 }
 
 void NetworkContext::MaybeEnqueueSCTReport(
@@ -3927,15 +3913,6 @@ URLRequestContextOwner NetworkContext::MakeURLRequestContext(
         network_service_->pins_list_update_time());
   }
 #endif  // BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)
-
-#if BUILDFLAG(IS_CT_SUPPORTED)
-  if (params_->enforce_chrome_ct_policy) {
-    require_ct_delegate_ = base::MakeRefCounted<
-        certificate_transparency::ChromeRequireCTDelegate>();
-    result.url_request_context->transport_security_state()
-        ->SetRequireCTDelegate(require_ct_delegate_);
-  }
-#endif  // BUILDFLAG(IS_CT_SUPPORTED)
 
   if (params_->enable_domain_reliability) {
     domain_reliability_monitor_ =

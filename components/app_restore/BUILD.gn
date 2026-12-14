@@ -47,7 +47,6 @@ component("app_restore") {
     "//chromeos/ui/base",
     "//components/account_id",
     "//components/services/app_service",
-    "//components/sessions:session_id",
     "//components/tab_groups",
     "//ui/aura",
     "//ui/views",

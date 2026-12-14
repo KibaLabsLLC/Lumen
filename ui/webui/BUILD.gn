@@ -18,7 +18,6 @@ import("//ui/webui/webui_features.gni")
       "webui_util.cc",
       "webui_util.h",
       "//base",
-      "//components/content_settings/core/browser",
       "//services/service_manager/public/cpp",
       "//ui/webui/resources:resources_grit",
       "//ui/base",

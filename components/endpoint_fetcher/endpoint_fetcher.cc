@@ -14,12 +14,8 @@
 #include "base/strings/string_util.h"
 #include "base/strings/stringprintf.h"
 #include "base/time/time.h"
-#include "components/signin/public/base/consent_level.h"
-#include "components/signin/public/identity_manager/access_token_info.h"
-#include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/version_info/channel.h"
 #include "google_apis/common/api_key_request_util.h"
-#include "google_apis/gaia/gaia_urls.h"
 #include "google_apis/google_api_keys.h"
 #include "net/http/http_response_headers.h"
 #include "net/http/http_status_code.h"
@@ -89,12 +85,6 @@ EndpointFetcher::RequestParams
 EndpointFetcher::RequestParams::Builder::Build() {
   // Perform consistency checks based on AuthType before building.
   switch (request_params_->auth_type_) {
-    case OAUTH:
-      DCHECK(request_params_->oauth_consumer_id.has_value())
-          << "OAUTH requests require oauth_consumer_id.";
-      DCHECK(request_params_->consent_level.has_value())
-          << "OAUTH requests require consent_level.";
-      break;
     case CHROME_API_KEY:
       DCHECK(request_params_->channel.has_value())
           << "CHROME_API_KEY requests require channel.";
@@ -108,23 +98,15 @@ EndpointFetcher::RequestParams::Builder::Build() {
 
 EndpointFetcher::EndpointFetcher(
     const scoped_refptr<network::SharedURLLoaderFactory>& url_loader_factory,
-    signin::IdentityManager* identity_manager,
     RequestParams request_params)
     : url_loader_factory_(url_loader_factory),
-      identity_manager_(identity_manager),
-      request_params_(std::move(request_params)) {
-  if (request_params_.auth_type() == OAUTH) {
-    DCHECK(identity_manager_)
-        << "IdentityManager is required for OAUTH authentication.";
-  }
-}
+      request_params_(std::move(request_params)) {}
 
 // Protected constructor for mock objects (no specific dependencies are needed
 // here).
 EndpointFetcher::EndpointFetcher(
     const net::NetworkTrafficAnnotationTag& annotation_tag)
-    : identity_manager_(nullptr),
-      request_params_(
+    : request_params_(
           EndpointFetcher::RequestParams::Builder(HttpMethod::kUndefined,
                                                   annotation_tag)
               .SetTimeout(kDefaultTimeOut)
@@ -133,50 +115,12 @@ EndpointFetcher::EndpointFetcher(
 EndpointFetcher::~EndpointFetcher() = default;
 
 void EndpointFetcher::Fetch(EndpointFetcherCallback endpoint_fetcher_callback) {
-  DCHECK(!access_token_fetcher_);
   DCHECK(!simple_url_loader_);
 
-  switch (request_params_.auth_type()) {
-    case OAUTH: {
-      // Should already be true due to constructor/builder DCHECKs, but serve as
-      // final runtime sanity checks before dereferencing.
-      DCHECK(identity_manager_);
-
-      // Check if we have a primary account with the required consent level.
-      if (!identity_manager_->HasPrimaryAccount(
-              *request_params_.consent_level)) {
-        auto response = std::make_unique<EndpointResponse>();
-        VLOG(1) << __func__ << " No primary accounts found";
-        response->response = "No primary accounts found";
-        response->error_type =
-            std::make_optional<FetchErrorType>(FetchErrorType::kAuthError);
-        // TODO(crbug.com/40640190) Add more detailed error messaging
-        std::move(endpoint_fetcher_callback).Run(std::move(response));
-        return;
-      }
-
-      signin::AccessTokenFetcher::TokenCallback token_callback = base::BindOnce(
-          &EndpointFetcher::OnAuthTokenFetched, weak_ptr_factory_.GetWeakPtr(),
-          std::move(endpoint_fetcher_callback));
-
-        access_token_fetcher_ = std::make_unique<
-            signin::PrimaryAccountAccessTokenFetcher>(
-            request_params_.oauth_consumer_id.value(), identity_manager_,
-            std::move(token_callback),
-            signin::PrimaryAccountAccessTokenFetcher::Mode::kWaitUntilAvailable,
-            *request_params_.consent_level);
-      break;
-    }
-    case CHROME_API_KEY:
-    case NO_AUTH:
-    default: {
-      // No asynchronous authentication needed; directly perform the HTTP
-      // request.
-      PerformHttpRequest(/*auth_token_key=*/nullptr,
-                         std::move(endpoint_fetcher_callback));
-      break;
-    }
-  }
+  // Both CHROME_API_KEY and NO_AUTH need no asynchronous step before the HTTP
+  // request.
+  PerformHttpRequest(/*auth_token_key=*/nullptr,
+                     std::move(endpoint_fetcher_callback));
 }
 
 void EndpointFetcher::PerformRequest(
@@ -184,26 +128,6 @@ void EndpointFetcher::PerformRequest(
     const char* key) {
   // TODO(crbug.com/284531303): Deprecate this method.
   PerformHttpRequest(key, std::move(endpoint_fetcher_callback));
-}
-
-void EndpointFetcher::OnAuthTokenFetched(
-    EndpointFetcherCallback endpoint_fetcher_callback,
-    GoogleServiceAuthError error,
-    signin::AccessTokenInfo access_token_info) {
-  access_token_fetcher_.reset();
-
-  if (error.state() != GoogleServiceAuthError::NONE) {
-    auto response = std::make_unique<EndpointResponse>();
-    response->response = "There was an authentication error";
-    response->error_type =
-        std::make_optional<FetchErrorType>(FetchErrorType::kAuthError);
-    // TODO(crbug.com/40640190) Add more detailed error messaging
-    std::move(endpoint_fetcher_callback).Run(std::move(response));
-    return;
-  }
-  // Proceed to perform the HTTP request using the fetched token.
-  PerformHttpRequest(access_token_info.token.c_str(),
-                     std::move(endpoint_fetcher_callback));
 }
 
 void EndpointFetcher::PerformHttpRequest(
@@ -242,14 +166,6 @@ void EndpointFetcher::PerformHttpRequest(
 
   // Apply authentication headers based on AuthType.
   switch (request_params_.auth_type()) {
-    case OAUTH:
-      DCHECK(auth_token_key) << "OAuth token key is null for an OAUTH request.";
-      resource_request->headers.SetHeader(
-          kDeveloperKey, GaiaUrls::GetInstance()->oauth2_chrome_client_id());
-      resource_request->headers.SetHeader(
-          net::HttpRequestHeaders::kAuthorization,
-          base::StringPrintf("Bearer %s", auth_token_key));
-      break;
     case CHROME_API_KEY: {
       DCHECK(request_params_.channel)
           << "Channel is missing for CHROME_API_KEY request.";

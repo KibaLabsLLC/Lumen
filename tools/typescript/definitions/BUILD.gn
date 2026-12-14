@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//components/guest_view/buildflags/buildflags.gni")
 import("//extensions/buildflags/buildflags.gni")
 import("//tools/typescript/ts_library.gni")
 
@@ -72,8 +71,4 @@ ts_library("build_ts") {
     ]
   }
 
-  if (enable_guest_view && !enable_extensions_core) {
-    definitions +=
-        [ "//tools/typescript/definitions/chrome_slim_web_view_private.d.ts" ]
-  }
 }

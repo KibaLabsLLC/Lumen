@@ -21,10 +21,8 @@
 #include "ash/system/tray/tri_view.h"
 #include "base/functional/bind.h"
 #include "build/branding_buildflags.h"
-#include "chromeos/ash/components/signin/identity_manager_provider.h"
 #include "components/session_manager/core/session.h"
 #include "components/session_manager/core/session_manager.h"
-#include "components/signin/public/identity_manager/identity_manager.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
@@ -66,23 +64,11 @@ std::u16string GetUserEmail() {
   // ash's session_manager migration (see its doc comment); revisit its use.
   const session_manager::Session* active_session =
       session_manager::SessionManager::Get()->GetActiveSession();
-  signin::IdentityManager* identity_manager =
-      active_session ? ash::IdentityManagerProvider::Get().Find(
-                           active_session->account_id())
-                     : nullptr;
-  if (!identity_manager) {
+  if (!active_session) {
     return std::u16string();
   }
 
-  // TODO(crbug.com/546860700): This only needs the signed-in user's email,
-  // which active_session->account_id().GetUserEmail() already carries.
-  // Switch to it once the two are verified to agree here -- AccountId's
-  // email is the canonicalized login address, whereas
-  // GetPrimaryAccountInfo().email comes from the Gaia account info, and
-  // they can differ (e.g. capitalization, or a changed primary email).
-  return base::ASCIIToUTF16(
-      identity_manager->GetPrimaryAccountInfo(signin::ConsentLevel::kSignin)
-          .email);
+  return base::ASCIIToUTF16(active_session->account_id().GetUserEmail());
 }
 
 std::u16string GetYourDevicesLabel() {

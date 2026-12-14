@@ -14,7 +14,7 @@
 #include "base/path_service.h"
 #include "base/test/task_environment.h"
 #include "build/build_config.h"
-#include "components/optimization_guide/core/tflite_op_resolver.h"
+#include "third_party/tflite/src/tensorflow/lite/kernels/builtin_op_resolver.h"
 #include "services/passage_embeddings/passage_embeddings_op_resolver.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -58,7 +58,7 @@ class PassageEmbedderExecutorTest : public testing::Test {
 
   std::unique_ptr<tflite::task::core::TfLiteEngine> BuildEngine(
       const base::FilePath& path,
-      std::unique_ptr<optimization_guide::TFLiteOpResolver> resolver) {
+      std::unique_ptr<tflite::ops::builtin::BuiltinOpResolver> resolver) {
     auto engine =
         std::make_unique<tflite::task::core::TfLiteEngine>(std::move(resolver));
     base::File file(path, base::File::FLAG_OPEN | base::File::FLAG_READ);

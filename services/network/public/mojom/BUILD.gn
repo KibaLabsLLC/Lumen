@@ -1371,9 +1371,6 @@ mojom("cookies_mojom") {
   public_deps = [
     ":mojom_schemeful_site",
     ":mojom_storage_access_api",
-    "//components/content_settings/core/common:content_settings_enums",
-    "//components/content_settings/core/common:content_settings_types",
-    "//components/content_settings/core/common:mojo_bindings",
     "//mojo/public/mojom/base",
     "//sandbox/policy/mojom",
     "//url/mojom:url_mojom_gurl",
@@ -1710,7 +1707,6 @@ mojom("mojom") {
     ":mojom_unencoded_digest",
     ":url_loader_base",
     ":websocket_mojom",
-    "//components/content_settings/core/common:mojo_bindings",
     "//components/os_crypt/async/common:common_mojom",
     "//components/unexportable_keys/mojom",
     "//components/variations:variations_mojom",

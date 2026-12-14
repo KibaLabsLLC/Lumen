@@ -5,16 +5,7 @@
 #include "components/proxy_config/proxy_prefs_utils.h"
 
 #include "build/build_config.h"
-#include "components/enterprise/net/core/proxy_policy_utils.h"
 #include "components/prefs/pref_service.h"
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
-    BUILDFLAG(IS_ANDROID)
-#include "components/policy/core/common/policy_map.h"
-#include "components/policy/core/common/policy_namespace.h"
-#include "components/policy/core/common/policy_service.h"
-#include "components/policy/core/common/policy_types.h"
-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
-        // BUILDFLAG(IS_ANDROID)
 
 #include "components/proxy_config/proxy_config_pref_names.h"
 #include "net/base/proxy_string_util.h"
@@ -68,26 +59,14 @@ net::ProxyChain ProxyOverrideRuleProxyFromString(std::string_view raw_value) {
   return net::PacResultElementToProxyChain(raw_value);
 }
 
-bool AreUserProxyOverrideRulesAllowed(const PrefService* pref_service,
-                                      policy::PolicyService* policy_service) {
+bool AreUserProxyOverrideRulesAllowed(const PrefService* pref_service) {
   CHECK(pref_service);
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
     BUILDFLAG(IS_ANDROID)
-  if (pref_service->GetInteger(prefs::kEnableProxyOverrideRulesForAllUsers) ==
-      1) {
-    return true;
-  }
-
-  if (policy_service) {
-    const policy::PolicyMap& policies = policy_service->GetPolicies(
-        policy::PolicyNamespace(policy::POLICY_DOMAIN_CHROME, std::string()));
-    if (policies.IsUserAffiliated() ||
-        !enterprise_net::IsDeviceManaged(policies)) {
-      return true;
-    }
-  }
-
-  return false;
+  // Without a policy service there is no way to tell whether the user is
+  // affiliated with the device, so only the explicit opt-in allows the rules.
+  return pref_service->GetInteger(
+             prefs::kEnableProxyOverrideRulesForAllUsers) == 1;
 #else   // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) ||
         // BUILDFLAG(IS_ANDROID)
   return true;
@@ -103,10 +82,9 @@ bool IsUserOrExtensionProxyOverrideRules(const PrefService* pref_service) {
       pref_service->FindPreference(prefs::kProxyOverrideRules);
   CHECK(pref);
 
-  return pref->IsExtensionControlled() ||
-         (pref->IsManaged() &&
-          pref_service->GetInteger(prefs::kProxyOverrideRulesScope) ==
-              policy::POLICY_SCOPE_USER);
+  // A managed preference counts as policy-controlled. The scope preference is
+  // not read, because no policy layer writes it any more.
+  return pref->IsExtensionControlled() || pref->IsManaged();
 #else   // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) ||
         // BUILDFLAG(IS_ANDROID)
   return false;
@@ -114,12 +92,11 @@ bool IsUserOrExtensionProxyOverrideRules(const PrefService* pref_service) {
         // BUILDFLAG(IS_ANDROID)
 }
 
-bool ProxyOverrideRulesAllowed(const PrefService* pref_service,
-                               policy::PolicyService* policy_service) {
+bool ProxyOverrideRulesAllowed(const PrefService* pref_service) {
   CHECK(pref_service);
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
     BUILDFLAG(IS_ANDROID)
-  return AreUserProxyOverrideRulesAllowed(pref_service, policy_service) ||
+  return AreUserProxyOverrideRulesAllowed(pref_service) ||
          !IsUserOrExtensionProxyOverrideRules(pref_service);
 #else   // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) ||
         // BUILDFLAG(IS_ANDROID)

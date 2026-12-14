@@ -44,7 +44,6 @@
 #include "chromeos/ash/components/network/proxy/ui_proxy_config_service.h"
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "chromeos/ash/components/network/text_message_suppression_state.h"
-#include "chromeos/ash/components/sync_wifi/network_eligibility_checker.h"
 #include "chromeos/ash/components/system/statistics_provider.h"
 #include "chromeos/components/onc/onc_utils.h"
 #include "chromeos/services/network_config/public/cpp/cros_network_config_util.h"
@@ -1824,11 +1823,8 @@ mojom::ManagedPropertiesPtr ManagedPropertiesToMojo(
       wifi->ssid = GetRequiredManagedString(wifi_dict, ::onc::wifi::kSSID);
       CHECK(wifi->ssid);
       wifi->signal_strength = GetInt32(wifi_dict, ::onc::wifi::kSignalStrength);
-      wifi->is_syncable = sync_wifi::IsEligibleForSync(
-          result->guid, result->connectable,
-          wifi->hidden_ssid ? wifi->hidden_ssid->active_value : false,
-          wifi->security, result->source,
-          /*log_result=*/false);
+      // No sync service is left, so no Wi-Fi network can be synced.
+      wifi->is_syncable = false;
       wifi->is_configured_by_active_user = GetIsConfiguredByUser(result->guid);
       wifi->passpoint_id = GetString(wifi_dict, ::onc::wifi::kPasspointId);
       wifi->passpoint_match_type = PasspointMatchTypeToMojo(

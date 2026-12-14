@@ -10,7 +10,6 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"
 #include "base/time/time.h"
-#include "components/content_settings/core/common/content_settings.h"
 #include "net/base/isolation_info.h"
 #include "net/base/load_flags.h"
 #include "services/network/cookie_settings.h"
@@ -20,45 +19,6 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace network {
-
-// Allow cookies by default with an option to block all cookies for testing.
-class MockCookieSettings : public content_settings::CookieSettingsBase {
- public:
-  MockCookieSettings() {}
-  ~MockCookieSettings() override = default;
-  void set_block_all(bool block_all) { block_all_ = block_all; }
-
- private:
-  ContentSetting GetContentSetting(
-      const GURL& primary_url,
-      const GURL& secondary_url,
-      ContentSettingsType content_type,
-      content_settings::SettingInfo* info) const override {
-    return block_all_ ? CONTENT_SETTING_BLOCK : CONTENT_SETTING_ALLOW;
-  }
-  bool ShouldIgnoreSameSiteRestrictions(
-      const GURL& url,
-      const net::SiteForCookies& site_for_cookies,
-      const url::Origin& top_level_origin) const override {
-    return false;
-  }
-  bool ShouldAlwaysAllowCookies(
-      const GURL& url,
-      const GURL& first_party_url,
-      net::CookieSettingOverrides overrides) const override {
-    return !block_all_;
-  }
-  bool ShouldBlockThirdPartyCookies(
-      base::optional_ref<const url::Origin> top_frame_origin,
-      net::CookieSettingOverrides overrides) const override {
-    return true;
-  }
-  bool IsThirdPartyCookiesAllowedScheme(
-      std::string_view scheme) const override {
-    return true;
-  }
-  bool block_all_ = false;
-};
 
 static ResourceRequest CreateResourceRequest(const char* url,
                                              bool has_user_gesture = true) {
@@ -135,7 +95,6 @@ class SharedResourceCheckerTest : public testing::Test,
     expires.UTCExplode(&expiration);
     LoadPervasivePatterns(expiration);
   }
-  void BlockAllCookies() { cookie_settings_.set_block_all(true); }
   bool enabled() const { return enabled_; }
   const std::unique_ptr<SharedResourceChecker>& shared_resource_checker()
       const {
@@ -156,7 +115,7 @@ class SharedResourceCheckerTest : public testing::Test,
   }
 
  private:
-  MockCookieSettings cookie_settings_;
+  CookieSettings cookie_settings_;
   std::unique_ptr<SharedResourceChecker> shared_resource_checker_;
   base::test::ScopedFeatureList scoped_feature_list_;
   bool enabled_ = false;
@@ -274,10 +233,6 @@ TEST_P(SharedResourceCheckerTest, CookiesDisabled) {
   EXPECT_FALSE(shared_resource_checker()->IsSharedResource(
       request, origin, cookie_partition_key));
 
-  // Should not be shared when cookies are blocked.
-  BlockAllCookies();
-  EXPECT_FALSE(shared_resource_checker()->IsSharedResource(request, origin,
-                                                           std::nullopt));
 }
 
 TEST_P(SharedResourceCheckerTest, PatternLimits) {

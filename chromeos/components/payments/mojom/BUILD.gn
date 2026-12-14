@@ -11,7 +11,6 @@ mojom("mojom") {
   ]
 
   public_deps = [
-    "//components/payments/mojom",
     "//mojo/public/mojom/base",
   ]
 }

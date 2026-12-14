@@ -43,7 +43,6 @@ component("private_insights") {
 
 source_set("private_insights_logger") {
   public = [ "contextual_cue_log_event_helpers.h" ]
-  sources = [ "contextual_cue_log_event_helpers.cc" ]
   public_deps = [
     "//base",
     "//components/private_insights/events:coarse_system_profile_proto",
@@ -51,7 +50,6 @@ source_set("private_insights_logger") {
   ]
   deps = [
     "//components/metrics",
-    "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/version_info",
     "//url",
   ]
@@ -126,7 +124,6 @@ source_set("fcp_files") {
 source_set("unit_tests") {
   testonly = true
   sources = [
-    "contextual_cue_log_event_helpers_unittest.cc",
     "event_queue_unittest.cc",
     "fcp_event_publisher_unittest.cc",
     "fcp_files_unittest.cc",
@@ -149,7 +146,6 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//build:branding_buildflags",
     "//components/metrics",
-    "//components/optimization_guide/proto:optimization_guide_proto",
     "//components/prefs:test_support",
     "//components/private_insights/events:coarse_system_profile_proto",
     "//components/private_insights/events:contextual_cue_log_event_proto",

@@ -22,12 +22,22 @@
 #include "components/app_restore/restore_data.h"
 #include "components/app_restore/window_info.h"
 #include "components/app_restore/window_properties.h"
-#include "components/sessions/core/session_id.h"
 #include "ui/aura/client/aura_constants.h"
 
 namespace full_restore {
 
 namespace {
+
+// Session ids are positive integers; an id of zero or less is not valid.
+bool IsValidSessionValue(int32_t value) {
+  return value > 0;
+}
+
+// Returns the next unused session id for a launch that has no session.
+int32_t NewUniqueSessionValue() {
+  static int32_t next_value = 0;
+  return ++next_value;
+}
 
 //  These are temporary estimate of how long it takes full restore to launch
 //  apps.
@@ -75,7 +85,7 @@ void FullRestoreReadHandler::OnWindowInitialized(aura::Window* window) {
     return;
   }
 
-  if (!SessionID::IsValidValue(window_id)) {
+  if (!IsValidSessionValue(window_id)) {
     return;
   }
 
@@ -95,7 +105,7 @@ void FullRestoreReadHandler::OnWindowDestroyed(aura::Window* window) {
 
   int32_t restore_window_id =
       window->GetProperty(app_restore::kRestoreWindowIdKey);
-  DCHECK(SessionID::IsValidValue(restore_window_id));
+  DCHECK(IsValidSessionValue(restore_window_id));
 
   RemoveAppRestoreData(restore_window_id);
 }
@@ -226,7 +236,7 @@ bool FullRestoreReadHandler::HasBrowser(const base::FilePath& profile_path) {
 }
 
 bool FullRestoreReadHandler::HasWindowInfo(int32_t restore_window_id) {
-  if (!SessionID::IsValidValue(restore_window_id) ||
+  if (!IsValidSessionValue(restore_window_id) ||
       !should_check_restore_data_.contains(active_profile_path_)) {
     return false;
   }
@@ -323,9 +333,9 @@ bool FullRestoreReadHandler::IsFullRestoreRunning() const {
 
 void FullRestoreReadHandler::AddChromeBrowserLaunchInfoForTesting(
     const base::FilePath& profile_path) {
-  auto session_id = SessionID::NewUnique();
+  int32_t session_id = NewUniqueSessionValue();
   auto app_launch_info = std::make_unique<app_restore::AppLaunchInfo>(
-      app_constants::kChromeAppId, session_id.id());
+      app_constants::kChromeAppId, session_id);
   app_launch_info->browser_extra_info.app_type_browser = true;
 
   if (profile_path_to_restore_data_.find(profile_path) ==
@@ -336,13 +346,13 @@ void FullRestoreReadHandler::AddChromeBrowserLaunchInfoForTesting(
 
   profile_path_to_restore_data_[profile_path]->AddAppLaunchInfo(
       std::move(app_launch_info));
-  window_id_to_app_restore_info_[session_id.id()] =
+  window_id_to_app_restore_info_[session_id] =
       std::make_pair(profile_path, app_constants::kChromeAppId);
 }
 
 std::unique_ptr<app_restore::WindowInfo> FullRestoreReadHandler::GetWindowInfo(
     int32_t restore_window_id) {
-  if (!SessionID::IsValidValue(restore_window_id))
+  if (!IsValidSessionValue(restore_window_id))
     return nullptr;
 
   auto it = window_id_to_app_restore_info_.find(restore_window_id);

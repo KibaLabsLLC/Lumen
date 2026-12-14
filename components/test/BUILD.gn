@@ -21,9 +21,6 @@ source_set("test_support") {
 
   deps = [
     "//components:components_tests_pak",
-    "//components/breadcrumbs/core",
-    "//components/content_settings/core/common",
-    "//components/gcm_driver",
     "//mojo/core/embedder",
     "//net",
     "//testing/gtest",
@@ -48,7 +45,6 @@ source_set("test_support") {
 
   if (use_blink) {
     deps += [
-      "//components/policy/core/browser",
       "//ui/gl:test_support",
     ]
 

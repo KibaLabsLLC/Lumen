@@ -33,7 +33,6 @@ static_library("desks_storage") {
     "//components/app_constants",
     "//components/app_restore",
     "//components/prefs",
-    "//components/sync/protocol",
     "//components/tab_groups",
     "//ui/gfx/geometry",
   ]
@@ -57,7 +56,6 @@ static_library("test_support") {
     "//ash/public/cpp",
     "//base",
     "//components/app_constants",
-    "//components/sync/protocol",
   ]
 }
 
@@ -82,7 +80,6 @@ source_set("unit_tests") {
     "//chromeos/ash/services/coral/public/mojom",
     "//components/app_constants",
     "//components/prefs:test_support",
-    "//components/sync/protocol",
     "//testing/gmock",
     "//testing/gtest",
     "//ui/gfx/geometry",
@@ -100,7 +97,6 @@ if (use_libfuzzer) {
       "//chromeos/ash/services/coral/public/mojom",
       "//components/account_id",
       "//components/services/app_service",
-      "//components/sync/protocol",
       "//third_party/libprotobuf-mutator",
     ]
   }

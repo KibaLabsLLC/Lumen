@@ -12,7 +12,6 @@
 #include "base/test/test_future.h"
 #include "base/test/with_feature_override.h"
 #include "base/time/time.h"
-#include "components/content_settings/core/common/features.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "net/base/network_change_notifier.h"
 #include "services/device/geolocation/geolocation_context.h"
@@ -181,19 +180,8 @@ TEST_F(GeolocationImplTest, QueryNextPositionWithoutUpdate) {
   EXPECT_FALSE(future.IsReady());
 }
 
-class GeolocationImplTestWithApproxLocation
-    : public base::test::WithFeatureOverride,
-      public GeolocationImplTest {
- public:
-  GeolocationImplTestWithApproxLocation()
-      : base::test::WithFeatureOverride(
-            content_settings::features::kApproximateGeolocationPermission) {}
-};
-
-INSTANTIATE_FEATURE_OVERRIDE_TEST_SUITE(GeolocationImplTestWithApproxLocation);
-
-TEST_P(GeolocationImplTestWithApproxLocation, SetAndClearOverride) {
-  if (IsParamFeatureEnabled()) {
+TEST_F(GeolocationImplTest, SetAndClearOverride) {
+  {
     // When `kApproximateGeolocationPermission` is enabled, the overridden
     // position's `is_precise` flag is updated based on
     // `high_accuracy_hint_ && has_precise_permission_` to meet the spec
@@ -221,9 +209,9 @@ TEST_P(GeolocationImplTestWithApproxLocation, SetAndClearOverride) {
   EXPECT_FALSE(clear_future.IsReady());
 }
 
-TEST_P(GeolocationImplTestWithApproxLocation,
+TEST_F(GeolocationImplTest,
        SetAndClearOverrideWithoutUpdate) {
-  if (IsParamFeatureEnabled()) {
+  {
     // When `kApproximateGeolocationPermission` is enabled, the overridden
     // position's `is_precise` flag is updated based on
     // `high_accuracy_hint_ && has_precise_permission_` to meet the spec
@@ -488,9 +476,9 @@ TEST_F(GeolocationImplTest,
   EXPECT_EQ(future.Get(), approx_position);
 }
 
-TEST_P(GeolocationImplTestWithApproxLocation,
+TEST_F(GeolocationImplTest,
        PermissionDowngradeToApproximatePreservesOverride) {
-  if (IsParamFeatureEnabled()) {
+  {
     // When `kApproximateGeolocationPermission` is enabled, the overridden
     // position's `is_precise` flag is updated based on
     // `high_accuracy_hint_ && has_precise_permission_` to meet the spec
@@ -604,9 +592,6 @@ TEST_F(GeolocationImplTest, NullFieldsOnApproximatePosition) {
 }
 
 TEST_F(GeolocationImplTest, SetOverrideWithLowAccuracyHint) {
-  base::test::ScopedFeatureList scoped_feature_list(
-      content_settings::features::kApproximateGeolocationPermission);
-
   // Simulate an initial location update so SetOverride reports a position.
   auto initial_position = MakeGeoposition(37, -122);
   SimulateLocationUpdate(*initial_position);

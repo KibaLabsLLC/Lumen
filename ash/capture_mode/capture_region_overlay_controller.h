@@ -10,7 +10,6 @@
 #include <string>
 
 #include "ash/ash_export.h"
-#include "ash/scanner/scanner_text.h"
 #include "ui/gfx/animation/throb_animation.h"
 
 namespace gfx {

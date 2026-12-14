@@ -9,10 +9,8 @@
 #include "base/functional/callback_helpers.h"
 #include "base/types/expected.h"
 #include "chromeos/ash/components/osauth/public/auth_parts.h"
-#include "chromeos/ash/components/osauth/public/auth_policy_connector.h"
 #include "chromeos/ash/components/osauth/public/auth_session_storage.h"
 #include "chromeos/ash/components/osauth/public/common_types.h"
-#include "chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.h"
 #include "chromeos/ash/services/auth_factor_config/auth_factor_config.h"
 #include "chromeos/ash/services/auth_factor_config/auth_factor_config_utils.h"
 #include "chromeos/ash/services/auth_factor_config/public/mojom/auth_factor_config.mojom-shared.h"
@@ -24,15 +22,10 @@ namespace ash::auth {
 
 namespace {
 
-mojom::PinComplexity CheckPinComplexityImpl(const AccountId& account_id,
-                                            const std::string& pin) {
-  std::optional<LocalAuthFactorsComplexity> policy =
-      AuthParts::Get()->GetAuthPolicyConnector()->GetLocalAuthFactorsComplexity(
-          account_id);
-  if (policy.has_value()) {
-    return static_cast<mojom::PinComplexity>(
-        policy::local_auth_factors::CheckPinComplexity(pin, *policy));
-  }
+mojom::PinComplexity CheckPinComplexityImpl(
+    const AccountId& /*account_id*/,
+    const std::string& /*pin*/) {
+  // There is no policy engine any more, so no PIN rule applies.
   return mojom::PinComplexity::kOk;
 }
 

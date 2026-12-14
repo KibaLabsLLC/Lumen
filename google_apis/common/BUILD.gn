@@ -8,8 +8,6 @@ static_library("common") {
   sources = [
     "api_error_codes.cc",
     "api_error_codes.h",
-    "auth_service.cc",
-    "auth_service.h",
     "auth_service_interface.h",
     "auth_service_observer.h",
     "base_requests.cc",
@@ -26,7 +24,6 @@ static_library("common") {
 
   deps = [
     "//base",
-    "//components/signin/public/identity_manager",
     "//google_apis",
     "//net",
     "//services/network/public/cpp",

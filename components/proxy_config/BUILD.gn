@@ -22,7 +22,6 @@ component("proxy_config") {
 
   deps = [
     "//base",
-    "//components/enterprise/net/core",
     "//components/prefs",
     "//components/strings",
     "//net",
@@ -37,7 +36,6 @@ component("proxy_config") {
     check_includes = false
   } else {
     deps += [
-      "//components/policy/core/common",
       "//components/pref_registry",
     ]
   }
@@ -46,21 +44,13 @@ component("proxy_config") {
 source_set("unit_tests") {
   testonly = true
   sources = [
-    "pref_proxy_config_tracker_impl_unittest.cc",
     "proxy_config_dictionary_unittest.cc",
     "proxy_prefs_unittest.cc",
-    "proxy_prefs_utils_unittest.cc",
   ]
   deps = [
     ":proxy_config",
     "//base",
     "//base/test:test_support",
-    "//components/enterprise/buildflags",
-    "//components/enterprise/net/core",
-    "//components/enterprise/net/core:test_support",
-    "//components/policy:generated",
-    "//components/policy/core/common",
-    "//components/policy/core/common:test_support",
     "//components/prefs:test_support",
     "//net",
     "//net:test_support",

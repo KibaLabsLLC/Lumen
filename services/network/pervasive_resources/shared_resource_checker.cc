@@ -10,10 +10,10 @@
 #include "base/feature_list.h"
 #include "base/strings/string_split.h"
 #include "base/time/time.h"
-#include "components/content_settings/core/common/cookie_settings_base.h"
 #include "components/url_pattern/simple_url_pattern_matcher.h"
 #include "net/base/load_flags.h"
 #include "services/network/pervasive_resources/shared_resource_checker_patterns.h"
+#include "services/network/cookie_settings.h"
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "third_party/zstd/src/lib/zstd.h"
@@ -115,7 +115,7 @@ class SharedResourceChecker::PatternEntry {
 };
 
 SharedResourceChecker::SharedResourceChecker(
-    const content_settings::CookieSettingsBase& cookie_settings)
+    const CookieSettings& cookie_settings)
     : cookie_settings_(cookie_settings) {
 #if !BUILDFLAG(IS_FUCHSIA)
   enabled_ = base::FeatureList::IsEnabled(
@@ -231,9 +231,10 @@ bool SharedResourceChecker::IsSharedResource(
   }
 
   // Disabled if third-party cookies are disabled.
-  if (!cookie_settings_->IsFullCookieAccessAllowed(
+  if (cookie_settings_->IsPrivacyModeEnabled(
           request.url, request.site_for_cookies, top_frame_origin,
-          net::CookieSettingOverrides(), cookie_partition_key)) {
+          net::CookieSettingOverrides()) !=
+      net::NetworkDelegate::PrivacySetting::kStateAllowed) {
     return false;
   }
 
