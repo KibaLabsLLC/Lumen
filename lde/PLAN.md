@@ -1439,3 +1439,29 @@ LDE its own product and give a Wayland path to test on.
   is checked by directory only, not by target name, so a `:target` in a live
   directory can still be wrong. `.icon` entries and `gpu/webgpu` are left alone:
   they are relative to a template argument or a generated file.
+- The build files no longer keep a deleted target's body without its head.
+
+  `gn gen` stopped at `components/metrics/BUILD.gn:411:56` again, with
+  `Expecting assignment or function call` above
+  `"content/content_stability_metrics_provider.cc",`. That line is gone in this
+  tree. A scan for the whole class found seven more files where an earlier sweep
+  cut a target head, a list head or a block head and left the body behind:
+  `ui/webui/BUILD.gn`; `components/browser_apis/tab_strip/adapters/BUILD.gn`
+  and `.../events/BUILD.gn`; `components/browser_apis/tab_drag/adapters/
+  BUILD.gn` and `.../testing/BUILD.gn`; `components/performance_manager/
+  test_support/BUILD.gn` (the `if (!is_android)` head of a `sources +=`) and
+  `remoting/host/file_transfer/BUILD.gn` (the `if (is_chromeos)` head of the
+  `unit_tests` deps). Each file gets its heads back. `ui/webui/BUILD.gn` keeps
+  only `buildflags`, which `ui/color` reads, and an empty `webui` target,
+  because every controller source is gone. Both `tab_drag` targets hold no
+  source now, so they keep only their deps. The `events` `unit_tests` target
+  goes: its only source file is deleted.
+
+  **Checked:** a whole-tree scan of every `.gn`/`.gni` finds a string literal
+  outside a bracket only in `build/config/android/rules.gni`, where it is the
+  right side of an `&&`. Every `sources` entry of the seven files is on disk,
+  apart from the generated `buildflags.h`. Brackets balance in each file and
+  `git diff --check` is clean.
+
+  **Not checked:** there is no `gn` here, so `gn gen` has not run. A dep is
+  checked by directory only, not by target name.

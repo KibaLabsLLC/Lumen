@@ -197,10 +197,13 @@ source_set("unit_tests") {
     "//testing/gtest",
   ]
 
+  if (is_chromeos) {
+    deps += [
       "//remoting/host/chromeos",
       "//remoting/host/chromeos:unit_tests",
       "//ui/shell_dialogs",
-  if (!is_chromeos) {
+    ]
+  } else {
     sources += [ "local_file_operations_unittest.cc" ]
     if (is_win) {
       sources += [ "file_chooser_win_unittest.cc" ]

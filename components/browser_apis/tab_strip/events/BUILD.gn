@@ -8,13 +8,9 @@ source_set("events") {
     "event_observer.h",
   ]
 
+  deps = [
     "//components/browser_apis/tab_strip:mojom",
     "//components/browser_apis/tab_strip/adapters",
     "//components/browser_apis/tab_strip/types",
-  deps = [
-    ":events",
-    "//base/test:test_support",
-    "//components/browser_apis/tab_strip:mojom",
-    "//testing/gtest",
   ]
 }

@@ -8,10 +8,11 @@
 #
 # If a new idea needs to be expressed, add it to the tab_strip_api's
 # 'type' package.
-    "browser_adapter.h",
-    "context_menu_adapter.h",
-    "platform_adapters_provider.h",
-    "tab_strip_model_adapter.h",
-    "translation_adapter.h",
+source_set("adapters") {
+  sources = [ "event_bridge.h" ]
+
+  public_deps = [
     "//components/browser_apis/tab_strip:mojom",
     "//components/browser_apis/tab_strip/types",
+  ]
+}
