@@ -97,7 +97,6 @@ test("services_unittests") {
       "//services/media_session/public/cpp:tests",
       "//services/on_device_model:tests",
       "//services/preferences/tracked:unit_tests",
-      "//services/proxy_resolver:tests",
       "//services/resource_coordinator:tests",
       "//services/shape_detection:tests",
       "//services/viz/privileged/mojom:unit_tests",
@@ -115,9 +114,6 @@ test("services_unittests") {
         # the unit tests will encounter a ClassNotFoundException error at
         # runtime.
         "//services/device/serial:native_unittests_java",
-        "//services/on_device_model/android:java",
-        "//services/on_device_model/android:native_java_unittests_java",
-        "//services/on_device_model/android:unit_tests",
       ]
     }
   }
@@ -234,10 +230,6 @@ if (is_android) {
       "//ui/gfx/geometry/mojom:mojom_java",
     ]
 
-    # Enable tests for MLKit-based implementations for AICore.
-    if (use_mlkit_for_aicore) {
-      deps += [ "//services/on_device_model/android:junit" ]
-    }
   }
 
   android_library("services_javatests") {

@@ -166,10 +166,7 @@ test("device_unittests") {
   }
 
   if (!is_ios) {
-    deps += [
-      "//device/fido",
-      "//device/fido:test_support",
-    ]
+    deps += [ "//device/fido" ]
   }
 
   # Most of the FIDO implementation is not compiled in for Android.
@@ -207,8 +204,6 @@ test("device_unittests") {
     ]
 
     deps += [
-      "//device/fido:cablev2_test_util",
-      "//device/fido:mocks",
       "//services/data_decoder/public/cpp:test_support",
       "//services/network:test_support",
     ]
@@ -249,10 +244,7 @@ test("device_unittests") {
       "fido/hid/fido_hid_device_unittest.cc",
       "fido/hid/fido_hid_discovery_unittest.cc",
     ]
-    deps += [
-      "//device/fido:test_support",
-      "//services/device/public/cpp:test_support",
-    ]
+    deps += [ "//services/device/public/cpp:test_support" ]
   }
 
   if (use_udev) {

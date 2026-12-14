@@ -95,9 +95,6 @@ component("tracing_metrics") {
     "//third_party/metrics_proto",
   ]
 
-  if (use_blink) {
-    deps += [ "//components/metrics:content" ]
-  }
 }
 
 component("background_tracing_utils") {

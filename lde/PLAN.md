@@ -1490,3 +1490,29 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** there is no `gn` here, so `gn gen` has not run. A dep is
   checked by directory only, not by target name.
+- No dep points at a target or a folder that the sweeps deleted.
+
+  `gn gen` then stopped with `Unresolved dependencies` for
+  `//components/metrics:content`, `//components/session_proto_db:unit_tests`,
+  `//components/browser_apis/tab_strip/events:unit_tests` and
+  `//components/metrics:content` again. A scan of every `.gn`/`.gni` for two
+  things found the rest of the class: a label whose target name was declared in
+  the first commit of this tree but is not declared now, and a label whose
+  folder no longer holds a `BUILD.gn`. The hits are `apps/BUILD.gn`,
+  `components/BUILD.gn` (the `//extensions` entries of
+  `disallowed_extension_deps_`, the iOS distiller bundle target that this pass
+  deleted, `devices_unittests` and `browsertests` deps), `components/metrics`,
+  `components/tracing`, `components/browser_apis/tab_strip`, `device`,
+  `services` and `third_party/closure_compiler/closure_args.gni` (the
+  `is_chromeos` module roots of `//ash/webui/common/resources`). Each dead
+  label goes. A block that held only dead labels goes too.
+
+  **Checked:** both scans now find no hit in the tree. A third scan finds no
+  `:unit_tests`, `:tests`, `:test_support`, `:browsertests`, `:perftests` or
+  `:junit` label whose `BUILD.gn` does not declare that name. Braces, brackets
+  and parens balance in the eight changed files. `git diff --check` is clean.
+
+  **Not checked:** there is no `gn` here, so `gn gen` has not run. A label to a
+  target that a `.gni` template makes, and a label chosen by a `foreach`, are
+  outside the scan. `//components/metrics:content` was not restored: every
+  source of it lay in the deleted `//content` tree.
