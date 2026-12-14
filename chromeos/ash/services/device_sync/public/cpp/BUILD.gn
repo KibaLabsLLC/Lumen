@@ -26,25 +26,3 @@ source_set("cpp") {
 
   deps = [ "//mojo/public/cpp/bindings" ]
 }
-
-source_set("prefs") {
-  sources = [
-    "device_sync_prefs.cc",
-    "device_sync_prefs.h",
-  ]
-
-  public_deps = [
-    "//ash/constants",
-    "//base",
-    "//chromeos/ash/components/multidevice",
-    "//chromeos/ash/components/multidevice/logging",
-    "//chromeos/ash/services/device_sync:feature_status_change",
-    "//chromeos/ash/services/device_sync/public/mojom",
-  ]
-
-  deps = [
-    "//chromeos/ash/services/device_sync",
-    "//components/prefs",
-  ]
-}
-

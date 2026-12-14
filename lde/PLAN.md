@@ -1627,3 +1627,55 @@ LDE its own product and give a Wayland path to test on.
   - `remoting/host`: 17 files include deleted `//extensions` browser and
     `//components/policy` headers. `enable_remoting_host` is false on a
     Wayland Linux build, so nothing there compiles.
+
+- **The device_sync service is cut.** The pass above left
+  `chromeos/ash/services/device_sync` open: five files include deleted
+  `components/signin` and `components/gcm_driver` headers, and the library
+  that held them had no reader. It is gone.
+
+  - `chromeos/ash/services/device_sync/BUILD.gn`: the `device_sync` static
+    library and the `stub_device_sync` source set are removed. The
+    `feature_status_change` and
+    `group_private_key_and_better_together_metadata_status` libraries stay,
+    because `public/mojom` and `public/cpp` read their enums.
+  - The 117 sources of the `device_sync` library are deleted, with
+    `stub_device_sync.{h,cc}`. The files are
+    `cryptauth_*`, `device_sync_base.*`, `device_sync_impl.*`,
+    `remote_device_*`, `pref_names.*`, `switches.*`, `network_request_error.*`,
+    `synced_bluetooth_address_tracker*`, `attestation_certificates_syncer*`,
+    `async_execution_time_metrics_logger.*`, `value_string_encoding.*` and
+    `device_sync_type_converters.*`. Five of them named the deleted
+    `signin` and `gcm_driver` headers: `device_sync_impl.{h,cc}`,
+    `cryptauth_client_impl.cc`, `cryptauth_gcm_manager_impl.{h,cc}`.
+  - `public/cpp/device_sync_prefs.{h,cc}` and the `prefs` source set are
+    deleted. The function registered prefs of the classes above, and no file
+    in the tree called it.
+  - `chromeos/ash/services/device_sync/DEPS` loses its
+    `+components/gcm_driver` and `+components/signin/public` rules.
+
+  **Checked:** every file of the directory that remains is
+  `feature_status_change.h`, the two
+  `group_private_key_and_better_together_metadata_status.*` files,
+  `proto/`, `public/cpp/` and `public/mojom/`. No include of a deleted
+  header is left in the tree: the only device_sync paths that files outside
+  the directory name are `public/cpp/device_sync_client.h`, the `.pb.h`
+  files of `proto/`, `public/mojom/device_sync.mojom.h` and
+  `feature_status_change.h`, and all of those stay. No `#include` of a
+  device_sync header now points at a missing file. No `.gn` or `.gni` file
+  names the `device_sync` target, a `device_sync:` label of the directory, or
+  a source path of it; the labels that were read stay
+  `proto`, `proto:util`, `public/cpp`, `public/cpp:prefs` of
+  `multidevice_setup`, `public/mojom` and the two enum libraries. Braces and
+  parens balance in both edited BUILD.gn files, and `git diff --check` is
+  clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so nothing was
+  generated or compiled. Three unbuilt risks, in order: the
+  `chromeos/ash/services/device_sync/public/mojom` typemap reads the two enum
+  libraries, which must still build on their own (they have no dep but
+  `//base`); `chromeos/ash/services/secure_channel`, `tether`, `phonehub` and
+  `multidevice_setup` link against `public/cpp`, which no longer has a
+  backing service, so a symbol of the deleted library that one of them used
+  without an include shows at link time; and `ash/` may still start the
+  service through a D-Bus client name, which would find no handler at run
+  time.
