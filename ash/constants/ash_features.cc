@@ -187,7 +187,7 @@ const base::FeatureParam<BorealisZinkGlDriverParam> kBorealisZinkGlDriverParam{
     &borealis_zink_gl_driver_options};
 
 // Enables on-device OCR functionality in capture mode, used as part of the
-// Scanner and Sunfish features.
+// Sunfish feature.
 BASE_FEATURE(kCaptureModeOnDeviceOcr, base::FEATURE_ENABLED_BY_DEFAULT);
 
 // If enabled, allow eSIM installation bypass the non-cellular internet
@@ -1124,19 +1124,6 @@ BASE_FEATURE(kResetShortcutCustomizations, base::FEATURE_DISABLED_BY_DEFAULT);
 // acts as an entrypoint to other shelf pod buttons to prevent overflow.
 BASE_FEATURE(kScalableShelfPods, base::FEATURE_DISABLED_BY_DEFAULT);
 
-// Enables the scanner dogfood update.
-BASE_FEATURE(kScannerDogfood, base::FEATURE_DISABLED_BY_DEFAULT);
-
-// Enables the toast which allows users to provide feedback after a Scanner
-// action is completed.
-BASE_FEATURE(kScannerFeedbackToast, base::FEATURE_DISABLED_BY_DEFAULT);
-
-// Enables the scanner update.
-BASE_FEATURE(kScannerUpdate, base::FEATURE_ENABLED_BY_DEFAULT);
-
-// Enables / Disables the scanner feature from the feature management module.
-BASE_FEATURE(kFeatureManagementScanner, base::FEATURE_DISABLED_BY_DEFAULT);
-
 // Enable support for multiple scheduler configurations.
 BASE_FEATURE(kSchedulerConfiguration, base::FEATURE_DISABLED_BY_DEFAULT);
 
@@ -1616,7 +1603,7 @@ bool IsBluetoothQualityReportEnabled() {
 }
 
 bool IsCaptureModeOnDeviceOcrEnabled() {
-  return (IsScannerEnabled() || IsSunfishFeatureEnabled()) &&
+  return IsSunfishFeatureEnabled() &&
          base::FeatureList::IsEnabled(kCaptureModeOnDeviceOcr);
 }
 
@@ -2151,15 +2138,6 @@ bool IsResetShortcutCustomizationsEnabled() {
 
 bool IsScalableShelfPodsEnabled() {
   return base::FeatureList::IsEnabled(kScalableShelfPods);
-}
-
-bool IsScannerEnabled() {
-  return base::FeatureList::IsEnabled(kScannerUpdate) ||
-         base::FeatureList::IsEnabled(kScannerDogfood);
-}
-
-bool IsScannerFeedbackToastEnabled() {
-  return base::FeatureList::IsEnabled(kScannerFeedbackToast);
 }
 
 bool IsSeaPenDemoModeEnabled() {

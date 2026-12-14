@@ -557,7 +557,6 @@ bool CaptureTypeRequiresNetworkConnection(PerformCaptureType capture_type) {
     case PerformCaptureType::kTextDetection:
       return false;
     case PerformCaptureType::kSearch:
-    case PerformCaptureType::kScanner:
     case PerformCaptureType::kSunfish:
       return true;
   }

@@ -300,10 +300,7 @@ void ActionButtonContainerView::OnSmartActionsButtonFadedOut() {
 
   // Collapse the remaining buttons into icon buttons.
   for (views::View* view : GetActionButtons()) {
-    auto* action_button = views::AsViewClass<ActionButtonView>(view);
-    if (action_button->rank().type != ActionButtonType::kScanner) {
-      action_button->CollapseToIconButton();
-    }
+    views::AsViewClass<ActionButtonView>(view)->CollapseToIconButton();
   }
 
   // Compute bounds required to slide in the new icon buttons from the left edge

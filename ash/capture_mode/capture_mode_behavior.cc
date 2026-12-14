@@ -457,7 +457,6 @@ bool CaptureModeBehavior::ShouldReShowUisAtPerformingCapture(
       // The session shuts down after capture for `PerformCaptureType::kSearch`
       // so there is no need to reshow the UIs.
       return false;
-    case PerformCaptureType::kScanner:
     case PerformCaptureType::kTextDetection:
     case PerformCaptureType::kSunfish:
       return true;

@@ -1432,22 +1432,11 @@ std::set<aura::Window*> CaptureModeSession::GetWindowsToIgnoreFromWidgets() {
 
 void CaptureModeSession::OnPerformCaptureForSearchStarting(
     PerformCaptureType capture_type) {
-  // When performing capture after pressing the smart actions button, only hide
-  // widgets that intersect the selected region. Other widgets are kept visible
-  // so that we can preserve animations if possible.
-  //
-  // Ideally, we would also do this for other capture types. However for other
-  // capture types (particularly text detection), capture UI widget bounds may
-  // not have been set by the time capture is performed. So, we hide all widgets
-  // to avoid widgets appearing in cases where bounds are set mid-capture.
-  gfx::Rect capture_region_in_screen = controller_->user_capture_region();
-  wm::ConvertRectToScreen(current_root_, &capture_region_in_screen);
+  // Capture UI widget bounds may not have been set by the time capture is
+  // performed, so hide all widgets to avoid widgets appearing in the captured
+  // image.
   for (views::Widget* widget : GetAvailableWidgets()) {
-    if (capture_type != PerformCaptureType::kScanner ||
-        widget->GetWindowBoundsInScreen().Intersects(
-            capture_region_in_screen)) {
-      HideWidgetImmediately(widget);
-    }
+    HideWidgetImmediately(widget);
   }
 
   is_capturing_for_search_ = true;

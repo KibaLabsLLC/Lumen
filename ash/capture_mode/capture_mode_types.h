@@ -107,7 +107,6 @@ enum class SessionType {
 // values correspond to higher ranks. Buttons of same type are grouped together.
 enum class ActionButtonType {
   kOther,
-  kScanner,
   kCopyText,
   kSunfish,
 };
@@ -120,9 +119,6 @@ enum class PerformCaptureType {
   // Captured when the "search" button is pressed from normal capture mode. The
   // captured image will be sent to a search service.
   kSearch,
-  // Captured when Scanner actions were requested from normal capture mode.
-  // Scanner is gone, so nothing starts a capture with this type now.
-  kScanner,
   // Captured when a region is selected from normal capture mode. The captured
   // image will be processed by on-device OCR to detect text.
   kTextDetection,
@@ -163,8 +159,6 @@ enum ActionButtonViewID {
   kSmartActionsButton = 1,
   kCopyTextButton = 2,
   kSearchButton = 3,
-  kScannerButton = 4,  // Placeholder view ID for unknown Scanner buttons.
-                       // Replace with explicit buttons as they are known.
 };
 
 }  // namespace ash

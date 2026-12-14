@@ -1754,3 +1754,54 @@ LDE its own product and give a Wayland path to test on.
   builds and no longer offers a remoting service, so the browser-side user of
   `RemotingService` must not exist (it does not, the browser is deleted); and
   the Mac `NATIVE_MESSAGING_HOST_BUNDLE_NAME` define is now unused.
+
+- **The scanner cut, checked again.** A review of the scanner removal looked
+  for callers with the wrong arguments, members and overrides that still name
+  the removed code, and whether Sunfish still works. What it found is fixed
+  below.
+
+  - Each removed virtual was a pure declaration only: `AddSmartActionsButton`,
+    `MaybeShowScannerDisclaimer`, `OnScannerActionsFetched`,
+    `ShouldAnnounceCaptureModeUIOnDisclaimerDismissed` and the overlay's text
+    methods left the base class and both session classes together, and no
+    caller passes a removed argument. The removed include of
+    `capture_mode/disclaimer_view.h` has no reader left.
+  - The Sunfish watcher is correct. `Shell::Init` makes it after
+    `session_controller_` and before the app list and the shelf, both of which
+    observe it, and it recomputes `CanShowSunfishUi()` on a pref change, a
+    session change, a pin change and on the explicit `UpdateFeatureStates()`
+    calls in the app list and the home button. Scene state is unchanged from
+    the old watcher, minus the Scanner state.
+
+  What was still wrong, now cut:
+  - `ActionButtonType::kScanner`, `PerformCaptureType::kScanner` and
+    `ActionButtonViewID::kScannerButton` are removed with their three dead
+    branches: the two switch cases, and the region test in
+    `OnPerformCaptureForSearchStarting` that only a Scanner capture used. Every
+    action button now collapses in `OnSmartActionsButtonFadedOut`.
+  - `kScannerUpdate`, `kScannerDogfood`, `kScannerFeedbackToast` and
+    `kFeatureManagementScanner` are removed with `IsScannerEnabled()` and
+    `IsScannerFeedbackToastEnabled()`; no file outside `ash_features.*` read
+    them. `IsCaptureModeOnDeviceOcrEnabled()` now tests Sunfish alone.
+  - The two scanner switches in `ash_switches.h`
+    (`IsScannerUpdateSecretKeyMatched()`, `SetIgnoreScannerUpdateSecretKeyForTest()`)
+    were declared with no definition and no caller, so they are gone.
+  - The three scanner notifier ids and `kScannerLearnMoreUrl` had no reader
+    and are gone.
+
+  **Checked:** no `kScanner` name, `kScannerButton`, `IsScannerEnabled`,
+  `ScannerController`, `ScannerDelegate`, `DisclaimerView`,
+  `SunfishScannerFeatureWatcher`, `OnSunfishScannerFeatureStatesChanged` or
+  `CanShowScannerUi` is left in `ash/`, `lumen/` or `lde/`. Both
+  `PerformCaptureType` switches still cover all four values, so no
+  `-Wreturn-type` gap appears. Braces and parens balance in every changed file
+  except `ash/constants/ash_switches.h`, whose one-extra `)` predates this
+  pass in `HEAD`. `git diff --check` is clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so nothing was
+  compiled or run, and the Sunfish path was read, not observed on screen. Kept
+  on purpose and still naming the scanner: the five `kScanner*` pref names in
+  `ash_pref_names.h` (profile data a running device may hold), the Scanner
+  strings in `ash/ash_strings.grd` and the `scanner*.icon` resources, and the
+  `IDS_ASH_SCANNER_ERROR_TRY_AGAIN_LINK_TEXT` label the live action-button
+  error view uses.

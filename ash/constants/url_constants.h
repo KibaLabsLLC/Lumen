@@ -233,10 +233,6 @@ inline constexpr char kRecoveryLearnMoreURL[] =
 inline constexpr char kSafetyPixelbookURL[] = "https://g.co/Pixelbook/legal";
 inline constexpr char kSafetyPixelSlateURL[] = "https://g.co/PixelSlate/legal";
 
-// "Learn more" URL for Scanner feature on ChromeOS.
-inline constexpr char kScannerLearnMoreUrl[] =
-    "https://support.google.com/chromebook?p=dugong3";
-
 // The URL for the "Learn more" link for Enhanced network voices in Chrome OS
 // settings for Select-to-speak.
 inline constexpr char kSelectToSpeakLearnMoreURL[] =

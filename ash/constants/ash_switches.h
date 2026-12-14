@@ -1297,12 +1297,6 @@ bool UseFakeCrasAudioClientForDBus();
 COMPONENT_EXPORT(ASH_CONSTANTS)
 bool ShouldAllowDefaultShelfPinLayoutIgnoringSync();
 
-COMPONENT_EXPORT(ASH_CONSTANTS)
-bool IsScannerUpdateSecretKeyMatched();
-
-COMPONENT_EXPORT(ASH_CONSTANTS)
-base::AutoReset<bool> SetIgnoreScannerUpdateSecretKeyForTest();
-
 // Returns true if per-user timezone preferences are enabled.
 COMPONENT_EXPORT(ASH_CONSTANTS)
 bool IsPerUserTimezoneEnabled();
