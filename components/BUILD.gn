@@ -47,21 +47,6 @@ if (is_ios) {
   }
 }
 
-disallowed_extension_deps_ = [
-  # Components should largely not depend on //extensions. Since // extensions
-  # is not a component target and is linked with //chrome, depending on most
-  # //extensions targets will result in duplicate code. See
-  # //docs/component_build.md#dependencies-between-targets and
-  # https://bugs.chromium.org/p/chromium/issues/detail?id=1215550#c6 for an
-  # example of this going awry.
-  # However, there are two //extensions targets we allow:
-  # //extensions/buildflags (needed to see if extensions are enabled) and
-  # //extensions/common:common_constants (which *is* a component target, and
-  # is needed by a number of components).
-  # Since there's no way to say "no //extensions targets _except_", we
-  # instead list ~all the other targets here.
-]
-
 # To add a unit test to this target, make a "unit_tests" source_set in your
 # component(it's important to use a source_set instead of a static library or
 # no tests will run) and add a reference here.You can add more than one unit
@@ -516,8 +501,7 @@ test("components_unittests") {
     ]
   }
 
-  # Only assert_no_deps on the extensions targets components may not use.
-  assert_no_deps = disallowed_extension_deps_
+  assert_no_deps = []
 
   if (is_ios) {
     assert_no_deps += ios_assert_no_deps
@@ -729,9 +713,7 @@ if (use_blink) {
       ]
     }
 
-
-    # Only assert_no_deps on the extensions targets components may not use.
-    assert_no_deps = disallowed_extension_deps_
+    assert_no_deps = []
 
     if (is_fuchsia) {
       additional_manifest_fragments = []

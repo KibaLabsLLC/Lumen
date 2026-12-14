@@ -1516,3 +1516,16 @@ LDE its own product and give a Wayland path to test on.
   target that a `.gni` template makes, and a label chosen by a `foreach`, are
   outside the scan. `//components/metrics:content` was not restored: every
   source of it lay in the deleted `//content` tree.
+- The dead extension rule is gone from `components/BUILD.gn`.
+
+  `disallowed_extension_deps_` held only comments after the last pass cut its
+  labels, and each `//extensions` target it named is deleted. Nothing else in
+  the tree names it. The list goes, and the two `assert_no_deps` lines that
+  read it become `assert_no_deps = []`, so the `+=` lines below them stay
+  valid.
+
+  **Checked:** a search of every `.gn`/`.gni` finds no other use of the name.
+  Braces, brackets and parens balance in the file, and `git diff --check` is
+  clean.
+
+  **Not checked:** there is no `gn` here, so `gn gen` has not run.
