@@ -50,8 +50,6 @@ class SiteForCookies;
 // 4. Origins which differ only by port have the same SchemefulSite.
 // 5. Websocket origins cannot have a SchemefulSite (they trigger a DCHECK).
 //
-// Note that blink::BlinkSchemefulSite mirrors this class and needs to be kept
-// in sync with any data member changes.
 class NET_EXPORT SchemefulSite {
  public:
   SchemefulSite() = default;
