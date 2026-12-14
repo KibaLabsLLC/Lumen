@@ -36,6 +36,13 @@ if (is_cronet_build) {
   perfetto_libperfetto_includes_json = false
 }
 
+declare_args() {
+  # The internal optimization guide tree is not part of this repo, so on-device
+  # model code that needs it stays disabled. The flag stays declared because
+  # //services/on_device_model and //third_party/{tflite,xnnpack} read it.
+  build_with_internal_optimization_guide = false
+}
+
 # Features used by //base/trace_event and //services/tracing.
 declare_args() {
   # Limits the defined //third_party/android_deps targets to only "buildCompile"

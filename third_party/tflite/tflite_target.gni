@@ -38,9 +38,6 @@
 # }
 
 import("//build_overrides/build.gni")
-if (build_with_chromium) {
-  import("//components/optimization_guide/features.gni")
-}
 
 # Set of variables that are forwarded to the actual target.
 minimal_vars_to_forward_to_target = [

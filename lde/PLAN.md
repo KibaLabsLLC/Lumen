@@ -1335,3 +1335,32 @@ LDE its own product and give a Wayland path to test on.
   fragment feature and `google_apis/common/auth_service.h` in `RequestSender`
   and `DriveApiService`. `components/services`' `CookieSettings` rewrite and
   the `proxy_config` signature change have no compiled proof.
+
+- **The build files no longer name the deleted `optimization_guide` tree.**
+  `gn gen` stopped at `services/on_device_model/on_device_model.gni:24`:
+  `build_with_internal_optimization_guide` was undefined, because the file that
+  declared it, `components/optimization_guide/features.gni`, is gone. The flag
+  is now declared once, in `build_overrides/build.gni`, and it is always
+  `false`: this tree has no internal optimization guide code. `services/
+  on_device_model` and `third_party/{tflite,xnnpack}` still read the flag, so
+  the name stays and the internal-only branches stay off.
+
+  Same pass, the rest of that class: the two dead `import()` lines of the
+  deleted `.gni` in `third_party/tflite/tflite_target.gni` and
+  `third_party/xnnpack/BUILD.gn`; 12 `//components/<gone>` deps and visibility
+  entries in `components/BUILD.gn`, `components/browser_apis/BUILD.gn`,
+  `components/metrics/BUILD.gn`, `components/test/BUILD.gn` (the `webapps`
+  bundle-data filelist), `third_party/{lens_server_proto,libxml,lit/v3_0,
+  protobuf,search_engines_data,smhasher}`; and the orphan `murmurhash2` target,
+  whose only users were deleted components.
+
+  **Checked:** a scan of every `.gn`/`.gni` in the whole tree, `third_party/`
+  included, finds no `//components/` dep, visibility entry or import whose path
+  is gone. One `declare_args` names the flag. `git diff --check` is clean and
+  every edited `.gn`/`.gni` file keeps balanced braces.
+
+  **Not checked:** no `gn` in this workspace, so `gn gen` has not run again.
+  The `data/*/unit_tests_bundle_data.filelist` files still exist, but the paths
+  inside them were not read. The `//components/optimization_guide/internal/*`
+  visibility patterns in `third_party/{abseil-cpp,nlohmann_json,tflite}` stay:
+  a visibility pattern may name a folder that does not exist.
