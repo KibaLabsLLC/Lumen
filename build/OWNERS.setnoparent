@@ -45,14 +45,6 @@ file://extensions/OWNERS
 # we don't want them.
 file://ui/android/java/res/LAYOUT_OWNERS
 
-# Enterprise policies
-# Updating policy templates can have drastic effects for systems depending
-# on policy definitions (for example, Google's cloud management tools for
-# Chrome and Chrome OS).
-# The rules are documented at:
-# https://sites.google.com/a/chromium.org/dev/developers/how-tos/enterprise/adding-new-policies
-file://components/policy/ENTERPRISE_POLICY_OWNERS
-
 # This restriction is in place due to the policies and compliance regulations around this code.
 file://components/regional_capabilities/COMPLIANCE_OWNERS
 file://components/search_engines/COMPLIANCE_OWNERS

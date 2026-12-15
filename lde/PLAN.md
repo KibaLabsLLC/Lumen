@@ -2284,3 +2284,18 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `clang++` or `gn` here, so I did not compile the
   changed C++ files or run Ninja.
+
+- Removed broken `file://` OWNERS links to deleted policy OWNERS files.
+  Deleted the OWNERS files that only pointed at deleted policy OWNERS in
+  `components/policy_strings_grdp`, `components/file_access`,
+  `chromeos/ash/components/settings`, `chromeos/ash/components/install_attributes`,
+  `chromeos/dbus/dlp` and `ui/base/data_transfer_policy`. Removed the policy
+  OWNERS lines from `components/OWNERS`, `components/resources/OWNERS`,
+  `components/certificate_matching/OWNERS`, `tools/grit/OWNERS` and
+  `build/OWNERS.setnoparent` (the deleted `ENTERPRISE_POLICY_OWNERS` link and
+  its comment).
+
+  **Checked:** tree scan for `file://` links to deleted policy trees; only
+  these links were found and all are removed. `git diff --check` is clean.
+
+  **Not checked:** no compile or Ninja run; these are OWNERS text files only.

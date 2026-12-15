@@ -11,7 +11,6 @@ per-file ntp_tiles_dev_ui_resources.grdp=file://components/ntp_tiles/OWNERS
 per-file ntp_tiles_resources.grdp=file://components/ntp_tiles/OWNERS
 per-file management_resources.grdp=file://components/management/OWNERS
 per-file offline_pages_resources.grdp=file://components/offline_pages/OWNERS
-per-file policy_resources.grdp=file://components/policy/OWNERS
 per-file printing_resources.grdp=file://printing/OWNERS
 per-file private_insights_resources.grdp=file://components/metrics/private_metrics/OWNERS
 per-file search_engine_choice_scaled_resources.grdp=file://components/search_engines/search_engine_choice/COMPLIANCE_OWNERS

@@ -48,7 +48,6 @@ per-file payments_strings.grdp=file://components/payments/OWNERS
 per-file permissions_strings.grdp=file://components/permissions/OWNERS
 per-file personal_context_strings.grdp=file://components/personal_context/OWNERS
 per-file pdf_strings.grdp=file://pdf/OWNERS
-per-file policy_strings.grdp=file://components/policy/OWNERS
 per-file print_media_strings.grdp=file://components/printing/OWNERS
 per-file printing_component_strings.grdp=file://components/printing/OWNERS
 per-file privacy_sandbox_strings.grd=file://components/privacy_sandbox/OWNERS
