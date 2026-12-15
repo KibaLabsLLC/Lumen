@@ -1935,3 +1935,21 @@ LDE its own product and give a Wayland path to test on.
   still wanted, because `chromeos/ash/resources` depends on `:mojom_js` for
   the language packs and mantis mojoms. So legacy JS generation is off by
   default, not absent from the tree.
+
+- **No caller is left for the `ui/base/webui` code the cut removed.** A scan of
+  every `.cc`, `.h`, `.mm`, `.gn`, `.gni`, `.grd` and `.grdp` file finds no
+  mention of `jstemplate_builder`, `GetWebUiCssTextDefaults`,
+  `AppendWebUiCssTextDefaults` or any `IDR_WEBUI_*` resource id. The one test
+  that includes `web_ui_util.h`, `web_ui_util_unittest.cc`, calls only the
+  helpers that are still there (`ParsePathAndImageSpec`, `GetPngDataUrl`,
+  `ParseScaleFactor`), so it stays; `ui/base/BUILD.gn` needs no change. One
+  dead piece was left: the private `GetWebUiCssTextDefaults(const std::string&)`
+  helper, whose only caller was the removed no-arg version. It is deleted, and
+  `GetFontFamilyMd`, which the load-time-data helpers still use, stays.
+
+  **Checked:** the four names and the `IDR_WEBUI` prefix appear nowhere in the
+  tree. Braces balance in `web_ui_util.cc` and `web_ui_util.h`. The
+  `//lumen:lde` closure sweep exits 0, and `git diff --check` is clean.
+
+  **Not checked:** there is no `clang` here, so `ui/base` and its unittest
+  target were not compiled.

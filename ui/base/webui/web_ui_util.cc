@@ -50,15 +50,6 @@ std::string GetFontFamilyMd() {
 #endif
 }
 
-std::string GetWebUiCssTextDefaults(const std::string& css_template) {
-  ui::TemplateReplacements placeholders;
-  placeholders["textdirection"] = GetTextDirection();
-  placeholders["fontfamily"] = GetFontFamily();
-  placeholders["fontfamilyMd"] = GetFontFamilyMd();
-  placeholders["fontsize"] = GetFontSize();
-  return ui::ReplaceTemplateExpressions(css_template, placeholders);
-}
-
 }  // namespace
 
 std::string GetBitmapDataUrl(const SkBitmap& bitmap) {
