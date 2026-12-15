@@ -2196,3 +2196,17 @@ LDE its own product and give a Wayland path to test on.
   is clean; relative child-directory scan finds no other dead target.
 
   **Not checked:** no `gn` binary here, so I did not rerun `gn gen`.
+
+- Grit resource-id fix: removed the stale `"META": {"join": 2}` from
+  `components/components_chromium_strings.grd` in
+  `tools/gritsettings/resource_ids.spec`. Its join pointed at the deleted
+  `components/autofill/core/browser/geo/...alternative_state_name_map...`
+  entries. Scanned all remaining `join` hints in the spec; the
+  `components_locale_settings.grd` join still matches the existing Chromium /
+  Google Chrome string pair.
+
+  **Checked:** ran `python3 tools/grit/grit.py update_resource_ids -o
+  /tmp/default_resource_ids --add-header --depfile /tmp/default_resource_ids.d
+  --input tools/gritsettings/resource_ids.spec` and it exits 0.
+
+  **Not checked:** did not rerun the full Ninja build or `gn gen` here.

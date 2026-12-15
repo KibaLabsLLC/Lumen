@@ -143,7 +143,6 @@
   # Google Chrome.
   "components/components_chromium_strings.grd": {
     # Big alignment at start of section.
-    "META": {"join": 2},
     "messages": [7020],
   },
   "components/components_google_chrome_strings.grd": {
