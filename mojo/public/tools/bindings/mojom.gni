@@ -84,7 +84,6 @@ mojom_generator_sources =
       "$mojom_generator_root/generators/cpp_util.py",
       "$mojom_generator_root/generators/jni_util.py",
       "$mojom_generator_root/generators/mojom_cpp_generator.py",
-      "$mojom_generator_root/generators/mojom_fuzzilli_generator.py",
       "$mojom_generator_root/generators/mojom_java_generator.py",
       "$mojom_generator_root/generators/mojom_jni_generator.py",
       "$mojom_generator_root/generators/mojom_mojolpm_generator.py",
@@ -114,18 +113,6 @@ if (enable_scrambled_message_ids) {
 #
 #   foo_java
 #       Java bindings.
-#
-#   foo_fuzzilli
-#       Mojo scripts pages for fuzzing the interfaces of the sources with
-#       Fuzzilli, a JavaScript fuzzer used to fuzz the Mojom JavaScript
-#       bindings; used as run-time dependency.
-#
-#       For each source, an HTML page is generated, which loads the JavaScript
-#       lite bindings of the source and of all its transitive imports, in
-#       dependency order. Fuzzilli runs the generated programs in this page, so
-#       that they can call into the MojoJS bindings of the fuzzed interfaces.
-#       Only generated when `enable_mojom_fuzzer` is true. See
-#       //testing/libfuzzer/research/fuzzilli_mojom_fuzzing/README.md.
 #
 # Parameters:
 #

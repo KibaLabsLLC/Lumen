@@ -246,7 +246,6 @@ class Generator:
     typemap=None,
     variant=None,
     bytecode_path=None,
-    js_generate_struct_deserializers=False,
     export_attribute=None,
     export_header=None,
     generate_non_variant_code=False,
@@ -263,7 +262,6 @@ class Generator:
     self.typemap = typemap or {}
     self.variant = variant
     self.bytecode_path = bytecode_path
-    self.js_generate_struct_deserializers = js_generate_struct_deserializers
     self.export_attribute = export_attribute
     self.export_header = export_header
     self.generate_non_variant_code = generate_non_variant_code

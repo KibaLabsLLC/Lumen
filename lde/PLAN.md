@@ -2022,3 +2022,31 @@ LDE its own product and give a Wayland path to test on.
   is off by default), `mojom/generate/generator.py` still accepts an unused
   `js_generate_struct_deserializers` keyword, and the closure compiler's
   arguments still name the Polymer paths.
+
+- **The Fuzzilli mojom path is gone.** The scripts page of each fuzzed mojom
+  loaded `/gen/mojo/public/js/mojo_bindings_lite.js`, which no longer
+  exists, and that page was the only harness for the generated profiles, so
+  the whole generator goes: `generators/mojom_fuzzilli_generator.py`,
+  `generators/fuzzilli_templates/` (11 templates), the `"fuzzilli"` entry in
+  the generator registry, `_fuzzilli_template_sources` and the
+  `precompile_fuzzilli_templates` action with its entry in
+  `precompile_templates`, the `foo_fuzzilli` doc block in `mojom.gni`, the
+  `--fuzzilli_primary_interface_name` run and the corpus call in
+  `mojo/golden/generate.py`, the 30 fuzzilli goldens with their corpus, the
+  four `*fuzzilli*` lines in `mojo/OWNERS`, and
+  `testing/libfuzzer/research/fuzzilli_mojom_fuzzing/` (README and eight
+  sample profiles) which described only that generator. The unused
+  `js_generate_struct_deserializers` keyword and member are gone from
+  `mojom/generate/generator.py`.
+
+  **Checked:** a tree scan finds no `fuzzilli` outside the V8 coverage
+  tooling and `use_chromium_fuzzilli`, which do not touch mojom. The three
+  edited Python files pass `py_compile`. Braces balance in `mojom.gni`
+  (371/371) and in the two edited build files. The `//lumen:lde` closure
+  sweep exits 0. `git diff --check` is clean on the work tree and the index.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no target was
+  generated and nothing was compiled, and the goldens were not regenerated.
+  `enable_mojom_fuzzer` stays: it also gates the MojoLPM fuzzing sources.
+  The golden corpus still holds `webui_factory.test-mojom`, which is a
+  leftover name, not a build dependency.

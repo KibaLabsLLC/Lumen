@@ -65,20 +65,6 @@ _cpp_template_sources = [
   "$mojom_generator_root/generators/cpp_templates/wrapper_union_class_template_definition.tmpl",
 ]
 
-_fuzzilli_template_sources = [
-  "$mojom_generator_root/generators/fuzzilli_templates/arrays.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/enumerations.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/fuzzilli_profile.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/generators.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/interfaces.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/macros.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/maps.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/mojo_scripts_page.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/profile_definition.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/structs.tmpl",
-  "$mojom_generator_root/generators/fuzzilli_templates/unions.tmpl",
-]
-
 _java_template_sources = [
   "$mojom_generator_root/generators/java_templates/constant_definition.tmpl",
   "$mojom_generator_root/generators/java_templates/constants.java.tmpl",
@@ -177,20 +163,6 @@ python_action("precompile_mojolpm_templates") {
   ]
 }
 
-python_action("precompile_fuzzilli_templates") {
-  python_binary = ":mojom_bindings_generator"
-  sources = _fuzzilli_template_sources
-  outputs = [ "$target_gen_dir/fuzzilli_templates.zip" ]
-  args = [
-    "-o",
-    rebase_path(target_gen_dir, root_build_dir),
-    "--use_bundled_pylibs",
-    "precompile",
-    "-g",
-    "fuzzilli",
-  ]
-}
-
 # Compat alias so the public label still resolves. mojom.gni and mojom_rust.gni
 # are part of the public SDK and may be consumed by other repos on the old
 # label. Anyone still pointing at :precompile_templates keeps the old
@@ -199,7 +171,6 @@ python_action("precompile_fuzzilli_templates") {
 group("precompile_templates") {
   public_deps = [
     ":precompile_cpp_templates",
-    ":precompile_fuzzilli_templates",
     ":precompile_java_templates",
     ":precompile_mojolpm_templates",
     ":precompile_rust_templates",

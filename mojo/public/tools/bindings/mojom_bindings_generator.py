@@ -45,7 +45,6 @@ from mojom.generate import template_expander  # noqa: E402
 
 _BUILTIN_GENERATORS = {
   "c++": "mojom_cpp_generator",
-  "fuzzilli": "mojom_fuzzilli_generator",
   "java": "mojom_java_generator",
   "jni": "mojom_jni_generator",
   "mojolpm": "mojom_mojolpm_generator",

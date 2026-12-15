@@ -71,9 +71,6 @@ def generate_for_corpus(corpus_dir, generators, output_dir):
           '--java_output_directory=' + lang_tmp_output,
           '--java_generate_jni',
         ]
-      elif generator == 'fuzzilli':
-        # Assume that the primary interface is always named "Primary"
-        language_flags += ['--fuzzilli_primary_interface_name=Primary']
       elif generator == 'c++':
         # Generates the shared files.
         runs_with_flags += [['--generate_non_variant_code']]
@@ -119,9 +116,6 @@ def generate_bindings(input_dir, output_dir):
 
   standard_generators = ['c++', 'java']
   generate_for_corpus(input_dir, standard_generators, output_dir)
-
-  fuzzilli_corpus = os.path.join(input_dir, 'fuzzilli')
-  generate_for_corpus(fuzzilli_corpus, ['fuzzilli'], output_dir)
 
   jni_corpus = os.path.join(input_dir, 'jni')
   generate_for_corpus(jni_corpus, ['jni'], output_dir)
