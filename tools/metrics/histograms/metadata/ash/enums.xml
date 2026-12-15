@@ -1902,8 +1902,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="GetAccessibilityOffscreenDocumentHost@chrome/browser/ash/accessibility/event_handler_common.cc"/>
   <int value="-904718659"
       label="MaybeSkip@chrome/browser/ash/login/screens/edu_coexistence_login_screen.cc"/>
-  <int value="-870974028"
-      label="GetForPrimaryProfile@chrome/browser/chromeos/policy/dlp/dlp_rules_manager_factory.cc"/>
   <int value="-791968558"
       label="ShowImpl@chrome/browser/ash/login/screens/categories_selection_screen.cc"/>
   <int value="-731617597"
@@ -1960,8 +1958,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="MaybeSkip@chrome/browser/ash/login/screens/parental_handoff_screen.cc"/>
   <int value="169014653"
       label="ShowImpl@chrome/browser/ash/login/screens/perks_discovery_screen.cc"/>
-  <int value="344109749"
-      label="GetPrefsForActiveProfile@chrome/browser/ash/policy/scheduled_task_handler/reboot_notifications_scheduler.cc"/>
   <int value="349921007"
       label="GetNaturalScrollPrefValue@chrome/browser/ash/login/screens/touchpad_scroll_screen.cc"/>
   <int value="364261213"
@@ -1976,8 +1972,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="MaybeSkip@chrome/browser/ash/login/screens/perks_discovery_screen.cc"/>
   <int value="544331979"
       label="OnScrollUpdate@chrome/browser/ash/login/screens/touchpad_scroll_screen.cc"/>
-  <int value="588326360"
-      label="GetPolicyAsJSON@chrome/browser/ash/policy/uploading/system_log_uploader_delegate.cc"/>
   <int value="722232762"
       label="CheckIfSanitizeCompleted@chrome/browser/ui/ash/main_extra_parts/chrome_browser_main_extra_parts_ash.cc"/>
   <int value="728530662"
@@ -2008,8 +2002,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="OpenUrl@chrome/browser/ui/ash/new_window/chrome_new_window_client.cc"/>
   <int value="930273683"
       label="IsDriveFsBulkPinningAvailable@chrome/browser/ash/drive/file_system_util.cc"/>
-  <int value="977176806"
-      label="GetUserProfile@chrome/browser/policy/messaging_layer/util/user_dm_token_retriever.cc"/>
   <int value="1031614968"
       label="CreateEnrollmentDialog@chrome/browser/ui/ash/network/enrollment_dialog_view.cc"/>
   <int value="1036717894"
@@ -2040,12 +2032,8 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="TriggerAccessibilityAlert@chrome/browser/ui/ash/accessibility/accessibility_controller_client.cc"/>
   <int value="1420473173"
       label="OnArcSessionStopped@chrome/browser/ash/arc/metrics/arc_metrics_service_proxy.cc"/>
-  <int value="1429178683"
-      label="GetPolicyAsJSON@chrome/browser/ash/policy/uploading/system_log_uploader.cc"/>
   <int value="1458852142"
       label="SelectFileWithFileManagerParams@chrome/browser/ui/views/select_file_dialog_extension/select_file_dialog_extension.cc"/>
-  <int value="1534824252"
-      label="UploadEventBasedLogs@chrome/browser/ash/policy/reporting/event_based_logs/event_based_log_uploader.cc"/>
   <int value="1571512052"
       label="GetUserProfile@chrome/browser/ash/net/network_diagnostics/network_diagnostics_util.cc"/>
   <int value="1599361431"
@@ -2054,8 +2042,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="GetIdleAction@chrome/browser/ash/power/idle_action_warning_observer.cc"/>
   <int value="1648800109"
       label="MaybeSkip@chrome/browser/ash/login/screens/categories_selection_screen.cc"/>
-  <int value="1660538505"
-      label="IsUserEnterpriseManaged@chrome/browser/ash/policy/handlers/minimum_version_policy_handler_delegate_impl.cc"/>
   <int value="1678260800"
       label="IsOobeDrivePinningAvailable@chrome/browser/ash/drive/file_system_util.cc"/>
   <int value="1695988064"
@@ -2142,8 +2128,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="OnUserSessionStarted@chrome/browser/metrics/family_user_metrics_provider.cc"/>
   <int value="-289571348"
       label="DetermineUserType@chrome/browser/apps/user_type_filter.cc"/>
-  <int value="-263194436"
-      label="CanBuildServiceForProfile@chrome/browser/chromeos/policy/dlp/dlp_rules_manager_factory.cc"/>
   <int value="-232803198"
       label="IsProjectorAppEnabled@chrome/browser/ui/ash/projector/projector_utils.cc"/>
   <int value="-150941750"
@@ -2202,8 +2186,6 @@ chromeos/ash/components/peripheral_notification/peripheral_notification_manager.
       label="BuildServiceInstanceForBrowserContext@chrome/browser/ash/cert_provisioning/cert_provisioning_scheduler_user_service.cc"/>
   <int value="1648800109"
       label="MaybeSkip@chrome/browser/ash/login/screens/categories_selection_screen.cc"/>
-  <int value="1660538505"
-      label="IsUserEnterpriseManaged@chrome/browser/ash/policy/handlers/minimum_version_policy_handler_delegate_impl.cc"/>
   <int value="1749285742"
       label="IsUserEnterpriseManaged@chrome/browser/ash/login/screens/osauth/password_selection_screen.cc"/>
   <int value="1806282102"

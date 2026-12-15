@@ -2828,7 +2828,6 @@ _IMAGE_EXTENSIONS = ['.svg', '.png', '.webp']
 _KNOWN_TEST_DATA_AND_INVALID_JSON_FILE_PATTERNS = [
     r'test/data/',
     r'testing/buildbot/',
-    r'^components/policy/resources/policy_templates\.json$',
     r'^third_party/protobuf/',
     r'^third_party/blink/perf_tests/speedometer.*/resources/todomvc/learn\.json',
     r'^third_party/blink/renderer/devtools/protocol\.json$',
@@ -5073,7 +5072,6 @@ def CheckSpamLogging(input_api, output_api):
             r'^base/task/thread_pool/task_tracker\.cc$',
             r'^chrome/app/chrome_main_delegate\.cc$',
             r'^chrome/browser/ash/arc/enterprise/cert_store/arc_cert_installer\.cc$',
-            r'^chrome/browser/ash/policy/remote_commands/user_command_arc_job\.cc$',
             r'^chrome/browser/chrome_browser_main\.cc$',
             r'^chrome/browser/ui/startup/startup_browser_creator\.cc$',
             r'^chrome/browser/browser_switcher/bho/.*',
@@ -5085,7 +5083,6 @@ def CheckSpamLogging(input_api, output_api):
             r'^chrome/utility/safe_browsing/mac/crdmg\.cc$',
             r'^chromecast/',
             r'^components/cast',
-            r'^components/policy/core/common/policy_logger\.cc$',
             r'^components/supervised_user/core/browser/android/content_filters_observer_bridge\.cc',
             r'^components/viz/service/display/'
             r'overlay_strategy_underlay_cast\.cc$',

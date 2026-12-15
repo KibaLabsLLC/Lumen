@@ -154,10 +154,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <enum name="EnterpriseReportingPsrResult">
-  <summary>
-    Defined as code in
-    chrome/browser/ash/policy/reporting/metrics_reporting/cros_healthd_sampler_handlers/cros_healthd_psr_sampler_handler.cc
-  </summary>
   <int value="0" label="OK"/>
   <int value="1" label="Error getting PSR"/>
   <int value="2" label="Unknown SystemResult type"/>
@@ -169,10 +165,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <enum name="EnterpriseReportingUnuploadedCrashShouldNotReportReason">
-  <summary>
-    Defined as ShouldReportResult in
-    chrome/browser/ash/policy/reporting/metrics_reporting/fatal_crash/fatal_crash_events_observer.h
-  </summary>
   <int value="0" label="Should report"/>
   <int value="1" label="Negative timestamp"/>
   <int value="2" label="Has been reported"/>

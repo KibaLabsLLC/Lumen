@@ -569,14 +569,10 @@
     },
     'cros_commercial_enrollment': {
       'filepath': 'chrome/browser/ash/login/enrollment/'\
-                  '|chrome/browser/ash/policy/enrollment/'\
                   '|chrome/browser/ui/webui/ash/login/enrollment_screen_handler.*'
     },
     'cros_commercial_policy': {
-      'filepath': 'ash/policy/|chrome/browser/ash/arc/enterprise/|chrome/browser/ash/policy/|chrome/browser/policy/|chrome/test/enterprise|chromeos/ash/experiences/arc/enterprise/|docs/website/site/administrators/',
-    },
-    'cros_reporting': {
-      'filepath': 'chrome/browser/policy/messaging_layer/|chrome/browser/ash/policy/status_collector/',
+      'filepath': 'ash/policy/|chrome/browser/ash/arc/enterprise/|chrome/test/enterprise|chromeos/ash/experiences/arc/enterprise/|docs/website/site/administrators/',
     },
     'crostini': {
       'filepath': 'cicerone'\
@@ -962,7 +958,7 @@
       'filepath': 'third_party/ipcz/',
     },
     'isolated_web_apps_apis': {
-      'filepath': 'chrome/browser/direct_sockets/|chrome/browser/printing/web_api/|chrome/browser/media/webrtc/multi_capture/|chrome/browser/chromeos/policy/multi_screen_capture/|chrome/browser/web_applications/web_app_run_on_os_login|chrome/browser/ui/web_applications/sub_apps',
+      'filepath': 'chrome/browser/direct_sockets/|chrome/browser/printing/web_api/|chrome/browser/media/webrtc/multi_capture/|chrome/browser/web_applications/web_app_run_on_os_login|chrome/browser/ui/web_applications/sub_apps',
     },
     'isolated_web_apps_core': {
       'filepath': 'chrome/browser/web_applications/isolated_web_apps/'\
@@ -1983,7 +1979,6 @@
               'wry+watch-creator@chromium.org',],
     'cros_commercial_enrollment': ['asumaneev+watch@google.com'],
     'cros_commercial_policy': ['enterprise-policy-review@google.com'],
-    'cros_reporting': ['cros-reporting-reviews@google.com'],
     'crostini': ['crostini-ui@chromium.org'],
     'cups_printing': ['print-reviews+cups@chromium.org',
                       'cros-printing-reviews@google.com'],

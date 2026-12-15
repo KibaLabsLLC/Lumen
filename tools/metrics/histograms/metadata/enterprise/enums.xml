@@ -67,8 +67,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Forced"/>
 </enum>
 
-<!-- LINT.ThenChange(//chrome/browser/policy/browser_signin_policy_handler.h:BrowserSigninMode) -->
-
 <!-- LINT.IfChange(BrowserSigninUserScopeSignoutAction) -->
 
 <enum name="BrowserSigninUserScopeSignoutAction">
@@ -817,16 +815,12 @@ chromium-metrics-reviews@google.com.
 
 <enum name="EnterpriseEventBasedLogUploadResult">
   <summary>
-    The result of event based log upload on managed device. The values are
-    defined in
-    chrome/browser/ash/policy/reporting/event_based_logs/event_observer_base.h.
+    The result of event based log upload on managed device.
   </summary>
   <int value="0" label="Success"/>
   <int value="1" label="Failed"/>
   <int value="2" label="Declined"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ash/policy/reporting/event_based_logs/event_observer_base.h:EventBasedUploadStatus) -->
 
 <enum name="EnterpriseFetchSupportPacketFailureType">
   <int value="0" label="kNoFailure"/>
@@ -1045,8 +1039,6 @@ chromium-metrics-reviews@google.com.
       label="No action (timeout expired) 'Upload in ...' button clicked"/>
 </enum>
 
-<!-- LINT.ThenChange(//chrome/browser/ash/policy/skyvault/policy_utils.h:DialogAction) -->
-
 <!-- LINT.IfChange(EnterpriseSkyVaultMigrationState) -->
 
 <enum name="EnterpriseSkyVaultMigrationState">
@@ -1057,8 +1049,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Completed"/>
   <int value="5" label="Failure"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ash/policy/skyvault/policy_utils.h:State) -->
 
 <!-- LINT.IfChange(EnterpriseSkyVaultMigrationStateErrorContext) -->
 
@@ -1073,8 +1063,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="Cleanup start"/>
   <int value="8" label="Cleanup done"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ash/policy/skyvault/policy_utils.h:StateErrorContext) -->
 
 <!-- LINT.IfChange(EnterpriseSkyVaultMigrationUploadError) -->
 
@@ -1094,8 +1082,6 @@ chromium-metrics-reviews@google.com.
   <int value="12" label="NetworkError"/>
   <int value="13" label="ReconnectTimeout"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ash/policy/skyvault/policy_utils.h:MigrationUploadError) -->
 
 <enum name="EnterpriseUserInfoFetchStatus">
   <int value="0" label="Success"/>

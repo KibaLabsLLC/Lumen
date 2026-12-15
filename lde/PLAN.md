@@ -2316,3 +2316,26 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run. `tools/checkdeps` is not in this tree.
+
+- Live-leftover cleanup pass for deleted policy references. Removed the stale
+  `chrome/browser/policy/messaging_layer/proto` include rule from
+  `remoting/host/chromeos/DEPS`. Deleted
+  `chromeos/ash/components/policy/device_local_account/DEPS`, whose only rule
+  blocked the deleted `components/policy` dependency. Removed deleted policy
+  paths from `WATCHLISTS` (including the now-empty `cros_reporting` entry and
+  its owner entry) and `PRESUBMIT.py`. Removed the deleted v8 optimizer policy
+  location filter from the `infra/config` `.star` source and generated files.
+  Removed deleted policy enum labels, summaries, `LINT.ThenChange` comments,
+  and `skyvault/OWNERS` owner entries from the ash, browser, and enterprise
+  metrics metadata.
+
+  **Checked:** `WATCHLISTS` parses with `ast.literal_eval`; `PRESUBMIT.py`
+  compiles; the four edited metrics XML files parse as XML; `git diff --check`
+  is clean; a scan for the deleted policy roots in the edited scopes has no
+  matches; and the removed names (`cros_reporting`,
+  `v8_optimizer_policy_browsertest`, `user_command_arc_job`, `policy_logger`)
+  are gone from the edited scopes.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run. `tools/checkdeps` is not in this tree. No infra config generator run;
+  the generated `infra/config` files were edited by hand.

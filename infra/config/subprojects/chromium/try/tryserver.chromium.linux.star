@@ -228,7 +228,6 @@ try_.builder(
     cq_settings = try_.cq_settings(
         location_filters = [
             r"chrome/browser/renderer_host/javascript_optimizer_feature_browsertest\.cc$",
-            r"chrome/browser/policy/test/v8_optimizer_policy_browsertest\.cc$",
             r"chrome/browser/site_protection/.*\.(cc|h)$",
         ],
     ),

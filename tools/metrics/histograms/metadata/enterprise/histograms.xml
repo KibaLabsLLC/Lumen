@@ -5080,7 +5080,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.LocalStorage.Enabled"
     enum="BooleanEnabled" expires_after="2027-04-18">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records whether local storage is enabled (default) or disabled by policy.
   </summary>
@@ -5089,7 +5088,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.LocalStorage.Misconfigured" enum="Boolean"
     expires_after="2027-04-18">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records whether SkyVault is misconfigured: Local file storage is disabled,
     and the DownloadsDirectory policy, which also determines the default
@@ -5102,14 +5100,12 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.Delete.Retry" units="count"
     expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>Recorded when SkyVault deletion of local files is retried.</summary>
 </histogram>
 
 <histogram name="Enterprise.SkyVault.Migration.Reset" enum="Boolean"
     expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration of local files is reset during session
     initialization, due to policy changing since the last session to either
@@ -5120,7 +5116,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.Retry" units="count"
     expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration of local files is retried after some
     non-fatal errors.
@@ -5130,7 +5125,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.WriteAccessError" enum="Boolean"
     expires_after="2027-04-18">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when an error occurs while setting the local storage write access.
   </summary>
@@ -5139,7 +5133,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{CloudProvider}.FailureDuration"
     units="ms" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     The total duration of the file upload as part of the SkyVault migration of
     local files to {CloudProvider}, which can span multiple sessions. Recorded
@@ -5151,7 +5144,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{CloudProvider}.Misconfigured"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration of local files to {CloudProvider} cannot
     proceed because the policies to enable the required cloud storage aren't set
@@ -5164,7 +5156,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{CloudProvider}.ReconnectionDuration"
     units="ms" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     The duration, in milliseconds, that a SkyVault migration file upload to
     {CloudProvider} waited for network reconnection. Recorded only when
@@ -5177,7 +5168,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{CloudProvider}.SuccessDuration"
     units="ms" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     The total duration of the file upload as part of the SkyVault migration of
     local files to {CloudProvider}, which can span multiple sessions. Recorded
@@ -5189,7 +5179,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{CloudProvider}.UploadError"
     enum="EnterpriseSkyVaultMigrationUploadError" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records upload errors that occur during SkyVault migration of local files to
     {CloudProvider}.
@@ -5201,7 +5190,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{CloudProvider}.WaitForConnection"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Indicates whether a SkyVault migration file upload to {CloudProvider} was
     delayed due to a lack of network connectivity. True if the upload was
@@ -5214,7 +5202,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.CleanupError"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records whether an error occured while cleaning up local files and
     directories, after migrating local files to {MigrationDestination}, in case
@@ -5228,7 +5215,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.DialogAction"
     enum="EnterpriseSkyVaultMigrationDialogAction" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records user interactions with the migration dialog displayed 24 hours
     before the scheduled migration to {MigrationDestination} or deletion of
@@ -5242,7 +5228,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.DialogShown"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when initiating the display of the migration information dialog. A
     value of &quot;true&quot; indicates the dialog was shown to the user. A
@@ -5256,7 +5241,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{MigrationDestination}.Enabled"
     enum="Boolean" expires_after="2027-04-18">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration to {MigrationDestination} or deletion is
     enabled and that all policies are configured properly, i.e. local storage is
@@ -5270,7 +5254,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{MigrationDestination}.Failed"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration to {MigrationDestination} or deletion of
     local files fails. This means that at least one file couldn't be uploaded to
@@ -5285,7 +5268,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.ScheduledTimeInPast.InformUser"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records whether the scheduled migration start time was in the past when
     `InformUser()`, which shows the first dialog for {MigrationDestination}.
@@ -5300,7 +5282,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.ScheduledTimeInPast.ScheduleMigration"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Records whether the scheduled migration start time was in the past when
     `ScheduleMigrationAndInformUser()`, which re-shows the dialog closer to the
@@ -5316,7 +5297,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.Migration.{MigrationDestination}.Stopped"
     enum="Boolean" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when SkyVault migration to {MigrationDestination} or deletion of
     local files is stopped due to policy update to allow local storage, disable
@@ -5330,7 +5310,6 @@ chromium-metrics-reviews@google.com.
     name="Enterprise.SkyVault.Migration.{MigrationDestination}.WrongState"
     enum="EnterpriseSkyVaultMigrationState" expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when an unexpected state transition happens during SkyVault
     migration to {MigrationDestination} or deletion of local files. Records the
@@ -5345,7 +5324,6 @@ chromium-metrics-reviews@google.com.
     enum="EnterpriseSkyVaultMigrationStateErrorContext"
     expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when an unexpected state transition happens during SkyVault
     migration to {MigrationDestination} or deletion of local files. Records the
@@ -5358,7 +5336,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.{Action}.DeleteError" enum="Boolean"
     expires_after="2027-10-01">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when deleting the local file fails following a successful copy to
     the cloud storage.
@@ -5369,7 +5346,6 @@ chromium-metrics-reviews@google.com.
 <histogram name="Enterprise.SkyVault.{Action}.OneDrive.SignInError"
     enum="Boolean" expires_after="2027-02-14">
   <owner>aidazolic@google.com</owner>
-  <owner>src/chrome/browser/ash/policy/skyvault/OWNERS</owner>
   <summary>
     Recorded when sign in to OneDrive, required to complete file upload
     initiated by {Action}, fails. Note that this also captures sign-in requests
