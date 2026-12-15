@@ -157,8 +157,6 @@ mojom_component("tokens") {
 
   generate_java = true
 
-  webui_module_path = "/"
-
   # Used from locations that rely on legacy bindings.
   generate_legacy_js_bindings = true
 }

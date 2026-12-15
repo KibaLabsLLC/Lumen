@@ -15,7 +15,6 @@ mojom("mojom") {
     "//sandbox/policy/mojom",
     "//skia/public/mojom",
   ]
-  webui_module_path = "/"
 
   generate_legacy_js_bindings = true
   generate_java = true

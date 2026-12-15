@@ -65,7 +65,6 @@ mojom("test_jni_interfaces") {
 mojom("test_interfaces") {
   testonly = true
   generate_java = true
-  webui_module_path = "/"
   generate_legacy_js_bindings = true
 
   sources = [
@@ -233,7 +232,6 @@ mojom("test_export2") {
 mojom("test_mojom_import") {
   testonly = true
   generate_java = true
-  webui_module_path = "/"
   generate_legacy_js_bindings = true
   sources = [ "sample_import.test-mojom" ]
 }
@@ -253,7 +251,6 @@ mojom("test_mojom_import_wrapper_wrapper") {
 mojom("test_mojom_import2") {
   testonly = true
   generate_java = true
-  webui_module_path = "/"
   generate_legacy_js_bindings = true
   sources = [ "sample_import2.test-mojom" ]
   public_deps = [

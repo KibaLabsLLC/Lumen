@@ -15,7 +15,6 @@ mojom("mojom") {
     "//chromeos/services/machine_learning/public/mojom",
     "//mojo/public/mojom/base",
   ]
-  webui_module_path = "/"
 
   # The generated Mojo needs to be imported into the internal repository.
   # The source is out/chromeos-Debug/ which currently only supports JS.

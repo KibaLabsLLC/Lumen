@@ -28,8 +28,6 @@ mojom_component("mojom") {
 
   deps = [ "//ui/gfx/geometry/mojom" ]
 
-  webui_module_path = "/"
-
   # ChromeOS relies heavily on old legacy bindings.
   generate_legacy_js_bindings = true
 
@@ -41,8 +39,6 @@ mojom("soda") {
   sources = [ "soda.mojom" ]
 
   deps = [ "//mojo/public/mojom/base" ]
-
-  webui_module_path = "/"
 
   # ChromeOS relies heavily on old legacy bindings.
   generate_legacy_js_bindings = true
@@ -57,7 +53,6 @@ mojom("soda") {
 
 mojom("document_scanner_param_types") {
   sources = [ "document_scanner_param_types.mojom" ]
-  webui_module_path = "/chromeos/services/machine_learning/public/mojom"
 
   # ChromeOS relies heavily on old legacy bindings.
   generate_legacy_js_bindings = true

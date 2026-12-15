@@ -18,8 +18,6 @@ mojom("mojom") {
     "user_data_japanese_dictionary.mojom",
   ]
 
-  webui_module_path = "/"
-
   # Also used by targets that rely on legacy JavaScript bindings
   generate_legacy_js_bindings = true
 

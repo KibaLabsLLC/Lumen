@@ -18,7 +18,6 @@ mojom("mojo_bindings") {
     "//ui/gfx/geometry/mojom",
     "//url/mojom:url_mojom_gurl",
   ]
-  webui_module_path = "/"
 }
 
 action_foreach("emoji_data") {

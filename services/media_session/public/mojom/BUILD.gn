@@ -19,8 +19,6 @@ mojom("mojom") {
     "//url/mojom:url_mojom_gurl",
   ]
 
-  webui_module_path = "/"
-
   # WebUI requires legacy JS bindings.
   generate_legacy_js_bindings = true
 

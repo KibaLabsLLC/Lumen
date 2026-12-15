@@ -25,7 +25,6 @@ mojom("mojom_ip_address") {
 
   # WebUI bindings are only needed on ChromeOS.
   if (is_chromeos) {
-    webui_module_path = "chrome://resources/mojo/services/network/public/mojom"
 
     # Still used by blink targets.
     generate_legacy_js_bindings = true
@@ -1047,8 +1046,6 @@ mojom("mojom_schemeful_site") {
     },
   ]
 
-  webui_module_path = "/"
-
   # Blink requires the 3 legacy JS bindings types.
   generate_legacy_js_bindings = true
 }
@@ -1586,7 +1583,6 @@ mojom("mojom_host_resolver") {
 mojom("mojom_integrity_policy") {
   generate_java = true
   sources = [ "integrity_policy.mojom" ]
-
 
   shared_cpp_typemaps = [
     {

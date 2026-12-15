@@ -9,5 +9,4 @@ assert(is_chromeos)
 mojom("color_scheme") {
   sources = [ "color_scheme.mojom" ]
 
-  webui_module_path = ""
 }

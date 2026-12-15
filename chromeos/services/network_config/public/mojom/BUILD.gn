@@ -12,9 +12,6 @@ mojom("mojom") {
     "cros_network_config.mojom",
   ]
 
-  webui_module_path =
-      "chrome://resources/mojo/chromeos/services/network_config/public/mojom"
-
   # Used by external clients, see chromeos/resources/BUILD.gn.
   generate_legacy_js_bindings = true
 
@@ -28,9 +25,6 @@ mojom("mojom") {
 
 mojom("network_types") {
   sources = [ "network_types.mojom" ]
-
-  webui_module_path =
-      "chrome://resources/mojo/chromeos/services/network_config/public/mojom"
 
   # Used by external clients, see chromeos/resources/BUILD.gn.
   generate_legacy_js_bindings = true

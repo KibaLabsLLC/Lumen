@@ -78,7 +78,6 @@ mojom("mojom") {
     traits_public_deps = [ ":mojom_traits" ]
   }
   cpp_typemaps = [ shared_cpp_typemap ]
-  webui_module_path = "chrome://resources/mojo/ui/gfx/geometry/mojom"
   generate_legacy_js_bindings = true
 }
 

@@ -543,7 +543,6 @@ mojom("interfaces") {
     ]
   }
 
-
   if (is_win) {
     cpp_typemaps += [
       {
@@ -567,7 +566,6 @@ mojom("interfaces") {
   export_class_attribute = "GPU_EXPORT"
   export_header = "gpu/gpu_export.h"
   cpp_configs = [ "//gpu:gpu_implementation" ]
-
 
   # Because we use the export helpers above, our shared C++ sources target will
   # be a component. This gives it a globally unique library name.
@@ -611,7 +609,6 @@ mojom("gpu_preferences_interface") {
 if (enable_vulkan) {
   mojom("vulkan_interface") {
     generate_java = true
-    webui_module_path = "/"
     generate_legacy_js_bindings = true
 
     sources = [

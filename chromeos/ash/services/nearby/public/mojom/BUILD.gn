@@ -17,8 +17,6 @@ mojom("nearby_share_settings") {
     "//url/mojom:url_mojom_gurl",
   ]
 
-  webui_module_path =
-      "chrome://resources/mojo/chromeos/ash/services/nearby/public/mojom"
 }
 
 mojom("mojom") {

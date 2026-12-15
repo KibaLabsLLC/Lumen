@@ -12,7 +12,6 @@ mojom("mojom") {
     "gatt_service_error_code.mojom",
     "uuid.mojom",
   ]
-  webui_module_path = "/"
 
   # Indirect dependency of Blink test support so generate legacy bindings for
   # Blink in JavaScript.
@@ -77,7 +76,6 @@ mojom("deprecated_experimental_interfaces") {
     "adapter.mojom",
     "device.mojom",
   ]
-  webui_module_path = "/"
 
   public_deps = [ ":mojom" ]
 

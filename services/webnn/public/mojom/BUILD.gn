@@ -27,7 +27,6 @@ mojom_component("webnn_service_introspection") {
   output_prefix = "webnn_mojom_webnn_service_introspection"
   macro_prefix = "WEBNN_MOJOM_WEBNN_SERVICE_INTROSPECTION"
 
-  webui_module_path = "/"
   sources = [ "webnn_service_introspection.mojom" ]
 
   public_deps = [ "//mojo/public/mojom/base" ]

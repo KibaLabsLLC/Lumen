@@ -1911,3 +1911,27 @@ LDE its own product and give a Wayland path to test on.
   arguments for Polymer, the `PRESUBMIT.py` path regexes, the clang plugin
   path lists, the perf and OOBE path lists, and the comments in
   `color_enhancement_controller.cc` and `tools/grit/format/resource_map.py`.
+
+- **The mojom template has no TypeScript path.** With no TypeScript target and
+  no WebUI page left in the build, `webui_module_path` selects nothing. The
+  argument is removed from all 50 build files that set it (69 lines), the
+  parser no longer receives `webui_module_path` module metadata, and
+  `mojom.gni` loses the whole `if (use_typescript_for_target)` block that ran
+  the `-webui.ts` and `-converters.ts` generator. The default is
+  `generate_legacy_js = false`, so the removal does not switch legacy JS
+  generation on; the `generate_legacy_js`, `generate_js` and
+  `generate_legacy_js_bindings` overrides still work.
+
+  **Checked:** no `webui_module_path`, `use_typescript_for_target` or
+  `-webui.ts` string is left in any `.gn` or `.gni` file. Braces balance in
+  `mojom.gni` and in all 50 build files, every build-file change is
+  deletion-only, and blank-line runs left by the two-line values are
+  collapsed. The `//lumen:lde` closure sweep exits 0. `git diff --check` is
+  clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so `gn gen` and
+  every compile were not run. 49 targets still set
+  `generate_legacy_js_bindings = true`; that is not new, and two of them are
+  still wanted, because `chromeos/ash/resources` depends on `:mojom_js` for
+  the language packs and mantis mojoms. So legacy JS generation is off by
+  default, not absent from the tree.
