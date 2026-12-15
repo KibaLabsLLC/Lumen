@@ -2352,3 +2352,17 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run.
+
+- Build-error fix pass for `CarrierLockManager`. Added the missing
+  `#include "chromeos/ash/components/carrier_lock/fcm_topic_subscriber.h"` to
+  `chromeos/ash/components/carrier_lock/carrier_lock_manager.cc`. The deleted
+  `fcm_topic_subscriber_impl.h` used to pull in this base header. Without it,
+  `std::unique_ptr<FcmTopicSubscriber>` and the `fcm_->` calls saw only the
+  forward declaration.
+
+  **Checked:** the deleted `*_impl.h` includes removed in `58603b47c0` were
+  swept. Only this file lost the include of a surviving type header. `git diff
+  --check` is clean.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run.

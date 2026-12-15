@@ -16,6 +16,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/task/task_runner.h"
 #include "chromeos/ash/components/carrier_lock/carrier_lock.pb.h"
+#include "chromeos/ash/components/carrier_lock/fcm_topic_subscriber.h"
 #include "chromeos/ash/components/carrier_lock/metrics.h"
 #include "chromeos/ash/components/carrier_lock/provisioning_config_fetcher_impl.h"
 #include "chromeos/ash/components/carrier_lock/psm_claim_verifier_impl.h"
