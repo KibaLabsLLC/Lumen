@@ -212,8 +212,6 @@ component("base") {
     "view_prop.h",
     "webui/i18n_source_stream.cc",
     "webui/i18n_source_stream.h",
-    "webui/jstemplate_builder.cc",
-    "webui/jstemplate_builder.h",
     "webui/web_ui_util.cc",
     "webui/web_ui_util.h",
     "window_open_disposition_utils.cc",
@@ -510,7 +508,6 @@ component("base") {
     "//ui/display",
     "//ui/display/util:gpu_info_util",
     "//ui/strings",
-    "//ui/webui/resources:resources_grit",
     "//url",
   ]
 

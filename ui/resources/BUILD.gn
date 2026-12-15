@@ -4,7 +4,6 @@
 
 import("//tools/grit/grit_rule.gni")
 import("//tools/grit/repack.gni")
-import("//ui/webui/webui_features.gni")
 
 group("resources") {
   public_deps = [
@@ -16,7 +15,9 @@ group("resources") {
 
 grit("ui_resources_grd") {
   source = "ui_resources.grd"
-  defines = [ "enable_webui_ntp=$enable_webui_ntp" ]
+  # There is no WebUI in this tree, so the grd never includes the NTP
+  # resource, but the file still names the flag.
+  defines = [ "enable_webui_ntp=false" ]
   outputs = [
     "grit/ui_resources.h",
     "grit/ui_resources_map.cc",
@@ -129,7 +130,6 @@ repack("repack_ui_test_pak_100_percent") {
     "$root_gen_dir/ui/strings/app_locale_settings_en-US.pak",
     "$root_gen_dir/ui/strings/ax_strings_en-US.pak",
     "$root_gen_dir/ui/strings/ui_strings_en-US.pak",
-    "$root_gen_dir/ui/webui/resources/webui_resources.pak",
   ]
 
   output = "$root_out_dir/ui_test.pak"
@@ -138,7 +138,6 @@ repack("repack_ui_test_pak_100_percent") {
     "//mojo/public/js:resources",
     "//ui/resources",
     "//ui/strings",
-    "//ui/webui/resources:resources_grit",
   ]
 
 

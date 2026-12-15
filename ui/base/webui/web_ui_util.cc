@@ -30,7 +30,6 @@
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/font.h"
 #include "ui/strings/grit/app_locale_settings.h"
-#include "ui/webui/resources/grit/webui_resources.h"
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)
@@ -222,19 +221,6 @@ void SetLoadTimeDataDefaults(const std::string& app_locale,
       features::IsWebUIRoundedIconsEnabled() ? "true" : "false";
   (*replacements)["webuiRoundedIconsAttribute"] =
       features::IsWebUIRoundedIconsEnabled() ? "webui-rounded-icons" : "";
-}
-
-std::string GetWebUiCssTextDefaults() {
-  const ui::ResourceBundle& resource_bundle =
-      ui::ResourceBundle::GetSharedInstance();
-  return GetWebUiCssTextDefaults(
-      resource_bundle.LoadDataResourceString(IDR_WEBUI_CSS_TEXT_DEFAULTS_CSS));
-}
-
-void AppendWebUiCssTextDefaults(std::string* html) {
-  html->append("<style>");
-  html->append(GetWebUiCssTextDefaults());
-  html->append("</style>");
 }
 
 std::string GetFontFamily() {

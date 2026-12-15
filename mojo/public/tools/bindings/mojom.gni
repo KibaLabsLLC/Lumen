@@ -6,8 +6,6 @@ import("//mojo/public/tools/bindings/mojom_rust.gni")
 import("//third_party/closure_compiler/closure_args.gni")
 import("//third_party/closure_compiler/compile_js.gni")
 import("//third_party/protobuf/proto_library.gni")
-import("//ui/webui/resources/tools/generate_grd.gni")
-import("//ui/webui/webui_features.gni")
 
 import("//build/config/cast.gni")
 
@@ -49,7 +47,7 @@ declare_args() {
   # where compilation is supported, any mojom target "foo" will also have a
   # corresponding "foo_js_library_for_compile" target generated.
   if (is_chromeos) {
-    enable_mojom_closure_compile = enable_js_type_check && optimize_webui
+    enable_mojom_closure_compile = false
   }
 }
 
@@ -342,11 +340,9 @@ if (enable_scrambled_message_ids) {
 #       files as inputs to the page's ts_library() and/or generate_grd() build
 #       steps.
 #
-#       If this is is instead a URL string starting with
-#       "chrome://resources/mojo", the resulting bindings files should
-#       be added to one of the lists in ui/webui/resources/mojo/BUILD.gn,
-#       at which point they will be made available to all WebUI pages at the
-#       given URL.
+#       If this is instead a URL string starting with
+#       "chrome://resources/mojo", the resulting bindings files are served at
+#       the given URL by a data source that lists them.
 #
 #
 # The following parameters are used to support the component build. They are

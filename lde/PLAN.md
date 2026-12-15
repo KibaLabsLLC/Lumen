@@ -1857,3 +1857,57 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** there is no `gn`, `ninja` or `clang` here, so `cc/paint` was
   not rebuilt and no link was tried.
+
+- **WebUI is gone.** The previous pass fixed the mojom import, then the build
+  stopped again inside the same area: the
+  `//ui/webui/resources/cr_components/search:build_ts` target could not find
+  `//resources/mojo/components/omnibox/browser/searchbox.mojom-webui.js`,
+  because the browser cut deleted that mojom. The cause is that `ui/webui`
+  only ever served browser pages. So the whole tree is deleted, plus every
+  folder that only existed to serve it: `ui/webui` (703 files),
+  `components/browser_apis` (tab strip and toolbar WebUI API),
+  `components/user_education/webui`, the WebUI page folders
+  `components/{net_log,neterror,management}/{resources}`, `components/metrics/debug`,
+  `components/ukm/debug`, `components/crash/core/browser/resources`,
+  `components/heavy_ad_intervention`, `components/headless/command_handler`,
+  `ui/accessibility/extensions` (ChromeVox extension resources) and the WebUI
+  JavaScript libraries `third_party/{lit,polymer,material_web_components,d3,lottie}`.
+- **The shared files that named it are cut, not deleted.** `mojom.gni` loses
+  the two WebUI imports and sets `enable_mojom_closure_compile = false`.
+  `mojo/public/js/BUILD.gn` loses the WebUI imports, the `minify_file`
+  template, the `optimize_webui` branch and the code cache targets.
+  `ui/base` loses `//ui/webui/resources:resources_grit`,
+  `ui/base/webui/jstemplate_builder.*` (no caller left) and the two
+  resource-backed CSS helpers that read `webui_resources.pak`; the live
+  helpers (`SetLoadTimeDataDefaults`, `GetBitmapDataUrl`, `ParseScaleFactor`,
+  `GetLocalizedHtml`) stay. `ui/resources` loses the WebUI
+  pak and the `webui_features.gni` import and keeps `enable_webui_ntp=false`,
+  because `ui_resources.grd` still names that flag in an `<if expr>`.
+  `ui/color` loses the `//ui/webui:buildflags` dep and include.
+  `components/resources` loses the WebUI import, the `dev_ui` grd, the
+  `neterror` bundle and the `optimize_webui` arg (now a literal `false`).
+  The two `neterror` grdps go with the page they described.
+  `third_party/liblouis` loses the `generate_grd` import and the ChromeVox
+  settings grdp. `tools/typescript/webui_path_mappings.gni`,
+  `webui_ts_library.gni`, `tools/code_coverage/js_source_maps` and the WebUI
+  path mappings in `ts_definitions.gni` are deleted, so no TypeScript target
+  is left in the build.
+
+  **Checked:** the `//lumen:lde` closure sweep still exits 0 and its edge list
+  names no deleted target. A scan of every `.gn`/`.gni` file finds no
+  `import()` and no `//` label into a deleted tree. A scan of every `.grd` and
+  `.grdp` finds no `<part>` or `file=` that points into one. Braces balance in
+  all 20 edited build files. `git diff --check` is clean. No `.mojom` import
+  and no `#include` names a deleted path. No `.ts` file outside `tools/` test
+  fixtures imports a `//resources/` module, and no `ts_library` or
+  `build_webui` call is left outside `mojom.gni`.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so `gn gen`, the
+  grit steps and every compile were not run. `chromeos/ash/components/emoji`
+  and 70 other mojom targets still set `webui_module_path`, so `mojom.gni`
+  still emits a `.ts` file for them; nothing consumes it, and cutting the
+  argument tree-wide would turn legacy JS generation back on. Stale strings
+  that no build step reads stay and are listed here: the closure compiler
+  arguments for Polymer, the `PRESUBMIT.py` path regexes, the clang plugin
+  path lists, the perf and OOBE path lists, and the comments in
+  `color_enhancement_controller.cc` and `tools/grit/format/resource_map.py`.

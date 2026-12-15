@@ -278,7 +278,6 @@ test("components_unittests") {
       "//components/embedder_support:unit_tests",
       "//components/endpoint_fetcher:unit_tests",
       "//components/file_access:unit_tests",
-      "//components/heavy_ad_intervention:unit_tests",
       "//components/language/content/browser:unit_tests",
       "//components/link_header_util:unit_tests",
       "//components/origin_matcher:unit_tests",
@@ -327,7 +326,6 @@ test("components_unittests") {
     ]
   } else {  #!is_ios
     deps += [
-      "//components/browser_apis:unit_tests",
       "//components/headless/test:unit_tests",
       "//components/services/quarantine:unit_tests",
       "//components/spellcheck/browser:unit_tests",

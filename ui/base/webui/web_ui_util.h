@@ -69,13 +69,6 @@ COMPONENT_EXPORT(UI_BASE)
 void SetLoadTimeDataDefaults(const std::string& app_locale,
                              ui::TemplateReplacements* replacements);
 
-// Get a CSS declaration for common text styles for all of Web UI.
-COMPONENT_EXPORT(UI_BASE) std::string GetWebUiCssTextDefaults();
-
-// Appends the CSS declaration returned by GetWebUiCssTextDefaults() as an
-// inline stylesheet.
-COMPONENT_EXPORT(UI_BASE) void AppendWebUiCssTextDefaults(std::string* html);
-
 // Get some common font styles for all of WebUI.
 COMPONENT_EXPORT(UI_BASE) std::string GetFontFamily();
 COMPONENT_EXPORT(UI_BASE) std::string GetFontSize();

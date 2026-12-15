@@ -111,7 +111,6 @@ class InteractionTestUtil {
     // If values are added to the enumeration, update this value.
     kMaxValue = kTouch
   };
-  // LINT.ThenChange(//ui/webui/resources/js/tracked_element/tracked_element.mojom:InputType)
 
   // How should text be sent to a text input?
   enum class TextEntryMode {

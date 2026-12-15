@@ -9,7 +9,6 @@ import("//components/site_isolation/site_isolation.gni")
 import("//pdf/features.gni")
 import("//printing/buildflags/buildflags.gni")
 import("//tools/grit/grit_rule.gni")
-import("//ui/webui/webui_features.gni")
 
 declare_args() {
   # Generating the credits page requires a filesystem traversal for licenses
@@ -36,15 +35,9 @@ group("resources") {
   public_deps = [
     ":components_resources",
     ":components_scaled_resources",
-    ":dev_ui_components_resources",
-    "../crash/core/browser/resources",
     "../metrics:server_urls_grd",
-    "../net_log/resources",
   ]
 
-  if (is_ios) {
-    public_deps += [ "../management/resources" ]
-  }
 }
 
 grit("components_resources") {
@@ -71,14 +64,13 @@ grit("components_resources") {
     "enable_print_preview=$enable_print_preview",
     "enable_private_insights=true",
     "is_fuchsia=$is_fuchsia",
-    "optimize_webui=$optimize_webui",
+    "optimize_webui=false",
     "use_blink=$use_blink",
     "use_internal_isolated_origins=$use_internal_isolated_origins",
   ]
 
   deps = [
     ":about_credits",
-    "//components/neterror/resources:bundle_js",
     "//components/private_insights/endorsement_options:contextual_cues_endorsement_options_binpb",
   ]
 
@@ -98,18 +90,6 @@ source_set("unit_tests") {
     "//testing/gtest",
     "//ui/base",
   ]
-}
-
-grit("dev_ui_components_resources") {
-  source = "dev_ui_components_resources.grd"
-
-  outputs = [
-    "grit/dev_ui_components_resources.h",
-    "dev_ui_components_resources.pak",
-  ]
-
-  deps = [ "//components/local_state:build" ]
-  output_dir = "$root_gen_dir/components"
 }
 
 grit("components_scaled_resources") {
@@ -132,9 +112,6 @@ if (generate_about_credits) {
     depfile = "$target_gen_dir/$target_name.d"
 
     inputs = [
-      "../webui/about/resources/about_credits.tmpl",
-      "../webui/about/resources/about_credits_entry.tmpl",
-      "../webui/about/resources/about_credits_reciprocal.tmpl",
       "//tools/licenses/spdx_writer.py",
     ]
 
