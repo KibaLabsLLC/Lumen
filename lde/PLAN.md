@@ -2210,3 +2210,17 @@ LDE its own product and give a Wayland path to test on.
   --input tools/gritsettings/resource_ids.spec` and it exits 0.
 
   **Not checked:** did not rerun the full Ninja build or `gn gen` here.
+
+- PassKey friend fix: restored the `blink::LowPrecisionTimer`,
+  `blink::TimerBasedTickProvider` and `blink::WebRtcTaskQueue` friend
+  declarations in `base/task/sequenced_task_runner.h`. They are still live in
+  `third_party/webrtc_overrides` and call `PostDelayedTaskPassKey()`. The
+  earlier Blink friend cut removed them with classes that no longer exist.
+  Checked every `PostDelayedTaskPassKey()` and `RunOrPostTaskPassKey()` call
+  site; each caller has a current friend declaration.
+
+  **Checked:** source scan of all pass-key call sites and friend lists;
+  `git diff --check` is clean.
+
+  **Not checked:** no `clang++` here, so I did not compile the three
+  `third_party/webrtc_overrides` objects or run Ninja.
