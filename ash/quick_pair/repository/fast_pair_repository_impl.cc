@@ -276,17 +276,14 @@ void FastPairRepositoryImpl::CheckAccountKeysImpl(
     CheckAccountKeysCallback callback,
     bool allow_cache_refresh) {
   CD_LOG(INFO, Feature::FP) << __func__;
-  if (allow_cache_refresh &&
+  if (footprints_fetcher_ && allow_cache_refresh &&
       (base::Time::Now() - footprints_last_updated_) > kCacheInvalidationTime) {
     // If it has been >30 minutes since the cache was updated, try to get
     // user devices from the server before proceeding.
-    if (footprints_fetcher_) {
-      footprints_fetcher_->GetUserDevices(base::BindOnce(
+    footprints_fetcher_->GetUserDevices(base::BindOnce(
         &FastPairRepositoryImpl::UpdateCacheAndRetryCheckAccountKeys,
         weak_ptr_factory_.GetWeakPtr(), account_key_filter,
         std::move(callback)));
-    }
-
     return;
   }
 
@@ -318,15 +315,12 @@ void FastPairRepositoryImpl::CheckAccountKeysImpl(
 
   // On cache miss, query the server to make sure the device isn't saved to the
   // account unless we've already queried the server in the past minute.
-  if (allow_cache_refresh &&
+  if (footprints_fetcher_ && allow_cache_refresh &&
       (base::Time::Now() - footprints_last_updated_) > base::Minutes(1)) {
-    if (footprints_fetcher_) {
-      footprints_fetcher_->GetUserDevices(
+    footprints_fetcher_->GetUserDevices(
         base::BindOnce(&FastPairRepositoryImpl::RetryCheckAccountKeys,
                        weak_ptr_factory_.GetWeakPtr(), account_key_filter,
                        std::move(callback)));
-    }
-
     return;
   }
 
@@ -446,16 +440,16 @@ void FastPairRepositoryImpl::WriteAccountAssociationToFootprintsWithMetadata(
   const nearby::fastpair::FastPairInfo fast_pair_info = BuildFastPairInfo(
       hex_model_id, account_key, mac_address, display_name, metadata);
 
+  if (!footprints_fetcher_) {
+    return;
+  }
   pending_write_store_->WritePairedDevice(mac_address, fast_pair_info);
-  if (footprints_fetcher_) {
-    footprints_fetcher_->AddUserFastPairInfo(
+  footprints_fetcher_->AddUserFastPairInfo(
       fast_pair_info,
       base::BindOnce(&FastPairRepositoryImpl::
                          OnWriteAccountAssociationToFootprintsComplete,
                      weak_ptr_factory_.GetWeakPtr(), mac_address, account_key,
                      device_protocol));
-  }
-
 }
 
 void FastPairRepositoryImpl::OnWriteAccountAssociationToFootprintsComplete(
@@ -487,12 +481,13 @@ void FastPairRepositoryImpl::OnWriteAccountAssociationToFootprintsComplete(
 
 void FastPairRepositoryImpl::CheckOptInStatus(
     CheckOptInStatusCallback callback) {
-  if (footprints_fetcher_) {
-    footprints_fetcher_->GetUserDevices(
+  if (!footprints_fetcher_) {
+    OnCheckOptInStatus(std::move(callback), std::nullopt);
+    return;
+  }
+  footprints_fetcher_->GetUserDevices(
       base::BindOnce(&FastPairRepositoryImpl::OnCheckOptInStatus,
                      weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::OnCheckOptInStatus(
@@ -520,13 +515,14 @@ void FastPairRepositoryImpl::OnCheckOptInStatus(
 void FastPairRepositoryImpl::UpdateOptInStatus(
     nearby::fastpair::OptInStatus opt_in_status,
     UpdateOptInStatusCallback callback) {
-  if (footprints_fetcher_) {
-    footprints_fetcher_->AddUserFastPairInfo(
+  if (!footprints_fetcher_) {
+    OnUpdateOptInStatusComplete(std::move(callback), /*success=*/false);
+    return;
+  }
+  footprints_fetcher_->AddUserFastPairInfo(
       BuildFastPairInfoForOptIn(opt_in_status),
       base::BindOnce(&FastPairRepositoryImpl::OnUpdateOptInStatusComplete,
                      weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::OnUpdateOptInStatusComplete(
@@ -537,12 +533,13 @@ void FastPairRepositoryImpl::OnUpdateOptInStatusComplete(
 }
 
 void FastPairRepositoryImpl::GetSavedDevices(GetSavedDevicesCallback callback) {
-  if (footprints_fetcher_) {
-    footprints_fetcher_->GetUserDevices(
+  if (!footprints_fetcher_) {
+    OnGetSavedDevices(std::move(callback), std::nullopt);
+    return;
+  }
+  footprints_fetcher_->GetUserDevices(
       base::BindOnce(&FastPairRepositoryImpl::OnGetSavedDevices,
                      weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::OnGetSavedDevices(
@@ -604,14 +601,16 @@ void FastPairRepositoryImpl::DeleteAssociatedDevice(
       << __func__
       << ": Removing device from Footprints with address: " << mac_address;
   pending_write_store_->DeletePairedDevice(mac_address, hex_account_key);
-  if (footprints_fetcher_) {
-    footprints_fetcher_->DeleteUserDevice(
+  if (!footprints_fetcher_) {
+    OnDeleteAssociatedDevice(mac_address, std::move(callback),
+                             /*success=*/false);
+    return;
+  }
+  footprints_fetcher_->DeleteUserDevice(
       hex_account_key,
       base::BindOnce(&FastPairRepositoryImpl::OnDeleteAssociatedDevice,
                      weak_ptr_factory_.GetWeakPtr(), mac_address,
                      std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::UpdateAssociatedDeviceFootprintsName(
@@ -663,13 +662,10 @@ void FastPairRepositoryImpl::UpdateAssociatedDeviceFootprintsName(
 
   // If it's our first time through, then |cache_may_be_stale| will be set to
   // true in which case we refresh the cache and try again.
-  if (cache_may_be_stale) {
-    if (footprints_fetcher_) {
-      footprints_fetcher_->GetUserDevices(base::BindOnce(
+  if (footprints_fetcher_ && cache_may_be_stale) {
+    footprints_fetcher_->GetUserDevices(base::BindOnce(
         &FastPairRepositoryImpl::UpdateCacheAndRetryChangeDisplayName,
         weak_ptr_factory_.GetWeakPtr(), mac_address, display_name));
-    }
-
   }
 }
 
@@ -714,10 +710,9 @@ void FastPairRepositoryImpl::OnDeleteAssociatedDevice(
   // Query the server and update the cache so the removal is reflected.
   if (footprints_fetcher_) {
     footprints_fetcher_->GetUserDevices(
-      base::BindOnce(&FastPairRepositoryImpl::UpdateUserDevicesCache,
-                     weak_ptr_factory_.GetWeakPtr()));
+        base::BindOnce(&FastPairRepositoryImpl::UpdateUserDevicesCache,
+                       weak_ptr_factory_.GetWeakPtr()));
   }
-
 
   if (!saved_device_registry_->GetAccountKey(mac_address).has_value()) {
     CD_LOG(INFO, Feature::FP)
@@ -773,6 +768,9 @@ void FastPairRepositoryImpl::DefaultNetworkChanged(
 }
 
 void FastPairRepositoryImpl::RetryPendingWrites() {
+  if (!footprints_fetcher_) {
+    return;
+  }
   for (const PendingWriteStore::PendingWrite& pending_write :
        pending_write_store_->GetPendingWrites()) {
     CD_LOG(VERBOSE, Feature::FP)
@@ -785,16 +783,13 @@ void FastPairRepositoryImpl::RetryPendingWrites() {
     std::vector<uint8_t> account_key =
         std::vector<uint8_t>{account_key_str.begin(), account_key_str.end()};
 
-    if (footprints_fetcher_) {
-      footprints_fetcher_->AddUserFastPairInfo(
+    footprints_fetcher_->AddUserFastPairInfo(
         pending_write.fast_pair_info,
         base::BindOnce(&FastPairRepositoryImpl::
                            OnWriteAccountAssociationToFootprintsComplete,
                        weak_ptr_factory_.GetWeakPtr(),
                        pending_write.mac_address, account_key,
                        /*device_protocol=*/std::nullopt));
-    }
-
   }
 }
 
@@ -835,12 +830,11 @@ void FastPairRepositoryImpl::RetryPendingDeletes(
           << pending_delete.hex_account_key;
       if (footprints_fetcher_) {
         footprints_fetcher_->DeleteUserDevice(
-          pending_delete.hex_account_key,
-          base::BindOnce(&FastPairRepositoryImpl::OnDeleteAssociatedDevice,
-                         weak_ptr_factory_.GetWeakPtr(),
-                         pending_delete.mac_address, base::DoNothing()));
+            pending_delete.hex_account_key,
+            base::BindOnce(&FastPairRepositoryImpl::OnDeleteAssociatedDevice,
+                           weak_ptr_factory_.GetWeakPtr(),
+                           pending_delete.mac_address, base::DoNothing()));
       }
-
     } else if (saved_device_registry_->GetAccountKey(pending_delete.mac_address)
                    .has_value()) {
       // If the device was already removed from Footprints, but hasn't been
@@ -864,14 +858,16 @@ void FastPairRepositoryImpl::DeleteAssociatedDeviceByAccountKey(
     const std::vector<uint8_t>& account_key,
     DeleteAssociatedDeviceByAccountKeyCallback callback) {
   CD_LOG(INFO, Feature::FP) << __func__ << ": Removing device from Footprints.";
-  if (footprints_fetcher_) {
-    footprints_fetcher_->DeleteUserDevice(
+  if (!footprints_fetcher_) {
+    OnDeleteAssociatedDeviceByAccountKey(
+        account_key, std::move(callback), /*footprints_removal_success=*/false);
+    return;
+  }
+  footprints_fetcher_->DeleteUserDevice(
       base::HexEncode(account_key),
       base::BindOnce(
           &FastPairRepositoryImpl::OnDeleteAssociatedDeviceByAccountKey,
           weak_ptr_factory_.GetWeakPtr(), account_key, std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::OnDeleteAssociatedDeviceByAccountKey(
@@ -894,10 +890,9 @@ void FastPairRepositoryImpl::OnDeleteAssociatedDeviceByAccountKey(
     // the cache so the removal is reflected.
     if (footprints_fetcher_) {
       footprints_fetcher_->GetUserDevices(
-        base::BindOnce(&FastPairRepositoryImpl::UpdateUserDevicesCache,
-                       weak_ptr_factory_.GetWeakPtr()));
+          base::BindOnce(&FastPairRepositoryImpl::UpdateUserDevicesCache,
+                         weak_ptr_factory_.GetWeakPtr()));
     }
-
   }
 
   std::move(callback).Run(/*success=*/footprints_removal_success &&
@@ -1018,12 +1013,14 @@ FastPairRepositoryImpl::GetImagesForDevice(const std::string& mac_address) {
 void FastPairRepositoryImpl::IsDeviceSavedToAccount(
     const std::string& mac_address,
     IsDeviceSavedToAccountCallback callback) {
-  if (footprints_fetcher_) {
-    footprints_fetcher_->GetUserDevices(base::BindOnce(
+  if (!footprints_fetcher_) {
+    CompleteIsDeviceSavedToAccount(mac_address, std::move(callback),
+                                   std::nullopt);
+    return;
+  }
+  footprints_fetcher_->GetUserDevices(base::BindOnce(
       &FastPairRepositoryImpl::CompleteIsDeviceSavedToAccount,
       weak_ptr_factory_.GetWeakPtr(), mac_address, std::move(callback)));
-  }
-
 }
 
 void FastPairRepositoryImpl::CompleteIsDeviceSavedToAccount(

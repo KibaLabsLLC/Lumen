@@ -48,6 +48,7 @@ if (!is_android && !is_ios) {
         "views/format_constants.h",
         "views/translation_view_wrapper.cc",
         "views/translation_view_wrapper.h",
+        "views/translation_view_wrapper_base.cc",
         "views/translation_view_wrapper_base.h",
       ]
 

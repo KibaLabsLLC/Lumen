@@ -22,10 +22,6 @@ namespace gfx {
 class FontList;
 }  // namespace gfx
 
-namespace translate {
-class TranslateUILanguagesManager;
-}  // namespace translate
-
 namespace views {
 class ImageView;
 class Label;
@@ -146,9 +142,13 @@ class TranslationViewWrapperBase : public ui::SimpleMenuModel::Delegate,
 
   raw_ptr<Delegate> delegate_;
 
-  // Manages the Translate UI language list related APIs.
-  std::unique_ptr<translate::TranslateUILanguagesManager>
-      translate_ui_languages_manager_;
+  struct LanguageEntry {
+    std::string code;
+    std::u16string name;
+  };
+  std::vector<LanguageEntry> languages_;
+  std::string source_language_code_;
+  std::string target_language_code_;
 
   raw_ptr<views::Label> translation_header_text_;
   int source_language_button_index_ = -1;

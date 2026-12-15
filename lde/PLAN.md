@@ -2381,3 +2381,42 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run. No runtime test of the carrier lock flow.
+
+- Missing-implementation scan after the carrier lock fix. Scanned deleted files
+  with `impl` in the name, deleted `*_impl.h` includes, live includes of deleted
+  headers, and GN references to deleted sources. Deleted `*_impl.h` files whose
+  base header survives are only `fcm_topic_subscriber_impl.h`,
+  `footprints_fetcher_impl.h`, and `file_system_operation_impl.h`. The first
+  was fixed in the earlier pass. The `//lumen:lde` closure keeps
+  `//ash/quick_pair/repository` and `//components/live_caption`, but not
+  `//storage/browser`, `//components/performance_manager` (only `scenario_api`
+  is in the closure), `//components/services/print_compositor`, or
+  `//components/webxr`.
+
+  - `ash/quick_pair/repository/fast_pair_repository_impl.cc`: stopped skipping
+    callbacks when `footprints_fetcher_` is null. `CheckAccountKeys` now uses
+    the local cache and then calls its callback with `std::nullopt`. The opt-in
+    status, saved devices, delete, delete-by-key, and saved-to-account paths go
+    through their existing failure handlers. Writes do not create pending
+    writes without a fetcher, and pending writes are not retried without one.
+  - `components/live_caption/views/translation_view_wrapper_base.cc`: restored
+    the deleted implementation for the live `//components/live_caption` target
+    and added it to `components/live_caption/BUILD.gn`. The deleted
+    `components/translate/core/browser` dependency is not restored. The wrapper
+    keeps the caption and target language codes and gets display names from
+    `l10n_util`. `translation_view_wrapper_base.h` drops the deleted
+    `TranslateUILanguagesManager` member. This is also a link fix:
+    `ash/wm/container_finder.cc` uses `kIsCaptionBubbleKey` from
+    `caption_bubble.cc`, which calls the wrapper.
+
+  **Checked:** `tools/lumen/testonly_sweep.py //lumen:lde` reports the same
+  closure; a tree scan finds no live include of a deleted header; `git diff
+  --check` is clean; edited C++ files have balanced braces and parentheses.
+  Left unchanged because they are outside the closure: `storage/browser`
+  (`FileSystemOperation::Create` and `FileSystemOperationContext` lost their
+  sources), `components/performance_manager/graph/*_impl_describer.cc`,
+  `components/services/print_compositor/print_compositor_impl.cc`, and
+  `components/webxr/mailbox_to_surface_bridge_impl.cc`.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or link
+  run. No runtime test of fast pair or live caption.
