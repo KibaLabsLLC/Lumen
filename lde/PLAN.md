@@ -2299,3 +2299,20 @@ LDE its own product and give a Wayland path to test on.
   these links were found and all are removed. `git diff --check` is clean.
 
   **Not checked:** no compile or Ninja run; these are OWNERS text files only.
+
+- Static check pass for stale references to deleted policy files. Scanned path
+  tokens, `#include`/`import` lines, GN and DEPS labels, `file://` OWNERS
+  links, Java imports, `policy::`/`enterprise_management::` symbols, deleted
+  basenames, and grit references.
+
+  **Checked:** no unresolved policy includes or imports, no deleted policy GN
+  targets, no Java policy imports, and no live `policy::` or
+  `enterprise_management::` symbols except the restored device-local account
+  helper. Live leftovers found: a stale include rule in
+  `remoting/host/chromeos/DEPS` for `chrome/browser/policy/messaging_layer/proto`,
+  a negative `-components/policy` rule in the restored helper DEPS, plus
+  `WATCHLISTS`, `PRESUBMIT.py`, generated infra config, and metrics labels.
+  Comments, docs, and test data also still mention deleted paths.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run. `tools/checkdeps` is not in this tree.
