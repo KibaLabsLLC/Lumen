@@ -109,7 +109,9 @@ void ProvisioningConfigFetcherImpl::RequestConfig(
   base::DictValue request;
   base::DictValue device;
   request.Set("android_id", kAndroidId);
-  request.Set("gcm_registration_id", fcm_token);
+  if (!fcm_token.empty()) {
+    request.Set("gcm_registration_id", fcm_token);
+  }
   device.Set("manufacturer", manufacturer);
   device.Set("model", model);
   device.Set("serialNumber", serial);

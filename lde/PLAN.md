@@ -2420,3 +2420,22 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or link
   run. No runtime test of fast pair or live caption.
+
+- Carrier lock pass for an empty FCM token. `ProvisioningConfigFetcherImpl` now
+  omits the optional `gcm_registration_id` field when the FCM token is empty.
+  The client request still goes from `GetFcmToken()` to `RequestConfig()` when
+  the FCM subscriber is null. After a successful response, an empty topic with
+  an unlocked configuration goes to `kDeviceUnlocked`; a locked configuration
+  without a topic is rejected with `kLockedWithoutTopic`; a locked
+  configuration with a topic locks the modem and skips subscription because
+  `fcm_` is null.
+
+  **Checked:** the request body builder uses `Set` only for non-empty tokens,
+  all request fields remain present, and the manager flow passes an empty token
+  from `fcm_token_` only when `fcm_` is null. `git diff --check` is clean.
+  The server implementation for `afwprovisioning-pa.googleapis.com` is not in
+  this repository, so server behavior for an empty or missing token is not
+  verified here.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run. No runtime test of the carrier lock flow or server response.
