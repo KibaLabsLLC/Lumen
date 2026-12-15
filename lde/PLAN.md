@@ -2262,3 +2262,25 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `clang++` or `gn` here, so I did not compile
   `user_manager_policy_util.cc`, `user_manager_impl.cc`,
   `device_local_account_type.cc` or run Ninja.
+
+- Deleted-policy-tree sweep: scanned the tree for include paths, GN/DEPS
+  targets, and symbols from `components/policy` and
+  `chromeos/ash/components/policy`. Replaced the deleted
+  `enterprise_management::SystemTimezoneProto` enum uses in
+  `chromeos/ash/components/timezone/timezone_util.cc` with local constants
+  that carry the same pref values. Removed stale `policy::` friends and
+  forward declarations from `crypto/obsolete/sha1.h`,
+  `crypto/obsolete/md5.h`, `components/component_updater/
+  component_updater_service.h` and `ui/views/window/dialog_delegate.h`.
+  Removed stale `components/policy` and `chromeos/ash/components/policy`
+  include rules from the DEPS files that still allowed them. Scripted a
+  symbol-only scan over deleted policy headers, protos, and sources; no
+  other live references remain. Remaining hits are comments, OWNERS links,
+  PRESUBMIT regexes, and test data.
+
+  **Checked:** tree scans for policy include paths, GN targets, `policy::`
+  and `enterprise_management::` symbols, proto symbols, plus scripted
+  identifier scans; `git diff --check` is clean.
+
+  **Not checked:** no `clang++` or `gn` here, so I did not compile the
+  changed C++ files or run Ninja.

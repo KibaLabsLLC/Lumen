@@ -137,12 +137,6 @@ class PaymentRequestDialogView;
 class SecurePaymentConfirmationDialogView;
 }  // namespace payments
 
-namespace policy {
-class EnterpriseStartupDialogView;
-class IdleDialogView;
-class PolicyDialogBase;
-}  // namespace policy
-
 namespace remoting {
 class MessageBoxCore;
 }
@@ -789,9 +783,6 @@ class VIEWS_EXPORT DialogDelegateView : public DialogDelegate, public View {
   friend class ::glic::GlicFreDialogView;
   friend class ::payments::PaymentRequestDialogView;
   friend class ::payments::SecurePaymentConfirmationDialogView;
-  friend class ::policy::EnterpriseStartupDialogView;
-  friend class ::policy::IdleDialogView;
-  friend class ::policy::PolicyDialogBase;
   friend class ::remoting::MessageBoxCore;
   friend class ::safe_browsing::PasswordReuseModalWarningDialog;
   friend class ::safe_browsing::PromptForScanningModalDialog;

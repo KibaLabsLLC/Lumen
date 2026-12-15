@@ -94,10 +94,6 @@ namespace performance_manager {
 std::string Md5AsHexForDatabaseKey(std::string_view input);
 }
 
-namespace policy {
-crypto::obsolete::Md5 MakeMd5HasherForPolicyEventId();
-}
-
 namespace reading_list {
 std::string Md5AsHexForOfflineUrlUtils(std::string_view url);
 }
@@ -184,7 +180,6 @@ class CRYPTO_EXPORT Md5 {
       base::span<const uint8_t> data);
   friend std::array<uint8_t, kSize> nearby::Md5ForNearby(
       std::string_view input);
-  friend Md5 policy::MakeMd5HasherForPolicyEventId();
   friend std::string remoting::GetHostHash();
   friend std::string safe_browsing::Md5AsHexForBodyDigest(
       std::string_view data);

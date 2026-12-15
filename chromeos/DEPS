@@ -5,7 +5,6 @@ include_rules = [
   "+ash/constants",
   "+components/account_id/account_id.h",
   "+components/device_event_log",
-  "+components/policy/proto",
   "+components/pref_registry",
   "+components/prefs",
   "+components/user_manager/known_user.h",

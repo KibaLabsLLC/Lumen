@@ -19,15 +19,21 @@
 namespace ash::system {
 namespace {
 
+// Values of SystemTimezoneProto::AutomaticTimezoneDetectionType in the device
+// policy proto.
+constexpr int kTimezoneDetectionUsersDecide = 0;
+constexpr int kTimezoneDetectionDisabled = 1;
+constexpr int kTimezoneDetectionIpOnly = 2;
+constexpr int kTimezoneDetectionSendWifiAccessPoints = 3;
+constexpr int kTimezoneDetectionSendAllLocationInfo = 4;
+
 bool CanSetSystemTimezoneFromManagedGuestSession(
     const PrefService& local_state) {
   const int automatic_detection_policy = local_state.GetInteger(
       ash::prefs::kSystemTimezoneAutomaticDetectionPolicy);
 
-  return (automatic_detection_policy ==
-          enterprise_management::SystemTimezoneProto::DISABLED) ||
-         (automatic_detection_policy ==
-          enterprise_management::SystemTimezoneProto::USERS_DECIDE);
+  return (automatic_detection_policy == kTimezoneDetectionDisabled) ||
+         (automatic_detection_policy == kTimezoneDetectionUsersDecide);
 }
 
 }  // namespace
@@ -117,14 +123,14 @@ bool IsTimezonePrefsManaged(const PrefService& local_state,
       ash::prefs::kSystemTimezoneAutomaticDetectionPolicy);
 
   switch (resolve_policy_value) {
-    case enterprise_management::SystemTimezoneProto::USERS_DECIDE:
+    case kTimezoneDetectionUsersDecide:
       return false;
-    case enterprise_management::SystemTimezoneProto::DISABLED:
+    case kTimezoneDetectionDisabled:
       // This only disables resolving.
       return pref_name == ash::prefs::kResolveTimezoneByGeolocationMethod;
-    case enterprise_management::SystemTimezoneProto::IP_ONLY:
-    case enterprise_management::SystemTimezoneProto::SEND_WIFI_ACCESS_POINTS:
-    case enterprise_management::SystemTimezoneProto::SEND_ALL_LOCATION_INFO:
+    case kTimezoneDetectionIpOnly:
+    case kTimezoneDetectionSendWifiAccessPoints:
+    case kTimezoneDetectionSendAllLocationInfo:
       return true;
   }
   // Default for unknown policy value.
