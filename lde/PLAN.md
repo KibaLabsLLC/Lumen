@@ -2170,3 +2170,17 @@ LDE its own product and give a Wayland path to test on.
   (`ui/display/BUILD.gn`, `media/capture/BUILD.gn`,
   `components/language/README`, remoting `</content>` XML and
   `fetch_coverage_metrics.py` URL suffix).
+
+- Golden fixture fix: restored `mojo/golden/corpus/webui_factory.test-mojom`
+  and its C++/Java golden files, because `mojo/golden/generate.py` scans the
+  corpus and `mojo/PRESUBMIT.py` compares the generated output with the
+  checked-in goldens. Kept `chromeos/ash/resources/growth_framework_resources.grdp`
+  deleted: `chromeos/ash/resources/ash_resources.grd` has no reference to it,
+  every included file is missing, and all 8 includes point to deleted or
+  untracked internal assets.
+
+  **Checked:** restored golden files parse as text; `ash_resources.grd` parses
+  as XML and has no growth reference; `git diff --check` is clean.
+
+  **Not checked:** did not run `mojo/golden/generate.py` (needs the full mojo
+  tool environment) or compile anything.
