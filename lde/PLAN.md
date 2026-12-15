@@ -2050,3 +2050,24 @@ LDE its own product and give a Wayland path to test on.
   `enable_mojom_fuzzer` stays: it also gates the MojoLPM fuzzing sources.
   The golden corpus still holds `webui_factory.test-mojom`, which is a
   leftover name, not a build dependency.
+
+- **Last TypeScript mojom dep removed.** `components/tab_groups/BUILD.gn` still
+  depended on `//components/tab_groups/public/mojom:mojo_bindings_ts__generator`,
+  a target that `mojom.gni` stopped making when the TypeScript generator was
+  deleted. That line is gone.
+
+  **Checked:** a tree scan for `_ts__generator`, `:mojom_ts`, `mojom_ts__`,
+  `generate_ts_bindings`, `generate_typescript_bindings`,
+  `mojom_ts_generator` and `webui_module_path` finds nothing left in any
+  `.gn` or `.gni` file. The other `_js` labels in the tree
+  (`:language_detection_js` in `components/language/ios/browser` and
+  `:client_variations_js` in `components/variations/proto/devtools`) are
+  their own non-mojom targets and are kept. Braces balance in
+  `components/tab_groups/BUILD.gn` (12/12). `git diff --check` is clean and
+  the `//lumen:lde` closure sweep exits 0.
+
+  **Not checked:** no `gn` here, so `gn gen` was not run on the full tree.
+  The next run may still find other labels that the removed generators used
+  to make. Protobuf TypeScript generation (`generate_typescript` in
+  `third_party/protobuf/proto_library.gni`) is untouched: it is not a mojom
+  path.
