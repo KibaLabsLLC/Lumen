@@ -2366,3 +2366,18 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run.
+
+- Carrier lock pass for the missing FCM subscriber. `CarrierLockManager` now
+  treats `fcm_` as optional. `Initialize()` no longer requires it and skips
+  its `Initialize()` call when it is null. `GetFcmToken()` goes to
+  `kRequestConfig` with an empty token when there is no subscriber.
+  `CheckFcmTopic()` records the lock histogram and goes to `kDeviceLocked`
+  without a subscription. `SubscribeFcmTopic()` also goes to `kDeviceLocked`
+  when there is no subscriber. `Create()` still leaves `fcm_` null.
+
+  **Checked:** every direct use of `fcm_` in `carrier_lock_manager.cc` is now
+  either guarded by a null check or only runs from an FCM callback.
+  `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run. No runtime test of the carrier lock flow.

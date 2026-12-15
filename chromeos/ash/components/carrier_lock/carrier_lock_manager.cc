@@ -202,7 +202,8 @@ std::unique_ptr<CarrierLockManager> CarrierLockManager::Create(
   manager->config_ =
       std::make_unique<ProvisioningConfigFetcherImpl>(url_loader_factory);
   manager->psm_ = std::make_unique<PsmClaimVerifierImpl>(url_loader_factory);
-  // No FCM subscriber: the shell has no push messaging.
+  // No FCM subscriber: the shell has no push messaging, so FCM steps are
+  // skipped.
 
   manager->Initialize();
 
@@ -333,9 +334,10 @@ void CarrierLockManager::Initialize() {
     return;
   }
 
-  if (!fcm_ || !psm_ || !config_ ||
-      !fcm_->Initialize(BindRepeating(&CarrierLockManager::FcmNotification,
-                                      weak_ptr_factory_.GetWeakPtr()))) {
+  if (!psm_ || !config_ ||
+      (fcm_ && !fcm_->Initialize(BindRepeating(
+                   &CarrierLockManager::FcmNotification,
+                   weak_ptr_factory_.GetWeakPtr())))) {
     LOG(ERROR) << "Failed to create auxiliary classes.";
     LogError(Result::kInvalidAuxHandlers);
     RunStep(ConfigurationState::kFatalError);
@@ -809,6 +811,11 @@ void CarrierLockManager::SetupModemCallback(CarrierLockResult result) {
 }
 
 void CarrierLockManager::GetFcmToken() {
+  if (!fcm_) {
+    // No FCM subscriber: request the configuration without a token.
+    RunStep(ConfigurationState::kRequestConfig);
+    return;
+  }
   fcm_->RequestToken(BindOnce(&CarrierLockManager::FcmTokenCallback,
                               weak_ptr_factory_.GetWeakPtr()));
 }
@@ -840,10 +847,20 @@ void CarrierLockManager::CheckFcmTopic() {
   }
 
   base::UmaHistogramCounts1M(kNumConsecutiveFailuresBeforeLock, error_counter_);
+  if (!fcm_) {
+    // No FCM subscriber: the device is locked but gets no topic updates.
+    VLOG(2) << "No FCM subscriber, skip topic subscription.";
+    RunStep(ConfigurationState::kDeviceLocked);
+    return;
+  }
   RunStep(ConfigurationState::kFcmSubscribe);
 }
 
 void CarrierLockManager::SubscribeFcmTopic() {
+  if (!fcm_) {
+    RunStep(ConfigurationState::kDeviceLocked);
+    return;
+  }
   std::string fcm_topic = local_state_->GetString(kFcmTopicPref);
 
   fcm_->SubscribeTopic(fcm_topic,
