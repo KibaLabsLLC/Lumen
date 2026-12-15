@@ -261,7 +261,6 @@ if (enable_scrambled_message_ids) {
 #       header. e.g. "CONTENT_IMPLEMENTATION=1"
 #   export_header (optional)
 #       A header to be added to the generated bindings to support the component
-#       build. e.g. "content/common/content_export.h"
 # The following parameters are used to correct component build dependencies.
 # They are needed so mojom-mojom dependencies follow the rule that dependencies
 # on a source set in another component are replaced by a dependency on the

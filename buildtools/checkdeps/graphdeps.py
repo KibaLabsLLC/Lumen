@@ -274,11 +274,10 @@ def PrintUsage():
 Examples:
   Dump the whole dependency graph:
     graphdeps.py
-  Find a suitable place for a new source that must depend on /apps and
-  /content/browser/renderer_host. Limit potential candidates to /apps,
-  /chrome/browser and content/browser, and descendants of those three.
+  Find a suitable place for a new source that must depend on /chrome/browser.
+  Limit potential candidates to /chrome/browser and descendants of those three.
   Generate both DOT and PNG output. The output will highlight the fanins
-  of /apps and /content/browser/renderer_host. Overlapping nodes in both fanins
+  of /chrome/browser. Overlapping nodes in both fanins
   will be emphasized by a thicker border. Those nodes are the ones that are
   allowed to depend on both targets, therefore they are all legal candidates
   to place the new source in:
@@ -286,9 +285,9 @@ Examples:
       --root=./src \
       --out=./DEPS.svg \
       --format=svg \
-      --incl='^(apps|chrome/browser|content/browser)->.*' \
+      --incl='^(chrome/browser)->.*' \
       --excl='.*->third_party' \
-      --fanin='^(apps|content/browser/renderer_host)$' \
+      --fanin='^(chrome/browser)$' \
       --ignore-specific-rules \
       --ignore-temp-rules""")
 
@@ -353,7 +352,7 @@ def main():
     "The regexp is applied to edges of the graph formatted as "
     "'source_node->target_node', where the '->' part is vebatim. "
     "Therefore, a reliable regexp should look like "
-    "'^(chrome|chrome/browser|chrome/common)->content/public/browser$' "
+    "'^(chrome|chrome/browser|chrome/common)->chrome/browser$' "
     "or similar, with both source and target node regexps present, "
     "explicit ^ and $, and otherwise being as specific as possible.",
   )

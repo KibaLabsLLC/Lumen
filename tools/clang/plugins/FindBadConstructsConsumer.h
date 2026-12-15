@@ -31,9 +31,7 @@
 #include "clang/Basic/SourceManager.h"
 #include "clang/Basic/SourceLocation.h"
 
-#include "BlinkDataMemberTypeChecker.h"
 #include "CheckIPCVisitor.h"
-#include "CheckLayoutObjectMethodsVisitor.h"
 #include "ChromeClassTester.h"
 #include "Options.h"
 #include "StackAllocatedChecker.h"
@@ -153,9 +151,7 @@ class FindBadConstructsConsumer
   unsigned diag_note_span_from_string_literal1_;
   unsigned diag_std_ranges_pipe_operator_;
 
-  std::unique_ptr<BlinkDataMemberTypeChecker> blink_data_member_type_checker_;
   std::unique_ptr<CheckIPCVisitor> ipc_visitor_;
-  std::unique_ptr<CheckLayoutObjectMethodsVisitor> layout_visitor_;
   std::unique_ptr<StackAllocatedChecker> stack_allocated_checker_;
 };
 

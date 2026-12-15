@@ -11,7 +11,6 @@
 
 // Sets a block that cr_menuItemForKeyEquivalentEvent: calls before
 // beginning its search for a matching menu item. Useful for code
-// outside of /content to arrange for code execution (to perform custom
 // menu item updates, for example) before the search begins.
 //
 // This method does not support multiple pre-search blocks. It will

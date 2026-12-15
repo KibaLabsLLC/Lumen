@@ -141,8 +141,7 @@ PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE_WITH_ATTRS(
     perfetto::Category("exo"),
     perfetto::Category("extensions"),
     perfetto::Category("extensions.content_verifier.debug").SetDescription(
-      "Traces for the extension file (content) verification process at "
-      "//extensions/browser/content_verifier.").SetTags("debug"),
+      "Traces for extension file verification.").SetTags("debug"),
     perfetto::Category("FileSystem"),
     perfetto::Category("file_system_provider"),
     perfetto::Category("fledge"),

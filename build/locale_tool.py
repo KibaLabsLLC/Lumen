@@ -962,8 +962,8 @@ def _CheckGnOutputsRangeForLocalizedStrings(gn_lines, start, end):
     """Check that a range of GN lines corresponds to localized strings.
 
     Special case: Some BUILD.gn files list several non-localized .xml files
-    that should be ignored by this function, e.g. in
-    components/cronet/android/BUILD.gn, the following appears:
+    that should be ignored by this function, e.g. in an Android
+    BUILD.gn file the following appears:
 
       inputs = [
         ...

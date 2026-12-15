@@ -32,8 +32,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Dropped: Exceeded maximum anchor ID length"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_metrics.h:ConversationAnchorResolutionOutcome) -->
-
 <!-- LINT.IfChange(CriticalActionConversationIdDeferredResolutionOutcome) -->
 
 <enum name="CriticalActionConversationIdDeferredResolutionOutcome">
@@ -41,8 +39,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Evicted: Service shutting down"/>
   <int value="2" label="Evicted: Task cache capacity exceeded"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_metrics.h:ConversationIdDeferredResolutionOutcome) -->
 
 <!-- LINT.IfChange(CriticalActionConversationIdResolutionOutcome) -->
 
@@ -53,26 +49,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Deferred: Cache miss, deferred for later resolution"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_metrics.h:ConversationIdResolutionOutcome) -->
-
-<!-- LINT.IfChange(CriticalActionType) -->
-
-<enum name="CriticalActionType">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="FormFill"/>
-  <int value="2" label="Download"/>
-  <int value="3" label="SettingChange"/>
-  <int value="4" label="CredentialAccess"/>
-  <int value="5" label="GooglePasswordManager"/>
-  <int value="6" label="FederatedLogin"/>
-  <int value="7" label="CredentialsOtp"/>
-  <int value="8" label="WebMcpTool"/>
-  <int value="9" label="FormFillContactInfo"/>
-  <int value="10" label="FormFillPayments"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_types.h:CriticalActionType, //ui/webui/resources/cr_components/history/history.mojom:CriticalActionType) -->
-
 <!-- LINT.IfChange(CriticalActionVisitIdResolutionOutcome) -->
 
 <enum name="CriticalActionVisitIdResolutionOutcome">
@@ -82,18 +58,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Dropped: Early drop due to missing navigation ID"/>
   <int value="4" label="Evicted: Service shutting down"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_metrics.h:VisitIdResolutionOutcome) -->
-
-<!-- LINT.IfChange(OpenConversationResult) -->
-
-<enum name="OpenConversationResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="Error: Invalid action entry"/>
-  <int value="2" label="Error: Internal failure"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/critical_actions/core/browser/critical_action_types.h:OpenConversationResult, //ui/webui/resources/cr_components/history/history.mojom:OpenConversationResult) -->
 
 </enums>
 

@@ -23,8 +23,6 @@ def CheckThirdPartyMetadataFiles(input_api, output_api):
     skip_dirs = (
       ('third_party', 'blink'),
       ('third_party', 'boringssl'),
-      ('third_party', 'closure_compiler', 'externs'),
-      ('third_party', 'closure_compiler', 'interfaces'),
       ('third_party', 'feed_library'),
       ('third_party', 'ipcz'),
       ('third_party', 'jni_zero'),

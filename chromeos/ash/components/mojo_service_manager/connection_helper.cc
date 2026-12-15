@@ -18,7 +18,6 @@
 
 namespace {
 
-// From content/public/common/content_switches.cc.
 constexpr char kDisableMojoBroker[] = "disable-mojo-broker";
 
 namespace service_manager = ::ash::mojo_service_manager;

@@ -20,7 +20,6 @@ constexpr uint32_t kDefaultDataPipeAllocationSize = 512 * 1024;
 constexpr uint32_t kLargerDataPipeAllocationSize = 2 * 1024 * 1024;
 
 // The smallest buffer size must be larger than the maximum MIME sniffing
-// chunk size. This is assumed several places in content/browser/loader.
 static_assert(kDefaultDataPipeAllocationSize < kLargerDataPipeAllocationSize);
 static_assert(kDefaultDataPipeAllocationSize >= net::kMaxBytesToSniff,
               "Smallest data pipe size must be at least as large as a "

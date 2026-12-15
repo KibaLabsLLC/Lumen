@@ -381,21 +381,6 @@ targets.tests.isolated_script_test(
     binary = "blink_wpt_tests",
 )
 
-targets.tests.isolated_script_test(
-    name = "brfetch_headless_shell_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-        "blink_tests_write_run_histories",
-    ],
-    args = [
-        "--flag-specific=background-resource-fetch",
-        "--skipped=always",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-    ],
-    binary = "headless_shell_wpt",
-)
-
 targets.tests.gtest_test(
     name = "browser_tests",
 )
@@ -666,36 +651,9 @@ targets.tests.gtest_test(
 )
 
 targets.tests.isolated_script_test(
-    name = "chrome_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-    ],
-    args = [
-        "--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-    ],
-)
-
-targets.tests.isolated_script_test(
     name = "chrome_wpt_tests_headful",
     mixins = [
         "has_native_resultdb_integration",
-    ],
-    binary = "chrome_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "surface_embed_chrome_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-    ],
-    args = [
-        "--flag-specific=surface-embed",
-        "--no-virtual-tests",
-        "--skip-failing-tests",
-        "--skip-timeouts",
-        # TODO(https://crbug.com/575925048): Revisit wdspec test handling (e.g.,
-        # moving to a separate suite or filtering with --test-type).
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
     ],
     binary = "chrome_wpt_tests",
 )
@@ -713,49 +671,6 @@ targets.tests.isolated_script_test(
         "external/wpt/websockets",
     ],
     binary = "blink_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "websocket_h3_headless_shell_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-    ],
-    args = [
-        "--enable-websocket-h3",
-        "--flag-specific=websocket-h3",
-        "--no-virtual-tests",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-        "external/wpt/websockets",
-    ],
-    binary = "headless_shell_wpt",
-)
-
-targets.tests.isolated_script_test(
-    name = "headless_shell_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-    ],
-    args = [
-        "--test-type",
-        "testharness",
-        "reftest",
-        "crashtest",
-        "print-reftest",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-    ],
-    binary = "headless_shell_wpt",
-)
-
-targets.tests.isolated_script_test(
-    name = "headless_shell_wpt_tests_inverted",
-    mixins = [
-        "has_native_resultdb_integration",
-    ],
-    args = [
-        "--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-    ],
-    binary = "headless_shell_wpt",
 )
 
 targets.tests.isolated_script_test(
@@ -1545,21 +1460,6 @@ targets.tests.isolated_script_test(
     binary = "blink_wpt_tests",
 )
 
-targets.tests.isolated_script_test(
-    name = "high_dpi_headless_shell_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-        "blink_tests_write_run_histories",
-    ],
-    args = [
-        "--flag-specific=highdpi",
-        "--skipped=always",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-    ],
-    binary = "headless_shell_wpt",
-)
-
 targets.tests.gpu_telemetry_test(
     name = "info_collection_tests",
     telemetry_test_name = "info_collection",
@@ -1905,20 +1805,6 @@ targets.tests.isolated_script_test(
     binary = "blink_wpt_tests",
 )
 
-targets.tests.isolated_script_test(
-    name = "not_site_per_process_headless_shell_wpt_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-        "blink_tests_write_run_histories",
-    ],
-    args = [
-        "--flag-specific=disable-site-isolation-trials",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-    ],
-    binary = "headless_shell_wpt",
-)
-
 targets.tests.gtest_test(
     name = "notification_helper_unittests",
 )
@@ -2005,102 +1891,6 @@ targets.tests.isolated_script_test(
         "--backends=gpu_artisan",
     ],
     binary = "litert_lm_advanced_main_legacy_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_high_tier",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_low_tier",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_cpu",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_cpu_gemma4",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_cpu_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_high_tier_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_low_tier_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_cpu_gemma4_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
-)
-
-targets.tests.isolated_script_test(
-    name = "chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4_conversation",
-    args = [
-        "--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4_conversation.json",
-    ],
-    binary = "chrome_ai_wpt_tests",
 )
 
 targets.tests.gtest_test(
@@ -2287,22 +2077,6 @@ targets.tests.isolated_script_test(
 
 targets.tests.gtest_test(
     name = "power_sampler_unittests",
-)
-
-targets.tests.isolated_script_test(
-    name = "ppapi_blink_web_tests",
-    mixins = [
-        "has_native_resultdb_integration",
-        "blink_tests_write_run_histories",
-    ],
-    args = [
-        # layout test failures are retried 3 times when '--test-list' is not
-        # passed, but 0 times when '--test-list' is passed. We want to always
-        # retry 3 times, so we explicitly specify it.
-        "--num-retries=3",
-        "--test-list=../../third_party/blink/web_tests/TestLists/ppapi",
-    ],
-    binary = "blink_web_tests",
 )
 
 targets.tests.gtest_test(

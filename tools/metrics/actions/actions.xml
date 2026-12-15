@@ -9648,14 +9648,6 @@ should be able to be added at any place in this file.
   <description>The user closed the context menu for a Feed card.</description>
 </action>
 
-<action name="ContentSuggestions.Feed.CardAction.ClosedReportContent">
-  <owner>harringtond@chromium.org</owner>
-  <owner>feed@chromium.org</owner>
-  <description>
-    The user closed the 'report content' option for a Feed card.
-  </description>
-</action>
-
 <action name="ContentSuggestions.Feed.CardAction.ContextMenu">
   <owner>harringtond@chromium.org</owner>
   <owner>carlosk@chromium.org</owner>
@@ -9810,14 +9802,6 @@ should be able to be added at any place in this file.
   <owner>feed@chromium.org</owner>
   <description>
     The user selected the 'Add to Reading List' option for a Feed card.
-  </description>
-</action>
-
-<action name="ContentSuggestions.Feed.CardAction.ReportContent">
-  <owner>harringtond@chromium.org</owner>
-  <owner>feed@chromium.org</owner>
-  <description>
-    The user selected the 'report content' option for a Feed card.
   </description>
 </action>
 
@@ -13115,103 +13099,6 @@ should be able to be added at any place in this file.
 <action name="Feedback">
   <owner>Please list the metric's owners. Add more owner tags as needed.</owner>
   <description>Please enter the description of this user action.</description>
-</action>
-
-<action name="FileBrowser.ClickBreadcrumbs">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User clicked the breadcrumbs in order to return to a parent directory.
-  </description>
-</action>
-
-<action name="FileBrowser.CreateNewFolder">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>User created a new folder in the file manager app.</description>
-</action>
-
-<action name="FileBrowser.FolderShortcut.Add">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User pinned a folder to the top of the directory tree on Files app
-  </description>
-</action>
-
-<action name="FileBrowser.FolderShortcut.Navigate">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User navigated to a folder pinned to the top of the directory tree on Files
-    app.
-  </description>
-</action>
-
-<action name="FileBrowser.FolderShortcut.Remove">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User removed a folder pinned to the top of the directory tree on Files app.
-  </description>
-</action>
-
-<action name="FileBrowser.GoogleOneOffer.Dismiss">
-  <owner>yawano@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    Google One offer files banner gets dismissed by the user.
-  </description>
-</action>
-
-<action name="FileBrowser.GoogleOneOffer.GetPerk">
-  <owner>yawano@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    Get perk button of Google One offer files banner gets activated.
-  </description>
-</action>
-
-<action name="FileBrowser.GoogleOneOffer.Shown">
-  <owner>yawano@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    Google One offer files banner gets shown on Files app.
-  </description>
-</action>
-
-<action name="FileBrowser.PhotoEditor.Edit">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User saved a photo over itself for the first time (i.e. edited the photo) in
-    the gallery app.
-  </description>
-</action>
-
-<action name="FileBrowser.PhotoEditor.View">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User loaded an image into an editing session in the gallery app.
-  </description>
-</action>
-
-<action name="FileBrowser.SelectSearch">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    User focused the search field at the top of the file manager app.
-  </description>
-</action>
-
-<action name="FileBrowser.SuggestApps.ShowDialog">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <description>
-    The embedded Chrome Web Store dialog was shown with suggested apps to open
-    the file in the file manager app.
-  </description>
 </action>
 
 <action name="Find">
@@ -19790,25 +19677,6 @@ should be able to be added at any place in this file.
   </description>
 </action>
 
-<action name="MobileActionBarShown.Floating">
-  <owner>gayane@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The floating Action Bar was shown in response to the user selecting or
-    adjusting already selected text. Valid for Android M+.
-  </description>
-</action>
-
-<action name="MobileActionBarShown.Toolbar">
-  <owner>gayane@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The Action Bar was shown in response to the user selecting or adjusting
-    already selected text. Valid for versions before Android M. See
-    MobileActionBarShown.Floating for Android M+.
-  </description>
-</action>
-
 <action name="MobileActionMode.ProcessTextIntent">
   <owner>donnd@chromium.org</owner>
   <description>
@@ -20352,33 +20220,6 @@ should be able to be added at any place in this file.
   <owner>chrome-signin-mobile-team@google.com</owner>
   <description>
     The user confirmed the bookmark folder editor view. iOS-only.
-  </description>
-</action>
-
-<action name="MobileBookmarksManagerBulkSaveBookmarksToAccountButtonClicked">
-  <owner>ankushkush@google.com</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <description>
-    Reported when the user clicks on the entrypoint button for batch upload from
-    bookmarks manager. iOS only.
-  </description>
-</action>
-
-<action name="MobileBookmarksManagerBulkSaveBookmarksToAccountDialogAccepted">
-  <owner>ankushkush@google.com</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <description>
-    Reported when the user accepts the confirmation dialog to move their local
-    bookmarks to their account. iOS only.
-  </description>
-</action>
-
-<action name="MobileBookmarksManagerBulkSaveBookmarksToAccountDialogCancelled">
-  <owner>ankushkush@google.com</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <description>
-    Reported when the user denies the confirmation dialog to move their local
-    bookmarks to their account. iOS only.
   </description>
 </action>
 
@@ -27079,24 +26920,6 @@ should be able to be added at any place in this file.
   <description>
     Recorded when the resize widget shows on mouse hover on the ResizeWindows
     and the two windows of the ResizeWindows are snapped.
-  </description>
-</action>
-
-<action name="NativeFileSystemAPI.OpenedBubble">
-  <owner>mek@chromium.org</owner>
-  <owner>src/content/browser/file_system_access/OWNERS</owner>
-  <description>
-    Recorded any time the user opens the usage indicator bubble for the Native
-    File System API.
-  </description>
-</action>
-
-<action name="NativeFileSystemAPI.RevokePermissions">
-  <owner>mek@chromium.org</owner>
-  <owner>src/content/browser/file_system_access/OWNERS</owner>
-  <description>
-    Recorded any time the user revokes all Native File System API permissions
-    from the usage indicator bubble.
   </description>
 </action>
 
@@ -35041,80 +34864,6 @@ should be able to be added at any place in this file.
   </description>
 </action>
 
-<action name="SharingDesktopScreenshot.ScreenshotEdited">
-  <owner>skare@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User chose to edit a screenshot in the capture bubble.
-  </description>
-</action>
-
-<action name="SharingDesktopScreenshot.ScreenshotSavedViaBubble">
-  <owner>skare@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User saved a screenshot captured from the desktop screenshot bubble.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.CopyGifSelected">
-  <owner>sophey@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Copy GIF&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.CopyImageSelected">
-  <owner>sophey@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Copy Image&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.CopyTextSelected">
-  <owner>sophey@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Copy Text&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.CopyURLSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Copy URL&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.FirstPartyAppsScrolled">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The chrome app row was horizontally scrolled. Recorded only once per open
-    share sheet.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.GenericFaviconShown">
-  <owner>sophey@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The generic favicon was shown in the sharing hub preview. This means the
-    link's favicon was not available.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.LinkFaviconShown">
-  <owner>sophey@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The link's favicon was shown in the sharing hub preview.
-  </description>
-</action>
-
 <action name="SharingHubAndroid.LinkGeneration.Failure">
   <owner>cheickcisse@google.com</owner>
   <description>
@@ -35153,103 +34902,6 @@ should be able to be added at any place in this file.
   </description>
 </action>
 
-<action name="SharingHubAndroid.LongScreenshotSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Long Screenshot&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.MoreSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;More...&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.PrintSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>The Print option was selected in the sharing hub.</description>
-</action>
-
-<action name="SharingHubAndroid.QRCodeSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;QR Code&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.SaveImageSelected">
-  <owner>gayane@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Save Image&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.ScreenshotSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Screenshot&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.SendTabToSelf.NoTargetDevices">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The user tapped STTS in the sharing hub with no target devices available.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.SendTabToSelfSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The &quot;Send to your device&quot; option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.ThirdPartyAppSelected">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    A third party option was selected in the sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubAndroid.ThirdPartyAppsScrolled">
-  <owner>kmilka@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The third party app row was horizontally scrolled. Recorded only once per
-    open share sheet.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.CastSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The cast feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.CopyURLSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The QR code feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
 <action name="SharingHubDesktop.FollowSelected">
   <owner>jianli@chromium.org</owner>
   <owner>feed@chromium.org</owner>
@@ -35258,138 +34910,11 @@ should be able to be added at any place in this file.
   </description>
 </action>
 
-<action name="SharingHubDesktop.QRCodeSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The QR code feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.SavePageSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The Save page feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.ScreenshotSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The screenshot feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.SendTabToSelfSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    The send tab to self feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingHubDesktop.ThirdPartyAppSelected">
-  <owner>jeffreycohen@chromium.org</owner>
-  <owner>kristipark@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    A third party option was selected in the desktop sharing hub.
-  </description>
-</action>
-
 <action name="SharingHubDesktop.UnfollowSelected">
   <owner>jianli@chromium.org</owner>
   <owner>feed@chromium.org</owner>
   <description>
     The unfollow feature was selected in the desktop sharing hub.
-  </description>
-</action>
-
-<action name="SharingQRCode.DialogLaunched">
-  <owner>skare@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User launched the QR Generator dialog (desktop platforms).
-  </description>
-</action>
-
-<action name="SharingQRCode.DialogLaunched.ContextMenuImage">
-  <owner>skare@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User launched the QR Generator dialog for an image via the context menu on
-    desktop.
-  </description>
-</action>
-
-<action name="SharingQRCode.DialogLaunched.ContextMenuPage">
-  <owner>skare@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User launched the QR Generator dialog for a page via the context menu on
-    desktop.
-  </description>
-</action>
-
-<action name="SharingQRCode.DownloadQRCode">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User attempted to download a QR code from the share hub generator.
-  </description>
-</action>
-
-<action name="SharingQRCode.DownloadQRCodeMultipleAttempts">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User attempted to download a QR code from the share hub generator two or
-    more times.
-  </description>
-</action>
-
-<action name="SharingQRCode.EditTextField">
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User edited the text field for a QR code URL (desktop platforms).
-  </description>
-</action>
-
-<action name="SharingQRCode.ScannedNonURL">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    QR code scanner scanned a QR code that did not contain a URL.
-  </description>
-</action>
-
-<action name="SharingQRCode.ScannedURL">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    QR code scanner scanned a QR code that contained a URL.
-  </description>
-</action>
-
-<action name="SharingQRCode.TabVisible.Scan">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User launched, foregrounded, or switched to the QR feature's scan tab.
-  </description>
-</action>
-
-<action name="SharingQRCode.TabVisible.Share">
-  <owner>tgupta@chromium.org</owner>
-  <owner>src/components/send_tab_to_self/OWNERS</owner>
-  <description>
-    User launched, foregrounded, or switched to the QR feature's generator tab.
   </description>
 </action>
 

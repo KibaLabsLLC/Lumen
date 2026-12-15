@@ -25,7 +25,6 @@ class ConnectorDelegate;
 
 // This class is used for tracing in the ui_devtools performance panel.
 // A lot of the code is based on TracingHandler from
-// content/browser/devtools/protocol/tracing_handler.h.
 class UI_DEVTOOLS_EXPORT TracingAgent
     : public UiDevToolsBaseAgent<protocol::Tracing::Metainfo> {
  public:

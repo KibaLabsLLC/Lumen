@@ -42,7 +42,7 @@ WARNING: ThreadSanitizer: data race (pid=14909)
 SUMMARY: ThreadSanitizer: data race base/.../typed_macros_internal.cc:135:8...
 
 ubsan example:
-../../content/browser/.../render_widget_host_impl.cc:603:35: runtime error:
+../../chrome/browser/.../file.cc:603:35: runtime error:
 member call on address 0x28dc001c8a00 which does not point to an object of type
 ...
 SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior

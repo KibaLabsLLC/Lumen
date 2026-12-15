@@ -69,4 +69,3 @@ enum ModelMode {
   MODEL_MODE_AIM_MODEL_INDIA = 16;    // arv=12
   MODEL_MODE_AIM_MODEL_JULIETT = 17;  // arv=13
 }
-// LINT.ThenChange(//components/omnibox/composebox/composebox_query.mojom:ModelMode, //components/omnibox/common/omnibox_metrics_utils.cc:ModelMode, //tools/metrics/histograms/metadata/omnibox/histograms.xml:OmniboxModelMode)

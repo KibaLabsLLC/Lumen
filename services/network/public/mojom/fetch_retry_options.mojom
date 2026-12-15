@@ -6,7 +6,6 @@ module network.mojom;
 
 import "mojo/public/mojom/base/time.mojom";
 
-// See third_party/blink/renderer/core/fetch/retry_options.idl for details of
 // each member.
 struct FetchRetryOptions {
   uint32 max_attempts;

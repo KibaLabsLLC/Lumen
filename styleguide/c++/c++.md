@@ -260,7 +260,6 @@ struct DoThis {
 ***
 
 Class and struct fields that are not
-[garbage-collected](../../third_party/blink/renderer/platform/heap/BlinkGCAPIReference.md)
 should be written `const raw_ref<T>` or `raw_ptr<T>` rather than `T&` or `T*`
 whenever possible. These are non-owning smart pointers that have improved
 memory-safety over `T*` and `T&`, and can prevent exploitation of a significant

@@ -25,7 +25,6 @@ namespace cc::slim {
 // * If `MaybeCompositeNow` is blocked from producing a frame due to some
 //   condition, immediately attempt producing from again if the condition
 //   changes.
-// TODO(boliu): Move this to //content after slim is enabled for browser
 // compositor on android.
 class COMPONENT_EXPORT(CC_SLIM) DelayedScheduler : public Scheduler {
  public:

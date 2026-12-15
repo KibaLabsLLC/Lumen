@@ -125,7 +125,7 @@ PA_SUBTREE = pathlib.Path('base/allocator/partition_allocator/src')
 # lost `#include "inffixed.h"` and the fixed-code tables with it).
 SOURCE_EXTS = ('.cc', '.h', '.cpp', '.mm', '.hpp', '.inc', '.ipp', '.c',
                '.cxx', '.m', '.hh', '.hxx')
-SKIP_DIRS = {'.git', '.agents', '.claude', 'out', 'node_modules'}
+SKIP_DIRS = {'.git', 'out', 'node_modules'}
 
 # Headers GN writes into the generated directory, so they never exist in the
 # source tree.  Anything naming one is a real include of a real header.
@@ -539,7 +539,6 @@ class Tree:
 
     def with_imports(rel):
       # Breadth first, so the directory's own imports are always read: a
-      # schema's target lists `import("//extensions/common/api/schema.gni")`
       # alongside mojom.gni, and mojom.gni reaches the cap on its own.
       seen = set()
       parts = []
@@ -580,7 +579,6 @@ class Tree:
       # A rule that writes into `$root_gen_dir` names the whole path, so the
       # file sits in another directory's namespace: `probe_sink =
       # "core_probe_sink"` beside `"$root_gen_dir/third_party/blink/renderer/
-      # core/${probe_sink}.h"` is `third_party/blink/renderer/core/
       # core_probe_sink.h`, which is how the include spells it.
       values = {}
       for match in re.finditer(r'(?m)^\s*(\w+)\s*=\s*"([^"\n]*)"', text):

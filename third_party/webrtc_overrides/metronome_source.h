@@ -36,7 +36,6 @@ namespace blink {
 // `metronome_task_runner`.
 //
 // `webrtc_component` does not have a test binary. See
-// /third_party/blink/renderer/platform/peerconnection/metronome_source_test.cc
 // for testing.
 class RTC_EXPORT MetronomeSource final {
  public:

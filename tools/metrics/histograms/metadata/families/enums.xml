@@ -73,23 +73,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/feedback/system_logs/log_sources/family_info_log_source.h:FetchStatus) -->
 
-<!-- LINT.IfChange(FamilyLinkAccountType) -->
-
-<enum name="FamilyLinkAccountType">
-  <summary>The type of account used for family link.</summary>
-  <int value="0" label="Monolithic supervision">
-    The account is supervised as a whole, with supervision applying to all
-    supported Google services (this includes Unicorn/Geller/Griffin/ULP
-    accounts). See go/supervised-accounts for more details.
-  </int>
-  <int value="1" label="Chrome supervision bundle">
-    The account is supervised through the Chrome supervision bundle. See
-    go/chrome-supervision-bundle for more details.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:FamilyLinkAccountType) -->
-
 <enum name="FamilyLinkFilteringSubdomainConflictType">
   <int value="0" label="Only trivial subdomain conflict">
     Recorded when, for an input host, the matching conflicting entries from the
@@ -168,8 +151,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:LocalApprovalResult) -->
-
 <!-- LINT.IfChange(FamilyLinkUserParentAccessWidgetError) -->
 
 <enum name="FamilyLinkUserParentAccessWidgetError">
@@ -195,8 +176,6 @@ chromium-metrics-reviews@google.com.
     ParentAccessHandler::OnParentAccessCallback.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:ParentAccessWidgetError) -->
 
 <enum name="FamilyLinkUserParentAccessWidgetShowDialogError">
   <summary>
@@ -228,44 +207,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Hidden on login screen"/>
   <int value="2" label="Attempted cryptohome deletion"/>
 </enum>
-
-<!-- LINT.IfChange(LocalWebApprovalErrorType) -->
-
-<enum name="LocalWebApprovalErrorType">
-  <summary>Error type that occurs during the local web approval flow.</summary>
-  <int value="0" label="Failure to decode PACP response">
-    The response provided by the PACP widget does not have valid url base 64
-    encoding
-  </int>
-  <int value="1" label="Failure to parse PACP response">
-    The response provided by the PACP widget could not be parsed in the expected
-    format provided by the PACP contract
-  </int>
-  <int value="2" label="Unexpected PACP response">
-    The response provided by the PACP does not apply to the parent approval flow
-  </int>
-  <int value="3" label="PACP timeout exceeded">
-    Failed to connect to the PACP widget within the provided timeout
-  </int>
-  <int value="4" label="Empty PACP response">
-    The response provided by the PACP was empty
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:LocalWebApprovalErrorType) -->
-
-<!-- LINT.IfChange(ManagedModeBlockingCommand) -->
-
-<enum name="ManagedModeBlockingCommand">
-  <int value="0" label="Preview (deprecated)"/>
-  <int value="1" label="Back"/>
-  <int value="2" label="New Tab Page (deprecated)"/>
-  <int value="3" label="Remote Access Request"/>
-  <int value="4" label="Local Access Request"/>
-  <int value="5" label="Learn more"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/browser/supervised_user_interstitial.h:ManagedModeBlockingCommand) -->
 
 <enum name="ManagedUserURLRequestPermissionSource">
   <int value="0" label="MAIN_FRAME">Request was made from main frame</int>
@@ -465,44 +406,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:top_level_filtering_result) -->
-
-<!-- LINT.IfChange(SupervisedUserLogSegment) -->
-
-<enum name="SupervisedUserLogSegment">
-  <summary>
-    Filters supervised user metrics into categories of interest.
-  </summary>
-  <int value="0" label="Unsupervised">
-    None of the users are supervised or parents. This includes signed out users,
-    and where a secondary account is supervised.
-  </int>
-  <int value="1" label="Family Link policy enabled supervision">
-    All profiles are under the age of consent and have supervision applied to
-    their accounts (managed by Family Link).
-  </int>
-  <int value="2" label="Family Link user enabled supervision">
-    All profiles are over the age of consent and have opted in to supervision
-    (managed by Family Link).
-  </int>
-  <int value="3" label="Mixed profile with supervision">
-    Profiles with different supervision types were in use during the reporting
-    window. At least one profile must be supervised.
-  </int>
-  <int value="4" label="Parent">
-    Users that have parent accounts (family manager or parent) in Family Link.
-    There must be at least one profile with a parent and no supervision across
-    the profiles.
-  </int>
-  <int value="5" label="Supervision enabled locally">
-    Users with or without accounts that have supervision applied to their
-    devices locally. These users are mutually exclusive with those with Family
-    Link enabled supervisions. Only available for Android users.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/browser/supervised_user_log_record.h:SupervisedUserLogSegment) -->
-
 <enum name="SupervisedUserParentPermissionDialog">
   <summary>
     Tracks the actions of a parent on the Parent Permission Dialog.
@@ -544,8 +447,6 @@ chromium-metrics-reviews@google.com.
     The request was parsed, but did not contain all required data.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/browser/proto_fetcher.h:State) -->
 
 <enum name="SupervisedUserSafetyFilterResult">
   <int value="100" label="LINK_ALLOWED">Link; Allowed as safe</int>
@@ -809,35 +710,6 @@ chromium-metrics-reviews@google.com.
     some with it enabled.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:ToggleState) -->
-
-<!-- LINT.IfChange(SupervisedUserWebFilterType) -->
-
-<enum name="SupervisedUserWebFilterType">
-  <int value="0" label="Allow all sites">
-    This is the default value; manual blocklists take precedence over this
-    setting.
-  </int>
-  <int value="1" label="Try to block mature sites">
-    Uses external service to detect mature sites. This is the only available
-    setting for local supervision (see SupervisedUserLogSegment).
-  </int>
-  <int value="2" label="Only allow Certain Sites">
-    In this mode all sites are blocked, unless explicitly allowlisted.
-  </int>
-  <int value="3" label="Mixed web filters on device">
-    Reported when multiple browser profiles have different web filters set.
-  </int>
-  <int value="4" label="Disabled">
-    Web filter is neutralized: it behaves as if there were no filtering. The
-    difference between this and the &quot;allow all sites&quot; setting with
-    empty blocklist is that this filter type will not emit any metrics related
-    to url classification and web filtering.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/supervised_user/core/common/supervised_user_constants.h:SupervisedUserWebFilterType) -->
 
 <enum name="SupervisionStatusReportEvent">
   <summary>Events that trigger status report for supervised accounts</summary>

@@ -243,36 +243,6 @@ chromium-metrics-reviews@google.com.
              is system apps and dialogs"/>
 </enum>
 
-<!-- LINT.IfChange(DragAndDropSurface) -->
-
-<enum name="DragAndDropSurface">
-  <summary>The surface in which a drag and drop started and finished.</summary>
-  <int value="0" label="kDragBrowserDropSamePage"/>
-  <int value="1" label="kDragBrowserDropOutOfPage"/>
-  <int value="2" label="kDragSystemDropBrowser"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/web_contents/web_contents_view_aura.cc:DragAndDropSurface) -->
-
-<!-- LINT.IfChange(DragAndDropToolType) -->
-
-<enum name="DragAndDropToolType">
-  <summary>The type of tool that can trigger a drag and drop.</summary>
-  <int value="0" label="Unknown">
-    The tool is unknown. (Usually for drags that started outside the browser)
-  </int>
-  <int value="1" label="Mouse">The tool is a mouse or trackpad.</int>
-  <int value="2" label="Finger">The tool is a finger (touch).</int>
-  <int value="3" label="StylusViaGesture">
-    The tool is a stylus and the drag was initiated via press gesture.
-  </int>
-  <int value="4" label="StylusViaButton">
-    The tool is a stylus and the drag was initiated via button press.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/input/mouse_event_manager.h:DragAndDropToolType) -->
-
 <!-- LINT.IfChange(FrameStageScrollIdBasedCalculationIssues) -->
 
 <enum name="FrameStageScrollIdBasedCalculationIssues">

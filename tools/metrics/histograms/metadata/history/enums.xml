@@ -234,8 +234,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="2 weeks ago"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/history/core/browser/time_period_filter_utils.h:TimePeriodOptionId) -->
-
 <enum name="OtherSessionsActions">
   <int value="0" label="Menu initialized"/>
   <int value="1" label="Menu shown (deprecated)"/>
@@ -280,18 +278,6 @@ chromium-metrics-reviews@google.com.
   <int value="16" label="kDeclarativePerformanceObserver"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/storage_partition_impl.cc:TracingDataType) -->
-
-<!-- LINT.IfChange(SyncedJourneyResolutionResult) -->
-
-<enum name="SyncedJourneyResolutionResult">
-  <int value="0" label="Resolved"/>
-  <int value="1" label="Missing visit"/>
-  <int value="2" label="Missing URL"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/history/core/browser/journeys/journeys_backend_util.h:SyncedJourneyResolutionResult) -->
-
 <!-- LINT.IfChange(VisitContextMenuAction) -->
 
 <enum name="VisitContextMenuAction">
@@ -303,16 +289,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/resources/history/constants.ts:VisitContextMenuAction) -->
-
-<!-- LINT.IfChange(WebHistoryRequestOutcome) -->
-
-<enum name="WebHistoryRequestOutcome">
-  <int value="0" label="Success"/>
-  <int value="1" label="Invalid response"/>
-  <int value="2" label="Failure"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/history/core/browser/web_history_service.h:WebHistoryRequestOutcome) -->
 
 </enums>
 

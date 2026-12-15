@@ -28,7 +28,6 @@ import java.util.concurrent.atomic.AtomicReference;
  * Test class for {@link PostTask}.
  *
  * <p>Note due to layering concerns we can't test post native functionality in a base javatest.
- * Instead see: content/public/android/javatests/src/org/chromium/content/browser/scheduler/
  * NativePostTaskTest.java
  */
 @RunWith(BaseJUnit4ClassRunner.class)

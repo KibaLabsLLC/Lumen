@@ -97,31 +97,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.IfChange(FeedEngagementType) -->
-
-<enum name="FeedEngagementType">
-  <int value="0" label="Engaged">
-    Visit - user scrolled an inch or interacted
-  </int>
-  <int value="1" label="Engaged Simple">
-    Visit - user scrolled any amount or interacted&quot;
-  </int>
-  <int value="2" label="Interacted">
-    Interaction - Opening a page or using the menu&quot;
-  </int>
-  <int value="3" label="Scrolled (Deprecated)">
-    Deprecated - formerly scrolled any amount
-  </int>
-  <int value="4" label="Scrolled">Interaction - Scrolled any amount</int>
-  <int value="5" label="Good Visit">
-    Visit - user (a) had a good explicit interaction, (b) spent a minute in the
-    feed and scrolled, or (c) spent ten seconds viewing or opening a piece of
-    content.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/feed/core/v2/public/common_enums.h:FeedEngagementType) -->
-
 <enum name="FeedInfoCardType">
   <int value="1" label="INFO_CARD_MAIN_PRIVACY_NOTICE"/>
   <int value="2" label="INFO_CARD_YOUTUBE_PRIVACY_NOTICE"/>
@@ -210,31 +185,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Feedback tapped on page from card"/>
 </enum>
 
-<!-- LINT.IfChange(FeedSignInUI) -->
-
-<enum name="FeedSignInUI">
-  <int value="0"
-      label="(obsolete) Showing a sign-in half sheet triggered from feed."/>
-  <int value="1" label="Showing a sign-in only flow triggered from feed."/>
-  <int value="2"
-      label="Showing a sign-in disabled snackbar triggered from feed."/>
-</enum>
-
-<!-- LINT.ThenChange(//components/feed/core/v2/public/common_enums.h:FeedSignInUI) -->
-
-<!-- LINT.IfChange(FeedSyncPromo) -->
-
-<enum name="FeedSyncPromo">
-  <int value="0"
-      label="The sync flow was shown when the user tapped on the Feed sync
-             promo."/>
-  <int value="1"
-      label="The service disable message was shown when the user tapped on
-             the Feed sync promo."/>
-</enum>
-
-<!-- LINT.ThenChange(//components/feed/core/v2/public/common_enums.h:FeedSyncPromo) -->
-
 <enum name="FeedUploadActionsBatchStatus">
   <int value="0" label="Actions batch store/upload not attempted"/>
   <int value="1" label="Failed to update store"/>
@@ -262,131 +212,6 @@ chromium-metrics-reviews@google.com.
   <int value="8" label="Can not upload actions for another user"/>
   <int value="9" label="Could not upload because pending clear all"/>
 </enum>
-
-<!-- LINT.IfChange(FeedUserActionType) -->
-
-<enum name="FeedUserActionType">
-  <int value="0" label="Tapped on card"/>
-  <int value="1" label="Shown card (REMOVED, never reported)"/>
-  <int value="2" label="Tapped Send Feedback"/>
-  <int value="3" label="Tapped Learn More"/>
-  <int value="4" label="Tapped Hide Story"/>
-  <int value="5" label="Tapped Not Interested In"/>
-  <int value="6" label="Tapped Manage Interests"/>
-  <int value="7" label="Tapped Download"/>
-  <int value="8" label="Tapped Open in New Tab"/>
-  <int value="9" label="Opened context menu"/>
-  <int value="10" label="Opened feed surface"/>
-  <int value="11" label="Tapped Open in Incognito tab"/>
-  <int value="12"
-      label="Ephemeral change, likely due to hide story or not interested in"/>
-  <int value="13"
-      label="Ephemeral change undone, likely due to pressing 'undo' on the
-             snackbar"/>
-  <int value="14" label="Turn on"/>
-  <int value="15" label="Turn off"/>
-  <int value="16" label="Tapped Manage Activity"/>
-  <int value="17" label="Added to Read Later"/>
-  <int value="18" label="Close context menu"/>
-  <int value="19"
-      label="Ephemeral change committed, likely due to dismissing the 'undo'
-             snackbar"/>
-  <int value="20" label="Open Dialog e.g. Report Content Dialog"/>
-  <int value="21" label="Close Dialog e.g. Report Content Dialog"/>
-  <int value="22" label="Show Snackbar"/>
-  <int value="23" label="Opened native back-of-card action sheet. (iOS Only)"/>
-  <int value="24" label="Opened native back-of-card context menu. (iOS Only)"/>
-  <int value="25" label="Closed native back-of-card context menu. (iOS Only)"/>
-  <int value="26" label="Opened native back-of-card pulldown menu. (iOS Only)"/>
-  <int value="27" label="Closed native back-of-card pulldown menu. (iOS Only)"/>
-  <int value="28" label="Tapped manage reactions"/>
-  <int value="29" label="Tapped on share for an article"/>
-  <int value="30"
-      label="Tapped the 'Following' option inside the Feed's 'Manage'
-             interstitial."/>
-  <int value="31"
-      label="User tapped to follow a web feed on the management surface."/>
-  <int value="32"
-      label="User tapped to unfollow a web feed on the management surface."/>
-  <int value="33" label="User tapped to follow using the follow accelerator."/>
-  <int value="34"
-      label="User tapped to follow using the snackbar 'try again' option."/>
-  <int value="35"
-      label="User tapped to follow using the snackbar, after successfully
-             unfollowing."/>
-  <int value="36"
-      label="User tapped to unfollow using the snackbar 'try again' option."/>
-  <int value="37"
-      label="(obsolete) After following an active web feed, the user tapped
-             to go to feed using the post-follow help dialog."/>
-  <int value="38"
-      label="(obsolete) After following an active web feed, the user tapped
-             to dismiss the post-follow help dialog."/>
-  <int value="39"
-      label="After long-pressing on the feed and seeing the preview, the user
-             tapped on the preview."/>
-  <int value="40"
-      label="User tapped Settings link to open feed autoplay settings."/>
-  <int value="41"
-      label="User tapped 'Add to Reading List' in the context menu."/>
-  <int value="42"
-      label="User tapped the Manage icon to visit the feed management
-             interstitial."/>
-  <int value="43"
-      label="User tapped 'Hidden' in the feed management interstitial."/>
-  <int value="44"
-      label="User tapped the Follow button on the page overflow menu."/>
-  <int value="45"
-      label="User selected the Discover feed from the feed header.
-             (Deprecated M143)"/>
-  <int value="46"
-      label="User selected the Following feed from the feed header.
-             (Deprecated M143)"/>
-  <int value="47"
-      label="User tapped the Unfollow button on the page overflow menu."/>
-  <int value="48" label="Show Follow Succeed Snackbar. (Deprecated M143)"/>
-  <int value="49" label="Show Follow Failed Snackbar. (Deprecated M143)"/>
-  <int value="50" label="Show Unfollow Succeed Snackbar. (Deprecated M143)"/>
-  <int value="51" label="Show Unfollow Failed Snackbar. (Deprecated M143)"/>
-  <int value="52"
-      label="User tapped to go to Following feed using the snackbar 'go to
-             Following' option."/>
-  <int value="53" label="User tapped the Crow button in the context menu."/>
-  <int value="54" label="Show First Follow Sheet. (Deprecated M143)"/>
-  <int value="55"
-      label="User tapped the 'Go To Feed' button on the first follow sheet.
-             (Deprecated M143)"/>
-  <int value="56"
-      label="User tapped the 'Got It' button on the first follow sheet.
-             (Deprecated M143)"/>
-  <int value="57"
-      label="Show Follow Recommendation IPH telling users that they are able
-             to follow a website. (Deprecated M143)"/>
-  <int value="58"
-      label="User opened the article in a new tab in group from the back of
-             card menu."/>
-  <int value="59"
-      label="User selected the 'Group by Publisher' Following feed sort type."/>
-  <int value="60"
-      label="User selected the 'Sort by Latest' Following feed sort type."/>
-  <int value="61"
-      label="(obsolete) After following an active web feed, the user tapped
-             on 'got it' to close the post-follow help dialog."/>
-  <int value="62"
-      label="User tapped the follow accelerator which is presented after a
-             user taps on a recommendation that is in the feed."/>
-  <int value="63"
-      label="User requested to refresh the Following feed using the
-             post-follow snackbar 'refresh' action."/>
-  <int value="64"
-      label="(obsolete) User tapped on the 'Continue' of the sign-in promo
-             UI."/>
-  <int value="65"
-      label="(obsolete) User tapped on the 'Cancel' of the sign-in promo UI."/>
-  <int value="66" label="User initiated a non-swipe manual refresh."/>
-</enum>
-
-<!-- LINT.ThenChange(//components/feed/core/v2/public/common_enums.h:FeedUserActionType) -->
 
 <enum name="FeedUserCommandType">
   <int value="0" label="Enum placerholder. See crbug/1179826"/>
@@ -422,28 +247,6 @@ chromium-metrics-reviews@google.com.
       label="Content suggestions view controller not cleaned up on restart"/>
   <int value="5" label="ELM collection view containing feed header fixed"/>
 </enum>
-
-<!-- LINT.IfChange(SharedWorkerCreationContextTypeMismatch) -->
-
-<enum name="SharedWorkerCreationContextTypeMismatch">
-  <int value="0" label="Match"/>
-  <int value="1" label="Mismatch: Renderer Secure, Browser Non-secure"/>
-  <int value="2" label="Mismatch: Renderer Non-secure, Browser Secure"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/worker_host/shared_worker_service_impl.h:SharedWorkerCreationContextTypeMismatch) -->
-
-<!-- LINT.IfChange(SharedWorkerHostDestructionSource) -->
-
-<enum name="SharedWorkerHostDestructionSource">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Context closed"/>
-  <int value="2" label="Render process host destroyed"/>
-  <int value="3" label="No clients left"/>
-  <int value="4" label="Worker connection lost"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/worker_host/shared_worker_host.cc:SharedWorkerHostDestructionSource) -->
 
 </enums>
 

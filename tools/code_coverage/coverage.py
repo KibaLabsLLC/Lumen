@@ -1018,7 +1018,6 @@ def _GetCommandForWebTests(targets, arguments):
   cpu_count = max(1, cpu_count // 2)
 
   command_list = [
-    'third_party/blink/tools/run_web_tests.py',
     '--additional-driver-flag=--no-sandbox',
     '--additional-env-var=LLVM_PROFILE_FILE=%s' % expected_profraw_file_path,
     '--child-processes=%d' % cpu_count,

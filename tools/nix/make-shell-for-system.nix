@@ -116,7 +116,6 @@ in
       # ... failed: false.
       systemd
 
-      ## for `third_party/blink/tools/run_web_tests.py`...
 
       # FileNotFoundError raised: [Errno 2] No such file or directory:
       # ... 'xdpyinfo'

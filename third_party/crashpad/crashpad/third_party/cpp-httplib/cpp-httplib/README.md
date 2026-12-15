@@ -740,11 +740,9 @@ svr.Get("/chunked", [&](const Request& req, Response& res) {
 ### Send file content
 
 ```cpp
-svr.Get("/content", [&](const Request &req, Response &res) {
   res.set_file_content("./path/to/content.html");
 });
 
-svr.Get("/content", [&](const Request &req, Response &res) {
   res.set_file_content("./path/to/content", "text/html");
 });
 ```

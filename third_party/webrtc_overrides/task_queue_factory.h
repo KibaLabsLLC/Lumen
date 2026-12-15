@@ -13,7 +13,6 @@
 
 // Creates a factory for webrtc::TaskQueueBase that is backed by a
 // blink::MetronomeSource. Tested by
-// /third_party/blink/renderer/platform/peerconnection/task_queue_factory_test.cc
 RTC_EXPORT std::unique_ptr<webrtc::TaskQueueFactory>
 CreateWebRtcTaskQueueFactory();
 

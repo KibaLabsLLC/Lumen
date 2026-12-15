@@ -9,7 +9,6 @@ Used in presubmits to ensure icons match Google Fonts names.
 Applies to files in:
 - `chrome/browser/resources`
 - `components/vector_icons`
-- `ui/webui/resources`
 
 ## Triggers
 
@@ -17,7 +16,6 @@ The icon checker presubmit is triggered automatically when you upload or
 commit changes that affect:
 
 1.  **HTML or TypeScript files** in `chrome/browser/resources` or
-    `ui/webui/resources` that contain a `cr-iconset` element. The checker
     scans these files for `<g id="icon-name">` tags and extracts the icon
     names.
 2.  **New `.icon` files** added to `components/vector_icons`. The checker

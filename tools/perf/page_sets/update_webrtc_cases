@@ -29,11 +29,6 @@ TEST_PAGES_LOCATION_BY_REPO = {
     },
     'samples': {
         'dirs': [
-            'src/content/datachannel/datatransfer',
-            'src/content/getusermedia/resolution',
-            'src/content/insertable-streams/audio-processing',
-            'src/content/insertable-streams/video-processing',
-            'src/content/peerconnection/negotiate-timing',
             ],
         'revision': '2c807a20a3d5fca2436ca6608ddd42c22f15be26',
     },

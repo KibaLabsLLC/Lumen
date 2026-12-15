@@ -87,23 +87,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Text" summary="Content analysis of pasted text."/>
 </variants>
 
-<!-- LINT.IfChange(DeepScanAccessPoint) -->
-
-<variants name="DeepScanAccessPoint">
-  <variant name="Actor" summary="Initiated from an actor/agent action"/>
-  <variant name="Download" summary="Initiated from downloading 1+ file(s)"/>
-  <variant name="DragAndDrop"
-      summary="Initiated from drag-and-dropping text or 1+ file(s)"/>
-  <variant name="FileTransfer"
-      summary="Initiated from transferring 1+ file(s) in ChromeOS"/>
-  <variant name="NetworkRequest" summary="Initiated from a network request"/>
-  <variant name="Paste" summary="Initiated from pasting text"/>
-  <variant name="Print" summary="Initiated from printing a page"/>
-  <variant name="Upload" summary="Initiated from uploading 1+ file(s)"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/enterprise/connectors/core/common.h:DeepScanAccessPoint) -->
-
 <variants name="DeviceSignalsOutcome">
   <variant name="Failure" summary="failed"/>
   <variant name="Success" summary="succeeded"/>
@@ -211,161 +194,6 @@ chromium-metrics-reviews@google.com.
   <variant name=".InitialEnrollment" summary="Initial Enrollment Exchange"/>
 </variants>
 
-<!-- LINT.IfChange(EnterpriseDMServerRequest) -->
-
-<variants name="EnterpriseDMServerRequest">
-  <variant name=""/>
-  <variant name=".AndroidManagementCheck" summary="Android Management Check.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".ApiAuthCodeFetch" summary="Api Auth Code Fetch.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".AttributeUpdate" summary="Attribute Update.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".AttributeUpdatePermission"
-      summary="Attribute Update Permission.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".AutoEnrollment" summary="Auto Enrollment.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".BrowserUploadPublicKey" summary="Upload browser public key.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".CertBasedRegistration" summary="Cert Based Registration.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".CertProvisioningRequest"
-      summary="Client Certificate Provisioning Request.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".CheckUserAccount" summary="Check User Account.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".ChromeDesktopReport" summary="Chrome Desktop Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".ChromeOsUserReport" summary="ChromeOs User Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".ChromeProfileReport" summary="Chrome Profile Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".DeviceStateRetrieval" summary="Device State Retrieval.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".GcmIdUpdate" summary="Gcm Id Update.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".GenerateChromeProfileChallenge"
-      summary="Generate Chrome Profile Challenges..">
-    <owner>hmare@google.com</owner>
-    <owner>cbe-eng@google.com</owner>
-  </variant>
-  <variant name=".InitialEnrollmentStateRetrieval"
-      summary="Initial Enrollment State Retrieval.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".Invalid" summary="Invalid.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".OidcRegistration" summary="Registration with OIDC response.">
-    <owner>xzonghan@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".PolicyFetch" summary="Policy Fetch.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".PSMDeviceStateRequest" summary="PSM Device State Request.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".PublicSamlUserRequest" summary="Public SAML User Request.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".Registration" summary="Registration.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".RemoteCommands" summary="Remote Commands.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".RenewDmToken" summary="Renew DM Token.">
-    <owner>lizquierdo@google.com</owner>
-    <owner>cbe-eng@google.com</owner>
-  </variant>
-  <variant name=".TokenEnrollment" summary="Token Enrollment.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".Unregistration" summary="Unregistration.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadAppInstallReport" summary="Upload App Install Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadCertificate" summary="Upload Certificate.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadEncryptedReport" summary="Upload Encrypted Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadEuiccInfo" summary="Upload EUICC Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadFmRegistrationToken"
-      summary="Upload FM Registration Token.">
-    <owner>asumaneev@google.com</owner>
-    <owner>chromeos-commercial-remote-management@google.com</owner>
-  </variant>
-  <variant name=".UploadPolicyValidationReport"
-      summary="Upload Policy Validation Report.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadrealtimeReport" summary="Upload of real-time reports.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UploadStatus" summary="Upload Status.">
-    <owner>rbock@google.com</owner>
-    <owner>zmin@chromium.org</owner>
-  </variant>
-  <variant name=".UserManagementStatusAndPolicies"
-      summary="User Management Status And Policies.">
-    <owner>ydago@chromium.org</owner>
-    <owner>cbe-eng@google.com</owner>
-  </variant>
-</variants>
-
-<!-- LINT.ThenChange(//components/policy/core/common/cloud/device_management_service.cc:EnterpriseDMServerRequest) -->
-
 <variants name="EnterpriseReportingEventType">
   <variant name="All" summary="All events"/>
   <variant name="BrowserCrash" summary="Browser crash events"/>
@@ -394,22 +222,6 @@ chromium-metrics-reviews@google.com.
       summary="the Access Denied (authorization) error category"/>
   <variant name=".Other" summary="the Gateway / Other error category"/>
 </variants>
-
-<!-- LINT.IfChange(EnterpriseSignals) -->
-
-<variants name="EnterpriseSignals">
-  <variant name="Agent" summary="agent"/>
-  <variant name="AntiVirus" summary="antivirus"/>
-  <variant name="BrowserContextSignals" summary="browser context"/>
-  <variant name="Certificates" summary="client certificates"/>
-  <variant name="FileSystemInfo" summary="file system information"/>
-  <variant name="Hotfixes" summary="hotfixes"/>
-  <variant name="OsSignals" summary="operating system"/>
-  <variant name="SystemSettings" summary="system settings"/>
-  <variant name="VerifyApps" summary="verify apps"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/device_signals/core/browser/metrics_utils.cc:EnterpriseSignals) -->
 
 <variants name="FileUploadEvent">
   <variant name="OnFileAttach" summary="File upload event"/>
@@ -461,22 +273,6 @@ chromium-metrics-reviews@google.com.
   <variant name="StateKeysRetrieval" summary="state keys retrieval"/>
   <variant name="StateRequest" summary="state request"/>
 </variants>
-
-<!-- LINT.IfChange(UserCloudManagementStatusFetcherCaller) -->
-
-<variants name="UserCloudManagementStatusFetcherCaller">
-  <variant name="ProfileManagementDisclaimer"
-      summary="Fetches made by ProfileManagementDisclaimerService. It does
-               not cancel the fetch, so slow fetches are recorded as
-               &quot;Fetcher timeout&quot; (10 seconds by default)."/>
-  <variant name="SigninInterceptor"
-      summary="Fetches made by DiceWebSigninInterceptor. It cancels the fetch
-               after its own 5 second timeout, before the fetcher timeout (10
-               seconds by default), so slow fetches are recorded as
-               &quot;Cancelled&quot;."/>
-</variants>
-
-<!-- LINT.ThenChange(//components/policy/core/browser/cloud/user_cloud_management_status_fetcher.h:UserCloudManagementStatusFetcherCaller) -->
 
 <variants name="WmiSystemSignal">
   <variant name="AntiVirus" summary="AntiVirus info"/>
@@ -1899,22 +1695,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram
-    name="Enterprise.DeviceSignals.Collection.Failure.{Signal}.{ErrorType}Error"
-    enum="DeviceSignalsSignalCollectionError" expires_after="2027-09-14">
-  <owner>seblalancette@chromium.org</owner>
-  <owner>cbe-device-trust-eng@google.com</owner>
-  <summary>
-    Captures the actual error whenever a {Signal} signal collection request
-    failed with a {ErrorType} error.
-  </summary>
-  <token key="Signal" variants="EnterpriseSignals"/>
-  <token key="ErrorType">
-    <variant name="CollectionLevel" summary="collection-level"/>
-    <variant name="TopLevel" summary="top-level"/>
-  </token>
-</histogram>
-
 <histogram name="Enterprise.DeviceSignals.Collection.Request.{Signal}.Items"
     units="items" expires_after="2027-09-14">
   <owner>seblalancette@chromium.org</owner>
@@ -1981,19 +1761,6 @@ chromium-metrics-reviews@google.com.
     request, and the two cannot currently be told apart from this histogram
     alone.
   </summary>
-</histogram>
-
-<histogram
-    name="Enterprise.DeviceSignals.Collection.{Outcome}.{Signal}.Latency"
-    units="ms" expires_after="2027-09-14">
-  <owner>seblalancette@chromium.org</owner>
-  <owner>cbe-device-trust-eng@google.com</owner>
-  <summary>
-    Captures the signal collection latency for the {Signal} signal. Recorded
-    only when the collection {Outcome}.
-  </summary>
-  <token key="Outcome" variants="DeviceSignalsOutcome"/>
-  <token key="Signal" variants="EnterpriseSignals"/>
 </histogram>
 
 <histogram name="Enterprise.DeviceSignals.Collection.{Signal}.Delta"
@@ -3041,32 +2808,6 @@ chromium-metrics-reviews@google.com.
   </token>
 </histogram>
 
-<histogram name="Enterprise.DMServerRequestSuccess{EnterpriseDMServerRequest}"
-    enum="EnterpriseDMServerRequestSuccess" expires_after="2027-04-11">
-  <owner>rbock@google.com</owner>
-  <owner>chromeos-commercial-remote-management@google.com</owner>
-  <owner>managed-devices@google.com</owner>
-  <summary>
-    Number of retries the client did to execute a DeviceManagementServer
-    request. It's recorded after the request has been completed, either
-    successfully after 0 or more retries, with a failure (too many retries or
-    non-retriable error) or with a server error. {EnterpriseDMServerRequest}
-  </summary>
-  <token key="EnterpriseDMServerRequest" variants="EnterpriseDMServerRequest"/>
-</histogram>
-
-<histogram name="Enterprise.DMServerResponseCode{EnterpriseDMServerRequest}"
-    enum="HttpResponseCode" expires_after="2027-06-01">
-  <owner>morez@google.com</owner>
-  <owner>cbe-eng@google.com</owner>
-  <summary>
-    Recorded when a DeviceManagementServer request fails with a server error
-    (HTTP response code is not 200). Logs the actual HTTP response code.
-    {EnterpriseDMServerRequest}
-  </summary>
-  <token key="EnterpriseDMServerRequest" variants="EnterpriseDMServerRequest"/>
-</histogram>
-
 <histogram name="Enterprise.EncryptedCache.FactoryCreationSuccess"
     enum="BooleanSuccess" expires_after="2027-04-18">
   <owner>haihan@google.com</owner>
@@ -3812,23 +3553,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram
-    name="Enterprise.IframeDlpRulesSupport.{DeepScanAccessPoint}.UrlChainSize"
-    units="count" expires_after="2027-04-18">
-  <owner>haihan@google.com</owner>
-  <owner>nancylanxiao@google.com</owner>
-  <owner>cbe-cep-eng@google.com</owner>
-  <summary>
-    Records the size of the url chain, from the iframe where the content
-    analysis request for {DeepScanAccessPoint} was triggered from all the way to
-    the tab url, inclusive.
-
-    A size of 1 means that the action did not come from an iFrame, and the chain
-    size limit is set to `kMaxFrameUrls`.
-  </summary>
-  <token key="DeepScanAccessPoint" variants="DeepScanAccessPoint"/>
-</histogram>
-
 <histogram name="Enterprise.InstallAttributes.ValidOnEnrolledDevice"
     enum="Boolean" expires_after="2026-04-06">
   <owner>igorcov@chromium.org</owner>
@@ -4561,27 +4285,6 @@ chromium-metrics-reviews@google.com.
   </token>
 </histogram>
 
-<histogram name="Enterprise.PolicyUI.ButtonUsage.{ButtonType}" units="counts"
-    expires_after="2027-04-11">
-  <owner>zmin@chromium.org</owner>
-  <owner>src/components/policy/OWNERS</owner>
-  <summary>
-    The total number of time {ButtonType} button has been clicked for each time
-    chrome://policy page is opened. Recorded once the page is closed. Export To
-    JSON button is not available on iOS.
-
-    Note that we won't be able to collect the data if the page is not closed
-    normally. For example, browser is crash or shutdown by OS which often
-    happens on mobile platforms.
-  </summary>
-  <token key="ButtonType">
-    <variant name="CopyToJson" summary="Copy To JSON"/>
-    <variant name="ExportToJson" summary="Export To JSON"/>
-    <variant name="ReloadPolicies" summary="Reload Policies"/>
-    <variant name="UploadReport" summary="Upload Report"/>
-  </token>
-</histogram>
-
 <histogram name="Enterprise.PolicyUpdatePeriod.Device" units="days"
     expires_after="2026-04-06">
   <owner>rbock@google.com</owner>
@@ -5167,7 +4870,7 @@ chromium-metrics-reviews@google.com.
     disguised-error 407 Proxy-Authenticate challenge from a managed Secure
     Gateway proxy that includes (or fails strict parsing while inspecting) a
     static error page `url=` parameter, while static error page redirection is
-    enabled. Recorded on Desktop and Android (`//content` platforms); not
+    enabled. Recorded on Desktop and Android (desktop and Android); not
     recorded on iOS where static `url=` redirection is not yet implemented, nor
     on disguised-error challenges that parse cleanly without a `url=` parameter.
   </summary>
@@ -5891,65 +5594,6 @@ chromium-metrics-reviews@google.com.
   </token>
 </histogram>
 
-<histogram
-    name="Enterprise.UserCloudManagementStatusFetcher.{Caller}.DmServerStatus"
-    enum="EnterpriseDeviceManagementStatus" expires_after="2027-09-30">
-  <owner>ydago@chromium.org</owner>
-  <owner>zmin@chromium.org</owner>
-  <summary>
-    The DM Server status of a failed request made by
-    UserCloudManagementStatusFetcher to get the user cloud management status and
-    profile separation policies of an account. Recorded once per fetch, only
-    when the DM Server request fails (i.e. when
-    Enterprise.UserCloudManagementStatusFetcher.{Caller}.Result is &quot;DM
-    Server error&quot;). {Caller}
-  </summary>
-  <token key="Caller" variants="UserCloudManagementStatusFetcherCaller"/>
-</histogram>
-
-<histogram name="Enterprise.UserCloudManagementStatusFetcher.{Caller}.Latency"
-    units="ms" expires_after="2027-09-30">
-  <owner>ydago@chromium.org</owner>
-  <owner>zmin@chromium.org</owner>
-  <summary>
-    The time between the start of a UserCloudManagementStatusFetcher fetch and
-    its successful completion (access token fetch and DM Server request).
-    Recorded once per successful fetch. Fetches that time out or are cancelled
-    by the caller before completing are not recorded here; see
-    Enterprise.UserCloudManagementStatusFetcher.{Caller}.Result. {Caller}
-  </summary>
-  <token key="Caller" variants="UserCloudManagementStatusFetcherCaller"/>
-</histogram>
-
-<histogram
-    name="Enterprise.UserCloudManagementStatusFetcher.{Caller}.PolicyParseResult"
-    enum="UserCloudPolicyParseResult" expires_after="2027-09-30">
-  <owner>ydago@chromium.org</owner>
-  <owner>zmin@chromium.org</owner>
-  <summary>
-    The result of parsing the profile separation policies returned by the DM
-    Server to UserCloudManagementStatusFetcher. Recorded once per successful
-    fetch for which policies were requested. On any error, the fetcher returns
-    empty policies, so this distinguishes &quot;no policies set&quot; from a
-    parse failure. {Caller}
-  </summary>
-  <token key="Caller" variants="UserCloudManagementStatusFetcherCaller"/>
-</histogram>
-
-<histogram name="Enterprise.UserCloudManagementStatusFetcher.{Caller}.Result"
-    enum="UserCloudManagementStatusFetchResult" expires_after="2027-09-30">
-  <owner>ydago@chromium.org</owner>
-  <owner>zmin@chromium.org</owner>
-  <summary>
-    The result of a UserCloudManagementStatusFetcher fetch of the user cloud
-    management status and profile separation policies of an account from the DM
-    Server, when MigrateSecureConnectApiToDmServer is enabled. Recorded once per
-    started fetch, when it completes or when the fetcher is destroyed before
-    completion (&quot;Cancelled&quot;). {Caller}
-  </summary>
-  <token key="Caller" variants="UserCloudManagementStatusFetcherCaller"/>
-</histogram>
-
 <histogram name="Enterprise.UserInfoFetch.HttpErrorCode"
     enum="CombinedHttpResponseAndNetErrorCode" expires_after="2027-02-07">
   <owner>vincb@google.com</owner>
@@ -6175,38 +5819,6 @@ chromium-metrics-reviews@google.com.
     before scan completion.
   </summary>
   <token key="FileUploadEvent" variants="FileUploadEvent"/>
-</histogram>
-
-<histogram
-    name="Enterprise.{LocalOrCloud}ContentAnalysis.{DeepScanAccessPoint}.{FinalResult}.Duration"
-    units="ms" expires_after="2027-04-11">
-  <owner>alxchn@google.com</owner>
-  <owner>cbe-cep-eng@google.com</owner>
-  <summary>
-    The duration of a {LocalOrCloud} {DeepScanAccessPoint} content analysis
-    which had the {FinalResult} result, measured from the time it was created to
-    when all scans the data requires return verdicts.
-  </summary>
-  <token key="LocalOrCloud">
-    <variant name="" summary="Cloud"/>
-    <variant name="Local" summary="Local"/>
-  </token>
-<!-- LINT.IfChange(FinalContentAnalysisResult) -->
-
-  <token key="FinalResult">
-    <variant name="Cancelled"/>
-    <variant name="EncryptedFiles"/>
-    <variant name="FailClosed"/>
-    <variant name="Failure"/>
-    <variant name="ForceSaveToCloud"/>
-    <variant name="KeptInManagedChrome"/>
-    <variant name="LargeFiles"/>
-    <variant name="Success"/>
-    <variant name="Warning"/>
-  </token>
-<!-- LINT.ThenChange(//components/enterprise/connectors/core/common.h:FinalContentAnalysisResult) -->
-
-  <token key="DeepScanAccessPoint" variants="DeepScanAccessPoint"/>
 </histogram>
 
 <histogram name="Enterprise.{Page}PromotionBannerAction"

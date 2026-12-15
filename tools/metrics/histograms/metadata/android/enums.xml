@@ -94,20 +94,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Other"/>
 </enum>
 
-<!-- LINT.IfChange(AInputEventType) -->
-
-<enum name="AInputEventType">
-  <int value="0" label="UNKNOWN"/>
-  <int value="1" label="AINPUT_EVENT_TYPE_KEY"/>
-  <int value="2" label="AINPUT_EVENT_TYPE_MOTION"/>
-  <int value="3" label="AINPUT_EVENT_TYPE_FOCUS"/>
-  <int value="4" label="AINPUT_EVENT_TYPE_CAPTURE"/>
-  <int value="5" label="AINPUT_EVENT_TYPE_DRAG"/>
-  <int value="6" label="AINPUT_EVENT_TYPE_TOUCH_MODE"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/input/android/android_input_callback.cc:AInputEventType)-->
-
 <!-- LINT.IfChange(AndroidBookmarkAllTabsResult) -->
 
 <enum name="AndroidBookmarkAllTabsResult">
@@ -338,17 +324,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/download/DownloadMetrics.java:DownloadOpenTarget) -->
-
-<!-- LINT.IfChange(AndroidDragTargetType) -->
-
-<enum name="AndroidDragTargetType">
-  <int value="0" label="Invalid"/>
-  <int value="1" label="Text"/>
-  <int value="2" label="Image"/>
-  <int value="3" label="Link"/>
-  <int value="4" label="Browser content"/>
-  <int value="5" label="Web Custom Data"/>
-</enum>
 
 <!-- LINT.ThenChange(//ui/android/java/src/org/chromium/ui/dragdrop/DragAndDropDelegateImpl.java:DragTargetType) -->
 
@@ -1878,16 +1853,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Device type (e.g. automotive)"/>
 </enum>
 
-<!-- LINT.IfChange(InputOnVizSequenceDroppedReason) -->
-
-<enum name="InputOnVizSequenceDroppedReason">
-  <int value="0" label="ActiveSeqOnVizAbnormalDownTime"/>
-  <int value="1" label="FailedToTransferPotentialPointer"/>
-  <int value="2" label="AndroidOSTransferredANewSequence"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/input/input_transfer_handler_android.h:InputOnVizSequenceDroppedReason)-->
-
 <enum name="InputOnVizStateProcessingResult">
   <int value="0" label="ProcessedSuccessfully"/>
   <int value="1" label="CouldNotFindViewForFrameSinkId"/>
@@ -2147,54 +2112,6 @@ chromium-metrics-reviews@google.com.
   <int value="0" label="regular NTP impression"/>
   <int value="1" label="potential NTP impression - no open tab"/>
 </enum>
-
-<!-- LINT.IfChange(OmniboxFocusReason) -->
-
-<enum name="OmniboxFocusReason">
-  <int value="0" label="Omnibox tapped."/>
-  <int value="1" label="Omnibox long-pressed (obsolete)."/>
-  <int value="2" label="NTP omnibox tapped."/>
-  <int value="3" label="NTP omnibox long-pressed (from paste action)."/>
-  <int value="4" label="Accelerator tapped."/>
-  <int value="5" label="Tab switcher omnibox tapped (obsolete)."/>
-  <int value="6" label="Tasks surface fake box tapped."/>
-  <int value="7" label="Tasks surface fake box long pressed."/>
-  <int value="8" label="Default with hardware keyboard."/>
-  <int value="9" label="Search query."/>
-  <int value="10" label="Launched new incognito tab."/>
-  <int value="11" label="Menu or keyboard action."/>
-  <int value="12" label="Unfocus."/>
-  <int value="13" label="Query tiles NTP omnibox tapped."/>
-  <int value="14" label="Focus restored on fold configuration change."/>
-  <int value="15" label="Drag and drop on the omnibox."/>
-  <int value="16" label="Tapped after default focus with hardware keyboard."/>
-  <int value="17" label="Focus restored on activity recreation."/>
-  <int value="18" label="Location bar state restoration on tab change"/>
-  <int value="19" label="NTP AI Mode button."/>
-  <int value="20" label="NTP plus button."/>
-  <int value="21" label="Keyboard navigation focus."/>
-  <int value="22" label="NTP gallery chip clicked."/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/android/java/src/org/chromium/components/omnibox/OmniboxFocusReason.java:OmniboxFocusReason) -->
-
-<!-- LINT.IfChange(OmniboxSuggestionUiType) -->
-
-<enum name="OmniboxSuggestionUiType">
-  <int value="0" label="DEFAULT"/>
-  <int value="1" label="EDIT_URL_SUGGESTION"/>
-  <int value="2" label="ANSWER_SUGGESTION"/>
-  <int value="3" label="ENTITY_SUGGESTION"/>
-  <int value="4" label="TAIL_SUGGESTION"/>
-  <int value="5" label="CLIPBOARD_SUGGESTION"/>
-  <int value="6" label="HEADER"/>
-  <int value="7" label="TILE_NAVSUGGEST"/>
-  <int value="8" label="GROUP_SEPARATOR"/>
-  <int value="9" label="OBSOLETE_QUERY_TILES"/>
-  <int value="10" label="TAB_GROUP_SUGGESTION"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/android/java/src/org/chromium/components/omnibox/suggestions/OmniboxSuggestionUiType.java:OmniboxSuggestionUiType) -->
 
 <enum name="PartnerCustomizationProviderDelegate">
   <int value="0" label="None: default delegate inValid"/>
@@ -2788,41 +2705,6 @@ chromium-metrics-reviews@google.com.
   <int value="14" label="TABLET_BUTTON_ANIMATION_IN_PROGRESS"/>
   <int value="15" label="LAYOUT_REQUESTED"/>
 </enum>
-
-<!-- LINT.IfChange(TransferInputToVizResult) -->
-
-<enum name="TransferInputToVizResult">
-  <int value="0" label="SuccessfullyTransferred"/>
-  <int value="1" label="InputTransferHandlerNotFoundInMap"/>
-  <int value="2" label="NonFingerToolType"/>
-  <int value="3" label="VizInitializationNotComplete"/>
-  <int value="4" label="SelectionHandlesActive"/>
-  <int value="5" label="(Obsolete) CanTriggerBackGesture"/>
-  <int value="6" label="ImeIsActive"/>
-  <int value="7" label="(Obsolete) RequestedByEmbedder"/>
-  <int value="8" label="SystemServerDidNotTransfer"/>
-  <int value="9" label="BrowserTokenChanged"/>
-  <int value="10" label="MultipleBrowserWindowsOpen"/>
-  <int value="11" label="DownTimeAfterEventTime"/>
-  <int value="12" label="SequenceTransferredBackFromViz"/>
-  <int value="13" label="WebContentsIgnoringInputEvents"/>
-  <int value="14" label="RIRDelegateConnectionNotSetup"/>
-  <int value="15" label="SharedMemoryUnavailable"/>
-  <int value="16" label="PositiveEventAndDownTimeDelta"/>
-  <int value="17" label="XrIsActive"/>
-  <int value="18" label="HasActiveTouchInterceptors"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/public/browser/android/transfer_input_to_viz_result.h:TransferInputToVizResult)-->
-
-<!-- LINT.IfChange(TransferredSequenceType) -->
-
-<enum name="TransferredSequenceType">
-  <int value="0" label="ActionDown"/>
-  <int value="1" label="PointerDown"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/input/input_transfer_handler_android.h:TransferredSequenceType) -->
 
 <enum name="UrlTargetType">
   <int value="0" label="URL"/>

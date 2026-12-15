@@ -146,7 +146,6 @@ width could modify layout - which then requires redrawing.
 
 Blink is able to move compatible animations off the main thread by promoting
 the animating element into a layer. The Blink
-[Lifetime of a compositor animation](../../third_party/blink/renderer/core/animation/README.md#lifetime-of-a-compositor-animation)
 document describes how composited animations are created in blink. Once a
 compositor animation is created it is pushed through the commit cycle.
 

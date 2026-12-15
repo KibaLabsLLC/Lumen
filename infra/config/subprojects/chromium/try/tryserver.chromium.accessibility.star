@@ -44,9 +44,6 @@ try_.builder(
     ),
     cq_settings = try_.cq_settings(
         location_filters = [
-            "third_party/blink/renderer/modules/accessibility/.+",
-            "content/renderer/accessibility/.+",
-            "content/browser/accessibility/.+",
             "ui/accessibility/.+",
         ],
     ),
@@ -63,9 +60,6 @@ try_.builder(
     check_for_flakiness = False,
     cq_settings = try_.cq_settings(
         location_filters = [
-            "third_party/blink/renderer/modules/accessibility/.+",
-            "content/renderer/accessibility/.+",
-            "content/browser/accessibility/.+",
             "ui/accessibility/.+",
             "ui/views/accessibility/.+",
         ],

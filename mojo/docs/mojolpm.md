@@ -46,12 +46,9 @@ there isn't a very simple way to enumerate these, so you may need to look
 through some of the source code to find an interesting one.
 
 A few of the places which bind many of these cross-privilege interfaces are
-`content/browser/browser_interface_binders.cc` and
-`content/browser/render_process_host_impl.cc`, specifically `RenderProcessHostImpl::RegisterMojoInterfaces`.
 
 For the rest of this guide, we'll write a new fuzzer for
 `blink.mojom.CodeCacheHost`, which is defined in
-`third_party/blink/public/mojom/loader/code_cache.mojom`.
 
 We then need to find the relevant GN build target for this mojo interface so
 that we know how to refer to it later - in this case that is
@@ -66,7 +63,6 @@ Otherwise a good starting point is to search for references to
 "public blink::mojom::CodeCacheHost". Usually there is only a single
 implementation of a given Mojo interface (there are a few exceptions where the
 interface abstracts platform specific details, but this is less common). This
-leads us to `content/browser/renderer_host/code_cache_host_impl.h` and
 `CodeCacheHostImpl`.
 
 ## Find the unittest for the implementation
@@ -75,14 +71,11 @@ Specifically, we're looking for a browser-process side unittest (so not in
 `//third_party/blink`). We want the unittest for the browser side implementation
 of that Mojo interface - in many cases if such exists, it will be directly next
 to the implementation source, ie. in this case we would be most likely to find
-them in `content/browser/renderer_host/code_cache_host_impl_unittest.cc`.
 
 Unfortunately, it doesn't look like `CodeCacheHostImpl` has a unittest, so we'll
 have to go through the process of understanding how to create a valid instance
 ourselves in order to fuzz this interface.
 
-Since this implementation runs in the Browser process, and is part of `/content`,
-we're going to create our new fuzzer in `/content/test/fuzzer`.
 
 ## Add our testcase proto
 
@@ -109,7 +102,6 @@ syntax = "proto2";
 
 package content.fuzzing.code_cache_host.proto;
 
-import "third_party/blink/public/mojom/loader/code_cache.mojom.mojolpm.proto";
 
 // Bind a new CodeCacheHost remote
 message NewCodeCacheHostAction {
@@ -177,7 +169,6 @@ the correct dependencies here for all of the needed .mojolpm.proto imports.
 (A good way to find these dependencies is to search in codesearch for
 [`"code_cache_host.mojom f:.gn$"`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/public/mojom/BUILD.gn?q=code_cache.mojom%20f:gn&ss=chromium) to find the target that builds that mojom file.)
 
-In addition, in `content/test/fuzzer/mojolpm_fuzzer_support.h` there is some
 common code used to share the basics of a browser-process like environment
 between fuzzers. New fuzzers in other areas of the codebase may need to build
 something similar.
@@ -192,8 +183,6 @@ mojolpm_fuzzer_test("code_cache_host_mojolpm_fuzzer") {
 
   deps = [
     ":mojolpm_fuzzer_support",
-    "//content/browser:for_content_tests",
-    "//content/public/browser:browser_sources",
   ]
 
   proto_deps = [
@@ -213,8 +202,6 @@ Now, the minimal source code to load our testcases:
 #include <utility>
 
 #include "code_cache_host_mojolpm_fuzzer.pb.h"
-#include "content/test/fuzzer/mojolpm_fuzzer_support.h"
-#include "third_party/blink/public/mojom/loader/code_cache.mojom-mojolpm.h"
 #include "third_party/libprotobuf-mutator/src/src/libfuzzer/libfuzzer_macro.h"
 
 DEFINE_BINARY_PROTO_FUZZER(
@@ -274,7 +261,6 @@ context in which the interface to be fuzzed will actually run. Most fuzzers in
 content will be fine using either the existing `FuzzerEnvironment` or
 `FuzzerEnvironmentWithTaskEnvironment`, depending on whether there's some
 per-testcase state that causes issues with reusing the task environment. There
-are existing examples of both in [`//content/test/fuzzer`].
 
 
 ## Handle per-testcase setup
@@ -323,7 +309,6 @@ an example of a false-positive crash caused by a change in sequencing behaviour
 that was not immediately mirrored by the fuzzer.
 
 If your test case requires the existence of a `RenderFrameHost` and similar
-structures, see `content/test/fuzzer/presentation_service_mojolpm_fuzzer.cc`
 for a fuzzer which already sets them up (in particular, using
 `RenderViewHostTestHarnessAdapter`).
 
@@ -421,7 +406,6 @@ MojoLPM.
 ## Resulting structure
 
 Overall, the structure of your fuzzer is likely approximately to reflect that
-of the `content/test/fuzzer/presentation_service_mojolpm_fuzzer.cc`,
 shown here:
 
 ![alt text](mojolpm-fuzzer-structure.png "Architecture diagram showing
@@ -815,7 +799,6 @@ might be faster to add a print or `CHECK()` at that line and run the fuzzer.
 [libprotobuf-mutator]: https://source.chromium.org/chromium/chromium/src/+/main:testing/libfuzzer/libprotobuf-mutator.md
 [testing in Chromium]: https://source.chromium.org/chromium/chromium/src/+/main:docs/testing/testing_in_chromium.md
 [interfaces]: https://source.chromium.org/search?q=interface%5Cs%2B%5Cw%2B%5Cs%2B%7B%20f:%5C.mojom$%20-f:test
-[`//content/test/fuzzer`]: https://source.chromium.org/chromium/chromium/src/+/main:content/test/fuzzer/
 [`SYSLOG()`]: https://source.chromium.org/chromium/chromium/src/+/main:base/syslog_logging.h
 [`google::protobuf::TextFormat::PrintToString()`]: https://source.chromium.org/chromium/chromium/src/+/main:third_party/protobuf/src/google/protobuf/text_format.h;l=92;drc=b8644e8bc11097152e648510ca97dad0a20c1aae
 [`mojolpm::Context`]: https://source.chromium.org/chromium/chromium/src/+/main:mojo/public/tools/fuzzers/mojolpm.cc;l=85;drc=6f3f85b321146cfc0f9eb81a74c7c2257821461e

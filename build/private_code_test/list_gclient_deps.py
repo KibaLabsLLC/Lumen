@@ -16,7 +16,6 @@ _KNOWN_RECURSEDEPS = (
     # already covered by prefix matching), and checked-out internal DEPS files
     # on supported platforms are also passed via `--deps-file` from BUILD.gn.
     'src/clank',
-    'src/components/optimization_guide/internal',
     'src/ios_internal',
     # Public repos: do not contain chrome-internal dependencies used in
     # Chromium builds.

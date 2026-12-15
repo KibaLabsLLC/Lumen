@@ -101,8 +101,6 @@ patterns = [
     "glob:'**/*.test-mojom'",
     "glob:'**/*.star'",
     "glob:'**/*.swift'",
-    "glob:'agents/**/*.md'",
-    "glob:'.gemini/**/*.md'",
     "glob:'**/*.xml'",
 ]
 

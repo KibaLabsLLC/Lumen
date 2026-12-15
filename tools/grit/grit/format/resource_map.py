@@ -168,7 +168,6 @@ def _GetItemPath(item):
   path = item.GetInputPath().replace("\\", "/")
 
   # For the case of generated files such as
-  # out/gchrome/${root_gen_dir}/ui/webui/resources/js/foo.js
   # |resource_path| must be provided. It will be used as the |path| in the
   # generated ResourcePath entry. For WebUI files, it will also be used as
   # the URL subpath under which a file will be served at runtime.

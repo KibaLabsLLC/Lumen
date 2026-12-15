@@ -64,7 +64,6 @@ bool StructTraits<ui::mojom::CursorDataView, ui::Cursor>::Read(
     return false;
   }
 
-  // Same check as in third_party/blink/renderer/core/input/event_handler.cc.
   // This will ensure that compromised renderers cannot bypass the cursor size
   // constraints, e.g. https://crbug.com/1246188.
   if (!ui::Cursor::AreDimensionsValidForWeb(

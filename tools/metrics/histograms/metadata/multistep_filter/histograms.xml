@@ -8,36 +8,6 @@ found in the LICENSE file.
 
 <histograms>
 
-<!-- LINT.IfChange(MultistepFilterFacetType) -->
-
-<variants name="MultistepFilterFacetType">
-  <variant name="AGE_CHILD" summary="AGE_CHILD"/>
-  <variant name="AMENITY_FREE_BREAKFAST" summary="AMENITY_FREE_BREAKFAST"/>
-  <variant name="AMENITY_FREE_WIFI" summary="AMENITY_FREE_WIFI"/>
-  <variant name="CABIN_CLASS" summary="CABIN_CLASS"/>
-  <variant name="COUNT_ADULT" summary="COUNT_ADULT"/>
-  <variant name="COUNT_CHILD" summary="COUNT_CHILD"/>
-  <variant name="COUNT_INFANT" summary="COUNT_INFANT"/>
-  <variant name="COUNT_INFANT_IN_LAP" summary="COUNT_INFANT_IN_LAP"/>
-  <variant name="COUNT_INFANT_IN_SEAT" summary="COUNT_INFANT_IN_SEAT"/>
-  <variant name="COUNT_ROOM" summary="COUNT_ROOM"/>
-  <variant name="DATE_CHECKIN" summary="DATE_CHECKIN"/>
-  <variant name="DATE_CHECKOUT" summary="DATE_CHECKOUT"/>
-  <variant name="DATE_INBOUND" summary="DATE_INBOUND"/>
-  <variant name="DATE_OUTBOUND" summary="DATE_OUTBOUND"/>
-  <variant name="LOCATION_DESTINATION" summary="LOCATION_DESTINATION"/>
-  <variant name="LOCATION_INBOUND" summary="LOCATION_INBOUND"/>
-  <variant name="LOCATION_OUTBOUND" summary="LOCATION_OUTBOUND"/>
-  <variant name="POLICY_FREE_CANCELLATION" summary="POLICY_FREE_CANCELLATION"/>
-  <variant name="POLICY_PETS_ALLOWED" summary="POLICY_PETS_ALLOWED"/>
-  <variant name="RATING_REVIEW_MIN" summary="RATING_REVIEW_MIN"/>
-  <variant name="RATING_STAR_MIN" summary="RATING_STAR_MIN"/>
-  <variant name="STOPS" summary="STOPS"/>
-  <variant name="TRIP_TYPE" summary="TRIP_TYPE"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/multistep_filter/core/logging/multistep_filter_metrics.h:MultistepFilterFacetType) -->
-
 <variants name="MultistepFilterRetentionSlice">
   <variant name="AcceptedAtLeastOnce"
       summary="The user has accepted at least one suggestion in the past."/>
@@ -252,27 +222,6 @@ found in the LICENSE file.
     verifying the applied filters.
   </summary>
   <token key="TaskType" variants="MultistepFilterTaskType"/>
-</histogram>
-
-<histogram
-    name="MultistepFilter.ApplicationOutcome.ByTask.{TaskType}.ByFacet.{FacetType}"
-    enum="BooleanSuccess" expires_after="2027-12-12">
-  <owner>jihadghanna@google.com</owner>
-  <owner>chrome-multistep-filter-eng@google.com</owner>
-  <summary>
-    Records the application outcome (success or failure) for the {FacetType}
-    filter facet when it was part of an accepted Multistep Filter suggestion for
-    task type {TaskType}.
-
-    Note that we only measure the overall application outcome: a facet is
-    recorded as successfully applied (true) if and only if all facets in the
-    accepted suggestion were successfully applied (i.e. the landing page's URL
-    was parsed and all suggested attributes matched). If any facet fails to
-    apply, or if the navigation/extraction fails, all facets in the suggestion
-    are recorded as failed (false).
-  </summary>
-  <token key="TaskType" variants="MultistepFilterTaskType"/>
-  <token key="FacetType" variants="MultistepFilterFacetType"/>
 </histogram>
 
 <histogram name="MultistepFilter.NumberOfFacetsShown" units="count"

@@ -141,37 +141,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="Content.SslError.CallbackDuration" units="ms"
-    expires_after="2027-03-30">
-  <owner>peconn@google.com</owner>
-  <owner>src/content/OWNERS</owner>
-  <summary>
-    The amount of time between StoragePartitionImpl::OnSSLCertificateError being
-    called and the answer being received. This measures the latency introduced
-    by the browser process and the embedder (including any app callbacks) for
-    all platforms. Recorded on SSL error.
-  </summary>
-</histogram>
-
-<histogram name="ContentCapture.CaptureContentTime2" units="microseconds"
-    expires_after="2026-12-01">
-  <owner>elabadysayed@chromium.org</owner>
-  <owner>src/third_party/blink/renderer/core/content_capture/OWNERS</owner>
-  <summary>
-    The time taken to capture the on-screen content and group them by document.
-
-    Note that this metrics is only recorded on clients on which a
-    high-resolution clock is available.
-  </summary>
-</histogram>
-
-<histogram name="ContentCapture.SentContentCount2" units="count"
-    expires_after="2026-12-01">
-  <owner>elabadysayed@chromium.org</owner>
-  <owner>src/third_party/blink/renderer/core/content_capture/OWNERS</owner>
-  <summary>The total number of content captures sent for a document.</summary>
-</histogram>
-
 <histogram name="ContentNotifications.ClientStatus.Enabled.ByProvider"
     enum="Boolean" expires_after="2027-01-20">
   <owner>scottyoder@google.com</owner>

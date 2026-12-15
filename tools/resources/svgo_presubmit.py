@@ -5,7 +5,6 @@
 # Ignore the following files from SVG optimization checks.
 BLOCKLIST = [
   # Ignore since it holds documentation comments.
-  "components/web_distiller/core/images/web_distiller_material_spinner.svg",
 ]
 
 

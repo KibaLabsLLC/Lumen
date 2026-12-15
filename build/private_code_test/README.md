@@ -9,7 +9,6 @@ Original bug: https://bugs.chromium.org/p/chromium/issues/detail?id=1266989
 ## Determining Internal Directories
 
 This is done by parsing `//DEPS` (and checked-out internal `recursedeps` such as
-`//clank/DEPS` and `//components/optimization_guide/internal/DEPS`) for all
 `deps` entries coming from https://chrome-internal.googlesource.com. Conditions
 in `DEPS` files are not evaluated (evaluating them would require `.gclient`
 `custom_vars` outside `src/`, as `checkout_src_internal` defaults to `False` in
@@ -23,7 +22,6 @@ declared in GN and some `recursedeps` repositories are only conditionally
 checked out, `list_gclient_deps.py` does not dynamically discover `recursedeps`
 on disk. Instead:
 * Conditionally checked-out internal `recursedeps` (`//clank/DEPS` and
-  `//components/optimization_guide/internal/DEPS`) are passed from `BUILD.gn`
   when `gclient_args.gni` indicates they are present. (Their parent directories
   are also already listed as top-level `chrome-internal` entries in `//DEPS`, so
   any sub-dependencies scoped under them via `use_relative_paths = True` are

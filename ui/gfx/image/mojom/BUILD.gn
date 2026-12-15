@@ -8,7 +8,6 @@ mojom("mojom") {
   generate_java = true
   sources = [ "image.mojom" ]
 
-  # Used by content/common so need legacy JS bindings for Blink.
 
   public_deps = [ "//skia/public/mojom" ]
 

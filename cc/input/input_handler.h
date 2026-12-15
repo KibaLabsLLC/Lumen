@@ -373,7 +373,6 @@ class CC_EXPORT InputHandler : public InputDelegateForCompositor {
 
   // Called when the root scroll offset has been changed in the synchronous
   // input handler by the application (outside of input event handling). Offset
-  // is expected in "content/page coordinates".
   virtual void SetSynchronousInputHandlerRootScrollOffset(
       const gfx::PointF& root_content_offset);
 

@@ -240,7 +240,6 @@ class COMPONENT_EXPORT(AX_PLATFORM) BrowserAccessibilityManager
                     const gfx::Size& max_size);
   void Expand(const BrowserAccessibility& node);
   void Collapse(const BrowserAccessibility& node);
-  // Per third_party/blink/renderer/core/layout/hit_test_location.h, Blink
   // expects hit test points in page coordinates. However, WebAXObject::HitTest
   // applies the visual viewport offset, so we want to pass that function a
   // point in frame coordinates.

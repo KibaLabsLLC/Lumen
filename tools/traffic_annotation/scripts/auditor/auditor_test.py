@@ -228,7 +228,7 @@ class AuditorTest(unittest.TestCase):
 
       # Anything in a general folder is not safelisted for any type.
       self.assertFalse(auditor._is_safe_listed(Path("something.cc"), t))
-      self.assertFalse(auditor._is_safe_listed(Path("content/something.mm"), t))
+      self.assertFalse(auditor._is_safe_listed(Path("base/something.mm"), t))
 
     # Files defining missing annotation functions in net/ are exception of
     # 'missing' type.

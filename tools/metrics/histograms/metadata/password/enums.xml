@@ -149,8 +149,6 @@ chromium-metrics-reviews@google.com.
   <int value="24" label="ErrorPageChangedDuringFilling"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/password_manager/core/browser/actor_login/internal/actor_login_metrics.h:AttemptLoginResult) -->
-
 <!-- LINT.IfChange(ActorLoginGetCredentialsResult) -->
 
 <enum name="ActorLoginGetCredentialsResult">
@@ -160,8 +158,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="ErrorInvalidTabInterface"/>
   <int value="4" label="FillingNotAllowed"/>
 </enum>
-
-<!-- LINT.ThenChange(/components/password_manager/core/browser/actor_login/internal/actor_login_metrics.h:GetCredentialsResult) -->
 
 <enum name="AddCredentialFromSettingsUserInteractions">
   <int value="0" label="Add Credential Dialog is opened"/>
@@ -272,51 +268,6 @@ chromium-metrics-reviews@google.com.
 <enum name="BooleanSuccessfulLoginHappenedOnHttps">
   <int value="0" label="Login happened on an insecure origin"/>
   <int value="1" label="Login happened on a secure origin"/>
-</enum>
-
-<!-- LINT.IfChange(BrowserAssistedLoginType) -->
-
-<enum name="BrowserAssistedLoginType">
-  <int value="0" label="FedCM passive mode"/>
-  <int value="1" label="FedCM active mode"/>
-  <int value="2" label="Non-FedCM OAuth login"/>
-  <int value="3" label="Other"/>
-  <int value="4" label="Password fully assisted"/>
-  <int value="5" label="Password partially assisted"/>
-  <int value="6" label="Password manually entered"/>
-  <int value="7" label="Password neither manually nor GPM assisted"/>
-  <int value="8" label="Passkey stored in GPM"/>
-  <int value="9" label="Passkey stored in Windows Hello"/>
-  <int value="10" label="Passkey stored in iCloud Keychain"/>
-  <int value="11" label="Passkey stored in Chrome profile"/>
-  <int value="12" label="Passkey hybrid flow"/>
-  <int value="13" label="Passkey from a security key"/>
-  <int value="14" label="Passkey hybrid or security key"/>
-  <int value="15" label="Passkey unknown source"/>
-  <int value="16" label="Passkey stored in GPM facilitated through iOS UI"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/common/browser_assisted_login_type.h:BrowserAssistedLoginType) -->
-
-<enum name="ChangePasswordFormFinderError">
-  <int value="0" label="Failed to capture page content"/>
-  <int value="1" label="Failed to parse response"/>
-  <int value="2" label="No button to click"/>
-  <int value="3" label="Interruption detected (OTP, etc.)"/>
-  <int value="4" label="Failed to click button"/>
-  <int value="5" label="Form not found"/>
-</enum>
-
-<!-- LINT.IfChange(ChangePasswordFormSubmissionError) -->
-
-<enum name="ChangePasswordFormSubmissionError">
-  <int value="0" label="Failed to fill the form"/>
-  <int value="1" label="Timeout"/>
-  <int value="2" label="Failed to capture page content"/>
-  <int value="3" label="Failed to parse response"/>
-  <int value="4" label="Submit button not found"/>
-  <int value="5" label="Interruption detected (OTP, etc.)"/>
-  <int value="6" label="Failed to click submit"/>
 </enum>
 
 <!-- LINT.ThenChange(/chrome/browser/password_manager/change_password_form_filling_submission_helper.h) -->
@@ -601,8 +552,6 @@ chromium-metrics-reviews@google.com.
   <int value="12" label="Password notes table failed initialization"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_store/login_database.cc:DatabaseInitError) -->
-
 <enum name="LoginsChangedTrigger">
   <summary>
     Triggers that may indirectly cause PasswordStore observers notifications
@@ -635,72 +584,6 @@ chromium-metrics-reviews@google.com.
     to confirm the remaining saving exceptions.
   </int>
 </enum>
-
-<!-- LINT.IfChange(LogInWithChangedPasswordOutcome) -->
-
-<enum name="LogInWithChangedPasswordOutcome">
-  <int value="0" label="PrimaryPasswordFailed"/>
-  <int value="1" label="PrimaryPasswordSucceeded"/>
-  <int value="2" label="BackupPasswordFailed"/>
-  <int value="3" label="BackupPasswordSucceeded"/>
-  <int value="4" label="UnknownPasswordFailed"/>
-  <int value="5" label="UnknownPasswordSucceeded"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_manager.h:LogInWithChangedPasswordOutcome) -->
-
-<!-- LINT.IfChange(ManagePasswordsReferrer) -->
-
-<enum name="ManagePasswordsReferrer">
-  <int value="0" label="Chrome Settings"/>
-  <int value="1" label="Manage Passwords Bubble"/>
-  <int value="2" label="Password Context Manu"/>
-  <int value="3" label="Password Dropdown"/>
-  <int value="4" label="Password Generation Confirmation"/>
-  <int value="5" label="(DEPRECATED - 06/25) Profile Chooser"/>
-  <int value="6" label="Passwords Accessory Sheet"/>
-  <int value="7" label="Touch To Fill"/>
-  <int value="8" label="Safe state bubble"/>
-  <int value="9" label="Password Breach Dialog"/>
-  <int value="10" label="Safety Check"/>
-  <int value="11" label="Save/Update Password Bubble"/>
-  <int value="12" label="Password Generation Prompt in Autofill Dropdown"/>
-  <int value="13" label="Passwords Google Website"/>
-  <int value="14"
-      label="(DEPRECATED - 12/22) Link after successful automated password
-             change"/>
-  <int value="15" label="Biometric Authentication before filling"/>
-  <int value="16" label="Chrome menu item"/>
-  <int value="17" label="Shared Passwords Notification Bubble"/>
-  <int value="18" label="Search Passwords widget"/>
-  <int value="19" label="Add Username bubble"/>
-  <int value="20" label="Omnibox Pedal Suggestion"/>
-  <int value="21" label="(obsolete) Default store changed bubble"/>
-  <int value="22" label="Manage Password Details Bubble"/>
-  <int value="23" label="Passkey saved confirmation bubble"/>
-  <int value="24" label="Passkey deleted confirmation bubble"/>
-  <int value="25" label="Passkey updated confirmation bubble"/>
-  <int value="26" label="Passkey not accepted confirmation bubble"/>
-  <int value="27" label="(obsolete) Password access loss warning"/>
-  <int value="28" label="Passkey upgrade bubble"/>
-  <int value="29" label="Password change state information bubble"/>
-  <int value="30" label="Autofill and passwords settings page"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/manage_passwords_referrer.h:ManagePasswordsReferrer, //chrome/browser/resources/settings/autofill_page/passwords/password_manager_proxy.ts:ManagePasswordsReferrer) -->
-
-<!-- LINT.IfChange(OnDeviceEncryptionStateHistogramBucket) -->
-
-<enum name="OnDeviceEncryptionStateHistogramBucket">
-  <int value="0" label="On-device encryption not enabled"/>
-  <int value="1" label="Device not ready"/>
-  <int value="2" label="Device ready"/>
-  <int value="3" label="Password and passkey sync disabled"/>
-  <int value="4" label="Profile not signed in"/>
-  <int value="5" label="Profile sign-in pending"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/ode/on_device_encryption_data_type_specific_metrics_reporter.h:OnDeviceEncryptionStateHistogramBucket) -->
 
 <!-- LINT.IfChange(PasskeysMigrationStatus) -->
 
@@ -871,27 +754,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(/chrome/browser/ui/passwords/password_change_ui_delegate.h:State) -->
 
-<!-- LINT.IfChange(PasswordChangeFlowStep) -->
-
-<enum name="PasswordChangeFlowStep">
-  <int value="0" label="Open form step"/>
-  <int value="1" label="Submit form step"/>
-  <int value="2" label="Verify submission step"/>
-  <int value="3" label="Login check step"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/password_manager/core/browser/password_manager_metrics_util.h:PasswordChangeFlowStep) -->
-
-<!-- LINT.IfChange(PasswordChangeRecoveryFlowState) -->
-
-<enum name="PasswordChangeRecoveryFlowState">
-  <int value="0" label="TroubleSigningInClicked"/>
-  <int value="1" label="ProactiveRecoveryPopupShown"/>
-  <int value="2" label="PrimaryPasswordUpdated"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_manager_metrics_util.h:PasswordChangeRecoveryFlowState) -->
-
 <!-- LINT.IfChange(PasswordChangeToastEvent) -->
 
 <enum name="PasswordChangeToastEvent">
@@ -946,11 +808,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="Safety Check Notification"/>
 </enum>
 
-<!-- LINT.ThenChange(
-  //chrome/browser/resources/password_manager/side_bar.ts:PasswordCheckReferrer,
-  //components/password_manager/core/browser/ui/password_check_referrer.h:PasswordCheckReferrer
-) -->
-
 <enum name="PasswordCheckUIUserActionAndroid">
   <int value="0" label="Start check automatically"/>
   <int value="1" label="Start check manually"/>
@@ -966,17 +823,6 @@ chromium-metrics-reviews@google.com.
   <int value="11" label="Delete password click"/>
   <int value="12" label="Deleted password"/>
 </enum>
-
-<!-- LINT.IfChange(PasswordDecryptionResult) -->
-
-<enum name="PasswordDecryptionResult">
-  <int value="0" label="Failed"/>
-  <int value="1" label="Succeeded"/>
-  <int value="2" label="Succeeded by skipping"/>
-  <int value="3" label="Succeeded by ignoring failure"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_store/login_database_posix.cc:PasswordDecryptionResult) -->
 
 <enum name="PasswordDropdownDuplicateCredentialsType">
   <summary>
@@ -1063,16 +909,6 @@ chromium-metrics-reviews@google.com.
   <int value="15" label="Generated password deleted by autofilling"/>
 </enum>
 
-<!-- LINT.IfChange(PasswordGenerationPopupShown) -->
-
-<enum name="PasswordGenerationPopupShown">
-  <int value="0" label="Not shown"/>
-  <int value="1" label="Shown automatically"/>
-  <int value="2" label="Shown manually"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_form_metrics_recorder.h:PasswordGenerationPopupShown) -->
-
 <!-- LINT.IfChange(PasswordGenerationUserEvent) -->
 
 <enum name="PasswordGenerationUserEvent">
@@ -1081,8 +917,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Password deleted"/>
   <int value="3" label="Password rejected in modal dialog (obsolete)"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/password_form_metrics_recorder.h:GeneratedPasswordStatus) -->
 
 <enum name="PasswordLeakDetectionDialogDismissalReason">
   <int value="0" label="No direct user interaction"/>
@@ -1111,8 +945,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Android App"/>
   <int value="5" label="Other"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/leak_detection/leak_detection_types.h:LeakDetectionUrlType) -->
 
 <enum name="PasswordLeakLookupResponseResult">
   <int value="0" label="Success"/>
@@ -1417,8 +1249,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(/components/password_manager/core/browser/password_form_metrics_recorder.h:WaitForUsernameReason) -->
-
 <enum name="PasswordManagerHttpCredentialType">
   <summary>
     This enum records the type of a given HTTP credential. Depending on its
@@ -1527,8 +1357,6 @@ chromium-metrics-reviews@google.com.
              password submission, account change)"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/password_manager/core/browser/password_manager_metrics_util.h:SaveWithTrustedVaultErrorOutcome) -->
-
 <enum name="PasswordManagerShortcutMetric">
   <int value="0" label="User clicked Add shortcut from the UI."/>
   <int value="1" label="Shortcut was successfully installed."/>
@@ -1577,8 +1405,6 @@ chromium-metrics-reviews@google.com.
       label="Clicked 'Continue' to resolve an error blocking saving in the
              save/update password bubble"/>
 </enum>
-
-<!-- LINT.ThenChange(/components/password_manager/core/browser/password_manager_metrics_util.h:UIDismissalReason) -->
 
 <enum name="PasswordNoteAction">
   <int value="0"
@@ -1859,34 +1685,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="SAVING_ON_HTTP_AFTER_HTTPS"/>
 </enum>
 
-<!-- LINT.IfChange(RemoteActorCredentialSharingFailureReason) -->
-
-<enum name="RemoteActorCredentialSharingFailureReason">
-  <int value="0" label="Invalid parameters"/>
-  <int value="1" label="Passbox upload failed"/>
-  <int value="2" label="Permission grant failed"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/password_manager/core/browser/remote_actor/remote_actor_credential_sharing_service_impl.h:RemoteActorCredentialSharingFailureReason) -->
-
-<!-- LINT.IfChange(RemoteActorCredentialSharingResult) -->
-
-<enum name="RemoteActorCredentialSharingResult">
-  <int value="0" label="Other error"/>
-  <int value="1" label="Success"/>
-  <int value="2" label="User identity or sync state invalid"/>
-  <int value="3" label="No sync or account storage"/>
-  <int value="4" label="No passwords found"/>
-  <int value="5" label="User cancelled dialog"/>
-  <int value="6" label="Authenticator failed"/>
-  <int value="7" label="Sharing service unavailable"/>
-  <int value="8" label="Sharing failed"/>
-  <int value="9" label="Request already in progress"/>
-  <int value="10" label="Blocked by policy"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/password_manager/core/browser/remote_actor/remote_actor_credential_sharing_result.h:RemoteActorCredentialSharingResult) -->
-
 <enum name="ReusedPasswordType">
   <int value="0" label="Saved password"/>
   <int value="1" label="Primary account password"/>
@@ -2027,16 +1825,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Server-side prediction"/>
   <int value="5" label="Client-side model prediction"/>
 </enum>
-
-<!-- LINT.IfChange(WellKnownChangePasswordResult) -->
-
-<enum name="WellKnownChangePasswordResult">
-  <int value="0" label="Fallback to Origin"/>
-  <int value="1" label="Fallback to Url Override"/>
-  <int value="2" label="Well-Known supported"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/well_known_change_password/well_known_change_password_util.h:WellKnownChangePasswordResult) -->
 
 </enums>
 

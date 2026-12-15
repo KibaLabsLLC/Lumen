@@ -2207,7 +2207,6 @@ targets.mixin(
     name = "web-test-leak",
     args = [
         "--additional-expectations",
-        "../../third_party/blink/web_tests/LeakExpectations",
         "--enable-leak-detection",
     ],
 )
@@ -2222,7 +2221,6 @@ targets.mixin(
         "--additional-driver-flag=--enable-features=Vulkan",
     ],
     merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
         args = [
             "--verbose",
         ],

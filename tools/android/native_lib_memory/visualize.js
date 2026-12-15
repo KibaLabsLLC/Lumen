@@ -37,7 +37,6 @@ const COLOR_MAPPING = [
   [["third_party/blink"], colors(colorIndex++), "Blink"],
   [["v8"], colors(colorIndex++), "V8"],
   [["base"], colors(colorIndex++), "//base"],
-  [["content"], colors(colorIndex++), "//content"],
   [["components"], colors(colorIndex++), "//components"],
   [["chrome/android"], colors(colorIndex++), "//chrome/android"],
   [["chrome"], colors(colorIndex++), "//chrome"],

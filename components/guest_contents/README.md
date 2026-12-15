@@ -44,7 +44,6 @@ In your WebUI's browser-side C++ code:
     your `WebUIController`.
 
     ```c++
-    // ui/webui/examples/browser/content_browser_client.cc
     void ContentBrowserClient::RegisterBrowserInterfaceBindersForFrame(...) {
       // ...
       // `Browser` is a WebUIController.
@@ -57,7 +56,6 @@ In your WebUI's browser-side C++ code:
     expose the `GuestContentsHost` interface to its renderer.
 
     ```c++
-    // ui/webui/examples/browser/ui/web/browser.h
     class Browser : public ui::MojoWebUIController, ... {
       // ...
       void BindInterface(
@@ -65,7 +63,6 @@ In your WebUI's browser-side C++ code:
       // ...
     };
 
-    // ui/webui/examples/browser/ui/web/browser.cc
     void Browser::BindInterface(
         mojo::PendingReceiver<guest_contents::mojom::GuestContentsHost> receiver) {
       guest_contents::GuestContentsHostImpl::Create(web_ui()->GetWebContents(),
@@ -77,13 +74,11 @@ In your WebUI's browser-side C++ code:
     WebUIController's constructor, create the guest WebContents.
 
     ```c++
-    // ui/webui/examples/browser/ui/web/browser.h
     class Browser : public ui::MojoWebUIController, ... {
       // ...
       std::unique_ptr<content::WebContents> guest_contents_;
     };
 
-    // ui/webui/examples/browser/ui/web/browser.cc
     Browser::Browser(content::WebUI* web_ui)
         : ui::MojoWebUIController(web_ui, false) {
       content::BrowserContext* browser_context =
@@ -101,7 +96,6 @@ In your WebUI's browser-side C++ code:
     interface. The following example uses `loadTimeData`.
 
     ```c++
-    // ui/webui/examples/browser/ui/web/browser.cc
     Browser::Browser(content::WebUI* web_ui) : ... {
       // ... (create guest_contents_)
       guest_contents::GuestContentsHandle::CreateForWebContents(
@@ -123,7 +117,6 @@ need some C++ code in the renderer.
     `webshell` object with C++-backed functions when the WebUI is ready.
 
     ```c++
-    // ui/webui/examples/renderer/render_frame_observer.cc
     void RenderFrameObserver::ReadyToCommitNavigation(...) {
       V8BinderContext binder_context(render_frame());
       binder_context.CreateWebshellObject();
@@ -138,7 +131,6 @@ need some C++ code in the renderer.
     helper function.
 
     ```c++
-    // ui/webui/examples/renderer/render_frame_observer.cc
     void AttachIframeGuest(const std::string& guest_contents_id,
                            v8::Local<v8::Object> content_window) {
 
@@ -165,7 +157,6 @@ element might also work. In the following example, `<webview>` is a custom web
 component that has a `<iframe>` child element.
 
 ```html
-<!-- ui/webui/examples/resources/browser/index.html -->
 <webview id="webview"></webview>
 ```
 
@@ -174,7 +165,6 @@ Then, call a C++ binding to trigger the attachment. The example uses a
 `webshell` object injected into the renderer for this communication.
 
 ```typescript
-// ui/webui/examples/resources/browser/index.ts
 class WebviewElement extends HTMLElement {
   public iframeElement: HTMLIFrameElement;
   private guestContentsId: string;
@@ -265,7 +255,6 @@ The ownership model for the guest `WebContents` is another key differentiator:
 # Security Considerations
 
 `GuestContents` inherits the security posture of the underlying primitives in
-`//content` and Blink. It is not inherently more or less secure than the
 pre-MPArch `GuestView` model, as both rely on the same complex mechanisms. This
 complexity can make security analysis difficult and may be a source of
 vulnerabilities.

@@ -1,6 +1,5 @@
 # Signed Web Bundles (`components/web_package/signed_web_bundles`)
 
-**Parent:** [Web Packaging Guidelines](/components/web_package/AGENTS.md) · [WebApps Guidelines](/components/webapps/AGENTS.md)
 
 Cryptographic identity, Integrity Block v2 parsing, and multi-signature
 verification (Ed25519 and ECDSA P-256 SHA-256) for Signed Web Bundles (`.swbn`).
@@ -9,7 +8,6 @@ verification (Ed25519 and ECDSA P-256 SHA-256) for Signed Web Bundles (`.swbn`).
 
 - [Signed Web Bundles Overview](README.md)
 - [Web Packaging Component README](/components/web_package/README.md)
-- [Core IWA Component Guidelines](/components/webapps/isolated_web_apps/AGENTS.md)
 
 ## Security & Domain Invariants
 

@@ -34,8 +34,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Other"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/user_data_importer/utility/importer_metrics_recorder.h:BookmarksImportError) -->
-
 <!-- LINT.IfChange(UserDataImportOutcome) -->
 
 <enum name="UserDataImportOutcome">
@@ -43,8 +41,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Failure"/>
   <int value="2" label="Success"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/user_data_importer/utility/importer_metrics_recorder.h:ImportOutcome) -->
 
 <!-- LINT.IfChange(UserDataImportPasswordsError) -->
 
@@ -56,8 +52,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Other"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/user_data_importer/utility/importer_metrics_recorder.h:PasswordsImportError) -->
-
 <!-- LINT.IfChange(UserDataImportTotalFailureError) -->
 
 <enum name="UserDataImportTotalFailureError">
@@ -66,8 +60,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Unzip Failed"/>
   <int value="3" label="Other"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/user_data_importer/utility/safari_data_importer.cc:TotalFailureError) -->
 
 </enums>
 

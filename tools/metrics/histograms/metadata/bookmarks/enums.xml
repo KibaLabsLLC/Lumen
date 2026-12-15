@@ -108,16 +108,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/bookmarks/android/java/src/org/chromium/chrome/browser/bookmarks/bar/BookmarkBarUtils.java:BookmarkBarShownReason) -->
 
-<!-- LINT.IfChange(BookmarkBarVisibilityState) -->
-
-<enum name="BookmarkBarVisibilityState">
-  <int value="0" label="Always show"/>
-  <int value="1" label="Only show on new tab page"/>
-  <int value="2" label="Always hide"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_bar_visibility_state.h:BookmarkBarVisibilityState) -->
-
 <!-- LINT.IfChange(BookmarkBarVisibilityStateOnStartUpReason) -->
 
 <enum name="BookmarkBarVisibilityStateOnStartUpReason">
@@ -247,42 +237,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Space or Enter"/>
   <int value="3" label="Mouse click"/>
 </enum>
-
-<!-- LINT.IfChange(BookmarksExistInStorageType) -->
-
-<enum name="BookmarksExistInStorageType">
-  <summary>
-    The storage in which bookmarks are stored in permanent nodes.
-  </summary>
-  <int value="0" label="Local only"/>
-  <int value="1" label="Account only"/>
-  <int value="2" label="Local and Account"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.h:BookmarksExistInStorageType) -->
-
-<!-- LINT.IfChange(BookmarksFileLoadResult) -->
-
-<enum name="BookmarksFileLoadResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="File Missing"/>
-  <int value="2" label="Content Loading Failed"/>
-  <int value="3" label="Decryption Failed"/>
-  <int value="4" label="JSON Parsing Failed"/>
-  <int value="5" label="Bookmark Codec Decoding Failed"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.h:BookmarksFileLoadResult) -->
-
-<!-- LINT.IfChange(BookmarksSerializationResult) -->
-
-<enum name="BookmarksSerializationResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="JSON Encoding Failed"/>
-  <int value="2" label="Encryption Failed"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.h:BookmarksSerializationResult) -->
 
 <enum name="BookmarksSidePanelSearchCTREvent">
   <int value="0" label="Shown"/>

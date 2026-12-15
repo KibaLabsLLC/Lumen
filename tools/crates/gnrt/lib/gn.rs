@@ -507,11 +507,6 @@ mod tests {
             rust_src_library_subdir: std::path::Path::new(""),
             rust_src_vendor_subdir: std::path::Path::new(""),
             rust_src_installed: std::path::Path::new(""),
-            std_config_file: std::path::Path::new(""),
-            std_build: std::path::Path::new(""),
-            std_fake_root: std::path::Path::new(""),
-            std_fake_root_config_template: std::path::Path::new(""),
-            std_fake_root_cargo_template: std::path::Path::new(""),
             third_party_cargo_root: std::path::Path::new(""),
             third_party_config_file: std::path::Path::new(""),
         };

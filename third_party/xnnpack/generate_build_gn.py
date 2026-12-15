@@ -60,9 +60,6 @@ _HEADER = '''
 
 import("//build/config/android/config.gni")
 import("//build_overrides/build.gni")
-if (build_with_chromium) {
-  import("//components/optimization_guide/features.gni")
-}
 import("//third_party/xnnpack/build_defs.gni")
 
 config("xnnpack_public_config") {

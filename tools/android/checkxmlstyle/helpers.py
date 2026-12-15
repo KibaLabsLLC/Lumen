@@ -70,7 +70,6 @@ COLOR_STATE_LIST_DIRS = {
   normpath('components/browser_ui/styles/android/java/res/color/'),
   normpath('components/browser_ui/styles/android/java/res/color-night/'),
   normpath('components/browser_ui/widget/android/java/res/color/'),
-  normpath('components/permissions/android/res/color/'),
 }
 
 KNOWN_STYLE_ATTRIBUTE = re.compile(

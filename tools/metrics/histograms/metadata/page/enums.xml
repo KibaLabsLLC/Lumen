@@ -72,7 +72,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="kReused"/>
 </enum>
 
-
 <enum name="CrossOriginAdStatus">
   <int value="0" label="Ad Origin indeterminable"/>
   <int value="1" label="Main Frame Origin same as Ad"/>
@@ -91,7 +90,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="OffTheRecordColdButRegularPrewarmed"/>
   <int value="7" label="OffTheRecordAndRegularCold"/>
 </enum>
-
 
 <enum name="HeavyAdStatus2">
   <int value="0" label="Not heavy"/>
@@ -185,7 +183,6 @@ chromium-metrics-reviews@google.com.
   <int value="14" label="kNewDuplicateNavigation"/>
 </enum>
 
-
 <!-- LINT.IfChange(NavigationMilestoneEnum2) -->
 
 <enum name="NavigationMilestoneEnum2">
@@ -216,7 +213,6 @@ chromium-metrics-reviews@google.com.
   <int value="24" label="kCommitReplySent"/>
 </enum>
 
-
 <!-- LINT.IfChange(NavigationSourceTypeEnum) -->
 
 <enum name="NavigationSourceTypeEnum">
@@ -227,7 +223,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="kFromGWSPage"/>
   <int value="5" label="kStartedInBackgroundFromGWSPage"/>
 </enum>
-
 
 <enum name="PageActionCTREvent">
   <int value="0" label="Shown"/>
@@ -346,16 +341,6 @@ chromium-metrics-reviews@google.com.
   <int value="26" label="Invalid order - activation start / first paint"/>
 </enum>
 
-
-<!-- LINT.IfChange(PaidContentState) -->
-
-<enum name="PaidContentState">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Has paid content"/>
-  <int value="2" label="No paid content found"/>
-</enum>
-
-
 <!-- LINT.IfChange(SearchPrewarmOutcome) -->
 
 <enum name="SearchPrewarmOutcome">
@@ -365,7 +350,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Failed before ready"/>
   <int value="4" label="Cancelled before ready"/>
 </enum>
-
 
 <!-- LINT.IfChange(SearchPrewarmPrerenderCoverageStatus) -->
 
@@ -383,7 +367,6 @@ chromium-metrics-reviews@google.com.
       label="Blank process reused (empty process of about:blank, NTP, etc.)"/>
   <int value="7" label="Spare process used"/>
 </enum>
-
 
 <!-- LINT.IfChange(SoftNavigationPageLoadMetricsObserverState) -->
 
@@ -410,7 +393,6 @@ chromium-metrics-reviews@google.com.
     softnav unexpected - the navigation completed
   </int>
 </enum>
-
 
 <!-- LINT.IfChange(WebViewPageAttemptResult) -->
 

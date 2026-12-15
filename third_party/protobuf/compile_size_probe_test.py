@@ -159,13 +159,11 @@ class CompileSizeProbeTest(unittest.TestCase):
 
             normalized_source = (
                 compile_size_probe.NormalizeTranslationUnitPath(
-                    '//components/sync/model/processor_entity.cc',
                     build_directory,
                     temporary_directory,
                 ))
 
         self.assertEqual(
-            'components/sync/model/processor_entity.cc',
             normalized_source,
             msg=(
                 'Expected leading-// source paths to normalize to '
@@ -1730,10 +1728,10 @@ class CompileSizeProbeTest(unittest.TestCase):
                 ),
                 compile_size_probe.TranslationUnitSnapshot(
                     translation_unit=(
-                        'components/sync/model/processor_entity.cc'),
+                        'base/version.cc'),
                     total_bytes=2500,
                     included_files={
-                        'components/sync/model/processor_entity.cc': 2500,
+                        'base/version.cc': 2500,
                     },
                     include_chains={},
                 ),
@@ -1868,7 +1866,7 @@ class CompileSizeProbeTest(unittest.TestCase):
                 ),
                 compile_size_probe.TranslationUnitComparison(
                     translation_unit=(
-                        'components/sync/model/processor_entity.cc'),
+                        'base/version.cc'),
                     before_bytes=500,
                     after_bytes=500,
                     delta_bytes=0,
@@ -1894,7 +1892,6 @@ class CompileSizeProbeTest(unittest.TestCase):
                 '  Resized files (1):\n'
                 '    +100 B  gen/net/cert/duration.pb.h '
                 '(1,200 B -> 1,300 B)\n\n'
-                '=== components/sync/model/processor_entity.cc: 0 B '
                 '(0.00%, 500 B -> 500 B) ===\n'
                 '  Compiled symbols: unavailable\n'
                 '  No header changes.'
@@ -2004,7 +2001,6 @@ class CompileSizeProbeTest(unittest.TestCase):
             '--compare',
             'before',
             '--tu',
-            'components/sync/model/processor_entity.cc',
         ])
 
         with self.assertRaises(
@@ -2026,10 +2022,10 @@ class CompileSizeProbeTest(unittest.TestCase):
             translation_units=(
                 compile_size_probe.TranslationUnitSnapshot(
                     translation_unit=(
-                        'components/sync/model/processor_entity.cc'),
+                        'base/version.cc'),
                     total_bytes=100,
                     included_files={
-                        'components/sync/model/processor_entity.cc': 100,
+                        'base/version.cc': 100,
                     },
                     include_chains={},
                 ),
@@ -2040,9 +2036,7 @@ class CompileSizeProbeTest(unittest.TestCase):
             '--compare',
             'before',
             '--tu',
-            'components/sync/model/processor_entity.cc',
             '--tu',
-            '//components/sync/model/processor_entity.cc',
         ])
         selected_units = compile_size_probe._SelectTranslationUnitsToMeasure(
             parsed_arguments=parsed_arguments,
@@ -2052,7 +2046,7 @@ class CompileSizeProbeTest(unittest.TestCase):
         )
 
         self.assertEqual(
-            ['components/sync/model/processor_entity.cc'],
+            ['base/version.cc'],
             selected_units,
             msg=(
                 'Expected _SelectTranslationUnitsToMeasure to deduplicate '
@@ -2914,7 +2908,7 @@ class CompileSizeProbeTest(unittest.TestCase):
                 ),
                 compile_size_probe.TranslationUnitComparison(
                     translation_unit=(
-                        'components/sync/model/processor_entity.cc'),
+                        'base/version.cc'),
                     before_bytes=1000,
                     after_bytes=1000,
                     delta_bytes=0,
@@ -2947,7 +2941,6 @@ class CompileSizeProbeTest(unittest.TestCase):
                 '  Resized symbols (1):\n'
                 '    +20 B  Duration::ByteSizeLong() const '
                 '(250 B -> 270 B)\n\n'
-                '=== components/sync/model/processor_entity.cc: 0 B '
                 '(0.00%, 1,000 B -> 1,000 B) ===\n'
                 '  Compiled symbols: 200 B -> 200 B (0 B)\n'
                 '  No header or symbol changes.'

@@ -19,7 +19,6 @@ but other C++ functions in the same target still call it, and it calls them:
   callers of `parity::IsOdd` don't change.
 
 In Chromium, `:parity` would usually be a big target (e.g. `//base` or
-`//content/browser`), and `is_odd.rs` would replace only a small part of it.
 
 ## Avoiding the dependency cycle
 

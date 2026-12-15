@@ -515,7 +515,6 @@ base::DictValue AXTreeFormatterUia::BuildNode(
   GetUIAElementFromDelegate(node, uia_.Get(), &uia_element);
   // Note that we have to go through external UIA APIs to get a reference to
   // the given node's UIA Element. This requires that the node is marked as
-  // a content/control element (see IsUIAControl for more details). If you see
   // the following CHECK hit, most likely the node is not a UIA control and thus
   // not exposed via the Find* APIs.
   CHECK(uia_element.Get());

@@ -15,7 +15,6 @@
 namespace base {
 
 // A placeholder implementation of MemoryConsumerRegistry for standalone
-// executables outside of //content that do not participate in memory
 // coordination.
 class BASE_EXPORT DummyMemoryConsumerRegistry : public MemoryConsumerRegistry {
  public:

@@ -5,7 +5,6 @@
 // Wire format of the install attributes lockbox cache file written by
 // lockbox-cache and read by ash::InstallAttributes. The field numbers and types
 // are a persisted OS-level contract and must not change. The message used to be
-// defined in components/policy/proto/install_attributes.proto; it lives here
 // now that nothing else uses the policy protos.
 
 syntax = "proto2";

@@ -1,7 +1,6 @@
 # Sandbox Policies
 
 This directory integrates the lower-level core sandboxing library with the
-[`//content`](../../content/README.md),
 [`//services`](../../services/README.md), and
 [`//chrome`](../../chrome/README.md) layers. It provides concrete security
 policies for specific process types and Mojo services, whereas the library

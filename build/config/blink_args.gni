@@ -4,10 +4,9 @@
 
 # The two Blink build arguments that outlive the engine.
 #
-# `third_party/blink/renderer/config.gni` declared these while the renderer was
-# in the tree. The renderer is gone, but the release infrastructure still passes
-# them on the command line, so they stay declared here and gn_logs.gni still
-# records them.
+# The renderer is gone, but the release infrastructure still passes these on
+# the command line, so they stay declared here and gn_logs.gni still records
+# them.
 
 declare_args() {
   # Format the generated files to improve the code readability.  Apply clang-

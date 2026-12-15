@@ -148,7 +148,6 @@ chromium-metrics-reviews@google.com.
   <variant name="OsSystemSettings"/>
 </variants>
 
-
 <!-- LINT.IfChange(OsScreenAction) -->
 
 <variants name="OsScreenAction">
@@ -237,7 +236,6 @@ chromium-metrics-reviews@google.com.
   <variant name=".WindowManagement" summary="Window Management permission"/>
 </variants>
 
-
 <variants name="PermissionTypeForElementAnchoredBubble">
   <variant name="AR"/>
   <variant name="AudioAndVideoCapture"/>
@@ -292,7 +290,6 @@ chromium-metrics-reviews@google.com.
       summary="Window Management permission actions"/>
 </variants>
 
-
 <variants name="PermissionTypesSupportPermissionsPolicy">
   <variant name="AR"/>
   <variant name="AudioCapture"/>
@@ -320,7 +317,6 @@ chromium-metrics-reviews@google.com.
   <variant name="PredictionService"/>
 </variants>
 
-
 <!-- LINT.IfChange(PromptDisposition) -->
 
 <variants name="PromptDisposition">
@@ -341,7 +337,6 @@ chromium-metrics-reviews@google.com.
   <variant name="NoneVisible"/>
   <variant name="NotApplicable"/>
 </variants>
-
 
 <variants name="RelevanceOutputPredictionModels">
   <variant name="AIv4"/>
@@ -1913,41 +1908,6 @@ chromium-metrics-reviews@google.com.
   <summary>
     When revoking the notification from a website for push messaging, this
     records the PermissionSourceUI where it occurred.
-  </summary>
-</histogram>
-
-<histogram name="Permissions.Serial.ChooserClosed" enum="SerialChooserOutcome"
-    expires_after="never">
-<!-- expires-never: Used to monitor user interaction with the Web Serial API. -->
-
-  <owner>reillyg@chromium.org</owner>
-  <owner>src/content/browser/serial/OWNERS</owner>
-  <summary>
-    Records the reason why the Serial API chooser, triggered by a call to
-    navigator.serial.requestPort(), was closed.
-  </summary>
-</histogram>
-
-<histogram name="Permissions.Serial.Revoked" enum="SerialPermissionRevoked"
-    expires_after="never">
-<!-- expires-never: Used to monitor user interaction with the Web Serial API. -->
-
-  <owner>reillyg@chromium.org</owner>
-  <owner>src/content/browser/serial/OWNERS</owner>
-  <summary>Records when permission to access a serial port is revoked.</summary>
-</histogram>
-
-<histogram name="Permissions.SiteSettingsChanged" enum="ContentType"
-    expires_after="2027-12-06">
-  <owner>lyf@chromium.org</owner>
-  <owner>elklm@chromium.org</owner>
-  <summary>
-    Records when and what content setting is changed in the site setting's page.
-    Data recorded earlier than M135 is recorded directly with
-    `ContentSettingsType` in
-    `components/content_settings/core/common/content_settings_types.mojom`,
-    which means they are probably in the wrong buckets and need to be viewed
-    with cautious.
   </summary>
 </histogram>
 

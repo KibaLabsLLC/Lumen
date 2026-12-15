@@ -6,7 +6,6 @@ version_id: 7
 
 # List of SPKI hashes of certificates that are treated as captive portal
 # certificates. See
-# components/security_interstitials/content/ssl_error_assistant.proto for the
 # full format.
 
 # https://captive-portal.badssl.com leaf.

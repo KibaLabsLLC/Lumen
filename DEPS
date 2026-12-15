@@ -1200,29 +1200,6 @@ deps = {
     'condition': 'host_os == "win"',
   },
 
-  'src/content/test/data/gpu/meet_effects_videos': {
-    'packages': [
-      {
-        'package': 'chromium/testing/meet-effects-videos',
-        'version': 'I5ME8r-BP_A2lRn-c5E-9POZkrJwGS8BNnRdREhYbs8C',
-      }
-    ],
-    'condition': 'checkout_gpu_meet_effects and non_git_source',
-    'dep_type': 'cipd',
-  },
-  'src/content/test/data/gpu/meet_effects': {
-    'dep_type': 'gcs',
-    'bucket': 'meet-bundles',
-    'condition': 'checkout_gpu_meet_effects and non_git_source',
-    'objects': [
-      {
-        'object_name': 'meet-gpu-tests/1026012766.tar.gz',
-        'sha256sum': '2361e8f867487f3764d475c4ab69cb22c27b9c897bc555893f5e174fc288b22c',
-        'size_bytes': 92351262,
-        'generation': 1795164934149670,
-      },
-    ],
-  },
 
   # We don't know target_cpu at deps time. At least until there's a universal
   # binary of httpd-php, pull both intel and arm versions in DEPS and then pick
@@ -2573,9 +2550,6 @@ deps = {
   'src/third_party/ukey2/src':
     Var('chromium_git') + '/external/github.com/google/ukey2.git' + '@' + Var('ukey2_revision'),
 
-  'src/third_party/cros-components/src':
-    Var('chromium_git') + '/external/google3/cros_components.git' + '@' + Var('cros_components_revision'),
-
   'src/third_party/libdisplay-info/src': {
       'url': Var('chromium_git') + '/external/gitlab.freedesktop.org/emersion/libdisplay-info.git' + '@' + 'c67a3e9bedb05ab61c7443704a1a107e76254595',
       'condition': 'checkout_linux and checkout_mutter',
@@ -3310,16 +3284,8 @@ deps = {
     'url': Var('chrome_git') + '/chrome/src-internal.git' + '@' + Var('src_internal_revision'),
     'condition': 'checkout_src_internal or checkout_src_internal_infra',
   },
-# LINT.ThenChange(/components/cronet/gn2bp/copy.bara.sky)
 
-  'src/agents/internal': {
-    'url': Var('chrome_git') + '/chrome/agents-internal.git' + '@' + Var('agents_internal_revision'),
-    'condition': 'checkout_src_internal or checkout_src_internal_infra',
-  },
 
-  'src/agents/shared': {
-    'url': Var('chromium_git') + '/chromium/agents.git' + '@' + Var('agents_public_revision'),
-  },
 
   'src/internal/tools/edit_monitor/cipd': {
       'packages': [
@@ -3332,82 +3298,12 @@ deps = {
       'dep_type': 'cipd',
   },
 
-  'src/ash/ambient/resources': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/assistant/ambient',
-        'version': 'version:feel_the_breeze_with_frame_rate_markers',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/eche_app_ui/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/eche_app/app',
-        'version': 'l3lxv3u6Ygb9O_8_rfz7yuJwBZ64trjGFMzyXIuNl6sC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/help_app_ui/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/help_app/app',
-        'version': 'jwSpxbZxtN-_IwUkdV1rSTJffOAARrEB3Jz-N3hv-yYC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/media_app_ui/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/media_app/app',
-        'version': 'NqBLqIN_oPIbiEAlEKIbc1KCD3prgDt9hOmbLAYc7eEC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/personalization_app/resources': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/assistant/time_of_day',
-        'version': 'VLbxe5avqbXTSa8HRjm9NNtD9H2wYovk8GPPxO0kpvQC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/shimless_rma/resources': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/ash/peripherals-and-serviceability/shimless-rma-project-simon-strings',
-        'version': '-uRXiZeA4Yl-Nv-6jP69DyDs5cGroZgGsa1NHnVySQwC',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
-  'src/ash/webui/projector_app/resources/prod': {
-    'packages': [
-      {
-        'package': 'chromeos_internal/apps/projector_app/app',
-        'version': 'TpSHAw5x9zTekKBp-yb64kkIASue5G2ZFoulby287T4C',
-      },
-    ],
-    'condition': 'checkout_chromeos and checkout_src_internal',
-    'dep_type': 'cipd',
-  },
 
   'src/third_party/android_prebuilts/build_tools': {
       'url': Var('android_git') + '/platform/prebuilts/build-tools.git' + '@' + '3fbcdf38727f967badc13f9537bda0b4392c1f74',
@@ -3709,17 +3605,7 @@ deps = {
     'condition': 'checkout_src_internal',
   },
 
-  'src/components/autofill/core/browser/geo/chrome_alternative_state_name_maps': {
-      'url': Var('chrome_git') + '/chrome/components/autofill_alternative_state_name_maps.git' + '@' +
-        'a2c20aaa74def75d6485ba287340ffb05bbabc09',
-      'condition': 'checkout_src_internal',
-  },
 
-  'src/components/autofill/core/browser/form_parsing/internal_resources': {
-      'url': Var('chrome_git') + '/chrome/components/autofill_regex_patterns.git' + '@' +
-        '4283d7386e297e26dda906af8381d390dba4d0a8',
-      'condition': 'checkout_src_internal',
-  },
 
   'src/components/crash/core/app/internal': {
     'url': Var('chrome_git') + '/chrome/components/crash.git' + '@' + '977755983e64eb91813875407050afcc7c1b6683',
@@ -3738,29 +3624,9 @@ deps = {
       'condition': 'checkout_src_internal',
   },
 
-  'src/components/ntp_tiles/resources/internal': {
-      'url': Var('chrome_git') + '/chrome/components/ntp_tiles/resources.git' + '@' +
-        '48c257ae331a9c642af38b8f62cb2c789e2a7da6',
-      'condition': 'checkout_src_internal',
-  },
 
-  'src/components/optimization_guide/internal': {
-      'url': Var('chrome_git') + '/chrome/components/optimization_guide.git' + '@' +
-        'b1fb2c9c529d48a602bde1597c871059a24779ca',
-      'condition': 'checkout_src_internal',
-  },
 
-  'src/components/personal_context/core/resources/internal': {
-      'url': Var('chrome_git') + '/chrome/components/personal_context/core/resources/internal.git' + '@' +
-        'c901bb10e5eead4fb1754cdafd9627c3393f7384',
-      'condition': 'checkout_src_internal',
-  },
 
-  'src/components/record_replay/internal': {
-      'url': Var('chrome_git') + '/chrome/components/record_replay.git' + '@' +
-        '0b41acf3313cd01d274d997287e0fec258bd5016',
-      'condition': 'checkout_src_internal',
-  },
 
   'src/components/resources/default_100_percent/google_chrome': {
       'url': Var('chrome_git') + '/chrome/components/default_100_percent/google_chrome.git' + '@' +
@@ -3780,11 +3646,6 @@ deps = {
       'condition': 'checkout_src_internal',
   },
 
-  'src/components/safe_browsing/internal': {
-      'url': Var('chrome_git') + '/chrome/components/safe_browsing/internal.git' + '@' +
-        'a4e5252de8a9fb866cd79a3616ed638887b943bd',
-      'condition': 'checkout_src_internal',
-  },
 
   'src/components/site_isolation/internal': {
       'url': Var('chrome_git') + '/chrome/components/site_isolation.git' + '@' +
@@ -3810,11 +3671,6 @@ deps = {
       'condition': 'checkout_src_internal',
   },
 
-  'src/content/test/data/plugin': {
-      'url': Var('chrome_git') + '/chrome/data/chrome_plugin_tests.git' + '@' +
-        '3e80d4d08f5421d6bc9340964834ebc903a318aa',
-      'condition': 'checkout_src_internal',
-  },
 
   'src/google_apis/internal': {
       'url': Var('chrome_git') + '/chrome/google_apis/internal.git' + '@' +
@@ -4011,11 +3867,6 @@ deps = {
       'condition': 'checkout_src_internal',
   },
 
-  'src/ui/webui/internal': {
-      'url': Var('chrome_git') + '/chrome/ui-webui-internal.git' + '@' +
-        '4afc450a9363ab44f45c3639d0661daa7dbe5bda',
-      'condition': 'checkout_chromeos and checkout_src_internal',
-  },
 
   'src/webkit/data/bmp_decoder': {
       'url': Var('chrome_git') + '/chrome/data/bmp_decoder.git' + '@' +
@@ -4202,7 +4053,6 @@ hooks = [
         'src/infra',
         'src/ppapi',
         'src/printing',
-        'src/third_party/blink/tools',  # See http://crbug.com/625877.
         'src/third_party/catapult',
         'src/third_party/mako', # Some failures triggered by crrev.com/c/3686969
         'src/tools',
@@ -4805,7 +4655,6 @@ recursedeps = [
   # clank has its own DEPS file, does not need to be in trybot_analyze_config
   # since the roller does not run tests.
   'src/clank',
-  'src/components/optimization_guide/internal',
   'src/ios_internal',
 
   # WebPageReplay ships with a go toolchain in its DEPS that's necessary for

@@ -143,8 +143,7 @@ source_set("audio") {
 }
 
 # NOTE: This is its own component target because it exposes static storage
-# consumed by multiple binary targets that get linked together (e.g.
-# content/utility and content_browsertests in a component build). Consider
+# consumed by multiple binary targets that get linked together. Consider
 # making the entire ":audio" target a component library and merging this in.
 component("testing_api_support") {
   visibility = [ ":audio" ]

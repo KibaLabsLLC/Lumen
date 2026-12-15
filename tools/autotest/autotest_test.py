@@ -440,15 +440,12 @@ class FindTestTargetsTest(TestCase):
     # Simulate `gn refs` output for the command:
     # $ gn refs out_/Default --all --relation=source --relation=input \
     #     chrome/browser/ui/browser_browsertest.cc \
-    #     third_party/blink/renderer/platform/wtf/vector_test.cc
     self.mock_run_command.runnable_targets = [
       "//:blink_tests",
       "//:gn_all",
       "//chrome/test:browser_tests",
       "//chrome/test:performance_browser_tests",
       "//third_party/blink/public:all_blink",
-      "//third_party/blink/renderer/platform/wtf:wtf_unittests",
-      "//third_party/blink/renderer/platform/wtf:wtf_unittests_sources",
     ]
     targets, _ = target_finder.FindTestTargets(
       self.mock_cache, self.out_dir, ['foo.cc'], run_all=True
@@ -456,7 +453,7 @@ class FindTestTargetsTest(TestCase):
 
     self.assertIn('chrome/test:browser_tests', targets)
     self.assertIn(
-      'third_party/blink/renderer/platform/wtf:wtf_unittests', targets
+      'base:base_unittests', targets
     )
     self.assertNotIn('//:blink_tests', targets)
 
@@ -474,7 +471,6 @@ class FindTestTargetsTest(TestCase):
   def test_filter_non_runnable_targets(self):
     self.mock_run_command.runnable_targets = ["//chrome/test:browser_tests"]
     self.mock_run_command.non_runnable_targets = [
-      "//components/payments:passkey_browser_binder_unittests"
     ]
 
     targets, _ = target_finder.FindTestTargets(
@@ -604,7 +600,7 @@ class FindTestTargetsTest(TestCase):
     def side_effect(cmd, *args, **kwargs):
       if any(c.startswith('--type=executable') for c in cmd):
         return ''
-      return '//components/payments:passkey_unknown_target'
+      return '//base:passkey_unknown_target'
 
     self.mock_run_command.side_effect = side_effect
     with self.assertRaises(Exception):
@@ -613,7 +609,7 @@ class FindTestTargetsTest(TestCase):
     exit_msg = self.mock_exit.call_args[0][0]
     self.assertIn('did not match any test targets', exit_msg)
     self.assertIn('TEST_TARGET_ALLOWLIST', exit_msg)
-    self.assertIn('//components/payments:passkey_unknown_target', exit_msg)
+    self.assertIn('//base:passkey_unknown_target', exit_msg)
 
   def test_no_matching_targets_no_raw_targets(self):
     self.mock_run_command.runnable_targets = []
@@ -867,7 +863,6 @@ class RunTestTargetsTest(TestCase):
 
     targets = ['base:base_unittests', 'blink_tests']
     web_test_files = [
-      'third_party/blink/web_tests/fast/media/mq-display-mode.html'
     ]
 
     # Run the executor

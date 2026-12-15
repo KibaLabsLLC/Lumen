@@ -122,7 +122,6 @@ There are 2 ways shouldOverrideUrlLoading gets invoked:
 ## InterceptNavigationDelegateImpl
 
 The entrypoint to the component is usually InterceptNavigationDelegateImpl.java,
-which layers on top of //components/navigation_interception's support for
 NavigationThrottles that delegate to Java for their core logic.  Within the
 context of Chrome, InterceptNavigationDelegateImpl is a per-Tab (or Tab-like,
 e.g. OverlayPanel) object that intercepts every main frame navigation made in

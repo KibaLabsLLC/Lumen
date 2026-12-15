@@ -149,7 +149,6 @@ constexpr auto kAllocatorDumpNameAllowlist =
         "canvas/ResourceProvider/SkSurface",
         "canvas/ResourceProvider/SkSurface/0x?",
         "cc/tile_memory/provider_0x?",
-        "components/download/controller_0x?",
         "devtools/file_watcher_0x?",
         "devtools/durable_message_collectors",
         "discardable",

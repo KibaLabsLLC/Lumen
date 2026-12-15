@@ -270,7 +270,6 @@ class NET_EXPORT CookieOptions {
 
  private:
   // Keep default values in sync with
-  // content/public/common/cookie_manager.mojom.
   bool exclude_httponly_ = true;
   SameSiteCookieContext same_site_cookie_context_;
   bool update_access_time_ = true;

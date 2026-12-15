@@ -9,8 +9,6 @@ to enable it to be shared cleanly on iOS.
 
 This component has the following structure:
 
-- core/: shared code that does not depend on src/content/ or src/ios/
-- content/: Code based on the content layer.
 - ios/: Code based on src/ios.
 
 On Android, C++ keyed services often have a corresponding Java object. In such

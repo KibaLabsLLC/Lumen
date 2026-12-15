@@ -1141,12 +1141,9 @@ void RestoreTab() {
   // The accelerator is the entry point of the action, so it supplies the active
   // user's account. The //chrome-side delegate forwards this to
   // BrowserController, which owns browser-state mutations; //ash can't call
-  // BrowserController directly (it must not depend on //content).
   //
   // TODO(crbug.com/332804822): Call BrowserController::RestoreTab() directly
   // and drop this NewWindowDelegate hop once //ash can depend on
-  // //chromeos/ash/components/browser_delegate (today it transitively pulls in
-  // //content via //components/tabs:public).
   NewWindowDelegate::GetInstance()->RestoreTab(
       Shell::Get()->session_controller()->GetActiveAccountId());
 }

@@ -79,24 +79,6 @@ chromium-metrics-reviews@google.com.
                are backgrounded or in a multi-window context."/>
 </variants>
 
-<variants name="InputScenario">
-<!--
-  Variants indicating an input scenario.
--->
-
-<!-- LINT.IfChange(InputScenarioSuffix) -->
-
-  <variant name="_NoInput" summary="the user is not providing input"/>
-  <variant name="_Scroll" summary="the user scrolled"/>
-  <variant name="_Tap" summary="the user tapped but not scrolled"/>
-  <variant name="_Typing"
-      summary="The user typed be neither tapped nor scrolled"/>
-  <variant name="_UnknownInputScenario"
-      summary="input state could not be detected"/>
-<!-- LINT.ThenChange(/content/browser/android/battery_metrics.cc:InputScenarioSuffix) -->
-
-</variants>
-
 <variants name="IntervalType">
 <!--
     Variants describing if the histogram contains all samples, only the first
@@ -112,28 +94,6 @@ chromium-metrics-reviews@google.com.
       summary="every sample recorded after the first one"/>
 </variants>
 
-<variants name="LoadingScenario">
-<!--
-  Variants indicating a page loading scenario.
--->
-
-<!-- LINT.IfChange(LoadingScenarioSuffix) -->
-
-  <variant name=".BackgroundPageLoading"
-      summary="a background (but not focused or visible) page was loading for
-               some part of the 30s interval"/>
-  <variant name=".FocusedPageLoading"
-      summary="a focused page was loading for some part of the 30s interval"/>
-  <variant name=".NoPageLoading" summary="no page is loading"/>
-  <variant name=".UnknownLoadingScenario"
-      summary="page loading state could not be detected"/>
-  <variant name=".VisiblePageLoading"
-      summary="a visible (but not focused) page was loading for some part of
-               the 30s interval"/>
-<!-- LINT.ThenChange(/content/browser/android/battery_metrics.cc:LoadingScenarioSuffix) -->
-
-</variants>
-
 <variants name="ProcessName">
   <variant name="BrowserProcess" summary=""/>
   <variant name="GPUProcess" summary=""/>
@@ -147,23 +107,6 @@ chromium-metrics-reviews@google.com.
 
   <variant name="UtilityProcess" summary=""/>
   <variant name="WorkerProcess" summary=""/>
-</variants>
-
-<variants name="Subsystem">
-<!-- LINT.IfChange(SubsystemSuffix) -->
-
-  <variant name="" summary="all subsystems combined"/>
-  <variant name=".Cpu" summary="CPU (all cores)"/>
-  <variant name=".Display" summary="Display"/>
-  <variant name=".Gpu" summary="GPU"/>
-  <variant name=".Other"
-      summary="Subsystems which aren't CPUs, GPUs, or display."/>
-<!-- LINT.ThenChange(/content/browser/android/battery_metrics.cc:SubsystemSuffix) -->
-
-<!--
-  Variants indicating a device's subsystem for power attribution (e.g. CPU, display, etc.)
--->
-
 </variants>
 
 <variants name="UsageScenario">
@@ -1425,22 +1368,6 @@ tools/metrics/histograms/metadata/stability/enums.xml
   <token key="Exclusive" variants="Exclusive"/>
 </histogram>
 
-<histogram
-    name="Power.ForegroundBatteryDrainPerScenario.30Seconds{Exclusive}{LoadingScenario}{InputScenario}"
-    units="uAh" expires_after="2027-04-11">
-  <owner>kraskevich@google.com</owner>
-  <owner>woa-performance@google.com</owner>
-  <improvement direction="LOWER_IS_BETTER"/>
-  <summary>
-    Similar to Power.ForegroundBatteryDrain.30Seconds, with additional Chrome
-    usage scenario classification: {LoadingScenario} and {InputScenario}.
-    {Exclusive}
-  </summary>
-  <token key="Exclusive" variants="Exclusive"/>
-  <token key="LoadingScenario" variants="LoadingScenario"/>
-  <token key="InputScenario" variants="InputScenario"/>
-</histogram>
-
 <histogram name="Power.ForegroundBatteryDrain{Exclusive}" units="0.1 mAh"
     expires_after="2027-04-11">
   <owner>eseckler@chromium.org</owner>
@@ -1469,29 +1396,6 @@ tools/metrics/histograms/metadata/stability/enums.xml
     Power.DailyForegroundBatteryDrain.
   </summary>
   <token key="Exclusive" variants="Exclusive"/>
-</histogram>
-
-<histogram
-    name="Power.ForegroundEnergyConsumedPerScenario.30Seconds{Exclusive}{LoadingScenario}{InputScenario}{Subsystem}"
-    units="uWh" expires_after="2027-05-09">
-  <owner>kraskevich@google.com</owner>
-  <owner>woa-performance@google.com</owner>
-  <improvement direction="LOWER_IS_BETTER"/>
-  <summary>
-    Similar to Power.ForegroundBatteryDrain.30Seconds, with additional Chrome
-    usage scenario classification: {LoadingScenario} and {InputScenario}, and
-    device's subsystem classification: {Subsystem} {Exclusive}
-
-    This metric uses a more accurate (but less widely supported) underlying API
-    https://developer.android.com/reference/android/os/health/SystemHealthManager.
-
-    The reported value is energy consumed during the 30s interval in
-    microwatt-hours.
-  </summary>
-  <token key="Exclusive" variants="Exclusive"/>
-  <token key="LoadingScenario" variants="LoadingScenario"/>
-  <token key="InputScenario" variants="InputScenario"/>
-  <token key="Subsystem" variants="Subsystem"/>
 </histogram>
 
 <histogram name="Power.HasPreciseBatteryDischargeGranularity" enum="Boolean"

@@ -511,7 +511,6 @@ bool ResetOutputIfNullableInterface(const T& input, uint32_t& output) {
 // This removes the need for a lot of boilerplate code to handle the most basic
 // actions that almost all MojoLPM fuzzers will want to perform. It assumes some
 // common formatting for testcase protobufs, which can be seen in (for example)
-// content/test/fuzzers/code_cache_host_mojolpm_fuzzer.proto:
 //
 // message Action {
 //   oneof action {
@@ -533,7 +532,6 @@ bool ResetOutputIfNullableInterface(const T& input, uint32_t& output) {
 //   mojolpm::Testcase<proto::Testcase, proto::Action>
 // and override `SetUp`, `TearDown` and `DoAction` accordingly.
 //
-// See content/test/fuzzer/code_cache_host_mojolpm_fuzzer.cc for an example.
 //
 // The fuzzer main function should then set up the environment and post a call
 // to mojolpm::RunTestcase onto the fuzzer thread.

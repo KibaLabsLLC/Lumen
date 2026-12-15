@@ -26,30 +26,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(AccessibilityAndroidAccessibilityTools) -->
-
-<enum name="AccessibilityAndroidAccessibilityTools">
-  <summary>
-    List known accessibility tools on Android; only includes assistive
-    technologies intended for disabled users rather than automation tools such
-    as password managers using the accessibility APIs. The &quot;Unknown
-    Declared Accessibility Tool&quot; variant includes tools that declare
-    `isAccessibilityTool = true` on their Android manifest but are not found
-    elsewhere in the list.
-  </summary>
-  <int value="0" label="Unknown Declared Accessibility Tool"/>
-  <int value="1" label="TalkBack"/>
-  <int value="2" label="Voice Access"/>
-  <int value="3" label="Action Blocks"/>
-  <int value="4" label="Sound Amplifier"/>
-  <int value="5" label="Switch Access"/>
-  <int value="6" label="Accessibility Menu"/>
-  <int value="7" label="BrailleBack"/>
-  <int value="8" label="Samsung TalkBack"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/accessibility/browser_accessibility_state_impl_android.cc:AccessibilityAndroidAccessibilityTools) -->
-
 <!-- LINT.IfChange(AccessibilityAndroidServiceInfoEnum)-->
 
 <enum name="AccessibilityAndroidServiceInfoEnum">
@@ -122,8 +98,6 @@ chromium-metrics-reviews@google.com.
   <int value="63" label="SERVICE_TYPE_PASSWORD_MANAGER_WITH_UNKNOWN"/>
   <int value="64" label="SERVICE_TYPE_ALL_VARIANTS"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/accessibility/browser_accessibility_state_impl_android.cc) -->
 
 <!-- LINT.IfChange(AccessibilityATKAPIEnum)-->
 
@@ -214,60 +188,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/PageZoomUma.java:AccessibilityPageZoomUsageType) -->
-
-<!-- LINT.IfChange(AccessibilityPredicateType)-->
-
-<enum name="AccessibilityPredicateType">
-  <summary>
-    Tracks the type of predicate used during next html element navigation on
-    Android.
-  </summary>
-  <int value="0" label="UNKNOWN"/>
-  <int value="1" label="DEFAULT"/>
-  <int value="2" label="Article"/>
-  <int value="3" label="BlockQuote"/>
-  <int value="4" label="Button"/>
-  <int value="5" label="Checkbox"/>
-  <int value="6" label="Combobox"/>
-  <int value="7" label="Control"/>
-  <int value="8" label="Focusable"/>
-  <int value="9" label="Frame"/>
-  <int value="10" label="Graphic"/>
-  <int value="11" label="H1"/>
-  <int value="12" label="H2"/>
-  <int value="13" label="H3"/>
-  <int value="14" label="H4"/>
-  <int value="15" label="H5"/>
-  <int value="16" label="H6"/>
-  <int value="17" label="Heading"/>
-  <int value="18" label="Heading Same"/>
-  <int value="19" label="Landmark"/>
-  <int value="20" label="Link"/>
-  <int value="21" label="List"/>
-  <int value="22" label="ListItem"/>
-  <int value="23" label="Live"/>
-  <int value="24" label="Main"/>
-  <int value="25" label="Media"/>
-  <int value="26" label="Paragraph"/>
-  <int value="27" label="Radio"/>
-  <int value="28" label="RadioGroup"/>
-  <int value="29" label="Section"/>
-  <int value="30" label="Table"/>
-  <int value="31" label="TextField"/>
-  <int value="32" label="Text Bold"/>
-  <int value="33" label="Text Italic"/>
-  <int value="34" label="Text Underline"/>
-  <int value="35" label="Tree"/>
-  <int value="36" label="Unvisited Link"/>
-  <int value="37" label="Visited Link"/>
-  <int value="38" label="Row"/>
-  <int value="39" label="Column"/>
-  <int value="40" label="Row Bounds"/>
-  <int value="41" label="Column Bounds"/>
-  <int value="42" label="Table Bounds"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/accessibility/web_contents_accessibility_base.cc:AccessibilityPredicateType) -->
 
 <!-- LINT.IfChange(AccessibilityRole)-->
 
@@ -1260,35 +1180,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/browser/accessibility/tree_fixing/internal/ax_tree_fixing_screen_ai_service.cc:AXTreeFixingClientScreenAIRequestType) -->
 
-<!-- LINT.IfChange(AXTreeSnapshotErrorReason) -->
-
-<enum name="AXTreeSnapshotErrorReason">
-  <int value="0" label="Generic Serialization error"/>
-  <int value="1" label="No WebFrame in RenderFrame"/>
-  <int value="2" label="No active Document in WebAXContext"/>
-  <int value="3" label="No existing AXObjectCache in WebAXContext"/>
-  <int value="4" label="Max nodes limit reached"/>
-  <int value="5" label="Timeout limit reached"/>
-  <int value="6" label="Max nodes and timeout limits both reached"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/accessibility/ax_object_cache.cc:AXTreeSnapshotErrorReason) -->
-
-<!-- LINT.IfChange(CanvasAccessibilityHeuristicResult) -->
-
-<enum name="CanvasAccessibilityHeuristicResult">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="IsNotVisible (deprecated)"/>
-  <int value="2" label="IsIgnored"/>
-  <int value="3" label="TooSmall"/>
-  <int value="4" label="HasContentDrawable"/>
-  <int value="5" label="HasFallbackContent"/>
-  <int value="6" label="HasAriaAttributes"/>
-  <int value="7" label="NeedsA11ySupport"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/html/canvas/html_canvas_accessibility_manager.h:CanvasAccessibilityHeuristicResult) -->
-
 <!-- LINT.IfChange(CaptionBubbleErrorType) -->
 
 <enum name="CaptionBubbleErrorType">
@@ -1659,18 +1550,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/renderer/accessibility/phrase_segmentation/dependency_parser_model.h:DependencyParserModelState) -->
 
-<!-- LINT.IfChange(DistillationParseResult)-->
-
-<enum name="DistillationParseResult">
-  <summary>Describes the result of a disillation parsing attempt</summary>
-  <int value="0" label="Success"/>
-  <int value="1" label="Parse Failure"/>
-  <int value="2" label="No Data"/>
-  <int value="3" label="Content Too Short"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/web_distiller/core/distiller_page.h:DistillationParseResult) -->
-
 <!-- LINT.IfChange(DistillationResult)-->
 
 <enum name="DistillationResult">
@@ -1731,8 +1610,6 @@ Unknown properties are collapsed to zero. -->
   <int value="21" label="2040"/>
   <int value="22" label="Post 2040"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/accessibility/browser_accessibility_state_impl_win.cc:JawsMajorVersion) -->
 
 <!-- LINT.IfChange(KeyboardShortcutsSemanticMeaning) -->
 
@@ -2108,16 +1985,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/services/speech/soda/soda_client.h:LoadSodaResult) -->
 
-<!-- LINT.IfChange(MainNodeAnnotationResult) -->
-
-<enum name="MainNodeAnnotationResult">
-  <int value="0" label="Main node successfully identified"/>
-  <int value="1" label="Invalid node returned"/>
-  <int value="2" label="Main node was already set"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/renderer/accessibility/annotations/ax_main_node_annotator.cc:MainNodeAnnotationResult) -->
-
 <!-- LINT.IfChange(NVDAMajorVersion)-->
 
 <enum name="NVDAMajorVersion">
@@ -2148,8 +2015,6 @@ Unknown properties are collapsed to zero. -->
   <int value="21" label="2040"/>
   <int value="22" label="Post 2040"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/accessibility/browser_accessibility_state_impl_win.cc:NvdaMajorVersion) -->
 
 <!-- LINT.IfChange(OCRClientType) -->
 
@@ -2209,19 +2074,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/browser/readaloud/read_aloud_service.h:ReadAnythingAiPlaybackFeedbackSentiment) -->
 
-<!-- LINT.IfChange(ReadAnythingAiPlaybackNegativeFeedbackReason) -->
-
-<enum name="ReadAnythingAiPlaybackNegativeFeedbackReason">
-  <int value="0" label="Not factually correct"/>
-  <int value="1" label="Didn't like the voice"/>
-  <int value="2" label="Not engaging enough"/>
-  <int value="3" label="Offensive content"/>
-  <int value="4" label="Technical issue"/>
-  <int value="5" label="Other"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/readaloud/read_aloud_service.h:ReadAnythingAiPlaybackNegativeFeedbackReason) -->
-
 <!-- LINT.IfChange(ReadAnythingColor) -->
 
 <enum name="ReadAnythingColor">
@@ -2252,21 +2104,6 @@ Unknown properties are collapsed to zero. -->
 </enum>
 
 <!-- LINT.ThenChange(//chrome/common/read_anything/distillation_evaluator.mojom:EvaluationStatus) -->
-
-<!-- LINT.IfChange(ReadAnythingDistillationScheme) -->
-
-<enum name="ReadAnythingDistillationScheme">
-  <int value="0" label="HTTP/HTTPS (Success)"/>
-  <int value="1" label="File"/>
-  <int value="2" label="Internal (chrome://)"/>
-  <int value="3" label="About (about:blank)"/>
-  <int value="4" label="Data"/>
-  <int value="5" label="Chrome Extension"/>
-  <int value="6" label="Blob"/>
-  <int value="7" label="Other"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.h:ReadAnythingDistillationScheme) -->
 
 <!-- LINT.IfChange(ReadAnythingDistillationStatus) -->
 
@@ -2308,8 +2145,6 @@ Unknown properties are collapsed to zero. -->
   <int value="5" label="Installing"/>
   <int value="6" label="Unknown"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.h:EngineInstallationState) -->
 
 <!-- LINT.IfChange(ReadAnythingFontName) -->
 
@@ -2451,21 +2286,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/browser/resources/side_panel/read_anything/shared/metrics_browser_proxy.ts:ReadAnythingVoiceType) -->
 
-<!-- LINT.IfChange(ReadAnythingRendererRequestResult) -->
-
-<enum name="ReadAnythingRendererRequestResult">
-  <summary>
-    The result of an action request from the Read Anything untrusted WebUI
-    renderer to the browser process.
-  </summary>
-  <int value="0" label="Allowed"/>
-  <int value="1" label="Failed: Not from observed tree"/>
-  <int value="2" label="Failed: Disallowed on page type"/>
-  <int value="3" label="Failed: Disallowed on node"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.h:ReadAnythingRendererRequestResult) -->
-
 <!-- LINT.IfChange(ReadAnythingScrollEvent) -->
 
 <enum name="ReadAnythingScrollEvent">
@@ -2522,22 +2342,6 @@ Unknown properties are collapsed to zero. -->
 
 <!-- LINT.ThenChange(//chrome/browser/resources/side_panel/read_anything/shared/metrics_browser_proxy.ts:ReadAnythingSpeechError) -->
 
-<!-- LINT.IfChange(ReadAnythingSpeechStopSource) -->
-
-<enum name="ReadAnythingSpeechStopSource">
-  <int value="0" label="Used pause button via mouse or keyboard"/>
-  <int value="1" label="Used keyboard shortcut k"/>
-  <int value="2" label="Closed Reading mode"/>
-  <int value="3" label="Closed tab or window"/>
-  <int value="4" label="Reloaded the page"/>
-  <int value="5" label="Changed page content"/>
-  <int value="6" label="Speech engine interrupted"/>
-  <int value="7" label="Speech engine error"/>
-  <int value="8" label="Finished reading content"/>
-  <int value="9" label="ChromeOS device locked"/>
-  <int value="10" label="Unexpectedly updated content while speaking"/>
-</enum>
-
 <!-- LINT.ThenChange(//chrome/renderer/accessibility/read_anything/read_aloud_app_model.h:ReadAloudStopSource) -->
 
 <!-- LINT.IfChange(ReaderModeContextualPageActionEvent) -->
@@ -2558,27 +2362,6 @@ Unknown properties are collapsed to zero. -->
 </enum>
 
 <!-- LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/reader_mode/ReaderModeMetrics.java:ReaderModeContextualPageActionEvent) -->
-
-<!-- LINT.IfChange(ReaderModePrefsFontFamily) -->
-
-<enum name="ReaderModePrefsFontFamily">
-  <int value="0" label="Sans serif"/>
-  <int value="1" label="Serif"/>
-  <int value="2" label="Monospace"/>
-  <int value="3" label="Lexend"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/web_distiller/core/mojom/distilled_page_prefs.mojom:ReaderModePrefsFontFamily) -->
-
-<!-- LINT.IfChange(ReaderModePrefsTheme) -->
-
-<enum name="ReaderModePrefsTheme">
-  <int value="0" label="Light"/>
-  <int value="1" label="Dark"/>
-  <int value="2" label="Sepia"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/web_distiller/core/mojom/distilled_page_prefs.mojom:ReaderModePrefsTheme) -->
 
 <!-- LINT.IfChange(SodaLanguageCode) -->
 
@@ -2649,8 +2432,6 @@ Unknown properties are collapsed to zero. -->
   <int value="8" label="Pause"/>
   <int value="9" label="Resume"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/speech/tts_controller_impl.cc:UMATextToSpeechEvent) -->
 
 <enum name="TextToSpeechFromExtensionAPI">
   <int value="0" label="Web speech API"/>
@@ -3132,18 +2913,6 @@ Unknown properties are collapsed to zero. -->
   <int value="2122159670" label="agent-windows.exe"/>
   <int value="2144042677" label="lzsmartrec.exe"/>
 </enum>
-
-<!-- LINT.IfChange(WebSpeechDownloadActivationOutcome) -->
-
-<enum name="WebSpeechDownloadActivationOutcome">
-  <int value="0" label="Blocked: no transient user activation"/>
-  <int value="1" label="Blocked: no sticky activation"/>
-  <int value="2" label="Relaxed: allowed with sticky activation only"/>
-  <int value="3"
-      label="Allowed: no sticky activation (sticky requirement disabled)"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/speech/speech_recognition.cc:WebSpeechDownloadActivationOutcome, //third_party/blink/renderer/modules/speech/speech_recognition_test.cc:WebSpeechDownloadActivationOutcome) -->
 
 </enums>
 

@@ -26,59 +26,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(PrefetchPotentialCandidateCollectResult) -->
-
-<enum name="PrefetchPotentialCandidateCollectResult">
-  <int value="1" label="kAvailable"/>
-  <int value="2" label="kUnavailablePrefetchIsNotInPrefetchService"/>
-  <int value="3" label="kUnavailableNotServable"/>
-  <int value="4"
-      label="kUnavailableNavigationIsNotPrerenderAndPrefetchEligibilityNotGotYet"/>
-  <int value="5" label="kUnavailablePrefetchIsDecoy"/>
-  <int value="6" label="kUnavailablePrefetchStatusNotUsedCookiesChanged"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/prefetch/prefetch_match_resolver.h:PrefetchPotentialCandidateCollectResult) -->
-
-<!-- LINT.IfChange(PrefetchPotentialCandidateServingResult) -->
-
-<enum name="PrefetchPotentialCandidateServingResult">
-  <int value="0" label="kServed"/>
-  <int value="1" label="kNotServedOtherCandidatesAreMatched"/>
-  <int value="2" label="kNotServedCookiesChanged"/>
-  <int value="3" label="kNotServedPrefetchWillBeDestroyed"/>
-  <int value="4" label="kNotServedIneligiblePrefetch"/>
-<!-- Deprecated -->
-
-<!-- <int value="5" label="kNotServedUnsatisfiedPrefetchServeableState"/> -->
-
-  <int value="6" label="kNotServedPrefetchServiceWorkerStateMismatch"/>
-  <int value="7" label="kNotServedDeterminedNVSHeaderMismatch"/>
-  <int value="8" label="kNotServedBlockUntilHeadTimeout"/>
-  <int value="9"
-      label="kNotServedOnDeterminedHeadWithShouldBlockUntilHeadReceived"/>
-  <int value="10" label="kNotServedOnDeterminedHeadWithServableExpired"/>
-  <int value="11" label="kNotServedIneligibleRedirect"/>
-  <int value="12" label="kNotServedLoadFailed"/>
-<!-- Deprecated -->
-
-<!-- <int value="13" label="kNotServedOnDeterminedHeadWithNotServableUnknown"/> -->
-
-  <int value="14" label="kNotServedNoCandidates"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/prefetch/prefetch_match_resolver.h:PrefetchPotentialCandidateServingResult) -->
-
-<!-- LINT.IfChange(RecursivePrefetchTokenLookupResult) -->
-
-<enum name="RecursivePrefetchTokenLookupResult">
-  <int value="0" label="kSuccess"/>
-  <int value="1" label="kTokenNotFound"/>
-  <int value="2" label="kRejectedSameOrigin"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/loader/prefetch_url_loader_service_context.h:RecursivePrefetchTokenLookupResult) -->
-
 </enums>
 
 </histogram-configuration>

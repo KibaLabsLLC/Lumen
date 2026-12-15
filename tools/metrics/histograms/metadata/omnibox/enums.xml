@@ -51,8 +51,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="kSuccessBrowserCache"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/omnibox/browser/aim_eligibility_service.h:EligibilityRequestStatus) -->
-
 <!-- LINT.IfChange(AimEligibilityResponseSource) -->
 
 <enum name="AimEligibilityResponseSource">
@@ -63,8 +61,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="kBrowserCache"/>
   <int value="4" label="kUser"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/aim_eligibility_service.h:EligibilityResponseSource) -->
 
 <!-- LINT.IfChange(AiModeActivationSource) -->
 
@@ -94,20 +90,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/ui/omnibox/ai_mode_page_action_controller.h:AiModePageActionIconSource) -->
 
-<!-- LINT.IfChange(AutocompleteRequestType) -->
-
-<enum name="AutocompleteRequestType">
-  <int value="0" label="Search"/>
-  <int value="1" label="Search prefetch"/>
-  <int value="2" label="AI Mode"/>
-  <int value="3" label="Image Generation"/>
-  <int value="4" label="Canvas"/>
-  <int value="5" label="Deep Search"/>
-  <int value="6" label="PTM"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/android/java/src/org/chromium/components/omnibox/AutocompleteRequestType.java,//ios/chrome/browser/composebox/shared/metrics/composebox_metrics_constants.h:AutocompleteRequestType)-->
-
 <enum name="BooleanNonNull">
   <int value="0" label="Null"/>
   <int value="1" label="Non-null"/>
@@ -130,58 +112,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//ios/chrome/browser/composebox/shared/metrics/composebox_metrics_constants.h:ComposeboxDragAndDropType, //tools/metrics/histograms/metadata/omnibox/histograms.xml:ComposeboxDragAndDropType) -->
-
-<!-- LINT.IfChange(ContextUploadErrorType) -->
-
-<enum name="ContextUploadErrorType">
-  <int value="0" label="kUnknown"/>
-  <int value="1" label="kBrowserProcessingError"/>
-  <int value="2" label="kNetworkError"/>
-  <int value="3" label="kServerError"/>
-  <int value="4" label="kServerSizeLimitExceeded"/>
-  <int value="5" label="kAborted"/>
-  <int value="6" label="kImageProcessingError"/>
-  <int value="7" label="kBrowserProcessingFileTooLargeError"/>
-  <int value="8" label="kBrowserProcessingFileEmptyError"/>
-  <int value="9" label="kBrowserProcessingMaxFilesExceededError"/>
-  <int value="10" label="kBrowserProcessingUnsupportedFileTypeError"/>
-  <int value="11" label="kBrowserProcessingFileUploadNotAllowedError"/>
-  <int value="12" label="kBrowserProcessingMaxImagesExceededError"/>
-  <int value="13" label="kBrowserProcessingMaxPdfsExceededError"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/contextual_search/contextual_search_types.h:ContextUploadErrorType) -->
-
-<!-- LINT.IfChange(ContextUploadStatus) -->
-
-<enum name="ContextUploadStatus">
-  <int value="0" label="kNotUploaded"/>
-  <int value="1" label="kProcessing"/>
-  <int value="2" label="kValidationFailed"/>
-  <int value="3" label="kUploadStarted"/>
-  <int value="4" label="kUploadSuccessful"/>
-  <int value="5" label="kUploadFailed"/>
-  <int value="6" label="kUploadExpired"/>
-  <int value="7" label="kProcessingSuggestSignalsReady"/>
-  <int value="8" label="kUploadReplaced"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/contextual_search/contextual_search_types.h:ContextUploadStatus) -->
-
-<!-- LINT.IfChange(CrossDeviceTabProviderEligibility) -->
-
-<enum name="CrossDeviceTabProviderEligibility">
-  <int value="0" label="Match created"/>
-  <int value="1" label="No sync service"/>
-  <int value="2" label="No open tabs delegate"/>
-  <int value="3" label="No foreign sessions"/>
-  <int value="4" label="No tabs"/>
-  <int value="5" label="Tab too old"/>
-  <int value="6" label="Invalid URL"/>
-  <int value="7" label="Local session not recent"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/cross_device_tab_provider.h:CrossDeviceTabProviderEligibility) -->
 
 <enum name="DocumentProviderAllowedReason">
   <int value="0" label="Allowed"/>
@@ -214,17 +144,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.IfChange(EntryPreservationReason) -->
-
-<enum name="EntryPreservationReason">
-  <int value="1" label="MatchesDefaultSearchProvider"/>
-  <int value="2" label="MatchesOtherDefaultSearchProvider"/>
-  <int value="3" label="NotSafeForAutoreplace"/>
-  <int value="4" label="NonPrepopulatedFromRegulatoryProgram"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/util.cc:EntryPreservationReason) -->
-
 <!-- LINT.IfChange(FocusResultedInNavigationTypes) -->
 
 <enum name="FocusResultedInNavigationTypes">
@@ -233,8 +152,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="No navigation, with attachments"/>
   <int value="3" label="Navigation, with attachments"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/OmniboxMetrics.java:FocusResultedInNavigationTypes,//components/omnibox/browser/searchbox_utils.h:FocusResultedInNavigationType) -->
 
 <!-- LINT.IfChange(FuseboxAttachmentButtonType) -->
 
@@ -308,36 +225,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/fusebox/FuseboxMetrics.java:FuseboxTabAttachStartFailureReason) -->
 
-<!-- LINT.IfChange(GeolocationHeaderGetLocationOutcome) -->
-
-<enum name="GeolocationHeaderGetLocationOutcome">
-  <int value="0" label="Success"/>
-  <int value="1" label="No cached location"/>
-  <int value="2" label="Permission state mismatch"/>
-  <int value="3" label="Insecure connection"/>
-  <int value="4" label="Ineligible URL"/>
-  <int value="5" label="Header granularity mismatch"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/geolocation_header_service.h:GeolocationHeaderGetLocationOutcome) -->
-
-<!-- LINT.IfChange(GeolocationHeaderPrimeLocationOutcome) -->
-
-<enum name="GeolocationHeaderPrimeLocationOutcome">
-  <int value="0" label="Already bound"/>
-  <int value="1" label="No default search provider"/>
-  <int value="2"
-      label="Default search provider does not accept location header"/>
-  <int value="3" label="Invalid DSE URL or insecure connection"/>
-  <int value="4" label="Permission status mismatch"/>
-  <int value="5" label="Cached location is fresh"/>
-  <int value="6" label="Failed to connect to device geolocation service"/>
-  <int value="7" label="Triggered query for cached position only"/>
-  <int value="8" label="Triggered query for next position update"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/geolocation_header_service.h:GeolocationHeaderPrimeLocationOutcome) -->
-
 <enum name="GroupId">
   <summary>
     Suggestion group IDs toggled visible or hidden in the omnibox result list.
@@ -361,18 +248,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Entity"/>
   <int value="4" label="SearchTerms"/>
 </enum>
-
-<!-- LINT.IfChange(MigrationMatch) -->
-
-<enum name="MigrationMatch">
-  <int value="0" label="Exact Match"/>
-  <int value="1" label="Host Match"/>
-  <int value="2" label="IDs Don't Match"/>
-  <int value="3" label="Invalid Checked URL"/>
-  <int value="4" label="URL Mismatch"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/template_url_prepopulate_data_resolver.cc:MigrationMatch) -->
 
 <!-- LINT.IfChange(MobileFuseboxDriveDocumentType) -->
 
@@ -423,8 +298,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="@aimode starter pack engine"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/search_engines/search_engine_type.h:BuiltinEngineType) -->
-
 <enum name="OmniboxEnteredKeywordMode2">
   <int value="0" label="invalid"/>
   <int value="1" label="via tab"/>
@@ -461,28 +334,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/ui/omnibox/omnibox_everywhere/omnibox_everywhere_controller.h:OmniboxEverywhereInvocationSource) -->
-
-<!-- LINT.IfChange(OmniboxEverywhereScreenshareOption) -->
-
-<enum name="OmniboxEverywhereScreenshareOption">
-  <summary>The screensharing modality selected in Omnibox Everywhere.</summary>
-  <int value="0" label="Entire Screen"/>
-  <int value="1" label="Window"/>
-  <int value="2" label="Region Selection"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/omnibox_everywhere/omnibox_everywhere_ui.h:OmniboxEverywhereScreenshareOption) -->
-
-<!-- LINT.IfChange(OmniboxInlineLocationSuggestionShown) -->
-
-<enum name="OmniboxInlineLocationSuggestionShown">
-  <int value="0" label="No eligible suggestion found"/>
-  <int value="1"
-      label="Only parent suggestion shown (no inline location suggestion)"/>
-  <int value="2" label="Inline location suggestion shown"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/geolocation_header_service.h:OmniboxInlineLocationSuggestionShown) -->
 
 <!-- LINT.IfChange(OmniboxInputSource) -->
 
@@ -522,8 +373,6 @@ chromium-metrics-reviews@google.com.
   <int value="17" label="AimModelJuliett"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/omnibox/common/omnibox_metrics_utils.cc:ModelMode,//chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/fusebox/FuseboxMetrics.java:ModelMode) -->
-
 <!-- LINT.IfChange(OmniboxOutgoingPageDisposal) -->
 
 <enum name="OmniboxOutgoingPageDisposal">
@@ -545,16 +394,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/page_load_metrics/observers/omnibox_suggestion_used_page_load_metrics_observer.h:OmniboxOutgoingPageDisposal) -->
-
-<!-- LINT.IfChange(OmniboxPopupResultToContentReadyEarlyExitReason) -->
-
-<enum name="OmniboxPopupResultToContentReadyEarlyExitReason">
-  <int value="0" label="Unspecified"/>
-  <int value="1" label="No result ready time"/>
-  <int value="2" label="Visual state not ready"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/common/omnibox_metrics_utils.h:OmniboxPopupResultToContentReadyEarlyExitReason) -->
 
 <!-- LINT.IfChange(OmniboxPopupSharedContentSource) -->
 
@@ -595,23 +434,6 @@ chromium-metrics-reviews@google.com.
   <int value="12" label="SearchMore"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/omnibox/common/omnibox_metrics_utils.cc:ToolMode,//chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/fusebox/FuseboxMetrics.java:ToolMode) -->
-
-<!-- LINT.IfChange(OmniboxWebUIMatchActivationStatus) -->
-
-<enum name="OmniboxWebUIMatchActivationStatus">
-  <summary>
-    Status of an autocomplete match activation attempt from WebUI searchbox.
-  </summary>
-  <int value="0" label="Live result match"/>
-  <int value="1" label="Snapshot match"/>
-  <int value="2" label="Snapshot not found or evicted"/>
-  <int value="3" label="URL mismatch"/>
-  <int value="4" label="Index out of bounds"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.h:OmniboxWebUIMatchActivationStatus) -->
-
 <enum name="OmniboxWebUIRendererProcessGoneStatus">
   <int value="0" label="Normal termination"/>
   <int value="1" label="Abnormal termination"/>
@@ -645,70 +467,10 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/ui/omnibox/omnibox_view.cc:OpenMatchWithKeyboardModifiers) -->
 
-<!-- LINT.IfChange(PaywallSignal) -->
-
-<enum name="PaywallSignal">
-  <summary>
-    Indicates the paywall signal for a given page, if available.
-  </summary>
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Signal present"/>
-  <int value="2" label="Signal not present"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/lens_suggest_inputs_utils.h:PaywallSignal) -->
-
-<!-- LINT.IfChange(PrepopulatedEngineMigrationAction) -->
-
-<enum name="PrepopulatedEngineMigrationAction">
-  <int value="0" label="Migrated Default Provider"/>
-  <int value="1" label="Migrated Non-Default Engine"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/util.cc:PrepopulatedEngineMigrationAction) -->
-
-<!-- LINT.IfChange(ReconciliationType) -->
-
-<enum name="ReconciliationType">
-  <int value="0" label="No Reconciliation"/>
-  <int value="1" label="By prepopulate_id">Deprecated umbrella bucket</int>
-  <int value="2" label="By keyword"/>
-  <int value="3" label="By domain based keyword">
-    Deprecated umbrella bucket
-  </int>
-  <int value="4" label="By keyword (seznam migration)"/>
-  <int value="5" label="By keyword (yahoo migration)"/>
-  <int value="6" label="By prepopulate_id (global)"/>
-  <int value="7" label="By prepopulate_id (regional)"/>
-  <int value="8" label="By prepopulate_id (no match)">
-    Recorded when we attempt reconciliation by prepopulate_id but none of the
-    global nor regional buckets returned a match. The data provided will be set
-    without mixing in any prepopulated engine's data
-  </int>
-  <int value="9" label="By prepopulate_id (migration)"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/reconciling_template_url_data_holder.h:ReconciliationType) -->
-
 <enum name="RegulatoryExtensionVariant">
   <int value="0" label="Default extension"/>
   <int value="1" label="Android EEA"/>
 </enum>
-
-<!-- LINT.IfChange(RemoteRequestType) -->
-
-<enum name="RemoteRequestType">
-  <int value="0" label="search suggestion"/>
-  <int value="1" label="search suggestion warm-up"/>
-  <int value="2" label="search suggestion for images"/>
-  <int value="3" label="zero-prefix suggestion"/>
-  <int value="4" label="zero-prefix suggestion prefetching"/>
-  <int value="5" label="document suggestion"/>
-  <int value="6" label="suggestion deletion"/>
-  <int value="7" label="enterprise search aggregator suggestion"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/remote_suggestions_service.h:RemoteRequestType) -->
 
 <!-- LINT.IfChange(SearchPrefetchCacheAliasFallbackReasonEnum) -->
 
@@ -917,46 +679,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Aborted: Stopped with empty transcript"/>
 </enum>
 
-<!-- LINT.IfChange(VoiceSearchAction) -->
-
-<enum name="VoiceSearchAction">
-  <int value="0" label="Activated by clicking on the icon"/>
-  <int value="1" label="Activated by keyboard shortcut"/>
-  <int value="2"
-      label="(Obsolete) Closed overlay by a user's explicit action.
-             Deprecated as of 04/2026."/>
-  <int value="3" label="Submitted voice query"/>
-  <int value="4" label="Clicked on support link in error message"/>
-  <int value="5" label="Retried by clicking Try Again link"/>
-  <int value="6"
-      label="(Obsolete) Retried by clicking microphone button. Deprecated as
-             of 09/2022."/>
-  <int value="7" label="Stop voice search button clicked"/>
-  <int value="8" label="Resume voice search button clicked"/>
-  <int value="9" label="Voice Search Error That Does Not Cancel Voice Search"/>
-  <int value="10" label="Voice Search Error That Cancels Voice Search"/>
-  <int value="11" label="Voice Search Is Canceled By User"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/composebox/composebox_voice_search.ts:VoiceSearchAction) -->
-
-<!-- LINT.IfChange(VoiceSearchError) -->
-
-<enum name="VoiceSearchError">
-  <int value="0" label="&quot;aborted&quot; error"/>
-  <int value="1" label="&quot;audio-capture&quot; error"/>
-  <int value="2" label="&quot;bad-grammar&quot; error"/>
-  <int value="3" label="&quot;language-not-supported&quot; error"/>
-  <int value="4" label="&quot;network&quot; error"/>
-  <int value="5" label="&quot;no-match&quot; error"/>
-  <int value="6" label="&quot;no-speech&quot; error"/>
-  <int value="7" label="&quot;not-allowed&quot; error"/>
-  <int value="8" label="&quot;other&quot; error"/>
-  <int value="9" label="&quot;service-not-allowed&quot; error"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/composebox/composebox_voice_search.ts:VoiceSearchError) -->
-
 <!-- LINT.IfChange(VoiceSearchIntentLaunchResult) -->
 
 <enum name="VoiceSearchIntentLaunchResult">
@@ -966,29 +688,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/voice/VoiceRecognitionIntentHandler.java:VoiceSearchIntentLaunchResult) -->
-
-<!-- LINT.IfChange(VoiceSearchQuerySource) -->
-
-<enum name="VoiceSearchQuerySource">
-  <int value="0" label="NTP Realbox Classic Voice Input"/>
-  <int value="1" label="NTP Composebox Voice Input"/>
-  <int value="2" label="Omnibox Composebox Voice Input"/>
-  <int value="3" label="Nextbox Composebox Voice Input"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/composebox/composebox_voice_search.ts:VoiceSearchQuerySource) -->
-
-<!-- LINT.IfChange(VoiceSearchState) -->
-
-<enum name="VoiceSearchState">
-  <int value="0" label="Voice Search Button Clicked And Voice Search Started"/>
-  <int value="1" label="Voice Search Transcription Success"/>
-  <int value="2" label="Voice Search Error That Does Not Cancel Voice Search"/>
-  <int value="3" label="Voice Search Error That Cancels Voice Search"/>
-  <int value="4" label="Voice Search Is Canceled By User"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/search/constants.ts:VoiceSearchState) -->
 
 <enum name="ZeroSuggestEligibility">
   <int value="0" label="Eligible for current context and external conditions">

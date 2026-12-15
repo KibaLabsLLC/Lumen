@@ -25,7 +25,7 @@ class IncludedFilesTest(unittest.TestCase):
     mock_input_api.files = [
       MockFile('chrome/java/res_test/test.xml', lines),
       MockFile('ui/test/java/res/test.xml', lines),
-      MockFile('content/java/res_test/test.xml', lines),
+      MockFile('chrome/android/java/res_test/test.xml', lines),
       MockFile('components/test/java/res_test/test.xml', lines),
     ]
     self.assertEqual(4, len(list(checkxmlstyle.IncludedFiles(mock_input_api))))
@@ -36,7 +36,7 @@ class IncludedFilesTest(unittest.TestCase):
     mock_input_api.files = [
       MockFile('chrome/res_test/test.xml', lines),
       MockFile('ui/test/test.xml', lines),
-      MockFile('content/java/res.xml', lines),
+      MockFile('chrome/android/java/res.xml', lines),
       MockFile('components/java/test.xml', lines),
       MockFile('test/java/res/test.xml', lines),
     ]

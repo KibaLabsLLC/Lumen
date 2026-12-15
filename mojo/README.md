@@ -90,7 +90,6 @@ These APIs provide wrappers around low-level [system API](#c-system-api)
 concepts, presenting interfaces that are more idiomatic for the target language:
 
 - [**C++ System API**](/mojo/public/cpp/system/README.md)
-- [**JavaScript System API**](/third_party/blink/renderer/core/mojo/README.md)
 - [**Java System API**](/mojo/public/java/system/README.md)
 
 ## Bindings APIs

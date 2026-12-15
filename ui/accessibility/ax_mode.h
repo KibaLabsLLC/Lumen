@@ -46,7 +46,6 @@ class AX_BASE_EXPORT AXMode {
   //
   // Note that sometimes this mode will be set when kNativeAPI is not, when the
   // content layer embedder is providing accessibility support via some other
-  // mechanism other than what's implemented in content/browser.
   static constexpr uint32_t kWebContents = 1 << 1;
 
   // The accessibility tree will contain inline text boxes, which are

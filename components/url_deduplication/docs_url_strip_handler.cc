@@ -19,7 +19,6 @@
 
 // TODO(crbug.com/353966074) There is a plan to avoid/consolidate any
 //  duplicated code as this borrows from:
-//  components/omnibox/browser/document_provider.cc
 namespace {
 // Verify if the host could possibly be for a valid doc URL. This is a more
 // lightweight check than `ExtractDocIdFromUrl()`. It can be done before

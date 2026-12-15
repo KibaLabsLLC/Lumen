@@ -81,14 +81,10 @@ For official Android devices, WebView has the following capabilities.
   * **User Metrics (UMA)**: Yes, [with caveats](http://go/clank-webview/uma)
   * **Component Updater**: No
 
-## `//content` Embedders
 
 In addition to Chromium, there are a number of other of embedders of
-`//content`, such as projects like [Chromium Embedded Framework](https://bitbucket.org/chromiumembedded/cef),
 [Electron](http://electron.atom.io/) or Fuchsia's [WebEngine](https://chromium.googlesource.com/chromium/src/+/HEAD/fuchsia_web/webengine/).
 While `//net` does not directly support these consumers, it does support the
-`//content` embedding API that these projects use. Note that this excludes the
-[content_shell](../../content/shell) test framework.
 
   * **Supported Platforms**: Windows, macOS, Linux, Chromium OS, iOS, Android,
     Fuchsia
@@ -101,7 +97,6 @@ While `//net` does not directly support these consumers, it does support the
 
 ## Cronet
 
-[Cronet](../../components/cronet/README.md) is a version of the `//net`
 network stack for use in mobile applications on iOS and Android. While
 primarily targetting first-party Google applications, Cronet's status as an
 open-source project, similar to the Chromium browser, means that it may

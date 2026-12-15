@@ -422,7 +422,6 @@ void DOMAgent::SearchDomTree(const DOMAgent::Query& query_data,
 }
 
 // Code is based on InspectorDOMAgent::performSearch() from
-// src/third_party/blink/renderer/core/inspector/inspector_dom_agent.cc
 Response DOMAgent::performSearch(
     const protocol::String& whitespace_trimmed_query,
     std::optional<bool> optional_include_user_agent_shadow_dom,

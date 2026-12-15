@@ -11,7 +11,6 @@
 #include "base/values.h"
 #include "components/services/app_service/public/cpp/app_launch_util.h"
 #include "components/services/app_service/public/cpp/app_types.h"
-#include "components/sync/protocol/workspace_desk_specifics.pb.h"
 
 namespace apps {
 class AppRegistryCache;
@@ -53,7 +52,6 @@ int64_t TimeToProtoTime(const base::Time& t);
 // Creates a default template from policy.  Template will be created without
 // window information.  Expects a list value containing the different template
 // definitions.  Schema located at:
-// `components/policy/resources/templates/policy_definitions/miscellaneous/...
 // ...AppLaunchAutomation.yaml`
 std::vector<std::unique_ptr<ash::DeskTemplate>>
 ParseAdminTemplatesFromPolicyValue(const base::Value& value);

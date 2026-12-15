@@ -104,7 +104,6 @@ fetches and invokes the pinned `cargo` (see [`rustc` bootstrapping
 explanation](https://rustc-dev-guide.rust-lang.org/building/bootstrapping/what-bootstrapping-does.html),
 "pinned" is the "stage0" toolchain) to build and run `gnrt` with `fake_root` as
 the base workspace, generating an updated
-[`build/rust/std/rules/BUILD.gn`](https://crsrc.org/c/build/rust/std/rules/BUILD.gn)
 that has gn rules for the new standard library sources. For convenience when
 rolling Rust, this is one big `BUILD.gn` file as opposed to multiple files per
 crate. Note that because we do not ship cargo build files in
@@ -171,7 +170,6 @@ To generate `BUILD.gn` files for the crates with the `gnrt` tool:
 1. Run `gnrt` with the `gen` action:
    `out/gnrt/release/gnrt gen --for-std third_party/rust-src`.
 
-This will generate the `//build/rust/std/rules/BUILD.gn` file, with the changes
 visible in `git status` and can be added with `git add`.
 
 ## Local development

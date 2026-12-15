@@ -473,7 +473,7 @@ chromium-metrics-reviews@google.com.
 
 <histogram name="Stability.BadMessageTerminated.Content"
     enum="BadMessageReasonContent" expires_after="never">
-<!-- expires-never: Monitoring renderer kills triggered by //content. -->
+<!-- expires-never: Monitoring renderer kills triggered by the renderer. -->
 
   <owner>jam@chromium.org</owner>
   <owner>jamescook@chromium.org</owner>

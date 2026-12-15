@@ -37,15 +37,6 @@ chromium-metrics-reviews@google.com.
   <variant name="SwitchTab"/>
 </variants>
 
-<!-- LINT.IfChange(LanguageModelExpectedInputOrOutput) -->
-
-<variants name="LanguageModelExpectedInputOrOutput">
-  <variant name="ExpectedInputs" summary="Expected inputs."/>
-  <variant name="ExpectedOutputs" summary="Expected outputs."/>
-</variants>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/ai/language_model.cc:LanguageModelExpectedInputOrOutput) -->
-
 <variants name="LanguageModelFunctionName">
   <variant name="availability" summary="Check availability of the model."/>
   <variant name="create" summary="Create a session."/>
@@ -72,8 +63,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Translator" summary="AI translator session"/>
   <variant name="Writer" summary="AI writer session"/>
 </variants>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/ai/ai_metrics.h:AISessionType) -->
 
 <variants name="WritingAssistanceFunctionName">
   <variant name="availability" summary="Check availability of the model."/>
@@ -199,41 +188,6 @@ chromium-metrics-reviews@google.com.
     option. It is only recorded when the option is set.
   </summary>
   <token key="LanguageModelFunctionName" variants="LanguageModelFunctionName"/>
-</histogram>
-
-<histogram
-    name="AI.LanguageModel.APIUsage.{LanguageModelFunctionName}.{LanguageModelExpectedInputOrOutput}.Language"
-    enum="LocaleCodeBCP47" expires_after="2027-03-16">
-  <owner>iahouma@google.com</owner>
-  <owner>ohjerry@google.com</owner>
-  <owner>chrome-chia-dev@google.com</owner>
-  <owner>src/chrome/browser/ai/OWNERS</owner>
-  <summary>
-    This is recorded each time when the LanguageModel `create` or `availability`
-    function is invoked. It can be used to measure the usage of specified
-    expected input or output languages. option. It is only recorded when the
-    language(s) are specified.
-  </summary>
-  <token key="LanguageModelFunctionName" variants="LanguageModelFunctionName"/>
-  <token key="LanguageModelExpectedInputOrOutput"
-      variants="LanguageModelExpectedInputOrOutput"/>
-</histogram>
-
-<histogram
-    name="AI.LanguageModel.APIUsage.{LanguageModelFunctionName}.{LanguageModelExpectedInputOrOutput}.Type"
-    enum="LanguageModelInputType" expires_after="2027-05-23">
-  <owner>iahouma@google.com</owner>
-  <owner>ohjerry@google.com</owner>
-  <owner>chrome-chia-dev@google.com</owner>
-  <owner>src/chrome/browser/ai/OWNERS</owner>
-  <summary>
-    This is recorded each time when the LanguageModel `create` or `availability`
-    function is invoked. It can be used to measure the usage of the
-    `temperature` option. It is only recorded when the option is set.
-  </summary>
-  <token key="LanguageModelFunctionName" variants="LanguageModelFunctionName"/>
-  <token key="LanguageModelExpectedInputOrOutput"
-      variants="LanguageModelExpectedInputOrOutput"/>
 </histogram>
 
 <histogram name="AI.OverlayDialog.ToolCallInvoked.{ToolName}" enum="BooleanHit"

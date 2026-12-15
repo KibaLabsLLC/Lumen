@@ -63,7 +63,6 @@ class COMPONENT_EXPORT(TRACING_CPP) StartupTracingController {
   };
   static void SetUsingTemporaryFile(TempFilePolicy temp_file_policy);
 
-  // Set default basename for the trace output file to allow //content embedders
   // to customise it using some metadata (like test names).
   //
   // If --enable-trace-output is a directory (default value, empty, designated

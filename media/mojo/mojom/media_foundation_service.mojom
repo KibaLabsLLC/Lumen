@@ -44,7 +44,6 @@ interface MediaFoundationService {
 // A broker service to get the `MediaFoundationService`, needed to pass
 // parameters to preload the CDM before creating the `MediaFoundationService`.
 // It runs in the MediaFoundationCdm (utility) process and is connected from the
-// browser process (see content/browser/media/service_factory.cc). In the
 // process there should only be one `MediaFoundationServiceBroker` and one
 // `MediaFoundationService` instance running. As such `GetService()` should only
 // be called once and the subsequent calls will simply fail. When

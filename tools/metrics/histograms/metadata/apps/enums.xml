@@ -299,51 +299,6 @@ chromium-metrics-reviews@google.com.
   <int value="17" label="Page specific site data dialog"/>
 </enum>
 
-<!-- LINT.ThenChange(
-  //chromeos/ash/experiences/settings_ui/settings_app_manager.h:EntryPoint,
-  //ui/webui/resources/cr_components/app_management/constants.ts:AppManagementEntryPoint
-) -->
-
-<!-- LINT.IfChange(AppManagementUserAction) -->
-
-<enum name="AppManagementUserAction">
-  <int value="0" label="View opened"/>
-  <int value="1" label="More settings and permissions opened"/>
-  <int value="2" label="Uninstall dialog launched"/>
-  <int value="3" label="Pin to shelf turned on"/>
-  <int value="4" label="Pin to shelf turned off"/>
-  <int value="5" label="Notifications turned on"/>
-  <int value="6" label="Notifications turned off"/>
-  <int value="7" label="Location turned on"/>
-  <int value="8" label="Location turned off"/>
-  <int value="9" label="Camera turned on"/>
-  <int value="10" label="Camera turned off"/>
-  <int value="11" label="Microphone turned on"/>
-  <int value="12" label="Microphone turned off"/>
-  <int value="13" label="Contacts turned on"/>
-  <int value="14" label="Contacts turned off"/>
-  <int value="15" label="Storage turned on"/>
-  <int value="16" label="Storage turned off"/>
-  <int value="17" label="Printing turned on"/>
-  <int value="18" label="Printing turned off"/>
-  <int value="19" label="Resize Lock turned on"/>
-  <int value="20" label="Resize Lock turned off"/>
-  <int value="21" label="Preferred App turned on"/>
-  <int value="22" label="Preferred App turned off"/>
-  <int value="23" label="Supported Links list shown"/>
-  <int value="24" label="Overlapping apps dialog shown"/>
-  <int value="25" label="Window mode changed to browser"/>
-  <int value="26" label="Window mode changed to window"/>
-  <int value="27" label="Run on OS Login mode turned on"/>
-  <int value="28" label="Run on OS Login mode turned off"/>
-  <int value="29" label="File Handling turned on"/>
-  <int value="30" label="File Handling turned off"/>
-  <int value="31" label="File Handling overflow shown"/>
-  <int value="32" label="App Store Link clicked"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/app_management/constants.ts:AppManagementUserAction) -->
-
 <enum name="AppsCollectionsDismissedReason">
   <int value="0" label="Dismissed by Sorting"/>
   <int value="1" label="Dismissed by Nudge"/>

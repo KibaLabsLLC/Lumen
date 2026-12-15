@@ -64,7 +64,6 @@ interface FrameInterfaceFactory {
   [EnableIf=is_win]
   GetContentProtectionWindow() => (uint32 hwnd);
 
-  // Binds a generic media frame-bound interface. This is to allow //content
   // embedders to provide additional interfaces.
   BindEmbedderReceiver(mojo_base.mojom.GenericPendingReceiver receiver);
 };

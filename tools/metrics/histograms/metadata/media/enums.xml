@@ -2004,8 +2004,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="H265"/>
 </enum>
 
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/mediarecorder/video_track_recorder.h:CodecHistogram) -->
-
 <enum name="MediaRecorderVideoCodecImpl">
   <int value="0" label="Unknown"/>
   <int value="1" label="VP8_sw"/>
@@ -2426,15 +2424,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Hide"/>
 </enum>
 
-<!-- LINT.IfChange(PictureInPictureSizeConstraintResult) -->
-
-<enum name="PictureInPictureSizeConstraintResult">
-  <int value="0" label="SizeConstraintMet"/>
-  <int value="1" label="SizeConstraintNotMet"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/html/media/html_video_element.cc:PictureInPictureSizeConstraintResult) -->
-
 <!-- LINT.IfChange(PictureInPictureTuckedTypeEnum) -->
 
 <enum name="PictureInPictureTuckedType">
@@ -2533,55 +2522,7 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Remoting not permitted from the dialog"/>
 </enum>
 
-<!-- LINT.IfChange(RemotingStartTrigger) -->
-
-<enum name="RemotingStartTrigger">
-  <int value="0" label="Unknown start trigger"/>
-  <int value="1" label="Entered fullscreen"/>
-  <int value="2" label="Became dominant content"/>
-  <int value="3" label="Re-allowed by page"/>
-  <int value="4" label="Sink available"/>
-  <int value="5" label="Play command"/>
-  <int value="6" label="Supported audio codec"/>
-  <int value="7" label="Supported video codec"/>
-  <int value="8" label="Supported audio and video codec"/>
-  <int value="9" label="CDM ready"/>
-  <int value="10" label="Requested by browser"/>
-  <int value="11" label="Pixel rate ready"/>
-</enum>
-
 <!-- LINT.ThenChange(//media/remoting/triggers.h:StartTrigger) -->
-
-<!-- LINT.IfChange(RemotingStopTrigger) -->
-
-<enum name="RemotingStopTrigger">
-  <int value="0" label="Unknown stop trigger"/>
-  <int value="1" label="Route terminated"/>
-  <int value="2" label="Media element destroyed"/>
-  <int value="3" label="Exited fullscreen"/>
-  <int value="4" label="Became auxiliary content"/>
-  <int value="5" label="Disallowed by page"/>
-  <int value="6" label="Start race"/>
-  <int value="7" label="Unsupported audio codec"/>
-  <int value="8" label="Unsupported video codec"/>
-  <int value="9" label="Unsupported audio and video codec"/>
-  <int value="10" label="Decryption/CDM error"/>
-  <int value="11" label="Receiver initialize failed"/>
-  <int value="12" label="Receiver pipeline error"/>
-  <int value="13" label="Frame drop rate high"/>
-  <int value="14" label="Pacing too slowly"/>
-  <int value="15" label="Peers out-of-sync"/>
-  <int value="16" label="RPC invalid"/>
-  <int value="17" label="Data pipe create error"/>
-  <int value="18" label="Mojo disconnection"/>
-  <int value="19" label="Message send failure"/>
-  <int value="20" label="Data send failure"/>
-  <int value="21" label="Unexpected failure"/>
-  <int value="22" label="Service gone"/>
-  <int value="23" label="Disabled by user"/>
-  <int value="24" label="Data pipe write error"/>
-  <int value="25" label="Media element frozen"/>
-</enum>
 
 <!-- LINT.ThenChange(//media/remoting/triggers.h:StopTrigger) -->
 

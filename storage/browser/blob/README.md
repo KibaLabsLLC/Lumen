@@ -38,7 +38,6 @@ If the in-memory space for blobs is getting full, or a new blob is too large to
 be in-memory, then the blob system uses the disk. This can either be paging old
 blobs to disk, or saving the new too-large blob straight to disk.
 
-Blob reading goes through the mojom [Blob interface](../../../third_party/blink/public/mojom/blob/blob.mojom),
 where the renderer or browser calls the `ReadAll` or `ReadRange` methods to read
 the blob through a data pipe. This is implemented in the browser process in the
 `MojoBlobReader` class.
@@ -145,7 +144,6 @@ with the blob system, for example to read blobs they received.
 
 ## Blob Creation & Transportation
 
-New blobs are created through the [BlobRegistry](../../../third_party/blink/public/mojom/blob/blob_registry.mojom)
 mojo interface. In blink you can get a reference to this interface via
 `blink::BlobDataHandle::GetBlobRegistry()`. This interface has two methods to
 create a new blob. The `Register` method takes a blob description in the form of an array of

@@ -4,7 +4,6 @@
 
 The implementation of Web NFC in Chromium consists of two main parts:
 
-- The NFC module in Blink located at `third_party/blink/renderer/modules/nfc/`
   which contains Blink JavaScript bindings for Web NFC.
 - The browser side platform level adaptation located at `services/device/nfc`.
 
@@ -41,7 +40,6 @@ and [NdefMessageUtils].
 ## Testing:
 
 - Web platform tests are located in
-  `third_party/blink/web_tests/external/wpt/web-nfc/` and are a mirror of the
   [web-platform-tests GitHub repository].
 - NFC platform unit tests files for Android are [NFCTest.java] and
   [NfcBlocklistTest.java]

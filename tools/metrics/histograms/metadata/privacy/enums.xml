@@ -42,18 +42,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Custom scope"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/content_settings/core/common/content_settings_pattern.h:Scope) -->
-
-<!-- LINT.IfChange(CookieControlsMode) -->
-
-<enum name="CookieControlsMode">
-  <int value="0" label="Off"/>
-  <int value="1" label="BlockThirdParty"/>
-  <int value="2" label="IncognitoOnly"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/content_settings/core/browser/cookie_settings.h:CookieControlsMode, //chrome/browser/resources/settings/site_settings/constants.ts:CookieControlsMode) -->
-
 <!-- LINT.IfChange(DeleteBrowsingDataAction) -->
 
 <enum name="DeleteBrowsingDataAction">
@@ -67,50 +55,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="Page info permission reset"/>
   <int value="8" label="RWS delete all data"/>
 </enum>
-
-<!-- LINT.ThenChange(
-  //chrome/browser/resources/settings/metrics_browser_proxy.ts:DeleteBrowsingDataAction,
-  //components/browsing_data/core/browsing_data_utils.h:DeleteBrowsingDataAction
-) -->
-
-<!--LINT.IfChange(DeleteBrowsingDataDialogAction) -->
-
-<enum name="DeleteBrowsingDataDialogAction">
-  <int value="0" label="Browsing History Toggled On"/>
-  <int value="1" label="Browsing History Toggled Off"/>
-  <int value="2" label="Tabs Toggled On"/>
-  <int value="3" label="Tabs Toggled Off"/>
-  <int value="4" label="Site Data Toggled On"/>
-  <int value="5" label="Site Data Toggled Off"/>
-  <int value="6" label="Cache Toggled On"/>
-  <int value="7" label="Cache Toggled Off"/>
-  <int value="8" label="Passwords Toggled On"/>
-  <int value="9" label="Passwords Toggled Off"/>
-  <int value="10" label="Autofill Toggled On"/>
-  <int value="11" label="Autofill Toggled Off"/>
-  <int value="12" label="Confirm data type selection changes"/>
-  <int value="13" label="Cancel data type selection changes"/>
-  <int value="14" label="Sign out footer link opened"/>
-  <int value="15" label="Last 15 Minutes selected"/>
-  <int value="16" label="Last Hour selected"/>
-  <int value="17" label="Last day selected"/>
-  <int value="18" label="Last week selected"/>
-  <int value="19" label="Last four weeks selected"/>
-  <int value="20" label="Older than 30 days selected"/>
-  <int value="21" label="All time selected"/>
-  <int value="22" label="Browsing data row selected"/>
-  <int value="23" label="Search history link opened"/>
-  <int value="24" label="My Activity link opened"/>
-  <int value="25" label="Deletion selected"/>
-  <int value="26" label="Cancel selected"/>
-  <int value="27" label="Dialog dismissed implicitly"/>
-  <int value="28" label="Menu item entry point (i.e. three dot menu) selected"/>
-  <int value="29" label="History page entry point selected"/>
-  <int value="30" label="Privacy page entry point selected"/>
-  <int value="31" label="Keyboard entry point selected"/>
-</enum>
-
-<!--LINT.ThenChange(//components/browsing_data/core/browsing_data_utils.h:DeleteBrowsingDataDialogAction) -->
 
 <enum name="DIPSDeletionAction">
   <int value="0" label="Disallowed"/>
@@ -220,26 +164,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Any allowed third-party site data accesses"/>
   <int value="2" label="No third-party site data accesses"/>
 </enum>
-
-<!-- LINT.IfChange(UniversalOptOutEligibilitySystem) -->
-
-<enum name="UniversalOptOutEligibilitySystem">
-  <int value="0" label="Eligible via Account capabilities"/>
-  <int value="1" label="Ineligible via Account capabilities"/>
-  <int value="2" label="Eligible via Finch"/>
-  <int value="3" label="Ineligible via Finch"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/universal_optout/universal_optout_service.h:UniversalOptOutEligibilitySystem) -->
-
-<!-- LINT.IfChange(UniversalOptOutEligibilityTransition) -->
-
-<enum name="UniversalOptOutEligibilityTransition">
-  <int value="0" label="Ineligible to Eligible"/>
-  <int value="1" label="Eligible to Ineligible"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/universal_optout/universal_optout_service.h:UniversalOptOutEligibilityTransition) -->
 
 </enums>
 

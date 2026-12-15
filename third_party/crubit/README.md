@@ -21,7 +21,6 @@ to look in:
 * Build-time generated Crubit bindings for the Rust standard library:
   `out/.../gen/third_party/crubit/support/...`.
   (See also how `cpp_api_from_rust` and `h_out` attributes are used by
-  `build/rust/std/rules/BUILD.gn` and `build/rust/std/BUILD.gn.hbs`).
 
 Enabling `#include` paths that are unified across Chromium and
 other Crubit clients (e.g. google3) is desirable, because it

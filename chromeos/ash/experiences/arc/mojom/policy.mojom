@@ -64,7 +64,6 @@ enum CommandResultType {
 interface PolicyHost {
   // Get policies from Chrome OS, as JSON-encoded dictionary with the policies'
   // names as keys and their values as values. The list of possible policies can
-  // be found in components/policy/resources/policy_templates.json
   GetPolicies@0() => (string policies);
 
   // Pass a JSON with policy compliance details that reference fields in

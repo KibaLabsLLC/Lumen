@@ -45,11 +45,9 @@ config("cpuinfo_config") {
 # Build cpuinfo as a component on Linux to avoid the renderer-sandbox
 # initialization issue for the WebNN TFLite XNNPACK backend because cpuinfo
 # needs to access `/proc/cpuinfo` on that platform, and this must happen before
-# sandbox initialization. The `//content` and `//services/webnn` components are
 # separate shared libraries in a component build; if cpuinfo is statically
 # linked into each, they end up with independent copies of cpuinfo's static
 # state. By building cpuinfo as a single shared library, the initialization
-# performed pre-sandbox in `//content` is visible to `//services/webnn`.
 if (is_linux) {
   _cpuinfo_target_type = "component"
 } else {

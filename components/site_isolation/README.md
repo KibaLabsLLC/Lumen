@@ -2,7 +2,6 @@
 
 This directory provides support for [Site
 Isolation](https://www.chromium.org/Home/chromium-security/site-isolation/)
-that cannot live in //content yet needs to be shared across platforms that
 may not necessarily include //chrome. This mostly includes mechanisms for
 partial Site Isolation, such as loading the built-in list of isolated
 sites, managing preferences that store heuristically isolated sites where
@@ -14,4 +13,3 @@ while iOS (with Webkit) does not support Site Isolation at all. See
 for more details.
 
 Most of the core Site Isolation code can be found in
-[content/browser/](/content/browser/).

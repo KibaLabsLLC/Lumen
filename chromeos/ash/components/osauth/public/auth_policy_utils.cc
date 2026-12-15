@@ -26,7 +26,6 @@ constexpr auto kAuthFactorPolicyMap =
           {AshAuthFactor::kLocalPassword, AshAuthFactor::kCryptohomePin}},
          {"LOCAL_PASSWORD", {AshAuthFactor::kLocalPassword}},
          {"PIN", {AshAuthFactor::kCryptohomePin}}});
-// LINT.ThenChange(//components/policy/resources/templates/policy_definitions/Signin/AllowedLocalAuthFactors.yaml:LocalAuthFactorsPolicySchema)
 
 }  // namespace
 

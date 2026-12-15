@@ -31,7 +31,6 @@ MediaDrmBridgeClient* GetMediaDrmBridgeClient();
 
 using UUID = std::vector<uint8_t>;
 
-// A client interface for embedders (e.g. content/browser or content/gpu) to
 // provide customized additions to Android's media handling.
 class MEDIA_EXPORT MediaDrmBridgeClient {
  public:

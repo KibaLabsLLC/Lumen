@@ -187,7 +187,7 @@ def __input_deps(ctx):
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/NCrypt.h"),
             # device/fido/win/ includes "Combaseapi.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/Combaseapi.h"),
-            # components/device_signals/core/system_signals/win includes "wscapi.h"
+            # Windows target includes "wscapi.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/wscapi.h"),
             # net/proxy_resolution/win/ includes "dhcpcsdk.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/dhcpcsdk.h"),
@@ -239,7 +239,7 @@ def __input_deps(ctx):
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/XInput.h"),
             # chrome/credential_provider/gaiacp includes "Shlobj.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/Shlobj.h"),
-            # content/renderer includes "mlang.h"
+            # Windows target includes "mlang.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/mlang.h"),
             # components/storage_monitor includes "portabledevice.h"
             path.join(win_toolchain_dir, "Windows Kits/10/Include", sdk_version, "um/portabledevice.h"),

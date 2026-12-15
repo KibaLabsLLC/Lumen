@@ -8,7 +8,6 @@ For a long time Extension API schema files have used an old unmaintained IDL par
 ## Conversion Process
 When converting an IDL file a new file should be created in the same location as the old schema with the same name but using a `.webidl` suffix instead.
 Once the converted file has been created, it must be verified to have no differences from the output of the original by running the `tools/json_schema_compiler/web_idl_diff_tool.py` utility, which takes the filename of the old and the new schema as arguments.
-e.g. `tools/json_schema_compiler/web_idl_diff_tool.py extensions/common/api/alarms.idl extensions/common/api/alarms.webidl`
 Only after it is verified that there is no differences by the tool outputting `No difference found!`, the old `.idl` schema file can be moved to `tools/json_schema_compiler/test/converted_schemas/` along with a copy of the newly converted `.webidl` schema. Then `tools/json_schema_compiler/web_idl_diff_tool_test.py` should be updated to add these filenames to the `converted_schemas` array and `web_idl_diff_tool_test.py` should be run to verify it passes with the newly added entry.
 Finally, the associated `schema.gni` file with the old `.idl` filename will need to be updated to `.webidl`.
 

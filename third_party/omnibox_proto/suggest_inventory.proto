@@ -48,4 +48,3 @@ enum SuggestInventory {
   // Halloween).
   SUGGEST_INVENTORY_IMAGE_GEN_SEASONAL_PROMO = 16;
 }
-// LINT.ThenChange(//components/omnibox/browser/fusebox_action.mojom:SuggestInventory)

@@ -6817,51 +6817,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="Media.Midi.SendReceiveUsage{BackendType}"
-    enum="MidiSendReceiveUsage" expires_after="2027-12-01">
-  <owner>mjwilson@chromium.org</owner>
-  <owner>hongchan@chromium.org</owner>
-  <owner>src/third_party/blink/renderer/modules/webaudio/OWNERS</owner>
-  <summary>
-    Reports whether any data was sent or received by {BackendType}. Recorded
-    once per MidiManager instantiation, upon destruction. MidiManager is
-    instantiated when the first Web MIDI client starts a session, and destroyed
-    when the last client ends the session.
-
-    Warning: this histogram was expired from M86 to M91; data may be missing.
-  </summary>
-  <token key="BackendType">
-    <variant name="" summary="any kind of MidiManagers"/>
-    <variant name=".Usb" summary="a MidiManagerUsb"/>
-  </token>
-</histogram>
-
-<histogram name="Media.Midi.SysExMessageSizeUpTo1MB" units="bytes"
-    expires_after="2027-12-01">
-  <owner>mjwilson@chromium.org</owner>
-  <owner>hongchan@chromium.org</owner>
-  <owner>src/third_party/blink/renderer/modules/webaudio/OWNERS</owner>
-  <summary>
-    Reports sysex message size.
-
-    Warning: this histogram was expired from M86 to M91; data may be missing.
-  </summary>
-</histogram>
-
-<histogram name="Media.Midi.Usage" enum="MidiUsage" expires_after="2027-12-01">
-  <owner>mjwilson@chromium.org</owner>
-  <owner>hongchan@chromium.org</owner>
-  <owner>src/third_party/blink/renderer/modules/webaudio/OWNERS</owner>
-  <summary>
-    The MidiManager instance use count, but this is not intended to understand
-    the real API usage because this can be counted by feature scanning scripts
-    that are often used for footprinting. You may want to track SendReceiveUsage
-    to monitor only instances that actually send or receive MIDI messages.
-
-    Warning: this histogram was expired from M86 to M91; data may be missing.
-  </summary>
-</histogram>
-
 <histogram name="Media.MojoAudioDecoder.Initialized" enum="DecoderStatus"
     expires_after="2027-04-18">
   <owner>dalecurtis@chromium.org</owner>

@@ -14,7 +14,6 @@ modified, including that no responses have been added or removed.
 - **AI Agent Rules & Invariants:** [AGENTS.md](AGENTS.md)
 - **Parent Component README:** [`//components/web_package/README.md`](../README.md)
 - **Core IWA Component:**
-  [`//components/webapps/isolated_web_apps`](/components/webapps/isolated_web_apps/README.md)
 
 ## Integrity Block v2 & Multi-Signature Support
 

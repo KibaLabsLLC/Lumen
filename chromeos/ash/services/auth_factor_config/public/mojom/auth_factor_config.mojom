@@ -47,7 +47,6 @@ enum LocalAuthFactorsComplexity {
   kMedium,
   kHigh,
 };
-// LINT.ThenChange(//components/policy/resources/templates/policy_definitions/Signin/LocalAuthFactorsComplexity.yaml)
 
 // An interface for clients of |AuthFactorConfig| (see there for a list of
 // clients) that need to be notified if configuration of auth factors changes.

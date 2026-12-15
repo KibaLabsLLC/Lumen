@@ -36,7 +36,6 @@ namespace partition_alloc::internal::base {
 // operator and potentially enabling the -fomit-frame-pointer compiler flag.
 //
 // TODO(szager): The placement new operator which uses this tag is currently
-// defined in third_party/blink/renderer/platform/wtf/allocator/allocator.h,
 // in the global namespace. It should probably move to /base.
 //
 // It's unknown at the time of writing whether it still provides any benefit

@@ -180,9 +180,6 @@ def main():
         )
         features_name.append(feature_row['Feature name'])
 
-    # Update FET event
-    whats_new_util.UpdateWhatsNewFETEvent(milestone.lower())
-
     # Prepare and upload changes
     _FormatChanges()
     _AddChangesToBranch()

@@ -20,7 +20,6 @@ namespace {
 //
 // Parameters for simulating color vision changes.
 // Copied from the Javascript ColorEnhancer extension:
-//   ui/accessibility/extensions/colorenhancer/src/cvd.js
 // Initial source:
 //   http://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
 // Original Research Paper:
@@ -64,7 +63,6 @@ constexpr std::array<std::array<float, 3>, 27> kSimulationParams = {{
 // Returns a 3x3 matrix for simulating the given type of CVD with the given
 // severity.
 // Calculation from CVD.getCvdSimulationMatrix_ in
-// ui/accessibility/extensions/colorenhancer/src/cvd.js.
 gfx::Matrix3F GetCvdSimulationMatrix(ColorVisionCorrectionType type,
                                      float severity) {
   float severity_squared = severity * severity;

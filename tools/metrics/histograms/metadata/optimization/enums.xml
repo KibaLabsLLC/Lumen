@@ -26,38 +26,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(AIPageContentExtractionConcurrency) -->
-
-<enum name="AIPageContentExtractionConcurrency">
-  <int value="0" label="No active extraction"/>
-  <int value="1" label="Active extraction with matching options"/>
-  <int value="2" label="Active extraction with different options only"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_provider.cc:AIPageContentExtractionConcurrency) -->
-
-<!-- LINT.IfChange(AIPageContentExtractionStatus) -->
-
-<enum name="AIPageContentExtractionStatus">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Success"/>
-  <int value="2" label="Main frame not live"/>
-  <int value="3" label="Main frame timeout"/>
-  <int value="4" label="Main frame empty or disconnected renderer response"/>
-  <int value="5" label="Main frame redacted"/>
-  <int value="6" label="Main frame torn down"/>
-  <int value="7" label="Attribute type mismatch"/>
-  <int value="8" label="Missing iframe data"/>
-  <int value="9" label="Subframe torn down"/>
-  <int value="10" label="Iframe not child of current frame"/>
-  <int value="11" label="Remote frame has child nodes"/>
-  <int value="12" label="Remote frame has inline content"/>
-  <int value="13" label="Local frame missing content"/>
-  <int value="14" label="Unexpected iframe in popup"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_provider.h:AIPageContentExtractionStatus) -->
-
 <!-- LINT.IfChange(AIPageContentGetImageBytesStatus) -->
 
 <enum name="AIPageContentGetImageBytesStatus">
@@ -71,8 +39,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="No resource buffer"/>
   <int value="8" label="BigBuffer copy failed"/>
 </enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/content_extraction/ai_page_content_agent.cc:GetImageBytesStatus) -->
 
 <enum name="AIPageContentMode">
   <int value="0" label="Default"/>
@@ -143,8 +109,6 @@ chromium-metrics-reviews@google.com.
   <int value="14" label="LayaMlWint8"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/on_device_model_names.h:OnDeviceBaseModelEnum) -->
-
 <enum name="OnDeviceModelPerformanceClass">
   <int value="0" label="Unknown"/>
   <int value="1" label="Error"/>
@@ -157,16 +121,6 @@ chromium-metrics-reviews@google.com.
   <int value="8" label="GPU blocked"/>
   <int value="9" label="Failed to load library"/>
 </enum>
-
-<!-- LINT.IfChange(OnDeviceModelRegistrationMode) -->
-
-<enum name="OnDeviceModelRegistrationMode">
-  <int value="0" label="ForegroundOnDemand"/>
-  <int value="1" label="DeferredMeteredConnection"/>
-  <int value="2" label="PassiveBackground"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/manifest_broker/manifest_asset_manager.h:OnDeviceModelRegistrationMode) -->
 
 <!-- LINT.IfChange(OnDeviceModelUninstallReason) -->
 
@@ -181,26 +135,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="Evicted due to no recent usage"/>
   <int value="8" label="User requested uninstall"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/manifest_broker/manifest.h:UninstallReason) -->
-
-<!-- LINT.IfChange(OnDeviceModelUpdateAttemptOutcome) -->
-
-<enum name="OnDeviceModelUpdateAttemptOutcome">
-  <int value="0" label="Succeeded"/>
-  <int value="1" label="UpToDate"/>
-  <int value="2" label="DiskFull"/>
-  <int value="3" label="Cancelled"/>
-  <int value="4" label="PolicyOrMeteredSkipped"/>
-  <int value="5" label="CleanInstallDirFailed"/>
-  <int value="6" label="DownloadError"/>
-  <int value="7" label="UnpackError"/>
-  <int value="8" label="InstallError"/>
-  <int value="9" label="UpdateCheckError"/>
-  <int value="10" label="ServiceError"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/manifest_broker/manifest_asset_manager.h:OnDeviceModelUpdateAttemptOutcome) -->
 
 <enum name="OnDeviceModelValidationResult">
   <int value="0" label="Unknown"/>
@@ -228,8 +162,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Missing model execution feature"/>
   <int value="4" label="Unexpected model execution feature"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/android/android_manifest.h:LoadResult) -->
 
 <enum name="OptimizationGuideExecutionStatus">
   <int value="0" label="Unknown"/>
@@ -273,8 +205,6 @@ chromium-metrics-reviews@google.com.
     Fetch request was canceled before completion.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/hints/hints_fetcher.h:HintsFetcherRequestStatus) -->
 
 <enum name="OptimizationGuideModelDeliveryEvent">
   <int value="0" label="Unknown"/>
@@ -353,8 +283,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/model_execution_fetcher.h:ModelExecutionFetcherRequestStatus) -->
-
 <enum name="OptimizationGuideModelQualityLogsUploadStatus">
   <int value="0" label="Unknown"/>
   <int value="1" label="Upload Successful">Logs upload was successful.</int>
@@ -386,8 +314,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Extracted"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_content_annotations/content/annotate_page_content_request.h:Lifecycle) -->
-
 <enum name="OptimizationGuideOnDeviceAddContextResult">
   <int value="0" label="Used Server"/>
   <int value="1" label="Used on-device">
@@ -397,76 +323,6 @@ chromium-metrics-reviews@google.com.
     Failed to create the message, and as a result will use server.
   </int>
 </enum>
-
-<!-- LINT.IfChange(OptimizationGuideOnDeviceExecuteModelResult) -->
-
-<enum name="OptimizationGuideOnDeviceExecuteModelResult">
-  <int value="0" label="On-device not used">
-    Session was not eligible for on-device and the on-device model was not used.
-  </int>
-  <int value="1" label="Used on-device">
-    On-device model was used and it completed successfully.
-  </int>
-  <int value="2" label="Failed creating message">
-    Failed to create the message, and as a result used server.
-  </int>
-  <int value="3" label="Failed creating response">
-    Failed to create the response message.
-  </int>
-  <int value="4" label="Timed out">Timed out, and a result used server.</int>
-  <int value="5" label="Disconnect and maybe fallback">
-    Received a disconnect and maybe fallback.
-  </int>
-  <int value="6" label="Disconnect and cancel">
-    Received a disconnect and cancelled.
-  </int>
-  <int value="7" label="Cancelled">
-    Execution was cancelled because either AddContext or ExecuteModel was called
-    again, or the client cancelled the request.
-  </int>
-  <int value="8" label="Destroyed while waiting">
-    The Session was destroyed while waiting for a response. This likely means
-    the user closed the bubble before the response completed.
-  </int>
-  <int value="9" label="Used on-device, but output considered unsafe">
-    On-device model was used, it completed successfully, but considered unsafe.
-  </int>
-  <int value="10" label="Used on-device, but output contained PII">
-    On-device model was used, but was cancelled because it surfaced PII.
-  </int>
-  <int value="11" label="Used on-device, but output contained repeats">
-    On-device was used, but the output was rejected because it had repeats.
-  </int>
-  <int value="12"
-      label="Used on-device, but completed output did not have required safety
-             scores">
-    On-device was used, but the output was rejected because the completed
-    response did not have safety scores.
-  </int>
-  <int value="13"
-      label="Used on-device and got output, but the detected output language
-             is not supported by the safety model">
-    Used on-device and got output, but the detected output language is not
-    supported by the safety model
-  </int>
-  <int value="14"
-      label="Used on-device and got output, but failed to create remote text
-             safety request">
-    Used on-device and got output, but failed to create the remote text safety
-    request to evaluate safety of the response.
-  </int>
-  <int value="15"
-      label="Used on-device and got output, but remote text safety request
-             failed">
-    Used on-device and got output, but the remote text safety request failed to
-    evaluate safety of the response.
-  </int>
-  <int value="16" label="Used on-device, but a request safety check failed">
-    Used on-device, but a request safety check failed.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/on_device_telemetry_logger.h:OptimizationGuideOnDeviceExecuteModelResult) -->
 
 <!-- LINT.IfChange(OptimizationGuideOnDeviceModelEligibilityReason) -->
 
@@ -536,8 +392,6 @@ chromium-metrics-reviews@google.com.
     model.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/on_device_capability.h:OnDeviceModelEligibilityReason) -->
 
 <enum name="OptimizationGuideOptimizationFilterStatus">
   <int value="0" label="Found a server filter configuration">
@@ -631,8 +485,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="On hidden"/>
   <int value="2" label="On demand"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/page_content_annotations/content/annotate_page_content_request.h:TriggerSource) -->
 
 <enum name="OptimizationGuidePredictionModelDownloadState">
   <int value="0" label="Unknown"/>
@@ -769,8 +621,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Cancelled by destruction"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/remote_model_execution_session_impl.h:StreamingConnectionStatus) -->
-
 <!-- LINT.IfChange(OptimizationGuideStreamingDisconnectReason) -->
 
 <enum name="OptimizationGuideStreamingDisconnectReason">
@@ -781,8 +631,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Client error"/>
   <int value="5" label="Mojo pipe disconnected"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/remote_model_execution_session_impl.h:StreamingDisconnectReason) -->
 
 <enum name="OptimizationGuideUserFeedback">
   <int value="0" label="Unknown"/>
@@ -943,17 +791,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="ContentsDeletedOnTabUpdate"/>
 </enum>
 
-<!-- LINT.IfChange(PageContentExtractionEnablementReason) -->
-
-<enum name="PageContentExtractionEnablementReason">
-  <int value="0" label="Automatic extraction feature enabled"/>
-  <int value="1" label="Observer registered"/>
-  <int value="2" label="Allowed on-demand without observers"/>
-  <int value="3" label="Disabled: on-demand request denied"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/page_content_annotations/content/page_content_extraction_service.h:PageContentExtractionEnablementReason) -->
-
 <!-- LINT.IfChange(PageContentExtractionEnablementSource) -->
 
 <enum name="PageContentExtractionEnablementSource">
@@ -963,8 +800,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Both"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_content_annotations/content/page_content_extraction_service.cc:EnablementSource) -->
-
 <!-- LINT.IfChange(PageContentExtractionPDFDocumentStatus) -->
 
 <enum name="PageContentExtractionPDFDocumentStatus">
@@ -973,8 +808,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="PDFDocumentHelperUnavailable"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/page_content_annotations/content/annotate_page_content_request_metrics.h:PDFDocumentStatus) -->
-
 <!-- LINT.IfChange(PageContentExtractionRequestType) -->
 
 <enum name="PageContentExtractionRequestType">
@@ -982,8 +815,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="PdfText"/>
   <int value="2" label="PdfPageCount"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/page_content_annotations/content/annotate_page_content_request_metrics.h:ExtractionRequestType) -->
 
 </enums>
 

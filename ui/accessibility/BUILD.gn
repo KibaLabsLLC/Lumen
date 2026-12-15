@@ -366,7 +366,6 @@ test("accessibility_unittests") {
     "//ui/gfx:test_support",
   ]
 
-  # The Automation API unit tests went with V8 and //gin: they test the
   # JavaScript bridge to the accessibility tree, which LDE does not have.
 
   if (is_fuchsia) {

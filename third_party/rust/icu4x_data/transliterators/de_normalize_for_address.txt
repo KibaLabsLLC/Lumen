@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 #
 # German address normalization (`DE_NormalizForAddress`, `und-t-und-x0-afillde`).
-# Mirrors //components/autofill/core/browser/data_model/transliterator.cc.
 
 # Apply DIN 5007-2 umlaut expansion before stripping nonspacing marks.
 [ö {o\u0308} Ö {O\u0308}] → oe;

@@ -22,7 +22,6 @@ namespace base {
 // is fixed so that all bits can be held in an atomic integer.
 //
 // The implementation was inspired by
-// components/optimization_guide/core/bloom_filter.h, modified to be thread-safe
 // and take void* arguments.
 //
 // A Bloom filter can determine precisely that a pointer is NOT in the set, but

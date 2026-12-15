@@ -360,9 +360,6 @@
 [submodule "third_party/ukey2/src"]
 	path = third_party/ukey2/src
 	url = https://chromium.googlesource.com/external/github.com/google/ukey2
-[submodule "third_party/cros-components/src"]
-	path = third_party/cros-components/src
-	url = https://chromium.googlesource.com/external/google3/cros_components
 [submodule "third_party/libdisplay-info/src"]
 	path = third_party/libdisplay-info/src
 	url = https://chromium.googlesource.com/external/gitlab.freedesktop.org/emersion/libdisplay-info
@@ -638,13 +635,6 @@
 	path = internal
 	url = https://chrome-internal.googlesource.com/chrome/src-internal
 	gclient-condition = checkout_src_internal or checkout_src_internal_infra
-[submodule "agents/internal"]
-	path = agents/internal
-	url = https://chrome-internal.googlesource.com/chrome/agents-internal
-	gclient-condition = checkout_src_internal or checkout_src_internal_infra
-[submodule "agents/shared"]
-	path = agents/shared
-	url = https://chromium.googlesource.com/chromium/agents
 [submodule "third_party/android_prebuilts/build_tools"]
 	path = third_party/android_prebuilts/build_tools
 	url = https://android.googlesource.com/platform/prebuilts/build-tools
@@ -805,14 +795,6 @@
 	path = components/activity_reporter/internal
 	url = https://chrome-internal.googlesource.com/activity_reporter_internal
 	gclient-condition = checkout_src_internal
-[submodule "components/autofill/core/browser/geo/chrome_alternative_state_name_maps"]
-	path = components/autofill/core/browser/geo/chrome_alternative_state_name_maps
-	url = https://chrome-internal.googlesource.com/chrome/components/autofill_alternative_state_name_maps
-	gclient-condition = checkout_src_internal
-[submodule "components/autofill/core/browser/form_parsing/internal_resources"]
-	path = components/autofill/core/browser/form_parsing/internal_resources
-	url = https://chrome-internal.googlesource.com/chrome/components/autofill_regex_patterns
-	gclient-condition = checkout_src_internal
 [submodule "components/crash/core/app/internal"]
 	path = components/crash/core/app/internal
 	url = https://chrome-internal.googlesource.com/chrome/components/crash
@@ -825,22 +807,6 @@
 	path = components/metrics/internal
 	url = https://chrome-internal.googlesource.com/chrome/components/metrics/internal
 	gclient-condition = checkout_src_internal
-[submodule "components/ntp_tiles/resources/internal"]
-	path = components/ntp_tiles/resources/internal
-	url = https://chrome-internal.googlesource.com/chrome/components/ntp_tiles/resources
-	gclient-condition = checkout_src_internal
-[submodule "components/optimization_guide/internal"]
-	path = components/optimization_guide/internal
-	url = https://chrome-internal.googlesource.com/chrome/components/optimization_guide
-	gclient-condition = checkout_src_internal
-[submodule "components/personal_context/core/resources/internal"]
-	path = components/personal_context/core/resources/internal
-	url = https://chrome-internal.googlesource.com/chrome/components/personal_context/core/resources/internal
-	gclient-condition = checkout_src_internal
-[submodule "components/record_replay/internal"]
-	path = components/record_replay/internal
-	url = https://chrome-internal.googlesource.com/chrome/components/record_replay
-	gclient-condition = checkout_src_internal
 [submodule "components/resources/default_100_percent/google_chrome"]
 	path = components/resources/default_100_percent/google_chrome
 	url = https://chrome-internal.googlesource.com/chrome/components/default_100_percent/google_chrome
@@ -852,10 +818,6 @@
 [submodule "components/resources/default_300_percent/google_chrome"]
 	path = components/resources/default_300_percent/google_chrome
 	url = https://chrome-internal.googlesource.com/chrome/components/default_300_percent/google_chrome
-	gclient-condition = checkout_src_internal
-[submodule "components/safe_browsing/internal"]
-	path = components/safe_browsing/internal
-	url = https://chrome-internal.googlesource.com/chrome/components/safe_browsing/internal
 	gclient-condition = checkout_src_internal
 [submodule "components/site_isolation/internal"]
 	path = components/site_isolation/internal
@@ -872,10 +834,6 @@
 [submodule "components/vector_icons/google_chrome"]
 	path = components/vector_icons/google_chrome
 	url = https://chrome-internal.googlesource.com/chrome/vector_icons/google_chrome
-	gclient-condition = checkout_src_internal
-[submodule "content/test/data/plugin"]
-	path = content/test/data/plugin
-	url = https://chrome-internal.googlesource.com/chrome/data/chrome_plugin_tests
 	gclient-condition = checkout_src_internal
 [submodule "google_apis/internal"]
 	path = google_apis/internal
@@ -941,14 +899,6 @@
 	path = tools/perf/data
 	url = https://chrome-internal.googlesource.com/chrome/tools/perf/data
 	gclient-condition = checkout_src_internal
-[submodule "ui/file_manager/internal"]
-	path = ui/file_manager/internal
-	url = https://chrome-internal.googlesource.com/chrome/file_manager
-	gclient-condition = (checkout_chromeos or checkout_linux) and checkout_src_internal
-[submodule "ui/webui/internal"]
-	path = ui/webui/internal
-	url = https://chrome-internal.googlesource.com/chrome/ui-webui-internal
-	gclient-condition = checkout_chromeos and checkout_src_internal
 [submodule "webkit/data/bmp_decoder"]
 	path = webkit/data/bmp_decoder
 	url = https://chrome-internal.googlesource.com/chrome/data/bmp_decoder

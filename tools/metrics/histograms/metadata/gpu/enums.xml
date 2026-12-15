@@ -1066,29 +1066,6 @@ Called by update_gpu_driver_bug_workaround_entries.py.-->
 
 <!-- LINT.ThenChange(//gpu/command_buffer/service/gpu_persistent_cache.h:MetadataEvent) -->
 
-<enum name="GPUProcessLifetimeEvent">
-  <summary>
-    Lifetime events of the GPU Process, as defined in
-    content/browser/gpu/gpu_process_host.cc.
-  </summary>
-  <int value="0" label="Launched"/>
-  <int value="1" label="Died first time"/>
-  <int value="2" label="Died second time"/>
-  <int value="3" label="Died third time"/>
-  <int value="4" label="Died fourth time"/>
-  <int value="5" label="Died fifth time"/>
-  <int value="6" label="Died sixth time"/>
-</enum>
-
-<enum name="GpuTerminationOrigin">
-  <summary>
-    Return status re-encoded values from GpuTerminationOrigin as defined in
-    content/browser/gpu/gpu_process_host.h enum GpuTerminationOrigin.
-  </summary>
-  <int value="0" label="Unknown Origin">UNKNOWN_ORIGIN</int>
-  <int value="1" label="Ozone Wayland Proxy">OZONE_WAYLAND_PROXY</int>
-</enum>
-
 <enum name="GpuTerminationStatus">
   <summary>
     Return status re-encoded values from GetTerminationStatus as defined in

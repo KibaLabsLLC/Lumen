@@ -374,7 +374,6 @@ std::unique_ptr<HttpResponse> HandleSetHeader(const HttpRequest& request) {
 //
 // FILE_PATH points to the static test file. For example, a query like
 // /set-header-with-file/content/test/data/title1.html will returns the content
-// of the file at content/test/data/title1.html.
 // HEADERS is composed of a list of "key: value" pairs. Note that unlike how a
 // file is normally served by `HandleFileRequest()`, its static mock headers
 // from the other file FILE_PATH.mock-http-headers will NOT be used here.

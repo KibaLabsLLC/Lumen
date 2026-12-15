@@ -12,5 +12,4 @@ This also includes the scripts and images for the offline dino game.
 ---
 See also:
 - [components/neterror/](components/neterror/) for the code that utilises this template
-- [components/security_interstitials/core/common/resources/](components/security_interstitials/core/common/resources/) for commons CSS and JS files with security interstitials
 

@@ -4,7 +4,6 @@
 
 // Cross-platform client for the SocketBroker mojo API. This is only used by the
 // network service in production, but is public so that it can be used by
-// //content/browser/network/socket_broker_impl_browsertest.cc.
 
 #ifndef SERVICES_NETWORK_PUBLIC_CPP_SOCKET_BROKER_CLIENT_H_
 #define SERVICES_NETWORK_PUBLIC_CPP_SOCKET_BROKER_CLIENT_H_

@@ -985,7 +985,6 @@ NET_ERROR(TRUST_TOKEN_OPERATION_SUCCESS_WITHOUT_SENDING_REQUEST, -507)
 // LINT.IfChange(HTTPENGINE_PROVIDER_IN_USE)
 NET_ERROR(HTTPENGINE_PROVIDER_IN_USE, -508)
 // LINT.ThenChange(
-//      //components/cronet/android/java/src/org/chromium/net/impl/AndroidNetworkExceptionWrapper.java:HTTPENGINE_PROVIDER_IN_USE,
 //      //tools/metrics/histograms/enums.xml:HTTPResponseAndNetErrorCodes,
 //      //tools/metrics/histograms/enums.xml:NetErrorCodes,
 // )

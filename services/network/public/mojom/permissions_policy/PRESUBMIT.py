@@ -6,10 +6,6 @@
 See http://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts
 for more details about the presubmit API built into gcl.
 
-Note: This was copied from
-//third_party/blink/public/mojom/permissions_policy/PRESUBMIT.py
-TODO(crbug.com/40126948): Consider moving Document Policy out of Blink as well,
-at which point the two presubmits could be merged.
 """
 
 import os
@@ -60,7 +56,6 @@ def _import_path_util(input_api):
     )
 
 
-# Note: this function is copied from third_party/blink/renderer/build/scripts/json5_generator
 def _json5_load(lines):
     import re
     import ast

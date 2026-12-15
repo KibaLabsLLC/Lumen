@@ -25,11 +25,6 @@ pub struct ChromiumPaths {
     /// used in the Chromium GN build.
     pub rust_src_installed: &'static Path,
 
-    pub std_config_file: &'static Path,
-    pub std_build: &'static Path,
-    pub std_fake_root: &'static Path,
-    pub std_fake_root_config_template: &'static Path,
-    pub std_fake_root_cargo_template: &'static Path,
 
     pub third_party_cargo_root: &'static Path,
     pub third_party_config_file: &'static Path,
@@ -56,11 +51,6 @@ impl ChromiumPaths {
             // We tolerate the toolchain package dir being missing, as it's not checked out
             // on the bots that generate Clang/Rust rolls.
             rust_src_installed: Path::new(RUST_SRC_INSTALLED_DIR),
-            std_config_file: check_path(&cur_dir, STD_CONFIG_FILE)?,
-            std_build: check_path(&cur_dir, STD_BUILD_DIR)?,
-            std_fake_root: check_path(&cur_dir, STD_FAKE_ROOT)?,
-            std_fake_root_config_template: check_path(&cur_dir, STD_FAKE_ROOT_CONFIG_TEMPLATE)?,
-            std_fake_root_cargo_template: check_path(&cur_dir, STD_FAKE_ROOT_CARGO_TEMPLATE)?,
 
             third_party_cargo_root: check_path(&cur_dir, THIRD_PARTY_CARGO_ROOT)?,
             third_party_config_file: check_path(&cur_dir, THIRD_PARTY_CONFIG_FILE)?,
@@ -141,11 +131,6 @@ static RUST_SRC_LIBRARY_SUBDIR: &str = "library";
 static RUST_SRC_VENDOR_SUBDIR: &str = "library/vendor";
 static RUST_SRC_INSTALLED_DIR: &str = "third_party/rust-toolchain/lib/rustlib/src/rust";
 
-static STD_CONFIG_FILE: &str = "build/rust/std/gnrt_config.toml";
-static STD_BUILD_DIR: &str = "build/rust/std/rules";
-static STD_FAKE_ROOT: &str = "build/rust/std/fake_root";
-static STD_FAKE_ROOT_CONFIG_TEMPLATE: &str = "build/rust/std/fake_root/.cargo/config.toml.template";
-static STD_FAKE_ROOT_CARGO_TEMPLATE: &str = "build/rust/std/fake_root/Cargo.toml.template";
 
 static THIRD_PARTY_CARGO_ROOT: &str = "third_party/rust/chromium_crates_io";
 static THIRD_PARTY_CONFIG_FILE: &str = "third_party/rust/chromium_crates_io/gnrt_config.toml";

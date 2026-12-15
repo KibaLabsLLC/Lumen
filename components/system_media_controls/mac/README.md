@@ -14,7 +14,6 @@ This README.md primarily aims to overview the mac specific components of
 System Media Controls.
 
 For overview documentation see
-`//content/browser/media/system_media_controls/README.md`
 
 # Bridged system media controls
 
@@ -60,4 +59,3 @@ such as a request to pause or play.
 # Design docs
 
 Design docs are available in the overview documentation here:
-`//content/browser/media/system_media_controls/README.md`

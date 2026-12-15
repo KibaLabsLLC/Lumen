@@ -1132,67 +1132,6 @@
     },
   },
    {
-    'project': 'chrome',
-    'bucket': 'ci',
-    'name': 'internal.translatekit',
-    'mixins': [
-      'chrome-tester-service-account',
-    ],
-    'machines': {
-      'linux-translatekit-builder': {
-        'mixins': [
-          'chrome-swarming-pool',
-          'linux-jammy',
-          'x86-64',
-        ],
-        'test_suites': {
-           'isolated_scripts': 'translatekit_script_tests',
-        },
-        'os_type': 'linux',
-      },
-      'mac-arm64-translatekit-builder': {
-        'mixins': [
-          'chrome-swarming-pool',
-          'mac_default_arm64',
-        ],
-        'test_suites': {
-           'isolated_scripts': 'translatekit_script_tests',
-        },
-        'os_type': 'mac',
-      },
-      'mac-x64-translatekit-builder': {
-        'mixins': [
-          'chrome-swarming-pool',
-          'mac_15_x64',
-        ],
-        'test_suites': {
-           'isolated_scripts': 'translatekit_script_tests',
-        },
-        'os_type': 'mac',
-      },
-      'win32-translatekit-builder': {
-        'mixins': [
-          'chrome-swarming-pool',
-          'win10',
-        ],
-        'test_suites': {
-           'isolated_scripts': 'translatekit_script_tests',
-        },
-        'os_type': 'win',
-      },
-      'win64-translatekit-builder': {
-        'mixins': [
-          'chrome-swarming-pool',
-          'win10',
-        ],
-        'test_suites': {
-           'isolated_scripts': 'translatekit_script_tests',
-        },
-        'os_type': 'win',
-      },
-    },
-  },
-  {
     'name': 'tryserver.devtools-frontend',
     'mixins': ['chromium-tester-service-account'],
     'machines': {
@@ -1214,21 +1153,6 @@
         },
       },
     }
-  },
-  {
-    'name': 'tryserver.v8',
-    'mixins': ['chromium-tester-service-account'],
-    'machines': {
-      # Should be kept in sync with linux-blink-rel in tryserver.blink
-      'v8_linux_blink_rel': {
-        'mixins': [
-          'linux-jammy',
-        ],
-        'test_suites': {
-          'isolated_scripts': 'chromium_linux_blink_rel_isolated_scripts',
-        },
-      },
-    },
   },
   {
     'name': 'tryserver.webrtc',

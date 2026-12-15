@@ -225,7 +225,6 @@ consoles.console_view(
     ("fuchsia-x64-nest-sd", "p/chrome|official", "nest-x64"),
 )]
 
-exec("./ci/blink.infra.star")
 exec("./ci/checks.star")
 exec("./ci/chromium.star")
 exec("./ci/chromium.accessibility.star")

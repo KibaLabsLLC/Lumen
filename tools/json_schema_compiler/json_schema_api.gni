@@ -62,7 +62,6 @@ compiler_sources = [
                      "$compiler_root/namespace_resolver.py",
                      "$compiler_root/schema_loader.py",
                      "$compiler_root/schema_util.py",
-                     "$compiler_root/ts_definition_generator.py",
                      "$compiler_root/util_cc_helper.py",
                      "$compiler_root/web_idl_schema.py",
 

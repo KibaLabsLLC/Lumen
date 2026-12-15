@@ -27,7 +27,6 @@ making progress. This is a hang.
 A message pump is busy pumping millions of tasks and dispatches
 them quickly. The task at the end of the queue has to wait for up
 to 30s to get executed. This is not a hang. This is congestion.
-See //content/scheduler/responsiveness for more details.
 
 ## Design
 

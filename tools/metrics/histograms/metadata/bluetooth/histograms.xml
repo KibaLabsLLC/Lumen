@@ -2051,19 +2051,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="Bluetooth.Web.RequestDevice.RSSISignalStrength" units="dBm"
-    expires_after="2026-04-25">
-  <owner>mattreynolds@chromium.org</owner>
-  <owner>deviceapi-team@google.com</owner>
-  <summary>
-    Raw RSSI values provided to chooser, before processing them for display in
-    the Web Bluetooth chooser. This histogram is used to choose the 4 threshold
-    points used to display signal strength.
-
-    See //content/browser/bluetooth/bluetooth_device_chooser_controller.cc.
-  </summary>
-</histogram>
-
 <histogram name="Bluetooth.Web.RequestDevice.RSSISignalStrengthLevel"
     enum="WebBluetoothRSSISignalStrengthLevel" expires_after="2026-04-25">
   <owner>mattreynolds@chromium.org</owner>

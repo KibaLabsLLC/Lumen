@@ -102,8 +102,6 @@ BlinkGCPluginConsumer::BlinkGCPluginConsumer(
   options_.checked_directories.push_back("xfa/");
 
   // Ignore GC implementation files.
-  options_.ignored_directories.push_back(
-      "third_party/blink/renderer/platform/heap/collection_support/");
   options_.ignored_directories.push_back("v8/src/heap/cppgc/");
   options_.ignored_directories.push_back("v8/src/heap/cppgc-js/");
 }

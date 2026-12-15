@@ -6,7 +6,6 @@ to Chrome. See the [VRP FAQ](../../docs/security/vrp-faq.md) for details of how
 to submit reports making use of the flags.
 
 `//components/vrp_flags` is a base-like component that can be consumed
-by other components like `//components/viz` and `//content/browser`.
 
 ## Usage
 

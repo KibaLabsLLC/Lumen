@@ -30,7 +30,6 @@ enum class SystemWebAppType {
   // This App is only enabled on non-official builds. You can find a brief SWA
   // platform introduction (Google internal) at: http://go/system-web-apps.
   //
-  // Source: //ash/webui/sample_system_web_app_ui/
   // Contact: dominicshulz@google.com, ortuno@chromium.org
   SAMPLE = 3,
 
@@ -53,7 +52,6 @@ enum class SystemWebAppType {
   //
   // You can find information about this SWA at: http://go/shimless-ux.
   //
-  // Source: //ash/webui/shimless_rma/
   // Contact: cros-device-enablement@google.com
   SHIMLESS_RMA = 17,
 
@@ -63,14 +61,12 @@ enum class SystemWebAppType {
   // Prefer to file bugs to the internal Demo Mode component:
   // b/components/812312
   //
-  // Source: //ash/webui/demo_mode_app_ui/
   // Contact: cros-demo-mode-eng@google.com
   DEMO_MODE = 18,
 
   // OS FEEDBACK is a SWA that provides step by step guides to submit a
   // feedback report on Chrome OS.
   //
-  // Source: //ash/webui/os_feedback_ui
   // contact: cros-device-enablement@google.com
   OS_FEEDBACK = 19,
 
@@ -80,7 +76,6 @@ enum class SystemWebAppType {
   // custom-tailored instructional content that students can search and view at
   // home.
   //
-  // Source: //ash/webui/projector_app/
   // Contact: cros-projector@google.com
   // Buganizer component: b/components/1080013
   // This app is only included in Chrome-branded builds. Non-official builds
@@ -93,7 +88,6 @@ enum class SystemWebAppType {
   // FIRMWARE UPDATE App is SWA that lets users update all their peripheral
   // firmwares in one place.
   // You can find information about this SWA at: http://go/fwupd-app.
-  // Source: //ash/webui/firmware_update/
   // Contact: cros-device-enablement@google.com
   FIRMWARE_UPDATE = 22,
 
@@ -108,32 +102,27 @@ enum class SystemWebAppType {
 
   // VC Background allows users to control webcam settings, including blur and
   // background image.
-  // Source: //ash/webui/vc_background_ui/
   // Contact: assistive-eng@google.com
   VC_BACKGROUND = 25,
 
   // PRINT_PREVIEW_CROS = 26,
 
   // Mall is an app for finding and installing other apps.
-  // Source: //ash/webui/mall/
   // Contact: crosdev-commerce-eng@google.com
   MALL = 28,
 
   // CrOS SWA that performs a soft reset for the users.
-  // Source: //ash/webui/sanitize_ui/
   // Contact: behnoodm@google.com
   // Contact: cryptohome-core@google.com
   OS_SANITIZE = 29,
 
   // Recorder app for ChromeOS.
   //
-  // Source: //ash/webui/recorder_app_ui/
   // Contact: chromeos-recorder-app@google.com
   RECORDER = 30,
 
   // Graduation app for ChromeOS EDU users.
   //
-  // Source: //ash/webui/graduation_ui/
   // Contact: cros-families-eng@google.com
   GRADUATION = 31,
 
@@ -176,7 +165,6 @@ enum class SystemWebAppType {
   //    in policies.
   //
   // 8. Have one of System Web App Platform owners review the CL.
-  //    See: //ash/webui/PLATFORM_OWNERS
   kMaxValue = GRADUATION,
 };
 

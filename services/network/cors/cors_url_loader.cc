@@ -1577,7 +1577,6 @@ void CorsURLLoader::OnNetworkClientMojoDisconnect() {
 }
 
 // This should be identical to CalculateCorsFlag defined in
-// //third_party/blink/renderer/platform/loader/cors/cors.cc.
 void CorsURLLoader::SetCorsFlagIfNeeded() {
   if (fetch_cors_flag_) {
     return;

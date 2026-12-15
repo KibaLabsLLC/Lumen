@@ -1624,7 +1624,6 @@ std::vector<mojom::XRInputSourceStatePtr> ArCoreGl::GetInputSourceStates() {
     // Get a viewer-space ray from screen-space coordinates by applying the
     // inverse of the projection matrix. Z coordinate of -1 means the point will
     // be projected onto the projection matrix near plane. See also
-    // third_party/blink/renderer/modules/xr/xr_view.cc's UnprojectPointer.
     const float x_normalized =
         screen_last_touch.x() / screen_size_.width() * 2.f - 1.f;
     const float y_normalized =

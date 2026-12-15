@@ -57,25 +57,6 @@
     ],
     "skylab_tests": [
       {
-        "args": [
-          "--ozone-platform=headless"
-        ],
-        "autotest_name": "chromium",
-        "cros_board": "brya",
-        "cros_model": "kano",
-        "module_name": "//ui/aura:aura_unittests",
-        "module_scheme": "gtest",
-        "name": "aura_unittests LKGM",
-        "resultdb": {
-          "result_format": "gtest"
-        },
-        "shard_level_retries_on_ctp": 1,
-        "test": "aura_unittests",
-        "test_id_prefix": "ninja://ui/aura:aura_unittests/",
-        "use_lkgm": true,
-        "variant_id": "LKGM"
-      },
-      {
         "autotest_name": "chromium",
         "cros_board": "brya",
         "cros_model": "kano",

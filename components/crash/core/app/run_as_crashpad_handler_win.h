@@ -21,7 +21,6 @@ namespace crash_reporter {
 //
 // Normally, pass switches::kProcessType and switches::kCrashpadHandler for
 // process_type_switch and user_data_dir_switch. These are accepted as
-// parameters because this component does not have access to content/, where
 // those variables live.
 int RunAsCrashpadHandler(const base::CommandLine& command_line,
                          const base::FilePath& user_data_dir,

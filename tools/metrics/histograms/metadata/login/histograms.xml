@@ -138,20 +138,6 @@ chromium-metrics-reviews@google.com.
   </token>
 </histogram>
 
-<histogram name="Login.InvalidCombinationsOfAllowedUsersPolicies"
-    enum="AllowedUsersPoliciesInvalidState" expires_after="2027-03-31">
-  <owner>emaamari@google.com</owner>
-  <owner>src/chromeos/ash/components/policy/OWNERS</owner>
-  <summary>
-    Chrome OS histogram that keeps track of cases where devices have an invalid
-    combination of allow_new_users and user_allowlist policies. This is emitted
-    during the decoding of login policies.
-
-    Warning: this histogram was expired from 2024-02-25 to 2025-03-14; data may
-    be missing.
-  </summary>
-</histogram>
-
 <histogram name="Login.IsTokenHandleInSyncWithRefreshTokenPostRefactoring"
     enum="Boolean" expires_after="2027-03-31">
   <owner>emaamari@google.com</owner>

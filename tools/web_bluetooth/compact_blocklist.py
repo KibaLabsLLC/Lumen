@@ -8,7 +8,6 @@ expected by ContentBrowserClient#GetWebBluetoothBlocklist.
 
 See:
 https://github.com/WebBluetoothCG/registries/blob/master/gatt_blocklist.txt
-content/public/browser/content_browser_client.h
 
 Usage:
   compact_blocklist.py <gatt_blocklist.txt>

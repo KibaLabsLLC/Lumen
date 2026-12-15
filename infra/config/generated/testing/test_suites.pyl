@@ -25,10 +25,8 @@
           ],
           'args': [
             '--num-retries=3',
-            '--test-list=../../third_party/blink/web_tests/TestLists/ppapi',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -43,10 +41,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -75,10 +71,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -111,10 +105,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -146,10 +138,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -181,10 +171,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -216,10 +204,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -251,10 +237,8 @@
       'chrome_ai_wpt_tests_manifest_cpu': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -286,10 +270,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -318,10 +300,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -354,10 +334,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -389,10 +367,8 @@
       'chrome_ai_wpt_tests_manifest_cpu_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -421,10 +397,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -457,10 +431,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -492,10 +464,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -531,10 +501,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -570,10 +538,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -609,10 +575,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -648,10 +612,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -683,10 +645,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4_conversation': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4_conversation.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -718,10 +678,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier_gemma4': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier_gemma4.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -753,10 +711,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -788,10 +744,8 @@
       'chrome_ai_wpt_tests_manifest_cpu': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_cpu.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -820,10 +774,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_high_tier': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_high_tier.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -856,10 +808,8 @@
       'chrome_ai_wpt_tests_manifest_gpu_low_tier': {
         'test_common': {
           'args': [
-            '--manifest-test-config=../../components/optimization_guide/internal/testing/configs/manifest_test_config_gpu_low_tier.json',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1571,7 +1521,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1592,7 +1541,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1609,10 +1557,8 @@
             'has_native_resultdb_integration',
           ],
           'args': [
-            '--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1634,11 +1580,8 @@
             'reftest',
             'crashtest',
             'print-reftest',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1799,7 +1742,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1823,7 +1765,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1844,11 +1785,8 @@
           'args': [
             '--flag-specific=highdpi',
             '--skipped=always',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -1979,7 +1917,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -2656,7 +2593,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -2679,7 +2615,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -2699,11 +2634,8 @@
           ],
           'args': [
             '--flag-specific=disable-site-isolation-trials',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -2724,7 +2656,6 @@
             '--test-type=wdspec',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -3028,7 +2959,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -3040,8 +2970,6 @@
           '--additional-driver-flag=--enable-features=Vulkan',
           '--additional-driver-flag=--use-webgpu-power-preference=default-high-performance',
           '--ignore-default-expectations',
-          '--additional-expectations=../../third_party/blink/web_tests/OptimizationGuideExpectations',
-          '--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/optimization_guide.filter',
         ],
       },
     },
@@ -3075,10 +3003,8 @@
             'has_native_resultdb_integration',
           ],
           'args': [
-            '--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -3104,7 +3030,6 @@
             '--num-retries=3',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],
@@ -3133,11 +3058,8 @@
             'reftest',
             'crashtest',
             'print-reftest',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter',
-            '--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter',
           ],
           'merge': {
-            'script': '//third_party/blink/tools/merge_web_test_results.py',
             'args': [
               '--verbose',
             ],

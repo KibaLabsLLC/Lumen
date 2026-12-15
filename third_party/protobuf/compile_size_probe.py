@@ -16,7 +16,7 @@ measures compiled machine code and data tables linked into Chrome. During a
    or `MergeImpl` increase compiled symbol sizes across thousands of `.pb.o`
    files even when the `#include` graph is unchanged.
 
-When saving or measuring without a baseline, this standalone CLI probes three
+When saving or measuring without a baseline, this standalone CLI probes
 representative translation units (plus any extra translation units passed via
 `--tu`); when comparing against a saved baseline via `--compare`, it probes the
 baseline's translation units (or the subset selected via `--tu`):
@@ -24,12 +24,6 @@ baseline's translation units (or the subset selected via `--tu`):
 1. `gen/net/cert/root_store_proto_lite/duration.pb.cc`: A tiny generated
    message dominated by protobuf runtime headers, Abseil, and libc++, isolating
    constant per-file header weight and baseline per-message symbol sizes.
-2. `gen/components/sync/protocol/sync_entity.pb.cc`: A large generated Chrome
-   Sync message where roughly half of the compiler input is generated `.pb.h`
-   code, exposing `protoc` codegen growth in methods like `ByteSizeLong` and
-   `MergeImpl`.
-3. `components/sync/model/processor_entity.cc`: An ordinary hand-written C++
-   translation unit that `#include`s large generated protobuf headers.
 
 Because `compiler_inputs_size.py` relies on `system_headers_in_deps=true`
 (which passes `-MD` instead of `-MMD` in `//build/toolchain/gcc_toolchain.gni`)
@@ -85,8 +79,6 @@ _BASELINE_SUBDIRECTORY_NAME = '.compile_size_probe'
 
 DEFAULT_TRANSLATION_UNITS: tuple[str, ...] = (
     'gen/net/cert/root_store_proto_lite/duration.pb.cc',
-    'gen/components/sync/protocol/sync_entity.pb.cc',
-    'components/sync/model/processor_entity.cc',
 )
 
 _TOP_LEVEL_VARIABLE_PATTERN = re.compile(
@@ -130,9 +122,7 @@ class NinjaCompileRule:
     """Represents the resolved Ninja `cxx` build edge for a translation unit.
 
     Attributes:
-      translation_unit: Normalized translation unit path (such as
-        `gen/net/cert/root_store_proto_lite/duration.pb.cc` or
-        `components/sync/model/processor_entity.cc`).
+      translation_unit: Normalized translation unit path.
       ninja_source_path: Source path as written in the `.ninja` build edge,
         relative to `build_directory`.
       object_target: Output `.o` target path relative to `build_directory`.

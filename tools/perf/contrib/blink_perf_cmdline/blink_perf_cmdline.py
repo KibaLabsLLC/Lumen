@@ -23,7 +23,6 @@ class BlinkPerfAll(blink_perf._BlinkPerfBenchmark):
         'Path to blink perf tests. Could be an absolute '
         'path, a relative path with respect to your '
         'current directory or a relative path with '
-        'respect to third_party/blink/perf_tests)'
       ),
     )
 

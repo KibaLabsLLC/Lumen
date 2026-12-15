@@ -9,15 +9,12 @@ import json
 import os.path as path
 import sys
 
-_COMPILE_JS = '//third_party/closure_compiler/compile_js.gni'
 _COMPILED_RESOURCES_TEMPLATE = '''
 # Copyright %d The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 #
 # NOTE: Created with %s, please do not edit.
-
-import("%s")
 
 %s
 '''.strip()
@@ -75,7 +72,7 @@ def main(created_by, input_files):
     current_year = 2021
     print(
       _COMPILED_RESOURCES_TEMPLATE
-      % (current_year, created_by, _COMPILE_JS, targets)
+      % (current_year, created_by, targets)
     )
 
 

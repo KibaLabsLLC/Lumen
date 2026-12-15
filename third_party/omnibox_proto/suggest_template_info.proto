@@ -36,7 +36,6 @@ message SuggestTemplateInfo {
     // Suggestions with rich image only (e.g. create image suggestions).
     RICH_IMAGE = 4;
   }
-// LINT.ThenChange(//components/omnibox/browser/searchbox.mojom:SuggestStyle)
 
   // The style of the suggestion.
   optional StandardSuggestStyle style = 1;

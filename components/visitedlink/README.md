@@ -83,7 +83,6 @@ above and abide by layering constraints.
 - `common/`: contains code with read-only permissions to the in-memory
   hashtable, both (Partitioned)VisitedLinkWriter and VisitedLinkReader inherit
   and have access to code stored in common.
-- `core/`: contains code which does not depend on `content/` and as such may be
   included in classes in this directory; can be accessed in codepaths used in
   iOS-builds, i.e. HistoryService, without encountering layering errors.
 - `test/`: contains test code.
@@ -168,7 +167,6 @@ needs to have write capabilities. The common functions such as fingerprint
 computation and hashtable lookup are provided by the `VisitedLinkCommon` class
 in `components/visitedlink/common/visitedlink_common.h`. The renderer uses the
 `VisitedLinkReader` object in
-`components/visitedlink/renderer/visitedlink_reader.h` which just provides the
 capability to receive the hashtable information from the browser, map it into
 memory, and set it up for querying.
 

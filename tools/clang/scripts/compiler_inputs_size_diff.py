@@ -17,13 +17,7 @@ After: 345.43 GiB (370904487700)
 Delta: +2.03 GiB (+2175111273)
 Delta %: 0.59%
 [...]
-third_party/blink/renderer/core/dom/node.cc      +601503
-third_party/blink/renderer/core/frame/frame.cc   +560405
-third_party/blink/renderer/core/fetch/body.cc    -75
-third_party/blink/renderer/core/url/dom_url.cc   -75
-third_party/blink/renderer/modules/ml/ml.cc      -75
 chrome/browser/ui/browser.cc                     -287
-content/browser/browser_interface_binders.cc     -287
 [...]
 
 Test this code with:

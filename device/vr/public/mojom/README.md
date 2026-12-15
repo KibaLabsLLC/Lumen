@@ -27,7 +27,6 @@ camera frame.
 
 # Renderer <-> Browser interfaces (defined in vr_service.mojom)
 VRService - Lives in the browser process (implemented by `VRServiceImpl` in
-`content/`). It is the main entry point for WebXR, corresponding to a single
 document/frame. It is used to request sessions and check support.
 
 VRServiceClient - Lives in the renderer process. It is notified of top-level XR

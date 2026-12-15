@@ -15,7 +15,6 @@ namespace cc {
 // This is used for ContentCapture in blink to capture on-screen content, the
 // NodeId shall be set to DrawTextBlobOp when blink paints the main text
 // content of page; for ContentCapture, please refer to
-// third_party/blink/renderer/core/content_capture/README.md
 using NodeId = int;
 
 static const NodeId kInvalidNodeId = 0;

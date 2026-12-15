@@ -39,20 +39,6 @@ targets.compile_target(
 )
 
 targets.compile_target(
-    name = "blink_platform_nocompile_tests",
-    label = "//third_party/blink/renderer/platform:blink_platform_nocompile_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "blink_probes_nocompile_tests",
-    label = "//third_party/blink/renderer/core/probe:blink_probes_nocompile_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
     name = "blink_tests",
     label = "//:blink_tests",
 )
@@ -182,62 +168,8 @@ targets.compile_target(
 )
 
 targets.compile_target(
-    name = "components/media_router/common/providers/cast/channel",
-    label = "//components/media_router/common/providers/cast/channel:cast_channel",
-)
-
-targets.compile_target(
-    name = "components/media_router/common/providers/cast/channel:unit_tests",
-    label = "//components/media_router/common/providers/cast/channel:unit_tests",
-)
-
-targets.compile_target(
-    name = "components/media_router/common/providers/cast/certificate",
-    label = "//components/media_router/common/providers/cast/certificate",
-)
-
-targets.compile_target(
-    name = "components/media_router/common/providers/cast/certificate:unit_tests",
-    label = "//components/media_router/common/providers/cast/certificate:unit_tests",
-)
-
-targets.compile_target(
-    name = "components/mirroring/browser",
-    label = "//components/mirroring/browser:browser",
-)
-
-targets.compile_target(
-    name = "components/mirroring/service:mirroring_service",
-    label = "//components/mirroring/service:mirrroring_service",
-)
-
-targets.compile_target(
-    name = "components/mirroring:mirroring_tests",
-    label = "//components/mirroring:mirroring_tests",
-)
-
-targets.compile_target(
-    name = "components/mirroring:mirroring_unittests",
-    label = "//components/mirroring:mirroring_unittests",
-)
-
-targets.compile_target(
     name = "components/openscreen_platform",
     label = "//components/openscreen_platform",
-)
-
-targets.compile_target(
-    name = "content_shell",
-    label = "//content/shell:content_shell",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "content_nocompile_tests",
-    label = "//content/test:content_nocompile_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
 )
 
 targets.compile_target(
@@ -250,27 +182,6 @@ targets.compile_target(
 targets.compile_target(
     name = "core_runtime_starboard",
     label = "//chromecast/cast_core:core_runtime_starboard",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "cronet_gn2bp_aosp_feedback_loop",
-    label = "//components/cronet/android:cronet_gn2bp_aosp_feedback_loop",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "cronet_package",
-    label = "//components/cronet:cronet_package",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "cronet_package_ci",
-    label = "//components/cronet/android:cronet_package_ci",
     # All references have been moved to starlark
     skip_usage_check = True,
 )
@@ -339,11 +250,6 @@ targets.compile_target(
     name = "nacl_helper_bootstrap",
     label = "//native_client/src/trusted/service_runtime/linux:bootstrap",
     skip_usage_check = True,
-)
-
-targets.compile_target(
-    name = "ondevice_model_benchmark",
-    label = "//components/optimization_guide/internal:ondevice_model_benchmark",
 )
 
 targets.compile_target(

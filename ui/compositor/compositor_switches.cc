@@ -28,7 +28,6 @@ const char kDisableVsyncForTests[] = "disable-vsync-for-tests";
 namespace ui {
 
 bool IsUIZeroCopyEnabled() {
-  // Match the behavior of IsZeroCopyUploadEnabled() in content/browser/gpu.
   const base::CommandLine& command_line =
       *base::CommandLine::ForCurrentProcess();
 #if BUILDFLAG(IS_APPLE)

@@ -80,16 +80,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/webauthn/webauthn_metrics_util.h:AmbientInitialUiMode) -->
 
-<!-- LINT.IfChange(AmbientRequestedCredentialTypes) -->
-
-<enum name="AmbientRequestedCredentialTypes">
-  <int value="0" label="Passkeys only"/>
-  <int value="1" label="Passwords only"/>
-  <int value="2" label="Passkeys and passwords"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/webauth/authenticator_common_impl.cc:AmbientRequestedCredentialTypes) -->
-
 <!-- LINT.IfChange(AmbientUkmBubbleOutcome) -->
 
 <enum name="AmbientUkmBubbleOutcome">
@@ -130,17 +120,6 @@ chromium-metrics-reviews@google.com.
   <int value="8"
       label="A PIN change request is triggered because the user has no UV"/>
 </enum>
-
-<!-- LINT.IfChange(CmtgDeviceKeysResult) -->
-
-<enum name="CmtgDeviceKeysResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="Network error"/>
-  <int value="2" label="Parse error"/>
-  <int value="3" label="Access token error"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/webauthn/core/browser/cryptauth_cmtg_device_key_provider.h:CmtgDeviceKeysResult) -->
 
 <!-- LINT.IfChange(CombinedSelectorAction) -->
 
@@ -199,8 +178,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Error: Proto Parse Failure"/>
   <int value="5" label="Error: Fetch Already In Progress"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/webauthn/core/browser/device_authorization/device_authorization_metrics.h:DeviceAuthorizationFetchResultForUMA) -->
 
 <!-- LINT.IfChange(EnclaveManagerActionOutcome) -->
 
@@ -299,48 +276,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.IfChange(GmsCoreGetCredentialsResultEnum) -->
 
-<enum name="GmsCoreGetCredentialsResult">
-  <int value="0" label="CacheSuccess">
-    The passkey cache service returned credentials successfully.
-  </int>
-  <int value="1" label="CacheFailureFallbackSuccess">
-    The passkey cache service failed, but the fallback to the FIDO2 API
-    succeeded.
-  </int>
-  <int value="2" label="CacheFailureFallbackFailure">
-    The passkey cache service failed, and the fallback to the FIDO2 API also
-    failed.
-  </int>
-  <int value="3" label="Fido2Success">
-    The FIDO2 API was used directly and succeeded.
-  </int>
-  <int value="4" label="Fido2Failure">
-    The FIDO2 API was used directly and failed.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java:GmsCoreGetCredentialsResult) -->
-
-<!-- LINT.IfChange(GmsCoreSkippedCacheReason) -->
-
-<enum name="GmsCoreSkippedCacheReason">
-  <int value="0" label="GoogleRp">The request is for a Google passkey.</int>
-  <int value="1" label="PaymentRequest">
-    The request is associated with payments.
-  </int>
-  <int value="2" label="ModalAllowListRequest">
-    This is a modal WebAuthn request with an allow list.
-  </int>
-  <int value="3" label="(obsolete) FeatureDisabled">
-    Use of the metadata cache is disabled in Chrome. Removed in M144.
-  </int>
-  <int value="4" label="OldGmsCoreVersion">
-    The current GMS Core version does not support the metadata cache.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java:GmsCoreSkippedCacheReason) -->
-
 <enum name="GPMGetAssertionEvents">
   <int value="0" label="Started - GPM passkey selected"/>
   <int value="1" label="Success - Authentication complete"/>
@@ -374,27 +309,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/webauthn/enclave_manager.h:ICloudRecoveryAccountStateUsage) -->
-
-<!-- LINT.IfChange(ImportedPasskeyStatus) -->
-
-<enum name="ImportedPasskeyStatus">
-  <int value="0" label="Ok"/>
-  <int value="1" label="Credential ID too short"/>
-  <int value="2" label="Credential ID too long"/>
-  <int value="3" label="User ID too long"/>
-  <int value="4" label="Private key missing"/>
-  <int value="5" label="RP ID missing"/>
-  <int value="6" label="Private key invalid"/>
-  <int value="7" label="Private key unsupported algorithm"/>
-  <int value="8" label="Encryption failed"/>
-  <int value="9" label="HMAC secret invalid size"/>
-  <int value="10" label="HMAC secret unsupported algorithm"/>
-  <int value="11" label="Large blob required fields missing"/>
-  <int value="12" label="Large blob compressed size too big"/>
-  <int value="13" label="Large blob uncompressed size too big"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/webauthn/core/browser/import/imported_passkey_checker.h:ImportedPasskeyStatus) -->
 
 <enum name="OnboardingEvents">
   <int value="0" label="Started (Create GPM passkey dialog shown)"/>
@@ -502,8 +416,6 @@ chromium-metrics-reviews@google.com.
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//components/webauthn/android/java/src/org/chromium/components/webauthn/AndroidApiCallMetrics.java:ApiCallEvent) -->
-
 <enum name="WebAuthenticationCableV2TunnelEvent">
   <int value="0"
       label="Tunnel attempt started for QR- or extension-based connection"/>
@@ -572,8 +484,6 @@ chromium-metrics-reviews@google.com.
   <int value="24" label="Android Identity Credentials Module success"/>
   <int value="25" label="Android Identity Credentials Module error"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/webauth/authenticator_request_outcome_enums.h:CredentialRequestResult) -->
 
 <!-- LINT.IfChange(WebAuthenticationDeduplicatedType) -->
 
@@ -748,8 +658,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Timeout"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/public/browser/authenticator_request_client_delegate.h:ImmediateMediationRejectionReason) -->
-
 <!-- LINT.IfChange(WebAuthenticationIOSContentAreaEvent) -->
 
 <enum name="WebAuthenticationIOSContentAreaEvent">
@@ -794,8 +702,6 @@ chromium-metrics-reviews@google.com.
     Page requested a WebAuthn signalAllAcceptedCredentials call.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/webauthn/ios/passkey_tab_helper.h) -->
 
 <enum name="WebAuthenticationMacOSPasskeysPermission">
   <int value="0" label="Requested permission during a create() call"/>
@@ -934,22 +840,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="WebAuthn Passkey Upgrade Request"/>
   <int value="4" label="WebAuthn Immediate Get Request"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/webauth/authenticator_request_outcome_enums.h:AuthenticationRequestMode) -->
-
-<!-- LINT.IfChange(WebAuthenticationResidentKeyRequirement) -->
-
-<enum name="WebAuthenticationResidentKeyRequirement">
-  <int value="0" label="Unspecified"/>
-  <int value="1" label="residentKey Discouraged"/>
-  <int value="2" label="residentKey Preferred"/>
-  <int value="3" label="residentKey Required"/>
-  <int value="4" label="requireResidentKey True"/>
-  <int value="5" label="requireResidentKey False"/>
-  <int value="6" label="residentKey provided with an unknown value"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/credentialmanagement/authentication_credentials_container.cc:WebAuthenticationResidentKeyRequirement) -->
 
 <!-- LINT.IfChange(WebAuthenticationUnexportableKeyProviderType) -->
 

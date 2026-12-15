@@ -188,12 +188,6 @@ targets.binaries.windowed_test_launcher(
 )
 
 targets.binaries.windowed_test_launcher(
-    name = "ash_webui_unittests",
-    label = "//ash/webui:ash_webui_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.windowed_test_launcher(
     name = "ash_unittests",
     label = "//ash:ash_unittests",
     module_scheme = "gtest",
@@ -254,24 +248,6 @@ targets.binaries.console_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.console_test_launcher(
-    name = "blink_fuzzer_unittests",
-    label = "//third_party/blink/renderer/platform:blink_fuzzer_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "blink_heap_unittests",
-    label = "//third_party/blink/renderer/platform/heap:blink_heap_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "blink_platform_unittests",
-    label = "//third_party/blink/renderer/platform:blink_platform_unittests",
-    module_scheme = "gtest",
-)
-
 targets.binaries.generated_script(
     name = "blink_python_tests",
     label = "//:blink_python_tests",
@@ -281,57 +257,6 @@ targets.binaries.generated_script(
         enable = True,
     ),
     module_scheme = "pyunit",
-)
-
-targets.binaries.script(
-    name = "blink_pytype",
-    label = "//third_party/blink/tools:blink_pytype",
-    script = "//third_party/blink/tools/run_pytype.py",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "single",
-)
-
-targets.binaries.console_test_launcher(
-    name = "blink_unittests",
-    label = "//third_party/blink/renderer/controller:blink_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.generated_script(
-    name = "blink_web_tests",
-    label = "//:blink_web_tests",
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
-targets.binaries.generated_script(
-    name = "blink_wpt_tests",
-    label = "//:blink_wpt_tests",
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-        "--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/content_shell.filter",
-        "--inverted-test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/chrome.filter",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
 )
 
 targets.binaries.console_test_launcher(
@@ -567,12 +492,6 @@ targets.binaries.generated_script(
 )
 
 targets.binaries.console_test_launcher(
-    name = "chrome_ml_unittests",
-    label = "//components/optimization_guide/internal:chrome_ml_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
     name = "chrome_public_apk_baseline_profile_generator",
     label = "//chrome/test/android:chrome_public_apk_baseline_profile_generator",
     # All references have been moved to starlark
@@ -619,25 +538,6 @@ targets.binaries.console_test_launcher(
     # All references have been moved to starlark
     skip_usage_check = True,
     module_scheme = "junit",
-)
-
-targets.binaries.generated_script(
-    name = "chrome_public_wpt",
-    label = "//chrome/android:chrome_public_wpt",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
 )
 
 targets.binaries.generated_script(
@@ -693,42 +593,6 @@ targets.binaries.windowed_test_launcher(
     name = "chromeos_integration_tests",
     label = "//chrome/test:chromeos_integration_tests",
     module_scheme = "gtest",
-)
-
-targets.binaries.generated_script(
-    name = "chrome_wpt_tests",
-    label = "//:chrome_wpt_tests",
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
-targets.binaries.generated_script(
-    name = "chrome_ios_wpt",
-    label = "//ios/chrome/test/wpt:chrome_ios_wpt",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
 )
 
 targets.binaries.script(
@@ -833,135 +697,9 @@ targets.binaries.windowed_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.windowed_test_launcher(
-    name = "content_browsertests",
-    label = "//content/test:content_browsertests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.generated_script(
-    name = "content_junit_tests",
-    label = "//content/public/android:content_junit_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.script(
-    name = "content_shell_crash_test",
-    label = "//content/shell:content_shell_crash_test",
-    script = "//testing/scripts/content_shell_crash_test.py",
-    resultdb = targets.resultdb(
-        enable = True,
-        result_format = "single",
-    ),
-    module_scheme = "single",
-)
-
-targets.binaries.script(
-    name = "content_shell_freeze_test",
-    label = "//content/shell:content_shell_freeze_test",
-    script = "//content/shell/tools/aaudio_freezer_integration_test.py",
-    skip_usage_check = True,
-    resultdb = targets.resultdb(
-        enable = True,
-        result_format = "single",
-    ),
-    module_scheme = "single",
-)
-
-targets.binaries.console_test_launcher(
-    name = "content_shell_test_apk",
-    label = "//content/shell/android:content_shell_test_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.windowed_test_launcher(
-    name = "content_unittests",
-    label = "//content/test:content_unittests",
-    module_scheme = "gtest",
-)
-
 targets.binaries.console_test_launcher(
     name = "crashpad_tests",
     label = "//third_party/crashpad/crashpad:crashpad_tests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_sample_test_apk",
-    label = "//components/cronet/android:cronet_sample_test_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.generated_script(
-    name = "cronet_sizes",
-    label = "//components/cronet/android:cronet_sizes",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    merge = targets.merge(
-        script = "//tools/perf/process_perf_results.py",
-        args = [
-            "--upload-skia-json",
-        ],
-    ),
-    resultdb = targets.resultdb(
-        enable = True,
-        result_format = "single",
-        result_file = "${ISOLATED_OUTDIR}/sizes/test_results.json",
-    ),
-    module_scheme = "single",
-)
-
-targets.binaries.generated_script(
-    name = "cronet_python_unittests",
-    label = "//components/cronet/testing:cronet_python_unittests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "pyunit",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_smoketests_apk",
-    label = "//components/cronet/android:cronet_smoketests_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_smoketests_missing_native_library_instrumentation_apk",
-    label = "//components/cronet/android:cronet_smoketests_missing_native_library_instrumentation_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_smoketests_platform_only_instrumentation_apk",
-    label = "//components/cronet/android:cronet_smoketests_platform_only_instrumentation_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_test_instrumentation_apk",
-    label = "//components/cronet/android:cronet_test_instrumentation_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
-targets.binaries.console_test_launcher(
-    name = "cronet_unittests_android",
-    label = "//components/cronet/android:cronet_unittests_android",
-    # All references have been moved to starlark
-    skip_usage_check = True,
     module_scheme = "gtest",
 )
 
@@ -1182,23 +920,6 @@ targets.binaries.console_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.generated_script(
-    name = "headless_shell_wpt",
-    label = "//:headless_shell_wpt",
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
 targets.binaries.console_test_launcher(
     name = "video_decode_accelerator_tests",
     label = "//media/gpu/test:video_decode_accelerator_tests",
@@ -1280,12 +1001,6 @@ targets.binaries.console_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.console_test_launcher(
-    name = "gin_unittests",
-    label = "//gin:gin_unittests",
-    module_scheme = "gtest",
-)
-
 targets.binaries.windowed_test_launcher(
     name = "gl_tests",
     label = "//gpu:gl_tests",
@@ -1339,15 +1054,6 @@ targets.binaries.script(
     ],
 )
 
-targets.binaries.script(
-    name = "gpu_pytype",
-    label = "//content/test:gpu_pytype",
-    script = "//content/test/gpu/run_pytype.py",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "single",
-)
-
 targets.binaries.windowed_test_launcher(
     name = "gpu_unittests",
     label = "//gpu:gpu_unittests",
@@ -1372,18 +1078,6 @@ targets.binaries.script(
 targets.binaries.console_test_launcher(
     name = "gwp_asan_unittests",
     label = "//components/gwp_asan:gwp_asan_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "headless_browsertests",
-    label = "//headless:headless_browsertests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "headless_unittests",
-    label = "//headless:headless_unittests",
     module_scheme = "gtest",
 )
 
@@ -1726,18 +1420,6 @@ targets.binaries.console_test_launcher(
 )
 
 targets.binaries.generated_script(
-    name = "model_validation_tests",
-    label = "//components/optimization_guide/internal/testing:model_validation_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "model_validation_tests_light",
-    label = "//components/optimization_guide/internal/testing:model_validation_tests_light",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
     name = "module_installer_junit_tests",
     label = "//components/module_installer/android:module_installer_junit_tests",
     # All references have been moved to starlark
@@ -1841,84 +1523,11 @@ targets.binaries.windowed_test_launcher(
     module_scheme = "gtest",
 )
 
-targets.binaries.generated_script(
-    name = "ondevice_stability_tests",
-    label = "//components/optimization_guide/internal/testing:ondevice_stability_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "ondevice_stability_tests_light",
-    label = "//components/optimization_guide/internal/testing:ondevice_stability_tests_light",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "ondevice_api_scrape_tests",
-    label = "//components/optimization_guide/internal/testing:ondevice_api_scrape_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "litert_e2e_tests",
-    label = "//components/optimization_guide/internal/testing:litert_e2e_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "litert_conversation_e2e_tests",
-    label = "//components/optimization_guide/internal/testing:litert_conversation_e2e_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "litert_lm_advanced_main_legacy_tests",
-    label = "//components/optimization_guide/internal/testing:litert_lm_advanced_main_legacy_tests",
-    module_scheme = "flat",
-)
-
-targets.binaries.generated_script(
-    name = "chrome_ai_wpt_tests",
-    label = "//components/optimization_guide/internal/testing:chrome_ai_wpt_tests",
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
-targets.binaries.generated_script(
-    name = "one_time_tokens_junit_tests",
-    label = "//components/one_time_tokens/android/backend/sms:one_time_tokens_junit_tests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "junit",
-)
-
 targets.binaries.console_test_launcher(
     name = "openscreen_unittests",
     label = "//chrome/browser/media/router:openscreen_unittests",
     # All references have been moved to starlark
     skip_usage_check = True,
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "optimization_guide_gpu_unittests",
-    label = "//components/optimization_guide/internal:optimization_guide_gpu_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "optimization_guide_unittests",
-    label = "//components/optimization_guide/internal:optimization_guide_unittests",
     module_scheme = "gtest",
 )
 
@@ -2021,17 +1630,6 @@ targets.binaries.generated_script(
 )
 
 targets.binaries.script(
-    name = "performance_web_engine_test_suite",
-    label = "//content/test:performance_web_engine_test_suite",
-    script = "//testing/scripts/run_performance_tests.py",
-    args = [
-        "../../content/test/gpu/run_telemetry_benchmark_fuchsia.py",
-        "--per-test-logs-dir",
-    ],
-    module_scheme = "single",
-)
-
-targets.binaries.script(
     name = "performance_webview_test_suite",
     label = "//chrome/test:performance_webview_test_suite",
     script = "//third_party/catapult/devil/devil/android/tools/system_app.py",
@@ -2054,14 +1652,6 @@ targets.binaries.script(
     args = [
         "../../tools/polymer/run_polymer_tools_tests.py",
     ],
-    module_scheme = "pyunit",
-)
-
-targets.binaries.generated_script(
-    name = "webui_resources_tools_python_unittests",
-    label = "//ui/webui/resources/tools:webui_resources_tools_python_unittests",
-    # All references are in starlark.
-    skip_usage_check = True,
     module_scheme = "pyunit",
 )
 
@@ -2109,24 +1699,6 @@ targets.binaries.windowed_test_launcher(
     name = "remoting_unittests",
     label = "//remoting:remoting_unittests",
     module_scheme = "gtest",
-)
-
-targets.binaries.generated_script(
-    name = "resource_sizes_cronet_sample_apk",
-    label = "//components/cronet/android:resource_sizes_cronet_sample_apk",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    merge = targets.merge(
-        script = "//tools/perf/process_perf_results.py",
-        args = [
-            "--upload-skia-json",
-        ],
-    ),
-    resultdb = targets.resultdb(
-        enable = True,
-        result_format = "single",
-    ),
-    module_scheme = "single",
 )
 
 targets.binaries.console_test_launcher(
@@ -2265,44 +1837,6 @@ targets.binaries.console_test_launcher(
 )
 
 targets.binaries.generated_script(
-    name = "system_webview_wpt",
-    label = "//android_webview/test:system_webview_wpt",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
-targets.binaries.generated_script(
-    name = "system_webview_wpt_64",
-    label = "//android_webview/test:system_webview_wpt_64",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    results_handler = "layout tests",
-    args = [
-        "--results-directory",
-        "${ISOLATED_OUTDIR}",
-    ],
-    merge = targets.merge(
-        script = "//third_party/blink/tools/merge_web_test_results.py",
-        args = [
-            "--verbose",
-        ],
-    ),
-    module_scheme = "webtest",
-)
-
-targets.binaries.generated_script(
     name = "telemetry_gpu_integration_test",
     label = "//chrome/test:telemetry_gpu_integration_test",
 )
@@ -2310,44 +1844,6 @@ targets.binaries.generated_script(
 targets.binaries.generated_script(
     name = "telemetry_gpu_integration_test_android_chrome",
     label = "//chrome/test:telemetry_gpu_integration_test_android_chrome",
-)
-
-targets.binaries.script(
-    name = "telemetry_gpu_integration_test_android_webview",
-    label = "//chrome/test:telemetry_gpu_integration_test_android_webview",
-    script = "//testing/scripts/run_gpu_integration_test_as_googletest.py",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    args = [
-        "../../content/test/gpu/run_gpu_integration_test.py",
-    ],
-)
-
-targets.binaries.script(
-    name = "telemetry_gpu_integration_test_fuchsia",
-    label = "//content/test:telemetry_gpu_integration_test_fuchsia",
-    script = "//testing/scripts/run_gpu_integration_test_as_googletest.py",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    args = [
-        "../../content/test/gpu/run_gpu_integration_test_fuchsia.py",
-        "--logs-dir",
-        "${ISOLATED_OUTDIR}",
-    ],
-)
-
-targets.binaries.script(
-    name = "telemetry_gpu_unittests",
-    label = "//chrome/test:telemetry_gpu_unittests",
-    script = "//testing/scripts/run_telemetry_as_googletest.py",
-    args = [
-        "../../content/test/gpu/run_unittests.py",
-        "-v",
-    ],
-    resultdb = targets.resultdb(
-        enable = True,
-    ),
-    module_scheme = "flat",
 )
 
 # This isolate is used by
@@ -2577,14 +2073,6 @@ targets.binaries.generated_script(
     module_scheme = "pyunit",
 )
 
-targets.binaries.windowed_test_launcher(
-    name = "views_examples_unittests",
-    label = "//ui/views/examples:views_examples_unittests",
-    # All references have been moved to starlark
-    skip_usage_check = True,
-    module_scheme = "gtest",
-)
-
 targets.binaries.script(
     name = "views_perftests",
     label = "//ui/views:views_perftests",
@@ -2771,19 +2259,6 @@ targets.binaries.generated_script(
 )
 
 targets.binaries.generated_script(
-    name = "webdriver_bidi_unittests",
-    label = "//third_party/chromium-bidi:webdriver_bidi_unittests",
-    skip_usage_check = True,
-    module_scheme = "mocha",
-)
-
-targets.binaries.generated_script(
-    name = "webdriver_bidi_e2e_tests",
-    label = "//third_party/chromium-bidi:webdriver_bidi_e2e_tests",
-    skip_usage_check = True,
-)
-
-targets.binaries.generated_script(
     name = "webgpu_blink_web_tests",
     label = "//:webgpu_blink_web_tests",
     # All references have been moved to starlark
@@ -2897,12 +2372,6 @@ targets.binaries.console_test_launcher(
 targets.binaries.windowed_test_launcher(
     name = "wm_unittests",
     label = "//ui/wm:wm_unittests",
-    module_scheme = "gtest",
-)
-
-targets.binaries.console_test_launcher(
-    name = "wtf_unittests",
-    label = "//third_party/blink/renderer/platform/wtf:wtf_unittests",
     module_scheme = "gtest",
 )
 

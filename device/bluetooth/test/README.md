@@ -5,8 +5,6 @@ the Bluetooth component.
 
 There are also notable higher level bluetooth tests:
 
-*   [Extensions](/extensions/browser/api/bluetooth/)
-*   [Web Bluetooth](/third_party/blink/renderer/modules/bluetooth/README.md)
 
 
 ## Client Testing
@@ -50,9 +48,7 @@ Design Doc:
 ## BluetoothEmulation support in Chrome Devtools Protocol
 
 The `BluetoothEmulation` domain in
-[Chrome Devtools Protocol](third_party/blink/public/devtools_protocol/browser_protocol.pdl)
 now supports Bluetooth Device Emulation via the FakeBluetooth backend implemented in
-content/browser/devtools/protocol/bluetooth_emulation_handler.h.
 
 ## Implementation Testing
 

@@ -37,7 +37,6 @@ struct SkFontConfigInterfaceFontIdentityHash {
 // requirements) may be called on any thread. (Because of this restriction,
 // also see the FontServiceThread class.)
 //
-// This is the mojo equivalent to content/common/font_config_ipc_linux.h
 class FontLoader : public SkFontConfigInterface {
  public:
   explicit FontLoader(

@@ -25,7 +25,6 @@ mojo::PendingRemote<mojom::TrashService> LaunchTrashService() {
   if (launcher)
     return launcher.Run();
 
-  // There is no service process host without content/.
   return mojo::PendingRemote<mojom::TrashService>();
 }
 

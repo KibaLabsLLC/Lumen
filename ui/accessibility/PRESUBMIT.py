@@ -9,7 +9,6 @@ import os
 import re
 
 AX_MOJOM = 'ui/accessibility/ax_enums.mojom'
-AUTOMATION_IDL = 'extensions/common/api/automation.webidl'
 
 AX_TS_FILE = 'chrome/browser/resources/accessibility/accessibility.ts'
 AX_MODE_HEADER = 'ui/accessibility/ax_mode.h'
@@ -76,217 +75,6 @@ def GetEnumsFromFile(fullpath, get_raw_enum_value=False):
       enums[enum_name].append(enum_value)
 
   return enums
-
-
-def CheckMatchingEnum(
-  ax_enums,
-  ax_enum_name,
-  automation_enums,
-  automation_enum_name,
-  errs,
-  output_api,
-  strict_ordering=False,
-  allow_extra_destination_enums=False,
-):
-  if ax_enum_name not in ax_enums:
-    errs.append(
-      output_api.PresubmitError(
-        'Expected %s to have an enum named %s' % (AX_MOJOM, ax_enum_name)
-      )
-    )
-    return
-  if automation_enum_name not in automation_enums:
-    errs.append(
-      output_api.PresubmitError(
-        'Expected %s to have an enum named %s'
-        % (AUTOMATION_IDL, automation_enum_name)
-      )
-    )
-    return
-  src = ax_enums[ax_enum_name]
-  dst = automation_enums[automation_enum_name]
-  if strict_ordering and len(src) != len(dst):
-    errs.append(
-      output_api.PresubmitError(
-        'Expected %s to have the same number of items as %s'
-        % (automation_enum_name, ax_enum_name)
-      )
-    )
-    return
-
-  if strict_ordering:
-    for index, value in enumerate(src):
-      lower_value = InitialLowerCamelCase(value)
-      if lower_value != dst[index]:
-        errs.append(
-          output_api.PresubmitError(
-            (
-              'At index %s in enums, unexpected ordering around %s.%s '
-              + 'and %s.%s in %s and %s'
-            )
-            % (
-              index,
-              ax_enum_name,
-              lower_value,
-              automation_enum_name,
-              dst[index],
-              AX_MOJOM,
-              AUTOMATION_IDL,
-            )
-          )
-        )
-        return
-    return
-
-  for value in src:
-    lower_value = InitialLowerCamelCase(value)
-    if lower_value in dst:
-      dst.remove(lower_value)  # Any remaining at end are extra and a mismatch.
-    else:
-      errs.append(
-        output_api.PresubmitError(
-          'Found %s.%s in %s, but did not find %s.%s in %s'
-          % (
-            ax_enum_name,
-            value,
-            AX_MOJOM,
-            automation_enum_name,
-            InitialLowerCamelCase(value),
-            AUTOMATION_IDL,
-          )
-        )
-      )
-  #  Should be no remaining items
-  if not allow_extra_destination_enums:
-    for value in dst:
-      errs.append(
-        output_api.PresubmitError(
-          'Found %s.%s in %s, but did not find %s.%s in %s'
-          % (
-            automation_enum_name,
-            value,
-            AUTOMATION_IDL,
-            ax_enum_name,
-            InitialLowerCamelCase(value),
-            AX_MOJOM,
-          )
-        )
-      )
-
-
-def CheckEnumsMatch(input_api, output_api):
-  repo_root = input_api.change.RepositoryRoot()
-  ax_enums = GetEnumsFromFile(os.path.join(repo_root, AX_MOJOM))
-  automation_enums = GetEnumsFromFile(os.path.join(repo_root, AUTOMATION_IDL))
-
-  # Focused state only exists in automation.
-  automation_enums['StateType'].remove('focused')
-  # Offscreen state only exists in automation.
-  automation_enums['StateType'].remove('offscreen')
-
-  errs = []
-  CheckMatchingEnum(
-    ax_enums, 'Role', automation_enums, 'RoleType', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'State',
-    automation_enums,
-    'StateType',
-    errs,
-    output_api,
-    strict_ordering=True,
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'Action',
-    automation_enums,
-    'ActionType',
-    errs,
-    output_api,
-    strict_ordering=True,
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'Event',
-    automation_enums,
-    'EventType',
-    errs,
-    output_api,
-    allow_extra_destination_enums=True,
-  )
-  CheckMatchingEnum(
-    ax_enums, 'NameFrom', automation_enums, 'NameFromType', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'DescriptionFrom',
-    automation_enums,
-    'DescriptionFromType',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums, 'Restriction', automation_enums, 'Restriction', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'DefaultActionVerb',
-    automation_enums,
-    'DefaultActionVerb',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums, 'MarkerType', automation_enums, 'MarkerType', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums, 'Command', automation_enums, 'IntentCommandType', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'InputEventType',
-    automation_enums,
-    'IntentInputEventType',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'TextBoundary',
-    automation_enums,
-    'IntentTextBoundaryType',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'MoveDirection',
-    automation_enums,
-    'IntentMoveDirectionType',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'SortDirection',
-    automation_enums,
-    'SortDirectionType',
-    errs,
-    output_api,
-  )
-  CheckMatchingEnum(
-    ax_enums, 'HasPopup', automation_enums, 'HasPopup', errs, output_api
-  )
-  CheckMatchingEnum(
-    ax_enums,
-    'AriaCurrentState',
-    automation_enums,
-    'AriaCurrentState',
-    errs,
-    output_api,
-  )
-  return errs
 
 
 def CheckAXEnumsOrdinals(input_api, output_api):
@@ -434,7 +222,6 @@ def CheckChangeOnUpload(input_api, output_api):
   for path in input_api.LocalPaths():
     path = path.replace('\\', '/')
     if AX_MOJOM == path:
-      errs.extend(CheckEnumsMatch(input_api, output_api))
       errs.extend(CheckAXEnumsOrdinals(input_api, output_api))
 
     if AX_MODE_HEADER == path:
@@ -447,9 +234,6 @@ def CheckChangeOnCommit(input_api, output_api):
   errs = []
   for path in input_api.LocalPaths():
     path = path.replace('\\', '/')
-    if AX_MOJOM == path:
-      errs.extend(CheckEnumsMatch(input_api, output_api))
-
     if AX_MODE_HEADER == path:
       errs.extend(CheckModesMatch(input_api, output_api))
 

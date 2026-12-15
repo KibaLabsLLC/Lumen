@@ -172,8 +172,6 @@ try_.builder(
         location_filters = [
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/openscreen/.+",
         ],
@@ -194,8 +192,6 @@ try_.builder(
         location_filters = [
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             r"components/viz/common/display/overlay_strategy\.h",
             r"components/viz/service/display/overlay_strategy_underlay\.h",
             "third_party/cast_core/.+",
@@ -234,13 +230,6 @@ try_.builder(
             r"chrome/browser/renderer_host/javascript_optimizer_feature_browsertest\.cc$",
             r"chrome/browser/policy/test/v8_optimizer_policy_browsertest\.cc$",
             r"chrome/browser/site_protection/.*\.(cc|h)$",
-            r"content/browser/agent_cluster_key.+",
-            r"content/browser/child_process_security_policy.+",
-            r"content/browser/process_lock.+",
-            r"content/browser/renderer_host/render_frame_host_manager.+",
-            r"content/browser/site_info\.(cc|h)$",
-            r"content/browser/site_instance.*\.(cc|h)$",
-            r"content/public/browser/site_instance.*\.(cc|h)$",
         ],
     ),
     siso_remote_jobs = siso.remote_jobs.LOW_JOBS_FOR_CQ,
@@ -383,7 +372,6 @@ try_.builder(
         location_filters = [
             "components/headless/.+",
             "dbus/.+",
-            "headless/.+",
         ],
     ),
     siso_remote_jobs = siso.remote_jobs.LOW_JOBS_FOR_CQ,
@@ -461,7 +449,6 @@ try_.builder(
             "base/trace_event/.+",
             "base/tracing/.+",
             "components/tracing/.+",
-            "content/browser/tracing/.+",
             "services/tracing/.+",
         ],
     ),
@@ -542,7 +529,6 @@ try_.builder(
     contact_team_email = "chrome-devtools@google.com",
     cq_settings = try_.cq_settings(
         location_filters = [
-            "third_party/chromium-bidi/.+",
         ],
     ),
     main_list_view = "try",
@@ -702,8 +688,6 @@ try_.builder(
         location_filters = [
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/openscreen/.+",
         ],
@@ -724,8 +708,6 @@ try_.builder(
         location_filters = [
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/openscreen/.+",
         ],

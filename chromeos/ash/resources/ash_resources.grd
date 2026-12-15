@@ -14,7 +14,6 @@
     <includes>
       <part file="audio_resources.grdp" />
       <if expr="is_chrome_branded">
-        <part file="growth_framework_resources.grdp" />
         <part file="scalable_iph_unscaled_resources.grdp" />
         <part file="scanner_resources.grdp" />
       </if>

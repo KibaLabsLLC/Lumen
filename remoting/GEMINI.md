@@ -99,7 +99,6 @@ Our team strongly prefers small, easily reviewable CLs (Changelists).
 
 Before finalizing any task or uploading a CL in `//remoting`, you **MUST**
 invoke the MAGI multi-agent engineering workflow skill (defined in
-`//agents/skills/multi-agent-engineering-workflow/SKILL.md`) to run a
 multi-agent verification loop.
 
 *   **Execution:** Activate the `multi-agent-engineering-workflow` skill. The

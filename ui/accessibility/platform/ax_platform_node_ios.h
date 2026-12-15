@@ -13,7 +13,6 @@
 namespace ui {
 
 // TODO(crbug.com/336611337): This interface exists since the long-term
-// plan is to migrate functionality from //content/browser/accessibility to
 // //ui/accessibility, but not all functionality needed to make this happen is
 // directly available through existing //ui/accessibility classes. Once the
 // functionality here is available elsewhere, this class can be removed.

@@ -23,7 +23,7 @@ import sys
 headers_to_add = ["base/strings/to_string.h"]
 # List of paths we do/don't want to replace in
 paths_to_exclude = ["third_party"]
-paths_to_include = ["/components/", "/content/", "/chrome/"]
+paths_to_include = ["/components/", "/chrome/"]
 
 
 # Paths we don't want to process

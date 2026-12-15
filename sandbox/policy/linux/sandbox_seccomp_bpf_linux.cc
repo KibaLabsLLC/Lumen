@@ -94,7 +94,6 @@ namespace policy {
 #if BUILDFLAG(USE_SECCOMP_BPF)
 namespace {
 
-// nacl_helper needs to be tiny and includes only part of content/
 // in its dependencies. Make sure to not link things that are not needed.
 #if !defined(IN_NACL_HELPER)
 inline bool IsChromeOS() {

@@ -232,18 +232,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="ReadAloud.Overview.ModelExecution.AbortReason"
-    enum="ReadAloudOverviewModelExecutionAbortReason"
-    expires_after="2027-10-26">
-  <owner>ericchao@google.com</owner>
-  <owner>chrome-readaloud-team@google.com</owner>
-  <summary>
-    Recorded when an AI Overview generation request is aborted before
-    dispatching to the Optimization Guide model execution service due to missing
-    prerequisites (null OptimizationGuideKeyedService or empty page content).
-  </summary>
-</histogram>
-
 <histogram name="ReadAloud.Overview.ModelExecution.Error"
     enum="OptimizationGuideModelExecutionError" expires_after="2027-10-26">
   <owner>ericchao@google.com</owner>

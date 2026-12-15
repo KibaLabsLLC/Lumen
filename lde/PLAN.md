@@ -2140,3 +2140,33 @@ LDE its own product and give a Wayland path to test on.
     `third_party/jni_zero/BUILD.gn:58`, `testing/test.gni:1263`,
     `services/network/build/scripts/json5_runner.gni:7`,
     `build/config/blink_args.gni:7`, `tools/win/DebugVisualizers/BUILD.gn:34`.
+
+- Cut-all stale-name pass: cut every item the stale-name report left for a
+  decision. Removed stale `resource_ids.spec` entries (325), pruned metrics XML
+  (2,843 blocks in 167 files), `annotations.xml` (428 items), `safe_list.txt`
+  (248 lines), `WATCHLISTS` entries, buildbot/LUCI generated configs, `.star`
+  targets, gnrt Rust-std generation, dead clang checkers, and leftover path
+  strings, comments and docs. Deleted dead directories and scripts, including
+  the TS/Closure pipeline and accessibility rebase tools. Rewrote test paths
+  that used removed files (coverage mapper, checkxmlstyle, auditor, autotest,
+  buildbot magic substitutions and mixin entries).
+
+  **Checked:** fresh `rg -F -f` scan with the gone-path list finds only
+  synthetic fixtures, vendor false positives, local directories that still
+  exist, XML closing tags and one URL suffix. `py_compile` passes for changed
+  Python files; `ast.parse` passes for `WATCHLISTS`, modified `.star` files
+  (except a pre-existing unmatched `)` in `build/config/siso/denylist.star`)
+  and `waterfalls.pyl`; JSON/JSONC parses for buildbot, generated builder and
+  config files; XML parses for metrics and traffic annotation; resource-id,
+  translation-expectations and edited build-file braces balance; `git diff
+  --check` is clean; `tools/lumen/testonly_sweep.py //lumen:lde` exits 0.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so nothing was generated
+  or compiled. Left synthetic test/golden fixtures (`PRESUBMIT_test.py`,
+  clang plugin tests, json schema converted schemas, traffic annotation test
+  data, disable_tests tests, tracing goldens, `components/test/data` HTML,
+  Chromevox `sre_browser.js`, libxml seed corpus, aria-practices, tflite
+  support and closure-library vendor files) and false positives
+  (`ui/display/BUILD.gn`, `media/capture/BUILD.gn`,
+  `components/language/README`, remoting `</content>` XML and
+  `fetch_coverage_metrics.py` URL suffix).

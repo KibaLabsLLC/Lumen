@@ -35,7 +35,6 @@ interface SeatbeltExtensionTokenProvider {
 // A broker service to get the `CdmService`, needed to pass necessary parameters
 // to preload the CDM before creating the `CdmService`. The `CdmServiceBroker`
 // runs in the CDM (utility) process and is connected from the browser process
-// (see content/browser/media/service_factory.cc). In the process there should
 // only be one `CdmServiceBroker` and one `CdmService` instance running. As such
 // the `GetService()` should only be called once and the subsequent calls will
 // simply fail.

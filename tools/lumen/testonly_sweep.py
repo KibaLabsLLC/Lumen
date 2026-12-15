@@ -69,7 +69,6 @@ KEYWORDS = {
 }
 SKIP_DIRS = {
     "third_party/material_web_components",
-    "third_party/blink/web_tests",
     "third_party/depot_tools",
 }
 

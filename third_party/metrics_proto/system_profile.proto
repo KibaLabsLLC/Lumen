@@ -1545,7 +1545,6 @@ message SystemProfileProto {
       //
       // Note that sometimes this mode will be set when kNativeAPI is not, when
       // the content layer embedder is providing accessibility support via some
-      // other mechanism other than what's implemented in content/browser.
       WEB_CONTENTS = 1;
 
       // The accessibility tree will contain inline text boxes, which are

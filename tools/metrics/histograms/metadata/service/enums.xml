@@ -89,8 +89,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="StyleAttribute"/>
 </enum>
 
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/frame/csp/content_security_policy.h:InlineType) -->
-
 <enum name="CrossProcessTimeDelta">
   <int value="0" label="Normal time delta measured"/>
   <int value="1" label="Unexpectedly negative time delta measured"/>
@@ -128,29 +126,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="kWarmedUp"/>
 </enum>
 
-<!-- LINT.IfChange(OpenWindowUrlScheme) -->
-
-<enum name="OpenWindowUrlScheme">
-  <int value="0" label="kUnknown"/>
-  <int value="1" label="kAboutBlank"/>
-  <int value="2" label="kAboutSrcDoc"/>
-  <int value="3" label="kBlob"/>
-  <int value="4" label="kContent"/>
-  <int value="5" label="kData"/>
-  <int value="6" label="kFile"/>
-  <int value="7" label="kFileSystem"/>
-  <int value="8" label="kFtp"/>
-  <int value="9" label="kHttp"/>
-  <int value="10" label="kHttps"/>
-  <int value="11" label="kJavascript"/>
-  <int value="12" label="kMailTo"/>
-  <int value="13" label="kTel"/>
-  <int value="14" label="kWs"/>
-  <int value="15" label="kWss"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/service_worker/service_worker_clients.cc:OpenWindowUrlScheme) -->
-
 <!-- LINT.IfChange(RaceNetworkRequestDataTransferResult) -->
 
 <enum name="RaceNetworkRequestDataTransferResult">
@@ -159,20 +134,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="FetchHandlerCompletedNetworkNotCompleted"/>
   <int value="3" label="BothNotCompleted"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/common/service_worker/race_network_request_url_loader_client.cc:DataTransferCompletionResult) -->
-
-<!-- LINT.IfChange(ServiceWorkerBackgroundFetchStatus) -->
-
-<enum name="ServiceWorkerBackgroundFetchStatus">
-  <int value="0" label="NotServiceWorker"/>
-  <int value="1" label="Disallowed"/>
-  <int value="2" label="AllowedByFeatureFlag"/>
-  <int value="3" label="AllowedByCommandLineOrPolicy"/>
-  <int value="4" label="AllowedByOriginAllowlist"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/background_fetch/background_fetch_manager.h:ServiceWorkerBackgroundFetchStatus) -->
 
 <enum name="ServiceWorkerDatabaseStatus">
   <int value="0" label="OK"/>
@@ -194,15 +155,6 @@ chromium-metrics-reviews@google.com.
   <int value="0" label="Should Fallback"/>
   <int value="1" label="Got Response"/>
 </enum>
-
-<!-- LINT.IfChange(ServiceWorkerFetchHandlerInitiatorType) -->
-
-<enum name="ServiceWorkerFetchHandlerInitiatorType">
-  <int value="0" label="kFetchHandler"/>
-  <int value="1" label="kRaceNetworkAndFetchHandler"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_main_resource_loader.cc:ServiceWorkerFetchHandlerInitiatorType) -->
 
 <enum name="ServiceWorkerFetchHandlerSkipReason">
   <int value="0" label="No Fetch Handler"/>
@@ -252,15 +204,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Forged Mode"/>
 </enum>
 
-<!-- LINT.IfChange(ServiceWorkerMessageDispatchContextValidationResult) -->
-
-<enum name="ServiceWorkerMessageDispatchContextValidationResult">
-  <int value="0" label="Allowed"/>
-  <int value="1" label="Disallowed"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_metrics.h:ServiceWorkerMessageDispatchContextValidationResult) -->
-
 <enum name="ServiceWorkerMetrics.EventType">
   <int value="0" label="ACTIVATE"/>
   <int value="1" label="INSTALL"/>
@@ -305,20 +248,6 @@ chromium-metrics-reviews@google.com.
   <int value="40" label="WARM_UP"/>
 </enum>
 
-<!-- LINT.IfChange(ServiceWorkerRaceNetworkRequestLoaderState) -->
-
-<enum name="ServiceWorkerRaceNetworkRequestLoaderState">
-  <int value="0" label="Invalid token"/>
-  <int value="1" label="Token not found"/>
-  <int value="2" label="Not initiated"/>
-  <int value="3" label="Race loader used"/>
-  <int value="4" label="Fallback due to disconnect"/>
-  <int value="5" label="Fallback due to already consumed"/>
-  <int value="6" label="Fallback due to no factory"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/modules/service_worker/service_worker_global_scope.h:ServiceWorkerRaceNetworkRequestLoaderState) -->
-
 <enum name="ServiceWorkerReadResponseResult">
   <int value="0" label="OK"/>
   <int value="1" label="Read headers error"/>
@@ -339,8 +268,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="Triggered from a test"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_registration.h:DeleteInitiator) -->
-
 <enum name="ServiceWorkerRouterEvaluatorErrorEnums">
   <int value="0" label="kNoError"/>
   <int value="1" label="kInvalidType"/>
@@ -355,54 +282,11 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="kFetchSourceWithoutFetchHandler"/>
 </enum>
 
-<!-- LINT.IfChange(ServiceWorkerStartWorkerContextValidationDifference) -->
-
-<enum name="ServiceWorkerStartWorkerContextValidationDifference">
-  <int value="0" label="Both Allowed"/>
-  <int value="1" label="Old Allowed, New Disallowed"/>
-  <int value="2" label="Old Disallowed, New Allowed"/>
-  <int value="3" label="Both Disallowed"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_metrics.h:ServiceWorkerStartWorkerContextValidationDifference) -->
-
 <enum name="ServiceWorkerWriteResponseResult">
   <int value="0" label="OK"/>
   <int value="1" label="Write headers error"/>
   <int value="2" label="Write data error"/>
 </enum>
-
-<!-- LINT.IfChange(SyntheticResponseBlockedSrcType) -->
-
-<enum name="SyntheticResponseBlockedSrcType">
-  <int value="0" label="Unspecified"/>
-  <int value="1" label="ScriptSrcElm"/>
-  <int value="2" label="WorkerSrc"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/frame/csp/content_security_policy.h:SyntheticResponseBlockedSrcType) -->
-
-<!-- LINT.IfChange(SyntheticResponseEligibility) -->
-
-<enum name="SyntheticResponseEligibility">
-  <int value="0" label="Eligible"/>
-  <int value="1" label="NotEligibleByReload"/>
-  <int value="2" label="NotEligibleByNoHeaderStored"/>
-  <int value="3" label="NotEligibleByIntercepted"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_metrics.h:SyntheticResponseEligibility) -->
-
-<!-- LINT.IfChange(SyntheticResponseReloadReason) -->
-
-<enum name="SyntheticResponseReloadReason">
-  <int value="0" label="CachedResponseHeadCleared"/>
-  <int value="1" label="HeaderInconsistent"/>
-  <int value="2" label="Redirect"/>
-  <int value="3" label="Intercepted"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/service_worker/service_worker_synthetic_response_manager.cc:SyntheticResponseReloadReason) -->
 
 <enum name="WorkerOrWorkletInterfaceNameType">
   <int value="0" label="kOther"/>

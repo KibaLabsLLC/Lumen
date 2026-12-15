@@ -1751,12 +1751,12 @@ This is emitted for two scenarios when a worker may be unregistered:
     <variant name=".Active3"
         summary="and in status active. Active means that the background
                  script was started and ready to receive and run events (both
-                 //content browser notification and extension renderer JS
+                 browser notification and extension renderer JS
                  global evaluation completed) when the event was dispatched"/>
     <variant name=".Inactive3"
         summary="and in status inactive. Inactive means that the background
                  script was not started and not ready to receive and run
-                 events (either the //content browser notification or
+                 events (either the browser notification or
                  extension renderer JS global evaluation did not complete)
                  when the event was dispatched"/>
   </token>
@@ -4134,29 +4134,6 @@ This is emitted for two scenarios when a worker may be unregistered:
   </summary>
 </histogram>
 
-<histogram
-    name="Extensions.ServiceWorkerBackground.MultiWorkerVersionStatus.{WorkerType}"
-    enum="ServiceWorkerVersionStatus" expires_after="2027-09-13">
-  <owner>andreaorru@chromium.org</owner>
-  <owner>jlulejian@chromium.org</owner>
-  <owner>extensions-core@chromium.org</owner>
-  <summary>
-    The content::ServiceWorkerRunningInfo::ServiceWorkerVersionStatus for the
-    {WorkerType} WorkerIdSet. Only emitted when
-    Extensions.ServiceWorkerBackground.WorkerCountAfterAdd == 2. This ensures
-    there will be a new and previous worker to emit for.
-
-    Warning: this histogram was expired from 2025-02-24 to 2025-08-15; data may
-    be missing.
-  </summary>
-  <token key="WorkerType">
-    <variant name="NewWorker" summary="new worker that we've just added to"/>
-    <variant name="PreviousWorker"
-        summary="previous worker that was recorded before we added a new
-                 worker to"/>
-  </token>
-</histogram>
-
 <histogram name="Extensions.ServiceWorkerBackground.Registration_FailStatus"
     enum="ServiceWorkerStatusCode" expires_after="2027-05-23">
   <owner>jlulejian@chromium.org</owner>
@@ -5338,17 +5315,6 @@ This is emitted for two scenarios when a worker may be unregistered:
     <variant name="Forced" summary="forced"/>
     <variant name="Recommended" summary="recommended"/>
   </token>
-</histogram>
-
-<histogram name="GuestView.GuestViewCreated" enum="GuestViewType"
-    expires_after="2027-04-18">
-  <owner>mcnee@chromium.org</owner>
-  <owner>wjmaclean@chromium.org</owner>
-  <owner>src/components/guest_view/OWNERS</owner>
-  <summary>
-    Indicates the type of guest view created. Emitted once per guest view
-    object.
-  </summary>
 </histogram>
 
 </histograms>

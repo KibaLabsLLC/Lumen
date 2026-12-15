@@ -20,7 +20,6 @@ namespace policy {
 
 // This class has two main sets of APIs. One can be used to start the sandbox
 // for internal content process types, the other is indirectly exposed as
-// a public content/ API and uses a supplied policy.
 class SANDBOX_POLICY_EXPORT SandboxSeccompBPF {
  public:
   struct Options {
@@ -38,7 +37,6 @@ class SANDBOX_POLICY_EXPORT SandboxSeccompBPF {
   SandboxSeccompBPF(const SandboxSeccompBPF&) = delete;
   SandboxSeccompBPF& operator=(const SandboxSeccompBPF&) = delete;
 
-  // This is the API to enable a seccomp-bpf sandbox for content/
   // process-types:
   // Is the sandbox globally enabled, can anything use it at all ?
   // This looks at global command line flags to see if the sandbox

@@ -22,15 +22,6 @@ chromium-metrics-reviews@google.com.
 
 <histograms>
 
-<!-- LINT.IfChange(ComposeboxImageUploadType) -->
-
-<variants name="ComposeboxImageUploadType">
-  <variant name="File" summary="manual image file upload"/>
-  <variant name="Viewport" summary="tab viewport screenshot upload"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/contextual_search/internal/composebox_query_controller.h:ComposeboxImageUploadType) -->
-
 <variants name="FirstInteractionType">
   <variant name="LensMenu"/>
   <variant name="Permission"/>
@@ -99,8 +90,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Unknown"/>
   <variant name="Video"/>
 </variants>
-
-<!-- LINT.ThenChange(//components/lens/lens_overlay_mime_type.h:LensOverlayMimeType) -->
 
 <histogram name="Lens.BottomSheet.PositionAfterSwipe"
     enum="SheetDimensionState" expires_after="2026-03-26">
@@ -185,74 +174,6 @@ chromium-metrics-reviews@google.com.
     Records whether C2PA metadata was detected in an image attachment during
     Java-side attachment processing before downscaling and compression.
   </summary>
-</histogram>
-
-<histogram name="Lens.Composebox.ImageUpload.{UploadType}.C2paDetected"
-    enum="Boolean" expires_after="2027-02-07">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when an image is processed for {UploadType}. Logs whether C2PA
-    metadata was detected in the original image bytes in C++.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
-</histogram>
-
-<histogram
-    name="Lens.Composebox.ImageUpload.{UploadType}.DownscaleAndEncodeFailed"
-    enum="Boolean" expires_after="2027-04-11">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when a {UploadType} request is created. Logs whether the background
-    downscaling and encoding process returned empty bytes.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
-</histogram>
-
-<histogram name="Lens.Composebox.ImageUpload.{UploadType}.InputImageInvalid"
-    enum="Boolean" expires_after="2027-04-11">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when a {UploadType} is processed. Logs whether the input bitmap was
-    null or empty.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
-</histogram>
-
-<histogram name="Lens.Composebox.ImageUpload.{UploadType}.InputMaxDimension"
-    units="pixels" expires_after="2027-04-11">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when a {UploadType} is processed. Logs the maximum dimension (width
-    or height) of the input image before downscaling.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
-</histogram>
-
-<histogram name="Lens.Composebox.ImageUpload.{UploadType}.LimitMaxDimension"
-    units="pixels" expires_after="2027-04-11">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when a {UploadType} is processed. Logs the maximum allowed
-    downscale dimension limit to verify active experiment values.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
-</histogram>
-
-<histogram
-    name="Lens.Composebox.ImageUpload.{UploadType}.ProcessedMaxDimension"
-    units="pixels" expires_after="2027-04-11">
-  <owner>hujasonx@google.com</owner>
-  <owner>lens-chrome@google.com</owner>
-  <summary>
-    Recorded when a {UploadType} request is created. Logs the maximum dimension
-    (width or height) of the successfully downscaled image.
-  </summary>
-  <token key="UploadType" variants="ComposeboxImageUploadType"/>
 </histogram>
 
 <histogram name="Lens.Composebox.SearchUrl.ContextFilesAttached" units="files"

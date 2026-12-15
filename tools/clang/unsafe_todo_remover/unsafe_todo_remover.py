@@ -115,7 +115,6 @@ EXCLUSIONS: list[Exclusion] = [
   Exclusion(
     reason="Non-production code (agents, tools, build)",
     files=[
-      "agents/",
       "tools/",
       "build/",
     ],
@@ -133,8 +132,6 @@ EXCLUSIONS: list[Exclusion] = [
       "gpu/command_buffer/common/gles2_cmd_utils.h",
       "mojo/public/cpp/bindings/lib/array_internal.h",
       "mojo/public/cpp/bindings/lib/array_serialization.h",
-      "third_party/blink/renderer/core/css/parser/css_tokenizer_input_stream.h",
-      "third_party/blink/renderer/platform/fonts/opentype/open_type_types.h",
       "ui/gfx/x/property_cache.h",
       "ui/ozone/platform/drm/common/drm_util.h",
     ],

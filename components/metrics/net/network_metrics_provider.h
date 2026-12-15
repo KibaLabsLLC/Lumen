@@ -93,7 +93,6 @@ class NetworkMetricsProvider
   // Watches for network connection changes.
   // This |network_connection_tracker_| raw pointer is not owned by this class.
   // It is obtained from the global |g_network_connection_tracker| pointer in
-  // //content/public/browser/network_service_instance.cc and points to the same
   // object.
   raw_ptr<network::NetworkConnectionTracker> network_connection_tracker_;
 

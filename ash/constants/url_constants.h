@@ -212,7 +212,6 @@ inline constexpr char kPhoneHubPermissionLearnMoreURL[] =
 // The URL for the "Learn more" page for the Location Accuracy setting under the
 // privacy hub location subpage.
 // TODO(crbug.com/485470549): migrate with
-// ash/webui/personalization_app/personalization_app_url_constants.cc
 inline constexpr char16_t kPrivacyHubGeolocationAccuracyLearnMoreURL[] =
     u"https://support.google.com/android/?p=location_accuracy";
 

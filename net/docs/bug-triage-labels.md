@@ -66,7 +66,6 @@ they fall largely outside the purview of the network stack team:
     Cross origin issues are sometimes loader related.  Blink also has an
     in-memory cache, and when it's used, requests don't appear in
     about:net-internals.  Requests for the same URL are also often merged there
-    as well.  This does *not* cover issues with content/browser/loader/ files.
 
 * **Blink>ServiceWorker**
 

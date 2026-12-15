@@ -1,4 +1,3 @@
-This directory contains files to support //components/certificate_transparency,
 particularly those policies and preferences related to disabling Certificate
 Transparency support for OV-constrained certificates.
 

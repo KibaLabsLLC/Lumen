@@ -18,7 +18,6 @@ OopLocalSearchServiceProvider::~OopLocalSearchServiceProvider() {
 
 void OopLocalSearchServiceProvider::BindLocalSearchService(
     mojo::PendingReceiver<mojom::LocalSearchService> receiver) {
-  // There is no service process host without content/. Closing the receiver
   // disconnects the caller.
 }
 

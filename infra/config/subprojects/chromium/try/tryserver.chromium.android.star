@@ -75,7 +75,6 @@ try_.builder(
             "chrome/browser/android/vr/.+",
             "chrome/browser/vr/.+",
             "components/webxr/.+",
-            "content/browser/xr/.+",
             "device/vr/.+",
             "third_party/cardboard/.+",
             "third_party/openxr/.+",
@@ -692,7 +691,6 @@ try_.builder(
     contact_team_email = "cronet-team@google.com",
     cq_settings = try_.cq_settings(
         location_filters = [
-            "components/cronet/.+",
             "components/grpc_support/.+",
             "build/android/.+",
             "build/config/android/.+",
@@ -786,7 +784,6 @@ try_.builder(
     contact_team_email = "cronet-team@google.com",
     cq_settings = try_.cq_settings(
         location_filters = [
-            "components/cronet/.+",
             "components/grpc_support/.+",
             "build/android/.+",
             "build/config/android/.+",
@@ -875,7 +872,6 @@ try_.builder(
     coverage_test_types = ["unit", "overall"],
     cq_settings = try_.cq_settings(
         location_filters = [
-            "components/cronet/.+",
             "components/grpc_support/.+",
             "build/android/.+",
             "build/config/android/.+",
@@ -984,7 +980,6 @@ try_.builder(
     coverage_test_types = ["unit", "overall"],
     cq_settings = try_.cq_settings(
         location_filters = [
-            "components/cronet/.+",
             "components/grpc_support/.+",
             "build/android/.+",
             "build/config/android/.+",
@@ -1329,8 +1324,6 @@ try_.builder(
             "chrome/browser/safe_browsing/BUILD.gn",
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/openscreen/.+",
         ],
@@ -1355,8 +1348,6 @@ try_.builder(
             "chrome/browser/safe_browsing/BUILD.gn",
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/openscreen/.+",
         ],
@@ -1381,8 +1372,6 @@ try_.builder(
             "chrome/browser/safe_browsing/BUILD.gn",
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/jni_zero/.+",
             "third_party/openscreen/.+",
@@ -1408,8 +1397,6 @@ try_.builder(
             "chrome/browser/safe_browsing/BUILD.gn",
             "chromecast/.+",
             "components/cast/.+",
-            "components/cast_receiver/.+",
-            "components/cast_streaming/.+",
             "third_party/cast_core/.+",
             "third_party/jni_zero/.+",
             "third_party/openscreen/.+",
@@ -1485,7 +1472,6 @@ try_.builder(
         location_filters = [
             "chrome/android/java/src/org/chromium/chrome/browser/vr/.+",
             "chrome/browser/vr/.+",
-            "content/browser/xr/.+",
             "sandbox/linux/seccomp-bpf/.+",
             "sandbox/linux/seccomp-bpf-helpers/.+",
             "sandbox/linux/system_headers/.+",
@@ -1538,7 +1524,6 @@ try_.builder(
         location_filters = [
             "chrome/android/java/src/org/chromium/chrome/browser/vr/.+",
             "chrome/browser/vr/.+",
-            "content/browser/xr/.+",
             "sandbox/linux/seccomp-bpf/.+",
             "sandbox/linux/seccomp-bpf-helpers/.+",
             "sandbox/linux/system_headers/.+",

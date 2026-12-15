@@ -82,7 +82,7 @@ def _IsWellFormattedFilePath(path):
   """Returns True if the given path begins with 'src/' and ends with 'OWNERS'.
 
   Args:
-    path: The path to an OWNERS file, e.g. 'src/gin/OWNERS'.
+    path: The path to an OWNERS file, e.g. 'src/chrome/OWNERS'.
   """
   return path.startswith(SRC) and path.endswith(_OWNERS)
 
@@ -308,7 +308,7 @@ def ExtractComponentViaDirmd(path):
     raise Error(
       'Path {} is not a subpath of the root path {}.'.format(path, root_path)
     )
-  subpath = path[len(root_path) + 1 :] or '.'  # E.g. content/public.
+  subpath = path[len(root_path) + 1 :] or '.'  # E.g. chrome/public.
   dirmd_exe = 'dirmd'
   if sys.platform == 'win32':
     dirmd_exe = 'dirmd.bat'

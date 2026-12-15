@@ -64,7 +64,6 @@ public class UseNetworkAnnotations extends BugChecker
                             "net/android/java/src/org/chromium/net/ChromiumNetworkAdapter.java",
                             "android_webview/nonembedded/java/src/org/chromium/android_webview/nonembedded/"
                                 + "NetworkFetcherTask.java",
-                            "components/cronet/",
                             "chromecast/",
                             "clank/test/"));
 

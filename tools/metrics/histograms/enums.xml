@@ -116,41 +116,6 @@ uploading your change for review.  These are checked by presubmit scripts.
   <int value="3" label="Account Corruption Detected"/>
 </enum>
 
-<!-- LINT.IfChange(ActionChipsParseError) -->
-
-<enum name="ActionChipsParseError">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="ResponseEmpty"/>
-  <int value="2" label="MalformedJson"/>
-  <int value="3" label="SchemaMismatch"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/new_tab_page/action_chips/remote_suggestions_service_simple.h:ActionChipsParseError) -->
-
-<!-- LINT.IfChange(ActionChipsRequestStatus) -->
-
-<enum name="ActionChipsRequestStatus">
-  <int value="0" label="Success"/>
-  <int value="1" label="NetworkError"/>
-  <int value="2" label="HttpError"/>
-  <int value="3" label="ParseError"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/new_tab_page/action_chips/action_chips_generator.h:ActionChipsRequestStatus) -->
-
-<!-- LINT.IfChange(ActivationList) -->
-
-<enum name="ActivationList">
-  <int value="0" label="No match"/>
-  <int value="1" label="(Deprecated) Social Eng Ads Interstitial"/>
-  <int value="2" label="Phishing Interstitial"/>
-  <int value="3" label="(Deprecated) Subresource Filter"/>
-  <int value="4" label="Better Ads Standard"/>
-  <int value="5" label="Abusive"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/subresource_filter/core/common/activation_list.h:ActivationList) -->
-
 <!-- LINT.IfChange(AdaptiveToolbarButtonVariant) -->
 
 <enum name="AdaptiveToolbarButtonVariant">
@@ -395,17 +360,6 @@ uploading your change for review.  These are checked by presubmit scripts.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/apps/app_shim/app_shim_host_mac.h:AppShimLaunchResult) -->
-
-<!-- LINT.IfChange(AppStreamLaunchEntryPoint) -->
-
-<enum name="AppStreamLaunchEntryPoint">
-  <int value="0" label="Launched from full apps list"/>
-  <int value="1" label="Launched from a notification"/>
-  <int value="2" label="Launched from recent apps in Phone Hub"/>
-  <int value="3" label="Unknown launch entrypoint."/>
-</enum>
-
-<!-- LINT.ThenChange(//ash/webui/eche_app_ui/mojom/eche_app.mojom:AppStreamLaunchEntryPoint) -->
 
 <enum name="AppType">
   <int value="0" label="Unknown"/>
@@ -1394,21 +1348,6 @@ uploading your change for review.  These are checked by presubmit scripts.
 
 <!-- LINT.ThenChange(//components/browser_ui/bottomsheet/android/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetController.java:StateChangeReason) -->
 
-<!-- LINT.IfChange(BrowserProfileType) -->
-
-<enum name="BrowserProfileType">
-  <int value="0" label="Regular"/>
-  <int value="1" label="Incognito"/>
-  <int value="2" label="Guest (OTR)"/>
-  <int value="3" label="System"/>
-  <int value="4" label="Other Off The Record"/>
-  <int value="5" label="Deprecated(10/23): Guest (Ephemeral)"/>
-  <int value="6" label="Enterprise Isolated"/>
-  <int value="7" label="Top Chrome WebUI Profile"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/profile_metrics/browser_profile_type.h:BrowserProfileType) -->
-
 <enum name="BrowsingTopicsApiAccessResult">
   <int value="0" label="Invalid requesting context"/>
   <int value="1" label="State not ready"/>
@@ -1743,19 +1682,6 @@ In case of new special images, values 3 to 9 can be used. -->
   <int value="18" label="Third-party Launcher (Deprecated)"/>
   <int value="19" label="Samsung Launcher"/>
 </enum>
-
-<!-- LINT.IfChange(ClientSummarizedResultType) -->
-
-<enum name="ClientSummarizedResultType">
-  <int value="0" label="URL"/>
-  <int value="1" label="Search"/>
-  <int value="2" label="App"/>
-  <int value="3" label="Contact"/>
-  <int value="4" label="OnDevice"/>
-  <int value="5" label="Unknown"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/omnibox_metrics_provider.cc:ClientSummarizedResultType) -->
 
 <enum name="ColorCorrectionFilterTypes">
   <int value="0" label="Protanomaly"/>
@@ -2117,12 +2043,6 @@ Called by update_net_error_codes.py.-->
   <int value="505" label="505: HTTP Version Not Supported"/>
 </enum>
 
-<enum name="Companion.PhFeedback">
-  <int value="1" label="Thumbs up"/>
-  <int value="2" label="Thumbs down"/>
-  <int value="3" label="Report content"/>
-</enum>
-
 <enum name="Companion.PromoEvent">
   <int value="0" label="Unknown"/>
   <int value="1" label="SignIn.Shown"/>
@@ -2168,55 +2088,12 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="Update"/>
 </enum>
 
-<!-- LINT.IfChange(ConfigParsingEvent) -->
-
-<enum name="ConfigParsingEvent">
-  <int value="0" label="SUCCESS"/>
-  <int value="1" label="FAILURE"/>
-  <int value="2" label="FAILURE_NO_FIELD_TRIAL"/>
-  <int value="3" label="FAILURE_USED_EVENT_PARSE"/>
-  <int value="4" label="FAILURE_USED_EVENT_MISSING"/>
-  <int value="5" label="FAILURE_TRIGGER_EVENT_PARSE"/>
-  <int value="6" label="FAILURE_TRIGGER_EVENT_MISSING"/>
-  <int value="7" label="FAILURE_OTHER_EVENT_PARSE"/>
-  <int value="8" label="FAILURE_SESSION_RATE_PARSE"/>
-  <int value="9" label="FAILURE_AVAILABILITY_PARSE"/>
-  <int value="10" label="FAILURE_UNKNOWN_KEY"/>
-  <int value="11" label="FAILURE_SESSION_RATE_IMPACT_PARSE"/>
-  <int value="12" label="FAILURE_SESSION_RATE_IMPACT_UNKNOWN_FEATURE"/>
-  <int value="13" label="FAILURE_TRACKING_ONLY_PARSE"/>
-  <int value="14" label="SUCCESS_FROM_SOURCE"/>
-  <int value="15" label="FAILURE_SNOOZE_PARAMS_PARSE"/>
-  <int value="16" label="FAILURE_BLOCKED_BY_PARSE"/>
-  <int value="17" label="FAILURE_BLOCKED_BY_UNKNOWN_FEATURE"/>
-  <int value="18" label="FAILURE_BLOCKING_PARSE"/>
-  <int value="19" label="FAILURE_GROUPS_PARSE"/>
-  <int value="20" label="FAILURE_GROUPS_UNKNOWN_GROUP"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/feature_engagement/public/stats.h:ConfigParsingEvent) -->
-
 <enum name="ConfirmToQuit">
   <int value="0" label="NoConfirm"/>
   <int value="1" label="HoldForDuration"/>
   <int value="2" label="DoubleTap"/>
   <int value="3" label="TapThenHold"/>
 </enum>
-
-<!-- LINT.IfChange(ConnectionFailReason) -->
-
-<enum name="ConnectionFailReason">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="No signaling response and no signaling request"/>
-  <int value="2" label="Has signaling response but probably late"/>
-  <int value="3" label="Has signaling request but probably late"/>
-  <int value="4" label="Security channel disconnects"/>
-  <int value="5" label="Device is in tablet mode"/>
-  <int value="6" label="Devices are on different Wi-Fi networks"/>
-  <int value="7" label="Phone is on cellular"/>
-</enum>
-
-<!-- LINT.ThenChange(//ash/system/eche/eche_tray.h:ConnectionFailReason) -->
 
 <enum name="ContentIndexCategory">
   <summary>
@@ -2237,163 +2114,6 @@ Called by update_net_error_codes.py.-->
   <int value="4" label="SESSION_ONLY"/>
 </enum>
 
-<!-- LINT.IfChange(ContentType) -->
-
-<enum name="ContentType">
-  <int value="-1" label="Invalid setting"/>
-  <int value="1" label="Images setting"/>
-  <int value="2" label="JavaScript setting"/>
-  <int value="3" label="Plugins setting [removed in M91]"/>
-  <int value="4" label="Popups setting"/>
-  <int value="5" label="Location setting"/>
-  <int value="6" label="Notifications setting"/>
-  <int value="7" label="Auto Select Cert setting"/>
-  <int value="8" label="Fullscreen setting [removed]"/>
-  <int value="9" label="Mouselock setting [removed]"/>
-  <int value="10" label="Mixed Script setting"/>
-  <int value="11" label="Media setting (mic + camera) [removed]"/>
-  <int value="12" label="Media setting (mic)"/>
-  <int value="13" label="Media setting (camera)"/>
-  <int value="14" label="Protocol Handler setting"/>
-  <int value="15" label="(Obsolete) PPAPI Broker setting"/>
-  <int value="16" label="Automatic downloads setting"/>
-  <int value="17" label="MIDI sysex setting"/>
-  <int value="18" label="Push messaging setting [removed]"/>
-  <int value="19" label="SSL Certificate Decisions setting"/>
-  <int value="20" label="Metro switch-to-desktop setting [removed]"/>
-  <int value="21"
-      label="Protected media identifier setting (Android/ChromeOS only)"/>
-  <int value="22" label="App banner setting (Android only)"/>
-  <int value="23" label="Site engagement setting"/>
-  <int value="24" label="Persistent storage setting"/>
-  <int value="25" label="Key generation setting [removed]"/>
-  <int value="26" label="Bluetooth guard setting"/>
-  <int value="27" label="Background sync setting"/>
-  <int value="28" label="Autoplay setting"/>
-  <int value="30" label="Important site info setting"/>
-  <int value="31" label="Permission autoblocker data setting"/>
-  <int value="32" label="Ads setting"/>
-  <int value="33" label="Ads metadata"/>
-  <int value="34" label="Password protection setting"/>
-  <int value="35" label="Media engagement setting"/>
-  <int value="36" label="Sound setting"/>
-  <int value="37" label="Client hints setting"/>
-  <int value="38" label="Sensors setting"/>
-  <int value="39" label="Accessibility events setting (Obsolete Oct 2024)"/>
-  <int value="40" label="Clipboard read [removed in M81]"/>
-  <int value="41" label="Clipboard write [removed in M81]"/>
-  <int value="42" label="Plugins data"/>
-  <int value="43" label="Payment handler"/>
-  <int value="44" label="USB guard"/>
-  <int value="45" label="Background fetch"/>
-  <int value="46" label="Intent picker display"/>
-  <int value="47" label="Idle detection"/>
-  <int value="48" label="Serial guard"/>
-  <int value="49" label="Serial permission data"/>
-  <int value="50" label="Periodic background sync"/>
-  <int value="51" label="HID guard"/>
-  <int value="52" label="HID permission data"/>
-  <int value="54" label="Screen wake lock"/>
-  <int value="55" label="System wake lock"/>
-  <int value="56" label="Legacy cookie access"/>
-  <int value="57" label="Native file system write guard"/>
-  <int value="58" label="Installed web app metadata"/>
-  <int value="59" label="NFC"/>
-  <int value="60" label="Clipboard read and write"/>
-  <int value="61" label="Clipboard sanitized write"/>
-  <int value="64" label="VR"/>
-  <int value="65" label="AR"/>
-  <int value="66" label="Native file system read guard"/>
-  <int value="67" label="Storage Access Grants"/>
-  <int value="68" label="Camera pan tilt zoom"/>
-  <int value="69" label="Window management"/>
-  <int value="70"
-      label="(Obsolete) Insecure private network requests [Removed in M138]"/>
-  <int value="71" label="Font Access"/>
-  <int value="74" label="Display Capture"/>
-  <int value="75" label="File Handling"/>
-  <int value="76" label="File system access chooser data"/>
-  <int value="77" label="Federated identity sharing"/>
-  <int value="78" label="Federated identity request (Obsolete Apr. 2022)"/>
-  <int value="79" label="Javascript JIT"/>
-  <int value="80" label="HTTP allowed"/>
-  <int value="81" label="Formfill metadata"/>
-  <int value="82"
-      label="Federated identity active session (Obsolete Nov 2023)"/>
-  <int value="83" label="Auto-darken web content"/>
-  <int value="84" label="Request desktop site"/>
-  <int value="85" label="Federated identity browser JavaScript API"/>
-  <int value="86" label="Notification interactions"/>
-  <int value="87" label="(Obsolete) Reduce accept language"/>
-  <int value="88" label="Notification permission review"/>
-  <int value="89" label="(Obsolete) Private network guard"/>
-  <int value="90" label="(Obsolete) Private network chooser data"/>
-  <int value="91"
-      label="Federated identity identity-provider-sign-in-status API"/>
-  <int value="92" label="Unused site permissions"/>
-  <int value="93"
-      label="(Obsolete) Top-level Storage Access [Removed in M159]"/>
-  <int value="94" label="Federated identity auto re-authn"/>
-  <int value="95" label="Federated identity IdP Registration API"/>
-  <int value="96" label="Anti-abuse"/>
-  <int value="97" label="Third-Party StoragePartitioning [Removed in M145]"/>
-  <int value="98" label="HTTPS Enforcement"/>
-  <int value="99" label="USB Chooser Data"/>
-  <int value="100" label="Cookies setting"/>
-  <int value="101" label="Get Display Media Set Select All Screens"/>
-  <int value="102" label="(Obsolete) MIDI"/>
-  <int value="103" label="All Screens Media API"/>
-  <int value="104" label="Cookie Controls Metadata"/>
-  <int value="105" label="(Obsolete) 3PCD Trial"/>
-  <int value="106" label="Auto Picture-in-Picture"/>
-  <int value="107" label="(Obsolete) 3PCD Metadata Grants"/>
-  <int value="108" label="File System Access extended permission"/>
-  <int value="109" label="(Obsolete) 3PCD Heuristics Grants"/>
-  <int value="110" label="File System Access Restore Permission"/>
-  <int value="111" label="Captured Surface Control"/>
-  <int value="112" label="Smart Card guard"/>
-  <int value="113" label="Smart Card data"/>
-  <int value="114" label="Web Printing"/>
-  <int value="115" label="(Obsolete) Top-level 3PCD Trial"/>
-  <int value="116" label="Automatic Fullscreen"/>
-  <int value="117" label="Sub-app installation prompts"/>
-  <int value="118" label="Speaker Selection"/>
-  <int value="119" label="Direct Sockets"/>
-  <int value="120" label="Keyboard lock"/>
-  <int value="121" label="Pointer lock"/>
-  <int value="122" label="Abusive notification site permissions"/>
-  <int value="123" label="(Obsolete) Tracking Protection"/>
-  <int value="124" label="(Obsolete) Top-level 3PCD Origin Trial"/>
-  <int value="125" label="Display Media System Audio"/>
-  <int value="126" label="Javascript optimizer"/>
-  <int value="127"
-      label="(Obsolete) Storage Access Header Origin Trial [Removed in M156]"/>
-  <int value="128" label="Hand Tracking"/>
-  <int value="129" label="Web App Installation"/>
-  <int value="130" label="(Obsolete) Direct Sockets Private Network Access"/>
-  <int value="131" label="Legacy cookie scope"/>
-  <int value="132" label="Are suspicious notifications allowlisted by user"/>
-  <int value="133" label="Controlled Frame"/>
-  <int value="134" label="Revoked disruptive notification permissions"/>
-  <int value="135" label="Local network access"/>
-  <int value="136" label="On-device languages downloaded by site"/>
-  <int value="137" label="Translator API languages initialized by site"/>
-  <int value="138" label="Suspicious notification ids"/>
-  <int value="139" label="Geolocation with options"/>
-  <int value="140" label="Device Attributes"/>
-  <int value="141" label="Permission actions history setting"/>
-  <int value="142" label="Suspicious notification show original"/>
-  <int value="143" label="Local network access - Local"/>
-  <int value="144" label="Local network access - Loopback"/>
-  <int value="145" label="Add Sub Apps without prompts"/>
-  <int value="146" label="Inline cue menu"/>
-  <int value="147" label="Suspicious site warning data"/>
-  <int value="148" label="WebAuthn ambient sign-in data"/>
-  <int value="149" label="WebAuthn remoteClientDataJSON extension"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/content_settings/core/common/content_settings_uma_constants.h:kContentSettingsTypeToHistogramValue) -->
-
 <enum name="ContextsToOpen">
   <int value="0" label="No contexts"/>
   <int value="1" label="One context"/>
@@ -2411,8 +2131,6 @@ Called by update_net_error_codes.py.-->
   <int value="3" label="GeminiProAutoroute"/>
   <int value="4" label="GeminiProNoGenUi"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/omnibox/composebox/composebox_query.mojom:ModelMode) -->
 
 <enum name="CookieAccessType">
   <int value="-1" label="Unknown cookie access"/>
@@ -2463,179 +2181,6 @@ Called by update_net_error_codes.py.-->
   <int value="29" label="InProcessGpuThread"/>
 </enum>
 
-<enum name="CrashExitCodes">
-<!-- These are abs() raw exit codes, so they are always positive. See the
-MapCrashExitCodeForHistogram function and the WindowsExitCode enum.
-
-When adding to this list, update the CrashExitCodeToString function in
-//content/public/common/result_codes.cc to ensure that the crash string is
-shown properly on the user-facing crash UI.
--->
-
-  <int value="1" label="RESULT_CODE_KILLED"/>
-  <int value="2" label="RESULT_CODE_HUNG"/>
-  <int value="3" label="RESULT_CODE_KILLED_BAD_MESSAGE"/>
-  <int value="4" label="RESULT_CODE_GPU_DEAD_ON_ARRIVAL"/>
-  <int value="5" label="RESULT_CODE_INVALID_CMDLINE_URL"/>
-  <int value="6" label="RESULT_CODE_BAD_PROCESS_TYPE"/>
-  <int value="7" label="RESULT_CODE_MISSING_DATA"/>
-  <int value="8" label="RESULT_CODE_SHELL_INTEGRATION_FAILED"/>
-  <int value="9" label="RESULT_CODE_MACHINE_LEVEL_INSTALL_EXISTS"/>
-  <int value="10" label="RESULT_CODE_UNINSTALL_CHROME_ALIVE"/>
-  <int value="11" label="RESULT_CODE_UNINSTALL_USER_CANCEL"/>
-  <int value="12" label="RESULT_CODE_UNINSTALL_DELETE_PROFILE"/>
-  <int value="13" label="RESULT_CODE_UNSUPPORTED_PARAM"/>
-  <int value="14" label="RESULT_CODE_IMPORTER_HUNG"/>
-  <int value="15" label="RESULT_CODE_RESPAWN_FAILED"/>
-  <int value="16" label="RESULT_CODE_NORMAL_EXIT_EXP1"/>
-  <int value="17" label="RESULT_CODE_NORMAL_EXIT_EXP2"/>
-  <int value="18" label="RESULT_CODE_NORMAL_EXIT_EXP3"/>
-  <int value="19" label="RESULT_CODE_NORMAL_EXIT_EXP4"/>
-  <int value="20" label="RESULT_CODE_NORMAL_EXIT_CANCEL"/>
-  <int value="21" label="RESULT_CODE_PROFILE_IN_USE"/>
-  <int value="22" label="RESULT_CODE_PACK_EXTENSION_ERROR"/>
-  <int value="23" label="RESULT_CODE_UNINSTALL_EXTENSION_ERROR"/>
-  <int value="24" label="RESULT_CODE_NORMAL_EXIT_PROCESS_NOTIFIED"/>
-  <int value="26" label="RESULT_CODE_INSTALL_FROM_WEBSTORE_ERROR_2"/>
-  <int value="28" label="RESULT_CODE_EULA_REFUSED"/>
-  <int value="29" label="RESULT_CODE_SXS_MIGRATION_FAILED_NOT_USED"/>
-  <int value="30" label="RESULT_CODE_ACTION_DISALLOWED_BY_POLICY"/>
-  <int value="31" label="RESULT_CODE_INVALID_SANDBOX_STATE"/>
-  <int value="32" label="RESULT_CODE_CLOUD_POLICY_ENROLLMENT_FAILED"/>
-  <int value="33" label="RESULT_CODE_DOWNGRADE_AND_RELAUNCH"/>
-  <int value="34" label="RESULT_CODE_GPU_EXIT_ON_CONTEXT_LOST"/>
-  <int value="35" label="RESULT_CODE_NORMAL_EXIT_UPGRADE_RELAUNCHED"/>
-  <int value="36" label="RESULT_CODE_NORMAL_EXIT_PACK_EXTENSION_SUCCESS"/>
-  <int value="37" label="RESULT_CODE_SYSTEM_RESOURCE_EXHAUSTED"/>
-  <int value="38" label="RESULT_CODE_NORMAL_EXIT_AUTO_DE_ELEVATED"/>
-  <int value="39"
-      label="RESULT_CODE_TERMINATED_BY_OTHER_PROCESS_ON_COMMIT_FAILURE"/>
-  <int value="40" label="RESULT_CODE_INVALID_ISOLATED_BROWSER_PROCESS"/>
-  <int value="41" label="RESULT_CODE_NORMAL_EXIT_RELAUNCH_REQUESTED"/>
-  <int value="42" label="RESULT_CODE_NORMAL_EXIT_RELAUNCH_BACKGROUND"/>
-  <int value="131" label="SIGQUIT"/>
-  <int value="132" label="SIGILL"/>
-  <int value="133" label="SIGTRAP"/>
-  <int value="134" label="SIGABRT"/>
-  <int value="135" label="SIGBUS (7)"/>
-  <int value="136" label="SIGFPE"/>
-  <int value="137" label="SIGKILL"/>
-  <int value="138" label="SIGBUS (10)"/>
-  <int value="139" label="SIGSEGV"/>
-  <int value="140" label="SIGSYS"/>
-  <int value="258" label="WAIT_TIMEOUT"/>
-  <int value="7006" label="SBOX_FATAL_INTEGRITY"/>
-  <int value="7007" label="SBOX_FATAL_DROPTOKEN"/>
-  <int value="7008" label="SBOX_FATAL_FLUSHANDLES"/>
-  <int value="7009" label="SBOX_FATAL_CACHEDISABLE"/>
-  <int value="7010" label="SBOX_FATAL_CLOSEHANDLES"/>
-  <int value="7011" label="SBOX_FATAL_MITIGATION"/>
-  <int value="7012" label="SBOX_FATAL_MEMORY_EXCEEDED"/>
-  <int value="7013" label="SBOX_FATAL_WARMUP"/>
-  <int value="7014" label="SBOX_FATAL_BROKER_SHUTDOWN_HUNG"/>
-  <int value="36861" label="Crashpad_NotConnectedToHandler"/>
-  <int value="36862" label="Crashpad_FailedToCaptureProcess"/>
-  <int value="36863" label="Crashpad_HandlerDidNotRespond"/>
-  <int value="85436397" label="Crashpad_SimulatedCrash"/>
-  <int value="529697949" label="CPP_EH_EXCEPTION"/>
-  <int value="533692099" label="STATUS_GUARD_PAGE_VIOLATION"/>
-  <int value="536870904" label="Out of Memory"/>
-  <int value="1066598273" label="FACILITY_VISUALCPP/ERROR_PROC_NOT_FOUND"/>
-  <int value="1066598274" label="FACILITY_VISUALCPP/ERROR_MOD_NOT_FOUND"/>
-  <int value="1072103400" label="STATUS_CURRENT_TRANSACTION_NOT_VALID"/>
-  <int value="1072365548" label="STATUS_SXS_CORRUPT_ACTIVATION_STACK"/>
-  <int value="1072365552" label="STATUS_SXS_INVALID_DEACTIVATION"/>
-  <int value="1072365566" label="STATUS_SXS_CANT_GEN_ACTCTX"/>
-  <int value="1073739514" label="STATUS_VIRUS_INFECTED"/>
-  <int value="1073740004" label="STATUS_INVALID_THREAD"/>
-  <int value="1073740016" label="STATUS_CALLBACK_RETURNED_WHILE_IMPERSONATING"/>
-  <int value="1073740022" label="STATUS_THREADPOOL_HANDLE_EXCEPTION"/>
-  <int value="1073740760" label="STATUS_INVALID_IMAGE_HASH"/>
-  <int value="1073740767" label="STATUS_VERIFIER_STOP"/>
-  <int value="1073740768" label="STATUS_ASSERTION_FAILURE"/>
-  <int value="1073740771" label="STATUS_FATAL_USER_CALLBACK_EXCEPTION"/>
-  <int value="1073740777" label="STATUS_INVALID_CRUNTIME_PARAMETER"/>
-  <int value="1073740782" label="STATUS_DELAY_LOAD_FAILED"/>
-  <int value="1073740791" label="STATUS_STACK_BUFFER_OVERRUN"/>
-  <int value="1073740940" label="STATUS_HEAP_CORRUPTION"/>
-  <int value="1073740959" label="STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT"/>
-  <int value="1073741131" label="STATUS_FLOAT_MULTIPLE_TRAPS"/>
-  <int value="1073741132" label="STATUS_FLOAT_MULTIPLE_FAULTS"/>
-  <int value="1073741205" label="STATUS_DLL_INIT_FAILED_LOGOFF"/>
-  <int value="1073741212" label="STATUS_RESOURCE_NOT_OWNED"/>
-  <int value="1073741431" label="STATUS_TOO_LATE"/>
-  <int value="1073741502" label="STATUS_DLL_INIT_FAILED"/>
-  <int value="1073741510" label="STATUS_CONTROL_C_EXIT"/>
-  <int value="1073741511" label="STATUS_ENTRYPOINT_NOT_FOUND"/>
-  <int value="1073741515" label="STATUS_DLL_NOT_FOUND"/>
-  <int value="1073741523" label="STATUS_COMMITMENT_LIMIT"/>
-  <int value="1073741558" label="STATUS_PROCESS_IS_TERMINATING"/>
-  <int value="1073741569" label="STATUS_BAD_FUNCTION_TABLE"/>
-  <int value="1073741571" label="STATUS_STACK_OVERFLOW"/>
-  <int value="1073741581" label="STATUS_INVALID_PARAMETER_5"/>
-  <int value="1073741595" label="STATUS_INTERNAL_ERROR"/>
-  <int value="1073741659" label="STATUS_BAD_IMPERSONATION_LEVEL"/>
-  <int value="1073741662" label="STATUS_MEDIA_WRITE_PROTECTED"/>
-  <int value="1073741670" label="STATUS_INSUFFICIENT_RESOURCES"/>
-  <int value="1073741674" label="STATUS_PRIVILEGED_INSTRUCTION"/>
-  <int value="1073741675" label="STATUS_INTEGER_OVERFLOW"/>
-  <int value="1073741676" label="STATUS_INTEGER_DIVIDE_BY_ZERO"/>
-  <int value="1073741677" label="STATUS_FLOAT_UNDERFLOW"/>
-  <int value="1073741678" label="STATUS_FLOAT_STACK_CHECK"/>
-  <int value="1073741679" label="STATUS_FLOAT_OVERFLOW"/>
-  <int value="1073741680" label="STATUS_FLOAT_INVALID_OPERATION"/>
-  <int value="1073741681" label="STATUS_FLOAT_INEXACT_RESULT"/>
-  <int value="1073741682" label="STATUS_FLOAT_DIVIDE_BY_ZERO"/>
-  <int value="1073741683" label="STATUS_FLOAT_DENORMAL_OPERAND"/>
-  <int value="1073741684" label="STATUS_ARRAY_BOUNDS_EXCEEDED"/>
-  <int value="1073741701" label="STATUS_INVALID_IMAGE_FORMAT"/>
-  <int value="1073741738" label="STATUS_DELETE_PENDING"/>
-  <int value="1073741744" label="STATUS_EA_TOO_LARGE"/>
-  <int value="1073741749" label="STATUS_THREAD_IS_TERMINATING"/>
-  <int value="1073741756" label="STATUS_QUOTA_EXCEEDED"/>
-  <int value="1073741757" label="STATUS_SHARING_VIOLATION"/>
-  <int value="1073741766" label="STATUS_OBJECT_PATH_NOT_FOUND"/>
-  <int value="1073741772" label="STATUS_OBJECT_NAME_NOT_FOUND"/>
-  <int value="1073741783" label="STATUS_INVALID_UNWIND_TARGET"/>
-  <int value="1073741784" label="STATUS_BAD_STACK"/>
-  <int value="1073741785" label="STATUS_UNWIND"/>
-  <int value="1073741786" label="STATUS_INVALID_DISPOSITION"/>
-  <int value="1073741787" label="STATUS_NONCONTINUABLE_EXCEPTION"/>
-  <int value="1073741788" label="STATUS_OBJECT_TYPE_MISMATCH"/>
-  <int value="1073741790" label="STATUS_ACCESS_DENIED"/>
-  <int value="1073741794" label="STATUS_INVALID_LOCK_SEQUENCE"/>
-  <int value="1073741795" label="STATUS_ILLEGAL_INSTRUCTION"/>
-  <int value="1073741796" label="STATUS_INVALID_SYSTEM_SERVICE"/>
-  <int value="1073741800" label="STATUS_CONFLICTING_ADDRESSES"/>
-  <int value="1073741801" label="STATUS_NO_MEMORY"/>
-  <int value="1073741811" label="STATUS_INVALID_PARAMETER"/>
-  <int value="1073741816" label="STATUS_INVALID_HANDLE"/>
-  <int value="1073741818" label="STATUS_IN_PAGE_ERROR"/>
-  <int value="1073741819" label="STATUS_ACCESS_VIOLATION"/>
-  <int value="1073741820" label="STATUS_INFO_LENGTH_MISMATCH"/>
-  <int value="1073741822" label="STATUS_NOT_IMPLEMENTED"/>
-  <int value="1073741823" label="STATUS_UNSUCCESSFUL"/>
-  <int value="1073741829" label="STATUS_SEGMENT_NOTIFICATION"/>
-  <int value="1073741845" label="STATUS_FATAL_APP_EXIT"/>
-  <int value="2147483644" label="STATUS_SINGLE_STEP"/>
-  <int value="2147483645" label="STATUS_BREAKPOINT"/>
-  <int value="2147483646" label="STATUS_DATATYPE_MISALIGNMENT"/>
-</enum>
-
-<!-- LINT.IfChange(CrashRepHandlingOutcome) -->
-
-<enum name="CrashRepHandlingOutcome">
-  <summary>
-    Tracks the outcome of crash reports where the reason is unresponsive.
-    Specifically, it indicates whether the suppression of the dialog resulted in
-    a crash report being dropped.
-  </summary>
-  <int value="0" label="kPotentiallyQueued"/>
-  <int value="1" label="kDropped"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/web_contents/web_contents_impl.cc:CrashRepHandlingOutcome) -->
-
 <enum name="CreditCardDetection">
   <int value="1" label="Regex matched a piece of text that looks like a CC"/>
   <int value="2" label="False positive, likely just a timestamp"/>
@@ -2650,16 +2195,6 @@ shown properly on the user-facing crash UI.
   <int value="1" label="Header present"/>
   <int value="2" label="Navigation restarted"/>
 </enum>
-
-<!-- LINT.IfChange(CriticalHintsMissingStatus) -->
-
-<enum name="CriticalHintsMissingStatus">
-  <int value="0" label="kPresent"/>
-  <int value="1" label="kPresentButContainsNotAllowed"/>
-  <int value="2" label="kMissing"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/client_hints/client_hints.h:CriticalHintsMissingStatus) -->
 
 <enum name="CrosDiagnosticsCrosHealthdProbeError">
   <summary>
@@ -2784,8 +2319,6 @@ shown properly on the user-facing crash UI.
   <int value="3" label="Failed JSON Deserialization/Parsing"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/declarative_performance_observer/declarative_performance_observer_store.cc) -->
-
 <!-- LINT.IfChange(DeclarativePerformanceObserverStoreReportResult) -->
 
 <enum name="DeclarativePerformanceObserverStoreReportResult">
@@ -2795,8 +2328,6 @@ shown properly on the user-facing crash UI.
   <int value="3" label="Failed SQL Execution"/>
   <int value="4" label="Report Too Large (Exceeds Quota)"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/declarative_performance_observer/declarative_performance_observer_store.cc) -->
 
 <enum name="DefaultAppName">
   <int value="10" label="Calculator Chrome App"/>
@@ -3412,7 +2943,6 @@ shown properly on the user-facing crash UI.
   <int value="6" label="Go to system settings"/>
 </enum>
 
-
 <!-- LINT.IfChange(ElementAnchoredBubbleVariant) -->
 
 <enum name="ElementAnchoredBubbleVariant">
@@ -3425,7 +2955,6 @@ shown properly on the user-facing crash UI.
   <int value="6" label="PREVIOUSLY_DENIED"/>
   <int value="7" label="ADMINISTRATOR_DENIED"/>
 </enum>
-
 
 <enum name="EmeApiType">
   <int value="0" label="Not expected"/>
@@ -3578,35 +3107,6 @@ shown properly on the user-facing crash UI.
   <int value="16" label="UNAUTHENTICATED"/>
 </enum>
 
-<enum name="EnterpriseDMServerRequestSuccess">
-  <summary>
-    Number of DeviceManagementServer request retries as defined in
-    components/policy/core/common/cloud/device_management_service.cc.
-  </summary>
-  <int value="0" label="No retries"/>
-  <int value="1" label="1 retry"/>
-  <int value="2" label="2 retries"/>
-  <int value="3" label="3 retries"/>
-  <int value="10" label="Request failed"/>
-  <int value="11" label="Server returned error"/>
-</enum>
-
-<!-- LINT.IfChange(EnterpriseNetworkTokenFetchError) -->
-
-<enum name="EnterpriseNetworkTokenFetchError">
-  <int value="0" label="Success"/>
-  <int value="1" label="No Primary Account"/>
-  <int value="2" label="Unmanaged User"/>
-  <int value="3" label="Unsupported Scope"/>
-  <int value="4" label="Invalid Credentials"/>
-  <int value="5" label="Transient Error"/>
-  <int value="6" label="Auth Error"/>
-  <int value="7" label="Canceled"/>
-  <int value="8" label="Inapplicable Server"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/enterprise/net/core/enterprise_network_auth_service.h:EnterpriseNetworkTokenFetchError) -->
-
 <!-- LINT.IfChange(EnterpriseProvisioningDomainClientFetchResult) -->
 
 <enum name="EnterpriseProvisioningDomainClientFetchResult">
@@ -3614,8 +3114,6 @@ shown properly on the user-facing crash UI.
   <int value="1" label="Net Error"/>
   <int value="2" label="HTTP Error"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/enterprise/net/core/provisioning_domain_client.h:ProvisioningDomainClientFetchResult) -->
 
 <!-- LINT.IfChange(EnterpriseProvisioningDomainFetchResult) -->
 
@@ -3627,8 +3125,6 @@ shown properly on the user-facing crash UI.
   <int value="4" label="Parse Error"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/enterprise/net/core/provisioning_domain_fetcher.h:ProvisioningDomainFetchResult) -->
-
 <!-- LINT.IfChange(EnterpriseProxyAuthChallengeDecision) -->
 
 <enum name="EnterpriseProxyAuthChallengeDecision">
@@ -3638,8 +3134,6 @@ shown properly on the user-facing crash UI.
   <int value="3" label="Needs credentials"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/enterprise/net/core/enterprise_proxy_service.h:ProxyAuthChallengeDecision) -->
-
 <!-- LINT.IfChange(EnterpriseProxyAuthCredentialFetchOutcome) -->
 
 <enum name="EnterpriseProxyAuthCredentialFetchOutcome">
@@ -3647,8 +3141,6 @@ shown properly on the user-facing crash UI.
   <int value="1" label="Failure"/>
   <int value="2" label="Sign-in required"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/enterprise/net/core/enterprise_proxy_service.h:CredentialFetchOutcome) -->
 
 <enum name="ExtensionInProgressRequestState">
   <int value="0" label="In progress"/>
@@ -3702,16 +3194,6 @@ shown properly on the user-facing crash UI.
   <int value="27" label="OVERRIDEN_BY_SETTINGS"/>
   <int value="28" label="REPLACED_BY_SYSTEM_APP"/>
 </enum>
-
-<!-- LINT.IfChange(ExtensionSearchRedirectedByApi) -->
-
-<enum name="ExtensionSearchRedirectedByApi">
-  <int value="0" label="DeclarativeNetRequest"/>
-  <int value="1" label="TabsUpdate"/>
-  <int value="2" label="ContentScript"/>
-</enum>
-
-<!-- LINT.ThenChange(//extensions/browser/api/constants.h:ExtensionSearchRedirectedByApi) -->
 
 <!-- LINT.IfChange(FastPairPairFailure) -->
 
@@ -3787,8 +3269,6 @@ shown properly on the user-facing crash UI.
   <int value="0" label="Enabled in settings"/>
   <int value="1" label="Disabled in settings"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/webid/metrics.h:ThirdPartyCookiesStatus) -->
 
 <enum name="FeedbackAppContactUserConsentType">
   <int value="0" label="kNoEmail"/>
@@ -3904,17 +3384,6 @@ shown properly on the user-facing crash UI.
 
 <!--LINT.ThenChange(//chrome/browser/feedback/public/feedback_source.h:FeedbackSource) -->
 
-<!-- LINT.IfChange(FetchAbortedReason) -->
-
-<enum name="FetchAbortedReason">
-  <int value="0" label="Abort signal"/>
-  <int value="1" label="Frame detaching"/>
-  <int value="2" label="Execution context destroyed"/>
-  <int value="3" label="Other"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/fetch/fetch_manager.h:FetchAbortedReason) -->
-
 <enum name="FetchKeepAliveRequestMetricType">
   <int value="0" label="kFetch"/>
   <int value="1" label="kBeacon"/>
@@ -3954,8 +3423,6 @@ shown properly on the user-facing crash UI.
   <int value="13" label="kRequestBlockedByClient"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/public/browser/keep_alive_request_tracker.h:RequestStageType) -->
-
 <!-- LINT.IfChange(FetchKeepAliveRequestType) -->
 
 <enum name="FetchKeepAliveRequestType">
@@ -3963,8 +3430,6 @@ shown properly on the user-facing crash UI.
   <int value="1" label="kAttribution (obsolete)"/>
   <int value="2" label="kFetchLater"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/public/browser/keep_alive_request_tracker.h:RequestType) -->
 
 <enum name="FetchLaterBrowserMetricType">
   <int value="0"
@@ -4552,7 +4017,6 @@ shown properly on the user-facing crash UI.
   <int value="1" label="Approximate only"/>
   <int value="2" label="Upgrade to precise"/>
 </enum>
-
 
 <enum name="GestureNavigationDirection">
   <int value="0" label="Gesture navigation back"/>
@@ -5984,17 +5448,6 @@ shown properly on the user-facing crash UI.
   <int value="4" label="SearchDigitTranslated"/>
 </enum>
 
-<!-- LINT.IfChange(InputStartPresence) -->
-
-<enum name="InputStartPresence">
-  <int value="0" label="None"/>
-  <int value="1" label="OnlyOld"/>
-  <int value="2" label="OnlyNew"/>
-  <int value="3" label="Both"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/common/navigation/navigation_policy.h:InputStartPresence) -->
-
 <enum name="InstallableStatusCode">
   <int value="0" label="No error"/>
   <int value="1" label="Renderer exiting"/>
@@ -6412,545 +5865,6 @@ shown properly on the user-facing crash UI.
   <int value="6" label="Web kiosk with lacros started (obsolete)"/>
   <int value="7" label="Restored session"/>
   <int value="8" label="IWA kiosk started"/>
-</enum>
-
-<enum name="LanguageName">
-  <summary>
-    Deprecated: Instead use LocaleCodeBCP47 since it supports script tags and
-    three letter language codes unlike LanguageName.
-
-    Hash values for the first two letters of a locale code. This is mapped to
-    the English name for each language. Only the first two letters are used so
-    country and script codes are ignored. The hash is created by
-    LanguageUsageMetrics::ToLanguageCode.
-  </summary>
-  <int value="24929" label="Afar"/>
-  <int value="24930" label="Abkhazian"/>
-  <int value="24933" label="Avestan"/>
-  <int value="24934" label="Afrikaans"/>
-  <int value="24939" label="Akan"/>
-  <int value="24941" label="Amharic"/>
-  <int value="24942" label="Aragonese"/>
-  <int value="24946" label="Arabic"/>
-  <int value="24947" label="Assamese"/>
-  <int value="24950" label="Avaric"/>
-  <int value="24953" label="Aymara"/>
-  <int value="24954" label="Azerbaijani"/>
-  <int value="25185" label="Bashkir"/>
-  <int value="25189" label="Belarusian"/>
-  <int value="25191" label="Bulgarian"/>
-  <int value="25192" label="Bihari"/>
-  <int value="25193" label="Bislama"/>
-  <int value="25197" label="Bambara"/>
-  <int value="25198" label="Bangla"/>
-  <int value="25199" label="Tibetan"/>
-  <int value="25202" label="Breton"/>
-  <int value="25203" label="Bosnian"/>
-  <int value="25441" label="Catalan"/>
-  <int value="25445" label="Chechen"/>
-  <int value="25448" label="Chamorro"/>
-  <int value="25455" label="Corsican"/>
-  <int value="25458" label="Cree"/>
-  <int value="25459" label="Czech"/>
-  <int value="25461" label="Church Slavic"/>
-  <int value="25462" label="Chuvash"/>
-  <int value="25465" label="Welsh"/>
-  <int value="25697" label="Danish"/>
-  <int value="25701" label="German"/>
-  <int value="25718" label="Divehi"/>
-  <int value="25722" label="Dzongkha"/>
-  <int value="25957" label="Ewe"/>
-  <int value="25964" label="Greek"/>
-  <int value="25966" label="English"/>
-  <int value="25967" label="Esperanto"/>
-  <int value="25971" label="Spanish"/>
-  <int value="25972" label="Estonian"/>
-  <int value="25973" label="Basque"/>
-  <int value="26209" label="Persian"/>
-  <int value="26214" label="Fulah"/>
-  <int value="26217" label="Finnish"/>
-  <int value="26218" label="Fijian"/>
-  <int value="26223" label="Faroese"/>
-  <int value="26226" label="French"/>
-  <int value="26233" label="Western Frisian"/>
-  <int value="26465" label="Irish"/>
-  <int value="26468" label="Scottish Gaelic"/>
-  <int value="26476" label="Galician"/>
-  <int value="26478" label="Guarani"/>
-  <int value="26485" label="Gujarati"/>
-  <int value="26486" label="Manx"/>
-  <int value="26721" label="Hausa"/>
-  <int value="26725" label="Hebrew"/>
-  <int value="26729" label="Hindi"/>
-  <int value="26735" label="Hiri Motu"/>
-  <int value="26738" label="Croatian"/>
-  <int value="26740" label="Haitian"/>
-  <int value="26741" label="Hungarian"/>
-  <int value="26745" label="Armenian"/>
-  <int value="26746" label="Herero"/>
-  <int value="26977" label="Interlingua"/>
-  <int value="26980" label="Indonesian"/>
-  <int value="26981" label="Interlingue"/>
-  <int value="26983" label="Igbo"/>
-  <int value="26985" label="Sichuan Yi"/>
-  <int value="26987" label="Inupiaq"/>
-  <int value="26991" label="Ido"/>
-  <int value="26995" label="Icelandic"/>
-  <int value="26996" label="Italian"/>
-  <int value="26997" label="Inuktitut"/>
-  <int value="27233" label="Japanese"/>
-  <int value="27254" label="Javanese"/>
-  <int value="27489" label="Georgian"/>
-  <int value="27495" label="Kongo"/>
-  <int value="27497" label="Kikuyu"/>
-  <int value="27498" label="Kuanyama"/>
-  <int value="27499" label="Kazakh"/>
-  <int value="27500" label="Kalaallisut"/>
-  <int value="27501" label="Khmer"/>
-  <int value="27502" label="Kannada"/>
-  <int value="27503" label="Korean"/>
-  <int value="27506" label="Kanuri"/>
-  <int value="27507" label="Kashmiri"/>
-  <int value="27509" label="Kurdish"/>
-  <int value="27510" label="Komi"/>
-  <int value="27511" label="Cornish"/>
-  <int value="27513" label="Kirghiz"/>
-  <int value="27745" label="Latin"/>
-  <int value="27746" label="Luxembourgish"/>
-  <int value="27751" label="Ganda"/>
-  <int value="27753" label="Limburgish"/>
-  <int value="27758" label="Lingala"/>
-  <int value="27759" label="Lao"/>
-  <int value="27764" label="Lithuanian"/>
-  <int value="27765" label="Luba-Katanga"/>
-  <int value="27766" label="Latvian"/>
-  <int value="28007" label="Malagasy"/>
-  <int value="28008" label="Marshallese"/>
-  <int value="28009" label="Maori"/>
-  <int value="28011" label="Macedonian"/>
-  <int value="28012" label="Malayalam"/>
-  <int value="28014" label="Mongolian"/>
-  <int value="28015" label="Moldavian"/>
-  <int value="28018" label="Marathi"/>
-  <int value="28019" label="Malay"/>
-  <int value="28020" label="Maltese"/>
-  <int value="28025" label="Burmese"/>
-  <int value="28257" label="Nauru"/>
-  <int value="28258" label="Norwegian Bokmal"/>
-  <int value="28260" label="North Ndebele"/>
-  <int value="28261" label="Nepali"/>
-  <int value="28263" label="Ndonga"/>
-  <int value="28268" label="Dutch"/>
-  <int value="28270" label="Norwegian Nynorsk"/>
-  <int value="28271" label="Norwegian"/>
-  <int value="28274" label="South Ndebele"/>
-  <int value="28278" label="Navajo"/>
-  <int value="28281" label="Nyanja"/>
-  <int value="28515" label="Occitan"/>
-  <int value="28522" label="Ojibwa"/>
-  <int value="28525" label="Oromo"/>
-  <int value="28530" label="Odia"/>
-  <int value="28531" label="Ossetic"/>
-  <int value="28769" label="Punjabi"/>
-  <int value="28777" label="Pali"/>
-  <int value="28780" label="Polish"/>
-  <int value="28787" label="Pashto"/>
-  <int value="28788" label="Portuguese"/>
-  <int value="29045" label="Quechua"/>
-  <int value="29293" label="Romansh"/>
-  <int value="29294" label="Rundi"/>
-  <int value="29295" label="Romanian"/>
-  <int value="29301" label="Russian"/>
-  <int value="29303" label="Kinyarwanda"/>
-  <int value="29537" label="Sanskrit"/>
-  <int value="29539" label="Sardinian"/>
-  <int value="29540" label="Sindhi"/>
-  <int value="29541" label="Northern Sami"/>
-  <int value="29543" label="Sango"/>
-  <int value="29544" label="Serbo-Croatian"/>
-  <int value="29545" label="Sinhala"/>
-  <int value="29547" label="Slovak"/>
-  <int value="29548" label="Slovenian"/>
-  <int value="29549" label="Samoan"/>
-  <int value="29550" label="Shona"/>
-  <int value="29551" label="Somali"/>
-  <int value="29553" label="Albanian"/>
-  <int value="29554" label="Serbian"/>
-  <int value="29555" label="Swati"/>
-  <int value="29556" label="Southern Sotho"/>
-  <int value="29557" label="Sundanese"/>
-  <int value="29558" label="Swedish"/>
-  <int value="29559" label="Swahili"/>
-  <int value="29793" label="Tamil"/>
-  <int value="29797" label="Telugu"/>
-  <int value="29799" label="Tajik"/>
-  <int value="29800" label="Thai"/>
-  <int value="29801" label="Tigrinya"/>
-  <int value="29803" label="Turkmen"/>
-  <int value="29804" label="Tagalog"/>
-  <int value="29806" label="Tswana"/>
-  <int value="29807" label="Tonga"/>
-  <int value="29810" label="Turkish"/>
-  <int value="29811" label="Tsonga"/>
-  <int value="29812" label="Tatar"/>
-  <int value="29815" label="Twi"/>
-  <int value="29817" label="Tahitian"/>
-  <int value="30055" label="Uighur"/>
-  <int value="30059" label="Ukrainian"/>
-  <int value="30066" label="Urdu"/>
-  <int value="30074" label="Uzbek"/>
-  <int value="30309" label="Venda"/>
-  <int value="30313" label="Vietnamese"/>
-  <int value="30319" label="Volapuk"/>
-  <int value="30561" label="Walloon"/>
-  <int value="30575" label="Wolof"/>
-  <int value="30824" label="Xhosa"/>
-  <int value="31081" label="Yiddish"/>
-  <int value="31087" label="Yoruba"/>
-  <int value="31329" label="Zhuang"/>
-  <int value="31336" label="Chinese"/>
-  <int value="31349" label="Zulu"/>
-  <int value="6382437" label="Achinese"/>
-  <int value="6382440" label="Acoli"/>
-  <int value="6382689" label="Adangme"/>
-  <int value="6382713" label="Adyghe"/>
-  <int value="6383201" label="Afro-Asiatic Language"/>
-  <int value="6383208" label="Afrihili"/>
-  <int value="6383982" label="Ainu"/>
-  <int value="6384491" label="Akkadian"/>
-  <int value="6384741" label="Aleut"/>
-  <int value="6384743" label="Algonquian Language"/>
-  <int value="6384756" label="Southern Altai"/>
-  <int value="6385255" label="Old English"/>
-  <int value="6385264" label="Angika"/>
-  <int value="6385761" label="Apache Language"/>
-  <int value="6386275" label="Aramaic"/>
-  <int value="6386286" label="Araucanian"/>
-  <int value="6386288" label="Arapaho"/>
-  <int value="6386292" label="Artificial Language"/>
-  <int value="6386295" label="Arawak"/>
-  <int value="6386529" label="Asu"/>
-  <int value="6386548" label="Asturian"/>
-  <int value="6386792" label="Athapascan Language"/>
-  <int value="6387059" label="Australian Language"/>
-  <int value="6387553" label="Awadhi"/>
-  <int value="6447460" label="Banda"/>
-  <int value="6447465" label="Bamileke Language"/>
-  <int value="6447468" label="Baluchi"/>
-  <int value="6447470" label="Balinese"/>
-  <int value="6447475" label="Basa"/>
-  <int value="6447476" label="Baltic Language"/>
-  <int value="6448490" label="Beja"/>
-  <int value="6448493" label="Bemba"/>
-  <int value="6448498" label="Berber"/>
-  <int value="6448506" label="Bena"/>
-  <int value="6449263" label="Bhojpuri"/>
-  <int value="6449515" label="Bikol"/>
-  <int value="6449518" label="Bini"/>
-  <int value="6450273" label="Siksika"/>
-  <int value="6450804" label="Bantu"/>
-  <int value="6451809" label="Braj"/>
-  <int value="6451832" label="Bodo"/>
-  <int value="6452331" label="Batak"/>
-  <int value="6452577" label="Buriat"/>
-  <int value="6452583" label="Buginese"/>
-  <int value="6453614" label="Blin"/>
-  <int value="6512996" label="Caddo"/>
-  <int value="6513001" label="Central American Indian Language"/>
-  <int value="6513010" label="Carib"/>
-  <int value="6513013" label="Caucasian Language"/>
-  <int value="6513017" label="Cayuga"/>
-  <int value="6513512" label="Atsam"/>
-  <int value="6514018" label="Cebuano"/>
-  <int value="6514028" label="Celtic Language"/>
-  <int value="6514535" label="Chiga"/>
-  <int value="6514786" label="Chibcha"/>
-  <int value="6514791" label="Chagatai"/>
-  <int value="6514795" label="Chuukese"/>
-  <int value="6514797" label="Mari"/>
-  <int value="6514798" label="Chinook Jargon"/>
-  <int value="6514799" label="Choctaw"/>
-  <int value="6514800" label="Chipewyan"/>
-  <int value="6514802" label="Cherokee"/>
-  <int value="6514809" label="Cheyenne"/>
-  <int value="6516067" label="Chamic Language"/>
-  <int value="6516592" label="Coptic"/>
-  <int value="6516837" label="English-based Creole or Pidgin"/>
-  <int value="6516838" label="French-based Creole or Pidgin"/>
-  <int value="6516848" label="Portuguese-based Creole or Pidgin"/>
-  <int value="6517352" label="Crimean Turkish"/>
-  <int value="6517360" label="Creole or Pidgin"/>
-  <int value="6517602" label="Kashubian"/>
-  <int value="6518131" label="Cushitic Language"/>
-  <int value="6578539" label="Dakota"/>
-  <int value="6578546" label="Dargwa"/>
-  <int value="6578550" label="Taita"/>
-  <int value="6578553" label="Dayak"/>
-  <int value="6579564" label="Delaware"/>
-  <int value="6579566" label="Slave"/>
-  <int value="6580082" label="Dogrib"/>
-  <int value="6580590" label="Dinka"/>
-  <int value="6580837" label="Zarma"/>
-  <int value="6582121" label="Dogri"/>
-  <int value="6582881" label="Dravidian Language"/>
-  <int value="6583138" label="Lower Sorbian"/>
-  <int value="6583649" label="Duala"/>
-  <int value="6583661" label="Middle Dutch"/>
-  <int value="6584693" label="Dyula"/>
-  <int value="6644341" label="Embu"/>
-  <int value="6645353" label="Efik"/>
-  <int value="6645625" label="Ancient Egyptian"/>
-  <int value="6646625" label="Ekajuk"/>
-  <int value="6646904" label="Elamite"/>
-  <int value="6647405" label="Middle English"/>
-  <int value="6649711" label="Ewondo"/>
-  <int value="6709614" label="Fang"/>
-  <int value="6709620" label="Fanti"/>
-  <int value="6711660" label="Filipino"/>
-  <int value="6711669" label="Finno-Ugrian Language"/>
-  <int value="6713198" label="Fon"/>
-  <int value="6713965" label="Middle French"/>
-  <int value="6713967" label="Old French"/>
-  <int value="6713970" label="Northern Frisian"/>
-  <int value="6713971" label="Eastern Frisian"/>
-  <int value="6714738" label="Friulian"/>
-  <int value="6775137" label="Ga"/>
-  <int value="6775161" label="Gayo"/>
-  <int value="6775393" label="Gbaya"/>
-  <int value="6776173" label="Germanic Language"/>
-  <int value="6776186" label="Geez"/>
-  <int value="6777196" label="Gilbertese"/>
-  <int value="6778216" label="Middle High German"/>
-  <int value="6778728" label="Old High German"/>
-  <int value="6778734" label="Gondi"/>
-  <int value="6778738" label="Gorontalo"/>
-  <int value="6778740" label="Gothic"/>
-  <int value="6779490" label="Grebo"/>
-  <int value="6779491" label="Ancient Greek"/>
-  <int value="6779767" label="Swiss German"/>
-  <int value="6780282" label="Gusii"/>
-  <int value="6780777" label="Gwich'in"/>
-  <int value="6840681" label="Haida"/>
-  <int value="6840695" label="Hawaiian"/>
-  <int value="6842732" label="Hiligaynon"/>
-  <int value="6842733" label="Himachali"/>
-  <int value="6842740" label="Hittite"/>
-  <int value="6843758" label="Hmong"/>
-  <int value="6845282" label="Upper Sorbian"/>
-  <int value="6845808" label="Hupa"/>
-  <int value="6906465" label="Iban"/>
-  <int value="6908527" label="Ijo"/>
-  <int value="6909039" label="Iloko"/>
-  <int value="6909539" label="Indic Language"/>
-  <int value="6909541" label="Indo-European Language"/>
-  <int value="6909544" label="Ingush"/>
-  <int value="6910561" label="Iranian Language"/>
-  <int value="6910575" label="Iroquoian Language"/>
-  <int value="6972015" label="Lojban"/>
-  <int value="6974819" label="Machame"/>
-  <int value="6975602" label="Judeo-Persian"/>
-  <int value="6976098" label="Judeo-Arabic"/>
-  <int value="7037281" label="Kara-Kalpak"/>
-  <int value="7037282" label="Kabyle"/>
-  <int value="7037283" label="Kachin"/>
-  <int value="7037290" label="Jju"/>
-  <int value="7037293" label="Kamba"/>
-  <int value="7037298" label="Karen"/>
-  <int value="7037303" label="Kawi"/>
-  <int value="7037540" label="Kabardian"/>
-  <int value="7037799" label="Tyap"/>
-  <int value="7038053" label="Makonde"/>
-  <int value="7038305" label="Kabuverdianu"/>
-  <int value="7038575" label="Koro"/>
-  <int value="7039073" label="Khasi"/>
-  <int value="7039081" label="Khoisan Language"/>
-  <int value="7039087" label="Khotanese"/>
-  <int value="7039089" label="Koyra Chiini"/>
-  <int value="7040110" label="Kalenjin"/>
-  <int value="7040354" label="Kimbundu"/>
-  <int value="7040875" label="Konkani"/>
-  <int value="7040883" label="Kosraean"/>
-  <int value="7041125" label="Kpelle"/>
-  <int value="7041635" label="Karachay-Balkar"/>
-  <int value="7041644" label="Karelian"/>
-  <int value="7041647" label="Kru"/>
-  <int value="7041653" label="Kurukh"/>
-  <int value="7041890" label="Shambala"/>
-  <int value="7041896" label="Colognian"/>
-  <int value="7042413" label="Kumyk"/>
-  <int value="7042420" label="Kutenai"/>
-  <int value="7102820" label="Ladino"/>
-  <int value="7102823" label="Langi"/>
-  <int value="7102824" label="Lahnda"/>
-  <int value="7102829" label="Lamba"/>
-  <int value="7103866" label="Lezghian"/>
-  <int value="7106412" label="Mongo"/>
-  <int value="7106426" label="Lozi"/>
-  <int value="7107937" label="Luba-Lulua"/>
-  <int value="7107945" label="Luiseno"/>
-  <int value="7107950" label="Lunda"/>
-  <int value="7107951" label="Luo"/>
-  <int value="7107955" label="Lushai"/>
-  <int value="7107961" label="Luyia"/>
-  <int value="7168356" label="Madurese"/>
-  <int value="7168359" label="Magahi"/>
-  <int value="7168361" label="Maithili"/>
-  <int value="7168363" label="Makasar"/>
-  <int value="7168366" label="Mandingo"/>
-  <int value="7168368" label="Austronesian Language"/>
-  <int value="7168371" label="Masai"/>
-  <int value="7169126" label="Moksha"/>
-  <int value="7169138" label="Mandar"/>
-  <int value="7169390" label="Mende"/>
-  <int value="7169394" label="Meru"/>
-  <int value="7169637" label="Morisyen"/>
-  <int value="7169889" label="Middle Irish"/>
-  <int value="7170403" label="Micmac"/>
-  <int value="7170414" label="Minangkabau"/>
-  <int value="7170419" label="Miscellaneous Language"/>
-  <int value="7170920" label="Mon-Khmer Language"/>
-  <int value="7171683" label="Manchu"/>
-  <int value="7171689" label="Manipuri"/>
-  <int value="7171695" label="Manobo Language"/>
-  <int value="7171944" label="Mohawk"/>
-  <int value="7171955" label="Mossi"/>
-  <int value="7173484" label="Multiple Languages"/>
-  <int value="7173486" label="Munda Language"/>
-  <int value="7173491" label="Creek"/>
-  <int value="7173996" label="Mirandese"/>
-  <int value="7174002" label="Marwari"/>
-  <int value="7174510" label="Mayan Language"/>
-  <int value="7174518" label="Erzya"/>
-  <int value="7233896" label="Nahuatl"/>
-  <int value="7233897" label="North American Indian Language"/>
-  <int value="7233904" label="Neapolitan"/>
-  <int value="7233905" label="Nama"/>
-  <int value="7234675" label="Low German"/>
-  <int value="7234935" label="Newari"/>
-  <int value="7235937" label="Nias"/>
-  <int value="7235939" label="Niger-Kordofanian Language"/>
-  <int value="7235957" label="Niuean"/>
-  <int value="7237479" label="Nogai"/>
-  <int value="7237486" label="Old Norse"/>
-  <int value="7237999" label="N'Ko"/>
-  <int value="7238511" label="Northern Sotho"/>
-  <int value="7239010" label="Nubian Language"/>
-  <int value="7239523" label="Classical Newari"/>
-  <int value="7240045" label="Nyamwezi"/>
-  <int value="7240046" label="Nyankole"/>
-  <int value="7240047" label="Nyoro"/>
-  <int value="7240297" label="Nzima"/>
-  <int value="7304033" label="Osage"/>
-  <int value="7304289" label="Ottoman Turkish"/>
-  <int value="7304303" label="Otomian Language"/>
-  <int value="7364961" label="Papuan Language"/>
-  <int value="7364967" label="Pangasinan"/>
-  <int value="7364972" label="Pahlavi"/>
-  <int value="7364973" label="Pampanga"/>
-  <int value="7364976" label="Papiamento"/>
-  <int value="7364981" label="Palauan"/>
-  <int value="7365999" label="Old Persian"/>
-  <int value="7366761" label="Philippine Language"/>
-  <int value="7366766" label="Phoenician"/>
-  <int value="7368558" label="Pohnpeian"/>
-  <int value="7369313" label="Prakrit Language"/>
-  <int value="7369327" label="Old Provencal"/>
-  <int value="7496042" label="Rajasthani"/>
-  <int value="7496048" label="Rapanui"/>
-  <int value="7496050" label="Rarotongan"/>
-  <int value="7499617" label="Romance Language"/>
-  <int value="7499622" label="Rombo"/>
-  <int value="7499629" label="Romany"/>
-  <int value="7501168" label="Aromanian"/>
-  <int value="7501675" label="Rwa"/>
-  <int value="7561572" label="Sandawe"/>
-  <int value="7561576" label="Yakut"/>
-  <int value="7561577" label="South American Indian Language"/>
-  <int value="7561580" label="Salishan Language"/>
-  <int value="7561581" label="Samaritan Aramaic"/>
-  <int value="7561585" label="Samburu"/>
-  <int value="7561587" label="Sasak"/>
-  <int value="7561588" label="Santali"/>
-  <int value="7562094" label="Sicilian"/>
-  <int value="7562095" label="Scots"/>
-  <int value="7562597" label="Seneca"/>
-  <int value="7562600" label="Sena"/>
-  <int value="7562604" label="Selkup"/>
-  <int value="7562605" label="Semitic Language"/>
-  <int value="7562611" label="Koyraboro Senni"/>
-  <int value="7563105" label="Old Irish"/>
-  <int value="7563118" label="Sign Language"/>
-  <int value="7563369" label="Tachelhit"/>
-  <int value="7563374" label="Shan"/>
-  <int value="7563620" label="Sidamo"/>
-  <int value="7563631" label="Siouan Language"/>
-  <int value="7563636" label="Sino-Tibetan Language"/>
-  <int value="7564385" label="Slavic Language"/>
-  <int value="7564641" label="Southern Sami"/>
-  <int value="7564649" label="Sami Language"/>
-  <int value="7564650" label="Lule Sami"/>
-  <int value="7564654" label="Inari Sami"/>
-  <int value="7564659" label="Skolt Sami"/>
-  <int value="7564907" label="Soninke"/>
-  <int value="7565159" label="Sogdien"/>
-  <int value="7565166" label="Songhai"/>
-  <int value="7565934" label="Sranan Tongo"/>
-  <int value="7565938" label="Serer"/>
-  <int value="7566177" label="Nilo-Saharan Language"/>
-  <int value="7566201" label="Saho"/>
-  <int value="7566699" label="Sukuma"/>
-  <int value="7566707" label="Susu"/>
-  <int value="7566712" label="Sumerian"/>
-  <int value="7567202" label="Comorian"/>
-  <int value="7567715" label="Classical Syriac"/>
-  <int value="7567730" label="Syriac"/>
-  <int value="7627113" label="Tai Language"/>
-  <int value="7628141" label="Timne"/>
-  <int value="7628143" label="Teso"/>
-  <int value="7628146" label="Tereno"/>
-  <int value="7628148" label="Tetum"/>
-  <int value="7629159" label="Tigre"/>
-  <int value="7629174" label="Tiv"/>
-  <int value="7629676" label="Tokelau"/>
-  <int value="7629928" label="Klingon"/>
-  <int value="7629929" label="Tlingit"/>
-  <int value="7630184" label="Tamashek"/>
-  <int value="7630695" label="Nyasa Tonga"/>
-  <int value="7630953" label="Tok Pisin"/>
-  <int value="7631478" label="Taroko"/>
-  <int value="7631721" label="Tsimshian"/>
-  <int value="7632237" label="Tumbuka"/>
-  <int value="7632240" label="Tupi Language"/>
-  <int value="7632244" label="Altaic Language"/>
-  <int value="7632492" label="Tuvalu"/>
-  <int value="7632753" label="Tasawaq"/>
-  <int value="7633270" label="Tuvinian"/>
-  <int value="7633517" label="Central Morocco Tamazight"/>
-  <int value="7693421" label="Udmurt"/>
-  <int value="7694177" label="Ugaritic"/>
-  <int value="7695714" label="Umbundu"/>
-  <int value="7695972" label="Unknown Language"/>
-  <int value="7758185" label="Vai"/>
-  <int value="7761780" label="Votic"/>
-  <int value="7763310" label="Vunjo"/>
-  <int value="7823723" label="Wakashan Language"/>
-  <int value="7823724" label="Walamo"/>
-  <int value="7823730" label="Waray"/>
-  <int value="7823731" label="Washo"/>
-  <int value="7824750" label="Sorbian Language"/>
-  <int value="7889260" label="Kalmyk"/>
-  <int value="7892839" label="Soga"/>
-  <int value="7954799" label="Yao"/>
-  <int value="7954800" label="Yapese"/>
-  <int value="7958635" label="Yupik Language"/>
-  <int value="7959909" label="Cantonese"/>
-  <int value="8020336" label="Zapotec"/>
-  <int value="8020588" label="Blissymbols"/>
-  <int value="8021358" label="Zenaga"/>
-  <int value="8023652" label="Zande"/>
-  <int value="8025454" label="Zuni"/>
-  <int value="8026232" label="No linguistic content"/>
-  <int value="8026721" label="Zaza"/>
 </enum>
 
 <enum name="LargestContentfulPaint.TerminationState">
@@ -22485,44 +21399,6 @@ from previous Chrome versions.
   <int value="3" label="3-Critical"/>
 </enum>
 
-<enum name="MainThreadScrollingReason2">
-<!-- LINT.IfChange(MainThreadScrollingCategory) -->
-
-  <int value="0" label="Not scrolling on main (no reason)"/>
-  <int value="1" label="Scrolling on main (any reason)"/>
-<!-- LINT.ThenChange(//third_party/blink/renderer/platform/widget/input/input_metrics.h:MainThreadScrollingCategory) -->
-
-<!-- LINT.IfChange(MainThreadScrollingReason) -->
-
-  <int value="2" label="Background attachment fixed"/>
-  <int value="4" label="Popup scrolling (no threaded input handler)"/>
-  <int value="5" label="Not opaque for text"/>
-  <int value="6" label="Can't paint scrolling background (obsolete)"/>
-  <int value="7" label="Scrollbar scrolling"/>
-  <int value="8" label="Main thread scroll hit test region"/>
-  <int value="9" label="Failed hit test"/>
-  <int value="10" label="No scrolling layer (obsolete)"/>
-  <int value="11" label="Not scrollable (obsolete)"/>
-  <int value="12" label="Non-invertible transform (obsolete)"/>
-  <int value="13" label="Blocking wheel event handler region"/>
-  <int value="14" label="Blocking touch event handler region"/>
-  <int value="15" label="Prefer non-composited scrolling"/>
-  <int value="16" label="Background needs repaint on scroll"/>
-<!-- LINT.ThenChange(//third_party/blink/renderer/platform/widget/input/input_metrics.cc:MainThreadScrollingReason) -->
-
-</enum>
-
-<!-- LINT.IfChange(ManagementAuthorityTrustworthiness) -->
-
-<enum name="ManagementAuthorityTrustworthiness">
-  <int value="0" label="None"/>
-  <int value="1" label="Low"/>
-  <int value="2" label="Trusted"/>
-  <int value="3" label="Fully Trusted"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/policy/core/common/management/management_service.h:ManagementAuthorityTrustworthiness) -->
-
 <enum name="ManifestParseIdResultType">
   <int value="0" label="Success"/>
   <int value="1" label="Not specified, used default value"/>
@@ -22927,26 +21803,6 @@ from previous Chrome versions.
   <int value="11" label="November"/>
   <int value="12" label="December"/>
 </enum>
-
-<!-- LINT.IfChange(MostVisitedMenuAction) -->
-
-<enum name="MostVisitedMenuAction">
-  <int value="0" label="Edit"/>
-  <int value="1" label="View"/>
-  <int value="2" label="Reorder"/>
-  <int value="3" label="Remove"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/most_visited/most_visited.ts:MostVisitedMenuAction) -->
-
-<!-- LINT.IfChange(MostVisitedShowActions) -->
-
-<enum name="MostVisitedShowActions">
-  <int value="0" label="Show more"/>
-  <int value="1" label="Show less"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/cr_components/most_visited/most_visited_handler.h:MostVisitedShowActions) -->
 
 <enum name="MostVisitedTileIndex">
   <summary>
@@ -23981,28 +22837,6 @@ Called by update_net_error_codes.py.-->
   <int value="82" label="Perplexity"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/search_engines/search_engine_type.h:SearchEngineType) -->
-
-<!-- LINT.IfChange(OnboardingUserActionMetric) -->
-
-<enum name="OnboardingUserActionMetric">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Onboarding is started by user action"/>
-  <int value="2"
-      label="The permission that onboarding necessary is granted by user
-             action"/>
-  <int value="3" label="The permission request declines"/>
-  <int value="4" label="The permission request time out"/>
-  <int value="5" label="Users turn off the screen"/>
-  <int value="6" label="System exceptions thrown out"/>
-  <int value="7" label="Users cancel from the onboarding UI"/>
-  <int value="8" label="Users cancel when the device disconnects"/>
-  <int value="9"
-      label="The permission request is delivered to phone's Exo package"/>
-</enum>
-
-<!-- LINT.ThenChange(//ash/webui/eche_app_ui/apps_access_manager.h:OnboardingUserActionMetric) -->
-
 <!-- LINT.IfChange(OpenDownloadDialogEvent) -->
 
 <enum name="OpenDownloadDialogEvent">
@@ -24153,42 +22987,6 @@ Called by update_net_error_codes.py.-->
   <int value="2" label="Was foregrounded and reached first contentful paint"/>
 </enum>
 
-<!-- LINT.IfChange(PasskeysParsingError) -->
-
-<enum name="PasskeysParsingError">
-  <int value="0" label="MissingFrameId"/>
-  <int value="1" label="EmptyFrameId"/>
-  <int value="2" label="MissingRequestId"/>
-  <int value="3" label="EmptyRequestId"/>
-  <int value="4" label="MissingRequest"/>
-  <int value="5" label="MissingChallenge"/>
-  <int value="6" label="EmptyChallenge"/>
-  <int value="7" label="MalformedChallenge"/>
-  <int value="8" label="MissingRpEntity"/>
-  <int value="9" label="MissingRpId"/>
-  <int value="10" label="EmptyRpId"/>
-  <int value="11" label="MissingConditional"/>
-  <int value="12" label="MissingUserEntity"/>
-  <int value="13" label="MissingUserId"/>
-  <int value="14" label="EmptyUserId"/>
-  <int value="15" label="MalformedUserId"/>
-  <int value="16" label="MissingCredentialType"/>
-  <int value="17" label="MissingCredentialId"/>
-  <int value="18" label="EmptyCredentialId"/>
-  <int value="19" label="MalformedCredentialId"/>
-  <int value="20" label="MissingExtensions"/>
-  <int value="21" label="EvalByCredentialOnCreate"/>
-  <int value="22" label="MissingEvalByCredential"/>
-  <int value="23" label="MalformedEvalByCredential"/>
-  <int value="24" label="EvalByCredentialNotAllowed"/>
-  <int value="25" label="MissingFirstPRFInput"/>
-  <int value="26" label="MalformedFirstPRFInput"/>
-  <int value="27" label="MalformedSecondPRFInput"/>
-  <int value="28" label="PRFInputTooLarge"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/webauthn/ios/passkey_request_parser.h:PasskeysParsingError) -->
-
 <enum name="PasswordBubbleDismissalReason">
   <int value="0" label="Unknown"/>
   <int value="1" label="Accepted"/>
@@ -24254,7 +23052,6 @@ Called by update_net_error_codes.py.-->
   <int value="2" label="Incremental"/>
 </enum>
 
-
 <!-- LINT.IfChange(PdfAccessibilityHeadingClassifier) -->
 
 <enum name="PdfAccessibilityHeadingClassifier">
@@ -24265,7 +23062,6 @@ Called by update_net_error_codes.py.-->
   <int value="5" label="Font Name"/>
   <int value="6" label="Text Color"/>
 </enum>
-
 
 <!-- LINT.IfChange(PdfAccessibilityListEndReason) -->
 
@@ -24281,7 +23077,6 @@ Called by update_net_error_codes.py.-->
   <int value="8" label="Heading"/>
   <int value="9" label="Table"/>
 </enum>
-
 
 <!-- LINT.IfChange(PdfAccessibilityListStartReason) -->
 
@@ -24299,7 +23094,6 @@ Called by update_net_error_codes.py.-->
       label="Ordered ASCII lowercase Roman numeral marker starting above i"/>
 </enum>
 
-
 <!-- LINT.IfChange(PdfAccessibilityTableCandidateOutcome) -->
 
 <enum name="PdfAccessibilityTableCandidateOutcome">
@@ -24314,7 +23108,6 @@ Called by update_net_error_codes.py.-->
   <int value="8" label="Too sparse"/>
   <int value="9" label="Overlapping table"/>
 </enum>
-
 
 <enum name="PerformanceMonitor.UsageScenario.LongInterval">
   <int value="1" label="All Tabs Hidden Audio"/>
@@ -24342,7 +23135,6 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="PREVIOUSLY_AUTO_REVOKED"/>
 </enum>
 
-
 <!-- LINT.IfChange(PermissionPromptDispositionReason) -->
 
 <enum name="PermissionPromptDispositionReason">
@@ -24354,7 +23146,6 @@ Called by update_net_error_codes.py.-->
   <int value="5" label="Lack of user gesture"/>
 </enum>
 
-
 <!-- LINT.IfChange(PermissionRepromptState) -->
 
 <enum name="PermissionRepromptState">
@@ -24362,7 +23153,6 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="Show permission prompt"/>
   <int value="2" label="Cannot show (internal state issue)"/>
 </enum>
-
 
 <!-- LINT.IfChange(PermissionRequestType) -->
 
@@ -24426,66 +23216,6 @@ Called by update_net_error_codes.py.-->
   <int value="48" label="PERMISSION_BUBBLE_PERMISSION_GEOLOCATION_UPGRADE"/>
   <int value="49" label="PERMISSION_BUBBLE_PERMISSION_AMBIENT_LOGIN"/>
 </enum>
-
-
-<!-- LINT.IfChange(PermissionType) -->
-
-<enum name="PermissionType">
-  <int value="0" label="PERMISSION_UNKNOWN"/>
-  <int value="1" label="PERMISSION_MIDI_SYSEX"/>
-  <int value="2" label="(Obsolete) PERMISSION_PUSH_MESSAGING"/>
-  <int value="3" label="PERMISSION_NOTIFICATIONS"/>
-  <int value="4" label="PERMISSION_GEOLOCATION"/>
-  <int value="5" label="PERMISSION_PROTECTED_MEDIA_IDENTIFIER"/>
-  <int value="6" label="PERMISSION_MIDI"/>
-  <int value="7" label="PERMISSION_PERSISTENT_STORAGE"/>
-  <int value="8" label="PERMISSION_AUDIO_CAPTURE"/>
-  <int value="9" label="PERMISSION_VIDEO_CAPTURE"/>
-  <int value="10" label="PERMISSION_BACKGROUND_SYNC"/>
-  <int value="11" label="(Obsolete) PERMISSION_FLASH"/>
-  <int value="12" label="PERMISSION_SENSORS"/>
-  <int value="13" label="(Obsolete) PERMISSION_ACCESSIBILITY_EVENTS"/>
-  <int value="14"
-      label="(Obsolete) PERMISSION_CLIPBOARD_READ. Removed in M81."/>
-  <int value="15"
-      label="(Obsolete) PERMISSION_CLIPBOARD_WRITE. Removed in M81."/>
-  <int value="16" label="PERMISSION_PAYMENT_HANDLER"/>
-  <int value="17" label="PERMISSION_BACKGROUND_FETCH"/>
-  <int value="18" label="PERMISSION_IDLE_DETECTION"/>
-  <int value="19" label="PERMISSION_PERIODIC_BACKGROUND_SYNC"/>
-  <int value="20" label="PERMISSION_WAKE_LOCK_SCREEN"/>
-  <int value="21" label="PERMISSION_WAKE_LOCK_SYSTEM"/>
-  <int value="22" label="PERMISSION_NFC"/>
-  <int value="23" label="PERMISSION_CLIPBOARD_READ_WRITE"/>
-  <int value="24" label="PERMISSION_CLIPBOARD_SANITIZED_WRITE"/>
-  <int value="25" label="PERMISSION_VR"/>
-  <int value="26" label="PERMISSION_AR"/>
-  <int value="27" label="PERMISSION_STORAGE_ACCESS_GRANT"/>
-  <int value="28" label="PERMISSION_CAMERA_PAN_TILT_ZOOM"/>
-  <int value="29" label="PERMISSION_WINDOW_MANAGEMENT"/>
-  <int value="30" label="PERMISSION_LOCAL_FONTS"/>
-  <int value="31" label="PERMISSION_DISPLAY_CAPTURE"/>
-  <int value="32" label="(Obsolete) PERMISSION_FILE_HANDLING. Removed in M98."/>
-  <int value="33"
-      label="(Obsolete) PERMISSION_TOP_LEVEL_STORAGE_ACCESS. Removed in M159."/>
-  <int value="34" label="PERMISSION_CAPTURED_SURFACE_CONTROL"/>
-  <int value="35" label="PERMISSION_SMART_CARD"/>
-  <int value="36" label="PERMISSION_WEB_PRINTING"/>
-  <int value="37" label="PERMISSION_SPEAKER_SELECTION"/>
-  <int value="38" label="PERMISSION_KEYBOARD_LOCK"/>
-  <int value="39" label="PERMISSION_POINTER_LOCK"/>
-  <int value="40" label="PERMISSION_AUTOMATIC_FULLSCREEN"/>
-  <int value="41" label="PERMISSION_HAND_TRACKING"/>
-  <int value="42" label="PERMISSION_WEB_APP_INSTALLATION"/>
-  <int value="43" label="PERMISSION_LOCAL_NETWORK_ACCESS"/>
-  <int value="44" label="PERMISSION_LOCAL_NETWORK"/>
-  <int value="45" label="PERMISSION_LOOPBACK_NETWORK"/>
-  <int value="46" label="PERMISSION_GEOLOCATION_APPROXIMATE"/>
-  <int value="47"
-      label="PERMISSION_PUBLIC_KEY_CREDENTIALS_REMOTE_CLIENT_DATA_JSON"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/common/permissions/permission_utils.h:PermissionType) -->
 
 <enum name="PIIType">
   <summary>
@@ -25146,8 +23876,6 @@ Called by update_net_error_codes.py.-->
   </int>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/preloading/prefetch/prefetch_status.h:PrefetchStatus) -->
-
 <enum name="PrefetchRedirectNetworkContextTransition">
   <int value="0" label="Stayed in Default network context"/>
   <int value="1" label="Switched from Default to Isolated network context"/>
@@ -25204,39 +23932,6 @@ Called by update_net_error_codes.py.-->
   <int value="2" label="Read /proc/self/maps successfully"/>
 </enum>
 
-<!-- LINT.IfChange(PreloadActivationBeaconNonPreloadNavigationType) -->
-
-<enum name="PreloadActivationBeaconNonPreloadNavigationType">
-  <int value="0" label="Tab restore"/>
-  <int value="1" label="Refresh"/>
-  <int value="2" label="Back/forward"/>
-  <int value="3" label="Common navigation"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/preload_activation_report_utils.h:PreloadActivationBeaconNonPreloadNavigationType) -->
-
-<!-- LINT.IfChange(PreloadActivationBeaconStatus) -->
-
-<enum name="PreloadActivationBeaconStatus">
-  <int value="0" label="Disabled by local feature flag"/>
-  <int value="1" label="No origin trial token"/>
-  <int value="2" label="Handled by prefetch"/>
-  <int value="3" label="Handled by prerender"/>
-  <int value="4" label="Not in preload context"/>
-  <int value="5" label="Cross-origin endpoint"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/preload_activation_report_utils.h:PreloadActivationBeaconStatus) -->
-
-<!-- LINT.IfChange(PreloadActivationReportType) -->
-
-<enum name="PreloadActivationReportType">
-  <int value="0" label="Prefetch"/>
-  <int value="1" label="Prerender"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/preload_activation_report_manager.h:PreloadActivationReportType) -->
-
 <enum name="PreloadingTriggeringOutcome">
   <int value="0" label="Unspecified"/>
   <int value="2" label="Duplicate"/>
@@ -25249,23 +23944,6 @@ Called by update_net_error_codes.py.-->
   <int value="9" label="TriggeredButPending"/>
   <int value="10" label="NoOp"/>
 </enum>
-
-<!-- LINT.IfChange(PrePrefetchStartResult) -->
-
-<enum name="PrePrefetchStartResult">
-  <int value="0" label="kStarted">
-    PrePrefetch has been successfully started.
-  </int>
-  <int value="1" label="kFailedURLLoaderFactoryDisconnected">
-    PrePrefetch failed because the `URLLoaderFactory` was disconnected.
-  </int>
-  <int value="2" label="kFailedPreCalculatedHeadersNotMatched">
-    PrePrefetch failed because the requested origin did not match the
-    pre-calculated headers cache.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/prefetch/pre_prefetch_service_impl.h:PrePrefetchStartResult) -->
 
 <enum name="PrerenderBackNavigationEligibility">
   <int value="0" label="Eligible"/>
@@ -25385,24 +24063,6 @@ Called by update_net_error_codes.py.-->
   <int value="92" label="kUnexpectedMainFrameNavigation"/>
 </enum>
 
-<enum name="PrintPreviewFailureType">
-<!-- This must be kept current with PrintPreviewErrorBuckets in
-     components/printing/renderer/print_render_frame_helper.h. -->
-
-  <int value="0" label="No error"/>
-  <int value="1" label="Bad settings from print preview tab (Deprecated)"/>
-  <int value="2" label="Copy metadata failed"/>
-  <int value="3" label="Metafile init failed (Deprecated)"/>
-  <int value="4" label="0-page preview"/>
-  <int value="5" label="Mac draft metafile init failed (Deprecated)"/>
-  <int value="6" label="PreviewPageRendered with no metafile (Deprecated)"/>
-  <int value="7" label="Received bad printer settings (Deprecated)"/>
-  <int value="8" label="Capture metadata failed (Deprecated)"/>
-  <int value="9" label="Got empty printer settings"/>
-  <int value="10" label="No Canvas"/>
-  <int value="11" label="No RenderFrame"/>
-</enum>
-
 <!-- LINT.IfChange(PrivateAiFeatureName) -->
 
 <enum name="PrivateAiFeatureName">
@@ -25415,8 +24075,6 @@ Called by update_net_error_codes.py.-->
   <int value="703" label="FEATURE_NAME_CHROME_CONTEXTUAL_CUEING"/>
   <int value="704" label="FEATURE_NAME_CHROME_AUTOMATED_PASSWORD_CHANGE"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/private_ai/proto/private_ai.proto:FeatureName) -->
 
 <!-- LINT.IfChange(PrivateAiOakCtVerificationResult) -->
 
@@ -25435,8 +24093,6 @@ Called by update_net_error_codes.py.-->
   <int value="7" label="CT policy not met"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/private_ai/attestation/oak_ct_verifier.h:OakCtVerificationResult) -->
-
 <!-- LINT.IfChange(PrivateAiPhosphorGetAuthnTokensResult) -->
 
 <enum name="PrivateAiPhosphorGetAuthnTokensResult">
@@ -25452,8 +24108,6 @@ Called by update_net_error_codes.py.-->
   <int value="9" label="Failed: OAuth Token Persistent"/>
   <int value="10" label="Failed: Account in Error State"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/private_ai/phosphor/data_types.h:GetAuthnTokensResult) -->
 
 <!-- LINT.IfChange(PrivateAiStatusCode) -->
 
@@ -25489,8 +24143,6 @@ Called by update_net_error_codes.py.-->
   <int value="25" label="AccountNotAvailable"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/private_ai/status_code.h:StatusCode) -->
-
 <!-- LINT.IfChange(PrivateAiTlsHandshakeStatus) -->
 
 <enum name="PrivateAiTlsHandshakeStatus">
@@ -25501,29 +24153,6 @@ Called by update_net_error_codes.py.-->
   <int value="0" label="Success"/>
   <int value="1" label="Certificate verification failed"/>
   <int value="2" label="Protocol error"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/private_ai/tls_secure_channel_impl.h:TlsHandshakeStatus) -->
-
-<enum name="ProcessType2">
-  <summary>
-    The value for type comes from the ProcessType enum in
-    content/public/common/process_type.h.
-  </summary>
-  <int value="1" label="UNKNOWN"/>
-  <int value="2" label="BROWSER"/>
-  <int value="3" label="RENDER"/>
-  <int value="4" label="PLUGIN"/>
-  <int value="5" label="WORKER"/>
-  <int value="6" label="UTILITY"/>
-  <int value="7" label="ZYGOTE"/>
-  <int value="8" label="SANDBOX_HELPER"/>
-  <int value="9" label="GPU_PROCESS"/>
-  <int value="10" label="PPAPI_PLUGIN_PROCESS"/>
-  <int value="11" label="PPAPI_BROKER_PROCESS"/>
-  <int value="12" label="PROFILE_IMPORT"/>
-  <int value="13" label="NACL"/>
-  <int value="14" label="NACL_BROKER_PROCESS"/>
 </enum>
 
 <enum name="ProfileSignInStatus">
@@ -26566,79 +25195,11 @@ Called by update_net_error_codes.py.-->
   <int value="3" label="PROCEEDING_DISABLED"/>
 </enum>
 
-<!-- LINT.IfChange(SecurityInterstitialInteraction) -->
-
-<enum name="SecurityInterstitialInteraction">
-  <int value="0" label="TOTAL_VISITS"/>
-  <int value="1" label="SHOW_ADVANCED"/>
-  <int value="2" label="SHOW_PRIVACY"/>
-  <int value="3" label="SHOW_DIAGNOSTIC"/>
-  <int value="4" label="SHOW_LEARN_MORE"/>
-  <int value="5" label="RELOAD"/>
-  <int value="6" label="OPEN_TIME_SETTINGS"/>
-  <int value="7" label="SET_EXTENDED_REPORTING_ENABLED"/>
-  <int value="8" label="SET_EXTENDED_REPORTING_DISABLED"/>
-  <int value="9" label="EXTENDED_REPORTING_IS_ENABLED"/>
-  <int value="10" label="REPORT_PHISHING_ERROR"/>
-  <int value="11" label="SHOW_WHITEPAPER"/>
-  <int value="12" label="SHOW_ENHANCED_PROTECTION"/>
-  <int value="13" label="OPEN_ENHANCED_PROTECTION"/>
-  <int value="14" label="CLOSE_INTERSTITIAL_WITHOUT_UI"/>
-  <int value="15" label="OPEN_ADVANCED_PROTECTION_SETTINGS"/>
-  <int value="16" label="VIEW_CERTIFICATE"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/security_interstitials/core/metrics_helper.h:SecurityInterstitialInteraction) -->
-
-<!-- LINT.IfChange(SendTabToSelfDeviceCount) -->
-
-<enum name="SendTabToSelfDeviceCount">
-  <int value="0" label="No target devices because signed out"/>
-  <int value="1" label="0 target devices"/>
-  <int value="2" label="1 target device"/>
-  <int value="3" label="2 target devices"/>
-  <int value="4" label="3 target devices"/>
-  <int value="5" label="4 target devices"/>
-  <int value="6" label="5 target devices"/>
-  <int value="7" label="More than 5 target devices"/>
-  <int value="8" label="No target devices because sign-in pending"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/send_tab_to_self/metrics_util.h:SendTabToSelfDeviceCount) -->
-
-<!-- LINT.IfChange(SendTabToSelfNotificationStatus) -->
-
-<enum name="SendTabToSelfNotificationStatus">
-  <int value="0" label="Shown"/>
-  <int value="1" label="Dismissed"/>
-  <int value="2" label="Opened"/>
-  <int value="3" label="TimedOut"/>
-  <int value="4" label="(Obsolete) Sent. Removed on 09/2022."/>
-  <int value="5" label="(Obsolete) DismissReasonUnknown. Removed on 08/2026."/>
-  <int value="6" label="Throttled"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/send_tab_to_self/metrics_util.h:SendTabToSelfNotificationStatus) -->
-
 <enum name="ServiceRequestResultType">
   <int value="0" label="Failure or response error"/>
   <int value="1" label="Success with empty suggestions"/>
   <int value="2" label="Success with suggestions"/>
 </enum>
-
-<!-- LINT.IfChange(ServiceWorkerAutoPreloadDispatchResult) -->
-
-<enum name="ServiceWorkerAutoPreloadDispatchResult">
-  <int value="0" label="Dispatched"/>
-  <int value="1" label="FeatureDisabled"/>
-  <int value="2" label="NotAllowedByBrowser"/>
-  <int value="3" label="NotOutermostMainFrame"/>
-  <int value="4" label="GuestStoragePartition"/>
-  <int value="5" label="WebRequestAPIProxy"/>
-  <int value="6" label="StartFailed"/>
-</enum>
-
-<!-- LINT.ThenChange(/content/browser/service_worker/service_worker_metrics.h:ServiceWorkerAutoPreloadDispatchResult) -->
 
 <enum name="ServiceWorkerEventStatus">
   <int value="0" label="Completed"/>
@@ -26696,8 +25257,6 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="Blocked"/>
   <int value="2" label="Violation"/>
 </enum>
-
-<!-- LINT.ThenChange(/content/common/service_worker/service_worker_resource_loader.h:CORPCheckResult) -->
 
 <!-- LINT.IfChange(ServiceWorkerStatus) -->
 
@@ -26824,8 +25383,6 @@ Called by update_net_error_codes.py.-->
   <int value="16" label="BrowserActuatorDownstreamMessage"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/sharing_message/proto/sharing_message_type.proto:MessageType, //tools/metrics/histograms/metadata/sharing/histograms.xml:PulseIntervalOrSharingMessage) -->
-
 <enum name="SharingScreenshotAction">
 <!--
   SharingScreenshotAction must be kept in sync with SharingScreenshotAction defined
@@ -26919,8 +25476,6 @@ Called by update_net_error_codes.py.-->
   <int value="1" label="NotShownNoPromos"/>
   <int value="2" label="NotShownDueToPolicy"/>
 </enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/new_tab_page/ntp_promo/ntp_promo.mojom:show_ntp_promos_result_enum) -->
 
 <enum name="ShutdownReason">
   <summary>
@@ -27156,17 +25711,6 @@ Called by update_net_error_codes.py.-->
 
 <!-- LINT.ThenChange(//chrome/browser/site_protection/site_familiarity_fetcher.h:SiteFamiliarity) -->
 
-<!-- LINT.IfChange(SiteInstanceProcessAssignment) -->
-
-<enum name="SiteInstanceProcessAssignment">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Reused existing render process"/>
-  <int value="2" label="Used spare process"/>
-  <int value="3" label="Created new process"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/public/browser/site_instance_process_assignment.h:SiteInstanceProcessAssignment) -->
-
 <enum name="SiteIsolatedCodeCacheJSBehaviour">
   <int value="0" label="Hit">Available in code cache</int>
   <int value="1" label="Miss">Not available in cache</int>
@@ -27278,24 +25822,6 @@ Called by update_net_error_codes.py.-->
     Operation failed because the snapshot directory could not be created
   </int>
 </enum>
-
-<!-- LINT.IfChange(SoftNavigationOutcome) -->
-
-<enum name="SoftNavigationOutcome">
-  <int value="0" label="Soft navigation detected"/>
-  <int value="1" label="No SoftNavContext during url change"/>
-  <int value="2" label="Paint condition not met"/>
-  <int value="4" label="DOM modification condition not met"/>
-  <int value="6" label="No paint or DOM modification"/>
-  <int value="7" label="No conditions met"/>
-  <int value="8"
-      label="No SoftNavContext during url change, but we merged URL into an
-             existing active context"/>
-  <int value="16"
-      label="Invalid time origin (before or equal to navigation start)"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/renderer/core/timing/soft_navigation_heuristics.cc:SoftNavigationOutcome) -->
 
 <enum name="SpeculationEagerness">
   <int value="0" label="Conservative"/>
@@ -27817,8 +26343,6 @@ Called by update_net_error_codes.py.-->
   <int value="3" label="Video streaming is stopped"/>
 </enum>
 
-<!-- LINT.ThenChange(//ash/webui/eche_app_ui/mojom//eche_app.mojom:EcheStreamStatus) -->
-
 <enum name="SubresourceFilterActions2">
   <int value="0" label="UI Shown"/>
   <int value="1" label="UI suppressed (Smart Logic)"/>
@@ -28072,24 +26596,6 @@ Called by update_net_error_codes.py.-->
   <int value="3" label="Request is cancelled."/>
 </enum>
 
-<!-- LINT.IfChange(TipIdentifier) -->
-
-<enum name="TipIdentifier">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="LensSearch"/>
-  <int value="2" label="LensShop"/>
-  <int value="3" label="LensTranslate"/>
-  <int value="4" label="AddressBarPosition"/>
-  <int value="5" label="SavePasswords"/>
-  <int value="6" label="AutofillPasswords"/>
-  <int value="7" label="EnhancedSafeBrowsing"/>
-  <int value="8" label="NTPTheme"/>
-  <int value="9" label="TipsNotifications"/>
-  <int value="10" label="NTPCustomization"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/segmentation_platform/embedder/home_modules/tips_manager/constants.h:TipIdentifier) -->
-
 <enum name="TouchscreenConfiguration">
   <int value="0" label="InternalOneExternalNone"/>
   <int value="1" label="InternalNoneExternalOne"/>
@@ -28121,29 +26627,6 @@ Called by update_net_error_codes.py.-->
   <int value="5" label="Recently uploaded another trace (obsolete)"/>
   <int value="6" label="Last session did not end (obsolete)"/>
 </enum>
-
-<!-- LINT.IfChange(TriggerHelpUIResult) -->
-
-<enum name="TriggerHelpUIResult">
-  <int value="0" label="SUCCESS"/>
-  <int value="1" label="FAILURE"/>
-  <int value="2" label="FAILURE_EVENT_MODEL_NOT_READY"/>
-  <int value="3" label="FAILURE_CURRENTLY_SHOWING"/>
-  <int value="4" label="FAILURE_FEATURE_DISABLED"/>
-  <int value="5" label="FAILURE_CONFIG_INVALID"/>
-  <int value="6" label="FAILURE_USED_PRECONDITION_UNMET"/>
-  <int value="7" label="FAILURE_TRIGGER_PRECONDITION_UNMET"/>
-  <int value="8" label="FAILURE_OTHER_PRECONDITION_UNMET"/>
-  <int value="9" label="FAILURE_SESSION_RATE"/>
-  <int value="10" label="FAILURE_AVAILABILITY_MODEL_NOT_READY"/>
-  <int value="11" label="FAILURE_AVAILABILITY_PRECONDITION_UNMET"/>
-  <int value="12" label="SUCCESS_TRACKING_ONLY"/>
-  <int value="13" label="FAILURE_DISPLAY_LOCK"/>
-  <int value="14" label="FAILURE_GROUPS_PRECONDITION_UNMET"/>
-  <int value="15" label="FAILURE_BLOCKED_BY_ENTERPRISE_POLICY"/>
-</enum>
-
-<!--LINT.ThenChange(//components/feature_engagement/internal/stats.h:TriggerHelpUIResult) -->
 
 <enum name="TrustSafetySentimentFeatureArea">
   <int value="0" label="Ineligible"/>
@@ -28509,7 +26992,6 @@ Called by update_net_error_codes.py.-->
   <int value="3" label="BFCache"/>
   <int value="4" label="NoInstantLoadDiskCache"/>
 </enum>
-
 
 <enum name="UserAgentRequestType">
   <int value="0" label="RequestDesktop"/>
@@ -28991,8 +27473,6 @@ others/histograms.xml -->
   <int value="38" label="kInstallAlreadyInProgress"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/webapps/browser/install_result_code.h:InstallResultCode) -->
-
 <enum name="WebappInstallSource">
   <int value="0" label="Menu via a browser tab"/>
   <int value="1" label="Menu via an Android Custom Tab"/>
@@ -29168,8 +27648,6 @@ This is true even if the type has been removed from the mojom file.
   <int value="42" label="Unsafe site help opened"/>
   <int value="43" label="Extensions menu opened"/>
 </enum>
-
-<!--LINT.ThenChange(//components/page_info/core/page_info_action.h:PageInfoAction) -->
 
 <enum name="WebSocketCloseCode">
 <!-- See https://datatracker.ietf.org/doc/html/rfc6455#section-7.4 for status codes. -->

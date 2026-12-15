@@ -55,7 +55,6 @@ bool ComponentMatched(std::string_view intent_component,
 // Types that are excluded from the rule that allows all text/ types because,
 // while they are technically text, a user is very unlikely to expect them
 // rendered in text form. Kept in sync with
-// //third_party/blink/common/mime_util/mime_util.cc so that App Service does not
 // need a dependency on Blink.
 constexpr auto kUnsupportedTextTypes =
     base::MakeFixedFlatSet<std::string_view>({

@@ -187,8 +187,6 @@ inline constexpr int kMainThreadId = 0;
 
 // Enumeration of possible app launch sources.
 // This should be kept in sync with LaunchSource in
-// extensions/common/api/app_runtime.idl, and GetLaunchSourceEnum() in
-// extensions/browser/api/app_runtime/app_runtime_api.cc.
 // Note the enumeration is used in UMA histogram so entries
 // should not be re-ordered or removed.
 enum class AppLaunchSource {

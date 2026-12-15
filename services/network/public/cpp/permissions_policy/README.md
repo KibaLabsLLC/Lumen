@@ -61,10 +61,7 @@ Run `tools/metrics/histograms/update_permissions_policy_enum.py`
 to update enums.xml from the mojo enum.
 
 3. Append the new feature name to the `PermissionsPolicyFeature` enum in
-`third_party/blink/public/devtools_protocol/domains/Page.pdl`.
 
-4. Add the new feature name to `third_party/blink/web_tests/webexposed/feature-policy-features-expected.txt`
-and `third_party/blink/web_tests/wpt_internal/isolated-permissions-policy/permissions_policy.https.html`.
 
 5. Send a Pull Request to the webappsec-permissions-policy github repo
 in order to propose the new permissions policy name.
@@ -80,13 +77,9 @@ See: https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md
 
 ##### Write web-platform-tests
 To test the new feature with permissions policy, refer to
-`third_party/blink/web_tests/external/wpt/permissions-policy/README.md` for
 instructions on how to use the permissions policy test framework.
 
 ##### Fenced frame considerations
 
-Reach out to `third_party/blink/renderer/core/html/fenced_frame/OWNERS` when
 adding a new permissions-backed feature so they can audit it for use with the
 Fenced Frames API, or feel free to add to the audit at
-`content/browser/fenced_frame/PERMISSIONS_POLICIES.md` and send to
-`third_party/blink/renderer/core/html/fenced_frame/OWNERS` for review.

@@ -20,7 +20,6 @@ options only and will be available fully from Android U.
 
 ### 2. Direct Writing service available only in Samsung Platform
 This feature is exposed to webview and Chrome from Samsung Platform via service aidls defined in the
-//content/public directory. Direct writing service expects Chrome to implement the service callback
 Interface and forward touch events to the service when writing is detected over and input field.
 Here, the resposibility of committing the recognized text lies with Chromium and is handled via the
 ImeAdapter class. The information about Input field bounds, position on screen, caret position are

@@ -44,7 +44,6 @@ constexpr int kCommandIdBoundary = kMaxItemCommandId + 1;
 // the `prefs::kClipboardHistoryEnabled` pref. These values are part of the
 // enterprise policy contract: existing values must never be renumbered and new
 // values must be appended. Keep in sync with the `ClipboardHistoryEnabled`
-// policy schema in `components/policy/resources/templates/policy_definitions`.
 enum class PolicyValue {
   // Clipboard history is available to the user.
   kEnabled = 0,

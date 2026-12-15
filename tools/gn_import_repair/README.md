@@ -411,7 +411,6 @@ restore run never inspects:
 python3 tools/gn_import_repair/repair_includes.py --verify-generated
 Crubit headers this tree generates: 15
 generated includes checked: 55 .rs.h, 681 _jni.h; not generated here: 1
-  components/omnibox/browser/actions/omnibox_action_factory_android.cc: components/omnibox/browser/jni_headers/OmniboxActionFactory_jni.h  (no java source)
 ```
 
 `--report-divergent` names includes that two oracles fitting the same file
@@ -551,7 +550,6 @@ name the same build text holds:
 | the build text | writes |
 | --- | --- |
 | `protos = [ "xproto", ... ]` and `"${proto}.h"` | `ui/gfx/x/xproto.h` |
-| `sources = [ "cookies.webidl" ]` and `"{{source_name_part}}.h"` | `extensions/common/api/cookies.h` |
 | `sources = [ "audio.sb" ]` and `"{{source_name_part}}.sb.h"` | `sandbox/policy/mac/audio.sb.h` |
 | `output_name = "va_stubs"` and `"${invoker.output_name}.h"` | `media/gpu/vaapi/va_stubs.h` |
 | `sources = [ "ia2_api_all.idl" ]` and midl's `"{{source_name_part}}.h"` | `third_party/iaccessible2/ia2_api_all.h` |
@@ -567,7 +565,6 @@ sitting beside the include settles the Mojo variants
 This is what most of the 588 "target does not resolve here" lines turned out
 to be. Reading the rules this way resolves 521 of them, which are back in the
 tree: `ui/gfx/x/xproto.h` and its eleven sibling extensions (173 call sites,
-written from the `protos` list), `extensions/common/api/*.h` (110, from the
 schema lists and their `.webidl`/`.json` inputs), FlatBuffers'
 `*_generated.h`, the MIDL headers, the sandbox profiles, the gperf DAFSA
 tables (`-inc.cc`), `va_stubs.h`, and the blink automation mojoms. 67 are
@@ -634,7 +631,6 @@ the checkout, i.e. a restore that picked one era)
 The three directories give 169 (media), 1859 (blink) and 1721 (components)
 divergent includes, 104 of them generated: 79 `absent` and 25 `present`.
 Twenty-three of the present ones are headers this tree does write; the
-outliers were `AtMemoryPayload_jni.h`, gone from `components/autofill` (its
 `generate_jni` target lists no such class and the file never calls its jni
 symbols), and `OmniboxActionFactory_jni.h`, left alone: it is upstream's line
 in both eras, its java lives in `//chrome/browser/ui/android/omnibox`, and
@@ -825,7 +821,6 @@ the line:
 | does not exist | 456 | 267 | file postdates era 159, no second opinion |
 
 The first row is the blind spot the unchanged-macro pass had, one level down:
-`components/autofill/content/renderer/custom_form_control_script_executor.cc`
 holds 34 include lines here against 46 in main and 47 in era 159, and all
 eleven `v8/...` lines are in both copies - the file-level ratio was 0.87 over
 unrelated edits elsewhere. `ash/wm/native_cursor_manager_ash.cc` is the same

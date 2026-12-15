@@ -11,7 +11,6 @@ Remote Desktop.
 *   **Target Platform:** The native client code is exclusively built for
     **ChromeOS**.
 *   **Primary Consumer:** This implementation is primarily used by the **Boca**
-    project which lives in `//chromeos/ash/components/boca/spotlight`.
 *   **Android/iOS/Web:** No implementation exists for these platforms in
     Chromium.
 

@@ -42,8 +42,6 @@ chromium-metrics-reviews@google.com.
       summary="an SSL certificate error interstitial"/>
 </variants>
 
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/certificate_viewer/certificate_viewer_webui.cc:CertificateViewerEntrypointSuffix) -->
-
 <!-- LINT.IfChange(PrewarmOutcome) -->
 
 <variants name="DeviceBoundSessionPrewarmOutcome">
@@ -529,16 +527,6 @@ chromium-metrics-reviews@google.com.
   <owner>chrome-catan@google.com</owner>
   <summary>
     Records the size of an HTTP cache entry's response info section, every time
-    the content of the entry is read from the cache.
-  </summary>
-</histogram>
-
-<histogram name="HttpCache.Experimental.Read.EntryTotalSize" units="bytes"
-    expires_after="2027-04-18">
-  <owner>anthonyvd@chromium.org</owner>
-  <owner>chrome-catan@google.com</owner>
-  <summary>
-    Records the total size (header + content) of an HTTP cache entry, every time
     the content of the entry is read from the cache.
   </summary>
 </histogram>

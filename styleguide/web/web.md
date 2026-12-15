@@ -262,7 +262,6 @@ compatibility issues are less relevant for Chrome-only code).
 
 * Don't embed data URIs in source files. Instead, use a relative path to an icon
   in your UI (and include this icon in the generated grd file), or use an
-  absolute URL for an icon from the shared resources at ui/webui/resources:
 
 ```css
 background-image: url(chrome://resources/images/path/to/image.svg);
@@ -609,7 +608,6 @@ https://www.polymer-project.org/2.0/docs/devguide/templates#dom-if):
 
 * Do not add new dependencies on `iron-` or `paper-` Polymer elements, styles,
   and behaviors. These are being removed from Chromium. In many cases, Lit-based
-  equivalents already exist in `ui/webui/resources/cr_elements` (e.g.
   `cr-icon` and `cr-iconset` should be used instead of `iron-icon` and
   `iron-iconset-svg`, `cr-collapse` should be used instead of `iron-collapse`,
   and `cr-lazy-list` / `cr-infinite-list` should be used instead of
@@ -618,11 +616,9 @@ https://www.polymer-project.org/2.0/docs/devguide/templates#dom-if):
   `iron-media-query`). Contact the WebUI OWNERS if you are unsure what to use
   instead of a specific Polymer feature.
 
-* Do not add iron-icons dependency to third_party/polymer/.
   * Polymer provides icons via the `iron-icons` library, but importing each of the iconsets means importing hundreds of SVGs, which is unnecessary because Chrome uses only a small subset.
   * Alternatives:
     * Include the SVG in a WebUI page-specific icon file. e.g. `chrome/browser/resources/settings/icons.html`.
-    * If reused across multiple WebUI pages, include the SVG in `ui/webui/resources/cr_elements/icons.html` .
   * You may copy the SVG code from [iron-icons files](https://github.com/PolymerElements/iron-icons/blob/master/iron-icons.js).
 
 ## Lit
@@ -634,7 +630,6 @@ elements being added to existing pages, with the following exceptions:
   `prefs` mechanism can use Polymer, since this mechanism relies heavily on
   subproperty observation.
 * ChromeOS Ash WebUIs (`chrome/browser/resources/ash/`,
-  `chrome/browser/resources/chromeos/`, and `ash/webui/`).
 
 Further guidance on Lit use in Chromium can be found in the
 [Using Lit in Chromium WebUI Development](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/webui/webui_using_lit.md)
@@ -727,8 +722,6 @@ ts_library("build_ts") {
     "my_app.ts",
   ]
   deps = [
-    "//third_party/lit/v3_0:build_ts",
-    "//ui/webui/resources/js:build_ts",
   ]
   extra_deps = [
     ":preprocess",

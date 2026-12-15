@@ -7,7 +7,6 @@ buganizer_public: {
 agentic_review: {
   capability_groups: {
     review_capability_skills: [
-      "agents/skills/public-transit/SKILL.md"
     ]
   }
 }

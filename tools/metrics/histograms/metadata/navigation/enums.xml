@@ -26,17 +26,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(BackForwardCacheEntryMatchResult) -->
-
-<enum name="BackForwardCacheEntryMatchResult">
-  <int value="0" label="No entries in BackForwardCache"/>
-  <int value="1" label="No match found"/>
-  <int value="2" label="Match found but index mismatch"/>
-  <int value="3" label="Match found and index match"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/back_forward_cache/back_forward_cache_impl.h:BackForwardCacheEntryMatchResult) -->
-
 <enum name="BackForwardCacheEvictedAfterDocumentRestoredReason">
   <int value="0" label="Restored"/>
   <int value="1" label="By JavaScript"/>
@@ -152,8 +141,6 @@ chromium-metrics-reviews@google.com.
   <int value="81" label="Rfh DidChangeOpener"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/public/browser/back_forward_cache.h:NotRestoredReason) -->
-
 <enum name="BackForwardCachePageWithFormStorable">
   <int value="0" label="PageSeen"/>
   <int value="1" label="PageStored"/>
@@ -217,59 +204,12 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//net/cookies/cookie_change_dispatcher.h:CookieChangeCause) -->
 
-<!-- LINT.IfChange(DeferSpeculativeRFHAction) -->
-
-<enum name="DeferSpeculativeRFHAction">
-  <int value="0" label="NotDeferred"/>
-  <int value="1" label="DeferredWithRenderProcessWarmUp"/>
-  <int value="2" label="DeferredWithoutRenderProcessWarmUp"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/render_frame_host_manager.h:DeferSpeculativeRFHAction) -->
-
-<!-- LINT.IfChange(DuplicateNavsCookieStatus) -->
-
-<enum name="DuplicateNavsCookieStatus">
-  <int value="0" label="No CookieChangeListener"/>
-  <int value="1" label="Cookies Changed"/>
-  <int value="2" label="Cookies Not Changed"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/common/content_navigation_policy.h:DuplicateNavsCookieStatus) -->
-
 <enum name="EarlyRFHSwapType">
   <int value="0" label="No early swap"/>
   <int value="1" label="Early swap for the initial non-live RenderFrameHost"/>
   <int value="2" label="Early swap for a crashed RenderFrameHost"/>
   <int value="3" label="Early swap for a navigation transition"/>
 </enum>
-
-<!-- LINT.IfChange(ErrorNavigationTrigger) -->
-
-<enum name="ErrorNavigationTrigger">
-  <int value="0" label="kUnknown"/>
-  <int value="1" label="kNavigationThrottleCancel"/>
-  <int value="2" label="kNavigationThrottleBlock"/>
-  <int value="3" label="kRedirectNotAllowed"/>
-  <int value="4" label="kCredentialedSubresourceBlocked"/>
-  <int value="5" label="kFencedFrameEmbedderInitiatedNavigation"/>
-  <int value="6" label="kFencedFramesPermissionPolicyBlocked"/>
-  <int value="7" label="kContentDecoderDataPipeCreationFailed"/>
-  <int value="8" label="kShouldNotRenderResponse"/>
-  <int value="9" label="kShouldOverrideUrlLoading"/>
-  <int value="10" label="kRenderInitiatedCrossProcessNavigationNotAllowed"/>
-  <int value="11" label="kRendererInitiatedCanNotRequestURL"/>
-  <int value="12" label="kShouldRenderFallbackContent"/>
-  <int value="13" label="kNavigationClientDisconnected"/>
-  <int value="14" label="kFailedWithSilentErrorOnNetAborted"/>
-  <int value="15" label="kFailedWithSilentErrorOnIgnore"/>
-  <int value="16" label="kFailedWithSilentErrorOnBlockedByClient"/>
-  <int value="17" label="kNavigationOfObjectFailed"/>
-  <int value="18" label="kSameDocumentCommitProcessed"/>
-  <int value="19" label="kCommittedOnPendingDeletion"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/public/browser/error_navigation_trigger.h:ErrorNavigationTrigger) -->
 
 <!-- LINT.IfChange(FastFetchEligibilityReason) -->
 
@@ -288,8 +228,6 @@ chromium-metrics-reviews@google.com.
   <int value="11" label="Is prerender activation"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/loader/navigation_fast_fetch_manager.h:EligibilityReason) -->
-
 <!-- LINT.IfChange(FastFetchNavigationOutcome) -->
 
 <enum name="FastFetchNavigationOutcome">
@@ -297,18 +235,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="Failed"/>
   <int value="2" label="Cancelled"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/loader/navigation_fast_fetch_manager.h:NavigationOutcome) -->
-
-<!-- LINT.IfChange(HistoryNavigationDirection) -->
-
-<enum name="HistoryNavigationDirection">
-  <int value="0" label="Back"/>
-  <int value="1" label="Forward"/>
-  <int value="2" label="Same entry (e.g. session restore)"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/back_forward_cache/back_forward_cache_metrics.h:HistoryNavigationDirection) -->
 
 <enum name="HistoryNavType">
   <int value="0" label="kMainFrame"/>
@@ -347,7 +273,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Context Menu Open Link"/>
   <int value="11" label="Form Submission"/>
 </enum>
-
 
 <enum name="NavigationIsGuest">
   <int value="0" label="Not a guest navigation"/>
@@ -472,19 +397,6 @@ chromium-metrics-reviews@google.com.
              against an engaged site."/>
 </enum>
 
-<!-- LINT.IfChange(NavigationThrottleEvent) -->
-
-<enum name="NavigationThrottleEvent">
-  <int value="0" label="No Event"/>
-  <int value="1" label="WillStartRequest"/>
-  <int value="2" label="WillRedirectRequest"/>
-  <int value="3" label="WillFailRequest"/>
-  <int value="4" label="WillProcessResponse"/>
-  <int value="5" label="WillCommitWithoutUrlLoader"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/navigation_throttle_registry_impl.h:NavigationThrottleEvent)-->
-
 <!-- LINT.IfChange(NavigationTransitionCacheHitOrMissReason) -->
 
 <enum name="NavigationTransitionCacheHitOrMissReason">
@@ -512,23 +424,6 @@ chromium-metrics-reviews@google.com.
   <int value="21" label="Size Exceeds Limit"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/renderer_host/navigation_transitions/navigation_transition_data.h:CacheHitOrMissReason)-->
-
-<!-- LINT.IfChange(OnAcceptCHFrameReceivedReturnLocation) -->
-
-<enum name="OnAcceptCHFrameReceivedReturnLocation">
-  <int value="0" label="kUnknown"/>
-  <int value="1" label="kNotEnabled"/>
-  <int value="2" label="kNoClientHintDelegate"/>
-  <int value="3" label="kNoCriticalHintsMissing"/>
-  <int value="4" label="kNoRestart"/>
-  <int value="5" label="kTooManyRestart"/>
-  <int value="6" label="kSendingErrorAborted"/>
-  <int value="7" label="kDuringExclusiveTask"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/loader/navigation_url_loader_impl.cc:OnAcceptCHFrameReceivedReturnLocation) -->
-
 <!-- LINT.IfChange(OriginAgentClusterAdExclusionResult) -->
 
 <enum name="OriginAgentClusterAdExclusionResult">
@@ -545,8 +440,6 @@ chromium-metrics-reviews@google.com.
   <int value="4"
       label="Not an excluded ad at the ad decision or at ReadyToCommit"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/navigation_request.h:AdExclusionResult) -->
 
 <enum name="OriginAgentClusterEndResult">
   <int value="0" label="Not requested and not origin-keyed"/>
@@ -1749,43 +1642,12 @@ chromium-metrics-reviews@google.com.
   <int value="25" label="kIsOverridingUserAgent"/>
 </enum>
 
-<!-- LINT.ThenChange(//content/browser/preloading/prerender/prerender_host.h:ActivationNavigationParamsMatch) -->
-
 <enum name="PrerenderCancelledInterface">
   <int value="0" label="kUnknown"/>
   <int value="1" label="kGamepadHapticsManager"/>
   <int value="2" label="kGamepadMonitor"/>
   <int value="3" label="kNotificationService (Obsolete)"/>
   <int value="4" label="kSyncEncryptionKeysExtension"/>
-</enum>
-
-<enum name="PrerenderCancelledUnknownInterface">
-  <summary>
-    Enumerates names of Mojo interfaces. Work as supplementary information for
-    PrerenderCancelledInterface.kUnknown. See comments in
-    InterfaceNameHasher(content/browser/prerender/prerender_metrics.cc) for how
-    to update the enums.
-  </summary>
-  <int value="-2066290458" label="search.mojom.EmbeddedSearchConnector"/>
-  <int value="-2012727489" label="device.mojom.ScreenOrientation"/>
-  <int value="-1700130222"
-      label="(Obsolete) blink.mojom.SharedStorageDocumentService"/>
-  <int value="-1398143678" label="blink.mojom.ClipboardHost (Unexpected)"/>
-  <int value="-1354302262" label="blink.mojom.BackForwardCacheControllerHost"/>
-  <int value="-1150785480"
-      label="subresource_filter.mojom.SubresourceFilterHost"/>
-  <int value="-363037346"
-      label="extensions.mojom.EventRouter (Obsolete in M122)"/>
-  <int value="-71187962" label="supervised_user.mojom.SupervisedUserCommands"/>
-  <int value="-10666109" label="chrome.mojom.PluginInfoHost"/>
-  <int value="-4973921" label="blink.mojom.AttributionHost (Obsolete in M152)"/>
-  <int value="191605727" label="content.mojom.PepperHost"/>
-  <int value="828689080" label="blink.mojom.BlobURLStore (Obsolete)"/>
-  <int value="1054828948" label="extensions.mojom.GuestView"/>
-  <int value="1515506006"
-      label="extensions.mojom.RendererHost (Obsolete in M123)"/>
-  <int value="1984681860"
-      label="chrome.mojom.OpenSearchDescriptionDocumentHandler (Obsolete)"/>
 </enum>
 
 <enum name="PrerenderCrossOriginRedirectionMismatch">
@@ -1900,17 +1762,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/preloading/prerender/prerender_manager.h:PrewarmDecision) -->
 
-<!-- LINT.IfChange(PrerenderProcessReuseAvailability) -->
-
-<enum name="PrerenderProcessReuseAvailability">
-  <int value="0" label="Has matchable hosts"/>
-  <int value="1" label="Has same origin hosts"/>
-  <int value="2" label="Has same site hosts"/>
-  <int value="3" label="No same origin or same site hosts"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/prerender/prerender_host_registry.h:PrerenderProcessReuseAvailability) -->
-
 <!-- LINT.IfChange(PrerenderWaitingForHeadersFinishedReason) -->
 
 <enum name="PrerenderWaitingForHeadersFinishedReason">
@@ -1926,37 +1777,6 @@ chromium-metrics-reviews@google.com.
   <int value="9" label="UnknownFailure"/>
   <int value="10" label="PrerenderNavigationFailed"/>
 </enum>
-
-<!-- LINT.ThenChange(//content/browser/preloading/prerender/prerender_host.h:WaitingForHeadersFinishedReason) -->
-
-<!-- LINT.IfChange(RendererBlockedURLReason) -->
-
-<enum name="RendererBlockedURLReason">
-  <int value="0" label="Invalid URL"/>
-  <int value="1" label="URL Was Too Long"/>
-  <int value="2" label="Invalid about: URL">
-    URL had about: scheme without being about:blank or about:srcdoc.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/common/navigation/commit_url.h:RendererBlockedURLReason) -->
-
-<!-- LINT.IfChange(RendererProcessReadiness) -->
-
-<enum name="RendererProcessReadiness">
-  <int value="0" label="Process not ready">
-    This implies that the renderer process should have been started earlier.
-  </int>
-  <int value="1"
-      label="Process ready, but view/proxy/frame objects not yet created">
-    This implies that the speculative RenderFrameHost should have been created
-    earlier.
-  </int>
-  <int value="2"
-      label="Process ready, and all view/proxy/frame objects created"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/renderer/renderer_navigation_metrics_manager.cc:RendererProcessReadiness) -->
 
 <!-- LINT.IfChange(SearchEnginePrewarmDictionaryEvent) -->
 
@@ -1992,89 +1812,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="kWasted_NowUseCurrentRFH"/>
   <int value="5" label="kWasted_NowUseNewSpeculativeRFH"/>
 </enum>
-
-<!-- LINT.IfChange(WebSchedulerTrackedFeature)-->
-
-<enum name="WebSchedulerTrackedFeature">
-<!-- Generated from third_party/blink/public/mojom/scheduler/web_scheduler_tracked_feature.mojom.
-Called by update_scheduler_enums.py.-->
-
-  <int value="0" label="WebSocket"/>
-  <int value="1" label="WebRTC"/>
-  <int value="2" label="MainResourceHasCacheControlNoCache"/>
-  <int value="3" label="MainResourceHasCacheControlNoStore"/>
-  <int value="4" label="SubresourceHasCacheControlNoCache"/>
-  <int value="5" label="SubresourceHasCacheControlNoStore"/>
-  <int value="6" label="PageShowEventListener"/>
-  <int value="7" label="PageHideEventListener"/>
-  <int value="8" label="BeforeUnloadEventListener"/>
-  <int value="9" label="UnloadEventListener"/>
-  <int value="10" label="FreezeEventListener"/>
-  <int value="11" label="ResumeEventListener"/>
-  <int value="12" label="ContainsPlugins"/>
-  <int value="13" label="DocumentLoaded"/>
-  <int value="14" label="DedicatedWorkerOrWorklet"/>
-  <int value="15" label="OutstandingNetworkRequestOthers"/>
-  <int value="16" label="ServiceWorkerControlledPage"/>
-  <int value="17" label="OutstandingIndexedDBTransaction"/>
-  <int value="18" label="HasScriptableFramesInMultipleTabs"/>
-  <int value="19" label="RequestedGeolocationPermission"/>
-  <int value="20" label="RequestedNotificationsPermission"/>
-  <int value="21" label="RequestedMIDIPermission"/>
-  <int value="22" label="RequestedAudioCapturePermission"/>
-  <int value="23" label="RequestedVideoCapturePermission"/>
-  <int value="24" label="RequestedBackForwardCacheBlockedSensors"/>
-  <int value="25" label="WebTransportSticky"/>
-  <int value="26" label="RequestedBackgroundWorkPermission"/>
-  <int value="27" label="BroadcastChannel"/>
-  <int value="28" label="IndexedDBConnection"/>
-  <int value="29" label="WebGL"/>
-  <int value="30" label="WebVR"/>
-  <int value="31" label="WebXR"/>
-  <int value="32" label="SharedWorker"/>
-  <int value="33" label="WebLocks"/>
-  <int value="34" label="WebHID"/>
-  <int value="35" label="WakeLock"/>
-  <int value="36" label="WebShare"/>
-  <int value="37" label="RequestedStorageAccessGrant"/>
-  <int value="38" label="WebNfc"/>
-  <int value="39" label="WebFileSystem"/>
-  <int value="40" label="OutstandingNetworkRequestFetch"/>
-  <int value="41" label="OutstandingNetworkRequestXHR"/>
-  <int value="42" label="AppBanner"/>
-  <int value="43" label="Printing"/>
-  <int value="44" label="WebDatabase"/>
-  <int value="45" label="PictureInPicture"/>
-  <int value="46" label="Portal"/>
-  <int value="47" label="SpeechRecognizer"/>
-  <int value="48" label="IdleManager"/>
-  <int value="49" label="PaymentManager"/>
-  <int value="50" label="SpeechSynthesis"/>
-  <int value="51" label="KeyboardLock"/>
-  <int value="52" label="WebOTPService"/>
-  <int value="53" label="OutstandingNetworkRequestDirectSocket"/>
-  <int value="54" label="InjectedJavascript"/>
-  <int value="55" label="InjectedStyleSheet"/>
-  <int value="56" label="MediaSessionImplOnServiceCreated"/>
-  <int value="57" label="WebTransport"/>
-  <int value="58" label="Dummy"/>
-  <int value="59" label="KeepaliveRequest"/>
-  <int value="60" label="JsNetworkRequestReceivedCacheControlNoStoreResource"/>
-  <int value="61" label="IndexedDBEvent"/>
-  <int value="62" label="WebSerial"/>
-  <int value="63" label="WebSocketSticky"/>
-  <int value="64" label="WebRTCSticky"/>
-  <int value="65" label="SmartCard"/>
-  <int value="66" label="LiveMediaStreamTrack"/>
-  <int value="67" label="UnloadHandler"/>
-  <int value="68" label="ParserAborted"/>
-  <int value="69" label="WebBluetooth"/>
-  <int value="70" label="WebAuthentication"/>
-  <int value="71" label="SharedWorkerMessage"/>
-  <int value="72" label="WebUSB"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/mojom/scheduler/web_scheduler_tracked_feature.mojom:WebSchedulerTrackedFeature)-->
 
 </enums>
 

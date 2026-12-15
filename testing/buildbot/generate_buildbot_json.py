@@ -1803,7 +1803,6 @@ class BBJSONGenerator(object):
       'internal.chrome.fyi',
       'internal.chromeos.fyi',
       'internal.optimization_guide',
-      'internal.translatekit',
       'internal.soda',
       'chromeos.preuprev',
     ]

@@ -14,18 +14,13 @@ create the promo:
 
 For historical reasons, and for compatibility with other non-desktop platforms,
 Desktop User Education requires you to create your IPH feature under
-`/components/feature_engagement`. This is required boilerplate for every promo.
 
 The required changes are:
  - Add your feature to
-   [`public/feature_constants.h`](/components/feature_engagement/public/feature_constants.h)
-   and [`.cc`](/components/feature_engagement/public/feature_constants.cc).
     - Note that IPH for new features should be disabled by default so they can
       be rolled out with the feature.
     - A new nudge for an existing feature may start enabled by default.
  - Add your feature to the lists in
-   [`public/feature_list.h`](/components/feature_engagement/public/feature_list.h)
-   and [`.cc`](/components/feature_engagement/public/feature_list.cc).
 
 Required additions in `/tools/metrics`:
  - Add your feature to
@@ -44,7 +39,6 @@ telemetry and preclude you from using the User Education 2.0 metrics dashboards.
 ### Feature Engagement feature configuration
 
 Historically, you would need to add a configuration to either
-`components/feature_engagement/public/feature_configurations.cc` or your Finch
 configuration, or both. However, Desktop User Education now auto-configures your
 IPH for you, and will overwrite most configuration parameters.
 

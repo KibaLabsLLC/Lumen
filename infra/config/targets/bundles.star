@@ -2200,7 +2200,6 @@ targets.bundle(
 )
 
 # Compilable unit tests of cronet dependencies in:
-# //components/cronet/android/dependencies.txt
 # TODO(crbug.com/333888734): Add component_unittests or a subset of it.
 # TODO(crbug.com/333887705): Make base_unittests compilable and add it.
 # TODO(crbug.com/333888747): Make url_unittests compilable and add it.

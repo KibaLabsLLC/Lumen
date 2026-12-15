@@ -25,68 +25,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(AmbientSearchEntryPoint) -->
-
-<enum name="AmbientSearchEntryPoint">
-  <summary>
-    The entry point that initiated an ambient search query. (e.g. Context Menu
-    Item)
-  </summary>
-  <int value="0"
-      label="Context menu item for 'Search Image with Google Lens' (Image)"/>
-  <int value="1" label="Context menu item for 'Search Image with Web' (Image)"/>
-  <int value="2"
-      label="Context menu item for 'Search Images with Google Lens' (Region)"/>
-  <int value="3"
-      label="Context menu item for 'Search Images with Web' (Region)"/>
-  <int value="4" label="Context menu item for 'Search Web For'"/>
-  <int value="5" label="Omnibox (Camera)"/>
-  <int value="6" label="New Tab Page (Camera)"/>
-  <int value="7" label="Quick Action Search Widget (Camera)"/>
-  <int value="8" label="Keyboard (Camera)"/>
-  <int value="9" label="App icon long press (Camera)"/>
-  <int value="10" label="iOS Spotlight (Camera)"/>
-  <int value="11" label="Plus Button (Camera)"/>
-  <int value="12" label="Web Search Bar (Camera)"/>
-  <int value="13" label="(Obsolete) Companion (Region) Deprecated 11/2024."/>
-  <int value="14" label="Translate Onebox (Camera)"/>
-  <int value="15" label="iOS Shortcuts App (Camera)"/>
-  <int value="16" label="Web Images Search Bar (Camera)"/>
-  <int value="17" label="What's New Promo (Camera)"/>
-  <int value="18"
-      label="Context menu item for 'Search Video Frame with Google Lens'
-             (Video Frame)"/>
-  <int value="19"
-      label="Context menu item for 'Search Video Frame with Web' (Video
-             Frame)"/>
-  <int value="20" label="Lens Overlay Location Bar (Image)"/>
-  <int value="21" label="Lens Overlay Overflow Menu (Image)"/>
-  <int value="22"
-      label="Context menu item for 'Search with Google Lens' that leads to
-             Lens Overlay (Image)"/>
-  <int value="23"
-      label="Context menu item for 'Search with Google Lens' that leads to
-             Lens Overlay (Region)"/>
-  <int value="24"
-      label="Context menu item for 'Search with Google Lens' that leads to
-             Lens Overlay (Video)"/>
-  <int value="25"
-      label="Context menu item for 'Search with Google Lens', that leads to
-             Lens Overlay, entered via keyboard (Image)"/>
-  <int value="26"
-      label="Context menu item for 'Search with Google Lens' that leads to
-             Lens Overlay, entered via keyboard (Region)"/>
-  <int value="27"
-      label="Context menu item for 'Search with Google Lens' that leads to
-             Lens Overlay, entered via keyboard (Video)"/>
-  <int value="28"
-      label="Lens Overlay Location Bar entry point that leads to Lens
-             Overlay, entered via keyboard (Image)"/>
-  <int value="29" label="Composebox"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/lens/lens_metrics.h:AmbientSearchEntryPoint) -->
-
 <!-- LINT.IfChange(AuxiliarySearchRequestStatus) -->
 
 <enum name="AuxiliarySearchRequestStatus">
@@ -107,38 +45,6 @@ chromium-metrics-reviews@google.com.
   <int value="0" label="Not Top Level"/>
   <int value="1" label="Top Level"/>
 </enum>
-
-<!-- LINT.IfChange(CameraOpenEntryPoint) -->
-
-<enum name="CameraOpenEntryPoint">
-  <int value="0" label="Omnibox"/>
-  <int value="1" label="New Tab Page (NTP)"/>
-  <int value="2" label="Widget"/>
-  <int value="3" label="Tasks Surface"/>
-  <int value="4" label="Keyboard"/>
-  <int value="5" label="Spotlight"/>
-  <int value="6" label="App Icon Long Press"/>
-  <int value="7" label="Plus Button"/>
-  <int value="8" label="Web Search Bar"/>
-  <int value="9" label="Translate Onebox"/>
-  <int value="10" label="iOS Shortcuts App"/>
-  <int value="11" label="Web Images Search Bar"/>
-  <int value="12" label="What's New Promo"/>
-  <int value="13" label="Composebox"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/lens/lens_metrics.h:CameraOpenEntryPoint) -->
-
-<!-- LINT.IfChange(CameraResult) -->
-
-<enum name="CameraResult">
-  <int value="0" label="Success (Camera)"/>
-  <int value="1" label="Success (Gallery Image)"/>
-  <int value="2" label="Success (QR/Bar Code)"/>
-  <int value="3" label="Dismissed"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/lens/lens_metrics.h:CameraResult) -->
 
 <!-- LINT.IfChange(ClickInfo) -->
 
@@ -179,14 +85,6 @@ chromium-metrics-reviews@google.com.
 <enum name="ContextualSearchGestureIsTap">
   <int value="0" label="Longpress"/>
   <int value="1" label="Tap"/>
-</enum>
-
-<enum name="ContextualSearchPermissions">
-  <summary>The privacy permissions for the current user.</summary>
-  <int value="0" label="None"/>
-  <int value="1" label="Send URL"/>
-  <int value="2" label="Send content"/>
-  <int value="3" label="Send URL and content"/>
 </enum>
 
 <enum name="ContextualSearchPreferenceState">
@@ -280,42 +178,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange() -->
 
-<!-- LINT.IfChange(LensRegionSearchAspectRatio) -->
-
-<enum name="LensRegionSearchAspectRatio">
-  <summary>
-    Enum describing the aspect ratio of the captured region. The aspect ratios
-    are defined arbitrarly as follows: SQUARE: [0.8, 1.2] WIDE: (1.2, 1.7]
-    VERY_WIDE: (1.7, infinity] TALL: [0.3, 0.8) VERY_TALL: [0, 0.3)
-  </summary>
-  <int value="0" label="Undefined Aspect Ratio"/>
-  <int value="1" label="Square Aspect Ratio"/>
-  <int value="2" label="Wide Aspect Ratio"/>
-  <int value="3" label="Very Wide Aspect Ratio"/>
-  <int value="4" label="Tall Aspect Ratio"/>
-  <int value="5" label="Very Tall Aspect Ratio"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/lens/lens_metrics.h:LensRegionSearchAspectRatio) -->
-
-<!-- LINT.IfChange(LensRegionSearchCaptureResult) -->
-
-<enum name="LensRegionSearchCaptureResult">
-  <summary>Result of Lens Region Search feature.</summary>
-  <int value="0" label="Success"/>
-  <int value="1" label="Failed to open results in a new tab"/>
-  <int value="2" label="Error capturing image from selected region"/>
-  <int value="3" label="User exited the capture mode via the escape key."/>
-  <int value="4"
-      label="User exited the capture mode via the close button on the
-             instructional bubble."/>
-  <int value="5"
-      label="User navigated away from the page while capture mode was open,
-             closing the capture mode."/>
-</enum>
-
-<!-- LINT.ThenChange(//components/lens/lens_metrics.h:LensRegionSearchCaptureResult) -->
-
 <!-- LINT.IfChange(OsDefaultsChoiceDialogStatus) -->
 
 <enum name="OsDefaultsChoiceDialogStatus">
@@ -336,71 +198,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/search_engines/android/java/src/org/chromium/chrome/browser/search_engines/choice_screen/ChoiceDialogCoordinator.java:DialogSuppressionStatus) -->
-
-<!-- LINT.IfChange(OseSplitEngineState) -->
-
-<enum name="OseSplitEngineState">
-  <summary>
-    Detailed configuration state of an individual search engine definition
-    undergoing an ID split / migration.
-  </summary>
-  <int value="0" label="Unknown"/>
-  <int value="1" label="LegacyDse">
-    Legacy (pre-migration), Default Search Engine, Default Config
-  </int>
-  <int value="2" label="LegacyDseCustomized">
-    Legacy (pre-migration), Default Search Engine, User Customized
-  </int>
-  <int value="3" label="LegacyNotDse">
-    Legacy (pre-migration), Not Default, Default Config
-  </int>
-  <int value="4" label="LegacyNotDseCustomized">
-    Legacy (pre-migration), Not Default, User Customized
-  </int>
-  <int value="5" label="NewDse">
-    New (post-migration), Default Search Engine, Default Config
-  </int>
-  <int value="6" label="NewDseCustomized">
-    New (post-migration), Default Search Engine, User Customized
-  </int>
-  <int value="7" label="NewNotDse">
-    New (post-migration), Not Default, Default Config
-  </int>
-  <int value="8" label="NewNotDseCustomized">
-    New (post-migration), Not Default, User Customized
-  </int>
-  <int value="9" label="LegacyDseDeviceChoice">
-    Legacy (pre-migration), Default Search Engine, Device Choice
-  </int>
-  <int value="10" label="LegacyNotDseDeviceChoice">
-    Legacy (pre-migration), Not Default, Device Choice
-  </int>
-  <int value="11" label="NewDseDeviceChoice">
-    New (post-migration), Default Search Engine, Device Choice
-  </int>
-  <int value="12" label="NewNotDseDeviceChoice">
-    New (post-migration), Not Default, Device Choice
-  </int>
-  <int value="13" label="CustomDse">Custom, Default Search Engine</int>
-  <int value="14" label="CustomNotDse">Custom, Not Default</int>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/search_engine_split_metrics.h:OseSplitEngineState) -->
-
-<!-- LINT.IfChange(OseSplitType) -->
-
-<enum name="OseSplitType">
-  <summary>
-    Classification of search engine definitions undergoing an ID split /
-    migration (e.g. Yahoo! JAPAN in JP).
-  </summary>
-  <int value="0" label="Unknown">Unknown / Unexpected ID</int>
-  <int value="1" label="Legacy">Legacy (pre-migration)</int>
-  <int value="2" label="New">New (post-migration)</int>
-  <int value="3" label="Custom">Custom</int>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/search_engine_split_metrics.h:OseSplitType) -->
 
 <!-- LINT.IfChange(PendingChoiceScreenDisplayStateStatus) -->
 
@@ -423,8 +220,6 @@ chromium-metrics-reviews@google.com.
     Terminal state, the program has changed and the pending data will be wiped
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/search_engines/search_engine_choice/search_engine_choice_service.cc:PendingDisplayStateStatus) -->
 
 <enum name="ScrollAndClickStatus">
   <int value="0" label="NO_SCROLL_NO_CLICK"/>
@@ -516,131 +311,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="No reprompt: no reprompt parameter set"/>
 </enum>
 
-<!-- LINT.IfChange(SearchEngineChoiceScreenConditions) -->
-
-<enum name="SearchEngineChoiceScreenConditions">
-  <int value="0" label="HasCustomSearchEngine">
-    Ineligible due to having a custom search engine set as DSE.
-  </int>
-  <int value="1" label="(Obsolete) SearchProviderOverride">
-    Deprecated, used to refer to profiles with search provider overrides defined
-    on the device.
-  </int>
-  <int value="2" label="NotInRegionalScope">
-    Ineligible due to the profile not being considered in scope for a choice
-    program.
-  </int>
-  <int value="3" label="ControlledByPolicy">
-    A policy sets the default search engine or disables search altogether.
-  </int>
-  <int value="4" label="ProfileOutOfScope">
-    Deprecated, used to refer to profiles excluded by the experiment set up.
-  </int>
-  <int value="5" label="ExtensionControlled">
-    An extension controls the default search engine.
-  </int>
-  <int value="6" label="Eligible"/>
-  <int value="7" label="AlreadyCompleted">
-    A choice has already been made, so not eligible anymore for a choice screen.
-    Note: Choices imported through Backup &amp; Restore or carry-over mechanisms
-    are reported as AlreadyCompletedImported.
-  </int>
-  <int value="8" label="UnsupportedBrowserType">
-    The browser type is unsupported: PWA, Kiosk, unsupported platform, etc.
-  </int>
-  <int value="9" label="FeatureSuppressed">
-    Choice Screen feature suppressed or disabled.
-  </int>
-  <int value="10" label="SuppressedByOtherDialog">
-    Is suppressed by another already triggered dialog.
-  </int>
-  <int value="11" label="BrowserWindowTooSmall">
-    Browser window is too small to fit the dialog.
-  </int>
-  <int value="12" label="HasDistributionCustomSearchEngine">
-    Has a distribution custom search engine as default.
-  </int>
-  <int value="13" label="HasRemovedPrepopulatedSearchEngine">
-    Has a removed prepopulated search engine as default.
-  </int>
-  <int value="14" label="HasNonGoogleSearchEngine">
-    Does not have Google as the default search engine.
-  </int>
-  <int value="15" label="AppStartedByExternalIntent">
-    Choice Screen dialog skipped as app stared by external intent.
-  </int>
-  <int value="16" label="AlreadyBeingShown">
-    Dialog is already shown in the same browser.
-  </int>
-  <int value="17" label="UsingPersistedGuestSessionChoice">
-    Skipped by using a choice persisted across guest sessions.
-  </int>
-  <int value="18" label="IncompatibleCurrentLocation">
-    Skipped because the current location does not match the active program's
-    requirement to be in one of the associated countries.
-  </int>
-  <int value="19" label="AccountNotEligible">
-    The account is not eligible based on its account capabilities. See
-    go/capability-registry/chrome/canmakechromesearchenginechoicescreenchoice.
-  </int>
-  <int value="20" label="IneligibleSurface">
-    The choice screen could not be presented because program settings require it
-    to not be shown on the UI surface that triggered it. Currently recorded on
-    iOS only, when triggering the Dialog version of the choice screen is skipped
-    for programs where the choice screen is enabled only in the First Run
-    Experience.
-  </int>
-  <int value="21" label="Managed">
-    There is device-level management, and the regional program does not treat
-    managed profiles as eligible for the choice screen.
-  </int>
-  <int value="22" label="EligibleForRestore">
-    Although a choice had already been made, this profile is eligible due to
-    having been requested by the program for devices that can be identified has
-    having had this choice imported, for example from backup and restore flows.
-  </int>
-  <int value="23" label="HasNonHighlightablePrepopulatedSearchEngine">
-    The user has a prepopulated engine that's not in the list of engines to be
-    offered on the choice screen set as default, while the program settings
-    require to highlight the current default.
-  </int>
-  <int value="24" label="UnavailableCurrentLocation">
-    The user's current location is unknown or invalid *and* the regional program
-    requires restricting to its associated countries. Note: it can be affected
-    by the client state (e.g. Desktop first run), leading to not emitting this
-    condition.
-  </int>
-  <int value="25" label="AlreadyCompletedImported">
-    A choice has already been made **on another device** and applied to this
-    profile, so this one is not eligible anymore for a choice screen.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/enums.h:SearchEngineChoiceScreenConditions) -->
-
-<!-- LINT.IfChange(SearchEngineChoiceScreenEvents) -->
-
-<enum name="SearchEngineChoiceScreenEvents">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="[Dialog] Choice Screen Was Displayed"/>
-  <int value="2" label="[FRE] Choice Screen Was Displayed"/>
-  <int value="3" label="[Dialog] Default Was Set"/>
-  <int value="4" label="[FRE] Default Was Set"/>
-  <int value="5" label="[Dialog] Learn More Screen Was Displayed"/>
-  <int value="6" label="[FRE] Learn More Screen Was Displayed"/>
-  <int value="7"
-      label="[Profile Creation] Choice Screen Was Displayed (Desktop only)"/>
-  <int value="8" label="[Profile Creation] Default Was Set (Desktop only)"/>
-  <int value="9"
-      label="[Profile Creation] Learn More Screen Was Displayed (Desktop
-             only)"/>
-  <int value="10" label="[Dialog] More button was clicked"/>
-  <int value="11" label="[FRE] More button was clicked"/>
-  <int value="12" label="[Profile Creation] More button was clicked"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/search_engines/search_engine_choice/search_engine_choice_utils.h:SearchEngineChoiceScreenEvents) -->
-
 <!-- LINT.IfChange(SearchEngineChoiceScrollState) -->
 
 <enum name="SearchEngineChoiceScrollState">
@@ -669,8 +339,6 @@ chromium-metrics-reviews@google.com.
   <int value="12" label="CurrentCannotBeHighlighted"/>
   <int value="13" label="ValidAndImported"/>
 </enum>
-
-<!-- LINT.ThenChange(/components/search_engines/search_engine_choice/search_engine_choice_service.h:ChoiceStatus) -->
 
 <enum name="SearchEngineChoiceWipeReason">
   <int value="0" label="Profile wipe"/>
@@ -730,17 +398,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/ui/search_promotion/search_promotion_manager.h:SearchPromotionPehEligibility) -->
 
-<!-- LINT.IfChange(SearchProviderOverrideStatus) -->
-
-<enum name="SearchProviderOverrideStatus">
-  <int value="0" label="kNoPref"/>
-  <int value="1" label="kEmptyPref"/>
-  <int value="2" label="kPrefHasValidUrls"/>
-  <int value="3" label="(Obsolete) kIgnoredPref"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/search_engines/template_url_prepopulate_data.cc:SearchProviderOverrideStatus) -->
-
 <enum name="SearchReferralParam">
   <int value="0" label="PC"/>
   <int value="1" label="clid"/>
@@ -775,8 +432,6 @@ chromium-metrics-reviews@google.com.
     There is no persisted country ID in the prefs
   </int>
 </enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_service.cc:CountryIdStoreStatus) -->
 
 </enums>
 

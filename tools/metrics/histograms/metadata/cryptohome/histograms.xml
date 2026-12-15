@@ -69,17 +69,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="Cryptohome.DeletedUserProfiles" units="profiles"
-    expires_after="2027-03-28">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <summary>
-    In low disk space scenarios, Cryptohome erases whole user profiles. This is
-    a number of user profiles deleted during cleanup. Only reported when
-    non-zero.
-  </summary>
-</histogram>
-
 <histogram name="Cryptohome.DiskCleanupProgress"
     enum="CryptohomeDiskCleanupProgress" expires_after="2027-04-11">
   <owner>vsavu@google.com</owner>
@@ -97,39 +86,6 @@ chromium-metrics-reviews@google.com.
   <owner>vsavu@google.com</owner>
   <owner>chromeos-disk-cleanup@google.com</owner>
   <summary>Records the result of triggering disk cleanup.</summary>
-</histogram>
-
-<histogram name="Cryptohome.DownloadsBindMountMigration.{Operation}"
-    enum="PopularOSErrno" expires_after="2027-09-01">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <summary>
-    Error or success of the {Operation} operation that happened when migrating
-    the 'Downloads' folder from ~/Downloads to ~/MyFiles/Downloads.
-  </summary>
-  <token key="Operation">
-    <variant name="BackUp"/>
-    <variant name="CleanUp"/>
-    <variant name="Exchange"/>
-    <variant name="FixXattr"/>
-    <variant name="Move"/>
-    <variant name="RemoveReappearedDownloads"/>
-    <variant name="Restore"/>
-    <variant name="SetXattrForNewCryptoHome"/>
-    <variant name="SetXattrToMigrated"/>
-    <variant name="SetXattrToMigrating"/>
-    <variant name="UnmaskItem"/>
-  </token>
-</histogram>
-
-<histogram name="Cryptohome.DownloadsBindMountMigrationStatus"
-    enum="CryptohomeDownloadsMigrationStatus" expires_after="2027-09-01">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <summary>
-    This metric records events that happen during the migration of the
-    'Downloads' folder from ~/Downloads to ~/MyFiles/Downloads.
-  </summary>
 </histogram>
 
 <histogram name="Cryptohome.Errors" enum="CryptohomeError"
@@ -283,19 +239,6 @@ chromium-metrics-reviews@google.com.
     When disk space is very low during login, cryptohome will remove other users
     to ensure that the current user can successfully log in. This metric records
     how long cleanup took before the user logged in.
-  </summary>
-</histogram>
-
-<histogram name="Cryptohome.MaskedDownloadsItems" units="items"
-    expires_after="2027-09-01">
-  <owner>simmonsjosh@google.com</owner>
-  <owner>src/ui/file_manager/OWNERS</owner>
-  <summary>
-    If the Downloads bind mount fails, files may be saved to ~/MyFiles/Downloads
-    directly and upon next login an attempt will be made to move these back into
-    ~/Downloads to perform a bind mount. This metric records the number of items
-    (as direct children of ~/MyFiles/Downloads) that get migrated on the next
-    successful cryptohome mount.
   </summary>
 </histogram>
 

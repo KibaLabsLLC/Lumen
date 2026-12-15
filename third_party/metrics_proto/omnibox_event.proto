@@ -408,7 +408,6 @@ message OmniboxEventProto {
 
     // What kind of result this is.
     // This corresponds to the AutocompleteMatch::Type enumeration in
-    // components/omnibox/autocomplete_match.h
     // (except for Android GSA result types).
     enum ResultType {
       option features.enum_type = CLOSED;

@@ -89,8 +89,6 @@ reviewer.
   <variant name="Unknown" summary="no supported payment scheme"/>
 </variants>
 
-<!-- LINT.ThenChange(/components/facilitated_payments/core/metrics/facilitated_payments_metrics.cc:QrCodeSchemeToString) -->
-
 <histogram
     name="FacilitatedPayments.A2A.InvokePaymentApp.{Result}.LatencyAfterDetectingPaymentLink"
     units="ms" expires_after="2027-04-30">

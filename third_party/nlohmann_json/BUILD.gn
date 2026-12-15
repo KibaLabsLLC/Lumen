@@ -65,5 +65,4 @@ source_set("nlohmann_json") {
 
   public_configs = [ ":nlohmann_json_config" ]
   deps = [ ":nlohmann_json_internal" ]
-  visibility = [ "//components/optimization_guide/internal/*" ]
 }

@@ -68,8 +68,6 @@ chromium-metrics-reviews@google.com.
       summary="SpeculationRulesFromIsolatedWorld trigger, Moderate"/>
 </variants>
 
-<!-- LINT.ThenChange(//content/browser/preloading/prefetch/prefetch_params.cc:GetMetricsSuffixTriggerTypeAndEagerness) -->
-
 <variants name="ValidateResourceRequestHeaders">
   <variant name="CorsExemptHeaders"
       summary="ResourceRequest::cors_exempt_headers"/>

@@ -30,7 +30,6 @@ HEADER_FILE_TEMPLATE = """
 #ifndef %(header_guard)s
 #define %(header_guard)s
 
-#include "extensions/common/features/feature_provider.h"
 
 namespace extensions {
 
@@ -60,12 +59,6 @@ CC_FILE_BEGIN = """
 #include <array>
 #include <string_view>
 
-#include "extensions/common/features/complex_feature.h"
-#include "extensions/common/features/feature.h"
-#include "extensions/common/features/manifest_feature.h"
-#include "extensions/common/features/permission_feature.h"
-#include "extensions/common/mojom/context_type.mojom.h"
-#include "extensions/common/mojom/feature_session_type.mojom.h"
 #include "printing/buildflags/buildflags.h"
 
 namespace extensions {

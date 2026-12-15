@@ -1957,7 +1957,6 @@ C++ sources can depend on shared sources only, by referencing the
 example above.
 
 For converting between Blink and non-Blink variants, please see
-`//third_party/blink/public/platform/cross_variant_mojo_util.h`.
 
 Blink strings deserve a special mention, since `blink::String` can store either
 Latin-1 or UTF-16, and converts to UTF-8 as needed. Since Mojo strings are

@@ -55,7 +55,6 @@ struct IconParams {
 // get ColorProvider from the util function.
 SkColor ResolveColor(ColorId color_id, bool dark_background) {
   // Changes to this should be reflected in
-  // ui/file_manager/file_manager/foreground/css/file_types.css.
   auto* native_theme = ui::NativeTheme::GetInstanceForNativeUi();
   auto* color_provider = ui::ColorProviderManager::Get().GetColorProviderFor(
       native_theme->GetColorProviderKey(nullptr));
@@ -87,7 +86,6 @@ SkColor ResolveColor(ColorId color_id, bool dark_background) {
 }
 
 // Changes to this map should be reflected in
-// ui/file_manager/file_manager/common/js/file_type.js.
 constexpr auto kIconTypeToIconParams = base::MakeFixedFlatMap<IconType,
                                                               IconParams>({
     {IconType::kArchive,
@@ -161,7 +159,6 @@ namespace internal {
 
 IconType GetIconTypeForPath(const base::FilePath& filepath) {
   // Changes to this map should be reflected in
-  // ui/file_manager/base/gn/file_types.json5
   static constexpr auto kExtensionToIcon =
       base::MakeFixedFlatMap<std::string_view, IconType>({
           // Image

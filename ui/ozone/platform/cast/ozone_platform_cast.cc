@@ -126,7 +126,6 @@ class OzonePlatformCast : public OzonePlatform {
     gpu_platform_support_host_.reset(CreateStubGpuPlatformSupportHost());
 
     // Enable dummy software rendering support if GPU process disabled.
-    // Note: switch is kDisableGpu from content/public/common/content_switches.h
     bool enable_dummy_software_rendering =
         base::CommandLine::ForCurrentProcess()->HasSwitch("disable-gpu");
 

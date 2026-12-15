@@ -168,7 +168,6 @@ bool IsShellIntegratedExtension(const base::FilePath::StringType& extension) {
       (extension_lower == FILE_PATH_LITERAL("url"))) {
     return true;
   }
-  // LINT.ThenChange(//content/browser/file_system_access/file_system_chooser.cc:ShellIntegratedExtensions)
 
   // Setting a file's extension to a CLSID may conceal its actual file type on
   // some Windows versions (see https://nvd.nist.gov/vuln/detail/CVE-2004-0420).

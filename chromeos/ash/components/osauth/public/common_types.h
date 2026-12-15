@@ -89,7 +89,6 @@ using BorrowContextCallback =
     base::OnceCallback<void(std::unique_ptr<UserContext>)>;
 
 // Maps the values of the same-named policy located in
-// components/policy/resources/templates/policy_definitions/Signin/LocalAuthFactorsComplexity.yaml.
 // LINT.IfChange(LocalAuthFactorsComplexity)
 enum class LocalAuthFactorsComplexity {
   kNone = 1,

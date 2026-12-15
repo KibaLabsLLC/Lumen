@@ -151,7 +151,6 @@ constexpr int kBackgroundMaxEmptySlotSpansDirtyBytesShift = 3;
 constexpr int kDefaultMaxEmptySlotSpansDirtyBytesShift = 3;
 #endif
 
-// This is defined in content/public/common/content_switches.h, which is not
 // accessible in ::base. They must be kept in sync.
 namespace switches {
 constexpr char kGpuProcess[] = "gpu-process";

@@ -91,7 +91,6 @@ enum class BluetoothUiSurface {
   kMaxValue = kPairedToast
 };
 // LINT.ThenChange(
-//   //ash/webui/common/resources/bluetooth/bluetooth_metrics_utils.ts:BluetoothUiSurface,
 //   //tools/metrics/histograms/metadata/bluetooth/enums.xml:BluetoothUiSurface
 // )
 

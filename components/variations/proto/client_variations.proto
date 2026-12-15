@@ -24,7 +24,6 @@ package variations;
 // takes an action in the Google app to complete.
 //
 // NOTE: If you update this proto, you'll also need to rebuild the JS parser for
-// devtools. See //components/variations/proto/devtools/BUILD.gn for details.
 message ClientVariations {
   // Active Google-visible variation IDs on this client. These are reported for
   // analysis, but do not directly affect any server-side behavior.

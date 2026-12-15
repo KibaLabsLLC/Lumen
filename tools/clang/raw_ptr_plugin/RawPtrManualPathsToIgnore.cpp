@@ -64,7 +64,6 @@ constexpr const char* const kRawPtrManualPathsToIgnore[] = {
     // uses
     // anything from /base.
     "sandbox/linux/system_headers/",
-    "components/history_clusters/core/",
     "ui/qt/",
 
     // The folder holds headers that are duplicated in the Android source and
@@ -77,12 +76,9 @@ constexpr const char* const kRawPtrManualPathsToIgnore[] = {
 
     // xpath_grammar_generated.h/cc are generated from xpath_grammar.y using
     // Bison.
-    "third_party/blink/renderer/core/xml/xpath_grammar",
 
     // Code may have heavily used pointers to Oilpan memory without a
     // GarbageCollected type.
-    "third_party/blink/renderer/platform/heap/",
-    "third_party/blink/renderer/platform/wtf/",
 
     // Contains sysroot dirs like debian_bullseye_amd64-sysroot/ that are not
     // part of the repository.
@@ -106,16 +102,11 @@ void AddManualPathsToIgnore(std::vector<std::string>& paths,
   if (!check_raw_ptr_in_blink) {
     // TODO(crbug.com/335556942): Remove once check-raw-ptr-in-blink is
     // enabled in build/config/clang/BUILD.gn.
-    paths.push_back("third_party/blink/renderer/core/");
-    paths.push_back("third_party/blink/renderer/platform/fonts/");
   }
   if (!add_legacy_oilpanized_paths) {
     return;
   }
 
-  paths.push_back("third_party/blink/renderer/core/paint/");
-  paths.push_back("third_party/blink/renderer/platform/graphics/compositing/");
-  paths.push_back("third_party/blink/renderer/platform/graphics/paint/");
 }
 
 }  // namespace raw_ptr_plugin

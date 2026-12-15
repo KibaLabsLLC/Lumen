@@ -333,13 +333,11 @@
   },
   'gpu_integration_test_webgl1_args': {
     'args': [
-      '$$MAGIC_SUBSTITUTION_GPUWebGLRuntimeFile',
     ],
   },
   'gpu_integration_test_webgl2_args': {
     'args': [
       '--webgl-conformance-version=2.0.1',
-      '$$MAGIC_SUBSTITUTION_GPUWebGLRuntimeFile',
     ],
   },
   'gpu_linux_gce_stable': {

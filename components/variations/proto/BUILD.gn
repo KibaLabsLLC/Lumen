@@ -37,7 +37,6 @@ proto_library("client_variations_proto") {
   # parser for ClientVariations in Dev Tools. This parser is used to decode the
   # X-Client-Data header.
   #
-  generate_typescript = true
 }
 
 group("devtools") {

@@ -41,7 +41,6 @@ TEST(TransliteratorTest, LowerLatinASCIICorrect) {
   EXPECT_EQ(result, u"internationalization");
 }
 
-// Used in components/autofill/core/browser/data_model/transliterator.cc
 TEST(TransliteratorTest, KatakanaHiraganaCorrect) {
   for (std::string_view id : {"Katakana-Hiragana", "Kana-Hira"}) {
     std::unique_ptr<Transliterator> transliterator(CreateTransliterator(id));
@@ -55,7 +54,6 @@ TEST(TransliteratorTest, KatakanaHiraganaCorrect) {
   }
 }
 
-// Used in components/autofill/core/browser/data_model/transliterator.cc
 TEST(TransliteratorTest, HiraganaKatakanaCorrect) {
   for (std::string_view id : {"Hiragana-Katakana", "Hira-Kana"}) {
     std::unique_ptr<Transliterator> transliterator(CreateTransliterator(id));
@@ -69,7 +67,6 @@ TEST(TransliteratorTest, HiraganaKatakanaCorrect) {
   }
 }
 
-// Used in components/autofill/core/browser/data_model/transliterator.cc
 TEST(TransliteratorTest, NFCCorrect) {
   std::unique_ptr<Transliterator> transliterator(CreateTransliterator("NFC"));
   ASSERT_TRUE(transliterator);
@@ -78,7 +75,6 @@ TEST(TransliteratorTest, NFCCorrect) {
   EXPECT_EQ(result, u"Ää Öö Üü éàçñ Ẁẃ ff fi ffl Dj dz ṡ ᴯ");
 }
 
-// Used in components/autofill/core/browser/data_model/transliterator.cc
 TEST(TransliteratorTest, NFDCorrect) {
   std::unique_ptr<Transliterator> transliterator(CreateTransliterator("NFD"));
   ASSERT_TRUE(transliterator);

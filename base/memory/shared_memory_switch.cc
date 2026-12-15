@@ -257,14 +257,12 @@ expected<PlatformSharedMemoryRegion, SharedMemoryError> Deserialize(
   DCHECK_EQ(tokens[1], "r");
   auto* rendezvous = MachPortRendezvousClient::GetInstance();
   if (!rendezvous) {
-    // Note: This matches mojo behavior in content/child/child_thread_impl.cc.
     LOG(ERROR) << "No rendezvous client, terminating process (parent died?)";
     Process::TerminateCurrentProcessImmediately(0);
   }
   apple::ScopedMachSendRight scoped_handle = rendezvous->TakeSendRight(
       static_cast<MachPortsForRendezvous::key_type>(shmem_handle));
   if (!scoped_handle.is_valid()) {
-    // Note: This matches mojo behavior in content/child/child_thread_impl.cc.
     LOG(ERROR) << "Mach rendezvous failed, terminating process (parent died?)";
     base::Process::TerminateCurrentProcessImmediately(0);
   }

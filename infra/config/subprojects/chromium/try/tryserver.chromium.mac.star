@@ -257,7 +257,6 @@ try_.builder(
     contact_team_email = "chrome-devtools@google.com",
     cq_settings = try_.cq_settings(
         location_filters = [
-            "third_party/chromium-bidi/.+",
         ],
     ),
     main_list_view = "try",

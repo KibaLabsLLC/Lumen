@@ -172,7 +172,6 @@ bool IsDefaultBoringSwitch(const std::string& flag) {
       switches::kEnableFeatures,
       switches::kDisableFeatures,
       // Specified as raw strings to avoid a dependency on
-      // //components/webui/flags.
       "flag-switches-begin",
       "flag-switches-end",
   });

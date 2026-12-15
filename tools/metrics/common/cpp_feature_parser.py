@@ -48,9 +48,7 @@ CPP_FEATURE_STATE_REGEX = re.compile(
   r'|BASE_RUNTIME_MUTABLE_FEATURE)\(([^;]*?)\);',
   re.DOTALL,
 )
-# Matches the `enable_if(<condition>)` helpers defined in
-# components/omnibox/common/omnibox_features.cc and
-# components/omnibox/common/omnibox_feature_configs.cc, which return ENABLED if
+# Matches the `enable_if(<condition>)` helpers, which return ENABLED if
 # the condition holds and DISABLED otherwise.
 _ENABLE_IF_REGEX = re.compile(r'enable_if\s*\((.*)\)', re.DOTALL)
 # Splits a ternary `<condition> ? <if_true> : <if_false>` on ':' but not on
@@ -73,8 +71,7 @@ DERIVED_PLATFORM_CONDITIONS = {
   'IS_POSIX': {'IS_MAC', 'IS_LINUX', 'IS_CHROMEOS', 'IS_ANDROID', 'IS_IOS'},
   'IS_OZONE': {'IS_LINUX', 'IS_CHROMEOS'},
   'IS_CHROMEOS_DEVICE': {'IS_CHROMEOS'},
-  # Matches the `constexpr bool IS_DESKTOP = !IS_ANDROID && !IS_IOS` alias in
-  # components/omnibox/common/omnibox_feature_configs.cc.
+  # Matches the `constexpr bool IS_DESKTOP = !IS_ANDROID && !IS_IOS` alias.
   'IS_DESKTOP': {'IS_WIN', 'IS_MAC', 'IS_LINUX', 'IS_CHROMEOS'},
 }
 

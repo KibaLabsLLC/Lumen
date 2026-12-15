@@ -40,10 +40,7 @@ namespace device {
 // Sandboxing also may prevent renderer processes from reading the time
 // zone when it does change, so platforms may have to deal with this in
 // platform-specific ways:
-//  - Mac uses a sandbox hole defined in content/renderer/renderer.sb.
 //  - Linux-based platforms use ProxyLocaltimeCallToBrowser in
-//    content/zygote/zygote_main_linux.cc and HandleLocaltime in
-//    content/browser/sandbox_ipc_linux.cc to override
 //    localtime in renderer processes with custom code that calls
 //    localtime in the browser process via Chrome IPC.
 

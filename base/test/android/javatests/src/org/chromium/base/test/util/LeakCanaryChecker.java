@@ -247,9 +247,7 @@ public class LeakCanaryChecker {
                         "LeakCanary detected a test-only leak (not "
                                 + "revert-worthy). Please add "
                                 + "@DisableLeakChecks to the test class and "
-                                + "open a bug. See guide: "
-                                + "agents/skills/java-memory-leaks/"
-                                + "SKILL.md.",
+                                + "open a bug. See the memory leak guide.",
                         e);
             } else {
                 throw new AssertionError(
@@ -258,9 +256,7 @@ public class LeakCanaryChecker {
                                 + "use @DisabledTest (removes functional "
                                 + "coverage). Instead, use "
                                 + "@DisableLeakChecks to keep the test "
-                                + "running. See guide: "
-                                + "agents/skills/java-memory-leaks/"
-                                + "SKILL.md.",
+                                + "running. See the memory leak guide.",
                         e);
             }
         }

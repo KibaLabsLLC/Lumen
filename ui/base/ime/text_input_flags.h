@@ -10,7 +10,6 @@
 namespace ui {
 
 // Intentionally keep in sync with blink::WebTextInputFlags defined in:
-// third_party/blink/public/platform/web_text_input_type.h
 // LINT.IfChange(TextInputFlags)
 enum TextInputFlags {
   TEXT_INPUT_FLAG_NONE = 0,
@@ -40,7 +39,6 @@ enum TextInputFlags {
   // https://crbug.com/575203732.
   TEXT_INPUT_FLAG_HAS_BEEN_CUSTOM_PASSWORD = 1 << 14
 };
-// LINT.ThenChange(//third_party/blink/public/platform/web_text_input_type.h:WebTextInputFlags)
 
 }  // namespace ui
 

@@ -24,178 +24,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(ActionResultCode) -->
-
-<enum name="ActionResultCode">
-  <int value="0" label="Ok"/>
-  <int value="10" label="(Obsolete) Error. Removed in Dec 2025."/>
-  <int value="11" label="UrlBlocked"/>
-  <int value="12" label="NewTabCreationFailed"/>
-  <int value="13" label="TabWentAway"/>
-  <int value="14" label="TaskWentAway"/>
-  <int value="15" label="CrossOriginNavigation"/>
-  <int value="16" label="ToolUnknown"/>
-  <int value="17" label="FrameWentAway"/>
-  <int value="18" label="InvalidDomNodeId"/>
-  <int value="19" label="ElementDisabled"/>
-  <int value="20" label="ElementOffscreen"/>
-  <int value="21" label="CoordinatesOutOfBounds"/>
-  <int value="22" label="ArgumentsInvalid"/>
-  <int value="23" label="TaskPaused"/>
-  <int value="24" label="ExecutorDestroyed"/>
-  <int value="25" label="WindowWentAway"/>
-  <int value="26" label="FrameLocationChangedSinceObservation"/>
-  <int value="27" label="TriggeredNavigationBlocked"/>
-  <int value="28" label="EmptyActionSequence"/>
-  <int value="29" label="ExecutorBusy"/>
-  <int value="30" label="ObservedTargetElementDestroyed"/>
-  <int value="31" label="ObservedTargetElementChanged"/>
-  <int value="32" label="TargetNodeInteractionPointObscured"/>
-  <int value="33" label="ToolTimeout"/>
-  <int value="34" label="kFilePickerTriggered"/>
-  <int value="35" label="kFilePickerConfirmed"/>
-  <int value="36" label="kFilePickerCancelled"/>
-  <int value="37" label="ExecutionEngineExistingAction"/>
-  <int value="38" label="ExternalProtocolNavigationBlocked"/>
-  <int value="39" label="RendererCrashed"/>
-  <int value="40" label="NotImplemented"/>
-  <int value="41" label="InvokeCanceled"/>
-  <int value="42" label="kInvalidTaskStateForAct"/>
-  <int value="43" label="ActionsCancelled"/>
-  <int value="44" label="ActionsBlockedForSiteRisk"/>
-  <int value="45" label="ActionsBlockedSafeBrowsingDisabled"/>
-  <int value="46" label="ActionsBlockedByEnterprisePolicy"/>
-  <int value="47" label="ActionsBlockedForScheme"/>
-  <int value="48" label="ActionsBlockedOnErrorPage"/>
-  <int value="49" label="UnrecoverableError"/>
-  <int value="50" label="UserNavigatedAway"/>
-  <int value="51" label="ActionBlockedByEnterpriseContentScan"/>
-  <int value="52" label="ActionTargetCrossProfile"/>
-  <int value="55" label="TabOwnedByAnotherTask"/>
-  <int value="100" label="NavigateInvalidUrl"/>
-  <int value="101" label="NavigateFailedToStart"/>
-  <int value="102" label="NavigateCommittedErrorPage"/>
-  <int value="200" label="ClickSuppressed"/>
-  <int value="201" label="ClickMissingTarget"/>
-  <int value="202" label="ClickMissingType"/>
-  <int value="203" label="ClickInvalidCount"/>
-  <int value="300" label="DragAndReleaseFromOffscreen"/>
-  <int value="301" label="DragAndReleaseToOffscreen"/>
-  <int value="302" label="DragAndReleaseFromMoveSuppressed"/>
-  <int value="303" label="DragAndReleaseDownSuppressed"/>
-  <int value="304" label="DragAndReleaseToMoveSuppressed"/>
-  <int value="305" label="DragAndReleaseUpSuppressed"/>
-  <int value="400" label="MouseMoveEventSuppressed"/>
-  <int value="500" label="ScrollNoScrollingElement"/>
-  <int value="501" label="ScrollTargetNotUserScrollable"/>
-  <int value="502" label="ScrollOffsetDidNotChange"/>
-  <int value="503" label="ScrollMissingDirection"/>
-  <int value="504" label="ScrollMissingDistance"/>
-  <int value="600" label="SelectInvalidElement"/>
-  <int value="601" label="SelectNoSuchOption"/>
-  <int value="602" label="SelectOptionDisabled"/>
-  <int value="603" label="SelectUnexpectedValue"/>
-  <int value="700" label="TypeTargetNotElement"/>
-  <int value="701" label="TypeTargetNotFocusable"/>
-  <int value="702" label="TypeUnsupportedCharacters"/>
-  <int value="703" label="TypeFailedMappingCharToKey"/>
-  <int value="704" label="TypeKeyDownSuppressed"/>
-  <int value="705" label="TypeInvalidTextEncoding"/>
-  <int value="800" label="HistoryNoNavigationsCreated"/>
-  <int value="801" label="HistoryCancelledBeforeStart"/>
-  <int value="802" label="HistoryNoBackEntries"/>
-  <int value="803" label="HistoryNoForwardEntries"/>
-  <int value="804" label="HistoryFailedBeforeCommit"/>
-  <int value="805" label="HistoryErrorPage"/>
-  <int value="806" label="HistoryNavigationEntryChanged"/>
-  <int value="900" label="LoginNoCredentialsAvailable"/>
-  <int value="901" label="LoginNotLoginPage"/>
-  <int value="902" label="LoginCredentialsEnteredButAnotherActionNeeded"/>
-  <int value="903" label="LoginNoFillableFields"/>
-  <int value="904" label="LoginFillingNotAllowed"/>
-  <int value="905" label="LoginPageChangedDuringSelection"/>
-  <int value="906" label="LoginDeviceReauthRequired"/>
-  <int value="907" label="LoginDeviceReauthFailed"/>
-  <int value="908" label="LoginFeatureDisabled"/>
-  <int value="909" label="LoginTooManyRequests"/>
-  <int value="910" label="LoginFederatedContinuation"/>
-  <int value="911" label="LoginFederatedAccountNotLoggedIn"/>
-  <int value="912" label="LoginFederatedAccountIsSignUp"/>
-  <int value="913" label="LoginFederatedAccountNotAvailable"/>
-  <int value="914" label="LoginFederatedIdpReturnedError"/>
-  <int value="915" label="LoginFederatedIdpNetworkError"/>
-  <int value="916" label="LoginFederatedTokenRequestAborted"/>
-  <int value="917" label="LoginFederatedFrameNotActive"/>
-  <int value="918" label="LoginFederatedExpectedAccountNotPresent"/>
-  <int value="919" label="LoginFederatedTimeout"/>
-  <int value="920" label="LoginPasswordFillingPageChanged"/>
-  <int value="1000" label="MediaControlNoMedia"/>
-  <int value="1100" label="FormFillingAutofillUnavailable"/>
-  <int value="1101" label="FormFillingNoSuggestionsAvailable"/>
-  <int value="1102" label="FormFillingDialogError"/>
-  <int value="1103" label="FormFillingFieldNotFound"/>
-  <int value="1104" label="FormFillingUnknownAutofillError"/>
-  <int value="1105" label="FormFillingNoLastTabObservation"/>
-  <int value="1106" label="FormFillingInvalidSuggestionId"/>
-  <int value="1200" label="ScriptToolNoResponse"/>
-  <int value="1201" label="ScriptToolInvalidName"/>
-  <int value="1202" label="ScriptToolInvalidInputArguments"/>
-  <int value="1203" label="ScriptToolInvocationFailed"/>
-  <int value="1204" label="ScriptToolCrossOriginNavigation"/>
-  <int value="1205" label="ScriptToolMissingRequiredSubmitButton"/>
-  <int value="1206" label="ScriptToolCancelled"/>
-  <int value="1207" label="ScriptToolNavigationDidNotCommit"/>
-  <int value="1208" label="ScriptToolNavigationCommittedErrorPage"/>
-  <int value="1209" label="ScriptToolNavigationFailedLoad"/>
-  <int value="1300" label="ActorUiError"/>
-  <int value="1400" label="OtpRetrievalTimeout"/>
-  <int value="1401" label="OtpRetrievalError"/>
-  <int value="1402" label="OtpFillFailure"/>
-  <int value="1403" label="OtpRetrievalMismatch"/>
-  <int value="1404" label="OtpGmailConsentRequired"/>
-  <int value="1405" label="OtpGoogleConsentRequired"/>
-  <int value="1406" label="OtpDmaConsentRequired"/>
-  <int value="1407" label="OtpNoCodeFound"/>
-  <int value="1408" label="OtpExpired"/>
-  <int value="1409" label="OtpServiceUnavailable"/>
-  <int value="1410" label="OtpSigninContextMismatch"/>
-  <int value="1411" label="OtpInsecureContext"/>
-  <int value="1412" label="OtpUnableToFill"/>
-  <int value="1413" label="OtpUserDeclinedOptingIntoFilling"/>
-  <int value="1414" label="OtpTargetFrameNotFound"/>
-  <int value="1415" label="OtpNoLastTabObservation"/>
-  <int value="1416" label="OtpFieldNotFound"/>
-  <int value="1417" label="OtpUserDeclinedFillingConfirmation"/>
-  <int value="1500" label="TranslateServiceUnavailable"/>
-  <int value="1501" label="TranslateUnsupportedLanguage"/>
-  <int value="1600" label="BookmarkModelNotLoaded"/>
-  <int value="1700" label="FindAndHighlightTextNotFound"/>
-  <int value="1800" label="FileUploadUnauthorizedFile"/>
-  <int value="1801" label="FileUploadEmptyFileList"/>
-  <int value="1802" label="FileUploadDownloadFailed"/>
-  <int value="1803" label="FileUploadFileSystemRegistrationFailed"/>
-  <int value="1900" label="SearchServiceUnavailable"/>
-  <int value="1901" label="DefaultSearchProviderNotSet"/>
-  <int value="1902" label="SiteBasedSearchNotAvailable"/>
-  <int value="1903" label="SearchUrlGenerationFailed"/>
-  <int value="2000" label="PageSearchNoMatch"/>
-  <int value="2001" label="PageSearchAmbiguousMatch"/>
-  <int value="2002" label="PageSearchAlreadyOnMatchingTab"/>
-  <int value="2100" label="ScreenshotCaptureFailed"/>
-  <int value="2101" label="ScreenshotCaptureThrottled"/>
-  <int value="2102" label="ScreenshotCapturePageChanged"/>
-  <int value="2103" label="ScreenshotCapturePageNotEligible"/>
-  <int value="2200" label="GeminiPanelServiceUnavailable"/>
-  <int value="2201" label="GeminiPanelInvokeFailed"/>
-  <int value="2202" label="GeminiPanelNotInTab"/>
-  <int value="2300" label="ExecuteJsScriptFailed"/>
-  <int value="2301" label="ExecuteJsTimeout"/>
-  <int value="2302" label="ExecuteJsNavigated"/>
-  <int value="2303" label="ExecuteJsTargetNotMainFrame"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/actor/public/mojom/actor_types.mojom:ActionResultCode) -->
-
 <!-- LINT.IfChange(ActorBackgroundActuationTrigger) -->
 
 <enum name="ActorBackgroundActuationTrigger">
@@ -271,45 +99,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/actor/ActorForegroundServiceUmaHelper.java:StopReason) -->
-
-<!-- LINT.IfChange(ActorLoginAccountTypes) -->
-
-<enum name="ActorLoginAccountTypes">
-  <int value="0" label="None"/>
-  <int value="1" label="Password"/>
-  <int value="2" label="Federated"/>
-  <int value="3" label="Password and Federated"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/actor_login/internal/actor_login_metrics.h:ActorLoginAccountTypes) -->
-
-<!-- LINT.IfChange(ActorLoginFederatedLoginResult) -->
-
-<enum name="ActorLoginFederatedLoginResult">
-  <int value="0" label="Success"/>
-  <int value="2" label="AccountNotLoggedIn"/>
-  <int value="3" label="AccountIsSignUp"/>
-  <int value="4" label="AccountNotAvailable"/>
-  <int value="5" label="IdpReturnedError"/>
-  <int value="6" label="IdpNetworkError"/>
-  <int value="7" label="TokenRequestAborted"/>
-  <int value="8" label="FrameNotActive"/>
-  <int value="9" label="ExpectedAccountNotPresent"/>
-  <int value="10" label="Timeout"/>
-  <int value="11" label="TimeoutByEmbedder"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/actor_login/internal/actor_login_metrics.h:ActorLoginFederatedLoginResult) -->
-
-<!-- LINT.IfChange(ActorLoginSelectedAccountType) -->
-
-<enum name="ActorLoginSelectedAccountType">
-  <int value="0" label="None"/>
-  <int value="1" label="Password"/>
-  <int value="2" label="Federated"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/password_manager/core/browser/actor_login/internal/actor_login_metrics.h:ActorLoginSelectedAccountType) -->
 
 <!-- LINT.IfChange(ActorMayActOnUrlBlockReason) -->
 
@@ -536,21 +325,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/actor/ui/actor_ui_metrics_types.h:ModelPageTargetType) -->
 
-<!-- LINT.IfChange(PageStabilityOutcome) -->
-
-<enum name="PageStabilityOutcome">
-  <int value="0" label="kUnknown"/>
-  <int value="1" label="kNetworkAndMainThread"/>
-  <int value="2" label="kNetworkAndMainThreadDelayed"/>
-  <int value="3" label="kPaint"/>
-  <int value="4" label="kPaintDelayed"/>
-  <int value="5" label="kTimeout"/>
-  <int value="6" label="kRenderFrameGoingAway"/>
-  <int value="7" label="kMojoDisconnected"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/actor/core/page_stability_metrics_common.h:PageStabilityOutcome) -->
-
 <!-- LINT.IfChange(RendererResolvedTargetResult) -->
 
 <enum name="RendererResolvedTargetResult">
@@ -574,8 +348,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="kInvalidFromUrlPattern"/>
   <int value="8" label="kEntryFormatInvalid"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/actor/core/safety_list_manager.h:ParseResult) -->
 
 <!-- LINT.IfChange(SplitModeTimeOfUseFrameStatus) -->
 

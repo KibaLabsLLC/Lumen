@@ -41,7 +41,6 @@ blocked by `PermissionsPolicyFeature::kHaptics`, validates finite intensity in
   (API 30+) (no-oping on Android 10 or hardware lacking primitive support) and
   tags playback with `USAGE_TOUCH` to respect OS touch feedback and Do Not
   Disturb settings.
-- **Windows**: Currently implemented in `//content/browser/haptics/` via
   [`content::HapticsManagerImplWin`][manager-win].
 - **Other platforms**: `HapticsManagerImpl::PlatformPlayHaptics()` defaults to
   a `NOTIMPLEMENTED()` stub.
@@ -61,15 +60,10 @@ blocked by `PermissionsPolicyFeature::kHaptics`, validates finite intensity in
 - [Web Haptics Windows Design Document][win-design-doc]
 
 [wicg-explainer]: https://github.com/WICG/web-haptics
-[controller]: /third_party/blink/renderer/modules/haptics/haptics_controller.h
 [haptics-mojom]: /services/device/public/mojom/haptics.mojom
-[service-impl]: /content/browser/haptics/haptics_service_impl.h
-[content-manager-impl]: /content/browser/haptics/haptics_manager_impl.h
 [manager-impl]: haptics_manager_impl.h
 [manager-android]: haptics_manager_android.h
 [manager-java]: android/java/src/org/chromium/device/haptics/HapticsManagerAndroid.java
-[manager-win]: /content/browser/haptics/haptics_manager_impl_win.h
 [impl-unittest]: haptics_manager_impl_unittest.cc
 [android-junit]: android/junit/src/org/chromium/device/haptics/HapticsManagerAndroidTest.java
-[browsertest]: /content/browser/haptics/haptics_service_impl_browsertest.cc
 [win-design-doc]: https://github.com/kyerebo/chromium-design-docs/blob/56e5aa29f02d2171bc2c5f648ba37be346b81a6f/web-haptics/web-haptics-design-doc.md

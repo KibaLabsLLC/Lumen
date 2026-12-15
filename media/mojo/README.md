@@ -335,7 +335,6 @@ When a `MediaInterfaceProxy` is created, in addition to providing the
 `media::mojom::InterfaceFactory`, the `RenderFrame` is provisioned with a
 `media::mojom::FrameInterfaceFactory` that exposes these secure auxiliary
 services on a per-frame basis. The `FrameInterfaceFactory` directly provides
-services from //content, and it provides a way for //content embedders to
 register additional auxiliary services via the `BindEmbedderReceiver()` method.
 
 Currently only the remote CDM needs secure auxiliary services. This is a list of

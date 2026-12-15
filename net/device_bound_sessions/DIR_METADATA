@@ -9,7 +9,6 @@ buganizer_public: {
 agentic_review: {
   capability_groups: {
     review_capability_skills: [
-      "agents/skills/device-bound-sessions-review/SKILL.md"
     ]
   }
   capability_groups: {

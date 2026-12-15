@@ -932,7 +932,6 @@ void NetworkService::OnPeerToPeerConnectionsCountChange(uint32_t count) {
   // Only boost when running out of process (|registry_| is non-null); the
   // in-process network thread has its own priority handling (see
   // BoostNetworkThreadPriority in
-  // content/browser/network_service_instance_impl.cc).
   if (registry_ && base::FeatureList::IsEnabled(
                        webrtc::features::kWebRTCBoostMediaIOThreads)) {
     if (count > 0 && !io_thread_type_lease_) {

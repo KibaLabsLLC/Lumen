@@ -100,7 +100,6 @@ exclusions via:
   to exclude at a directory level (NOTE, use it as last resort, and be aware
   it'll require a Clang plugin roll).  Examples:
     - Renderer-only code (i.e. code in paths that contain `/renderer/` or
-      `third_party/blink/public/web/`)
     - Code that cannot depend on `//base`
     - Code in `//ppapi`
 - No explicit exclusions are needed for:
@@ -242,10 +241,6 @@ Therefore in the following cases raw C++ pointers may be used instead of
 - Pointer fields in certain renderer code. Specifically, we disallow usage in
 
 ``` none
-third_party/blink/renderer/core/
-third_party/blink/renderer/platform/fonts/
-third_party/blink/renderer/platform/heap/
-third_party/blink/renderer/platform/wtf/
 ```
 
 ### Other perf optimizations

@@ -44,14 +44,8 @@ consoles.list_view(
 )
 
 _dawn_location_filters = [
-    cq.location_filter(path_regexp = "content/test/gpu/.+"),
     cq.location_filter(path_regexp = "gpu/.+"),
     cq.location_filter(path_regexp = "testing/buildbot/chromium.dawn.json"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/webgpu/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/platform/graphics/gpu/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/web_tests/external/wpt/webgpu/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/web_tests/wpt_internal/webgpu/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/web_tests/WebGPUExpectations"),
     cq.location_filter(path_regexp = "third_party/dawn/.+"),
     cq.location_filter(path_regexp = "third_party/webgpu-cts/.+"),
     cq.location_filter(path_regexp = "tools/clang/scripts/update.py"),

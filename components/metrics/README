@@ -4,8 +4,7 @@ is used for UMA reporting and for other metrics services like UKM.
 The main component aims to have a minimal set of dependencies and in particular
 does not depend on //net or //content.
 
-Files depending on //net or //content are placed in separate subdirectories:
-//components/metrics/net and //components/metrics/content, respectively.
+Files depending on //net are placed in separate subdirectories:
 
 Additional subdirectories exist to provide specific functionality, for example
 //components/metrics/structured for Structured Metrics and

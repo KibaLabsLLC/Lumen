@@ -6284,22 +6284,6 @@ chromium-metrics-reviews@google.com.
   <token key="ClientType" variants="TabBottomSheetClient"/>
 </histogram>
 
-<histogram
-    name="Android.TabContentManager.CaptureThumbnail.{PageType}.Duration"
-    units="ms" expires_after="2027-10-26">
-  <owner>acondor@chromium.org</owner>
-  <owner>ckitagawa@chromium.org</owner>
-  <owner>clank-performance-team@google.com</owner>
-  <summary>
-    This histogram records the time taken to screenshot the contents of a tab to
-    use as a thumbnail. Recorded once per capture.
-  </summary>
-  <token key="PageType">
-    <variant name="NativePage" summary="Pages based on Android Views"/>
-    <variant name="WebContent" summary="Web content"/>
-  </token>
-</histogram>
-
 <histogram name="Android.TabGroupParity.TabGroupColorChangeActionType"
     enum="TabGroupColorChangeActionType" expires_after="2027-11-03">
   <owner>ckitagawa@chromium.org</owner>
@@ -8552,19 +8536,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="Android.WebView.LoadDataWithBaseUrl.ContentAccessDestination"
-    enum="RequestDestination" expires_after="2027-04-01">
-  <owner>peconn@chromium.org</owner>
-  <owner>src/android_webview/OWNERS</owner>
-  <summary>
-    Records the RequestDestination when a content:// URL resource is requested
-    by a document with a non-content origin (such as a page loaded via
-    loadDataWithBaseURL).
-
-    Each RequestDestination is recorded at most once per page load.
-  </summary>
-</histogram>
-
 <histogram name="Android.WebView.LoadDataWithBaseUrl.DataSize.DataScheme"
     units="characters" expires_after="2026-06-01">
   <owner>peconn@chromium.org</owner>
@@ -9217,7 +9188,7 @@ chromium-metrics-reviews@google.com.
     background and when that prefetch actually executes on the UI thread.
 
     This is recorded every time WebView sends a prefetch request to the prefetch
-    infrastructure inside of //content, it is not recorded for prefetches that
+    infrastructure inside of the renderer, it is not recorded for prefetches that
     are deemed as duplicate (or error out) and thus never reach //content.
   </summary>
 </histogram>
@@ -10407,39 +10378,6 @@ chromium-metrics-reviews@google.com.
 
     Warning: this was expired 2026-08-28 to 2026-10-02, data may be missing.
   </summary>
-</histogram>
-
-<histogram name="Android.WebView.VisibleScreenCoverage.PerWebView.{Scheme}"
-    units="%" expires_after="2027-10-01">
-  <owner>mvanouwerkerk@google.com</owner>
-  <owner>ntfschr@chromium.org</owner>
-  <owner>src/android_webview/OWNERS</owner>
-  <summary>
-    Records the number of seconds each WebView was visible (the view itself was
-    visible, and was attached to the view hierarchy of a visible window) with a
-    {Scheme} scheme in the primary main frame by screen coverage percentage. The
-    screen coverage of these WebViews is not merged. Updated with every Metrics
-    upload. Not recorded when there is no visible WebView. Fractional
-    percentages are rounded down. Note that the seconds are logged as the count
-    for the percentages.
-
-    Warning: this was expired 2026-08-28 to 2026-10-02, data may be missing.
-  </summary>
-  <token key="Scheme">
-    <variant name="about"/>
-    <variant name="blob"/>
-    <variant name="chrome"/>
-    <variant name="content"/>
-    <variant name="data"/>
-    <variant name="empty"/>
-    <variant name="file"/>
-    <variant name="ftp"/>
-    <variant name="http"/>
-    <variant name="https"/>
-    <variant name="intent"/>
-    <variant name="javascript"/>
-    <variant name="unknown"/>
-  </token>
 </histogram>
 
 <histogram name="Android.WebView.WarmUpSpareRenderer.Duration" units="ms"

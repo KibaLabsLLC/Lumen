@@ -33,7 +33,6 @@ class COMPONENT_EXPORT(NATIVE_THEME) NativeThemeFluent
  public:
   // LINT.IfChange(FluentScrollbarThickness)
   static constexpr int kScrollbarThickness = 15;
-  // LINT.ThenChange(//third_party/blink/web_tests/resources/scrollbar-util.js:FluentScrollbarThickness)
 
   // Button height for the vertical scrollbar or width for the horizontal.
   static constexpr int kScrollbarButtonSideLength = 18;

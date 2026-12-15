@@ -51,8 +51,6 @@ chromium-metrics-reviews@google.com.
   <int value="19" label="Prompt Suggestion"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/omnibox/browser/suggest_template_info.mojom:IconType) -->
-
 <enum name="BooleanFromHTTPCache">
   <int value="0" label="Downloaded from network"/>
   <int value="1" label="HTTP cache hit"/>
@@ -211,20 +209,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/ui/search/ntp_user_data_logger.h:LogoClickType) -->
-
-<enum name="NewTabPageLogoDownloadOutcome">
-  <summary>
-    These values are defined in LogoDownloadOutcome enum in
-    components/search_provider_logos/logo_service_impl.h.
-  </summary>
-  <int value="0" label="New logo success"/>
-  <int value="1" label="No logo today"/>
-  <int value="2" label="Download failed"/>
-  <int value="3" label="Parsing failed"/>
-  <int value="4" label="Decoding failed"/>
-  <int value="5" label="Logo revalidated"/>
-  <int value="6" label="Missing image"/>
-</enum>
 
 <!-- LINT.IfChange(NewTabPageLogoShown) -->
 
@@ -661,22 +645,6 @@ chromium-metrics-reviews@google.com.
   <int value="8" label="NTP Colors Fuchsia"/>
   <int value="9" label="NTP Colors Violet"/>
 </enum>
-
-<!-- LINT.IfChange(NTPThreadsRailAction) -->
-
-<enum name="NTPThreadsRailAction">
-  <summary>User actions on the threads rail.</summary>
-  <int value="0" label="(Obsolete) Show history clicked"/>
-  <int value="1" label="Expand rail item clicked"/>
-  <int value="2" label="Focus realbox AIM item clicked"/>
-  <int value="3" label="Navigate item clicked"/>
-  <int value="4" label="Logo clicked"/>
-  <int value="5" label="Rail background clicked"/>
-  <int value="6" label="Unspecified navigate item clicked"/>
-  <int value="7" label="Fallback navigate item clicked"/>
-</enum>
-
-<!-- LINT.ThenChange(//ui/webui/resources/cr_components/composebox/threads_rail.ts:NTPThreadsRailAction) -->
 
 <!-- LINT.IfChange(NTPThreadsRailExpandedAction) -->
 

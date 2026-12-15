@@ -24,7 +24,6 @@ namespace viz {
 // frame. The intent is to be able to animate a compositor frame into the right
 // place instead of simply drawing the final result at the final destination.
 // This is used by a JavaScript-exposed view transitions API. See
-// third_party/blink/renderer/core/view_transition/README.md for more
 // information.
 class VIZ_COMMON_EXPORT CompositorFrameTransitionDirective {
  public:

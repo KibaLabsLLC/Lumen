@@ -12,9 +12,8 @@ If you want to include all files mentioned in the compilation database
 (this will also include generated files, unlike the previous command):
 run_tool.py <tool> <path/to/compiledb> --all
 
-If you want to run the clang tool across only chrome/browser and
-content/browser:
-run_tool.py <tool> <path/to/compiledb> chrome/browser content/browser
+If you want to run the clang tool across only chrome/browser:
+run_tool.py <tool> <path/to/compiledb> chrome/browser
 
 Please see docs/clang_tool_refactoring.md for more information, which documents
 the entire automated refactoring flow in Chromium.

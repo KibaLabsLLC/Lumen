@@ -58,44 +58,7 @@ def _FindRemoteCandidates(target: str) -> tuple[list[str], list[str]]:
 
 
 def IsWebTestFile(file_path: str) -> bool:
-  normalized = os.path.normpath(file_path).replace('\\', '/')
-  if (
-    'third_party/blink/web_tests/' not in normalized
-    and 'third_party/web_tests/' not in normalized
-  ):
-    return False
-
-  _, ext = os.path.splitext(normalized)
-  if ext not in (
-    '.html',
-    '.htm',
-    '.xhtml',
-    '.xht',
-    '.xml',
-    '.svg',
-    '.js',
-    '.php',
-  ):
-    return False
-
-  parts = normalized.split('/')
-  if 'resources' in parts or 'support' in parts:
-    return False
-
-  basename = os.path.basename(normalized)
-  if basename.endswith(
-    (
-      '-expected.html',
-      '-expected.xml',
-      '-expected.txt',
-      '-expected.png',
-      '-expected.ini',
-    )
-  ):
-    return False
-
-  return True
-
+  return False
 
 def IsTestFile(file_path: str) -> const.TestValidity:
   if IsWebTestFile(file_path):

@@ -578,7 +578,6 @@ invariants across all implementations:
         </authentication>
       </description>
       <transport xmlns="google:remoting:webrtc" />
-    </content>
     <attachments xmlns="google:remoting">
       <host-configuration>Av1-Encoder-Speed:11,EnableMultimon:true,VideoCodecPreset:high_quality</host-configuration>
     </attachments>
@@ -657,7 +656,6 @@ jingle {
             supported-methods="pair_spake2_curve25519,spake2_curve25519" />
       </description>
       <transport xmlns="google:remoting:webrtc" />
-    </content>
   </jingle>
 </iq>
 ```
@@ -717,7 +715,6 @@ jingle {
         </authentication>
       </description>
       <transport xmlns="google:remoting:webrtc" />
-    </content>
   </jingle>
 </iq>
 ```
@@ -899,7 +896,6 @@ jingle {
         </authentication>
       </description>
       <transport xmlns="google:remoting:webrtc" />
-    </content>
     <attachments xmlns="google:remoting">
       <host-attributes>Debug-Build,HWEncoder,SupportsIceDatagramTransport</host-attributes>
     </attachments>
@@ -978,7 +974,6 @@ jingle {
         </authentication>
       </description>
       <transport xmlns="google:remoting:webrtc" />
-    </content>
   </jingle>
 </iq>
 ```
@@ -1127,7 +1122,6 @@ jingle {
           raddr 74.125.250.1 rport 54321 generation 0
         </candidate>
       </transport>
-    </content>
   </jingle>
 </iq>
 ```
@@ -1242,7 +1236,6 @@ a=rtcp-mux
 a=rtpmap:111 opus/48000/2
         </session-description>
       </transport>
-    </content>
   </jingle>
 </iq>
 ```
@@ -1328,7 +1321,6 @@ a=rtpmap:111 opus/48000/2
           candidate:5001 1 udp 2122260223 10.0.0.5 54321 typ host generation 1
         </candidate>
       </transport>
-    </content>
   </jingle>
 </iq>
 ```

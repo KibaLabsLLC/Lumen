@@ -40,7 +40,6 @@ class COMPONENT_EXPORT(COMPONENTS_PREF_REGISTRY) PrefRegistrySyncable
   // Note: These must NOT overlap with PrefRegistry::PrefRegistrationFlags.
   //
   // Note: If adding a new pref with these flags, add the same to the syncable
-  // prefs database as well. Refer to components/sync_preferences/README.md for
   // more details about syncable prefs, and chrome/browser/prefs/README.md for
   // details about prefs in general.
   enum PrefRegistrationFlags : uint32_t {

@@ -1,5 +1,4 @@
 # This filter is intentionally broad so we cover most things that could be
-# affected by WebRTC changes in content/.
 Audio*
 Canvas*
 HTMLAudioElement*

@@ -61,7 +61,6 @@ class UI_ANDROID_EXPORT WindowAndroidCompositor {
   virtual void OnUpdateOverlayTransform() = 0;
   // This parallels
   // ui::Compositor::RequestSuccessfulPresentationTimeForNextFrame, which while
-  // defined in ui is only implemented within content/browser/renderer_host
   // which is not visible to other ui code. The majority of ui abstracts away
   // ui::Compositor under ui::WindowAndroidCompositor.
   using SuccessfulPresentationTimeCallback =

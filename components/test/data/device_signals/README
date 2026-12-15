@@ -36,7 +36,6 @@ signtool sign /as /f C:\self-signed.pfx /p "1231233!a" C:\signed.exe
 
 Do not commit actual exe files. Instead, you can generate them at runtime from
 base64 encoded bytes. See this test utility as example:
-//components/device_signals/test/win/scoped_executable_files.h
 
 Instructions for signing the TestApp.app bundle:
 - Create a self-signed certificate in the login keychain via Keychain access

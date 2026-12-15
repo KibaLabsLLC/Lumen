@@ -13,7 +13,6 @@ service.
   [`signed_web_bundles/AGENTS.md`](signed_web_bundles/AGENTS.md) ·
   [`signed_web_bundles/README.md`](signed_web_bundles/README.md)
 - **Core IWA Component:**
-  [`//components/webapps/isolated_web_apps`](/components/webapps/isolated_web_apps/README.md)
 
 ## Architecture & Subdirectory Map
 

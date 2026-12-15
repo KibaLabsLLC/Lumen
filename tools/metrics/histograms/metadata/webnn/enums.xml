@@ -75,11 +75,6 @@ DeviceTypeUma in //services/webnn/webnn_context_provider_impl.cc.
 
 <!-- LINT.ThenChange(//services/webnn/webnn_graph_impl.h:GraphDevicesUma) -->
 
-<!--
-The values in MLGraphOperatorUma enum type map to those in the enum class
-MLGraphOperatorUma in //third_party/blink/renderer/modules/ml/webnn/ml_graph_builder.cc.
--->
-
 <enum name="MLGraphOperatorUma">
   <int value="0" label="GraphBuilt"/>
   <int value="1" label="Abs"/>

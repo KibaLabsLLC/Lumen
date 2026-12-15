@@ -49,7 +49,6 @@ const char kDisableGpuProcessForDX12InfoCollection[] =
 
 // Enables WebGL draft extensions (not yet approved by the
 // community). This has side-effects in the GPU process, so the flag
-// is here so that code in both gpu/ and content/ can access it.
 const char kEnableWebGLDraftExtensions[] = "enable-webgl-draft-extensions";
 
 const char kEnableUnsafeWebGPU[] = "enable-unsafe-webgpu";

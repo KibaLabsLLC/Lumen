@@ -41,7 +41,6 @@ import java.util.Set;
 
 /**
  * Android implementation of the ShareService service defined in
- * third_party/blink/public/mojom/webshare/webshare.mojom.
  */
 @NullMarked
 public class ShareServiceImpl implements ShareService {
@@ -68,7 +67,6 @@ public class ShareServiceImpl implements ShareService {
     private static final int MAX_SHARED_FILE_BYTES = 50 * 1024 * 1024;
 
     // PERMITTED_EXTENSIONS and PERMITTED_MIME_TYPES should be kept in sync with
-    // - //third_party/blink/renderer/modules/webshare/FILE_TYPES.md
     // - //chrome/browser/webshare/share_service_impl.cc
 
     private static final Set<String> PERMITTED_EXTENSIONS =

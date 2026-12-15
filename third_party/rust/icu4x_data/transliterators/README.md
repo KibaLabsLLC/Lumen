@@ -17,7 +17,6 @@ While the legacy `!BUILDFLAG(BUILD_RUST_TRANSLIT)` ICU4C fallback remains in
 
 - `de_normalize_for_address.txt` (`und-t-und-x0-afillde`):
   `DE_NormalizForAddress` in
-  `//components/autofill/core/browser/data_model/transliterator.cc`.
 - `extra_conf.txt` (`und-t-und-x0-xconf`): `ExtraConf` in
   `//components/url_formatter/spoof_checks/skeleton_generator.cc`.
 - `diacritic_stripper.txt` (`und-t-und-x0-diacstr`): `DiacriticStripper` in

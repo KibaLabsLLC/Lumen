@@ -17,7 +17,6 @@ from unexpected_passes_common import data_types
 from unexpected_passes_common import result_output
 from unexpected_passes_common import unittest_utils as uu
 
-# //third_party/blink/tools imports.
 from blinkpy.w3c import buganizer
 
 # Protected access is allowed for unittests.

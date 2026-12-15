@@ -64,7 +64,6 @@
       "net/data/.*",
       "third_party/accessibility-audit/axs_testing.js",
       "third_party/angle/DEPS",
-      "third_party/closure_compiler/.*(css|html|js)",
       "third_party/dawn/DEPS",
       "third_party/dawn/generator/.*",
       "third_party/dawn/src/dawn/.*json",

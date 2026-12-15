@@ -67,7 +67,6 @@ Unsupported apps are not shown in the app list.
 ### Sync data
 
 See the [AppListSpecifics protocol
-buffer](/components/sync/protocol/app_list_specifics.proto)
 
 *   A sync item can be an app, a "remove default app" request, a folder, or a
     page break.

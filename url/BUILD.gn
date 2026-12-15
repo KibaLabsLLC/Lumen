@@ -487,7 +487,6 @@ if (enable_rust_api_from_cpp) {
     #
     # TODO(https://crbug.com/576651451): Make publicly visible after Cronet
     # supports both Crubit directions.  Expand visibility as needed for
-    # Crubit adopters outside of Cronet (e.g. `//content`).
     visibility = [ ":*" ]
   }
 

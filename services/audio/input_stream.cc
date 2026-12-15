@@ -180,7 +180,6 @@ InputStream::~InputStream() {
 
   if (controller_) {
     // TODO(crbug.com/40558532): remove InputController::Close() after
-    // content/ streams are removed, destructor should suffice.
     controller_->Close();
   }
 

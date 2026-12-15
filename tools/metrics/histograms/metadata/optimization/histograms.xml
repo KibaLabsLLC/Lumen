@@ -54,8 +54,6 @@ chromium-metrics-reviews@google.com.
   <variant name="V3NanoGpu" summary="Nano V3 with GPU backend"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/on_device_model_names.cc:OnDeviceBaseModelName) -->
-
 <variants name="CriticalPath">
   <variant name="CriticalPath" summary="on the critical path"/>
   <variant name="NotCriticalPath" summary="not on the critical path"/>
@@ -98,65 +96,6 @@ chromium-metrics-reviews@google.com.
   <variant name="WritingAssistanceApi" summary="Writing Assistance APIs"/>
   <variant name="ZeroStateSuggestions" summary="GLIC Zero State Suggestions"/>
 </variants>
-
-<!-- LINT.IfChange(ModelExecutionFeature) -->
-
-<variants name="ModelExecutionFeature">
-  <variant name="AmountExtraction" summary="Amount Extraction"/>
-  <variant name="AnnotationReducerOnePResolver"
-      summary="Annotation Reducer OneP Resolver"/>
-  <variant name="AnnotationReducerQueryClassifier"
-      summary="User Query Classification"/>
-  <variant name="BlingPrototyping" summary="Bling Prototyping"/>
-  <variant name="CardRecommendations" summary="Card Recommendations"/>
-  <variant name="Classifier" summary="Classifier"/>
-  <variant name="Compose" summary="Compose"/>
-  <variant name="ContentAnnotation" summary="Content Annotation"/>
-  <variant name="ContextHub" summary="Context Hub"/>
-  <variant name="ContextualCueing" summary="Contextual Cueing"/>
-  <variant name="EnhancedCalendar" summary="Enhanced Calendar"/>
-  <variant name="Finds" summary="Chrome finds"/>
-  <variant name="FormsAnnotations" summary="Forms Annotations"/>
-  <variant name="FormsClassifications" summary="Forms Classifications"/>
-  <variant name="FormsPredictions" summary="Forms Predictions"/>
-  <variant name="GeminiAntiscamProtection"
-      summary="Gemini Antiscam Protection"/>
-  <variant name="HistoryQueryIntent" summary="History Query Intent"/>
-  <variant name="HistorySearch" summary="History Search"/>
-  <variant name="IosSmartTabGrouping" summary="iOS Smart Tab Grouping"/>
-  <variant name="OnDeviceSpeechRecognition"
-      summary="On-device Speech Recognition"/>
-  <variant name="PasswordChangeSubmission"
-      summary="Password Change Submission"/>
-  <variant name="PermissionsAi" summary="Permissions AI"/>
-  <variant name="PromptApi" summary="Prompt API"/>
-  <variant name="ProofreaderApi" summary="Proofreader API"/>
-  <variant name="QuickAnswers" summary="Quick Answers"/>
-  <variant name="ReadAloudGenerateText" summary="Read Aloud Generate Text"/>
-  <variant name="ReadAloudSynthesize" summary="Read Aloud Synthesize"/>
-  <variant name="ScamDetection" summary="Scam Detection"/>
-  <variant name="Skills" summary="Skills"/>
-  <variant name="SmartSelectionSuggestions"
-      summary="Smart Selection Suggestions"/>
-  <variant name="SpeechRecognitionSmallExpertModel"
-      summary="Speech Recognition Small Expert Model (TinyGemma)"/>
-  <variant name="Summarize" summary="Summarize"/>
-  <variant name="TabOrganization" summary="Tab Organization"/>
-  <variant name="Test" summary="Test"/>
-  <variant name="TextSafety" summary="Text Safety"/>
-  <variant name="Ttc" summary="TTC"/>
-  <variant name="Unknown" summary="Unknown"/>
-  <variant name="UpdaterChat" summary="Updater Chat"/>
-  <variant name="WalletablePassExtraction" summary="Extract walletable pass"/>
-  <variant name="WallpaperSearch" summary="Wallpaper search"/>
-  <variant name="WebRTCNeuralResidualEchoEstimator"
-      summary="WebRTC Neural Residual Echo Estimator"/>
-  <variant name="WritingAssistance" summary="Writing Assistance APIs"/>
-  <variant name="WritingAssistanceApi" summary="Writing Assistance APIs"/>
-  <variant name="ZeroStateSuggestions" summary="GLIC Zero State Suggestions"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/optimization_guide/core/optimization_guide_util.cc:ModelExecutionFeature) -->
 
 <variants name="OptimizationTarget">
   <variant name="AutofillFieldTypeClassification"
@@ -675,26 +614,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Unknown" summary="Unknown"/>
 </variants>
 
-<!-- LINT.IfChange(PageEmbeddingsPriority) -->
-
-<variants name="PageEmbeddingsPriority">
-  <variant name="Background" summary="Background priority"/>
-  <variant name="Default" summary="Default priority"/>
-  <variant name="Urgent" summary="Urgent priority"/>
-  <variant name="UserBlocking" summary="User Blocking priority"/>
-</variants>
-
-<!-- LINT.ThenChange(//depot/chromium/components/page_content_annotations/content/page_embeddings_service.cc:PageEmbeddingsPriority) -->
-
-<!-- LINT.IfChange(PageEmbeddingsUsageMode) -->
-
-<variants name="PageEmbeddingsUsageMode">
-  <variant name="Continuous" summary="Continuous usage mode"/>
-  <variant name="OnDemand" summary="On-demand usage mode"/>
-</variants>
-
-<!-- LINT.ThenChange(//depot/chromium/components/page_content_annotations/content/page_embeddings_service.cc:PageEmbeddingsUsageMode) -->
-
 <variants name="PageTextDumpEvent">
   <variant name="FinishedLoad" summary="finished load"/>
   <variant name="FirstLayout" summary="first layout"/>
@@ -949,8 +868,6 @@ chromium-metrics-reviews@google.com.
   <token key="AIPageContentMode" variants="AIPageContentMode"/>
 </histogram>
 
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_util.h:PageContentMaxNodeLimitForMetrics) -->
-
 <histogram
     name="OptimizationGuide.AnnotatedPageContent.TotalSize2.{AIPageContentMode}"
     units="KB" expires_after="2027-04-04">
@@ -976,8 +893,6 @@ chromium-metrics-reviews@google.com.
     WebContents instance. Recorded once per extraction. Max of 100k words.
   </summary>
 </histogram>
-
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_util.h:PageContentMaxWordLimitForMetrics) -->
 
 <histogram name="OptimizationGuide.ApplyDecision.{OptimizationType}"
     enum="OptimizationGuideOptimizationTypeDecision" expires_after="2027-04-14">
@@ -1188,34 +1103,6 @@ chromium-metrics-reviews@google.com.
   <token key="OptimizationTarget" variants="OptimizationTarget"/>
 </histogram>
 
-<histogram
-    name="OptimizationGuide.ModelExecution.AccessTokenLatency.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-30">
-  <owner>jkeitel@google.com</owner>
-  <owner>chrome-intelligence-core@google.com</owner>
-  <summary>
-    Records the time spent waiting for an OAuth access token from
-    IdentityManager during a model execution request for
-    {ModelExecutionFeature}. Recorded when a non-empty access token is
-    successfully received before the network request is sent.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.AccessTokenPrewarmLatency.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-30">
-  <owner>jkeitel@google.com</owner>
-  <owner>chrome-intelligence-core@google.com</owner>
-  <summary>
-    Records the time spent prefetching an OAuth access token from
-    IdentityManager when PrewarmModelExecution is called for
-    {ModelExecutionFeature}. Recorded only when a non-empty access token is
-    successfully received.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
 <histogram name="OptimizationGuide.ModelExecution.AndroidManifestLoadResult"
     enum="OptimizationGuideAndroidManifestLoadResult"
     expires_after="2027-05-02">
@@ -1232,100 +1119,6 @@ chromium-metrics-reviews@google.com.
 </histogram>
 
 <histogram
-    name="OptimizationGuide.ModelExecution.ConnectLatency.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-30">
-  <owner>jkeitel@google.com</owner>
-  <owner>chrome-intelligence-core@google.com</owner>
-  <summary>
-    Records the time spent establishing a network connection (DNS lookup +
-    TCP/TLS or QUIC handshake) during a model execution HTTP request for
-    {ModelExecutionFeature}. Recorded when the URL load completes. Emits 0 ms
-    when an existing or preconnected HTTP/2 or HTTP/3 session is reused.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.ContextStartToExecutionTime.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records time from when context was first added to the session to when the
-    first execute call was made. Recorded on the first execute call for a
-    session following a new context being added.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.FeatureCurrentlyEnabledResult.{ModelExecutionFeature}"
-    enum="FeatureCurrentlyEnabledResult" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records whether a feature is currently enabled. Recorded everytime the
-    feature status is queried.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.FeatureEnabledAtSettingsChange.{ModelExecutionFeature}"
-    enum="Boolean" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records whether {ModelExecutionFeature} is currently enabled after settings
-    is updated. Recorded everytime settings is toggled for the feature.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.FeatureEnabledAtStartup.{ModelExecutionFeature}"
-    enum="Boolean" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records whether {ModelExecutionFeature} is currently enabled at startup.
-    Recorded once at startup.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.FetchLatency2.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-11">
-  <owner>arabm@google.com</owner>
-  <owner>dullweber@chromium.org</owner>
-  <owner>lamzin@google.com</owner>
-  <owner>nikhiljakhar@google.com</owner>
-  <owner>saeideid@google.com</owner>
-  <owner>sophiechang@google.com</owner>
-  <summary>
-    Records the latency of a model execution request for a given feature. This
-    is the time from when the request is sent from the manager to when the
-    response is received. Recorded for every request. This metric supersedes
-    OptimizationGuide.ModelExecutionFetcher.FetchLatency.{ModelExecutionFeature}.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceAddContextResult.{ModelExecutionFeature}"
-    enum="OptimizationGuideOnDeviceAddContextResult" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Captures the possible outcomes of Session::AddContext(). Recorded everytime
-    Session::AddContext() is called.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
     name="OptimizationGuide.ModelExecution.OnDeviceBaseModelIdleDisconnect"
     enum="Boolean" expires_after="2027-04-14">
   <owner>cduvall@chromium.org</owner>
@@ -1335,74 +1128,6 @@ chromium-metrics-reviews@google.com.
     Records whether a model disconnect was from the model idle timeout. Recorded
     each time the base model disconnects.
   </summary>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceContextTokensProcessed.{ModelExecutionFeature}"
-    units="tokens" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records the number of context tokens available when the on device model is
-    executed. Recorded for each execution of the on device model.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceDestroyedWhileWaitingForResponseTime.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records time from execute call to the Session destroyed. Recorded when the
-    Session is destroyed, but only if the complete response was not received.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceExecuteModelResult.{ModelExecutionFeature}"
-    enum="OptimizationGuideOnDeviceExecuteModelResult"
-    expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Captures the possible outcomes of Session::ExecuteModel(). Recorded
-    everytime Session::ExecuteModel() is called. context.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceExecuteModelResult.{ModelExecutionFeature}.{BaseModel}"
-    enum="OptimizationGuideOnDeviceExecuteModelResult"
-    expires_after="2027-04-14">
-  <owner>zekunjiang@google.com</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records the result of an on-device model execution attempt for
-    {ModelExecutionFeature} using {BaseModel}. Recorded every time an on-device
-    model execution concludes.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-  <token key="BaseModel" variants="BaseModel"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceFirstResponseTime.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records time to the first response after an execute call to the on device
-    model. Recorded for every execute call to the on device model that returns a
-    response.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
 </histogram>
 
 <histogram name="OptimizationGuide.ModelExecution.OnDeviceModelCompleted"
@@ -1417,21 +1142,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceModelCompleted.{ModelExecutionFeature}"
-    enum="InstalledModel" expires_after="2027-04-14">
-  <owner>zekunjiang@google.com</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records the relevant base model when an on-device model execution for
-    {ModelExecutionFeature} completes response generation. Recorded on every
-    successful completion of an on-device model execution for
-    {ModelExecutionFeature}.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
 <histogram name="OptimizationGuide.ModelExecution.OnDeviceModelCrashCount"
     units="crashes" expires_after="2027-04-14">
   <owner>cduvall@chromium.org</owner>
@@ -1442,19 +1152,6 @@ chromium-metrics-reviews@google.com.
     without a successful response. Recorded each time the on-device model
     service crashes.
   </summary>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceModelEligibilityReason.{ModelExecutionFeature}"
-    enum="OptimizationGuideOnDeviceModelEligibilityReason"
-    expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records whether the on-device model was eligible to be used and if not, why
-    not. Recorded once at the start of each execution session.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
 </histogram>
 
 <histogram
@@ -1567,35 +1264,6 @@ chromium-metrics-reviews@google.com.
 </histogram>
 
 <histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceModelUpdateErrorCode.{ErrorCategory}.{BaseModel}"
-    units="error_code" expires_after="2027-04-18">
-  <owner>zekunjiang@google.com</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records the error_code from component updater when an on-device base model
-    component update attempt fails for {BaseModel} in category {ErrorCategory}.
-    Recorded each time a base model component registered by ManifestAssetManager
-    reaches an error state during update. Values correspond to the
-    category-specific enums in components/update_client/update_client_errors.h
-    (plus negative net::Error and HTTP status codes for Download and
-    UpdateCheck, and Windows HRESULT codes for Download).
-  </summary>
-<!-- LINT.IfChange(OnDeviceModelUpdateErrorCategory) -->
-
-  <token key="ErrorCategory">
-    <variant name="Download" summary="Download error"/>
-    <variant name="Install" summary="Install error"/>
-    <variant name="Installer" summary="Installer error"/>
-    <variant name="Service" summary="Service error"/>
-    <variant name="Unpack" summary="Unpack error"/>
-    <variant name="UpdateCheck" summary="Update check error"/>
-  </token>
-<!-- LINT.ThenChange(//components/optimization_guide/core/model_execution/manifest_broker/manifest_asset_manager.cc:OnDeviceModelUpdateErrorCategory) -->
-
-  <token key="BaseModel" variants="BaseModel"/>
-</histogram>
-
-<histogram
     name="OptimizationGuide.ModelExecution.OnDeviceModelValidationResultOnValidationStarted"
     enum="OnDeviceModelValidationResult" expires_after="2027-04-14">
   <owner>cduvall@chromium.org</owner>
@@ -1618,98 +1286,6 @@ chromium-metrics-reviews@google.com.
     Records whether a postprocessed model disconnect was from the model idle
     timeout. Recorded each time a postprocessed model disconnects.
   </summary>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceResponseCompleteTime.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>sophiechang@chromium.org</owner>
-  <summary>
-    Records time until the response is completed after an execute call to the on
-    device model. Recorded for every execute call to the on device model that
-    completes.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceResponseCompleteTokens.{ModelExecutionFeature}"
-    units="tokens" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records the number of output tokens when the execution finishes. Recorded on
-    successful completion of for each execution of the on device model.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceResponseHasRepeats.{ModelExecutionFeature}"
-    enum="Boolean" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records whether the response was halted due to repeating text. Recorded for
-    every execute call to the on device model that completes.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.OnDeviceResponseTokensTimeToNextToken.{ModelExecutionFeature}"
-    units="ms" expires_after="2027-04-14">
-  <owner>cduvall@chromium.org</owner>
-  <owner>memmottt@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <owner>holte@chromium.org</owner>
-  <summary>
-    Records the average time between tokens. Recorded on successful completion
-    of for each execution of the on device model.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.Result.{ModelExecutionFeature}"
-    enum="Boolean" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <owner>freedjm@google.com</owner>
-  <summary>
-    Records the result of model execution for {ModelExecutionFeature}. Recorded
-    everytime model execution happens.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.ServerError.{ModelExecutionFeature}"
-    enum="OptimizationGuideModelExecutionError" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <owner>freedjm@google.com</owner>
-  <summary>
-    Records the server error returned in the model execution response for
-    {ModelExecutionFeature} from the the Optmization Guide Servic. Recorded
-    whenever server error is returned.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecution.SettingsVisibilityResult.{ModelExecutionFeature}"
-    enum="FeaturesSettingsVisibilityResult" expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <summary>
-    Records visibility of different features. Recorded everytime the feature's
-    settings visibility status is queried.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
 </histogram>
 
 <histogram
@@ -1748,21 +1324,6 @@ chromium-metrics-reviews@google.com.
     Net error codes for each model execution request to the Optimization Guide
     Service, recorded on success and failure.
   </summary>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.ModelExecutionFetcher.RequestStatus.{ModelExecutionFeature}"
-    enum="OptimizationGuideModelExecutionFetcherRequestStatus"
-    expires_after="2027-04-14">
-  <owner>holte@chromium.org</owner>
-  <owner>wittman@chromium.org</owner>
-  <owner>freedjm@google.com</owner>
-  <summary>
-    The status of making a model execution request for {ModelExecutionFeature}
-    to the Optmization Guide Service. This includes whether a network request
-    was actually sent or not.
-  </summary>
-  <token key="ModelExecutionFeature" variants="ModelExecutionFeature"/>
 </histogram>
 
 <histogram name="OptimizationGuide.ModelExecutionFetcher.Status"
@@ -2435,8 +1996,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_util.h:PageContentMaxNodeLimitForMetrics) -->
-
 <histogram
     name="OptimizationGuide.PageContentExtraction.AnnotatedPageContent.ProtoSize"
     units="KB" expires_after="2027-03-28">
@@ -2461,8 +2020,6 @@ chromium-metrics-reviews@google.com.
     extraction.
   </summary>
 </histogram>
-
-<!-- LINT.ThenChange(//components/optimization_guide/content/browser/page_content_proto_util.h:PageContentMaxWordLimitForMetrics) -->
 
 <histogram
     name="OptimizationGuide.PageContentExtraction.Async.PendingContentCallbacksBatched"
@@ -2856,20 +2413,6 @@ chromium-metrics-reviews@google.com.
     Records the time taken inside PageContentStore to execute the database query
     to update a tab ID on the background thread.
   </summary>
-</histogram>
-
-<histogram
-    name="OptimizationGuide.PageEmbeddings.Job.TotalDuration.{PageEmbeddingsUsageMode}.{PageEmbeddingsPriority}"
-    units="ms" expires_after="2027-06-01">
-  <owner>sophiechang@chromium.org</owner>
-  <owner>chrome-intelligence-core@google.com</owner>
-  <summary>
-    Records the total time from when page content is extracted (the job is
-    queued up) until the page embeddings computation is completed. Recorded once
-    for every successfully completed page embeddings computation job.
-  </summary>
-  <token key="PageEmbeddingsPriority" variants="PageEmbeddingsPriority"/>
-  <token key="PageEmbeddingsUsageMode" variants="PageEmbeddingsUsageMode"/>
 </histogram>
 
 <histogram

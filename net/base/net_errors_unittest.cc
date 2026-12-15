@@ -53,9 +53,8 @@ TEST(NetErrorsTest, IsCertificateError) {
          " (1) Please add a new test case to "
          "NetErrorsTest.IsCertificateError()."
          "\n"
-         " (2) Review the existing consumers of IsCertificateError(). "
-         "//content for instance has specialized handling of "
-         "IsCertificateError() that may need to be updated.";
+         " (2) Review the existing consumers of IsCertificateError() that may "
+         "need to be updated.";
 }
 
 TEST(NetErrorsTest, IsClientCertificateError) {

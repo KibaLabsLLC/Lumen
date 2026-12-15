@@ -40,7 +40,6 @@ class MEDIA_EXPORT ExternalMemoryAllocator {
       base::span<const uint8_t> span) = 0;
 };
 
-// A client interface for embedders (e.g. content/renderer) to provide
 // customized key systems and decoders.
 class MEDIA_EXPORT MediaClient {
  public:

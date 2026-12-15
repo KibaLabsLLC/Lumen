@@ -49,7 +49,6 @@ namespace {
 constexpr int kDelayInSeconds = 30;
 constexpr int kInitialDelayInSeconds = kPhases == 1 ? kDelayInSeconds : 5;
 
-// This is defined in content/public/common/content_switches.h, which is not
 // accessible in ::base.
 constexpr const char kProcessTypeSwitch[] = "type";
 

@@ -158,7 +158,6 @@ namespace {
 
 base::TaskTraits TaskQueuePriority2Traits(
     webrtc::TaskQueueFactory::Priority priority) {
-  // The content/renderer/media/webrtc/rtc_video_encoder.* code
   // employs a PostTask/Wait pattern that uses TQ in a way that makes it
   // blocking and synchronous, which is why we allow WithBaseSyncPrimitives()
   // for OS_ANDROID.

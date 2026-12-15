@@ -39,7 +39,6 @@ enum class RefreshResult {
   kCanceled = 10,
   kMaxValue = kCanceled
 };
-// LINT.ThenChange(//tools/metrics/histograms/metadata/net/enums.xml:DeviceBoundSessionRefreshResult,//services/network/public/mojom/device_bound_sessions.mojom:DeviceBoundSessionRefreshResult,//third_party/blink/public/devtools_protocol/domains/Network.pdl:DeviceBoundSessionRefreshResult,//content/browser/devtools/protocol/network_handler.cc:DeviceBoundSessionRefreshResult)
 
 }  // namespace net::device_bound_sessions
 

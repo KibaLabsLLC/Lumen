@@ -35,16 +35,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="An ad was found but data collection was rejected"/>
 </enum>
 
-<!-- LINT.IfChange(AllowlistAsyncMatchResult) -->
-
-<enum name="AllowlistAsyncMatchResult">
-  <int value="0" label="Match"/>
-  <int value="1" label="No match"/>
-  <int value="2" label="Timeout"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/allowlist_checker_client.h:AllowlistAsyncMatchResult) -->
-
 <enum name="AndroidRealTimeIsInAllowlistResult">
   <int value="0" label="NO"/>
   <int value="1" label="YES"/>
@@ -159,84 +149,10 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="kFailedWriteFile"/>
 </enum>
 
-<!-- LINT.IfChange(ClientSafeBrowsingReportType) -->
-
-<enum name="ClientSafeBrowsingReportType">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="URL phishing"/>
-  <int value="2" label="URL malware"/>
-  <int value="3" label="URL unwanted"/>
-  <int value="4" label="URL client side phishing"/>
-  <int value="5" label="URL client side malware"/>
-  <int value="6" label="dangerous download recovery"/>
-  <int value="7" label="dangerous download warning"/>
-  <int value="10" label="dangerous download by API"/>
-  <int value="12" label="URL password protection phishing"/>
-  <int value="13" label="dangerous download opened"/>
-  <int value="14" label="Ad sample"/>
-  <int value="15" label="URL suspicious"/>
-  <int value="16" label="URL billing"/>
-  <int value="17" label="APK download"/>
-  <int value="19" label="(Obsolete) Blocked Ad redirect"/>
-  <int value="20" label="(Obsolete) Blocked Ad popup"/>
-  <int value="21" label="Hash-prefix real-time experiment"/>
-  <int value="22" label="Phishy site interactions"/>
-  <int value="23" label="Safe Browsing warning shown to user"/>
-  <int value="24" label="Abusive notification permission accepted"/>
-  <int value="25" label="dangerous download auto deleted"/>
-  <int value="26" label="dangerous download canceled on profile closure"/>
-  <int value="27" label="URL real-time and hash real-time discrepancy"/>
-  <int value="28" label="(Obsolete) External app redirect"/>
-  <int value="29" label="dangerous download warning (Android)"/>
-  <int value="30" label="Service worker behaviors"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/common/proto/csd.proto:ClientSafeBrowsingReportType) -->
-
-<!-- LINT.IfChange(ConvertExtensionBlocklistV4ToV5Result) -->
-
-<enum name="ConvertExtensionBlocklistV4ToV5Result">
-  <int value="0" label="Success"/>
-  <int value="1" label="Failed to read V4 hash file"/>
-  <int value="2" label="Invalid hash file size"/>
-  <int value="3" label="Invalid extension ID"/>
-  <int value="4" label="Failed to write V5 hash file"/>
-  <int value="5" label="V4ChecksumMismatch"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_store.h:ConvertExtensionBlocklistV4ToV5Result) -->
-
-<!-- LINT.IfChange(ConvertExtensionBlocklistV5ToV4Result) -->
-
-<enum name="ConvertExtensionBlocklistV5ToV4Result">
-  <int value="0" label="Success"/>
-  <int value="1" label="Failed to read V5 hash file"/>
-  <int value="2" label="Invalid hash file size"/>
-  <int value="3" label="Failed to write V4 hash file"/>
-  <int value="4" label="V5ChecksumMismatch"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v4_store.h:ConvertExtensionBlocklistV5ToV4Result) -->
-
 <enum name="DisplayPersistentNotificationEvents">
   <int value="0" label="Request to display persistent notification"/>
   <int value="1" label="Finished displaying persistent notification"/>
 </enum>
-
-<!-- LINT.IfChange(NotificationRevocationSource) -->
-
-<enum name="NotificationRevocationSource">
-  <int value="0" label="Social engineering blocklist"/>
-  <int value="1" label="Safe Browsing unwanted notification revocation"/>
-  <int value="2" label="Standard one tap unsubscribe"/>
-  <int value="3" label="One tap unsubscribe after suspicious content warning"/>
-  <int value="4" label="Disruptive auto-revocation"/>
-  <int value="5" label="User manually changed site setting"/>
-  <int value="6" label="Unknown"/>
-  <int value="7" label="Suspicious content auto-revocation"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/metrics_collector/safe_browsing_metrics_collector.h:NotificationRevocationSource) -->
 
 <enum name="SafeBrowsingAllowlistAsyncMatch">
   <int value="0" label="ASYNC"/>
@@ -351,23 +267,12 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Skipped"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/realtime/url_lookup_service_base.h:DnsResolutionResult) -->
-
 <enum name="SafeBrowsingEnhancedProtegoPingType">
   <int value="0" label="UnknownType"/>
   <int value="1" label="None"/>
   <int value="2" label="WithToken"/>
   <int value="3" label="WithoutToken"/>
 </enum>
-
-<!-- LINT.IfChange(SafeBrowsingEsbDownloadRowPromoOutcome) -->
-
-<enum name="SafeBrowsingEsbDownloadRowPromoOutcome">
-  <int value="0" label="Shown"/>
-  <int value="1" label="Clicked"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/downloads/downloads_dom_handler.h:SafeBrowsingEsbDownloadRowPromoOutcome) -->
 
 <enum name="SafeBrowsingHPRTOperationOutcome">
   <int value="0" label="Success"/>
@@ -508,57 +413,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="UnsetStillWaiting"/>
 </enum>
 
-<!-- LINT.IfChange(SafeBrowsingUpdateCategory) -->
-
-<enum name="SafeBrowsingUpdateCategory">
-  <int value="0" label="Post-migration partial update"/>
-  <int value="1" label="Post-migration full update"/>
-  <int value="2" label="New database partial update"/>
-  <int value="3" label="New database full update"/>
-  <int value="4" label="Regular partial update"/>
-  <int value="5" label="Regular full update"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/sb_store.h:SafeBrowsingUpdateCategory) -->
-
-<enum name="SafeBrowsingUrlScheme">
-  <int value="0" label="Unknown scheme"/>
-  <int value="1" label="about"/>
-  <int value="2" label="blob"/>
-  <int value="3" label="content"/>
-  <int value="4" label="cid"/>
-  <int value="5" label="data"/>
-  <int value="6" label="file"/>
-  <int value="7" label="filesystem"/>
-  <int value="8" label="ftp"/>
-  <int value="9" label="http"/>
-  <int value="10" label="https"/>
-  <int value="11" label="javascript"/>
-  <int value="12" label="mailto"/>
-  <int value="13" label="quic-transport"/>
-  <int value="14" label="tel"/>
-  <int value="15" label="urn"/>
-  <int value="16" label="uuid-in-package"/>
-  <int value="17" label="webcal"/>
-  <int value="18" label="ws"/>
-  <int value="19" label="wss"/>
-  <int value="20" label="isolated-app"/>
-  <int value="21" label="chrome-native"/>
-  <int value="22" label="chrome-search"/>
-  <int value="23" label="devtools"/>
-  <int value="24" label="chrome-error"/>
-  <int value="25" label="chrome"/>
-  <int value="26" label="chrome-untrusted"/>
-  <int value="27" label="chrome-guest"/>
-  <int value="28" label="view-source"/>
-  <int value="29" label="externalfile"/>
-  <int value="30" label="android-app"/>
-  <int value="31" label="googlechrome"/>
-  <int value="32" label="android-webview-video-poster"/>
-  <int value="33" label="chrome-distiller"/>
-  <int value="34" label="chrome-extension"/>
-</enum>
-
 <enum name="SafeBrowsingUserPopulation">
   <int value="0" label="Unknown user"/>
   <int value="1" label="Safe browsing user"/>
@@ -651,8 +505,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Partial update"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v4_store.h:ApplyUpdateType) -->
-
 <!-- LINT.IfChange(SafeBrowsingV5ApplyUpdateResult) -->
 
 <enum name="SafeBrowsingV5ApplyUpdateResult">
@@ -668,8 +520,6 @@ chromium-metrics-reviews@google.com.
   <int value="9" label="WriteFailure"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/hash_prefix_list.h:V5ApplyUpdateResult) -->
-
 <!-- LINT.IfChange(SafeBrowsingV5DecodeResult) -->
 
 <enum name="SafeBrowsingV5DecodeResult">
@@ -678,8 +528,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="RanOutOfBits"/>
   <int value="3" label="QuotientTooLarge"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_rice.h:V5DecodeResult) -->
 
 <!-- LINT.IfChange(SafeBrowsingV5GetHashOperationOutcome) -->
 
@@ -693,8 +541,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="RetriableError"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_get_hash_protocol_manager.h:V5GetHashOperationOutcome) -->
-
 <!-- LINT.IfChange(SafeBrowsingV5GetHashParseFailureReason) -->
 
 <enum name="SafeBrowsingV5GetHashParseFailureReason">
@@ -706,8 +552,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="IncorrectFullHashLengthError"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_search_hashes_util.h:V5GetHashParseFailureReason) -->
-
 <!-- LINT.IfChange(SafeBrowsingV5InputValidationResult) -->
 
 <enum name="SafeBrowsingV5InputValidationResult">
@@ -716,8 +560,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="RiceParameterTooSmall"/>
   <int value="3" label="RiceParameterTooLarge"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_rice.h:V5InputValidationResult) -->
 
 <!-- LINT.IfChange(SafeBrowsingV5StoreReadResult) -->
 
@@ -736,8 +578,6 @@ chromium-metrics-reviews@google.com.
   <int value="11" label="V4ToV5MigrationWipedSuccessfully"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/sb_store.h:V5StoreReadResult) -->
-
 <!-- LINT.IfChange(SafeBrowsingV5StoreWriteResult) -->
 
 <enum name="SafeBrowsingV5StoreWriteResult">
@@ -746,8 +586,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="UnexpectedBytesWrittenFailure"/>
   <int value="3" label="UnableToRenameFailure"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_store.h:V5StoreWriteResult) -->
 
 <!-- LINT.IfChange(V5ToV4MigrationResult) -->
 
@@ -766,8 +604,6 @@ chromium-metrics-reviews@google.com.
   <int value="11" label="StoreIneligibleWipeSucceeded"/>
   <int value="12" label="ExtensionBlocklistMigrationFailed"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v4_store.h:V5ToV4MigrationResult) -->
 
 <enum name="SafetyCheckWarningReason">
   <int value="1" label="Unpublished"/>
@@ -826,8 +662,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="Failed to memory map file"/>
   <int value="5" label="Memory mapped region has wrong size"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/hash_prefix_container.h:WriteError) -->
 
 <enum name="SBMetricsCollectorEventType">
   <int value="0" label="USER_STATE_DISABLED"/>
@@ -947,34 +781,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="The trigger is in monitoring mode"/>
 </enum>
 
-<!-- LINT.IfChange(SuspiciousSiteWarningOutcome) -->
-
-<enum name="SuspiciousSiteWarningOutcome">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Bypassed"/>
-  <int value="2" label="Adhered"/>
-  <int value="3" label="DismissedBySystem"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/suspicious_site_warning_allowlist.h:SuspiciousSiteWarningOutcome) -->
-
-<!-- LINT.IfChange(SuspiciousSiteWarningUserInteraction) -->
-
-<enum name="SuspiciousSiteWarningUserInteraction">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Warning dialog shown"/>
-  <int value="2" label="Mark as safe button clicked"/>
-  <int value="3" label="Back to safety button clicked"/>
-  <int value="4" label="Dismissed"/>
-  <int value="5" label="Manual navigation"/>
-  <int value="6" label="Close tab"/>
-  <int value="7" label="Learn more clicked"/>
-  <int value="8" label="System back button/gesture used"/>
-  <int value="9" label="Destroyed"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/suspicious_site_warning_allowlist.h:SuspiciousSiteWarningUserInteraction) -->
-
 <!-- LINT.IfChange(SyncedEsbOutcome) -->
 
 <enum name="SyncedEsbOutcome">
@@ -995,55 +801,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="UrtUnsafeAndHprtSafe"/>
   <int value="5" label="UrtUnsafeAndHprtUnsafe"/>
 </enum>
-
-<!-- LINT.IfChange(V4ToV5MigrationResult) -->
-
-<enum name="V4ToV5MigrationResult">
-  <int value="0" label="DiskAlreadyV5"/>
-  <int value="1" label="V4ToV5MigrationSucceeded"/>
-  <int value="2" label="V4StoreNotFound"/>
-  <int value="3" label="ReadV4Failed"/>
-  <int value="4" label="MultipleHashFilesFailure"/>
-  <int value="5" label="PrefixSizeMismatchFailure"/>
-  <int value="6" label="HashFileMissingFailure"/>
-  <int value="7" label="RenameHashFileFailure"/>
-  <int value="8" label="WriteV5FileFailure"/>
-  <int value="9" label="ProtoSerializationFailure"/>
-  <int value="10" label="ExtensionParsingFailure"/>
-  <int value="11" label="RenameV5StoreFileFailure"/>
-  <int value="12" label="StoreIneligibleWipeFailed"/>
-  <int value="13" label="StoreIneligibleWipeSucceeded"/>
-  <int value="14" label="ExtensionBlocklistMigrationFailed"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_store.h:V4ToV5MigrationResult) -->
-
-<!-- LINT.IfChange(V5OperationResult) -->
-
-<enum name="V5OperationResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="ParseError"/>
-  <int value="2" label="NetworkError"/>
-  <int value="3" label="HttpError"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_update_protocol_manager.h:V5OperationResult) -->
-
-<!-- LINT.IfChange(V5ParseResult) -->
-
-<enum name="V5ParseResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="ParseFromStringError"/>
-  <int value="2" label="MismatchedSizeError"/>
-  <int value="3" label="MismatchedNameError"/>
-  <int value="4" label="MismatchedPrefixLengthError"/>
-  <int value="5" label="NegativeDurationError"/>
-  <int value="6" label="InvalidRiceFieldError"/>
-  <int value="7" label="ChecksumMissingError"/>
-  <int value="8" label="ChecksumSizeError"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/db/v5_update_protocol_manager.h:V5ParseResult) -->
 
 <!-- LINT.IfChange(V8IframeState) -->
 

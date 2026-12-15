@@ -17,8 +17,6 @@
 namespace gfx {
 
 // Defines an ID type which is used across all types of shared memory
-// allocations in content/. This ID type is in ui/gfx, as components outside
-// content/ may need to hold an ID (but should not generate one).
 class COMPONENT_EXPORT(GFX) GenericSharedMemoryId {
  public:
   int id;

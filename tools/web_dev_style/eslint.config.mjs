@@ -125,26 +125,14 @@ export default [
       'chrome/browser/resources/gaia_auth_host/authenticator.js',
       'chrome/browser/resources/gaia_auth_host/password_change_authenticator.js',
 
-      // No point linting auto-generated files.
-      'tools/typescript/definitions/**/*',
-
       // Ignore generated checked-in JS files.
-      'components/variations/proto/devtools/client_variations.js',
       'ios/tools/documents_statistics_viewer/tsc/viewer.js',
-
-      // No point checking minify_js expected output tests.
-      'ui/webui/resources/tools/tests/minify_js/*_expected.js',
 
       // ESLint is disabled for directories that use custom linting rules,
       // which is no longer supported. TODO(https://crbug.com/369766161):
       // Bring directories into conformance to re-enable linting.
-      'ash/webui/*',
       'chrome/browser/resources/chromeos/**/*',
       'chrome/test/data/webui/chromeos/**/*.js',
-
-      // camera_app_ui and recorder_app_ui conforms to global ESLint.
-      '!ash/webui/camera_app_ui',
-      '!ash/webui/recorder_app_ui',
 
       // Omitted: These are "raw" dumps from user data dirs. We shouldn't bother
       // formatting / linting them.
@@ -496,29 +484,6 @@ export default [
     },
   },
   {
-    // The following files are served from chrome://resources/ and the rules
-    // below enforce restrictions documented in
-    // ui/webui/resources/cr_elements/README.md and
-    // ui/webui/resources/cr_components/README.md.
-    // These checks are not overriding default style configuration, instead they
-    // are performing correctness checks and therefore custom ESLint rules are
-    // justified.
-    files: [
-      'ui/webui/resources/cr_components/**/*.html.ts',
-      'ui/webui/resources/cr_elements/**/*.html.ts',
-    ],
-    rules: {
-      'no-restricted-syntax': ['error', ...noRestrictedSyntaxCases, {
-        'selector': 'Literal[value=/\\$i18n{.*}/]',
-        'message': 'Can\'t use $i18n{...} placeholders in ui/webui/resources/ HTML templates. Use I18nMixinLit instead.'
-      },
-      {
-        'selector': 'TemplateElement[value.raw=/\\$i18n{.*}/]',
-        'message': 'Can\'t use $i18n{...} placeholders in ui/webui/resources/ HTML templates. Use I18nMixinLit instead.'
-      }],
-    },
-  },
-  {
     // Conceptually these rules can be applied to the whole code base, but
     // they're only current applicable to WebUI tests. Moving them here is a
     // performance optimization.
@@ -604,18 +569,6 @@ export default [
           paths: noRestrictedImportsPaths.filter(
               path => !path.name.includes('composebox')),
         }
-      ],
-    },
-  },
-  {
-    // TODO(crbug.com/546208720): Clean up bracket access of private properties/methods in
-    // `ui/file_manager`.
-    files: ['ui/file_manager/**/*.[jt]s'],
-    rules: {
-      'no-restricted-syntax': [
-        'error',
-        ...noRestrictedSyntaxCases.filter(
-            c => !c.message.includes('Do not use bracket access')),
       ],
     },
   },

@@ -199,7 +199,6 @@ public class ChildProcessService {
         // default, which can be much smaller. So, explicitly set up a larger stack here.
         // LINT.IfChange
         long stackSize = ContextUtils.isProcess64Bit() ? 8 * 1024 * 1024 : 4 * 1024 * 1024;
-        // LINT.ThenChange(//content/app/android/javaless_child_process_service.cc)
 
         mMainThread =
                 new Thread(

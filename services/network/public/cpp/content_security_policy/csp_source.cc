@@ -81,7 +81,6 @@ bool SourceAllowHost(const mojom::CSPSource& source, std::string_view host) {
     // TODO(arthursonzogni): Chrome used to, incorrectly, match *.x.y to x.y.
     // The renderer version of this function counts how many times it happens.
     // It might be useful to do it outside of blink too.
-    // See third_party/blink/renderer/core/frame/csp/csp_source.cc
     if (!host.ends_with(source.host)) {
       return false;
     }

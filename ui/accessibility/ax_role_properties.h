@@ -16,7 +16,6 @@ namespace ui {
 // Please keep these functions in alphabetic order.
 
 // When using these functions in Blink, it's necessary to add the function names
-// to third_party/blink/tools/blinkpy/presubmit/audit_non_blink_usage.py, in
 // order to pass presubmit.
 
 // Returns true for text parents that can have inline text box children.

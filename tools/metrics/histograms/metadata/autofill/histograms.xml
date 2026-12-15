@@ -63,8 +63,6 @@ chromium-metrics-reviews@google.com.
       summary="Emitted for Wallet server entities only."/>
 </variants>
 
-<!-- LINT.ThenChange(//components/autofill/core/browser/integrators/autofill_ai/metrics/autofill_ai_metrics.cc:EntityRecordTypeToMetricsString) -->
-
 <!-- LINT.IfChange(Autofill.Ai.EntityType) -->
 
 <variants name="Autofill.Ai.EntityType">
@@ -87,8 +85,6 @@ chromium-metrics-reviews@google.com.
       summary="Emitted for vehicle information forms or entities only."/>
 </variants>
 
-<!-- LINT.ThenChange(//components/autofill/core/browser/integrators/autofill_ai/metrics/autofill_ai_metrics.cc:EntityTypeToMetricsString) -->
-
 <!-- LINT.IfChange(Autofill.Ai.PromptTypes) -->
 
 <variants name="Autofill.Ai.PromptTypes">
@@ -100,8 +96,6 @@ chromium-metrics-reviews@google.com.
   <variant name="UpdatePrompt"
       summary="The prompt is asking users to update an existing entity."/>
 </variants>
-
-<!-- LINT.ThenChange(//components/autofill/core/browser/integrators/autofill_ai/metrics/autofill_ai_metrics.cc:EntityPromptTypeToMetricsString) -->
 
 <variants name="Autofill.BetterAuthFlowType">
   <variant name="Cvc" summary="CVC authentication only"/>
@@ -212,8 +206,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Password"
       summary="User chose to fill a form or field with password credentials."/>
 </variants>
-
-<!-- LINT.ThenChange(//components/autofill/core/browser/filling/filling_product.cc:FillingProductToString) -->
 
 <variants name="Autofill.FormEventWithMetadata">
   <variant name="FilledWithMetadata" summary="A card with metadata was filled"/>
@@ -514,9 +506,6 @@ chromium-metrics-reviews@google.com.
   <variant name=".NoSubmission" summary="No observed submission."/>
 </variants>
 
-<!-- Generated from components/autofill/core/browser/field_types.h.
-Called by update_autofill_enums.py. This is a manual comment.-->
-
 <variants name="AutofillFieldType">
   <variant name="ACCOUNT_CREATION_PASSWORD"/>
   <variant name="ADDRESS_HOME_ADDRESS"/>
@@ -803,8 +792,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   <variant name="AccountWork" summary="Read-only work address from account"/>
   <variant name="LocalOrSyncable" summary="Local or legacy-synced profile"/>
 </variants>
-
-<!-- LINT.ThenChange(/components/autofill/core/browser/metrics/autofill_metrics_utils.cc:ProfileRecordTypeSuffix) -->
 
 <variants name="AutofillSaveCardDestination">
   <variant name="Local" summary="local"/>
@@ -2995,8 +2982,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </token>
 </histogram>
 
-<!-- LINT.ThenChange(//components/autofill/core/browser/at_memory/at_memory_metrics_recorder.h:FetchPiiSource) -->
-
 <histogram name="Autofill.AtMemory.Latency.Query" units="ms"
     expires_after="2027-03-09">
   <owner>rahimis@google.com</owner>
@@ -5077,23 +5062,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram name="Autofill.EmailHeuristicOnlyAcceptance"
-    enum="BooleanAutofillFillingAcceptance" expires_after="2027-12-12">
-  <owner>battre@chromium.org</owner>
-  <owner>mreichhoff@chromium.org</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    This metric is intended to mimic the Autofill.KeyMetrics.FillingAcceptance
-    metric, but is recorded when the an email heuristic only form is observed.
-    Counts for submitted forms whether users accepted the suggestion to fill
-    values. This is counted as 'yes' if the user accepted such a suggestion at
-    any time, regardless of whether other suggestions were ignored or whether
-    the accepted suggestion was reverted afterwards.
-
-    This metric is experimental and may be removed in the future.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.EmailPopup.SuggestionCount{Product}"
     units="suggestions" expires_after="2027-12-12">
   <owner>taminob@chromium.org</owner>
@@ -5110,29 +5078,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     <variant name=".Address" summary="Address"/>
     <variant name=".Autocomplete" summary="Autocomplete"/>
   </token>
-</histogram>
-
-<histogram name="Autofill.EmailPredictionCorrectness.Precision"
-    enum="EmailPredictionConfusionMatrix" expires_after="2027-04-18">
-  <owner>vizcay@chromium.org</owner>
-  <owner>jkeitel@chromium.org</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the precision of an EMAIL_ADDRESS field prediction. Emitted at form
-    submission time for every field predicted as EMAIL_ADDRESS type.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.EmailPredictionCorrectness.Recall"
-    enum="EmailPredictionConfusionMatrix" expires_after="2027-04-18">
-  <owner>vizcay@chromium.org</owner>
-  <owner>jkeitel@chromium.org</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the recall of an EMAIL_ADDRESS field prediction. Emitted at form
-    submission time for every field for which its value matches the email
-    format.
-  </summary>
 </histogram>
 
 <histogram name="Autofill.ErrorDialogShown" enum="AutofillErrorDialogType"
@@ -5219,40 +5164,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     Logs the index of the phone number grammar that matched. Emitted when
     parsing forms using local heuristics.
   </summary>
-</histogram>
-
-<histogram
-    name="Autofill.FieldPredictionOverlap.{PerAutocompleteAttribute}.{PerActiveSource}.{PerType}"
-    enum="AutofillSourcesSupersetEnum" expires_after="2027-12-12">
-  <owner>doland@google.com</owner>
-  <owner>chrome-autofill-alerts@google.com</owner>
-  <summary>
-    Which predicted types overlapped with the submitted type. Emitted on form
-    submission. Not emitted for EMPTY_TYPE and UNKNOWN_TYPE. Not emitted when
-    there is more than one possible type. See
-    go/field-prediction-overlap-metric-design.
-  </summary>
-<!-- LINT.IfChange(AutofillPredictionSources) -->
-
-  <token key="PerAutocompleteAttribute">
-    <variant name="AutocompleteAttributeAbsent"/>
-    <variant name="AutocompleteAttributeAggregate"/>
-    <variant name="AutocompleteAttributePresent"/>
-  </token>
-  <token key="PerActiveSource">
-    <variant name="AutocompleteAttributeActive"/>
-    <variant name="HeuristicsActive"/>
-    <variant name="NoPredictionExists"/>
-    <variant name="Overall"/>
-    <variant name="RationalizationActive"/>
-    <variant name="ServerCrowdsourcingActive"/>
-    <variant name="ServerOverrideActive"/>
-  </token>
-  <token key="PerType" variants="AutofillFieldType">
-    <variant name="AllTypes"/>
-  </token>
-<!-- LINT.ThenChange(/components/autofill/core/browser/autofill_field.cc:PredictionSourceTranslation) -->
-
 </histogram>
 
 <histogram
@@ -5701,23 +5612,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram name="Autofill.FormEvents.OneTimePassword" enum="AutofillFormEvent"
-    expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Autofill form events for forms with a one-time password field. These are
-    recorded when such a form is parsed, when the user interacts with it or
-    Chrome proactively shows a one-time password suggestion on it, when a
-    one-time password suggestion is shown or filled, and when the form is
-    submitted after such an interaction. Events with the &quot;once&quot; suffix
-    are recorded at most once per page load.
-
-    There are no server-side one-time password suggestions, so fills and
-    submissions after a fill are recorded in the local suggestion buckets.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.FormEvents.PromoCode"
     enum="AutofillPromoCodeFormEvent" expires_after="2027-04-30">
   <owner>vinnypersky@google.com</owner>
@@ -5935,20 +5829,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram
-    name="Autofill.Funnel.FillAfterSuggestion.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillFillAfterSuggestion" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.Funnel.FillAfterSuggestion.OneTimePassword, but recorded only
-    for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.Funnel.FillAfterSuggestion.{FormType}"
     enum="BooleanAutofillFillAfterSuggestion" expires_after="2027-12-12">
   <owner>battre@chromium.org</owner>
@@ -5968,22 +5848,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     is not recorded.
   </summary>
   <token key="FormType" variants="AutofillFormType.Fillable"/>
-</histogram>
-
-<histogram
-    name="Autofill.Funnel.InteractionAfterParsedAsType.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillInteractionAfterParsedAsType"
-    expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.Funnel.InteractionAfterParsedAsType.OneTimePassword, but
-    recorded only for users who are eligible for Gmail OTPs: Gmail OTP
-    suggestions are enabled, the user opted into them, and the user is signed in
-    with a Gmail account. Not recorded in Incognito. Eligibility does not
-    guarantee that the user gets Gmail OTPs, e.g. their Gmail settings may still
-    block them.
-  </summary>
 </histogram>
 
 <histogram name="Autofill.Funnel.InteractionAfterParsedAsType.{FormType}"
@@ -6046,20 +5910,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   <token key="FormType" variants="AutofillFormType.Fillable"/>
 </histogram>
 
-<histogram
-    name="Autofill.Funnel.SubmissionAfterFill.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillSubmissionAfterFill" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.Funnel.SubmissionAfterFill.OneTimePassword, but recorded only
-    for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.Funnel.SubmissionAfterFill.{FormType}"
     enum="BooleanAutofillSubmissionAfterFill" expires_after="2027-12-12">
   <owner>battre@chromium.org</owner>
@@ -6071,21 +5921,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     forms that the user filled via Autofill. {FormType}
   </summary>
   <token key="FormType" variants="AutofillFormType.Fillable"/>
-</histogram>
-
-<histogram
-    name="Autofill.Funnel.SuggestionAfterInteraction.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillSuggestionAfterInteraction" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.Funnel.SuggestionAfterInteraction.OneTimePassword, but
-    recorded only for users who are eligible for Gmail OTPs: Gmail OTP
-    suggestions are enabled, the user opted into them, and the user is signed in
-    with a Gmail account. Not recorded in Incognito. Eligibility does not
-    guarantee that the user gets Gmail OTPs, e.g. their Gmail settings may still
-    block them.
-  </summary>
 </histogram>
 
 <histogram name="Autofill.Funnel.SuggestionAfterInteraction.{FormType}"
@@ -6602,23 +6437,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram
-    name="Autofill.KeyMetrics.FillingAcceptance.OneTimePassword.GmailEligibleClients{Profile}"
-    enum="BooleanAutofillFillingAcceptance" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FillingAcceptance.OneTimePassword, but recorded
-    only for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-
-    {Profile}
-  </summary>
-  <token key="Profile" variants="ProfileIndex"/>
-</histogram>
-
 <histogram name="Autofill.KeyMetrics.FillingAcceptance.{FormType}{Profile}"
     enum="BooleanAutofillFillingAcceptance" expires_after="2027-12-12">
   <owner>battre@chromium.org</owner>
@@ -6632,23 +6450,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     {Profile}
   </summary>
   <token key="FormType" variants="AutofillFormType.Fillable"/>
-  <token key="Profile" variants="ProfileIndex"/>
-</histogram>
-
-<histogram
-    name="Autofill.KeyMetrics.FillingAssistance.OneTimePassword.GmailEligibleClients{Profile}"
-    enum="BooleanAutofillFillingAssistance" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FillingAssistance.OneTimePassword, but recorded
-    only for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-
-    {Profile}
-  </summary>
   <token key="Profile" variants="ProfileIndex"/>
 </histogram>
 
@@ -6668,23 +6469,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     {Profile}
   </summary>
   <token key="FormType" variants="AutofillFormType.Fillable"/>
-  <token key="Profile" variants="ProfileIndex"/>
-</histogram>
-
-<histogram
-    name="Autofill.KeyMetrics.FillingCorrectness.OneTimePassword.GmailEligibleClients{Profile}"
-    enum="BooleanAutofillFillingCorrectness" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FillingCorrectness.OneTimePassword, but recorded
-    only for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-
-    {Profile}
-  </summary>
   <token key="Profile" variants="ProfileIndex"/>
 </histogram>
 
@@ -6720,23 +6504,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </token>
 </histogram>
 
-<histogram
-    name="Autofill.KeyMetrics.FillingReadiness.OneTimePassword.GmailEligibleClients{Profile}"
-    enum="BooleanAutofillFillingReadiness" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FillingReadiness.OneTimePassword, but recorded only
-    for users who are eligible for Gmail OTPs: Gmail OTP suggestions are
-    enabled, the user opted into them, and the user is signed in with a Gmail
-    account. Not recorded in Incognito. Eligibility does not guarantee that the
-    user gets Gmail OTPs, e.g. their Gmail settings may still block them.
-
-    {Profile}
-  </summary>
-  <token key="Profile" variants="ProfileIndex"/>
-</histogram>
-
 <histogram name="Autofill.KeyMetrics.FillingReadiness.{FormType}{Profile}"
     enum="BooleanAutofillFillingReadiness" expires_after="2027-12-12">
   <owner>battre@chromium.org</owner>
@@ -6755,21 +6522,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   <token key="Profile" variants="ProfileIndex"/>
 </histogram>
 
-<histogram
-    name="Autofill.KeyMetrics.FormSubmission.Autofilled.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillSubmission" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FormSubmission.Autofilled.OneTimePassword, but
-    recorded only for users who are eligible for Gmail OTPs: Gmail OTP
-    suggestions are enabled, the user opted into them, and the user is signed in
-    with a Gmail account. Not recorded in Incognito. Eligibility does not
-    guarantee that the user gets Gmail OTPs, e.g. their Gmail settings may still
-    block them.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.KeyMetrics.FormSubmission.Autofilled.{FormType}"
     enum="BooleanAutofillSubmission" expires_after="2027-12-12">
   <owner>battre@chromium.org</owner>
@@ -6784,21 +6536,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     navigation or due to removal from the DOM). {FormType}
   </summary>
   <token key="FormType" variants="AutofillFormType.Fillable"/>
-</histogram>
-
-<histogram
-    name="Autofill.KeyMetrics.FormSubmission.NotAutofilled.OneTimePassword.GmailEligibleClients"
-    enum="BooleanAutofillSubmission" expires_after="2027-11-08">
-  <owner>trangm@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Like Autofill.KeyMetrics.FormSubmission.NotAutofilled.OneTimePassword, but
-    recorded only for users who are eligible for Gmail OTPs: Gmail OTP
-    suggestions are enabled, the user opted into them, and the user is signed in
-    with a Gmail account. Not recorded in Incognito. Eligibility does not
-    guarantee that the user gets Gmail OTPs, e.g. their Gmail settings may still
-    block them.
-  </summary>
 </histogram>
 
 <histogram name="Autofill.KeyMetrics.FormSubmission.NotAutofilled.{FormType}"
@@ -7205,95 +6942,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     Autofill.OmniboxAutofill.ShowChipDecisionPart1's final bucket (kSuccess) and
     this histogram's final bucket (kSuccess) represents the total dropoff from
     starting the IntersectionObserver to showing the omnibox chip.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.Backend.Sms.APIError"
-    enum="SmsOtpRetrievalApiErrorCode" expires_after="2027-03-07">
-  <owner>luchenpeng@google.com</owner>
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Records the error encountered while attempting to retrieve sms one time
-    token from the GMSCore backend. This is recorded after the asynchronous call
-    comes back with an error. This uses raw GMSCore error codes. This is
-    currently only recorded on Android.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.Backend.Sms.ErrorCode"
-    enum="OneTimeTokensBackendErrorCode" expires_after="2027-05-01">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Records the error encountered while attempting to retrieve sms one time
-    token from the GMSCore backend. This is recorded after the asynchronous call
-    comes back with an error. This is currently only recorded on Android.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.Backend.Sms.ErrorLatency" units="ms"
-    expires_after="2027-05-01">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Real-time duration of the asynchronous attempt to retrieve sms one time
-    token from the GMSCore backend. Recorded when the asynchronous job failed.
-    This is currently only recorded on Android.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.Backend.Sms.Success" enum="Boolean"
-    expires_after="2027-05-23">
-  <owner>luchenpeng@google.com</owner>
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Records whether the attempt to retrieve sms one time token from the GMSCore
-    backend succeeds. Recorded when the asynchronous job has returned. This is
-    currently only recorded on Android.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.Backend.Sms.SuccessLatency" units="ms"
-    expires_after="2027-05-01">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Real-time duration of the asynchronous attempt to retrieve sms one time
-    token from the GMSCore backend. Only recorded when the asynchronous job has
-    returned successfully. This is currently only recorded on Android.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.PhishGuard.CheckPerformed"
-    enum="Boolean" expires_after="2027-05-01">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    Whether a PhishGuard check was performed before offering to autofill
-    one-time tokens. Recorded every time a one-time token field is detected.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.PhishGuard.Latency" units="ms"
-    expires_after="2027-05-09">
-  <owner>luchenpeng@google.com</owner>
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    The latency of a PhishGuard check before offering to autofill one-time
-    tokens. Recorded every time a PhishGuard check is completed.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.OneTimeTokens.PhishGuard.Verdict"
-    enum="OneTimeTokensPhishGuardVerdict" expires_after="2027-05-01">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/one_time_tokens/OWNERS</owner>
-  <summary>
-    The verdict of a PhishGuard check before offering to autofill one-time
-    tokens. Recorded every time a PhishGuard check is completed.
   </summary>
 </histogram>
 
@@ -7937,19 +7585,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram name="Autofill.ProfileImport.MigrateProfileDecision"
-    enum="AutofillProfileImportDecision" expires_after="2027-05-23">
-  <owner>koerber@google.com</owner>
-  <owner>fleimgruber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the user's decision for migrating a stored profile with record type
-    AutofillProfile::RecordType::kLocalOrSyncable to the account storage. This
-    metric is emitted at the end of an import process once the user-provided
-    import decision is final.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.ProfileImport.NameEmailSupersetProfileDecision"
     enum="AutofillProfileImportDecision" expires_after="2027-05-02">
   <owner>sygiet@google.com</owner>
@@ -7959,42 +7594,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     metric is emitted at the end of an import process once the user-provided
     import decision is final.
   </summary>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.NewProfileDecision"
-    enum="AutofillProfileImportDecision" expires_after="M126">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Obsolete metric, replaced by Autofill.ProfileImport.NewProfileDecision2.
-    Logs the user's decision for storing a new address profile observed in a
-    form submission. This metric is emitted at the end of an import process once
-    the user-provided import decision is final.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.NewProfileDecision2.{UserGroup}"
-    enum="AutofillProfileImportDecision" expires_after="2027-12-12">
-  <owner>battre@chromium.org</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the user's decision for storing a new address profile observed in a
-    form submission. This metric is emitted at the end of an import process once
-    the user-provided import decision is final.
-  </summary>
-  <token key="UserGroup">
-    <variant name="Aggregate" summary="Aggregated data of all users."/>
-    <variant name="UserHasExistingProfile"
-        summary="Metrics are recorded for users who have address profiles
-                 saved already."/>
-    <variant name="UserHasNoExistingProfiles"
-        summary="Metrics are recorded for users who don't have any address
-                 profiles saved."/>
-    <variant name="UserHasQuasiDuplicateProfile"
-        summary="Metrics are recorded for users where an existing address
-                 profile matches the import candidate after removing one
-                 field."/>
-  </token>
 </histogram>
 
 <histogram
@@ -8033,17 +7632,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
   </summary>
 </histogram>
 
-<histogram name="Autofill.ProfileImport.ProfileImportType"
-    enum="AutofillProfileImportType" expires_after="2027-05-23">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    The type of an import of an address that is observed in a form submission.
-    This metric is emitted once the import decision is final. This does not
-    necessarily mean that the user was prompted.
-  </summary>
-</histogram>
-
 <histogram name="Autofill.ProfileImport.SilentUpdateFieldMergeCategoryBitmask"
     enum="AutofillSilentUpdateFieldMergeCategory" expires_after="2027-05-05">
   <owner>perkowski@google.com</owner>
@@ -8053,17 +7641,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     then there was no known reason for silent update. Metadata-only silent
     updates don't record this metric. Emitted once per silently updated profile
     at the end of an import process once the import decision is final.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.SilentUpdatesProfileImportType"
-    enum="AutofillProfileImportType" expires_after="2027-05-23">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    The type of an import of an address that is observed in a form submission
-    when the form does not satisfy profile import requirements. This metric is
-    emitted once the import decision is final.
   </summary>
 </histogram>
 
@@ -8077,123 +7654,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     emitted at the end of an import process once the user-provided import
     decision is final.
   </summary>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.StorageNewAddressIsSavedTo"
-    enum="AutofillProfileRecordType" expires_after="2027-05-09">
-  <owner>jkeitel@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs in which storage type the new address profile will be stored when the
-    user accepted the save prompt that was shown to them after a form
-    submission. This metric is emitted at the end of an import process once the
-    user-provided import decision is final.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.UpdateProfileAffectedType.{Decision}"
-    enum="AutofillSettingsVisibleTypes" expires_after="2027-04-11">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs that a specific type would have changed in a profile update process
-    that received a specific {Decision}. The update was shown to the user
-    because a profile similar to an already existing profile was observed in a
-    form submission. Note that this metric collects the changed types before the
-    user potentially applies additional edits. The metric is recorded on form
-    submission once the user decision is final.
-  </summary>
-  <token key="Decision">
-    <variant name="Accepted"
-        summary="The user accepted the update flow from the initial prompt."/>
-    <variant name="Any" summary="Any decision."/>
-    <variant name="AutoDeclined"
-        summary="The prompt is suppressed most likely because there is
-                 already another prompt shown on the same tab."/>
-    <variant name="Declined"
-        summary="The user declined the update flow from the initial prompt."/>
-    <variant name="EditAccepted"
-        summary="The user accepted the update flow from the edit dialog."/>
-    <variant name="EditDeclined"
-        summary="The user declined the update flow from the edit dialog."/>
-    <variant name="Ignored" summary="The user ignored the prompt."/>
-    <variant name="MessageDeclined"
-        summary="The user swipes away the update Message. This is only
-                 relevant on mobile."/>
-    <variant name="MessageTimeout"
-        summary="The update message timed out before the user interacted.
-                 This is only relevant on mobile."/>
-    <variant name="Never"
-        summary="The user selected to never save a new profile on a given
-                 domain or update a specific profile (currently not
-                 supported)."/>
-    <variant name="Undefined" summary="Undefined"/>
-    <variant name="UserNotAsked"
-        summary="No prompt is shown and no decision is needed to proceed with
-                 the process."/>
-  </token>
-</histogram>
-
-<histogram name="Autofill.ProfileImport.UpdateProfileDecision2.{UserGroup}"
-    enum="AutofillProfileImportDecision" expires_after="2027-05-09">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the user's decision for editing an already existing address after a
-    similar profile was observed in a form submission. This metric is emitted at
-    the end of an import process once the user-provided import decision is
-    final.
-  </summary>
-  <token key="UserGroup">
-    <variant name="Aggregate" summary="Aggregated data of all users."/>
-    <variant name="UserHasQuasiDuplicateProfile"
-        summary="Metrics are recorded for users where an existing address
-                 profile matches the import candidate after removing one
-                 field. The profile to be updated is not considered an
-                 existing profile in the calculation of the duplication rank."/>
-  </token>
-</histogram>
-
-<histogram
-    name="Autofill.ProfileImport.UpdateProfileNumberOfAffectedFields.{Decision}"
-    units="fields" expires_after="2027-05-02">
-  <owner>koerber@google.com</owner>
-  <owner>src/components/autofill/OWNERS</owner>
-  <summary>
-    Logs the number of fields that would be changed by an accepted update for
-    any possible Decision. Note that this metric collects the number of changed
-    fields before the user potentially applies additional edits. The metric is
-    recorded on form submission once the user decision is final.
-  </summary>
-  <token key="Decision">
-    <variant name="Accepted"
-        summary="The user accepted the update flow from the initial prompt."/>
-    <variant name="Any" summary="Any decision."/>
-    <variant name="AutoDeclined"
-        summary="The prompt is suppressed most likely because there is
-                 already another prompt shown on the same tab."/>
-    <variant name="Declined"
-        summary="The user declined the update flow from the initial prompt."/>
-    <variant name="EditAccepted"
-        summary="The user accepted the update flow from the edit dialog."/>
-    <variant name="EditDeclined"
-        summary="The user declined the update flow from the edit dialog."/>
-    <variant name="Ignored" summary="The user ignored the prompt."/>
-    <variant name="MessageDeclined"
-        summary="The user swipes away the update Message. This is only
-                 relevant on mobile."/>
-    <variant name="MessageTimeout"
-        summary="The update message timed out before the user interacted.
-                 This is only relevant on mobile."/>
-    <variant name="Never"
-        summary="The user selected to never save a new profile on a given
-                 domain or update a specific profile (currently not
-                 supported)."/>
-    <variant name="Undefined" summary="Undefined"/>
-    <variant name="UserNotAsked"
-        summary="No prompt is shown and no decision is needed to proceed with
-                 the process."/>
-  </token>
 </histogram>
 
 <!-- LINT.IfChange(Autofill.ProfileImport.EditedType.ImportTypes) -->
@@ -8233,8 +7693,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
                  submission."/>
   </token>
 </histogram>
-
-<!-- LINT.ThenChange(/components/autofill/core/browser/metrics/profile_import_metrics.cc:GetImportTypeMetricsString) -->
 
 <histogram name="Autofill.ProfileImportValidCandidate.ZipCode.Length"
     units="units" expires_after="2027-04-18">
@@ -8365,16 +7823,6 @@ Called by update_autofill_enums.py. This is a manual comment.-->
     Gives the status of the autofill prompts. Recorded when processing the
     submitted form data and only if there is enough data to display at least one
     prompt.
-  </summary>
-</histogram>
-
-<histogram name="Autofill.QueriedCreditCardFormIsSecure" enum="BooleanSecure"
-    expires_after="2027-12-12">
-  <owner>battre@chromium.org</owner>
-  <owner>chrome-autofill-alerts@google.com</owner>
-  <summary>
-    For credit card forms that are queried for Autofill, a ratio of how many are
-    within secure contexts (which includes mixed passive content).
   </summary>
 </histogram>
 

@@ -59,8 +59,6 @@ chromium-metrics-reviews@google.com.
       summary="Requests triggered manually from the debug page"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/omnibox/browser/aim_eligibility_service.h:RequestSource) -->
-
 <variants name="AimEntrypointParty">
   <variant name=""
       summary="Unsliced; recorded for google and 3rd party AIM entrypoint."/>
@@ -310,8 +308,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Unspecified" summary="Unspecified model"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/omnibox/common/omnibox_metrics_utils.cc:ModelMode, //third_party/omnibox_proto/model_mode.proto:ModelMode) -->
-
 <!--
   IMPORTANT
   This list MUST be kept consistent with the list of active page classifications in OmniboxEventProto.
@@ -454,8 +450,6 @@ Keep consistent with active providers. Doesn't need to include every provider in
   <variant name="Unspecified" summary="Unspecified tool"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/omnibox/common/omnibox_metrics_utils.cc:ToolMode, //third_party/omnibox_proto/tool_mode.proto:ToolMode) -->
-
 <variants name="OmniboxZeroPrefixState">
   <variant name="TypedSuggest" summary="typed suggest"/>
   <variant name="ZeroSuggest" summary="zero-prefix suggest"/>
@@ -480,8 +474,6 @@ Keep consistent with active providers. Doesn't need to include every provider in
   <variant name=".Successful" summary="HTTP 200 OK response code"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/omnibox/browser/remote_suggestions_service.cc:ResponseCodeToSuccessString) -->
-
 <!-- LINT.IfChange(RemoteRequestType) -->
 
 <variants name="RemoteRequestType">
@@ -497,8 +489,6 @@ Keep consistent with active providers. Doesn't need to include every provider in
   <variant name=".ZeroSuggestPrefetch"
       summary="zero-prefix suggestion prefetching"/>
 </variants>
-
-<!-- LINT.ThenChange(//components/omnibox/browser/remote_suggestions_service.cc:RequestTypeToString) -->
 
 <variants name="SearchPrefetch">
   <variant name="SearchPrefetch"
@@ -5377,33 +5367,6 @@ Keep consistent with active providers. Doesn't need to include every provider in
     Recorded once per Default Search Engine reconciliation event (on start + any
     time the Default Search Engine is changed).
   </summary>
-</histogram>
-
-<histogram name="Omnibox.TemplateUrl.Reconciliation.{ByVariant}.Result"
-    enum="BooleanSuccess" expires_after="2027-10-01">
-  <owner>ender@google.com</owner>
-  <owner>chrome-desktop-search@google.com</owner>
-  <summary>
-    Captures the outcome of TemplateURL reconciliation whenever reconciliation
-    takes place.
-
-    This histogram captures outcome of reconciliation {ByVariant}.
-  </summary>
-<!-- LINT.IfChange(ByReconciliationVariant) -->
-
-  <token key="ByVariant">
-    <variant name="ByDomainBasedKeyword"
-        summary="by domain-based keyword, aggregating the results for
-                 reconciliations by seznam and yahoo keywords (See the
-                 Omnibox.TemplateUrl.Reconciliation.Type histogram)"/>
-    <variant name="ByID"
-        summary="by ID, aggregating the results for all reconciliations by
-                 prepopulate_id (See the
-                 Omnibox.TemplateUrl.Reconciliation.Type histogram)"/>
-    <variant name="ByKeyword" summary="by Keyword"/>
-  </token>
-<!-- LINT.ThenChange(//components/search_engines/reconciling_template_url_data_holder.h:ReconciliationVariant) -->
-
 </histogram>
 
 <histogram name="Omnibox.TemplateUrl.RegulatoryExtension.SearchVariant"

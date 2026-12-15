@@ -20,7 +20,7 @@ MOCK_ISOLATE_MAP = {
   '//media/midi:midi_unittests': 'midi_unittests',
   '//media:media_unittests': 'media_unittests',
   '//chrome/browser:foo_tests': 'foo_tests',
-  '//content/test:bar_tests': 'bar_tests',
+  '//base:base_unittests': 'bar_tests',
   '//foo/bar:baz_tests': 'baz_tests',
   '//base:base_unittests': 'base_unittests',
   '//:blink_wpt_tests': 'blink_wpt_tests',
@@ -109,7 +109,7 @@ class TestSuiteMapperUnit(fake_filesystem_unittest.TestCase):
   def test_extract_test_suites_basic(self):
     refs = [
       '//chrome/browser:foo_tests',
-      '//content/test:bar_tests',
+      '//base:base_unittests',
       '//foo/bar:baz_tests',
     ]
     suites = test_suite_mapper.extract_test_suites(
@@ -248,14 +248,14 @@ class TestSuiteMapperUnit(fake_filesystem_unittest.TestCase):
   def test_get_build_gn_paths(self):
     refs = [
       '//chrome/browser:foo_tests',
-      '//content/test:bar_tests',
+      '//base:base_unittests',
       '//:blink_wpt_tests',
       'invalid_target',
     ]
     paths = test_suite_mapper.get_build_gn_paths(refs)
     self.assertEqual(
       paths,
-      ['BUILD.gn', 'chrome/browser/BUILD.gn', 'content/test/BUILD.gn'],
+      ['BUILD.gn', 'chrome/browser/BUILD.gn', 'base/BUILD.gn'],
     )
 
   def test_check_graph_stability_stable(self):

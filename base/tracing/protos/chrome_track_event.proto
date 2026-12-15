@@ -100,7 +100,6 @@ message ChromeMessagePumpForUI {
 }
 
 // An enumeration specifying the reason of the RenderFrame deletion.
-// This is copied from content/common/frame.mojom.
 enum FrameDeleteIntention {
   // The frame being deleted isn't a (speculative) main frame.
   FRAME_DELETE_INTENTION_NOT_MAIN_FRAME = 0;
@@ -2971,7 +2970,6 @@ message InputTransferHandler {
   };
   // LINT.ThenChange(
   //     //tools/metrics/histograms/metadata/android/enums.xml:InputOnVizSequenceDroppedReason,
-  //     //content/browser/renderer_host/input/input_transfer_handler_android.h:InputOnVizSequenceDroppedReason
   // )
 
   optional InputOnVizSequenceDroppedReason browser_sequence_dropped_reason = 2;

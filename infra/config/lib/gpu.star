@@ -7,9 +7,6 @@ load("./ci_constants.star", "ci_constants")
 _common_location_filters = [
     # Inclusion filters.
     cq.location_filter(path_regexp = "chrome/browser/vr/.+"),
-    cq.location_filter(path_regexp = "content/browser/xr/.+"),
-    cq.location_filter(path_regexp = "content/test/data/gpu/.+"),
-    cq.location_filter(path_regexp = "content/test/gpu/.+"),
     cq.location_filter(path_regexp = "gpu/.+"),
     cq.location_filter(path_regexp = "media/audio/.+"),
     cq.location_filter(path_regexp = "media/base/.+"),
@@ -20,11 +17,6 @@ _common_location_filters = [
     cq.location_filter(path_regexp = "media/renderers/.+"),
     cq.location_filter(path_regexp = "media/video/.+"),
     cq.location_filter(path_regexp = "testing/trigger_scripts/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/mediastream/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/webcodecs/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/webgl/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/webgpu/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/platform/graphics/gpu/.+"),
     cq.location_filter(path_regexp = "tools/clang/scripts/update.py"),
     cq.location_filter(path_regexp = "ui/gl/.+"),
 
@@ -43,20 +35,16 @@ _linux_specific_location_filters = []
 
 _mac_specific_location_filters = [
     # Inclusion filters.
-    cq.location_filter(path_regexp = "content/browser/media/capture/.+"),
     cq.location_filter(path_regexp = "services/shape_detection/.+"),
 ]
 
 _windows_specific_location_filters = [
     # Inclusion filters.
     cq.location_filter(path_regexp = "chrome/browser/media/.+"),
-    cq.location_filter(path_regexp = "components/cdm/renderer/.+"),
     cq.location_filter(path_regexp = "device/vr/.+"),
     cq.location_filter(path_regexp = "media/cdm/.+"),
     cq.location_filter(path_regexp = "services/on_device_model/.+"),
     cq.location_filter(path_regexp = "services/webnn/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/vr/.+"),
-    cq.location_filter(path_regexp = "third_party/blink/renderer/modules/xr/.+"),
 ]
 
 def _location_filter_to_sort_key(location_filter):

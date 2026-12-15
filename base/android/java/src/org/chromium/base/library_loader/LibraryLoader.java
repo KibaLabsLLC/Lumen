@@ -677,7 +677,6 @@ public class LibraryLoader {
 
         ensureCommandLineSwitched();
 
-        // Invoke content::LibraryLoaded() in //content/app/android/library_loader_hooks.cc
         // via a hook stored in //base/android/library_loader/library_loader_hooks.cc.
         if (!LibraryLoaderJni.get().libraryLoaded(mLibraryProcessType)) {
             Log.e(TAG, "error calling LibraryLoaderJni.get().libraryLoaded");

@@ -74,7 +74,6 @@ class BASE_EXPORT Process {
 
   // The result code that is used when a process is killed by a bad message.
   // Consistent with the value of RESULT_CODE_KILLED_BAD_MESSAGE in
-  // content/public/common/result_codes.h.
   static constexpr int kResultCodeKilledBadMessage = 3;
 
   // Returns an object for the current process.
@@ -328,7 +327,6 @@ class BASE_EXPORT Process {
 #if BUILDFLAG(IS_IOS) && BUILDFLAG(USE_BLINK) && TARGET_OS_SIMULATOR
   // A flag indicating that this is a "content process". iOS does not support
   // generic process invocation but it does support some types of well defined
-  // processes. These types of processes are defined at the //content layer so
   // for termination we defer to some globally initialized callbacks.
   bool content_process_ = false;
 #endif

@@ -34,8 +34,6 @@ chromium-metrics-reviews@google.com.
   <int value="4" label="StartSessionAck"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/stream_transport/internal/metrics_utils.h:DownstreamControlCommand) -->
-
 <!-- LINT.IfChange(StreamTransportPayloadDropReason) -->
 
 <enum name="StreamTransportPayloadDropReason">
@@ -45,8 +43,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="Dispatch to the handler failed"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/stream_transport/internal/metrics_utils.h:DownstreamPayloadDropReason) -->
-
 <!-- LINT.IfChange(StreamTransportSessionInitIngressSource) -->
 
 <enum name="StreamTransportSessionInitIngressSource">
@@ -55,8 +51,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="WatchSessionsStream"/>
   <int value="3" label="LocalChromeIngest"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/stream_transport/public/common.h:InitIngressSource) -->
 
 </enums>
 

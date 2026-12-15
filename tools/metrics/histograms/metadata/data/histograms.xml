@@ -47,33 +47,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="DataUse.TrafficSize.User{DataUse_Dimensions}" units="bytes"
-    expires_after="2026-06-13">
-  <owner>spelchat@chromium.org</owner>
-  <owner>curranmax@chromium.org</owner>
-  <owner>chrome-brapp-loading@google.com</owner>
-  <summary>
-    The total amount of data use of Chrome for user traffic. This traffic has
-    content::ResourceRequestInfo attached to its request. If the OS is not
-    Android all the requests are considered foreground. {DataUse_Dimensions}
-  </summary>
-  <token key="DataUse_Dimensions">
-    <variant name=""/>
-    <variant name=".Downstream.Background.Cellular" summary=""/>
-    <variant name=".Downstream.Background.NotCellular" summary=""/>
-    <variant name=".Downstream.Foreground.Cellular" summary=""/>
-    <variant name=".Downstream.Foreground.NotCellular" summary=""/>
-    <variant name=".Downstream.Unknown.Cellular" summary=""/>
-    <variant name=".Downstream.Unknown.NotCellular" summary=""/>
-    <variant name=".Upstream.Background.Cellular" summary=""/>
-    <variant name=".Upstream.Background.NotCellular" summary=""/>
-    <variant name=".Upstream.Foreground.Cellular" summary=""/>
-    <variant name=".Upstream.Foreground.NotCellular" summary=""/>
-    <variant name=".Upstream.Unknown.Cellular" summary=""/>
-    <variant name=".Upstream.Unknown.NotCellular" summary=""/>
-  </token>
-</histogram>
-
 </histograms>
 
 </histogram-configuration>

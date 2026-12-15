@@ -192,16 +192,6 @@ chromium-metrics-reviews@google.com.
       label="Warning alert is dismissed with presenting a SFSafariView"/>
 </enum>
 
-<enum name="DownloadCancelReason">
-  <int value="0" label="Existing download path"/>
-  <int value="1" label="Target confirmation result"/>
-  <int value="2" label="No valid path"/>
-  <int value="3" label="Mixed content"/>
-  <int value="4" label="Failed path reservation"/>
-  <int value="5" label="Empty local path"/>
-  <int value="6" label="Blocked by supervised user URL filter"/>
-</enum>
-
 <!-- LINT.IfChange(DownloadCommand) -->
 
 <enum name="DownloadCommand">

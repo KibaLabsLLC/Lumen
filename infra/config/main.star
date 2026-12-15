@@ -305,7 +305,6 @@ chromium_luci.configure_targets(
             "xctest": True,
 
             # The following mixins need to always be generated in mixins.pyl
-            # because they are used by //content/test/gpu/find_bad_machines.py
             "chromium_nexus_5x_oreo": targets.IGNORE_UNUSED,
             "chromium_pixel_2_pie": targets.IGNORE_UNUSED,
             "chromium_pixel_2_q": targets.IGNORE_UNUSED,

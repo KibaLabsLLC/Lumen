@@ -111,7 +111,6 @@ See [Elements](README.md#elements) for default scoping, varargs `declareView`,
   `ViewElement.initialSettleTimeOption(ms)` when a View's screen bounds animate
   across frames.
 * **HTML DOM elements**: subclass `WebPageFacility`
-  (`//content/public/test/android:content_transit_java`) and attach it via
   `BasePageStation.Builder#withFacility(facility)` instead of polling with
   `JavaScriptUtils` or `DOMUtils`.
 * **Flag-gated UI**: declare conditional affordances with

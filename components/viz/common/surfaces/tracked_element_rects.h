@@ -24,7 +24,6 @@ using TrackedElementId = base::Token;
 // at this level, and are instead maintained in the higher level browser
 // code. If any new browser-level features are added,
 // `kTrackedElementFeatureMax` should be updated. For the browser-level values,
-// see components/page_content_annotations/core/tracked_element_feature.h
 
 enum class TrackedElementFeature : int32_t {
   kIframeTracking = 0,

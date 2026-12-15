@@ -169,7 +169,4 @@ close UI, so native calls still need lifetime checks.
 *   [Views menus](../../controls/menu/README.md)
 
 [accessibility-overview]: ../../../../docs/accessibility/overview.md
-[content-accessibility]: ../../../../content/browser/accessibility/README.md
-[frame-host]: ../../../../content/browser/renderer_host/render_frame_host_impl.cc
-[renderer]: ../../../../content/renderer/accessibility/render_accessibility_impl.cc
 [viewsax-policy]: ../view_accessibility.h

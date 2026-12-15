@@ -1745,8 +1745,6 @@ targets.legacy_basic_suite(
                 "--additional-driver-flag=--enable-features=Vulkan",
                 "--additional-driver-flag=--use-webgpu-power-preference=default-high-performance",
                 "--ignore-default-expectations",
-                "--additional-expectations=../../third_party/blink/web_tests/OptimizationGuideExpectations",
-                "--test-launcher-filter-file=../../third_party/blink/web_tests/TestLists/optimization_guide.filter",
             ],
         ),
     },

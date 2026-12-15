@@ -62,9 +62,7 @@ resolution requests, but never complete them until cancellation.
 
 ### TestHostResolver
 
-[`content::TestHostResolver`](/content/public/test/test_host_resolver.h)
 
-Used by most browser tests (via [`content::BrowserTestBase`](/content/public/test/browser_test_base.h)),
 `content::TestHostResolver` installs itself on creation globally into all host
 resolvers in the process. By default, only allows resolution of the local host
 and returns `net::ERR_NAME_NOT_RESOLVED` for other hostnames. Allows setting rules
@@ -133,14 +131,12 @@ commandline flag.
 
 #### StaleHostResolver
 
-[`cronet::StaleHostResolver`](/components/cronet/stale_host_resolver.h)
 
 A wrapping implementation around another `net::HostResolver`. Returns stale
 (expired or invalidated by network changes) data from the `net::HostCache` when
 non-stale results take longer than a configurable timeout. Reduces host
 resolution latency at the expense of accuracy.
 
-Only used and created by [Cronet](/components/cronet/README.md).
 
 ### HostResolverManager
 

@@ -16,7 +16,6 @@ import org.chromium.build.annotations.NullMarked;
 /**
  * Implements the Java side of LocationProviderAndroid. Delegates all real functionality to the
  * implementation returned from LocationProviderFactory. See detailed documentation on
- * content/browser/geolocation/location_api_adapter_android.h. Based on
  * android.webkit.GeolocationService.java
  */
 @NullMarked

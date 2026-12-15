@@ -55,7 +55,6 @@ std::string EscapePatternString(std::string_view input) {
 // additional checking for escaped or grouped slashes.
 //
 // Note: This is partially copied from
-// third_party/blink/renderer/core/url_pattern/url_pattern.cc
 bool IsAbsolutePathname(std::string_view pathname) {
   if (pathname.empty()) {
     return false;

@@ -44,7 +44,6 @@ if (target_os == "android") {
 }
 
 _cronet_renaming_extra_args = [
-  # keep in sync with //components/cronet/android/BUILD.gn renaming_rules
   "--package-prefix",
   "internal",
 

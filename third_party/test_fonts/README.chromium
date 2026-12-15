@@ -34,7 +34,6 @@ How to update or add fonts:
     sha1 printed by the script), sha256sum, size_bytes (both of the local
     tarball), and generation (from 'gsutil stat gs://chromium-fonts/<sha1>').
 7.  (optional) Update FONT_FILES in
-    third_party/blink/tools/blinkpy/web_tests/port/base.py .
 
 If you need access to the chromium-fonts bucket, contact Chrome infra.% For
 details, please refer to

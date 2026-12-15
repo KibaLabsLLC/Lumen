@@ -1363,7 +1363,6 @@ if (!use_litert_tflite) {
       ":tflite_config",
     ]
 
-    visibility = [ "//components/optimization_guide/internal/*" ]
   }
 
   tflite_static_library("tflite") {

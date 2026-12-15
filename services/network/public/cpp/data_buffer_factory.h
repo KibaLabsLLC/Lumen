@@ -34,7 +34,6 @@ namespace network {
 //
 // Note: `uint32_t` is intentionally used for buffer sizes and counts (rather
 // than `size_t`) because Blink's `WTF::Vector` size is `wtf_size_t` (defined in
-// `third_party/blink/renderer/platform/wtf/wtf_size_t.h` as `uint32_t`),
 // avoiding type mismatches and truncation when interoperating with Blink.
 class COMPONENT_EXPORT(NETWORK_CPP) DataBuffer {
  public:

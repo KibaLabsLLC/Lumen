@@ -1464,7 +1464,6 @@ class DCompPresenterPixelTestBase : public DCompPresenterTestBase<Param> {
     Sleep(1000);
   }
 
-  // If |scale_via_buffer| is true, use the content/quad rects to scale the
   // buffer. If it is false, use the overlay's transform to scale the visual.
   void RunNearestNeighborTest(bool scale_via_buffer) {
     const gfx::Size window_size(100, 100);

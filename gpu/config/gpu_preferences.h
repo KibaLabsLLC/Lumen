@@ -119,7 +119,6 @@ struct GPU_CONFIG_EXPORT GpuPreferences {
   bool FromSwitchValue(const std::string& data);
 
   // ===================================
-  // Settings from //content/public/common/content_switches.h
 
   // Disables hardware acceleration of video decode, where available.
   bool disable_accelerated_video_decode = false;

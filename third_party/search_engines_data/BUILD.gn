@@ -9,8 +9,6 @@ import("//tools/json_to_struct/json_to_struct.gni")
 json_to_struct("prepopulated_engines") {
   visibility = [
     ":*",
-    "//components/regional_capabilities:*",
-    "//components/search_engines:*",
   ]
 
   source = "resources/definitions/prepopulated_engines.json"
@@ -20,9 +18,6 @@ json_to_struct("prepopulated_engines") {
 }
 
 json_to_struct("regional_settings") {
-  visibility = [
-    "//components/regional_capabilities:*",
-  ]
 
   source = "resources/definitions/regional_settings.json"
   schema_file = "regional_settings_schema.json"

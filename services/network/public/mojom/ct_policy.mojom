@@ -9,7 +9,6 @@ module network.mojom;
 // once this is no longer needed in the Network Service.
 [EnableIf=is_ct_supported]
 struct CTPolicy {
-  // See components/certificate_transparency/pref_names.h for details.
   array<string> excluded_hosts;
   array<string> excluded_spkis;
 };

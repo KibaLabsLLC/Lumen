@@ -78,7 +78,6 @@ class CC_EXPORT BrowserControlsOffsetManagerInterface {
   float BottomControlsMinHeightOffset() const;
 
   // See UpdateBrowserControlsState in
-  // third_party/blink/public/mojom/frame/frame.mojom
   //
   // Stores the constraint and the offset tag modifications, then calls
   // OnBrowserControlsStateUpdated().

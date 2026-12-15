@@ -166,15 +166,8 @@ class StdRangesPipeOperatorVisitor
 FindBadConstructsConsumer::FindBadConstructsConsumer(CompilerInstance& instance,
                                                      const Options& options)
     : ChromeClassTester(instance, options) {
-  if (options.check_blink_data_member_type) {
-    blink_data_member_type_checker_.reset(
-        new BlinkDataMemberTypeChecker(instance));
-  }
   if (options.check_ipc) {
     ipc_visitor_.reset(new CheckIPCVisitor(instance));
-  }
-  if (options.check_layout_object_methods) {
-    layout_visitor_.reset(new CheckLayoutObjectMethodsVisitor(instance));
   }
   if (options.check_stack_allocated) {
     stack_allocated_checker_.reset(new StackAllocatedChecker(instance));
@@ -292,13 +285,6 @@ void FindBadConstructsConsumer::Traverse(ASTContext& context) {
     ParseFunctionTemplates(context.getTranslationUnitDecl());
   }
 
-  if (layout_visitor_) {
-    llvm::TimeTraceScope TimeScope(
-        "VisitLayoutObjectMethods in "
-        "FindBadConstructsConsumer::Traverse");
-    layout_visitor_->VisitLayoutObjectMethods(context);
-  }
-
   // This check needs to look at template instantiations, which is a second,
   // slower traversal of the AST. Only do it if it could find something.
   if (MayCallStdRangesPipeOperator(context)) {
@@ -411,11 +397,6 @@ void FindBadConstructsConsumer::CheckChromeClass(LocationType location_type,
   // modularized.
   if (location_type != LocationType::kBlink) {
     CheckRefCountedDtors(record_location, record);
-  }
-
-  if (blink_data_member_type_checker_ &&
-      location_type == LocationType::kBlink) {
-    blink_data_member_type_checker_->CheckClass(record_location, record);
   }
 
   CheckWeakPtrFactoryMembers(record_location, record);

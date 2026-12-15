@@ -242,18 +242,6 @@ chromium-metrics-reviews@google.com.
 
 <!--LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/customtabs/CustomTabsTimeoutOutcome.java:CustomTabsResetTimeoutOutcome) -->
 
-<!-- LINT.IfChange(FinishReason) -->
-
-<enum name="FinishReason">
-  <int value="0" label="User Navigation"/>
-  <int value="1" label="Reparenting"/>
-  <int value="2" label="Other"/>
-  <int value="3" label="Open in Browser"/>
-  <int value="4" label="Handled by OS"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/customtabs/content/CustomTabActivityNavigationController.java:FinishReason) -->
-
 <enum name="GoogleBottomBarCreatedEvent">
   <int value="0" label="Even layout"/>
   <int value="1" label="Spotlight layout"/>
@@ -333,8 +321,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="unframed"/>
   <int value="8" label="pictureInPicture"/>
 </enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/mojom/manifest/display_mode.mojom:DisplayMode)-->
 
 <enum name="WebAppReloadButtonEvent">
   <int value="0"

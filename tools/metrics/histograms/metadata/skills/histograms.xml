@@ -30,8 +30,6 @@ chromium-metrics-reviews@google.com.
   <variant name="YourSkills" summary="Your skills page"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/skills/public/skill_metrics.mojom:SkillsManagementPage) -->
-
 <!-- LINT.IfChange(SkillsDialogEntryPointAndState) -->
 
 <variants name="SkillsDialogEntryPointAndState">
@@ -50,8 +48,6 @@ chromium-metrics-reviews@google.com.
   <variant name=".WebClient.Remix"
       summary="the WebClient (editing a 1P template)"/>
 </variants>
-
-<!-- LINT.ThenChange(//components/skills/public/skills_metrics.h:SkillsDialogEntryPoint) -->
 
 <!-- LINT.IfChange(SkillsLoadingStage) -->
 

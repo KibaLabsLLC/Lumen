@@ -68,12 +68,8 @@ bool FindBadConstructsAction::ParseArgs(const CompilerInstance& instance,
     } else if (arg == "check-base-classes") {
       // TODO(rsleevi): Remove this once http://crbug.com/123295 is fixed.
       options_.check_base_classes = true;
-    } else if (arg == "check-blink-data-member-type") {
-      options_.check_blink_data_member_type = true;
     } else if (arg == "check-ipc") {
       options_.check_ipc = true;
-    } else if (arg == "check-layout-object-methods") {
-      options_.check_layout_object_methods = true;
     } else if (arg == "check-stack-allocated") {
       options_.check_stack_allocated = true;
     } else if (arg == "enable-match-profiling") {

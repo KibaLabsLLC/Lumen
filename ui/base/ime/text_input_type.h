@@ -9,7 +9,6 @@ namespace ui {
 
 // TextInputType is the enum type representing every type of text input fields.
 // TextInputType should include all types defined in blink::WebTextInputType
-// defined at //third_party/blink/public/platform/web_text_input_type.h
 //
 // A Java counterpart will be generated for this enum.
 // GENERATED_JAVA_ENUM_PACKAGE: org.chromium.ui.base.ime
@@ -61,7 +60,6 @@ enum TextInputType {
 
   TEXT_INPUT_TYPE_MAX = TEXT_INPUT_TYPE_NULL,
 };
-// LINT.ThenChange(//third_party/blink/public/platform/web_text_input_type.h:BlinkTextInputType)
 
 }  // namespace ui
 

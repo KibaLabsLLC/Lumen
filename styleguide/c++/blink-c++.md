@@ -11,7 +11,6 @@ differs from Chromium style.
 
 ## Prefer WTF types over STL and base types
 
-See [Blink readme](../../third_party/blink/renderer/README.md#Type-dependencies)
 for more details on Blink directories and their type usage.
 
 **Good:**

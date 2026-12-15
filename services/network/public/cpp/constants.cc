@@ -28,7 +28,6 @@ const char kDefaultAcceptHeaderValue[] = "*/*";
 const base::UnguessableToken& GetNoOpNetworkRestrictionsId() {
   // This is a process-wide singleton so it's only safe to call from the
   // browser process. It's still defined in services/network since it's used in
-  // a few directories like device/ which cannot access content/. It cannot be
   // invoked from another process as it will then have a different value.
   // TODO(crbug.com/520464337): Consider creating a wrapper class such that
   // callers can never set base::UnguessableToken() or

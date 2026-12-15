@@ -617,7 +617,6 @@ TEST(VTVideoEncodeAcceleratorTest, EncodeCameraCaptureNv12Frame) {
     gfx::GpuMemoryBufferHandle gmb_handle(std::move(io_surface));
 
     // Matches VideoCaptureImpl::OnBufferReady in
-    // third_party/blink/renderer/platform/video_capture/video_capture_impl.cc:
     // Camera capture SharedImages on macOS are created with GLES2_READ |
     // RASTER_READ | DISPLAY_READ | SCANOUT | MACOS_VIDEO_TOOLBOX.
     auto test_sii = base::MakeRefCounted<gpu::TestSharedImageInterface>();

@@ -435,7 +435,6 @@ typedef void (*XdgMimeCallback) (void *user_data);
   )
   def testSkippingIncludeGuards4(self):
     # This test is based on ash/first_run/desktop_cleaner.h and/or
-    # components/subresource_filter/core/common/scoped_timers.h and/or
     # device/gamepad/abstract_haptic_gamepad.h
     old_contents = '''
 #ifndef ASH_FIRST_RUN_DESKTOP_CLEANER_

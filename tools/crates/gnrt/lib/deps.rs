@@ -265,7 +265,6 @@ pub fn collect_dependencies(
         // Match the feature resolver that `cargo` uses for the root manifests
         // that `gnrt` works with:
         // * `third_party/rust/chromium_crates_io/Cargo.toml`
-        // * `build/rust/std/fake_root/Cargo.toml.template`
         // Both use `edition = "2021"`, which implies the version 2 resolver.
         //
         // This is set explicitly (rather than relying on `guppy`'s default)

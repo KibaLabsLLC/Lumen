@@ -980,11 +980,9 @@ bool FeatureList::InitInstance(
     const std::vector<FeatureOverrideInfo>& extra_overrides) {
   // We want to initialize a new instance here to support command-line features
   // in testing better. For example, we initialize a dummy instance in
-  // base/test/test_suite.cc, and override it in content/browser/
   // browser_main_loop.cc.
   // On the other hand, we want to avoid re-initialization from command line.
   // For example, we initialize an instance in chrome/browser/
-  // chrome_browser_main.cc and do not override it in content/browser/
   // browser_main_loop.cc.
   // If the singleton was previously initialized from within an accessor, we
   // want to prevent callers from reinitializing the singleton and masking the

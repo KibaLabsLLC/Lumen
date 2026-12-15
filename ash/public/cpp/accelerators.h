@@ -41,7 +41,6 @@ ASH_PUBLIC_EXPORT constexpr int kDebugModifier =
 // Accelerators handled by AcceleratorController.
 // If you plan on adding a new accelerator and want it displayed in the
 // Shortcuts app, please follow the instructions at:
-// `ash/webui/shortcut_customization_ui/backend/accelerator_layout_table.h`.
 ASH_PUBLIC_EXPORT inline constexpr auto kAcceleratorData = std::to_array<
     AcceleratorData>({
     {true, ui::VKEY_SPACE, ui::EF_CONTROL_DOWN,

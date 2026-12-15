@@ -538,18 +538,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/profiles/profile_attributes_storage.h:ProfileOrderUpdateType) -->
 
-<!-- LINT.IfChange(ProfilePickerAction) -->
-
-<enum name="ProfilePickerAction">
-  <int value="0" label="Launch existing profile"/>
-  <int value="1" label="Launch existing profile on customize settings page"/>
-  <int value="2" label="Launch guest profile"/>
-  <int value="3" label="Launch new profile"/>
-  <int value="4" label="Delete profile"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/signin/profile_picker_handler.h:ProfilePickerAction) -->
-
 <!-- LINT.IfChange(ProfilePickerEntryPoint) -->
 
 <enum name="ProfilePickerEntryPoint">
@@ -671,24 +659,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Child account"/>
   <int value="3" label="No account (signed-out)"/>
 </enum>
-
-<!-- LINT.IfChange(SigninUIErrorType) -->
-
-<enum name="SigninUIErrorType">
-  <int value="0" label="OK"/>
-  <int value="1" label="UsernameNotAllowedByPatternFromPrefs"/>
-  <int value="2" label="WrongReauthAccount"/>
-  <int value="3" label="AccountAlreadyUsedByAnotherProfile"/>
-  <int value="4" label="ProfileWasUsedByAnotherAccount"/>
-  <int value="5" label="FromGoogleServiceAuthError"/>
-  <int value="6" label="FromCredentialProviderUiExitCode"/>
-  <int value="7" label="NoProfile"/>
-  <int value="8" label="SigninDisallowed"/>
-  <int value="9" label="SigninCookiesDisallowed"/>
-  <int value="10" label="NoIdentityManager"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/signin/signin_ui_error.h:SigninUIErrorType) -->
 
 </enums>
 

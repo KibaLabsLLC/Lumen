@@ -20,7 +20,6 @@ load("./mojo.star", "mojo")
 load("./platform.star", "platform")
 load("./rust.star", "rust")
 load("./simple.star", "simple")
-load("./typescript_all.star", "typescript_all")
 load("./windows.star", chromium_windows = "chromium")
 
 def __setup_python(ctx, step_config):
@@ -94,7 +93,6 @@ def init(ctx):
         # This is necessary for cross platform build actions. e.g. node binary for typescript
         "executables": [
             "third_party/node/linux/node-linux-x64/bin/node",
-            "third_party/typescript/linux-amd64/src/lib/tsc",
             "third_party/cpython3/linux-amd64/bin/python3",
         ],
     }
@@ -103,7 +101,6 @@ def init(ctx):
     step_config = mojo.step_config(ctx, step_config)
     step_config = rust.step_config(ctx, step_config)
     step_config = simple.step_config(ctx, step_config)
-    step_config = typescript_all.step_config(ctx, step_config)
 
     step_config = denylist.step_config(ctx, step_config)
 
@@ -116,13 +113,11 @@ def init(ctx):
     filegroups.update(platform.filegroups(ctx))
     filegroups.update(rust.filegroups(ctx))
     filegroups.update(simple.filegroups(ctx))
-    filegroups.update(typescript_all.filegroups(ctx))
 
     handlers = {}
     handlers.update(host.handlers)
     handlers.update(rust.handlers)
     handlers.update(simple.handlers)
-    handlers.update(typescript_all.handlers)
 
     return module(
         "config",

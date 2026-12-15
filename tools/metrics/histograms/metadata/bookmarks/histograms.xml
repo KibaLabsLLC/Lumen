@@ -47,38 +47,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/bookmarks/android/java/src/org/chromium/chrome/browser/bookmarks/bar/BookmarkBarContextMenuMetrics.java:BookmarkBarContextMenuGesture) -->
 
-<!-- LINT.IfChange(BookmarksFileType) -->
-
-<variants name="BookmarksFileType">
-  <variant name="Account" summary="account node"/>
-  <variant name="LocalOrSyncable" summary="local-or-syncable node"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.cc:BookmarksFileType) -->
-
-<!-- LINT.IfChange(EncryptionType) -->
-
-<variants name="EncryptionType">
-  <variant name="ClearText" summary="clear text"/>
-  <variant name="Encrypted" summary="encrypted"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.cc:EncryptionType) -->
-
-<!-- LINT.IfChange(ImportantFileWriter) -->
-
-<variants name="ImportantFileWriter">
-  <variant name="BookmarkStorage" summary="bookmarks storage for user actions"/>
-  <variant name="BookmarkStorageEncrypted"
-      summary="encrypted bookmarks storage for user actions"/>
-  <variant name="BookmarkStorageEncryptedImmediate"
-      summary="encrypted bookmarks storage for profile load"/>
-  <variant name="BookmarkStorageImmediate"
-      summary="bookmarks storage for profile load"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/bookmarks/common/bookmark_metrics.cc:ImportantFileWriter) -->
-
 <histogram name="BookmarkManager.CommandExecuted" enum="BookmarkManagerCommand"
     expires_after="never">
 <!-- expires-never: part of top-line metric (internal: go/chrome-browser-nsm) -->

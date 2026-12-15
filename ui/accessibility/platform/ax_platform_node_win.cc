@@ -254,7 +254,6 @@ constexpr int kLargeChangeScaleFactor = 10;
 // step was set on the element. Note: This should be in-sync with the native
 // default value, defined by the default constructor of:
 //
-//   third_party/blink/renderer/core/html/forms/step_range.cc
 //
 constexpr float kDefaultSmallChangeValue = 1.0f;
 
@@ -7842,7 +7841,6 @@ bool AXPlatformNodeWin::IsUIAControl() const {
       case ax::mojom::Role::kHeader:
       case ax::mojom::Role::kListBoxOption:
       case ax::mojom::Role::kListItem:
-      // Treat the root of a MathML tree as content/control so that it is seen
       // by UIA clients. The remainder of the tree remains as text for now until
       // fine tuned UIA mappings for MathML are defined
       // (https://crbug.com/1260585).
@@ -8461,7 +8459,6 @@ void AXPlatformNodeWin::AddAlertTarget() {
   // via an in-process subscriber (for example, a `WINEVENT_INCONTEXT` hook in
   // `NotifyWinEvent`, or an inbound local UIA call dispatched while
   // `UiaRaiseAutomation*` waits on an in-process cross-apartment subscriber);
-  // see crbug.com/503419515 and content/browser/SECURITY.md.
   if (IsDestroyed()) {
     return;
   }

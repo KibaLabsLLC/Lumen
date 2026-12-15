@@ -49,4 +49,3 @@ message ModelConfig {
   // Optional tooltip for the model in a menu.
   string menu_tooltip = 9;
 }
-// LINT.ThenChange(//components/omnibox/composebox/composebox_query.mojom:ModelConfig)

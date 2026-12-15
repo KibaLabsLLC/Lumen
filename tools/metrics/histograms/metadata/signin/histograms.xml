@@ -40,8 +40,6 @@ chromium-metrics-reviews@google.com.
       summary="unexpected service response"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/signin/public/identity_manager/access_token_fetcher.cc:ErrorToString) -->
-
 <variants name="AccountIndex">
   <variant name="Account0" summary="Metric recorded for Account 0"/>
   <variant name="Account1" summary="Metric recorded for Account 1"/>
@@ -118,19 +116,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/signin/cross_device_signin_promo_manager.cc:CrossDeviceSigninPromoEntryPointVariant) -->
 
-<!-- LINT.IfChange(ExternalEntryPoint) -->
-
-<variants name="ExternalEntryPoint">
-  <variant name="" summary="Aggregated view across all external entry points"/>
-  <variant name=".DesktopDefault"
-      summary="Desktop default entry point (1), supported in V1"/>
-  <variant name=".Unknown"
-      summary="Fallback UI, shown because an unknown external entry point
-               value was provided"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/signin/public/base/signin_deep_link_payload.h:ExternalEntryPoint) -->
-
 <!-- LINT.IfChange(NewProfileOAuthMultiLoginAccountCount) -->
 
 <variants name="NewProfileOAuthMultiLoginAccountCount">
@@ -141,30 +126,6 @@ chromium-metrics-reviews@google.com.
 </variants>
 
 <!-- LINT.ThenChange(//chrome/browser/signin/dice_intercepted_session_startup_helper.cc:GetAccountCountSuffix) -->
-
-<!-- LINT.IfChange(PartitionSuffix) -->
-
-<variants name="PartitionSuffix">
-  <variant name="" summary="Overall result across all partitions."/>
-  <variant name=".ContextualTasks"
-      summary="For the ContextualTasks partition."/>
-  <variant name=".Default" summary="For the default partition."/>
-  <variant name=".Glic" summary="For the Glic partition."/>
-</variants>
-
-<!-- LINT.ThenChange(//components/signin/public/identity_manager/accounts_cookie_mutator.h:PartitionSuffix) -->
-
-<!-- LINT.IfChange(ReauthFlowEvent) -->
-
-<variants name="ReauthFlowEvent">
-  <variant name="Cancelled" summary="cancelled by the user"/>
-  <variant name="Completed" summary="completed"/>
-  <variant name="Error" summary="finished with an error"/>
-  <variant name="Interrupted" summary="interrupted"/>
-  <variant name="Started" summary="started"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/signin/public/base/signin_metrics.h:ReauthFlowEvent) -->
 
 <variants name="SigninAccountStatus">
   <variant name=".NewAccountExistingAccount"
@@ -218,8 +179,6 @@ chromium-metrics-reviews@google.com.
   <variant name="TipsNotification" summary="Tips notification"/>
   <variant name="WebSignin" summary="Web sign-in"/>
 </variants>
-
-<!-- LINT.ThenChange(//components/signin/public/base/signin_metrics.cc:GetSigninFunnelAccessPointName) -->
 
 <!-- LINT.IfChange(SigninPromoAccessPoint) -->
 
@@ -1868,21 +1827,6 @@ prefs when the profile is loaded.  -->
   </summary>
 </histogram>
 
-<histogram
-    name="Signin.ChromeOS.IsEstimateNewSignInUsersWithFinchAvailablePopulationEnabled"
-    enum="Boolean" expires_after="2027-04-04">
-  <owner>mmrashad@google.com</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <summary>
-    Records the state of the EstimateNewSignInUsersWithFinchAvailablePopulation
-    feature flag (True if enabled, False if disabled). Recorded exactly once per
-    device-level user during their first sign-in (profile initialization), when
-    the primary account is established for the first time. This tracks
-    operating-system level user accounts, not secondary Google Accounts added
-    via Settings. ChromeOS only.
-  </summary>
-</histogram>
-
 <histogram name="Signin.ChromeSignoutConfirmationPrompt.{Variant}"
     enum="ChromeSignoutConfirmationChoice" expires_after="2027-04-11">
   <owner>droger@chromium.org</owner>
@@ -2058,32 +2002,6 @@ prefs when the profile is loaded.  -->
   </summary>
 </histogram>
 
-<histogram name="Signin.CrossDevice.InitialAccountsNumber{ExternalEntryPoint}"
-    units="accounts" expires_after="2027-05-25">
-  <owner>lbarczynski@google.com</owner>
-  <owner>myuu@google.com</owner>
-  <owner>chrome-signin-mobile-team@google.com</owner>
-  <summary>
-    Records the total number of Google accounts present on the device at the
-    moment the cross-device sign-in flow starts. Recorded for
-    {ExternalEntryPoint}.
-  </summary>
-  <token key="ExternalEntryPoint" variants="ExternalEntryPoint"/>
-</histogram>
-
-<histogram name="Signin.CrossDevice.InitialState{ExternalEntryPoint}"
-    enum="SigninCrossDeviceInitialState" expires_after="2027-05-25">
-  <owner>lbarczynski@google.com</owner>
-  <owner>myuu@google.com</owner>
-  <owner>chrome-signin-mobile-team@google.com</owner>
-  <summary>
-    Records the initial state of the device and accounts after successfully
-    parsing the cross-device sign-in deep link, but before the actual flow
-    starts. Recorded for {ExternalEntryPoint}.
-  </summary>
-  <token key="ExternalEntryPoint" variants="ExternalEntryPoint"/>
-</histogram>
-
 <histogram name="Signin.CrossDevice.UrlDetected" units="entry point id"
     expires_after="2027-05-25">
   <owner>lbarczynski@google.com</owner>
@@ -2166,39 +2084,6 @@ prefs when the profile is loaded.  -->
     <variant name="Slow-2G"/>
     <variant name="Unknown"/>
   </token>
-</histogram>
-
-<histogram
-    name="Signin.DeviceBoundSessions.OAuthMultilogin.CreateSessionsResult{PartitionSuffix}"
-    enum="DeviceBoundSessionCreateSessionsResult" expires_after="2027-04-11">
-  <owner>ernn@google.com</owner>
-  <owner>alexilin@chromium.org</owner>
-  <owner>chrome-signin-team@google.com</owner>
-  <summary>
-    This histogram records result of the attempt to create device bound sessions
-    with the server-provided session(s) data from OAuthMultilogin. Only recorded
-    for Chrome instances that support DBSC standard and OAuthMultilogin cookies
-    binding. {PartitionSuffix}
-  </summary>
-  <token key="PartitionSuffix" variants="PartitionSuffix"/>
-</histogram>
-
-<histogram
-    name="Signin.DeviceBoundSessions.OAuthMultilogin.SessionCreationError{PartitionSuffix}"
-    enum="DeviceBoundSessionError" expires_after="2027-04-11">
-  <owner>ernn@google.com</owner>
-  <owner>alexilin@chromium.org</owner>
-  <owner>chrome-signin-team@google.com</owner>
-  <summary>
-    This histogram records errors returned by the network process while creating
-    device bound sessions with the server-provided session(s) data from
-    OAuthMultilogin. It is recorded for every single session. A batch operation
-    result is recorded in
-    `Signin.DeviceBoundSessions.OAuthMultilogin.CreateSessionsResult`. Only
-    recorded for Chrome instances that support DBSC standard and OAuthMultilogin
-    cookies binding. {PartitionSuffix}
-  </summary>
-  <token key="PartitionSuffix" variants="PartitionSuffix"/>
 </histogram>
 
 <histogram name="Signin.Dice.InvalidPrimaryConnectedInUnsignedProfile"
@@ -2732,50 +2617,6 @@ prefs when the profile is loaded.  -->
     <variant name="Timeout"
         summary="we timeout waiting for the sync engine to initialize"/>
   </token>
-</histogram>
-
-<histogram name="Signin.HistorySyncOptIn.{OptInFlowEvent}"
-    enum="SigninAccessPoint" expires_after="2027-04-04">
-  <owner>myuu@google.com</owner>
-  <owner>bsazonov@chromium.org</owner>
-  <owner>jlebel@chromium.org</owner>
-  <owner>chrome-signin-team@google.com</owner>
-  <summary>
-    Records that {OptInFlowEvent}, and logs the original access point associated
-    with this event.
-  </summary>
-<!-- LINT.IfChange(Signin.HistorySyncOptIn) -->
-
-  <token key="OptInFlowEvent">
-    <variant name="Aborted"
-        summary="the history sync screen has been dismissed due to some
-                 reasons (identity disappears during the flow, user swipped
-                 down to dismiss the screen, Chrome shutdown)"/>
-    <variant name="AlreadyOptedIn"
-        summary="the history sync screen has been skipped since the user has
-                 already opted-in for history sync previously"/>
-    <variant name="Completed"
-        summary="the user completed the flow to enable history sync by
-                 tapping on the accept button in the history sync screen"/>
-    <variant name="Declined"
-        summary="the user declined the flow to enable history sync by tapping
-                 on the decline button in the history sync screen"/>
-    <variant name="Offered"
-        summary="the user was shown a button that would start the flow to
-                 enable history sync (only recorded on Desktop)"/>
-    <variant name="Skipped"
-        summary="the history sync screen has been skipped due to enterprise
-                 policies disabling sync, history sync, or tabs sync; or if
-                 user is signed out (note: on Desktop, skipped is only
-                 recorded if the history sync optin flow has been attempted;
-                 it is not recorded for flows that check in advance if
-                 history sync cannot be enabled and prevent the history
-                 screen flow from starting)"/>
-    <variant name="Started"
-        summary="the user started the flow to enable history sync"/>
-  </token>
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/signin/history_sync_optin_helper.cc:FlowEventToString) -->
-
 </histogram>
 
 <histogram name="Signin.HybridPasskey.InlineQrEngagement"
@@ -3799,34 +3640,6 @@ tokens and is needed for as long as Chrome is fetching access tokens. -->
   </summary>
 </histogram>
 
-<histogram name="Signin.OAuthMultiloginResponseStatus2{PartitionSuffix}"
-    enum="OAuthMultiloginResponseStatus" expires_after="never">
-<!-- expires-never: This reports the status received from gaia Multilogin and
-should be kept to monitor/debug signin Multilogin issues-->
-
-  <owner>droger@chromium.org</owner>
-  <owner>msarda@chromium.org</owner>
-  <owner>chrome-signin-team@google.com</owner>
-  <summary>
-    Response status received from gaia Multilogin. {PartitionSuffix} This is
-    version 2 of the histogram, which also records network errors.
-  </summary>
-  <token key="PartitionSuffix" variants="PartitionSuffix"/>
-</histogram>
-
-<histogram name="Signin.OAuthMultiloginResponseStatus{PartitionSuffix}"
-    enum="OAuthMultiloginResponseStatus" expires_after="2027-05-09">
-<!-- TODO(crbug.com/531677785): Remove this histogram once we have recorded the new
-Signin.OAuthMultiloginResponseStatus2{PartitionSuffix} one for a long enough time. -->
-
-  <owner>droger@chromium.org</owner>
-  <owner>msarda@chromium.org</owner>
-  <summary>
-    Response status received from gaia Multilogin. {PartitionSuffix}
-  </summary>
-  <token key="PartitionSuffix" variants="PartitionSuffix"/>
-</histogram>
-
 <histogram name="Signin.OpenTabsCount.{ConsentLevel}" units="count"
     expires_after="2027-02-14">
   <owner>treib@chromium.org</owner>
@@ -3950,30 +3763,6 @@ Signin.OAuthMultiloginResponseStatus2{PartitionSuffix} one for a long enough tim
   </summary>
   <token key="Action" variants="SigninPromoAction"/>
   <token key="AccessPoint" variants="SigninPromoAccessPoint"/>
-</histogram>
-
-<histogram name="Signin.Reauth.InExplicitFlow.{Event}" enum="ReauthAccessPoint"
-    expires_after="2027-04-11">
-  <owner>bsazonov@chromium.org</owner>
-  <owner>chrome-signin-mobile-team@google.com</owner>
-  <summary>
-    Recorded when a reauth flow triggered from an explicit reauthentication UI
-    is {Event}. Recorded bucket designates the explicit reauthentication UI in
-    which the reauthentication flow was triggered. Only recorded on iOS.
-  </summary>
-  <token key="Event" variants="ReauthFlowEvent"/>
-</histogram>
-
-<histogram name="Signin.Reauth.InSigninFlow.{Event}" enum="SigninAccessPoint"
-    expires_after="2027-04-11">
-  <owner>bsazonov@chromium.org</owner>
-  <owner>chrome-signin-mobile-team@google.com</owner>
-  <summary>
-    Recorded when a reauth flow triggered within the sign-in flow is {Event}.
-    Recorded bucket designates the sign-in flow in which the reauthentication
-    flow was triggered. Only recorded on iOS.
-  </summary>
-  <token key="Event" variants="ReauthFlowEvent"/>
 </histogram>
 
 <histogram name="Signin.Reauth.ProceedToChallengeResult2"
@@ -5372,8 +5161,6 @@ should be kept for as long as we store refresh tokens in an SQLite DB. -->
     <variant name="Timeout" summary="A timeout occurred"/>
   </token>
 </histogram>
-
-<!-- LINT.ThenChange(//components/signin/public/browser/web_signin_tracker.cc:GetHistogramResultSuffix) -->
 
 </histograms>
 

@@ -289,8 +289,6 @@ chromium-metrics-reviews@google.com.
   <variant name="TopLevel" summary="a top-level document PDF"/>
 </variants>
 
-<!-- LINT.ThenChange(//components/page_content_annotations/content/page_context_fetcher_metrics.h:PdfExtractionHistogramNames) -->
-
 <variants name="ProfileEnablementSuffix">
   <variant name="Startup"
       summary="recorded early in startup when the first window is opened."/>

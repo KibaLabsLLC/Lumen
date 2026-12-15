@@ -16,7 +16,6 @@ namespace {
 // updating/deprecating histograms which use RequestDestination.
 //
 // When updating this, consider also updating RequestDestination in
-// third_party/blink/renderer/core/fetch/request.idl.
 
 // LINT.IfChange
 constexpr char kEmpty[] = "";
@@ -119,7 +118,6 @@ constexpr auto kRequestDestinationFromStringMap =
          {kSpeculationRules,
           network::mojom::RequestDestination::kSpeculationRules},
          {kJson, network::mojom::RequestDestination::kJson}});
-// LINT.ThenChange(/third_party/blink/renderer/core/fetch/request.idl)
 
 // Gaps in the network::mojom::RequestDestination enum due to deprecated types.
 // When a type is deprecated and removed from the mojom definition, its numeric

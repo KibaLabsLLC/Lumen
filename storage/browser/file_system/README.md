@@ -7,11 +7,8 @@ underlying implementation.
 
 ## Related directories
 
-[`//content/browser/file_system/`](../../../content/browser/file_system) contains the
 rest of the browser side implementation, while
-[`blink/renderer/modules/filesystem`](../../../third_party/blink/renderer/modules/filesystem)
 contains the renderer side implementation and
-[`blink/public/mojom/filesystem`](../../../third_party/blink/public/mojom/filesystem)
 contains the mojom interfaces for these APIs.
 
 # File System Types

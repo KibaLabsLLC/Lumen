@@ -1,7 +1,5 @@
 # Background Fetch
 
-This component contains code which implements [BackgroundFetchDelegate](content/public/browser/background_fetch_delegate.h)
-using a [DownloadService](components/download/public/background_service/download_service.h). The UI is implemented by
 embedders by way of embedder-specific specializations of `BackgroundFetchDelegateBase`.
 
 ---

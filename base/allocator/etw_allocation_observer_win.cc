@@ -30,7 +30,6 @@ static_assert((kEtwProcessTypeKeywords &
                (kEtwAllocationKeyword | kEtwFreeKeyword)) == 0,
               "process type keywords must not overlap the event keywords");
 
-// These are defined in content/public/common/content_switches.h, which is not
 // accessible in ::base. They must be kept in sync.
 constexpr std::string_view kRendererProcess = "renderer";
 constexpr std::string_view kGpuProcess = "gpu-process";

@@ -108,7 +108,6 @@ source_set("metrics_pref_names") {
 
 if (!is_cronet_build || is_ios) {
   # These files contain singletons. If they were be part of a static library
-  # linked into multiple components (such as //content and //chrome), each
   # component would get their own copy of these singletons, causing issues. For
   # that reason make sure they are part of a component that can be linked to by
   # multiple other components.

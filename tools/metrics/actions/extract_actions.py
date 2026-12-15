@@ -543,10 +543,6 @@ def AddLiteralActions(actions):
   WalkDirectory(ash_root, actions, EXTENSIONS, GrepForActions)
   chrome_root = os.path.normpath(os.path.join(_CHROMIUM_SRC_PATH_STR, 'chrome'))
   WalkDirectory(chrome_root, actions, EXTENSIONS, GrepForActions)
-  content_root = os.path.normpath(
-    os.path.join(_CHROMIUM_SRC_PATH_STR, 'content')
-  )
-  WalkDirectory(content_root, actions, EXTENSIONS, GrepForActions)
   components_root = os.path.normpath(
     os.path.join(_CHROMIUM_SRC_PATH_STR, 'components')
   )
@@ -560,10 +556,6 @@ def AddLiteralActions(actions):
   WalkDirectory(
     os.path.join(webkit_root, 'port'), actions, EXTENSIONS, GrepForActions
   )
-  webkit_core_root = os.path.normpath(
-    os.path.join(_CHROMIUM_SRC_PATH_STR, 'third_party/blink/renderer/core')
-  )
-  WalkDirectory(webkit_core_root, actions, EXTENSIONS, GrepForActions)
   ios_root = os.path.normpath(os.path.join(_CHROMIUM_SRC_PATH_STR, 'ios'))
   WalkDirectory(ios_root, actions, EXTENSIONS, GrepForActions)
 

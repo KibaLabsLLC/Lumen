@@ -259,7 +259,6 @@ correct interface binder to replace the `BindUkmRecorderFactorySomewhere()` part
 above. Some options are:
 
 * blink/renderer: `Platform::Current()->GetBrowserInterfaceBroker()->GetInterface(factory.BindNewPipeAndPassReceiver())`
-* content/renderer: `content::RenderThread::Get()->BindHostReceiver(factory.BindNewPipeAndPassReceiver())`
 
 Note: Establishing a new remote connection each time (i.e. per frame, etc.) has
 overhead, so try to avoid opening a new one each time.
@@ -273,7 +272,6 @@ Prefer using `ukm::SourceId` if only the underlying int64 value is required to i
 
 The main methods for getting an existing `ukm::SourceId` are:
 
-*   **Browser process (`content/`)**:
     ```cpp
     // From a committed RenderFrameHost:
     ukm::SourceId source_id = render_frame_host->GetPageUkmSourceId();
@@ -286,7 +284,6 @@ The main methods for getting an existing `ukm::SourceId` are:
     as `GetNextPageUkmSourceId()` handles subframe, same-document, and
     back-forward cache navigations. Note that for prerender activations it
     returns a different ID than the eventual `GetPageUkmSourceId()`; see
-    [/content/browser/preloading/prerender/README.md](/content/browser/preloading/prerender/README.md#ukm-source-ids).
 *   **Blink / renderer process**:
     ```cpp
     ukm::SourceId source_id = document->UkmSourceID();

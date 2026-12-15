@@ -384,8 +384,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="NO_NETWORK"/>
 </enum>
 
-<!-- LINT.ThenChange(//ash/webui/common/resources/cellular_setup/esim_flow_ui.ts:EsimSetupFlowResult) -->
-
 <enum name="ESimUserInstallMethod">
   <int value="0" label="ViaSmds"/>
   <int value="1" label="ViaQrCodeAfterSmds"/>
@@ -435,18 +433,6 @@ chromium-metrics-reviews@google.com.
   <int value="0" label="Success"/>
   <int value="1" label="Failure"/>
 </enum>
-
-<!-- LINT.IfChange(GPCSignalSourceType) -->
-
-<enum name="GPCSignalSourceType">
-  <int value="0" label="WorkerNavigation"/>
-  <int value="1" label="FrameNavigation"/>
-  <int value="2" label="SubresourceFetch"/>
-  <int value="3" label="WorkerSubresourceFetch"/>
-  <int value="4" label="Prefetch"/>
-</enum>
-
-<!-- LINT.ThenChange(//third_party/blink/public/common/global_privacy_control/global_privacy_control_util.h:GPCSignalSourceType) -->
 
 <enum name="HermesResponseStatus">
   <summary>
@@ -1517,8 +1503,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="CARRIER_PORTAL_TIMEOUT"/>
   <int value="7" label="NETWORK_ERROR"/>
 </enum>
-
-<!-- LINT.ThenChange(//ash/webui/common/resources/cellular_setup/psim_flow_ui.ts:PsimSetupFlowResult) -->
 
 <enum name="RegulatoryDomain">
   <int value="1" label="00"/>

@@ -419,8 +419,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="CustomAction"/>
 </enum>
 
-<!-- LINT.ThenChange(//ios/components/enterprise/data_controls/clipboard_enums.h:ClipboardSource) -->
-
 <enum name="iOSCredentialIdentityStoreErrorForReporting">
   <int value="0" label="Unknown Error"/>
   <int value="1" label="Internal Error"/>
@@ -473,8 +471,6 @@ chromium-metrics-reviews@google.com.
   <int value="7" label="PriceTracking"/>
   <int value="8" label="Safety"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/desktop_to_mobile_promos/promos_types.h:PromoType) -->
 
 <!-- LINT.IfChange(IOSDarkModeDetectionCrossedState) -->
 
@@ -1517,8 +1513,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="Service error"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/themes/ntp_background_data.h:ErrorType) -->
-
 <enum name="IOSNTPImpressionCustomizationState">
   <int value="0" label="All components enabled"/>
   <int value="1"
@@ -1605,7 +1599,6 @@ chromium-metrics-reviews@google.com.
 <!--
   Represents actions triggered or customized in the iOS overflow menu.
   Entries should not be renumbered and numeric values should never be reused.
-
 
   Note: Prior to M155, values between 4 and 27 were recorded with discrepancies
   due to a mismatch between ActionType (which lacked explicit values and skipped
@@ -2967,8 +2960,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Not eligible (optimization guide ineligible)"/>
   <int value="6" label="Not eligible (optimization guide unknown)"/>
 </enum>
-
-<!-- LINT.ThenChange(/components/web_distiller/core/eligibility/reader_mode_eligibility.h:ReaderModeEligibility) -->
 
 <!-- LINT.IfChange(ReaderModeState) -->
 

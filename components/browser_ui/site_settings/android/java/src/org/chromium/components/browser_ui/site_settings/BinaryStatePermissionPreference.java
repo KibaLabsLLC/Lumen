@@ -20,7 +20,7 @@ import org.chromium.components.browser_ui.settings.ManagedPreferencesUtils;
 import org.chromium.components.browser_ui.widget.RadioButtonWithDescription;
 import org.chromium.components.content_settings.ContentSetting;
 
-/** A binary state radio group preference for components/permissions/features.cc */
+/** A binary state radio group preference. */
 @NullMarked
 public class BinaryStatePermissionPreference extends ContainedRadioButtonGroupPreference
         implements RadioGroup.OnCheckedChangeListener {

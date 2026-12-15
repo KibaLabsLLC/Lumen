@@ -19,7 +19,6 @@ option features.enum_type = CLOSED;
 // Enums corresponding to the Chrome execution context in which data was
 // collected.
 
-// Chrome process type. Derived from content/public/common/process_type.h.
 enum Process {
   UNKNOWN_PROCESS = 0;
   BROWSER_PROCESS = 1;

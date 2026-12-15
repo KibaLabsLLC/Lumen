@@ -94,12 +94,9 @@ def _update_models_proto(new_major: str, new_minor: str) -> None:
       f.write(updated_proto)
     print(
         f'Added {enum_name} = {max_tag + 1} to '
-        'components/optimization_guide/proto/models.proto.\n'
         'NOTE: Please also:\n'
         '  1. Regenerate '
-        'components/optimization_guide/internal/testing/proto/components/'
         'optimization_guide/proto/models_pb2.py in src-internal (per '
-        'components/optimization_guide/internal/testing/proto/README.md).\n'
         '  2. Update ModelEngineVersion in optimizationguide.proto and '
         'tflite_versions.md in google3.'
     )

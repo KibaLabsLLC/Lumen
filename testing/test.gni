@@ -1260,7 +1260,6 @@ set_defaults("test") {
     configs -= [ "//build/config/android:hide_all_but_jni_onload" ]
     configs += [ "//build/config/android:hide_all_but_jni" ]
 
-    # LINT.ThenChange(/components/cronet/android/cronet_test_templates.gni)
   } else {
     configs = default_executable_configs
   }

@@ -10,7 +10,6 @@
 namespace network {
 
 // An opaque ID type used to uniquely identify child renderer process instances.
-// This mirrors the definition in content/public/common/child_process_id.h to
 // avoid a dependency on content.
 using RendererProcessId = base::IdType<class RendererProcessTag,
                                        int32_t,

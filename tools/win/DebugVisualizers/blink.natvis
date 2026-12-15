@@ -60,7 +60,6 @@
   </Type>
   <!--
    !== !USE_V8_OILPAN version of Member
-   !== See "third_party/blink/renderer/platform/heap/impl/member.h"
    !-->
   <Type Name="blink::MemberBase&lt;*&gt;">
     <SmartPointer Usage="Minimal">raw_</SmartPointer>

@@ -59,7 +59,6 @@ enum class UserType {
   // Alias for histogram.
   kMaxValue = kKioskArcvmApp,
 };
-// LINT.ThenChange(//components/policy/proto/device_management_backend.proto:UserType)
 
 // Stringifies UserType. Returns a C-style (i.e. \0-terminated) string literal.
 // The returned value is for logging or also to be used for crash key in

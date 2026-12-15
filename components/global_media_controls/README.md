@@ -8,5 +8,3 @@ This component provides UI to its users in the form of [Views](/ui/views)
 components.
 
 This component is or will be used by both //chrome and //ash, so it cannot
-directly depend on either or on //content (since //ash cannot depend on
-//content).

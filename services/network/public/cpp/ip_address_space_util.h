@@ -144,7 +144,6 @@ struct COMPONENT_EXPORT(NETWORK_CPP) CalculateClientAddressSpaceParams {
 // WARNING: This function is defined here for proximity with related code and
 // the data structures involved. However since it deals with higher-level
 // concepts too (documents and worker global scopes), it should probably only be
-// used at the content/ layer or above.
 //
 // See: https://wicg.github.io/local-network-access/#ip-address-space-section
 mojom::IPAddressSpace COMPONENT_EXPORT(NETWORK_CPP) CalculateClientAddressSpace(

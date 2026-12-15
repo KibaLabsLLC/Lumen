@@ -23,7 +23,6 @@ sys.path.append(
   )
 )
 
-# //content/test/gpu imports.
 import gather_power_measurement_results
 import gather_swarming_json_results
 

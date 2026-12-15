@@ -47,7 +47,6 @@ KeyboardCodeFromKeyCode(unsigned short key_code);
 EVENTS_BASE_EXPORT KeyboardCode KeyboardCodeFromCharCode(unichar char_code);
 
 // This implementation cribbed from:
-//   content/browser/render_host/input/web_input_event_builder_mac.mm
 // Converts |event| into a |KeyboardCode|.  The mapping is not direct as the Mac
 // has a different notion of key codes.
 EVENTS_BASE_EXPORT KeyboardCode KeyboardCodeFromNSEvent(NSEvent* event);

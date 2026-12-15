@@ -30,7 +30,6 @@ accessibility dismiss action. Feature clients can also manually dismiss a
 message through the provided APIs. To prevent accidental activation, the front
 message enforces a `500ms` tap-protection period (`TAP_PROTECTION_DURATION_MS`)
 that blocks touch events, non-system key events, and button clicks immediately
-after the banner animates in or whenever its content/action properties are
 mutated while visible.
 
 

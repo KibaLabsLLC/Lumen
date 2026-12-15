@@ -176,8 +176,6 @@ def find_usage_of_java_res(
     'chrome/android',
     'chrome/browser',
     'components',
-    'content/public/android',
-    'content/shell/android',
     'remoting/android',
     'tools/android',
     'ui/android',
@@ -438,8 +436,6 @@ def find_images_used_by_css(all_png_files: Set[Text]) -> Set[Text]:
 def normalize_resource_url_path(rel_dir: Text, url: Text) -> Text:
   """Joins the relative root directory with the URL path and normalizes it.
 
-  It handles the special case of the 'chrome://' web resource URL.
-
   Args:
     rel_dir: The relative directory from the source root.
     url: The URL path of the asset.
@@ -447,11 +443,7 @@ def normalize_resource_url_path(rel_dir: Text, url: Text) -> Text:
   Returns:
     The joined and normalized filepath.
   """
-  if url.startswith('chrome://'):
-    rooted_path = os.path.join('ui/webui', url[len('chrome://') :])
-  else:
-    rooted_path = os.path.join(rel_dir, url)
-  return os.path.normpath(rooted_path)
+  return os.path.normpath(os.path.join(rel_dir, url))
 
 
 def find_images_used_by_markdown(all_png_files: Set[Text]) -> Set[Text]:

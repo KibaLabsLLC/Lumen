@@ -103,11 +103,9 @@ by non-browser embedders as well as by Chromium.
   the `ReportingService` from the `URLRequestContext`.
 
 * The JavaScript [ReportingObserver](https://w3c.github.io/reporting/#observers)
-  interface lives [in `//third_party/blink/renderer/core/frame/`][1].
 
     * It queues reports via the `NetworkContext` using a
       `blink::mojom::ReportingServiceProxy` (implemented [in
-      `//content/browser/network/`][2]), which can queue Intervention, Deprecation,
       CSP Violation, and Permissions Policy Violation reports.
 
 * The `ChromeNetworkDelegate` [in `//chrome/browser/net/`][3] checks permissions

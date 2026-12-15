@@ -31,7 +31,6 @@ import java.util.Locale;
  * individually rather than having the settings UI depend on the MVC component.
  *
  * <p>The zoom of a page is calculated internally with a base and an exponent. The base is set to
- * {@code kTextSizeMultiplierRatio} = 1.2. See: third_party/blink/common/page/page_zoom.cc. E.g. To
  * get a zoom level of 50%, internally the number -3.8 is used, because: 1.2^-3.8 = 0.50.
  *
  * <p>To help with confusion, we will consistently stick to the following verbiage:
@@ -94,7 +93,6 @@ public class PageZoomUtils {
 
         // The zoom level maps internally to a zoom factor, which is the exponent that
         // |kTextSizeMultiplierRatio| = 1.2 is raised to. For example, 1.2^-3.8 = 0.50, or
-        // 1.2^3.8 = 2.0. See: third_party/blink/common/page/page_zoom.cc
         // This means zoomFactor = log_base1.2(chosenZoomLevel). Java has natural log and base
         // 10, we can rewrite the above as: log10(chosenZoomLevel) / log10(1.2);
         double result = Math.log10(chosenZoomLevel) / Math.log10(TEXT_SIZE_MULTIPLIER_RATIO);

@@ -13,7 +13,6 @@ class PrefService;
 namespace ash {
 
 // Maps the values of the same-named policy located in
-// components/policy/resources/templates/policy_definitions/Signin/DeviceOnlinePasswordMismatchBehavior.yaml.
 enum class DeviceOnlinePasswordMismatchBehavior {
   // The user is prompted to enter their old password or use cryptohome
   // recovery.

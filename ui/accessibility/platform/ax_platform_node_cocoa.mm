@@ -59,7 +59,6 @@ using base::apple::ObjCCastStrict;
 
 namespace {
 
-// Same length as web content/WebKit.
 constexpr int kLiveRegionDebounceMillis = 20;
 
 using RoleMap = std::map<ax::mojom::Role, NSString*>;

@@ -219,7 +219,6 @@ struct FeaturePromoParams {
   ~FeaturePromoParams();
 
   // The feature for the IPH to show. Must be an IPH feature defined in
-  // components/feature_engagement/public/feature_list.cc and registered with
   // |FeaturePromoRegistry|.
   //
   // Note that this is different than the feature that the IPH is showing for.

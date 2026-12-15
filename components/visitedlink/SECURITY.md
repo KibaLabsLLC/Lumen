@@ -22,14 +22,9 @@ is outside its scope. Findings there fall under the owning directory's policy
 and the global policy; this file does not exclude them.
 
 - Navigation-time salt delivery:
-  `//components/history/content/browser/visited_link_navigation_throttle.cc` and
-  `NavigationRequest::SetVisitedLinkSalt()` in `//content/browser/`.
 - Building the partition key when a visit is recorded: `HistoryTabHelper` in
   `//chrome/browser/history/` and `ContentVisitDelegate` in
-  `//components/history/content/browser/`.
-- Persistence: `VisitedLinkDatabase` in `//components/history/core/browser/`.
 - Lookups and styling in Blink: `VisitedLinkState` in
-  `//third_party/blink/renderer/core/dom/`, including its suppression of
   `:visited` styling in credentialless iframes and fenced frames.
 - Android WebView integration in `//android_webview/`.
 
@@ -44,7 +39,6 @@ This code is linked into more than one process:
 | `browser/` | Browser | None | `ContentVisitDelegate` in Chrome; `AwBrowserContext` in Android WebView |
 | `renderer/` | Renderer | Renderer sandbox | `VisitedLinkNotificationSink` messages from the Browser; Blink lookups of link URLs from web content |
 | `common/`, `visitedlink.mojom` | Browser and Renderer | Renderer Sandbox | Dependencies of `browser/` and `renderer/` |
-| `core/` | Browser (all platforms, including iOS through `//components/history/core/browser`) and Renderer (through `common/`) | Renderer Sandbox | `VisitedLink` keys built by History and by `common/` |
 
 The threat model for `common/` and `core/` assumes the most privileged host, the
 Browser process.
@@ -71,7 +65,6 @@ The table runs in one of three modes:
   and which origins commit in which process (and therefore which salts each
   process receives). `HistoryTabHelper` takes a key's frame origin from the
   navigation's initiator origin, or from the referrer if there is none.
-  `//content` checks the initiator origin against the initiating process:
   `VerifyInitiatorOrigin()` reports `bad_message::INVALID_INITIATOR_ORIGIN` on a
   mismatch.
 - **Trusted, in the Browser:** the History database and, for the unpartitioned
@@ -194,7 +187,6 @@ out of scope.
   already compromised can read the entries of any frame origin committed in its
   own process, under every top-level site. The README states the design goal as
   keeping other origins' entries unreadable, and
-  [//content/SECURITY.md](https://chromium.googlesource.com/chromium/src/+/main/content/SECURITY.md)
   treats storage partitioning and fenced frames the same way: as privacy
   features, not process-isolated boundaries. In scope: any bypass that works
   without a compromised renderer, and reading entries for a frame origin that

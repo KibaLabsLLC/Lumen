@@ -92,10 +92,6 @@ def _CategorizeByChromeComponent(symbols):
   symbols = g.Add(
     'WebVR', symbols.WhereMatches(r'{{_gvr_}}|{{_cwebvr_}}|{{_vr_}}')
   )
-  symbols = g.Add(
-    'FileSystem',
-    symbols.WhereSourcePathMatches(r'content/.*/fileapi|WebKit/.*/filesystem'),
-  )
   symbols = g.Add('WebCrypto', symbols.WhereMatches(r'(?i)webcrypto'))
   symbols = g.Add('Printing', symbols.WhereMatches(r'printing'))
   symbols = g.Add(
@@ -208,10 +204,6 @@ def _CategorizeGenerated(symbols):
   symbols = g.Add(
     'gpu_driver_bug_list_autogen.cc',
     symbols.Filter(lambda s: 'gpu_driver_bug_list' in s.object_path),
-  )
-  symbols = g.Add(
-    'components/policy',
-    symbols.Filter(lambda s: 'components/policy' in s.object_path),
   )
 
   return g.Finalize(symbols)

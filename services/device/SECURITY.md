@@ -1,7 +1,6 @@
 # Device Service & Web Device APIs Security Notes
 
 Supplemental security facts for `//services/device/*` and Chrome's Web Device
-APIs across `//device/*`, `//content/browser/*`, and `//chrome/browser/*`
 (excluding test-only code), supplementing Chromium's
 [Security for Agents](/docs/security/security-for-agents.md). Before filing a
 bug, review Security for Agents to double-check your findings.
@@ -9,11 +8,8 @@ bug, review Security for Agents to double-check your findings.
 ## Threat Model
 
 - **Process & Sandbox**: `//services/device/*`, `//device/*`,
-  `//content/browser/*`, and `//chrome/browser/*` run in the unsandboxed browser
-  process. `//third_party/blink/renderer/modules/*` runs in the sandboxed
   Renderer process.
 - **Compromised Renderer & Broker Layering**: Browser-process Mojo brokers in
-  `//content/browser/*` and permission contexts in `//chrome/browser/*` defend
   against compromised Renderers; caller origins and execution-context state must
   be derived from browser-side frame or worker hosts, never from untrusted IPC
   message fields. `//services/device/*` endpoints receive requests brokered by

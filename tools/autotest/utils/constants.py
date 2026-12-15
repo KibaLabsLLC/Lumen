@@ -48,15 +48,8 @@ TEST_TARGET_ALLOWLIST: list[str] = [
   '//components/chromeos_camera:jpeg_decode_accelerator_unittest',
   '//components/exo/wayland:wayland_client_compatibility_tests',
   '//components/exo/wayland:wayland_client_tests',
-  '//components/facilitated_payments/core/validation:pix_validator_fuzzer',
   '//components/minidump_uploader:minidump_uploader_test',
-  '//components/paint_preview/browser:paint_preview_browser_unit_tests',
-  '//components/paint_preview/common:paint_preview_common_unit_tests',
-  '//components/paint_preview/renderer:paint_preview_renderer_unit_tests',
-  '//components/services/paint_preview_compositor:paint_preview_compositor_unit_tests',
-  '//components/translate/core/language_detection:language_detection_util_fuzztest',
   '//components/zucchini:zucchini_integration_test',
-  '//content/test/fuzzer:devtools_protocol_encoding_json_fuzzer',
   '//fuchsia_web/runners:cast_runner_integration_tests',
   '//fuchsia_web/webengine:web_engine_integration_tests',
   '//google_apis/gcm:gcm_unit_tests',
@@ -79,10 +72,6 @@ TEST_TARGET_ALLOWLIST: list[str] = [
   '//sandbox/win:sbox_validation_tests',
   '//testing/libfuzzer/fuzzers:libyuv_scale_fuzztest',
   '//testing/libfuzzer/fuzzers:paint_vector_icon_fuzztest',
-  '//third_party/blink/renderer/controller:blink_perf_tests',
-  '//third_party/blink/renderer/core:css_parser_fuzzer',
-  '//third_party/blink/renderer/core:inspector_ghost_rules_fuzzer',
-  '//third_party/blink/renderer/platform/loader:unencoded_digest_fuzzer',
   '//third_party/crc32c:crc32c_benchmark',
   '//third_party/crc32c:crc32c_tests',
   '//third_party/dawn/src/dawn/tests/benchmarks:dawn_benchmarks',
@@ -138,7 +127,6 @@ PREF_MAPPING_FILE_PATTERN: str = (
 
 # `rg` always uses forward slashes for globs, even on Windows.
 PREF_MAPPING_FILE_NAME_GLOB: str = (
-  '*components/policy/test/data/pref_mapping/*.json'
 )
 GTEST_FILE_NAME_GLOB: str = '*{test,tests}*.{cc,mm,java,kt,rs}'
 

@@ -12,7 +12,6 @@ If the compositor determines that Blink must be consulted to correctly handle
 the event. e.g. For detailed hit-testing or correct paint output. In these
 cases, the event will be posted to the Blink main thread.
 
-See [InputHandlerProxy](../../ui/events/blink/input_handler_proxy.cc) for the
 entry point to this code.
 
 ## Scrolling
@@ -46,7 +45,6 @@ viewport will typically be the one child of the inner viewport scroll node;
 however, this may be changed on certain pages. This happens when a page is
 given a non-document root scroller. For more information the root
 scroller see the
-[README](../../third_party/blink/renderer/core/page/scrolling/README.md) in
 Blink's core/page/scrolling directory.
 
 #### Scrolling the Viewport
@@ -128,7 +126,6 @@ For snap areas that are larger than the viewport:
 
 ## Other Docs
 
-* [Blink Scrolling](../../third_party/blink/renderer/core/page/scrolling/README.md)
   provides information about similar concepts in Blink and the web-platform.
 
 ## Glossary

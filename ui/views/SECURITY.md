@@ -1,6 +1,5 @@
 # Views Re-entrancy and Lifetime Guidance
 
-Consult [content/browser/SECURITY.md][content-browser-sec] and [Security for
 Agents][sec-agents] first for canonical UI-thread message pump, nested loop,
 platform callback, threat-model, and report-validation rules.
 
@@ -9,7 +8,6 @@ platform callback, threat-model, and report-validation rules.
 In `//ui/views`, re-entrancy bugs occur when a `View` or `Widget` operation
 triggers a synchronous native callback or nested message loop (under the
 mechanisms and constraints described in
-[content/browser/SECURITY.md][content-browser-sec]) that destroys the `Widget`
 or mutates the `View` hierarchy while outer stack frames still hold raw `this`
 or child pointers:
 
@@ -41,5 +39,4 @@ or child pointers:
   methods directly on the current call stack without invoking Chrome's message
   pump.
 
-[content-browser-sec]: /content/browser/SECURITY.md
 [sec-agents]: /docs/security/security-for-agents.md

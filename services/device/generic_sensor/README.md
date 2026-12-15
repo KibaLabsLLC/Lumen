@@ -38,9 +38,7 @@ designed with the following requirements in mind:
     requirements for sensor reading updates (motion sensors).
 
 **Note**: the implementation is architected in such a way that Blink (i.e.
-`third_party/blink/renderer/modules/sensor`) is just a consumer of the data from
 `services/device/generic_sensor` like any other. For example, the Blink [Device
-Orientation API](/third_party/blink/renderer/modules/device_orientation/)
 consumes sensor data from `//services` independently from the Blink Generic
 Sensor implementation. The same applies to
 [`device/vr/orientation`](/device/vr/orientation).
@@ -51,7 +49,6 @@ Sensor implementation. The same applies to
 
 The Generic Sensor API implementation consists of two main components: the
 `sensor` module in Blink
-([//third_party/blink/renderer/modules/sensor/](/third_party/blink/renderer/modules/sensor/))
 which contains JS bindings for Generic Sensor API and concrete sensors APIs, and
 the `generic_sensor` device service
 ([//services/device/generic_sensor/](/services/device/generic_sensor/)) \- a set
@@ -71,7 +68,6 @@ The `//services` side also includes a few other directories:
         sampling frequency), and allows users to request a specific sensor or
         request that a specific sensor be backed by a "virtual sensor" for
         testing purposes. Note that Blink calls go through
-        [WebSensorProvider](/third_party/blink/public/mojom/sensor/web_sensor_provider.mojom)
         first.
     *   [Sensor](/services/device/public/mojom/sensor.mojom) is an interface
         wrapping a concrete device sensor.
@@ -82,14 +78,10 @@ The `//services` side also includes a few other directories:
 
 The Blink implementation also contains the following directories:
 
-*   `third_party/blink/public/mojom/sensor` contains the Mojo interfaces that
     are exposed to Blink users.
-    *   [WebSensorProvider](/third_party/blink/public/mojom/sensor/web_sensor_provider.mojom)
         provides an API that is a subset of what `SensorProvider` exposes. This
         allows the latter to offer privileged methods that should not be
         visible or accessible by Blink. The translation between the two Mojo
-        interfaces happens in `//content`.
-    *   [WebSensorProviderAutomation](/third_party/blink/public/mojom/sensor/web_sensor_provider_automation.mojom)
         is used by the Internals code in Blink to communicate with
         `WebTestVirtualSensorProvider` and allow content_shell to invoke
         virtual sensor operations.
@@ -239,12 +231,9 @@ The classes above have the following ownership relationships:
     `PlatformSensorProvider` if one does not exist and pass it to
     `SensorProviderImpl`.
 
-#### //content main classes
 
-*   [`EmulationHandler`](/content/browser/devtools/protocol/emulation_handler.h)
     is not a sensor-specific class, but it implements several commands from the
     `Emulation` DevTools domain as specified in
-    [`browser_protocol.pdl`](/third_party/blink/public/devtools_protocol/browser_protocol.pdl).
     Namely, the `getOverriddenSensorInformation`, `setSensorOverrideEnabled`,
     and `setSensorOverrideReadings` commands are implemented by using a
     [`ScopedVirtualSensorForDevTools`](https://source.chromium.org/chromium/chromium/src/+/main:content/browser/generic_sensor/web_contents_sensor_provider_proxy.h?q=symbol:%5Cbcontent::ScopedVirtualSensorForDevTools%5Cb)
@@ -371,8 +360,6 @@ depending on the sensor's reporting mode and the threshold and rounding checks.
 *** aside
 The implementation of the CDP commands below, the content_shell version and
 WebContentsSensorProviderProxy's architecture are documented in more depth in
-[content/browser/generic_sensor's
-README.md](/content/browser/generic_sensor/README.md#Virtual-Sensor-support).
 ***
 
 API users cannot reach //service classes such as `SensorProviderImpl` and
@@ -383,7 +370,6 @@ The base of the user-facing API is in CDP (Chrome DevTools Protocol): the
 `getOverriddenSensorInformation`, `setSensorOverrideEnabled`, and
 `setSensorOverrideReadings` commands in the `Emulation` domain are essentially
 wrappers for the virtual sensor `SensorProvider` Mojo calls that reach
-`SensorProviderImpl` via //content's `WebContentsSensorProviderProxy`.
 
 On top of the CDP layer, there sits the ChromeDriver layer: it implements the
 [WebDriver endpoints described in the Generic Sensor
@@ -403,15 +389,10 @@ run` (or Chromium's `run_wpt_tests.py`), as they are run with content_shell
 rather than Chromium and ChromeDriver.
 
 To allow the tests to work with content_shell, there is a [separate
-implementation](/third_party/blink/web_tests/resources/testdriver-vendor.js) of
 the testdriver.js API that relies on Blink's `Internals` JS API. The Internals
 implementation for the Sensor APIs lives in
-[`internals_sensor.cc`](/third_party/blink/renderer/modules/sensor/testing/internals_sensor.cc).
 It uses [a separate Mojo
-interface](/third_party/blink/public/mojom/sensor/web_sensor_provider_automation.mojom)
 to make virtual sensor calls. This Mojo interface is implemented on the
-//content side by
-[WebTestSensorProviderManager](/content/web_test/browser/web_test_sensor_provider_manager.h),
 which exists only to content_shell running in web tests mode.
 ***
 
@@ -543,7 +524,6 @@ operation so that permission checks (via the [Permissions
 API](https://w3c.github.io/permissions/) are performed before a sensor is
 started.
 
-In Chromium, the permission checks are done in the `//content/browser` side:
 `WebContentsSensorProviderProxy::GetSensor()` invokes
 `PermissionController::RequestPermissionFromCurrentDocument()` and only
 connects to the `//services` side if permission has been granted.
@@ -573,10 +553,7 @@ Features](https://github.com/w3c/webappsec-permissions-policy/blob/main/features
 page lists the current status of different features.
 
 Blink performs checks in
-[`Sensor::Sensor()`](/third_party/blink/renderer/modules/sensor/sensor.cc) by
-calling `AreFeaturesEnabled()`, while the `content/` side also performs checks
 in
-[`FrameSensorProviderProxy`](/content/browser/generic_sensor/frame_sensor_provider_proxy.cc).
 
 #### Reporting values to consumer
 

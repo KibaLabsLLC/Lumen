@@ -5,11 +5,8 @@ This README will serve as a reference for the Chromium implementation of [HTTP C
 The code can be found in the following directories:
 
 *   [/components/client_hints/] (This directory)
-*   [/content/browser/client_hints/]
 *   [/chrome/browser/client_hints/]
-*   [/third_party/blink/common/client_hints/]
 *   [/services/network/public/mojom/web_client_hints_types.mojom] contains the list of all existing Client Hints. Developers adding a new client hint should start from here.
-*   [/third_party/blink/web_tests/external/wpt/client-hints/]
 
 [TOC]
 
@@ -106,7 +103,6 @@ Client Hint preferences are stored in the preferences service as a content setti
 
 This storage is marked as `content_settings::mojom::SessionModel::DURABLE`. This means that the client hint settings are read in from disk on browser start up and loaded into memory. Practically, this means that the client hint settings persist until the user clears site data or cookies for the origin.
 
-The code for reading from and writing to the client hint preferences in content is in [/content/browser/client_hints/client_hints.cc]
 
 The preferences are read on the construction of a `ClientHintsExtendedData` object, which then will use the `FrameTreeNode` (which is where the object gets first party origin and permission policy information) and client hints preferences to calculate what hints should be sent for a given request.
 
@@ -114,7 +110,6 @@ The preferences are written in `ParseAndPersistAcceptCHForNavigation`, which is 
 
 ### Client Hints Infrastructure
 
-The client hints set is passed into the document on commit from [NavigationRequest::CommitNavigation](/content/browser/renderer_host/navigation_request.cc) to the document and is used in [FrameFetchContext::AddClientHintsIfNecessary](/third_party/blink/renderer/core/loader/frame_fetch_context.cc), where all of the relevant client hint information gets filled into the headers to be sent.
 
 ### Critical-CH response header
 
@@ -122,7 +117,6 @@ The Critical-CH retry mechanism is implemented as [content::CriticalClientHintsT
 
 ### ACCEPT_CH restart
 
-The ACCEPT_CH restart mechanism is implemented with the navigation stack. The mojo interface [network::mojom::AcceptCHFrameObserver](/services/network/public/mojom/accept_ch_frame_observer.mojom) is implemented by [content::NavigationURLLoaderImpl](/content/browser/loader/navigation_url_loader_impl.h) and the resulting pipe is passed to the URLLoaderFactory and so on through the [network::ResourceRequest](/services/network/public/cpp/resource_request.h) and related mojo interface.
 
 On the network side, when a TLS socket is selected (either created or re-used from the socket pool) that contains an ACCEPT_CH ALPS frame, it's checked against the headers in the request in [ComputeAcceptCHFrame](/services/network/url_loader.cc), which removes any tokens from the ACCEPT_CH frame that are already present in the request as headers and checks if the result is empty.
 
@@ -162,21 +156,14 @@ Add a new Blink feature, named `ClientHints<HintName>` (without `Sec-CH-UA`) to 
 The canonical enum for client hint tokens is [network::mojom::WebClientHintsType]. Any new token should be added to the end of that list. Along with that:
 
 *   Add the header name to the map in `kClientHintToNameMap` in [/services/network/public/cpp/client_hints.h].
-*   Add an enum value to `WebFeature` in [/third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom] and run [/tools/metrics/histograms/update_use_counter_feature_enum.py] to update the enum in [/tools/metrics/histograms/enums.xml].
-*   Map the hint to the web feature in `MakeClientHintToWebFeatureMap` in [/third_party/blink/renderer/core/loader/frame_client_hints_preferences_context.cc].
-*   Update the `static_assert` for `network::mojom::WebClientHintsType::kMaxValue` in [/content/browser/client_hints/client_hints.cc], leaving a TODO for your implementation.
 *   Add a permissions policy in [/services/network/public/cpp/permissions_policy/permissions_policy_features.json5]. Note that the entries in this file are in lexical order by name.
 *   Add an entry to the end of [/services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom] and run [/tools/metrics/histograms/update_permissions_policy_enum.py] to update [tools/metrics/histograms/enums.xml].
 *   Map the hint to the permissions policy in `MakeClientHintToPolicyFeatureMap` in [/services/network/public/cpp/permissions_policy/client_hints_permissions_policy_mapping.cc].
 *   Add the permissions policy name to:
-    * `third_party/blink/public/devtools_protocol/browser_protocol.pdl`
-    * `third_party/blink/web_tests/virtual/stable/webexposed/feature-policy-features-expected.txt`
-    * `third_party/blink/web_tests/webexposed/feature-policy-features-expected.txt`
 *   Update [/services/network/public/cpp/cors/cors.cc] to include this value in the "safe names", including a brief comment describing the header. Update [/services/network/public/cpp/cors/cors_unittest.cc] to correspond (note that it uses the Title-Cased header name).
 
 If gating the new hint on a feature:
 *   Add a conditional to `VerifyClientHintsReceived` in [/chrome/browser/client_hints/client_hints_browsertest.cc] to skip your new header when the feature is not enabled.
-*   Add a conditional to `IsDisabledByFeature` in [/third_party/blink/common/client_hints/enabled_client_hints.cc], based on your new feature.
 
 TODO(crbug.com/40168503): There should be UseCounters measuring usage, but there are not currently.
 
@@ -187,17 +174,11 @@ At this point, if the hint is gated on a feature, tests should pass when that fe
 As described in "Client-Hint Data Sources" above, client hints are populated in
 several places:
 
- * _UA Hints:_ Included in [`blink::UserAgentMetadata`](/third_party/blink/public/common/user_agent/user_agent_metadata.h) and determined in [`ClientHintsControllerDelegate`](/content/public/browser/client_hints_controller_delegate.h) for navigation fetches and [`ContentBrowserClient`](/content/public/browser/content_browser_client.h) for programmatic access and subresource fetches.
- * _navigation fetches:_ [`content::AddNavigationRequestClientHintsHeaders`](/content/browser/client_hints/client_hints.cc) and `content::AddRequestClientHintsHeaders`.
- * _subresource fetches:_ [BaseFetchContext::AddClientHintsIfNecessary](/third_party/blink/renderer/core/loader/base_fetch_context.cc). If you need frame-based information, this should be added to [ClientHintsImageInfo](/third_party/blink/renderer/core/loader/base_fetch_context.cc), which is populated in [FrameFetchContext::AddClientHintsIfNecessary](/third_party/blink/renderer/core/loader/frame_fetch_context.cc)
 
 After updating these sites to populate the hint, update the various tests for this new header. This includes WPTs, Webview Java tests, and browsertests.
 
 ### Devtools Backend
 
-* Any addition to [`blink::UserAgentMetadata`](/third_party/blink/public/common/user_agent/user_agent_metadata.h) also needs to extend the related Chrome Devtools Protocol API calls, namely `setUserAgentOverride`. The backend implementation can be found in [/third_party/blink/renderer/core/inspector/inspector_emulation_agent.h], and the UserAgentMetadata type in [/third_party/blink/public/devtools_protocol/browser_protocol.pdl] will also need to be extended.
-* Update overridden function `SetUserAgentOverride` in [/third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc], and [/content/browser/devtools/protocol/emulation_handler.cc].
-* Add the new client hint to [/third_party/blink/web_tests/http/tests/inspector-protocol/emulation/resources/set-accept-ch.php] and update tests in [/third_party/blink/web_tests/http/tests/inspector-protocol/emulation/emulation-user-agent-metadata-override.js].
 
 ### Devtools Frontend
 
@@ -213,36 +194,15 @@ Devtools frontend source code is in a different branch [devtools/devtools-fronte
 [/chrome/test/data/client_hints/]: /chrome/test/data/client_hints/
 [client_hints::ClientHints]: /components/client_hints/browser/client_hints.h
 [/components/client_hints/]: /components/client_hints/
-[/content/browser/client_hints/client_hints.cc]: /content/browser/client_hints/client_hints.cc
-[/content/browser/client_hints/]: /content/browser/client_hints/
-[content::BrowserContext]: /content/public/browser/browser_context.h
-[/content/browser/devtools/protocol/emulation_handler.cc]: /content/browser/devtools/protocol/emulation_handler.cc
-[content::ClientHintsControllerDelegate]: /content/public/browser/client_hints_controller_delegate.h
-[content::CriticalClientHintsThrottle]: /content/browser/client_hints/critical_client_hints_throttle.h
 [network::mojom::WebClientHintsType]: /services/network/public/mojom/web_client_hints_types.mojom
 [/services/network/public/cpp/client_hints.cc]: /services/network/public/cpp/client_hints.cc
 [/services/network/public/cpp/cors/cors.cc]: /services/network/public/cpp/cors/cors.cc
 [/services/network/public/cpp/cors/cors_unittest.cc]: /services/network/public/cpp/cors/cors_unittest.cc
 [/services/network/public/mojom/web_client_hints_types.mojom]: /services/network/public/mojom/web_client_hints_types.mojom
-[/third_party/blink/common/client_hints/client_hints.cc]: /third_party/blink/common/client_hints/client_hints.cc
-[/third_party/blink/common/client_hints/enabled_client_hints.cc]: /third_party/blink/common/client_hints/enabled_client_hints.cc
-[/third_party/blink/common/client_hints/]: /third_party/blink/common/client_hints/
 [/third_party/blink/common/features.cc]: /third_party/blink/common/features.cc
 [/third_party/blink/public/common/features.h]: /third_party/blink/public/common/features.h
-[/third_party/blink/public/devtools_protocol/browser_protocol.pdl]: /third_party/blink/public/devtools_protocol/browser_protocol.pdl
 [/services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom]: /services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom
-[/third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom]: /third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom
-[/third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc]: /third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc
-[/third_party/blink/renderer/core/inspector/inspector_emulation_agent.h]: /third_party/blink/renderer/core/inspector/inspector_emulation_agent.h
-[/third_party/blink/renderer/core/loader/frame_client_hints_preferences_context.cc]: /third_party/blink/renderer/core/loader/frame_client_hints_preferences_context.cc
 [/services/network/public/cpp/permissions_policy/permissions_policy_features.json5]: /services/network/public/cpp/permissions_policy/permissions_policy_features.json5
-[/third_party/blink/web_tests/external/wpt/client-hints/resources/clienthintslist.py]: /third_party/blink/web_tests/external/wpt/client-hints/resources/clienthintslist.py
-[/third_party/blink/web_tests/external/wpt/client-hints/resources/export.js]: /third_party/blink/web_tests/external/wpt/client-hints/resources/export.js
-[/third_party/blink/web_tests/external/wpt/client-hints/]: /third_party/blink/web_tests/external/wpt/client-hints/
-[/third_party/blink/web_tests/http/tests/inspector-protocol/emulation/emulation-user-agent-metadata-override.js]: /third_party/blink/web_tests/http/tests/inspector-protocol/emulation/emulation-user-agent-metadata-override.js
-[/third_party/blink/web_tests/http/tests/inspector-protocol/emulation/resources/set-accept-ch.php]: /third_party/blink/web_tests/http/tests/inspector-protocol/emulation/resources/set-accept-ch.php
-[/third_party/blink/web_tests/virtual/stable/webexposed/feature-policy-features-expected.txt]: /third_party/blink/web_tests/virtual/stable/webexposed/feature-policy-features-expected.txt
-[/third_party/blink/web_tests/webexposed/feature-policy-features-expected.txt]: /third_party/blink/web_tests/webexposed/feature-policy-features-expected.txt
 [/third_party/devtools-frontend/src/front_end/generated/InspectorBackendCommands.js]: https://chromium.googlesource.com/devtools/devtools-frontend/+/main/front_end/generated/InspectorBackendCommands.js
 [/third_party/devtools-frontend/src/front_end/generated/protocol.d.ts]: /third_party/devtools-frontend/src/front_end/generated/protocol.d.ts
 [/third_party/devtools-frontend/src/third_party/blink/public/devtools_protocol/browser_protocol.json]: https://chromium.googlesource.com/devtools/devtools-frontend/+/main/third_party/blink/public/devtools_protocol/browser_protocol.json

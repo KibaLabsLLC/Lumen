@@ -80,7 +80,6 @@ ALLOWED_PREFIXES = {
     '//base:',
     '//chrome/browser/',
     '//components/',
-    '//content/',
     '//ui/',
     '//url:',
 }

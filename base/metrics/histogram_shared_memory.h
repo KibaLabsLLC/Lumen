@@ -42,7 +42,7 @@ struct BASE_EXPORT HistogramSharedMemory {
   // data for the allocator name (i.e., a string literal or static constant
   // character array).
   struct BASE_EXPORT Config {
-    const int process_type;  // See: content/public/common/process_type.h
+    const int process_type;
     const std::string_view allocator_name;
     const size_t memory_size_bytes;
   };

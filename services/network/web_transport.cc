@@ -1235,7 +1235,6 @@ void WebTransport::OnLocalNetworkAccessCheck(
   // https, so there is no need for mixed content check bypasses.
   //
   // WebTransport has no `url_load_options` available for overriding in
-  // content/public/browser/content_browser_client.h.
   LocalNetworkAccessChecker checker(
       url_, origin_,
       /*required_ip_address_space=*/network::mojom::IPAddressSpace::kUnknown,

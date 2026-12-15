@@ -350,7 +350,6 @@ The core classes are highlighted.
 * [`CookieSettings`](/services/network/cookie_settings.h)
 
     Keeps track of the content settings (per-profile
-    [permissions](/components/permissions/README.md) for types of
     content that a given origin is allowed to use) for cookies, such as the
     user's third-party cookie blocking settings, origins/domains with
     third-party cookie blocking exceptions or "legacy" access settings.
@@ -373,7 +372,6 @@ The core classes are highlighted.
 ### Elsewhere
 
 * [`CookieAccessObserver`](/services/network/public/mojom/cookie_access_observer.mojom)
-  and [`WebContentsObserver`](/content/public/browser/web_contents_observer.h)
 
     `CookieAccessObserver` is a mojo interface used to observe attempts to
     access (read or write) cookies. It is implemented by `NavigationHandle` and
@@ -396,12 +394,10 @@ The core classes are highlighted.
     various `chrome://settings` pages). Populated with info from
     `PageSpecificContentSettings`.
 
-* [`CookieJar`](/third_party/blink/renderer/core/loader/cookie_jar.h)
 
     Implements the `document.cookie` API in the renderer by requesting a
     `RestrictedCookieManager` from the browser.
 
-* [`CookieStore`](/third_party/blink/renderer/modules/cookie_store/cookie_store.h)
 
     Implements the JavaScript
     [CookieStore API](https://wicg.github.io/cookie-store/) in the renderer by

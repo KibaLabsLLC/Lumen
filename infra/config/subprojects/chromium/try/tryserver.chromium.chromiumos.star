@@ -77,7 +77,6 @@ try_.builder(
     contact_team_email = "chromeos-chrome-build@google.com",
     cq_settings = try_.cq_settings(
         location_filters = [
-            "content/gpu/.+",
             "media/.+",
         ],
     ),

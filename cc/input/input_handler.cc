@@ -1916,7 +1916,6 @@ ScrollNode* InputHandler::GetNodeToScroll(ScrollNode* node) const {
   // document/LayoutView contents; however, in some situations Blink may choose
   // a sub-scroller (div, iframe) that should scroll with "viewport" behavior.
   // The "root scroller" is the node designated as the outer viewport in CC.
-  // See third_party/blink/renderer/core/page/scrolling/README.md for details.
   //
   // "Viewport" scrolling ensures generation of overscroll events, top controls
   // movement, as well as correct multi-viewport panning in pinch-zoom and

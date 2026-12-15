@@ -83,13 +83,11 @@ include = [
 # (`rules`), while multi-rule sets live in formatted `.txt` files under
 # `//third_party/rust/icu4x_data/transliterators/` (`rules_file`).
 
-# `NormalizeForAddress` (`//components/autofill/core/browser/data_model/transliterator.cc`)
 [[transliterators.custom]]
 bcp47_id = "und-t-und-x0-afill"
 aliases = ["NormalizeForAddress"]
 rules = "::NFD; ::[:Nonspacing Mark:] Remove; ::Lower; ::NFC; ::Latin-ASCII;"
 
-# `DE_NormalizForAddress` (`//components/autofill/core/browser/data_model/transliterator.cc`)
 [[transliterators.custom]]
 bcp47_id = "und-t-und-x0-afillde"
 rules_file = "third_party/rust/icu4x_data/transliterators/de_normalize_for_address.txt"

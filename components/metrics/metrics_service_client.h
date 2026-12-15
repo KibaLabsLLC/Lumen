@@ -182,7 +182,6 @@ class MetricsServiceClient {
   virtual bool IsOnCellularConnection();
 
   // Returns true iff UKM is allowed for all profiles.
-  // See //components/ukm/observers/ukm_consent_state_observer.h for details.
   virtual bool IsUkmAllowedForAllProfiles();
 
   // Returns true iff DWA is allowed for all profiles.

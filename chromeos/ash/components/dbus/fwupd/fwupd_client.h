@@ -24,7 +24,6 @@ namespace base {
 class FilePath;
 }
 
-// Enum from ash/webui/firmware_update_ui/firmware_update.mojom mirrored here
 // to avoid an illegal include from ash/webui.
 enum DeviceRequestId {
   kDoNotPowerOff,

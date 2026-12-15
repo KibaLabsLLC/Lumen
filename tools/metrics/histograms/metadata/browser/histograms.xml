@@ -22,24 +22,6 @@ chromium-metrics-reviews@google.com.
 
 <histograms>
 
-<!-- LINT.IfChange(NoSpareRendererReason) -->
-
-<variants name="NoSpareRendererReason">
-  <variant name="MemoryPressure"/>
-  <variant name="NotEnabled"/>
-  <variant name="NotYetCreated"/>
-  <variant name="NotYetCreatedAfterWarmup"/>
-  <variant name="NotYetCreatedFirstLaunch"/>
-  <variant name="OnceBackgrounded"/>
-  <variant name="ProcessExited"/>
-  <variant name="ProcessHostDestroyed"/>
-  <variant name="ProcessLimit"/>
-  <variant name="TakenByPreviousNavigation"/>
-  <variant name="Timeout"/>
-</variants>
-
-<!-- LINT.ThenChange(//content/browser/renderer_host/spare_render_process_host_manager_impl.h:NoSpareRendererReason) -->
-
 <!-- LINT.IfChange(SidePanelAnimationType) -->
 
 <variants name="SidePanelAnimationType">
@@ -1530,48 +1512,6 @@ chromium-metrics-reviews@google.com.
     kNoSparePresent is recorded in the UMA
     BrowserRenderProcessHost.SpareProcessMaybeTakeAction.
   </summary>
-</histogram>
-
-<histogram
-    name="BrowserRenderProcessHost.NoSpareRenderer.AllocationSource.{NoSpareRendererReason}"
-    enum="ProcessAllocationSource" expires_after="2027-05-23">
-  <owner>gjc@google.com</owner>
-  <owner>chrome-loading@google.com</owner>
-  <summary>
-    Records the detailed allocation source of the process when calling
-    SpareRenderProcessHostManagerImpl::MaybeTakeSpare if there is no spare
-    renderer. The UMA is recorded when the corresponding NoSpareRendererReason
-    is recorded in the UMA BrowserRenderProcessHost.NoSparePresentReason2.
-  </summary>
-  <token key="NoSpareRendererReason" variants="NoSpareRendererReason"/>
-</histogram>
-
-<histogram
-    name="BrowserRenderProcessHost.NoSpareRenderer.ForCOOP.{NoSpareRendererReason}"
-    enum="Boolean" expires_after="2026-09-20">
-  <owner>gjc@google.com</owner>
-  <owner>chrome-loading@google.com</owner>
-  <summary>
-    Records whether the process creation is caused by a COOP header when calling
-    SpareRenderProcessHostManagerImpl::MaybeTakeSpare if there is no spare
-    renderer. The UMA is recorded when NavigationRequest is recorded in the UMA
-    BrowserRenderProcessHost.NoSpareRenderer.AllocationSource.{NoSpareRendererReason}.
-  </summary>
-  <token key="NoSpareRendererReason" variants="NoSpareRendererReason"/>
-</histogram>
-
-<histogram
-    name="BrowserRenderProcessHost.NoSpareRenderer.NavigationStage.{NoSpareRendererReason}"
-    enum="ProcessAllocationNavigationStage" expires_after="2026-09-13">
-  <owner>gjc@google.com</owner>
-  <owner>chrome-loading@google.com</owner>
-  <summary>
-    Records the detailed navigation stage of the process when calling
-    SpareRenderProcessHostManagerImpl::MaybeTakeSpare if there is no spare
-    renderer. The UMA is recorded when NavigationRequest is recorded in the UMA
-    BrowserRenderProcessHost.NoSpareRenderer.AllocationSource.{NoSpareRendererReason}.
-  </summary>
-  <token key="NoSpareRendererReason" variants="NoSpareRendererReason"/>
 </histogram>
 
 <histogram name="BrowserRenderProcessHost.ProcessPerSiteMainFrameLimit"

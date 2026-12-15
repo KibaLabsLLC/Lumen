@@ -889,12 +889,8 @@ ci.thin_tester(
                     # builders when WebDriver BiDi, ChromeDriver or the common
                     # CDP backend is touched. CI builders always run it.
                     location_filters = [
-                        "third_party/chromium-bidi/.+",
                         "chrome/test/chromedriver/.+",
-                        "content/browser/devtools/.+",
                         "chrome/browser/devtools/.+",
-                        "third_party/blink/public/devtools_protocol/.+",
-                        "third_party/blink/renderer/core/inspector/.+",
                     ],
                     swarming = targets.swarming(
                         shards = 8,

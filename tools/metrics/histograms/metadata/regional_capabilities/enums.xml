@@ -25,47 +25,6 @@ chromium-metrics-reviews@google.com.
 
 <enums>
 
-<!-- LINT.IfChange(ActiveRegionalProgram) -->
-
-<enum name="ActiveRegionalProgram">
-  <int value="0" label="Unknown">This value is not emitted by the client.</int>
-  <int value="1" label="Default"/>
-  <int value="2" label="Mixed">
-    There is more than one non-Default program (eg. Waffle and Taiyaki). If
-    there is one non-Default program then the value of that program is emitted.
-  </int>
-  <int value="3" label="Waffle"/>
-  <int value="4" label="Taiyaki"/>
-  <int value="5" label="Scone"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.h:ActiveRegionalProgram) -->
-
-<!-- LINT.IfChange(AndroidProgramResolution) -->
-
-<enum name="AndroidProgramResolution">
-  <int value="0" label="Success">
-    The program obtained from Android was successfully applied to Chrome
-  </int>
-  <int value="1" label="DefaultForOutOfProgramCountry">
-    The program obtained from Android is not consistent with the active country.
-    Falling back to using the Default program in Chrome for this session.
-  </int>
-</enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.h:AndroidProgramResolution) -->
-
-<!-- LINT.IfChange(CountryMatchingStatus) -->
-
-<enum name="CountryMatchingStatus">
-  <int value="1" label="CountryMissing"/>
-  <int value="2" label="VariationsCountryMissing"/>
-  <int value="3" label="MatchesVariationsLatest"/>
-  <int value="4" label="DoesNotMatchVariationsLatest"/>
-</enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.cc:CountryMatchingStatus) -->
-
 <!-- LINT.IfChange(LoadedCapabilitiesCountrySource) -->
 
 <enum name="LoadedCapabilitiesCountrySource">
@@ -79,8 +38,6 @@ chromium-metrics-reviews@google.com.
   <int value="6" label="Current country selected"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.h:LoadedCountrySource) -->
-
 <!-- LINT.IfChange(RegionalCapabilitiesFunnelStage) -->
 
 <enum name="RegionalCapabilitiesFunnelStage">
@@ -90,8 +47,6 @@ chromium-metrics-reviews@google.com.
   <int value="3" label="NotEligible"/>
 </enum>
 
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.h:FunnelStage) -->
-
 <!-- LINT.IfChange(RegionalProgramAndLocationMatch) -->
 
 <enum name="RegionalProgramAndLocationMatch">
@@ -99,8 +54,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="SameRegionAsProgram"/>
   <int value="2" label="NoMatch"/>
 </enum>
-
-<!-- LINT.ThenChange(/components/regional_capabilities/regional_capabilities_metrics.h:ProgramAndLocationMatch) -->
 
 <!-- LINT.IfChange(RegionalProgramSpecificExclusion) -->
 
@@ -116,8 +69,6 @@ chromium-metrics-reviews@google.com.
     active program. Recorded on each evaluation of the validity of the choice.
   </int>
 </enum>
-
-<!-- LINT.ThenChange(//components/regional_capabilities/regional_capabilities_metrics.h:ProgramSpecificExclusion) -->
 
 </enums>
 

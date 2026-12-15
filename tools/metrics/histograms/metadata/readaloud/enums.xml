@@ -101,13 +101,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="Default search engine is not Google"/>
 </enum>
 
-<!-- LINT.IfChange(ReadAloudOverviewModelExecutionAbortReason) -->
-
-<enum name="ReadAloudOverviewModelExecutionAbortReason">
-  <int value="0" label="Null OptimizationGuideKeyedService"/>
-  <int value="1" label="Empty page content"/>
-</enum>
-
 <!-- LINT.ThenChange(//chrome/browser/readaloud/audio_generation/overview_generation_broker.h:OverviewModelExecutionAbortReason) -->
 
 <!-- LINT.IfChange(ReadAloudOverviewModelExecutionServerResult) -->
@@ -139,17 +132,6 @@ chromium-metrics-reviews@google.com.
   <int value="5" label="2.0x"/>
   <int value="6" label="3.0x"/>
   <int value="7" label="4.0x"/>
-</enum>
-
-<!-- LINT.IfChange(ReadAloudStandardPlaybackOutcome) -->
-
-<enum name="ReadAloudStandardPlaybackOutcome">
-  <int value="0" label="Success"/>
-  <int value="1" label="Distillation failed"/>
-  <int value="2" label="Empty content"/>
-  <int value="3" label="Initial synthesis failed"/>
-  <int value="4" label="Play on ready timeout"/>
-  <int value="5" label="Utility disconnected"/>
 </enum>
 
 <!-- LINT.ThenChange(//chrome/browser/readaloud/read_aloud_service.h:StandardPlaybackOutcome) -->

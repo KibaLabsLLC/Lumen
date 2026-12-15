@@ -22,13 +22,10 @@ chrome/android/java/res
 chrome/app/theme
 chrome/browser/resources
 chrome/renderer/resources
-content/public/android/java/res
-content/shell/resources
 remoting/resources
 ui/android/java/res
 ui/resources
 ui/chromeos/resources
-ui/webui/resources/images
 "
 
 # Files larger than this file size (in bytes) will

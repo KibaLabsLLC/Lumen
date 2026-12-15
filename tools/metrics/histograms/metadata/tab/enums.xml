@@ -89,23 +89,6 @@ chromium-metrics-reviews@google.com.
   <int value="1" label="ShowAll"/>
 </enum>
 
-<!-- LINT.IfChange(DeviceType) -->
-
-<enum name="DeviceType">
-  <int value="0" label="Unknown"/>
-  <int value="1" label="Local"/>
-  <int value="2" label="Windows"/>
-  <int value="3" label="Mac"/>
-  <int value="4" label="Linux"/>
-  <int value="5" label="Chrome OS"/>
-  <int value="6" label="Android Phone"/>
-  <int value="7" label="Android Tablet"/>
-  <int value="8" label="IOS Phone"/>
-  <int value="9" label="IOS Tablet"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/saved_tab_groups/internal/tab_group_sync_metrics_logger_impl.h:DeviceType) -->
-
 <!-- LINT.IfChange(DiscardPageOnUIThreadOutcome) -->
 
 <enum name="DiscardPageOnUIThreadOutcome">
@@ -181,8 +164,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Converted to saved group from UI"/>
 </enum>
 
-<!-- LINT.ThenChange(//components/saved_tab_groups/public/types.h:ClosingSource) -->
-
 <!-- LINT.IfChange(GroupOpeningSource) -->
 
 <enum name="GroupOpeningSource">
@@ -201,8 +182,6 @@ chromium-metrics-reviews@google.com.
   <int value="10" label="Open from toast action"/>
   <int value="11" label="Opened from projects panel"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/saved_tab_groups/public/types.h:OpeningSource) -->
 
 <enum name="HistoricalSaverCloseType">
   <int value="0" label="Tab"/>
@@ -347,20 +326,6 @@ chromium-metrics-reviews@google.com.
   <int value="14" label="Read all metadata failed"/>
   <int value="15" label="Read all metadata success"/>
 </enum>
-
-<!-- LINT.ThenChange(//components/saved_tab_groups/stats.h:MigrationResult) -->
-
-<!-- LINT.IfChange(SharedTabGroupDataLoadFromDiskResult) -->
-
-<enum name="SharedTabGroupDataLoadFromDiskResult">
-  <int value="0" label="Success"/>
-  <int value="1" label="Failed to parse"/>
-  <int value="2" label="Unexpected guid"/>
-  <int value="3" label="Missing collaboration id"/>
-  <int value="4" label="Missing group and tab"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/saved_tab_groups/internal/stats.h:SharedTabGroupDataLoadFromDiskResult) -->
 
 <!-- LINT.IfChange(SharedTabGroupManageTypeDesktop) -->
 
@@ -553,16 +518,6 @@ chromium-metrics-reviews@google.com.
 
 <!-- LINT.ThenChange(//chrome/browser/ui/tabs/tab_creation_metrics_controller.h:TabGroupingTransitionType) -->
 
-<!-- LINT.IfChange(TabGroupLoadedEmptiness)-->
-
-<enum name="TabGroupLoadedEmptiness">
-  <int value="0" label="Not empty"/>
-  <int value="1" label="Already empty"/>
-  <int value="2" label="Became empty after removing duplicates"/>
-</enum>
-
-<!-- LINT.ThenChange(//components/saved_tab_groups/internal/stats.cc:TabGroupLoadedEmptiness) -->
-
 <!-- LINT.IfChange(TabGroupMenuAction) -->
 
 <enum name="TabGroupMenuAction">
@@ -603,19 +558,6 @@ chromium-metrics-reviews@google.com.
 </enum>
 
 <!-- LINT.ThenChange(//chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabPersistentStoreImpl.java:TabRestoreMethod) -->
-
-<!-- LINT.IfChange(TabSearchCloseAction) -->
-
-<enum name="TabSearchCloseAction">
-  <int value="0" label="No action taken"/>
-  <int value="1" label="Closed tab"/>
-  <int value="2" label="Opened recent tab"/>
-  <int value="3" label="Switched tab"/>
-  <int value="4" label="Opened recent tab and closed tab"/>
-  <int value="5" label="Switched tab and closed tab"/>
-</enum>
-
-<!-- LINT.ThenChange(//chrome/browser/ui/webui/tab_search/tab_search_page_handler.h:TabSearchCloseAction) -->
 
 <enum name="TabSearchOpenActions">
   <int value="0" label="User opened the Tab Search UI via a mouse click"/>

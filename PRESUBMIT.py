@@ -109,9 +109,7 @@ _TEST_CODE_EXCLUDED_PATHS = (
     r'.+sync_service_impl_harness%s' % _IMPLEMENTATION_EXTENSIONS,
     r'.*/(test|tool(s)?)/.*',
     # content_shell is used for running content_browsertests.
-    r'content/shell/.*',
     # Web test harness.
-    r'content/web_test/.*',
     # Non-production example code.
     r'mojo/examples/.*',
     # Launcher for running iOS tests on the simulator.
@@ -119,7 +117,6 @@ _TEST_CODE_EXCLUDED_PATHS = (
     # EarlGrey app side code for tests.
     r'ios/.*_app_interface\.mm$',
     # Views Examples code
-    r'ui/views/examples/.*',
     # Chromium Codelab
     r'codelabs/*',
 )
@@ -170,7 +167,6 @@ _BANNED_JAVA_IMPORTS: Sequence[BanRule] = (
                 r'net/android/javatests/src/org/chromium/net/'
                 r'AndroidProxySelectorTest\.java'
             ),
-            r'components/cronet/',
             r'third_party/robolectric/local/',
         ),
     ),
@@ -190,7 +186,6 @@ _BANNED_JAVA_IMPORTS: Sequence[BanRule] = (
             'org.chromium.base.test.BaseActivityTestRule instead.',
         ),
         True,
-        excluded_paths=('components/cronet/',),
     ),
     BanRule(
         'import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;',
@@ -399,21 +394,6 @@ _BANNED_JAVASCRIPT_FUNCTIONS: Sequence[BanRule] = (
         True,
         (
             r'^(?!ash\/webui).+',
-            # TODO(crbug.com/1385601): pre-existing violations still need to be
-            # cleaned up.
-            'ash/webui/common/resources/cr.m.js',
-            'ash/webui/common/resources/multidevice_setup/multidevice_setup_browser_proxy.js',
-            'ash/webui/common/resources/quick_unlock/lock_screen_constants.ts',
-            'ash/webui/common/resources/smb_shares/smb_browser_proxy.js',
-            'ash/webui/connectivity_diagnostics/resources/connectivity_diagnostics.ts',
-            'ash/webui/diagnostics_ui/resources/diagnostics_browser_proxy.ts',
-            'ash/webui/multidevice_debug/resources/logs.js',
-            'ash/webui/multidevice_debug/resources/webui.js',
-            'ash/webui/projector_app/resources/annotator/trusted/annotator_browser_proxy.js',
-            'ash/webui/projector_app/resources/app/trusted/projector_browser_proxy.js',
-            # TODO(b/301634378): Remove violation exception once Scanning App
-            # migrated off usage of `chrome.send`.
-            'ash/webui/scanning/resources/scanning_browser_proxy.ts',
         ),
     ),
 )
@@ -562,7 +542,6 @@ _BANNED_IOS_OBJC_FUNCTIONS = (
             # App extensions have restricted dependencies and thus can't use the
             # wrappers.
             r'^ios/chrome/\w+_extension/',
-            # content/ cannot depend on ios/chrome/, so use UIKit directly.
             r'^content/',
         ),
     ),
@@ -976,7 +955,6 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             # TODO(https://crbug.com/1380528): These are all unsanctioned uses of
             # the standard library's random number generators, and should be
             # migrated to the //base equivalent.
-            r'ash/ambient/model/ambient_topic_queue\.cc',
             r'base/allocator/partition_allocator/src/partition_alloc/partition_alloc_unittest\.cc',
             r'base/test/launcher/test_launcher\.cc',
             r'cc/metrics/video_playback_roughness_reporter_unittest\.cc',
@@ -988,9 +966,7 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             r'chrome/browser/web_applications/test/web_app_test_utils\.cc',
             r'chromeos/ash/components/memory/userspace_swap/swap_storage_unittest\.cc',
             r'chromeos/ash/components/memory/userspace_swap/userspace_swap\.cc',
-            r'components/omnibox/browser/history_quick_provider_performance_unittest\.cc',
             r'components/zucchini/disassembler_elf_unittest\.cc',
-            r'components/regional_capabilities/regional_capabilities_utils.cc',
             # Do not add new entries to this list. If you have a use case which is
             # not satisfied by the current APIs (i.e. you need an explicitly-seeded
             # sequence, or stability of some sort is required), please contact
@@ -1079,15 +1055,10 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             r'base/debug/buffered_dwarf_reader\.cc',
             r'base/debug/buffered_dwarf_reader\.h',
             # Needed to use QUICHE API.
-            r'components/private_ai/phosphor/.*',
             r'net/quic/dedicated_web_transport_http3_client\.cc',
             r'net/third_party/quiche/overrides/quiche_platform_impl/quiche_stack_trace_impl\.*',
             r'services/network/web_transport\.cc',
             # Needed to implement WebRTC interfaces.
-            r'third_party/blink/renderer/modules/peerconnection/mock_peer_connection_impl\.h',
-            r'third_party/blink/renderer/modules/peerconnection/rtc_transport/rtc_transport\.cc',
-            r'third_party/blink/renderer/platform/webrtc/webrtc_video_frame_adapter\.cc',
-            r'third_party/blink/renderer/platform/webrtc/webrtc_video_frame_adapter\.h',
             # Needed to implement Dawn wire interfaces.
             r'gpu/command_buffer/client/dawn_client_memory_transfer_service\.cc',
             r'gpu/command_buffer/client/dawn_client_memory_transfer_service\.h',
@@ -1099,8 +1070,6 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             r'gpu/command_buffer/service/dawn_service_serializer\.cc',
             r'gpu/command_buffer/service/dawn_service_serializer\.h',
             r'gpu/command_buffer/service/dawn_wire_server\.cc',
-            r'third_party/blink/renderer/platform/graphics/gpu/dawn_command_serializers\.cc',
-            r'third_party/blink/renderer/platform/graphics/gpu/dawn_command_serializers\.h',
             # Clang tools do not depend on //base. Some are even emitting
             # std::span rewrite for non chromium projects.
             r'^tools/clang/.*',
@@ -1118,8 +1087,6 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             # Needed to use liburlpattern API.
             r'components/url_pattern/.*',
             r'services/network/shared_dictionary/simple_url_pattern_matcher\.cc',
-            r'third_party/blink/renderer/core/url_pattern/.*',
-            r'third_party/blink/renderer/modules/manifest/manifest_parser\.cc',
             # Needed to use QUICHE API.
             r'net/quic/dedicated_web_transport_http3_client\.cc',
             # Needed to use Ink API.
@@ -1233,8 +1200,6 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             r'services/tracing/public/cpp/perfetto/producer_test_utils\.cc',
             r'services/tracing/public/cpp/perfetto/producer_test_utils\.h',
             # Required for interop with the third-party webrtc library.
-            r'third_party/blink/renderer/modules/peerconnection/mock_peer_connection_impl\.cc',
-            r'third_party/blink/renderer/modules/peerconnection/mock_peer_connection_impl\.h',
             # TODO(https://crbug.com/1364577): Various uses that should be
             # migrated to something else.
             # Should use base::OnceCallback or base::RepeatingCallback.
@@ -1256,17 +1221,13 @@ _BANNED_CPP_FUNCTIONS: Sequence[BanRule] = (
             r'chromeos/ash/services/libassistant/device_settings_controller\.cc',
             r'components/browser_ui/client_certificate/android/ssl_client_certificate_request\.cc',
             r'components/gwp_asan/client/sampling_malloc_shims_unittest\.cc',
-            r'content/browser/font_unique_name_lookup/font_unique_name_lookup_unittest\.cc',
             # Does not need std::function at all.
-            r'components/omnibox/browser/autocomplete_result\.cc',
             r'device/fido/win/webauthn_api\.cc',
             r'media/audio/alsa/alsa_util\.cc',
             r'media/remoting/stream_provider\.h',
             r'sql/vfs_wrapper\.cc',
             # TODO(https://crbug.com/1364585): Remove usage and exception list
             # entries.
-            r'extensions/renderer/api/automation/automation_internal_custom_bindings\.cc',
-            r'extensions/renderer/api/automation/automation_internal_custom_bindings\.h',
             # TODO(https://crbug.com/1364579): Remove usage and exception list
             # entry.
             r'ui/views/controls/focus_ring\.h',
@@ -2741,7 +2702,7 @@ _DEPRECATED_SYNC_CONSENT_FUNCTION_WARNING = (
     'that also supports signin::ConsentLevel::kSignin when appropriate. It is '
     'safe to ignore this warning if you are just moving an existing call, or if '
     'you want special handling for users in the legacy state. In doubt, reach '
-    'out to //components/sync/OWNERS.',
+    'out to the relevant component owners.',
 )
 
 
@@ -2964,16 +2925,10 @@ _GENERIC_PYDEPS_FILES = [
     'chrome/test/media/performance/openscreen_remoting_performance_test.pydeps',
     'chrome/test/media/performance/videostack_performance_test.pydeps',
     'chromecast/resource_sizes/chromecast_resource_sizes.pydeps',
-    'components/autofill/core/browser/data_model/autofill_ai/transpile_entity_schema.pydeps',
-    'components/cronet/tools/check_combined_proguard_file.pydeps',
-    'components/cronet/tools/generate_proguard_file.pydeps',
-    'components/cronet/tools/jar_src.pydeps',
     'components/language/content/browser/ulp_language_code_locator/ulp_serialized_to_static_c.pydeps',
     'components/module_installer/android/module_desc_java.pydeps',
     'components/module_installer/android/module_interface_processor.pydeps',
-    'components/policy/tools/template_writers/template_formatter.pydeps',
     'components/zucchini/fuzzers/generate_fuzzer_data.pydeps',
-    'content/public/android/generate_child_service.pydeps',
     'fuchsia_web/av_testing/av_sync_tests.pydeps',
     'remoting/tools/build/remoting_copy_locales.pydeps',
     'remoting/tools/build/remoting_localize.pydeps',
@@ -2983,8 +2938,6 @@ _GENERIC_PYDEPS_FILES = [
     'testing/merge_scripts/code_coverage/merge_results.pydeps',
     'testing/merge_scripts/code_coverage/merge_steps.pydeps',
     'third_party/android_platform/development/scripts/stack.pydeps',
-    'third_party/blink/tools/blinkpy/web_tests/merge_results.pydeps',
-    'third_party/blink/tools/merge_web_test_results.pydeps',
     'tools/android/layout_inspector/run_server.pydeps',
     'tools/android/layout_inspector/run_server_test.pydeps',
     'tools/binary_size/sizes.pydeps',
@@ -4497,45 +4450,6 @@ def CheckNoAuraWindowPropertyHInHeaders(input_api, output_api):
     return results
 
 
-def CheckNoInternalHeapIncludes(input_api, output_api):
-    """Makes sure we don't include any headers from
-    third_party/blink/renderer/platform/heap/impl or
-    third_party/blink/renderer/platform/heap/v8_wrapper from files outside of
-    third_party/blink/renderer/platform/heap
-    """
-    if not _HasCPlusPlusFiles(input_api):
-        return []
-    impl_pattern = input_api.re.compile(
-        r'^\s*#include\s*"third_party/blink/renderer/platform/heap/impl/.*"'
-    )
-    v8_wrapper_pattern = input_api.re.compile(
-        r'^\s*#include\s*"third_party/blink/renderer/platform/heap/v8_wrapper/.*"'
-    )
-    file_filter = lambda f: (  # noqa: E731
-        not input_api.re.match(
-            r'^third_party/blink/renderer/platform/heap/.*', f.UnixLocalPath()
-        )
-    )
-    errors = []
-
-    for f in input_api.AffectedFiles(file_filter=file_filter):
-        for line_num, line in f.ChangedContents():
-            if impl_pattern.match(line) or v8_wrapper_pattern.match(line):
-                errors.append('    %s:%d' % (f.LocalPath(), line_num))
-
-    results = []
-    if errors:
-        results.append(
-            output_api.PresubmitError(
-                'Do not include files from third_party/blink/renderer/platform/heap/impl'
-                ' or third_party/blink/renderer/platform/heap/v8_wrapper. Use the '
-                'relevant counterparts from third_party/blink/renderer/platform/heap',
-                errors,
-            )
-        )
-    return results
-
-
 def _CheckForVersionControlConflictsInFile(input_api, f):
     pattern = input_api.re.compile('^(?:<<<<<<<|>>>>>>>) |^=======$')
     errors = []
@@ -4606,7 +4520,7 @@ def CheckHardcodedGoogleHostsInLowerLayers(input_api, output_api):
         """Filter function for use with input_api.AffectedSourceFiles,
         below.  This filters out everything except non-test files from
         top-level directories that generally speaking should not hard-code
-        service URLs (e.g. src/android_webview/, src/content/ and others).
+        service URLs (e.g. src/android_webview/ and others).
         """
         return input_api.FilterSourceFile(
             affected_file,
@@ -5803,11 +5717,8 @@ def _CheckChangeForIpcSecurityOwners(input_api):
         # These third_party directories do not contain IPCs, but contain files
         # matching the above patterns, which trigger false positives.
         'third_party/crashpad/*',
-        'third_party/blink/renderer/platform/bindings/*',
         'third_party/protobuf/*',
         'third_party/win_build_output/*',
-        # Enum-only mojoms used for web metrics, so no security review needed.
-        'third_party/blink/public/mojom/use_counter/metrics/*',
     ]
 
     def IsMojoServiceManifestFile(input_api, file):
@@ -6601,29 +6512,6 @@ def _CheckAndroidXmlStyle(input_api, output_api, is_check_on_upload):
         return checkxmlstyle.CheckStyleOnCommit(input_api, output_api)
 
 
-def _CheckAndroidInfoBarDeprecation(input_api, output_api):
-    """Checks Android Infobar Deprecation"""
-
-    import sys
-
-    original_sys_path = sys.path
-    try:
-        sys.path = sys.path + [
-            input_api.os_path.join(
-                input_api.PresubmitLocalPath(),
-                'tools',
-                'android',
-                'infobar_deprecation',
-            )
-        ]
-        import infobar_deprecation
-    finally:
-        # Restore sys.path to what it was before.
-        sys.path = original_sys_path
-
-    return infobar_deprecation.CheckDeprecationOnUpload(input_api, output_api)
-
-
 def CheckSingletonInHeaders(input_api, output_api):
     """Checks to make sure no header files have |Singleton<|."""
     if not _HasCPlusPlusHeaderFiles(input_api):
@@ -6716,9 +6604,6 @@ def CheckNoDeprecatedCss(input_api, output_api):
             r'^chrome/docs',
             # The NTP team prefers reserving -webkit-line-clamp for
             # ellipsis effect which can only be used with -webkit-box.
-            r'ui/webui/resources/cr_components/most_visited/.*\.css$',
-            r'ui/webui/resources/cr_components/composebox/composebox_match.css$',
-            r'ui/webui/resources/cr_components/searchbox/searchbox_match.css$',
             r'^chrome/browser/resources/new_tab_page/action_chips/action_chips\.css$',
         )
     )
@@ -7918,13 +7803,6 @@ def CheckForLongPathnames(input_api, output_api):
         local_path = f.LocalPath()
         # Windows has a path limit of 260 characters. Limit path length to 200 so
         # that we have some extra for the prefix on dev machines and the bots.
-        if local_path.startswith(
-            'third_party/blink/web_tests/platform/'
-        ) and not local_path.startswith(
-            'third_party/blink/web_tests/platform/win'
-        ):
-            # Do not check length of the path for files not used by Windows
-            continue
         if len(local_path) > 200:
             problems.append(local_path)
 
@@ -8903,8 +8781,6 @@ def CheckTranslationExpectations(
     if not grd_files:
         grd_files = []
 
-    # Ignore bogus grd files used only for testing
-    # ui/webui/resources/tools/generate_grd.py.
     ignore_path = input_api.os_path.join(
         'ui', 'webui', 'resources', 'tools', 'tests'
     )
@@ -9226,7 +9102,6 @@ def CheckPythonShebang(input_api, output_api):
         files_to_skip=(
             (
                 _THIRD_PARTY_EXCEPT_BLINK,
-                r'third_party/blink/web_tests/external/',
             )
             + input_api.DEFAULT_FILES_TO_SKIP
         ),

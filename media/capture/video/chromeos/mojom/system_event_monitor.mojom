@@ -14,7 +14,6 @@ enum LidState {
   kClosed,                 // Lid is closed.
   kNotPresent,             // No lid is present
 };
-// LINT.ThenChange(//ash/webui/camera_app_ui/camera_app_helper.mojom:LidState)
 
 enum DeviceType {
   kAudio,         // Audio device, e.g., microphone.

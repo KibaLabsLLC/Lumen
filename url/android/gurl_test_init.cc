@@ -7,9 +7,7 @@
 
 namespace url {
 // Registers enough to have //url parsing work as expected.
-// Does not directly reference //content or //chrome to save on compile times.
 void RegisterSchemesForRobolectric() {
-  // Schemes from content/common/url_schemes.cc:
   url::AddStandardScheme("chrome", SCHEME_WITH_HOST);
   url::AddStandardScheme("chrome-untrusted", SCHEME_WITH_HOST);
   url::AddStandardScheme("chrome-error", SCHEME_WITH_HOST);

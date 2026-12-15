@@ -27,22 +27,6 @@ chromium-metrics-reviews@google.com.
   <variant name="Local" summary="local"/>
 </variants>
 
-<!-- LINT.IfChange(EnterpriseConnector) -->
-
-<variants name="EnterpriseConnector">
-  <variant name="Actor"/>
-  <variant name="Copy"/>
-  <variant name="Download"/>
-  <variant name="DragAndDrop"/>
-  <variant name="FileTransfer"/>
-  <variant name="NetworkRequest"/>
-  <variant name="Paste"/>
-  <variant name="Print"/>
-  <variant name="Upload"/>
-</variants>
-
-<!-- LINT.ThenChange(//components/enterprise/connectors/core/common.cc:EnterpriseConnector) -->
-
 <variants name="ExtensionTelemetryEnterpriseProfileType">
   <variant name="" summary="for a regular profile"/>
   <variant name=".Isolated" summary="for an Enterprise Isolated Mode profile"/>
@@ -733,8 +717,6 @@ useful for Chirp alerts (go/crca-alerts). -->
     <variant name="WarningShown" summary="WarningShown"/>
   </token>
 </histogram>
-
-<!-- LINT.ThenChange(//components/safe_browsing/core/browser/ping_manager/ping_manager.cc:ClientSafeBrowsingReportTypeString) -->
 
 <histogram
     name="SafeBrowsing.ClientSafeBrowsingReport.NetworkResult{IsAccessTokenIncluded}"
@@ -4721,55 +4703,6 @@ failing to fetch the updates which puts users' security at risk. -->
   <token key="CheckType">
     <variant name="HPRT" summary="hash-prefix real-time"/>
     <variant name="RT" summary="URL real-time"/>
-  </token>
-</histogram>
-
-<histogram
-    name="SafeBrowsing.{CloudOrLocal}DeepScan.{Connector}.BytesPerSeconds"
-    units="bytes" expires_after="2027-04-11">
-  <owner>domfc@chromium.org</owner>
-  <owner>nancylanxiao@google.com</owner>
-  <owner>webprotect-team@google.com</owner>
-  <summary>
-    This records the bytes/sec from the size of a {CloudOrLocal} {Connector}
-    request divided by the duration of a successful deep scanning upload
-    request. It is logged once for each successful binary upload.
-  </summary>
-  <token key="CloudOrLocal" variants="CloudOrLocalDeepScan"/>
-  <token key="Connector" variants="EnterpriseConnector"/>
-</histogram>
-
-<histogram
-    name="SafeBrowsing.{CloudOrLocal}DeepScan.{Connector}{Result}.Duration"
-    units="ms" expires_after="2027-04-04">
-  <owner>domfc@chromium.org</owner>
-  <owner>drubery@chromium.org</owner>
-  <owner>nancylanxiao@google.com</owner>
-  <owner>sseckler@chromium.org</owner>
-  <owner>webprotect-team@google.com</owner>
-  <summary>
-    This records the {CloudOrLocal} deep scanning duration of a user {Connector}
-    request with {Result} result. It is logged once for each binary upload with
-    that result.
-  </summary>
-  <token key="CloudOrLocal" variants="CloudOrLocalDeepScan"/>
-  <token key="Connector" variants="EnterpriseConnector"/>
-  <token key="Result">
-    <variant name="" summary="any"/>
-    <variant name=".BypassedByUser" summary="a BypassedByUser"/>
-    <variant name=".CancelledByUser" summary="a CancelledByUser"/>
-    <variant name=".CancelledByUserCancellationTime"
-        summary="a CancelledByUserCancellationTime"/>
-    <variant name=".FailedToGetToken" summary="a FailedToGetToken"/>
-    <variant name=".FailedToGetVerdict" summary="a FailedToGetVerdict"/>
-    <variant name=".FileEncrypted" summary="a FileEncrypted"/>
-    <variant name=".FileTooLarge" summary="a FileTooLarge"/>
-    <variant name=".IncompleteResponse" summary="an IncompleteResponse"/>
-    <variant name=".Success" summary="a Success"/>
-    <variant name=".Timeout" summary="a Timeout"/>
-    <variant name=".TooManyRequests" summary="a TooManyRequests"/>
-    <variant name=".Unknown" summary="an Unknown"/>
-    <variant name=".UnsupportedFileType" summary="an UnsupportedFileType"/>
   </token>
 </histogram>
 

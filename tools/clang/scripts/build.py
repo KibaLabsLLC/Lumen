@@ -1646,7 +1646,6 @@ def main():
     # Train by building some C++ code.
     #
     # pgo_training-3.ii is a preprocessed (on Linux) version of
-    # src/third_party/blink/renderer/core/layout/layout_object.cc, selected
     # because it's a large translation unit in Blink, which is normally the
     # slowest part of Chromium to compile. Using this, we get ~20% shorter
     # build times for Linux, Android, and Mac, which is also what we got when

@@ -34,7 +34,6 @@ namespace ash {
 namespace {
 
 // This enum should match the UpdatePriority enum here:
-// ash/webui/firmware_update_ui/mojom/firmware_update.mojom
 enum UpdatePriority { kLow, kMedium, kHigh, kCritical };
 
 // Global singleton instance. Always set.

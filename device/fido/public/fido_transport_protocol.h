@@ -31,7 +31,6 @@ enum class FidoTransportProtocol : uint8_t {
   kSmartCard = 6,
   kMaxValue = kSmartCard,
 };
-// LINT.ThenChange(//content/browser/webauth/authenticator_impl_unittest.cc:VirtualAuthenticatorTransports)
 
 using FidoTransportProtocolSet = base::EnumSet<FidoTransportProtocol>;
 

@@ -28,14 +28,10 @@
                   '|liblouis'
     },
     'accessibility_android': {
-      'filepath': 'content/public/android/java/src/org/chromium/content/browser/accessibility/' \
-                  '|content/public/android/javatests/src/org/chromium/content/browser/accessibility/' \
-                  '|ui/accessibility/android/'
+      'filepath': 'ui/accessibility/android/',
     },
     'accessibility_browser': {
-      'filepath': 'content/browser/accessibility/' \
-                  '|ui/accessibility/ax_(node_position|position|range)' \
-                  '|ui/accessibility/platform/browser_accessibility'
+      'filepath': 'ui/accessibility/ax_(node_position|position|range)|ui/accessibility/platform/browser_accessibility',
     },
     'accessibility_component_extensions': {
       'filepath': 'chrome/browser/resources/chromeos/accessibility'
@@ -45,11 +41,7 @@
                   '|ash/color_enhancement/',
     },
     'accessibility_minimal_core': {
-      'filepath': 'ui/accessibility/(ax_enums|ax_event_generator|ax_node\\.|ax_node_data\\.|ax_tree\\.|ax_tree_serializer)' \
-                  '|ui/accessibility/platform/ax_platform_node_(base|mac|win)' \
-                  '|third_party/(WebKit|blink)/.*(accessibility|ax_object|web_ax|ax_node|ax_layout)' \
-                  '|content/renderer/accessibility/render_accessibility_impl' \
-                  '|ui/accessibility/platform/browser_accessibility(\\.|_manager|_win|_com|_cocoa)'
+      'filepath': 'ui/accessibility/(ax_enums|ax_event_generator|ax_node\\.|ax_node_data\\.|ax_tree\\.|ax_tree_serializer)|ui/accessibility/platform/ax_platform_node_(base|mac|win)|third_party/(WebKit|blink)/.*(accessibility|ax_object|web_ax|ax_node|ax_layout)|ui/accessibility/platform/browser_accessibility(\\.|_manager|_win|_com|_cocoa)',
     },
     'accessibility_reading': {
       'filepath': 'read_anything/|'\
@@ -59,40 +51,22 @@
       'filepath': 'services/accessibility/',
     },
     'actor': {
-      'filepath': 'chrome/browser/actor/|' \
-                  'chrome/browser/glic/actor/|' \
-                  'chrome/browser/glic/glic.mojom|' \
-                  'chrome/browser/glic/host/glic_actor|' \
-                  'chrome/browser/resources/glic/glic_api/|' \
-                  'chrome/browser/resources/glic/glic_api_impl/|' \
-                  'chrome/renderer/actor/|' \
-                  'third_party/blink/renderer/modules/actor/'
+      'filepath': 'chrome/browser/actor/|chrome/browser/glic/actor/|chrome/browser/glic/glic.mojom|chrome/browser/glic/host/glic_actor|chrome/browser/resources/glic/glic_api/|chrome/browser/resources/glic/glic_api_impl/|chrome/renderer/actor/',
     },
     'actor_ui': {
       'filepath': 'chrome/browser/actor/ui/'
     },
     'ad_tracker': {
-      'filepath': 'third_party/blink/renderer/platform/loader/fetch/ad_tagging_utils.*|' \
-                  'third_party/blink/renderer/core/ad_tracker/|' \
-                  'chrome/browser/page_load_metrics/observers/ad_metrics/',
+      'filepath': 'chrome/browser/page_load_metrics/observers/ad_metrics/',
     },
     'add_to_homescreen': {
-      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/webapps/|'\
-                  'chrome/android/javatests/src/org/chromium/chrome/browser/webapps/|'\
-                  'chrome/android/junit/src/org/chromium/chrome/browser/webapps/|'\
-                  'chrome/browser/android/shortcut_|'\
-                  'chrome/browser/android/webapps/|'\
-                  'components/webapps/browser/android/',
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/webapps/|chrome/android/javatests/src/org/chromium/chrome/browser/webapps/|chrome/android/junit/src/org/chromium/chrome/browser/webapps/|chrome/browser/android/shortcut_|chrome/browser/android/webapps/',
     },
     'agent_scheduling_group': {
       'filepath': '.*agent_scheduling_group|.*agent_group_scheduler',
     },
-    'ai_page_content' : {
-      'filepath': 'chrome/browser/ai/ai_data_keyed_service|' \
-                  'chrome/browser/glic/host/context/|' \
-                  'chrome/browser/glic/host/glic_annotation|' \
-                  'chrome/browser/page_content_annotations/|' \
-                  'components/optimization_guide/content/'
+    'ai_page_content': {
+      'filepath': 'chrome/browser/ai/ai_data_keyed_service|chrome/browser/glic/host/context/|chrome/browser/glic/host/glic_annotation|chrome/browser/page_content_annotations/',
     },
     'ai_settings_page_desktop': {
       'filepath': 'chrome/browser/resources/settings/ai_page/',
@@ -106,12 +80,7 @@
                   '|ui/accessibility/android/' \
     },
     'android_accessibility_web': {
-      'filepath': 'WebContentsAccessibility' \
-                  '|content/browser/accessibility/.*android'
-                  '|content/public/android/java/src/org/chromium/content/browser/accessibility' \
-                  '|content/public/android/javatests/src/org/chromium/content/browser/accessibility' \
-                  '|ui/accessibility/platform/.*android' \
-                  '|ui/accessibility/android/java/src/org/chromium/ui/accessibility/' \
+      'filepath': 'WebContentsAccessibility|ui/accessibility/platform/.*android|ui/accessibility/android/java/src/org/chromium/ui/accessibility/',
     },
     'android_bookmark_bar': {
       'filepath': 'BookmarkBar' \
@@ -192,75 +161,7 @@
                   '|.*SideUi.*\\.java'
     },
     'android_split_view': {
-      'filepath': 'chrome/browser/ui/android/split_view/' \
-                  '|chrome/browser/ui/web_content_hairline/' \
-                  '|chrome/android/features/tab_ui/' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/app/tabmodel/ModelTrackingOrchestrator\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/app/tabmodel/TabRestorer\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/CompositorViewHolder\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerImpl\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/StaticLayout\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/components/LayoutTab\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutTab\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutTabDelegate\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutUtils\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/TabContextMenuCoordinator\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/TabStripContextMenuCoordinator\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ExternalViewDragDropReorderStrategy\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/GroupReorderStrategy\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/MultiTabReorderStrategy\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ReorderDelegate\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ReorderStrategyBase\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/SourceViewDragDropReorderStrategy\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/TabReorderStrategy\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/StaticTabSceneLayer\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tab/TabContextMenuItemDelegate\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/NextTabSelectionUtil\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabCollectionTabModelImpl\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelJniBridge\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelectorBase\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelectorImpl\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabPersistentStoreImpl\\.java$' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabUngrouperImpl\\.java$' \
-                  '|chrome/browser/android/compositor/scene_layer/static_tab_scene_layer\\.cc$' \
-                  '|chrome/browser/android/compositor/scene_layer/static_tab_scene_layer\\.h$' \
-                  '|chrome/browser/android/compositor/tab_content_manager\\.cc$' \
-                  '|chrome/browser/android/storage_loaded_data_android\\.cc$' \
-                  '|chrome/browser/android/storage_loaded_data_android\\.h$' \
-                  '|chrome/browser/android/tab_android\\.cc$' \
-                  '|chrome/browser/android/tab_android\\.h$' \
-                  '|chrome/browser/android/tab_storage_packager_android\\.cc$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/StorageLoadedData\\.java$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/Tab\\.java$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabObserver\\.java$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabState\\.java$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabStateAttributes\\.java$' \
-                  '|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabStateExtractor\\.java$' \
-                  '|chrome/browser/tab/protocol/split_collection_state\\.proto$' \
-                  '|chrome/browser/tab/protocol/tab_state\\.proto$' \
-                  '|chrome/browser/tab/storage_loaded_data\\.cc$' \
-                  '|chrome/browser/tab/storage_loaded_data\\.h$' \
-                  '|chrome/browser/tab/tab_storage_packager\\.cc$' \
-                  '|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/IncognitoTabModelImpl\\.java$' \
-                  '|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModel\\.java$' \
-                  '|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelObserver\\.java$' \
-                  '|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelector\\.java$' \
-                  '|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabPersistenceUtils\\.java$' \
-                  '|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/FlatBufferTabStateSerializer\\.java$' \
-                  '|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/TabStateFileManager\\.java$' \
-                  '|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/flatbuffer/tab_state_v1\\.fbs$' \
-                  '|chrome/browser/tabwindow/internal/android/java/src/org/chromium/chrome/browser/tabwindow/TabWindowManagerImpl\\.java$' \
-                  '|chrome/browser/ui/android/layouts/scene_layer\\.cc$' \
-                  '|chrome/browser/ui/android/tab_model/tab_collection_tab_model_impl\\.cc$' \
-                  '|chrome/browser/ui/android/tab_model/tab_collection_tab_model_impl\\.h$' \
-                  '|chrome/browser/ui/android/tab_model/tab_model_jni_bridge\\.cc$' \
-                  '|chrome/browser/ui/tabs/tab_model\\.cc$' \
-                  '|chrome/browser/ui/tabs/tab_model\\.h$' \
-                  '|components/split_tabs/split_tab_visual_data\\.cc$' \
-                  '|components/split_tabs/split_tab_visual_data\\.h$' \
-                  '|components/tabs/public/tab_interface\\.h$',
+      'filepath': 'chrome/browser/ui/android/split_view/|chrome/browser/ui/web_content_hairline/|chrome/android/features/tab_ui/|chrome/android/java/src/org/chromium/chrome/browser/app/tabmodel/ModelTrackingOrchestrator\\.java$|chrome/android/java/src/org/chromium/chrome/browser/app/tabmodel/TabRestorer\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/CompositorViewHolder\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerImpl\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/StaticLayout\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/components/LayoutTab\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutTab\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutTabDelegate\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutUtils\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/TabContextMenuCoordinator\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/TabStripContextMenuCoordinator\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ExternalViewDragDropReorderStrategy\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/GroupReorderStrategy\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/MultiTabReorderStrategy\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ReorderDelegate\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/ReorderStrategyBase\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/SourceViewDragDropReorderStrategy\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/reorder/TabReorderStrategy\\.java$|chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/StaticTabSceneLayer\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tab/TabContextMenuItemDelegate\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/NextTabSelectionUtil\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabCollectionTabModelImpl\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelJniBridge\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelectorBase\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelectorImpl\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabPersistentStoreImpl\\.java$|chrome/android/java/src/org/chromium/chrome/browser/tabmodel/TabUngrouperImpl\\.java$|chrome/browser/android/compositor/scene_layer/static_tab_scene_layer\\.cc$|chrome/browser/android/compositor/scene_layer/static_tab_scene_layer\\.h$|chrome/browser/android/compositor/tab_content_manager\\.cc$|chrome/browser/android/storage_loaded_data_android\\.cc$|chrome/browser/android/storage_loaded_data_android\\.h$|chrome/browser/android/tab_android\\.cc$|chrome/browser/android/tab_android\\.h$|chrome/browser/android/tab_storage_packager_android\\.cc$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/StorageLoadedData\\.java$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/Tab\\.java$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabObserver\\.java$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabState\\.java$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabStateAttributes\\.java$|chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabStateExtractor\\.java$|chrome/browser/tab/protocol/split_collection_state\\.proto$|chrome/browser/tab/protocol/tab_state\\.proto$|chrome/browser/tab/storage_loaded_data\\.cc$|chrome/browser/tab/storage_loaded_data\\.h$|chrome/browser/tab/tab_storage_packager\\.cc$|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/IncognitoTabModelImpl\\.java$|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModel\\.java$|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelObserver\\.java$|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelSelector\\.java$|chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabPersistenceUtils\\.java$|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/FlatBufferTabStateSerializer\\.java$|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/TabStateFileManager\\.java$|chrome/browser/tabpersistence/android/java/src/org/chromium/chrome/browser/tabpersistence/flatbuffer/tab_state_v1\\.fbs$|chrome/browser/tabwindow/internal/android/java/src/org/chromium/chrome/browser/tabwindow/TabWindowManagerImpl\\.java$|chrome/browser/ui/android/layouts/scene_layer\\.cc$|chrome/browser/ui/android/tab_model/tab_collection_tab_model_impl\\.cc$|chrome/browser/ui/android/tab_model/tab_collection_tab_model_impl\\.h$|chrome/browser/ui/android/tab_model/tab_model_jni_bridge\\.cc$|chrome/browser/ui/tabs/tab_model\\.cc$|chrome/browser/ui/tabs/tab_model\\.h$|components/split_tabs/split_tab_visual_data\\.cc$|components/split_tabs/split_tab_visual_data\\.h$',
     },
     'android_startup_metrics': {
       'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/metrics/.*StartupMetricsTracker.java' \
@@ -326,8 +227,7 @@
       'filepath': 'chrome/browser/ash/arc/auth'
     },
     'arc_compat_mode': {
-      'filepath': 'chromeos/ash/experiences/arc/compat_mode/|' \
-                  'arc_compat_mode|resize_lock',
+      'filepath': 'arc_compat_mode|resize_lock',
     },
     'arc_fileapi': {
       'filepath': 'chrome/browser/ash/arc/fileapi'
@@ -349,28 +249,16 @@
       'filepath': 'components/arc/power/',
     },
     'ash_webui_common': {
-      'filepath': 'ash/webui/common/'\
-                  '|chrome/test/data/webui/chromeos/ash_common/',
+      'filepath': 'chrome/test/data/webui/chromeos/ash_common/',
     },
     'ash_wm_desks': {
       'filepath': 'ash/wm/desks/',
     },
     'assistive': {
-      'filepath': 'ash/ambient/'\
-                  '|ash/public/cpp/ambient/'\
-                  '|ash/public/cpp/wallpaper/'\
-                  '|ash/wallpaper/'\
-                  '|ash/webui/personalization_app/'\
-                  '|chrome/browser/ash/ambient/'\
-                  '|chrome/browser/ash/wallpaper_handlers/'\
-                  '|chrome/browser/ash/system_web_apps/apps/personalization_app/'\
-                  '|chrome/browser/resources/ash/settings/ambient_mode_page/'\
-                  '|chrome/browser/ui/ash/.*wallpaper.*/'\
-                  '|chrome/browser/ui/webui/settings/ash/ambient_mode_handler'\
+      'filepath': 'ash/public/cpp/ambient/|ash/public/cpp/wallpaper/|ash/wallpaper/|chrome/browser/ash/ambient/|chrome/browser/ash/wallpaper_handlers/|chrome/browser/ash/system_web_apps/apps/personalization_app/|chrome/browser/resources/ash/settings/ambient_mode_page/|chrome/browser/ui/ash/.*wallpaper.*/|chrome/browser/ui/webui/settings/ash/ambient_mode_handler',
     },
     'attribution_reporting': {
-      'filepath': 'components/attribution_reporting/'\
-                  '|content/browser/attribution_reporting/'\
+      'filepath': 'components/attribution_reporting/',
     },
     'audio_service': {
       'filepath': 'services/audio/'
@@ -382,23 +270,10 @@
       'filepath': 'ui/aura/',
     },
     'aura_compositor': {
-      'filepath':
-        'ui/compositor/' \
-        '|content/browser/compositor/' \
-        '|content/browser/renderer_host/compositor_resize_lock' \
-        '|content/browser/renderer_host/render_widget_host_view_aura' \
-        '|content/browser/renderer_host/render_widget_host_view_browsertest' \
-        '|content/browser/renderer_host/delegated' \
-        '|content/common/gpu/client/' \
+      'filepath': 'ui/compositor/',
     },
     'autofill_payments': {
-      'filepath': 'chrome/browser/ui/autofill/chrome_autofill_client|'\
-                  'chrome/browser/ui/autofill/payments/|'\
-                  'chrome/browser/ui/views/autofill/payments/|'\
-                  'components/autofill/core/browser/payments/|'\
-                  'components/autofill/core/browser/ui/payments/|'\
-                  'components/autofill/core/common/autofill_payments_features|'\
-                  'components/autofill_payments_strings',
+      'filepath': 'chrome/browser/ui/autofill/chrome_autofill_client|chrome/browser/ui/autofill/payments/|chrome/browser/ui/views/autofill/payments/|components/autofill_payments_strings',
     },
     'background_fetch': {
       'filepath': 'background_fetch|'\
@@ -408,13 +283,7 @@
       'filepath': '/background_sync/',
     },
     'banners': {
-      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/banners/|'\
-                  'chrome/android/javatests/src/org/chromium/chrome/browser/banners/|'\
-                  'chrome/browser/banners/|'\
-                  'chrome/browser/ui/android/infobars/app_banner_|'\
-                  'components/webapps/browser/banners/|'\
-                  'third_party/blink/public/platform/modules/app_banner/|'\
-                  'third_party/blink/renderer/modules/app_banner/',
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/banners/|chrome/android/javatests/src/org/chromium/chrome/browser/banners/|chrome/browser/banners/|chrome/browser/ui/android/infobars/app_banner_',
     },
     'base_allocator': {
       'filepath': '^base/allocator',
@@ -435,16 +304,10 @@
       'filepath': '^base/win',
     },
     'battery_status': {
-      'filepath': 'content/browser/battery_status/|'\
-                  'content/test/data/battery_status/|'\
-                  'device/battery/',
+      'filepath': 'device/battery/',
     },
     'bfcache': {
-      'filepath': 'content/browser/renderer_host/back_forward_cache|'\
-                  'content/browser/back_forward_cache_browsertest.cc|'\
-                  'content/test/data/back_forward_cache/|'\
-                  'content/public/browser/back_forward_cache|'\
-                  'testing/buildbot/filters.bfcache.*.filter',
+      'filepath': 'testing/buildbot/filters.bfcache.*.filter',
     },
     'binary_size': {
       'filepath': 'build/android/binary_size/|'\
@@ -459,335 +322,34 @@
     'blink_animation': {
       'filepath': 'third_party/(WebKit|blink)/.*([Aa]nimat|[Tt]ransition)',
     },
-    'blink_audio': {
-      'filepath': 'third_party/blink/renderer/platform/audio' \
-                  '|third_party/blink/renderer/modules/webaudio' \
-                  '|third_party/blink/web_tests/external/wpt/webaudio',
-    },
-    'blink_battery_status': {
-      'filepath': 'third_party/blink/renderer/modules/battery/' \
-                  '|third_party/blink/web_tests/battery-status/' \
-                  '|third_party/blink/renderer/core/frame/platform_event_(controller|dispatcher)'
-    },
-    'blink_bindings': {
-      'filepath': 'third_party/blink/renderer/platform/bindings' \
-                  '|third_party/blink/renderer/bindings',
-    },
-    'blink_bindings_serialization': {
-      'filepath': 'third_party/blink/renderer/bindings/(core|modules)/v8/.*serializ',
-    },
     'blink_bluetooth': {
       'filepath': 'third_party/(WebKit|blink)/.*[Bb]luetooth'
     },
     'blink_clipboard': {
-      'filepath': 'third_party/blink/renderer/core/clipboard' \
-                  '|third_party/blink/renderer/modules/clipboard' \
-                  '|third_party/blink/renderer/.*drag' \
-                  '|third_party/blink/public/.*drag',
+      'filepath': 'third_party/blink/public/.*drag',
     },
     'blink_common': {
       'filepath': 'third_party/blink/common'
                   '|third_party/blink/public/common' \
                   '|third_party/blink/public/mojom',
     },
-    'blink_content_extraction': {
-      'filepath': 'third_party/blink/renderer/modules/content_extraction/' \
-                  '|third_party/blink/public/mojom/content_extraction/'
-    },
-    'blink_controller': {
-      'filepath': 'third_party/blink/renderer/controller',
-    },
-    'blink_css': {
-      'filepath': 'third_party/blink/renderer/core/css',
-    },
-    'blink_css_flexbox': {
-      'filepath': 'third_party/blink/renderer/core/rendering/.*flex' \
-                  '|third_party/blink/web_tests/fast/deprecated-flexbox/' \
-                  '|third_party/blink/web_tests/css3/flexbox/' \
-                  '|third_party/blink/web_tests/ietestcenter/css3/flexbox/'
-    },
-    'blink_css_fragmentation_tests': {
-      'filepath': 'third_party/blink/web_tests/fast/multicol/' \
-                  '|third_party/blink/web_tests/fast/pagination/' \
-                  '|third_party/blink/web_tests/fragmentation/' \
-                  '|third_party/blink/web_tests/printing/'
-    },
-    'blink_css_grid_layout': {
-      'filepath': 'third_party/blink/renderer/core/layout/.*grid' \
-                  '|third_party/blink/renderer/core/paint/.*grid' \
-                  '|third_party/blink/renderer/core/css/.*grid' \
-                  '|third_party/blink/web_tests/fast/css-grid-layout/' \
-                  '|third_party/blink/web_tests/ietestcenter/css3/grid/' \
-                  '|third_party/blink/web_tests/platform/.*/fast/css-grid-layout/' \
-                  '|third_party/blink/web_tests/platform/.*/ietestcenter/css3/grid/'
-    },
-    'blink_custom_elements': {
-      'filepath': 'third_party/blink/renderer/core/html/custom/' \
-                  '|third_party/blink/renderer/bindings/core/v8/.*custom_element',
-    },
-    'blink_device_orientation': {
-      'filepath': 'content/browser/device_sensors/' \
-                  '|content/test/data/device_sensors/' \
-                  '|third_party/blink/renderer/modules/device_orientation/' \
-                  '|third_party/blink/web_tests/external/wpt/orientation-event/' \
-                  '|third_party/blink/renderer/core/frame/platform_event_(controller|dispatcher)' \
-                  '|third_party/blink/renderer/core/frame/device_single_window_event_controller'
-    },
     'blink_devtools': {
       'filepath': 'third_party/blink/.*(inspector|DevTools|dev_tools|devtools)',
     },
-    'blink_dom': {
-      'filepath': 'third_party/blink/renderer/core/dom/'
-    },
-    'blink_dom_storage': {
-      'filepath': 'third_party/blink/common/dom_storage/|' \
-                  'third_party/blink/public/mojom/dom_storage/|' \
-                  'third_party/blink/public/common/dom_storage/|' \
-                  'third_party/blink/renderer/modules/storage/',
-    },
-    'blink_events': {
-      'filepath': 'third_party/blink/renderer/core/page/.*event' \
-                  '|third_party/blink/renderer/core/dom/.*event' \
-                  '|third_party/blink/renderer/core/css/.*event' \
-                  '|third_party/blink/renderer/platform/.*event'
-    },
-    'blink_fetch': {
-      'filepath': 'third_party/blink/renderer/platform/loader/fetch'
-    },
     'blink_fileapi': {
-      'filepath': 'third_party/blink/renderer/modules/filesystem/' \
-                  '|third_party/blink/renderer/core/fileapi/' \
-                  '|third_party/blink/renderer/platform/.*file' \
-                  '|third_party/blink/web_tests/fast/file' \
-                  '|third_party/blink/public/.*_file'
-    },
-    'blink_frames': {
-      'filepath': 'third_party/blink/renderer/core/frame/'
-    },
-    'blink_geolocation': {
-      'filepath': 'third_party/blink/web_tests/geolocation-api/' \
-                  '|third_party/blink/renderer/modules/geolocation/' \
-                  '|third_party/blink/public/web/.*geolocation'
-    },
-    'blink_heap': {
-      'filepath': 'third_party/blink/renderer/platform/heap'
-    },
-    'blink_html': {
-      'filepath': 'third_party/blink/renderer/core/html/' \
-                  '|third_party/blink/renderer/core/mathml/'
-    },
-    'blink_html_menu': {
-      'filepath': 'third_party/blink/renderer/core/html/html_menu_.*[.](cc|h|idl)' \
-                  '|third_party/blink/renderer/core/html/menu_.*[.](cc|h)' \
-                  '|third_party/blink/web_tests/external/wpt/html/semantics/menu/'
-    },
-    'blink_htmlparser': {
-      'filepath': 'third_party/blink/renderer/core/html/parser/'
-    },
-    'blink_image_codecs': {
-      'filepath': 'third_party/blink/renderer/platform/image-decoders' \
-                  '|third_party/blink/renderer/platform/image-encoders' \
-                  '|third_party/blink/perf_tests/image_decoder'
-    },
-    'blink_indexed_db': {
-      'filepath': 'third_party/blink/common/indexeddb' \
-                  '|third_party/blink/public/common/indexeddb' \
-                  '|third_party/blink/public/platform/.*_idb' \
-                  '|third_party/blink/public/platform/modules/indexeddb' \
-                  '|third_party/blink/public/mojom/indexeddb' \
-                  '|third_party/blink/renderer/modules/indexeddb/' \
-                  '|third_party/blink/web_tests/storage/indexeddb'
-    },
-    'blink_input': {
-      'filepath': 'third_party/blink/renderer/core/input/'
-    },
-    'blink_layers': {
-      'filepath': 'third_party/blink/renderer/core/page/scrolling/scrolling_coordinator' \
-                  '|third_party/blink/renderer/platform/graphics/graphics_layer' \
-                  '|third_party/blink/renderer/core/layout/layer'
-    },
-    'blink_layout': {
-      'filepath': 'third_party/blink/renderer/core/layout'
-    },
-    'blink_layout_ng': {
-      'filepath': 'third_party/blink/renderer/core/layout/ng',
-    },
-    'blink_loader': {
-      'filepath': 'third_party/blink/renderer/core/loader/' \
-                  '|third_party/blink/renderer/platform/loader/'
+      'filepath': 'third_party/blink/public/.*_file',
     },
     'blink_media': {
-      'filepath': 'third_party/blink/renderer/core/css/mediaControls' \
-                  '|third_party/blink/renderer/core/html/.*_(audio|media|video)' \
-                  '|third_party/blink/renderer/core/html/shadow/media_control' \
-                  '|third_party/blink/renderer/core/layout/layout_media' \
-                  '|third_party/blink/renderer/core/layout/layout_text_track_container_element' \
-                  '|third_party/blink/renderer/modules/(encryptedmedia|mediasource)' \
-                  '|third_party/blink/renderer/platform/drm/' \
-                  '|third_party/blink/renderer/platform/graphics/media/' \
-                  '|third_party/blink/web_tests/media/' \
-                  '|third_party/blink/public/.*_media'
-    },
-    'blink_media_queries': {
-      'filepath': 'third_party/blink/renderer/core/css/css_media_rule' \
-                    '|third_party/blink/renderer/core/css/media_list' \
-                    '|third_party/blink/renderer/core/css/media_query' \
-                    '|third_party/blink/renderer/core/css/parser/media_query'
-    },
-    'blink_mediastream': {
-      'filepath': 'third_party/blink/renderer/modules/mediastream/' \
-                  '|third_party/blink/renderer/platform/mediastream/' \
-                  '|third_party/blink/renderer/platform/exported/web_media_stream' \
-                  '|third_party/blink/renderer/platform/exported/web_rtc' \
-                  '|third_party/blink/web_tests/fast/mediastream/'
-    },
-    'blink_navigator_content_utils': {
-      'filepath': 'third_party/blink/renderer/modules/navigatorcontentutils' \
-                  '|third_party/blink/web_tests/fast/dom/navigatorcontentutils'
-    },
-    'blink_out_of_process_frames': {
-      'filepath': 'third_party/blink/renderer/core/frame/frame_owner' \
-                  '|third_party/blink/renderer/core/frame/frame\\.' \
-                  '|third_party/blink/renderer/core/frame/web_frame' \
-                  '|third_party/blink/renderer/core/exported/web_remote_frame_impl'
-    },
-    'blink_paint': {
-      'filepath': 'third_party/blink/renderer/core/paint/'
-    },
-    'blink_paintworklet': {
-      'filepath': 'third_party/blink/renderer/modules/csspaint/' \
-                  '|third_party/blink/web_tests/http/tests/csspaint/' \
-                  '|third_party/blink/web_tests/externla/wpt/css/css-paint-api/'
-    },
-    'blink_peerconnection': {
-      'filepath': 'third_party/blink/renderer/modules/peerconnection/' \
-                  '|third_party/blink/renderer/platform/peerconnection/',
-    },
-    'blink_permissions': {
-      'filepath': 'third_party/blink/renderer/modules/permissions/' \
-                  '|third_party/blink/public/mojom/permissions/',
-    },
-    'blink_platform': {
-      'filepath': 'third_party/blink/renderer/platform'
-    },
-    'blink_platform_graphics': {
-      'filepath': 'third_party/blink/renderer/platform/fonts' \
-                  '|third_party/blink/renderer/platform/geometry' \
-                  '|third_party/blink/renderer/platform/graphics'
-    },
-    'blink_platform_peerconnection_video': {
-      'filepath': 'third_party/blink/renderer/platform/peerconnection/.*video.*'
-    },
-    'blink_preloadScanner': {
-      'filepath': 'third_party/blink/renderer/core/html/parser/html_preload_scanner',
-    },
-    'blink_prerender': {
-      'filepath': 'third_party/blink/renderer/core/.*prerender' \
-                  '|third_party/blink/renderer/core/loader/link_loader' \
-                  '|third_party/blink/renderer/core/speculation_rules' \
-                  '|third_party/blink/public/mojom/prerender/' \
-                  '|third_party/blink/web_tests/external/wpt/speculation-rules/prerender/' \
-                  '|third_party/blink/web_tests/wpt_internal/prerender/'
+      'filepath': 'third_party/blink/public/.*_media',
     },
     'blink_public_api': {
       'filepath': 'third_party/blink/public'
     },
     'blink_quota': {
-      'filepath': 'third_party/blink/renderer/modules/quota/' \
-                  '|third_party/blink/public/.*quota'
-    },
-    'blink_scheduler': {
-      'filepath': 'third_party/blink/renderer/platform/scheduler' \
-                  '|third_party/blink/renderer/platform/scheduler' \
-                  '|third_party/blink/renderer/core/html/parser/.*scheduler' \
-                  '|third_party/blink/public/platform/scheduler'
-    },
-    'blink_scheduling_api': {
-      'filepath': 'third_party/blink/renderer/core/scheduler'
-    },
-    'blink_script': {
-      'filepath': 'third_party/blink/renderer/bindings/core/v8/.*module' \
-                  '|third_party/blink/renderer/bindings/core/v8/script_controller' \
-                  '|third_party/blink/renderer/bindings/core/v8/script_source_code' \
-                  '|third_party/blink/renderer/bindings/core/v8/v8_script_runner'
-                  '|third_party/blink/renderer/core/dom/.*modul' \
-                  '|third_party/blink/renderer/core/dom/.*script' \
-                  '|third_party/blink/renderer/core/html/html_script_element' \
-                  '|third_party/blink/renderer/core/html/parser/html_parser_script_runner' \
-                  '|third_party/blink/renderer/core/loader/modulescript/' \
-                  '|third_party/blink/renderer/core/loader/resource/script_resource' \
-                  '|third_party/blink/renderer/core/svg/svg_script_element' \
-                  '|third_party/blink/renderer/core/xml/parser/xml_document_parser'
-    },
-    'blink_service_worker' : {
-      'filepath': 'third_party/blink/renderer/modules/service_worker' \
-                  '|third_party/blink/web_tests/http/tests/serviceworker' \
-                  '|third_party/blink/web_tests/external/wpt/service-workers'
-    },
-    'blink_service_worker_tests' : {
-      'filepath': 'third_party/blink/web_tests/http/tests/serviceworker' \
-                  '|third_party/blink/web_tests/external/wpt/service-workers'
-    },
-    'blink_spellcheck' : {
-      'filepath': 'third_party/blink/renderer/core/editing/spellcheck'
-    },
-    'blink_streams': {
-      'filepath': 'third_party/blink/renderer/core/streams/'
+      'filepath': 'third_party/blink/public/.*quota',
     },
     'blink_style': {
       'filepath': 'third_party/(WebKit|blink)/.*(style/|Style)',
-    },
-    'blink_svg': {
-      'filepath': 'third_party/blink/renderer/core/(layout/)?svg',
-    },
-    'blink_track': {
-      'filepath': 'third_party/blink/renderer/core/html/track/' \
-                  '|third_party/blink/renderer/core/loader/text_track' \
-                  '|third_party/blink/renderer/core/html/meida/html_media_element' \
-                  '|third_party/blink/renderer/core/html/shadow/media_control' \
-                  '|third_party/blink/renderer/core/css/mediaControl' \
-                  '|third_party/blink/web_tests/media/track/'
-    },
-    'blink_viewport_interaction': {
-      'filepath': 'third_party/blink/renderer/core/css/.*viewport' \
-                  '|third_party/blink/renderer/core/dom/viewport_arguments' \
-                  '|third_party/blink/renderer/core/frame/frame_view' \
-                  '|third_party/blink/renderer/core/frame/.*viewport' \
-                  '|third_party/blink/renderer/core/html/html_meta_element'
-    },
-    'blink_w3ctests': {
-      'filepath': 'third_party/blink/web_tests/external/' \
-                  '|third_party/blink/tools/blinkpy/w3c/'
-    },
-    'blink_webmcp': {
-      'filepath': 'third_party/blink/public/mojom/content_extraction/script_tools.mojom' \
-                  '|third_party/blink/public/web/.*script_tool' \
-                  '|third_party/blink/renderer/core/events/web_mcp' \
-                  '|third_party/blink/renderer/core/html/forms/.*_mcp_' \
-                  '|third_party/blink/renderer/core/script_tool' \
-                  '|third_party/blink/web_tests/fast/webmcp' \
-                  '|third_party/blink/web_tests/wpt_internal/script_tools' \
-                  '|third_party/blink/web_tests/wpt_internal/webmcp',
-    },
-    'blink_webp': {
-      'filepath': 'third_party/blink/renderer/platform/image-decoders/webp' \
-                  '|third_party/blink/renderer/platform/image-encoders/skia/webp'
-    },
-    'blink_websockets': {
-      'filepath': 'third_party/blink/renderer/modules/websockets/' \
-                  '|third_party/blink/renderer/platform/modules/websockets/'
-    },
-    'blink_workers': {
-      'filepath': 'third_party/blink/renderer/core/workers' \
-                  '|third_party/blink/web_tests/http/tests/workers' \
-                  '|third_party/blink/web_tests/fast/workers' \
-                  '|third_party/blink/web_tests/external/wpt/workers'
-    },
-    'blink_wtf': {
-      'filepath': 'third_party/blink/renderer/platform/wtf',
-    },
-    'blink_xml': {
-      'filepath': 'third_party/blink/renderer/core/xml/'
     },
     'borealis': {
       'filepath': 'borealis/',
@@ -796,33 +358,16 @@
       'filepath': 'components/browser_ui/bottomsheet/',
     },
     'bounce_tracking_mitigations': {
-      'filepath': 'chrome/browser/btm/' \
-                  '|content/browser/btm/' \
-                  '|content/public/common/btm_.*' \
-                  '|content/public/browser/btm_.*' \
-                  '|content/public/test/btm_.*' \
-                  '|content/test/data/btm/'
+      'filepath': 'chrome/browser/btm/',
     },
     'browser_actuator': {
-      'filepath': 'components/browser_actuator/' \
-                  '|components/stream_transport/' \
-                  '|chrome/browser/browser_actuator/' \
-                  '|chrome/browser/stream_transport/' \
-                  '|chrome/browser/sharing/browser_actuator/'
+      'filepath': 'chrome/browser/browser_actuator/|chrome/browser/stream_transport/|chrome/browser/sharing/browser_actuator/',
     },
     'browser_components': {
-      'filepath': 'chrome/browser/autofill/' \
-                  '|chrome/browser/bookmarks/' \
-                  '|chrome/browser/favicon/' \
-                  '|chrome/browser/history/' \
-                  '|chrome/browser/webdata/' \
-                  '|components/autofill/'
+      'filepath': 'chrome/browser/autofill/|chrome/browser/bookmarks/|chrome/browser/favicon/|chrome/browser/history/|chrome/browser/webdata/',
     },
     'browser_compositor': {
       'filepath': 'ui/compositor/'
-    },
-    'browser_scheduler': {
-      'filepath': 'content/browser/scheduler'
     },
     'browser_window': {
       'filepath': 'chrome/browser/ui/browser_window/',
@@ -841,19 +386,13 @@
                    '|media/router/discovery',
     },
     'cast_certificate': {
-      'filepath': 'components/media_router/common/providers/cast/certificate/'\
-                  '|components/test/data/media_router/common/providers/cast/certificate/',
+      'filepath': 'components/test/data/media_router/common/providers/cast/certificate/',
     },
     'cast_channel': {
       'filepath':  'components/cast_channel/'
     },
-    'cast_receiver_streaming': {
-      'filepath': 'components/cast_receiver/.*/streaming_',
-    },
     'cast_streaming': {
-      'filepath': 'media/cast/' \
-                  '|chrome/browser/media/cast_mirroring' \
-                  '|components/mirroring/' \
+      'filepath': 'media/cast/|chrome/browser/media/cast_mirroring',
     },
     'cbb_ref_info': {
       'filepath': 'testing/perf/cbb_ref_info/'
@@ -877,26 +416,10 @@
       'filepath': 'cc/scheduler'
     },
     'certificate_transparency': {
-      'filepath': 'chrome/browser/ssl/sct_'\
-                  '|components/certificate_transparency/'\
-                  '|net/cert/ct_'\
-                  '|net/cert/multi_log_ct_verifier'\
-                  '|net/cert/sct_status_flags.h'\
-                  '|net/cert/signed_certificate_timestamp'\
-                  '|net/cert/signed_tree_head'\
-                  '|net/services/network/sct_auditing/'\
-                  '|net/services/network/ct_'\
-                  '|net/test/ct_'\
-                  '|services/network/sct_auditing/'
+      'filepath': 'chrome/browser/ssl/sct_|net/cert/ct_|net/cert/multi_log_ct_verifier|net/cert/sct_status_flags.h|net/cert/signed_certificate_timestamp|net/cert/signed_tree_head|net/services/network/sct_auditing/|net/services/network/ct_|net/test/ct_|services/network/sct_auditing/',
     },
     'chrome_camera_app': {
-      'filepath': # Exclude string translation .xtb files.
-                  'ash/webui/camera_app_ui/.*$(?<!\\.xtb)'\
-                  '|chrome/browser/ash/system_web_apps/apps/camera_app'\
-                  '|components/arc/intent_helper/control_camera_app_delegate.h'\
-                  '|components/arc/mojom/camera_intent.mojom'\
-                  '|media/capture/video/chromeos/camera_app'\
-                  '|media/capture/video/chromeos/mojom/camera_app',
+      'filepath': 'chrome/browser/ash/system_web_apps/apps/camera_app|components/arc/intent_helper/control_camera_app_delegate.h|components/arc/mojom/camera_intent.mojom|media/capture/video/chromeos/camera_app|media/capture/video/chromeos/mojom/camera_app',
     },
     'chrome_elf': {
       'filepath': 'chrome/chrome_elf',
@@ -932,9 +455,6 @@
                   '|third_party/xnnpack'\
                   '|user_annotations'
     },
-    'chrome_intelligence_feature_protos': {
-      'filepath': 'components/optimization_guide/proto/features/'
-    },
     'chrome_obsolete_system': {
       'filepath': 'chrome/browser/obsolete_system/',
     },
@@ -950,10 +470,7 @@
       'filepath': 'chromecast/public/',
     },
     'chromedriver': {
-      'filepath': 'chrome/test/chromedriver|'\
-                  'chrome/test/data/chromedriver|'\
-                  'third_party/blink/web_tests/external/wpt/webdriver|'\
-                  'third_party/webdriver'
+      'filepath': 'chrome/test/chromedriver|chrome/test/data/chromedriver|third_party/webdriver',
     },
     'chromeos': {
       'filepath': 'chromeos/',
@@ -964,38 +481,13 @@
                   'chromeos/ash/components/attestation/',
     },
     'chromeos_bluetooth': {
-      'filepath': 'ash/system/bluetooth/'\
-                  '|ash/webui/common/resources/bluetooth/'\
-                  '|chromeos/ash/components/hid_detection/'\
-                  '|chromeos/ash/services/bluetooth_config/'\
-                  '|chrome/browser/resources/ash/settings/os_bluetooth_page/'\
-                  '|chrome/browser/resources/chromeos/bluetooth_pairing_dialog/'\
-                  '|chrome/browser/ui/webui/ash/bluetooth'\
-                  '|chrome/test/data/webui/cr_components/chromeos/bluetooth/'\
-                  '|device/bluetooth/bluez/'\
-                  '|device/bluetooth/chromeos/'\
-                  '|device/bluetooth/floss/'\
-                  '|tools/metrics/histograms/metadata/bluetooth/'
+      'filepath': 'ash/system/bluetooth/|chromeos/ash/components/hid_detection/|chromeos/ash/services/bluetooth_config/|chrome/browser/resources/ash/settings/os_bluetooth_page/|chrome/browser/resources/chromeos/bluetooth_pairing_dialog/|chrome/browser/ui/webui/ash/bluetooth|chrome/test/data/webui/cr_components/chromeos/bluetooth/|device/bluetooth/bluez/|device/bluetooth/chromeos/|device/bluetooth/floss/|tools/metrics/histograms/metadata/bluetooth/',
     },
     'chromeos_cellular': {
-      'filepath': 'ash/webui/common/resources/cellular_setup/|'\
-                  'chromeos/ash/services/cellular_setup/|'\
-                  'chromeos/ash/components/carrier_lock/|'\
-                  'chromeos/ash/components/dbus/hermes/|'\
-                  'chrome/test/data/webui/cr_components/chromeos/cellular_setup/',
+      'filepath': 'chromeos/ash/services/cellular_setup/|chromeos/ash/components/carrier_lock/|chromeos/ash/components/dbus/hermes/|chrome/test/data/webui/cr_components/chromeos/cellular_setup/',
     },
     'chromeos_diagnostics': {
-      'filepath': 'ash/webui/diagnostics_ui/|'\
-                  'ash/system/diagnostics/|'\
-                  'chrome/browser/ash/diagnostics/|'\
-                  'chrome/browser/chromeos/extensions/telemetry/|'\
-                  'chrome/browser/resources/chromeos/healthd_internals/|'\
-                  'chrome/browser/ui/webui/ash/healthd_internals/|'\
-                  'chromeos/ash/experiences/extensions/common/telemetry/|'\
-                  'chromeos/ash/services/cros_healthd/|'\
-                  'chromeos/ash/components/telemetry_extension/|'\
-                  'chromeos/ash/services/cros_healthd/public/mojom/|'\
-                  'docs/telemetry_extension/',
+      'filepath': 'ash/system/diagnostics/|chrome/browser/ash/diagnostics/|chrome/browser/chromeos/extensions/telemetry/|chrome/browser/resources/chromeos/healthd_internals/|chrome/browser/ui/webui/ash/healthd_internals/|chromeos/ash/services/cros_healthd/|chromeos/ash/components/telemetry_extension/|chromeos/ash/services/cros_healthd/public/mojom/|docs/telemetry_extension/',
     },
     'chromeos_login': {
       'filepath': 'ash/login/|'\
@@ -1005,32 +497,10 @@
                   'ui/login/',
     },
     'chromeos_media_app': {
-      'filepath': 'ash/webui/media_app_ui/|'\
-                  'chrome/browser/ash/system_web_apps/apps/media_app/',
+      'filepath': 'chrome/browser/ash/system_web_apps/apps/media_app/',
     },
     'chromeos_net': {
-      'filepath': 'ash/system/network/|'\
-                  'ash/webui/common/resources/hotspot/|'\
-                  'ash/webui/common/resources/network/|'\
-                  'chrome/browser/ash/net/|'\
-                  'chrome/browser/extensions/api/networking_private/|'\
-                  'chrome/browser/resources/chromeos/internet_config_dialog/|'\
-                  'chrome/browser/resources/chromeos/internet_detail_dialog/|'\
-                  'chrome/browser/resources/chromeos/network_ui/|'\
-                  'chrome/browser/resources/ash/settings/internet_page/|'\
-                  'chrome/browser/ui/ash/network/|'\
-                  'chrome/browser/ui/webui/ash/network|'\
-                  'chrome/test/data/webui/cr_components/chromeos/network/|'\
-                  'chromeos/ash/components/dbus/shill/|'\
-                  'chromeos/ash/components/network/|'\
-                  'chromeos/ash/components/wifi_p2p/|'\
-                  'chromeos/ash/services/hotspot_config/|'\
-                  'chromeos/ash/services/network_config/|'\
-                  'chromeos/ash/services/wifi_direct/|'\
-                  'chromeos/services/network_config/|'\
-                  'components/onc/|'\
-                  'extensions/browser/api/networking_private/|'\
-                  'tools/metrics/histograms/metadata/network/',
+      'filepath': 'ash/system/network/|chrome/browser/ash/net/|chrome/browser/extensions/api/networking_private/|chrome/browser/resources/chromeos/internet_config_dialog/|chrome/browser/resources/chromeos/internet_detail_dialog/|chrome/browser/resources/chromeos/network_ui/|chrome/browser/resources/ash/settings/internet_page/|chrome/browser/ui/ash/network/|chrome/browser/ui/webui/ash/network|chrome/test/data/webui/cr_components/chromeos/network/|chromeos/ash/components/dbus/shill/|chromeos/ash/components/network/|chromeos/ash/components/wifi_p2p/|chromeos/ash/services/hotspot_config/|chromeos/ash/services/network_config/|chromeos/ash/services/wifi_direct/|chromeos/services/network_config/|components/onc/|tools/metrics/histograms/metadata/network/',
     },
     'chromeos_tast_control': {
       'filepath': 'chromeos/tast_control.gni',
@@ -1039,9 +509,6 @@
       'filepath': 'chrome/browser/ui/webui/ash/|'\
                   'chrome/browser/ui/webui/chromeos/|'\
                   'chrome/browser/resources/chromeos/',
-    },
-    'chromeos_wifi_sync': {
-      'filepath': 'chromeos/ash/components/sync_wifi/',
     },
     'chrometto_proto_extensions': {
       'filepath': 'base/tracing/protos/',
@@ -1060,24 +527,10 @@
                   'chrome/browser/android/content/content_utils.cc'
     },
     'clipboard': {
-      'filepath': 'content/browser/renderer/clipboard|' \
-                  'content/browser/web_contents/.*drag|' \
-                  'ui/base/clipboard/|'\
-                  'ui/base/dragdrop/'
-    },
-    'code_health_agents': {
-      'filepath': 'agents/projects/code-health/.*',
+      'filepath': 'ui/base/clipboard/|ui/base/dragdrop/',
     },
     'commerce': {
-      'filepath': 'components/commerce/|'\
-                  'chrome/browser/commerce/|'\
-                  'chrome/browser/ui/commerce/|'\
-                  'chrome/browser/ui/views/commerce/|'\
-                  'chrome/browser/ui/webui/commerce/|'\
-                  'ios/chrome/browser/commerce/',
-    },
-    'common_quality_data_proto': {
-      'filepath': 'components/optimization_guide/proto/features/common_quality_data.proto'
+      'filepath': 'chrome/browser/commerce/|chrome/browser/ui/commerce/|chrome/browser/ui/views/commerce/|chrome/browser/ui/webui/commerce/|ios/chrome/browser/commerce/',
     },
     'components_deps': {
       'filepath': 'components/([^/]*/)*DEPS',
@@ -1094,40 +547,14 @@
     'compute_pressure': {
       'filepath': 'compute_pressure',
     },
-    'content_bluetooth': {
-      'filepath': 'content/.*bluetooth'
-    },
     'content_index': {
       'filepath': 'content_index',
     },
     'content_loader': {
-      'filepath': 'chrome/browser/loader|' \
-                  'content/browser/loader|' \
-                  'content/child/.*loader',
+      'filepath': 'chrome/browser/loader',
     },
     'content_security_policy': {
       'filepath': 'content_security_policy|csp',
-    },
-    'content_shell': {
-      'filepath': 'content/shell/',
-    },
-    'content_shell_filter': {
-      'filepath': 'third_party/blink/web_tests/TestLists/content_shell.filter',
-    },
-    'content_worker': {
-      'filepath': 'content/.*worker',
-    },
-    'core_timing': {
-      'filepath': 'third_party/blink/renderer/core/timing/' \
-    },
-    'core_web_vitals_wpt': {
-      'filepath': 'third_party/blink/web_tests/external/wpt/event-timing/|' \
-                  'third_party/blink/web_tests/wpt_internal/event-timing/|' \
-                  'third_party/blink/web_tests/external/wpt/largest-contentful-paint/|' \
-                  'third_party/blink/web_tests/external/wpt/layout-instability/|' \
-                  'third_party/blink/web_tests/wpt_internal/layout-instability/|' \
-		  'third_party/blink/web_tests/external/wpt/soft-navigation-heuristics/|' \
-		  'third_party/blink/web_tests/wpt_internal/soft-navigation-heuristics/',
     },
     'courgette': {
       'filepath': 'courgette/',
@@ -1146,20 +573,10 @@
                   '|chrome/browser/ui/webui/ash/login/enrollment_screen_handler.*'
     },
     'cros_commercial_policy': {
-      'filepath': 'ash/policy/'\
-                  '|chrome/browser/ash/arc/enterprise/'\
-                  '|chrome/browser/ash/policy/'\
-                  '|chrome/browser/policy/'\
-                  '|chrome/test/enterprise'\
-                  '|chromeos/ash/components/policy'\
-                  '|chromeos/ash/experiences/arc/enterprise/'\
-                  '|components/policy/'\
-                  '|docs/website/site/administrators/',
+      'filepath': 'ash/policy/|chrome/browser/ash/arc/enterprise/|chrome/browser/ash/policy/|chrome/browser/policy/|chrome/test/enterprise|chromeos/ash/experiences/arc/enterprise/|docs/website/site/administrators/',
     },
     'cros_reporting': {
-      'filepath': 'chrome/browser/policy/messaging_layer/'\
-                  '|chrome/browser/ash/policy/status_collector/'\
-                  '|components/policy/proto/record',
+      'filepath': 'chrome/browser/policy/messaging_layer/|chrome/browser/ash/policy/status_collector/',
     },
     'crostini': {
       'filepath': 'cicerone'\
@@ -1185,12 +602,7 @@
                   '|ui/wm/core/.*cursor',
     },
     'custom_handlers': {
-      'filepath': 'chrome/browser/custom_handlers/|'\
-                  'components/custom_handlers/',
-    },
-    'custom_highlights': {
-      'filepath': 'third_party/blink/renderer/core/highlight/|'\
-                  'third_party/blink/web_tests/external/wpt/css/css-highlight-api/',
+      'filepath': 'chrome/browser/custom_handlers/',
     },
     'custom_proxy': {
       'filepath': 'services/network/network_service_proxy_delegate',
@@ -1205,8 +617,7 @@
                   'chrome/browser/android/customtabs/',
     },
     'dark_mode': {
-      'filepath': 'cc/.*/.*dark_mode|'\
-                  'third_party/blink/renderer/platform/graphics/.*dark_mode',
+      'filepath': 'cc/.*/.*dark_mode',
     },
     'data_decoder': {
       'filepath': 'services/data_decoder/',
@@ -1232,23 +643,10 @@
                   '^ui/webui/resources/cr_components/composebox/',
     },
     'desktop_in_product_help': {
-      'filepath': 'components/feature_engagement/|'\
-                  'components/user_education/|'\
-                  'chrome/browser/resources/user_education_internals/|'\
-                  'chrome/browser/resources/whats_new/|'\
-                  'chrome/browser/user_education/|'\
-                  'chrome/browser/ui/user_education/|'\
-                  'chrome/browser/ui/views/user_education/|'\
-                  'chrome/browser/ui/webui/user_education_internals/|'\
-                  'chrome/browser/ui/webui/whats_new/',
+      'filepath': 'components/user_education/|chrome/browser/resources/user_education_internals/|chrome/browser/resources/whats_new/|chrome/browser/user_education/|chrome/browser/ui/user_education/|chrome/browser/ui/views/user_education/|chrome/browser/ui/webui/user_education_internals/|chrome/browser/ui/webui/whats_new/',
     },
     'desktop_infobars': {
-      'filepath': 'chrome/browser/infobars/'\
-                  '|chrome/browser/resources/infobar_internals/'\
-                  '|chrome/browser/ui/infobars/'\
-                  '|chrome/browser/ui/views/infobars/'\
-                  '|chrome/browser/ui/webui/infobar_internals/'\
-                  '|components/infobars/'
+      'filepath': 'chrome/browser/infobars/|chrome/browser/resources/infobar_internals/|chrome/browser/ui/infobars/|chrome/browser/ui/views/infobars/|chrome/browser/ui/webui/infobar_internals/',
     },
     'desktop_omnibox': {
       'filepath': '^chrome/browser/ash/app_list/search/omnibox/|'\
@@ -1298,13 +696,10 @@
       'filepath': 'net/disk_cache/|http_cache',
     },
     'dom_storage': {
-      'filepath': 'content/common/dom_storage/|'\
-                  'content/browser/dom_storage/|'\
-                  'components/services/storage/dom_storage/',
+      'filepath': 'components/services/storage/dom_storage/',
     },
     'download': {
-      'filepath': 'chrome/browser/download/|'\
-                  'content/browser/download/',
+      'filepath': 'chrome/browser/download/',
     },
     'download_bubble': {
       'filepath': 'chrome/browser/download/bubble/|' \
@@ -1321,30 +716,13 @@
       'filepath': 'drive.*resource_metadata'
     },
     'eche': {
-      'filepath': 'ash/system/eche/|' \
-                  'ash/webui/eche_app_ui/|' \
-                  'chrome/browser/ash/eche_app/'
+      'filepath': 'chrome/browser/ash/eche_app/',
     },
     'eme': {
-      'filepath': 'chrome/renderer/media/.*key_system|' \
-                  'chrome/browser/media/.*(cdm|encrypted)|' \
-                  'components/cdm/|' \
-                  'content/browser/media/.*(cdm|key_system|encrypted)|' \
-                  'media/base/android/.*drm|' \
-                  'media/cdm/|' \
-                  'media/mojo/services/.*(cdm|drm|media_foundation)|' \
-                  'third_party/blink/renderer/modules/encryptedmedia/|' \
-                  'third_party/blink/web_tests/external/wpt/encrypted-media/|' \
-                  'third_party/widevine/cdm/'
+      'filepath': 'chrome/renderer/media/.*key_system|chrome/browser/media/.*(cdm|encrypted)|components/cdm/|media/base/android/.*drm|media/cdm/|media/mojo/services/.*(cdm|drm|media_foundation)|third_party/widevine/cdm/',
     },
     'enterprise_data_protection': {
-      'filepath': 'chrome/browser/enterprise/connectors/|' \
-                  'chrome/browser/enterprise/data_controls/|' \
-                  'chrome/browser/enterprise/data_protection/|' \
-                  'chrome/browser/enterprise/watermark/|' \
-                  'chrome/browser/safe_browsing/cloud_content_scanning/|' \
-                  'components/enterprise/common/|' \
-                  'components/enterprise/data_controls/'
+      'filepath': 'chrome/browser/enterprise/connectors/|chrome/browser/enterprise/data_controls/|chrome/browser/enterprise/data_protection/|chrome/browser/enterprise/watermark/|chrome/browser/safe_browsing/cloud_content_scanning/',
     },
     'exo': {
       'filepath': 'components/exo',
@@ -1357,20 +735,10 @@
       'filepath': 'extension',
     },
     'feature_engagement': {
-      'filepath': 'components/feature_engagement/|' \
-                  'chrome/browser/feature_engagement|' \
-                  'chrome/browser/android/feature_engagement/|' \
-                  'tools/metrics/histograms/metadata/feature_engagement/|' \
-                  'tools/feature_engagement/',
+      'filepath': 'chrome/browser/feature_engagement|chrome/browser/android/feature_engagement/|tools/metrics/histograms/metadata/feature_engagement/',
     },
     'feed': {
-      'filepath': 'chrome/android/feed|' \
-                  'chrome/browser/feed/|' \
-                  'components/feed/'
-    },
-    'fet_policy': {
-      'filepath': 'components/feature_engagement/.*/' \
-                  '(EnterprisePolicy|Cooldown)BypassAllowlist\\.java',
+      'filepath': 'chrome/android/feed|chrome/browser/feed/',
     },
     'fileapi': {
       'filepath': 'file_system/|' \
@@ -1382,25 +750,13 @@
                   'filebrowse'
     },
     'filesapp': {
-      'filepath': 'chrome/browser/ash/drive|' \
-                  'chrome/browser/ash/extensions/file_manager|' \
-                  'chrome/browser/ash/file_manager|' \
-                  'chrome/browser/ash/file_system_provider|' \
-                  'chrome/browser/chromeos/extensions/file_system_provider|' \
-                  'chrome/browser/drive|' \
-                  'chrome/test/data/extensions/api_test/file_system_provider|' \
-                  'components/drive|' \
-                  'google_apis/drive|' \
-                  'ash/webui/file_manager|' \
-                  'ui/file_manager'
+      'filepath': 'chrome/browser/ash/drive|chrome/browser/ash/extensions/file_manager|chrome/browser/ash/file_manager|chrome/browser/ash/file_system_provider|chrome/browser/chromeos/extensions/file_system_provider|chrome/browser/drive|chrome/test/data/extensions/api_test/file_system_provider|components/drive|google_apis/drive',
     },
     'fingerprinting_protection': {
       'filepath': 'fingerprinting_protection',
     },
     'firmware_update': {
-      'filepath': 'ash/webui/firmware_update_ui/|' \
-                  'chromeos/ash/components/dbus/fwupd/|' \
-                  'chromeos/ash/components/fwupd/',
+      'filepath': 'chromeos/ash/components/dbus/fwupd/',
     },
     'float': {
       'filepath': 'ash/wm/float/'
@@ -1425,22 +781,13 @@
                   ').*(fuzz|Fuzz)',
     },
     'fuzzing_core': {
-      'filepath': 'testing/libfuzzer/|' \
-                  'content/test/fuzzer/|' \
-                  'chrome/test/fuzzing/|' \
-                  'third_party/libFuzzer/(?!src)|' \
-                  'third_party/fuzztest/(?!src)|' \
-                  'agents/skills/fuzzing/|' \
-                  'build/config/sanitizers/|' \
-                  'third_party/libprotobuf-mutator/(?!src)',
+      'filepath': 'testing/libfuzzer/|chrome/test/fuzzing/|third_party/libFuzzer/(?!src)|third_party/fuzztest/(?!src)|build/config/sanitizers/|third_party/libprotobuf-mutator/(?!src)',
     },
     'gamepad': {
       'filepath': 'gamepad',
     },
     'gcm': {
-      'filepath': 'chrome/browser/gcm/|'\
-                  'components/gcm_driver/|'\
-                  'google_apis/gcm/',
+      'filepath': 'chrome/browser/gcm/|google_apis/gcm/',
     },
     'gemini_app': {
       'filepath': 'chrome/browser/chromeos/gemini_app/|'\
@@ -1448,17 +795,10 @@
                   'chrome/browser/web_applications/preinstalled_web_apps/gemini',
     },
     'generic_sensor': {
-      'filepath': 'content/browser/generic_sensor/|'\
-                  'services/device/generic_sensor/|'\
-                  'third_party/blink/renderer/modules/sensor/',
+      'filepath': 'services/device/generic_sensor/',
     },
     'geolocation': {
-      'filepath': 'chrome/browser/geolocation/|'\
-                  'content/browser/geolocation|'\
-                  'content/public/common/geoposition|'\
-                  'content/public/browser/geolocation|'\
-                  'content/renderer/geolocation|'\
-                  'content/shell/geolocation/',
+      'filepath': 'chrome/browser/geolocation/',
     },
     'gfx_geometry': {
       'filepath': 'ui/gfx/geometry/',
@@ -1485,25 +825,7 @@
       'filepath': 'gpu/command_buffer/service/.*passthrough',
     },
     'guest_view': {
-      'filepath': 'chrome/browser/apps/guest_view|'\
-                  'chrome/browser/extensions/api/web_view|'\
-                  'chrome/browser/guest_view|'\
-                  'chrome/common/extensions/api/(app|web)view_tag\\.(json|idl)|'\
-                  'chrome/common/extensions/docs/.*(app|web)view|'\
-                  'chrome/renderer/resources/extensions/web_view|'\
-                  'chrome/test/data/extensions/platform_apps/(app|web)_view|'\
-                  'components/guest_view|'\
-                  'content/browser/browser_plugin|'\
-                  'extensions/browser/api/guest_view|'\
-                  'extensions/browser/guest_view|'\
-                  'extensions/common/api/(app|guest|web)_view.*\\.(json|idl)|'\
-                  'extensions/common/api/extension_options.*\\.(json|idl)|'\
-                  'extensions/common/api/mime_handler.*\\.(json|idl|mojom)|'\
-                  'extensions/common/guest_view|'\
-                  'extensions/common/mojom/guest_view\\.mojom|'\
-                  'extensions/renderer/guest_view|'\
-                  'extensions/renderer/resources/guest_view|'\
-                  'extensions/test/data/(app|web)_view',
+      'filepath': 'chrome/browser/apps/guest_view|chrome/browser/extensions/api/web_view|chrome/browser/guest_view|chrome/common/extensions/api/(app|web)view_tag\\.(json|idl)|chrome/common/extensions/docs/.*(app|web)view|chrome/renderer/resources/extensions/web_view|chrome/test/data/extensions/platform_apps/(app|web)_view|extensions/common/guest_view',
     },
     'gwp_asan': {
       'filepath': 'components/gwp_asan|'\
@@ -1511,12 +833,6 @@
     },
     'hashprefix_realtime': {
       'filepath': 'safe_browsing/(.*/)?hashprefix_realtime/',
-    },
-    'headless': {
-      'filepath': 'headless/'
-    },
-    'heap_mojo': {
-      'filepath': 'third_party/blink/renderer/platform/mojo/heap_mojo_'
     },
     'holding_space': {
       'filepath': 'ash/public/cpp/holding_space|'\
@@ -1548,16 +864,7 @@
                    '|chrome/browser/profiles/incognito_mode_policy_handler.cc'\
     },
     'indexed_db': {
-      'filepath': 'content/browser/indexed_db|'\
-                  'content/public/browser/indexed_db|'\
-                  'content/renderer/indexed_db|'\
-                  'content/test/data/indexeddb|'\
-                  'components/services/storage/indexed_db',
-    },
-    'input': {
-      'filepath': 'content/browser/renderer_host/input|'\
-                  'content/renderer/input|'\
-                  'ui/events/blink/'
+      'filepath': 'components/services/storage/indexed_db',
     },
     'input_device_settings': {
       'filepath': 'ash/system/input_device_settings/|'\
@@ -1569,9 +876,7 @@
       'filepath': 'ui/events/devices/',
     },
     'installable': {
-      'filepath': 'chrome/browser/extensions/bookmark_app'\
-      '|chrome/browser/webapps/installable/'
-                  '|components/webapps/browser/installable/',
+      'filepath': 'chrome/browser/extensions/bookmark_app|chrome/browser/webapps/installable/',
     },
     'installer_downloader': {
       'filepath': 'chrome/browser/win/installer_downloader/',
@@ -1637,12 +942,7 @@
                   '|ios/chrome/browser/infobars/ui_bundled/modals/.*save_card'
     },
     'ios_transactions': {
-      'filepath': 'components/autofill/ios|'\
-                  'components/password_manager/ios|'\
-                  'ios/chrome/browser/autofill|'\
-                  'ios/chrome/browser/passwords|'\
-                  'ios/chrome/browser/settings/ui_bundled/autofill|'\
-                  'ios/chrome/browser/settings/ui_bundled/password',
+      'filepath': 'ios/chrome/browser/autofill|ios/chrome/browser/passwords|ios/chrome/browser/settings/ui_bundled/autofill|ios/chrome/browser/settings/ui_bundled/password',
     },
     'ios_web': {
       'filepath': 'ios/web(_view)?/',
@@ -1651,12 +951,7 @@
       'filepath': 'ios/web_view/',
     },
     'ios_webauthn': {
-      'filepath': 'components/webauthn/ios/|'\
-                  'ios/chrome/browser/credential_exchange/|'\
-                  'ios/chrome/browser/credential_provider|'\
-                  'ios/chrome/browser/webauthn/|'\
-                  'ios/chrome/common/credential_provider/|'\
-                  'ios/chrome/credential_provider_extension/',
+      'filepath': 'ios/chrome/browser/credential_exchange/|ios/chrome/browser/credential_provider|ios/chrome/browser/webauthn/|ios/chrome/common/credential_provider/|ios/chrome/credential_provider_extension/',
     },
     'ios_widget_kit': {
       'filepath': 'ios/chrome/common/widget_kit|'\
@@ -1667,16 +962,7 @@
       'filepath': 'third_party/ipcz/',
     },
     'isolated_web_apps_apis': {
-      'filepath': 'content/browser/direct_sockets/'\
-                  '|chrome/browser/direct_sockets/'\
-                  '|third_party/blink/renderer/modules/direct_sockets/'\
-                  '|chrome/browser/printing/web_api/'\
-                  '|third_party/blink/renderer/modules/printing/'\
-                  '|chrome/browser/media/webrtc/multi_capture/'\
-                  '|chrome/browser/chromeos/policy/multi_screen_capture/'\
-                  '|chrome/browser/web_applications/web_app_run_on_os_login'\
-                  '|chrome/browser/ui/web_applications/sub_apps'\
-                  '|third_party/blink/renderer/modules/subapps/',
+      'filepath': 'chrome/browser/direct_sockets/|chrome/browser/printing/web_api/|chrome/browser/media/webrtc/multi_capture/|chrome/browser/chromeos/policy/multi_screen_capture/|chrome/browser/web_applications/web_app_run_on_os_login|chrome/browser/ui/web_applications/sub_apps',
     },
     'isolated_web_apps_core': {
       'filepath': 'chrome/browser/web_applications/isolated_web_apps/'\
@@ -1698,8 +984,7 @@
                   'ios/web_view/internal/language'
     },
     'lens_desktop': {
-      'filepath': 'components/lens/|'\
-                  'chrome/browser/ui/lens/'
+      'filepath': 'chrome/browser/ui/lens/',
     },
     'libaom': {
       'filepath': 'third_party/libaom/',
@@ -1718,39 +1003,17 @@
       'filepath': 'sandbox/linux/'\
                   '|sandbox/policy/linux/',
     },
-    'linux_seccomp_bpf': {
-      'filepath': 'content/common/sandbox.*linux.cc',
-    },
     'lookalikes': {
-      'filepath': 'chrome/browser/component_updater/safety_tips_'\
-                  '|chrome/browser/lookalikes/'\
-                  '|chrome/browser/reputation/'\
-                  '|chrome/browser/ui/views/page_info/safety_tip_page_info_bubble_view'\
-                  '|components/lookalikes/'\
-                  '|components/site_engagement/'\
-                  '|components/url_formatter/',
+      'filepath': 'chrome/browser/component_updater/safety_tips_|chrome/browser/lookalikes/|chrome/browser/reputation/|chrome/browser/ui/views/page_info/safety_tip_page_info_bubble_view|components/url_formatter/',
     },
     'mac': {
       'filepath': '(_|/)(cocoa|mac)(_|\\.)|/(cocoa|mac)/|^((?!ios/).)*\\.mm?$',
     },
     'manifest': {
-      'filepath': 'content/(browser|renderer)/manifest/'\
-                  '|content/public/common/manifest'\
-                  '|third_party/blink/(common|mojom)/manifest/'\
-                  '|third_party/blink/renderer/modules/manifest/',
+      'filepath': 'third_party/blink/(common|mojom)/manifest/',
     },
     'media': {
       'filepath': '(^|/)media/|^third_party/(ffmpeg|dav1d)(/|$)|^third_party/rust/.*symphonia',
-    },
-    'media_capture_from_element': {
-      'filepath': 'content/renderer/media_capture_from_element/' \
-                  '|third_party/blink/renderer/modules/mediacapture/' \
-                  '|third_party/blink/renderer/platform/exported/web_canvas_capture' \
-                  '|third_party/blink/web_tests/fast/mediacapturefromelement/' \
-                  '|third_party/blink/public/platform/web_canvas_capture'
-    },
-    'media_controls': {
-      'filepath': 'third_party/blink/renderer/modules/media_controls/'
     },
     'media_galleries': {
       'filepath': 'chrome/browser/extensions/api/media_galleries/'\
@@ -1772,28 +1035,11 @@
     'media_gpu_win': {
       'filepath': 'media/gpu/windows/'
     },
-    'media_recorder': {
-      'filepath': 'content/renderer/media_recorder/' \
-                  '|third_party/blink/renderer/modules/mediarecorder/' \
-                  '|third_party/blink/renderer/platform/exported/web_media_recorder' \
-                  '|third_party/blink/web_tests/fast/mediarecorder/' \
-                  '|third_party/blink/public/platform/web_media_recorder'
-    },
     'media_remoting': {
-      'filepath': 'chrome/browser/media/cast_remoting'\
-                  '|media/mojo/mojom/remoting.mojom'\
-                  '|media/remoting/'\
-                  '|third_party/blink/public/platform/media/web_media_player_'\
-                  '|third_party/blink/renderer/platform/media/web_media_player_',
+      'filepath': 'chrome/browser/media/cast_remoting|media/mojo/mojom/remoting.mojom|media/remoting/',
     },
     'media_router': {
-      'filepath': 'chrome/app/media_router_strings.grdp' \
-                  '|chrome/browser/media/router/' \
-                  '|chrome/browser/resources/media_router/' \
-                  '|chrome/browser/ui/media_router/' \
-                  '|chrome/browser/ui/views/media_router/' \
-                  '|chrome/test/media_router/' \
-                  '|components/media_router/'
+      'filepath': 'chrome/app/media_router_strings.grdp|chrome/browser/media/router/|chrome/browser/resources/media_router/|chrome/browser/ui/media_router/|chrome/browser/ui/views/media_router/|chrome/test/media_router/',
     },
     'media_webrtc': {
       'filepath': '^media/webrtc/'
@@ -1831,47 +1077,16 @@
       'filepath': 'tools/perf/core/minidump_unittest.py',
     },
     'multi_apps': {
-      'filepath': 'chrome/browser/ui/web_applications/.*sub_app'\
-                  '|chrome/browser/web_applications/commands/.*sub_app'\
-                  '|chrome/test/data/web_apps/subapps_isolated_app/'\
-                  '|chrome/test/data/webapps_integration/has_sub_apps/'\
-                  '|third_party/blink/public/mojom/subapps/'\
-                  '|third_party/blink/renderer/modules/subapps/'\
-                  '|third_party/blink/web_tests/external/wpt/resources/chromium/mock-subapps.js'\
-                  '|third_party/blink/web_tests/external/wpt/subapps/',
+      'filepath': 'chrome/browser/ui/web_applications/.*sub_app|chrome/browser/web_applications/commands/.*sub_app|chrome/test/data/web_apps/subapps_isolated_app/|chrome/test/data/webapps_integration/has_sub_apps/',
     },
     'multidevice': {
-      'filepath': 'ash/multi_device_setup/'\
-                  '|ash/resources/multidevice_resources.grdp'\
-                  '|ash/webui/common/resources/multidevice_setup/'\
-                  '|chrome/browser/ash/cryptauth/'\
-                  '|chrome/browser/ash/device_sync/'\
-                  '|chrome/browser/ash/multidevice_setup/'\
-                  '|chrome/browser/ash/secure_channel/'\
-                  '|chrome/browser/resources/chromeos/multidevice_setup/'\
-                  '|chrome/browser/resources/ash/settings/multidevice_page/'\
-                  '|chrome/browser/ui/webui/ash/multidevice_setup/'\
-                  '|chrome/browser/ui/webui/settings/ash/multidevice'\
-                  '|chrome/test/data/webui/multidevice_setup/'\
-                  '|chromeos/ash/components/multidevice/'\
-                  '|chromeos/ash/components/proximity_auth/'\
-                  '|chromeos/ash/services/device_sync/'\
-                  '|chromeos/ash/services/multidevice_setup/'\
-                  '|chromeos/ash/services/secure_channel/',
+      'filepath': 'ash/multi_device_setup/|ash/resources/multidevice_resources.grdp|chrome/browser/ash/cryptauth/|chrome/browser/ash/device_sync/|chrome/browser/ash/multidevice_setup/|chrome/browser/ash/secure_channel/|chrome/browser/resources/chromeos/multidevice_setup/|chrome/browser/resources/ash/settings/multidevice_page/|chrome/browser/ui/webui/ash/multidevice_setup/|chrome/browser/ui/webui/settings/ash/multidevice|chrome/test/data/webui/multidevice_setup/|chromeos/ash/components/multidevice/|chromeos/ash/components/proximity_auth/|chromeos/ash/services/device_sync/|chromeos/ash/services/multidevice_setup/|chromeos/ash/services/secure_channel/',
     },
     'multipaste': {
      'filepath': 'ash/clipboard/|'\
                  'ash/public/cpp/.*clipboard.*|'\
                  'chrome/browser/ui/ash/clipboard.*|'\
                  'chromeos/ui/clipboard_history/',
-    },
-    'navigation': {
-      'filepath': 'content/browser/renderer_host|'\
-                  'content/browser/renderer_host/render_process_host|'\
-                  'content/browser/renderer_host/render_view_host|'\
-                  'content/browser/web_contents/web_contents_impl|'\
-                  'content/renderer/render_frame|'\
-                  'content/renderer/render_view'
     },
     'nearby': {
       'filepath': 'chrome/browser/nearby_sharing/|'\
@@ -1918,28 +1133,13 @@
       'filepath': 'services/network/',
     },
     'nfc': {
-      'filepath': 'services/device/nfc/|'\
-                  'third_party/blink/renderer/modules/nfc/'
+      'filepath': 'services/device/nfc/',
     },
     'notification_content_detection': {
-      'filepath': 'components/safe_browsing/content/browser/notification_content_detection/|'\
-        'chrome/browser/safe_browsing/notification_content_detection/'
+      'filepath': 'chrome/browser/safe_browsing/notification_content_detection/',
     },
     'notifications': {
-      'filepath': 'chrome/browser/extensions/api/notifications/|'\
-        'chrome/browser/notifications/|'\
-        'chrome/test/data/notifications/|'\
-        'content/browser/notifications/|'\
-        'content/common/platform_notification|'\
-        'content/public/browser/platform_notification|'\
-        'content/public/common/platform_notification|'\
-        'content/renderer/notification_|'\
-        'chrome/notification_helper/|'\
-        'third_party/blink/web_tests/external/wpt/notifications|'\
-        'third_party/blink/web_tests/http/tests/notifications|'\
-        'third_party/blink/renderer/modules/notifications|'\
-        'third_party/blink/public/platform/modules/notifications|'\
-        'ui/message_center/'
+      'filepath': 'chrome/browser/extensions/api/notifications/|chrome/browser/notifications/|chrome/test/data/notifications/|chrome/notification_helper/|ui/message_center/',
     },
     'nqe': {
       'filepath': 'nqe',
@@ -1954,16 +1154,10 @@
         'chrome/android/java/res/layout/most_visited'
     },
     'ntp_tiles': {
-      'filepath': 'chrome/browser/android/ntp/|'\
-        'chrome/browser/ui/webui/ntp/|'\
-        'chrome/common/search/ntp|'\
-        'components/ntp_tiles/|'\
-        'ios/chrome/browser/ntp_tiles'
+      'filepath': 'chrome/browser/android/ntp/|chrome/browser/ui/webui/ntp/|chrome/common/search/ntp|ios/chrome/browser/ntp_tiles',
     },
     'offline_pages': {
-      'filepath': 'components/offline_pages/'\
-                  '|chrome/browser/android/offline_pages/'\
-                  '|chrome/android/java/src/org/chromium/chrome/browser/offlinepages/'
+      'filepath': 'chrome/browser/android/offline_pages/|chrome/android/java/src/org/chromium/chrome/browser/offlinepages/',
     },
     'omnibox_everywhere': {
       'filepath': 'omnibox_everywhere',
@@ -1984,8 +1178,7 @@
       'filepath': 'components/os_crypt/',
     },
     'os_feedback_ui': {
-      'filepath': 'ash/webui/os_feedback_ui/|' \
-                  'chrome/browser/ash/os_feedback/'
+      'filepath': 'chrome/browser/ash/os_feedback/',
     },
     'ozone': {
       'filepath': 'ui/ozone/|'\
@@ -2002,10 +1195,7 @@
                   '|chrome/browser/ui/views/page_action/'
     },
     'page_content_extraction': {
-      'filepath': 'components/optimization_guide/content/browser/page_content_|' \
-                  'components/optimization_guide/proto/features/common_quality_data\\.proto|' \
-                  'ios/chrome/browser/intelligence/proto_wrappers/|' \
-                  'ios/chrome/browser/intelligence/persist_tab_context/'
+      'filepath': 'ios/chrome/browser/intelligence/proto_wrappers/|ios/chrome/browser/intelligence/persist_tab_context/',
     },
     'page_info' : {
       'filepath': 'chrome/browser/ui/page_info/'\
@@ -2034,51 +1224,24 @@
                   '|^ios/chrome/browser/passwords'\
     },
     'payments': {
-      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/payments'\
-                  '|chrome/android/javatests/src/org/chromium/chrome/browser/payments'\
-                  '|chrome/browser/payments'\
-                  '|chrome/browser/ui/views/payments'\
-                  '|components/payments/test/data'\
-                  '|components/payments'\
-                  '|content/browser/payments'\
-                  '|content/test/data/payments'\
-                  '|ios/chrome/browser/payments'\
-                  '|ios/web/payments'\
-                  '|ios/web/public/payments'\
-                  '|third_party/blink/web_tests/external/wpt/payment-request'\
-                  '|third_party/blink/web_tests/http/tests/payments'\
-                  '|third_party/blink/web_tests/payments'\
-                  '|third_party/blink/public/platform/modules/payments'\
-                  '|third_party/blink/renderer/modules/payments'
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/payments|chrome/android/javatests/src/org/chromium/chrome/browser/payments|chrome/browser/payments|chrome/browser/ui/views/payments|ios/chrome/browser/payments|ios/web/payments|ios/web/public/payments',
     },
     'pdf': {
-      'filepath': 'components/pdf/'\
-                  '|chrome/browser/pdf/'\
-                  '|chrome/browser/ui/pdf/'\
-                  '|pdf/'
+      'filepath': 'chrome/browser/pdf/|chrome/browser/ui/pdf/|pdf/',
     },
     'pdf_ocr': {
       'filepath': 'pdf_ocr'
     },
     'permissions': {
-      'filepath': 'content/(child,browser)/permissions/'\
-                  '|content/common/permission_'\
-                  '|content/public/(common,browser)/permission_'\
-                  '|chrome/browser/permissions/'\
-                  '|chrome/browser/content_settings/permission'\
-                  '|permission_context',
+      'filepath': 'chrome/browser/permissions/|chrome/browser/content_settings/permission|permission_context',
     },
     'permissions_policy': {
-      'filepath': 'third_party/blink/renderer/core/permissions_policy/|' \
-                  'third_party/blink/public/(common|mojom)/permissions_policy/'
+      'filepath': 'third_party/blink/public/(common|mojom)/permissions_policy/',
     },
     'phonehub': {
       'filepath': 'ash/system/phonehub/'\
                   '|chrome/browser/ash/phonehub/'\
                   '|chromeos/ash/components/phonehub/',
-    },
-    'picture_in_picture': {
-      'filepath': 'third_party/blink/renderer/modules/picture_in_picture/'
     },
     'plugin_metadata': {
       'filepath': 'chrome/browser/resources/plugin_metadata/'
@@ -2093,19 +1256,7 @@
       'filepath': 'chrome/browser/preloading/prefetch/prefetch_proxy',
     },
     'prerender': {
-      'filepath': 'chrome/browser/chrome_content_browser_client_binder_policies' \
-                  '|chrome/browser/predictors/autocomplete_action_predictor\\.(cc|h)$' \
-                  '|chrome/browser/preloading/' \
-                  '|content/browser/mojo_binder_policy' \
-                  '|content/browser/preloading/' \
-                  '|content/browser/renderer_host/render_frame_host_impl_interface_binders.cc'
-    },
-    'presentation': {
-      'filepath': 'content/browser/presentation/' \
-                  '|content/public/browser/presentation_' \
-                  '|third_party/blink/public/mojom/presentation/' \
-                  '|third_party/blink/renderer/modules/presentation/' \
-                  '|third_party/blink/web_tests/(virtual/)?presentation/'
+      'filepath': 'chrome/browser/chrome_content_browser_client_binder_policies|chrome/browser/predictors/autocomplete_action_predictor\\.(cc|h)$|chrome/browser/preloading/',
     },
     'preview_features': {
       'filepath': 'components/previews/core/previews_features' \
@@ -2123,8 +1274,7 @@
       'filepath': 'private.?aggregation|aggregation.?service',
     },
     'private_ai': {
-      'filepath': 'chrome/browser/private_ai|'\
-                  'components/private_ai'
+      'filepath': 'chrome/browser/private_ai',
     },
     'profile_keyed_service': {
       'filepath': 'chrome/browser/profiles/profile_keyed_service_browsertest.cc',
@@ -2145,42 +1295,22 @@
       'filepath': 'chrome/browser/ui/views/relaunch_notification'
     },
     'remoteplayback': {
-      'filepath': 'chrome/android/features/media_router/java/src/org/chromium/chrome/browser/media/router/FlingingController' \
-                  '|chrome/android/java/src/org/chromium/chrome/browser/media/remote/' \
-                  '|chrome/browser/media/android/remote/' \
-                  '|media/renderers/remote_playback' \
-                  '|third_party/blink/public/platform/media/remote_playback' \
-                  '|third_party/blink/public/platform/modules/remoteplayback/' \
-                  '|third_party/blink/renderer/core/html/media/remote_playback' \
-                  '|third_party/blink/renderer/platform/media/remote_playback' \
-                  '|third_party/blink/renderer/modules/remoteplayback/' \
-                  '|third_party/blink/web_tests/media/remoteplayback/' \
-                  '|third_party/blink/web_tests/virtual/new-remote-playback-pipeline/'
+      'filepath': 'chrome/android/features/media_router/java/src/org/chromium/chrome/browser/media/router/FlingingController|chrome/android/java/src/org/chromium/chrome/browser/media/remote/|chrome/browser/media/android/remote/|media/renderers/remote_playback',
     },
     'remoting': {
       'filepath': '^remoting/' \
                   '|^testing/chromoting'
-    },
-    'rgb_kbd': {
-      'filepath': 'ash/rgb_keyboard/'
     },
     'rlz_id': {
       'filepath' :'rlz/lib/machine_id.cc|'\
                   'rlz/lib/machine_id.h|'\
                   'rlz/win/lib/machine_id_win.cc',
     },
-    'runtime_enabled_features': {
-      'filepath' : 'third_party/blink/renderer/platform/runtime_enabled_features.json5'
-    },
     'rust': {
       'filepath' : 'tools/rust/'
     },
     'safe_browsing': {
-      'filepath': 'chrome/(browser|common|renderer)/safe_browsing/|'\
-                  'components/safe_browsing/',
-    },
-    'safe_browsing_android': {
-      'filepath': 'components/safe_browsing/android/',
+      'filepath': 'chrome/(browser|common|renderer)/safe_browsing/',
     },
     'safe_browsing_db': {
       'filepath': 'safe_browsing/(.*/)?db/',
@@ -2216,23 +1346,7 @@
       'filepath': 'screen_ai',
     },
     'search_engine_choice_screen': {
-      'filepath': 'chrome/browser/ui/search_engine_choice/'\
-                  '|chrome/browser/ui/views/search_engine_choice/'\
-                  '|chrome/browser/ui/webui/search_engine_choice/'\
-                  '|chrome/browser/resources/search_engine_choice/'\
-                  '|chrome/browser/search_engine_choice/'\
-                  '|chrome/test/data/webui/search_engine_choice/'\
-                  '|components/resources/default_100_percent/search_engine_choice/'\
-                  '|components/resources/default_200_percent/search_engine_choice/'\
-                  '|components/search_engines/generated_marketing_snippets.cc'\
-                  '|components/search_engines/search_engine_choice_.cc'\
-                  '|components/search_engine_choice_strings.grdp'\
-                  '|components/search_engine_descriptions_strings.grd'\
-                  '|ios/chrome/browser/providers/signin/chromium_choice.mm'\
-                  '|ios/chrome/test/providers/signin/test_choice.mm'\
-                  '|ios/public/provider/chrome/browser/signin/choice_api.h'\
-		  '|tools/search_engine_choice/',
-
+      'filepath': 'chrome/browser/ui/search_engine_choice/|chrome/browser/ui/views/search_engine_choice/|chrome/browser/ui/webui/search_engine_choice/|chrome/browser/resources/search_engine_choice/|chrome/browser/search_engine_choice/|chrome/test/data/webui/search_engine_choice/|components/resources/default_100_percent/search_engine_choice/|components/resources/default_200_percent/search_engine_choice/|components/search_engine_choice_strings.grdp|components/search_engine_descriptions_strings.grd|ios/chrome/browser/providers/signin/chromium_choice.mm|ios/chrome/test/providers/signin/test_choice.mm|ios/public/provider/chrome/browser/signin/choice_api.h|tools/search_engine_choice/',
     },
     'search_prefetch': {
       'filepath': 'chrome/browser/preloading/prefetch/search_prefetch',
@@ -2247,22 +1361,10 @@
       'filepath': 'select_to_speak',
     },
     'send_tab_to_self': {
-      'filepath': 'components/send_tab_to_self'\
-                  '|chrome/android/java/src/org/chromium/chrome/browser/send_tab_to_self/'\
-                  '|chrome/android/junit/src/org/chromium/chrome/browser/send_tab_to_self/'\
-                  '|chrome/browser/android/send_tab_to_self/'\
-                  '|chrome/browser/send_tab_to_self/'\
-                  '|chrome/browser/ui/send_tab_to_self'\
-                  '|ios/chrome/browser/send_tab_to_self/',
-    },
-    'service_worker': {
-      'filepath': 'content/(browser|renderer|child|common)/service_worker/',
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/send_tab_to_self/|chrome/android/junit/src/org/chromium/chrome/browser/send_tab_to_self/|chrome/browser/android/send_tab_to_self/|chrome/browser/send_tab_to_self/|chrome/browser/ui/send_tab_to_self|ios/chrome/browser/send_tab_to_self/',
     },
     'settings_os_settings': {
-      'filepath': 'chrome/browser/resources/ash/settings/'\
-                  '|chrome/browser/ui/webui/ash/settings/'\
-                  '|chrome/test/data/webui/chromeos/settings/'\
-                  '|ui/webui/resources/cr_elements/chromeos/',
+      'filepath': 'chrome/browser/resources/ash/settings/|chrome/browser/ui/webui/ash/settings/|chrome/test/data/webui/chromeos/settings/',
     },
     'settings_os_settings_languages': {
       'filepath': 'chrome/browser/resources/ash/settings/os_languages_page/'\
@@ -2274,18 +1376,10 @@
                   'chrome/browser/ui/views/sharing/',
     },
     'shimless_rma': {
-      'filepath': 'ash/webui/shimless_rma/'\
-                  '|chrome/test/data/webui/chromeos/shimless_rma/',
-    },
-   'shortcut_customization_ui': {
-      'filepath': 'ash/webui/shortcut_customization_ui/',
+      'filepath': 'chrome/test/data/webui/chromeos/shimless_rma/',
     },
     'siso_config': {
       'filepath': 'build/config/siso/',
-    },
-    'site_instance': {
-      'filepath': 'content/browser/site_instance|'\
-        'content/browser/browsing_instance',
     },
     'smartlock': {
       'filepath': 'ash/login/ui/smart_lock.*'\
@@ -2301,9 +1395,6 @@
       'filepath': 'chrome/browser/ash/file_system_provider' \
                   '|chrome/browser/ash/smb_client'\
                   '|chromeos/ash/components/dbus/smbprovider',
-    },
-    'source_idls': {
-      'filepath': 'third_party/blink/renderer/(core|modules|platform)/.*\\.idl',
     },
     'speed_metrics_changelog': {
       'filepath': 'docs/speed/metrics_changelog/.*.md',
@@ -2366,9 +1457,7 @@
                   '|chrome/browser/.*supervised_user',
     },
     'surface_layer_for_video': {
-      'filepath': 'cc/layers/surface_layer'\
-                  '|third_party/blink/renderer/platform/graphics/video_frame_'\
-                  '|third_party/blink/renderer/platform/graphics/surface_layer_bridge',
+      'filepath': 'cc/layers/surface_layer',
     },
     'switch_access': {
       'filepath': 'switch_access',
@@ -2377,41 +1466,19 @@
       'filepath': 'sync_file_system',
     },
     'tab_alert_indicators': {
-      'filepath': 'content/browser/media/audio_stream_monitor'\
-        '|chrome/browser/ui/tabs/tab_utils'\
-        '|chrome/browser/ui/views/tabs/alert_indicator_button'\
-        '|chrome/browser/ui/views/tabs/tab\\.cc'\
-        '|media/audio/audio_(output_controller|power_monitor)',
+      'filepath': 'chrome/browser/ui/tabs/tab_utils|chrome/browser/ui/views/tabs/alert_indicator_button|chrome/browser/ui/views/tabs/tab\\.cc|media/audio/audio_(output_controller|power_monitor)',
     },
     'tab_alerts': {
       'filepath': 'chrome/browser/ui/tabs/alert/'
     },
     'tab_capture': {
-      # TODO: Watch code in media/audio & audio service for tab audio capture
-      'filepath': 'chrome/browser/extensions/api/tab_capture/'\
-        '|chrome/renderer/resources/extensions/tab_capture_custom_bindings.js'\
-        '|chrome/test/data/extensions/api_test/tab_capture/'\
-        '|components/viz/common/(frame_sinks/|gl_helper|gl_i420|yuv_)'\
-        '|components/viz/host/client_frame_sink'\
-        '|components/viz/service/frame_sinks/(frame_sink_manager'\
-            '|video_capture/)'\
-        '|content/browser/media/capture/'\
-        '|content/browser/renderer_host/media/'\
-        '|media/base/video_frame\\.h'\
-        '|media/capture/'\
-        '|services/viz/privileged/mojom/compositing/frame_sink'\
-        '|third_party/blink/public/mojom/mediastream/'
+      'filepath': 'chrome/browser/extensions/api/tab_capture/|chrome/renderer/resources/extensions/tab_capture_custom_bindings.js|chrome/test/data/extensions/api_test/tab_capture/|components/viz/common/(frame_sinks/|gl_helper|gl_i420|yuv_)|components/viz/host/client_frame_sink|components/viz/service/frame_sinks/(frame_sink_manager|video_capture/)|media/base/video_frame\\.h|media/capture/|services/viz/privileged/mojom/compositing/frame_sink',
     },
     'tab_contents': {
-      'filepath': 'chrome/browser/tab_contents/|'\
-        'content/browser/tab_contents/|'\
-        'chrome/browser/ui/tab_contents/',
+      'filepath': 'chrome/browser/tab_contents/|chrome/browser/ui/tab_contents/',
     },
     'tab_group_infra': {
-      'filepath': 'chrome/browser/data_sharing/'\
-        '|chrome/browser/tab_group_sync/'\
-        '|components/data_sharing/'\
-        '|components/saved_tab_groups/'
+      'filepath': 'chrome/browser/data_sharing/|chrome/browser/tab_group_sync/',
     },
     'tab_switcher_button': {
       'filepath': 'chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToggleTabStackButton.*\\.java' \
@@ -2429,10 +1496,7 @@
       'filepath': 'tools/perf/'
     },
     'test_runner': {
-      'filepath': 'components/test_runner/' \
-                  '|content/shell/(common|browser|renderer)/web_test/' \
-                  '|content/test/web_test_support.cc' \
-                  '|content/public/test/web_test_support.h' \
+      'filepath': 'components/test_runner/',
     },
     'tests': {
       'filepath': 'apitest|unittest|browsertest|uitest|chrome/test/',
@@ -2446,11 +1510,7 @@
       'filepath': 'tts'
     },
     'textinput': {
-      'filepath': 'content/browser/renderer_host/render_widget_host_view'\
-                  '|content/browser/renderer_host/text_input'\
-                  '|ui/base/ime/'\
-                  '|ui/views/controls/textfield/'\
-                  '|ui/wm/core/ime'
+      'filepath': 'ui/base/ime/|ui/views/controls/textfield/|ui/wm/core/ime',
     },
     'textinput_chromeos': {
       'filepath': 'chrome/browser/ash/extensions/input_method'\
@@ -2470,40 +1530,19 @@
       'filepath': 'tools/win/chromeexts',
     },
     'touch_selection': {
-      'filepath': 'ui/touch_selection/'\
-                  '|content/public/android/java/src/org/chromium/content/browser/selection/'
+      'filepath': 'ui/touch_selection/',
     },
     'touch_to_search': {
-      'filepath': 'chrome/browser/android/contextualsearch/|' \
-                  'chrome/android/java/src/org/chromium/chrome/browser/contextualsearch/|' \
-                  'chrome/android/javatests/src/org/chromium/chrome/browser/contextualsearch/|' \
-                  'components/touch_to_search/',
+      'filepath': 'chrome/browser/android/contextualsearch/|chrome/android/java/src/org/chromium/chrome/browser/contextualsearch/|chrome/android/javatests/src/org/chromium/chrome/browser/contextualsearch/',
     },
     'tracing': {
-      'filepath': 'base/debug/trace_event'\
-                  '|base/trace_event/'\
-                  '|content/browser/tracing/'\
-                  '|components/tracing/'\
-                  '|services/tracing/'
+      'filepath': 'base/debug/trace_event|base/trace_event/|components/tracing/|services/tracing/',
     },
     'traffic_annotation': {
       'filepath': 'tools/traffic_annotation/'
     },
     'translate': {
-      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/translate|'\
-                  'chrome/android/java/src/org/chromium/chrome/browser/infobar/translate|'\
-                  'chrome/android/javatests/src/org/chromium/chrome/browser/translate|'\
-                  'chrome/browser/translate|'\
-                  'chrome/browser/ui/translate|'\
-                  'chrome/browser/ui/webui/translate_internals|'\
-                  'chrome/browser/ui/views/translate|'\
-                  'chrome/renderer/translate|'\
-                  'chrome/test/data/translate|'\
-                  'components/resources/translate_resources.grdp|'\
-                  'components/translate|'\
-                  'components/translate_strings_grdp|'\
-                  'ios/chrome/browser/translate|'\
-                  'ios/web_view/internal/translate'
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/translate|chrome/android/java/src/org/chromium/chrome/browser/infobar/translate|chrome/android/javatests/src/org/chromium/chrome/browser/translate|chrome/browser/translate|chrome/browser/ui/translate|chrome/browser/ui/webui/translate_internals|chrome/browser/ui/views/translate|chrome/renderer/translate|chrome/test/data/translate|components/resources/translate_resources.grdp|components/translate_strings_grdp|ios/chrome/browser/translate|ios/web_view/internal/translate',
     },
     'ui_compositor': {
       'filepath': 'ui/compositor/layer\\.|'\
@@ -2530,8 +1569,7 @@
       'filepath': '^ui/views',
     },
     'unified_consent': {
-      'filepath': 'components/unified_consent/'\
-                  '|chrome/browser/unified_consent/',
+      'filepath': 'chrome/browser/unified_consent/',
     },
     'url_constant_resolver': {
       'filepath': 'chrome/browser/url_constants/android/',
@@ -2547,18 +1585,10 @@
       'filepath': 'chrome/app/version_assembly',
     },
     'video_capture': {
-      'filepath': 'chrome/browser/media/.*(capture|media|webrtc)'\
-                  '|content/browser/renderer_host/media/.*(capture|media)'\
-                  '|content/renderer/media/.*(capture|media|webrtc)'\
-                  '|media/capture/'\
-                  '|media/muxers/'\
-                  '|services/video_capture/',
+      'filepath': 'chrome/browser/media/.*(capture|media|webrtc)|media/capture/|media/muxers/|services/video_capture/',
     },
     'virtual_keyboard': {
-      'filepath': 'ash/keyboard/'\
-                  '|chrome/test/data/chromeos/virtual_keyboard/'\
-                  '|extensions/browser/api/virtual_keyboard_private/'\
-                  '|ash/system/virtual_keyboard/',
+      'filepath': 'ash/keyboard/|chrome/test/data/chromeos/virtual_keyboard/|ash/system/virtual_keyboard/',
     },
     'virtual_reality': {
       # Includes VR, AR, and XR.
@@ -2591,54 +1621,22 @@
                   '|third_party/wayland-protocols/',
     },
     'web_applications': {
-      'filepath': 'components/webapps'\
-                  '|chrome/browser/web_applications'\
-                  '|chrome/browser/ui/web_applications',
+      'filepath': 'chrome/browser/web_applications|chrome/browser/ui/web_applications',
     },
     'web_dialogs': {
       'filepath': 'chrome/browser/ui/views/web_dialogs/',
     },
     'web_package': {
-      'filepath': 'components/web_package/'\
-                  '|content/browser/loader/prefetch_url_loader'\
-                  '|content/browser/web_package/'\
-                  '|content/test/data/sxg/'
+      'filepath': 'components/web_package/',
     },
     'web_share': {
-      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/webshare/'\
-                  '|chrome/android/javatests/src/org/chromium/chrome/browser/WebShare'\
-                  '|third_party/blink/web_tests/webshare/'\
-                  '|third_party/blink/web_tests/external/wpt/web-share/'\
-                  '|third_party/blink/public/mojom/webshare/'\
-                  '|third_party/blink/renderer/modules/webshare/',
+      'filepath': 'chrome/android/java/src/org/chromium/chrome/browser/webshare/|chrome/android/javatests/src/org/chromium/chrome/browser/WebShare',
     },
     'webauthn': {
-      'filepath': 'chrome/android/javatests/src/org/chromium/chrome/browser/webauth/'\
-                  '|chrome/browser/ui/webauthn/'\
-                  '|chrome/browser/ui/views/webauthn/'\
-                  '|chrome/browser/webauthn/'\
-                  '|components/sync/protocol/webauthn_credential_specifics.proto'\
-                  '|components/webauthn/'\
-                  '|content/browser/webauth/'\
-                  '|device/fido/'\
-                  '|third_party/blink/public/mojom/webauthn/'\
-                  '|third_party/blink/renderer/modules/credentialmanagement/authentication'\
-                  '|third_party/blink/renderer/modules/credentialmanagement/authenticator'\
-                  '|third_party/blink/renderer/modules/credentialmanagement/public_key'\
-                  '|third_party/blink/web_tests/external/wpt/webauthn/'\
-                  '|third_party/microsoft_webauthn/',
-    },
-    'webcodecs': {
-        'filepath': 'third_party/blink/renderer/modules/webcodecs/',
-    },
-    'webgpu': {
-        'filepath': 'third_party/blink/renderer/modules/webgpu/',
+      'filepath': 'chrome/android/javatests/src/org/chromium/chrome/browser/webauth/|chrome/browser/ui/webauthn/|chrome/browser/ui/views/webauthn/|chrome/browser/webauthn/|device/fido/|third_party/microsoft_webauthn/',
     },
     'webid': {
-        'filepath': 'third_party/blink/renderer/modules/credentialmanagement/'\
-                    '|third_party/blink/public/mojom/webid/'\
-                    '|content/browser/webid'\
-                    '|chrome/browser/.*webid',
+      'filepath': 'chrome/browser/.*webid',
     },
     'webmcp': {
         'filepath': 'chrome/browser/actor/tools/.*script_tool' \
@@ -2647,28 +1645,16 @@
                     '|chrome/test/data/actor/.*script_tool',
     },
     'webnn': {
-        'filepath': 'third_party/blink/renderer/modules/ml/webnn/'\
-                    '|services/webnn/',
+      'filepath': 'services/webnn/',
     },
     'webotp': {
-        'filepath': 'third_party/blink/renderer/modules/credentialmanager/credentials_container\\.cc'\
-                    '|third_party/blink/renderer/modules/credentialmanager/.*otp'\
-                    '|third_party/blink/public/mojom/sms/'\
-                    '|content/browser/.*sms/'\
-                    '|chrome/browser/sharing/.*sms',
+      'filepath': 'chrome/browser/sharing/.*sms',
     },
     'webrtc_browser_tests': {
-      'filepath': 'chrome/browser/media/.*webrtc.*browsertest|'\
-                  'content/browser/media/.*webrtc.*browsertest',
+      'filepath': 'chrome/browser/media/.*webrtc.*browsertest',
     },
     'website_settings': {
-      'filepath': 'chrome/browser/content_settings/'\
-                  '|chrome/browser/ui/views/website_settings/'\
-                  '|chrome/browser/ui/website_settings/'\
-                  '|chrome/browser/privacy_sandbox/privacy_sandbox_settings'\
-                  '|chrome/common/content_settings'\
-                  '|components/content_settings/'\
-                  '|services/network/cookie_settings',
+      'filepath': 'chrome/browser/content_settings/|chrome/browser/ui/views/website_settings/|chrome/browser/ui/website_settings/|chrome/browser/privacy_sandbox/privacy_sandbox_settings|chrome/common/content_settings|services/network/cookie_settings',
     },
     'windows_sandboxing': {
       'filepath': 'sandbox/win/',
@@ -2678,12 +1664,6 @@
                   'ash/wm/client_controlled_state.*|' \
                   'ash/wm/default_state.*|' \
                   'ash/wm/tablet_mode/tablet_mode_window_state.*'
-    },
-    'wpt_tools': {
-      'filepath': 'third_party/blink/web_tests/external/wpt/tools/',
-    },
-    'wpt_webdriver': {
-      'filepath': 'third_party/blink/web_tests/external/wpt/webdriver/',
     },
     'x11': {
       'filepath': 'ui/base/x/'
@@ -2860,133 +1840,19 @@
     'blink_animation': ['alexis.menard@intel.com',
                         'gerchiko@microsoft.com',
                         'blink-reviews-animation@chromium.org'],
-    'blink_audio': ['hongchan@chromium.org', 'mjwilson@chromium.org'],
-    'blink_battery_status': ['mattreynolds+watch@chromium.org',
-                             'robpitkin+watch@chromium.org'],
-    'blink_bindings': ['blink-reviews-bindings@chromium.org',
-                       'haraken@chromium.org'],
-    'blink_bindings_serialization': ['jbroman+watch@chromium.org'],
     'blink_bluetooth': ['mattreynolds+watch@chromium.org',
                         'robpitkin+watch@chromium.org',
                         'odejesush+watch@chromium.org'],
     'blink_clipboard': ['dcheng+clipboard@chromium.org'],
     'blink_common': ['kinuko+watch@chromium.org'],
-    'blink_content_extraction': ['mfoltz+watch-actor@chromium.org',
-                                 'aleventhal+watch@chromium.org',
-                                 'liu+watch-apc@chromium.org'],
-    'blink_controller': [],
-    'blink_css': ['alexis.menard@intel.com',
-                  'apavlov+blink@chromium.org',
-                  'blink-reviews-css@chromium.org'],
-    'blink_css_flexbox': ['cbiesinger@chromium.org'],
-    'blink_css_fragmentation_tests': ['mstensho@chromium.org'],
-    'blink_css_grid_layout': ['jfernandez@igalia.com'],
-    'blink_custom_elements': ['dominicc+watchlist@chromium.org'],
-    'blink_device_orientation': ['kubo@igalia.com',
-                                 'mattreynolds+watch@chromium.org',
-                                 'robpitkin+watch@chromium.org'],
     'blink_devtools': ['devtools-reviews+blink@chromium.org'],
-    'blink_dom': ['blink-reviews-dom@chromium.org'],
-    'blink_dom_storage': ['dmurph+watching-domstorage@chromium.org',
-                          'edgestoragedev@microsoft.com'],
-    'blink_events': ['blink-reviews-events@chromium.org',
-                     'dtapuska+blinkwatch@chromium.org'],
-    'blink_fetch': ['gavinp+loader@chromium.org',
-                    'japhet@chromium.org',
-                    'loading-reviews+fetch@chromium.org'],
     'blink_fileapi': ['kinuko+fileapi@chromium.org'],
-    'blink_frames': ['blink-reviews-frames@chromium.org'],
-    'blink_geolocation': ['mattreynolds+watch@chromium.org',
-                          'robpitkin+watch@chromium.org'],
-    'blink_heap': ['haraken@chromium.org',
-                   'kouhei+heap@chromium.org',
-                   'oilpan-reviews+blink@chromium.org'],
-    'blink_html': ['blink-reviews-html@chromium.org'],
-    'blink_html_menu': ['dbaron+menu@chromium.org',
-                        'dgrogan+menu@chromium.org'],
-    'blink_htmlparser': ['kinuko+watch@chromium.org',
-                         'loading-reviews+parser@chromium.org'],
-    'blink_image_codecs': ['cblume+imagecodecs@chromium.org',
-                           'mbarowsky+watch-image-codecs@chromium.org'],
-    'blink_indexed_db': ['dmurph+watching-idb@chromium.org',
-                         'edgestoragedev@microsoft.com',
-                         'enne+idb@chromium.org'],
-    'blink_input': ['dtapuska+blinkwatch@chromium.org'],
-    'blink_layers': ['blink-layers+watch@chromium.org'],
-    'blink_layout': ['blink-reviews-layout@chromium.org',
-                     'zoltan@webkit.org'],
-    'blink_layout_ng': ['glebl+reviews@chromium.org',
-                        'dgrogan+ng@chromium.org',
-                        'atotic+reviews@chromium.org',
-                        'lchoi+reviews@chromium.org',
-                        'xiaochengh+watch@chromium.org'],
-    'blink_loader': ['gavinp+loader@chromium.org',
-                     'japhet@chromium.org',
-                     'loading-reviews@chromium.org'],
     'blink_media': ['feature-media-reviews@chromium.org',
                     'eric.carlson@apple.com',
                     'srirama.m@samsung.com'],
-    'blink_media_queries': ['kenneth.christiansen@gmail.com'],
-    'blink_mediastream': ['tommyw+watchlist@chromium.org'],
-    'blink_navigator_content_utils': ['gyuyoung.kim@chromium.org'],
-    'blink_out_of_process_frames': ['dcheng@chromium.org'],
-    'blink_paint' : ['blink-reviews-paint@chromium.org'],
-    'blink_paintworklet' : ['xidachen@chromium.org'],
-    'blink_peerconnection' : ['video-networking+chromium-reviews@google.com'],
-    'blink_permissions': ['permissions-reviews@chromium.org'],
-    'blink_platform': ['kinuko+watch@chromium.org'],
-    'blink_platform_graphics': ['blink-reviews-platform-graphics@chromium.org',
-                                'dschulze@chromium.org',
-                                'fmalita+watch@chromium.org',
-                                'fserb+watch@chromium.org',
-                                'schenney@chromium.org'],
-    'blink_platform_peerconnection_video': ['hiroh@chromium.org'],
-    'blink_preloadScanner': ['yoavweiss@chromium.org'],
-    'blink_prerender': ['gavinp+prerender@chromium.org',
-                        'prerendering-reviews@chromium.org',
-                        'yoavweiss@chromium.org'],
     'blink_public_api': ['blink-reviews-api@chromium.org'],
     'blink_quota': ['kinuko+fileapi@chromium.org'],
-    'blink_scheduler': ['chikamune+watch@chromium.org',
-                        'scheduler-bugs+blink@chromium.org'],
-    'blink_scheduling_api': ['web-scheduling-api-reviews@chromium.org'],
-    'blink_script': ['kouhei+script@chromium.org',
-                     'hiroshige+script@chromium.org', 'dom+watch@chromium.org'],
-    'blink_service_worker': ['horo+watch@chromium.org',
-                             'kinuko+serviceworker@chromium.org',
-                             'nhiroki@chromium.org',
-                             'serviceworker-reviews@chromium.org',
-                             'shimazu+serviceworker@chromium.org'],
-    'blink_service_worker_tests': ['kenjibaheux+watch@chromium.org'],
-    'blink_spellcheck' : ['xiaochengh+watch@chromium.org'],
-    'blink_streams': ['ricea+watch@chromium.org'],
     'blink_style': ['blink-reviews-style@chromium.org'],
-    'blink_svg': ['dschulze@chromium.org',
-                  'fmalita+watch@chromium.org',
-                  'fs@opera.com',
-                  'kouhei+svg@chromium.org',
-                  'pdr+svgwatchlist@chromium.org',
-                  'schenney@chromium.org'],
-    'blink_track': ['eric.carlson@apple.com',
-                    'fs@opera.com',
-                    'glenn@chromium.org',
-                    'silviapf@chromium.org',
-                    'srirama.m@samsung.com'],
-    'blink_viewport_interaction': ['kenneth.christiansen@gmail.com'],
-    'blink_w3ctests': ['blink-reviews-w3ctests@chromium.org'],
-    'blink_webmcp': ['khushalsagar@chromium.org',
-                     'mfoltz+watch-webmcp@chromium.org'],
-    'blink_webp': ['jzern@chromium.org',
-                   'urvang@chromium.org',
-                   'mbarowsky+watch-blink-webp@chromium.org'],
-    'blink_websockets': ['yhirano+watch@chromium.org',
-                         'ricea+watch@chromium.org'],
-    'blink_workers': ['blink-worker-reviews@chromium.org',
-                      'horo+watch@chromium.org',
-                      'kinuko+worker@chromium.org',
-                      'shimazu+worker@chromium.org'],
-    'blink_wtf': ['blink-reviews-wtf@chromium.org'],
-    'blink_xml': ['dominicc+watchlist@chromium.org'],
     'borealis': ['borealis-reviews+watch@google.com'],
     'bottom_sheet': ['adelm@google.com',
                      'hitarthkothari@google.com',
@@ -3001,7 +1867,6 @@
     'browser_actuator': ['chrome-agents-team+cls@google.com'],
     'browser_components': ['browser-components-watch@chromium.org'],
     'browser_compositor': ['vollick@chromium.org'],
-    'browser_scheduler': ['scheduler-bugs+browser@chromium.org'],
     'browser_window': ['linyuh+watch@google.com'],
     'browsing_data': ['dullweber+watch@chromium.org',
                       'msramek+watch@chromium.org'],
@@ -3011,7 +1876,6 @@
                          'ryanchung+watch@chromium.org'],
     'cast_channel': ['mfoltz+watch-media@chromium.org',
                      'ryanchung+watch@chromium.org'],
-    'cast_receiver_streaming': ['inca-eng+reviews@google.com'],
     'cast_streaming': ['jasonroberts+watch@google.com',
                        'jophba+watch@chromium.org',
                        'mfoltz+watch-media@chromium.org'],
@@ -3030,7 +1894,6 @@
     'chrome_grc': ['chrome-grc-reviews@chromium.org'],
     'chrome_intelligence': ['chrome-intelligence-reviews@chromium.org',
                             'chrome-intelligence-team-chromium-cl-reviews@google.com'],
-    'chrome_intelligence_feature_protos': ['moqati-team+chromium-watchlist@google.com'],
     'chrome_obsolete_system': ['chromium-watchlist+obsolete@island.io'],
     'chrome_performance_manager': ['performance-manager-reviews@chromium.org'],
     'chromecast': ['halliwell+watch@chromium.org'],
@@ -3068,10 +1931,6 @@
     'chromeos_tast_control': ['chromeos-engprod+watch@google.com',
                               'chrome-os-gardeners+watch@google.com'],
     'chromeos_webui': ['rrsilva+watch-chromium@google.com'],
-    'chromeos_wifi_sync': ['ajayramamurthy+watch@google.com',
-                           'jackshira+watch-wifi-sync@google.com',
-                           'jonmann+watch@chromium.org',
-                           'stevenjb+watch@chromium.org'],
     'chrometto_proto_extensions': ['ddrone+watch@google.com'],
     'chromevox': ['akihiroota@chromium.org',
                   'anastasi+watch@google.com',
@@ -3093,11 +1952,9 @@
     'client_hints': ['victortan@chromium.org',
                      'miketaylr@chromium.org'],
     'clipboard': ['dcheng+clipboard@chromium.org'],
-    'code_health_agents': ['agazal@google.com'],
     'commerce': ['ayman+watch@chromium.org',
                 'mdjones+watch@chromium.org',
                 'yuezhanggg+watch@chromium.org'],
-    'common_quality_data_proto': ['bling-alchemy-eng+page-context-watch@google.com'],
     'components_deps': ['droger+watchlist@chromium.org'],
     'compose': ['petewil@chromium.org'],
     'compositor_animator': ['mdjones+watch@chromium.org'],
@@ -3106,23 +1963,13 @@
                          'kenneth.r.christiansen@intel.com',
                          'mattreynolds+watch@chromium.org',
                          'robpitkin+watch@chromium.org'],
-    'content_bluetooth': ['mattreynolds+watch@chromium.org',
-                          'robpitkin+watch@chromium.org'],
     'content_index': ['rayankans+watch@chromium.org'],
     'content_loader': ['loading-reviews@chromium.org'],
     'content_security_policy':['antoniosartori+watch-csp@chromium.org',
                                'arthursonzogni+watch-csp@chromium.org',
                                'mkwst+watch-csp@chromium.org'],
-    'content_shell': ['peter@chromium.org'],
-    'content_shell_filter': ['yangsharon@igalia.com'],
-    'content_worker': ['blink-worker-reviews@chromium.org',
-                       'kinuko+watch@chromium.org'],
-    'core_timing': ['speed-metrics-dev+watchlist@chromium.org',
-                    'core-timing-reviews@chromium.org'],
     'core_web_vitals_plm': ['speed-metrics-dev+watchlist@chromium.org',
                             'core-web-vitals-plm-reviews@chromium.org'],
-    'core_web_vitals_wpt': ['speed-metrics-dev+watchlist@chromium.org',
-                            'lighthouse-eng-external+watch-speed-metrics@google.com'],
     'courgette': ['huangs+watch@chromium.org',
                   'wfh+watch@chromium.org'],
     'cq': ['cq-config-changes@chromium.org',
@@ -3142,7 +1989,6 @@
                       'cros-printing-reviews@google.com'],
     'cursor': ['hferreiro@igalia.com'],
     'custom_handlers': ['jfernandez@igalia.com'],
-    'custom_highlights': ['ffiori@microsoft.com'],
     'custom_proxy': ['lbendig@opera.com',
                      'wdzierzanowski@opera.com'],
     'custom_tabs': ['lizeb+watch-custom-tabs@chromium.org',
@@ -3205,8 +2051,6 @@
     'feed': ['harringtond+watch@chromium.org',
              'petewil+watch@chromium.org',
              'iwells+watch@chromium.org'],
-    'fet_policy': ['jhimawan@google.com',
-                   'mschillaci+watchfet@google.com'],
     'fileapi': ['kinuko+fileapi@chromium.org'],
     'filebrowse': ['rginda+watch@chromium.org'],
     'filesapp': ['filesapp-reviews@chromium.org'],
@@ -3250,8 +2094,6 @@
     'gwp_asan': ['mpdenton+watch@chromium.org',
                  'glazunov+watch@chromium.org'],
     'hashprefix_realtime': ['thefrog+watch@chromium.org'],
-    'headless': ['headless-reviews@chromium.org'],
-    'heap_mojo': ['chikamune+watch@chromium.org'],
     'holding_space': ['tote-eng+reviews@google.com'],
     'hsts': ['jdeblasio+watch@chromium.org'],
     'i18n': ['jshin+watch@chromium.org'],
@@ -3260,7 +2102,6 @@
     'indexed_db': ['dmurph+watching-idb@chromium.org',
                    'edgestoragedev@microsoft.com',
                    'enne+idb@chromium.org'],
-    'input': ['dtapuska+chromiumwatch@chromium.org'],
     'input_device_settings': ['wangdanny+watch-input-device-settings@google.com',
                               'yyhyyh+watch-input-device-settings@google.com'],
     'input_devices': ['spang+watch@chromium.org'],
@@ -3319,24 +2160,17 @@
     'libxml_xslt': ['dominicc+watchlist@chromium.org'],
     'linux_sandboxing': ['mpdenton+watch@chromium.org',
                          'rsesek+watch@chromium.org'],
-    'linux_seccomp_bpf': ['mpdenton+watch@chromium.org',
-                          'rsesek+watch@chromium.org'],
     'lookalikes': ['jdeblasio+watch@chromium.org'],
     'mac' : ['mac-reviews@chromium.org'],
     'manifest': ['dmurph+watching-manifest@chromium.org',
                  'webappwatch@microsoft.com'],
     'media': ['feature-media-reviews@chromium.org'],
-    'media_capture_from_element': ['emircan+watch+capturefromdom@chromium.org'],
-    'media_controls': ['steimel+watch-mediacontrols@chromium.org',
-                       'shihken@microsoft.com'],
     'media_galleries': ['thestig@chromium.org',
                         'tommycli@chromium.org'],
     'media_gpu_cros': ['chromeos-gfx-video-reviews@google.com',
                        'media-cros-reviews@chromium.org'],
     'media_gpu_vaapi': ['vaapi-reviews@chromium.org'],
     'media_gpu_win': ['media-win-reviews@chromium.org'],
-    'media_recorder': ['emircan+watch+mediarecorder@chromium.org',
-                       'mcasas+mediarecorder@chromium.org'],
     'media_remoting': ['erickung+watch@chromium.org',
                        'jophba+watch@chromium.org',
                        'mfoltz+watch-media@chromium.org'],
@@ -3361,9 +2195,6 @@
     'multipaste': ['andrewxu+watch-multipaste@google.com',
                    'dmblack+watch-multipaste@google.com',
                    'multipaste-eng+reviews@google.com'],
-    'navigation': ['alexmos+watch@chromium.org',
-                   'creis+watch@chromium.org',
-                   'navigation-cc+reviews@chromium.org'],
     'nearby': ['ajayramamurthy+watch-nearby@google.com',
                'crisrael+watch-nearby@google.com',
                'dclasson+watch-nearby@google.com',
@@ -3438,7 +2269,6 @@
                  'jonmann+watch-phonehub@chromium.org',
                  'joeantonetti+watch-phonehub@google.com',
                  'pushi+watch-phonehub@google.com'],
-    'picture_in_picture': ['beaufort.francois+pip@gmail.com'],
     'plugin_metadata': ['wfh+watch@chromium.org'],
     'popup_blocker': ['csharrison+watch-popups@chromium.org'],
     'precache': ['wifiprefetch-reviews@google.com'],
@@ -3447,7 +2277,6 @@
     'prerender': ['gavinp+prer@chromium.org',
                   'prerendering-reviews@chromium.org',
                   'tburkard+watch@chromium.org'],
-    'presentation': ['mfoltz+watch-media@chromium.org'],
     'preview_features': ['chrome-lite-pages+watch@google.com'],
     'print_preview': ['print-reviews+preview@chromium.org'],
     'privacy_guide_desktop': ['rainhard+watch@chromium.org'],
@@ -3460,15 +2289,12 @@
     'relaunch_notification': ['grt+watch@chromium.org'],
     'remoteplayback': ['mfoltz+watch-media@chromium.org'],
     'remoting': ['chromoting-reviews@chromium.org'],
-    'rgb_kbd': ['jimmyxgong+watch-rgb-kbd@chromium.org'],
     'rlz_id': ['gab+watch@chromium.org',
                'robertshield+watch@chromium.org'],
-    'runtime_enabled_features': ['jmedley+watch@chromium.org'],
     'rust': ['hans@chromium.org'],
       'safe_browsing': ['nwokedi+watch@chromium.org',
                       'xinghuilu+watch@chromium.org',
                       'zackhan+watch@chromium.org'],
-    'safe_browsing_android': ['thefrog+watch@chromium.org'],
     'safe_browsing_db': ['thefrog+watch@chromium.org'],
     'safe_browsing_ping_manager': ['thefrog+watch@chromium.org'],
     'safe_browsing_realtime': ['thefrog+watch@chromium.org'],
@@ -3484,31 +2310,19 @@
                         'anastasi+watch@google.com'],
     'send_tab_to_self': ['jeffreycohen+watch-send_tab_to_self@chromium.org',
                          'tgupta+watch@chromium.org'],
-    'service_worker': ['horo+watch@chromium.org',
-                       'kinuko+serviceworker@chromium.org',
-                       'nhiroki@chromium.org',
-                       'serviceworker-reviews@chromium.org',
-                       'shimazu+serviceworker@chromium.org'],
     'settings_os_settings': ['croissant-eng+reviews@chromium.org',
                              'cros-settings+reviews@google.com'],
     'settings_os_settings_languages':
         ['mlcui+watch-os-settings-languages@google.com'],
     'sharing': ['knollr+watch-sharing@chromium.org'],
     'shimless_rma': ['jimmyxgong+watch-shimless@chromium.org'],
-    'shortcut_customization_ui':
-        ['jimmyxgong+watch-shortcut-customization-ui@chromium.org',
-         'longbowei+watch-shortcut-customization-ui@google.com'],
     'siso_config': ['chrome-build-team@google.com'],
-    'site_instance': ['ajwong+watch@chromium.org',
-                      'alexmos+watch@chromium.org',
-                      'creis+watch@chromium.org'],
     'smartlock': ['bhartmire+watch-smartlock@google.com',
                   'ajayramamurthy+watch-smartlock@google.com',
                   'hansberry+watch-smartlock@chromium.org',
                   'jackshira+watch-smartlock@google.com',
                   'jasonrhee+watch-smartlock@google.com'],
     'smb': ['cros-enterprise-lax+smbwatch@chromium.org'],
-    'source_idls': ['jmedley+watch@chromium.org'],
     'speed_metrics_changelog': ['speed-metrics-dev+watchlist@chromium.org',
                                 'igrigorik@chromium.org',
                                 'kayce@chromium.org',
@@ -3640,9 +2454,6 @@
     'web_share': ['mgiuca+watch@chromium.org'],
     'webauthn': ['webauthn-reviews@chromium.org',
                  'derinel+watch-webauthn@google.com'],
-    'webcodecs': ['feature-media-reviews@chromium.org'],
-    'webgpu': ['cwallez+watch@chromium.org',
-               'kainino+watch@chromium.org'],
     'webid': ['yigu+watch@chromium.org',
               'cbiesinger@chromium.org'],
     'webmcp': ['mfoltz+watch-webmcp@chromium.org'],
@@ -3653,8 +2464,6 @@
                          'msramek+watch@chromium.org'],
     'windows_sandboxing': ['wfh+watch@chromium.org'],
     'wm_state': ['toshikikikuchi+watch-state@chromium.org'],
-    'wpt_tools': ['lpz+watch@chromium.org'],
-    'wpt_webdriver': ['sadym@chromium.org'],
     'x11': ['sadrul@chromium.org'],
     'zlib': ['cblume+zlib@chromium.org', 'hans@chromium.org'],
   },

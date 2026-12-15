@@ -4859,25 +4859,6 @@ and mapped to the variant by `StatisticNameToMachineStatisticVariant()` -->
   </token>
 </histogram>
 
-<histogram name="ChromeOS.Zram.{PctMetric}" units="%" expires_after="never">
-<!-- expires-never: Used to identify zram key metrics in percentage. -->
-
-  <owner>bgeffon@chromium.org</owner>
-  <owner>chromeos-memory@google.com</owner>
-  <summary>
-    Records {PctMetric}. Recorded every 10s from boot to shutdown.
-  </summary>
-  <token key="PctMetric">
-    <variant name="CompressedSizePct"
-        summary="the overall compression ratio of data store in zram disk"/>
-    <variant name="HugePagesPct"
-        summary="the percentage of incompressible pages in zram"/>
-    <variant name="SamePagesPct"
-        summary="the percentage of stored pages which are same pages, these
-                 pages have only repeated content"/>
-  </token>
-</histogram>
-
 <histogram name="ChromeOS.Zram.{SizeMetric}" units="MB" expires_after="never">
 <!-- expires-never: Used to identify zram key metrics in size. -->
 

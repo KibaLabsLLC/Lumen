@@ -66,7 +66,6 @@ message ChromeSearchboxStats {
     LENS_CAMERA = 10;
     SMART_COMPOSE = 11;
   }
-  // LINT.ThenChange(//components/omnibox/browser/searchbox.mojom:SearchboxInputMethod)
   repeated InputMethod input_methods = 31;
 }
 

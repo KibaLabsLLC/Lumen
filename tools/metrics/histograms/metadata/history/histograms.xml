@@ -144,33 +144,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="History.BrowsingHistoryResult.{LocalOrRemote}.{VisitAge}"
-    units="visits" expires_after="2027-05-16">
-  <owner>treib@chromium.org</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <component>1456716</component>
-  <summary>
-    Recorded whenever history data is queried for display on chrome://history
-    (i.e. when the page is opened, when the user scrolls to the bottom of the
-    available list, and when the user changes the search terms). Records the
-    number of {LocalOrRemote} visits from {VisitAge}.
-
-    Counts entries after BrowsingHistoryService merges visits. Since M159,
-    chrome://history queries with QueryOptions::KEEP_ALL_DUPLICATES, so a batch
-    holds a fixed number of visits rather than entries, and Desktop values
-    decrease from M159.
-  </summary>
-  <token key="LocalOrRemote">
-    <variant name="Combined" summary="combined (local and remote)"/>
-    <variant name="LocalOnly" summary="local-only"/>
-    <variant name="RemoteOnly" summary="remote-only"/>
-  </token>
-  <token key="VisitAge">
-    <variant name="PostExpiryThreshold" summary="at most 90 days ago"/>
-    <variant name="PreExpiryThreshold" summary="more than 90 days ago"/>
-  </token>
-</histogram>
-
 <histogram name="History.ClearBrowsingData.Duration.ChromeTask.{Task}"
     units="ms" expires_after="2027-04-11">
   <owner>dullweber@chromium.org</owner>
@@ -296,39 +269,6 @@ chromium-metrics-reviews@google.com.
   <summary>
     Record tasks from StoragePartition that took more than 180s to finish.
   </summary>
-</histogram>
-
-<histogram name="History.ClearBrowsingData.Duration.Task.{Task}" units="ms"
-    expires_after="2027-04-11">
-  <owner>dullweber@chromium.org</owner>
-  <owner>msramek@chromium.org</owner>
-  <component>1456716</component>
-  <summary>
-    Records the duration of a BrowsingDataRemoverImpl task for {Task} deletion.
-  </summary>
-<!-- LINT.IfChange(History.ClearBrowsingData.Duration.Task.Task) -->
-
-  <token key="Task">
-    <variant name="AuthCache" summary="AuthCache"/>
-    <variant name="ChannelIds" summary="ChannelIds"/>
-    <variant name="CodeCaches" summary="CodeCaches"/>
-    <variant name="Downloads" summary="Downloads"/>
-    <variant name="EmbedderData" summary="EmbedderData"/>
-    <variant name="HttpAndMediaCaches" summary="HttpAndMediaCaches"/>
-    <variant name="HttpCache" summary="HttpCache"/>
-    <variant name="NetworkErrorLogging" summary="NetworkErrorLogging"/>
-    <variant name="NetworkHistory" summary="NetworkHistory"/>
-    <variant name="PrefetchCache" summary="PrefetchCache"/>
-    <variant name="PreflightCache" summary="PreflightCache"/>
-    <variant name="PrerenderCache" summary="PrerenderCache"/>
-    <variant name="ReportingCache" summary="ReportingCache"/>
-    <variant name="SharedDictionary" summary="SharedDictionary"/>
-    <variant name="StoragePartition" summary="StoragePartition"/>
-    <variant name="Synchronous" summary="Synchronous"/>
-    <variant name="TrustTokens" summary="TrustTokens"/>
-  </token>
-<!-- LINT.ThenChange(//content/browser/browsing_data/browsing_data_remover_impl.h:TracingDataType) -->
-
 </histogram>
 
 <histogram name="History.ClearBrowsingData.Duration.TimeRangeDeletion"
@@ -1124,45 +1064,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="History.Embeddings.Embedder.CpuUsage2.NotRunning"
-    units="1/100 %" expires_after="2027-07-19">
-  <owner>sophiechang@chromium.org</owner>
-  <owner>zekunjiang@google.com</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    History.Embeddings.Embedder.CpuUsage2, sliced by embedder running state.
-    This histogram is recorded only if the embedder is not running at both the
-    beginning and end of the sample period.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.Embedder.CpuUsage2.Running" units="1/100 %"
-    expires_after="2027-07-19">
-  <owner>sophiechang@chromium.org</owner>
-  <owner>zekunjiang@google.com</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    History.Embeddings.Embedder.CpuUsage2, sliced by embedder running state.
-    This histogram is recorded only if the embedder is running at both the
-    beginning and the end of the sample period.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.Embedder.CpuUsage2.RunningPartial"
-    units="1/100 %" expires_after="2027-07-19">
-  <owner>sophiechang@chromium.org</owner>
-  <owner>zekunjiang@google.com</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    History.Embeddings.Embedder.CpuUsage2, sliced by embedder running state.
-    This histogram is recorded only if the embedder is running at either the
-    beginning or the end of the sample period, but not both.
-  </summary>
-</histogram>
-
 <histogram name="History.Embeddings.Embedder.EmbeddingsGenerationSucceeded"
     enum="Boolean" expires_after="2027-04-18">
   <owner>sophiechang@chromium.org</owner>
@@ -1200,17 +1101,6 @@ chromium-metrics-reviews@google.com.
   <summary>
     Whether the tokenized input was truncated during embeddings generation.
     Logged each time an input tokenization succeeds.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.Embedder.LaunchDuration" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to launch the PassageEmbeddingsService. Logged each time
-    the service is successfully launched.
   </summary>
 </histogram>
 
@@ -1318,109 +1208,6 @@ chromium-metrics-reviews@google.com.
   <summary>
     Whether an attempt to tokenize an input string to the embedder was
     successful. Logged each time the embedder attempts to tokenize a string.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.ScheduledJobCount" units="jobs"
-    expires_after="2027-07-19">
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    Number of jobs (groups of passages) that were already scheduled by the
-    SchedulingEmbedder at the moment a new job is enqueued.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.ScheduledJobDuration{PassagePriority}"
-    units="ms" expires_after="2027-07-19">
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The number of milliseconds that a job existed in the SchedulingEmbedder job
-    queue. Logged when a job is successfully completed by having all its
-    passages embedded. Failed or canceled jobs do not log this histogram.
-  </summary>
-  <token key="PassagePriority" variants="PassagePriority"/>
-</histogram>
-
-<histogram name="History.Embeddings.ScheduledJobStatus{PassagePriority}"
-    enum="ComputeEmbeddingsStatus" expires_after="2027-01-24">
-  <owner>mahmadi@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The status of a job when leaving the SchedulingEmbedder job queue. Logged
-    when a job is successfully completed by having all its passages embedded, or
-    when a job fails or is canceled.
-  </summary>
-  <token key="PassagePriority" variants="PassagePriority"/>
-</histogram>
-
-<histogram name="History.Embeddings.ScheduledPassageCount" units="passages"
-    expires_after="2027-07-19">
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    Number of passages that were already scheduled by the SchedulingEmbedder at
-    the moment a new job is enqueued.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.TaskDuration" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to compute embeddings for one service round trip. Logged
-    each time the embeddings are successfully computed.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.TaskDuration.Other" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to compute embeddings with a priority other than the
-    priorities with specific histograms, for one service round trip. Logged each
-    time the embeddings are successfully computed.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.TaskDuration.Passive" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to compute embeddings with kPassive priority, for one
-    service round trip. Logged each time the embeddings are successfully
-    computed.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.TaskDuration.Urgent" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to compute embeddings with kUrgent priority, for one
-    service round trip. Logged each time the embeddings are successfully
-    computed.
-  </summary>
-</histogram>
-
-<histogram name="History.Embeddings.TaskDuration.UserInitiated" units="ms"
-    expires_after="2027-07-19">
-  <owner>wittman@chromium.org</owner>
-  <owner>orinj@chromium.org</owner>
-  <owner>src/components/passage_embeddings/OWNERS</owner>
-  <summary>
-    The time it took to compute embeddings with kUserInitiated priority, for one
-    service round trip. Logged each time the embeddings are successfully
-    computed.
   </summary>
 </histogram>
 
@@ -1658,19 +1445,6 @@ chromium-metrics-reviews@google.com.
   </summary>
 </histogram>
 
-<histogram name="History.QueryHistoryText.Duration" units="ms"
-    expires_after="2027-11-15">
-  <owner>kutylbeky@google.com</owner>
-  <owner>kalinino@google.com</owner>
-  <owner>src/components/history/OWNERS</owner>
-  <summary>
-    Records how long a history text search takes on the history backend thread,
-    in milliseconds. A history text search looks for visits whose page title or
-    URL matches a search text. Recorded once per search. History queries without
-    a search text are recorded in History.QueryHistoryBasic.Duration.
-  </summary>
-</histogram>
-
 <histogram name="History.QueryMostRepeatedQueriesTimeV2" units="ms"
     expires_after="2023-12-20">
   <owner>mahmadi@chromium.org</owner>
@@ -1696,20 +1470,6 @@ chromium-metrics-reviews@google.com.
     and sort them by descending frecency scores. Excludes the case where local
     HistoryDatabase db_ is unavailable and the query doesn't really happen.
     Emitted on NTP load and on Omnibox popup focus.
-  </summary>
-</histogram>
-
-<histogram name="History.RemoveVisitsFromWebHistory.EntryCount" units="entries"
-    expires_after="2027-05-02">
-  <owner>treib@chromium.org</owner>
-  <owner>src/components/sync/OWNERS</owner>
-  <summary>
-    Records the number of history entries that the user deleted via the history
-    UI, when the deletions are sent to WebHistoryService (i.e. only for users
-    who have history sync enabled). One history entry corresponds to one row (or
-    checkbox) in the history UI, and represents all visits to a single URL on a
-    given day. E.g. visiting a URL N times on the same day will have 1 row in
-    the UI; and deleting that row will record 1 to this metric.
   </summary>
 </histogram>
 
@@ -1945,45 +1705,6 @@ chromium-metrics-reviews@google.com.
     Number of rows in visits table in History DB. Metrics are logged on
     initialization of the History DB on 1% of starts.
   </summary>
-</histogram>
-
-<histogram name="History.WebHistory.QueryHistoryResultsCount" units="visits"
-    expires_after="2027-05-09">
-  <owner>treib@chromium.org</owner>
-  <owner>src/components/history/OWNERS</owner>
-  <component>1456716</component>
-  <summary>
-    Recorded whenever a QueryHistory request in WebHistoryService completes
-    successfully. Records the number of visits that were returned.
-  </summary>
-</histogram>
-
-<histogram name="History.WebHistory.QueryWebAndAppActivityResult"
-    enum="BooleanOptedIn" expires_after="2027-05-09">
-  <owner>treib@chromium.org</owner>
-  <owner>src/components/history/OWNERS</owner>
-  <component>1456716</component>
-  <summary>
-    Recorded whenever a QueryWebAndAppActivity request in WebHistoryService
-    completes successfully. Records the outcome, i.e. whether the user is opted
-    in to web and app activity.
-  </summary>
-</histogram>
-
-<histogram name="History.WebHistoryRequestOutcome.{RequestType}"
-    enum="WebHistoryRequestOutcome" expires_after="2027-04-11">
-  <owner>treib@chromium.org</owner>
-  <owner>src/components/history/OWNERS</owner>
-  <component>1456716</component>
-  <summary>
-    Recorded whenever a {RequestType} request finishes in WebHistoryService.
-    Records the outcome (success/failure) of the request.
-  </summary>
-  <token key="RequestType">
-    <variant name="ExpireHistory" summary="ExpireHistory"/>
-    <variant name="QueryHistory" summary="QueryHistory"/>
-    <variant name="QueryWebAndAppActivity" summary="QueryWebAndAppActivity"/>
-  </token>
 </histogram>
 
 <histogram name="History.WeeklyHostCount" units="hosts"

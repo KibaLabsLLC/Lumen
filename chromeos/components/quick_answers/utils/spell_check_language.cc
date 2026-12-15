@@ -158,7 +158,6 @@ void SpellCheckLanguage::CheckSpelling(const std::string& word,
 }
 
 void SpellCheckLanguage::InitializeSpellCheckService() {
-  // There is no service process host without content/, so `service_` stays
   // unbound and no dictionary can be created.
   task_runner_->PostTaskAndReplyWithResult(
       FROM_HERE, base::BindOnce(&OpenDictionaryFile, dictionary_file_path_),

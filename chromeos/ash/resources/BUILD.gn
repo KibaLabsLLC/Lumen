@@ -12,7 +12,6 @@ grit("resources") {
 
   inputs = [
     "audio_resources.grdp",
-    "growth_framework_resources.grdp",
     "scalable_iph_unscaled_resources.grdp",
     "scanner_resources.grdp",
     "public/sounds/accessibility/camera_snap.wav",

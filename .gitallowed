@@ -2,4 +2,3 @@
 # Only add patterns where this is extremely likely to be a false positive.
 
 # This directory contains publicly available keys and is updated frequently.
-^([^:]*/)?components/certificate_transparency/data/

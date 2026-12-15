@@ -12,7 +12,6 @@
 #include "components/desks_storage/core/desk_template_conversion.h"
 #include "components/desks_storage/core/desk_test_util.h"
 #include "components/services/app_service/public/cpp/app_registry_cache.h"
-#include "components/sync/protocol/workspace_desk_specifics.pb.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace desks_storage {

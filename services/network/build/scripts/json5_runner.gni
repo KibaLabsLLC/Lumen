@@ -4,9 +4,7 @@
 
 # The JSON5 runner for //services/network.
 #
-# These helpers lived in //third_party/blink/renderer/build/scripts while Blink
-# was in the tree. The renderer is gone, and the permissions policy generator is
-# the only user left, so it owns them now.
+# The permissions policy generator is the only user left, so it owns them now.
 
 import("//third_party/jinja2/jinja2.gni")
 

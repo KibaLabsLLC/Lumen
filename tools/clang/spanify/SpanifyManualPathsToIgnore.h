@@ -78,7 +78,6 @@ inline constexpr std::array kSpanifyManualPathsToIgnoreChrome = {
     // uses
     // anything from /base.
     "sandbox/linux/system_headers/",
-    "components/history_clusters/core/",
     "ui/qt/",
 
     // The folder holds headers that are duplicated in the Android source and
@@ -103,12 +102,6 @@ inline constexpr std::array kSpanifyManualPathsToIgnoreChrome = {
     // Please run additional performance benchmarks before rewriting these
     // files. In particular the changes to WTF's vector.h
     "skia/ext/",
-    "third_party/blink/renderer/core/css/parser/css_parser_fast_paths.cc",
-    "third_party/blink/renderer/core/layout/inline/line_breaker.cc",
-    "third_party/blink/renderer/core/paint/box_border_painter.cc",
-    "third_party/blink/renderer/platform/image-decoders/",
-    "third_party/blink/renderer/platform/text/",
-    "third_party/blink/renderer/platform/wtf/",
     "url/url_canon_host.cc",
     "url/url_canon_path.cc",
 
@@ -163,8 +156,6 @@ inline constexpr std::array kSpanifyManualPathsToIgnoreChrome = {
     //
     // while a proper "rewrite" would require manipulating bison, e.g.
     // https://crrev.com/c/6357073
-    "third_party/blink/renderer/core/xml/xpath_grammar_generated.h",
-    "third_party/blink/renderer/core/xml/xpath_grammar_generated.cc",
 
     // Included inside a class declaration. Adding top-level #includes (e.g.,
     // for span.h, <vector>) here will cause compilation errors.
@@ -180,7 +171,6 @@ inline constexpr std::array kSpanifyManualPathsToIgnoreChrome = {
     // This test does weird things having a heap of size zero, allocating it
     // somewhere else and then assuming they can index it without knowing the
     // bounds.
-    "third_party/blink/renderer/platform/heap/test/heap_test.cc",
 };
 
 #endif  // TOOLS_CLANG_SPANIFY_SPANIFYMANUALPATHSTOIGNORE_H_

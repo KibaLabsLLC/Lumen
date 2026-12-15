@@ -204,7 +204,6 @@ src:*third_party/libc*/function.h
 
 # PPAPI
 src:*ppapi/*
-src:*content/renderer/pepper*
 fun:*PpapiThread*
 fun:*BrokerProcessDispatcher*
 # Ignore base::{Once, Repeating}Callback due to https://crbug.com/845855
@@ -271,7 +270,6 @@ src:*third_party/swiftshader/*
 src:*base/native_library_unittest.cc
 src:*ui/gtk/app_indicator_icon.cc
 src:*ui/gtk/unity_service.cc
-src:*components/cronet/native/*
 src:*third_party/breakpad/breakpad/src/client/linux/handler/exception_handler_unittest.cc
 
 # chrome/browser/ui/views/frame/dbus_appmenu.cc
@@ -322,7 +320,6 @@ fun:*spa_loop_utils*
 # unsigned short, causing mismatched type signatures for icalls to/from icu
 # https://crbug.com/732026
 src:*third_party/icu/source/common/*
-src:*third_party/blink/renderer/platform/wtf/*
 # v8/src/intl.cc
 fun:*LocaleConvertCase*
 

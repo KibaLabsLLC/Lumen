@@ -22,7 +22,6 @@ than `chrome/android/javatests` need these deps:
 "//chrome/test/android:chrome_java_transit",
 ```
 
-Add `//content/public/test/android:content_transit_java` when declaring DOM
 elements with `WebPageFacility` / `HtmlElement`.
 
 A minimal batched test:
@@ -401,7 +400,6 @@ Useful patterns and specialized bases:
 * **`ScrollableFacility`**: Base for scrollable lists, menus, and RecyclerViews
   (`declareContainerView(...)` and `declareItems(ItemsBuilder)`), providing item
   actions like `scrollToAndSelectTo()`.
-* **`WebPageFacility`** (`//content/public/test/android:content_transit_java`):
   Base `Facility` for declaring DOM elements inside a loaded web page using CSS
   selectors via `declareHtmlElement(cssSelector)` on any host `Station`
   implementing `WebContentsElementProvider` (e.g. `WebPageStation` and
@@ -471,7 +469,6 @@ accessors (`value()` while `ACTIVE`, `getFromPast()` after exit):
 * **`ElementFactory`** (`declareElementFactory(condition, builder -> ...)`):
   Dynamically declares delayed elements only after a prerequisite `Condition`
   is fulfilled mid-transition (shown with a leading `+[N]` in logs).
-* **`HtmlElement`** (`//content/public/test/android:content_transit_java`):
   DOM node matched by CSS selector (`HtmlElementSpec`), declared via
   `WebPageFacility#declareHtmlElement(cssSelector)`.
 * **Absence assertions**: `declareNoView(...)` asserts a matching `View` is not

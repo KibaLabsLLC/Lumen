@@ -1159,8 +1159,6 @@ chromium-metrics-reviews@google.com.
   <int value="2" label="K12 user age equal or above 18"/>
 </enum>
 
-<!-- LINT.ThenChange(//chrome/browser/metrics/k12_age_classification_metrics_provider.h:K12AgeClassificationSegment,//components/policy/proto/device_management_backend.proto:K12AgeClassificationSegment) -->
-
 <enum name="KeyboardTopRowActionKeys">
   <summary>
     List of possible keyboard top-row action keys. This is defined in

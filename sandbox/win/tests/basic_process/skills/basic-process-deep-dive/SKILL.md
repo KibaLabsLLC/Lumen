@@ -97,7 +97,6 @@ if ($shim -notcontains "is_basic_api_shim = true") {
 
 $targets = @(
     "content_browsertests"
-    "content/test:basic_process_echo_service_fixture"
 )
 autoninja -C $out @targets *> "$run\build.log"
 if ($LASTEXITCODE -ne 0) { throw "Build failed; see $run\build.log" }

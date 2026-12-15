@@ -107,11 +107,6 @@ std::string_view GeneratedLens::ParentName(const BaseSymbol& symbol) {
     return "gpu_driver_bug_list_autogen.cc";
   }
 
-  static LazyRE2 components_policy_regex = {"components/policy"};
-  if (PartialMatch(symbol.ObjectPath(), *components_policy_regex)) {
-    return "components/policy";
-  }
-
   return "Generated (other)";
 }
 

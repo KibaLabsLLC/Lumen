@@ -41,7 +41,6 @@ class DrmDeviceConnector : public GpuPlatformSupportHost {
       mojo::PendingRemote<ui::ozone::mojom::DrmDevice> drm_device);
 
  private:
-  // This will be used if we are operating under content/gpu without a service
   // manager.
   GpuHostBindInterfaceCallback binder_callback_;
 

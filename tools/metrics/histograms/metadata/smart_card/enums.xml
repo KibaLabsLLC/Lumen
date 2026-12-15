@@ -10,15 +10,6 @@ found in the LICENSE file.
 
 <enums>
 
-<!-- LINT.IfChange(SmartCardConnectionClosedReason) -->
-
-<enum name="SmartCardConnectionClosedReason">
-  <int value="0" label="Disconnect"/>
-  <int value="1" label="PermissionRevoked"/>
-</enum>
-
-<!-- LINT.ThenChange(//content/browser/smart_card/smart_card_histograms.h:SmartCardConnectionClosedReason) -->
-
 <!-- LINT.IfChange(SmartCardOneTimePermissionExpiryReason) -->
 
 <enum name="SmartCardOneTimePermissionExpiryReason">

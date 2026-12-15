@@ -519,7 +519,6 @@ struct BASE_EXPORT MemoryConsumerTraits {
   ReleaseMemoryCpuCost release_memory_cpu_cost;
   AffectedByBackgrounding affected_by_backgrounding;
   AffectedByMemoryPressure affected_by_memory_pressure;
-  // LINT.ThenChange(//content/common/memory_coordinator/mojom/memory_coordinator.mojom,
   // //base/android/java/src/org/chromium/base/memory_coordinator/MemoryConsumerTraits.java:MemoryConsumerTraits,
   // //base/memory_coordinator/memory_consumer_android.cc:TraitsFromJava)
 };
