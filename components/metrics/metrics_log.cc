@@ -377,17 +377,6 @@ void MetricsLog::RecordCoreSystemProfile(
 
   // Records 32-bit hashes of the command line keys.
   base::CommandLine command_line_copy(*base::CommandLine::ForCurrentProcess());
-
-  // Exclude these switches which are very frequently on the command line but
-  // serve no meaningful purpose.
-  static const char* const kSwitchesToFilter[] = {
-      switches::kFlagSwitchesBegin,
-      switches::kFlagSwitchesEnd,
-  };
-
-  for (const char* filter_switch : kSwitchesToFilter)
-    command_line_copy.RemoveSwitch(filter_switch);
-
   for (const auto& command_line_switch : command_line_copy.GetSwitches()) {
     system_profile->add_command_line_key_hash(
         variations::HashName(command_line_switch.first));

@@ -5,7 +5,6 @@
 include_rules = [
   "+components/crash/core/common",
   "+components/metrics_services_manager",
-  "+components/webui/flags",
 ]
 
 specific_include_rules = {

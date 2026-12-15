@@ -2224,3 +2224,19 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `clang++` here, so I did not compile the three
   `third_party/webrtc_overrides` objects or run Ninja.
+
+- Metrics log flag-switch fix: removed the command-line filter from
+  `components/metrics/metrics_log.cc` that named `switches::kFlagSwitchesBegin`
+  and `switches::kFlagSwitchesEnd`. `components/webui/flags/flags_ui_switches.h`
+  was deleted with the WebUI flags tree, so the two constants no longer exist
+  and the flags UI no longer adds those switches. Also removed the stale
+  `+components/webui/flags` entries from `components/metrics/DEPS` and
+  `components/variations/feature_list_creator/DEPS`. Scanned the tree for other
+  references to the deleted `components/webui/flags` headers and symbols;
+  none remain.
+
+  **Checked:** tree-wide text scan for `webui/flags`, `flags_ui_switches`,
+  `kFlagSwitchesBegin` and `kFlagSwitchesEnd`; `git diff --check` is clean.
+
+  **Not checked:** no `clang++` here, so I did not compile
+  `components/metrics/metrics_log.cc` or run Ninja.
