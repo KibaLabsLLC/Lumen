@@ -2184,3 +2184,15 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** did not run `mojo/golden/generate.py` (needs the full mojo
   tool environment) or compile anything.
+
+- GN fix: removed the empty `group("devtools")` target from
+  `components/variations/proto/BUILD.gn` and the stale Dev Tools TS comment.
+  The `components/variations/proto/devtools` directory is gone with the
+  TypeScript pipeline. Removed the matching excluded-path rule from
+  `PRESUBMIT.py`. Scanned parent BUILD files for other relative references to
+  deleted child directories and found no more.
+
+  **Checked:** `PRESUBMIT.py` compiles with `py_compile`; `git diff --check`
+  is clean; relative child-directory scan finds no other dead target.
+
+  **Not checked:** no `gn` binary here, so I did not rerun `gn gen`.
