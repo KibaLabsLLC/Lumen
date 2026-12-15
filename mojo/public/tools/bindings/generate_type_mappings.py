@@ -120,48 +120,6 @@ def CheckCppTypemapConfigs(target_name, config_filename):
             )
 
 
-def CheckTsTypemapConfigs(target_name, config_filename):
-  _SUPPORTED_CONFIG_KEYS = set(
-    [
-      'source',
-      'types',
-    ]
-  )
-  _SUPPORTED_TYPE_KEYS = set(
-    [
-      'ts',
-      'ts_import',
-      'converter',
-      'mojom',
-    ]
-  )
-  with open(config_filename, 'r') as f:
-    for config in json.load(f):
-      for key in config.keys():
-        if key not in _SUPPORTED_CONFIG_KEYS:
-          raise ValueError(
-            'Invalid typemap property "%s" when processing %s'
-            % (key, target_name)
-          )
-
-      if not config.get('source'):
-        raise ValueError('Typemap for %s must specify a source' % target_name)
-
-      types = config.get('types')
-      if not types:
-        raise ValueError(
-          'Typemap for %s must specify at least one type to map' % target_name
-        )
-
-      for entry in types:
-        for key in entry.keys():
-          if key not in _SUPPORTED_TYPE_KEYS:
-            raise IOError(
-              'Invalid type property "%s" in typemap for "%s" on target %s'
-              % (key, entry.get('mojom', '(unknown)'), target_name)
-            )
-
-
 def ReadTypemap(path):
   with open(path) as f:
     return json.load(f)['c++']
@@ -184,21 +142,6 @@ def LoadCppTypemapConfig(path):
           'non_const_ref': entry.get('non_const_ref', False),
           'nullable_is_same_type': entry.get('nullable_is_same_type', False),
           'non_copyable_non_movable': False,
-        }
-  return configs
-
-
-def LoadTsTypemapConfig(path):
-  configs = {}
-  with open(path) as f:
-    for config in json.load(f):
-      for entry in config['types']:
-        configs[entry['mojom']] = {
-          'converter': entry['converter'],
-          # note that the source is per-config, not per-type.
-          'converter_import': config['source'],
-          'typename': entry['ts'],
-          'type_import': entry.get('ts_import', None),
         }
   return configs
 
@@ -228,16 +171,6 @@ def main():
     ),
   )
   parser.add_argument(
-    '--ts-typemap-config',
-    type=str,
-    action='store',
-    dest='ts_config_path',
-    help=(
-      'A path to a single JSON-formatted typemap config as emitted by'
-      'GN when processing a mojom_ts_typemap build rule.'
-    ),
-  )
-  parser.add_argument(
     '--target',
     type=str,
     default='unknown',
@@ -257,7 +190,6 @@ def main():
   metadata = {
     'module_typemaps': {
       'c++': [],
-      'typescript': [],
     }
   }
 
@@ -273,17 +205,11 @@ def main():
   for path in params.dependency:
     cpp_typemaps.update(ReadTypemap(path))
 
-  ts_typemaps = {}
-  if params.ts_config_path:
-    CheckTsTypemapConfigs(params.target, params.ts_config_path)
-    ts_typemaps = LoadTsTypemapConfig(params.ts_config_path)
-  metadata['module_typemaps']['typescript'] = list(ts_typemaps.keys())
 
   WriteFile(
     json.dumps(
       {
         'c++': cpp_typemaps,
-        'typescript': ts_typemaps,
         '_metadata': metadata,
       },
       indent=2,

@@ -111,7 +111,6 @@ mojom_generator_sources =
       "$mojom_generator_root/generators/mojom_js_generator.py",
       "$mojom_generator_root/generators/mojom_mojolpm_generator.py",
       "$mojom_generator_root/generators/mojom_rust_generator.py",
-      "$mojom_generator_root/generators/mojom_ts_generator.py",
       "$mojom_generator_script",
       "//build/action_helpers.py",
       "//build/gn_helpers.py",
@@ -196,14 +195,6 @@ if (enable_scrambled_message_ids) {
 #       Every typemap is a GN scope describing how one or more mojom types maps
 #       to a non-mojom C++ type, including necessary deps and headers required
 #       for the mapping to work. See the Typemaps section below.
-#
-#   ts_typemaps (optional)
-#       A list of typemaps to be applied to the generated ts bindings for this
-#       mojom target.
-#
-#       Every typemap is a GN scope describing how one or more mojom types maps
-#       to a non-mojom ts type, including the converter type name and the import
-#       path for the converter.
 #
 #   rust_typemaps (optional)
 #       A list of typemaps to be applied to the generated Rust bindings for this
@@ -1122,7 +1113,6 @@ template("mojom") {
     }
 
     cpp_typemap_configs = []
-    ts_typemap_configs = []
     export_defines = []
     export_defines_overridden = false
     force_source_set = false
@@ -1133,9 +1123,6 @@ template("mojom") {
     cpp_source_deps = []
     if (defined(invoker.cpp_typemaps)) {
       cpp_typemap_configs = invoker.cpp_typemaps
-    }
-    if (defined(invoker.ts_typemaps)) {
-      ts_typemap_configs = invoker.ts_typemaps
     }
     if (defined(invoker.export_define)) {
       export_defines_overridden = true
@@ -1356,10 +1343,6 @@ template("mojom") {
     }
     write_file(_typemap_config_filename, _rebased_typemap_configs, "json")
 
-    _ts_typemap_config_filename =
-        "$target_gen_dir/${target_name}${variant_suffix}.ts_typemap_config"
-    write_file(_ts_typemap_config_filename, ts_typemap_configs, "json")
-
     python_action(type_mappings_target_name) {
       python_binary = "$mojom_generator_root:generate_type_mappings"
       outputs = [ type_mappings_path ]
@@ -1390,15 +1373,10 @@ template("mojom") {
       }
 
       # Newer GN-based typemaps are aggregated into a single config.
-      inputs = [
-        _typemap_config_filename,
-        _ts_typemap_config_filename,
-      ]
+      inputs = [ _typemap_config_filename ]
       args += [
         "--cpp-typemap-config",
         rebase_path(_typemap_config_filename, root_build_dir),
-        "--ts-typemap-config",
-        rebase_path(_ts_typemap_config_filename, root_build_dir),
       ]
     }
 
@@ -1832,11 +1810,8 @@ template("mojom") {
     generate_legacy_js = invoker.generate_legacy_js_bindings
   }
 
-  # Targets needed by both TS and JS bindings targets. These are needed
-  # unconditionally for JS bindings targets, and are needed for TS bindings
-  # targets when generate_legacy_js is true. This option is provided
-  # since the legacy bindings are also needed by non-Chromium users, which are
-  # not expected to migrate to modules or TypeScript.
+  # Targets for the legacy JS bindings. Nothing in this tree turns them on by
+  # default, and the option stays for users outside Chromium.
   if (generate_legacy_js) {
     if (sources_list != []) {
       generator_js_target_name = "${target_name}_js__generator"
@@ -1962,8 +1937,7 @@ template("mojom") {
     }
   }
 
-  # js_library() closure compiler targets, primarily used on ChromeOS. Only
-  # generate these targets if the mojom target is not using TypeScript.
+  # js_library() closure compiler targets, primarily used on ChromeOS.
   if (generate_mojom_closure_libraries && generate_legacy_js) {
     js_library_for_compile_target_name = "${target_name}_js_library_for_compile"
     if (sources_list != []) {

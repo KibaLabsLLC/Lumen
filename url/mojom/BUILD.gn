@@ -25,19 +25,6 @@ mojom("url_mojom_gurl") {
     },
   ]
 
-  ts_typemaps = [
-    {
-      source = "url_converter.ts"
-      types = [
-        {
-          converter = "UrlConverter"
-          mojom = "url.mojom.Url"
-          ts = "string"
-        },
-      ]
-    },
-  ]
-
   # Legacy JS bindings are needed for Blink regardless of platform.
   generate_legacy_js_bindings = true
 }

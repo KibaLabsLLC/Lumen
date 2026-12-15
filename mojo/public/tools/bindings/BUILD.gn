@@ -133,16 +133,6 @@ _rust_template_sources = [
   "$mojom_generator_root/generators/rust_templates/union.tmpl",
 ]
 
-_ts_template_sources = [
-  "$mojom_generator_root/generators/ts_templates/converter_interface_declarations.tmpl",
-  "$mojom_generator_root/generators/ts_templates/enum_definition.tmpl",
-  "$mojom_generator_root/generators/ts_templates/interface_definition.tmpl",
-  "$mojom_generator_root/generators/ts_templates/module_definition.tmpl",
-  "$mojom_generator_root/generators/ts_templates/struct_definition.tmpl",
-  "$mojom_generator_root/generators/ts_templates/union_definition.tmpl",
-  "$mojom_generator_root/generators/ts_templates/webui_browser_proxy_definition.tmpl",
-]
-
 python_binary("mojom_bindings_generator") {
   script = "mojom_bindings_generator.py"
   inputs = mojom_generator_sources + jinja2_sources
@@ -192,20 +182,6 @@ python_action("precompile_js_templates") {
     "precompile",
     "-g",
     "javascript",
-  ]
-}
-
-python_action("precompile_ts_templates") {
-  python_binary = ":mojom_bindings_generator"
-  sources = _ts_template_sources
-  outputs = [ "$target_gen_dir/ts_templates.zip" ]
-  args = [
-    "-o",
-    rebase_path(target_gen_dir, root_build_dir),
-    "--use_bundled_pylibs",
-    "precompile",
-    "-g",
-    "typescript",
   ]
 }
 
@@ -264,7 +240,6 @@ group("precompile_templates") {
     ":precompile_js_templates",
     ":precompile_mojolpm_templates",
     ":precompile_rust_templates",
-    ":precompile_ts_templates",
   ]
 }
 
@@ -275,7 +250,6 @@ group("tests") {
     "checks/mojom_interface_feature_check_unittest.py",
     "checks/mojom_restrictions_checks_unittest.py",
     "generators/mojom_rust_generator_unittest.py",
-    "generators/mojom_ts_generator_unittest.py",
     "mojom_bindings_generator_unittest.py",
     "mojom_message_id_scrambling.gni",
     "//third_party/markupsafe/",

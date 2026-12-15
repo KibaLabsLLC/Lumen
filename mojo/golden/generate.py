@@ -117,7 +117,7 @@ def generate_bindings(input_dir, output_dir):
   if not os.path.isdir(output_dir):
     raise NotADirectoryError(f'Output directory "{output_dir}" must exist')
 
-  standard_generators = ['typescript', 'c++', 'java']
+  standard_generators = ['c++', 'java']
   generate_for_corpus(input_dir, standard_generators, output_dir)
 
   fuzzilli_corpus = os.path.join(input_dir, 'fuzzilli')

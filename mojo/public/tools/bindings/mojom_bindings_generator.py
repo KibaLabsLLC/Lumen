@@ -50,7 +50,6 @@ _BUILTIN_GENERATORS = {
   "java": "mojom_java_generator",
   "jni": "mojom_jni_generator",
   "mojolpm": "mojom_mojolpm_generator",
-  "typescript": "mojom_ts_generator",
   "rust": "mojom_rust_generator",
 }
 

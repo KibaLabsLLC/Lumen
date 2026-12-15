@@ -1953,3 +1953,32 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** there is no `clang` here, so `ui/base` and its unittest
   target were not compiled.
+
+- **The TypeScript generator is gone from `mojo/public/tools/bindings`.**
+  With no TypeScript path in `mojom.gni`, the generator itself was the last
+  piece. Deleted: `generators/mojom_ts_generator.py`,
+  `generators/mojom_ts_generator_unittest.py`, `generators/ts_templates/`
+  (7 templates), the `precompile_ts_templates` action with its
+  `_ts_template_sources` list, its entry in the `precompile_templates` group
+  and in the `tests` data, the `"typescript"` entry in
+  `mojom_bindings_generator.py`, and the per-file OWNERS line.
+  `mojom.gni` loses the `ts_typemaps` argument: its doc block,
+  `ts_typemap_configs`, the `.ts_typemap_config` write and the
+  `--ts-typemap-config` input. `generate_type_mappings.py` loses
+  `CheckTsTypemapConfigs`, `LoadTsTypemapConfig`, the
+  `--ts-typemap-config` flag and the `typescript` keys it wrote. The two
+  targets that still passed `ts_typemaps` (`mojo/public/mojom/base` and
+  `url/mojom`) lose the block, and their five converter `.ts` files go with
+  it. `mojo/golden/generate.py` no longer asks for `typescript` and
+  `mojo/golden/generated/typescript` is deleted. Two comments in `mojom.gni`
+  that explained the TypeScript split are rewritten.
+
+  **Checked:** a scan of the whole tree finds no `mojom_ts_generator`,
+  `precompile_ts_templates`, `ts_templates`, `ts_typemaps`,
+  `ts-typemap-config` or `ts_config_path`. The three edited Python files pass
+  `py_compile`. Braces balance in the four edited build files. The
+  `//lumen:lde` closure sweep exits 0 and `git diff --check` is clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so the
+  `precompile` actions, the generator and every compile were not run. The C++
+  and Java golden files are untouched.
