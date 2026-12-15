@@ -37,10 +37,6 @@ def __step_config(ctx, step_config):
         # Parses components_locale_settings.grd and dynamically reads multiple
         # translation .xtb files, making static input tracking too complex.
         "components/language/core/browser/generate_incognito_language_list_map.py",
-        "components/optimization_guide/tools/gen_on_device_proto_descriptors.py",
-        # Requires dynamic globbing of hundreds of policy definition YAML files
-        # under components/policy/resources/templates/ directory.
-        "components/policy/resources/policy_templates.py",
         "mojo/public/tools/bindings/minify_with_terser.py",
         # Invokes dpkg-buildpackage which requires debhelper (dh) not present in
         # the RBE worker container image.
@@ -69,7 +65,6 @@ def __step_config(ctx, step_config):
         "third_party/inspector_protocol/check_protocol_compatibility.py",
         "third_party/inspector_protocol/code_generator.py",
         "third_party/libei/scanner.py",
-        "third_party/lottie/minify_lottie.py",
         "third_party/perfetto/src/trace_processor/plugins/wattson/gen_wattson_curves.py",
         "third_party/perfetto/tools/gen_amalgamated_sql.py",
         "third_party/rust/cxx/chromium_integration/run_cxxbridge.py",
@@ -89,7 +84,6 @@ def __step_config(ctx, step_config):
         "tools/nocompile/wrapper.py",
         "tools/polymer/css_to_wrapper.py",
         "tools/polymer/html_to_wrapper.py",
-        "ui/webui/resources/tools/bundle_js.py",
     ]
 
     for py_file in python_scripts:

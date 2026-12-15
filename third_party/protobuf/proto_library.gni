@@ -299,8 +299,6 @@ template("proto_library") {
                                   "//third_party/perfetto/*",
                                   "//third_party/cast_core/*",
                                   "//chromecast/*",
-                                  "//components/policy/*",
-                                  "//components/optimization_guide/internal/*",
                                 ]) == []
     if (!_is_exempt) {
       foreach(path, invoker.import_dirs) {

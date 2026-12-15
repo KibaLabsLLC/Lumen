@@ -2071,3 +2071,72 @@ LDE its own product and give a Wayland path to test on.
   to make. Protobuf TypeScript generation (`generate_typescript` in
   `third_party/protobuf/proto_library.gni`) is untouched: it is not a mojom
   path.
+
+- **Stale-name scan.** A tree scan matched the paths of every directory
+  deleted in this branch (629 path patterns, boundary matched) against the
+  files that remain. It found about 7,700 hits in 1,100 files. The ones that
+  could never be reached or resolved are cut now:
+  `third_party/closure_compiler/closure_args.gni` loses `js_modules_args`,
+  `mojom_js_args` and `polymer3_args` (WebUI, mojo and Polymer roots that no
+  longer exist) and `compile_js.gni` stops passing them;
+  `build/config/siso/denylist.star` loses the four scripts that no longer
+  exist; `build/config/siso/clang_code_coverage_wrapper.star` loses three
+  deleted `components/media_router` files; `build/private_code_test/
+  private_code_test.gni` loses two deleted autofill paths; `testing/BUILD.gn`
+  drops `//third_party/blink/tools/`; `tools/perf/BUILD.gn` drops
+  `//third_party/blink/perf_tests/`; `infra/orchestrator/BUILD.gn` drops the
+  two blink merge `python_library` targets and their pydeps files;
+  `third_party/abseil-cpp/BUILD.gn` and `third_party/protobuf/
+  proto_library.gni` drop visibility globs for deleted components;
+  `components/resources/components_resources.grd` loses eleven `<part>`
+  entries whose `.grdp` files pointed only at deleted components (the
+  `.grdp` files are deleted, one of them already orphaned); `services/
+  network/network_context.cc` and its unittest drop an unused include of the
+  deleted `components/enterprise/buildflags/buildflags.h`.
+
+  **Checked:** the eleven deleted `.grdp` names are named nowhere else except
+  one comment in `tools/binary_size/libsupersize/archive.py`.
+  `components_resources.grd` still parses as XML. Braces and brackets
+  balance in every edited build file. `git diff --check` is clean and the
+  `//lumen:lde` closure sweep exits 0.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so nothing was generated
+  or compiled. Found but left for a decision:
+  - `build/config/siso/typescript_all.star` (10 hits) and `tools/typescript/`
+    (20 files) still describe the TypeScript pipeline, which no mojom target
+    uses now; `third_party/closure_compiler` is still imported for protobuf
+    `js_proto` when `enable_js_protobuf` is true.
+  - `infra/config/generated/`: 3,953 hits in 362 generated files; the source
+    `infra/config/**/*.star` has 329 hits in 16 files, mostly CI filters and
+    builder targets for deleted code. `infra/archive_config/
+    linux-archive-rel.json` still archives `gen/mojo/public/js/bindings.js`
+    and `gen/layout_test_data/mojo/public/js` in its `mojojs` archive.
+    `.gitmodules` still lists 20 paths under deleted trees.
+  - `tools/metrics`: 811 hits in 126 files (histograms and enums for deleted
+    features). `testing/buildbot/internal.optimization_guide.json` (429),
+    `tools/traffic_annotation/summary/annotations.xml` (189),
+    `infra/inclusive_language_presubmit_exempt_dirs.txt` (209).
+  - `tools/gritsettings/resource_ids.spec` has 333 entries for `.grd` files
+    that no longer exist.
+  - Docs: 141 hits in 50 files. Source comments and strings: 150 hits in 88
+    files, e.g. `tools/clang/spanify/SpanifyManualPathsToIgnore.h`,
+    `tools/clang/plugins/SeparateRepositoryPaths.h`,
+    `chromeos/ash/components/system_web_apps/system_web_app_type.h`.
+  - Includes of deleted headers outside the lde closure:
+    `components/desks_storage/core/desk_template_conversion.h` (and two more)
+    include `components/sync/protocol/workspace_desk_specifics.pb.h`, and
+    iOS files under `components/language/ios` and
+    `components/security_state/ios` include deleted translate and
+    safe_browsing headers.
+  - `mojo/golden/corpus/webui_factory.test-mojom` and its 12 golden files are
+    a live golden fixture whose name and `WebUiPageHandlerFactory` interface
+    only refer to the removed WebUI; the file itself has no deleted path.
+  - `chromeos/ash/resources/growth_framework_resources.grdp` has 2 includes
+    in the deleted growth component and 6 in untracked internal assets; it
+    is part of `ash_resources.grd`, so cutting it needs both fixed.
+  - Visibility or comment entries in `third_party/nlohmann_json/BUILD.gn:68`,
+    `third_party/tflite/BUILD.gn:1366`,
+    `third_party/search_engines_data/BUILD.gn:12,13,24`,
+    `third_party/jni_zero/BUILD.gn:58`, `testing/test.gni:1263`,
+    `services/network/build/scripts/json5_runner.gni:7`,
+    `build/config/blink_args.gni:7`, `tools/win/DebugVisualizers/BUILD.gn:34`.

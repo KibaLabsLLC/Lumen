@@ -206,7 +206,6 @@ source_set("absl_full") {
     visibility = [
       # Used by some test executables, but not by anything that is a
       # part of Chrome.
-      "//components/optimization_guide/internal/*",
       "//third_party/fuzztest:*",
       "//third_party/webrtc/*",
 

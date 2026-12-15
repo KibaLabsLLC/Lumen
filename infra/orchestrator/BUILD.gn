@@ -8,10 +8,6 @@ import("//build/config/vpython.gni")
 
 group("orchestrator_all") {
   data_deps = [
-    # blink merge scripts the Orchestrator needs to merge blink test results
-    ":blink_merge_web_test_results_py",
-    ":blinkpy_merge_results_py",
-
     # merge scripts the Orchestrator needs to merge test results and coverage
     # profile information
     ":code_coverage_merge_results_py",
@@ -57,16 +53,6 @@ group("orchestrator_all") {
   }
 
   write_runtime_deps = "$root_out_dir/orchestrator_all.runtime_deps"
-}
-
-# blink merge scripts pydeps files for the Orchestrator
-python_library("blink_merge_web_test_results_py") {
-  pydeps_file = "//third_party/blink/tools/merge_web_test_results.pydeps"
-}
-
-python_library("blinkpy_merge_results_py") {
-  pydeps_file =
-      "//third_party/blink/tools/blinkpy/web_tests/merge_results.pydeps"
 }
 
 # pydeps files for merge scripts needed by the Orchestrator

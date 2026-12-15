@@ -241,12 +241,8 @@ template("js_binary") {
       closure_flags = default_closure_args
     }
 
-    closure_flags += js_modules_args
 
     is_polymer3 = defined(is_polymer3) && is_polymer3
-    if (is_polymer3) {
-      closure_flags += polymer3_args
-    }
 
     args += [ "--flags" ] + closure_flags
     args += [
