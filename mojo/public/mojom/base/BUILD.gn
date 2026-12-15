@@ -65,7 +65,6 @@ mojom_component("base") {
 
   # Always generate legacy bindings since this target is used by Blink, fuzzers,
   # etc and not just by WebUI.
-  generate_legacy_js_bindings = true
 
   output_prefix = "mojo_base_mojom"
   macro_prefix = "MOJO_BASE_MOJOM"
@@ -696,7 +695,6 @@ mojom_component("protobuf_support") {
   generate_rust = true
   sources = [ "proto_wrapper.mojom" ]
   generate_java = true
-  generate_legacy_js_bindings = true
   output_prefix = "mojo_base_mojom_protobuf_support"
   macro_prefix = "MOJO_BASE_MOJOM_PROTOBUF_SUPPORT"
   cpp_typemaps = [

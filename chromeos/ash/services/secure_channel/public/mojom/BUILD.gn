@@ -18,8 +18,6 @@ mojom("mojom") {
     "//mojo/public/mojom/base",
   ]
 
-  generate_legacy_js = false
-
   cpp_typemaps = [
     {
       types = [

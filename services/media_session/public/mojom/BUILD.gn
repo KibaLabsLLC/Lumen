@@ -20,7 +20,6 @@ mojom("mojom") {
   ]
 
   # WebUI requires legacy JS bindings.
-  generate_legacy_js_bindings = true
 
   cpp_typemaps = [
     {

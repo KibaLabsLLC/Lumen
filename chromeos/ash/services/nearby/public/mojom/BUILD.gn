@@ -47,10 +47,6 @@ mojom("mojom") {
     "//url/mojom:url_mojom_gurl",
   ]
 
-  enable_js_fuzzing = false
-
-  generate_legacy_js = false
-
   cpp_typemaps = [
     {
       types = [

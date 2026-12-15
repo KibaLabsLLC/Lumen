@@ -1454,10 +1454,6 @@
     "messages": [9420],
   },
 
-  "mojo/public/js/mojo_bindings_resources.grd": {
-    "includes": [9480],
-  },
-
   "net/base/net_resources.grd": {
     "includes": [9500],
   },

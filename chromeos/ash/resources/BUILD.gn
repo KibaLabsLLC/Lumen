@@ -69,11 +69,6 @@ grit("resources") {
     "mojom_root=" + rebase_path(root_gen_dir, root_build_dir),
   ]
 
-  deps = [
-    "//chromeos/ash/components/language_packs/public/mojom:mojom_js",
-    "//chromeos/ash/components/mantis/mojom:mojom_js",
-  ]
-
   # TODO(crbug.com/584115494): Remove once grit() adds this dependency.
   public_deps = [ "//ui/base:webui_resource_path" ]
 }

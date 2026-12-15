@@ -70,11 +70,9 @@ mojom("device_service") {
 
   # The DeviceService interface is never used from the web, so don't generate
   # legacy JS bindings for it.
-  generate_legacy_js = false
 
   # The interfaces defined here are privileged, and not vended to a renderer, so
   # they are not fuzzable by javascript-based fuzzers.
-  enable_js_fuzzing = false
 
   enabled_features = []
   if ((is_linux || is_chromeos) && use_udev) {
@@ -150,7 +148,6 @@ mojom("usb") {
 
   # Generate legacy JS bindings in addition to WebUI TS bindings for Blink Web
   # Tests.
-  generate_legacy_js_bindings = true
 }
 
 mojom("usb_test") {
@@ -164,7 +161,6 @@ mojom("geoposition") {
   sources = [ "geoposition.mojom" ]
   public_deps = [ "//mojo/public/mojom/base" ]
 
-  generate_legacy_js_bindings = true
 }
 
 mojom("geolocation_internals") {

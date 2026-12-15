@@ -21,7 +21,6 @@ mojom("cros_camera_common") {
   ]
 
   # ChromeOS is still heavily reliant on legacy bindings.
-  generate_legacy_js_bindings = true
 }
 
 mojom("cros_camera") {

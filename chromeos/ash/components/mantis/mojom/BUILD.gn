@@ -19,5 +19,4 @@ mojom("mojom") {
   # The generated Mojo needs to be imported into the internal repository.
   # The source is out/chromeos-Debug/ which currently only supports JS.
   # http://google3/third_party/chromium_mojom_bindings/.
-  generate_legacy_js_bindings = true
 }

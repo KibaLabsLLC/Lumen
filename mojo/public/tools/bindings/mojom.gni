@@ -3,8 +3,6 @@
 # found in the LICENSE file.
 
 import("//mojo/public/tools/bindings/mojom_rust.gni")
-import("//third_party/closure_compiler/closure_args.gni")
-import("//third_party/closure_compiler/compile_js.gni")
 import("//third_party/protobuf/proto_library.gni")
 
 import("//build/config/cast.gni")
@@ -39,28 +37,9 @@ declare_args() {
   # See also `enable_scrambled_message_ids` below for more details.
   enable_mojom_message_id_scrambling = is_official_build
 
-  # Enables generating javascript fuzzing-related code and the bindings for the
-  # MojoLPM fuzzer targets. Off by default.
+  # Enables the bindings for the MojoLPM fuzzer targets. Off by default.
   enable_mojom_fuzzer = false
 
-  # Enables Closure compilation of generated JS lite bindings. In environments
-  # where compilation is supported, any mojom target "foo" will also have a
-  # corresponding "foo_js_library_for_compile" target generated.
-  if (is_chromeos) {
-    enable_mojom_closure_compile = false
-  }
-}
-
-# Closure libraries are needed for mojom_closure_compile, and when
-# js_type_check is enabled on Ash. Ash's own WebUI js_library targets depend on
-# the generated *_js_library_for_compile targets unconditionally, so ChromeOS
-# builds always generate the libraries. The Closure type check itself stays
-# behind enable_js_type_check: it needs //chrome/test/data/webui, which KibaOS
-# does not ship.
-if (is_chromeos) {
-  generate_mojom_closure_libraries = true
-} else {
-  generate_mojom_closure_libraries = false
 }
 
 # NOTE: We would like to avoid scrambling message IDs where it doesn't add
@@ -108,7 +87,6 @@ mojom_generator_sources =
       "$mojom_generator_root/generators/mojom_fuzzilli_generator.py",
       "$mojom_generator_root/generators/mojom_java_generator.py",
       "$mojom_generator_root/generators/mojom_jni_generator.py",
-      "$mojom_generator_root/generators/mojom_js_generator.py",
       "$mojom_generator_root/generators/mojom_mojolpm_generator.py",
       "$mojom_generator_root/generators/mojom_rust_generator.py",
       "$mojom_generator_script",
@@ -124,7 +102,7 @@ if (enable_scrambled_message_ids) {
   message_scrambling_inputs = []
 }
 
-# Generates targets for building C++, JavaScript and Java bindings from mojom
+# Generates targets for building C++, Java and Rust bindings from mojom
 # files. The output files will go under the generated file directory tree with
 # the same path as each input file.
 #
@@ -136,12 +114,6 @@ if (enable_scrambled_message_ids) {
 #
 #   foo_java
 #       Java bindings.
-#
-#   foo_js
-#       JavaScript bindings; used as compile-time dependency.
-#
-#   foo_js_data_deps
-#       JavaScript bindings; used as run-time dependency.
 #
 #   foo_fuzzilli
 #       Mojo scripts pages for fuzzing the interfaces of the sources with
@@ -239,27 +211,6 @@ if (enable_scrambled_message_ids) {
 #
 #   generate_rust (optional)
 #       If `true`, Rust bindings are generated. Defaults to `false`.
-#
-#   generate_legacy_js (optional)
-#       Whether to generate legacy JavaScript bindings. Defaults to `false`,
-#       because nothing in this tree runs JavaScript bindings.
-#
-#   generate_closure_exports (optional)
-#       Generates JS lite bindings will use goog.provide and goog.require
-#       annotations to export its symbols and import core Mojo bindings support
-#       and other mojom dependency modules. Use this if you plan to compile your
-#       bindings into a larger JS binary. Defaults to `false`, instead
-#       generating JS lite bindings which assume they will be manually loaded in
-#       correct dependency order. Note that this only has an effect if
-#       the `enable_mojom_closure_compile` global arg is set to `true as well.
-#
-#   js_generate_struct_deserializers (optional)
-#       Generates JS deerialize methods for structs.
-#
-#   enable_js_fuzzing (optional)
-#       Enables generation of javascript fuzzing sources for the target if the
-#       global build arg |enable_mojom_fuzzer| is also set to |true|.
-#       Defaults to |true|.
 #
 #   enable_mojolpm_fuzzing (optional)
 #       Enables generation of fuzzing sources for the target if the global build
@@ -602,11 +553,6 @@ template("mojom") {
     contents = build_metadata
     output_conversion = "json"
   }
-
-  generate_js_fuzzing =
-      (!defined(invoker.enable_js_fuzzing) || invoker.enable_js_fuzzing) &&
-      enable_mojom_fuzzer && (!defined(invoker.testonly) || !invoker.testonly)
-  not_needed([ "generate_js_fuzzing" ])
 
   generate_mojolpm_fuzzing =
       (!defined(invoker.enable_mojolpm_fuzzing) ||
@@ -1395,9 +1341,6 @@ template("mojom") {
       }
     }
 
-    js_data_deps_target_name = target_name + "_js_data_deps"
-    not_needed([ "js_data_deps_target_name" ])
-
     if (!force_source_set && defined(invoker.component_macro_prefix)) {
       sources_target_type = "component"
     } else {
@@ -1801,170 +1744,7 @@ template("mojom") {
     }
   }
 
-  generate_legacy_js = false
-  if (defined(invoker.generate_legacy_js)) {
-    generate_legacy_js = invoker.generate_legacy_js
-  } else if (defined(invoker.generate_js)) {
-    generate_legacy_js = invoker.generate_js
-  } else if (defined(invoker.generate_legacy_js_bindings)) {
-    generate_legacy_js = invoker.generate_legacy_js_bindings
-  }
 
-  # Targets for the legacy JS bindings. Nothing in this tree turns them on by
-  # default, and the option stays for users outside Chromium.
-  if (generate_legacy_js) {
-    if (sources_list != []) {
-      generator_js_target_name = "${target_name}_js__generator"
-
-      python_action(generator_js_target_name) {
-        python_binary = "$mojom_generator_root:mojom_bindings_generator"
-        sources = sources_list
-        deps = [
-          ":$parser_target_name",
-          "//mojo/public/tools/bindings:precompile_js_templates",
-        ]
-        if (generate_js_fuzzing) {
-          deps +=
-              [ "//mojo/public/tools/bindings:precompile_fuzzilli_templates" ]
-        }
-        if (defined(invoker.parser_deps)) {
-          deps += invoker.parser_deps
-        }
-        outputs = []
-        args = common_generator_args
-        filelist = []
-        foreach(source, sources_list) {
-          filelist += [ rebase_path(source, root_build_dir) ]
-        }
-        foreach(base_path, output_file_base_paths) {
-          outputs += [
-            "$root_gen_dir/$base_path.js",
-            "$root_gen_dir/$base_path.m.js",
-            "$root_gen_dir/$base_path-lite.js",
-            "$root_gen_dir/$base_path-lite-for-compile.js",
-          ]
-          if (generate_js_fuzzing) {
-            outputs += [ "$root_gen_dir/$base_path-scripts-page.html" ]
-          }
-        }
-
-        response_file_contents = filelist
-
-        args += [
-          "--filelist={{response_file_name}}",
-          "-g",
-        ]
-
-        if (generate_js_fuzzing) {
-          args += [ "javascript,fuzzilli" ]
-        } else {
-          args += [ "javascript" ]
-        }
-
-        if (defined(invoker.js_generate_struct_deserializers) &&
-            invoker.js_generate_struct_deserializers) {
-          args += [ "--js_generate_struct_deserializers" ]
-        }
-
-        if (!defined(invoker.scramble_message_ids) ||
-            invoker.scramble_message_ids) {
-          inputs = message_scrambling_inputs
-          args += message_scrambling_args
-        }
-
-        if (generate_js_fuzzing) {
-          args += [ "--generate_fuzzing" ]
-        }
-      }
-    }
-
-    js_target_name = target_name + "_js"
-
-    group(js_target_name) {
-      public_deps = []
-      if (sources_list != []) {
-        public_deps += [ ":$generator_js_target_name" ]
-      }
-
-      foreach(d, all_deps) {
-        full_name = get_label_info(d, "label_no_toolchain")
-        public_deps += [ "${full_name}_js" ]
-      }
-    }
-
-    group(js_data_deps_target_name) {
-      deps = []
-      if (sources_list != []) {
-        data = []
-        foreach(base_path, output_file_base_paths) {
-          data += [
-            "$root_gen_dir/${base_path}.js",
-            "$root_gen_dir/${base_path}.m.js",
-            "$root_gen_dir/${base_path}-lite.js",
-          ]
-        }
-        deps += [ ":$generator_js_target_name" ]
-      }
-
-      if (defined(invoker.disallow_native_types) &&
-          invoker.disallow_native_types) {
-        data_deps = []
-      } else {
-        data_deps = [ "//mojo/public/js:bindings_module" ]
-      }
-      foreach(d, all_deps) {
-        full_name = get_label_info(d, "label_no_toolchain")
-        data_deps += [ "${full_name}_js_data_deps" ]
-      }
-    }
-
-    # Pages loaded by Fuzzilli to fuzz the interfaces of the sources.
-    # The pages are generated by the JS generator action above.
-    if (generate_js_fuzzing && sources_list != []) {
-      group("${target_name}_fuzzilli") {
-        data = []
-        foreach(base_path, output_file_base_paths) {
-          data += [ "$root_gen_dir/$base_path-scripts-page.html" ]
-        }
-        deps = [ ":$generator_js_target_name" ]
-
-        # The pages load the lite bindings of the sources and of their imports.
-        data_deps = [
-          ":$js_data_deps_target_name",
-          "//mojo/public/js:bindings_lite",
-        ]
-      }
-    }
-  }
-
-  # js_library() closure compiler targets, primarily used on ChromeOS.
-  if (generate_mojom_closure_libraries && generate_legacy_js) {
-    js_library_for_compile_target_name = "${target_name}_js_library_for_compile"
-    if (sources_list != []) {
-      js_library(js_library_for_compile_target_name) {
-        extra_public_deps = [ ":$generator_js_target_name" ]
-        sources = []
-        foreach(base_path, output_file_base_paths) {
-          sources += [ "$root_gen_dir/${base_path}-lite-for-compile.js" ]
-        }
-        externs_list = [
-          "${externs_path}/mojo_core.js",
-          "${externs_path}/pending.js",
-        ]
-        deps = []
-        if (!defined(invoker.disallow_native_types)) {
-          deps += [ "//mojo/public/js:bindings_lite_sources" ]
-        }
-        foreach(d, all_deps) {
-          full_name = get_label_info(d, "label_no_toolchain")
-          deps += [ "${full_name}_js_library_for_compile" ]
-        }
-      }
-    } else {
-      group(js_library_for_compile_target_name) {
-      }
-    }
-  }
 }
 
 # A helper for the mojom() template above when component libraries are desired

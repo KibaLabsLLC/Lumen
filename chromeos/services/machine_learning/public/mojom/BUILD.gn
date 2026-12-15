@@ -29,7 +29,6 @@ mojom_component("mojom") {
   deps = [ "//ui/gfx/geometry/mojom" ]
 
   # ChromeOS relies heavily on old legacy bindings.
-  generate_legacy_js_bindings = true
 
   output_prefix = "mlservice_mojom"
   macro_prefix = "MLSERVICE_MOJOM"
@@ -41,7 +40,6 @@ mojom("soda") {
   deps = [ "//mojo/public/mojom/base" ]
 
   # ChromeOS relies heavily on old legacy bindings.
-  generate_legacy_js_bindings = true
 
   export_class_attribute = "COMPONENT_EXPORT(MLSERVICE_MOJOM)"
   export_define = "IS_MLSERVICE_MOJOM_IMPL=1"
@@ -55,5 +53,4 @@ mojom("document_scanner_param_types") {
   sources = [ "document_scanner_param_types.mojom" ]
 
   # ChromeOS relies heavily on old legacy bindings.
-  generate_legacy_js_bindings = true
 }

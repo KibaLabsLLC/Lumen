@@ -94,28 +94,6 @@ _java_template_sources = [
   "$mojom_generator_root/generators/java_templates/union.java.tmpl",
 ]
 
-_js_template_sources = [
-  "$mojom_generator_root/generators/js_templates/enum_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/fuzzing.tmpl",
-  "$mojom_generator_root/generators/js_templates/interface_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/enum_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/enum_definition_for_module.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/interface_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/interface_definition_for_module.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/module_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/mojom-lite.js.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/mojom.m.js.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/struct_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/struct_definition_for_module.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/union_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/lite/union_definition_for_module.tmpl",
-  "$mojom_generator_root/generators/js_templates/module.amd.tmpl",
-  "$mojom_generator_root/generators/js_templates/module_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/struct_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/union_definition.tmpl",
-  "$mojom_generator_root/generators/js_templates/validation_macros.tmpl",
-]
-
 _mojolpm_template_sources = [
   "$mojom_generator_root/generators/mojolpm_templates/mojolpm.cc.tmpl",
   "$mojom_generator_root/generators/mojolpm_templates/mojolpm.h.tmpl",
@@ -171,20 +149,6 @@ python_action("precompile_java_templates") {
   ]
 }
 
-python_action("precompile_js_templates") {
-  python_binary = ":mojom_bindings_generator"
-  sources = _js_template_sources
-  outputs = [ "$target_gen_dir/js_templates.zip" ]
-  args = [
-    "-o",
-    rebase_path(target_gen_dir, root_build_dir),
-    "--use_bundled_pylibs",
-    "precompile",
-    "-g",
-    "javascript",
-  ]
-}
-
 python_action("precompile_rust_templates") {
   python_binary = ":mojom_bindings_generator"
   sources = _rust_template_sources
@@ -237,7 +201,6 @@ group("precompile_templates") {
     ":precompile_cpp_templates",
     ":precompile_fuzzilli_templates",
     ":precompile_java_templates",
-    ":precompile_js_templates",
     ":precompile_mojolpm_templates",
     ":precompile_rust_templates",
   ]

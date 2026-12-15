@@ -142,5 +142,4 @@ mojom_component("xr_common") {
     enabled_features += [ "enable_arcore" ]
   }
 
-  generate_legacy_js_bindings = true
 }

@@ -1982,3 +1982,43 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** there is no `gn`, `ninja` or `clang` here, so the
   `precompile` actions, the generator and every compile were not run. The C++
   and Java golden files are untouched.
+
+- **No mojom target generates JavaScript bindings.** The last flags that
+  turned the legacy JS generator on are gone: 59 lines
+  (`generate_legacy_js_bindings = true`, `generate_legacy_js = false`,
+  `js_generate_struct_deserializers = true`, `enable_js_fuzzing = false`)
+  from 39 build files. `mojom.gni` loses the whole legacy JS block (the
+  `foo_js`, `foo_js_data_deps` and `foo_fuzzilli` page targets), the Closure
+  `js_library_for_compile` block, the `generate_legacy_js`,
+  `generate_closure_exports`, `js_generate_struct_deserializers`,
+  `enable_js_fuzzing` and `enable_mojom_closure_compile` arguments, the
+  `generate_js_fuzzing` switch and the `compile_js`/`closure_args` imports.
+  Deleted: `generators/mojom_js_generator.py`, `generators/js_templates/`,
+  the `precompile_js_templates` action with its source list and its entry in
+  `precompile_templates`, the `"javascript"` entry in the generator registry,
+  the runtime `mojo/public/js/` (46 files, including the
+  `mojo_bindings_resources.grd` pak), and the two helper scripts only it
+  used. Fixed on the way: the `.gn` allowlist entry for
+  `//mojo/public/js:resources`, the `ui_test_pak` pak and dep, the
+  `//mojo/public/js/ts/bindings/tests` entry in `//mojo:tests`, the two
+  `:mojom_js` deps in `chromeos/ash/resources`, the `resource_ids.spec`
+  entry, `javascript` in the generator CLI default list, the
+  `--js_generate_struct_deserializers` flag, the `JavaScriptStylizer` that
+  the fuzzilli generator imported from the deleted file (the class now lives
+  in `mojom_fuzzilli_generator.py`), and the doc links and examples that
+  pointed at the deleted runtime.
+
+  **Checked:** a scan of the whole tree finds no `mojo/public/js`,
+  `mojom_js_generator`, `js_templates`, `generate_legacy_js`,
+  `js_generate_struct_deserializers`, `precompile_js_templates`,
+  `mojo_bindings_resources` or `:mojom_js`. The three edited Python files pass
+  `py_compile`. Braces balance in `mojom.gni` (371/371) and in every edited
+  build file. The `//lumen:lde` closure sweep exits 0 and `git diff --check`
+  is clean.
+
+  **Not checked:** there is no `gn`, `ninja` or `clang` here, so nothing was
+  generated or compiled. Left on purpose, and reported: the fuzzilli page
+  template still names `/gen/mojo/public/js/mojo_bindings_lite.js` (fuzzing
+  is off by default), `mojom/generate/generator.py` still accepts an unused
+  `js_generate_struct_deserializers` keyword, and the closure compiler's
+  arguments still name the Polymer paths.

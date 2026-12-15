@@ -109,7 +109,6 @@ mojom("mojom") {
 
   # Generate TypeScript WebUI bindings and JavaScript legacy JS bindings (for
   # Blink).
-  generate_legacy_js_bindings = true
 }
 
 mojom("event_latency_metadata_mojom") {

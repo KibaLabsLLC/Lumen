@@ -8,8 +8,6 @@ import("//printing/buildflags/buildflags.gni")
 mojom("mojom") {
   sources = [ "print.mojom" ]
 
-  generate_legacy_js_bindings = true
-
   cpp_typemaps = [
     {
       types = [

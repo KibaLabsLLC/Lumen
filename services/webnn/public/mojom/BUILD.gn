@@ -30,7 +30,6 @@ mojom_component("webnn_service_introspection") {
   sources = [ "webnn_service_introspection.mojom" ]
 
   public_deps = [ "//mojo/public/mojom/base" ]
-  generate_legacy_js_bindings = true
 }
 
 mojom_component("mojom") {

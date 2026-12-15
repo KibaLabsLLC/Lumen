@@ -46,7 +46,6 @@ from mojom.generate import template_expander  # noqa: E402
 _BUILTIN_GENERATORS = {
   "c++": "mojom_cpp_generator",
   "fuzzilli": "mojom_fuzzilli_generator",
-  "javascript": "mojom_js_generator",
   "java": "mojom_java_generator",
   "jni": "mojom_jni_generator",
   "mojolpm": "mojom_mojolpm_generator",
@@ -293,7 +292,6 @@ class MojomProcessor:
           typemap=typemap.get(language, {}),
           variant=args.variant,
           bytecode_path=args.bytecode_path,
-          js_generate_struct_deserializers=args.js_generate_struct_deserializers,
           export_attribute=args.export_attribute,
           export_header=args.export_header,
           generate_non_variant_code=args.generate_non_variant_code,
@@ -451,7 +449,7 @@ def _CreateArgumentParser():
     "--generators",
     dest="generators_string",
     metavar="GENERATORS",
-    default="c++,javascript,java,mojolpm",
+    default="c++,java,mojolpm",
     help="comma-separated list of generators",
   )
   generate_parser.add_argument(
@@ -502,12 +500,6 @@ def _CreateArgumentParser():
       "bytecode, run %s precompile BYTECODE_PATH"
       % os.path.basename(sys.argv[0])
     ),
-  )
-  generate_parser.add_argument(
-    "--js_generate_struct_deserializers",
-    action="store_true",
-    help="Generate javascript deserialize methods for structs in "
-    "mojom-lite.js file",
   )
   generate_parser.add_argument(
     "--export_attribute",

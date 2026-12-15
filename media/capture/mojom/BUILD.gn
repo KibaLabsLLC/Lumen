@@ -132,7 +132,6 @@ mojom("image_capture") {
 
   # Since these are exposed to layout tests, they need legacy bindings as
   # well.
-  generate_legacy_js_bindings = true
 }
 
 source_set("image_capture_types") {

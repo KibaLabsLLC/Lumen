@@ -252,7 +252,6 @@ mojom("camera_intent") {
   # Since this is a dependency of the very large target above that is still
   # generating legacy JS bindings/closure targets, generate legacy bindings
   # here as well.
-  generate_legacy_js_bindings = true
 }
 
 mojom("notifications") {

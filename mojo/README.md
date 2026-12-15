@@ -101,7 +101,6 @@ mojom interface messages using Mojo message pipes. The generated code is
 supported by a language-specific bindings API:
 
 - [**C++ Bindings API**](/mojo/public/cpp/bindings/README.md)
-- [**JavaScript Bindings API**](/mojo/public/js/README.md)
 - [**Java Bindings API**](/mojo/public/java/bindings/README.md)
 - [**Rust Bindings API**](/mojo/public/rust/bindings/README.md)
 

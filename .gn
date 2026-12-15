@@ -163,7 +163,6 @@ no_check_generated_targets = [
   "//mojo/public/cpp/bindings/tests:test_mojom",
   "//mojo/public/interfaces/bindings/tests:test_exported_import",
   "//mojo/public/java/system:mojo_java_unittests__jni_registration_source_set",
-  "//mojo/public/js:resources",
   "//mojo/public/rust/bindings/test:bindings_unittests_cxx_generated",
   "//mojo/public/rust/bindings:bindings_cxx_generated",
   "//mojo:mojo_perftests__library__jni_registration_source_set",

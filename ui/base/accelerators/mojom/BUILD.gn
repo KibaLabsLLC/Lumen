@@ -13,7 +13,6 @@ mojom("mojom") {
 
   # Generate TypeScript WebUI bindings and JavaScript legacy JS bindings (for
   # Blink).
-  generate_legacy_js_bindings = true
 
   cpp_typemaps = [
     {

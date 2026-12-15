@@ -61,12 +61,10 @@ representing the Mojom contents in C++. You can also build or depend on suffixed
 target names to get bindings for other languages. For example,
 
 ```
-ninja -C out/r services/widget/public/mojom:mojom_js
 ninja -C out/r services/widget/public/mojom:mojom_java
 ```
 
-would generate JavaScript and Java bindings respectively, in the same generated
-output directory.
+would generate Java bindings in the same generated output directory.
 
 For more details regarding the generated
 outputs please see
@@ -642,7 +640,6 @@ Mojom concepts translate to a given target language, please refer to the
 bindings API documentation for that language:
 
 * [C++ Bindings](/mojo/public/cpp/bindings/README.md)
-* [JavaScript Bindings](/mojo/public/js/README.md)
 * [Java Bindings](/mojo/public/java/bindings/README.md)
 * [Rust Bindings](/mojo/public/rust/bindings/README.md)
 
@@ -656,11 +653,10 @@ is added.
 
 If a message fails validation, it is never dispatched. Instead a **connection
 error** is raised on the binding object (see
-[C++ Connection Errors](/mojo/public/cpp/bindings/README.md#Connection-Errors),
-[Java Connection Errors](/mojo/public/java/bindings/README.md#Connection-Errors),
+[C++ Connection Errors](/mojo/public/cpp/bindings/README.md#Connection-Errors)
 or
-[JavaScript Connection Errors](/mojo/public/js/README.md#Connection-Errors) for
-details.)
+[Java Connection Errors](/mojo/public/java/bindings/README.md#Connection-Errors)
+for details.)
 
 Some baseline level of validation is done automatically for primitive Mojom
 types.
@@ -726,10 +722,10 @@ relative ordering guarantees among them. Associated interfaces are useful when
 one interface needs to guarantee strict FIFO ordering with respect to one or
 more other interfaces, as they allow interfaces to share a single pipe.
 
-Currently associated interfaces are supported in generated C++, JavaScript, and Rust bindings.
+Currently associated interfaces are supported in generated C++ and Rust bindings.
 See the documentation for
-[C++ Associated Interfaces](/mojo/public/cpp/bindings/README.md#Associated-Interfaces),
-[JavaScript Associated Interfaces](/mojo/public/js/README.md#Associated-Interfaces), and
+[C++ Associated Interfaces](/mojo/public/cpp/bindings/README.md#Associated-Interfaces)
+and
 [Rust Associated Interfaces](/mojo/public/rust/bindings/README.md#Associated-Interfaces).
 
 ## Versioning

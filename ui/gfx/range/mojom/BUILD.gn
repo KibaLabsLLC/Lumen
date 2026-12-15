@@ -29,7 +29,6 @@ mojom("mojom") {
 
   # Generate WebUI bindings in TypeScript and generate legacy JS bindings in
   # JavaScript for Blink.
-  generate_legacy_js_bindings = true
 }
 
 mojom("test_interfaces") {

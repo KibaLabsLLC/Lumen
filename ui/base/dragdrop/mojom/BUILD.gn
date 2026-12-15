@@ -9,5 +9,4 @@ mojom_component("mojom") {
   macro_prefix = "UI_BASE_DRAGDROP_MOJOM"
   generate_java = true
   sources = [ "drag_drop_types.mojom" ]
-  generate_legacy_js_bindings = true
 }

@@ -26,7 +26,6 @@ mojom("url_mojom_gurl") {
   ]
 
   # Legacy JS bindings are needed for Blink regardless of platform.
-  generate_legacy_js_bindings = true
 }
 
 mojom("url_mojom_origin") {
@@ -54,7 +53,6 @@ mojom("url_mojom_origin") {
     },
   ]
 
-  generate_legacy_js_bindings = true
 }
 
 mojom("url_mojom_scheme_host_port") {

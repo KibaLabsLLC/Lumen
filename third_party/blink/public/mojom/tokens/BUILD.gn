@@ -158,7 +158,6 @@ mojom_component("tokens") {
   generate_java = true
 
   # Used from locations that rely on legacy bindings.
-  generate_legacy_js_bindings = true
 }
 
 source_set("tokens_traits_headers") {

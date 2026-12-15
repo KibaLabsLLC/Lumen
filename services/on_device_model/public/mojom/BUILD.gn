@@ -16,7 +16,6 @@ mojom("mojom") {
     "//skia/public/mojom",
   ]
 
-  generate_legacy_js_bindings = true
   generate_java = true
 
   cpp_typemaps = [

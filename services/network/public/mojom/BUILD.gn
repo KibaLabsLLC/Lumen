@@ -27,7 +27,6 @@ mojom("mojom_ip_address") {
   if (is_chromeos) {
 
     # Still used by blink targets.
-    generate_legacy_js_bindings = true
   }
 
   public_deps = [ "//url/mojom:url_mojom_gurl" ]
@@ -1047,7 +1046,6 @@ mojom("mojom_schemeful_site") {
   ]
 
   # Blink requires the 3 legacy JS bindings types.
-  generate_legacy_js_bindings = true
 }
 
 mojom("mojom_network_param") {

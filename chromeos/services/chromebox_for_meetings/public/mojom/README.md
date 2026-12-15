@@ -10,13 +10,5 @@ lives in `chrome/browser/ash/chromebox_for_meetings/`.
 TODO(https://crbug.com/1403174): These mojoms should be migrated to namespace
 ash and should be synced with other repos where these mojoms are located.
 
-Hot-tip: Generate  Js w/
-
-```
-$ ninja -C out_${SDK_BOARD}/Release/chromeos/services/chromebox_for_meetings/public/mojom:mojom_js
-```
-These files can be found in:
-
-`out_${SDK_BOARD}/Release/gen/chromeos/services/chromebox_for_meetings/public/mojom`
 
 [cfm_service_manager.mojom]: https://source.chromium.org/chromium/chromium/src/+/HEAD:chromeos/services/chromebox_for_meetings/public/mojom/cfm_service_manager.mojom

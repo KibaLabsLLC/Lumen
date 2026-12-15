@@ -12,7 +12,6 @@ buildflag_header("buildflags") {
 }
 
 mojom("mojom") {
-  generate_legacy_js = false
   sources = [ "guest_contents.mojom" ]
   deps = [
     "//mojo/public/mojom/base",

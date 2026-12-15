@@ -13,7 +13,6 @@ mojom("mojom") {
   ]
 
   # Used by external clients, see chromeos/resources/BUILD.gn.
-  generate_legacy_js_bindings = true
 
   public_deps = [
     ":network_types",
@@ -27,5 +26,4 @@ mojom("network_types") {
   sources = [ "network_types.mojom" ]
 
   # Used by external clients, see chromeos/resources/BUILD.gn.
-  generate_legacy_js_bindings = true
 }

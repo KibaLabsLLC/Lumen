@@ -41,7 +41,6 @@ mojom("hid_preserving_bluetooth_state_controller") {
 # advantage of JS module Mojom files, without having to generate WebUI Mojom
 # files for all dependencies (and their dependencies) in //ash/public/mojom.
 mojom("accelerator_info") {
-  generate_legacy_js_bindings = true
 
   sources = [ "accelerator_info.mojom" ]
 
@@ -55,7 +54,6 @@ mojom("accelerator_info") {
 # advantage of JS module Mojom files, without having to generate WebUI Mojom
 # files for all dependencies (and their dependencies) in //ash/public/mojom.
 mojom("input_device_settings") {
-  generate_legacy_js_bindings = true
 
   sources = [ "input_device_settings.mojom" ]
 
@@ -74,7 +72,6 @@ mojom("input_device_settings") {
 # advantage of JS module Mojom files, without having to generate WebUI Mojom
 # files for all dependencies (and their dependencies) in //ash/public/mojom.
 mojom("accelerator_configuration") {
-  generate_legacy_js_bindings = true
 
   sources = [ "accelerator_configuration.mojom" ]
 
@@ -84,7 +81,6 @@ mojom("accelerator_configuration") {
 # advantage of JS module Mojom files, without having to generate WebUI Mojom
 # files for all dependencies (and their dependencies) in //ash/public/mojom.
 mojom("accelerator_keys") {
-  generate_legacy_js_bindings = true
 
   sources = [ "accelerator_keys.mojom" ]
 
@@ -110,7 +106,6 @@ mojom("accelerator_keys") {
 # advantage of JS module Mojom files, without having to generate WebUI Mojom
 # files for all dependencies (and their dependencies) in //ash/public/mojom.
 mojom("accelerator_actions") {
-  generate_legacy_js_bindings = true
 
   sources = [ "accelerator_actions.mojom" ]
 
