@@ -2457,3 +2457,23 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no valid service credentials for the provisioning endpoint,
   no in-tree server, and no `gn`, `ninja`, or `clang` here. No compile or
   runtime test.
+
+- No-FCM pass for a locked provisioning configuration with an empty
+  `gcm_topic`. Kept the current client behavior: `ConfigCallback()` logs
+  `Result::kLockedWithoutTopic`, increments the error counter, and retries the
+  configuration request. A locked configuration without a topic stays invalid
+  in both the FCM and no-FCM paths. The client uses an empty stored topic as
+  the unlocked marker in `SetupModemCallback()`, `CheckFcmTopic()`, and
+  `GetModemLockStatus()`. Accepting this response would report the device as
+  not locked and disable the manager unless new persisted lock state is added.
+  No evidence shows the server sends a valid locked configuration without a
+  topic, so no code change was made.
+
+  **Checked:** traced `ConfigCallback()` through `SetupModem()`,
+  `SetupModemCallback()`, `CheckFcmTopic()`, `kDeviceUnlocked`,
+  `kDeviceLocked`, and `GetModemLockStatus()` for empty and non-empty topics.
+  The deleted unit test `CarrierLockStartManagerProvisioningRetry` expected a
+  retry for a locked config with an empty topic. `git diff --check` is clean.
+
+  **Not checked:** no server implementation or valid server credentials, and no
+  `gn`, `ninja`, or `clang` here. No compile or runtime test.
