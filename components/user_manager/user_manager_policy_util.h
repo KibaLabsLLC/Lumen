@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_USER_MANAGER_USER_MANAGER_POLICY_UTIL_H_
 #define COMPONENTS_USER_MANAGER_USER_MANAGER_POLICY_UTIL_H_
 
+#include "chromeos/ash/components/policy/device_local_account/device_local_account_type.h"
 #include "components/user_manager/user_manager_export.h"
 #include "components/user_manager/user_type.h"
 

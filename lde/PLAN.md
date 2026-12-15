@@ -2240,3 +2240,25 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `clang++` here, so I did not compile
   `components/metrics/metrics_log.cc` or run Ninja.
+
+- Device-local account fix: restored
+  `chromeos/ash/components/policy/device_local_account`
+  (`device_local_account_type.cc`, `device_local_account_type.h`, `BUILD.gn`,
+  `DEPS`). Live code in `components/user_manager` still calls
+  `policy::GetDeviceLocalAccountType` and `policy::DeviceLocalAccountType`,
+  and `components/user_manager/DEPS` still allowed that include.
+  Restored the includes in `user_manager_policy_util.h` and
+  `test_helper.cc`, restored the target dependency in
+  `components/user_manager/BUILD.gn`, and removed the stale
+  `policy::ProfilePolicyConnectorTest` friend and forward declaration from
+  `user.h` plus the stale `components/policy/core/common` DEPS rule. Scanned
+  the tree for references to the other deleted
+  `chromeos/ash/components/policy/*` headers; none remain.
+
+  **Checked:** text scan for `DeviceLocalAccountType`,
+  `GetDeviceLocalAccountType` and the other deleted policy headers;
+  `git diff --check` is clean.
+
+  **Not checked:** no `clang++` or `gn` here, so I did not compile
+  `user_manager_policy_util.cc`, `user_manager_impl.cc`,
+  `device_local_account_type.cc` or run Ninja.
