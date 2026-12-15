@@ -2339,3 +2339,16 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run. `tools/checkdeps` is not in this tree. No infra config generator run;
   the generated `infra/config` files were edited by hand.
+
+- Build-error fix pass for `PrefProxyConfigTrackerImpl` callers. Removed the
+  stale `policy_service` argument from the constructor calls in
+  `chromeos/ash/components/network/proxy/proxy_config_service_impl.cc` and
+  `components/proxy_config/ios/proxy_service_factory.cc`, and from the
+  `ReadPrefConfig` calls in `proxy_config_service_impl.cc` and
+  `chromeos/ash/components/network/proxy/ui_proxy_config_service.cc`.
+
+  **Checked:** no `PrefProxyConfigTrackerImpl` or `ReadPrefConfig` call keeps
+  the removed `policy_service` argument; `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
+  run.
