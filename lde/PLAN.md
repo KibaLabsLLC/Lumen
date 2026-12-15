@@ -2439,3 +2439,21 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja`, or `clang` here, so no compile or Ninja
   run. No runtime test of the carrier lock flow or server response.
+
+- Verification pass for a missing `gcm_registration_id` in the carrier lock
+  provisioning request. Public Chromium source and tests always send the field
+  and do not test an empty or missing token. No public API schema or documentation
+  defines this endpoint. A direct probe reaches the endpoint, but it returns
+  HTTP 403 without service permission and HTTP 400 for an invalid API key before
+  body validation, so it cannot show whether a missing field is accepted.
+  Reverted the omission from commit `93eddab735` and restored the upstream
+  request shape: `gcm_registration_id` is always sent with the token value,
+  including an empty string.
+
+  **Checked:** the request builder again sets `gcm_registration_id`
+  unconditionally, matching upstream Chromium. `git diff --check` is clean.
+  Server acceptance of a missing field and of an empty string is not verified.
+
+  **Not checked:** no valid service credentials for the provisioning endpoint,
+  no in-tree server, and no `gn`, `ninja`, or `clang` here. No compile or
+  runtime test.
