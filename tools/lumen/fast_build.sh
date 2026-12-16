@@ -4,9 +4,12 @@
 # A from-scratch Chromium-family build cannot be instant; what this script
 # does is make each round of the edit/fail loop short:
 #
-#   * a compiler cache (sccache, falling back to ccache) keeps every object
+#   * a compiler cache (ccache, falling back to sccache) keeps every object
 #     that is compiled again identical - a fresh output directory or a
 #     rebuild after `git checkout` then costs almost nothing;
+#   * every build precompiles the C++ source files up to SMALL_FILE_KB
+#     (default 20 KiB) to warm ccache, and ccache removes entries older than
+#     8 hours so the cache rotates every 8 hours;
 #   * is_component_build links many small shared libraries instead of one
 #     chrome binary, so an incremental build relinks a .so instead of chrome;
 #   * symbol_level / blink_symbol_level / v8_symbol_level = 0 remove the debug
@@ -206,7 +209,7 @@ fi
 # cc_wrapper is the hook build/toolchain/cc_wrapper.gni provides. It cannot be
 # combined with use_remoteexec (gn asserts), but it does combine with siso.
 wrapper=""
-for candidate in sccache ccache; do
+for candidate in ccache sccache; do
   if command -v "$candidate" >/dev/null 2>&1; then
     wrapper=$candidate
     break
@@ -219,6 +222,10 @@ if [ -n "$wrapper" ]; then
     export CCACHE_BASEDIR="${CCACHE_BASEDIR:-$(pwd)}"
     export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-include_file_mtime,time_macros}"
     export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-20G}"
+    # Rotate the cache every 8 hours: drop entries not used in that window.
+    if ! ccache --evict-older-than 28800s >/dev/null 2>&1; then
+      echo "fast_build: warning: could not evict ccache entries older than 8 hours." >&2
+    fi
   fi
   export SCCACHE_DIR="${SCCACHE_DIR:-$PWD/.sccache}"
   export SCCACHE_CACHE_SIZE="${SCCACHE_CACHE_SIZE:-20G}"
@@ -250,7 +257,7 @@ EOF
 if [ -n "$wrapper" ]; then
   echo "cc_wrapper = \"$wrapper\"" >> "$out/args.gn"
 else
-  echo "fast_build: no sccache or ccache on PATH - builds will not be cached." >&2
+  echo "fast_build: no ccache or sccache on PATH - builds will not be cached." >&2
   echo "fast_build: 'apt install ccache' or 'cargo install sccache' helps most." >&2
 fi
 
@@ -267,6 +274,34 @@ fi
 # arg this checkout no longer has instead of silently ignoring it. The exported
 # database is what --check reads, so it is written along with the build files.
 gn gen "$out" --export-compile-commands --fail-on-unused-args
+
+# Precompile small C++ source files on every build so ccache has them ready
+# before the main targets are compiled.
+small_kb=${SMALL_FILE_KB:-20}
+small_list=$(mktemp)
+if python3 "$here/small_sources.py" "$out/compile_commands.json" "$out" \
+    "$small_kb" >"$small_list"; then
+  mapfile -t small_targets <"$small_list"
+else
+  echo "fast_build: could not list small C++ files; skipping precompile." >&2
+  small_targets=()
+fi
+rm -f "$small_list"
+
+if [ ${#small_targets[@]} -gt 0 ]; then
+  echo "fast_build: precompiling ${#small_targets[@]} small C++ files (<= ${small_kb} KiB)"
+  precompile_failed=0
+  chunk=500
+  for ((i = 0; i < ${#small_targets[@]}; i += chunk)); do
+    if ! "$ninja_bin" -C "$out" -k 0 \
+        "${small_targets[@]:i:chunk}"; then
+      precompile_failed=1
+    fi
+  done
+  if [ "$precompile_failed" -ne 0 ]; then
+    echo "fast_build: warning: some small C++ files failed to precompile; continuing with the main build." >&2
+  fi
+fi
 
 echo "fast_build: $ninja_bin -C $out -k 0 ${targets[*]}"
 NINJA_STATUS="${NINJA_STATUS:-[%f/%t %es] }" \
