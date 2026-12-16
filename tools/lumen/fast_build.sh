@@ -13,6 +13,15 @@
 #     info, which is roughly half of the compile time and most of the link
 #     time (no source-level debugging in this build - use a second output
 #     directory with default symbols if you need a debugger);
+#   * clang_use_chrome_plugins = false skips the clang source-checking plugins,
+#     init_stack_vars = false removes the per-file stack initialisation,
+#     enable_precompiled_headers = false keeps pch off,
+#     enable_ubsan_hardening = false skips the array-bounds/return traps, and
+#     optimize_for_fuzzing = true selects -O1 instead of ChromeOS's default
+#     -Os; all of these cut compile time (-O1 trades some run-time speed);
+#   * use_icf = false skips identical-code folding, which makes links faster;
+#   * unmodified args.gn and build.ninja skip gn gen, so a normal edit/build
+#     loop does not regenerate the build files on every run;
 #   * use_siso = true when siso is on PATH. siso is Chromium's primary build
 #     tool (default for non-Google environments since 2025): it avoids most
 #     stat and disk I/O, shares one address space across the actions it runs,
@@ -34,7 +43,9 @@
 #   tools/lumen/fast_build.sh --check ui/gfx/render_text_harfbuzz.cc
 #   tools/lumen/fast_build.sh --check a.cc b.cc
 #                                            # syntax-only check of these files
-#                                            # with ninja's own flags
+#                                            # with ninja's own flags, in
+#                                            # parallel (CHECK_JOBS overrides
+#                                            # the job count)
 #   tools/lumen/fast_build.sh --check a.cc -- -DENABLE_EXTRA_LOGGING
 #                                            # flags after -- are appended to the
 #                                            # recorded command
@@ -179,7 +190,8 @@ if [ "$mode" = check ]; then
   fi
 
   ccdb=$out/compile_commands.json
-  if [ ! -s "$ccdb" ]; then
+  if [ ! -s "$ccdb" ] ||
+    { [ -f "$out/build.ninja" ] && [ "$out/build.ninja" -nt "$ccdb" ]; }; then
     if [ ! -f "$out/args.gn" ]; then
       echo "fast_build: $out is not configured; run tools/lumen/fast_build.sh" >&2
       echo "fast_build: once to create it, or set OUT_DIR to an existing tree" >&2
@@ -194,9 +206,33 @@ if [ "$mode" = check ]; then
     gn gen "$out" --export-compile-commands --fail-on-unused-args
   fi
 
+  check_jobs=${CHECK_JOBS:-$(nproc 2>/dev/null || echo 1)}
+  if ! [[ "$check_jobs" =~ ^[1-9][0-9]*$ ]]; then
+    check_jobs=1
+  fi
+  results=$(mktemp -d)
+  trap 'rm -rf "$results"' EXIT
   failed=0
+  running=0
+  index=0
   for src in "${files[@]}"; do
-    if ! syntax_check "$src" ${extra[@]+"${extra[@]}"}; then
+    index=$((index + 1))
+    (
+      if syntax_check "$src" ${extra[@]+"${extra[@]}"}; then
+        echo 0 > "$results/$index.rc"
+      else
+        echo 1 > "$results/$index.rc"
+      fi
+    ) &
+    running=$((running + 1))
+    if [ "$running" -ge "$check_jobs" ]; then
+      wait -n || true
+      running=$((running - 1))
+    fi
+  done
+  wait || true
+  for ((i = 1; i <= index; i++)); do
+    if [ "$(cat "$results/$i.rc" 2>/dev/null || echo 1)" != 0 ]; then
       failed=1
     fi
   done
@@ -225,7 +261,7 @@ if [ -n "$wrapper" ]; then
 fi
 
 mkdir -p "$out"
-cat > "$out/args.gn" <<EOF
+args_content=$(cat <<EOF
 # Written by tools/lumen/fast_build.sh - edit the script, not this file, or
 # your next run overwrites it. Keep a hand-tuned output directory if you need
 # symbols, is_official_build or a non-ChromeOS target.
@@ -245,10 +281,27 @@ symbol_level = 0
 blink_symbol_level = 0
 v8_symbol_level = 0
 use_thin_lto = false
+
+# Cut per-file work: no Chrome clang plugins, no automatic stack
+# initialisation, no precompiled headers, no alloc-token sanitizer, and no
+# UBSan hardening traps.
+clang_use_chrome_plugins = false
+init_stack_vars = false
+enable_precompiled_headers = false
+use_alloc_token = false
+enable_ubsan_hardening = false
+
+# -O1 (selected by optimize_for_fuzzing) is cheaper to compile than ChromeOS's
+# default -Os; this trades some run-time speed for build speed.
+optimize_for_fuzzing = true
+
+# Identical-code folding adds link time and is not needed for local builds.
+use_icf = false
 EOF
+)
 
 if [ -n "$wrapper" ]; then
-  echo "cc_wrapper = \"$wrapper\"" >> "$out/args.gn"
+  args_content+=$'\n'"cc_wrapper = \"$wrapper\""
 else
   echo "fast_build: no sccache or ccache on PATH - builds will not be cached." >&2
   echo "fast_build: 'apt install ccache' or 'cargo install sccache' helps most." >&2
@@ -258,15 +311,26 @@ fi
 # one address space across actions; gn's siso.gni only exposes the switch, so
 # autoninja needs this in args.gn to dispatch siso instead of ninja.
 if command -v siso >/dev/null 2>&1; then
-  echo "use_siso = true" >> "$out/args.gn"
+  args_content+=$'\n'"use_siso = true"
 else
   echo "fast_build: siso not on PATH - building with ninja (siso is faster)." >&2
 fi
 
-# gn re-reads every BUILD.gn on any change; --fail-on-unused-args catches an
-# arg this checkout no longer has instead of silently ignoring it. The exported
-# database is what --check reads, so it is written along with the build files.
-gn gen "$out" --export-compile-commands --fail-on-unused-args
+# Rewrite args.gn only when its content changes. An unchanged args.gn lets
+# ninja skip regenerating the build files, so a normal edit/build loop does not
+# pay for gn gen every time. When gn gen does run, --fail-on-unused-args catches
+# an arg this checkout no longer has, and --export-compile-commands writes the
+# database --check reads.
+args_changed=0
+if [ ! -f "$out/args.gn" ] || [ "$(cat "$out/args.gn")" != "$args_content" ]; then
+  printf '%s\n' "$args_content" > "$out/args.gn"
+  args_changed=1
+fi
+
+if [ "$args_changed" -eq 1 ] || [ ! -f "$out/build.ninja" ] ||
+  [ ! -s "$out/compile_commands.json" ]; then
+  gn gen "$out" --export-compile-commands --fail-on-unused-args
+fi
 
 echo "fast_build: $ninja_bin -C $out -k 0 ${targets[*]}"
 NINJA_STATUS="${NINJA_STATUS:-[%f/%t %es] }" \

@@ -2556,3 +2556,31 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
+
+- Optimized the build in `tools/lumen/fast_build.sh`.
+  Added faster GN args: `clang_use_chrome_plugins = false`,
+  `init_stack_vars = false`, `enable_precompiled_headers = false`,
+  `use_alloc_token = false`, `enable_ubsan_hardening = false`,
+  `optimize_for_fuzzing = true` (gives `-O1` instead of `-Os`) and
+  `use_icf = false`. Added the `enable_ubsan_hardening` GN arg in
+  `build/config/sanitizers/sanitizers.gni`, default `true`, so other builds
+  keep the hardening traps. The script now rewrites `args.gn` only when its
+  content changes and skips `gn gen` when `build.ninja` and
+  `compile_commands.json` exist, so ninja can handle regeneration. The script
+  refreshes `compile_commands.json` in `--check` when `build.ninja` is newer.
+  `--check` now runs files in parallel, limited by `CHECK_JOBS` (default:
+  `nproc`).
+
+  **Checked:** `bash -n tools/lumen/fast_build.sh` passed. A mock test with fake
+  `gn`, `ninja`, `ccache` and `clang++` verified: the new args are written;
+  a second run with the same args skips `gn gen`; a changed `args.gn` is
+  rewritten and runs `gn gen`; `--check` runs two files in parallel (both
+  finished in about 406 ms), returns non-zero when one fails, and reruns
+  `gn gen` when `build.ninja` is newer than `compile_commands.json`. Checked
+  that every new arg name is declared in the tree: `enable_ubsan_hardening` is
+  new in `sanitizers.gni`; the other six are existing declare_args. The new
+  condition in the `ubsan_hardening` template is false when
+  `enable_ubsan_hardening` is false. `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no real configure,
+  compile, link or cache test. The speedup is not measured.

@@ -484,6 +484,13 @@ if ((is_apple || is_win) && (is_asan || is_ubsan_any)) {
   clang_rt_dso = get_path_info(clang_rt_dso_path, "file")
 }
 
+declare_args() {
+  # Set to false to skip the per-file UBSan hardening checks (array bounds,
+  # return and unreachable traps). Local fast builds turn this off; the default
+  # keeps the checks on for release and CI builds.
+  enable_ubsan_hardening = true
+}
+
 # Adds hardening by way of UBSan instrumentation. No handling is
 # provided: your target will crash when the undefined behavior is
 # detected.
@@ -515,7 +522,7 @@ template("ubsan_hardening") {
     # *   the build is not for Wasm, which doesn't recognize any of
     #     these sanitizer flags (see https://crrev.com/c/7911761), and
     # *   the build is Clang, which provides the UBSan instrumentation.
-    _condition = !is_ubsan && !is_wasm && is_clang
+    _condition = enable_ubsan_hardening && !is_ubsan && !is_wasm && is_clang
     if (defined(invoker.condition)) {
       _condition = invoker.condition && _condition
     }
