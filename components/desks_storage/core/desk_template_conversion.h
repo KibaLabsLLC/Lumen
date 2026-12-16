@@ -32,9 +32,6 @@ enum class SavedDeskParseError {
   kMaxValue = kInvalidJson,
 };
 
-using SyncWindowOpenDisposition =
-    sync_pb::WorkspaceDeskSpecifics_WindowOpenDisposition;
-using SyncLaunchContainer = sync_pb::WorkspaceDeskSpecifics_LaunchContainer;
 using ParseSavedDeskResult =
     base::expected<std::unique_ptr<ash::DeskTemplate>, SavedDeskParseError>;
 
@@ -67,14 +64,6 @@ base::Value SerializeDeskTemplateAsBaseValue(
     const ash::DeskTemplate* desk_template,
     apps::AppRegistryCache* app_cache);
 
-// Converts a WorkspaceDesk proto to its corresponding ash::DeskTemplate
-std::unique_ptr<ash::DeskTemplate> FromSyncProto(
-    const sync_pb::WorkspaceDeskSpecifics& pb_entry);
-
-// Converts an ash::DeskTemplate to its corresponding WorkspaceDesk proto.
-sync_pb::WorkspaceDeskSpecifics ToSyncProto(
-    const ash::DeskTemplate* desk_template,
-    apps::AppRegistryCache* app_cache);
 }  // namespace desks_storage::desk_template_conversion
 
 #endif  // COMPONENTS_DESKS_STORAGE_CORE_DESK_TEMPLATE_CONVERSION_H_

@@ -8,12 +8,11 @@
 #include "components/desks_storage/core/desk_template_util.h"
 #include "components/desks_storage/core/desk_test_util.h"
 #include "components/services/app_service/public/cpp/app_registry_cache.h"
-#include "testing/libfuzzer/proto/lpm_interface.h"
 
 namespace desks_storage {
 
-// Attempts to parse proto from fuzz data, if succeeds verifies semantic
-// equivalency between the various formats.
+// Attempts to parse JSON from fuzz data. If it succeeds, verifies semantic
+// equivalency after a JSON round trip.
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // parse string into value.
   std::string str = std::string(reinterpret_cast<const char*>(data), size);
@@ -42,16 +41,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 
   std::unique_ptr<ash::DeskTemplate> desk_template =
       std::move(desk_template_result.value());
-
-  // Round trip for sync protos.
-  sync_pb::WorkspaceDeskSpecifics template_to_proto =
-      desk_template_conversion::ToSyncProto(desk_template.get(),
-                                            apps_cache.get());
-  std::unique_ptr<ash::DeskTemplate> proto_to_template =
-      desk_template_conversion::FromSyncProto(template_to_proto);
-
-  CHECK(desk_template_util::AreDeskTemplatesEqual(desk_template.get(),
-                                                  proto_to_template.get()));
 
   // Round trip for JSON format.
   base::Value template_to_value =

@@ -2477,3 +2477,32 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no server implementation or valid server credentials, and no
   `gn`, `ninja`, or `clang` here. No compile or runtime test.
+
+- Fixed the build failure in `components/desks_storage` after the sync
+  proto tree was deleted. `desk_template_conversion.h` still declared
+  `sync_pb` aliases and `FromSyncProto()`/`ToSyncProto()`, and
+  `desk_template_conversion.cc` still contained the sync proto conversion
+  code, so `desk_model.cc` and `admin_template_service.cc` failed with
+  `use of undeclared identifier 'sync_pb'`. Removed the sync proto aliases,
+  declarations, helpers and conversion functions from
+  `desk_template_conversion.h` and `.cc`. Kept the JSON parse, JSON
+  serialize and policy conversion code. Deleted
+  `components/desks_storage/core/desk_template_semantics_unittest.cc`
+  (it only tested the sync proto round trip) and the stale
+  `components/desks_storage/core/OWNERS` line that pointed at
+  `components/sync/OWNERS`. Removed the two sync proto tests from
+  `desk_template_conversion_unittest.cc`, the sync round trip and
+  libprotobuf-mutator include from `desk_template_fuzzer.cc`, and the
+  matching BUILD.gn entries.
+
+  **Checked:** searched `components/desks_storage/` for `sync_pb`,
+  `WorkspaceDeskSpecifics`, `FromSyncProto`, `ToSyncProto` and
+  `workspace_desk_specifics` and found no remaining uses. Checked remaining
+  includes in `components/desks_storage/` against files on disk; only
+  generated `ui/base/mojom/` headers are absent. Checked remaining
+  `DeskTemplate`, `DeskTemplateType` and `DeskTemplateSource` names for
+  removed aliases and qualified the last bare use. `git diff --check` is
+  clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link
+  or runtime test. The build failure was seen before this change only.
