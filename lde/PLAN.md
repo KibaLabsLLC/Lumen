@@ -2543,3 +2543,16 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
+
+- Fixed the `ash/app_list/app_list_controller_impl.cc` build failure.
+  Removed the call to `RecordSunfishSessionButtonVisibilityOnLauncherShown()`
+  and its `visibility` variable. The tree has no declaration or definition
+  of that function, only this call.
+
+  **Checked:** `git grep` over the tree (excluding `third_party`) found only
+  this call to `RecordSunfishSessionButtonVisibilityOnLauncherShown` and no
+  declaration or definition. `sunfish_button_visibility()` still has other
+  callers. `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test. The failure was seen before this change only.

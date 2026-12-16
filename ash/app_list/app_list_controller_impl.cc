@@ -1494,12 +1494,6 @@ void AppListControllerImpl::OnVisibilityChanged(bool visible,
     if (real_visibility) {
       // Record whether the continue section is hidden by the user.
       RecordHideContinueSectionMetric();
-
-      SearchBoxModel::SunfishButtonVisibility visibility =
-          GetSearchModel()->search_box()->sunfish_button_visibility();
-      RecordSunfishSessionButtonVisibilityOnLauncherShown(
-          /*is_visible=*/visibility !=
-          SearchBoxModel::SunfishButtonVisibility::kHidden);
     }
 
     if (!home_launcher_animation_callback_.is_null())
