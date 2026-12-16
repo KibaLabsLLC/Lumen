@@ -105,7 +105,6 @@ std::unique_ptr<EndpointFetcher> CreateEndpointFetcher(
     const net::NetworkTrafficAnnotationTag& annotation_tag) {
   return std::make_unique<EndpointFetcher>(
       /*url_loader_factory=*/std::move(url_loader_factory),
-      /*identity_manager=*/nullptr,
       EndpointFetcher::RequestParams::Builder(kHttpMethod, annotation_tag)
           .SetAuthType(endpoint_fetcher::CHROME_API_KEY)
           .SetChannel(ash::GetChannel())

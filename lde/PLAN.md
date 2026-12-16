@@ -2526,3 +2526,20 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test.
+
+- Fixed the `//lumen:lde` build failure in
+  `chromeos/ash/components/emoji/gif_tenor_api_fetcher.cc`.
+  `CreateEndpointFetcher()` passed a `nullptr` identity manager to
+  `EndpointFetcher`, but `components/endpoint_fetcher/endpoint_fetcher.h`
+  now has only the `(SharedURLLoaderFactory, RequestParams)` constructor.
+  Removed the extra `nullptr` argument.
+
+  **Checked:** searched the tree (excluding `third_party`) for all
+  `EndpointFetcher` constructor calls; this was the only three-argument call.
+  The unit test and the protected mock constructor already use the current
+  constructor forms. The builder already sets the channel required for
+  `CHROME_API_KEY` requests, and the `EndpointFetcher` constructor does not
+  use an identity manager. `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test. The failure was seen before this change only.
