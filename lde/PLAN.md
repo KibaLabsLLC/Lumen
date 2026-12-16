@@ -2543,27 +2543,3 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
-
-- `tools/lumen/fast_build.sh` now precompiles small C++ files on every
-  build and rotates ccache entries after 8 hours. The new helper
-  `tools/lumen/small_sources.py` reads `<out>/compile_commands.json` and
-  prints object targets for C++ source files up to `SMALL_FILE_KB` KiB
-  (default 20), skipping files inside the output directory. `fast_build.sh`
-  builds those targets in chunks of 500 before the main build, with a
-  warning if precompile fails, and runs `ccache --evict-older-than 28800s`
-  when ccache is the compiler wrapper. ccache is now chosen before sccache,
-  because the rotation uses ccache.
-
-  **Checked:** `bash -n tools/lumen/fast_build.sh` and
-  `python3 -m py_compile tools/lumen/small_sources.py` pass. With a
-  synthetic compile database, `small_sources.py` lists only the small
-  source under 20 KiB and excludes the 25 KiB file and a file inside the
-  output directory. A mocked `fast_build.sh` run calls
-  `ccache --evict-older-than 28800s`, builds `obj/lumen/icu_data.o`
-  before the main target, and writes `cc_wrapper = "ccache"` to
-  `args.gn`. `git diff --check` is clean.
-
-  **Not checked:** no `gn`, `ninja`, `ccache` or `clang` here, so no real
-  precompile, build or cache eviction was run. The precompile covers every
-  small C++ unit in the default-toolchain compile database, which may be
-  many files.
