@@ -2584,3 +2584,20 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no real configure,
   compile, link or cache test. The speedup is not measured.
+
+- Fixed the `ash/capture_mode/capture_mode_controller.cc` build failure.
+  Removed the call to `RecordOnDeviceOcrTimerCompleted()` and its unused
+  `ocr_attempt_start_time` argument from `OnTextDetectionComplete()` and its
+  declaration. The tree has no declaration or definition of that function,
+  and no histogram for an on-device OCR timer.
+
+  **Checked:** `grep` over `ash`, `chromeos`, `chrome`, `components` and
+  `tools/metrics` found only this call to
+  `RecordOnDeviceOcrTimerCompleted` and no declaration or definition. A scan
+  of `ash/capture_mode` found no other `Record*` call without a declaration.
+  The `OnTextDetectionComplete` delegate callback takes one
+  `std::optional<std::string>` argument, which matches the remaining bound
+  arguments. `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test. The failure was seen before this change only.

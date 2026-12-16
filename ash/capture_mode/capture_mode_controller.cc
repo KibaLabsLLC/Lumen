@@ -2051,7 +2051,7 @@ void CaptureModeController::OnImageCapturedForSearch(
     delegate_->DetectTextInImage(
         bitmap, base::BindOnce(&CaptureModeController::OnTextDetectionComplete,
                                weak_ptr_factory_.GetWeakPtr(),
-                               image_search_token, base::TimeTicks::Now()));
+                               image_search_token));
   }
 
   if (!ShouldSendRegionSearch(capture_type)) {
@@ -2092,9 +2092,7 @@ void CaptureModeController::OnImageCapturedForSearch(
 
 void CaptureModeController::OnTextDetectionComplete(
     base::WeakPtr<BaseCaptureModeSession> image_search_token,
-    base::TimeTicks ocr_attempt_start_time,
     std::optional<std::string> detected_text) {
-  RecordOnDeviceOcrTimerCompleted(ocr_attempt_start_time);
   if (!image_search_token || !detected_text.has_value()) {
     return;
   }

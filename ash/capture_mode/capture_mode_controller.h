@@ -567,12 +567,8 @@ class ASH_EXPORT CaptureModeController
   // which is invalidated every time the selected region or session changes. If
   // the selected region or session has changed since the request was made, then
   // the detected text result is discarded and no buttons are shown.
-  // `ocr_attempt_start_time` is used to record the metric for the the latency
-  // of the on device text detection. Currently only used for regular capture
-  // mode sessions when a region is selected.
   void OnTextDetectionComplete(
       base::WeakPtr<BaseCaptureModeSession> image_search_token,
-      base::TimeTicks ocr_attempt_start_time,
       std::optional<std::string> detected_text);
 
   // Called back when Lens-based text detection is complete to show the copy
