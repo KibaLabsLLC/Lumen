@@ -33,9 +33,9 @@ class DeskModelObserver {
   // needs to be called from the destructor.
   virtual void OnDeskModelDestroying() {}
 
-  // Invoked when desk templates are added/updated, removed remotely via sync.
-  // This is the mechanism for the sync server to push changes in the state of
-  // the model to clients.
+  // Invoked when desk templates are added, updated or removed remotely.
+  // This lets a source outside the local storage backend push changes in the
+  // state of the model to observers.
   virtual void EntriesAddedOrUpdatedRemotely(
       const std::vector<raw_ptr<const ash::DeskTemplate, DanglingUntriaged>>&
           new_entries) {}

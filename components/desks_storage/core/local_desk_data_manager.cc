@@ -439,11 +439,6 @@ bool LocalDeskDataManager::IsReady() const {
   return cache_status_ == CacheStatus::kOk;
 }
 
-bool LocalDeskDataManager::IsSyncing() const {
-  // Local storage backend never syncs to server.
-  return false;
-}
-
 ash::DeskTemplate* LocalDeskDataManager::FindOtherEntryWithName(
     const std::u16string& name,
     ash::DeskTemplateType type,

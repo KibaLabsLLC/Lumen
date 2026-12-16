@@ -1207,13 +1207,13 @@ std::string ConvertTabGroupColorIdToString(GroupColor color) {
   }
 }
 
-// Converts a time field from sync protobufs to a time object.
+// Converts a time value in microseconds since the Windows epoch to a time
+// object.
 base::Time ProtoTimeToTime(int64_t proto_time) {
   return base::Time::FromDeltaSinceWindowsEpoch(base::Microseconds(proto_time));
 }
 
-// Converts a time object to the format used in sync protobufs
-// (Microseconds since the Windows epoch).
+// Converts a time object to microseconds since the Windows epoch.
 int64_t TimeToProtoTime(const base::Time& t) {
   return t.ToDeltaSinceWindowsEpoch().InMicroseconds();
 }

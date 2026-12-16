@@ -31,8 +31,8 @@ namespace desks_storage {
 
 class DeskModelObserver;
 // The DeskModel is an interface for accessing desk templates.
-// Actual desk template storage backend (e.g. local file system backend and Sync
-// backend) classes should implement this interface. Desk template accessor
+// Actual desk template storage backend (e.g. local file system backend) classes
+// should implement this interface. Desk template accessor
 // methods return results using callbacks to allow backend implementation
 // to use asynchronous I/O.
 class DeskModel {
@@ -188,9 +188,6 @@ class DeskModel {
 
   // Whether this model is ready for saving and reading desk templates.
   virtual bool IsReady() const = 0;
-
-  // Whether this model is syncing desk templates to server.
-  virtual bool IsSyncing() const = 0;
 
   // Returns another template that shares the same `name` as the template with
   // the uuid `uuid`. The `uuid` is used to make sure we are not returning the

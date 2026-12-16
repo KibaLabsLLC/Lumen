@@ -2506,3 +2506,23 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link
   or runtime test. The build failure was seen before this change only.
+
+- Cleaned the remaining stale Chrome Sync comments and README text in
+  `components/desks_storage`, and removed the unused `IsSyncing()` API.
+  Changed `README.md` to describe local storage and enterprise policy.
+  Updated the `ProtoTimeToTime()`/`TimeToProtoTime()` comments in
+  `desk_template_conversion.h` and `.cc` to describe microseconds since the
+  Windows epoch. Removed the Sync backend mention from the `DeskModel`
+  comment and the sync server wording from the `DeskModelObserver` remote
+  entry comments. Removed `DeskModel::IsSyncing()` and the
+  `LocalDeskDataManager::IsSyncing()` override and definition.
+
+  **Checked:** `git grep` over the tree (excluding `third_party`) found no
+  callers of `IsSyncing()` before the removal, only its declaration, override
+  and definition, and no matches after the removal. Searched
+  `components/desks_storage/` for `sync`, `server`, `remote` and
+  `Chrome Sync`; only unrelated synchronous/asynchronous I/O text remains.
+  `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test.
