@@ -2625,3 +2625,21 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
+
+- `lumen/wayland/lde_wayland_server.cc` failed with unknown type `Server`
+  and `std::min(int, uint32_t)`. Root cause: `Server` is a nested private
+  class of `LdeWaylandServer`, and the file-local protocol handlers and the
+  `Surface`/`XdgSurface`/`XdgToplevel` structs named it unqualified. Moved
+  the `class Server;` forward declaration to the public part of
+  `lumen/wayland/lde_wayland_server.h`, added `using Server =
+  LdeWaylandServer::Server;` in `lumen/wayland/lde_wayland_server.cc`, and
+  cast the `int` from `wl_resource_get_version()` to `uint32_t` in
+  `ClampVersion()`.
+
+  **Checked:** `wl_resource_get_version()` returns `int`, so every
+  remaining `std::min(version, ...)` in the file already has a `uint32_t`
+  first argument. `Server` is used nowhere else in `lumen/wayland` outside
+  this class. `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test. The failure was seen before this change only.

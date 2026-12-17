@@ -111,6 +111,8 @@ class LdeWaylandServer::Server {
   scoped_refptr<base::SequencedTaskRunner> ui_runner_;
 };
 
+using Server = LdeWaylandServer::Server;
+
 // A client surface. Owned by Server::surfaces_ and destroyed when the client
 // destroys its wl_surface.
 struct Surface {
@@ -155,7 +157,8 @@ Surface* SurfaceOf(wl_resource* resource) {
 }
 
 uint32_t ClampVersion(wl_resource* resource, uint32_t max_version) {
-  return std::min(wl_resource_get_version(resource), max_version);
+  return std::min(static_cast<uint32_t>(wl_resource_get_version(resource)),
+                  max_version);
 }
 
 // wl_region. LDE does not clip to regions, so the requests only exist to keep

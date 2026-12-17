@@ -53,6 +53,10 @@ class LdeWaylandServer {
   using FrameCallback = base::RepeatingCallback<void(const Frame&)>;
   using ClosedCallback = base::RepeatingCallback<void(uint32_t surface_id)>;
 
+  // The protocol side. Public only so the file-local protocol handlers in
+  // lde_wayland_server.cc can name it.
+  class Server;
+
   // |on_frame| and |on_closed| run on the thread that calls Start(), so the UI
   // thread owns the windows. They must not outlive that thread's owner either:
   // Stop() joins the server thread, so call it before the target of these
@@ -77,8 +81,6 @@ class LdeWaylandServer {
   const std::string& socket_name() const { return socket_name_; }
 
  private:
-  class Server;
-
   std::unique_ptr<Server> server_;
   std::string socket_name_;
   std::thread thread_;
