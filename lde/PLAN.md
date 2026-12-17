@@ -2601,3 +2601,27 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
+
+- Fixed the `ash/shelf/home_button_controller.cc` build failure.
+  Added `#include "base/timer/timer.h"` to headers that use
+  `base::OneShotTimer` by value or create it, and had no direct include for
+  it: `ash/shelf/home_button_controller.h`, `ash/shelf/home_button.h`,
+  `ash/shelf/scrollable_shelf_view.h`,
+  `ash/app_list/views/paged_apps_grid_view.h`,
+  `ash/capture_mode/capture_mode_camera_preview_view.h`,
+  `ash/wm/desks/desk_bar_view_base.h`,
+  `ash/wm/splitview/split_view_controller.h`,
+  `chromeos/ash/components/network/cellular_esim_uninstall_handler.h` and
+  `net/quic/dedicated_web_transport_http3_client.h`.
+
+  **Checked:** the tree has no `base/timer/one_shot_timer.h`;
+  `base::OneShotTimer` is declared in `base/timer/timer.h`. The include
+  closure of `ash/shelf/home_button_controller.h` before this change did not
+  reach `base/timer/timer.h`, while the include closure of
+  `ash/shelf/home_button.h` did. The remaining headers that mention
+  `base::OneShotTimer` only use a forward declaration, a pointer or a
+  parameter, so they do not need the class definition in the header.
+  `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
+  runtime test. The failure was seen before this change only.
