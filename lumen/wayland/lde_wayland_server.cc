@@ -4,6 +4,7 @@
 
 #include "lumen/wayland/lde_wayland_server.h"
 
+#include <fcntl.h>
 #include <linux/input.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -21,6 +22,7 @@
 #include <vector>
 
 #include <wayland-server.h>
+#include <linux-dmabuf-unstable-v1-server-protocol.h>
 
 #include "base/functional/bind.h"
 #include "base/location.h"
@@ -28,6 +30,7 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
+#include "lumen/wayland/lde_dmabuf.h"
 #include "lumen/wayland/lde_drm_output.h"
 #include "lumen/wayland/lde_input.h"
 #include "ui/base/buildflags.h"
@@ -56,6 +59,13 @@ constexpr uint32_t kSubcompositorVersion = 1;
 constexpr uint32_t kOutputVersion = 2;
 constexpr uint32_t kSeatVersion = 3;
 constexpr uint32_t kXdgShellVersion = 3;
+// Version 3 ships the format/modifier events and create_immed, and stops
+// before the v4 feedback objects this server does not implement.
+constexpr uint32_t kLinuxDmabufVersion = 3;
+
+// DRM_FORMAT_ARGB8888 and DRM_FORMAT_XRGB8888 (fourcc 'AR24' and 'XR24').
+constexpr uint32_t kDrmFormatArgb8888 = 0x34325241u;
+constexpr uint32_t kDrmFormatXrgb8888 = 0x34325258u;
 
 // 60 Hz, in the millihertz wl_output.mode wants.
 constexpr int32_t kOutputRefreshMilliHz = 60000;
@@ -334,6 +344,258 @@ void BlitSurface(uint8_t* dst,
   }
 }
 
+// zwp_linux_dmabuf_v1 (v3). LDE composes in software, so it reads single-plane
+// linear ARGB8888/XRGB8888 dmabufs on the CPU and copies them into the
+// surface's frame exactly as it does for wl_shm. A buffer it cannot read is
+// still made as a wl_buffer, so the client gets a release instead of a broken
+// connection.
+struct DmabufBuffer {
+  LdeDmabuf image;
+};
+
+void DmabufBufferDestroyed(wl_resource* resource) {
+  delete static_cast<DmabufBuffer*>(wl_resource_get_user_data(resource));
+}
+
+const struct wl_buffer_interface kDmabufBufferImpl = {
+    .destroy = [](wl_client*, wl_resource* resource) {
+      wl_resource_destroy(resource);
+    },
+};
+
+struct LinuxPlaneParams {
+  int fd = -1;
+  uint32_t offset = 0;
+  uint32_t stride = 0;
+  uint64_t modifier = 0;
+  bool present = false;
+};
+
+struct LinuxBufferParams {
+  LinuxPlaneParams planes[LdeDmabuf::kMaxPlanes];
+  bool used = false;
+};
+
+void ParamsResourceDestroyed(wl_resource* resource) {
+  auto* params =
+      static_cast<LinuxBufferParams*>(wl_resource_get_user_data(resource));
+  if (!params) {
+    return;
+  }
+  for (LinuxPlaneParams& plane : params->planes) {
+    if (plane.fd >= 0) {
+      close(plane.fd);
+    }
+  }
+  delete params;
+}
+
+bool ImportDmabufParams(const LinuxBufferParams& params,
+                        int32_t width,
+                        int32_t height,
+                        uint32_t format,
+                        uint32_t flags,
+                        LdeDmabuf* image) {
+  int plane_count = 0;
+  for (const LinuxPlaneParams& plane : params.planes) {
+    if (plane.present) {
+      ++plane_count;
+    }
+  }
+  if (!params.planes[0].present || plane_count != 1) {
+    LOG(WARNING) << "linux-dmabuf: expected one plane, got " << plane_count
+                 << "; LDE reads single-plane buffers only.";
+    return false;
+  }
+  const LinuxPlaneParams& plane = params.planes[0];
+  if (!image->AddPlane(plane.fd, 0, plane.offset, plane.stride,
+                       plane.modifier)) {
+    return false;
+  }
+  return image->Import(width, height, format, flags);
+}
+
+void ParamsDestroy(wl_client*, wl_resource* resource) {
+  wl_resource_destroy(resource);
+}
+
+void ParamsAdd(wl_client* client,
+               wl_resource* resource,
+               int32_t fd,
+               uint32_t plane_idx,
+               uint32_t offset,
+               uint32_t stride,
+               uint32_t modifier_hi,
+               uint32_t modifier_lo) {
+  auto* params =
+      static_cast<LinuxBufferParams*>(wl_resource_get_user_data(resource));
+  if (!params) {
+    return;
+  }
+  if (params->used) {
+    wl_resource_post_error(
+        resource, ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_ALREADY_USED,
+        "zwp_linux_buffer_params_v1.add after create");
+    return;
+  }
+  if (plane_idx >= LdeDmabuf::kMaxPlanes) {
+    wl_resource_post_error(resource,
+                           ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_PLANE_IDX,
+                           "plane index out of range");
+    return;
+  }
+  LinuxPlaneParams& plane = params->planes[plane_idx];
+  if (plane.present) {
+    wl_resource_post_error(resource,
+                           ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_PLANE_SET,
+                           "plane index was already set");
+    return;
+  }
+  const int copy = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+  if (copy < 0) {
+    PLOG(ERROR) << "linux-dmabuf: could not duplicate the plane fd.";
+    wl_client_post_no_memory(client);
+    return;
+  }
+  plane.fd = copy;
+  plane.offset = offset;
+  plane.stride = stride;
+  plane.modifier = (static_cast<uint64_t>(modifier_hi) << 32) | modifier_lo;
+  plane.present = true;
+}
+
+void ParamsCreate(wl_client* client,
+                  wl_resource* resource,
+                  int32_t width,
+                  int32_t height,
+                  uint32_t format,
+                  uint32_t flags) {
+  auto* params =
+      static_cast<LinuxBufferParams*>(wl_resource_get_user_data(resource));
+  if (!params) {
+    return;
+  }
+  if (params->used) {
+    wl_resource_post_error(resource,
+                           ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_ALREADY_USED,
+                           "zwp_linux_buffer_params_v1.create after create");
+    return;
+  }
+  params->used = true;
+  auto buffer = std::make_unique<DmabufBuffer>();
+  if (!ImportDmabufParams(*params, width, height, format, flags,
+                          &buffer->image)) {
+    zwp_linux_buffer_params_v1_send_failed(resource);
+    return;
+  }
+  // The created event carries a new object id, which the server allocates.
+  wl_resource* buffer_resource =
+      wl_resource_create(client, &wl_buffer_interface, 1, 0);
+  if (!buffer_resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  wl_resource_set_implementation(buffer_resource, &kDmabufBufferImpl,
+                                 buffer.release(), DmabufBufferDestroyed);
+  zwp_linux_buffer_params_v1_send_created(resource, buffer_resource);
+}
+
+void ParamsCreateImmed(wl_client* client,
+                       wl_resource* resource,
+                       uint32_t buffer_id,
+                       int32_t width,
+                       int32_t height,
+                       uint32_t format,
+                       uint32_t flags) {
+  auto* params =
+      static_cast<LinuxBufferParams*>(wl_resource_get_user_data(resource));
+  if (!params) {
+    return;
+  }
+  if (params->used) {
+    wl_resource_post_error(
+        resource, ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_ALREADY_USED,
+        "zwp_linux_buffer_params_v1.create_immed after create");
+    return;
+  }
+  params->used = true;
+  wl_resource* buffer_resource =
+      wl_resource_create(client, &wl_buffer_interface, 1, buffer_id);
+  if (!buffer_resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  auto buffer = std::make_unique<DmabufBuffer>();
+  const bool ok = ImportDmabufParams(*params, width, height, format, flags,
+                                     &buffer->image);
+  wl_resource_set_implementation(buffer_resource, &kDmabufBufferImpl,
+                                 buffer.release(), DmabufBufferDestroyed);
+  if (!ok) {
+    // The protocol lets a failed create_immed make an invalid wl_buffer and
+    // report the reason with a failed event; the client stays connected.
+    zwp_linux_buffer_params_v1_send_failed(resource);
+  }
+}
+
+const struct zwp_linux_buffer_params_v1_interface kLinuxBufferParamsImpl = {
+    .destroy = ParamsDestroy,
+    .add = ParamsAdd,
+    .create = ParamsCreate,
+    .create_immed = ParamsCreateImmed,
+};
+
+void LinuxDmabufDestroy(wl_client*, wl_resource* resource) {
+  wl_resource_destroy(resource);
+}
+
+void LinuxDmabufCreateParams(wl_client* client,
+                             wl_resource* resource,
+                             uint32_t id) {
+  wl_resource* params_resource = wl_resource_create(
+      client, &zwp_linux_buffer_params_v1_interface,
+      ClampVersion(resource, kLinuxDmabufVersion), id);
+  if (!params_resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  wl_resource_set_implementation(params_resource, &kLinuxBufferParamsImpl,
+                                 new LinuxBufferParams(),
+                                 ParamsResourceDestroyed);
+}
+
+const struct zwp_linux_dmabuf_v1_interface kLinuxDmabufImpl = {
+    .destroy = LinuxDmabufDestroy,
+    .create_params = LinuxDmabufCreateParams,
+};
+
+void BindLinuxDmabuf(wl_client* client,
+                     void*,
+                     uint32_t version,
+                     uint32_t id) {
+  wl_resource* resource = wl_resource_create(
+      client, &zwp_linux_dmabuf_v1_interface,
+      std::min(version, kLinuxDmabufVersion), id);
+  if (!resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  wl_resource_set_implementation(resource, &kLinuxDmabufImpl, nullptr,
+                                 nullptr);
+  const bool send_modifiers = wl_resource_get_version(resource) >=
+                              ZWP_LINUX_DMABUF_V1_MODIFIER_SINCE_VERSION;
+  const uint32_t formats[] = {kDrmFormatArgb8888, kDrmFormatXrgb8888};
+  for (uint32_t format : formats) {
+    zwp_linux_dmabuf_v1_send_format(resource, format);
+    if (send_modifiers) {
+      // Only DRM_FORMAT_MOD_LINEAR can be read by software composition.
+      constexpr uint64_t kLinearModifier = 0;
+      zwp_linux_dmabuf_v1_send_modifier(
+          resource, format, static_cast<uint32_t>(kLinearModifier >> 32),
+          static_cast<uint32_t>(kLinearModifier & 0xffffffffu));
+    }
+  }
+}
+
 // wl_region. LDE does not clip to regions, so the requests only exist to keep
 // the client happy.
 const struct wl_region_interface kRegionImpl = {
@@ -365,12 +627,32 @@ void SurfaceAttach(wl_client*,
 
   wl_shm_buffer* shm_buffer = wl_shm_buffer_get(buffer);
   if (!shm_buffer) {
-    // A dmabuf buffer: the pixels are in a GPU buffer this server cannot read
-    // yet. The buffer is released at once so the client can send the next one.
+    if (wl_resource_instance_of(buffer, &wl_buffer_interface,
+                               &kDmabufBufferImpl)) {
+      auto* dmabuf =
+          static_cast<DmabufBuffer*>(wl_resource_get_user_data(buffer));
+      if (dmabuf && dmabuf->image.is_imported()) {
+        std::vector<uint8_t> pixels;
+        if (dmabuf->image.CopyPixels(&pixels)) {
+          surface->frame_size = dmabuf->image.size();
+          surface->frame_opaque = dmabuf->image.opaque();
+          surface->frame_pixels = std::move(pixels);
+          surface->has_frame = true;
+        } else {
+          LOG(WARNING) << "Surface " << surface->id
+                       << " attached a dmabuf whose pixels could not be read.";
+        }
+      }
+      // Like wl_shm, the picture was copied into the surface's own frame, so
+      // the client gets its buffer back at once.
+      wl_buffer_send_release(buffer);
+      return;
+    }
+    // Some other wl_buffer: the server cannot read its pixels. The buffer is
+    // released at once so the client can send the next one.
     LOG(WARNING) << "Surface " << surface->id
-                 << " attached a buffer LDE cannot read (not wl_shm). A GL "
-                    "client needs dmabuf import, which this server does not "
-                    "have yet.";
+                 << " attached a buffer LDE cannot read (not wl_shm or "
+                    "linear linux-dmabuf).";
     wl_buffer_send_release(buffer);
     return;
   }
@@ -1015,6 +1297,8 @@ bool LdeWaylandServer::Server::Start(
   wl_global_create(display_, &wl_seat_interface, kSeatVersion, this, BindSeat);
   wl_global_create(display_, &xdg_wm_base_interface, kXdgShellVersion, this,
                    BindWmBase);
+  wl_global_create(display_, &zwp_linux_dmabuf_v1_interface,
+                   kLinuxDmabufVersion, this, BindLinuxDmabuf);
 
   wl_event_loop* event_loop = wl_display_get_event_loop(display_);
 

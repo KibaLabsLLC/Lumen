@@ -33,10 +33,11 @@ namespace kibaos {
 // touches Aura or Views.
 //
 // Version 1 publishes wl_compositor (v4), wl_subcompositor, wl_shm, wl_output
-// (v2), wl_seat (v3) and xdg_shell (v3), and reads wl_shm buffers only. A
-// dmabuf buffer (the kind a GL client sends) is released unused, so a GL client
-// gets a window with no content until buffer import lands; a software or
-// shared-memory client shows normally.
+// (v2), wl_seat (v3), xdg_shell (v3) and zwp_linux_dmabuf_v1 (v3). It reads
+// wl_shm buffers and single-plane linear ARGB8888/XRGB8888 dmabufs (the kind a
+// GL client sends), copying the pixels on the CPU into the surface's frame. A
+// dmabuf with another format, a tiled modifier or more than one plane is
+// released unused, so that client still gets a window with no content.
 //
 // With OutputOptions::use_drm the server also owns the machine's display and
 // input: it sets a DRM/KMS mode, composes the client surfaces it receives into
@@ -47,7 +48,7 @@ namespace kibaos {
 // thread as before.
 class LdeWaylandServer {
  public:
-  // One committed frame of a client surface.
+  // One committed frame of a client surface (wl_shm or imported dmabuf).
   struct Frame {
     uint32_t surface_id = 0;
     gfx::Size size;

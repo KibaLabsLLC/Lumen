@@ -2692,3 +2692,46 @@ LDE its own product and give a Wayland path to test on.
   runtime test. DRM master and seat input permissions on the live image,
   the SwiftShader wl_shm path, keymap creation with xkb-data, and the
   Ozone-client-to-own-server handshake were not observed.
+
+- dmabuf import: GL clients show content in LDE windows. Added
+  `lumen/wayland/lde_dmabuf.{h,cc}` (`LdeDmabuf`): it keeps duplicated
+  plane fds, accepts only single-plane linear (`DRM_FORMAT_MOD_LINEAR` or
+  `DRM_FORMAT_MOD_INVALID`) ARGB8888/XRGB8888 images up to 16384 per side
+  and 256 MiB, maps plane 0 for CPU reads, brackets the copy with
+  `DMA_BUF_IOCTL_SYNC` start/end, copies rows into the server's BGRA32
+  frame (handles y_invert, makes XRGB opaque), and unmaps and closes the
+  fds on destruction. `lde_wayland_server` now publishes
+  `zwp_linux_dmabuf_v1` version 3 (formats ARGB8888 and XRGB8888 with the
+  linear modifier; v3 stops before the v4 feedback objects), implements
+  `zwp_linux_buffer_params_v1` (`add` with fd dup and protocol errors
+  already_used/plane_idx/plane_set, `create` with `created`/`failed`,
+  `create_immed` with a failed-but-valid wl_buffer and a `failed` event on
+  error), and handles dmabuf `wl_buffer`s in `SurfaceAttach` by copying
+  their pixels into the surface frame and releasing the buffer at once,
+  the same as wl_shm. This works in self-hosted DRM mode and in
+  socket-only mode, so a GL client's frame reaches the output or the UI
+  thread. `lumen/BUILD.gn` adds the new sources and depends on
+  `//third_party/wayland-protocols:linux_dmabuf_protocol`.
+  Limits: single-plane linear ARGB8888/XRGB8888 only; tiled, multi-plane,
+  YUV or non-mappable dmabufs are rejected with a log reason and the
+  client gets a released empty buffer; the server still composes on the
+  CPU; no v4 dmabuf feedback, no explicit sync fences, no direct scanout.
+
+  **Checked:** g++ `-std=c++23 -fsyntax-only` with local stub headers for
+  wayland-server, linux-dmabuf, xkbcommon and base: `lde_dmabuf.cc` and
+  `lde_wayland_server.cc` pass with `USE_XKBCOMMON` 0 and 1. Read Ozone
+  Wayland's client `ui/ozone/platform/wayland/host/wayland_zwp_linux_dmabuf.cc`:
+  it binds v1..v4, uses `format`/`modifier` events below v4 and
+  `create_immed` from v2, so v3 avoids the unimplemented feedback path.
+  Read `ui/gfx/linux/dmabuf_uapi.h` for the sync ioctl. Read libwayland's
+  `wl_resource_create` behaviour (id 0 allocates a server-side id for the
+  `created` event). `git diff --check` is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, and
+  `third_party/wayland-protocols/src`, `third_party/wayland/src` and
+  `third_party/libdrm/src` are not checked out, so no real compile, link
+  or runtime test. Not observed: whether a real GL client sends a linear,
+  memory-mappable dmabuf in this image (GBM clients may pick tiled
+  modifiers or `DRM_FORMAT_MOD_INVALID`), the `created`/`failed` event
+  paths on the wire, CPU visibility of GPU-written pixels, or display of a
+  GL window on the DRM output.
