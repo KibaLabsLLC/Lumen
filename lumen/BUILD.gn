@@ -7,6 +7,7 @@ assert(is_chromeos)
 import("//gpu/vulkan/features.gni")
 import("//skia/features.gni")
 import("//tools/grit/repack.gni")
+import("//ui/base/ui_features.gni")
 import("//ui/gl/features.gni")
 
 declare_args() {
@@ -209,6 +210,10 @@ source_set("lde_in_process_compositor") {
 # UI thread. Start it with --lde-wayland-server.
 source_set("lde_wayland_server") {
   sources = [
+    "wayland/lde_drm_output.cc",
+    "wayland/lde_drm_output.h",
+    "wayland/lde_input.cc",
+    "wayland/lde_input.h",
     "wayland/lde_wayland_server.cc",
     "wayland/lde_wayland_server.h",
     "wayland/lde_wayland_windows.cc",
@@ -218,15 +223,20 @@ source_set("lde_wayland_server") {
     "//ash",
     "//ash/public/cpp",
     "//base",
+    "//build/config/linux/libdrm",
     "//skia",
     "//third_party/wayland:wayland_server",
     "//third_party/wayland-protocols:xdg_shell_protocol",
     "//ui/aura",
     "//ui/base",
+    "//ui/base:buildflags",
     "//ui/gfx",
     "//ui/gfx/geometry",
     "//ui/views",
   ]
+  if (use_xkbcommon) {
+    configs += [ "//ui/events/ozone/layout:xkbcommon" ]
+  }
 }
 
 # AshShellInit brings up the embedder-owned platform pieces Ash requires

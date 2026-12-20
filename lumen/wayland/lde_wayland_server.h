@@ -33,10 +33,18 @@ namespace kibaos {
 // touches Aura or Views.
 //
 // Version 1 publishes wl_compositor (v4), wl_subcompositor, wl_shm, wl_output
-// (v2), wl_seat (v5, no input capabilities yet) and xdg_shell (v3), and reads
-// wl_shm buffers only. A dmabuf buffer (the kind a GL client sends) is released
-// unused, so a GL client gets a window with no content until buffer import
-// lands; a software or shared-memory client shows normally.
+// (v2), wl_seat (v3) and xdg_shell (v3), and reads wl_shm buffers only. A
+// dmabuf buffer (the kind a GL client sends) is released unused, so a GL client
+// gets a window with no content until buffer import lands; a software or
+// shared-memory client shows normally.
+//
+// With OutputOptions::use_drm the server also owns the machine's display and
+// input: it sets a DRM/KMS mode, composes the client surfaces it receives into
+// a dumb buffer and scans that out, and reads /dev/input for wl_seat pointer and
+// keyboard events. LDE's own UI then connects to this server through the Ozone
+// Wayland platform, so no Weston or other compositor is needed. Without
+// use_drm the server only publishes the socket and hands frames to the UI
+// thread as before.
 class LdeWaylandServer {
  public:
   // One committed frame of a client surface.
@@ -52,6 +60,20 @@ class LdeWaylandServer {
 
   using FrameCallback = base::RepeatingCallback<void(const Frame&)>;
   using ClosedCallback = base::RepeatingCallback<void(uint32_t surface_id)>;
+
+  // How the server starts. The default is the socket-only role: the session is
+  // a client of another compositor and hands client frames to the UI thread.
+  struct OutputOptions {
+    // Own DRM/KMS output and seat input. The server opens |drm_device| (or the
+    // first usable /dev/dri/card*), sets its mode and scans out the desktop it
+    // composes itself; on_frame/on_closed are then not used.
+    bool use_drm = false;
+    // DRM device node; empty tries /dev/dri/card0, card1, ... in order.
+    std::string drm_device;
+    // With use_drm: open /dev/input/event*, grab the devices and forward
+    // pointer and keyboard events through wl_seat. Off leaves the seat inert.
+    bool forward_input = true;
+  };
 
   // The protocol side. Public only so the file-local protocol handlers in
   // lde_wayland_server.cc can name it.
@@ -70,9 +92,13 @@ class LdeWaylandServer {
   // Creates the display, the globals and the socket, then starts serving.
   // |socket_name| empty asks libwayland for the first free name (wayland-0,
   // wayland-1, ...). |output_size| is what the wl_output global reports and is
-  // also the size a window is capped to. Returns false when the socket cannot
-  // be created, which is the usual result of a missing XDG_RUNTIME_DIR.
+  // also the size a window is capped to; with options.use_drm the DRM mode size
+  // replaces it. Returns false when the socket cannot be created or, with
+  // use_drm, when no DRM/KMS output can be opened and set.
   bool Start(const std::string& socket_name, const gfx::Size& output_size);
+  bool Start(const std::string& socket_name,
+             const gfx::Size& output_size,
+             const OutputOptions& options);
 
   // Stops the thread and destroys the display. Safe to call more than once.
   void Stop();

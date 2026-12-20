@@ -86,6 +86,12 @@ class AshShellInit {
   void StopShutdownSignalHandling();
   void OnShutdownPoll();
 
+  // Starts LDE's own display server before Ozone comes up: the server opens a
+  // DRM/KMS output, reads seat input and publishes its socket, then LDE's own
+  // UI connects to it through Ozone Wayland. Called from InitPlatform() with
+  // --lde-drm. Returns false when no DRM/KMS output can be set.
+  bool StartSelfHostedWaylandServer();
+
   // Starts LDE's Wayland server, so the session is the Wayland server for other
   // apps as well as their client. Called from Init() with --lde-wayland-server.
   void StartWaylandServer();
@@ -109,6 +115,9 @@ class AshShellInit {
   // container.
   std::unique_ptr<LdeWaylandServer> wayland_server_;
   std::unique_ptr<LdeWaylandWindows> wayland_windows_;
+  // True when wayland_server_ was started before Ozone and owns DRM/KMS output
+  // and seat input (--lde-drm).
+  bool owns_display_ = false;
   // The system D-Bus connection the platform clients use. Null when no bus
   // answered, in which case the clients run as fakes.
   scoped_refptr<dbus::Bus> dbus_bus_;

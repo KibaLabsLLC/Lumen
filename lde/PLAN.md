@@ -2643,3 +2643,52 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** no `gn`, `ninja` or `clang` here, so no compile, link or
   runtime test. The failure was seen before this change only.
+
+- LDE starts without Weston: `lde_wayland_server` now owns DRM/KMS output
+  and seat input. Added `lumen/wayland/lde_drm_output.{h,cc}` (opens
+  `/dev/dri/card*` or a given node, picks a connected connector/CRTC and
+  preferred mode, creates two dumb buffers, sets DRM master, sets the CRTC
+  once and then flips pages with `DRM_MODE_PAGE_FLIP_EVENT`, handles events
+  with `drmHandleEvent`, and tears down cleanly) and
+  `lumen/wayland/lde_input.{h,cc}` (reads `/dev/input/event*` devices,
+  classifies keyboard and relative pointer devices, grabs them, and parses
+  EV_REL/EV_KEY/SYN_REPORT into pointer motion, buttons, wheel/hwheel and
+  key callbacks). `LdeWaylandServer::Start()` takes `OutputOptions`
+  (`use_drm`, `drm_device`, `forward_input`); in DRM mode the server
+  composes committed wl_shm client surfaces into the scanned-out frame
+  (toplevels of output size at 0,0, others cascaded by 32 px, click-to-focus,
+  software cursor), forwards seat events to the focused wl_pointer /
+  wl_keyboard, and sends an XKB keymap built with xkbcommon through a
+  memfd (guarded by `USE_XKBCOMMON`). The existing socket-only mode without
+  `use_drm` is unchanged. `AshShellInit` adds `--lde-drm` and
+  `--lde-drm-device=PATH`: `InitPlatform()` starts the server before Ozone,
+  sets `WAYLAND_DISPLAY` to its socket so LDE's own UI connects to it through
+  Ozone Wayland (the platform default with `lde_ozone_platform_wayland`),
+  and defaults GL to `--use-gl=angle --use-angle=swiftshader` when neither
+  GL switch is given, because Ozone Wayland presents through wl_shm only
+  with software GL until the server imports dmabuf buffers. Shutdown stops
+  the self-hosted server after `ash::Shell::DeleteInstance()` so its last
+  client goes first. Run `chrome --lde-drm` (optionally `--lde-drm-device=`,
+  `--lde-wayland-socket=`); it needs read/write access to `/dev/dri/card*`,
+  DRM master, read access to `/dev/input/event*`, and xkb-data for the
+  keymap. Other apps join the same desktop by using the printed
+  `WAYLAND_DISPLAY` socket. Limits: wl_shm clients only (GL/dmabuf clients
+  stay blank); relative pointer and keyboard only (no absolute or touch
+  devices); no shell-managed decorations, move/resize or multi-output; no
+  VT switch or session restore.
+
+  **Checked:** with g++ `-std=c++23 -fsyntax-only` against local stub
+  headers for libdrm, wayland-server, xdg-shell, xkbcommon and base,
+  `lde_drm_output.cc`, `lde_input.cc` and `lde_wayland_server.cc` pass
+  with `USE_XKBCOMMON` both 0 and 1. That check found that the default
+  argument `OutputOptions()` on the nested struct could not be used inside
+  the enclosing class definition; replaced it with a two-argument `Start()`
+  overload. `lde_wayland_server.h` now states wl_seat v3. `git diff --check`
+  is clean.
+
+  **Not checked:** no `gn`, `ninja` or `clang` here, and the tree has no
+  `third_party/wayland/src` or `third_party/libdrm/src` and no system
+  wayland, libdrm or xkbcommon headers, so no real compile, link or
+  runtime test. DRM master and seat input permissions on the live image,
+  the SwiftShader wl_shm path, keymap creation with xkb-data, and the
+  Ozone-client-to-own-server handshake were not observed.

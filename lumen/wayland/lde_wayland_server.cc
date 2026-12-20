@@ -4,14 +4,18 @@
 
 #include "lumen/wayland/lde_wayland_server.h"
 
+#include <linux/input.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -24,7 +28,16 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
+#include "lumen/wayland/lde_drm_output.h"
+#include "lumen/wayland/lde_input.h"
+#include "ui/base/buildflags.h"
+#include "ui/gfx/geometry/point.h"
+#include "ui/gfx/geometry/rect.h"
 #include "xdg-shell-server-protocol.h"
+
+#if BUILDFLAG(USE_XKBCOMMON)
+#include <xkbcommon/xkbcommon.h>
+#endif
 
 namespace kibaos {
 
@@ -46,6 +59,13 @@ constexpr uint32_t kXdgShellVersion = 3;
 
 // 60 Hz, in the millihertz wl_output.mode wants.
 constexpr int32_t kOutputRefreshMilliHz = 60000;
+
+// Cascade step for toplevels that do not fill the whole output, in pixels.
+constexpr int kCascadeOffsetPx = 32;
+constexpr int kMaxCascadeSteps = 8;
+
+// XRGB8888 background of the server-composed desktop (B, G, R, X bytes).
+constexpr uint32_t kBackgroundPixel = 0xFF202020u;
 
 uint32_t NowInMilliseconds() {
   return static_cast<uint32_t>(
@@ -79,13 +99,16 @@ class LdeWaylandServer::Server {
   Server(const Server&) = delete;
   Server& operator=(const Server&) = delete;
 
-  bool Start(const std::string& socket_name, const gfx::Size& output_size);
+  bool Start(const std::string& socket_name,
+             const gfx::Size& output_size,
+             const LdeWaylandServer::OutputOptions& options);
   void Run(const std::atomic<bool>* running);
   void Shutdown();
 
   const std::string& socket_name() const { return socket_name_; }
   wl_display* display() { return display_; }
   const gfx::Size& output_size() const { return output_size_; }
+  int32_t refresh_milli_hz() const { return refresh_milli_hz_; }
 
   void CreateSurface(wl_client* client, uint32_t version, uint32_t id);
   void DestroySurface(Surface* surface);
@@ -95,13 +118,42 @@ class LdeWaylandServer::Server {
   void ForgetXdgSurface(uint32_t id);
   void ForgetXdgToplevel(uint32_t id);
 
+  // Seat resources. Pointer and keyboard events go to the resources of the
+  // focused surface's client.
+  uint32_t seat_capabilities() const;
+  void AddPointerResource(wl_resource* resource);
+  void AddKeyboardResource(wl_resource* resource);
+  void AddTouchResource(wl_resource* resource);
+  void RemoveDeviceResource(wl_resource* resource);
+  void SendKeymap(wl_resource* keyboard);
+
+  // Input callbacks, run on the server thread when /dev/input has events.
+  void OnPointerMotion(double dx, double dy);
+  void OnPointerButton(uint32_t button, bool pressed);
+  void OnPointerAxis(uint32_t axis, double value);
+  void OnKey(uint32_t key, bool pressed);
+
   void PostFrame(LdeWaylandServer::Frame frame);
   void PostClosed(uint32_t surface_id);
 
  private:
+  static int OnDrmEvent(int fd, uint32_t mask, void* data);
+  static int OnInputEvent(int fd, uint32_t mask, void* data);
+
+  void InitKeymap();
+  void UpdatePointerFocus();
+  void SetKeyboardFocus(Surface* surface);
+  void UpdateModifiers(uint32_t key, bool pressed);
+  Surface* SurfaceAt(double x, double y) const;
+  void MarkOutputDirty();
+  void PresentOutputIfReady();
+  void ComposeOutput();
+  void DrawCursor(uint8_t* dst, int width, int height, int stride);
+
   wl_display* display_ = nullptr;
   std::string socket_name_;
   gfx::Size output_size_;
+  int32_t refresh_milli_hz_ = 60000;
   uint32_t next_surface_id_ = 1;
 
   std::map<uint32_t, std::unique_ptr<Surface>> surfaces_;
@@ -109,6 +161,30 @@ class LdeWaylandServer::Server {
   LdeWaylandServer::FrameCallback on_frame_;
   LdeWaylandServer::ClosedCallback on_closed_;
   scoped_refptr<base::SequencedTaskRunner> ui_runner_;
+
+  // Server-owned output and seat input (OutputOptions::use_drm). Null in the
+  // socket-only role, where another compositor owns the display and the seat.
+  std::unique_ptr<LdeDrmOutput> drm_;
+  std::unique_ptr<LdeInput> input_;
+  wl_event_source* drm_event_source_ = nullptr;
+  std::vector<wl_event_source*> input_event_sources_;
+  bool output_dirty_ = false;
+  bool shutting_down_ = false;
+  uint64_t next_map_order_ = 0;
+  int next_cascade_step_ = 0;
+
+  std::vector<wl_resource*> pointers_;
+  std::vector<wl_resource*> keyboards_;
+  std::vector<wl_resource*> touches_;
+
+  std::string keymap_text_;
+  double pointer_x_ = 0;
+  double pointer_y_ = 0;
+  Surface* pointer_surface_ = nullptr;
+  Surface* keyboard_surface_ = nullptr;
+  std::set<uint32_t> pressed_keys_;
+  uint32_t modifiers_depressed_ = 0;
+  uint32_t modifiers_locked_ = 0;
 };
 
 using Server = LdeWaylandServer::Server;
@@ -117,6 +193,7 @@ using Server = LdeWaylandServer::Server;
 // destroys its wl_surface.
 struct Surface {
   Server* server = nullptr;
+  wl_client* client = nullptr;
   uint32_t id = 0;
   wl_resource* resource = nullptr;
   wl_resource* pending_buffer = nullptr;
@@ -124,12 +201,26 @@ struct Surface {
   XdgToplevel* xdg_toplevel = nullptr;
   std::vector<wl_resource*> callbacks;
 
-  // A committed picture, copied at attach time so no buffer resource is kept
-  // alive between requests.
+  // A picture attached since the last commit, copied at attach time so no
+  // buffer resource is kept alive between requests.
   bool has_frame = false;
   gfx::Size frame_size;
   bool frame_opaque = false;
   std::vector<uint8_t> frame_pixels;
+
+  // The last committed picture: what a wl_shm client showed last. The server
+  // keeps it when it draws the output itself, so it can compose the desktop
+  // without waiting for the client to attach the buffer again.
+  bool has_committed_frame = false;
+  gfx::Size committed_size;
+  bool committed_opaque = false;
+  std::vector<uint8_t> committed_pixels;
+
+  // Placement in output coordinates, assigned when the surface's toplevel
+  // first commits a buffer.
+  bool mapped = false;
+  gfx::Point origin;
+  uint64_t map_order = 0;
 };
 
 // The xdg_surface object. It only remembers the surface id, so it stays valid
@@ -159,6 +250,88 @@ Surface* SurfaceOf(wl_resource* resource) {
 uint32_t ClampVersion(wl_resource* resource, uint32_t max_version) {
   return std::min(static_cast<uint32_t>(wl_resource_get_version(resource)),
                   max_version);
+}
+
+bool PointInSurface(const Surface& surface, double x, double y) {
+  if (!surface.mapped || surface.xdg_toplevel == nullptr) {
+    return false;
+  }
+  return x >= surface.origin.x() &&
+         x < surface.origin.x() + surface.committed_size.width() &&
+         y >= surface.origin.y() &&
+         y < surface.origin.y() + surface.committed_size.height();
+}
+
+// Copies |surface|'s committed picture into |dst| at its origin, clipped to the
+// output. Opaque XRGB surfaces are copied row by row; ARGB surfaces are
+// premultiplied, as Wayland defines them, and are blended over the destination.
+void BlitSurface(uint8_t* dst,
+                 int dst_width,
+                 int dst_height,
+                 int dst_stride,
+                 const Surface& surface) {
+  const int width = surface.committed_size.width();
+  const int height = surface.committed_size.height();
+  if (width <= 0 || height <= 0 ||
+      surface.committed_pixels.size() <
+          static_cast<size_t>(width) * height * 4) {
+    return;
+  }
+  const int x0 = std::max(0, -surface.origin.x());
+  const int x1 = std::min(width, dst_width - surface.origin.x());
+  const int y0 = std::max(0, -surface.origin.y());
+  const int y1 = std::min(height, dst_height - surface.origin.y());
+  if (x1 <= x0 || y1 <= y0) {
+    return;
+  }
+
+  const uint8_t* src = surface.committed_pixels.data();
+  const size_t src_stride = static_cast<size_t>(width) * 4;
+  if (surface.committed_opaque) {
+    const size_t row_bytes = static_cast<size_t>(x1 - x0) * 4;
+    for (int y = y0; y < y1; ++y) {
+      memcpy(dst +
+                 static_cast<size_t>(surface.origin.y() + y) * dst_stride +
+                 static_cast<size_t>(surface.origin.x() + x0) * 4,
+             src + static_cast<size_t>(y) * src_stride +
+                 static_cast<size_t>(x0) * 4,
+             row_bytes);
+    }
+    return;
+  }
+
+  for (int y = y0; y < y1; ++y) {
+    const uint8_t* src_row = src + static_cast<size_t>(y) * src_stride;
+    uint8_t* dst_row = dst +
+                       static_cast<size_t>(surface.origin.y() + y) * dst_stride +
+                       static_cast<size_t>(surface.origin.x()) * 4;
+    for (int x = x0; x < x1; ++x) {
+      const uint8_t* s = src_row + static_cast<size_t>(x) * 4;
+      const uint32_t alpha = s[3];
+      if (alpha == 0) {
+        continue;
+      }
+      uint8_t* d = dst_row + static_cast<size_t>(x) * 4;
+      if (alpha == 255) {
+        d[0] = s[0];
+        d[1] = s[1];
+        d[2] = s[2];
+        d[3] = 0xFF;
+        continue;
+      }
+      const uint32_t inverse = 255 - alpha;
+      d[0] = static_cast<uint8_t>(
+          std::min(255u, static_cast<uint32_t>(s[0]) +
+                             (static_cast<uint32_t>(d[0]) * inverse + 127) / 255));
+      d[1] = static_cast<uint8_t>(
+          std::min(255u, static_cast<uint32_t>(s[1]) +
+                             (static_cast<uint32_t>(d[1]) * inverse + 127) / 255));
+      d[2] = static_cast<uint8_t>(
+          std::min(255u, static_cast<uint32_t>(s[2]) +
+                             (static_cast<uint32_t>(d[2]) * inverse + 127) / 255));
+      d[3] = 0xFF;
+    }
+  }
 }
 
 // wl_region. LDE does not clip to regions, so the requests only exist to keep
@@ -389,7 +562,7 @@ void BindOutput(wl_client* client, void* data, uint32_t version, uint32_t id) {
                           "LDE", "LDE output", WL_OUTPUT_TRANSFORM_NORMAL);
   wl_output_send_mode(resource,
                       WL_OUTPUT_MODE_CURRENT | WL_OUTPUT_MODE_PREFERRED,
-                      size.width(), size.height(), kOutputRefreshMilliHz);
+                      size.width(), size.height(), server->refresh_milli_hz());
   if (wl_resource_get_version(resource) >= WL_OUTPUT_SCALE_SINCE_VERSION) {
     wl_output_send_scale(resource, 1);
   }
@@ -398,10 +571,18 @@ void BindOutput(wl_client* client, void* data, uint32_t version, uint32_t id) {
   }
 }
 
-// wl_seat and its devices. LDE has no input forwarding yet, so the seat
-// announces no capabilities and the devices stay inert.
+// wl_seat and its devices. The seat announces what the server's input has:
+// nothing when LDE is only a client of another compositor, or pointer and
+// keyboard when the server owns the seat (OutputOptions::use_drm).
 void SeatRelease(wl_client*, wl_resource* resource) {
   wl_resource_destroy(resource);
+}
+
+void DeviceResourceDestroyed(wl_resource* resource) {
+  auto* server = static_cast<Server*>(wl_resource_get_user_data(resource));
+  if (server) {
+    server->RemoveDeviceResource(resource);
+  }
 }
 
 void PointerSetCursor(wl_client*,
@@ -425,17 +606,20 @@ const struct wl_touch_interface kTouchImpl = {
 };
 
 void SeatGetPointer(wl_client* client, wl_resource* resource, uint32_t id) {
-  wl_resource* pointer =
-      wl_resource_create(client, &wl_pointer_interface,
-                         ClampVersion(resource, kSeatVersion), id);
+  Server* server = ServerOf(resource);
+  wl_resource* pointer = wl_resource_create(
+      client, &wl_pointer_interface, ClampVersion(resource, kSeatVersion), id);
   if (!pointer) {
     wl_client_post_no_memory(client);
     return;
   }
-  wl_resource_set_implementation(pointer, &kPointerImpl, nullptr, nullptr);
+  wl_resource_set_implementation(pointer, &kPointerImpl, server,
+                                 DeviceResourceDestroyed);
+  server->AddPointerResource(pointer);
 }
 
 void SeatGetKeyboard(wl_client* client, wl_resource* resource, uint32_t id) {
+  Server* server = ServerOf(resource);
   wl_resource* keyboard =
       wl_resource_create(client, &wl_keyboard_interface,
                          ClampVersion(resource, kSeatVersion), id);
@@ -443,17 +627,24 @@ void SeatGetKeyboard(wl_client* client, wl_resource* resource, uint32_t id) {
     wl_client_post_no_memory(client);
     return;
   }
-  wl_resource_set_implementation(keyboard, &kKeyboardImpl, nullptr, nullptr);
+  wl_resource_set_implementation(keyboard, &kKeyboardImpl, server,
+                                 DeviceResourceDestroyed);
+  server->AddKeyboardResource(keyboard);
+  // A client waits for the keymap before it turns key events into keys.
+  server->SendKeymap(keyboard);
 }
 
 void SeatGetTouch(wl_client* client, wl_resource* resource, uint32_t id) {
+  Server* server = ServerOf(resource);
   wl_resource* touch = wl_resource_create(
       client, &wl_touch_interface, ClampVersion(resource, kSeatVersion), id);
   if (!touch) {
     wl_client_post_no_memory(client);
     return;
   }
-  wl_resource_set_implementation(touch, &kTouchImpl, nullptr, nullptr);
+  wl_resource_set_implementation(touch, &kTouchImpl, server,
+                                 DeviceResourceDestroyed);
+  server->AddTouchResource(touch);
 }
 
 const struct wl_seat_interface kSeatImpl = {
@@ -463,15 +654,16 @@ const struct wl_seat_interface kSeatImpl = {
     .release = SeatRelease,
 };
 
-void BindSeat(wl_client* client, void*, uint32_t version, uint32_t id) {
+void BindSeat(wl_client* client, void* data, uint32_t version, uint32_t id) {
+  auto* server = static_cast<Server*>(data);
   wl_resource* resource = wl_resource_create(
       client, &wl_seat_interface, std::min(version, kSeatVersion), id);
   if (!resource) {
     wl_client_post_no_memory(client);
     return;
   }
-  wl_resource_set_implementation(resource, &kSeatImpl, nullptr, nullptr);
-  wl_seat_send_capabilities(resource, /*capabilities=*/0);
+  wl_resource_set_implementation(resource, &kSeatImpl, server, nullptr);
+  wl_seat_send_capabilities(resource, server->seat_capabilities());
   if (wl_resource_get_version(resource) >= WL_SEAT_NAME_SINCE_VERSION) {
     wl_seat_send_name(resource, "lde-seat");
   }
@@ -749,20 +941,43 @@ LdeWaylandServer::Server::~Server() {
   Shutdown();
 }
 
-bool LdeWaylandServer::Server::Start(const std::string& socket_name,
-                                     const gfx::Size& output_size) {
-  output_size_ = output_size;
+bool LdeWaylandServer::Server::Start(
+    const std::string& socket_name,
+    const gfx::Size& output_size,
+    const LdeWaylandServer::OutputOptions& options) {
+  shutting_down_ = false;
+  // Own the display first: with use_drm the mode of the output decides the size
+  // the wl_output global reports.
+  if (options.use_drm) {
+    drm_ = std::make_unique<LdeDrmOutput>();
+    if (!drm_->Start(options.drm_device)) {
+      LOG(ERROR) << "LDE could not set up a DRM/KMS output"
+                 << (options.drm_device.empty()
+                         ? std::string()
+                         : " on " + options.drm_device)
+                 << "; the session cannot own the display.";
+      drm_.reset();
+      return false;
+    }
+    output_size_ = drm_->size();
+    refresh_milli_hz_ = drm_->refresh_milli_hz();
+  } else {
+    output_size_ = output_size;
+    refresh_milli_hz_ = kOutputRefreshMilliHz;
+  }
 
   const char* runtime_dir = getenv("XDG_RUNTIME_DIR");
   if (!runtime_dir || !runtime_dir[0]) {
     LOG(ERROR) << "XDG_RUNTIME_DIR is not set, so there is no place for a "
                   "Wayland socket.";
+    Shutdown();
     return false;
   }
 
   display_ = wl_display_create();
   if (!display_) {
     LOG(ERROR) << "wl_display_create() failed.";
+    Shutdown();
     return false;
   }
 
@@ -800,6 +1015,55 @@ bool LdeWaylandServer::Server::Start(const std::string& socket_name,
   wl_global_create(display_, &wl_seat_interface, kSeatVersion, this, BindSeat);
   wl_global_create(display_, &xdg_wm_base_interface, kXdgShellVersion, this,
                    BindWmBase);
+
+  wl_event_loop* event_loop = wl_display_get_event_loop(display_);
+
+  if (drm_) {
+    drm_event_source_ = wl_event_loop_add_fd(
+        event_loop, drm_->fd(), WL_EVENT_READABLE, &Server::OnDrmEvent, this);
+    if (!drm_event_source_) {
+      LOG(ERROR) << "Could not watch the DRM device in the Wayland loop.";
+      Shutdown();
+      return false;
+    }
+  }
+
+  if (options.use_drm && options.forward_input) {
+    input_ = std::make_unique<LdeInput>();
+    LdeInput::Callbacks callbacks;
+    callbacks.on_pointer_motion =
+        base::BindRepeating(&Server::OnPointerMotion, base::Unretained(this));
+    callbacks.on_pointer_button =
+        base::BindRepeating(&Server::OnPointerButton, base::Unretained(this));
+    callbacks.on_pointer_axis =
+        base::BindRepeating(&Server::OnPointerAxis, base::Unretained(this));
+    callbacks.on_key =
+        base::BindRepeating(&Server::OnKey, base::Unretained(this));
+    if (input_->Start(std::move(callbacks))) {
+      for (int fd : input_->fds()) {
+        wl_event_source* source = wl_event_loop_add_fd(
+            event_loop, fd, WL_EVENT_READABLE, &Server::OnInputEvent, this);
+        if (source) {
+          input_event_sources_.push_back(source);
+        }
+      }
+      pointer_x_ = output_size_.width() / 2.0;
+      pointer_y_ = output_size_.height() / 2.0;
+      InitKeymap();
+      LOG(INFO) << "Seat reads " << input_->fds().size()
+                << " input device(s): keyboard "
+                << (input_->has_keyboard() ? "yes" : "no") << ", pointer "
+                << (input_->has_pointer() ? "yes" : "no") << ".";
+    } else {
+      input_.reset();
+    }
+  }
+
+  // Paint the background at once, so the screen is not left with the previous
+  // mode's pixels until the first client commits.
+  if (drm_) {
+    MarkOutputDirty();
+  }
   return true;
 }
 
@@ -814,15 +1078,40 @@ void LdeWaylandServer::Server::Run(const std::atomic<bool>* running) {
 }
 
 void LdeWaylandServer::Server::Shutdown() {
-  if (!display_) {
-    return;
+  shutting_down_ = true;
+  for (wl_event_source* source : input_event_sources_) {
+    wl_event_source_remove(source);
   }
-  // Destroys every client resource, so the surface destructors run here, on the
-  // thread that called Stop().
-  wl_display_destroy_clients(display_);
-  wl_display_destroy(display_);
-  display_ = nullptr;
+  input_event_sources_.clear();
+  if (drm_event_source_) {
+    wl_event_source_remove(drm_event_source_);
+    drm_event_source_ = nullptr;
+  }
+  input_.reset();
+
+  if (display_) {
+    // Destroys every client resource, so the surface destructors run here, on
+    // the thread that called Stop().
+    wl_display_destroy_clients(display_);
+    wl_display_destroy(display_);
+    display_ = nullptr;
+  }
   surfaces_.clear();
+  pointers_.clear();
+  keyboards_.clear();
+  touches_.clear();
+  pointer_surface_ = nullptr;
+  keyboard_surface_ = nullptr;
+  pressed_keys_.clear();
+  keymap_text_.clear();
+  output_dirty_ = false;
+
+  if (drm_) {
+    drm_->Stop();
+    drm_.reset();
+  }
+  refresh_milli_hz_ = kOutputRefreshMilliHz;
+  shutting_down_ = false;
 }
 
 void LdeWaylandServer::Server::CreateSurface(wl_client* client,
@@ -830,6 +1119,7 @@ void LdeWaylandServer::Server::CreateSurface(wl_client* client,
                                              uint32_t id) {
   auto surface = std::make_unique<Surface>();
   surface->server = this;
+  surface->client = client;
   surface->id = next_surface_id_++;
 
   wl_resource* resource = wl_resource_create(
@@ -866,20 +1156,62 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
   }
 
   const uint32_t id = surface->id;
+  const bool was_pointer_focus = pointer_surface_ == surface;
+  const bool was_keyboard_focus = keyboard_surface_ == surface;
   surfaces_.erase(id);
+  if (was_keyboard_focus) {
+    keyboard_surface_ = nullptr;
+  }
+  if (was_pointer_focus) {
+    pointer_surface_ = nullptr;
+    UpdatePointerFocus();
+  }
+  if (drm_) {
+    MarkOutputDirty();
+  }
   PostClosed(id);
 }
 
 void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
   if (surface->has_frame) {
-    LdeWaylandServer::Frame frame;
-    frame.surface_id = surface->id;
-    frame.size = surface->frame_size;
-    frame.opaque = surface->frame_opaque;
-    frame.pixels = std::move(surface->frame_pixels);
-    surface->has_frame = false;
-    surface->frame_pixels.clear();
-    PostFrame(std::move(frame));
+    if (drm_) {
+      // The server draws the output itself: keep the committed picture so the
+      // desktop can be composed again at any time.
+      surface->committed_size = surface->frame_size;
+      surface->committed_opaque = surface->frame_opaque;
+      surface->committed_pixels = std::move(surface->frame_pixels);
+      surface->has_committed_frame = true;
+      surface->has_frame = false;
+      surface->frame_pixels.clear();
+
+      if (surface->xdg_toplevel != nullptr && !surface->mapped) {
+        surface->mapped = true;
+        surface->map_order = ++next_map_order_;
+        if (surface->committed_size != output_size_) {
+          const int step = next_cascade_step_++ % kMaxCascadeSteps;
+          surface->origin =
+              gfx::Point(step * kCascadeOffsetPx, step * kCascadeOffsetPx);
+        } else {
+          surface->origin = gfx::Point(0, 0);
+        }
+        // The first toplevel to map is the desktop itself (LDE's own window
+        // when the session is self-hosted), so it gets the keyboard focus.
+        if (keyboard_surface_ == nullptr) {
+          SetKeyboardFocus(surface);
+        }
+        UpdatePointerFocus();
+      }
+      MarkOutputDirty();
+    } else {
+      LdeWaylandServer::Frame frame;
+      frame.surface_id = surface->id;
+      frame.size = surface->frame_size;
+      frame.opaque = surface->frame_opaque;
+      frame.pixels = std::move(surface->frame_pixels);
+      surface->has_frame = false;
+      surface->frame_pixels.clear();
+      PostFrame(std::move(frame));
+    }
   }
 
   // Frame callbacks run once the picture is on its way to the UI thread, which
@@ -926,13 +1258,418 @@ Surface* LdeWaylandServer::Server::FindSurface(uint32_t id) {
 }
 
 void LdeWaylandServer::Server::PostFrame(LdeWaylandServer::Frame frame) {
+  if (on_frame_.is_null()) {
+    return;
+  }
   ui_runner_->PostTask(
       FROM_HERE, base::BindOnce(&DeliverFrame, on_frame_, std::move(frame)));
 }
 
 void LdeWaylandServer::Server::PostClosed(uint32_t surface_id) {
+  if (on_closed_.is_null()) {
+    return;
+  }
   ui_runner_->PostTask(
       FROM_HERE, base::BindOnce(&DeliverClose, on_closed_, surface_id));
+}
+
+// static
+int LdeWaylandServer::Server::OnDrmEvent(int fd, uint32_t mask, void* data) {
+  auto* server = static_cast<Server*>(data);
+  if (!server || !server->drm_) {
+    return 0;
+  }
+  server->drm_->HandleEvents();
+  server->PresentOutputIfReady();
+  return 0;
+}
+
+// static
+int LdeWaylandServer::Server::OnInputEvent(int fd, uint32_t mask, void* data) {
+  auto* server = static_cast<Server*>(data);
+  if (server && server->input_) {
+    server->input_->ReadEvents(fd);
+  }
+  return 0;
+}
+
+uint32_t LdeWaylandServer::Server::seat_capabilities() const {
+  if (!input_) {
+    return 0;
+  }
+  uint32_t capabilities = 0;
+  if (input_->has_pointer()) {
+    capabilities |= WL_SEAT_CAPABILITY_POINTER;
+  }
+  if (input_->has_keyboard()) {
+    capabilities |= WL_SEAT_CAPABILITY_KEYBOARD;
+  }
+  return capabilities;
+}
+
+void LdeWaylandServer::Server::AddPointerResource(wl_resource* resource) {
+  pointers_.push_back(resource);
+}
+
+void LdeWaylandServer::Server::AddKeyboardResource(wl_resource* resource) {
+  keyboards_.push_back(resource);
+}
+
+void LdeWaylandServer::Server::AddTouchResource(wl_resource* resource) {
+  touches_.push_back(resource);
+}
+
+void LdeWaylandServer::Server::RemoveDeviceResource(wl_resource* resource) {
+  auto remove = [resource](std::vector<wl_resource*>* list) {
+    list->erase(std::remove(list->begin(), list->end(), resource), list->end());
+  };
+  remove(&pointers_);
+  remove(&keyboards_);
+  remove(&touches_);
+}
+
+void LdeWaylandServer::Server::InitKeymap() {
+#if BUILDFLAG(USE_XKBCOMMON)
+  xkb_context* context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
+  if (!context) {
+    LOG(WARNING) << "Could not create an XKB context; no keymap is sent.";
+    return;
+  }
+  xkb_keymap* keymap = xkb_keymap_new_from_names(
+      context, /*names=*/nullptr, XKB_KEYMAP_COMPILE_NO_FLAGS);
+  if (keymap) {
+    char* text = xkb_keymap_get_as_string(keymap, XKB_KEYMAP_FORMAT_TEXT_V1);
+    if (text) {
+      keymap_text_ = text;
+      free(text);
+    }
+    xkb_keymap_unref(keymap);
+  }
+  xkb_context_unref(context);
+  if (keymap_text_.empty()) {
+    LOG(WARNING) << "Could not compile the default XKB keymap; Wayland clients "
+                    "will not get keyboard input.";
+  } else {
+    LOG(INFO) << "Seat keymap: default XKB layout, " << keymap_text_.size()
+              << " bytes.";
+  }
+#else
+  LOG(WARNING) << "Built without xkbcommon; no keymap is sent to clients.";
+#endif
+}
+
+void LdeWaylandServer::Server::SendKeymap(wl_resource* keyboard) {
+  if (keymap_text_.empty()) {
+    return;
+  }
+  const size_t size = keymap_text_.size() + 1;
+  int fd = memfd_create("lde-keymap", MFD_CLOEXEC);
+  if (fd < 0) {
+    PLOG(WARNING) << "Could not create the keymap file.";
+    return;
+  }
+  if (ftruncate(fd, static_cast<off_t>(size)) != 0) {
+    PLOG(WARNING) << "Could not size the keymap file.";
+    close(fd);
+    return;
+  }
+  void* data = mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+  if (data == MAP_FAILED) {
+    PLOG(WARNING) << "Could not map the keymap file.";
+    close(fd);
+    return;
+  }
+  memcpy(data, keymap_text_.c_str(), size);
+  munmap(data, size);
+  wl_keyboard_send_keymap(keyboard, WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1, fd,
+                          static_cast<uint32_t>(size));
+  close(fd);
+}
+
+Surface* LdeWaylandServer::Server::SurfaceAt(double x, double y) const {
+  Surface* topmost = nullptr;
+  for (const auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (!PointInSurface(*surface, x, y)) {
+      continue;
+    }
+    if (!topmost || surface->map_order > topmost->map_order) {
+      topmost = surface;
+    }
+  }
+  return topmost;
+}
+
+void LdeWaylandServer::Server::UpdatePointerFocus() {
+  if (shutting_down_ || !display_) {
+    return;
+  }
+  Surface* target = SurfaceAt(pointer_x_, pointer_y_);
+  if (target == pointer_surface_) {
+    return;
+  }
+  const uint32_t serial = wl_display_next_serial(display_);
+  if (pointer_surface_) {
+    wl_client* old_client = pointer_surface_->client;
+    for (wl_resource* pointer : pointers_) {
+      if (wl_resource_get_client(pointer) == old_client) {
+        wl_pointer_send_leave(pointer, serial, pointer_surface_->resource);
+      }
+    }
+  }
+  pointer_surface_ = target;
+  if (!pointer_surface_) {
+    return;
+  }
+  wl_client* client = pointer_surface_->client;
+  const wl_fixed_t sx =
+      wl_fixed_from_double(pointer_x_ - pointer_surface_->origin.x());
+  const wl_fixed_t sy =
+      wl_fixed_from_double(pointer_y_ - pointer_surface_->origin.y());
+  for (wl_resource* pointer : pointers_) {
+    if (wl_resource_get_client(pointer) == client) {
+      wl_pointer_send_enter(pointer, serial, pointer_surface_->resource, sx,
+                            sy);
+    }
+  }
+}
+
+void LdeWaylandServer::Server::SetKeyboardFocus(Surface* surface) {
+  if (shutting_down_ || !display_ || keyboard_surface_ == surface) {
+    return;
+  }
+  if (keyboard_surface_) {
+    const uint32_t serial = wl_display_next_serial(display_);
+    wl_client* old_client = keyboard_surface_->client;
+    for (wl_resource* keyboard : keyboards_) {
+      if (wl_resource_get_client(keyboard) == old_client) {
+        wl_keyboard_send_leave(keyboard, serial, keyboard_surface_->resource);
+        wl_keyboard_send_modifiers(keyboard, serial, 0, 0, 0, 0);
+      }
+    }
+  }
+  keyboard_surface_ = surface;
+  if (!keyboard_surface_) {
+    return;
+  }
+  const uint32_t serial = wl_display_next_serial(display_);
+  wl_array keys;
+  wl_array_init(&keys);
+  for (uint32_t key : pressed_keys_) {
+    auto* slot = static_cast<uint32_t*>(wl_array_add(&keys, sizeof(uint32_t)));
+    if (slot) {
+      *slot = key;
+    }
+  }
+  wl_client* client = keyboard_surface_->client;
+  for (wl_resource* keyboard : keyboards_) {
+    if (wl_resource_get_client(keyboard) == client) {
+      wl_keyboard_send_enter(keyboard, serial, keyboard_surface_->resource,
+                             &keys);
+      wl_keyboard_send_modifiers(keyboard, serial, modifiers_depressed_, 0,
+                                 modifiers_locked_, 0);
+    }
+  }
+  wl_array_release(&keys);
+}
+
+void LdeWaylandServer::Server::UpdateModifiers(uint32_t key, bool pressed) {
+  auto apply = [&](uint32_t key_code, uint32_t mask) {
+    if (key != key_code) {
+      return;
+    }
+    if (pressed) {
+      modifiers_depressed_ |= mask;
+    } else {
+      modifiers_depressed_ &= ~mask;
+    }
+  };
+  // XKB modifier masks: Shift, Lock, Control, Mod1 (Alt), Mod4 (Super).
+  apply(KEY_LEFTSHIFT, 1u << 0);
+  apply(KEY_RIGHTSHIFT, 1u << 0);
+  apply(KEY_LEFTCTRL, 1u << 2);
+  apply(KEY_RIGHTCTRL, 1u << 2);
+  apply(KEY_LEFTALT, 1u << 3);
+  apply(KEY_RIGHTALT, 1u << 3);
+  apply(KEY_LEFTMETA, 1u << 6);
+  apply(KEY_RIGHTMETA, 1u << 6);
+  if (key == KEY_CAPSLOCK && pressed) {
+    modifiers_locked_ ^= (1u << 1);
+  }
+}
+
+void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
+  pointer_x_ = std::clamp(pointer_x_ + dx, 0.0,
+                          std::max(0.0, output_size_.width() - 1.0));
+  pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
+                          std::max(0.0, output_size_.height() - 1.0));
+  UpdatePointerFocus();
+  if (pointer_surface_) {
+    const uint32_t time = NowInMilliseconds();
+    wl_client* client = pointer_surface_->client;
+    const wl_fixed_t sx =
+        wl_fixed_from_double(pointer_x_ - pointer_surface_->origin.x());
+    const wl_fixed_t sy =
+        wl_fixed_from_double(pointer_y_ - pointer_surface_->origin.y());
+    for (wl_resource* pointer : pointers_) {
+      if (wl_resource_get_client(pointer) == client) {
+        wl_pointer_send_motion(pointer, time, sx, sy);
+      }
+    }
+  }
+  MarkOutputDirty();
+}
+
+void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
+  UpdatePointerFocus();
+  if (pointer_surface_) {
+    const uint32_t serial = wl_display_next_serial(display_);
+    const uint32_t time = NowInMilliseconds();
+    wl_client* client = pointer_surface_->client;
+    for (wl_resource* pointer : pointers_) {
+      if (wl_resource_get_client(pointer) == client) {
+        wl_pointer_send_button(
+            pointer, serial, time, button,
+            pressed ? WL_POINTER_BUTTON_STATE_PRESSED
+                    : WL_POINTER_BUTTON_STATE_RELEASED);
+      }
+    }
+    // Click-to-focus: the clicked toplevel gets the keyboard.
+    if (pressed) {
+      SetKeyboardFocus(pointer_surface_);
+    }
+  }
+  MarkOutputDirty();
+}
+
+void LdeWaylandServer::Server::OnPointerAxis(uint32_t axis, double value) {
+  if (!pointer_surface_) {
+    return;
+  }
+  const uint32_t time = NowInMilliseconds();
+  wl_client* client = pointer_surface_->client;
+  for (wl_resource* pointer : pointers_) {
+    if (wl_resource_get_client(pointer) == client) {
+      wl_pointer_send_axis(pointer, time, axis, wl_fixed_from_double(value));
+    }
+  }
+}
+
+void LdeWaylandServer::Server::OnKey(uint32_t key, bool pressed) {
+  if (pressed) {
+    pressed_keys_.insert(key);
+  } else {
+    pressed_keys_.erase(key);
+  }
+  const uint32_t previous_depressed = modifiers_depressed_;
+  const uint32_t previous_locked = modifiers_locked_;
+  UpdateModifiers(key, pressed);
+
+  if (!keyboard_surface_) {
+    return;
+  }
+  wl_client* client = keyboard_surface_->client;
+  const uint32_t serial = wl_display_next_serial(display_);
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* keyboard : keyboards_) {
+    if (wl_resource_get_client(keyboard) == client) {
+      wl_keyboard_send_key(keyboard, serial, time, key,
+                           pressed ? WL_KEYBOARD_KEY_STATE_PRESSED
+                                   : WL_KEYBOARD_KEY_STATE_RELEASED);
+    }
+  }
+  if (modifiers_depressed_ != previous_depressed ||
+      modifiers_locked_ != previous_locked) {
+    const uint32_t modifiers_serial = wl_display_next_serial(display_);
+    for (wl_resource* keyboard : keyboards_) {
+      if (wl_resource_get_client(keyboard) == client) {
+        wl_keyboard_send_modifiers(keyboard, modifiers_serial,
+                                   modifiers_depressed_, 0, modifiers_locked_,
+                                   0);
+      }
+    }
+  }
+}
+
+void LdeWaylandServer::Server::MarkOutputDirty() {
+  output_dirty_ = true;
+  PresentOutputIfReady();
+}
+
+void LdeWaylandServer::Server::PresentOutputIfReady() {
+  if (!drm_ || shutting_down_ || !output_dirty_ || drm_->flip_pending()) {
+    return;
+  }
+  output_dirty_ = false;
+  ComposeOutput();
+  if (!drm_->Present()) {
+    output_dirty_ = true;
+  }
+}
+
+void LdeWaylandServer::Server::ComposeOutput() {
+  const int width = output_size_.width();
+  const int height = output_size_.height();
+  if (width <= 0 || height <= 0) {
+    return;
+  }
+  const int stride = drm_->stride();
+  uint8_t* draw = drm_->draw_buffer();
+  for (int y = 0; y < height; ++y) {
+    auto* row =
+        reinterpret_cast<uint32_t*>(draw + static_cast<size_t>(y) * stride);
+    std::fill_n(row, width, kBackgroundPixel);
+  }
+
+  // Client toplevels, bottom to top in map order.
+  std::vector<Surface*> ordered;
+  for (const auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (surface->mapped && surface->has_committed_frame &&
+        surface->xdg_toplevel != nullptr &&
+        !surface->committed_size.IsEmpty()) {
+      ordered.push_back(surface);
+    }
+  }
+  std::sort(ordered.begin(), ordered.end(),
+            [](const Surface* a, const Surface* b) {
+              return a->map_order < b->map_order;
+            });
+  for (Surface* surface : ordered) {
+    BlitSurface(draw, width, height, stride, *surface);
+  }
+
+  if (input_) {
+    DrawCursor(draw, width, height, stride);
+  }
+}
+
+void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
+                                          int width,
+                                          int height,
+                                          int stride) {
+  // A small square pointer: a black border around a white centre. It is drawn
+  // in software because the server has no hardware cursor plane yet.
+  constexpr uint32_t kWhite = 0xFFFFFFFFu;  // X=FF, R=FF, G=FF, B=FF
+  constexpr uint32_t kBlack = 0xFF000000u;
+  const int cx = std::clamp(static_cast<int>(pointer_x_), 0, width - 1);
+  const int cy = std::clamp(static_cast<int>(pointer_y_), 0, height - 1);
+  for (int y = -1; y <= 8; ++y) {
+    const int py = cy + y;
+    if (py < 0 || py >= height) {
+      continue;
+    }
+    for (int x = -1; x <= 8; ++x) {
+      const int px = cx + x;
+      if (px < 0 || px >= width) {
+        continue;
+      }
+      const bool border = x == -1 || x == 8 || y == -1 || y == 8;
+      auto* pixel = reinterpret_cast<uint32_t*>(
+          dst + static_cast<size_t>(py) * stride + static_cast<size_t>(px) * 4);
+      *pixel = border ? kBlack : kWhite;
+    }
+  }
 }
 
 LdeWaylandServer::LdeWaylandServer(FrameCallback on_frame,
@@ -946,10 +1683,16 @@ LdeWaylandServer::~LdeWaylandServer() {
 
 bool LdeWaylandServer::Start(const std::string& socket_name,
                              const gfx::Size& output_size) {
+  return Start(socket_name, output_size, OutputOptions());
+}
+
+bool LdeWaylandServer::Start(const std::string& socket_name,
+                             const gfx::Size& output_size,
+                             const OutputOptions& options) {
   if (thread_.joinable()) {
     return false;
   }
-  if (!server_->Start(socket_name, output_size)) {
+  if (!server_->Start(socket_name, output_size, options)) {
     return false;
   }
   socket_name_ = server_->socket_name();
