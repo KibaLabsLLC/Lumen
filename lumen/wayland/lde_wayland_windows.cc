@@ -186,8 +186,10 @@ void LdeWaylandWindows::OnSurfaceFrame(const LdeWaylandServer::Frame& frame) {
   // The pixels arrive as BGRA32 in the byte order Wayland defines for
   // ARGB8888/XRGB8888, which is exactly Skia's N32 on a little-endian machine.
   SkBitmap bitmap;
-  if (!bitmap.allocN32Pixels(frame.size.width(), frame.size.height(),
-                             frame.opaque)) {
+  const SkImageInfo info = SkImageInfo::MakeN32(
+      frame.size.width(), frame.size.height(),
+      frame.opaque ? kOpaque_SkAlphaType : kPremul_SkAlphaType);
+  if (!bitmap.tryAllocPixels(info)) {
     LOG(ERROR) << "Could not allocate a " << frame.size.width() << "x"
                << frame.size.height() << " bitmap for client surface "
                << frame.surface_id << ".";

@@ -2890,3 +2890,19 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** documentation edit only; no build, compile or runtime
   test.
+
+- Real build fix (windows bitmap allocation): `lde_wayland_windows.cc` used the
+  return value of `SkBitmap::allocN32Pixels`, which returns `void` in real
+  Skia, so the real clang build failed with "invalid argument type 'void' to
+  unary expression". It now builds a `SkImageInfo` with `MakeN32(width,
+  height, opaque ? kOpaque_SkAlphaType : kPremul_SkAlphaType)` and calls
+  `bitmap.tryAllocPixels(info)`, keeping the checked allocation failure path.
+
+  **Checked:** the error above came from the KibaOS build (`clang++` compiling
+  `lde_wayland_windows.cc`); the change was reviewed against the real Skia
+  call. No `gn`, `ninja` or Skia headers exist in this workspace, so the file
+  was not recompiled here.
+
+  **Not checked:** no real rebuild was run in this workspace; the next build
+  must confirm `tryAllocPixels` and `SkImageInfo::MakeN32` compile and that
+  no later changed file fails.
