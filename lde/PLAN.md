@@ -2735,3 +2735,22 @@ LDE its own product and give a Wayland path to test on.
   modifiers or `DRM_FORMAT_MOD_INVALID`), the `created`/`failed` event
   paths on the wire, CPU visibility of GPU-written pixels, or display of a
   GL window on the DRM output.
+
+- README rewrite: `README.md` now names the product LumenDE (LDE) / KibaDE
+  and describes the whole desktop: naming, repository layout, the Ash/Aura/
+  Views shell, `LumenShellDelegate` and KibaOS glue, the in-process compositor,
+  the Liquid Shell behind `ash::features::kLiquidShell`, the three paks and the
+  Files slots, embedded ICU data, the target names, what is removed (browser,
+  Blink, `content/`, V8/JS, TypeScript/WebUI, Web Apps, sync/policy/browser
+  layers, headless, remoting native messaging), the Wayland client arg and
+  server switches (`--lde-drm`, `--lde-drm-device`, `--lde-wayland-server`,
+  `--lde-wayland-socket`), protocols, DRM/KMS output, evdev seat input,
+  dmabuf import, limits, build commands and tools, run commands, session
+  wrapper notes, verification status and license. No emojis.
+
+  **Checked:** the text was written from `lde/PLAN.md`, `lumen/BUILD.gn`,
+  `lumen/ash_shell_init.h` and the source tree; a script finds no emoji
+  character in `README.md`; `git diff --check` is clean.
+
+  **Not checked:** this is a documentation edit. No build, no compile and no
+  runtime test were run for it.

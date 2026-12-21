@@ -1,22 +1,139 @@
-# KibaOS / Lumen
+# LumenDE (LDE) / KibaDE
 
-KibaOS is a modern desktop operating system built on the Chromium project. Lumen is the KibaOS windowing compositor: an experimental fork of Chromium keeping the Ash window manager, the Aura windowing library, and their dependencies. The chrome/ directory is removed. The executable target in lumen/ is named chrome.
+LumenDE (LDE), also called KibaDE, is the KibaOS desktop environment in this repository. It is an experimental fork of Chromium and ChromiumOS. It keeps the Ash window manager, the Aura windowing library, Views and the Chromium compositor, and removes the browser around them. `chrome/` is gone. The desktop is one process and one executable, and the file keeps the name `chrome`.
 
-## Architecture
+LDE is Wayland native. It is a Wayland client, and it is also its own Wayland server. With `--lde-drm` it owns the DRM/KMS output and the seat input directly, so the session needs no Weston, labwc or other compositor.
+
+## Names
+
+| Name | Meaning |
+| --- | --- |
+| LumenDE, LDE | The desktop environment this repo builds |
+| KibaDE | Another name for LDE |
+| KibaOS | The operating system around LDE |
+| `chrome` | The executable file name that the KibaOS session and packaging expect |
+| `//lumen:lde` | The GN target of the desktop |
+
+## Repository layout
 
 ```
-KibaOS
-└── Lumen (this repo)
-    ├── ash/          – Ash window manager (Chrome OS shell)
-    ├── aura/         – Aura windowing library
-    ├── lumen/        – KibaOS-specific shell delegate and glue libraries
-    └── chromeos/     – ChromeOS platform components (rebranded as KibaOS)
+LDE (this repo)
+├── ash/          Ash window manager (shell, shelf, system UI)
+├── ui/aura/      Aura windowing library
+├── ui/views/     Views widget toolkit
+├── lumen/        LDE entry point, shell delegate, glue and Wayland server
+│   └── wayland/  LDE's Wayland server, DRM/KMS output, seat input, dmabuf
+├── lde/          PLAN.md: scope, phases and the pass log
+├── chromeos/     ChromeOS platform components (rebranded as KibaOS)
+├── components/   Platform layer kept for the shell (viz, prefs, metrics, ...)
+└── tools/lumen/  Build and check helpers
 ```
 
-## Shell Delegation
+`lde/PLAN.md` is the scope document and the append-only pass log. Each pass records what was **Checked** and what was **Not checked**.
 
-Lumen implements `ash::ShellDelegate` via `LumenShellDelegate`. Each sub-delegate covers a specific Ash feature (capture mode, clipboard, coral, game dashboard, accessibility, nearby share, saved desks, tasks, focus mode, system sounds, scanner, user education). KibaOS-specific glue libraries live in `lumen/kibaos_*.{h,cc}`.
+## What the desktop is
+
+- **Shell.** `lumen/main.cc` starts `AshShellInit`, which brings up the platform pieces Ash needs and then creates `ash::Shell` directly. There is no browser process and no separate GPU process.
+- **Shell delegate.** `LumenShellDelegate` implements `ash::ShellDelegate` and covers the Ash sub-delegates (capture mode, clipboard, coral, game dashboard, accessibility, nearby share, saved desks, tasks, focus mode, system sounds and others). KibaOS glue lives in `lumen/kibaos_*.{h,cc}`: environment, paths, prefs, shell glue, the Gummi assistant card, and desktop widgets.
+- **Compositor.** `LumenContextFactory` owns the frame-sink managers and the in-process `ui::ContextFactory`, and `LumenKeyboardUIFactory` makes the virtual keyboard window. The display compositor, command buffer and raster context are compiled as product code in `//lumen:lde_in_process_compositor`, so no target is test-only.
+- **Liquid Shell (KibaOS look).** Behind the feature flag `ash::features::kLiquidShell`, off by default: liquid volume and brightness sliders, glass backgrounds, a top bar with a control center bubble, a dynamic island, spring window open/close/minimize/move animations, a trailing window drag, restyled frames and launcher, RTL and multi-display support.
+- **Resources.** The shell reads three paks next to the binary: `chrome_100_percent.pak`, `locales/en-US.pak` and `resources.pak`. `resources.pak` also carries two empty Files window slots that the KibaOS packaging fills (`lumen/resources/files_page_slots.grd`). The paks stay in the Chromium `.pak` format.
+- **ICU.** The ICU data tables are linked into the binary (`lumen/tools/gen_icu_data_asm.py`, `lumen/icu_data.{h,cc}`), so the session needs no `icudtl.dat`. A build without the data file links an empty blob and falls back to loading the file.
+- **Target names.** The executable target is `//lumen:lde`, `output_name = "chrome"`. `group("chrome")` keeps `//lumen:chrome` and `ninja chrome` working.
+
+## What is not in LDE
+
+- No browser, no tabs, no Blink renderer, no `content/` layer.
+- No JavaScript engine: V8, `gin` and all `//v8` and `//gin` labels are gone. PDF has no scripting and no XFA forms. The proxy resolver has no PAC (proxy auto-config) script support; system proxy settings still work.
+- No TypeScript, WebUI pages or JavaScript mojom bindings. The mojom TS, JS and Fuzzilli generators are gone.
+- No Web Apps, sync, policy, autofill, history, bookmarks or sign-in layers.
+- No headless embedder (`headless/`), no sample WebUI app, no remoting native messaging hosts.
+- Still present, because the shell links them: Ash, Aura, Views, `cc`, Skia, `ui/gfx`, `viz`, prefs, metrics, and the platform layer in `components/`.
+
+## Wayland
+
+LDE is one binary with two Wayland roles, selected by switches.
+
+### Client
+
+The Ozone Wayland platform (`ui/ozone/platform/wayland`) builds for ChromeOS under the GN arg `lde_ozone_platform_wayland`, which defaults to `true`. With it, `ozone_platform` is `"wayland"` unless the command line says `--ozone-platform=x11` or `=drm`. The x11 and drm platforms are still built. A ChromeOS build needs the Wayland sources from DEPS (`third_party/wayland/src`, `third_party/wayland-protocols/src`); `tools/lumen/fast_build.sh` warns when they are missing.
+
+### Server
+
+`lumen/wayland/lde_wayland_server.{h,cc}` owns a `wl_display` on its own thread. It publishes these globals:
+
+- `wl_compositor` v4 and `wl_subcompositor`
+- `wl_shm`
+- `wl_output` v2
+- `wl_seat` v3
+- `xdg_wm_base` v3
+- `zwp_linux_dmabuf_v1` v3 (ARGB8888 and XRGB8888, linear modifier only)
+
+It listens on a socket in `XDG_RUNTIME_DIR` and prints the socket name. `--lde-wayland-socket=NAME` picks the name; an empty value asks libwayland for the next free name.
+
+Two modes:
+
+- **`--lde-wayland-server`** starts the server after `ash::Shell` exists. Client toplevels appear as Aura windows on the active desk, drawn with `views::ImageView` (`lumen/wayland/lde_wayland_windows.{h,cc}`). LDE is still the Wayland client of the session that started it.
+- **`--lde-drm`** makes LDE own the machine. The server starts before Ozone, opens the DRM/KMS output, takes seat input and publishes its socket. `WAYLAND_DISPLAY` is set to that socket, so LDE's own UI (Ozone Wayland) is its first client. `--lde-drm-device=PATH` picks the card node; the default tries `/dev/dri/card0`, `card1` and so on. When neither `--use-gl` nor `--use-angle` is given, GL defaults to ANGLE SwiftShader so LDE presents through `wl_shm`.
+
+### DRM/KMS output
+
+`lumen/wayland/lde_drm_output.{h,cc}` opens `/dev/dri/card*`, picks a connected connector and CRTC with the preferred mode, creates two dumb buffers, sets DRM master, sets the CRTC once and then flips pages with page-flip events. `drmHandleEvent` handles the flip completion.
+
+### Seat input
+
+`lumen/wayland/lde_input.{h,cc}` reads `/dev/input/event*` devices, classifies relative pointer and keyboard devices, grabs them, and parses EV_REL, EV_KEY and SYN_REPORT into pointer motion, buttons, wheel moves and key events. In DRM mode the server sends them to the focused `wl_pointer` and `wl_keyboard`. Keyboard keymaps are built with xkbcommon and sent through a memfd (guarded by `USE_XKBCOMMON`).
+
+### Composition and dmabuf
+
+In DRM mode the server composes committed client surfaces into the scanned-out frame on the CPU: toplevels of output size at 0,0, others cascaded by 32 px, click-to-focus, and a software cursor.
+
+`lumen/wayland/lde_dmabuf.{h,cc}` imports linear dmabufs so GL clients show content: it duplicates the plane fd, accepts single-plane linear (or invalid-modifier) ARGB8888/XRGB8888 images up to 16384 per side and 256 MiB, maps plane 0 for CPU reads, brackets the copy with `DMA_BUF_IOCTL_SYNC`, copies rows into the BGRA32 frame and unmaps and closes the fds. The buffer is released at attach time, the same as `wl_shm`.
+
+### Limits
+
+- Software composition only; no direct scanout.
+- Single-plane, linear ARGB8888/XRGB8888 dmabufs only. Tiled, multi-plane, YUV or non-mappable buffers are rejected with a log reason and a `failed` event; the client gets a released empty buffer.
+- No dmabuf v4 feedback, no explicit sync fences.
+- Relative pointer and keyboard input only; no absolute or touch devices.
+- No shell-managed decorations, move/resize or multi-output; no VT switch or session restore.
+- In `--lde-drm` mode, wl_shm and dmabuf client frames are composed on the CPU; the server needs read/write access to `/dev/dri/card*`, DRM master, read access to `/dev/input/event*` and xkb-data.
+
+## Build
+
+LDE builds only for `is_chromeos`. There is no `gn`, `ninja` or clang toolchain in every development workspace; the KibaOS build machine runs the real build.
+
+```
+tools/lumen/fast_build.sh          # configure (when needed) and build out/fast/chrome
+tools/lumen/fast_build.sh --check  # syntax-check changed files in parallel
+```
+
+`fast_build.sh` writes fast GN args (`clang_use_chrome_plugins = false`, `init_stack_vars = false`, `enable_precompiled_headers = false`, `use_alloc_token = false`, `enable_ubsan_hardening = false`, `optimize_for_fuzzing = true`, `use_icf = false`), rewrites `args.gn` only when it changes, skips `gn gen` when `build.ninja` and `compile_commands.json` exist, and refreshes `compile_commands.json` when `build.ninja` is newer.
+
+Other helpers in `tools/lumen/`:
+
+- `testonly_sweep.py` parses BUILD.gn files and walks the `//lumen:lde` closure for production-to-test-only edges.
+- `v8_sweep.py` follows `import()` from the build files and checks for `//v8` references.
+- `v8_args_sweep.py` checks for `v8_*` arguments that no loaded file defines.
+- `compile_command.py` builds one compile command from `compile_commands.json`.
+
+## Run
+
+```
+out/fast/chrome                    # start the shell
+out/fast/chrome --lde-drm          # LDE owns DRM/KMS output and seat input
+out/fast/chrome --lde-drm --lde-drm-device=/dev/dri/card0
+out/fast/chrome --lde-wayland-server   # socket-only Wayland server, other apps join
+```
+
+In session use, LDE is started with `--lde-drm --ozone-platform=wayland`. The KibaOS session wrapper is outside this repository (`chromiumos-ash-session.sh` in the KibaOS packaging repo); it runs the session child with those two flags and disables Xwayland. It should check that `/dev/dri/card*` is readable and writable before it starts LDE. `KIBAOS_LDE_DRM_DEVICE` and `KIBAOS_LDE_WAYLAND_SOCKET` can pass the two optional switch values. With software GL, add `--use-gl=angle --use-angle=swiftshader`.
+
+Other apps join the desktop by using the printed `WAYLAND_DISPLAY` socket.
+
+## Verification status
+
+Many passes in this repo were checked with static scans, Python syntax checks, XML or JSON parses, `git diff --check`, and `g++ -std=c++23 -fsyntax-only` against local stub headers. A full `gn gen`, compile, link and run is done by the KibaOS build and image. Each pass in `lde/PLAN.md` states exactly what was checked and what was not, including the runtime risks that were not observed.
 
 ## License
 
-KibaOS is derived from Chromium and ChromiumOS and retains their BSD-style license. See `LICENSE` and `LICENSE.chromium_os`.
+KibaOS, LumenDE (LDE) and KibaDE are derived from Chromium and ChromiumOS and retain their BSD-style license. See `LICENSE` and `LICENSE.chromium_os`.
