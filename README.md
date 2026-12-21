@@ -82,11 +82,24 @@ Two modes:
 
 ### Seat input
 
-`lumen/wayland/lde_input.{h,cc}` reads `/dev/input/event*` devices, classifies relative pointer and keyboard devices, grabs them, and parses EV_REL, EV_KEY and SYN_REPORT into pointer motion, buttons, wheel moves and key events. In DRM mode the server sends them to the focused `wl_pointer` and `wl_keyboard`. Keyboard keymaps are built with xkbcommon and sent through a memfd (guarded by `USE_XKBCOMMON`).
+`lumen/wayland/lde_input.{h,cc}` reads `/dev/input/event*` devices, classifies keyboards, relative mice and touchpads, grabs them, and parses EV_REL, EV_ABS, EV_KEY and SYN_REPORT into pointer motion, buttons, wheel moves and key events. Each device has its own keyboard or pointer role; a device that disappears is closed and its capabilities are recomputed; `SYN_DROPPED` resets the partial event state; hi-res wheel events are used instead of the low-res pair when present. A touchpad moves the pointer with one finger, scrolls with two fingers, forwards clickpad buttons, and ignores `BTN_TOUCH`/`BTN_TOOL_*`. In DRM mode the server sends input to the focused `wl_pointer` and `wl_keyboard`. Keyboard keymaps are built with xkbcommon, sent through a memfd, and the same keymap state produces the modifier masks sent with key events (built-in masks when `USE_XKBCOMMON` is off or no keymap exists; a failed keymap send falls back to `NO_KEYMAP`).
+
+### Window management and desktop controls
+
+In DRM mode the compositor keeps the desktop state itself:
+
+- Toplevels store title, `app_id`, minimum and maximum size. One full-output toplevel can be the background (LDE's own Ash UI); other windows stack above it. A new window gets keyboard focus; a click focuses and raises its window.
+- `xdg_toplevel` supports maximize/unmaximize, fullscreen/unfullscreen, tile left/right (half output), `move` and `resize` by pointer grab, and saves/restores the pre-maximized geometry. Configures carry activated, maximized, fullscreen and tiled states (version-gated).
+- `wl_subsurface` implements position, stacking relative to siblings, sync/desync and destroy; subsurfaces compose after their parent, with a parent that is itself a subsurface rejected. Subsurface and popup windows have a depth limit.
+- `xdg_popup` reads its positioner (size, anchor rect, offset), maps relative to its parent, takes a grab and sends `popup_done` on an outside click or Esc; destroying the parent dismisses its popups.
+- `wl_surface.set_buffer_scale` scales a buffer by an integer factor when composed, with clipped nearest-neighbour blitting. Surfaces unmap on an attach with no buffer, or when the client destroys its xdg role.
+- Frame callbacks wait for the page-flip completion in DRM mode, so a client is not answered before its frame is shown.
+
+Keyboard shortcuts in DRM mode: **Alt+Tab** / **Alt+Shift+Tab** cycle and raise windows, **Alt+F4** and **Super+Q** ask the focused window to close, **Super+Up** / **Super+Down** maximize and restore, **Super+Left** / **Super+Right** tile, **Super+F** toggles fullscreen, and **Super+Tab** also cycles. **Alt+Left drag** moves a window and **Alt+Right drag** resizes it.
 
 ### Composition and dmabuf
 
-In DRM mode the server composes committed client surfaces into the scanned-out frame on the CPU: toplevels of output size at 0,0, others cascaded by 32 px, click-to-focus, and a software cursor.
+In DRM mode the server composes committed client surfaces into the scanned-out frame on the CPU: toplevels of output size at 0,0, others cascaded by 32 px, the rest in map order with popups and subsurfaces above their parents, and a software cursor.
 
 `lumen/wayland/lde_dmabuf.{h,cc}` imports linear dmabufs so GL clients show content: it duplicates the plane fd, accepts single-plane linear (or invalid-modifier) ARGB8888/XRGB8888 images up to 16384 per side and 256 MiB, maps plane 0 for CPU reads, brackets the copy with `DMA_BUF_IOCTL_SYNC`, copies rows into the BGRA32 frame and unmaps and closes the fds. The buffer is released at attach time, the same as `wl_shm`.
 
@@ -95,8 +108,10 @@ In DRM mode the server composes committed client surfaces into the scanned-out f
 - Software composition only; no direct scanout.
 - Single-plane, linear ARGB8888/XRGB8888 dmabufs only. Tiled, multi-plane, YUV or non-mappable buffers are rejected with a log reason and a `failed` event; the client gets a released empty buffer.
 - No dmabuf v4 feedback, no explicit sync fences.
-- Relative pointer and keyboard input only; no absolute or touch devices.
-- No shell-managed decorations, move/resize or multi-output; no VT switch or session restore.
+- Relative mice, touchpads and keyboards only; no absolute pointer, touchscreen or touch protocol (`wl_touch`), no tap-to-click, gestures or pointer acceleration.
+- No `wl_data_device` clipboard or drag-and-drop, so copy and paste between apps does not work yet.
+- No server-drawn title bars or buttons and no `xdg-decoration`; windows use client-side decorations where the toolkit draws them, plus the keyboard and Alt+drag controls above.
+- Single output; no VT switch or session restore.
 - In `--lde-drm` mode, wl_shm and dmabuf client frames are composed on the CPU; the server needs read/write access to `/dev/dri/card*`, DRM master, read access to `/dev/input/event*` and xkb-data.
 
 ## Build

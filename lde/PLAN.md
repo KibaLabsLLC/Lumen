@@ -2754,3 +2754,139 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** this is a documentation edit. No build, no compile and no
   runtime test were run for it.
+
+- LDE bug sweep I (input, DRM output, dmabuf, windows, session, misc):
+  `lde_input.{h,cc}` tracks keyboard/pointer flags per device, resets state
+  on `SYN_DROPPED`, closes devices on `ENODEV`/`ENXIO` and recomputes
+  capabilities, checks short records, uses `REL_WHEEL_HI_RES` /
+  `REL_HWHEEL_HI_RES` instead of the low-res pair when present, sends wheel
+  up as negative Wayland vertical axis (down positive; horizontal right
+  positive), clears callbacks in `Stop()` and uses bounds-safe bit tests.
+  `lde_drm_output.{h,cc}` picks a CRTC through `possible_crtcs` (validated
+  current CRTC, avoids CRTCs of other connected connectors, union of
+  encoder masks on a fresh boot, free CRTC fallback), computes refresh from
+  `clock/(htotal*vtotal)` when `vrefresh` is 0, validates dumb buffer
+  pitch/size, logs page-flip and event errors once, logs a failed CRTC
+  disable and resets refresh in `Stop()`. `lde_dmabuf.{h,cc}` rejects
+  re-import, calls `Close()` on failure paths, maps
+  `offset + stride*(height-1) + width*4`, sends END sync only if START
+  succeeded, rejects negative plane fds and resets state on import start.
+  `lde_wayland_windows.{h,cc}` observes the container for bounds and
+  destruction, detects a shell-closed widget and ignores later frames,
+  limits frame size to 16384 per side and 256 MiB, takes the widget map
+  before closing all windows, guards `CloseNow()` on closed widgets and
+  hands its `WeakPtr` to the server callbacks. `ash_shell_init.{h,cc}`
+  makes partial start-up shutdown complete, calls `Shutdown()` when
+  `InitPlatform` fails, sets GL defaults before `OzonePlatform::InitializeForUI`,
+  accepts `--lde-drm` only with the Wayland Ozone platform, removes a
+  redundant server log and clarifies the DRM failure text.
+  `kibaos_widgets.{h,cc}` repositions the clock on wallpaper container
+  bounds/destroy; `icu_data.cc` does integer address subtraction;
+  `gen_icu_data_asm.py` prefers the chromeos ICU directory with a linux
+  fallback, rejects bad `.incbin` characters and creates the output
+  directory; `desktop.js` handles fetch errors.
+
+  **Checked:** `g++ -std=c++23 -fsyntax-only` with local stub headers for
+  `lde_input.cc`, `lde_drm_output.cc`, `lde_dmabuf.cc`,
+  `lde_wayland_windows.cc`, `ash_shell_init.cc`, `kibaos_widgets.cc` and
+  `icu_data.cc`; `python3 -m py_compile lumen/tools/gen_icu_data_asm.py`;
+  `node --check lumen/desktop_render/desktop.js`; `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja`, `clang` or real wayland/libdrm/
+  xkbcommon headers; no real compile, link or runtime test. Not observed:
+  DRM master and `/dev/input` permissions, hot-unplug, wheel direction on a
+  real mouse, dmabuf import of real GL buffers, widget observer callbacks in
+  Ash, and the Ozone platform check in a product build.
+
+- LDE bug sweep II (compositor lifetime, protocol and frame pacing):
+  `lde_wayland_server.cc` now destroys a subsurface's `wl_subsurface`
+  resource with its `wl_surface` (no dangling user_data), clears the
+  resource pointer in `DestroySubsurface`, validates `wl_surface` arguments
+  with `wl_resource_instance_of` in `get_subsurface`, `place_above/below`
+  and `get_xdg_surface`, rejects a popup whose parent is itself or is not
+  present, rejects or clamps positioner sizes and computes popup x/y in
+  64 bits before clamping, unmaps a surface on a null-buffer commit or when
+  its xdg role is destroyed (`UnmapSurface`), unmaps popups and detaches
+  subsurfaces whose parent is destroyed, keeps dismissed popups unmapped,
+  and never completes frame callbacks before the flip that carries them
+  (`frame_callbacks_presented`, marked when a flip is queued, reset by a new
+  commit). Modifier masks now come from `xkb_state_update_key` and
+  `xkb_state_serialize_mods` of the server's keymap when
+  `USE_XKBCOMMON` is on, with the built-in masks as fallback; a failed
+  keymap send sends `NO_KEYMAP`. Queued UI frame tasks bind a `WeakPtr` to
+  `LdeWaylandWindows`, so shutdown cannot run them on a freed object. A
+  fresh-boot DRM CRTC choice ORs the encoder `possible_crtcs` masks.
+
+  **Checked:** `g++ -std=c++23 -fsyntax-only -DSTUB_USE_XKBCOMMON=0` and
+  `=1` with local stubs for `lde_wayland_server.cc` (both exit 0); syntax
+  check of `lde_wayland_windows.cc` and `ash_shell_init.cc` with local
+  stubs; `git diff --check`.
+
+  **Not checked:** no real build or runtime; the popup, subsurface, unmap,
+  frame-callback timing and modifier paths were not exercised against a
+  live client. Not observed: whether `wl_keyboard_send_keymap` with
+  `NO_KEYMAP` and size -1 is accepted by the linked libwayland, and the
+  xkb keymap state in a real xkbcommon build.
+
+- LDE desktop features: window management, interactive move/resize,
+  keyboard shortcuts, subsurfaces, popups, buffer scale and software
+  composition (`lde_wayland_server.cc`). Toplevels keep title, `app_id`,
+  min/max size, maximize/fullscreen/tile states and saved geometry; a
+  full-output background toplevel stays below app windows; click focuses
+  and raises; new windows get focus; configure carries activated,
+  maximized, fullscreen and tiled states (version-gated). `xdg_toplevel.move`
+  and `resize` (serial-checked) and Alt+Left/Alt+Right drags run a pointer
+  grab. Alt+Tab, Alt+Shift+Tab, Super+Tab, Alt+F4, Super+Q, Super+Up/Down,
+  Super+Left/Right and Super+F switch, close, maximize/restore, tile and
+  fullscreen windows. `wl_subsurface` supports position, stacking,
+  sync/desync and destroy, composed recursively after the parent with a
+  depth limit. `xdg_popup` stores its positioner, configures x/y/width/
+  height, maps relative to the parent and dismisses on an outside click or
+  Esc. `set_buffer_scale` (1..8, invalid scale error) scales the blit with
+  clipped nearest-neighbour sampling; frame callbacks are paced on
+  page-flip completion in DRM mode; failed flips retry each loop.
+  `lde_wayland_server.h` documents the features and limits.
+
+  **Checked:** `g++ -std=c++23 -fsyntax-only -DSTUB_USE_XKBCOMMON=0` and
+  `=1` with local stubs; `git diff --check`. An independent auditor review
+  of the diff named the lifetime and protocol defects fixed in the pass
+  above.
+
+  **Not checked:** no real compile, link or runtime test; no GTK, Qt,
+  wlroots demo or Ozone client was connected. Not observed: focus/raise
+  and Alt+Tab behavior, Alt+drag move/resize, maximize/tile/fullscreen
+  configures with real clients, subsurface stacking and sync, popup grabs
+  and placement, buffer scale output, frame callback timing on a real DRM
+  flip, and the software cursor under client windows.
+
+- LDE touchpad input: `lde_input.{h,cc}` now recognizes a device with
+  `ABS_X`/`ABS_Y` or `ABS_MT_POSITION_X`/`Y` as a touchpad and counts it as
+  a pointer (not a keyboard). It tracks up to 16 MT slots
+  (`ABS_MT_SLOT`, `ABS_MT_TRACKING_ID`, positions; `ABS_X/Y` fallback),
+  uses `BTN_TOUCH` when no MT tracking id exists, resets on lift and
+  `SYN_DROPPED`, moves the pointer with one finger through the existing
+  motion callback, emits wheel-pace axis steps with two fingers (positive
+  vertical is scroll down), forwards clickpad buttons, and never forwards
+  `BTN_TOUCH`/`BTN_TOOL_*`. Existing keyboard and relative mouse paths are
+  unchanged and the public API is source-compatible.
+
+  **Checked:** `g++ -std=c++23 -fsyntax-only -Wall -Wextra` with local
+  `base` stubs for `lde_input.cc` (exit 0); `git diff --check`.
+
+  **Not checked:** no touchpad or evdev runtime. Not observed: real MT
+  event streams, scroll speed feel, tap-to-click, gestures, pointer
+  acceleration, and absolute touchscreen mapping (a touchscreen is read as
+  a coarse touchpad).
+
+- README and Wayland docs update: `README.md` now describes the touchpad
+  and input behavior, window management and shortcuts (Alt+Tab, Alt+F4,
+  Super+Q/Up/Down/Left/Right/F/Tab, Alt+drag), subsurfaces, popups, buffer
+  scale, frame-callback pacing, unmap behavior, and the updated limits
+  (no `wl_data_device` clipboard or drag-and-drop, no server-drawn title
+  bars or `xdg-decoration`, single output, no VT switch).
+
+  **Checked:** text written from the source and `lde/PLAN.md`;
+  `git diff --check` is clean.
+
+  **Not checked:** documentation edit only; no build, compile or runtime
+  test.

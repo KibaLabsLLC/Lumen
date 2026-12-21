@@ -10,9 +10,11 @@
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 
+#include <algorithm>
 #include <cerrno>
 #include <cstring>
 #include <string>
+#include <vector>
 
 #include "base/logging.h"
 
@@ -25,6 +27,129 @@ constexpr int kMaxDrmCards = 10;
 
 bool IsUsableMode(const drmModeModeInfo& mode) {
   return mode.hdisplay > 0 && mode.vdisplay > 0;
+}
+
+// Finds the index of |crtc_id| in resources->crtcs, or false when it is not a
+// CRTC of this device.
+bool FindCrtcIndex(const drmModeRes* resources,
+                   uint32_t crtc_id,
+                   int* index) {
+  for (int i = 0; i < resources->count_crtcs; ++i) {
+    if (resources->crtcs[i] == crtc_id) {
+      *index = i;
+      return true;
+    }
+  }
+  return false;
+}
+
+// CRTCs that other connected connectors already drive, so a fresh modeset does
+// not take the CRTC of a second display away from it.
+std::vector<uint32_t> CrtcsUsedByOtherConnectors(
+    int fd,
+    const drmModeRes* resources,
+    uint32_t connector_id) {
+  std::vector<uint32_t> used;
+  for (int c = 0; c < resources->count_connectors; ++c) {
+    if (resources->connectors[c] == connector_id) {
+      continue;
+    }
+    drmModeConnector* other =
+        drmModeGetConnector(fd, resources->connectors[c]);
+    if (!other) {
+      continue;
+    }
+    if (other->connection == DRM_MODE_CONNECTED &&
+        other->encoder_id != 0) {
+      drmModeEncoder* encoder = drmModeGetEncoder(fd, other->encoder_id);
+      if (encoder) {
+        if (encoder->crtc_id != 0) {
+          used.push_back(encoder->crtc_id);
+        }
+        drmModeFreeEncoder(encoder);
+      }
+    }
+    drmModeFreeConnector(other);
+  }
+  return used;
+}
+
+// Picks a CRTC the connector can actually be driven by: the connector's
+// current CRTC when it is usable and free, else the first CRTC the connector's
+// encoder allows that no other connected connector uses (on a fresh boot, the
+// union of all encoders' masks). Returns 0 when there is none.
+uint32_t ChooseCrtc(int fd,
+                    const drmModeRes* resources,
+                    const drmModeConnector* connector,
+                    const std::vector<uint32_t>& used) {
+  // A CRTC is usable by this encoder only when its index bit is set in
+  // possible_crtcs. Without a current encoder (a fresh boot) libdrm does not
+  // say which encoder belongs to the connector, so any free CRTC is allowed.
+  bool mask_valid = false;
+  uint64_t allowed_mask = 0;
+  uint32_t current_crtc = 0;
+  if (connector->encoder_id != 0) {
+    drmModeEncoder* encoder = drmModeGetEncoder(fd, connector->encoder_id);
+    if (encoder) {
+      current_crtc = encoder->crtc_id;
+      if (encoder->possible_crtcs != 0 && resources->count_crtcs > 0 &&
+          resources->count_crtcs <= 32) {
+        allowed_mask = encoder->possible_crtcs;
+        mask_valid = true;
+      }
+      drmModeFreeEncoder(encoder);
+    }
+  }
+  if (!mask_valid) {
+    // Fresh boot: the connector has no current encoder, so libdrm does not say
+    // which encoder belongs to it. Use the CRTCs any encoder can drive.
+    for (int e = 0; e < resources->count_encoders; ++e) {
+      drmModeEncoder* encoder = drmModeGetEncoder(fd, resources->encoders[e]);
+      if (!encoder) {
+        continue;
+      }
+      allowed_mask |= encoder->possible_crtcs;
+      drmModeFreeEncoder(encoder);
+    }
+    if (allowed_mask != 0 && resources->count_crtcs > 0 &&
+        resources->count_crtcs <= 32) {
+      mask_valid = true;
+    }
+  }
+
+  if (current_crtc != 0) {
+    int index = -1;
+    if (FindCrtcIndex(resources, current_crtc, &index) &&
+        (!mask_valid || (allowed_mask & (1ull << index)) != 0) &&
+        std::find(used.begin(), used.end(), current_crtc) == used.end()) {
+      return current_crtc;
+    }
+  }
+
+  for (int i = 0; i < resources->count_crtcs; ++i) {
+    if (mask_valid && (allowed_mask & (1ull << i)) == 0) {
+      continue;
+    }
+    const uint32_t crtc = resources->crtcs[i];
+    if (std::find(used.begin(), used.end(), crtc) != used.end()) {
+      continue;
+    }
+    return crtc;
+  }
+  return 0;
+}
+
+int32_t RefreshMilliHzForMode(const drmModeModeInfo& mode) {
+  int32_t hz = mode.vrefresh;
+  if (hz <= 0 && mode.clock > 0 && mode.htotal > 0 && mode.vtotal > 0) {
+    // clock is in kHz; one frame is htotal * vtotal pixel clocks.
+    const int64_t lines =
+        static_cast<int64_t>(mode.htotal) * mode.vtotal;
+    hz = static_cast<int32_t>((static_cast<int64_t>(mode.clock) * 1000 +
+                               lines / 2) /
+                              lines);
+  }
+  return hz > 0 ? hz * 1000 : 60000;
 }
 
 }  // namespace
@@ -97,32 +222,15 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
       continue;
     }
 
-    // The CRTC the connector was last driven by, or the first CRTC when the
-    // connector has no current encoder (a fresh boot).
-    uint32_t crtc_id = 0;
-    if (connector->encoder_id != 0) {
-      drmModeEncoder* encoder = drmModeGetEncoder(fd, connector->encoder_id);
-      if (encoder) {
-        crtc_id = encoder->crtc_id;
-        drmModeFreeEncoder(encoder);
-      }
-    }
+    const std::vector<uint32_t> used =
+        CrtcsUsedByOtherConnectors(fd, resources, connector->connector_id);
+    const uint32_t crtc_id =
+        ChooseCrtc(fd, resources, connector, used);
     if (crtc_id == 0) {
-      for (int i = 0; i < resources->count_encoders; ++i) {
-        drmModeEncoder* encoder = drmModeGetEncoder(fd, resources->encoders[i]);
-        if (!encoder) {
-          continue;
-        }
-        if (encoder->crtc_id != 0) {
-          crtc_id = encoder->crtc_id;
-          drmModeFreeEncoder(encoder);
-          break;
-        }
-        drmModeFreeEncoder(encoder);
-      }
-    }
-    if (crtc_id == 0) {
-      crtc_id = resources->crtcs[0];
+      LOG(WARNING) << "No free CRTC for connector "
+                   << connector->connector_id << " on " << path << ".";
+      drmModeFreeConnector(connector);
+      continue;
     }
 
     drmModeModeInfo* chosen = nullptr;
@@ -168,12 +276,12 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
       crtc_id_ = crtc_id;
       connector_id_ = connector->connector_id;
       size_ = size;
-      refresh_milli_hz_ =
-          chosen->vrefresh > 0 ? chosen->vrefresh * 1000 : 60000;
+      refresh_milli_hz_ = RefreshMilliHzForMode(*chosen);
       front_index_ = 0;
       draw_index_ = 1;
       pending_index_ = 1;
       flip_pending_ = false;
+      flip_failure_logged_ = false;
       LOG(INFO) << "DRM/KMS output " << path << " CRTC " << crtc_id_
                 << " connector " << connector_id_ << ": " << size_.width()
                 << "x" << size_.height() << " at " << refresh_milli_hz_
@@ -207,6 +315,14 @@ bool LdeDrmOutput::CreateBuffer(int fd,
   buffer->stride = create.pitch;
   buffer->size = static_cast<size_t>(create.size);
 
+  if (create.pitch < width * 4 ||
+      buffer->size < static_cast<size_t>(create.pitch) * height) {
+    LOG(ERROR) << "Dumb buffer is smaller than its " << width << "x" << height
+               << " frame.";
+    DestroyBuffer(fd, buffer);
+    return false;
+  }
+
   if (drmModeAddFB(fd, width, height, /*depth=*/24, /*bpp=*/32, create.pitch,
                    create.handle, &buffer->fb_id) != 0) {
     PLOG(ERROR) << "drmModeAddFB failed";
@@ -214,6 +330,8 @@ bool LdeDrmOutput::CreateBuffer(int fd,
     destroy.handle = create.handle;
     drmIoctl(fd, DRM_IOCTL_MODE_DESTROY_DUMB, &destroy);
     buffer->handle = 0;
+    buffer->stride = 0;
+    buffer->size = 0;
     return false;
   }
 
@@ -262,7 +380,10 @@ void LdeDrmOutput::Stop() {
   }
   // Turn the output off and release DRM master before closing, so the console
   // gets the display back.
-  drmModeSetCrtc(fd_, crtc_id_, 0, 0, 0, nullptr, 0, nullptr);
+  if (drmModeSetCrtc(fd_, crtc_id_, 0, 0, 0, nullptr, 0, nullptr) != 0) {
+    VLOG(1) << "Could not turn off CRTC " << crtc_id_ << " on " << device_path_
+            << ".";
+  }
   DestroyBuffer(fd_, &buffers_[0]);
   DestroyBuffer(fd_, &buffers_[1]);
   drmDropMaster(fd_);
@@ -272,7 +393,9 @@ void LdeDrmOutput::Stop() {
   crtc_id_ = 0;
   connector_id_ = 0;
   size_ = gfx::Size();
+  refresh_milli_hz_ = 60000;
   flip_pending_ = false;
+  flip_failure_logged_ = false;
   front_index_ = 0;
   draw_index_ = 1;
   pending_index_ = 1;
@@ -283,11 +406,18 @@ bool LdeDrmOutput::Present() {
     return false;
   }
   const uint32_t fb_id = buffers_[draw_index_].fb_id;
-  if (drmModePageFlip(fd_, crtc_id_, fb_id, DRM_MODE_PAGE_FLIP_EVENT, this) !=
-      0) {
-    PLOG(ERROR) << "drmModePageFlip failed";
+  if (fb_id == 0) {
     return false;
   }
+  if (drmModePageFlip(fd_, crtc_id_, fb_id, DRM_MODE_PAGE_FLIP_EVENT, this) !=
+      0) {
+    if (!flip_failure_logged_) {
+      PLOG(ERROR) << "drmModePageFlip failed";
+      flip_failure_logged_ = true;
+    }
+    return false;
+  }
+  flip_failure_logged_ = false;
   pending_index_ = draw_index_;
   flip_pending_ = true;
   return true;
@@ -300,7 +430,11 @@ void LdeDrmOutput::HandleEvents() {
   drmEventContext context = {};
   context.version = DRM_EVENT_CONTEXT_VERSION;
   context.page_flip_handler = &LdeDrmOutput::OnPageFlipEvent;
-  drmHandleEvent(fd_, &context);
+  const int ret = drmHandleEvent(fd_, &context);
+  if (ret != 0 && errno != EAGAIN && errno != EINTR) {
+    VLOG(1) << "drmHandleEvent failed on " << device_path_ << ": "
+            << std::strerror(errno);
+  }
 }
 
 // static

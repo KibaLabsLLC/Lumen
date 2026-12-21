@@ -15,7 +15,11 @@ extern "C" const uint8_t lde_icu_data_end[];
 namespace kibaos {
 
 base::span<const uint8_t> EmbeddedIcuData() {
-  const size_t size = static_cast<size_t>(lde_icu_data_end - lde_icu_data);
+  // The two symbols are separate arrays, so subtract their addresses as
+  // integers instead of subtracting pointers to different objects.
+  const uintptr_t begin = reinterpret_cast<uintptr_t>(lde_icu_data);
+  const uintptr_t end = reinterpret_cast<uintptr_t>(lde_icu_data_end);
+  const size_t size = end >= begin ? static_cast<size_t>(end - begin) : 0;
   return base::span<const uint8_t>(lde_icu_data, size);
 }
 

@@ -43,7 +43,10 @@ class LdeDmabuf {
 
   // Checks the format, modifier, dimensions and planes, then maps the first
   // plane for CPU reads. Returns false and logs why when the buffer cannot be
-  // read by this server.
+  // read by this server; on failure every duplicated plane fd is closed and
+  // the object holds no planes, so a later Import() needs AddPlane() again.
+  // Calling Import() on an already imported image returns false; Close()
+  // first to reuse the object.
   bool Import(int32_t width, int32_t height, uint32_t format, uint32_t flags);
   bool is_imported() const { return imported_; }
 

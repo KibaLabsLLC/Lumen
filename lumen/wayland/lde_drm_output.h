@@ -56,7 +56,7 @@ class LdeDrmOutput {
 
   // Queues a page flip to the buffer written through draw_buffer(). Returns
   // false when a previous flip is still pending or the kernel refused the
-  // flip.
+  // flip. On failure |flip_pending| stays false, so the caller can retry.
   bool Present();
   bool flip_pending() const { return flip_pending_; }
 
@@ -94,6 +94,9 @@ class LdeDrmOutput {
   int draw_index_ = 1;
   int pending_index_ = 1;
   bool flip_pending_ = false;
+  // A failed flip is retried by the server; log only the first failure so a
+  // persistent error does not fill the log.
+  bool flip_failure_logged_ = false;
 };
 
 }  // namespace kibaos

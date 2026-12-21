@@ -18,11 +18,14 @@ namespace kibaos {
 // nodes, grabs them so the virtual console does not also read them, and turns
 // kernel events into pointer and keyboard callbacks.
 //
-// The reader is deliberately small: relative pointers (mice) and keyboards
-// only. Absolute devices (touchscreens, tablets, touchpads that report only
-// absolute positions) are skipped until a pointer-acceleration and gesture
-// layer lands. It runs on the server thread; the server polls the device fds on
-// its Wayland event loop and calls ReadEvents() for the readable one.
+// The reader is deliberately small: keyboards, relative pointers (mice) and
+// touchpads. A touchpad is read from its evdev absolute multitouch events:
+// one finger moves the pointer one-to-one in device units, two fingers scroll
+// in wheel steps, and clickpad buttons (BTN_LEFT, BTN_RIGHT, ...) are pointer
+// buttons. Other absolute devices (tablets, joysticks) are skipped until a
+// pointer-acceleration and gesture layer lands. It runs on the server thread;
+// the server polls the device fds on its Wayland event loop and calls
+// ReadEvents() for the readable one.
 class LdeInput {
  public:
   // Wayland's wl_pointer.axis values. The server casts these to wl_pointer axis
@@ -37,7 +40,9 @@ class LdeInput {
     base::RepeatingCallback<void(uint32_t button, bool pressed)>
         on_pointer_button;
     // |axis| is kAxisVertical or kAxisHorizontal; |value| is in Wayland units
-    // (10 per wheel detent, positive is down or right).
+    // (10 per wheel detent). The sign follows wl_pointer.axis: positive is
+    // down or right, so a wheel rolled away from the user (REL_WHEEL +1) is a
+    // negative vertical value.
     base::RepeatingCallback<void(uint32_t axis, double value)>
         on_pointer_axis;
     // Linux evdev key code (KEY_A, KEY_ENTER, ...). Kernel auto-repeat arrives
@@ -66,11 +71,56 @@ class LdeInput {
   void ReadEvents(int fd);
 
  private:
+  // Touchpads report at most this many multitouch slots. Slot state beyond
+  // this is ignored.
+  static constexpr int kMaxTouchSlots = 16;
+
+  struct TouchSlot {
+    bool active = false;
+    int32_t x = 0;
+    int32_t y = 0;
+  };
+
   struct Device {
     int fd = -1;
     std::string name;
+    // What this node is; one device can be both.
+    bool keyboard = false;
+    bool pointer = false;
+    // A touchpad: absolute multitouch (or absolute X/Y) that this reader turns
+    // into relative pointer motion and two-finger scroll. It counts as a
+    // pointer (one-finger motion and clickpad buttons) but not a keyboard.
+    bool touchpad = false;
+    // True when the touchpad reports MT slots with tracking ids; otherwise
+    // BTN_TOUCH and the absolute X/Y (or MT slot 0) position are used.
+    bool has_mt = false;
+    // True when the kernel also reports REL_WHEEL_HI_RES / REL_HWHEEL_HI_RES.
+    // The low-resolution REL_WHEEL / REL_HWHEEL events then duplicate the
+    // high-resolution ones and are skipped.
+    bool hi_res_vertical = false;
+    bool hi_res_horizontal = false;
+    // Set when the node went away (ENODEV/ENXIO); the fd is closed then.
+    bool disconnected = false;
+
+    // Touchpad state. |current_slot| is the slot the next ABS_MT_* events
+    // belong to. On each SYN_REPORT the active slots are averaged into a
+    // centroid: one finger moves the pointer, two or more fingers scroll.
+    int current_slot = 0;
+    bool btn_touch = false;
+    TouchSlot slots[kMaxTouchSlots];
+    bool touch_state_valid = false;
+    int last_touch_count = 0;
+    double last_center_x = 0;
+    double last_center_y = 0;
+    double scroll_acc_x = 0;
+    double scroll_acc_y = 0;
   };
 
+  Device* FindDevice(int fd);
+  void UpdateCapabilities();
+  void ResetTouchState(Device* device);
+  void ProcessTouchFrame(Device* device);
+  void HandleTouchAbs(Device* device, uint32_t code, int32_t value);
   void FlushPointerMotion();
 
   Callbacks callbacks_;

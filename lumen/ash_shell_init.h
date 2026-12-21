@@ -109,10 +109,14 @@ class AshShellInit {
   // The Gummi assistant card, live for as long as the shell is. Empty when
   // there is no session bus for org.kibaos.Kiba1.
   std::unique_ptr<KibaAssistant> assistant_;
-  // LDE's Wayland server and the windows it draws into. They exist only with
-  // --lde-wayland-server. The server goes before the windows, and both go
-  // before ash::Shell::DeleteInstance(): their windows live in a shell
-  // container.
+  // LDE's Wayland server. It exists with --lde-wayland-server (socket-only,
+  // with wayland_windows_ showing client surfaces in Aura windows) or with
+  // --lde-drm (started before Ozone, composing and scanning out the desktop
+  // itself). wayland_windows_ exists only with --lde-wayland-server. In socket
+  // mode the server goes before the windows it draws into, and both go before
+  // ash::Shell::DeleteInstance(): their windows live in a shell container. In
+  // self-hosted mode the shell (the server's client) goes first and the server
+  // stops after it.
   std::unique_ptr<LdeWaylandServer> wayland_server_;
   std::unique_ptr<LdeWaylandWindows> wayland_windows_;
   // True when wayland_server_ was started before Ozone and owns DRM/KMS output

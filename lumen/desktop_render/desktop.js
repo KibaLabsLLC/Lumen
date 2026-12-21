@@ -20,8 +20,17 @@ setInterval(updateClock, 1000);
 // provider (TrayItemView paints them with `cros.sys.on-surface`). Inline the
 // converted sources so CSS can tint them the same way.
 async function inlineIcon(element) {
-  const response = await fetch(element.dataset.icon);
-  element.innerHTML = await response.text();
+  try {
+    const response = await fetch(element.dataset.icon);
+    if (!response.ok) {
+      throw new Error(`${response.status} ${response.statusText}`);
+    }
+    element.innerHTML = await response.text();
+  } catch (error) {
+    // Keep the desktop usable when an icon is missing: the tray item stays an
+    // empty box instead of leaving an unhandled rejection in the console.
+    console.error(`Could not load ${element.dataset.icon}:`, error);
+  }
 }
 
 for (const element of document.querySelectorAll(".status-area__icon[data-icon]")) {

@@ -28,8 +28,18 @@ def FindDataFile(data, src_root):
   if data and os.path.exists(data):
     return data
   if src_root:
-    candidates = sorted(glob.glob(os.path.join(src_root, 'third_party', 'icu',
-                                               '*', 'icudtl.dat')))
+    candidates = glob.glob(os.path.join(src_root, 'third_party', 'icu', '*',
+                                        'icudtl.dat'))
+
+    # The fallback is used when the requested path is absent. LDE only builds
+    # for the ChromeOS target (lumen/BUILD.gn asserts is_chromeos), so prefer
+    # the chromeos data, then linux, and only then any other target's data in a
+    # stable order; a plain alphabetical sort would pick android first.
+    def Priority(path):
+      target = os.path.basename(os.path.dirname(path))
+      return ({'chromeos': 0, 'linux': 1}.get(target, 2), target, path)
+
+    candidates.sort(key=Priority)
     if candidates:
       return candidates[0]
   return ''
@@ -49,6 +59,12 @@ def main(argv):
   data_file = FindDataFile(args.data, args.src_root)
   if data_file:
     data_file = os.path.abspath(data_file).replace('\\', '/')
+    # The path is written into an assembler string; reject characters that the
+    # .incbin directive cannot carry instead of emitting a broken file.
+    if '"' in data_file or '\n' in data_file or '\r' in data_file:
+      sys.stderr.write('gen_icu_data_asm.py: the ICU data path %r cannot be '
+                       'written into .incbin.\n' % data_file)
+      return 1
   else:
     sys.stderr.write('gen_icu_data_asm.py: no ICU data file found (looked for '
                      '%s); LDE will fall back to loading icudtl.dat at run '
@@ -75,6 +91,8 @@ def main(argv):
       '',
   ]
 
+  output_dir = os.path.dirname(os.path.abspath(args.output))
+  os.makedirs(output_dir, exist_ok=True)
   with open(args.output, 'w') as output:
     output.write('\n'.join(lines))
   return 0

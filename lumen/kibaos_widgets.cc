@@ -103,6 +103,9 @@ class ClockView : public views::View {
 KibaWidgets::KibaWidgets() = default;
 
 KibaWidgets::~KibaWidgets() {
+  if (wallpaper_container_) {
+    wallpaper_container_->RemoveObserver(this);
+  }
   if (clock_widget_) {
     clock_widget_->CloseNow();
   }
@@ -110,7 +113,9 @@ KibaWidgets::~KibaWidgets() {
 
 void KibaWidgets::Start(aura::Window* wallpaper_container) {
   CHECK(wallpaper_container);
+  CHECK(!wallpaper_container_);
   wallpaper_container_ = wallpaper_container;
+  wallpaper_container_->AddObserver(this);
 
   // Furniture, not a window: frameless, no shadow, never activated, and
   // transparent around its rounded fill.
@@ -136,6 +141,23 @@ void KibaWidgets::Start(aura::Window* wallpaper_container) {
 
   PlaceClock();
   clock_widget_->ShowInactive();
+}
+
+void KibaWidgets::OnWindowBoundsChanged(aura::Window* window,
+                                        const gfx::Rect&,
+                                        const gfx::Rect&,
+                                        ui::PropertyChangeReason) {
+  if (window == wallpaper_container_) {
+    PlaceClock();
+  }
+}
+
+void KibaWidgets::OnWindowDestroying(aura::Window* window) {
+  // The window removes its observers after OnWindowDestroying returns, so the
+  // pointer only has to stop being used; removing it again would be too late.
+  if (window == wallpaper_container_) {
+    wallpaper_container_ = nullptr;
+  }
 }
 
 void KibaWidgets::PlaceClock() {

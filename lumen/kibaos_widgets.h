@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "ui/aura/window_observer.h"
 
 namespace aura {
 class Window;
@@ -32,7 +33,7 @@ namespace kibaos {
 // The shell owns one of these for its whole lifetime and destroys it before
 // ash::Shell::DeleteInstance(), because the widget's window is parented into a
 // shell container.
-class KibaWidgets {
+class KibaWidgets : public aura::WindowObserver {
  public:
   KibaWidgets();
   ~KibaWidgets();
@@ -43,6 +44,14 @@ class KibaWidgets {
   // Creates the clock widget under |wallpaper_container| and shows it.
   // |wallpaper_container| must outlive this object.
   void Start(aura::Window* wallpaper_container);
+
+  // aura::WindowObserver: the wallpaper container is the desktop rectangle, so
+  // a display resolution change or a root resize moves the clock with it.
+  void OnWindowBoundsChanged(aura::Window* window,
+                             const gfx::Rect& old_bounds,
+                             const gfx::Rect& new_bounds,
+                             ui::PropertyChangeReason reason) override;
+  void OnWindowDestroying(aura::Window* window) override;
 
  private:
   // Places the clock widget in the top-right corner of the desktop.

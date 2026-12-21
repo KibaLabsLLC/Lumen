@@ -135,12 +135,27 @@ AshShellInit::~AshShellInit() {
 }
 
 bool AshShellInit::InitPlatform() {
+  auto* command_line = base::CommandLine::ForCurrentProcess();
+
   // With --lde-drm LDE owns the machine: start the DRM/KMS output and seat
   // input before Ozone, then let Ozone's Wayland platform connect to LDE's own
   // socket as its first client. No Weston is involved.
-  if (base::CommandLine::ForCurrentProcess()->HasSwitch(kLdeDrmSwitch) &&
+  if (command_line->HasSwitch(kLdeDrmSwitch) &&
       !StartSelfHostedWaylandServer()) {
     return false;
+  }
+
+  // LDE's own surface reaches the server through wl_shm when it uses software
+  // GL; the server also imports dmabuf buffers, but the GPU-backed GL path in a
+  // self-hosted session is not tried yet. Set the software default before
+  // Ozone starts, because Ozone and GL both read these switches. A command line
+  // that already chose --use-gl or --use-angle keeps its choice.
+  if (owns_display_ && !command_line->HasSwitch("use-gl") &&
+      !command_line->HasSwitch("use-angle")) {
+    command_line->AppendSwitchASCII("use-gl", "angle");
+    command_line->AppendSwitchASCII("use-angle", "swiftshader");
+    LOG(INFO) << "Own display: using software GL (ANGLE SwiftShader) for LDE's "
+                 "own window, which presents through wl_shm.";
   }
 
   // Lumen is a single-process UI: Ash, Aura and the in-process compositor all
@@ -156,20 +171,22 @@ bool AshShellInit::InitPlatform() {
                   "Check --ozone-platform and the display server.";
     return false;
   }
-  ui::OzonePlatform::InitializeForGPU(ozone_params);
 
-  // Until the server imports dmabuf buffers, LDE's own surface reaches the
-  // server through wl_shm. Ozone Wayland uses that path only with a software GL
-  // implementation, so the self-hosted session defaults to ANGLE SwiftShader
-  // unless the command line already chose a GL implementation.
-  auto* command_line = base::CommandLine::ForCurrentProcess();
-  if (owns_display_ && !command_line->HasSwitch("use-gl") &&
-      !command_line->HasSwitch("use-angle")) {
-    command_line->AppendSwitchASCII("use-gl", "angle");
-    command_line->AppendSwitchASCII("use-angle", "swiftshader");
-    LOG(INFO) << "Own display: using software GL (ANGLE SwiftShader) for LDE's "
-                 "own window, which presents through wl_shm.";
+  // With --lde-drm, LDE's own UI must be a client of LDE's own server. Any
+  // other platform would draw the desktop somewhere else and leave the DRM
+  // output blank, so refuse to start instead.
+  if (owns_display_) {
+    const std::string platform_name =
+        ui::OzonePlatform::GetPlatformNameForTest();
+    if (platform_name != "wayland") {
+      LOG(ERROR) << "LDE owns the display, but Ozone started the \""
+                 << platform_name << "\" platform instead of \"wayland\"; "
+                 << "start with --ozone-platform=wayland so LDE's UI is shown "
+                 << "on its own display.";
+      return false;
+    }
   }
+  ui::OzonePlatform::InitializeForGPU(ozone_params);
 
   // The compositor needs a GL implementation before the first ui::Compositor is
   // created. Without it Lumen can still run headless for testing, but it cannot
@@ -277,12 +294,17 @@ bool AshShellInit::InitPlatform() {
 bool AshShellInit::Init(ShellGlue* glue) {
   CHECK(glue);
   CHECK(!initialised_) << "AshShellInit::Init() called more than once";
-
-  glue_ = glue;
+  CHECK(!glue_) << "AshShellInit::Init() called more than once";
 
   if (!InitPlatform()) {
+    // Roll back the pieces InitPlatform() already started (the self-hosted
+    // DRM/KMS server, Ozone, the D-Bus clients, the input method), so a failed
+    // start leaves no display server or client behind.
+    Shutdown();
     return false;
   }
+
+  glue_ = glue;
 
   ash::ShellInitParams shell_init_params;
   shell_init_params.delegate = glue_->TakeShellDelegate();
@@ -323,11 +345,20 @@ bool AshShellInit::Init(ShellGlue* glue) {
   }
 
   // The Wayland server needs the shell's containers for the windows it shows,
-  // so it starts here and not in InitPlatform().
+  // so it starts here and not in InitPlatform(). With --lde-drm the server from
+  // InitPlatform() already serves other apps on its socket, so the window layer
+  // would have the client of a compositor that owns the display: not a role it
+  // can play.
   if (!wayland_server_ &&
       base::CommandLine::ForCurrentProcess()->HasSwitch(
           kLdeWaylandServerSwitch)) {
     StartWaylandServer();
+  } else if (wayland_server_ && owns_display_ &&
+             base::CommandLine::ForCurrentProcess()->HasSwitch(
+                 kLdeWaylandServerSwitch)) {
+    LOG(INFO) << "--lde-wayland-server is redundant with --lde-drm: LDE's own "
+                 "display server already serves other apps on WAYLAND_DISPLAY="
+              << wayland_server_->socket_name() << ".";
   }
 
   initialised_ = true;
@@ -383,8 +414,9 @@ bool AshShellInit::StartSelfHostedWaylandServer() {
       command_line->GetSwitchValueASCII(kLdeWaylandSocketSwitch);
   if (!wayland_server_->Start(socket_name, gfx::Size(), options)) {
     LOG(ERROR) << "LDE could not start its own DRM/KMS output and seat; check "
-                  "that /dev/dri/card* is readable and no other compositor "
-                  "owns the display, or pass --lde-drm-device=PATH.";
+                  "that /dev/dri/card* exists and is readable and writable by "
+                  "this user, that no other compositor holds DRM master, or "
+                  "pass --lde-drm-device=PATH.";
     wayland_server_.reset();
     return false;
   }
@@ -393,14 +425,6 @@ bool AshShellInit::StartSelfHostedWaylandServer() {
   // WAYLAND_DISPLAY, so LDE's own UI connects to this server as its first
   // client.
   setenv("WAYLAND_DISPLAY", wayland_server_->socket_name().c_str(), 1);
-
-  const std::string ozone_platform =
-      command_line->GetSwitchValueASCII("ozone-platform");
-  if (!ozone_platform.empty() && ozone_platform != "wayland") {
-    LOG(WARNING) << "LDE owns the display, but --ozone-platform="
-                 << ozone_platform << " does not connect to its socket; use "
-                 << "--ozone-platform=wayland so LDE's UI is shown.";
-  }
 
   owns_display_ = true;
   LOG(INFO) << "LDE owns the display (DRM/KMS output + seat input). "
@@ -423,14 +447,13 @@ void AshShellInit::StartWaylandServer() {
   wayland_windows_ = std::make_unique<LdeWaylandWindows>();
   wayland_windows_->Start(container);
 
-  // The callbacks run on this thread and reach the windows through an unowned
-  // pointer, which is safe because Shutdown() stops the server before the
-  // windows go away.
+  // The callbacks run on this thread. They hold a WeakPtr to the window layer
+  // so a frame task posted just before shutdown does nothing once it is gone.
   wayland_server_ = std::make_unique<LdeWaylandServer>(
       base::BindRepeating(&LdeWaylandWindows::OnSurfaceFrame,
-                          base::Unretained(wayland_windows_.get())),
+                          wayland_windows_->GetWeakPtr()),
       base::BindRepeating(&LdeWaylandWindows::OnSurfaceClosed,
-                          base::Unretained(wayland_windows_.get())));
+                          wayland_windows_->GetWeakPtr()));
 
   const std::string socket_name =
       base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
@@ -490,9 +513,20 @@ void AshShellInit::OnShutdownPoll() {
 }
 
 void AshShellInit::Shutdown() {
-  if (!initialised_ && !screen_ && !views_delegate_) {
+  // Any one of these means Init() or InitPlatform() started something. The
+  // test covers a partial start-up too, so a failed Init() still stops the
+  // DRM/KMS server it started before Ozone and releases the D-Bus clients.
+  const bool has_state =
+      initialised_ || screen_ || views_delegate_ || local_state_ ||
+      context_factory_ || keyboard_ui_factory_ || wayland_server_ ||
+      wayland_windows_ || widgets_ || assistant_ ||
+      dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
+      run_loop_ || signal_handling_installed_ || glue_ != nullptr ||
+      owns_display_ || platform_clients_available_;
+  if (!has_state) {
     return;
   }
+  const bool was_initialised = initialised_;
 
   if (run_loop_) {
     run_loop_->Quit();
@@ -527,10 +561,12 @@ void AshShellInit::Shutdown() {
       owns_display_ = false;
     }
   }
-  if (owns_display_) {
-    // No shell was created, but the server started in InitPlatform(); stop it
-    // before the rest of the embedder pieces go away.
+  if (owns_display_ || wayland_server_ || wayland_windows_) {
+    // Whatever is left goes before the rest of the embedder pieces: the server
+    // started in InitPlatform() when no shell was created, or a server/window
+    // pair that was never attached to a shell.
     wayland_server_.reset();
+    wayland_windows_.reset();
     owns_display_ = false;
   }
 
@@ -573,7 +609,12 @@ void AshShellInit::Shutdown() {
 
   glue_ = nullptr;
   initialised_ = false;
-  LOG(INFO) << "Ash shell shut down.";
+  platform_clients_available_ = false;
+  if (was_initialised) {
+    LOG(INFO) << "Ash shell shut down.";
+  } else {
+    LOG(INFO) << "Partial start-up cleaned up.";
+  }
 }
 
 }  // namespace kibaos

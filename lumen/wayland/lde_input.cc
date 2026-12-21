@@ -25,12 +25,32 @@ namespace {
 // Wayland's wl_pointer.axis reports 10 units per wheel click.
 constexpr double kWheelDetentUnits = 10.0;
 
-bool TestBit(const uint8_t* bits, int bit) {
-  return (bits[bit / 8] & (1u << (bit % 8))) != 0;
+// Linux high-resolution wheel events report 120 units per wheel click.
+constexpr double kHiResWheelDetentUnits = 120.0;
+
+// Two-finger touchpad scrolling: one wheel step for each this many device
+// units of two-finger movement (about 2 mm on a 40 units/mm touchpad).
+constexpr double kTouchScrollStepUnits = 16.0;
+
+template <size_t N>
+bool TestBit(const uint8_t (&bits)[N], int bit) {
+  if (bit < 0) {
+    return false;
+  }
+  const size_t index = static_cast<size_t>(bit) / 8;
+  return index < N && (bits[index] & (1u << (bit % 8))) != 0;
 }
 
+// Pointer buttons (mouse buttons, side buttons). BTN_0..BTN_9 and the other
+// button ranges below BTN_JOYSTICK are not part of the pointer protocol.
 bool IsPointerButton(uint32_t code) {
   return code >= BTN_MOUSE && code < BTN_JOYSTICK;
+}
+
+// Keyboard keys are below BTN_MISC; the button codes above it belong to
+// pointers and other devices.
+bool IsKeyCode(uint32_t code) {
+  return code > KEY_RESERVED && code < BTN_MISC;
 }
 
 }  // namespace
@@ -75,13 +95,26 @@ bool LdeInput::Start(Callbacks callbacks) {
     const bool has_rel =
         TestBit(ev_bits, EV_REL) &&
         ioctl(fd, EVIOCGBIT(EV_REL, sizeof(rel_bits)), rel_bits) >= 0;
+    uint8_t abs_bits[(ABS_MAX + 7) / 8] = {};
+    const bool has_abs =
+        TestBit(ev_bits, EV_ABS) &&
+        ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(abs_bits)), abs_bits) >= 0;
+    const bool has_abs_xy =
+        has_abs && TestBit(abs_bits, ABS_X) && TestBit(abs_bits, ABS_Y);
+    const bool has_mt_xy =
+        has_abs && TestBit(abs_bits, ABS_MT_POSITION_X) &&
+        TestBit(abs_bits, ABS_MT_POSITION_Y);
 
     // A keyboard has letter keys; buttons such as BTN_LEFT are above BTN_MISC
-    // and are not counted. A pointer has relative X and Y axes.
+    // and are not counted. A pointer has relative X and Y axes. A touchpad has
+    // absolute X/Y or multitouch position axes; it counts as a pointer, so its
+    // clickpad buttons and one-finger motion reach the seat as pointer events.
     const bool keyboard = has_keys && TestBit(key_bits, KEY_A) &&
                           TestBit(key_bits, KEY_Z) && TestBit(key_bits, KEY_SPACE);
-    const bool pointer = has_rel && TestBit(rel_bits, REL_X) &&
-                         TestBit(rel_bits, REL_Y);
+    const bool touchpad = has_abs_xy || has_mt_xy;
+    const bool pointer = (has_rel && TestBit(rel_bits, REL_X) &&
+                          TestBit(rel_bits, REL_Y)) ||
+                         touchpad;
 
     char name[256] = {};
     ioctl(fd, EVIOCGNAME(sizeof(name) - 1), name);
@@ -89,7 +122,7 @@ bool LdeInput::Start(Callbacks callbacks) {
 
     if (!keyboard && !pointer) {
       VLOG(1) << "Skipping input device " << device_name
-              << " (neither a relative pointer nor a keyboard).";
+              << " (neither a pointer, a touchpad nor a keyboard).";
       close(fd);
       continue;
     }
@@ -104,13 +137,27 @@ bool LdeInput::Start(Callbacks callbacks) {
     Device device;
     device.fd = fd;
     device.name = device_name;
+    device.keyboard = keyboard;
+    device.pointer = pointer;
+    device.touchpad = touchpad;
+    // Multitouch slot tracking needs the position axes and tracking ids. A
+    // touchpad without them falls back to BTN_TOUCH and channel 0.
+    device.has_mt = has_mt_xy && TestBit(abs_bits, ABS_MT_TRACKING_ID);
+#ifdef REL_WHEEL_HI_RES
+    device.hi_res_vertical =
+        has_rel && TestBit(rel_bits, REL_WHEEL_HI_RES);
+#endif
+#ifdef REL_HWHEEL_HI_RES
+    device.hi_res_horizontal =
+        has_rel && TestBit(rel_bits, REL_HWHEEL_HI_RES);
+#endif
     devices_.push_back(std::move(device));
     fds_.push_back(fd);
-    has_keyboard_ = has_keyboard_ || keyboard;
-    has_pointer_ = has_pointer_ || pointer;
+    UpdateCapabilities();
     LOG(INFO) << "Input device: " << device_name
               << (keyboard ? " (keyboard)" : "")
-              << (pointer ? " (pointer)" : "");
+              << (pointer && !touchpad ? " (pointer)" : "")
+              << (touchpad ? " (touchpad)" : "");
   }
   closedir(dir);
 
@@ -126,64 +173,330 @@ void LdeInput::Stop() {
     if (device.fd >= 0) {
       ioctl(device.fd, EVIOCGRAB, 0);
       close(device.fd);
+      device.fd = -1;
     }
   }
   devices_.clear();
   fds_.clear();
+  callbacks_ = Callbacks();
   has_keyboard_ = false;
   has_pointer_ = false;
   pending_dx_ = 0;
   pending_dy_ = 0;
 }
 
+LdeInput::Device* LdeInput::FindDevice(int fd) {
+  for (Device& device : devices_) {
+    if (device.fd == fd) {
+      return &device;
+    }
+  }
+  return nullptr;
+}
+
+void LdeInput::UpdateCapabilities() {
+  has_keyboard_ = false;
+  has_pointer_ = false;
+  for (const Device& device : devices_) {
+    if (device.disconnected) {
+      continue;
+    }
+    has_keyboard_ = has_keyboard_ || device.keyboard;
+    has_pointer_ = has_pointer_ || device.pointer;
+  }
+}
+
+void LdeInput::ResetTouchState(Device* device) {
+  if (!device) {
+    return;
+  }
+  for (TouchSlot& slot : device->slots) {
+    slot.active = false;
+  }
+  device->current_slot = 0;
+  device->btn_touch = false;
+  device->touch_state_valid = false;
+  device->last_touch_count = 0;
+  device->last_center_x = 0;
+  device->last_center_y = 0;
+  device->scroll_acc_x = 0;
+  device->scroll_acc_y = 0;
+}
+
+void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
+  switch (code) {
+    case ABS_MT_SLOT:
+      if (device->has_mt && value >= 0 && value < kMaxTouchSlots) {
+        device->current_slot = value;
+      }
+      break;
+    case ABS_MT_TRACKING_ID:
+      if (device->has_mt) {
+        TouchSlot& slot = device->slots[device->current_slot];
+        // -1 means the finger left this slot; any other id means it is down.
+        slot.active = value >= 0;
+      }
+      break;
+    case ABS_MT_POSITION_X:
+    case ABS_MT_POSITION_Y: {
+      const int slot_index = device->has_mt ? device->current_slot : 0;
+      TouchSlot& slot = device->slots[slot_index];
+      if (code == ABS_MT_POSITION_X) {
+        slot.x = value;
+      } else {
+        slot.y = value;
+      }
+      if (!device->has_mt && device->btn_touch) {
+        slot.active = true;
+      }
+      break;
+    }
+    case ABS_X:
+    case ABS_Y: {
+      // With multitouch slots the MT events are authoritative; the legacy
+      // single-touch axes duplicate the first finger.
+      if (device->has_mt) {
+        break;
+      }
+      TouchSlot& slot = device->slots[0];
+      if (code == ABS_X) {
+        slot.x = value;
+      } else {
+        slot.y = value;
+      }
+      if (device->btn_touch) {
+        slot.active = true;
+      }
+      break;
+    }
+    default:
+      break;
+  }
+}
+
+void LdeInput::ProcessTouchFrame(Device* device) {
+  if (!device || !device->touchpad) {
+    return;
+  }
+  int count = 0;
+  double sum_x = 0;
+  double sum_y = 0;
+  for (const TouchSlot& slot : device->slots) {
+    if (!slot.active) {
+      continue;
+    }
+    ++count;
+    sum_x += slot.x;
+    sum_y += slot.y;
+  }
+  if (count == 0) {
+    device->touch_state_valid = false;
+    device->last_touch_count = 0;
+    device->scroll_acc_x = 0;
+    device->scroll_acc_y = 0;
+    return;
+  }
+  const double center_x = sum_x / count;
+  const double center_y = sum_y / count;
+  if (!device->touch_state_valid || count != device->last_touch_count) {
+    // First frame, or a finger went down or up: start again from here so the
+    // pointer and the scroll position do not jump.
+    device->touch_state_valid = true;
+    device->last_touch_count = count;
+    device->last_center_x = center_x;
+    device->last_center_y = center_y;
+    device->scroll_acc_x = 0;
+    device->scroll_acc_y = 0;
+    return;
+  }
+  const double dx = center_x - device->last_center_x;
+  const double dy = center_y - device->last_center_y;
+  device->last_center_x = center_x;
+  device->last_center_y = center_y;
+  if (count == 1) {
+    // One finger: relative pointer motion, 1:1 in device units. It is flushed
+    // with any mouse motion at the next SYN_REPORT.
+    pending_dx_ += dx;
+    pending_dy_ += dy;
+    device->scroll_acc_x = 0;
+    device->scroll_acc_y = 0;
+    return;
+  }
+  // Two or more fingers: scroll. Fingers moving down or right give positive
+  // Wayland axis values (scroll down or right), one wheel step per
+  // kTouchScrollStepUnits of motion.
+  device->scroll_acc_x += dx;
+  device->scroll_acc_y += dy;
+  while (device->scroll_acc_y >= kTouchScrollStepUnits) {
+    device->scroll_acc_y -= kTouchScrollStepUnits;
+    if (!callbacks_.on_pointer_axis.is_null()) {
+      callbacks_.on_pointer_axis.Run(kAxisVertical, kWheelDetentUnits);
+    }
+  }
+  while (device->scroll_acc_y <= -kTouchScrollStepUnits) {
+    device->scroll_acc_y += kTouchScrollStepUnits;
+    if (!callbacks_.on_pointer_axis.is_null()) {
+      callbacks_.on_pointer_axis.Run(kAxisVertical, -kWheelDetentUnits);
+    }
+  }
+  while (device->scroll_acc_x >= kTouchScrollStepUnits) {
+    device->scroll_acc_x -= kTouchScrollStepUnits;
+    if (!callbacks_.on_pointer_axis.is_null()) {
+      callbacks_.on_pointer_axis.Run(kAxisHorizontal, kWheelDetentUnits);
+    }
+  }
+  while (device->scroll_acc_x <= -kTouchScrollStepUnits) {
+    device->scroll_acc_x += kTouchScrollStepUnits;
+    if (!callbacks_.on_pointer_axis.is_null()) {
+      callbacks_.on_pointer_axis.Run(kAxisHorizontal, -kWheelDetentUnits);
+    }
+  }
+}
+
 void LdeInput::ReadEvents(int fd) {
+  Device* device = FindDevice(fd);
+  if (!device || device->disconnected) {
+    return;
+  }
+
   struct input_event events[64];
+  bool dropped = false;
   for (;;) {
     const ssize_t bytes = read(fd, events, sizeof(events));
     if (bytes < 0) {
       if (errno == EINTR) {
         continue;
       }
-      // EAGAIN means the device has no more events. Any other error means the
-      // device went away; its fd stays polled harmlessly.
+      if (errno == EAGAIN || errno == EWOULDBLOCK) {
+        return;
+      }
+      if (errno == ENODEV || errno == ENXIO) {
+        // The device was unplugged. Close it so the event loop stops waking
+        // on a dead descriptor; the server keeps its event source until Stop.
+        LOG(WARNING) << "Input device " << device->name << " went away.";
+        close(device->fd);
+        device->fd = -1;
+        device->disconnected = true;
+        pending_dx_ = 0;
+        pending_dy_ = 0;
+        UpdateCapabilities();
+        return;
+      }
+      VLOG(1) << "Input read error on " << device->name << ": "
+              << std::strerror(errno);
       return;
     }
     if (bytes == 0) {
       return;
     }
-    const size_t count = static_cast<size_t>(bytes) / sizeof(struct input_event);
+    if (bytes % static_cast<ssize_t>(sizeof(struct input_event)) != 0) {
+      VLOG(1) << "Short input event record on " << device->name << ".";
+    }
+    const size_t count =
+        static_cast<size_t>(bytes) / sizeof(struct input_event);
     for (size_t i = 0; i < count; ++i) {
       const struct input_event& event = events[i];
       switch (event.type) {
         case EV_SYN:
-          if (event.code == SYN_REPORT) {
-            FlushPointerMotion();
+          if (event.code == SYN_DROPPED) {
+            // The kernel dropped events because its buffer overflowed. Skip
+            // everything until the next SYN_REPORT, then start fresh.
+            dropped = true;
+            pending_dx_ = 0;
+            pending_dy_ = 0;
+            if (device->touchpad) {
+              ResetTouchState(device);
+            }
+          } else if (event.code == SYN_REPORT) {
+            if (!dropped) {
+              if (device->touchpad) {
+                ProcessTouchFrame(device);
+              }
+              FlushPointerMotion();
+            }
+            dropped = false;
           }
           break;
-        case EV_REL:
+        case EV_REL: {
+          if (dropped || !device->pointer) {
+            break;
+          }
+          // Wayland's axis sign is positive down or right. REL_WHEEL counts
+          // away from the user (up), so the vertical value is negated;
+          // REL_HWHEEL counts right, which matches the horizontal sign.
           if (event.code == REL_X) {
             pending_dx_ += event.value;
-          } else if (event.code == REL_Y) {
-            pending_dy_ += event.value;
-          } else if (event.code == REL_WHEEL) {
+#ifdef REL_WHEEL_HI_RES
+          } else if (event.code == REL_WHEEL_HI_RES) {
             if (!callbacks_.on_pointer_axis.is_null()) {
               callbacks_.on_pointer_axis.Run(
-                  kAxisVertical, event.value * kWheelDetentUnits);
+                  kAxisVertical,
+                  -event.value * kWheelDetentUnits /
+                      kHiResWheelDetentUnits);
             }
-          } else if (event.code == REL_HWHEEL) {
+#endif
+          } else if (event.code == REL_WHEEL) {
+            if (!device->hi_res_vertical &&
+                !callbacks_.on_pointer_axis.is_null()) {
+              callbacks_.on_pointer_axis.Run(
+                  kAxisVertical, -event.value * kWheelDetentUnits);
+            }
+          } else if (event.code == REL_Y) {
+            pending_dy_ += event.value;
+#ifdef REL_HWHEEL_HI_RES
+          } else if (event.code == REL_HWHEEL_HI_RES) {
             if (!callbacks_.on_pointer_axis.is_null()) {
+              callbacks_.on_pointer_axis.Run(
+                  kAxisHorizontal,
+                  event.value * kWheelDetentUnits / kHiResWheelDetentUnits);
+            }
+#endif
+          } else if (event.code == REL_HWHEEL) {
+            if (!device->hi_res_horizontal &&
+                !callbacks_.on_pointer_axis.is_null()) {
               callbacks_.on_pointer_axis.Run(
                   kAxisHorizontal, event.value * kWheelDetentUnits);
             }
           }
           break;
+        }
+        case EV_ABS:
+          if (dropped || !device->touchpad) {
+            break;
+          }
+          HandleTouchAbs(device, static_cast<uint32_t>(event.code),
+                         event.value);
+          break;
         case EV_KEY:
+          if (dropped) {
+            break;
+          }
+          if (device->touchpad && event.code == BTN_TOUCH) {
+            // BTN_TOUCH marks the touch surface itself, not a clickpad
+            // button, so it is never forwarded as a pointer button or key.
+            if (event.value != 0) {
+              device->btn_touch = true;
+              if (!device->has_mt) {
+                device->slots[0].active = true;
+              }
+            } else {
+              // The last finger lifted: forget every tracked slot.
+              ResetTouchState(device);
+            }
+            break;
+          }
+          if (device->touchpad &&
+              event.code >= BTN_TOOL_PEN && event.code <= BTN_TOUCH) {
+            // BTN_TOOL_* finger-count reports are not pointer buttons.
+            break;
+          }
           if (IsPointerButton(static_cast<uint32_t>(event.code))) {
-            if (!callbacks_.on_pointer_button.is_null()) {
+            if (device->pointer && !callbacks_.on_pointer_button.is_null()) {
               callbacks_.on_pointer_button.Run(
                   static_cast<uint32_t>(event.code), event.value != 0);
             }
-          } else if (event.code > 0 && event.code < BTN_MISC) {
+          } else if (device->keyboard &&
+                     IsKeyCode(static_cast<uint32_t>(event.code))) {
             if (!callbacks_.on_key.is_null()) {
               callbacks_.on_key.Run(static_cast<uint32_t>(event.code),
                                     event.value != 0);

@@ -83,33 +83,47 @@ bool LdeDmabuf::Import(int32_t width,
                        int32_t height,
                        uint32_t format,
                        uint32_t flags) {
-  imported_ = false;
+  // Import is one-shot. A second call would drop a live mapping without
+  // unmapping it, so the caller has to Close() first.
+  if (imported_) {
+    LOG(WARNING) << "linux-dmabuf: Import() called on an imported image.";
+    return false;
+  }
   opaque_ = false;
   y_invert_ = false;
+  format_ = 0;
+  size_ = gfx::Size();
+
+  // Every failure drops the planes and closes their duplicated fds: a failed
+  // image is not usable, and nothing may hold client fds after it is refused.
+  auto fail = [this]() {
+    Close();
+    return false;
+  };
 
   if (width <= 0 || height <= 0 || width > kMaxDimension ||
       height > kMaxDimension) {
     LOG(WARNING) << "linux-dmabuf: invalid dimensions " << width << "x"
                  << height << ".";
-    return false;
+    return fail();
   }
   const uint64_t bytes = static_cast<uint64_t>(width) *
                          static_cast<uint64_t>(height) * 4;
   if (bytes > kMaxImageBytes) {
     LOG(WARNING) << "linux-dmabuf: image " << width << "x" << height
                  << " is too large for software composition.";
-    return false;
+    return fail();
   }
 
   if (format != kDrmFormatArgb8888 && format != kDrmFormatXrgb8888) {
     LOG(WARNING) << "linux-dmabuf: format 0x" << std::hex << format
                  << " is not supported; only ARGB8888 and XRGB8888 are.";
-    return false;
+    return fail();
   }
   if ((flags & ~kFlagYInvert) != 0) {
     LOG(WARNING) << "linux-dmabuf: flags 0x" << std::hex << flags
                  << " (interlaced) are not supported.";
-    return false;
+    return fail();
   }
 
   int plane_count = 0;
@@ -121,29 +135,40 @@ bool LdeDmabuf::Import(int32_t width,
   if (!planes_[0].present || plane_count != 1) {
     LOG(WARNING) << "linux-dmabuf: expected one plane, got " << plane_count
                  << ".";
-    return false;
+    return fail();
   }
 
   const Plane& plane = planes_[0];
+  if (plane.fd < 0) {
+    LOG(WARNING) << "linux-dmabuf: plane 0 has no valid fd.";
+    return fail();
+  }
   if (plane.modifier != kDrmFormatModLinear &&
       plane.modifier != kDrmFormatModInvalid) {
     LOG(WARNING) << "linux-dmabuf: modifier 0x" << std::hex << plane.modifier
                  << " is not linear; software composition cannot read tiled "
                     "buffers.";
-    return false;
+    return fail();
   }
-  if (plane.stride < static_cast<uint64_t>(width) * 4) {
+  const uint64_t row_bytes = static_cast<uint64_t>(width) * 4;
+  if (plane.stride < row_bytes) {
     LOG(WARNING) << "linux-dmabuf: stride " << plane.stride
                  << " is smaller than one row of " << width << " pixels.";
-    return false;
+    return fail();
   }
+  // The bytes actually read are the last row's end, not the whole padded
+  // stride of the last row: offset + stride * (height - 1) + width * 4. The
+  // values are bounded by kMaxDimension and the uint32 stride, so the sum
+  // cannot overflow uint64_t; the limit check still runs before mmap.
   const uint64_t needed =
       static_cast<uint64_t>(plane.offset) +
-      static_cast<uint64_t>(plane.stride) * static_cast<uint64_t>(height);
+      static_cast<uint64_t>(plane.stride) *
+          static_cast<uint64_t>(height - 1) +
+      row_bytes;
   if (needed > kMaxImageBytes) {
     LOG(WARNING) << "linux-dmabuf: plane size " << needed
                  << " is too large for software composition.";
-    return false;
+    return fail();
   }
 
   void* mapping = mmap(nullptr, static_cast<size_t>(needed), PROT_READ,
@@ -151,7 +176,7 @@ bool LdeDmabuf::Import(int32_t width,
   if (mapping == MAP_FAILED) {
     PLOG(WARNING) << "linux-dmabuf: cannot map the buffer for CPU reads"
                   << " (need a linear, memory-mappable dmabuf).";
-    return false;
+    return fail();
   }
 
   mapping_ = mapping;
@@ -177,10 +202,14 @@ bool LdeDmabuf::CopyPixels(std::vector<uint8_t>* pixels) {
     pixels->resize(total);
   }
 
-  // Wait for any pending GPU writes to the dma-buf before reading it.
+  // Wait for any pending GPU writes to the dma-buf before reading it. The END
+  // is sent only when START succeeded, so the pair is never unbalanced. A
+  // dma-buf that refuses the sync ioctl is still read best-effort.
   dma_buf_sync sync = {};
   sync.flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_READ;
-  if (ioctl(mapped_fd_, DMA_BUF_IOCTL_SYNC, &sync) != 0) {
+  const bool sync_started =
+      ioctl(mapped_fd_, DMA_BUF_IOCTL_SYNC, &sync) == 0;
+  if (!sync_started) {
     VLOG(1) << "linux-dmabuf: DMA_BUF_SYNC_START failed: "
             << std::strerror(errno);
   }
@@ -201,10 +230,12 @@ bool LdeDmabuf::CopyPixels(std::vector<uint8_t>* pixels) {
     }
   }
 
-  sync.flags = DMA_BUF_SYNC_END | DMA_BUF_SYNC_READ;
-  if (ioctl(mapped_fd_, DMA_BUF_IOCTL_SYNC, &sync) != 0) {
-    VLOG(1) << "linux-dmabuf: DMA_BUF_SYNC_END failed: "
-            << std::strerror(errno);
+  if (sync_started) {
+    sync.flags = DMA_BUF_SYNC_END | DMA_BUF_SYNC_READ;
+    if (ioctl(mapped_fd_, DMA_BUF_IOCTL_SYNC, &sync) != 0) {
+      VLOG(1) << "linux-dmabuf: DMA_BUF_SYNC_END failed: "
+              << std::strerror(errno);
+    }
   }
   return true;
 }
